@@ -1,1 +1,40 @@
-alerts.yml
+name: Portfoy alarmi ve uyeler
+on:
+  schedule:
+    - cron: '*/15 8-23 * * 1-5'
+    - cron: '*/15 0 * * 2-6'
+    - cron: '7 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: alarm
+  cancel-in-progress: false
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q yfinance requests
+      - name: Son çalışma zamanı
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "SINCE=$(gh api "repos/${{ github.repository }}/actions/workflows/alerts.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].run_started_at // empty')" >> $GITHUB_ENV
+      - name: Portföy fiyatlarını kontrol et, bildir
+        env:
+          PORTFOLIO: ${{ secrets.PORTFOLIO }}
+        run: python engine/alerts.py || true
+      - name: Üye kayıtlarını topla (şifreli)
+        env:
+          PORTFOLIO: ${{ secrets.PORTFOLIO }}
+        run: |
+          python engine/members.py || true
+          if [ -n "$(git status --porcelain docs/members.jsonl)" ]; then
+            git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+            git add docs/members.jsonl && git commit -qm "Üye kayıtları" && (git pull -q --rebase && git push -q || true)
+          fi
