@@ -99,7 +99,7 @@ function render(soft){if(!S)return;const y=soft?window.scrollY:0,v=$('#view');
   if(soft&&view==='home'&&$('#q')){$('#sres').innerHTML=sresHTML();$('#hbody').innerHTML=hbodyHTML();bind();return}
   if(soft&&view==='port'&&$('#pfl')){$('#pfl').innerHTML=pfListHTML();bind();return}
   v.innerHTML=view==='news'?newsViewHTML():view==='risk'?riskHTML():view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():'';
-  bind();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view))}
+  bind();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(b.dataset.v==='trade'&&TRG.includes(view))))}
 function homeHTML(){const R=S.regime,q=price('QQQ',R.qqq),reg=q>R.s200?(q>R.s50?['LONG ağırlık','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['TEMKİNLİ','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['SHORT ağırlık','var(--r)','QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.'];
   return `<input id="q" type="search" placeholder="Hisse ara (ör. NVDA)" value="${esc(store.get('q',''))}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="sres">${sresHTML()}</div><div id="hbody">${hbodyHTML()}</div>`}
 function searchHits(qv){const Q=qv.trim().toUpperCase();if(!Q)return[];const k=Object.keys(ALL);return [...k.filter(t=>t.startsWith(Q)),...k.filter(t=>!t.startsWith(Q)&&(t.includes(Q)||(ALL[t].name||'').toUpperCase().includes(Q)))].slice(0,15)}
@@ -112,13 +112,17 @@ function hbodyHTML(){const R=S.regime,q=price('QQQ',R.qqq),reg=q>R.s200?(q>R.s50
   <div class="sec">En iyi long kurulumlar</div>${top('gunluk')}${top('haftalik')}${top('aylik')}
   <div class="sec" style="color:#F472B6">Yüksek risk / yüksek getiri</div>${(S.risk||[]).map(r=>stockRow(r.t,{sub:`gelir YoY ${r.yoy!=null?Math.round(r.yoy)+'%':'—'} · ${r.cls}`})).join('')||'<div class="empty">Bugün yok</div>'}
   <p class="note">Mor = Claude taraması · turkuaz = kaldıraçlı ETF · oklar: günlük/haftalık/aylık trend. Short yalnız açığa satış imkânı olan hesaplar için; ters ETF almak düşüş beklentisidir. Yatırım tavsiyesi değildir.</p>`}
+const TRG=['gunluk','haftalik','aylik','risk'],TRL={gunluk:'Günlük',haftalik:'Haftalık',aylik:'Aylık',risk:'Riskli'};
+function subtabs(){const n=k=>k==='risk'?['gunluk','haftalik','aylik'].reduce((a,w)=>a+(S.trades[w].risk||[]).length,0):S.trades[k].long.length+S.trades[k].short.length;
+  return `<div class="subtabs">${TRG.map(k=>`<button data-sub="${k}" class="${k===view?'on':''} ${k==='risk'?'rk':''}">${TRL[k]}<small>${n(k)}</small></button>`).join('')}</div>
+  ${store.get('swHint',0)<3?'<div class="swhint">← Pencereler arasında sağa-sola kaydırarak geçebilirsin →</div>':''}`}
 function winHTML(w){const d=S.trades[w],L=side==='long'?d.long:side==='short'?d.short:d.etf;
-  return `<h2>${WIN[w].t} <small>${WIN[w].s}</small></h2><div class="seg">${[['long',`Long ${d.long.length}`],['short',`Short ${d.short.length}`],['etf',`Kaldıraçlı ETF ${d.etf.length}`]].map(([k,l])=>`<button data-side="${k}" class="${k===side?'on':''}">${l}</button>`).join('')}</div>
+  return `${subtabs()}<h2>${WIN[w].t} <small>${WIN[w].s}</small></h2><div class="seg">${[['long',`Long ${d.long.length}`],['short',`Short ${d.short.length}`],['etf',`Kaldıraçlı ETF ${d.etf.length}`]].map(([k,l])=>`<button data-side="${k}" class="${k===side?'on':''}">${l}</button>`).join('')}</div>
   ${L.map(s=>tradeRow(s,w)).join('')||'<div class="empty">Bu pencerede kurulum yok</div>'}
   <p class="note">G giriş · S stop · H1/H2 hedefler. “Tetik bekliyor” kurulumlarında giriş, tetik seviyesinin mum kapanışıyla geçilmesidir. Üst zaman dilimine ters işlem listelenmez (Murphy). ETF’ler yalnız alım yönünde; ters ETF (SQQQ, SPXU, GLL…) almak dayanakta düşüş beklentisidir.</p>`}
 function riskHTML(){const f=store.get('rkf','hepsi'),W3=['gunluk','haftalik','aylik'],sel=f==='hepsi'?W3:[f];
   const n=k=>(S.trades[k].risk||[]).length;
-  return `<h2>Yüksek risk · yüksek getiri <small>oynak, küçük ya da zarar eden şirketler</small></h2>
+  return `${subtabs()}<h2>Yüksek risk · yüksek getiri <small>oynak, küçük ya da zarar eden şirketler</small></h2>
   <div class="chips"><button class="chip ${f==='hepsi'?'on':''}" data-rkf="hepsi">Hepsi</button>${W3.map(k=>`<button class="chip ${k} ${f===k?'on':''}" data-rkf="${k}">${WIN[k].t}<b>${n(k)}</b></button>`).join('')}</div>
   ${sel.map(k=>`<div class="sec" style="color:var(--rk${W3.indexOf(k)+1})">${WIN[k].t} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${WIN[k].s.split(' · ')[0]}</span></div>${(S.trades[k].risk||[]).map(s=>tradeRow(s,k,true)).join('')||'<div class="empty">Bu pencerede riskli kurulum yok</div>'}`).join('')}
   <p class="note">Renkler: <b style="color:var(--rk1)">turuncu = günlük</b> (1 saatlik mumlar) · <b style="color:var(--rk2)">pembe = haftalık</b> (4 saatlik) · <b style="color:var(--rk3)">mor = aylık</b> (günlük + 4 saatlik). Bu hisseler normal listelerde yer almaz. Yüksek risk ölçütü: günlük ATR ≥ %4,5 ya da ATR ≥ %3 ile birlikte piyasa değeri < 5 Mr$ veya zarar. Pozisyonu küçük tut, stopa mutlaka uy. Yatırım tavsiyesi değildir.</p>`}
@@ -141,6 +145,7 @@ function setHTML(){const np='Notification'in window?Notification.permission:'yok
 function bind(){
   document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;store.set('side',side);render()});
   bindRows(document);
+  document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{const a=TRG.indexOf(view),z=TRG.indexOf(b.dataset.sub);go(b.dataset.sub,z>a?1:-1)});
   document.querySelectorAll('[data-nwf]').forEach(b=>b.onclick=()=>{store.set('nwf',b.dataset.nwf);render()});
   document.querySelectorAll('[data-rkf]').forEach(b=>b.onclick=()=>{store.set('rkf',b.dataset.rkf);render()});
   const q=$('#q');if(q&&!q._b){q._b=1;q.oninput=()=>{store.set('q',q.value);$('#sres').innerHTML=sresHTML();bindRows($('#sres'));clearTimeout(q._t);q._t=setTimeout(resub,600)}}
@@ -157,7 +162,7 @@ function bindRows(root){
   root.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>openStock(e.dataset.t));
   root.querySelectorAll('[data-lt]').forEach(e=>e.onclick=()=>openStock(e.dataset.lt,S.longterm.members.find(m=>m.t===e.dataset.lt)));
   root.querySelectorAll('[data-pfadd]').forEach(e=>e.onclick=()=>pfNew(e.dataset.pfadd));}
-function go(v){view=v;if(v!=='settings'&&v!=='pfedit')store.set('view2',v);detail=null;if(chartObj){chartObj.remove();chartObj=null}render();resub()}
+function go(v,dir){if(v==='trade')v=store.get('tradeWin','gunluk');if(TRG.includes(v))store.set('tradeWin',v);view=v;if(v!=='settings'&&v!=='pfedit')store.set('view2',v);detail=null;if(chartObj){chartObj.remove();chartObj=null}render();if(dir){const el=$('#view');el.classList.remove('sl','sr');void el.offsetWidth;el.classList.add(dir>0?'sl':'sr')}resub()}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v)); $('#gear').onclick=()=>go('settings');
 // ---------- detay sayfaları ----------
 let candle=null,lastBar=null,curD=null;
@@ -334,6 +339,13 @@ async function loadPFNews(T){const todo=T.filter(t=>!PFN[t]);if(!todo.length)ret
     if(k){try{const r=await fetch(`https://finnhub.io/api/v1/company-news?symbol=${encodeURIComponent(t)}&from=${fr}&to=${to}&token=${encodeURIComponent(k)}`);if(r.ok){const J=await r.json();if(Array.isArray(J))L=[...J.slice(0,8).map(x=>({title:x.headline,url:x.url,src:x.source,ts:x.datetime})),...L]}}catch(e){}}
     const seen=new Set();PFN[t]=L.filter(n=>{const q=(n.title||'').slice(0,60).toLowerCase();if(!q||seen.has(q))return false;seen.add(q);return true}).slice(0,8)}));
   if(view==='news'&&store.get('nwf','piyasa')==='port')render()}
+// ---------- kaydırma (swipe) ----------
+(function(){let x0=null,y0=0,t0=0;const V=document.getElementById('view');
+  V.addEventListener('touchstart',e=>{if(detail||e.touches.length>1||e.target.closest('#chart,.chips,input,select,table')){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  V.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6||Date.now()-t0>700)return;const d=dx<0?1:-1;
+    if(TRG.includes(view)){const k=TRG.indexOf(view)+d;if(k>=0&&k<TRG.length){store.set('swHint',store.get('swHint',0)+1);go(TRG[k],d)}}
+    else if(view==='news'){const N=['piyasa','hisse','port'],k=N.indexOf(store.get('nwf','piyasa'))+d;if(k>=0&&k<N.length){store.set('nwf',N[k]);render();const el=$('#view');el.classList.remove('sl','sr');void el.offsetWidth;el.classList.add(d>0?'sl':'sr')}}},{passive:true})})();
 // ---------- tema ----------
 function applyTheme(t){store.set('theme',t);let x=t;if(t==='auto')x=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=x;
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=x==='light'?'#FFFFFF':'#0A0A0A'}
@@ -390,7 +402,8 @@ function bindOwner(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};on('o
   document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);render()})}
 // ---------- başlat ----------
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(view==='settings'||view==='detail')view='home';if(view==='pfedit')view='port';
+if(view==='settings'||view==='detail')view='home';if(view==='trade')view=store.get('tradeWin','gunluk');if(view==='pfedit')view='port';
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S){lastREST={};live();const age=Date.now()-new Date(S.built.replace('Z',':00Z'));if(age>2*3600e3)load()}});
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(store.get('theme','dark')==='auto')applyTheme('auto')});
+const setHH=()=>document.documentElement.style.setProperty('--hh',$('#top').offsetHeight+'px');setHH();addEventListener('resize',setHH);addEventListener('load',setHH);
 gate();load();
