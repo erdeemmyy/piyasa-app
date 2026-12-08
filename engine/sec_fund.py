@@ -1,0 +1,110 @@
+"""SEC EDGAR XBRL companyfacts -> çeyreklik temel veriler (wl_fund ile aynı yapı).
+Çeyrek değerleri: doğrudan ~90 günlük kayıtlar + YTD/yıllık farklarından türetilir (10-Q nakit akışı YTD olduğu için)."""
+import requests, json, time, pickle, os, sys, numpy as np, pandas as pd, concurrent.futures as cf
+from datetime import date
+UA={'User-Agent':'Mozilla/5.0 (WatchlistResearch; research-bot)','Accept-Encoding':'gzip, deflate'}
+CIK={l.split()[0]:int(l.split()[1]) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cik_map.txt')) if l.strip()}
+D=lambda s: date.fromisoformat(s)
+def _get(url):
+    for i in range(3):
+        try:
+            r=requests.get(url,headers=UA,timeout=40)
+            if r.status_code==200: return r.json()
+            if r.status_code in (429,503): time.sleep(2+i*3); continue
+            return None
+        except Exception: time.sleep(1+i)
+    return None
+def _facts(g,names,unit='USD'):
+    """en güncel kaydı olan kavramı seç (şirketler zamanla kavram değiştirir)"""
+    best=[]; bend=''
+    for n in names:
+        if n in g and unit in g[n]['units']:
+            fs=[f for f in g[n]['units'][unit] if f.get('form','').startswith(('10-Q','10-K','20-F','40-F','6-K'))]
+            if fs:
+                e=max(f['end'] for f in fs)
+                if e>bend: best,bend=fs,e
+    return best
+def quarterly(fs,derive=True):
+    """{end: value} çeyreklik (≈90 gün) seriler"""
+    best={}
+    for f in fs:
+        if 'start' not in f: continue
+        k=(f['start'],f['end'])
+        if k not in best or f['filed']>best[k]['filed']: best[k]=f
+    dur=lambda k:(D(k[1])-D(k[0])).days
+    Q={}
+    for k,f in best.items():
+        if 80<=dur(k)<=100: Q[k[1]]=(k[0],f['val'])
+    # türet: aynı başlangıçlı A(s,e2) - B(s,e1), e2-e1 ≈ 90 gün
+    for _ in range(3 if derive else 0):
+        by_start={}
+        for k,f in best.items(): by_start.setdefault(k[0],[]).append((k[1],f['val']))
+        for s,L in by_start.items():
+            L.sort()
+            for i in range(1,len(L)):
+                e1,v1=L[i-1]; e2,v2=L[i]
+                if 80<=(D(e2)-D(e1)).days<=100 and e2 not in Q: Q[e2]=(e1,v2-v1)
+    return {e:v for e,(s,v) in Q.items()}
+def instant(fs):
+    fs=[f for f in fs if 'start' not in f]
+    if not fs: return np.nan
+    f=max(fs,key=lambda f:(f['end'],f['filed'])); return f['val']
+def get(t):
+    c=CIK.get(t)
+    if not c: return t,None
+    sub=_get(f'https://data.sec.gov/submissions/CIK{c:010d}.json')
+    if not sub or t not in sub.get('tickers',[]): return t,dict(err='cik doğrulanamadı')
+    cf_=_get(f'https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json')
+    if not cf_: return t,dict(err='companyfacts yok')
+    g=cf_['facts'].get('us-gaap',{}) or cf_['facts'].get('ifrs-full',{}); dei=cf_['facts'].get('dei',{})
+    rev=quarterly(_facts(g,['RevenueFromContractWithCustomerExcludingAssessedTax','Revenues','SalesRevenueNet','RevenueFromContractWithCustomerIncludingAssessedTax','Revenue']))
+    if not rev: return t,dict(err='gelir yok (yabancı/IFRS)')
+    gp=quarterly(_facts(g,['GrossProfit'])); oi=quarterly(_facts(g,['OperatingIncomeLoss','ProfitLossFromOperatingActivities']))
+    ni=quarterly(_facts(g,['NetIncomeLoss','ProfitLoss','ProfitLossAttributableToOwnersOfParent']))
+    eps=quarterly(_facts(g,['EarningsPerShareDiluted','EarningsPerShareBasicAndDiluted','EarningsPerShareBasic','DilutedEarningsLossPerShare'],'USD/shares'),derive=True)
+    ocf=quarterly(_facts(g,['NetCashProvidedByUsedInOperatingActivities','NetCashProvidedByUsedInOperatingActivitiesContinuingOperations','CashFlowsFromUsedInOperatingActivities']))
+    cap=quarterly(_facts(g,['PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAssets','PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities']))
+    da=quarterly(_facts(g,['DepreciationDepletionAndAmortization','DepreciationAndAmortization','DepreciationAmortizationAndAccretionNet','Depreciation']))
+    ends=sorted(rev,reverse=True)[:8]
+    def near(d,e):   # aynı çeyrek sonu (±10 gün)
+        for k,v in d.items():
+            if abs((D(k)-D(e)).days)<=10: return v
+        return np.nan
+    rows=[]
+    for i,e in enumerate(ends[:5]):
+        r=rev[e]; prev=next((rev[k] for k in rev if 350<=(D(e)-D(k)).days<=380),np.nan)
+        o=near(oi,e); dd=near(da,e); oc=near(ocf,e); cp=near(cap,e)
+        rows.append(dict(q=e[:7],rev=r,yoy=(r/prev-1)*100 if prev and pd.notna(prev) and prev>0 else np.nan,
+                         gm=near(gp,e)/r*100 if r else np.nan,om=o/r*100 if r and pd.notna(o) else np.nan,ni=near(ni,e),eps=near(eps,e),
+                         fcf=oc-(cp if pd.notna(cp) else 0) if pd.notna(oc) else np.nan,ebitda=o+dd if pd.notna(o) and pd.notna(dd) else np.nan))
+    Q=pd.DataFrame(rows)
+    shf=[f for f in _facts(dei,['EntityCommonStockSharesOutstanding'],'shares') if 'start' not in f]
+    sh=np.nan
+    if shf:   # çok sınıflı hisselerde aynı tarihteki tüm sınıfları topla
+        le=max(f['end'] for f in shf); lf=max(f['filed'] for f in shf if f['end']==le)
+        sh=sum(f['val'] for f in shf if f['end']==le and f['filed']==lf)
+    wd=quarterly(_facts(g,['WeightedAverageNumberOfDilutedSharesOutstanding'],'shares'),derive=False)
+    if wd:
+        w=wd[max(wd)]
+        if pd.isna(sh) or sh<0.5*w or sh>2*w: sh=w   # dei eksik/tek sınıf ise seyreltilmiş ortalama
+    cash=np.nansum([instant(_facts(g,['CashAndCashEquivalentsAtCarryingValue','CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents','CashAndCashEquivalents'])),instant(_facts(g,['ShortTermInvestments','MarketableSecuritiesCurrent','AvailableForSaleSecuritiesDebtSecuritiesCurrent']))])
+    debt=np.nansum([instant(_facts(g,['LongTermDebtNoncurrent','LongTermDebt'])),instant(_facts(g,['LongTermDebtCurrent','DebtCurrent']))])
+    eq=instant(_facts(g,['StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','Equity']))
+    s4=lambda col: Q[col].iloc[:4].sum() if len(Q)>=4 and Q[col].iloc[:4].notna().all() else np.nan
+    return t,dict(t=t,src='SEC',Q=Q,shares=sh,cash=cash,debt=debt,equity=eq,rev_ttm=s4('rev'),ni_ttm=s4('ni'),fcf_ttm=s4('fcf'),ebitda_ttm=s4('ebitda'),eps_ttm=s4('eps'),last=ends[0])
+def refresh(T,old,maxage=100,force=False):
+    """yalnız eski (son çeyrek sonu > maxage gün) veya SEC dışı kayıtları yeniler"""
+    today=date.today(); todo=[]
+    for t in T:
+        v=old.get(t)
+        if t not in CIK: continue
+        if force or not v or v.get('src')!='SEC' or (today-D(v['last'])).days>maxage: todo.append(t)
+    out={}
+    def job(t):
+        time.sleep(0.15); return get(t)
+    with cf.ThreadPoolExecutor(5) as ex:
+        for t,v in ex.map(job,todo):
+            if v and 'Q' in v and not v['Q'].empty: out[t]=v
+    return out,len(todo)
+if __name__=='__main__':
+    t=sys.argv[1] if len(sys.argv)>1 else 'AAPL'; r=get(t)[1]; print({k:v for k,v in r.items() if k!='Q'}); print(r['Q'])

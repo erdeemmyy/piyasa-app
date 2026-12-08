@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1E33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Piyasa">
+<title>Piyasa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="logo">◆</span><div><b>Piyasa</b><small id="stamp">yükleniyor…</small></div></div>
+  <div class="live" id="livebadge" title="Canlı fiyat">● canlı kapalı</div>
+</header>
+<main id="view"></main>
+<nav id="tabs">
+  <button data-v="home" class="on"><i>⌂</i>Özet</button>
+  <button data-v="cats"><i>☰</i>Kategoriler</button>
+  <button data-v="alarm"><i>⏰</i>Alarm</button>
+  <button data-v="search"><i>⌕</i>Ara</button>
+  <button data-v="settings"><i>⚙</i>Ayarlar</button>
+</nav>
+<div id="toast"></div>
+<script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
+<script src="status.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

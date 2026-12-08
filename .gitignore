@@ -1,0 +1,6 @@
+docs/data/
+engine/wl_daily.pkl
+engine/wl_res.pkl
+engine/live.json
+__pycache__/
+*.pyc
