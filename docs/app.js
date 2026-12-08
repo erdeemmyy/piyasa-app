@@ -35,14 +35,15 @@ async function load(){
   Object.values(S.trades).forEach(w=>Object.values(w).flat().forEach(s=>{if(!ALL[s.t])ALL[s.t]={t:s.t,src:s.src,close:s.close,under:s.under,name:s.name}}));
   const b=new Date(S.built.replace('Z',':00Z'));
   $('#stamp').textContent=`analiz ${S.close_date.split('-').reverse().join('.')} · üretim ${b.toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`;
-  render(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t)));
+  render(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t))); loadMarket();
 }
 // ---------- canlı fiyat ----------
 let ws=null, subs=new Set(), lastREST={};
 const key=()=>store.get('fhkey','');
 function wanted(){const w=new Set(PF().map(x=>x.t));(S?S.macro:[]).forEach(m=>w.add(m.t));
   if(detail)w.add(detail.t);
-  if(WIN[view]){const d=S.trades[view];[...d.long,...d.short,...d.etf].forEach(s=>w.add(s.t))}
+  if(WIN[view]){const d=S.trades[view];[...d.long,...d.short,...d.etf,...(d.risk||[])].forEach(s=>w.add(s.t))}
+  if(view==='piyasa'&&typeof MK!=='undefined'&&MK){['SPY','QQQ','IWM','DIA'].forEach(t=>w.add(t));MK.sectors.forEach(s=>w.add(s.t))}
   if(view==='uzun')S.longterm.members.forEach(m=>w.add(m.t));
   if(view==='home'){const qv=store.get('q','');if(qv)searchHits(qv).forEach(t=>w.add(t))}
   if(view==='home'){(S.risk||[]).slice(0,10).forEach(r=>w.add(r.t));['gunluk','haftalik','aylik'].forEach(k=>S.trades[k].long.slice(0,3).forEach(s=>w.add(s.t)))}
@@ -80,7 +81,7 @@ function tradeRow(s,w){const r=ALL[s.t]||s,p=price(s.t,s.close),[a,why,c]=tradeS
   <div class="mid"><div class="act" style="color:${c}">${esc(a)}</div><div class="why">${esc(s.type)}: ${esc(why)}</div>
 </div>
   <div class="px"><b>${fmt(p)}</b><small>${pct(ch)}</small></div>
-  <div class="lvls full"><span>Giriş <b>${fmt(s.entry)}</b></span><span>Stop <b>${fmt(s.stop)}</b></span><span>H1 <b>${fmt(s.t1)}</b></span><span>H2 <b>${fmt(s.t2)}</b></span><span>R/R <b>${s.rr.toFixed(1).replace('.',',')}</b></span></div></div>`}
+  <div class="lvls full"><span>Giriş <b>${fmt(s.entry)}</b></span><span>Stop <b>${fmt(s.stop)}</b></span><span>H1 <b>${fmt(s.t1)}</b></span><span>H2 <b>${fmt(s.t2)}</b></span><span>R/R <b>${s.rr.toFixed(1).replace('.',',')}</b></span><span>Potansiyel <b>${pct(s.pot??Math.abs(s.t2/s.entry-1)*100,1)}</b></span></div></div>`}
 function stockRow(t,opt={}){const r=ALL[t];if(!r)return'';const p=price(t),[a,why,c]=general(r,p),ch=LIVE[t]?.pc?(p/LIVE[t].pc-1)*100:(p/r.close-1)*100;
   return `<div class="row ${rowCls(r)}" data-t="${esc(t)}"><div class="tk"><b>${esc(r.name?r.name.split(' (')[0]:t)}</b>${tags(r)}<small>${esc(opt.sub||r.cls||'')}</small><small>${arrows(r.mtf)}</small></div>
   <div class="mid"><div class="act" style="color:${c}">${esc(a)}</div><div class="why">${esc(why)}</div></div><div class="px"><b>${fmt(p)}</b><small>${pct(ch)}</small></div></div>`}
@@ -96,8 +97,9 @@ function ltRow(m){const p=price(m.t,m.close),[a,why,c]=ltStatus(m,p),up=m.target
 // ---------- görünümler ----------
 function render(soft){if(!S)return;const y=soft?window.scrollY:0,v=$('#view');
   if(soft&&view==='home'&&$('#q')){$('#sres').innerHTML=sresHTML();$('#hbody').innerHTML=hbodyHTML();bind();return}
+  if(soft&&view==='piyasa'&&$('#mkn')){const sy=window.scrollY;v.innerHTML=mkHTML();bind();window.scrollTo(0,sy);return}
   if(soft&&view==='port'&&$('#pfl')){$('#pfl').innerHTML=pfListHTML();bind();return}
-  v.innerHTML=view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():'';
+  v.innerHTML=view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='piyasa'?mkHTML():view==='settings'?setHTML():'';
   bind();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view))}
 function homeHTML(){const R=S.regime,q=price('QQQ',R.qqq),reg=q>R.s200?(q>R.s50?['LONG ağırlık','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['TEMKİNLİ','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['SHORT ağırlık','var(--r)','QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.'];
   return `<input id="q" type="search" placeholder="Hisse ara (ör. NVDA)" value="${esc(store.get('q',''))}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="sres">${sresHTML()}</div><div id="hbody">${hbodyHTML()}</div>`}
@@ -107,13 +109,15 @@ function sresHTML(){const qv=store.get('q','').trim();if(!qv)return'';const f=se
 function hbodyHTML(){const R=S.regime,q=price('QQQ',R.qqq),reg=q>R.s200?(q>R.s50?['LONG ağırlık','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['TEMKİNLİ','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['SHORT ağırlık','var(--r)','QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.'];
   const top=k=>S.trades[k].long.slice(0,3).map(s=>tradeRow(s,k)).join('');
   return `<div class="card regime"><b style="color:${reg[1]}">Endeks yönü: ${reg[0]}</b><div class="why" style="-webkit-line-clamp:3">QQQ ${fmt(q)} · SMA50 ${fmt(R.s50)} · SMA200 ${fmt(R.s200)} — ${reg[2]}</div></div>
+  ${mkHomeCard()}
   <div class="sec">Makro</div>${S.macro.map(m=>stockRow(m.t,{sub:m.t})).join('')}
   <div class="sec">En iyi long kurulumlar</div>${top('gunluk')}${top('haftalik')}${top('aylik')}
   <div class="sec" style="color:#F472B6">Yüksek risk / yüksek getiri</div>${(S.risk||[]).map(r=>stockRow(r.t,{sub:`gelir YoY ${r.yoy!=null?Math.round(r.yoy)+'%':'—'} · ${r.cls}`})).join('')||'<div class="empty">Bugün yok</div>'}
   <p class="note">Mor = Claude taraması · turkuaz = kaldıraçlı ETF · oklar: günlük/haftalık/aylık trend. Short yalnız açığa satış imkânı olan hesaplar için; ters ETF almak düşüş beklentisidir. Yatırım tavsiyesi değildir.</p>`}
-function winHTML(w){const d=S.trades[w],L=side==='long'?d.long:side==='short'?d.short:d.etf;
-  return `<h2>${WIN[w].t} <small>${WIN[w].s}</small></h2><div class="seg">${[['long',`Long ${d.long.length}`],['short',`Short ${d.short.length}`],['etf',`Kaldıraçlı ETF ${d.etf.length}`]].map(([k,l])=>`<button data-side="${k}" class="${k===side?'on':''}">${l}</button>`).join('')}</div>
+function winHTML(w){const d=S.trades[w],L=side==='long'?d.long:side==='short'?d.short:side==='risk'?(d.risk||[]):d.etf;
+  return `<h2>${WIN[w].t} <small>${WIN[w].s}</small></h2><div class="seg">${[['long',`Long ${d.long.length}`],['short',`Short ${d.short.length}`],['risk',`Riskli ${(d.risk||[]).length}`],['etf',`ETF ${d.etf.length}`]].map(([k,l])=>`<button data-side="${k}" class="${k===side?'on':''}">${l}</button>`).join('')}</div>
   ${L.map(s=>tradeRow(s,w)).join('')||'<div class="empty">Bu pencerede kurulum yok</div>'}
+  ${side==='risk'?`<p class="note" style="color:#F472B6">Yüksek risk / yüksek ödül: H2'ye potansiyel getirisi ${({gunluk:'%4',haftalik:'%8',aylik:'%15'})[w]} üstü, risk/getiri ≥ 2 ve oynak (günlük ATR ≥ %3,5) ya da küçük/orta ölçekli hisseler; potansiyel × R/Ö'ye göre sıralı. Stop mesafesi geniş olabilir: pozisyonu küçük tut.</p>`:''}
   <p class="note">G giriş · S stop · H1/H2 hedefler. “Tetik bekliyor” kurulumlarında giriş, tetik seviyesinin mum kapanışıyla geçilmesidir. Üst zaman dilimine ters işlem listelenmez (Murphy). ETF’ler yalnız alım yönünde; ters ETF (SQQQ, SPXU, GLL…) almak dayanakta düşüş beklentisidir.</p>`}
 function ltHTML(){const L=S.longterm;
   return `<h2>Uzun vade alım <small>haftada bir değerlendirilir · son: ${(L.last_eval||'').split('-').reverse().join('.')}</small></h2>
@@ -130,7 +134,7 @@ function setHTML(){const np='Notification'in window?Notification.permission:'yok
   <button class="btn sec" id="reload">Veriyi yenile</button><p class="note">Yöntem: J. J. Murphy + çoklu zaman dilimi, çapalı VWAP, hacim profili, mum formasyonları. Temel veri SEC EDGAR. Grafik: TradingView Lightweight Charts. Yatırım tavsiyesi değildir.</p>`}
 function bind(){
   document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;store.set('side',side);render()});
-  bindRows(document);
+  bindRows(document); mkBind(); document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>go(e.dataset.go));
   const q=$('#q');if(q&&!q._b){q._b=1;q.oninput=()=>{store.set('q',q.value);$('#sres').innerHTML=sresHTML();bindRows($('#sres'));clearTimeout(q._t);q._t=setTimeout(resub,600)}}
   bindPF();
   const fh=$('#fh');if(fh)fh.onchange=()=>{store.set('fhkey',fh.value.trim());lastREST={};if(ws)ws.close();live();toast('Kaydedildi')};
@@ -164,7 +168,7 @@ function head(){if(!detail||!$('#dh'))return;const t=detail.t,r=ALL[t]||{},p=pri
   $('#dh').innerHTML=`<div class="detail-h"><div><h1>${esc(r.name||t)}</h1><div class="sub">${esc(r.cls||'')}${r.under?' · '+esc(r.under):''} · ZD ${arrows(r.mtf||detail.s?.mtf)}</div></div><div><div class="big">${fmt(p)}</div><div class="sub" style="text-align:right">${LIVE[t]?.pc?pct((p/LIVE[t].pc-1)*100):''} · ${lv}</div></div></div>
   <div class="now" style="border-color:${c};background:${c}18"><b style="color:${c}">ŞİMDİ: ${esc(a)}</b><p>${esc(why)}</p></div>`}
 function body(tab){const r=ALL[detail.t]||{},D=curD,b=$('#dbody');if(!b)return;b.className='';const lt=detail.lt;
-  const seg=`<div class="seg">${[['plan','Plan'],['tek','Teknik'],['tem','Temel']].map(([k,l])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div>`;let h='';const p=price(detail.t),d=x=>`<small class="mt"> ${pct((x/p-1)*100,1)}</small>`;
+  const seg=`<div class="seg">${[['plan','Plan'],['tek','Teknik'],['tem','Temel'],['hab','Haberler']].map(([k,l])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div>`;let h='';const p=price(detail.t),d=x=>`<small class="mt"> ${pct((x/p-1)*100,1)}</small>`;
   if(tab==='plan'){if(lt)h+=`<div class="card"><b style="color:var(--gold)">Uzun vade planı</b><div class="note">${esc(lt.why)} · eklendi ${lt.added.split('-').reverse().join('.')} (${fmt(lt.price_add)})</div>${lt.zones.map((z,i)=>`<div class="lv"><span><b>A${i+1}</b> ${esc((z[1]||'').slice(0,34))}</span><span>${fmt(z[0])}${d(z[0])}</span></div>`).join('')}${lt.targets.map((x,i)=>`<div class="lv"><span><b>Hedef ${i+1}</b></span><span>${fmt(x)}${d(x)}</span></div>`).join('')}<div class="lv"><span><b style="color:var(--r)">Stop</b></span><span>${fmt(lt.stop)}${d(lt.stop)}</span></div></div>`;
     if(r.swing){const s=r.swing;h+=`<div class="card"><b>Günlük swing ${s.side}</b> <span class="mt">· ${esc(s.why)}</span>${[['Giriş',s.entry],['Stop',s.stop],['H1',s.t1],['H2',s.t2]].map(([l,v])=>`<div class="lv"><span>${l}</span><span>${fmt(v)}${d(v)}</span></div>`).join('')}</div>`}
     h+=`<div class="card"><b style="color:var(--b)">Kademeli alım</b>${(r.buys||[]).map((x,i)=>`<div class="lv"><span><b>A${i+1}</b> ${esc((x[1]||'').slice(0,34))}</span><span>${fmt(x[0])}${d(x[0])}</span></div>`).join('')}<b style="color:var(--g);display:block;margin-top:8px">Kademeli satış</b>${(r.sells||[]).map((x,i)=>`<div class="lv"><span><b>S${i+1}</b> ${esc((x[1]||'').slice(0,34))}</span><span>${fmt(x[0])}${d(x[0])}</span></div>`).join('')}<div class="lv"><span><b style="color:var(--r)">Stop</b></span><span>${fmt(r.stop)}${d(r.stop)}</span></div></div>`;
@@ -173,6 +177,7 @@ function body(tab){const r=ALL[detail.t]||{},D=curD,b=$('#dbody');if(!b)return;b
   if(tab==='tem'){const f=D.fund||{};if(!f.Q||!f.Q.length)h+='<div class="card note">ETF / temel veri yok.</div>';else{const Q=[...f.Q].reverse(),B=v=>v==null?'—':Math.abs(v)>=1e9?(v/1e9).toFixed(1).replace('.',',')+' Mr$':(v/1e6).toFixed(0)+' M$';
     h+=`<div class="card" style="overflow-x:auto"><table><tr><th>Çeyrek</th>${Q.map(q=>`<th>${q.q}</th>`).join('')}</tr><tr><td>Gelir</td>${Q.map(q=>`<td>${B(q.rev)}</td>`).join('')}</tr><tr><td>YoY</td>${Q.map(q=>`<td>${pct(q.yoy,0)}</td>`).join('')}</tr><tr><td>Faal. marjı</td>${Q.map(q=>`<td>${q.om==null?'—':'%'+Math.round(q.om)}</td>`).join('')}</tr><tr><td>Net kâr</td>${Q.map(q=>`<td>${B(q.ni)}</td>`).join('')}</tr><tr><td>EPS</td>${Q.map(q=>`<td>${q.eps==null?'—':q.eps.toFixed(2).replace('.',',')}</td>`).join('')}</tr><tr><td>Serbest NA</td>${Q.map(q=>`<td>${B(q.fcf)}</td>`).join('')}</tr></table><div class="note">Kaynak: ${esc(f.src||'—')}</div></div>`;
     const x=f.fd||{},e=f.ext||{},M=v=>v==null||v<=0?'—':v.toFixed(1).replace('.',',');h+=`<div class="card"><table><tr><th>Çarpan</th><th>Hesaplanan</th><th>stockanalysis</th></tr>${[['F/K','pe'],['F/S','ps'],['PD/DD','pb'],['F/SNA','pfcf'],['FD/FAVÖK','eve']].map(([l,k])=>`<tr><td>${l}</td><td>${M(x[k])}</td><td>${M(e[k])}</td></tr>`).join('')}<tr><td>İleri F/K</td><td>—</td><td>${M(e.fpe)}</td></tr></table>${e.pt?`<div class="note">Analist: ${esc(e.cons)} (${e.n}) · ortalama hedef ${fmt(e.pt)} (${pct((e.pt/p-1)*100,1)})</div>`:''}</div>`}}
+  if(tab==='hab')h+=stockNewsHTML(detail.t);
   b.innerHTML=seg+h;b.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>body(x.dataset.tab))}
 function draw(D,spec){const el=$('#chart');if(chartObj){chartObj.remove();chartObj=null}const L=LightweightCharts;
   const ch=L.createChart(el,{autoSize:true,layout:{background:{color:'#0B1A2A'},textColor:'#A9B8CC',fontFamily:'Fira Sans',panes:{separatorColor:'#1E3A56'}},grid:{vertLines:{color:'#11283d'},horzLines:{color:'#11283d'}},rightPriceScale:{borderColor:'#1E3A56'},timeScale:{borderColor:'#1E3A56',rightOffset:4,timeVisible:!!D.intraday},localization:{locale:'tr-TR'},crosshair:{mode:0}});

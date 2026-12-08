@@ -92,16 +92,27 @@ for t,r in R.items():
         for win,s_,df,intra in cand:
             if r['src']=='etf' and s_['side']!='LONG': continue
             if r['src']=='makro' and t not in ('QQQ','SPY','GLD','SLV','BTC-USD'): continue
-            s_.update(t=t,src=r['src'],under=r.get('under',''),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=False)
+            pot=abs(s_['t2']/s_['entry']-1)*100 if s_['entry'] else 0
+            s_.update(t=t,src=r['src'],under=r.get('under',''),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=False,
+                      pot=pot,atrp=float(r.get('atrp') or 0),sector=r.get('sector',''),mcap=(r.get('fd') or {}).get('mcap'))
             W[win].append(s_)
             fn=f"{OUT}/tf/{win}_{t}.json"
             if not os.path.exists(fn): json.dump(clean(bars_json(df,intra)),open(fn,'w'),separators=(',',':'))
     except Exception as e: print('trade hatası',t,e)
 TR={}
+# yüksek risk / yüksek ödül: H2'ye potansiyel getiri pencere eşiğinin üstünde + oynak (günlük ATR ≥ %3,5) veya küçük/orta ölçekli hisse
+RISK_POT={'gunluk':4.0,'haftalik':8.0,'aylik':15.0}
+def _risky(s,win):
+    if s['src'] in ('etf','makro') or s['pot']<RISK_POT[win] or s['rr']<2.0: return False
+    mc=s.get('mcap'); small=mc is not None and not (isinstance(mc,float) and math.isnan(mc)) and mc<25e9
+    return s['atrp']>=3.5 or small
 for win,L in W.items():
     L.sort(key=lambda s:(-s['score'],-s['rr']))
     stock=[s for s in L if s['src'] not in ('etf',)]
-    TR[win]=dict(long=[s for s in stock if s['side']=='LONG'][:15],short=[s for s in stock if s['side']=='SHORT'][:12],etf=[s for s in L if s['src']=='etf'][:10])
+    rk=[s for s in stock if _risky(s,win)]
+    for s in rk: s['risk']=True
+    rk.sort(key=lambda s:-(s['pot']*min(s['rr'],4)*(0.5+s['score']/200)))
+    TR[win]=dict(long=[s for s in stock if s['side']=='LONG'][:15],short=[s for s in stock if s['side']=='SHORT'][:12],etf=[s for s in L if s['src']=='etf'][:10],risk=rk[:15])
 keep={f"{w}_{s['t']}.json" for w,d in TR.items() for k in d for s in d[k]}
 for fn in os.listdir(OUT+'/tf'):
     if fn not in keep: os.remove(f"{OUT}/tf/{fn}")
