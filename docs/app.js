@@ -67,7 +67,7 @@ function resub(){const w=new Set(wanted().map(t=>FH_SYM[t]||t));
   restNow(wanted());}
 setInterval(()=>{if(!document.hidden&&S)restNow(wanted())},60000); // piyasa kapalıyken/işlemsiz hisselerde dakikada bir tazele
 function tick(t,p,ts,pc){if(!p)return;const prev=LIVE[t]?.p;LIVE[t]={p,ts:ts||Date.now(),pc:pc??LIVE[t]?.pc};dirty=true;if(prev!=null)alerts(t,prev,p);pfCheck(t,p);if(detail&&detail.t===t&&chartObj)liveCandle(p)}
-setInterval(()=>{if(!dirty)return;const ae=document.activeElement;if(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&ae.id!=='q')return;dirty=false;if(detail)head();else if(view!=='settings'&&view!=='pfedit')render(true)},1200);
+setInterval(()=>{if(!dirty)return;const ae=document.activeElement;if(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&ae.id!=='q')return;dirty=false;if(detail)head();else if(view!=='settings'&&view!=='pfedit'&&view!=='news')render(true)},1200);
 // ---------- alarm (seviye geçişi) ----------
 function levelsFor(t){const L=[];['gunluk','haftalik','aylik'].forEach(w=>Object.values(S.trades[w]).flat().filter(s=>s.t===t).forEach(s=>{L.push([`${WIN[w].t} giriş`,s.entry],[`${WIN[w].t} stop`,s.stop],[`${WIN[w].t} H1`,s.t1])}));
   const m=S.longterm.members.find(x=>x.t===t);if(m){m.zones.forEach((z,i)=>L.push([`Uzun vade A${i+1}`,z[0]]));L.push(['Uzun vade stop',m.stop])}return L}
@@ -98,7 +98,7 @@ function ltRow(m){const p=price(m.t,m.close),[a,why,c]=ltStatus(m,p),up=m.target
 function render(soft){if(!S)return;const y=soft?window.scrollY:0,v=$('#view');
   if(soft&&view==='home'&&$('#q')){$('#sres').innerHTML=sresHTML();$('#hbody').innerHTML=hbodyHTML();bind();return}
   if(soft&&view==='port'&&$('#pfl')){$('#pfl').innerHTML=pfListHTML();bind();return}
-  v.innerHTML=view==='risk'?riskHTML():view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():'';
+  v.innerHTML=view==='news'?newsViewHTML():view==='risk'?riskHTML():view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():'';
   bind();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view))}
 function homeHTML(){const R=S.regime,q=price('QQQ',R.qqq),reg=q>R.s200?(q>R.s50?['LONG ağırlık','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['TEMKİNLİ','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['SHORT ağırlık','var(--r)','QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.'];
   return `<input id="q" type="search" placeholder="Hisse ara (ör. NVDA)" value="${esc(store.get('q',''))}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="sres">${sresHTML()}</div><div id="hbody">${hbodyHTML()}</div>`}
@@ -141,6 +141,7 @@ function setHTML(){const np='Notification'in window?Notification.permission:'yok
 function bind(){
   document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;store.set('side',side);render()});
   bindRows(document);
+  document.querySelectorAll('[data-nwf]').forEach(b=>b.onclick=()=>{store.set('nwf',b.dataset.nwf);render()});
   document.querySelectorAll('[data-rkf]').forEach(b=>b.onclick=()=>{store.set('rkf',b.dataset.rkf);render()});
   const q=$('#q');if(q&&!q._b){q._b=1;q.oninput=()=>{store.set('q',q.value);$('#sres').innerHTML=sresHTML();bindRows($('#sres'));clearTimeout(q._t);q._t=setTimeout(resub,600)}}
   bindPF();bindOwner();const lo=$('#logout');if(lo)lo.onclick=()=>{store.set('member',null);gate()};
@@ -314,6 +315,25 @@ function bindPF(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
   on('sync',()=>syncPF(false));}
 function pfButton(){const t=detail.t,x=PF().find(p=>p.t===t),b=$('#pfa');if(!b)return;b.textContent=x?'✓ Portföyde – düzenle':'＋ Portföye ekle';
   b.onclick=()=>x?pfOpen(x.id):pfNew(t,detail.kind==='trade'?detail.w:detail.lt?'uzun':null)}
+// ---------- haberler sekmesi ----------
+let LIVEMKT=null,PFN={};
+function nrow(x){return `<div class="nrow">${x.t?`<button class="ntk" data-t="${esc(x.t)}">${esc(x.t)}</button>`:''}<a class="news" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b><small>${esc(x.src||'')}${x.src&&x.ts?' · ':''}${ago(x.ts)}</small></a></div>`}
+function newsViewHTML(){const f=store.get('nwf','piyasa'),N=S.news||{market:[],stocks:[]};
+  const seg=`<div class="seg">${[['piyasa','Piyasa'],['hisse','Hisseler'],['port','Portföyüm']].map(([k,l])=>`<button data-nwf="${k}" class="${k===f?'on':''}">${l}</button>`).join('')}</div>`;
+  let body='';
+  if(f==='piyasa'){const L=LIVEMKT||N.market||[];body=`<div class="card" style="padding:4px 14px" id="nwbox">${L.map(nrow).join('')||'<div class="note">Haber yok.</div>'}</div><div class="note">${LIVEMKT?'Finnhub (canlı) + ':''}Yahoo Finance · CNBC · MarketWatch · Google News</div>`;if(!LIVEMKT)liveMarket()}
+  else if(f==='hisse'){const L=N.stocks||[];body=`<div class="note" style="margin-top:0">İzleme ve tarama listesindeki hisselerin son 4 günlük haberleri. Hisse koduna dokun → hisse sayfası.</div><div class="card" style="padding:4px 14px">${L.map(nrow).join('')||'<div class="note">Haber yok.</div>'}</div>`}
+  else{const T=[...new Set(PF().map(x=>x.t))];if(!T.length)body='<div class="empty">Portföyün boş. Portföy sekmesinden hisse ekle.</div>';
+    else{const L=T.flatMap(t=>(PFN[t]||[]).map(x=>({...x,t}))).sort((a,b)=>(b.ts||0)-(a.ts||0));body=`<div class="card" style="padding:4px 14px" id="nwbox">${L.slice(0,80).map(nrow).join('')||'<div class="note">Yükleniyor…</div>'}</div>`;loadPFNews(T)}}
+  return `<h2>Haberler <small>piyasa · hisseler · portföy</small></h2>${seg}${body}<p class="note">Her hissenin kendi haberleri hisse sayfasının altında da yer alır. Haberler bilgi amaçlıdır, yatırım tavsiyesi değildir.</p>`}
+async function liveMarket(){const k=key();if(!k)return;try{const r=await fetch(`https://finnhub.io/api/v1/news?category=general&token=${encodeURIComponent(k)}`);if(!r.ok)return;const J=await r.json();if(!Array.isArray(J))return;
+  const seen=new Set();LIVEMKT=[...J.map(x=>({title:x.headline,url:x.url,src:x.source,ts:x.datetime})),...((S.news||{}).market||[])].filter(n=>{const q=(n.title||'').slice(0,60).toLowerCase();if(!q||seen.has(q))return false;seen.add(q);return true}).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,60);
+  if(view==='news'&&store.get('nwf','piyasa')==='piyasa')render()}catch(e){}}
+async function loadPFNews(T){const todo=T.filter(t=>!PFN[t]);if(!todo.length)return;const k=key(),to=new Date().toISOString().slice(0,10),fr=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+  await Promise.all(todo.slice(0,20).map(async t=>{let L=[];try{const r=await fetch(`data/t/${encodeURIComponent(t)}.json?`+S.built);if(r.ok)L=(await r.json()).news||[]}catch(e){}
+    if(k){try{const r=await fetch(`https://finnhub.io/api/v1/company-news?symbol=${encodeURIComponent(t)}&from=${fr}&to=${to}&token=${encodeURIComponent(k)}`);if(r.ok){const J=await r.json();if(Array.isArray(J))L=[...J.slice(0,8).map(x=>({title:x.headline,url:x.url,src:x.source,ts:x.datetime})),...L]}}catch(e){}}
+    const seen=new Set();PFN[t]=L.filter(n=>{const q=(n.title||'').slice(0,60).toLowerCase();if(!q||seen.has(q))return false;seen.add(q);return true}).slice(0,8)}));
+  if(view==='news'&&store.get('nwf','piyasa')==='port')render()}
 // ---------- tema ----------
 function applyTheme(t){store.set('theme',t);let x=t;if(t==='auto')x=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=x;
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=x==='light'?'#FFFFFF':'#0A0A0A'}

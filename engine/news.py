@@ -48,6 +48,25 @@ def news(t):
         except Exception: pass
     return None
 
+MARKET=['https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EIXIC,%5EDJI&region=US&lang=en-US',
+        'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114',
+        'https://feeds.content.dowjones.io/public/rss/mw_topstories',
+        'https://news.google.com/rss/search?q=stock+market+OR+wall+street+OR+nasdaq&hl=en-US&gl=US&ceid=US:en']
+def market():
+    L=[]
+    for u in MARKET:
+        try:
+            for x in _rss(u,25):
+                if not x['src']: x['src']=('Yahoo Finance' if 'yahoo' in u else 'CNBC' if 'cnbc' in u else 'MarketWatch' if 'dowjones' in u else '')
+                L.append(x)
+        except Exception: pass
+    seen=set(); out=[]
+    for x in sorted(L,key=lambda x:-(x['ts'] or 0)):
+        k=x['title'][:60].lower()
+        if k in seen or not x['title']: continue
+        seen.add(k); out.append(x)
+    return out[:50]
+
 def analyst(t):
     k=yf.Ticker(t); o={}
     try:
@@ -86,6 +105,8 @@ if __name__=='__main__':
         for t,v in zip(due,ex.map(analyst,due)):
             C.setdefault(t,{})['an_ts']=int(NOW)
             if v: C[t]['an']=v; ok+=1
-    C={t:v for t,v in C.items() if t in R}
+    m=market()
+    if m: C['_market']={'news':m,'news_ts':int(NOW)}
+    C={t:v for t,v in C.items() if t in R or t=='_market'}
     json.dump(C,open(FN,'w'),ensure_ascii=False,separators=(',',':'))
-    print(f"haber: {sum(1 for t in T if C.get(t,{}).get('news_ts')==int(NOW))}/{len(T)} · analist yenilenen {ok}/{len(due)}")
+    print(f"piyasa haberi {len(m)} · haber: {sum(1 for t in T if C.get(t,{}).get('news_ts')==int(NOW))}/{len(T)} · analist yenilenen {ok}/{len(due)}")

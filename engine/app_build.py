@@ -154,6 +154,13 @@ ltm.sort(key=lambda x:-(x['fs'] or 0))
 riskl=[x for x in rows if x.get('risk')]
 qq=D['QQQ'].dropna(); qq=qq[qq.index<CUT]
 regime=dict(qqq=qq.Close.iloc[-1],s50=qq.Close.rolling(50).mean().iloc[-1],s200=qq.Close.rolling(200).mean().iloc[-1])
-summ=dict(built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
+_sn=[]
+for _t,_v in NEWS.items():
+    if _t=='_market' or _t not in R or R[_t]['src'] not in ('izleme','tarama'): continue
+    for _x in (_v.get('news') or [])[:2]:
+        if _x.get('ts') and _x['ts']>dt.datetime.utcnow().timestamp()-4*86400: _sn.append(dict(t=_t,**_x))
+_sn.sort(key=lambda x:-x['ts'])
+NWS=dict(market=(NEWS.get('_market') or {}).get('news',[])[:40],stocks=_sn[:120])
+summ=dict(news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
 json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
 print('yazıldı:',len(rows),'satır,',len(macro),'makro ·',{w:{k:len(v) for k,v in d.items()} for w,d in TR.items()},'· uzun vade',len(ltm))
