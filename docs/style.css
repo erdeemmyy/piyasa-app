@@ -47,3 +47,8 @@ input,select{width:100%;background:var(--card2);border:1px solid var(--line);col
 .log{font-size:12.5px;padding:7px 2px;border-bottom:1px solid var(--line)}.log b.add{color:var(--g)}.log b.rem{color:var(--r)}
 .fsb{font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;background:#1e3a56;margin-left:4px}
 .row{flex-wrap:wrap}.lvls.full{flex-basis:100%;padding-left:44px;margin-top:2px}
+.row.pf{border-left:4px solid var(--gold)}
+label{font-size:12px;color:var(--mute)}
+.grid2 input,.grid2 select{margin:4px 0 8px}
+input,select{font-size:16px}
+.btn.sec{text-transform:none;letter-spacing:0;font:600 14px 'Fira Sans';color:var(--txt);margin:6px 0 0}
