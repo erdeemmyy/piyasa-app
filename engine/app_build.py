@@ -9,12 +9,13 @@ import wl_chart, ts_feat, wl_status as WS
 from wl_engine import ind
 from wl_fund import fscore, ETF
 from etf_map import ETF_UNIV
-import trade_engine as TE, longterm
+import trade_engine as TE, longterm, hb_ta
 OUT=sys.argv[1] if len(sys.argv)>1 else '../docs/data'
 CUT=sys.argv[2] if len(sys.argv)>2 else (dt.datetime.utcnow()-dt.timedelta(hours=1)).strftime('%Y-%m-%d')
 os.makedirs(OUT+'/t',exist_ok=True)
 D=pd.read_pickle('wl_daily.pkl'); R=pickle.load(open('wl_res.pkl','rb')); F=pickle.load(open('wl_fund.pkl','rb'))
 EXT=json.load(open('ext_mult.json')) if os.path.exists('ext_mult.json') else {}
+NEWS=json.load(open('news.json')) if os.path.exists('news.json') else {}
 def clean(o):
     if isinstance(o,dict): return {str(k):clean(v) for k,v in o.items()}
     if isinstance(o,(list,tuple)): return [clean(v) for v in o]
@@ -52,17 +53,26 @@ for t,r in R.items():
              close=r['price'],chg1=r['chg1'],chg5=r['chg5'],rsi=r['rsi'],wtrend=r['wtrend'],risk=risk,
              pattern=dict(name=q['name'],bull=q.get('bull'),trigger=q.get('trigger'),target=q.get('target'),stop=q.get('stop')) if q else None,
              swing=r['swing'],buys=r['buys'],sells=r['sells'],stop=r['stop'],poc=(r['ts']['vp'] or {}).get('poc'),
-             mcap=d.get('mcap'),yoy=d.get('yoy'),name=MN.get(t,''))
+             mcap=d.get('mcap'),yoy=d.get('yoy'),name=MN.get(t,''),pt=((NEWS.get(t) or {}).get('an') or {}).get('mean'))
     if t in MN: macro.append(row)
     if r['src']!='makro': rows.append(row)
     # hisse detayı
     try:
         _cap.clear(); wl_chart.chart(t,D[t],r,'x.png',cutoff=CUT,swing_levels=bool(r['swing']))
         v=_cap['v']; spec=_cap['spec']
+        CN={'Yutan boğa','Yutan ayı','Çekiç','Kayan yıldız','Sabah yıldızı','Akşam yıldızı','Doji'}
+        spec['polys']=[p for p in spec.get('polys',[]) if not p.get('dashed')]          # sade grafik: çapalı VWAP eğrileri kaldırıldı
+        spec['markers']=[m for m in spec.get('markers',[]) if m.get('text') not in CN]
+        hb=None
+        try:
+            hb=hb_ta.analyze(v,lambda i:i.strftime('%Y-%m-%d'),'günlük')
+            if hb: spec['lines']=[l for l in spec.get('lines',[]) if not (l.get('color') in (wl_chart.UPC,wl_chart.DNC) and not l.get('extend'))]+hb['lines']; spec['markers']=sorted(spec['markers']+hb['markers'],key=lambda m:m['time']); spec['levels']=spec.get('levels',[])+hb['levels']
+        except Exception as e: print('el kitabı hatası',t,e)
         bars=[[i.strftime('%Y-%m-%d'),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()]
         indc={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','SMA50','SMA200','RSI','MACD','SIG','HIST') if c in v}
         f=F.get(t) or {}; Q=f.get('Q')
-        det=dict(t=t,bars=bars,ind=indc,spec=spec,texts=ts_feat.texts(r['ts'],r['price']),
+        nw=NEWS.get(t) or {}
+        det=dict(t=t,hb=hb and hb['texts'],hbi=hb and hb['info'],news=nw.get('news'),an=nw.get('an'),sector=r.get('sector',''),bars=bars,ind=indc,spec=spec,texts=ts_feat.texts(r['ts'],r['price']),
                  info=dict(s50=r['s50'],s200=r['s200'],d200=r['d200'],dhi=r['dhi'],atrp=r['atrp'],rs3=r['rs3'],macd_up=r.get('macd_up'),up=r['up'] and r['up']['now'],dn=r['dn'] and r['dn']['now'],pats=[dict(name=p['name'],bull=p.get('bull'),trigger=p.get('trigger'),target=p.get('target')) for p in r['pats'][:3]]),
                  fund=dict(src=f.get('src'),Q=Q.to_dict('records') if isinstance(Q,pd.DataFrame) else [],fd=d,ext=EXT.get(t),fcf_ttm=f.get('fcf_ttm')))
         json.dump(clean(det),open(f'{OUT}/t/{t}.json','w'),ensure_ascii=False,separators=(',',':'))
@@ -76,6 +86,14 @@ def bars_json(df,intraday):
     return dict(bars=[[tf(i),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()],
                 ind={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','EMA50','RSI','MACD','SIG','HIST')},intraday=intraday)
 W={'gunluk':[],'haftalik':[],'aylik':[]}
+def riskp(t,r):   # yüksek risk profili: oynaklık / küçük şirket / zarar
+    d=r.get('fd') or {}; a=r['atrp']; mc=d.get('mcap'); nm=d.get('nm'); why=[]
+    small=mc is not None and pd.notna(mc) and mc<5e9; loss=nm is not None and pd.notna(nm) and nm<0
+    if a>=4.5: why.append(f'yüksek oynaklık (ATR %{a:.1f})'.replace('.',','))
+    if small: why.append(f'küçük şirket ({mc/1e9:.1f} Mr$)'.replace('.',','))
+    if loss: why.append('zarar ediyor')
+    ok=r['src'] in ('izleme','tarama') and (a>=4.5 or (a>=3 and (small or loss)))
+    return (' · '.join(why) or 'yüksek oynaklık') if ok else None
 for t,r in R.items():
     if 'fd' not in r or t not in D: continue
     try:
@@ -89,30 +107,36 @@ for t,r in R.items():
             if (s_['side']=='LONG' and tr_4>0) or (s_['side']=='SHORT' and tr_4<0): s_['score']+=5; s_['why']+=' · 4 saatlik teyit'
             elif (s_['side']=='LONG' and tr_4<0) or (s_['side']=='SHORT' and tr_4>0): s_['why']+=' · 4 saatlik henüz ters (zamanlama bekle)'
             cand.append(('aylik',s_,dd,False))
+        HB={}
         for win,s_,df,intra in cand:
+            if win not in HB:
+                try: HB[win]=hb_ta.analyze(df.iloc[-160:],(lambda i:int(i.timestamp())) if intra else (lambda i:i.strftime('%Y-%m-%d')),{'gunluk':'1 saatlik','haftalik':'4 saatlik','aylik':'günlük'}[win])
+                except Exception: HB[win]=None
+            hbw=HB[win]
+            if hbw:
+                adj=max(-5,min(5,hbw['info']['score']/4))*(1 if s_['side']=='LONG' else -1); s_['score']+=adj
+                if hbw['info']['adx']>=25: s_['why']+=f" · ADX {hbw['info']['adx']:.0f} güçlü trend"
+                cf_=[c_ for c_ in hbw['info']['candles'] if c_['status']=='teyitli' and c_['bull']==(s_['side']=='LONG')]
+                if cf_: s_['score']+=3; s_['why']+=f" · teyitli {cf_[-1]['name'].lower()}"
+
             if r['src']=='etf' and s_['side']!='LONG': continue
             if r['src']=='makro' and t not in ('QQQ','SPY','GLD','SLV','BTC-USD'): continue
-            pot=abs(s_['t2']/s_['entry']-1)*100 if s_['entry'] else 0
-            s_.update(t=t,src=r['src'],under=r.get('under',''),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=False,
-                      pot=pot,atrp=float(r.get('atrp') or 0),sector=r.get('sector',''),mcap=(r.get('fd') or {}).get('mcap'))
+            if s_.get('t1') is not None and s_.get('t2') is not None and ((s_['side']=='LONG' and s_['t2']<s_['t1']) or (s_['side']=='SHORT' and s_['t2']>s_['t1'])): s_['t1'],s_['t2']=s_['t2'],s_['t1']
+            rk=riskp(t,r)
+            s_.update(t=t,src=r['src'],under=r.get('under',''),sector=r.get('sector',''),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=bool(rk),rk=rk)
             W[win].append(s_)
             fn=f"{OUT}/tf/{win}_{t}.json"
-            if not os.path.exists(fn): json.dump(clean(bars_json(df,intra)),open(fn,'w'),separators=(',',':'))
+            if not os.path.exists(fn):
+                bj=bars_json(df,intra)
+                if hbw: bj['spec']=dict(lines=hbw['lines'],markers=hbw['markers'],levels=hbw['levels']); bj['hb']=hbw['texts']
+                json.dump(clean(bj),open(fn,'w'),separators=(',',':'))
     except Exception as e: print('trade hatası',t,e)
 TR={}
-# yüksek risk / yüksek ödül: H2'ye potansiyel getiri pencere eşiğinin üstünde + oynak (günlük ATR ≥ %3,5) veya küçük/orta ölçekli hisse
-RISK_POT={'gunluk':4.0,'haftalik':8.0,'aylik':15.0}
-def _risky(s,win):
-    if s['src'] in ('etf','makro') or s['pot']<RISK_POT[win] or s['rr']<2.0: return False
-    mc=s.get('mcap'); small=mc is not None and not (isinstance(mc,float) and math.isnan(mc)) and mc<25e9
-    return s['atrp']>=3.5 or small
 for win,L in W.items():
     L.sort(key=lambda s:(-s['score'],-s['rr']))
-    stock=[s for s in L if s['src'] not in ('etf',)]
-    rk=[s for s in stock if _risky(s,win)]
-    for s in rk: s['risk']=True
-    rk.sort(key=lambda s:-(s['pot']*min(s['rr'],4)*(0.5+s['score']/200)))
-    TR[win]=dict(long=[s for s in stock if s['side']=='LONG'][:15],short=[s for s in stock if s['side']=='SHORT'][:12],etf=[s for s in L if s['src']=='etf'][:10],risk=rk[:15])
+    stock=[s for s in L if s['src'] not in ('etf',) and not s['risk']]; rk=[s for s in L if s['risk']]
+    TR[win]=dict(long=[s for s in stock if s['side']=='LONG'][:15],short=[s for s in stock if s['side']=='SHORT'][:12],etf=[s for s in L if s['src']=='etf'][:10],
+                 risk=[s for s in rk if s['side']=='LONG'][:12]+[s for s in rk if s['side']=='SHORT'][:6])
 keep={f"{w}_{s['t']}.json" for w,d in TR.items() for k in d for s in d[k]}
 for fn in os.listdir(OUT+'/tf'):
     if fn not in keep: os.remove(f"{OUT}/tf/{fn}")

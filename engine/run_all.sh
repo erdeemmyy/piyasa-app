@@ -6,9 +6,9 @@ python wl_data.py
 python run_an.py $CUT
 python wl_data_intraday.py
 python wl_fund.py || echo "temel veri güncellenemedi, önbellek kullanılıyor"
+python news.py || echo "haber/analist alınamadı, önbellek kullanılıyor"
 python app_build.py ../docs/data $CUT
-python market_news.py ../docs/data || echo "haber / piyasa özeti üretilemedi"
 if [ -n "$GITHUB_ACTIONS" ]; then   # uzun vade listesi ve temel veri önbelleği kalıcı olsun
   git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
-  git add longterm.json wl_fund.pkl ext_mult.json 2>/dev/null && git commit -qm "Uzun vade listesi / temel veri güncellendi" && git push -q || true
+  git add $(ls longterm.json wl_fund.pkl ext_mult.json news.json cik_all.json 2>/dev/null) && git commit -qm "Uzun vade listesi / temel veri güncellendi" && (git pull -q --rebase -X ours || true) && git push -q || true
 fi

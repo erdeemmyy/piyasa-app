@@ -1,4 +1,4 @@
-// Piyasa – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
+// Double Scream – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
 const FH_SYM={'BTC-USD':'BINANCE:BTCUSDT'};
@@ -34,17 +34,17 @@ async function load(){
   ALL={};[...S.macro,...S.rows].forEach(r=>ALL[r.t]=r);
   Object.values(S.trades).forEach(w=>Object.values(w).flat().forEach(s=>{if(!ALL[s.t])ALL[s.t]={t:s.t,src:s.src,close:s.close,under:s.under,name:s.name}}));
   const b=new Date(S.built.replace('Z',':00Z'));
-  $('#stamp').textContent=`analiz ${S.close_date.split('-').reverse().join('.')} · üretim ${b.toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`;
-  render(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t))); loadMarket();
+  $('#stamp').textContent=`analiz ${S.close_date.split('-').reverse().slice(0,2).join('.')} · ${b.toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`;
+  render(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t)));
 }
 // ---------- canlı fiyat ----------
 let ws=null, subs=new Set(), lastREST={};
 const key=()=>store.get('fhkey','');
 function wanted(){const w=new Set(PF().map(x=>x.t));(S?S.macro:[]).forEach(m=>w.add(m.t));
   if(detail)w.add(detail.t);
-  if(WIN[view]){const d=S.trades[view];[...d.long,...d.short,...d.etf,...(d.risk||[])].forEach(s=>w.add(s.t))}
-  if(view==='piyasa'&&typeof MK!=='undefined'&&MK){['SPY','QQQ','IWM','DIA'].forEach(t=>w.add(t));MK.sectors.forEach(s=>w.add(s.t))}
+  if(WIN[view]){const d=S.trades[view];[...d.long,...d.short,...d.etf].forEach(s=>w.add(s.t))}
   if(view==='uzun')S.longterm.members.forEach(m=>w.add(m.t));
+  if(view==='risk')['gunluk','haftalik','aylik'].forEach(k=>(S.trades[k].risk||[]).forEach(s=>w.add(s.t)));
   if(view==='home'){const qv=store.get('q','');if(qv)searchHits(qv).forEach(t=>w.add(t))}
   if(view==='home'){(S.risk||[]).slice(0,10).forEach(r=>w.add(r.t));['gunluk','haftalik','aylik'].forEach(k=>S.trades[k].long.slice(0,3).forEach(s=>w.add(s.t)))}
   return [...w].slice(0,50)}
@@ -72,16 +72,16 @@ setInterval(()=>{if(!dirty)return;const ae=document.activeElement;if(ae&&/INPUT|
 function levelsFor(t){const L=[];['gunluk','haftalik','aylik'].forEach(w=>Object.values(S.trades[w]).flat().filter(s=>s.t===t).forEach(s=>{L.push([`${WIN[w].t} giriş`,s.entry],[`${WIN[w].t} stop`,s.stop],[`${WIN[w].t} H1`,s.t1])}));
   const m=S.longterm.members.find(x=>x.t===t);if(m){m.zones.forEach((z,i)=>L.push([`Uzun vade A${i+1}`,z[0]]));L.push(['Uzun vade stop',m.stop])}return L}
 function alerts(t,a,b){if(!store.get('notifAll',false)||!S)return;const day=new Date().toDateString(),seen=store.get('seen',{});
-  levelsFor(t).forEach(([lab,lv])=>{if((a-lv)*(b-lv)<0){const k=t+lab+day;if(seen[k])return;seen[k]=1;store.set('seen',seen);notify('Piyasa alarmı',`${t}: ${lab} ${fmt(lv)} ${b>lv?'yukarı':'aşağı'} geçildi (şimdi ${fmt(b)})`,k)}})}
+  levelsFor(t).forEach(([lab,lv])=>{if((a-lv)*(b-lv)<0){const k=t+lab+day;if(seen[k])return;seen[k]=1;store.set('seen',seen);notify('Double Scream alarmı',`${t}: ${lab} ${fmt(lv)} ${b>lv?'yukarı':'aşağı'} geçildi (şimdi ${fmt(b)})`,k)}})}
 function notify(title,msg,tag){toast(msg);if('Notification'in window&&Notification.permission==='granted'){try{navigator.serviceWorker?.getRegistration().then(g=>g?g.showNotification(title,{body:msg,icon:'icon-192.png',tag}):new Notification(title,{body:msg}))}catch(e){}}}
 // ---------- satırlar ----------
-function tradeRow(s,w){const r=ALL[s.t]||s,p=price(s.t,s.close),[a,why,c]=tradeStatus(s,p),ch=LIVE[s.t]?.pc?(p/LIVE[s.t].pc-1)*100:(p/s.close-1)*100;
-  return `<div class="row ${rowCls(s)}" data-tr="${w}|${esc(s.t)}|${s.side}"><div class="puan" style="color:${s.side==='LONG'?'var(--g)':'var(--r)'}">${Math.round(s.score)}</div>
-  <div class="tk"><b>${esc(r.name?r.name.split(' (')[0]:s.t)}</b>${tags(s)}<span class="side ${s.side[0]}">${s.side}</span><small>${esc(s.under||s.type)}</small><small>${arrows(s.mtf)}</small></div>
+function tradeRow(s,w,rk){const r=ALL[s.t]||s,p=price(s.t,s.close),[a,why,c]=tradeStatus(s,p),ch=LIVE[s.t]?.pc?(p/LIVE[s.t].pc-1)*100:(p/s.close-1)*100;
+  return `<div class="row ${rk?'rk-'+w:rowCls(s)}" data-tr="${w}|${esc(s.t)}|${s.side}"><div class="puan" style="color:${s.side==='LONG'?'var(--g)':'var(--r)'}">${Math.min(100,Math.round(s.score))}</div>
+  <div class="tk"><b>${esc(r.name?r.name.split(' (')[0]:s.t)}</b>${tags(s)}<span class="side ${s.side[0]}">${s.side}</span>${rk?`<span class="wtag ${w}">${WIN[w].t.split(' ')[0].toUpperCase()}</span>`:''}<small>${esc(s.under||s.sector||s.type)}</small><small>${arrows(s.mtf)}</small></div>
   <div class="mid"><div class="act" style="color:${c}">${esc(a)}</div><div class="why">${esc(s.type)}: ${esc(why)}</div>
 </div>
   <div class="px"><b>${fmt(p)}</b><small>${pct(ch)}</small></div>
-  <div class="lvls full"><span>Giriş <b>${fmt(s.entry)}</b></span><span>Stop <b>${fmt(s.stop)}</b></span><span>H1 <b>${fmt(s.t1)}</b></span><span>H2 <b>${fmt(s.t2)}</b></span><span>R/R <b>${s.rr.toFixed(1).replace('.',',')}</b></span><span>Potansiyel <b>${pct(s.pot??Math.abs(s.t2/s.entry-1)*100,1)}</b></span></div></div>`}
+  <div class="lvls full"><span>Giriş <b>${fmt(s.entry)}</b></span><span>Stop <b>${fmt(s.stop)}</b></span><span>H1 <b>${fmt(s.t1)}</b></span><span>H2 <b>${fmt(s.t2)}</b></span><span>R/R <b>${s.rr.toFixed(1).replace('.',',')}</b></span></div>${rk&&s.rk?`<div class="rkwhy">Yüksek risk: ${esc(s.rk)}</div>`:''}</div>`}
 function stockRow(t,opt={}){const r=ALL[t];if(!r)return'';const p=price(t),[a,why,c]=general(r,p),ch=LIVE[t]?.pc?(p/LIVE[t].pc-1)*100:(p/r.close-1)*100;
   return `<div class="row ${rowCls(r)}" data-t="${esc(t)}"><div class="tk"><b>${esc(r.name?r.name.split(' (')[0]:t)}</b>${tags(r)}<small>${esc(opt.sub||r.cls||'')}</small><small>${arrows(r.mtf)}</small></div>
   <div class="mid"><div class="act" style="color:${c}">${esc(a)}</div><div class="why">${esc(why)}</div></div><div class="px"><b>${fmt(p)}</b><small>${pct(ch)}</small></div></div>`}
@@ -97,9 +97,8 @@ function ltRow(m){const p=price(m.t,m.close),[a,why,c]=ltStatus(m,p),up=m.target
 // ---------- görünümler ----------
 function render(soft){if(!S)return;const y=soft?window.scrollY:0,v=$('#view');
   if(soft&&view==='home'&&$('#q')){$('#sres').innerHTML=sresHTML();$('#hbody').innerHTML=hbodyHTML();bind();return}
-  if(soft&&view==='piyasa'&&$('#mkn')){const sy=window.scrollY;v.innerHTML=mkHTML();bind();window.scrollTo(0,sy);return}
   if(soft&&view==='port'&&$('#pfl')){$('#pfl').innerHTML=pfListHTML();bind();return}
-  v.innerHTML=view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='piyasa'?mkHTML():view==='settings'?setHTML():'';
+  v.innerHTML=view==='risk'?riskHTML():view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():'';
   bind();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view))}
 function homeHTML(){const R=S.regime,q=price('QQQ',R.qqq),reg=q>R.s200?(q>R.s50?['LONG ağırlık','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['TEMKİNLİ','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['SHORT ağırlık','var(--r)','QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.'];
   return `<input id="q" type="search" placeholder="Hisse ara (ör. NVDA)" value="${esc(store.get('q',''))}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="sres">${sresHTML()}</div><div id="hbody">${hbodyHTML()}</div>`}
@@ -109,34 +108,42 @@ function sresHTML(){const qv=store.get('q','').trim();if(!qv)return'';const f=se
 function hbodyHTML(){const R=S.regime,q=price('QQQ',R.qqq),reg=q>R.s200?(q>R.s50?['LONG ağırlık','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['TEMKİNLİ','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['SHORT ağırlık','var(--r)','QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.'];
   const top=k=>S.trades[k].long.slice(0,3).map(s=>tradeRow(s,k)).join('');
   return `<div class="card regime"><b style="color:${reg[1]}">Endeks yönü: ${reg[0]}</b><div class="why" style="-webkit-line-clamp:3">QQQ ${fmt(q)} · SMA50 ${fmt(R.s50)} · SMA200 ${fmt(R.s200)} — ${reg[2]}</div></div>
-  ${mkHomeCard()}
   <div class="sec">Makro</div>${S.macro.map(m=>stockRow(m.t,{sub:m.t})).join('')}
   <div class="sec">En iyi long kurulumlar</div>${top('gunluk')}${top('haftalik')}${top('aylik')}
   <div class="sec" style="color:#F472B6">Yüksek risk / yüksek getiri</div>${(S.risk||[]).map(r=>stockRow(r.t,{sub:`gelir YoY ${r.yoy!=null?Math.round(r.yoy)+'%':'—'} · ${r.cls}`})).join('')||'<div class="empty">Bugün yok</div>'}
   <p class="note">Mor = Claude taraması · turkuaz = kaldıraçlı ETF · oklar: günlük/haftalık/aylık trend. Short yalnız açığa satış imkânı olan hesaplar için; ters ETF almak düşüş beklentisidir. Yatırım tavsiyesi değildir.</p>`}
-function winHTML(w){const d=S.trades[w],L=side==='long'?d.long:side==='short'?d.short:side==='risk'?(d.risk||[]):d.etf;
-  return `<h2>${WIN[w].t} <small>${WIN[w].s}</small></h2><div class="seg">${[['long',`Long ${d.long.length}`],['short',`Short ${d.short.length}`],['risk',`Riskli ${(d.risk||[]).length}`],['etf',`ETF ${d.etf.length}`]].map(([k,l])=>`<button data-side="${k}" class="${k===side?'on':''}">${l}</button>`).join('')}</div>
+function winHTML(w){const d=S.trades[w],L=side==='long'?d.long:side==='short'?d.short:d.etf;
+  return `<h2>${WIN[w].t} <small>${WIN[w].s}</small></h2><div class="seg">${[['long',`Long ${d.long.length}`],['short',`Short ${d.short.length}`],['etf',`Kaldıraçlı ETF ${d.etf.length}`]].map(([k,l])=>`<button data-side="${k}" class="${k===side?'on':''}">${l}</button>`).join('')}</div>
   ${L.map(s=>tradeRow(s,w)).join('')||'<div class="empty">Bu pencerede kurulum yok</div>'}
-  ${side==='risk'?`<p class="note" style="color:#F472B6">Yüksek risk / yüksek ödül: H2'ye potansiyel getirisi ${({gunluk:'%4',haftalik:'%8',aylik:'%15'})[w]} üstü, risk/getiri ≥ 2 ve oynak (günlük ATR ≥ %3,5) ya da küçük/orta ölçekli hisseler; potansiyel × R/Ö'ye göre sıralı. Stop mesafesi geniş olabilir: pozisyonu küçük tut.</p>`:''}
   <p class="note">G giriş · S stop · H1/H2 hedefler. “Tetik bekliyor” kurulumlarında giriş, tetik seviyesinin mum kapanışıyla geçilmesidir. Üst zaman dilimine ters işlem listelenmez (Murphy). ETF’ler yalnız alım yönünde; ters ETF (SQQQ, SPXU, GLL…) almak dayanakta düşüş beklentisidir.</p>`}
+function riskHTML(){const f=store.get('rkf','hepsi'),W3=['gunluk','haftalik','aylik'],sel=f==='hepsi'?W3:[f];
+  const n=k=>(S.trades[k].risk||[]).length;
+  return `<h2>Yüksek risk · yüksek getiri <small>oynak, küçük ya da zarar eden şirketler</small></h2>
+  <div class="chips"><button class="chip ${f==='hepsi'?'on':''}" data-rkf="hepsi">Hepsi</button>${W3.map(k=>`<button class="chip ${k} ${f===k?'on':''}" data-rkf="${k}">${WIN[k].t}<b>${n(k)}</b></button>`).join('')}</div>
+  ${sel.map(k=>`<div class="sec" style="color:var(--rk${W3.indexOf(k)+1})">${WIN[k].t} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${WIN[k].s.split(' · ')[0]}</span></div>${(S.trades[k].risk||[]).map(s=>tradeRow(s,k,true)).join('')||'<div class="empty">Bu pencerede riskli kurulum yok</div>'}`).join('')}
+  <p class="note">Renkler: <b style="color:var(--rk1)">turuncu = günlük</b> (1 saatlik mumlar) · <b style="color:var(--rk2)">pembe = haftalık</b> (4 saatlik) · <b style="color:var(--rk3)">mor = aylık</b> (günlük + 4 saatlik). Bu hisseler normal listelerde yer almaz. Yüksek risk ölçütü: günlük ATR ≥ %4,5 ya da ATR ≥ %3 ile birlikte piyasa değeri < 5 Mr$ veya zarar. Pozisyonu küçük tut, stopa mutlaka uy. Yatırım tavsiyesi değildir.</p>`}
 function ltHTML(){const L=S.longterm;
   return `<h2>Uzun vade alım <small>haftada bir değerlendirilir · son: ${(L.last_eval||'').split('-').reverse().join('.')}</small></h2>
   ${L.members.map(ltRow).join('')||'<div class="empty">Liste boş</div>'}
   <div class="sec">Son değişiklikler</div><div class="card">${L.log.slice(0,20).map(x=>`<div class="log">${x.date.split('-').reverse().join('.')} · <b class="${x.action==='EKLENDİ'?'add':'rem'}">${x.action}</b> <b>${esc(x.t)}</b> (${fmt(x.price)}) – ${esc(x.reason)}</div>`).join('')||'<div class="note">Henüz değişiklik yok</div>'}</div>
   <p class="note">Ekleme: temel skor ≥ 60 (veya ≥ 50 ve gelir büyümesi ≥ %20), fiyat 200 günlük ortalamanın %85’i üstünde, alım kademesinde, teyitli ayı formasyonu yok. Çıkarma (her gün kontrol): stop altında kapanış, en üst hedefe ulaşma veya temel skorun 40 altına düşmesi. Kademe ağırlığı A1 %40 · A2 %35 · A3 %25.</p>`}
 function setHTML(){const np='Notification'in window?Notification.permission:'yok';
-  return `<button class="back" id="bk">‹ Geri</button><h2>Canlı fiyat</h2><div class="card"><label>Finnhub API anahtarı</label><input id="fh" value="${esc(key())}" placeholder="finnhub.io ücretsiz anahtar"><div class="note">Yalnız bu telefonda saklanır. Fiyatlar açılışta anında çekilir, seans içinde akar; piyasa kapalıyken dakikada bir tazelenir.</div></div>
+  const th=store.get('theme','dark');if(isOwner()&&!MEMBERS)setTimeout(loadMembers,0);
+  return `<button class="back" id="bk">‹ Geri</button><h2>Görünüm</h2><div class="card"><div class="themes"><button class="dk ${th==='dark'?'on':''}" data-theme-set="dark">Siyah</button><button class="lt ${th==='light'?'on':''}" data-theme-set="light">Beyaz</button><button class="${th==='auto'?'on':''}" data-theme-set="auto" style="background:var(--card2);color:var(--txt)">Sistem</button></div></div>
+  <h2>Canlı fiyat</h2><div class="card"><label>Finnhub API anahtarı</label><input id="fh" value="${esc(key())}" placeholder="finnhub.io ücretsiz anahtar"><div class="note">Yalnız bu telefonda saklanır. Fiyatlar açılışta anında çekilir, seans içinde akar; piyasa kapalıyken dakikada bir tazelenir.</div></div>
   <h2>Bildirimler</h2><div class="card"><div class="lv"><span>Portföy alarmları (hedef · stop · alım noktası)</span><span><input type="checkbox" id="nt" ${store.get('notif',true)?'checked':''} style="width:auto;margin:0"></span></div><div class="lv"><span>Tüm analiz seviyeleri (çok bildirim)</span><span><input type="checkbox" id="nta" ${store.get('notifAll',false)?'checked':''} style="width:auto;margin:0"></span></div><div class="note">İzin: ${np}. Uygulama açıkken anında bildirir. iPhone’da uygulamayı Ana Ekran’dan açmalısın.</div><button class="btn sec" id="np">Bildirim izni ver</button></div>
   <h2>Uygulama kapalıyken bildirim</h2><div class="card"><div class="note">Portföyün GitHub’a şifreli gizli değişken (secret) olarak kaydedilir; GitHub her 15 dakikada fiyatları kontrol eder ve <b>ntfy</b> uygulamasına bildirim yollar.</div>
   <label>ntfy konusu</label><input id="ntfy" value="${esc(store.get('ntfy',''))}" placeholder="piyasa-…"><div class="grid2"><button class="btn sec" id="ntgen">Konu oluştur</button><button class="btn sec" id="nttest">Test bildirimi</button></div>
   <div class="note">GitHub anahtarına ek olarak <b>Secrets: Read and write</b> yetkisi gerekir (aşağıdaki alan).</div><button class="btn" id="sync">Portföyü GitHub’a gönder</button><div class="note">Son gönderim: ${esc(store.get('synced','—'))}</div></div>
-  <h2>Analizi şimdi çalıştır</h2><div class="card"><div class="note">GitHub’da analizi başlatır (~10 dk). Yalnız bu depoya “Actions: Read and write” yetkili GitHub anahtarı gerekir.</div><input id="gh" value="${esc(store.get('ghtok',''))}" placeholder="github_pat_…"><button class="btn" id="run">Analizi başlat</button></div>
-  <button class="btn sec" id="reload">Veriyi yenile</button><p class="note">Yöntem: J. J. Murphy + çoklu zaman dilimi, çapalı VWAP, hacim profili, mum formasyonları. Temel veri SEC EDGAR. Grafik: TradingView Lightweight Charts. Yatırım tavsiyesi değildir.</p>`}
+  <h2>Analizi şimdi çalıştır</h2><div class="card"><div class="note">GitHub’da analizi başlatır (~15 dk). Bu depoya yetkili GitHub anahtarı: <b>Actions</b>, <b>Secrets</b> ve <b>Contents</b> için “Read and write”.</div><input id="gh" value="${esc(store.get('ghtok',''))}" placeholder="github_pat_…"><button class="btn" id="run">Analizi başlat</button></div>
+  <h2>Üyeler <small>yalnız sen görürsün</small></h2><div class="card">${membersHTML()}</div>
+  <button class="btn sec" id="reload">Veriyi yenile</button>${store.get('member',null)?`<button class="btn sec" id="logout">Çıkış yap (${esc(store.get('member').email)})</button>`:''}<p class="note">Yöntem: J. J. Murphy + çoklu zaman dilimi, çapalı VWAP, hacim profili, mum formasyonları. Temel veri SEC EDGAR. Grafik: TradingView Lightweight Charts. Yatırım tavsiyesi değildir.</p>`}
 function bind(){
   document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;store.set('side',side);render()});
-  bindRows(document); mkBind(); document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>go(e.dataset.go));
+  bindRows(document);
+  document.querySelectorAll('[data-rkf]').forEach(b=>b.onclick=()=>{store.set('rkf',b.dataset.rkf);render()});
   const q=$('#q');if(q&&!q._b){q._b=1;q.oninput=()=>{store.set('q',q.value);$('#sres').innerHTML=sresHTML();bindRows($('#sres'));clearTimeout(q._t);q._t=setTimeout(resub,600)}}
-  bindPF();
+  bindPF();bindOwner();const lo=$('#logout');if(lo)lo.onclick=()=>{store.set('member',null);gate()};
   const fh=$('#fh');if(fh)fh.onchange=()=>{store.set('fhkey',fh.value.trim());lastREST={};if(ws)ws.close();live();toast('Kaydedildi')};
   const nt=$('#nt');if(nt)nt.onchange=()=>store.set('notif',nt.checked);const nta=$('#nta');if(nta)nta.onchange=()=>store.set('notifAll',nta.checked);
   const np=$('#np');if(np)np.onclick=async()=>{if(!('Notification'in window))return toast('Bildirim desteklenmiyor');toast('İzin: '+await Notification.requestPermission());render()};
@@ -156,42 +163,63 @@ let candle=null,lastBar=null,curD=null;
 function shell(){$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</button><div id="dh"></div><div id="chart"></div><button class="btn" id="pfa" style="margin-bottom:10px">＋ Portföye ekle</button><div id="dbody" class="empty">yükleniyor…</div>`;$('#bk2').onclick=()=>go(store.get('view2','home'));window.scrollTo(0,0)}
 async function openTrade(w,s){detail={kind:'trade',t:s.t,w,s};shell();pfButton();head();resub();
   try{curD=await (await fetch(`data/tf/${w}_${encodeURIComponent(s.t)}.json?`+S.built)).json()}catch(e){$('#dbody').textContent='Grafik verisi yok';return}
-  draw(curD,{levels:[{price:s.entry,color:'#3B82F6',title:s.pending?'Tetik':'Giriş'},{price:s.stop,color:'#EF4444',title:'Stop'},{price:s.t1,color:'#22C55E',title:'H1'},{price:s.t2,color:'#22C55E',title:'H2',dashed:false}]});
-  $('#dbody').className='';$('#dbody').innerHTML=`<div class="card"><b>${esc(WIN[w].t)} · ${s.side} · ${esc(s.type)}</b><p class="why" style="-webkit-line-clamp:5">${esc(s.why)}</p>${[['Giriş'+(s.pending?' (tetik)':''),s.entry],['Stop',s.stop],['H1 – yarı kâr',s.t1],['H2',s.t2]].map(([l,v])=>`<div class="lv"><span>${l}</span><span>${fmt(v)} <small class="mt">${pct((v/price(s.t,s.close)-1)*100,1)}</small></span></div>`).join('')}<div class="lv"><span>Risk/getiri</span><span>${s.rr.toFixed(1).replace('.',',')}</span></div><div class="lv"><span>Puan</span><span>${Math.round(s.score)}</span></div></div>
-  <button class="btn sec" id="gostk">Günlük analiz ve temel veriler →</button>`;$('#gostk').onclick=()=>openStock(s.t)}
+  draw(curD,{lines:curD.spec?.lines||[],markers:curD.spec?.markers||[],levels:[...(curD.spec?.levels||[]),{price:s.entry,color:'#3B82F6',title:s.pending?'Tetik':'Giriş'},{price:s.stop,color:'#EF4444',title:'Stop'},{price:s.t1,color:'#22C55E',title:'H1'},{price:s.t2,color:'#22C55E',title:'H2',dashed:false}]});
+  $('#dbody').className='';$('#dbody').innerHTML=`<div class="card"><b>${esc(WIN[w].t)} · ${s.side} · ${esc(s.type)}</b><p class="why" style="-webkit-line-clamp:5">${esc(s.why)}</p>${[['Giriş'+(s.pending?' (tetik)':''),s.entry],['Stop',s.stop],['H1 – yarı kâr',s.t1],['H2',s.t2]].map(([l,v])=>`<div class="lv"><span>${l}</span><span>${fmt(v)} <small class="mt">${pct((v/price(s.t,s.close)-1)*100,1)}</small></span></div>`).join('')}<div class="lv"><span>Risk/getiri</span><span>${s.rr.toFixed(1).replace('.',',')}</span></div><div class="lv"><span>Puan</span><span>${Math.min(100,Math.round(s.score))}</span></div></div>${curD.hb&&curD.hb.length?`<div class="dsec">Grafik analizi · ${w==='gunluk'?'1 saatlik':w==='haftalik'?'4 saatlik':'günlük'} mumlar</div><div class="card"><ul class="tx">${curD.hb.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  <div id="tsec"></div><button class="btn sec" id="gostk">Günlük grafik ve tam plan →</button>`;$('#gostk').onclick=()=>openStock(s.t,S.longterm.members.find(m=>m.t===s.t));
+  try{const r=await fetch(`data/t/${encodeURIComponent(s.t)}.json?`+S.built);if(r.ok){const D=await r.json();if(detail&&detail.t===s.t&&$('#tsec')){const keep=curD;$('#tsec').innerHTML=sections(D,ALL[s.t]||{},null,false);curD=keep;curD.news=D.news;liveNews(s.t)}}}catch(e){}}
 async function openStock(t,lt){detail={kind:'stock',t,lt};shell();pfButton();head();resub();
   try{const r=await fetch(`data/t/${encodeURIComponent(t)}.json?`+S.built);if(!r.ok)throw 0;curD=await r.json()}catch(e){$('#chart').style.display='none';$('#dbody').textContent='Bu hisse analiz listesinde değil; canlı fiyat ve portföy bildirimleri yine çalışır.';return}
-  draw({bars:curD.bars,ind:{...curD.ind,EMA50:null},intraday:false},curD.spec);body('plan')}
+  draw({bars:curD.bars,ind:{...curD.ind,EMA50:null},intraday:false},curD.spec);body()}
 function head(){if(!detail||!$('#dh'))return;const t=detail.t,r=ALL[t]||{},p=price(t,detail.s?.close);
   const px=PF().find(x=>x.t===t);const [a,why,c]=detail.kind==='trade'?tradeStatus(detail.s,p):detail.lt?ltStatus(detail.lt,p):ALL[t]?general(r,p):px?pfStatus(px,p):['—','Analiz verisi yok',Gr];
   const lv=LIVE[t]?`canlı ${new Date(LIVE[t].ts).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}`:'son kapanış';
-  $('#dh').innerHTML=`<div class="detail-h"><div><h1>${esc(r.name||t)}</h1><div class="sub">${esc(r.cls||'')}${r.under?' · '+esc(r.under):''} · ZD ${arrows(r.mtf||detail.s?.mtf)}</div></div><div><div class="big">${fmt(p)}</div><div class="sub" style="text-align:right">${LIVE[t]?.pc?pct((p/LIVE[t].pc-1)*100):''} · ${lv}</div></div></div>
+  $('#dh').innerHTML=`<div class="detail-h"><div><h1>${esc(r.name||t)}</h1><div class="sub">${esc(r.sector||detail.s?.sector||'')}${r.sector||detail.s?.sector?' · ':''}${esc(r.cls||'')}${r.under?' · '+esc(r.under):''} · ZD ${arrows(r.mtf||detail.s?.mtf)}</div></div><div><div class="big">${fmt(p)}</div><div class="sub" style="text-align:right">${LIVE[t]?.pc?pct((p/LIVE[t].pc-1)*100):''} · ${lv}</div></div></div>
   <div class="now" style="border-color:${c};background:${c}18"><b style="color:${c}">ŞİMDİ: ${esc(a)}</b><p>${esc(why)}</p></div>`}
-function body(tab){const r=ALL[detail.t]||{},D=curD,b=$('#dbody');if(!b)return;b.className='';const lt=detail.lt;
-  const seg=`<div class="seg">${[['plan','Plan'],['tek','Teknik'],['tem','Temel'],['hab','Haberler']].map(([k,l])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${l}</button>`).join('')}</div>`;let h='';const p=price(detail.t),d=x=>`<small class="mt"> ${pct((x/p-1)*100,1)}</small>`;
-  if(tab==='plan'){if(lt)h+=`<div class="card"><b style="color:var(--gold)">Uzun vade planı</b><div class="note">${esc(lt.why)} · eklendi ${lt.added.split('-').reverse().join('.')} (${fmt(lt.price_add)})</div>${lt.zones.map((z,i)=>`<div class="lv"><span><b>A${i+1}</b> ${esc((z[1]||'').slice(0,34))}</span><span>${fmt(z[0])}${d(z[0])}</span></div>`).join('')}${lt.targets.map((x,i)=>`<div class="lv"><span><b>Hedef ${i+1}</b></span><span>${fmt(x)}${d(x)}</span></div>`).join('')}<div class="lv"><span><b style="color:var(--r)">Stop</b></span><span>${fmt(lt.stop)}${d(lt.stop)}</span></div></div>`;
+function body(){const b=$('#dbody');if(!b)return;b.className='';b.innerHTML=sections(curD,ALL[detail.t]||{},detail.lt,true);liveNews(detail.t)}
+const ago=ts=>{if(!ts)return'';const m=(Date.now()/1000-ts)/60;return m<60?Math.max(1,Math.round(m))+' dk önce':m<1440?Math.round(m/60)+' saat önce':Math.round(m/1440)+' gün önce'};
+function newsHTML(L){return (L||[]).slice(0,8).map(n=>`<a class="news" href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.title)}</b><small>${esc(n.src||'')}${n.src&&n.ts?' · ':''}${ago(n.ts)}</small></a>`).join('')}
+async function liveNews(t){const k=key();if(!k||!$('#newsbox'))return;try{const to=new Date().toISOString().slice(0,10),fr=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+  const r=await fetch(`https://finnhub.io/api/v1/company-news?symbol=${encodeURIComponent(t)}&from=${fr}&to=${to}&token=${encodeURIComponent(k)}`);if(!r.ok)return;const J=await r.json();if(!Array.isArray(J)||!J.length)return;
+  const seen=new Set(),L=[...J.map(x=>({title:x.headline,url:x.url,src:x.source,ts:x.datetime})),...(curD?.news||[])].filter(n=>{const k2=(n.title||'').slice(0,60).toLowerCase();if(seen.has(k2))return false;seen.add(k2);return true}).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  if(detail&&detail.t===t&&$('#newsbox')){$('#newsbox').innerHTML=newsHTML(L);$('#newssrc').textContent='Finnhub (canlı) + Yahoo Finance'}}catch(e){}}
+function analystHTML(D,p){const a=D.an||{},e=(D.fund||{}).ext||{},mean=a.mean??e.pt;let h='';
+  if(mean){h+=`<div class="lv"><span>Ortalama hedef</span><span><b>${fmt(mean)}</b> ${pct((mean/p-1)*100,1)}</span></div>`;
+    if(a.high)h+=`<div class="lv"><span>En yüksek / en düşük</span><span>${fmt(a.high)} / ${fmt(a.low)}</span></div>`;
+    if(a.median)h+=`<div class="lv"><span>Medyan</span><span>${fmt(a.median)}</span></div>`}
+  const rc=a.rec;if(rc&&a.n){const C=[['strongBuy','Güçlü al','#15803D'],['buy','Al','#22C55E'],['hold','Tut','#9CA3AF'],['sell','Sat','#F87171'],['strongSell','Güçlü sat','#B91C1C']];
+    h+=`<div class="bar">${C.map(([k,,c])=>rc[k]?`<span style="flex:${rc[k]};background:${c}"></span>`:'').join('')}</div><div class="lvls">${C.map(([k,l,c])=>rc[k]?`<span><b style="color:${c}">${rc[k]}</b> ${l}</span>`:'').join('')}<span>· ${a.n} analist</span></div>`}
+  else if(e.cons)h+=`<div class="lv"><span>Görüş</span><span>${esc(e.cons)} (${e.n||'—'} analist)</span></div>`;
+  if(a.firms&&a.firms.length)h+=`<table style="margin-top:8px"><tr><th>Tarih</th><th style="text-align:left">Kurum</th><th>Not</th><th>Hedef</th></tr>${a.firms.map(f=>`<tr><td>${f.date.split('-').reverse().slice(0,2).join('.')}</td><td style="text-align:left">${esc(f.firm)}</td><td>${esc(f.to||'')}</td><td>${f.pt?fmt(f.pt):'—'}${f.ptact==='Raises'?' <span class="up">↑</span>':f.ptact==='Lowers'?' <span class="dn">↓</span>':''}</td></tr>`).join('')}</table>`;
+  return h||'<div class="note" style="margin:4px 0">Analist verisi yok (ETF ya da kapsam dışı).</div>'}
+function sections(D,r,lt,plan){let h='';const p=price(detail.t),d=x=>`<small class="mt"> ${pct((x/p-1)*100,1)}</small>`;
+  if(plan){h+='<div class="dsec">Plan</div>';
+    if(lt)h+=`<div class="card"><b style="color:var(--gold)">Uzun vade planı</b><div class="note">${esc(lt.why)} · eklendi ${lt.added.split('-').reverse().join('.')} (${fmt(lt.price_add)})</div>${lt.zones.map((z,i)=>`<div class="lv"><span><b>A${i+1}</b> ${esc((z[1]||'').slice(0,34))}</span><span>${fmt(z[0])}${d(z[0])}</span></div>`).join('')}${lt.targets.map((x,i)=>`<div class="lv"><span><b>Hedef ${i+1}</b></span><span>${fmt(x)}${d(x)}</span></div>`).join('')}<div class="lv"><span><b style="color:var(--r)">Stop</b></span><span>${fmt(lt.stop)}${d(lt.stop)}</span></div></div>`;
     if(r.swing){const s=r.swing;h+=`<div class="card"><b>Günlük swing ${s.side}</b> <span class="mt">· ${esc(s.why)}</span>${[['Giriş',s.entry],['Stop',s.stop],['H1',s.t1],['H2',s.t2]].map(([l,v])=>`<div class="lv"><span>${l}</span><span>${fmt(v)}${d(v)}</span></div>`).join('')}</div>`}
-    h+=`<div class="card"><b style="color:var(--b)">Kademeli alım</b>${(r.buys||[]).map((x,i)=>`<div class="lv"><span><b>A${i+1}</b> ${esc((x[1]||'').slice(0,34))}</span><span>${fmt(x[0])}${d(x[0])}</span></div>`).join('')}<b style="color:var(--g);display:block;margin-top:8px">Kademeli satış</b>${(r.sells||[]).map((x,i)=>`<div class="lv"><span><b>S${i+1}</b> ${esc((x[1]||'').slice(0,34))}</span><span>${fmt(x[0])}${d(x[0])}</span></div>`).join('')}<div class="lv"><span><b style="color:var(--r)">Stop</b></span><span>${fmt(r.stop)}${d(r.stop)}</span></div></div>`;
+    if(r.buys)h+=`<div class="card"><b style="color:var(--b)">Kademeli alım</b>${(r.buys||[]).map((x,i)=>`<div class="lv"><span><b>A${i+1}</b> ${esc((x[1]||'').slice(0,34))}</span><span>${fmt(x[0])}${d(x[0])}</span></div>`).join('')}<b style="color:var(--g);display:block;margin-top:8px">Kademeli satış</b>${(r.sells||[]).map((x,i)=>`<div class="lv"><span><b>S${i+1}</b> ${esc((x[1]||'').slice(0,34))}</span><span>${fmt(x[0])}${d(x[0])}</span></div>`).join('')}<div class="lv"><span><b style="color:var(--r)">Stop</b></span><span>${fmt(r.stop)}${d(r.stop)}</span></div></div>`;
     if(r.pattern)h+=`<div class="card"><b>${r.pattern.bull?'▲':'▼'} ${esc(r.pattern.name)}</b><div class="lv"><span>Kırılım</span><span>${fmt(r.pattern.trigger)}</span></div><div class="lv"><span>Hedef</span><span>${fmt(r.pattern.target)}</span></div></div>`}
-  if(tab==='tek'){const i=D.info||{};h+=`<div class="card"><ul class="tx"><li>SMA50 ${fmt(i.s50)} · SMA200 ${fmt(i.s200)} · 52H zirveden ${pct(i.dhi,1)}</li><li>RSI ${Math.round(r.rsi||0)} · MACD ${i.macd_up?'yukarı':'aşağı'} · ATR %${(i.atrp||0).toFixed(1)}</li>${(i.pats||[]).map(x=>`<li><b>${esc(x.name)}</b>${x.trigger?' · kırılım '+fmt(x.trigger):''}${x.target?' · hedef '+fmt(x.target):''}</li>`).join('')}${(D.texts||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
-  if(tab==='tem'){const f=D.fund||{};if(!f.Q||!f.Q.length)h+='<div class="card note">ETF / temel veri yok.</div>';else{const Q=[...f.Q].reverse(),B=v=>v==null?'—':Math.abs(v)>=1e9?(v/1e9).toFixed(1).replace('.',',')+' Mr$':(v/1e6).toFixed(0)+' M$';
-    h+=`<div class="card" style="overflow-x:auto"><table><tr><th>Çeyrek</th>${Q.map(q=>`<th>${q.q}</th>`).join('')}</tr><tr><td>Gelir</td>${Q.map(q=>`<td>${B(q.rev)}</td>`).join('')}</tr><tr><td>YoY</td>${Q.map(q=>`<td>${pct(q.yoy,0)}</td>`).join('')}</tr><tr><td>Faal. marjı</td>${Q.map(q=>`<td>${q.om==null?'—':'%'+Math.round(q.om)}</td>`).join('')}</tr><tr><td>Net kâr</td>${Q.map(q=>`<td>${B(q.ni)}</td>`).join('')}</tr><tr><td>EPS</td>${Q.map(q=>`<td>${q.eps==null?'—':q.eps.toFixed(2).replace('.',',')}</td>`).join('')}</tr><tr><td>Serbest NA</td>${Q.map(q=>`<td>${B(q.fcf)}</td>`).join('')}</tr></table><div class="note">Kaynak: ${esc(f.src||'—')}</div></div>`;
-    const x=f.fd||{},e=f.ext||{},M=v=>v==null||v<=0?'—':v.toFixed(1).replace('.',',');h+=`<div class="card"><table><tr><th>Çarpan</th><th>Hesaplanan</th><th>stockanalysis</th></tr>${[['F/K','pe'],['F/S','ps'],['PD/DD','pb'],['F/SNA','pfcf'],['FD/FAVÖK','eve']].map(([l,k])=>`<tr><td>${l}</td><td>${M(x[k])}</td><td>${M(e[k])}</td></tr>`).join('')}<tr><td>İleri F/K</td><td>—</td><td>${M(e.fpe)}</td></tr></table>${e.pt?`<div class="note">Analist: ${esc(e.cons)} (${e.n}) · ortalama hedef ${fmt(e.pt)} (${pct((e.pt/p-1)*100,1)})</div>`:''}</div>`}}
-  if(tab==='hab')h+=stockNewsHTML(detail.t);
-  b.innerHTML=seg+h;b.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>body(x.dataset.tab))}
+  const f=D.fund||{};
+  if(f.Q&&f.Q.length){const Q=[...f.Q].reverse(),B=v=>v==null?'—':Math.abs(v)>=1e9?(v/1e9).toFixed(1).replace('.',',')+' Mr$':(v/1e6).toFixed(0)+' M$';
+    h+=`<div class="dsec">Temel analiz</div><div class="card" style="overflow-x:auto"><table><tr><th>Çeyrek</th>${Q.map(q=>`<th>${q.q}</th>`).join('')}</tr><tr><td>Gelir</td>${Q.map(q=>`<td>${B(q.rev)}</td>`).join('')}</tr><tr><td>YoY</td>${Q.map(q=>`<td>${pct(q.yoy,0)}</td>`).join('')}</tr><tr><td>Faal. marjı</td>${Q.map(q=>`<td>${q.om==null?'—':'%'+Math.round(q.om)}</td>`).join('')}</tr><tr><td>Net kâr</td>${Q.map(q=>`<td>${B(q.ni)}</td>`).join('')}</tr><tr><td>EPS</td>${Q.map(q=>`<td>${q.eps==null?'—':q.eps.toFixed(2).replace('.',',')}</td>`).join('')}</tr><tr><td>Serbest NA</td>${Q.map(q=>`<td>${B(q.fcf)}</td>`).join('')}</tr></table><div class="note">Kaynak: ${esc(f.src||'—')}</div></div>`;
+    const x=f.fd||{},e=f.ext||{},M=v=>v==null||v<=0?'—':v.toFixed(1).replace('.',',');h+=`<div class="card"><table><tr><th>Çarpan</th><th>Hesaplanan</th><th>stockanalysis</th></tr>${[['F/K','pe'],['F/S','ps'],['PD/DD','pb'],['F/SNA','pfcf'],['FD/FAVÖK','eve']].map(([l,k])=>`<tr><td>${l}</td><td>${M(x[k])}</td><td>${M(e[k])}</td></tr>`).join('')}<tr><td>İleri F/K</td><td>—</td><td>${M(e.fpe)}</td></tr></table></div>`}
+  else h+='<div class="dsec">Temel analiz</div><div class="card note" style="margin:0 0 10px">ETF / temel veri yok.</div>';
+  const i=D.info||{};if(D.hb&&D.hb.length)h+=`<div class="dsec">Teknik analiz · trend, kanal, hacim, ADX, mumlar</div><div class="card"><ul class="tx">${D.hb.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;h+=`<div class="dsec">Teknik analiz · göstergeler ve formasyonlar</div><div class="card"><ul class="tx"><li>SMA50 ${fmt(i.s50)} · SMA200 ${fmt(i.s200)} · 52H zirveden ${pct(i.dhi,1)}</li><li>RSI ${Math.round(r.rsi||0)} · MACD ${i.macd_up?'yukarı':'aşağı'} · ATR %${(i.atrp||0).toFixed(1).replace('.',',')}</li>${(i.pats||[]).map(x=>`<li><b>${esc(x.name)}</b>${x.trigger?' · kırılım '+fmt(x.trigger):''}${x.target?' · hedef '+fmt(x.target):''}</li>`).join('')}${(D.texts||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  h+=`<div class="dsec">Analist hedefleri</div><div class="card">${analystHTML(D,p)}</div>`;
+  h+=`<div class="dsec">Haberler</div><div class="card" style="padding:4px 14px"><div id="newsbox">${newsHTML(D.news)||'<div class="note">Haber bulunamadı.</div>'}</div></div><div class="note" id="newssrc">Kaynak: Yahoo Finance / Google News · analiz anında</div>`;
+  return h+'<p class="note">Yatırım tavsiyesi değildir.</p>'}
 function draw(D,spec){const el=$('#chart');if(chartObj){chartObj.remove();chartObj=null}const L=LightweightCharts;
-  const ch=L.createChart(el,{autoSize:true,layout:{background:{color:'#0B1A2A'},textColor:'#A9B8CC',fontFamily:'Fira Sans',panes:{separatorColor:'#1E3A56'}},grid:{vertLines:{color:'#11283d'},horzLines:{color:'#11283d'}},rightPriceScale:{borderColor:'#1E3A56'},timeScale:{borderColor:'#1E3A56',rightOffset:4,timeVisible:!!D.intraday},localization:{locale:'tr-TR'},crosshair:{mode:0}});
+  const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();const ch=L.createChart(el,{autoSize:true,layout:{background:{color:cv('--chartbg')},textColor:cv('--axis'),fontFamily:"'IBM Plex Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif",fontSize:11,panes:{separatorColor:cv('--line')}},grid:{vertLines:{color:cv('--grid')},horzLines:{color:cv('--grid')}},rightPriceScale:{borderColor:cv('--line')},timeScale:{borderColor:cv('--line'),rightOffset:4,timeVisible:!!D.intraday},localization:{locale:'tr-TR'},crosshair:{mode:0}});
   chartObj=ch;const bars=D.bars,times=bars.map(b=>b[0]);
   candle=ch.addSeries(L.CandlestickSeries,{upColor:'#26a69a',downColor:'#ef5350',borderVisible:false,wickUpColor:'#26a69a',wickDownColor:'#ef5350',priceLineVisible:false});
   candle.setData(bars.map(b=>({time:b[0],open:b[1],high:b[2],low:b[3],close:b[4]})));const lb=bars.at(-1);lastBar={time:lb[0],open:lb[1],high:lb[2],low:lb[3],close:lb[4]};
-  const line=(pts,color,w,dashed,noscale,pane)=>{if(!pts||!pts.length)return;const o={color,lineWidth:w,lineStyle:dashed?2:0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false};if(noscale)o.autoscaleInfoProvider=()=>null;const s=ch.addSeries(L.LineSeries,o,pane||0);const seen=new Set();s.setData(pts.filter(p=>{if(seen.has(p.time))return false;seen.add(p.time);return true}).sort((a,b)=>a.time<b.time?-1:1));return s};
+  const dark=document.documentElement.dataset.theme!=='light',fix=c=>{if(!c||c[0]!=='#'||c.length<7)return c;const v=parseInt(c.slice(1,7),16),l=(0.299*(v>>16)+0.587*((v>>8)&255)+0.114*(v&255));return dark&&l<70?'#E5E7EB':!dark&&l>215?'#374151':c};
+  const line=(pts,color,w,dashed,noscale,pane)=>{if(!pts||!pts.length)return;color=fix(color);const o={color,lineWidth:w,lineStyle:dashed?2:0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false};if(noscale)o.autoscaleInfoProvider=()=>null;const s=ch.addSeries(L.LineSeries,o,pane||0);const seen=new Set();s.setData(pts.filter(p=>{if(seen.has(p.time))return false;seen.add(p.time);return true}).sort((a,b)=>a.time<b.time?-1:1));return s};
   const ser=k=>(D.ind[k]||[]).map((v,i)=>v==null?null:{time:times[i],value:v}).filter(Boolean);
-  line(ser('EMA20'),'#3B82F6',1.3,false,true);line(ser('EMA50')||[],'#F59E0B',1.3,false,true);line(ser('SMA50'),'#F59E0B',1.3,false,true);line(ser('SMA200'),'#94A3B8',1.8,false,true);
+  line(ser('EMA20'),'#3B82F6',1,false,true);line(ser('EMA50')||[],'#F59E0B',1.3,false,true);line(ser('SMA50'),'#F59E0B',1.3,false,true);line(ser('SMA200'),'#94A3B8',1.8,false,true);
   const sp=spec||{},idx=d=>times.indexOf(d);
-  (sp.lines||[]).forEach(l=>{let p1={time:l.p1[0],value:l.p1[1]},p2={time:l.p2[0],value:l.p2[1]};if(l.extend){const i1=idx(l.p1[0]),i2=idx(l.p2[0]);if(i1>=0&&i2>i1){const m=(l.p2[1]-l.p1[1])/(i2-i1),n=times.length-1;p2={time:times[n],value:l.p1[1]+m*(n-i1)}}}line([p1,p2],l.color||'#3B82F6',l.width||2,l.dashed,true)});
-  (sp.polys||[]).forEach(pl=>line(pl.pts.map(p=>({time:p[0],value:p[1]})),pl.color||'#F97316',pl.width||2,pl.dashed,true));
-  (sp.levels||[]).forEach(v=>candle.createPriceLine({price:v.price,color:v.color,lineWidth:1,lineStyle:v.dashed===false?0:2,axisLabelVisible:true,title:(v.title||'').replace(/\s[\d.,]+$/,'')}));
-  if(sp.markers&&sp.markers.length)L.createSeriesMarkers(candle,sp.markers.filter(m=>times.includes(m.time)));
+  const tset=new Set(times);(sp.lines||[]).forEach(l=>{if(!tset.has(l.p1[0])&&!(typeof l.p1[0]==='number'))return;let p1={time:l.p1[0],value:l.p1[1]},p2={time:l.p2[0],value:l.p2[1]};if(l.extend){const i1=idx(l.p1[0]),i2=idx(l.p2[0]);if(i1>=0&&i2>i1){const m=(l.p2[1]-l.p1[1])/(i2-i1),n=times.length-1;p2={time:times[n],value:l.p1[1]+m*(n-i1)}}}line([p1,p2],l.color||'#3B82F6',Math.max(2,l.width||2),l.dashed,true)});
+  (sp.polys||[]).forEach(pl=>line(pl.pts.map(p=>({time:p[0],value:p[1]})).filter(p=>tset.has(p.time)),pl.color||'#F97316',Math.max(2,pl.width||2),pl.dashed,true));
+  (sp.levels||[]).filter(v=>!/^POC/.test(v.title||'')).forEach(v=>candle.createPriceLine({price:v.price,color:fix(v.color),lineWidth:1,lineStyle:v.dashed===false?0:2,axisLabelVisible:true,title:(v.title||'').replace(/\s[\d.,]+$/,'')}));
+  if(sp.markers&&sp.markers.length)L.createSeriesMarkers(candle,sp.markers.filter(m=>tset.has(m.time)).map(m=>{const o={time:m.time,position:m.position,shape:m.shape,color:fix(m.color),text:m.text||''};if(m.size)o.size=m.size;if(m.price!=null)o.price=m.price;return o}));
   const vs=ch.addSeries(L.HistogramSeries,{priceFormat:{type:'volume'},priceLineVisible:false,lastValueVisible:false},1);vs.setData(bars.map(b=>({time:b[0],value:b[5],color:b[4]>=b[1]?'rgba(38,166,154,.45)':'rgba(239,83,80,.45)'})));
   const rs=ch.addSeries(L.LineSeries,{color:'#A78BFA',lineWidth:1.4,priceLineVisible:false},2);rs.setData(ser('RSI'));[70,30].forEach(p=>rs.createPriceLine({price:p,color:'#475569',lineWidth:1,lineStyle:2,axisLabelVisible:false}));
   const hi=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false},3);hi.setData((D.ind.HIST||[]).map((v,i)=>v==null?null:{time:times[i],value:v,color:v>=0?'#26a69a':'#ef5350'}).filter(Boolean));line(ser('MACD'),'#3B82F6',1.1,false,false,3);line(ser('SIG'),'#F97316',1.1,false,false,3);
@@ -282,12 +310,67 @@ function bindPF(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
   on('pfstock',()=>{const t=pfEdit.t;openStock(t,S.longterm.members.find(m=>m.t===t))});
   const nf=$('#ntfy');if(nf)nf.onchange=()=>store.set('ntfy',nf.value.trim());
   on('ntgen',()=>{const a=new Uint8Array(9);crypto.getRandomValues(a);store.set('ntfy','piyasa-'+[...a].map(b=>(b%36).toString(36)).join(''));render()});
-  on('nttest',async()=>{const tp=store.get('ntfy','');if(!tp)return toast('Önce konu oluştur');try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:tp,title:'Piyasa',message:'Test bildirimi: arka plan bildirimleri çalışıyor.',tags:['white_check_mark']})});toast(r.ok?'Gönderildi – ntfy uygulamasına bak':'Hata '+r.status)}catch(e){toast('Bağlantı hatası')}});
+  on('nttest',async()=>{const tp=store.get('ntfy','');if(!tp)return toast('Önce konu oluştur');try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:tp,title:'Double Scream',message:'Test bildirimi: arka plan bildirimleri çalışıyor.',tags:['white_check_mark']})});toast(r.ok?'Gönderildi – ntfy uygulamasına bak':'Hata '+r.status)}catch(e){toast('Bağlantı hatası')}});
   on('sync',()=>syncPF(false));}
 function pfButton(){const t=detail.t,x=PF().find(p=>p.t===t),b=$('#pfa');if(!b)return;b.textContent=x?'✓ Portföyde – düzenle':'＋ Portföye ekle';
   b.onclick=()=>x?pfOpen(x.id):pfNew(t,detail.kind==='trade'?detail.w:detail.lt?'uzun':null)}
+// ---------- tema ----------
+function applyTheme(t){store.set('theme',t);let x=t;if(t==='auto')x=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=x;
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=x==='light'?'#FFFFFF':'#0A0A0A'}
+// ---------- üyelik (kayıtlar sahibin anahtarıyla şifrelenir; yalnız sahibi okuyabilir) ----------
+const GH=`https://api.github.com/repos/${REPO}`,RAW=`https://raw.githubusercontent.com/${REPO}/main/docs/`;let OWNER=null;
+const ghH=()=>({Authorization:'Bearer '+store.get('ghtok',''),Accept:'application/vnd.github+json'});
+async function loadOwner(){for(const u of [RAW+'owner.json?'+Math.floor(Date.now()/3e5),'owner.json?'+Date.now()]){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.pk){OWNER=j;return}}}catch(e){}}}
+const isOwner=()=>!!store.get('ownerSK','');
+async function sendMember(rec){if(!OWNER?.pk||typeof ghSeal!=='function')return false;try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:OWNER.topic,message:ghSeal(JSON.stringify(rec),OWNER.pk)})});return r.ok}catch(e){return false}}
+async function gate(){await loadOwner();const g=$('#gate');
+  const pend=store.get('memberPending',null);if(pend&&await sendMember(pend))store.set('memberPending',null);
+  if(!OWNER?.pk||isOwner()||store.get('member',null)){g.hidden=true;return}
+  const mode=gate.mode||'kayit';
+  g.innerHTML=`<div class="in"><div class="logo">${$('#logo').innerHTML}</div><h1>DOUBLE SCREAM</h1><div class="tag2">ABD hisse senedi analizi · günlük / haftalık / aylık işlemler</div>
+  <div class="seg"><button data-gm="kayit" class="${mode==='kayit'?'on':''}">Üye ol</button><button data-gm="giris" class="${mode==='giris'?'on':''}">Giriş yap</button></div>
+  ${mode==='kayit'?`<label>Ad soyad</label><input id="g_n" autocomplete="name"><label>E-posta</label><input id="g_e" type="email" autocomplete="email" inputmode="email"><label>Telefon (isteğe bağlı)</label><input id="g_p" type="tel" autocomplete="tel" inputmode="tel">
+  <label class="chk"><input type="checkbox" id="g_ok"><span>Bilgilerimin yalnız uygulama sahibiyle paylaşılmasını kabul ediyorum. Bilgiler şifreli saklanır, başka kimse göremez.</span></label>`
+  :`<label>E-posta</label><input id="g_e" type="email" autocomplete="email" inputmode="email"><div class="note">Bu cihazda daha önce üye olmadıysan aynı e-postayla giriş yapabilirsin.</div>`}
+  <button class="btn" id="g_go">${mode==='kayit'?'Üye ol ve devam et':'Giriş yap'}</button><p class="note">Yatırım tavsiyesi değildir. Analizler eğitim ve bilgi amaçlıdır.</p></div>`;
+  g.hidden=false;g.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{gate.mode=b.dataset.gm;gate()});
+  $('#g_go').onclick=async()=>{const v=id=>($('#'+id)?.value||'').trim(),e=v('g_e');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return toast('Geçerli bir e-posta gir');
+    if(mode==='kayit'){if(v('g_n').length<3)return toast('Adını soyadını yaz');if(!$('#g_ok').checked)return toast('Onay kutusunu işaretle')}
+    const rec={type:mode,name:v('g_n'),email:e.toLowerCase(),phone:v('g_p'),ts:new Date().toISOString(),dev:(navigator.platform||'')+' · '+(navigator.language||'')};
+    $('#g_go').disabled=true;const ok=await sendMember(rec);if(!ok)store.set('memberPending',rec);
+    store.set('member',{name:rec.name,email:rec.email,ts:rec.ts});g.hidden=true;toast(rec.name?`Hoş geldin, ${rec.name.split(' ')[0]}`:'Hoş geldin')}}
+async function ownerCheck(){const r=await fetch(GH,{headers:ghH()});if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();if(!j.permissions?.admin)throw new Error('bu anahtar depo sahibine ait değil');return true}
+async function ownerInit(){try{await ownerCheck();const k=dsKeyPair(),a=new Uint8Array(10);crypto.getRandomValues(a);
+  const o={pk:k.pk,topic:'ds-uye-'+[...a].map(b=>(b%36).toString(36)).join(''),created:new Date().toISOString()};
+  let sha;const g=await fetch(GH+'/contents/docs/owner.json',{headers:ghH()});if(g.ok)sha=(await g.json()).sha;
+  const r=await fetch(GH+'/contents/docs/owner.json',{method:'PUT',headers:ghH(),body:JSON.stringify({message:'Üyelik anahtarı',content:btoa(JSON.stringify(o)),sha})});
+  if(!r.ok)throw new Error('kaydedilemedi '+r.status+' (anahtara Contents: Read and write yetkisi ver)');
+  store.set('ownerSK',k.sk);store.set('ownerPK',k.pk);OWNER=o;toast('Üyelik başlatıldı. Yedek anahtarı sakla!');render()}catch(e){toast(e.message)}}
+async function ownerRestore(){const sk=($('#osk')?.value||'').trim();if(!sk)return toast('Yedek anahtarı yapıştır');await loadOwner();if(!OWNER)return toast('owner.json bulunamadı');
+  try{await ownerCheck()}catch(e){return toast(e.message)}store.set('ownerSK',sk);store.set('ownerPK',OWNER.pk);toast('Yönetici anahtarı yüklendi');render()}
+let MEMBERS=null;
+async function loadMembers(){const sk=store.get('ownerSK',''),pk=store.get('ownerPK','')||OWNER?.pk;if(!sk||!pk)return;const raw=[];
+  try{const r=await fetch(RAW+'members.jsonl?'+Date.now(),{cache:'no-store'});if(r.ok)(await r.text()).split('\n').forEach(l=>{try{const j=JSON.parse(l);raw.push({id:j.id,time:j.time,c:j.c})}catch(e){}})}catch(e){}
+  try{if(OWNER?.topic){const r=await fetch(`https://ntfy.sh/${OWNER.topic}/json?poll=1&since=12h`);if(r.ok)(await r.text()).split('\n').forEach(l=>{try{const j=JSON.parse(l);if(j.event==='message')raw.push({id:j.id,time:j.time,c:j.message})}catch(e){}})}}catch(e){}
+  const seen=new Set(),by={};raw.forEach(x=>{if(seen.has(x.id))return;seen.add(x.id);const t=dsOpen(x.c,pk,sk);if(!t)return;let m;try{m=JSON.parse(t)}catch(e){return}
+    const k=(m.email||'').toLowerCase();if(!k)return;const o=by[k]||(by[k]={email:k,name:'',phone:'',first:m.ts,last:m.ts,logins:0,dev:''});
+    if(m.name)o.name=m.name;if(m.phone)o.phone=m.phone;if(m.ts<o.first)o.first=m.ts;if(m.ts>o.last){o.last=m.ts;o.dev=m.dev||o.dev}o.logins++});
+  MEMBERS=Object.values(by).sort((a,b)=>b.first.localeCompare(a.first));if(view==='settings')render()}
+function membersHTML(){if(!isOwner())return `<div class="note">Üyeliği başlatmak ya da üye listesini görmek için GitHub anahtarın (depo sahibi; <b>Contents: Read and write</b> yetkisi) aşağıdaki “Analizi şimdi çalıştır” alanında kayıtlı olmalı.</div>
+  ${OWNER?`<label>Yedek yönetici anahtarı</label><input id="osk" placeholder="yedek anahtar"><button class="btn sec" id="orestore">Anahtarı yükle</button><div class="note">Üyelik zaten başlatılmış. Başka cihazda yönetici olmak için yedek anahtarı yapıştır.</div>`:''}
+  <button class="btn sec" id="oinit">${OWNER?'Yeni anahtar oluştur (eski kayıtlar okunamaz)':'Üyeliği başlat'}</button>`;
+  const L=MEMBERS;return `<div class="lv"><span>Toplam üye</span><span><b>${L?L.length:'…'}</b></span></div>
+  ${L?L.map(m=>`<div class="log"><b>${esc(m.name||'—')}</b> · ${esc(m.email)}${m.phone?' · '+esc(m.phone):''}<br><small class="mt">kayıt ${new Date(m.first).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${m.logins} giriş · ${esc(m.dev||'')}</small></div>`).join('')||'<div class="note">Henüz üye yok.</div>':'<div class="note">Yükleniyor…</div>'}
+  <div class="grid2"><button class="btn sec" id="mref">Yenile</button><button class="btn sec" id="mcsv">CSV indir</button></div>
+  <label style="margin-top:10px;display:block">Yedek yönetici anahtarı (gizli tut)</label><input readonly value="${esc(store.get('ownerSK',''))}" onclick="this.select()"><div class="note">Bu anahtar olmadan üye listesi açılamaz. Kopyalayıp güvenli bir yere kaydet.</div>`}
+function bindOwner(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};on('oinit',ownerInit);on('orestore',ownerRestore);on('mref',()=>{MEMBERS=null;render();loadMembers()});
+  on('mcsv',()=>{const L=MEMBERS||[],q=x=>'"'+String(x??'').replace(/"/g,'""')+'"',csv='ad,eposta,telefon,kayit,son_giris,giris_sayisi\n'+L.map(m=>[m.name,m.email,m.phone,m.first,m.last,m.logins].map(q).join(',')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='double-scream-uyeler.csv';a.click()});
+  document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);render()})}
 // ---------- başlat ----------
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(view==='settings'||view==='detail')view='home';if(view==='pfedit')view='port';
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S){lastREST={};live();const age=Date.now()-new Date(S.built.replace('Z',':00Z'));if(age>2*3600e3)load()}});
-load();
+$('#hlogo').innerHTML=$('#logo').innerHTML;matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(store.get('theme','dark')==='auto')applyTheme('auto')});
+gate();load();
