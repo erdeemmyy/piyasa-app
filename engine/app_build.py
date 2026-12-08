@@ -9,6 +9,7 @@ import wl_chart, ts_feat, wl_status as WS
 from wl_engine import ind
 from wl_fund import fscore, ETF
 from etf_map import ETF_UNIV
+import trade_engine as TE, longterm
 OUT=sys.argv[1] if len(sys.argv)>1 else '../docs/data'
 CUT=sys.argv[2] if len(sys.argv)>2 else (dt.datetime.utcnow()-dt.timedelta(hours=1)).strftime('%Y-%m-%d')
 os.makedirs(OUT+'/t',exist_ok=True)
@@ -66,8 +67,58 @@ for t,r in R.items():
                  fund=dict(src=f.get('src'),Q=Q.to_dict('records') if isinstance(Q,pd.DataFrame) else [],fd=d,ext=EXT.get(t),fcf_ttm=f.get('fcf_ttm')))
         json.dump(clean(det),open(f'{OUT}/t/{t}.json','w'),ensure_ascii=False,separators=(',',':'))
     except Exception as e: print('detay hatası',t,e)
+# ---------- kısa vadeli işlem pencereleri ----------
+D1=pd.read_pickle('wl_1h.pkl') if os.path.exists('wl_1h.pkl') else {}
+os.makedirs(OUT+'/tf',exist_ok=True)
+def bars_json(df,intraday):
+    tf=(lambda i:int(i.timestamp())) if intraday else (lambda i:i.strftime('%Y-%m-%d'))
+    v=df.iloc[-160:]
+    return dict(bars=[[tf(i),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()],
+                ind={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','EMA50','RSI','MACD','SIG','HIST')},intraday=intraday)
+W={'gunluk':[],'haftalik':[],'aylik':[]}
+for t,r in R.items():
+    if 'fd' not in r or t not in D: continue
+    try:
+        dd=TE.ind(D[t][D[t].index<CUT]); wk=TE.ind(dd.resample('W-FRI').agg({'Open':'first','High':'max','Low':'min','Close':'last','Volume':'sum'}).dropna())
+        h1=TE.ind(D1[t]) if t in D1 else None; h4=TE.ind(TE.to4h(D1[t])) if t in D1 else None
+        tr_d,tr_w=TE.trend(dd),TE.trend(wk); tr_4=TE.trend(h4) if h4 is not None else 0
+        cand=[]
+        if h1 is not None: cand+= [('gunluk',s_,h1,True) for s_ in TE.setup(h1,tr_4,1.5,'1 saatlik')]
+        if h4 is not None: cand+= [('haftalik',s_,h4,True) for s_ in TE.setup(h4,tr_d,1.8,'4 saatlik')]
+        for s_ in TE.setup(dd,tr_w,2.0,'günlük'):
+            if (s_['side']=='LONG' and tr_4>0) or (s_['side']=='SHORT' and tr_4<0): s_['score']+=5; s_['why']+=' · 4 saatlik teyit'
+            elif (s_['side']=='LONG' and tr_4<0) or (s_['side']=='SHORT' and tr_4>0): s_['why']+=' · 4 saatlik henüz ters (zamanlama bekle)'
+            cand.append(('aylik',s_,dd,False))
+        for win,s_,df,intra in cand:
+            if r['src']=='etf' and s_['side']!='LONG': continue
+            if r['src']=='makro' and t not in ('QQQ','SPY','GLD','SLV','BTC-USD'): continue
+            s_.update(t=t,src=r['src'],under=r.get('under',''),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=False)
+            W[win].append(s_)
+            fn=f"{OUT}/tf/{win}_{t}.json"
+            if not os.path.exists(fn): json.dump(clean(bars_json(df,intra)),open(fn,'w'),separators=(',',':'))
+    except Exception as e: print('trade hatası',t,e)
+TR={}
+for win,L in W.items():
+    L.sort(key=lambda s:(-s['score'],-s['rr']))
+    stock=[s for s in L if s['src'] not in ('etf',)]
+    TR[win]=dict(long=[s for s in stock if s['side']=='LONG'][:15],short=[s for s in stock if s['side']=='SHORT'][:12],etf=[s for s in L if s['src']=='etf'][:10])
+keep={f"{w}_{s['t']}.json" for w,d in TR.items() for k in d for s in d[k]}
+for fn in os.listdir(OUT+'/tf'):
+    if fn not in keep: os.remove(f"{OUT}/tf/{fn}")
+# ---------- uzun vade alım listesi ----------
+LT=longterm.update(R,EXT,today=CUT,force=os.environ.get('LT_FORCE')=='1')
+ltm=[]
+for t,m in LT['members'].items():
+    r=R.get(t); 
+    if not r: continue
+    d=r.get('fd') or {}; e=EXT.get(t) or {}; f=F.get(t) or {}
+    ltm.append(dict(t=t,src=r['src'],cls=r['cls'],close=r['price'],added=m['added'],price_add=m['price_add'],zones=m['zones'],targets=m['targets'],stop=m['stop'],why=m['why'],
+                    fs=r.get('fs'),tscore=r['tscore'],mtf=r['ts']['mtf'],yoy=d.get('yoy'),om=d.get('om'),gm=d.get('gm'),pe=d.get('pe'),ps=d.get('ps'),pfcf=d.get('pfcf'),mcap=d.get('mcap'),
+                    fpe=e.get('fpe'),pt=e.get('pt'),cons=e.get('cons'),n=e.get('n'),fsrc=f.get('src')))
+ltm.sort(key=lambda x:-(x['fs'] or 0))
+riskl=[x for x in rows if x.get('risk')]
 qq=D['QQQ'].dropna(); qq=qq[qq.index<CUT]
 regime=dict(qqq=qq.Close.iloc[-1],s50=qq.Close.rolling(50).mean().iloc[-1],s200=qq.Close.rolling(200).mean().iloc[-1])
-summ=dict(built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows)
+summ=dict(built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
 json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
-print('yazıldı:',len(rows),'satır,',len(macro),'makro')
+print('yazıldı:',len(rows),'satır,',len(macro),'makro ·',{w:{k:len(v) for k,v in d.items()} for w,d in TR.items()},'· uzun vade',len(ltm))

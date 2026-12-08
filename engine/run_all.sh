@@ -1,8 +1,13 @@
 #!/bin/bash
-# GitHub Actions: veri -> analiz -> temel veri (SEC) -> uygulama verisi (docs/data)
+# GitHub Actions: günlük + 1 saatlik veri -> analiz -> temel veri (SEC) -> işlem pencereleri + uzun vade listesi -> docs/data
 set -e; cd "$(dirname "$0")"
 CUT=$(TZ=Europe/Istanbul date +%F)
 python wl_data.py
 python run_an.py $CUT
+python wl_data_intraday.py
 python wl_fund.py || echo "temel veri güncellenemedi, önbellek kullanılıyor"
 python app_build.py ../docs/data $CUT
+if [ -n "$GITHUB_ACTIONS" ]; then   # uzun vade listesi ve temel veri önbelleği kalıcı olsun
+  git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+  git add longterm.json wl_fund.pkl ext_mult.json 2>/dev/null && git commit -qm "Uzun vade listesi / temel veri güncellendi" && git push -q || true
+fi

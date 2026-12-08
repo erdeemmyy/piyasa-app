@@ -17,15 +17,15 @@
 <body>
 <header id="top">
   <div class="brand"><span class="logo">◆</span><div><b>Piyasa</b><small id="stamp">yükleniyor…</small></div></div>
-  <div class="live" id="livebadge" title="Canlı fiyat">● canlı kapalı</div>
+  <div style="display:flex;gap:8px;align-items:center"><div class="live" id="livebadge" title="Canlı fiyat">● canlı kapalı</div><button id="gear" class="gear">⚙</button></div>
 </header>
 <main id="view"></main>
 <nav id="tabs">
   <button data-v="home" class="on"><i>⌂</i>Özet</button>
-  <button data-v="cats"><i>☰</i>Kategoriler</button>
-  <button data-v="alarm"><i>⏰</i>Alarm</button>
-  <button data-v="search"><i>⌕</i>Ara</button>
-  <button data-v="settings"><i>⚙</i>Ayarlar</button>
+  <button data-v="gunluk"><i>⏱</i>Günlük</button>
+  <button data-v="haftalik"><i>◷</i>Haftalık</button>
+  <button data-v="aylik"><i>▦</i>Aylık</button>
+  <button data-v="uzun"><i>◆</i>Uzun vade</button>
 </nav>
 <div id="toast"></div>
 <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
