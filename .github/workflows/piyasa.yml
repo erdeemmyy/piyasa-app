@@ -1,0 +1,59 @@
+name: Piyasa
+on:
+  push:
+    paths: ['.github/workflows/piyasa.yml']
+  schedule:
+    - cron: '41 4 * * 2-6'    # 07:41 TR – sabah (kapanmış mumlar)
+    - cron: '35 21 * * 1-5'   # 00:35 TR – gün sonu (ABD kapanışından sonra)
+  workflow_dispatch:
+    inputs:
+      paket:
+        description: 'Motor paketi (Google Drive dosya ID) – yalnız güncelleme için'
+        required: false
+        default: ''
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: piyasa
+  cancel-in-progress: false
+jobs:
+  analiz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Motoru kur / güncelle
+        run: |
+          ID="${{ github.event.inputs.paket }}"
+          if [ -z "$ID" ] && [ ! -f engine/run_all.sh ]; then ID="156Ltltle1GsJPjX5Rz_TsOP_l9H5YMKV"; fi
+          if [ -n "$ID" ]; then
+            curl -sSL -o paket.tgz "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" || curl -sSL -o paket.tgz "https://drive.google.com/uc?export=download&id=$ID&confirm=t"
+            tar xzf paket.tgz && rm paket.tgz
+            git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+            git add -A engine docs README.md .gitignore && git commit -m "Motor kuruldu/güncellendi" && git push || true
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Paketler
+        run: pip install -q yfinance pandas numpy requests
+      - name: Analiz
+        run: bash engine/run_all.sh
+      - name: Temel veri önbelleğini kaydet
+        run: |
+          git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+          git add engine/wl_fund.pkl engine/ext_mult.json && git commit -m "Temel veri güncellendi" && git push || true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  yayin:
+    needs: analiz
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
