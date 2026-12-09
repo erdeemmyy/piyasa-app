@@ -79,3 +79,4 @@ input,select{width:100%;background:var(--card2);border:1px solid var(--line);col
 @keyframes sl{from{transform:translateX(28px);opacity:.3}to{transform:none;opacity:1}}@keyframes sr{from{transform:translateX(-28px);opacity:.3}to{transform:none;opacity:1}}
 #view.sl{animation:sl .22s ease-out}#view.sr{animation:sr .22s ease-out}
 .row.cpf{border-left:3px solid var(--gold)}.sbar{display:inline-block;width:46px;height:6px;border-radius:3px;background:var(--card2);vertical-align:middle;margin-left:4px;overflow:hidden}.sbar i{display:block;height:100%}
+.tag.sm{color:var(--gold)}
