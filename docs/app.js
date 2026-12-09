@@ -5,8 +5,8 @@ const FH_SYM={'BTC-USD':'BINANCE:BTCUSDT'};
 const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let S=null, ALL={}, LIVE={}, view=store.get('view2','home'), side=store.get('side','long'), detail=null, chartObj=null, dirty=false;
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=v=>v==null||isNaN(v)?'—':Number(v).toLocaleString('tr-TR',{minimumFractionDigits:v>=1000?1:2,maximumFractionDigits:v>=1000?1:2});
-const pct=(v,d=2)=>v==null||isNaN(v)?'':`<span class="${v>0?'up':v<0?'dn':'mt'}">${v>0?'+':''}${v.toLocaleString('tr-TR',{maximumFractionDigits:d,minimumFractionDigits:d})}%</span>`;
+const fmt=v=>v==null||isNaN(v)?'—':Number(v).toLocaleString(LOC,{minimumFractionDigits:v>=1000?1:2,maximumFractionDigits:v>=1000?1:2});
+const pct=(v,d=2)=>v==null||isNaN(v)?'':`<span class="${v>0?'up':v<0?'dn':'mt'}">${v>0?'+':''}${v.toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:d})}%</span>`;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3500)}
 const price=(t,fb)=>LIVE[t]?.p ?? fb ?? ALL[t]?.close;
 const arrows=m=>m?['d','w','m'].map(k=>`<span class="${m[k]>0?'up':m[k]<0?'dn':'mt'}">${m[k]>0?'↑':m[k]<0?'↓':'→'}</span>`).join(''):'';
@@ -34,7 +34,7 @@ async function load(){
   ALL={};[...S.macro,...S.rows].forEach(r=>ALL[r.t]=r);
   Object.values(S.trades).forEach(w=>Object.values(w).flat().forEach(s=>{if(!ALL[s.t])ALL[s.t]={t:s.t,src:s.src,close:s.close,under:s.under,name:s.name}}));
   const b=new Date(S.built.replace('Z',':00Z'));
-  $('#stamp').textContent=`analiz ${S.close_date.split('-').reverse().slice(0,2).join('.')} · ${b.toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`;
+  $('#stamp').textContent=`analiz ${S.close_date.split('-').reverse().slice(0,2).join('.')} · ${b.toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`;
   render(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t)));
 }
 // ---------- canlı fiyat ----------
@@ -44,6 +44,7 @@ function wanted(){const w=new Set(PF().map(x=>x.t));(S?S.macro:[]).forEach(m=>w.
   if(detail)w.add(detail.t);
   if(WIN[view]){const d=S.trades[view];[...d.long,...d.short,...d.etf].forEach(s=>w.add(s.t))}
   if(view==='uzun')S.longterm.members.forEach(m=>w.add(m.t));
+  if(view==='cpf')((S.claude_pf||{}).members||[]).forEach(m=>w.add(m.t));
   if(view==='risk')['gunluk','haftalik','aylik'].forEach(k=>(S.trades[k].risk||[]).forEach(s=>w.add(s.t)));
   if(view==='home'){const qv=store.get('q','');if(qv)searchHits(qv).forEach(t=>w.add(t))}
   if(view==='home'){(S.risk||[]).slice(0,10).forEach(r=>w.add(r.t));['gunluk','haftalik','aylik'].forEach(k=>S.trades[k].long.slice(0,3).forEach(s=>w.add(s.t)))}
@@ -73,7 +74,7 @@ function levelsFor(t){const L=[];['gunluk','haftalik','aylik'].forEach(w=>Object
   const m=S.longterm.members.find(x=>x.t===t);if(m){m.zones.forEach((z,i)=>L.push([`Uzun vade A${i+1}`,z[0]]));L.push(['Uzun vade stop',m.stop])}return L}
 function alerts(t,a,b){if(!store.get('notifAll',false)||!S)return;const day=new Date().toDateString(),seen=store.get('seen',{});
   levelsFor(t).forEach(([lab,lv])=>{if((a-lv)*(b-lv)<0){const k=t+lab+day;if(seen[k])return;seen[k]=1;store.set('seen',seen);notify('Phantom Finance alarmı',`${t}: ${lab} ${fmt(lv)} ${b>lv?'yukarı':'aşağı'} geçildi (şimdi ${fmt(b)})`,k)}})}
-function notify(title,msg,tag){toast(msg);if('Notification'in window&&Notification.permission==='granted'){try{navigator.serviceWorker?.getRegistration().then(g=>g?g.showNotification(title,{body:msg,icon:'icon-192.png',tag}):new Notification(title,{body:msg}))}catch(e){}}}
+function notify(title,msg,tag){title=tr(title);msg=tr(msg);toast(msg);if('Notification'in window&&Notification.permission==='granted'){try{navigator.serviceWorker?.getRegistration().then(g=>g?g.showNotification(title,{body:msg,icon:'icon-192.png',tag}):new Notification(title,{body:msg}))}catch(e){}}}
 // ---------- satırlar ----------
 function tradeRow(s,w,rk){const r=ALL[s.t]||s,p=price(s.t,s.close),[a,why,c]=tradeStatus(s,p),ch=LIVE[s.t]?.pc?(p/LIVE[s.t].pc-1)*100:(p/s.close-1)*100;
   return `<div class="row ${rk?'rk-'+w:rowCls(s)}" data-tr="${w}|${esc(s.t)}|${s.side}"><div class="puan" style="color:${s.side==='LONG'?'var(--g)':'var(--r)'}">${Math.min(100,Math.round(s.score))}</div>
@@ -98,8 +99,8 @@ function ltRow(m){const p=price(m.t,m.close),[a,why,c]=ltStatus(m,p),up=m.target
 function render(soft){if(!S)return;const y=soft?window.scrollY:0,v=$('#view');
   if(soft&&view==='home'&&$('#q')){$('#sres').innerHTML=sresHTML();$('#hbody').innerHTML=hbodyHTML();bind();return}
   if(soft&&view==='port'&&$('#pfl')){$('#pfl').innerHTML=pfListHTML();bind();return}
-  v.innerHTML=view==='news'?newsViewHTML():view==='risk'?riskHTML():view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():'';
-  bind();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(b.dataset.v==='trade'&&TRG.includes(view))))}
+  v.innerHTML=view==='cpf'?cpfHTML():view==='news'?newsViewHTML():view==='risk'?riskHTML():view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():'';
+  bind();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(b.dataset.v==='trade'&&TRG.includes(view))||(b.dataset.v==='uzun'&&view==='cpf')))}
 function homeHTML(){const R=S.regime,q=price('QQQ',R.qqq),reg=q>R.s200?(q>R.s50?['LONG ağırlık','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['TEMKİNLİ','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['SHORT ağırlık','var(--r)','QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.'];
   return `<input id="q" type="search" placeholder="Hisse ara (ör. NVDA)" value="${esc(store.get('q',''))}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="sres">${sresHTML()}</div><div id="hbody">${hbodyHTML()}</div>`}
 function searchHits(qv){const Q=qv.trim().toUpperCase();if(!Q)return[];const k=Object.keys(ALL);return [...k.filter(t=>t.startsWith(Q)),...k.filter(t=>!t.startsWith(Q)&&(t.includes(Q)||(ALL[t].name||'').toUpperCase().includes(Q)))].slice(0,15)}
@@ -126,25 +127,50 @@ function riskHTML(){const f=store.get('rkf','hepsi'),W3=['gunluk','haftalik','ay
   <div class="chips"><button class="chip ${f==='hepsi'?'on':''}" data-rkf="hepsi">Hepsi</button>${W3.map(k=>`<button class="chip ${k} ${f===k?'on':''}" data-rkf="${k}">${WIN[k].t}<b>${n(k)}</b></button>`).join('')}</div>
   ${sel.map(k=>`<div class="sec" style="color:var(--rk${W3.indexOf(k)+1})">${WIN[k].t} <span style="text-transform:none;letter-spacing:0;font-weight:400">· ${WIN[k].s.split(' · ')[0]}</span></div>${(S.trades[k].risk||[]).map(s=>tradeRow(s,k,true)).join('')||'<div class="empty">Bu pencerede riskli kurulum yok</div>'}`).join('')}
   <p class="note">Renkler: <b style="color:var(--rk1)">turuncu = günlük</b> (1 saatlik mumlar) · <b style="color:var(--rk2)">pembe = haftalık</b> (4 saatlik) · <b style="color:var(--rk3)">mor = aylık</b> (günlük + 4 saatlik). Bu hisseler normal listelerde yer almaz. Yüksek risk ölçütü: günlük ATR ≥ %4,5 ya da ATR ≥ %3 ile birlikte piyasa değeri < 5 Mr$ veya zarar. Pozisyonu küçük tut, stopa mutlaka uy. Yatırım tavsiyesi değildir.</p>`}
+const LTG=['uzun','cpf'];
+function ltsub(){const n=(S.claude_pf||{}).members?.length||0;return `<div class="subtabs">${[['uzun','Uzun vade listesi',S.longterm.members.length],['cpf','Claude portföyü',n]].map(([k,l,c])=>`<button data-lsub="${k}" class="${k===view?'on':''}">${l}<small>${c}</small></button>`).join('')}</div>`}
+function cpfHTML(){const C=S.claude_pf;if(!C||!C.members||!C.members.length)return ltsub()+'<div class="empty">Claude portföyü bir sonraki analizde oluşturulacak.</div>';
+  const L=C.members,f=(x,d=1)=>x==null||isNaN(x)?'—':Number(x).toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:d});
+  const ret=L.reduce((a,m)=>a+m.weight/100*(price(m.t,m.close)/m.price_add-1),0)*100,bp=b=>{const r=ALL[b];const b0=C.bench&&C.bench[b];return b0==null?null:C.bench[b]};
+  const sec={};L.forEach(m=>sec[m.sector||'Enerji']=(sec[m.sector||'Enerji']||0)+m.weight);
+  const act=m=>{const p=price(m.t,m.close),a=(m.buys||[]).map(x=>x[0]);if(m.metrics.iv&&p>1.3*m.metrics.iv)return['KADEMELİ SAT','Fiyat içsel değerin %30 üstünde.',O];
+    if(p<=m.stop_review)return['GÖZDEN GEÇİR',`Alımdan %25 düştü (${fmt(m.stop_review)}): tezi yeniden kontrol et.`,R_];
+    if(a.length&&p<=a[0]*1.015)return['KADEMELİ AL',`A1 ${fmt(a[0])} bölgesinde: ikinci 1/3 alınabilir.`,G];
+    if(!m.above200)return['BEKLE / 1/3 AL',`200 günlük ortalamanın altında; ilk 1/3 ile başla, A1 ${a[0]?fmt(a[0]):'—'} için bekle.`,O];
+    return['1/3 AL',`İlk 1/3 şimdi; kalan 2/3 bir sonraki bilançoda tez doğrulanınca ve A1 ${a[0]?fmt(a[0]):'—'} civarında.`,G]};
+  const bar=(v,c)=>`<span class="sbar"><i style="width:${v}%;background:${c}"></i></span>`;
+  return `${ltsub()}<h2>Claude portföyü <small>10 hisse · geleceğin sektörleri · ucuz kalmış ve kaliteli</small></h2>
+  <div class="grid2" style="margin-bottom:10px"><div class="kpi"><small>Portföy (${(C.created||'').split('-').reverse().join('.')} → bugün)</small><b>${pct(ret,1)}</b></div><div class="kpi"><small>S&P 500 / Nasdaq-100 aynı dönem</small><b style="font-size:16px">${pct(C.bench?.SPY,1)} / ${pct(C.bench?.QQQ,1)}</b></div></div>
+  <div class="chips">${Object.entries(sec).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="chip">${esc(k)}<b>%${f(v,0)}</b></span>`).join('')}</div>
+  ${L.map(m=>{const p=price(m.t,m.close),[a,why,c]=act(m),x=m.metrics,s=m.score||{};return `<div class="row cpf" data-t="${esc(m.t)}"><div class="puan" style="color:var(--gold)">${Math.round(s.total||0)}</div>
+    <div class="tk"><b>${esc(m.t)}</b><small>${esc(m.sector||'')}</small><small>ağırlık %${f(m.weight,1)}</small></div>
+    <div class="mid"><div class="act" style="color:${c}">${esc(a)}</div><div class="why">${esc(why)}</div></div>
+    <div class="px"><b>${fmt(p)}</b><small>${pct((p/m.price_add-1)*100,1)}</small><small class="mt">alış ${fmt(m.price_add)}</small></div>
+    <div class="lvls full"><span>F/K <b>${f(x.pe)}</b></span><span>FD/FAVÖK <b>${f(x.eve)}</b></span><span>FCF verimi <b>%${f(x.fcfy)}</b></span><span>PEG <b>${f(x.peg,2)}</b></span><span>ROE <b>%${f(x.roe,0)}</b></span><span>Gelir YoY <b>%${f(x.yoy,0)}</b></span>${x.mos!=null?`<span>Güvenlik marjı <b>%${f(x.mos,0)}</b></span>`:''}</div>
+    <div class="lvls full scores"><span>Değer ${bar(s.V,'#60A5FA')}</span><span>Kalite ${bar(s.Q,'#22C55E')}</span><span>Büyüme ${bar(s.G,'#C084FC')}</span><span>Sağlamlık ${bar(s.S,'#F59E0B')}</span></div>
+    <div class="lvls full"><span>A1 <b>${m.buys&&m.buys[0]?fmt(m.buys[0][0]):'—'}</b></span><span>A2 <b>${m.buys&&m.buys[1]?fmt(m.buys[1][0]):'—'}</b></span><span>Gözden geçir <b>${fmt(m.stop_review)}</b></span>${x.iv?`<span>İçsel değer <b>${fmt(x.iv)}</b></span>`:''}</div></div>`}).join('')}
+  <div class="sec">Son değişiklikler</div><div class="card">${(C.log||[]).slice(0,15).map(x=>`<div class="log">${x.date.split('-').reverse().join('.')} · <b class="${x.action==='EKLENDİ'?'add':'rem'}">${x.action}</b> <b>${esc(x.t)}</b> (${fmt(x.price)}) – ${esc(x.reason)}</div>`).join('')}</div>
+  <p class="note">Seçim: geleceğin sektörlerinden (çip, yazılım, bellek, donanım, uzay/savunma, robotik, biyoteknoloji, sağlık, temiz enerji/nükleer) ${C.ncand} uygun aday; zorunlu filtreler: piyasa değeri ≥ 2 Mr$, pozitif kâr ve FCF, gelir büyümesi ≥ %8, borç taşınabilir, fiyat 200 günlüğün %80’i üstünde. Birleşik skor: Değer %30 (FD/FAVÖK, FCF verimi, F/K, PEG, DCF güvenlik marjı) · Kalite %30 (ROE, brüt ve faaliyet marjı, FCF dönüşümü) · Büyüme %25 · Sağlamlık %15; sektör içi sıralama. Sektör başına en fazla 3 hisse, ağırlık %7–%13. Alım kademeli (1/3 şimdi, 1/3 bilanço sonrası, 1/3 düşüşte). Satış yalnız tez bozulunca, fiyat içsel değeri %30 aşınca ya da daha iyi aday çıkınca; ayda bir gözden geçirilir. DCF basit bir tahmindir. Yatırım tavsiyesi değildir.</p>`}
 function ltHTML(){const L=S.longterm;
-  return `<h2>Uzun vade alım <small>haftada bir değerlendirilir · son: ${(L.last_eval||'').split('-').reverse().join('.')}</small></h2>
+  return `${ltsub()}<h2>Uzun vade alım <small>haftada bir değerlendirilir · son: ${(L.last_eval||'').split('-').reverse().join('.')}</small></h2>
   ${L.members.map(ltRow).join('')||'<div class="empty">Liste boş</div>'}
   <div class="sec">Son değişiklikler</div><div class="card">${L.log.slice(0,20).map(x=>`<div class="log">${x.date.split('-').reverse().join('.')} · <b class="${x.action==='EKLENDİ'?'add':'rem'}">${x.action}</b> <b>${esc(x.t)}</b> (${fmt(x.price)}) – ${esc(x.reason)}</div>`).join('')||'<div class="note">Henüz değişiklik yok</div>'}</div>
   <p class="note">Ekleme: temel skor ≥ 60 (veya ≥ 50 ve gelir büyümesi ≥ %20), fiyat 200 günlük ortalamanın %85’i üstünde, alım kademesinde, teyitli ayı formasyonu yok. Çıkarma (her gün kontrol): stop altında kapanış, en üst hedefe ulaşma veya temel skorun 40 altına düşmesi. Kademe ağırlığı A1 %40 · A2 %35 · A3 %25.</p>`}
 function setHTML(){const np='Notification'in window?Notification.permission:'yok';
-  const th=store.get('theme','dark');if(isOwner()&&!MEMBERS)setTimeout(loadMembers,0);
+  const th=store.get('theme','dark'),lg=store.get('lang','tr');
   return `<button class="back" id="bk">‹ Geri</button><h2>Görünüm</h2><div class="card"><div class="themes"><button class="dk ${th==='dark'?'on':''}" data-theme-set="dark">Siyah</button><button class="lt ${th==='light'?'on':''}" data-theme-set="light">Beyaz</button><button class="${th==='auto'?'on':''}" data-theme-set="auto" style="background:var(--card2);color:var(--txt)">Sistem</button></div></div>
+  <h2>Dil / Language</h2><div class="card"><div class="themes"><button class="${lg==='tr'?'on':''}" data-lang="tr" style="background:var(--card2);color:var(--txt)">Türkçe</button><button class="${lg==='en'?'on':''}" data-lang="en" style="background:var(--card2);color:var(--txt)">English</button></div></div>
   <h2>Canlı fiyat</h2><div class="card"><label>Finnhub API anahtarı</label><input id="fh" value="${esc(key())}" placeholder="finnhub.io ücretsiz anahtar"><div class="note">Yalnız bu telefonda saklanır. Fiyatlar açılışta anında çekilir, seans içinde akar; piyasa kapalıyken dakikada bir tazelenir.</div></div>
   <h2>Bildirimler</h2><div class="card"><div class="lv"><span>Portföy alarmları (hedef · stop · alım noktası)</span><span><input type="checkbox" id="nt" ${store.get('notif',true)?'checked':''} style="width:auto;margin:0"></span></div><div class="lv"><span>Tüm analiz seviyeleri (çok bildirim)</span><span><input type="checkbox" id="nta" ${store.get('notifAll',false)?'checked':''} style="width:auto;margin:0"></span></div><div class="note">İzin: ${np}. Uygulama açıkken anında bildirir. iPhone’da uygulamayı Ana Ekran’dan açmalısın.</div><button class="btn sec" id="np">Bildirim izni ver</button></div>
   <h2>Uygulama kapalıyken bildirim</h2><div class="card"><div class="note">Portföyün GitHub’a şifreli gizli değişken (secret) olarak kaydedilir; GitHub her 15 dakikada fiyatları kontrol eder ve <b>ntfy</b> uygulamasına bildirim yollar.</div>
   <label>ntfy konusu</label><input id="ntfy" value="${esc(store.get('ntfy',''))}" placeholder="piyasa-…"><div class="grid2"><button class="btn sec" id="ntgen">Konu oluştur</button><button class="btn sec" id="nttest">Test bildirimi</button></div>
   <div class="note">GitHub anahtarına ek olarak <b>Secrets: Read and write</b> yetkisi gerekir (aşağıdaki alan).</div><button class="btn" id="sync">Portföyü GitHub’a gönder</button><div class="note">Son gönderim: ${esc(store.get('synced','—'))}</div></div>
   <h2>Analizi şimdi çalıştır</h2><div class="card"><div class="note">GitHub’da analizi başlatır (~15 dk). Bu depoya yetkili GitHub anahtarı: <b>Actions</b>, <b>Secrets</b> ve <b>Contents</b> için “Read and write”.</div><input id="gh" value="${esc(store.get('ghtok',''))}" placeholder="github_pat_…"><button class="btn" id="run">Analizi başlat</button></div>
-  <h2>Üyeler <small>yalnız sen görürsün</small></h2><div class="card">${membersHTML()}</div>
-  <button class="btn sec" id="reload">Veriyi yenile</button>${store.get('member',null)?`<button class="btn sec" id="logout">Çıkış yap (${esc(store.get('member').email)})</button>`:''}<p class="note">Yöntem: J. J. Murphy + çoklu zaman dilimi, çapalı VWAP, hacim profili, mum formasyonları. Temel veri SEC EDGAR. Grafik: TradingView Lightweight Charts. Yatırım tavsiyesi değildir.</p>`}
+  <button class="btn sec" id="reload">Veriyi yenile</button><p class="note">Yöntem: J. J. Murphy + çoklu zaman dilimi, çapalı VWAP, hacim profili, mum formasyonları. Temel veri SEC EDGAR. Grafik: TradingView Lightweight Charts. Yatırım tavsiyesi değildir.</p>`}
 function bind(){
   document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;store.set('side',side);render()});
   bindRows(document);
+  document.querySelectorAll('[data-lsub]').forEach(b=>b.onclick=()=>go(b.dataset.lsub,b.dataset.lsub==='cpf'?1:-1));
   document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{const a=TRG.indexOf(view),z=TRG.indexOf(b.dataset.sub);go(b.dataset.sub,z>a?1:-1)});
   document.querySelectorAll('[data-nwf]').forEach(b=>b.onclick=()=>{store.set('nwf',b.dataset.nwf);render()});
   document.querySelectorAll('[data-rkf]').forEach(b=>b.onclick=()=>{store.set('rkf',b.dataset.rkf);render()});
@@ -162,7 +188,7 @@ function bindRows(root){
   root.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>openStock(e.dataset.t));
   root.querySelectorAll('[data-lt]').forEach(e=>e.onclick=()=>openStock(e.dataset.lt,S.longterm.members.find(m=>m.t===e.dataset.lt)));
   root.querySelectorAll('[data-pfadd]').forEach(e=>e.onclick=()=>pfNew(e.dataset.pfadd));}
-function go(v,dir){if(v==='trade')v=store.get('tradeWin','gunluk');if(TRG.includes(v))store.set('tradeWin',v);view=v;if(v!=='settings'&&v!=='pfedit')store.set('view2',v);detail=null;if(chartObj){chartObj.remove();chartObj=null}render();if(dir){const el=$('#view');el.classList.remove('sl','sr');void el.offsetWidth;el.classList.add(dir>0?'sl':'sr')}resub()}
+function go(v,dir){if(v==='trade')v=store.get('tradeWin','gunluk');if(v==='uzun'&&!dir&&store.get('ltWin','uzun')==='cpf'&&view!=='uzun')v='cpf';if(v==='uzun'||v==='cpf')store.set('ltWin',v);if(TRG.includes(v))store.set('tradeWin',v);view=v;if(v!=='settings'&&v!=='pfedit')store.set('view2',v);detail=null;if(chartObj){chartObj.remove();chartObj=null}render();if(dir){const el=$('#view');el.classList.remove('sl','sr');void el.offsetWidth;el.classList.add(dir>0?'sl':'sr')}resub()}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v)); $('#gear').onclick=()=>go('settings');
 // ---------- detay sayfaları ----------
 let candle=null,lastBar=null,curD=null;
@@ -178,7 +204,7 @@ async function openStock(t,lt){detail={kind:'stock',t,lt};shell();pfButton();hea
   draw({bars:curD.bars,ind:{...curD.ind,EMA50:null},intraday:false},curD.spec);body()}
 function head(){if(!detail||!$('#dh'))return;const t=detail.t,r=ALL[t]||{},p=price(t,detail.s?.close);
   const px=PF().find(x=>x.t===t);const [a,why,c]=detail.kind==='trade'?tradeStatus(detail.s,p):detail.lt?ltStatus(detail.lt,p):ALL[t]?general(r,p):px?pfStatus(px,p):['—','Analiz verisi yok',Gr];
-  const lv=LIVE[t]?`canlı ${new Date(LIVE[t].ts).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}`:'son kapanış';
+  const lv=LIVE[t]?`canlı ${new Date(LIVE[t].ts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}`:'son kapanış';
   $('#dh').innerHTML=`<div class="detail-h"><div><h1>${esc(r.name||t)}</h1><div class="sub">${esc(r.sector||detail.s?.sector||'')}${r.sector||detail.s?.sector?' · ':''}${esc(r.cls||'')}${r.under?' · '+esc(r.under):''} · ZD ${arrows(r.mtf||detail.s?.mtf)}</div></div><div><div class="big">${fmt(p)}</div><div class="sub" style="text-align:right">${LIVE[t]?.pc?pct((p/LIVE[t].pc-1)*100):''} · ${lv}</div></div></div>
   <div class="now" style="border-color:${c};background:${c}18"><b style="color:${c}">ŞİMDİ: ${esc(a)}</b><p>${esc(why)}</p></div>`}
 function body(){const b=$('#dbody');if(!b)return;b.className='';b.innerHTML=sections(curD,ALL[detail.t]||{},detail.lt,true);liveNews(detail.t)}
@@ -198,6 +224,8 @@ function analystHTML(D,p){const a=D.an||{},e=(D.fund||{}).ext||{},mean=a.mean??e
   if(a.firms&&a.firms.length)h+=`<table style="margin-top:8px"><tr><th>Tarih</th><th style="text-align:left">Kurum</th><th>Not</th><th>Hedef</th></tr>${a.firms.map(f=>`<tr><td>${f.date.split('-').reverse().slice(0,2).join('.')}</td><td style="text-align:left">${esc(f.firm)}</td><td>${esc(f.to||'')}</td><td>${f.pt?fmt(f.pt):'—'}${f.ptact==='Raises'?' <span class="up">↑</span>':f.ptact==='Lowers'?' <span class="dn">↓</span>':''}</td></tr>`).join('')}</table>`;
   return h||'<div class="note" style="margin:4px 0">Analist verisi yok (ETF ya da kapsam dışı).</div>'}
 function sections(D,r,lt,plan){let h='';const p=price(detail.t),d=x=>`<small class="mt"> ${pct((x/p-1)*100,1)}</small>`;
+  const cm=((S.claude_pf||{}).members||[]).find(m=>m.t===detail.t);
+  if(plan&&cm)h+=`<div class="dsec">Claude portföyü tezi</div><div class="card"><b style="color:var(--gold)">Ağırlık %${cm.weight} · skor ${Math.round(cm.score?.total||0)}</b><p class="why" style="-webkit-line-clamp:12;margin:6px 0">${esc(cm.thesis)}</p><b style="font-size:13px">Tezi bozacak durumlar</b><ul class="tx">${(cm.breakers||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   if(plan){h+='<div class="dsec">Plan</div>';
     if(lt)h+=`<div class="card"><b style="color:var(--gold)">Uzun vade planı</b><div class="note">${esc(lt.why)} · eklendi ${lt.added.split('-').reverse().join('.')} (${fmt(lt.price_add)})</div>${lt.zones.map((z,i)=>`<div class="lv"><span><b>A${i+1}</b> ${esc((z[1]||'').slice(0,34))}</span><span>${fmt(z[0])}${d(z[0])}</span></div>`).join('')}${lt.targets.map((x,i)=>`<div class="lv"><span><b>Hedef ${i+1}</b></span><span>${fmt(x)}${d(x)}</span></div>`).join('')}<div class="lv"><span><b style="color:var(--r)">Stop</b></span><span>${fmt(lt.stop)}${d(lt.stop)}</span></div></div>`;
     if(r.swing){const s=r.swing;h+=`<div class="card"><b>Günlük swing ${s.side}</b> <span class="mt">· ${esc(s.why)}</span>${[['Giriş',s.entry],['Stop',s.stop],['H1',s.t1],['H2',s.t2]].map(([l,v])=>`<div class="lv"><span>${l}</span><span>${fmt(v)}${d(v)}</span></div>`).join('')}</div>`}
@@ -213,7 +241,7 @@ function sections(D,r,lt,plan){let h='';const p=price(detail.t),d=x=>`<small cla
   h+=`<div class="dsec">Haberler</div><div class="card" style="padding:4px 14px"><div id="newsbox">${newsHTML(D.news)||'<div class="note">Haber bulunamadı.</div>'}</div></div><div class="note" id="newssrc">Kaynak: Yahoo Finance / Google News · analiz anında</div>`;
   return h+'<p class="note">Yatırım tavsiyesi değildir.</p>'}
 function draw(D,spec){const el=$('#chart');if(chartObj){chartObj.remove();chartObj=null}const L=LightweightCharts;
-  const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();const ch=L.createChart(el,{autoSize:true,layout:{background:{color:cv('--chartbg')},textColor:cv('--axis'),fontFamily:"'IBM Plex Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif",fontSize:11,panes:{separatorColor:cv('--line')}},grid:{vertLines:{color:cv('--grid')},horzLines:{color:cv('--grid')}},rightPriceScale:{borderColor:cv('--line')},timeScale:{borderColor:cv('--line'),rightOffset:4,timeVisible:!!D.intraday},localization:{locale:'tr-TR'},crosshair:{mode:0}});
+  const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();const ch=L.createChart(el,{autoSize:true,layout:{background:{color:cv('--chartbg')},textColor:cv('--axis'),fontFamily:"'IBM Plex Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif",fontSize:11,panes:{separatorColor:cv('--line')}},grid:{vertLines:{color:cv('--grid')},horzLines:{color:cv('--grid')}},rightPriceScale:{borderColor:cv('--line')},timeScale:{borderColor:cv('--line'),rightOffset:4,timeVisible:!!D.intraday},localization:{locale:LOC},crosshair:{mode:0}});
   chartObj=ch;const bars=D.bars,times=bars.map(b=>b[0]);
   candle=ch.addSeries(L.CandlestickSeries,{upColor:'#26a69a',downColor:'#ef5350',borderVisible:false,wickUpColor:'#26a69a',wickDownColor:'#ef5350',priceLineVisible:false});
   candle.setData(bars.map(b=>({time:b[0],open:b[1],high:b[2],low:b[3],close:b[4]})));const lb=bars.at(-1);lastBar={time:lb[0],open:lb[1],high:lb[2],low:lb[3],close:lb[4]};
@@ -224,8 +252,8 @@ function draw(D,spec){const el=$('#chart');if(chartObj){chartObj.remove();chartO
   const sp=spec||{},idx=d=>times.indexOf(d);
   const tset=new Set(times);(sp.lines||[]).forEach(l=>{if(!tset.has(l.p1[0])&&!(typeof l.p1[0]==='number'))return;let p1={time:l.p1[0],value:l.p1[1]},p2={time:l.p2[0],value:l.p2[1]};if(l.extend){const i1=idx(l.p1[0]),i2=idx(l.p2[0]);if(i1>=0&&i2>i1){const m=(l.p2[1]-l.p1[1])/(i2-i1),n=times.length-1;p2={time:times[n],value:l.p1[1]+m*(n-i1)}}}line([p1,p2],l.color||'#3B82F6',Math.max(2,l.width||2),l.dashed,true)});
   (sp.polys||[]).forEach(pl=>line(pl.pts.map(p=>({time:p[0],value:p[1]})).filter(p=>tset.has(p.time)),pl.color||'#F97316',Math.max(2,pl.width||2),pl.dashed,true));
-  (sp.levels||[]).filter(v=>!/^POC/.test(v.title||'')).forEach(v=>candle.createPriceLine({price:v.price,color:fix(v.color),lineWidth:1,lineStyle:v.dashed===false?0:2,axisLabelVisible:true,title:(v.title||'').replace(/\s[\d.,]+$/,'')}));
-  if(sp.markers&&sp.markers.length)L.createSeriesMarkers(candle,sp.markers.filter(m=>tset.has(m.time)).map(m=>{const o={time:m.time,position:m.position,shape:m.shape,color:fix(m.color),text:m.text||''};if(m.size)o.size=m.size;if(m.price!=null)o.price=m.price;return o}));
+  (sp.levels||[]).filter(v=>!/^(POC|A[23]\b|S[23]\b|Stop \(çizgi|Hedef \(tam)/.test(v.title||'')).forEach(v=>candle.createPriceLine({price:v.price,color:fix(v.color),lineWidth:1,lineStyle:v.dashed===false?0:2,axisLabelVisible:true,title:tr(v.title||'').replace(/\s[\d.,]+$/,'')}));
+  if(sp.markers&&sp.markers.length)L.createSeriesMarkers(candle,sp.markers.filter(m=>tset.has(m.time)).map(m=>{const o={time:m.time,position:m.position,shape:m.shape,color:fix(m.color),text:tr(m.text||'')};if(m.size)o.size=m.size;if(m.price!=null)o.price=m.price;return o}));
   const vs=ch.addSeries(L.HistogramSeries,{priceFormat:{type:'volume'},priceLineVisible:false,lastValueVisible:false},1);vs.setData(bars.map(b=>({time:b[0],value:b[5],color:b[4]>=b[1]?'rgba(38,166,154,.45)':'rgba(239,83,80,.45)'})));
   const rs=ch.addSeries(L.LineSeries,{color:'#A78BFA',lineWidth:1.4,priceLineVisible:false},2);rs.setData(ser('RSI'));[70,30].forEach(p=>rs.createPriceLine({price:p,color:'#475569',lineWidth:1,lineStyle:2,axisLabelVisible:false}));
   const hi=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false},3);hi.setData((D.ind.HIST||[]).map((v,i)=>v==null?null:{time:times[i],value:v,color:v>=0?'#26a69a':'#ef5350'}).filter(Boolean));line(ser('MACD'),'#3B82F6',1.1,false,false,3);line(ser('SIG'),'#F97316',1.1,false,false,3);
@@ -302,7 +330,7 @@ async function syncPF(quiet){const tok=store.get('ghtok',''),topic=store.get('nt
     const kr=await fetch(`https://api.github.com/repos/${REPO}/actions/secrets/public-key`,{headers:h}),k=await kr.json();if(!k.key)throw new Error('anahtar '+kr.status);
     const r=await fetch(`https://api.github.com/repos/${REPO}/actions/secrets/PORTFOLIO`,{method:'PUT',headers:h,body:JSON.stringify({encrypted_value:ghSeal(body,k.key),key_id:k.key_id})});
     if(r.status!==201&&r.status!==204)throw new Error(String(r.status));
-    store.set('synced',new Date().toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}));if(!quiet)toast('Portföy GitHub’a gönderildi');if(view==='settings')render()}
+    store.set('synced',new Date().toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}));if(!quiet)toast('Portföy GitHub’a gönderildi');if(view==='settings')render()}
   catch(e){toast('GitHub’a gönderilemedi ('+e.message+'). Anahtarın Secrets yetkisini kontrol et.')}}
 function bindPF(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
   document.querySelectorAll('[data-pf]').forEach(e=>e.onclick=()=>pfOpen(e.dataset.pf));
@@ -344,7 +372,7 @@ async function loadPFNews(T){const todo=T.filter(t=>!PFN[t]);if(!todo.length)ret
   V.addEventListener('touchstart',e=>{if(detail||e.touches.length>1||e.target.closest('#chart,.chips,input,select,table')){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   V.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
     if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6||Date.now()-t0>700)return;const d=dx<0?1:-1;
-    if(TRG.includes(view)){const k=TRG.indexOf(view)+d;if(k>=0&&k<TRG.length){store.set('swHint',store.get('swHint',0)+1);go(TRG[k],d)}}
+    if(view==='uzun'&&d>0)go('cpf',1);else if(view==='cpf'&&d<0)go('uzun',-1);else if(TRG.includes(view)){const k=TRG.indexOf(view)+d;if(k>=0&&k<TRG.length){store.set('swHint',store.get('swHint',0)+1);go(TRG[k],d)}}
     else if(view==='news'){const N=['piyasa','hisse','port'],k=N.indexOf(store.get('nwf','piyasa'))+d;if(k>=0&&k<N.length){store.set('nwf',N[k]);render();const el=$('#view');el.classList.remove('sl','sr');void el.offsetWidth;el.classList.add(d>0?'sl':'sr')}}},{passive:true})})();
 // ---------- tema ----------
 function applyTheme(t){store.set('theme',t);let x=t;if(t==='auto')x=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=x;
@@ -353,24 +381,33 @@ function applyTheme(t){store.set('theme',t);let x=t;if(t==='auto')x=matchMedia('
 const GH=`https://api.github.com/repos/${REPO}`,RAW=`https://raw.githubusercontent.com/${REPO}/main/docs/`;let OWNER=null;
 const ghH=()=>({Authorization:'Bearer '+store.get('ghtok',''),Accept:'application/vnd.github+json'});
 async function loadOwner(){for(const u of [RAW+'owner.json?'+Math.floor(Date.now()/3e5),'owner.json?'+Date.now()]){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.pk){OWNER=j;return}}}catch(e){}}}
-const isOwner=()=>!!store.get('ownerSK','');
-async function sendMember(rec){if(!OWNER?.pk||typeof ghSeal!=='function')return false;try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:OWNER.topic,message:ghSeal(JSON.stringify(rec),OWNER.pk)})});return r.ok}catch(e){return false}}
-async function gate(){await loadOwner();const g=$('#gate');
-  const pend=store.get('memberPending',null);if(pend&&await sendMember(pend))store.set('memberPending',null);
-  if(!OWNER?.pk||isOwner()||store.get('member',null)){g.hidden=true;return}
-  const mode=gate.mode||'kayit';
+const hasSK=()=>!!store.get('ownerSK',''),isOwner=()=>hasSK()||!!store.get('ownerOK',false);
+const tfetch=(u,o={},ms=8000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
+async function sendMember(rec){if(!OWNER?.pk||typeof ghSeal!=='function')return false;try{const r=await tfetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:OWNER.topic,message:ghSeal(JSON.stringify(rec),OWNER.pk)})});return r.ok}catch(e){return false}}
+async function gate(){const g=$('#gate');g.hidden=true;return;if(!OWNER)await loadOwner();
+  const pend=store.get('memberPending',null);if(pend)sendMember(pend).then(ok=>{if(ok)store.set('memberPending',null)});
+  if(!OWNER?.pk||OWNER.gate===false||isOwner()||store.get('member',null)){g.hidden=true;return}
+  const mode=gate.mode||'kayit',em=`<label>E-posta</label><input id="g_e" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false">`;
   g.innerHTML=`<div class="in"><div class="logo">${$('#logo').innerHTML}</div><div class="tag2">ABD hisse senedi analizi · günlük / haftalık / aylık işlemler</div>
-  <div class="seg"><button data-gm="kayit" class="${mode==='kayit'?'on':''}">Üye ol</button><button data-gm="giris" class="${mode==='giris'?'on':''}">Giriş yap</button></div>
-  ${mode==='kayit'?`<label>Ad soyad</label><input id="g_n" autocomplete="name"><label>E-posta</label><input id="g_e" type="email" autocomplete="email" inputmode="email"><label>Telefon (isteğe bağlı)</label><input id="g_p" type="tel" autocomplete="tel" inputmode="tel">
-  <label class="chk"><input type="checkbox" id="g_ok"><span>Bilgilerimin yalnız uygulama sahibiyle paylaşılmasını kabul ediyorum. Bilgiler şifreli saklanır, başka kimse göremez.</span></label>`
-  :`<label>E-posta</label><input id="g_e" type="email" autocomplete="email" inputmode="email"><div class="note">Bu cihazda daha önce üye olmadıysan aynı e-postayla giriş yapabilirsin.</div>`}
-  <button class="btn" id="g_go">${mode==='kayit'?'Üye ol ve devam et':'Giriş yap'}</button><p class="note">Yatırım tavsiyesi değildir. Analizler eğitim ve bilgi amaçlıdır.</p></div>`;
-  g.hidden=false;g.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{gate.mode=b.dataset.gm;gate()});
-  $('#g_go').onclick=async()=>{const v=id=>($('#'+id)?.value||'').trim(),e=v('g_e');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return toast('Geçerli bir e-posta gir');
-    if(mode==='kayit'){if(v('g_n').length<3)return toast('Adını soyadını yaz');if(!$('#g_ok').checked)return toast('Onay kutusunu işaretle')}
-    const rec={type:mode,name:v('g_n'),email:e.toLowerCase(),phone:v('g_p'),ts:new Date().toISOString(),dev:(navigator.platform||'')+' · '+(navigator.language||'')};
-    $('#g_go').disabled=true;const ok=await sendMember(rec);if(!ok)store.set('memberPending',rec);
+  <div class="seg"><button data-gm="kayit" class="${mode==='kayit'?'on':''}">Üye ol</button><button data-gm="giris" class="${mode==='giris'?'on':''}">Giriş yap</button><button data-gm="yonetici" class="${mode==='yonetici'?'on':''}">Yönetici</button></div>
+  ${mode==='kayit'?`<label>Ad soyad</label><input id="g_n" autocomplete="name" autocapitalize="words">${em}<label>Telefon (isteğe bağlı)</label><input id="g_p" type="tel" autocomplete="tel" inputmode="tel">
+  <div class="chk" id="g_okrow"><span class="box" id="g_ok" role="checkbox" aria-checked="false"></span><span>Bilgilerimin yalnız uygulama sahibiyle paylaşılmasını kabul ediyorum. Bilgiler şifreli saklanır, başka kimse göremez.</span></div>`
+  :mode==='giris'?`${em}<div class="note">Daha önce üye olduysan e-postanla giriş yap.</div>`
+  :`<label>Yedek yönetici anahtarı</label><input id="g_sk" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Üyeliği başlatırken verilen anahtar"><div class="note" style="margin:0 0 8px">ya da</div><label>GitHub anahtarı (github_pat_…)</label><input id="g_tok" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…"><div class="note">Uygulamanın sahibi sensen buradan girersin; üyelik ekranı sana bir daha çıkmaz.</div>`}
+  <div id="g_err" class="gerr"></div><button class="btn" id="g_go">${mode==='kayit'?'Üye ol ve devam et':mode==='giris'?'Giriş yap':'Yönetici girişi'}</button><p class="note">Yatırım tavsiyesi değildir. Analizler eğitim ve bilgi amaçlıdır.</p></div>`;
+  g.hidden=false;g.scrollTop=0;g.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{gate.mode=b.dataset.gm;gate()});
+  const okr=$('#g_okrow');if(okr)okr.onclick=()=>{const b=$('#g_ok'),on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);b.classList.toggle('on',on);const e=$('#g_err');if(e)e.style.display='none'};
+  const err=m=>{const e=$('#g_err');e.textContent=m;e.style.display=m?'block':'none'};
+  $('#g_go').onclick=async()=>{const v=id=>($('#'+id)?.value||'').trim(),btn=$('#g_go');err('');
+    if(mode==='yonetici'){const sk=v('g_sk'),tok=v('g_tok');if(!sk&&!tok)return err('Yedek anahtarı ya da GitHub anahtarını yapıştır.');
+      btn.disabled=true;btn.textContent='Kontrol ediliyor…';
+      if(sk){if(typeof dsPub==='function'&&dsPub(sk)===OWNER.pk){store.set('ownerSK',sk);store.set('ownerPK',OWNER.pk);g.hidden=true;toast('Yönetici olarak giriş yapıldı');return}
+        if(!tok){btn.disabled=false;btn.textContent='Yönetici girişi';return err('Bu yedek anahtar eşleşmedi. GitHub anahtarıyla dene.')}}
+      store.set('ghtok',tok);try{await ownerCheck();store.set('ownerOK',true);g.hidden=true;toast('Yönetici olarak giriş yapıldı')}catch(e){btn.disabled=false;btn.textContent='Yönetici girişi';err('Giriş olmadı: '+e.message)}return}
+    const e=v('g_e').toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return err('Geçerli bir e-posta gir (ör. ad@gmail.com).');
+    if(mode==='kayit'){if(v('g_n').length<3)return err('Adını ve soyadını yaz.');if($('#g_ok').getAttribute('aria-checked')!=='true')return err('Devam etmek için onay kutusuna dokun.')}
+    const rec={type:mode,name:v('g_n'),email:e,phone:v('g_p'),ts:new Date().toISOString(),dev:(navigator.platform||'')+' · '+(navigator.language||'')};
+    btn.disabled=true;btn.textContent='Gönderiliyor…';const ok=await sendMember(rec);if(!ok)store.set('memberPending',rec);
     store.set('member',{name:rec.name,email:rec.email,ts:rec.ts});g.hidden=true;toast(rec.name?`Hoş geldin, ${rec.name.split(' ')[0]}`:'Hoş geldin')}}
 async function ownerCheck(){const r=await fetch(GH,{headers:ghH()});if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();if(!j.permissions?.admin)throw new Error('bu anahtar depo sahibine ait değil');return true}
 async function ownerInit(){try{await ownerCheck();const k=dsKeyPair(),a=new Uint8Array(10);crypto.getRandomValues(a);
@@ -380,7 +417,7 @@ async function ownerInit(){try{await ownerCheck();const k=dsKeyPair(),a=new Uint
   if(!r.ok)throw new Error('kaydedilemedi '+r.status+' (anahtara Contents: Read and write yetkisi ver)');
   store.set('ownerSK',k.sk);store.set('ownerPK',k.pk);OWNER=o;toast('Üyelik başlatıldı. Yedek anahtarı sakla!');render()}catch(e){toast(e.message)}}
 async function ownerRestore(){const sk=($('#osk')?.value||'').trim();if(!sk)return toast('Yedek anahtarı yapıştır');await loadOwner();if(!OWNER)return toast('owner.json bulunamadı');
-  try{await ownerCheck()}catch(e){return toast(e.message)}store.set('ownerSK',sk);store.set('ownerPK',OWNER.pk);toast('Yönetici anahtarı yüklendi');render()}
+  if(!(typeof dsPub==='function'&&dsPub(sk)===OWNER.pk)){try{await ownerCheck()}catch(e){return toast('Anahtar eşleşmedi')}}store.set('ownerSK',sk);store.set('ownerPK',OWNER.pk);toast('Yönetici anahtarı yüklendi');render()}
 let MEMBERS=null;
 async function loadMembers(){const sk=store.get('ownerSK',''),pk=store.get('ownerPK','')||OWNER?.pk;if(!sk||!pk)return;const raw=[];
   try{const r=await fetch(RAW+'members.jsonl?'+Date.now(),{cache:'no-store'});if(r.ok)(await r.text()).split('\n').forEach(l=>{try{const j=JSON.parse(l);raw.push({id:j.id,time:j.time,c:j.c})}catch(e){}})}catch(e){}
@@ -389,16 +426,19 @@ async function loadMembers(){const sk=store.get('ownerSK',''),pk=store.get('owne
     const k=(m.email||'').toLowerCase();if(!k)return;const o=by[k]||(by[k]={email:k,name:'',phone:'',first:m.ts,last:m.ts,logins:0,dev:''});
     if(m.name)o.name=m.name;if(m.phone)o.phone=m.phone;if(m.ts<o.first)o.first=m.ts;if(m.ts>o.last){o.last=m.ts;o.dev=m.dev||o.dev}o.logins++});
   MEMBERS=Object.values(by).sort((a,b)=>b.first.localeCompare(a.first));if(view==='settings')render()}
-function membersHTML(){if(!isOwner())return `<div class="note">Üyeliği başlatmak ya da üye listesini görmek için GitHub anahtarın (depo sahibi; <b>Contents: Read and write</b> yetkisi) aşağıdaki “Analizi şimdi çalıştır” alanında kayıtlı olmalı.</div>
+function membersHTML(){if(!hasSK())return `<div class="note">Üyeliği başlatmak ya da üye listesini görmek için GitHub anahtarın (depo sahibi; <b>Contents: Read and write</b> yetkisi) aşağıdaki “Analizi şimdi çalıştır” alanında kayıtlı olmalı.</div>
   ${OWNER?`<label>Yedek yönetici anahtarı</label><input id="osk" placeholder="yedek anahtar"><button class="btn sec" id="orestore">Anahtarı yükle</button><div class="note">Üyelik zaten başlatılmış. Başka cihazda yönetici olmak için yedek anahtarı yapıştır.</div>`:''}
   <button class="btn sec" id="oinit">${OWNER?'Yeni anahtar oluştur (eski kayıtlar okunamaz)':'Üyeliği başlat'}</button>`;
   const L=MEMBERS;return `<div class="lv"><span>Toplam üye</span><span><b>${L?L.length:'…'}</b></span></div>
-  ${L?L.map(m=>`<div class="log"><b>${esc(m.name||'—')}</b> · ${esc(m.email)}${m.phone?' · '+esc(m.phone):''}<br><small class="mt">kayıt ${new Date(m.first).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${m.logins} giriş · ${esc(m.dev||'')}</small></div>`).join('')||'<div class="note">Henüz üye yok.</div>':'<div class="note">Yükleniyor…</div>'}
+  ${L?L.map(m=>`<div class="log"><b>${esc(m.name||'—')}</b> · ${esc(m.email)}${m.phone?' · '+esc(m.phone):''}<br><small class="mt">kayıt ${new Date(m.first).toLocaleString(LOC,{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${m.logins} giriş · ${esc(m.dev||'')}</small></div>`).join('')||'<div class="note">Henüz üye yok.</div>':'<div class="note">Yükleniyor…</div>'}
   <div class="grid2"><button class="btn sec" id="mref">Yenile</button><button class="btn sec" id="mcsv">CSV indir</button></div>
+  <div class="lv" style="margin-top:8px"><span>Üyelik ekranı zorunlu</span><span><input type="checkbox" id="ogate" ${OWNER&&OWNER.gate===false?'':'checked'} style="width:auto;margin:0"></span></div><div class="note">Kapatırsan uygulama herkese üyeliksiz açılır (değişiklik ~5 dk içinde yansır; GitHub anahtarı gerekir).</div>
   <label style="margin-top:10px;display:block">Yedek yönetici anahtarı (gizli tut)</label><input readonly value="${esc(store.get('ownerSK',''))}" onclick="this.select()"><div class="note">Bu anahtar olmadan üye listesi açılamaz. Kopyalayıp güvenli bir yere kaydet.</div>`}
-function bindOwner(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};on('oinit',ownerInit);on('orestore',ownerRestore);on('mref',()=>{MEMBERS=null;render();loadMembers()});
+function bindOwner(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};const og=$('#ogate');if(og)og.onchange=async()=>{try{await ownerCheck();const g=await fetch(GH+'/contents/docs/owner.json',{headers:ghH()});const j=await g.json();const o2={...OWNER,gate:og.checked};
+    const r=await fetch(GH+'/contents/docs/owner.json',{method:'PUT',headers:ghH(),body:JSON.stringify({message:'Üyelik ekranı '+(og.checked?'açık':'kapalı'),content:btoa(JSON.stringify(o2)),sha:j.sha})});if(!r.ok)throw new Error('kaydedilemedi '+r.status);OWNER=o2;toast('Üyelik ekranı '+(og.checked?'açıldı':'kapatıldı'))}catch(e){og.checked=!og.checked;toast(e.message)}};on('oinit',ownerInit);on('orestore',ownerRestore);on('mref',()=>{MEMBERS=null;render();loadMembers()});
   on('mcsv',()=>{const L=MEMBERS||[],q=x=>'"'+String(x??'').replace(/"/g,'""')+'"',csv='ad,eposta,telefon,kayit,son_giris,giris_sayisi\n'+L.map(m=>[m.name,m.email,m.phone,m.first,m.last,m.logins].map(q).join(',')).join('\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='phantom-finance-uyeler.csv';a.click()});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{store.set('lang',b.dataset.lang);location.reload()});
   document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeSet);render()})}
 // ---------- başlat ----------
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

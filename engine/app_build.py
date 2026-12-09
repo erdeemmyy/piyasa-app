@@ -9,7 +9,9 @@ import wl_chart, ts_feat, wl_status as WS
 from wl_engine import ind
 from wl_fund import fscore, ETF
 from etf_map import ETF_UNIV
-import trade_engine as TE, longterm, hb_ta
+import trade_engine as TE, longterm, hb_ta, patterns2, claude_pf
+_pp=wl_chart.pick_pats
+wl_chart.pick_pats=lambda r:[p for p in _pp(r) if p['type'] in ('cup','saucer','bflag','sflag')][:1]   # klasik formasyonlar patterns2'den
 OUT=sys.argv[1] if len(sys.argv)>1 else '../docs/data'
 CUT=sys.argv[2] if len(sys.argv)>2 else (dt.datetime.utcnow()-dt.timedelta(hours=1)).strftime('%Y-%m-%d')
 os.makedirs(OUT+'/t',exist_ok=True)
@@ -63,7 +65,11 @@ for t,r in R.items():
         CN={'Yutan boğa','Yutan ayı','Çekiç','Kayan yıldız','Sabah yıldızı','Akşam yıldızı','Doji'}
         spec['polys']=[p for p in spec.get('polys',[]) if not p.get('dashed')]          # sade grafik: çapalı VWAP eğrileri kaldırıldı
         spec['markers']=[m for m in spec.get('markers',[]) if m.get('text') not in CN]
-        hb=None
+        hb=None; p2=None
+        try:
+            p2=patterns2.analyze(v,lambda i:i.strftime('%Y-%m-%d'))
+            if p2: spec['lines']=spec.get('lines',[])+p2['lines']; spec['markers']=spec['markers']+p2['markers']; spec['levels']=spec.get('levels',[])+p2['levels']
+        except Exception as e: print('formasyon hatası',t,e)
         try:
             hb=hb_ta.analyze(v,lambda i:i.strftime('%Y-%m-%d'),'günlük')
             if hb: spec['lines']=[l for l in spec.get('lines',[]) if not (l.get('color') in (wl_chart.UPC,wl_chart.DNC) and not l.get('extend'))]+hb['lines']; spec['markers']=sorted(spec['markers']+hb['markers'],key=lambda m:m['time']); spec['levels']=spec.get('levels',[])+hb['levels']
@@ -72,7 +78,7 @@ for t,r in R.items():
         indc={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','SMA50','SMA200','RSI','MACD','SIG','HIST') if c in v}
         f=F.get(t) or {}; Q=f.get('Q')
         nw=NEWS.get(t) or {}
-        det=dict(t=t,hb=hb and hb['texts'],hbi=hb and hb['info'],news=nw.get('news'),an=nw.get('an'),sector=r.get('sector',''),bars=bars,ind=indc,spec=spec,texts=ts_feat.texts(r['ts'],r['price']),
+        det=dict(t=t,hb=((p2 or {}).get('texts') or [])+((hb or {}).get('texts') or []),p2=p2 and p2['pats'],hbi=hb and hb['info'],news=nw.get('news'),an=nw.get('an'),sector=r.get('sector',''),bars=bars,ind=indc,spec=spec,texts=ts_feat.texts(r['ts'],r['price']),
                  info=dict(s50=r['s50'],s200=r['s200'],d200=r['d200'],dhi=r['dhi'],atrp=r['atrp'],rs3=r['rs3'],macd_up=r.get('macd_up'),up=r['up'] and r['up']['now'],dn=r['dn'] and r['dn']['now'],pats=[dict(name=p['name'],bull=p.get('bull'),trigger=p.get('trigger'),target=p.get('target')) for p in r['pats'][:3]]),
                  fund=dict(src=f.get('src'),Q=Q.to_dict('records') if isinstance(Q,pd.DataFrame) else [],fd=d,ext=EXT.get(t),fcf_ttm=f.get('fcf_ttm')))
         json.dump(clean(det),open(f'{OUT}/t/{t}.json','w'),ensure_ascii=False,separators=(',',':'))
@@ -107,9 +113,11 @@ for t,r in R.items():
             if (s_['side']=='LONG' and tr_4>0) or (s_['side']=='SHORT' and tr_4<0): s_['score']+=5; s_['why']+=' · 4 saatlik teyit'
             elif (s_['side']=='LONG' and tr_4<0) or (s_['side']=='SHORT' and tr_4>0): s_['why']+=' · 4 saatlik henüz ters (zamanlama bekle)'
             cand.append(('aylik',s_,dd,False))
-        HB={}
+        HB={}; P2D={}
         for win,s_,df,intra in cand:
             if win not in HB:
+                try: P2D[win]=patterns2.analyze(df.iloc[-160:],(lambda i:int(i.timestamp())) if intra else (lambda i:i.strftime('%Y-%m-%d')))
+                except Exception: P2D[win]=None
                 try: HB[win]=hb_ta.analyze(df.iloc[-160:],(lambda i:int(i.timestamp())) if intra else (lambda i:i.strftime('%Y-%m-%d')),{'gunluk':'1 saatlik','haftalik':'4 saatlik','aylik':'günlük'}[win])
                 except Exception: HB[win]=None
             hbw=HB[win]
@@ -128,7 +136,9 @@ for t,r in R.items():
             fn=f"{OUT}/tf/{win}_{t}.json"
             if not os.path.exists(fn):
                 bj=bars_json(df,intra)
-                if hbw: bj['spec']=dict(lines=hbw['lines'],markers=hbw['markers'],levels=hbw['levels']); bj['hb']=hbw['texts']
+                if hbw:
+                    pw=P2D.get(win) or {'lines':[],'markers':[],'levels':[],'texts':[]}
+                    bj['spec']=dict(lines=hbw['lines']+pw['lines'],markers=sorted(hbw['markers']+pw['markers'],key=lambda m:m['time']),levels=hbw['levels']+pw['levels']); bj['hb']=pw['texts']+hbw['texts']
                 json.dump(clean(bj),open(fn,'w'),separators=(',',':'))
     except Exception as e: print('trade hatası',t,e)
 TR={}
@@ -161,6 +171,7 @@ for _t,_v in NEWS.items():
         if _x.get('ts') and _x['ts']>dt.datetime.utcnow().timestamp()-4*86400: _sn.append(dict(t=_t,**_x))
 _sn.sort(key=lambda x:-x['ts'])
 NWS=dict(market=(NEWS.get('_market') or {}).get('news',[])[:40],stocks=_sn[:120])
-summ=dict(news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
+CPF=claude_pf.update(R,F,EXT,today=CUT,force=os.environ.get('CPF_FORCE')=='1')
+summ=dict(claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
 json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
 print('yazıldı:',len(rows),'satır,',len(macro),'makro ·',{w:{k:len(v) for k,v in d.items()} for w,d in TR.items()},'· uzun vade',len(ltm))
