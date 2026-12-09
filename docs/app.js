@@ -1,5 +1,5 @@
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='26';
+const APPV='31';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -38,7 +38,7 @@ async function load(){
   Object.values(S.trades).forEach(w=>Object.values(w).flat().forEach(s=>{if(!ALL[s.t])ALL[s.t]={t:s.t,src:s.src,close:s.close,under:s.under,name:s.name}}));
   const b=new Date(S.built.replace('Z',':00Z'));
   $('#stamp').textContent=`analiz ${S.close_date.split('-').reverse().slice(0,2).join('.')} · ${b.toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`;
-  render(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t)));
+  render(); resume(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t)));
   if(S.news)trTitles(S.news.market).then(ok=>{if(ok&&!detail&&(view==='home'||view==='news'))render(true)});
 }
 // ---------- canlı fiyat ----------
@@ -101,10 +101,11 @@ function ltRow(m){const p=price(m.t,m.close),[a,why,c]=ltStatus(m,p),up=m.target
   <div class="lvls full"><span>Gelir YoY <b>${m.yoy==null?'—':pct(m.yoy,0)}</b></span><span>Faal. marjı <b>${m.om==null?'—':'%'+Math.round(m.om)}</b></span><span>F/K <b>${m.pe?m.pe.toFixed(1).replace('.',','):'—'}</b></span><span>İleri F/K <b>${m.fpe?m.fpe.toFixed(1).replace('.',','):'—'}</b></span>${m.pt?`<span>Analist hedefi <b>${fmt(m.pt)}</b></span>`:''}</div></div>`}
 // ---------- görünümler ----------
 function render(soft){if(!S)return;const y=soft?window.scrollY:0,v=$('#view');
+  if(soft&&view==='draw'&&$('#dwchart'))return;
   if(soft&&view==='home'&&$('#q')){$('#sres').innerHTML=sresHTML();$('#hbody').innerHTML=hbodyHTML();bind();return}
   if(soft&&view==='port'&&$('#pfl')){$('#pfl').innerHTML=pfListHTML();bind();return}
-  v.innerHTML=view==='gurus'?gurusHTML():view==='cpf'?cpfHTML():view==='news'?newsViewHTML():view==='risk'?riskHTML():view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():'';
-  bind();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(b.dataset.v==='trade'&&TRG.includes(view))||(b.dataset.v==='uzun'&&LTG.includes(view))))}
+  v.innerHTML=view==='draw'?dwHTML():view==='gurus'?gurusHTML():view==='cpf'?cpfHTML():view==='news'?newsViewHTML():view==='risk'?riskHTML():view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():'';
+  bind();if(view==='draw')dwInit();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(b.dataset.v==='trade'&&TRG.includes(view))||(b.dataset.v==='uzun'&&LTG.includes(view))))}
 function homeHTML(){const R=S.regime,q=price('QQQ',R.qqq),reg=q>R.s200?(q>R.s50?['LONG ağırlık','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['TEMKİNLİ','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['SHORT ağırlık','var(--r)','QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.'];
   return `<input id="q" type="search" placeholder="Hisse ara (ör. NVDA)" value="${esc(store.get('q',''))}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="sres">${sresHTML()}</div><div id="hbody">${hbodyHTML()}</div>`}
 function searchHits(qv){const Q=qv.trim().toUpperCase();if(!Q)return[];const k=Object.keys(ALL);return [...k.filter(t=>t.startsWith(Q)),...k.filter(t=>!t.startsWith(Q)&&(t.includes(Q)||(ALL[t].name||'').toUpperCase().includes(Q)))].slice(0,15)}
@@ -182,9 +183,18 @@ const TRG=['gunluk','haftalik','aylik','risk'],TRL={gunluk:'Günlük',haftalik:'
 function subtabs(){const n=k=>k==='risk'?['gunluk','haftalik','aylik'].reduce((a,w)=>a+(S.trades[w].risk||[]).length,0):S.trades[k].long.length+S.trades[k].short.length;
   return `<div class="subtabs">${TRG.map(k=>`<button data-sub="${k}" class="${k===view?'on':''} ${k==='risk'?'rk':''}">${TRL[k]}<small>${n(k)}</small></button>`).join('')}</div>
   ${store.get('swHint',0)<3?'<div class="swhint">← Pencereler arasında sağa-sola kaydırarak geçebilirsin →</div>':''}`}
+function testHTML(w){const T=S.trade_test&&S.trade_test.pencere&&S.trade_test.pencere[w];if(!T)return '';const EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(tr,en)=>EN?en:tr,pr=v=>'%'+Math.round(v*100),
+  r=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2})+'R',ok=T.R>=0.05,
+  cell=(k,v,c)=>`<div class="olc"><span>${k}</span><b${c?` style="color:${c}"`:''}>${v}</b></div>`,
+  sure={gunluk:L('3 işlem günü','3 trading days'),haftalik:L('10 işlem günü','10 trading days'),aylik:L('40 işlem günü','40 trading days')}[w];
+  return `<div class="card ol" style="border-left:3px solid ${ok?'var(--g)':'var(--o)'}"><b>${L('Geçmiş sınamada başarı','Success in the historical test')}</b>
+  <div class="olg">${cell(L('Kazanan işlem','Winning trades'),pr(T.kazan),ok?'var(--g)':'')}${cell(L('Ortalama sonuç','Average result'),r(T.R),T.R>0.02?'var(--g)':T.R<-0.02?'var(--r)':'var(--o)')}${cell(L('Stop olan','Stopped out'),pr(T.stop))}${cell(L('1. hedefi gören','Reached target 1'),pr(T.h1))}${cell(L('Son hedefe ulaşan','Reached final target'),pr(T.h2))}${cell(L('Kurulum sayısı','Setups'),T.n.toLocaleString(LOC))}</div>
+  <div class="olx">${ok?'':`<b style="color:var(--o)">${L('Bu pencerede sınama başa baş çıktı: maliyet düşüldükten sonra kazanç kalmadı.','In this window the test broke even: no gain was left after costs.')}</b> `}${L(`${T.hisse} ABD hissesi, ${T.donem}; her kurulum girişten sonra ${sure} izlendi, işlem başına %0,2 maliyet sayıldı. Yıllara göre ortalama: `,`${T.hisse} US stocks, ${EN?'':''}${T.donem}; each setup was followed for ${sure} after entry with 0.2% cost per trade. Average by year: `)}${Object.keys(T.yil).map(y=>`${y} ${r(T.yil[y])}`).join(' · ')}. ${L('R = stop mesafesi kadar risk. Geçmiş sonuç geleceği garanti etmez.','R = risk equal to the stop distance. Past results do not guarantee the future.')}</div></div>`}
 function winHTML(w){const d=S.trades[w],L=side==='long'?d.long:side==='short'?d.short:d.etf;
   return `${subtabs()}<h2>${WIN[w].t} <small>${WIN[w].s}</small></h2><div class="seg">${[['long',`Long ${d.long.length}`],['short',`Short ${d.short.length}`],['etf',`Kaldıraçlı ETF ${d.etf.length}`]].map(([k,l])=>`<button data-side="${k}" class="${k===side?'on':''}">${l}</button>`).join('')}</div>
-  ${L.map(s=>tradeRow(s,w)).join('')||'<div class="empty">Bu pencerede kurulum yok</div>'}
+  ${side==='long'?testHTML(w):''}
+  ${L.map(s=>tradeRow(s,w)).join('')||(side==='short'&&S.trade_test?'<div class="empty">Hisselerde açığa satış kurulumları listeden çıkarıldı: geçmiş sınamada her yıl zarar ettirdi (ortalama −0,14R). Düşüş beklentisi için “Kaldıraçlı ETF” sekmesindeki ters ETF’lere bakabilirsin.</div>':'<div class="empty">Bu pencerede kurulum yok</div>')}
+
   <p class="note">G giriş · S stop · H1/H2 hedefler. “Tetik bekliyor” kurulumlarında giriş, tetik seviyesinin mum kapanışıyla geçilmesidir. Üst zaman dilimine ters işlem listelenmez (Murphy). ETF’ler yalnız alım yönünde; ters ETF (SQQQ, SPXU, GLL…) almak dayanakta düşüş beklentisidir.</p>`}
 function riskHTML(){const f=store.get('rkf','hepsi'),W3=['gunluk','haftalik','aylik'],sel=f==='hepsi'?W3:[f];
   const n=k=>(S.trades[k].risk||[]).length;
@@ -289,20 +299,20 @@ function bindRows(root){
   root.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>openStock(e.dataset.t));
   root.querySelectorAll('[data-lt]').forEach(e=>e.onclick=()=>openStock(e.dataset.lt,S.longterm.members.find(m=>m.t===e.dataset.lt)));
   root.querySelectorAll('[data-pfadd]').forEach(e=>e.onclick=()=>pfNew(e.dataset.pfadd));}
-function go(v,dir){if(v==='trade')v=store.get('tradeWin','gunluk');if(v==='uzun'&&!dir&&!LTG.includes(view))v=store.get('ltWin','uzun');if(LTG.includes(v))store.set('ltWin',v);if(TRG.includes(v))store.set('tradeWin',v);view=v;if(v!=='settings'&&v!=='pfedit')store.set('view2',v);detail=null;if(chartObj){chartObj.remove();chartObj=null}render();if(dir){const el=$('#view');el.classList.remove('sl','sr');void el.offsetWidth;el.classList.add(dir>0?'sl':'sr')}resub()}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v)); $('#gear').onclick=()=>go('settings');
+function go(v,dir){if(v==='trade')v=store.get('tradeWin','gunluk');if(v==='uzun'&&!dir&&!LTG.includes(view))v=store.get('ltWin','uzun');if(LTG.includes(v))store.set('ltWin',v);if(TRG.includes(v))store.set('tradeWin',v);view=v;if(v!=='settings'&&v!=='pfedit')store.set('view2',v);detail=null;store.set('det',null);if(chartObj){chartObj.remove();chartObj=null}render();if(dir){const el=$('#view');el.classList.remove('sl','sr');void el.offsetWidth;el.classList.add(dir>0?'sl':'sr')}resub()}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v)); $('#gear').onclick=()=>go('settings');if($('#pen'))$('#pen').onclick=()=>go('draw');
 // ---------- detay sayfaları ----------
 let candle=null,lastBar=null,curD=null;
-function shell(){$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</button><div id="dh"></div><div id="chart"></div><button class="btn" id="pfa" style="margin-bottom:10px">＋ Portföye ekle</button><div id="dbody" class="empty">yükleniyor…</div>`;$('#bk2').onclick=()=>go(store.get('view2','home'));window.scrollTo(0,0)}
-async function openTrade(w,s){detail={kind:'trade',t:s.t,w,s};shell();pfButton();head();resub();
+function shell(){$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</button><div id="dh"></div><div id="tfb" class="tfb"></div><div id="chart"></div><button class="btn" id="pfa" style="margin-bottom:10px">＋ Portföye ekle</button><button class="btn sec" id="godw" style="margin:0 0 10px">${(typeof LANG!=='undefined'&&LANG==='en')?'✎ Draw on this chart':'✎ Bu grafikte çizim yap'}</button><div id="dbody" class="empty">yükleniyor…</div>`;$('#bk2').onclick=()=>{const ly=store.get('ly',null);go(store.get('view2','home'));if(ly&&ly.v===view)requestAnimationFrame(()=>window.scrollTo(0,ly.y))};$('#godw').onclick=()=>{store.set('dwT',detail.t);if(detail.tf)store.set('dwTF',detail.tf);go('draw')};window.scrollTo(0,0)}
+async function openTrade(w,s,rs){if(!detail)store.set('ly',{v:view,y:window.scrollY});detail={kind:'trade',t:s.t,w,s,def:{gunluk:'h1',haftalik:'h4',aylik:'d'}[w]};store.set('det',{kind:'trade',t:s.t,w,side:s.side});shell();pfButton();head();resub();
   try{curD=await (await fetch(`data/tf/${w}_${encodeURIComponent(s.t)}.json?`+S.built)).json()}catch(e){$('#dbody').textContent='Grafik verisi yok';return}
-  draw(curD,{lines:curD.spec?.lines||[],markers:curD.spec?.markers||[],levels:[...(curD.spec?.levels||[]),{price:s.entry,color:'#3B82F6',title:s.pending?'Tetik':'Giriş'},{price:s.stop,color:'#EF4444',title:'Stop'},{price:s.t1,color:'#22C55E',title:'H1'},{price:s.t2,color:'#22C55E',title:'H2',dashed:false}]});
+  detail.base={D:curD,spec:{lines:curD.spec?.lines||[],markers:curD.spec?.markers||[],levels:[...(curD.spec?.levels||[]),{price:s.entry,color:'#3B82F6',title:s.pending?'Tetik':'Giriş'},{price:s.stop,color:'#EF4444',title:'Stop'},{price:s.t1,color:'#22C55E',title:'H1'},{price:s.t2,color:'#22C55E',title:'H2',dashed:false}]}};draw(detail.base.D,detail.base.spec);tfBar();if(rs&&rs.tf&&rs.tf!==detail.def)setTF(rs.tf);
   $('#dbody').className='';$('#dbody').innerHTML=`<div class="card"><b>${esc(WIN[w].t)} · ${s.side} · ${esc(s.type)}</b><p class="why" style="-webkit-line-clamp:5">${esc(s.why)}</p>${[['Giriş'+(s.pending?' (tetik)':''),s.entry],['Stop',s.stop],['H1 – yarı kâr',s.t1],['H2',s.t2]].map(([l,v])=>`<div class="lv"><span>${l}</span><span>${fmt(v)} <small class="mt">${pct((v/price(s.t,s.close)-1)*100,1)}</small></span></div>`).join('')}<div class="lv"><span>Risk/getiri</span><span>${s.rr.toFixed(1).replace('.',',')}</span></div><div class="lv"><span>Puan</span><span>${Math.min(100,Math.round(s.score))}</span></div></div>${curD.hb&&curD.hb.length?`<div class="dsec">Grafik analizi · ${w==='gunluk'?'1 saatlik':w==='haftalik'?'4 saatlik':'günlük'} mumlar</div><div class="card"><ul class="tx">${curD.hb.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
   <div id="tsec"></div><button class="btn sec" id="gostk">Günlük grafik ve tam plan →</button>`;$('#gostk').onclick=()=>openStock(s.t,S.longterm.members.find(m=>m.t===s.t));
   try{const r=await fetch(`data/t/${encodeURIComponent(s.t)}.json?`+S.built);if(r.ok){const D=await r.json();if(detail&&detail.t===s.t&&$('#tsec')){const keep=curD;$('#tsec').innerHTML=sections(D,ALL[s.t]||{},null,false);curD=keep;curD.news=D.news;liveNews(s.t)}}}catch(e){}}
-async function openStock(t,lt){detail={kind:'stock',t,lt};shell();pfButton();head();resub();
+async function openStock(t,lt,rs){if(!detail)store.set('ly',{v:view,y:window.scrollY});detail={kind:'stock',t,lt,def:'d'};store.set('det',{kind:'stock',t,lt:!!lt});shell();pfButton();head();resub();
   try{const r=await fetch(`data/t/${encodeURIComponent(t)}.json?`+S.built);if(!r.ok)throw 0;curD=await r.json()}catch(e){$('#chart').style.display='none';$('#dbody').textContent='Bu hisse analiz listesinde değil; canlı fiyat ve portföy bildirimleri yine çalışır.';return}
-  draw({bars:curD.bars,ind:{...curD.ind,EMA50:null},intraday:false},curD.spec);body()}
+  detail.base={D:{bars:curD.bars,ind:{...curD.ind,EMA50:null},intraday:false},spec:curD.spec||{}};draw(detail.base.D,detail.base.spec);tfBar();body();if(rs&&rs.tf&&rs.tf!=='d')setTF(rs.tf)}
 function head(){if(!detail||!$('#dh'))return;const t=detail.t,r=ALL[t]||{},p=price(t,detail.s?.close);
   const px=PF().find(x=>x.t===t);const [a,why,c]=detail.kind==='trade'?tradeStatus(detail.s,p):detail.lt?ltStatus(detail.lt,p):ALL[t]?general(r,p):px?pfStatus(px,p):['—','Analiz verisi yok',Gr];
   const lv=LIVE[t]?`canlı ${new Date(LIVE[t].ts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}`:'son kapanış';
@@ -366,8 +376,114 @@ function draw(D,spec){const el=$('#chart');if(chartObj){chartObj.remove();chartO
   const vs=ch.addSeries(L.HistogramSeries,{priceFormat:{type:'volume'},priceLineVisible:false,lastValueVisible:false},1);vs.setData(bars.map(b=>({time:b[0],value:b[5],color:b[4]>=b[1]?'rgba(38,166,154,.45)':'rgba(239,83,80,.45)'})));
   const rs=ch.addSeries(L.LineSeries,{color:'#A78BFA',lineWidth:1.4,priceLineVisible:false},2);rs.setData(ser('RSI'));[70,30].forEach(p=>rs.createPriceLine({price:p,color:'#475569',lineWidth:1,lineStyle:2,axisLabelVisible:false}));
   const hi=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false},3);hi.setData((D.ind.HIST||[]).map((v,i)=>v==null?null:{time:times[i],value:v,color:v>=0?'#26a69a':'#ef5350'}).filter(Boolean));line(ser('MACD'),'#3B82F6',1.1,false,false,3);line(ser('SIG'),'#F97316',1.1,false,false,3);
-  const ps=ch.panes();[5,1,1.3,1.3].forEach((f,i)=>ps[i]&&ps[i].setStretchFactor&&ps[i].setStretchFactor(f));ch.timeScale().fitContent();if(LIVE[detail.t])liveCandle(LIVE[detail.t].p)}
+  const ps=ch.panes();[5,1,1.3,1.3].forEach((f,i)=>ps[i]&&ps[i].setStretchFactor&&ps[i].setStretchFactor(f));ch.timeScale().fitContent();if(detail&&LIVE[detail.t])liveCandle(LIVE[detail.t].p)}
 function liveCandle(p){if(!candle||!lastBar)return;const b={...lastBar,close:p,high:Math.max(lastBar.high,p),low:Math.min(lastBar.low,p)};try{candle.update(b)}catch(e){}}
+// ---------- kaldığı yerden devam ----------
+let resumed=false;
+function resume(){if(resumed)return;resumed=true;const d=store.get('det',null),sy=store.get('sy',null),back=y=>{if(y>0)[150,700,1600].forEach(ms=>setTimeout(()=>{if(Math.abs(window.scrollY-y)>40)window.scrollTo(0,y)},ms))};
+  try{if(d&&d.t){const rs={tf:d.tf};
+    if(d.kind==='trade'&&S.trades[d.w]){const s=Object.values(S.trades[d.w]).flat().find(x=>x.t===d.t&&x.side===d.side);if(s){openTrade(d.w,s,rs).then(()=>{if(sy&&sy.d===d.t)back(sy.y)});return}}
+    if(ALL[d.t]){openStock(d.t,d.lt?S.longterm.members.find(m=>m.t===d.t):undefined,rs).then(()=>{if(sy&&sy.d===d.t)back(sy.y)});return}}}catch(e){}
+  if(sy&&!sy.d&&sy.v===view)back(sy.y)}
+let syT=0;window.addEventListener('scroll',()=>{clearTimeout(syT);syT=setTimeout(()=>{if(resumed)store.set('sy',{v:view,d:detail?detail.t:null,y:Math.round(window.scrollY)})},250)},{passive:true});
+// ---------- çoklu zaman dilimi ----------
+const TFS=[['m15','15dk','15m'],['h1','1s','1h'],['h4','4s','4h'],['d','G','D'],['w','H','W'],['mo','A','M']],MTF={};
+const tfLab=x=>(typeof LANG!=='undefined'&&LANG==='en')?x[2]:x[1];
+async function mtfLoad(t){if(MTF[t])return MTF[t];const r=await fetch(`data/mtf/${encodeURIComponent(t)}.json?`+S.built);if(!r.ok)throw 0;return MTF[t]=await r.json()}
+function indJS(B){const c=B.map(b=>b[4]),n=c.length,ema=(x,p)=>{const k=2/(p+1),o=[];let e=x[0];for(let i=0;i<x.length;i++){e=i?x[i]*k+e*(1-k):x[0];o.push(e)}return o},
+  sma=p=>{const o=[];let sum=0;for(let i=0;i<n;i++){sum+=c[i];if(i>=p)sum-=c[i-p];o.push(i<p-1?null:sum/p)}return o};
+  const rsi=[null];let u=0,d=0;for(let i=1;i<n;i++){const ch=c[i]-c[i-1],g=Math.max(ch,0),l=Math.max(-ch,0);if(i<=14){u+=g/14;d+=l/14}else{u=(u*13+g)/14;d=(d*13+l)/14}rsi.push(i<14?null:100-100/(1+u/(d||1e-9)))}
+  const e12=ema(c,12),e26=ema(c,26),m=e12.map((v,i)=>v-e26[i]),sg=ema(m,9),cut=(a,k)=>a.map((v,i)=>i<k?null:v);
+  return {EMA20:cut(ema(c,20),19),SMA50:sma(50),SMA200:sma(200),RSI:rsi,MACD:cut(m,26),SIG:cut(sg,34),HIST:cut(m.map((v,i)=>v-sg[i]),34)}}
+function tfBar(){const el=$('#tfb');if(!el||!detail)return;const cur=detail.tf||detail.def;el.innerHTML=TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===cur?'on':''}">${tfLab(x)}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>setTF(b.dataset.tf))}
+async function setTF(k){if(!detail||!detail.base)return;const t=detail.t,EN=(typeof LANG!=='undefined'&&LANG==='en');detail.tf=k;const dd=store.get('det',null);if(dd&&dd.t===t)store.set('det',{...dd,tf:k});tfBar();
+  if(k===detail.def){draw(detail.base.D,detail.base.spec);return}
+  try{const M=await mtfLoad(t);if(!detail||detail.t!==t||detail.tf!==k)return;const B=M[k];if(!B||B.length<5){toast(EN?'No data for this timeframe':'Bu zaman dilimi için veri yok');return}
+    draw({bars:B,ind:indJS(B),intraday:['m15','h1','h4'].includes(k)},{levels:(detail.base.spec.levels||[])})}
+  catch(e){toast(EN?'Timeframe data will arrive with the next analysis':'Zaman dilimi verisi bir sonraki analizde gelecek');detail.tf=null;tfBar()}}
+// ---------- çizim sayfası ----------
+const DW={cs:null,B:null,T:null,sp:86400,tool:null,pts:[],hover:null,down:null,shapes:[],t:null,sig:''};
+const DWT=[['trend','Trend çizgisi','Trend line',2],['hline','Yatay çizgi','Horizontal',1],['chan','Kanal','Channel',3],['cup','Çanak–kulp','Cup & handle',4],['fib','Fibonacci','Fibonacci',2],['rect','Bölge','Zone',2]];
+const DWH={trend:[['Çizginin başlangıcına dokun','Tap the start of the line'],['Çizginin bitişine dokun','Tap the end of the line']],hline:[['Seviyeye dokun','Tap the level']],
+  chan:[['Trend çizgisinin başlangıcına dokun','Tap the start of the trend line'],['Trend çizgisinin bitişine dokun','Tap the end of the trend line'],['Kanalın karşı kenarına dokun','Tap the opposite edge of the channel']],
+  cup:[['Çanağın sol kenarına (sol tepe) dokun','Tap the left rim of the cup'],['Çanağın dibine dokun','Tap the bottom of the cup'],['Çanağın sağ kenarına (sağ tepe) dokun','Tap the right rim of the cup'],['Kulpun dibine dokun','Tap the low of the handle']],
+  fib:[['Hareketin başladığı noktaya dokun','Tap where the move starts'],['Hareketin bittiği noktaya dokun','Tap where the move ends']],rect:[['Bölgenin bir köşesine dokun','Tap one corner of the zone'],['Karşı köşeye dokun','Tap the opposite corner']]};
+function dwHTML(){const t=store.get('dwT','QQQ'),tf=store.get('dwTF','d'),EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(a,b)=>EN?b:a;
+  return `<div class="dw"><h2>${L('Çizim','Drawing')} <small>${L('kendi teknik analizin','your own technical analysis')}</small></h2>
+  <div class="dwtop"><input id="dwq" value="${esc(t)}" placeholder="${L('Sembol (ör. NVDA)','Symbol (e.g. NVDA)')}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="dwgo">${L('Aç','Open')}</button></div>
+  <div class="tfb" id="dwtf">${TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===tf?'on':''}">${tfLab(x)}</button>`).join('')}</div>
+  <div class="dwtools" id="dwtools">${DWT.map(x=>`<button data-tool="${x[0]}">${L(x[1],x[2])}</button>`).join('')}</div>
+  <div id="dwhint" class="dwhint">${L('Bir araç seç, sonra grafikte noktalara dokun. Araç seçili değilken grafiği kaydırıp yakınlaştırabilirsin.','Pick a tool, then tap points on the chart. With no tool selected you can pan and zoom the chart.')}</div>
+  <div id="dwwrap"><div id="dwchart"></div><svg id="dwsvg"></svg></div>
+  <div class="dwact"><button id="dwundo">${L('Geri al','Undo')}</button><button id="dwdel">${L('Tek tek sil','Delete one')}</button><button id="dwclr">${L('Hepsini temizle','Clear all')}</button></div>
+  <p class="note">${L('Çizimler bu telefonda, sembol bazında saklanır ve zaman dilimini değiştirince yerinde kalır. Noktalar mumun en yakın tepe ya da dibine yapışır. Çanak–kulpta hedef, kenar seviyesine çanak derinliği eklenerek hesaplanır. Yatırım tavsiyesi değildir.','Drawings are kept on this phone per symbol and stay in place when you change timeframe. Points snap to the nearest candle high or low. For cup & handle the target is the rim level plus the cup depth. Not investment advice.')}</p></div>`}
+function dwSave(){store.set('dw_'+DW.t,DW.shapes)}
+function dwHint(){const el=$('#dwhint');if(!el)return;const EN=(typeof LANG!=='undefined'&&LANG==='en');document.querySelectorAll('#dwtools button').forEach(b=>b.classList.toggle('on',b.dataset.tool===DW.tool));$('#dwdel')&&$('#dwdel').classList.toggle('on',DW.tool==='del');
+  const w=$('#dwwrap');if(w)w.classList.toggle('tooling',!!DW.tool);
+  el.textContent=DW.tool==='del'?(EN?'Tap a drawing to delete it':'Silmek istediğin çizime dokun'):DW.tool?`${DW.pts.length+1}/${DWH[DW.tool].length} · ${DWH[DW.tool][DW.pts.length][EN?1:0]}`:(EN?'Pick a tool, then tap points on the chart. With no tool selected you can pan and zoom the chart.':'Bir araç seç, sonra grafikte noktalara dokun. Araç seçili değilken grafiği kaydırıp yakınlaştırabilirsin.')}
+function dwX(t){const T=DW.T,n=T.length,ts=chartObj.timeScale();if(n<2)return null;let lg;
+  if(t<=T[0])lg=(t-T[0])/(T[1]-T[0]);else if(t>=T[n-1])lg=n-1+(t-T[n-1])/DW.sp;else{let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(T[m]<=t)lo=m;else hi=m}lg=lo+(t-T[lo])/(T[hi]-T[lo])}
+  const i=Math.floor(lg),a=ts.logicalToCoordinate(i),b=ts.logicalToCoordinate(i+1);if(a==null||b==null)return a;return a+(lg-i)*(b-a)}
+function dwPt(x,y){const ts=chartObj.timeScale(),lg=ts.coordinateToLogical(x);if(lg==null)return null;const T=DW.T,n=T.length;let t,p=DW.cs.coordinateToPrice(y);if(p==null)return null;
+  if(lg<0)t=T[0]+lg*(T[1]-T[0]);else if(lg>n-1)t=T[n-1]+(lg-(n-1))*DW.sp;else{const i=Math.round(lg);t=T[i];const b=DW.B[i];let best=null;[b[2],b[3]].forEach(v=>{const yy=DW.cs.priceToCoordinate(v);if(yy!=null&&Math.abs(yy-y)<16&&(best==null||Math.abs(yy-y)<best[0]))best=[Math.abs(yy-y),v]});if(best)p=best[1]}
+  return {t,p}}
+function dwDraw(force){const svg=$('#dwsvg'),w=$('#dwwrap');if(!svg||!w||!chartObj||!DW.cs)return;const W=w.clientWidth-(chartObj.priceScale('right').width()||0),H=w.clientHeight-(chartObj.timeScale().height()||0);
+  const r=chartObj.timeScale().getVisibleLogicalRange(),p0=DW.cs.priceToCoordinate(DW.B[DW.B.length-1][4]),p1=DW.cs.priceToCoordinate(DW.B[DW.B.length-1][4]*1.1);
+  const sig=[W,H,r&&r.from.toFixed(3),r&&r.to.toFixed(3),p0&&p0.toFixed(1),p1&&p1.toFixed(1),DW.shapes.length,DW.pts.length,DW.hover&&DW.hover.t,DW.hover&&DW.hover.p,DW.tool].join('|');if(!force&&sig===DW.sig)return;DW.sig=sig;
+  const X=q=>dwX(q.t),Y=q=>DW.cs.priceToCoordinate(q.p),f=v=>v==null?0:+v.toFixed(1),C='var(--gold)',nf=v=>fmt(v),EN=(typeof LANG!=='undefined'&&LANG==='en');
+  const lbl=(x,y,txt,anchor)=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor||'start'}" class="dwl">${txt}</text>`;
+  const one=(s,ghost)=>{const P=s.pts,o=ghost?' opacity=".6"':'';let h='';const dot=q=>`<circle cx="${f(X(q))}" cy="${f(Y(q))}" r="3.5" fill="${C}"${o}/>`;
+    if(s.type==='hline'){const y=Y(P[0]);h+=`<line x1="0" x2="${W}" y1="${f(y)}" y2="${f(y)}" stroke="${C}" stroke-width="1.6"${o}/>`+lbl(W-4,y-5,nf(P[0].p),'end')}
+    else if(s.type==='trend'&&P.length>=2){const x1=X(P[0]),y1=Y(P[0]),x2=X(P[1]),y2=Y(P[1]);h+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${C}" stroke-width="2"${o}/>`;
+      if(x2!==x1){const m=(y2-y1)/(x2-x1),xe=x2>x1?W:0;h+=`<line x1="${f(x2)}" y1="${f(y2)}" x2="${f(xe)}" y2="${f(y2+m*(xe-x2))}" stroke="${C}" stroke-width="1.2" stroke-dasharray="5 4"${o}/>`}
+      h+=dot(P[0])+dot(P[1])+lbl(x2+6,y2-6,(P[1].p>=P[0].p?'+':'−')+Math.abs((P[1].p/P[0].p-1)*100).toLocaleString(LOC,{maximumFractionDigits:1})+'%')}
+    else if(s.type==='chan'&&P.length>=2){const x1=X(P[0]),y1=Y(P[0]),x2=X(P[1]),y2=Y(P[1]);h+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${C}" stroke-width="2"${o}/>`+dot(P[0])+dot(P[1]);
+      if(P.length>=3&&x2!==x1){const x3=X(P[2]),y3=Y(P[2]),dy=y3-(y1+(y2-y1)*(x3-x1)/(x2-x1));h+=`<polygon points="${f(x1)},${f(y1)} ${f(x2)},${f(y2)} ${f(x2)},${f(y2+dy)} ${f(x1)},${f(y1+dy)}" fill="${C}" opacity=".10"/><line x1="${f(x1)}" y1="${f(y1+dy)}" x2="${f(x2)}" y2="${f(y2+dy)}" stroke="${C}" stroke-width="2"${o}/><line x1="${f(x1)}" y1="${f(y1+dy/2)}" x2="${f(x2)}" y2="${f(y2+dy/2)}" stroke="${C}" stroke-width="1" stroke-dasharray="4 4"${o}/>`}}
+    else if(s.type==='rect'&&P.length>=2){const x1=X(P[0]),y1=Y(P[0]),x2=X(P[1]),y2=Y(P[1]);h+=`<rect x="${f(Math.min(x1,x2))}" y="${f(Math.min(y1,y2))}" width="${f(Math.abs(x2-x1))}" height="${f(Math.abs(y2-y1))}" fill="${C}" fill-opacity=".14" stroke="${C}" stroke-width="1.4"${o}/>`+lbl(Math.min(x1,x2)+4,Math.min(y1,y2)-5,nf(Math.max(P[0].p,P[1].p))+' – '+nf(Math.min(P[0].p,P[1].p)))}
+    else if(s.type==='fib'&&P.length>=2){const x1=Math.min(X(P[0]),X(P[1]));[0,0.236,0.382,0.5,0.618,0.786,1].forEach(k=>{const pr=P[1].p-(P[1].p-P[0].p)*k,y=DW.cs.priceToCoordinate(pr);h+=`<line x1="${f(x1)}" x2="${W}" y1="${f(y)}" y2="${f(y)}" stroke="${C}" stroke-width="${k===0||k===1||k===0.5?1.5:1}" ${k===0.618||k===0.382?'':'stroke-dasharray="4 3"'}${o}/>`+lbl(x1+4,y-4,(k*100).toLocaleString(LOC,{maximumFractionDigits:1})+'% · '+nf(pr))})}
+    else if(s.type==='cup'&&P.length>=2){const q=P.map(a=>[X(a),Y(a)]),A=q[0],Bt=q[1];
+      if(P.length===2)h+=`<line x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(Bt[0])}" y2="${f(Bt[1])}" stroke="${C}" stroke-width="1.5" stroke-dasharray="4 4"${o}/>`;
+      if(P.length>=3){const Cr=q[2],cx=2*Bt[0]-(A[0]+Cr[0])/2,cy=2*Bt[1]-(A[1]+Cr[1])/2;h+=`<path d="M${f(A[0])} ${f(A[1])} Q${f(cx)} ${f(cy)} ${f(Cr[0])} ${f(Cr[1])}" fill="none" stroke="${C}" stroke-width="2.2"${o}/>`;
+        const rim=P[2].p,dip=P[1].p,tg=rim+(rim-dip),yr=Cr[1],yt=DW.cs.priceToCoordinate(tg);let xe=Cr[0]+(Cr[0]-A[0])*0.35;
+        if(P.length>=4){const Dh=q[3];xe=Dh[0]+(Dh[0]-Cr[0]);const hx=2*Dh[0]-(Cr[0]+xe)/2,hy=2*Dh[1]-(Cr[1]+yr)/2;h+=`<path d="M${f(Cr[0])} ${f(Cr[1])} Q${f(hx)} ${f(hy)} ${f(xe)} ${f(yr)}" fill="none" stroke="${C}" stroke-width="2.2"${o}/>`}
+        h+=`<line x1="${f(A[0])}" x2="${f(Math.max(xe,Cr[0])+60)}" y1="${f(yr)}" y2="${f(yr)}" stroke="${C}" stroke-width="1.2" stroke-dasharray="5 4"/>`+lbl(A[0]+4,yr-5,(EN?'Breakout ':'Kırılım ')+nf(rim));
+        if(yt!=null)h+=`<line x1="${f(Cr[0])}" x2="${W}" y1="${f(yt)}" y2="${f(yt)}" stroke="var(--g)" stroke-width="1.4" stroke-dasharray="6 4"/>`+`<text x="${f(W-4)}" y="${f(yt-5)}" text-anchor="end" class="dwl" style="fill:var(--g)">${EN?'Target ':'Hedef '}${nf(tg)} (+${((tg/rim-1)*100).toLocaleString(LOC,{maximumFractionDigits:1})}%)</text>`}
+      h+=P.map(dot).join('')}
+    else if(P.length===1)h+=dot(P[0]);
+    return h};
+  let h=`<defs><clipPath id="dwclip"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#dwclip)">`+DW.shapes.map(s=>one(s)).join('');
+  if(DW.tool&&DW.tool!=='del'){const g=[...DW.pts];if(DW.hover)g.push(DW.hover);if(g.length)h+=one({type:DW.tool,pts:g},true);
+    if(DW.hover){const hx=X(DW.hover),hy=Y(DW.hover);h+=`<line x1="${f(hx)}" x2="${f(hx)}" y1="0" y2="${H}" stroke="var(--mute)" stroke-width=".7" stroke-dasharray="2 3"/><line x1="0" x2="${W}" y1="${f(hy)}" y2="${f(hy)}" stroke="var(--mute)" stroke-width=".7" stroke-dasharray="2 3"/><circle cx="${f(hx)}" cy="${f(hy)}" r="5" fill="none" stroke="${C}" stroke-width="1.5"/>`+lbl(Math.min(hx+8,W-70),Math.max(hy-10,12),nf(DW.hover.p))}}
+  svg.innerHTML=h+'</g>'}
+function dwLoop(){if(view!=='draw'||!$('#dwsvg')||!chartObj)return;try{dwDraw()}catch(e){}requestAnimationFrame(dwLoop)}
+async function dwOpen(){const EN=(typeof LANG!=='undefined'&&LANG==='en'),t=(store.get('dwT','QQQ')||'QQQ').toUpperCase(),tf=store.get('dwTF','d'),el=$('#dwchart');if(!el)return;
+  if(chartObj){chartObj.remove();chartObj=null}DW.cs=null;DW.pts=[];DW.hover=null;DW.t=t;DW.shapes=store.get('dw_'+t,[]);let M;
+  try{M=await mtfLoad(t)}catch(e){el.innerHTML=`<div class="empty">${EN?'No chart data for this symbol yet. Symbols in the analysis list get data with the next run.':'Bu sembol için grafik verisi yok. Analiz listesindeki semboller bir sonraki çalıştırmada veri alır.'}</div>`;return}
+  if(view!=='draw'||!$('#dwchart'))return;const B=M[tf]&&M[tf].length>5?M[tf]:M.d;if(!B){el.innerHTML='<div class="empty">—</div>';return}el.innerHTML='';
+  const Lw=LightweightCharts,cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim(),intra=['m15','h1','h4'].includes(tf);
+  const ch=Lw.createChart(el,{autoSize:true,layout:{background:{color:cv('--chartbg')},textColor:cv('--axis'),fontFamily:"'IBM Plex Sans', system-ui, sans-serif",fontSize:11},grid:{vertLines:{color:cv('--grid')},horzLines:{color:cv('--grid')}},rightPriceScale:{borderColor:cv('--line')},timeScale:{borderColor:cv('--line'),rightOffset:12,timeVisible:intra},localization:{locale:LOC},crosshair:{mode:0}});
+  chartObj=ch;candle=null;lastBar=null;DW.B=B;DW.T=B.map(b=>b[0]);const df=[];for(let i=1;i<B.length;i++)df.push(B[i][0]-B[i-1][0]);df.sort((a,b)=>a-b);DW.sp=df[df.length>>1]||86400;
+  DW.cs=ch.addSeries(Lw.CandlestickSeries,{upColor:'#26a69a',downColor:'#ef5350',borderVisible:false,wickUpColor:'#26a69a',wickDownColor:'#ef5350',priceLineVisible:false});
+  DW.cs.setData(B.map(b=>({time:b[0],open:b[1],high:b[2],low:b[3],close:b[4]})));
+  const I=indJS(B),ln=(k,c,w)=>{const s=ch.addSeries(Lw.LineSeries,{color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>null});s.setData(I[k].map((v,i)=>v==null?null:{time:B[i][0],value:v}).filter(Boolean))};ln('SMA50','#F59E0B',1);ln('SMA200','#94A3B8',1.4);
+  const n=B.length;ch.timeScale().setVisibleLogicalRange({from:Math.max(0,n-140),to:n+12});DW.sig='';dwHint();requestAnimationFrame(dwLoop)}
+function dwInit(){const q=$('#dwq'),open=()=>{const v=(q.value||'').trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');if(!v)return;q.value=v;q.blur();store.set('dwT',v);DW.tool=null;dwOpen()};
+  $('#dwgo').onclick=open;q.onkeydown=e=>{if(e.key==='Enter')open()};
+  document.querySelectorAll('#dwtf button').forEach(b=>b.onclick=()=>{store.set('dwTF',b.dataset.tf);document.querySelectorAll('#dwtf button').forEach(x=>x.classList.toggle('on',x===b));DW.pts=[];dwOpen()});
+  document.querySelectorAll('#dwtools button').forEach(b=>b.onclick=()=>{DW.tool=DW.tool===b.dataset.tool?null:b.dataset.tool;DW.pts=[];DW.hover=null;dwHint();dwDraw(true)});
+  $('#dwundo').onclick=()=>{if(DW.pts.length)DW.pts.pop();else{DW.shapes.pop();dwSave()}dwHint();dwDraw(true)};
+  $('#dwdel').onclick=()=>{DW.tool=DW.tool==='del'?null:'del';DW.pts=[];DW.hover=null;dwHint();dwDraw(true)};
+  $('#dwclr').onclick=()=>{if(!DW.shapes.length)return;DW.shapes=[];DW.pts=[];dwSave();dwHint();dwDraw(true)};
+  const svg=$('#dwsvg'),pos=e=>{const r=svg.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  svg.addEventListener('pointerdown',e=>{if(!DW.tool||!DW.cs)return;e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(_){ }const [x,y]=pos(e);DW.down=[x,y];if(DW.tool!=='del')DW.hover=dwPt(x,y)});
+  svg.addEventListener('pointermove',e=>{if(!DW.tool||DW.tool==='del'||!DW.cs)return;if(e.pointerType!=='mouse'&&!DW.down)return;const [x,y]=pos(e);DW.hover=dwPt(x,y)});
+  svg.addEventListener('pointerup',e=>{if(!DW.tool||!DW.cs||!DW.down)return;const [x,y]=pos(e),d0=DW.down;DW.down=null;
+    if(DW.tool==='del'){let best=null;DW.shapes.forEach((s,i)=>s.pts.forEach(q=>{const dx=(s.type==='hline'?x:dwX(q.t))-x,dy=DW.cs.priceToCoordinate(q.p)-y,dd=Math.hypot(dx,dy);if(dd<34&&(!best||dd<best[0]))best=[dd,i]}));if(best){DW.shapes.splice(best[1],1);dwSave()}dwDraw(true);return}
+    const need=DWH[DW.tool].length,p=dwPt(x,y);if(!p)return;
+    if(!DW.pts.length&&need>=2&&Math.hypot(x-d0[0],y-d0[1])>28){const a=dwPt(d0[0],d0[1]);if(a)DW.pts.push(a)}
+    DW.pts.push(p);DW.hover=null;if(DW.pts.length>=need){DW.shapes.push({type:DW.tool,pts:DW.pts});DW.pts=[];dwSave()}dwHint();dwDraw(true)});
+  svg.addEventListener('pointercancel',()=>{DW.down=null;DW.hover=null});
+  dwOpen()}
 // ---------- portföy ----------
 const KIND={gunluk:'Günlük trade',haftalik:'Haftalık trade',aylik:'Aylık trade',uzun:'Uzun vade',serbest:'Serbest'};
 const PF=()=>store.get('pf',[]);
@@ -478,7 +594,7 @@ async function loadPFNews(T){const todo=T.filter(t=>!PFN[t]);if(!todo.length)ret
   const rr=()=>{if(view==='news'&&store.get('nwf','piyasa')==='port')render()};rr();if(await trTitles(T.flatMap(t=>PFN[t]||[])))rr()}
 // ---------- kaydırma (swipe) ----------
 (function(){let x0=null,y0=0,t0=0;const V=document.getElementById('view');
-  V.addEventListener('touchstart',e=>{if(detail||e.touches.length>1||e.target.closest('#chart,.chips,input,select,table')){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  V.addEventListener('touchstart',e=>{if(detail||e.touches.length>1||e.target.closest('#chart,.chips,input,select,table,.dw,.tfb')){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   V.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
     if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6||Date.now()-t0>700)return;const d=dx<0?1:-1;
     if(LTG.includes(view)){const k=LTG.indexOf(view)+d;if(k>=0&&k<LTG.length)go(LTG[k],d)}else if(TRG.includes(view)){const k=TRG.indexOf(view)+d;if(k>=0&&k<TRG.length){store.set('swHint',store.get('swHint',0)+1);go(TRG[k],d)}}

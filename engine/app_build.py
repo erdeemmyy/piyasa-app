@@ -100,6 +100,52 @@ def riskp(t,r):   # yüksek risk profili: oynaklık / küçük şirket / zarar
     if loss: why.append('zarar ediyor')
     ok=r['src'] in ('izleme','tarama') and (a>=4.5 or (a>=3 and (small or loss)))
     return (' · '.join(why) or 'yüksek oynaklık') if ok else None
+# --- işlem filtresi: en az hedef getirisi, hız (beta / oynaklık) ve sektör çeşitliliği
+MIN_HEDEF={'gunluk':0.05,'haftalik':0.10,'aylik':0.10}     # son hedefin (H2) girişe uzaklığı
+MIN_BETA=1.0; HIZLI_ATR=3.5; MIN_ATR=2.0                    # beta >= 1 ya da günlük oynaklık >= %3,5; her durumda oynaklık >= %2
+# --- kurulum puanı: uygulamanın kendi kurulumlarının geçmiş sınamasına dayanır (9 Ara 2026).
+# Sınama: 535 ABD hissesi, günlük grafik, Ara 2022 – Eki 2026, 38.095 kurulum; giriş sonrası 40 işlem günü izlendi, her işlemde %0,2 maliyet.
+#   Alım kurulumları: ortalama +0,19R, %42 kazanan; her yıl artıda.   Açığa satış kurulumları: ortalama −0,14R; her yıl ekside -> hisse listelerinden çıkarıldı.
+#   Eski puan (üst zaman dilimi uyumu, mum teyidi vb.) sonucu sıralayamadı. Aşağıdaki etkenler iki ayrı dönemde (<=2024, 2025+) aynı yönde çalıştı:
+BEKLENTI0=0.18
+ETKEN=dict(hacim=0.056,rsi65=0.067,m6neg=0.12,m6yuk=-0.078,stopgenis=0.062,atr23=-0.074)
+BANT=[(0.28,'güçlü',0.28,0.47),(0.20,'iyi',0.27,0.455),(0.12,'orta',0.15,0.40),(-9,'zayıf',0.05,0.35)]   # (eşik, ad, sınamadaki ort. R, kazanma oranı)
+TRADE_TEST=dict(tarih='2026-12-09',n=38095,hisse=535,donem='Ara 2022 – Eki 2026',long_R=0.185,long_kazan=0.417,short_R=-0.136,short_kazan=0.339,
+    bant={b[1]:dict(R=b[2],kazan=b[3]) for b in BANT})
+# Pencere bazında sınama (uygulamadaki filtrelerle: en az hedef, zayıf bant yok; yalnızca alım). kazan = maliyet sonrası artıda kapanan işlem oranı.
+#   günlük: 1 saatlik mum, giriş sonrası 3 işlem günü, 219 hisse.  haftalık: 4 saatlik mum, 10 işlem günü, 219 hisse.  aylık: günlük mum, 40 işlem günü, 535 hisse.
+TRADE_TEST['pencere']=dict(
+    gunluk=dict(n=16295,hisse=219,donem='Mar 2024 – Ara 2026',R=-0.003,kazan=0.434,h1=0.256,h2=0.080,stop=0.368,yil={'2024':-0.03,'2025':-0.004,'2026':0.022}),
+    haftalik=dict(n=9484,hisse=219,donem='Ağu 2024 – Kas 2026',R=0.082,kazan=0.462,h1=0.285,h2=0.097,stop=0.369,yil={'2024':-0.017,'2025':0.129,'2026':0.065}),
+    aylik=dict(n=16493,hisse=535,donem='Ara 2022 – Eki 2026',R=0.223,kazan=0.439,h1=0.423,h2=0.218,stop=0.483,yil={'2023':0.155,'2024':0.245,'2025':0.321,'2026':0.151}))
+MIN_STOP_GUNLUK=0.027     # 1 saatlik kurulumlarda stop %2,7'den yakınsa maliyet kazancı yiyor (sınamada üç yılda da ekside)
+def _beklenti(s_,df,dd,atrp,gunluk):
+    """Alım kurulumu için sınamaya dayalı beklenen R ve bant."""
+    e=BEKLENTI0; ned=[]
+    if 'hacimli' in s_['why']: e+=ETKEN['hacim']; ned.append('hacim teyidi')
+    if float(df.RSI.iloc[-1])>65: e+=ETKEN['rsi65']; ned.append('güçlü momentum (RSI 65+)')
+    m6=float(dd.Close.iloc[-1]/dd.Close.iloc[-127]-1) if len(dd)>127 else None
+    if m6 is not None and m6<0: e+=ETKEN['m6neg']; ned.append('6 aylık düşüşten dönüş')
+    elif m6 is not None and m6>0.2: e+=ETKEN['m6yuk']; ned.append('6 ayda çok yükselmiş (−)')
+    if gunluk and abs(s_['entry']-s_['stop'])/s_['entry']>=0.07: e+=ETKEN['stopgenis']; ned.append('geniş stop')
+    if 2<atrp<=3: e+=ETKEN['atr23']; ned.append('orta oynaklık (−)')
+    b=next(x for x in BANT if e>=x[0])
+    return e,b,ned
+SEKTOR_SINIR=3                                              # bir listede aynı sektörden en çok 3 hisse
+_spy=D['SPY'].Close.pct_change() if 'SPY' in D else None
+def _beta(t):
+    try:
+        x=pd.concat([D[t].Close.pct_change(),_spy],axis=1).dropna().iloc[-252:]
+        return float(x.iloc[:,0].cov(x.iloc[:,1])/x.iloc[:,1].var()) if len(x)>=120 else None
+    except Exception: return None
+def _cesitli(L,n,sinir=SEKTOR_SINIR):
+    out=[]; say={}
+    for s_ in L:
+        k=s_.get('sector') or s_['t']
+        if say.get(k,0)>=sinir: continue
+        say[k]=say.get(k,0)+1; out.append(s_)
+        if len(out)>=n: break
+    return out
 for t,r in R.items():
     if 'fd' not in r or t not in D: continue
     try:
@@ -130,6 +176,22 @@ for t,r in R.items():
             if r['src']=='etf' and s_['side']!='LONG': continue
             if r['src']=='makro' and t not in ('QQQ','SPY','GLD','SLV','BTC-USD'): continue
             if s_.get('t1') is not None and s_.get('t2') is not None and ((s_['side']=='LONG' and s_['t2']<s_['t1']) or (s_['side']=='SHORT' and s_['t2']>s_['t1'])): s_['t1'],s_['t2']=s_['t2'],s_['t1']
+            if r['src'] in ('izleme','tarama'):
+                if s_['side']=='SHORT': continue                      # sınamada açığa satış kurulumları her yıl zarar etti
+                e_,b_,ned_=_beklenti(s_,df,dd,r['atrp'],win=='aylik')
+                if b_[1]=='zayıf': continue                           # sınamada beklentisi sıfıra yakın
+                s_['eski_puan']=s_['score']; s_['score']=float(round(50+150*(e_-BEKLENTI0)+min(s_['rr'],4)))
+                s_['expR']=float(e_); s_['bant']=b_[1]
+                if win=='gunluk' and abs(s_['entry']-s_['stop'])/s_['entry']<MIN_STOP_GUNLUK: continue
+                if win=='aylik': s_['why']+=(' · sınama bandı %s: benzer kurulumlar ortalama +%.2fR, %%%d kazanan'%(b_[1],b_[2],round(b_[3]*100))).replace('.',',')+((' ('+', '.join(ned_)+')') if ned_ else '')
+                else:
+                    pw=TRADE_TEST['pencere'][win]; s_['why']+=(' · sınamada bu pencere: ortalama %+.2fR, %%%d kazanan'%(pw['R'],round(pw['kazan']*100))).replace('.',',')
+            tp=abs(s_['t2']/s_['entry']-1)
+            if tp<MIN_HEDEF[win]: continue
+            bt=_beta(t) if r['src']!='etf' else None
+            if r['src'] in ('izleme','tarama'):
+                if r['atrp']<MIN_ATR or not ((bt is not None and bt>=MIN_BETA) or r['atrp']>=HIZLI_ATR): continue
+            s_['tp']=float(tp); s_['beta']=bt
             rk=riskp(t,r)
             s_.update(t=t,src=r['src'],under=r.get('under',''),sector=r.get('sector',''),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=bool(rk),rk=rk)
             W[win].append(s_)
@@ -145,8 +207,8 @@ TR={}
 for win,L in W.items():
     L.sort(key=lambda s:(-s['score'],-s['rr']))
     stock=[s for s in L if s['src'] not in ('etf',) and not s['risk']]; rk=[s for s in L if s['risk']]
-    TR[win]=dict(long=[s for s in stock if s['side']=='LONG'][:15],short=[s for s in stock if s['side']=='SHORT'][:12],etf=[s for s in L if s['src']=='etf'][:10],
-                 risk=[s for s in rk if s['side']=='LONG'][:12]+[s for s in rk if s['side']=='SHORT'][:6])
+    TR[win]=dict(long=_cesitli([s for s in stock if s['side']=='LONG'],15),short=_cesitli([s for s in stock if s['side']=='SHORT'],12),etf=[s for s in L if s['src']=='etf'][:10],
+                 risk=_cesitli([s for s in rk if s['side']=='LONG'],12)+_cesitli([s for s in rk if s['side']=='SHORT'],6))
 keep={f"{w}_{s['t']}.json" for w,d in TR.items() for k in d for s in d[k]}
 for fn in os.listdir(OUT+'/tf'):
     if fn not in keep: os.remove(f"{OUT}/tf/{fn}")
@@ -175,6 +237,6 @@ CPF=key_pf.update(R,F,EXT,NEWS,today=CUT)
 import re as _re
 try: APPV=_re.search(r"const APPV='([^']+)'",open(os.path.join(os.path.dirname(os.path.abspath(OUT)),'app.js')).read()).group(1)
 except Exception: APPV=None
-summ=dict(appver=APPV,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
+summ=dict(appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
 json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
 print('yazıldı:',len(rows),'satır,',len(macro),'makro ·',{w:{k:len(v) for k,v in d.items()} for w,d in TR.items()},'· uzun vade',len(ltm))
