@@ -8,8 +8,9 @@ python wl_data_intraday.py
 python wl_fund.py || echo "temel veri güncellenemedi, önbellek kullanılıyor"
 python news.py || echo "haber/analist alınamadı, önbellek kullanılıyor"
 python funds.py || echo "13F verisi alınamadı, önbellek kullanılıyor"
+python outlook.py $CUT || echo "piyasa görünümü hesaplanamadı, önbellek kullanılıyor"
 python app_build.py ../docs/data $CUT
 if [ -n "$GITHUB_ACTIONS" ]; then   # uzun vade listesi ve temel veri önbelleği kalıcı olsun
   git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
-  git add $(ls longterm.json wl_fund.pkl ext_mult.json news.json news_tr.json funds.json cik_all.json claude_pf.json claude_pf2.json key_pf.json 2>/dev/null) && git commit -qm "Uzun vade listesi / temel veri güncellendi" && (git pull -q --rebase -X ours || true) && git push -q || true
+  git add $(ls longterm.json wl_fund.pkl ext_mult.json news.json news_tr.json funds.json cik_all.json claude_pf.json claude_pf2.json key_pf.json outlook.json 2>/dev/null) && git commit -qm "Uzun vade listesi / temel veri güncellendi" && (git pull -q --rebase -X ours || true) && git push -q || true
 fi

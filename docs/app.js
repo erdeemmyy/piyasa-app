@@ -1,4 +1,6 @@
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
+const APPV='20';
+async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
 const FH_SYM={'BTC-USD':'BINANCE:BTCUSDT'};
@@ -31,6 +33,7 @@ function ltStatus(m,p){const zs=m.zones.map(z=>z[0]),W=['%40','%35','%25'];
 // ---------- veri ----------
 async function load(){
   try{const r=await fetch('data/summary.json?'+Date.now(),{cache:'no-store'});S=await r.json();}catch(e){$('#view').innerHTML='<div class="empty">Veri yüklenemedi. Analiz henüz çalışmamış olabilir.</div>';return}
+  if(S.appver&&S.appver!==APPV&&sessionStorage.getItem('upd')!==S.appver){sessionStorage.setItem('upd',S.appver);toast('Yeni sürüm yükleniyor…');return hardReload()}
   ALL={};[...S.macro,...S.rows].forEach(r=>ALL[r.t]=r);
   Object.values(S.trades).forEach(w=>Object.values(w).flat().forEach(s=>{if(!ALL[s.t])ALL[s.t]={t:s.t,src:s.src,close:s.close,under:s.under,name:s.name}}));
   const b=new Date(S.built.replace('Z',':00Z'));
@@ -107,9 +110,37 @@ function homeHTML(){const R=S.regime,q=price('QQQ',R.qqq),reg=q>R.s200?(q>R.s50?
 function searchHits(qv){const Q=qv.trim().toUpperCase();if(!Q)return[];const k=Object.keys(ALL);return [...k.filter(t=>t.startsWith(Q)),...k.filter(t=>!t.startsWith(Q)&&(t.includes(Q)||(ALL[t].name||'').toUpperCase().includes(Q)))].slice(0,15)}
 function sresHTML(){const qv=store.get('q','').trim();if(!qv)return'';const f=searchHits(qv),Q=qv.toUpperCase().replace(/[^A-Z0-9.\-]/g,'');
   return f.map(t=>stockRow(t)).join('')+(Q&&!ALL[Q]?`<div class="row" data-pfadd="${esc(Q)}"><div class="mid"><div class="act">${esc(Q)}</div><div class="why">Analiz listesinde yok · portföye eklenebilir (canlı fiyat + bildirim)</div></div><div class="px"><b style="color:var(--gold)">＋</b></div></div>`:'')}
+function outlookHTML(){const O=S.outlook;if(!O||!O.par)return '';const P=O.par,F=O.fg,open=store.get('olOpen',false),
+  n1=(v,d=1)=>v==null?'—':Number(v).toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d}),
+  sg=(v,d=1)=>v==null?'—':(v>0?'+':'')+n1(v,d),pp=(v,d=1)=>v==null?'—':(v>0?'+':'')+n1(v*100,d)+'%',
+  col=v=>v>0?'var(--g)':v<0?'var(--r)':'var(--mute)',HN={'1a':'1 ay','3a':'3 ay','6a':'6 ay','12a':'12 ay'},
+  sigc={up:'var(--g)',mid:'var(--o)',dn:'var(--r)'},sigt={up:'Olumlu eğilim',mid:'Nötr',dn:'Zayıf'},
+  fgc=v=>v<25?'var(--r)':v<45?'var(--o)':v<=55?'var(--mute)':'var(--g)',
+  cell=(k,v,sub,c)=>`<div class="olc"><span>${k}</span><b${c?` style="color:${c}"`:''}>${v}</b><i>${sub||''}</i></div>`,
+  dstr=d=>new Date(d+'T12:00:00').toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'}),
+  cal=(O.fed&&O.fed.cal)||[],nx=cal[0],R=O.rbt||{},r3=R['3a'],
+  fedt={'artırım':'Faiz artırıyor','indirim':'Faiz indiriyor','bekleme':'Beklemede'}[O.fed.dir]||'';
+  const head=`<div class="card ol"><div data-ol style="cursor:pointer"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="color:${sigc[O.sig['3a']]}">3 aylık görünüm: ${O.label}</b><span style="color:var(--mute);font-size:11px">${open?'Kapat ▴':'Ayrıntı ▾'}</span></div>
+  <div class="olsum">Algoritma puanı <b style="color:${col(O.score)}">${sg(O.score*100)} puan</b>${r3&&r3[O.sig['3a']]?` · testte bu bölgeden sonra 3 ayda ort. ${pp(r3[O.sig['3a']].avg)}, %${Math.round(r3[O.sig['3a']].pos*100)} artı`:''}</div></div>
+  <div class="olfg"><div class="olfgt"><span>Korku–açgözlülük</span><b style="color:${fgc(F.v)}">${Math.round(F.v)} · ${F.zone}</b></div><div class="olbar"><i style="left:${Math.max(1,Math.min(99,F.v))}%"></i></div><div class="olfgs"><span>Aşırı korku</span><span>1 hafta önce ${Math.round(F.w)} · 1 ay önce ${Math.round(F.m)}${F.cnn?` · CNN ${Math.round(F.cnn.v)}`:''}</span><span>Açgözlülük</span></div></div>
+  <div class="olg">${cell('VIX',n1(P.vix.v),'1 yıl ort. '+n1(P.vix.avg1y),P.vix.v>=30?'var(--r)':P.vix.v>=22?'var(--o)':'var(--g)')}${cell('10 yıllık faiz','%'+n1(P.y10.v,2),'3 ayda '+sg(P.y10.m3,2),P.y10.m3>0.5?'var(--r)':'')}${cell('3 aylık faiz','%'+n1(P.y3m.v,2),'3 ayda '+sg(P.y3m.m3,2))}${cell('S&P 500',n1(P.spx.v,0),'zirveden '+pp(P.spx.dd),'')}${cell('200 gün ort.',pp(P.spx.d200),P.spx.d200>0?'üstünde':'altında',col(P.spx.d200))}${cell('Dolar endeksi',n1(P.dxy.v),'1 ayda '+pp(P.dxy.m1))}</div>
+  <div class="olfed"><b>Fed:</b> ${fedt}${nx?` · sıradaki karar <b>${dstr(nx.d)}</b> (${nx.days<=0?'bugün':nx.days+' gün sonra'}${nx.sep?', projeksiyonlu':''})`:''}</div>
+  ${(O.note||[]).map(x=>`<div class="olnote">${x}</div>`).join('')}`;
+  if(!open)return `<div class="sec">Piyasa görünümü</div>${head}</div>`;
+  const rules=(O.rules||[]).map(r=>{const h=r.h['3a'];if(!h)return '';return `<div class="olr"><div>${r.t} <span class="tag ${h.stable?'ok':'no'}">${h.stable?'tutarlı':'döneme göre değişiyor'}</span></div><i>Geçmişte ${h.n.toLocaleString(LOC)} gün · sonraki 3 ay ortalamaya göre <b style="color:${col(h.ex)}">${sg(h.ex*100)} puan</b> · %${Math.round(h.pos*100)} artı (genel %${Math.round(h.bpos*100)})${h.e1!=null?` · 1990–2008: ${sg(h.e1*100)}, 2009 sonrası: ${sg(h.e2*100)}`:''}</i></div>`}).join('');
+  const comp=`<table class="olt"><tr><th>Vade</th><th>Puan</th><th>Sinyal</th><th>Testte sonrası</th></tr>${Object.keys(HN).map(h=>{const b=R[h]&&R[h][O.sig[h]];return `<tr><td>${HN[h]}</td><td style="color:${col(O.comp[h])}">${sg(O.comp[h]*100)}</td><td style="color:${sigc[O.sig[h]]}">${sigt[O.sig[h]]}</td><td>${b?`${pp(b.avg)} · %${Math.round(b.pos*100)} artı`:'yeterli örnek yok'}</td></tr>`}).join('')}</table>`;
+  const bt=r3?`<div class="olx"><b>Geriye dönük test</b> (${r3.frm} yılından beri ${r3.n} ay; her ay yalnızca o güne kadarki veriyle hesaplandı). Puan olumluyken sonraki 3 ay: ${r3.up?`ort. ${pp(r3.up.avg)}, %${Math.round(r3.up.pos*100)} artı (${r3.up.n} ay)`:'—'}. Nötrken: ${r3.mid?`${pp(r3.mid.avg)}, %${Math.round(r3.mid.pos*100)} artı (${r3.mid.n} ay)`:'—'}. Olumsuzken: ${r3.dn?`${pp(r3.dn.avg)}, %${Math.round(r3.dn.pos*100)} artı (${r3.dn.n} ay)`:'—'}.${r3.dn&&r3.mid&&r3.dn.avg>=r3.mid.avg?' <b>Sonuç:</b> algoritma panik sonrası fırsat dönemlerini ayırt edebildi; düşüşleri önceden haber veremedi. Olumsuz puan satış sinyali olarak kullanılmamalı.':''}</div>`:'';
+  const A=O.analog,ab=O.bt&&O.bt['3a'];
+  const an=A&&A.h?`<div class="olh">Benzer geçmiş dönemler</div><table class="olt"><tr><th>Vade</th><th>Ortanca</th><th>Kötü–iyi aralık</th><th>Artı</th></tr>${Object.keys(HN).map(h=>{const x=A.h[h];return x?`<tr><td>${HN[h]}</td><td style="color:${col(x.med)}">${pp(x.med)}</td><td>${pp(x.p10,0)} … ${pp(x.p90,0)}</td><td>%${Math.round(x.pos*100)}</td></tr>`:''}).join('')}</table><div class="olx">Bugüne en çok benzeyen ${A.h['3a']?A.h['3a'].n:''} geçmiş günden sonra S&P 500’ün yaptıkları (aralık: en kötü %10 ile en iyi %10 arası). En yakınlar: ${A.dates.slice(0,5).map(d=>d.slice(0,7)).join(', ')}.${ab&&ab.corr<0.1?' Bu yöntem geriye dönük testte yönü bilemedi (isabet %'+Math.round(ab.hit*100)+', “hep yukarı” diyen %'+Math.round(ab.base*100)+'); yalnızca olası aralığı görmek için kullan.':''}</div>`:'';
+  const fgs=O.fgs?`<div class="olh">Korku–açgözlülük bölgeleri ve sonrası</div><table class="olt"><tr><th>Bölge</th><th>1 ay</th><th>3 ay</th><th>12 ay</th></tr>${[['asiri_korku','Aşırı korku'],['korku','Korku'],['notr','Nötr'],['acgozluluk','Açgözlülük'],['asiri_acgozluluk','Aşırı açgözlülük']].map(([k,t])=>{const x=O.fgs[k]||{};return `<tr${t===F.zone?' class="on"':''}><td>${t}</td>${['1a','3a','12a'].map(h=>`<td>${x[h]?pp(x[h].avg):'—'}</td>`).join('')}</tr>`}).join('')}</table><div class="olx">1990’dan beri ortalama S&P 500 getirisi. Gösterge kendi hesabımızdır: momentum, 52 hafta konumu, VIX, hisse–tahvil farkı ve riskli tahvil talebinin bir yıllık sıralaması.</div>`:'';
+  const calh=cal.length?`<div class="olh">Fed takvimi</div>${cal.map(c=>`<div class="olcal"><span>${dstr(c.d)}${c.sep?' · projeksiyon + nokta grafiği':''}</span><b>${c.days<=0?'bugün':c.days+' gün'}</b></div>`).join('')}`:'';
+  const info=O.info?`<div class="olh">Bugünün şartları <span style="font-weight:400;text-transform:none;letter-spacing:0">(${dstr(O.info.asof)} notları)</span></div>${O.info.items.map(i=>`<div class="olr"><div>${i.t}</div><i>${i.d} <a href="${i.u}" target="_blank" rel="noopener">${i.s}</a></i></div>`).join('')}`:'';
+  const vo=(O.voices&&O.voices.length)?`<div class="olh">Takip edilen yorumcular</div>${O.voices.map(v=>`<div class="olr"><div>${v.who}</div><i><a href="${v.u||v.url||v.link}" target="_blank" rel="noopener">${NT(v)}</a></i></div>`).join('')}`:'';
+  return `<div class="sec">Piyasa görünümü</div>${head}<div class="olh">Bugün geçerli koşullar ve geçmiş karşılıkları</div>${rules}${comp}${bt}${an}${fgs}${calh}${info}${vo}<div class="olx" style="margin-top:10px">Veri ${dstr(O.asof)} kapanışı. Bunlar geçmiş istatistiklerdir, kesin tahmin değildir; geçmiş performans geleceği garanti etmez. Yatırım tavsiyesi değildir.</div></div>`}
 function hbodyHTML(){const R=S.regime,q=price('QQQ',R.qqq),reg=q>R.s200?(q>R.s50?['LONG ağırlık','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['TEMKİNLİ','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['SHORT ağırlık','var(--r)','QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.'];
   const top=k=>S.trades[k].long.slice(0,3).map(s=>tradeRow(s,k)).join('');
   return `<div class="card regime"><b style="color:${reg[1]}">Endeks yönü: ${reg[0]}</b><div class="why" style="-webkit-line-clamp:3">QQQ ${fmt(q)} · SMA50 ${fmt(R.s50)} · SMA200 ${fmt(R.s200)} — ${reg[2]}</div></div>
+  ${outlookHTML()}
   ${(S.news&&S.news.market&&S.news.market.length)?`<div class="sec">Gündem <span data-gonews style="float:right;text-transform:none;letter-spacing:0;color:var(--gold);cursor:pointer">Tüm haberler →</span></div><div class="card" style="padding:4px 14px">${S.news.market.slice(0,4).map(nrow).join('')}</div>`:''}
   <div class="sec">Makro</div>${S.macro.map(m=>stockRow(m.t,{sub:m.t})).join('')}
   <div class="sec">En iyi long kurulumlar</div>${top('gunluk')}${top('haftalik')}${top('aylik')}
@@ -197,7 +228,7 @@ function setHTML(){const np='Notification'in window?Notification.permission:'yok
   <label>ntfy konusu</label><input id="ntfy" value="${esc(store.get('ntfy',''))}" placeholder="piyasa-…"><div class="grid2"><button class="btn sec" id="ntgen">Konu oluştur</button><button class="btn sec" id="nttest">Test bildirimi</button></div>
   <div class="note">GitHub anahtarına ek olarak <b>Secrets: Read and write</b> yetkisi gerekir (aşağıdaki alan).</div><button class="btn" id="sync">Portföyü GitHub’a gönder</button><div class="note">Son gönderim: ${esc(store.get('synced','—'))}</div></div>
   <h2>Analizi şimdi çalıştır</h2><div class="card"><div class="note">GitHub’da analizi başlatır (~15 dk). Bu depoya yetkili GitHub anahtarı: <b>Actions</b>, <b>Secrets</b> ve <b>Contents</b> için “Read and write”.</div><input id="gh" value="${esc(store.get('ghtok',''))}" placeholder="github_pat_…"><button class="btn" id="run">Analizi başlat</button></div>
-  <button class="btn sec" id="reload">Veriyi yenile</button><p class="note">Yöntem: J. J. Murphy + çoklu zaman dilimi, çapalı VWAP, hacim profili, mum formasyonları. Temel veri SEC EDGAR. Grafik: TradingView Lightweight Charts. Yatırım tavsiyesi değildir.</p>`}
+  <button class="btn sec" id="reload">Veriyi yenile</button><button class="btn sec" id="upd">Uygulamayı güncelle (sürüm ${APPV})</button><p class="note">Yöntem: J. J. Murphy + çoklu zaman dilimi, çapalı VWAP, hacim profili, mum formasyonları. Temel veri SEC EDGAR. Grafik: TradingView Lightweight Charts. Yatırım tavsiyesi değildir.</p>`}
 function bind(){
   document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{side=b.dataset.side;store.set('side',side);render()});
   bindRows(document);
@@ -206,6 +237,7 @@ function bind(){
   document.querySelectorAll('[data-gt]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(ALL[b.dataset.gt])openStock(b.dataset.gt);else toast(b.dataset.gt+' analiz listesinde yok')});
   document.querySelectorAll('.gbody a,.gbody').forEach(b=>b.addEventListener('click',e=>e.stopPropagation()));
   document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{const a=TRG.indexOf(view),z=TRG.indexOf(b.dataset.sub);go(b.dataset.sub,z>a?1:-1)});
+  document.querySelectorAll('[data-ol]').forEach(b=>b.onclick=()=>{store.set('olOpen',!store.get('olOpen',false));render(true)});
   document.querySelectorAll('[data-gonews]').forEach(b=>b.onclick=()=>{store.set('nwf','piyasa');go('news')});
   document.querySelectorAll('[data-nwf]').forEach(b=>b.onclick=()=>{store.set('nwf',b.dataset.nwf);render()});
   document.querySelectorAll('[data-rkf]').forEach(b=>b.onclick=()=>{store.set('rkf',b.dataset.rkf);render()});
@@ -216,7 +248,7 @@ function bind(){
   const np=$('#np');if(np)np.onclick=async()=>{if(!('Notification'in window))return toast('Bildirim desteklenmiyor');toast('İzin: '+await Notification.requestPermission());render()};
   const gh=$('#gh');if(gh)gh.onchange=()=>store.set('ghtok',gh.value.trim());
   const run=$('#run');if(run)run.onclick=async()=>{const tok=store.get('ghtok','');if(!tok)return toast('Önce GitHub anahtarını gir');try{const r=await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,{method:'POST',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},body:JSON.stringify({ref:'main'})});toast(r.status===204?'Analiz başladı, ~10 dk sonra yenile':'Başlatılamadı ('+r.status+')')}catch(e){toast('Bağlantı hatası')}};
-  const rl=$('#reload');if(rl)rl.onclick=()=>load(); const bk=$('#bk');if(bk)bk.onclick=()=>go(store.get('view2','home'));
+  const rl=$('#reload');if(rl)rl.onclick=()=>load();const up=$('#upd');if(up)up.onclick=()=>hardReload(); const bk=$('#bk');if(bk)bk.onclick=()=>go(store.get('view2','home'));
 }
 function bindRows(root){
   root.querySelectorAll('[data-tr]').forEach(e=>e.onclick=()=>{const[w,t,sd]=e.dataset.tr.split('|');const s=Object.values(S.trades[w]).flat().find(x=>x.t===t&&x.side===sd);openTrade(w,s)});
