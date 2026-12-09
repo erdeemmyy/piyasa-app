@@ -1,0 +1,574 @@
+{
+ "aciklama": "Surum 4 sinyallerinden sonra gerceklesen getiriler (gecmis veri, 1990-2026). Olasilik = gecmisteki siklik; gelecek icin garanti degildir.",
+ "uretim_tarihi": "2026-12-09",
+ "gruplar": {
+  "endeks": {
+   "tum_gunler": {
+    "6ay": {
+     "ornek_sayisi": 9070,
+     "ortalama_getiri": 0.0502,
+     "medyan_getiri": 0.0581,
+     "yukselis_olasiligi": 0.75,
+     "kotu_senaryo_p10": -0.0776,
+     "iyi_senaryo_p90": 0.1671,
+     "en_az_yuzde10_kayip_olasiligi": 0.074
+    },
+    "1yil": {
+     "ornek_sayisi": 8944,
+     "ortalama_getiri": 0.1025,
+     "medyan_getiri": 0.1198,
+     "yukselis_olasiligi": 0.808,
+     "kotu_senaryo_p10": -0.1197,
+     "iyi_senaryo_p90": 0.2775,
+     "en_az_yuzde10_kayip_olasiligi": 0.111
+    },
+    "5yil": {
+     "ornek_sayisi": 7936,
+     "ortalama_getiri": 0.5908,
+     "medyan_getiri": 0.6357,
+     "yukselis_olasiligi": 0.775,
+     "kotu_senaryo_p10": -0.1197,
+     "iyi_senaryo_p90": 1.2348,
+     "en_az_yuzde10_kayip_olasiligi": 0.12
+    }
+   },
+   "normal": {
+    "6ay": {
+     "ornek_sayisi": 7244,
+     "ortalama_getiri": 0.0553,
+     "medyan_getiri": 0.0592,
+     "yukselis_olasiligi": 0.79,
+     "kotu_senaryo_p10": -0.0453,
+     "iyi_senaryo_p90": 0.1529,
+     "en_az_yuzde10_kayip_olasiligi": 0.039
+    },
+    "1yil": {
+     "ornek_sayisi": 7131,
+     "ortalama_getiri": 0.1133,
+     "medyan_getiri": 0.1179,
+     "yukselis_olasiligi": 0.851,
+     "kotu_senaryo_p10": -0.044,
+     "iyi_senaryo_p90": 0.2678,
+     "en_az_yuzde10_kayip_olasiligi": 0.059
+    },
+    "5yil": {
+     "ornek_sayisi": 6380,
+     "ortalama_getiri": 0.6064,
+     "medyan_getiri": 0.6561,
+     "yukselis_olasiligi": 0.75,
+     "kotu_senaryo_p10": -0.1388,
+     "iyi_senaryo_p90": 1.3406,
+     "en_az_yuzde10_kayip_olasiligi": 0.145
+    }
+   },
+   "ayi": {
+    "6ay": {
+     "ornek_sayisi": 1427,
+     "ortalama_getiri": -0.0028,
+     "medyan_getiri": -0.0104,
+     "yukselis_olasiligi": 0.484,
+     "kotu_senaryo_p10": -0.2276,
+     "iyi_senaryo_p90": 0.2099,
+     "en_az_yuzde10_kayip_olasiligi": 0.271
+    },
+    "1yil": {
+     "ornek_sayisi": 1414,
+     "ortalama_getiri": 0.0081,
+     "medyan_getiri": 0.0723,
+     "yukselis_olasiligi": 0.539,
+     "kotu_senaryo_p10": -0.3182,
+     "iyi_senaryo_p90": 0.2724,
+     "en_az_yuzde10_kayip_olasiligi": 0.408
+    },
+    "5yil": {
+     "ornek_sayisi": 1176,
+     "ortalama_getiri": 0.4393,
+     "medyan_getiri": 0.3001,
+     "yukselis_olasiligi": 0.845,
+     "kotu_senaryo_p10": -0.0365,
+     "iyi_senaryo_p90": 0.9635,
+     "en_az_yuzde10_kayip_olasiligi": 0.023
+    }
+   },
+   "firsat_guclu": {
+    "6ay": {
+     "ornek_sayisi": 11,
+     "ortalama_getiri": 0.1389,
+     "medyan_getiri": 0.2,
+     "yukselis_olasiligi": 0.909,
+     "kotu_senaryo_p10": 0.0227,
+     "iyi_senaryo_p90": 0.2439,
+     "en_az_yuzde10_kayip_olasiligi": 0.0
+    },
+    "1yil": {
+     "ornek_sayisi": 11,
+     "ortalama_getiri": 0.2268,
+     "medyan_getiri": 0.1759,
+     "yukselis_olasiligi": 1.0,
+     "kotu_senaryo_p10": 0.0762,
+     "iyi_senaryo_p90": 0.3968,
+     "en_az_yuzde10_kayip_olasiligi": 0.0
+    },
+    "5yil": {
+     "ornek_sayisi": 10,
+     "ortalama_getiri": 0.7553,
+     "medyan_getiri": 0.8218,
+     "yukselis_olasiligi": 0.9,
+     "kotu_senaryo_p10": 0.381,
+     "iyi_senaryo_p90": 1.0889,
+     "en_az_yuzde10_kayip_olasiligi": 0.0
+    }
+   },
+   "firsat_zayif": {
+    "6ay": {
+     "ornek_sayisi": 17,
+     "ortalama_getiri": 0.0304,
+     "medyan_getiri": 0.052,
+     "yukselis_olasiligi": 0.588,
+     "kotu_senaryo_p10": -0.1207,
+     "iyi_senaryo_p90": 0.1688,
+     "en_az_yuzde10_kayip_olasiligi": 0.176
+    },
+    "1yil": {
+     "ornek_sayisi": 17,
+     "ortalama_getiri": 0.023,
+     "medyan_getiri": 0.148,
+     "yukselis_olasiligi": 0.588,
+     "kotu_senaryo_p10": -0.3137,
+     "iyi_senaryo_p90": 0.26,
+     "en_az_yuzde10_kayip_olasiligi": 0.412
+    },
+    "5yil": {
+     "ornek_sayisi": 14,
+     "ortalama_getiri": 0.404,
+     "medyan_getiri": 0.399,
+     "yukselis_olasiligi": 0.714,
+     "kotu_senaryo_p10": -0.0491,
+     "iyi_senaryo_p90": 0.848,
+     "en_az_yuzde10_kayip_olasiligi": 0.071
+    }
+   },
+   "erken_firsat_guclu": {
+    "6ay": {
+     "ornek_sayisi": 11,
+     "ortalama_getiri": 0.1483,
+     "medyan_getiri": 0.1148,
+     "yukselis_olasiligi": 0.909,
+     "kotu_senaryo_p10": 0.0359,
+     "iyi_senaryo_p90": 0.2438,
+     "en_az_yuzde10_kayip_olasiligi": 0.0
+    },
+    "1yil": {
+     "ornek_sayisi": 11,
+     "ortalama_getiri": 0.2586,
+     "medyan_getiri": 0.2517,
+     "yukselis_olasiligi": 1.0,
+     "kotu_senaryo_p10": 0.0913,
+     "iyi_senaryo_p90": 0.3848,
+     "en_az_yuzde10_kayip_olasiligi": 0.0
+    },
+    "5yil": {
+     "ornek_sayisi": 9,
+     "ortalama_getiri": 0.932,
+     "medyan_getiri": 0.9487,
+     "yukselis_olasiligi": 1.0,
+     "kotu_senaryo_p10": 0.7234,
+     "iyi_senaryo_p90": 1.1368,
+     "en_az_yuzde10_kayip_olasiligi": 0.0
+    }
+   }
+  },
+  "diger_endeks": {
+   "tum_gunler": {
+    "6ay": {
+     "ornek_sayisi": 52509,
+     "ortalama_getiri": 0.0442,
+     "medyan_getiri": 0.0488,
+     "yukselis_olasiligi": 0.654,
+     "kotu_senaryo_p10": -0.1311,
+     "iyi_senaryo_p90": 0.2094,
+     "en_az_yuzde10_kayip_olasiligi": 0.138
+    },
+    "1yil": {
+     "ornek_sayisi": 51627,
+     "ortalama_getiri": 0.0889,
+     "medyan_getiri": 0.099,
+     "yukselis_olasiligi": 0.688,
+     "kotu_senaryo_p10": -0.1822,
+     "iyi_senaryo_p90": 0.334,
+     "en_az_yuzde10_kayip_olasiligi": 0.18
+    },
+    "5yil": {
+     "ornek_sayisi": 44571,
+     "ortalama_getiri": 0.4473,
+     "medyan_getiri": 0.3533,
+     "yukselis_olasiligi": 0.789,
+     "kotu_senaryo_p10": -0.1988,
+     "iyi_senaryo_p90": 1.2071,
+     "en_az_yuzde10_kayip_olasiligi": 0.15
+    }
+   },
+   "normal": {
+    "6ay": {
+     "ornek_sayisi": 39188,
+     "ortalama_getiri": 0.0483,
+     "medyan_getiri": 0.0506,
+     "yukselis_olasiligi": 0.678,
+     "kotu_senaryo_p10": -0.1054,
+     "iyi_senaryo_p90": 0.1928,
+     "en_az_yuzde10_kayip_olasiligi": 0.108
+    },
+    "1yil": {
+     "ornek_sayisi": 38364,
+     "ortalama_getiri": 0.0899,
+     "medyan_getiri": 0.0968,
+     "yukselis_olasiligi": 0.705,
+     "kotu_senaryo_p10": -0.141,
+     "iyi_senaryo_p90": 0.3054,
+     "en_az_yuzde10_kayip_olasiligi": 0.147
+    },
+    "5yil": {
+     "ornek_sayisi": 33489,
+     "ortalama_getiri": 0.4314,
+     "medyan_getiri": 0.3284,
+     "yukselis_olasiligi": 0.789,
+     "kotu_senaryo_p10": -0.2092,
+     "iyi_senaryo_p90": 1.1794,
+     "en_az_yuzde10_kayip_olasiligi": 0.152
+    }
+   },
+   "ayi": {
+    "6ay": {
+     "ornek_sayisi": 10365,
+     "ortalama_getiri": -0.0018,
+     "medyan_getiri": 0.0038,
+     "yukselis_olasiligi": 0.508,
+     "kotu_senaryo_p10": -0.2566,
+     "iyi_senaryo_p90": 0.2237,
+     "en_az_yuzde10_kayip_olasiligi": 0.289
+    },
+    "1yil": {
+     "ornek_sayisi": 10312,
+     "ortalama_getiri": 0.0325,
+     "medyan_getiri": 0.059,
+     "yukselis_olasiligi": 0.569,
+     "kotu_senaryo_p10": -0.3225,
+     "iyi_senaryo_p90": 0.3512,
+     "en_az_yuzde10_kayip_olasiligi": 0.333
+    },
+    "5yil": {
+     "ornek_sayisi": 8288,
+     "ortalama_getiri": 0.4333,
+     "medyan_getiri": 0.3202,
+     "yukselis_olasiligi": 0.762,
+     "kotu_senaryo_p10": -0.1827,
+     "iyi_senaryo_p90": 1.2242,
+     "en_az_yuzde10_kayip_olasiligi": 0.154
+    }
+   },
+   "firsat_guclu": {
+    "6ay": {
+     "ornek_sayisi": 83,
+     "ortalama_getiri": 0.1302,
+     "medyan_getiri": 0.1409,
+     "yukselis_olasiligi": 0.783,
+     "kotu_senaryo_p10": -0.0738,
+     "iyi_senaryo_p90": 0.329,
+     "en_az_yuzde10_kayip_olasiligi": 0.096
+    },
+    "1yil": {
+     "ornek_sayisi": 79,
+     "ortalama_getiri": 0.2409,
+     "medyan_getiri": 0.2285,
+     "yukselis_olasiligi": 0.873,
+     "kotu_senaryo_p10": -0.02,
+     "iyi_senaryo_p90": 0.5376,
+     "en_az_yuzde10_kayip_olasiligi": 0.051
+    },
+    "5yil": {
+     "ornek_sayisi": 71,
+     "ortalama_getiri": 0.7401,
+     "medyan_getiri": 0.682,
+     "yukselis_olasiligi": 0.901,
+     "kotu_senaryo_p10": 0.022,
+     "iyi_senaryo_p90": 1.4833,
+     "en_az_yuzde10_kayip_olasiligi": 0.07
+    }
+   },
+   "firsat_zayif": {
+    "6ay": {
+     "ornek_sayisi": 101,
+     "ortalama_getiri": 0.0335,
+     "medyan_getiri": 0.0336,
+     "yukselis_olasiligi": 0.594,
+     "kotu_senaryo_p10": -0.1526,
+     "iyi_senaryo_p90": 0.2152,
+     "en_az_yuzde10_kayip_olasiligi": 0.168
+    },
+    "1yil": {
+     "ornek_sayisi": 99,
+     "ortalama_getiri": 0.0053,
+     "medyan_getiri": 0.0588,
+     "yukselis_olasiligi": 0.556,
+     "kotu_senaryo_p10": -0.3707,
+     "iyi_senaryo_p90": 0.3116,
+     "en_az_yuzde10_kayip_olasiligi": 0.323
+    },
+    "5yil": {
+     "ornek_sayisi": 76,
+     "ortalama_getiri": 0.4098,
+     "medyan_getiri": 0.3539,
+     "yukselis_olasiligi": 0.737,
+     "kotu_senaryo_p10": -0.1931,
+     "iyi_senaryo_p90": 1.1018,
+     "en_az_yuzde10_kayip_olasiligi": 0.158
+    }
+   },
+   "erken_firsat_guclu": {
+    "6ay": {
+     "ornek_sayisi": 99,
+     "ortalama_getiri": 0.1292,
+     "medyan_getiri": 0.1324,
+     "yukselis_olasiligi": 0.838,
+     "kotu_senaryo_p10": -0.0579,
+     "iyi_senaryo_p90": 0.2996,
+     "en_az_yuzde10_kayip_olasiligi": 0.051
+    },
+    "1yil": {
+     "ornek_sayisi": 93,
+     "ortalama_getiri": 0.2178,
+     "medyan_getiri": 0.1815,
+     "yukselis_olasiligi": 0.882,
+     "kotu_senaryo_p10": -0.0157,
+     "iyi_senaryo_p90": 0.5144,
+     "en_az_yuzde10_kayip_olasiligi": 0.054
+    },
+    "5yil": {
+     "ornek_sayisi": 74,
+     "ortalama_getiri": 0.6753,
+     "medyan_getiri": 0.6331,
+     "yukselis_olasiligi": 0.919,
+     "kotu_senaryo_p10": 0.0521,
+     "iyi_senaryo_p90": 1.3752,
+     "en_az_yuzde10_kayip_olasiligi": 0.027
+    }
+   },
+   "erken_firsat_zayif": {
+    "6ay": {
+     "ornek_sayisi": 12,
+     "ortalama_getiri": -0.0482,
+     "medyan_getiri": -0.0905,
+     "yukselis_olasiligi": 0.417,
+     "kotu_senaryo_p10": -0.1548,
+     "iyi_senaryo_p90": 0.0769,
+     "en_az_yuzde10_kayip_olasiligi": 0.5
+    },
+    "1yil": {
+     "ornek_sayisi": 12,
+     "ortalama_getiri": -0.0121,
+     "medyan_getiri": -0.0196,
+     "yukselis_olasiligi": 0.5,
+     "kotu_senaryo_p10": -0.1836,
+     "iyi_senaryo_p90": 0.1953,
+     "en_az_yuzde10_kayip_olasiligi": 0.417
+    }
+   }
+  },
+  "sektor": {
+   "tum_gunler": {
+    "6ay": {
+     "ornek_sayisi": 66838,
+     "ortalama_getiri": 0.0495,
+     "medyan_getiri": 0.0564,
+     "yukselis_olasiligi": 0.695,
+     "kotu_senaryo_p10": -0.1028,
+     "iyi_senaryo_p90": 0.1944,
+     "en_az_yuzde10_kayip_olasiligi": 0.103
+    },
+    "1yil": {
+     "ornek_sayisi": 65452,
+     "ortalama_getiri": 0.1011,
+     "medyan_getiri": 0.1075,
+     "yukselis_olasiligi": 0.749,
+     "kotu_senaryo_p10": -0.1379,
+     "iyi_senaryo_p90": 0.3221,
+     "en_az_yuzde10_kayip_olasiligi": 0.128
+    },
+    "5yil": {
+     "ornek_sayisi": 54364,
+     "ortalama_getiri": 0.6056,
+     "medyan_getiri": 0.5394,
+     "yukselis_olasiligi": 0.911,
+     "kotu_senaryo_p10": 0.0221,
+     "iyi_senaryo_p90": 1.3019,
+     "en_az_yuzde10_kayip_olasiligi": 0.057
+    }
+   },
+   "normal": {
+    "6ay": {
+     "ornek_sayisi": 52013,
+     "ortalama_getiri": 0.0503,
+     "medyan_getiri": 0.0557,
+     "yukselis_olasiligi": 0.707,
+     "kotu_senaryo_p10": -0.0822,
+     "iyi_senaryo_p90": 0.1785,
+     "en_az_yuzde10_kayip_olasiligi": 0.081
+    },
+    "1yil": {
+     "ornek_sayisi": 50859,
+     "ortalama_getiri": 0.099,
+     "medyan_getiri": 0.1033,
+     "yukselis_olasiligi": 0.763,
+     "kotu_senaryo_p10": -0.1022,
+     "iyi_senaryo_p90": 0.2943,
+     "en_az_yuzde10_kayip_olasiligi": 0.102
+    },
+    "5yil": {
+     "ornek_sayisi": 43119,
+     "ortalama_getiri": 0.5609,
+     "medyan_getiri": 0.5068,
+     "yukselis_olasiligi": 0.905,
+     "kotu_senaryo_p10": 0.0079,
+     "iyi_senaryo_p90": 1.2118,
+     "en_az_yuzde10_kayip_olasiligi": 0.059
+    }
+   },
+   "ayi": {
+    "6ay": {
+     "ornek_sayisi": 10662,
+     "ortalama_getiri": 0.0139,
+     "medyan_getiri": 0.0284,
+     "yukselis_olasiligi": 0.571,
+     "kotu_senaryo_p10": -0.2298,
+     "iyi_senaryo_p90": 0.2246,
+     "en_az_yuzde10_kayip_olasiligi": 0.233
+    },
+    "1yil": {
+     "ornek_sayisi": 10451,
+     "ortalama_getiri": 0.0557,
+     "medyan_getiri": 0.0811,
+     "yukselis_olasiligi": 0.628,
+     "kotu_senaryo_p10": -0.3078,
+     "iyi_senaryo_p90": 0.3565,
+     "en_az_yuzde10_kayip_olasiligi": 0.276
+    },
+    "5yil": {
+     "ornek_sayisi": 7514,
+     "ortalama_getiri": 0.6477,
+     "medyan_getiri": 0.5561,
+     "yukselis_olasiligi": 0.919,
+     "kotu_senaryo_p10": 0.0465,
+     "iyi_senaryo_p90": 1.3981,
+     "en_az_yuzde10_kayip_olasiligi": 0.063
+    }
+   },
+   "firsat_guclu": {
+    "6ay": {
+     "ornek_sayisi": 109,
+     "ortalama_getiri": 0.1343,
+     "medyan_getiri": 0.1181,
+     "yukselis_olasiligi": 0.807,
+     "kotu_senaryo_p10": -0.041,
+     "iyi_senaryo_p90": 0.3073,
+     "en_az_yuzde10_kayip_olasiligi": 0.037
+    },
+    "1yil": {
+     "ornek_sayisi": 102,
+     "ortalama_getiri": 0.2582,
+     "medyan_getiri": 0.2163,
+     "yukselis_olasiligi": 0.971,
+     "kotu_senaryo_p10": 0.0395,
+     "iyi_senaryo_p90": 0.5865,
+     "en_az_yuzde10_kayip_olasiligi": 0.01
+    },
+    "5yil": {
+     "ornek_sayisi": 92,
+     "ortalama_getiri": 1.0227,
+     "medyan_getiri": 0.9237,
+     "yukselis_olasiligi": 0.989,
+     "kotu_senaryo_p10": 0.4323,
+     "iyi_senaryo_p90": 1.8052,
+     "en_az_yuzde10_kayip_olasiligi": 0.011
+    }
+   },
+   "firsat_zayif": {
+    "6ay": {
+     "ornek_sayisi": 126,
+     "ortalama_getiri": 0.0271,
+     "medyan_getiri": 0.0474,
+     "yukselis_olasiligi": 0.595,
+     "kotu_senaryo_p10": -0.1591,
+     "iyi_senaryo_p90": 0.2002,
+     "en_az_yuzde10_kayip_olasiligi": 0.183
+    },
+    "1yil": {
+     "ornek_sayisi": 125,
+     "ortalama_getiri": 0.0137,
+     "medyan_getiri": 0.0493,
+     "yukselis_olasiligi": 0.568,
+     "kotu_senaryo_p10": -0.3764,
+     "iyi_senaryo_p90": 0.2756,
+     "en_az_yuzde10_kayip_olasiligi": 0.28
+    },
+    "5yil": {
+     "ornek_sayisi": 91,
+     "ortalama_getiri": 0.5921,
+     "medyan_getiri": 0.4981,
+     "yukselis_olasiligi": 0.912,
+     "kotu_senaryo_p10": 0.0584,
+     "iyi_senaryo_p90": 1.2566,
+     "en_az_yuzde10_kayip_olasiligi": 0.066
+    }
+   },
+   "erken_firsat_guclu": {
+    "6ay": {
+     "ornek_sayisi": 132,
+     "ortalama_getiri": 0.1414,
+     "medyan_getiri": 0.1345,
+     "yukselis_olasiligi": 0.848,
+     "kotu_senaryo_p10": -0.023,
+     "iyi_senaryo_p90": 0.2913,
+     "en_az_yuzde10_kayip_olasiligi": 0.053
+    },
+    "1yil": {
+     "ornek_sayisi": 124,
+     "ortalama_getiri": 0.2591,
+     "medyan_getiri": 0.2405,
+     "yukselis_olasiligi": 0.919,
+     "kotu_senaryo_p10": 0.0348,
+     "iyi_senaryo_p90": 0.5575,
+     "en_az_yuzde10_kayip_olasiligi": 0.032
+    },
+    "5yil": {
+     "ornek_sayisi": 93,
+     "ortalama_getiri": 1.0215,
+     "medyan_getiri": 0.8973,
+     "yukselis_olasiligi": 0.978,
+     "kotu_senaryo_p10": 0.369,
+     "iyi_senaryo_p90": 1.7209,
+     "en_az_yuzde10_kayip_olasiligi": 0.022
+    }
+   },
+   "erken_firsat_zayif": {
+    "6ay": {
+     "ornek_sayisi": 13,
+     "ortalama_getiri": -0.0584,
+     "medyan_getiri": -0.0591,
+     "yukselis_olasiligi": 0.231,
+     "kotu_senaryo_p10": -0.2061,
+     "iyi_senaryo_p90": 0.0655,
+     "en_az_yuzde10_kayip_olasiligi": 0.308
+    },
+    "1yil": {
+     "ornek_sayisi": 13,
+     "ortalama_getiri": -0.0711,
+     "medyan_getiri": -0.0695,
+     "yukselis_olasiligi": 0.308,
+     "kotu_senaryo_p10": -0.1763,
+     "iyi_senaryo_p90": 0.0684,
+     "en_az_yuzde10_kayip_olasiligi": 0.385
+    }
+   }
+  }
+ }
+}
