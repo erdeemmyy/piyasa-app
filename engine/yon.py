@@ -36,6 +36,14 @@ def build(today=None,download=True):
             pair=h[max(i-1,0):i+1]; fl=max((3 if g['sok'] else 2 if g['teyitli_firsat'] else 1 if g['erken_firsat'] else 0) for g in pair)
             G.append([h[i]['fiyat'],h[i]['durum'][0],fl])
         v['g']=G[::-1]; v['g0']=h[0]['tarih'] if h else None
+    # dinamik teknik puan (yon_teknik.py): algoritmanın durumunu değiştirmez, yanında ayrı bir parametre olarak verilir
+    TK,MODEL={},None
+    try:
+        import yon_teknik
+        TK,MODEL=yon_teknik.hepsi([v['sembol'] for v in out['varliklar']])
+    except Exception as e: print('  teknik puan hesaplanamadı:',type(e).__name__,e)
+    for v in out['varliklar']: v['tk']=TK.get(v['sembol'])
+    out['tk_model']=MODEL
     try:
         fg=data.load(str(DATA))['fg'].dropna()
         out['fg']=dict(v=round(float(fg.iloc[-1]),1),tarih=str(fg.index[-1].date()),w=round(float(fg.iloc[-6]),1),m=round(float(fg.iloc[-22]),1))
