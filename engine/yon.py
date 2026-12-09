@@ -44,6 +44,11 @@ def build(today=None,download=True):
     except Exception as e: print('  teknik puan hesaplanamadı:',type(e).__name__,e)
     for v in out['varliklar']: v['tk']=TK.get(v['sembol'])
     out['tk_model']=MODEL
+    # dip göstergeleri (dip.py): piyasa genişliği + put/call; algoritmanın durumunu değiştirmez
+    try:
+        import dip
+        out['dip']=dip.build(today,daily=os.environ.get('WL_DAILY'),indir=download)
+    except Exception as e: print('  dip göstergeleri hesaplanamadı:',type(e).__name__,e); out['dip']=None
     try:
         fg=data.load(str(DATA))['fg'].dropna()
         out['fg']=dict(v=round(float(fg.iloc[-1]),1),tarih=str(fg.index[-1].date()),w=round(float(fg.iloc[-6]),1),m=round(float(fg.iloc[-22]),1))
