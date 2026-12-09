@@ -1,0 +1,232 @@
+{
+ "created": "2026-12-09",
+ "members": {
+  "FLY": {
+   "added": "2026-12-09",
+   "price_add": 21.450000762939453
+  },
+  "SPCX": {
+   "added": "2026-12-09",
+   "price_add": 135.1300048828125
+  },
+  "VOYG": {
+   "added": "2026-12-09",
+   "price_add": 21.25
+  },
+  "LDOS": {
+   "added": "2026-12-09",
+   "price_add": 142.3300018310547
+  },
+  "ATRO": {
+   "added": "2026-12-09",
+   "price_add": 64.18000030517578
+  },
+  "LHX": {
+   "added": "2026-12-09",
+   "price_add": 262.010009765625
+  },
+  "XNCR": {
+   "added": "2026-12-09",
+   "price_add": 37.349998474121094
+  },
+  "REGN": {
+   "added": "2026-12-09",
+   "price_add": 1060.47998046875
+  },
+  "ARGX": {
+   "added": "2026-12-09",
+   "price_add": 1186.0699462890625
+  },
+  "SYM": {
+   "added": "2026-12-09",
+   "price_add": 36.54999923706055
+  },
+  "OUST": {
+   "added": "2026-12-09",
+   "price_add": 28.940000534057617
+  },
+  "PRCT": {
+   "added": "2026-12-09",
+   "price_add": 26.81999969482422
+  },
+  "MU": {
+   "added": "2026-12-09",
+   "price_add": 665.1500244140625
+  },
+  "GEV": {
+   "added": "2026-12-09",
+   "price_add": 739.5499877929688
+  },
+  "NTAP": {
+   "added": "2026-12-09",
+   "price_add": 176.27000427246094
+  },
+  "ASML": {
+   "added": "2026-12-09",
+   "price_add": 1329.5699462890625
+  },
+  "DELL": {
+   "added": "2026-12-09",
+   "price_add": 341.989990234375
+  },
+  "AVGO": {
+   "added": "2026-12-09",
+   "price_add": 312.0400085449219
+  },
+  "HPE": {
+   "added": "2026-12-09",
+   "price_add": 47.18000030517578
+  },
+  "HUBS": {
+   "added": "2026-12-09",
+   "price_add": 189.19000244140625
+  }
+ },
+ "log": [
+  {
+   "date": "2026-12-09",
+   "t": "HUBS",
+   "action": "EKLENDİ",
+   "price": 189.19000244140625,
+   "reason": "Yazılım · skor 69.7"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "HPE",
+   "action": "EKLENDİ",
+   "price": 47.18000030517578,
+   "reason": "Yapay zekâ altyapısı · skor 52.3"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "AVGO",
+   "action": "EKLENDİ",
+   "price": 312.0400085449219,
+   "reason": "Yapay zekâ altyapısı · skor 54.5"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "DELL",
+   "action": "EKLENDİ",
+   "price": 341.989990234375,
+   "reason": "Yapay zekâ altyapısı · skor 55.7"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "ASML",
+   "action": "EKLENDİ",
+   "price": 1329.5699462890625,
+   "reason": "Yapay zekâ altyapısı · skor 57.3"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "NTAP",
+   "action": "EKLENDİ",
+   "price": 176.27000427246094,
+   "reason": "Yapay zekâ altyapısı · skor 60.1"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "GEV",
+   "action": "EKLENDİ",
+   "price": 739.5499877929688,
+   "reason": "Yapay zekâ altyapısı · skor 60.6"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "MU",
+   "action": "EKLENDİ",
+   "price": 665.1500244140625,
+   "reason": "Yapay zekâ altyapısı · skor 93.5 · akıllı para"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "PRCT",
+   "action": "EKLENDİ",
+   "price": 26.81999969482422,
+   "reason": "Robotik ve otomasyon · skor 55.2"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "OUST",
+   "action": "EKLENDİ",
+   "price": 28.940000534057617,
+   "reason": "Robotik ve otomasyon · skor 62.1"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "SYM",
+   "action": "EKLENDİ",
+   "price": 36.54999923706055,
+   "reason": "Robotik ve otomasyon · skor 72.0"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "ARGX",
+   "action": "EKLENDİ",
+   "price": 1186.0699462890625,
+   "reason": "Biyoteknoloji · skor 63.6"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "REGN",
+   "action": "EKLENDİ",
+   "price": 1060.47998046875,
+   "reason": "Biyoteknoloji · skor 64.5"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "XNCR",
+   "action": "EKLENDİ",
+   "price": 37.349998474121094,
+   "reason": "Biyoteknoloji · skor 90.0 · akıllı para"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "LHX",
+   "action": "EKLENDİ",
+   "price": 262.010009765625,
+   "reason": "Savunma · skor 54.9"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "ATRO",
+   "action": "EKLENDİ",
+   "price": 64.18000030517578,
+   "reason": "Savunma · skor 56.7"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "LDOS",
+   "action": "EKLENDİ",
+   "price": 142.3300018310547,
+   "reason": "Savunma · skor 62.7"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "VOYG",
+   "action": "EKLENDİ",
+   "price": 21.25,
+   "reason": "Uzay · skor 61.0"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "SPCX",
+   "action": "EKLENDİ",
+   "price": 135.1300048828125,
+   "reason": "Uzay · skor 61.4 · akıllı para"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "FLY",
+   "action": "EKLENDİ",
+   "price": 21.450000762939453,
+   "reason": "Uzay · skor 70.7"
+  }
+ ],
+ "last_eval": "2026-12-09",
+ "bench": {
+  "SPY": 724.3599853515625,
+  "QQQ": 649.72998046875
+ }
+}
