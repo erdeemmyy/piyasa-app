@@ -29,8 +29,13 @@ def build(today=None,download=True):
     bad=refresh() if download else []
     eng=Engine(str(DATA)); eng.load()
     out=eng.predict_all()
-    h=eng.history('SPY',260)['gunler']
-    out['gecmis']=[[g['tarih'],g['fiyat'],g['durum'][0],int(g['erken_firsat']),int(g['teyitli_firsat']),int(g['sok'])] for g in h]
+    # grafik için her varlığın son ~1 yıllık geçmişi: [fiyat, durum harfi (N/A/F), bayrak (0 yok, 1 erken fırsat, 2 teyitli fırsat, 3 şok)], 2 günde bir
+    for v in out['varliklar']:
+        h=eng.history(v['sembol'],260)['gunler']; G=[]
+        for i in range(len(h)-1,-1,-2):
+            pair=h[max(i-1,0):i+1]; fl=max((3 if g['sok'] else 2 if g['teyitli_firsat'] else 1 if g['erken_firsat'] else 0) for g in pair)
+            G.append([h[i]['fiyat'],h[i]['durum'][0],fl])
+        v['g']=G[::-1]; v['g0']=h[0]['tarih'] if h else None
     try:
         fg=data.load(str(DATA))['fg'].dropna()
         out['fg']=dict(v=round(float(fg.iloc[-1]),1),tarih=str(fg.index[-1].date()),w=round(float(fg.iloc[-6]),1),m=round(float(fg.iloc[-22]),1))
