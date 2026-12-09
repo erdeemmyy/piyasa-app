@@ -23,3 +23,9 @@ for _s,_l in _SECT.items():
 for _t,_s in SECTOR.items():
     if _t not in WL: SCAN_SECTOR[_t]=_s
 SCAN=list(dict.fromkeys(SCAN_SECTOR))
+
+# KEY portföyü hisseleri: her zaman analiz edilir (likidite filtresinden muaf)
+KEYPF="RKLB SPCX ASTS KRMN KTOS NTRA RVMD MDGL TEM NTLA SYM TER ISRG OUST MU CRDO VRT ALAB GEV CEG BWXT LEU MP IONQ".split()
+for _t in KEYPF:
+    if _t not in WL and _t not in SCAN_SECTOR: SCAN_SECTOR[_t]=SECTOR.get(_t,'')
+SCAN=list(dict.fromkeys(SCAN_SECTOR))
