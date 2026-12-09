@@ -124,7 +124,7 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
     if st=='up': T.append('Trend yapısı: yükselen tepe + yükselen dip (YT/YD) → yükseliş trendi sürüyor.')
     elif st=='dn': T.append('Trend yapısı: alçalan tepe + alçalan dip (AT/AD) → düşüş trendi sürüyor.')
     elif st=='mix': T.append('Trend yapısı karışık (YT/YD dizisi bozuldu): trend dönüşü ya da yatay seyir olabilir.')
-    for i,t,top in lab: mk.append(dict(time=d(i),position='aboveBar' if top else 'belowBar',shape='circle',color='#8E8E93',text=t,size=0.6))
+    for i,t,top in []: mk.append(dict(time=d(i),position='aboveBar' if top else 'belowBar',shape='circle',color='#8E8E93',text=t,size=0.6))
     rng20=(df.High.iloc[-20:].max()-df.Low.iloc[-20:].min())/atr
     if rng20<4.5: T.append(f'Son 20 mumda dar bant konsolidasyon ({rng20:.1f} ATR): hacimli kırılım yön belirler.'.replace('.',',',1))
     # 2) trend çizgileri + kanal
@@ -178,7 +178,8 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
     T.append(f"ADX {a_:.0f}: {'trend güçlü' if a_>=25 else 'trend zayıf / yatay piyasa' if a_<20 else 'trend oluşuyor'}; +DI {p_:.0f} / −DI {m_:.0f}"+(' · +DI, −DI’yi yukarı kesti (yükseliş sinyali)' if (dc>0).any() else ' · −DI, +DI’yi yukarı kesti (düşüş sinyali)' if (dc<0).any() else '')+'.')
     # 7) mum formasyonları (teyitli) + RSI 30/70
     R=_rsi(C); cd=candles_hb(df)
-    for x_ in cd[-3:]:
+    # sade grafik: mum formasyonu adları (kayan yıldız, asılı adam vb.) grafiğe ve metne yazılmaz; yalnızca trend, formasyon, destek–direnç
+    for x_ in []:
         i=x_['i']; b=x_['bull']
         mk.append(dict(time=d(i),position='belowBar' if b else 'aboveBar',shape='arrowUp' if b else 'arrowDown' if b is False else 'circle',color=CNDC if b is None else (SUPC if b else RESC),text=x_['name']+('' if b is None else ' ✓' if x_['status']=='teyitli' else ' ?')))
         if b is None: T.append(f"{x_['name']} ({str(df.index[i])[:10]}): kararsızlık, trend sonuna yaklaşıyor olabilir — dikkat.")

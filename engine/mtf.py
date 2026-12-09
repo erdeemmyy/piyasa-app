@@ -4,7 +4,7 @@
 import os, sys, json, pickle, warnings
 import pandas as pd
 warnings.filterwarnings('ignore')
-import trade_engine as TE
+import trade_engine as TE, tf_an, math
 OUT=os.path.join(sys.argv[1] if len(sys.argv)>1 else '../docs/data','mtf'); os.makedirs(OUT,exist_ok=True)
 ONLY=[x for x in os.environ.get('MTF_ONLY','').split(',') if x]
 
@@ -32,18 +32,31 @@ def batch(T,**kw):
 D=pd.read_pickle('wl_daily.pkl'); D1=pd.read_pickle('wl_1h.pkl') if os.path.exists('wl_1h.pkl') else {}
 T=sorted(ONLY or set(D)|set(D1))
 M15=batch(T,period='10d',interval='15m',prepost=False); W=batch(T,period='10y',interval='1wk'); MO=batch(T,period='20y',interval='1mo')
+def _cl(o):
+    if isinstance(o,dict): return {str(k):_cl(v) for k,v in o.items()}
+    if isinstance(o,(list,tuple)): return [_cl(v) for v in o]
+    if isinstance(o,float) or hasattr(o,'dtype'):
+        try:
+            x=float(o); return None if (math.isnan(x) or math.isinf(x)) else (int(x) if hasattr(o,'dtype') and 'int' in str(o.dtype) else round(x,4))
+        except Exception: return bool(o)
+    return o
+def _an(o,tf,df):
+    try:
+        a=tf_an.analiz(df,tf)
+        if a: o.setdefault('an',{})[tf]=_cl(a)
+    except Exception: pass
 n=0
 for t in T:
     o={}
     try:
-        if t in M15: o['m15']=rows(M15[t],True,400)
+        if t in M15: o['m15']=rows(M15[t],True,400); _an(o,'m15',M15[t])
         if t in D1:
-            o['h1']=rows(D1[t],True,500)
-            try: o['h4']=rows(TE.to4h(D1[t]),True,300)
+            o['h1']=rows(D1[t],True,500); _an(o,'h1',D1[t])
+            try: h4=TE.to4h(D1[t]); o['h4']=rows(h4,True,300); _an(o,'h4',h4)
             except Exception: pass
-        if t in D: o['d']=rows(D[t],False,520)
-        if t in W: o['w']=rows(W[t],False,530)
-        if t in MO: o['mo']=rows(MO[t],False,250)
+        if t in D: o['d']=rows(D[t],False,520); _an(o,'d',D[t])
+        if t in W: o['w']=rows(W[t],False,530); _an(o,'w',W[t])
+        if t in MO: o['mo']=rows(MO[t],False,250); _an(o,'mo',MO[t])
         if o: json.dump(o,open(os.path.join(OUT,t+'.json'),'w'),separators=(',',':')); n+=1
     except Exception as e: print('  mtf hatası',t,type(e).__name__)
 print('çoklu zaman dilimi:',n,'sembol')

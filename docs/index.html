@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="theme-color" content="#07070C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="P&amp;F">
@@ -12,15 +12,13 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <template id="logo"><img class="lg-d" src="full-dark.png" alt="Phantom Finance"><img class="lg-l" src="full-light.png" alt="Phantom Finance"></template>
 <header id="top">
   <div class="brand"><span id="hlogo"><img class="lg-d" src="mark-dark.png" alt=""><img class="lg-l" src="mark-light.png" alt=""></span><div><b>PHANTOM FINANCE</b><small id="stamp">yükleniyor…</small></div></div>
-  <div style="display:flex;gap:8px;align-items:center"><div class="live" id="livebadge" title="Canlı fiyat">● canlı kapalı</div><button id="pen" class="gear" aria-label="Çizim">✎</button><button id="gear" class="gear" aria-label="Ayarlar">⚙</button></div>
+  <div style="display:flex;gap:8px;align-items:center"><div class="live" id="livebadge" title="Canlı fiyat">● canlı kapalı</div><button id="gear" class="gear" aria-label="Ayarlar">⚙</button></div>
 </header>
 <main id="view"></main>
 <nav id="tabs">
@@ -28,14 +26,15 @@
   <button data-v="trade"><i>⇅</i>İşlemler</button>
   <button data-v="uzun"><i>◆</i>Uzun vade</button>
   <button data-v="port"><i>$</i>Portföy</button>
+  <button data-v="draw"><i>✎</i>Analiz</button>
   <button data-v="news"><i>≡</i>Haberler</button>
 </nav>
 <div id="gate" hidden></div>
 <div id="toast"></div>
-<script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
-<script src="i18n.js"></script>
-<script src="seal.js"></script>
-<script src="status.js"></script>
-<script src="app.js"></script>
+<script src="i18n.js" defer></script>
+<script src="seal.js" defer></script>
+<script src="status.js" defer></script>
+<script src="lw.js" defer></script>
+<script src="app.js" defer></script>
 </body>
 </html>

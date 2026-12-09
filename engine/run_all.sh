@@ -1,6 +1,7 @@
 #!/bin/bash
 # GitHub Actions: günlük + 1 saatlik veri -> analiz -> temel veri (SEC) -> işlem pencereleri + uzun vade listesi -> docs/data
 set -e; cd "$(dirname "$0")"
+export RUN_T0=$(date +%s)   # tüm piyasa taraması kalan süreye göre kendini sınırlar
 CUT=$(TZ=Europe/Istanbul date +%F)
 python wl_data.py
 python run_an.py $CUT
@@ -12,7 +13,8 @@ pip install -q openpyxl 2>/dev/null || true
 python yon.py $CUT || echo "piyasa yönü hesaplanamadı, önbellek kullanılıyor"
 python app_build.py ../docs/data $CUT
 python mtf.py ../docs/data || echo "çoklu zaman dilimi verisi yazılamadı"
+python all_stocks.py ../docs/data $CUT || echo "tüm piyasa taraması yapılamadı"
 if [ -n "$GITHUB_ACTIONS" ]; then   # uzun vade listesi ve temel veri önbelleği kalıcı olsun
   git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
-  git add $(ls longterm.json wl_fund.pkl ext_mult.json news.json news_tr.json funds.json cik_all.json claude_pf.json claude_pf2.json key_pf.json yon.json putcall.json 2>/dev/null) && git commit -qm "Uzun vade listesi / temel veri güncellendi" && (git pull -q --rebase -X ours || true) && git push -q || true
+  git add $(ls longterm.json wl_fund.pkl ext_mult.json news.json news_tr.json funds.json cik_all.json claude_pf.json claude_pf2.json key_pf.json yon.json putcall.json all_syms.json fundcache 2>/dev/null) && git commit -qm "Uzun vade listesi / temel veri güncellendi" && (git pull -q --rebase -X ours || true) && git push -q || true
 fi

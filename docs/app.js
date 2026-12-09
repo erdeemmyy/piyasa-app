@@ -1,5 +1,5 @@
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='34';
+const APPV='40';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -31,13 +31,24 @@ function ltStatus(m,p){const zs=m.zones.map(z=>z[0]),W=['%40','%35','%25'];
   if(zs.length&&p>zs[0])return['BEKLE',`A1'e (${fmt(zs[0])}) %${((p/zs[0]-1)*100).toFixed(1).replace('.',',')} var: o seviyeye gelince al.`,O];
   let k=0;zs.forEach((a,i)=>{if(p<a)k=i});return[`AL (A1${k?'–A'+(k+1):''})`,`Fiyat A${k+1} altında: kademeler alınabilir${zs[k+1]?`, sıradaki A${k+2} ${fmt(zs[k+1])}`:''}.`,G]}
 // ---------- veri ----------
-async function load(){
-  try{const r=await fetch('data/summary.json?'+Date.now(),{cache:'no-store'});S=await r.json();}catch(e){$('#view').innerHTML='<div class="empty">Veri yüklenemedi. Analiz henüz çalışmamış olabilir.</div>';return}
-  if(S.appver&&S.appver!==APPV&&sessionStorage.getItem('upd')!==S.appver){sessionStorage.setItem('upd',S.appver);toast('Yeni sürüm yükleniyor…');return hardReload()}
-  ALL={};[...S.macro,...S.rows].forEach(r=>ALL[r.t]=r);
-  Object.values(S.trades).forEach(w=>Object.values(w).flat().forEach(s=>{if(!ALL[s.t])ALL[s.t]={t:s.t,src:s.src,close:s.close,under:s.under,name:s.name}}));
+// Açılış: son analiz önbellekten hemen gösterilir; güncel veri arka planda indirilir ve değiştiyse ekran yenilenir
+async function load(){let shown=false;
+  if(!S&&window.caches){try{const h=await caches.match('data/summary.json',{ignoreSearch:true});if(h){S=await h.json();if(S&&S.rows&&(!S.appver||S.appver===APPV)){applyS();shown=true}else S=null}}catch(e){S=null}}
+  let N;try{const r=await fetch('data/summary.json?'+Date.now(),{cache:'no-store'});N=await r.json();if(window.caches){try{const c=await caches.open('pf-data');c.put('data/summary.json',new Response(JSON.stringify(N),{headers:{'Content-Type':'application/json'}}))}catch(e){}}}
+  catch(e){if(!S&&!shown)$('#view').innerHTML='<div class="empty">Veri yüklenemedi. Analiz henüz çalışmamış olabilir.</div>';return}
+  if(N.appver&&N.appver!==APPV&&sessionStorage.getItem('upd')!==N.appver){sessionStorage.setItem('upd',N.appver);toast('Yeni sürüm yükleniyor…');return hardReload()}
+  const old=S&&S.built;S=N;
+  if(shown&&old===N.built){ALL={};fillALL();return}                         // aynı analiz: ekrana dokunma
+  if(shown&&old!==N.built&&window.caches){try{const c=await caches.open('pf-data'),ks=await c.keys();ks.forEach(k=>{if(!k.url.includes(encodeURIComponent(N.built))&&!k.url.endsWith('summary.json')&&!k.url.includes(N.built))c.delete(k)})}catch(e){}}
+  if(shown&&(detail||view==='draw'||view==='rapor'||view==='pfedit')){ALL={};fillALL();stampUp();return}   // kullanıcı bir sayfanın içindeyse yalnız veriyi değiştir
+  applyS(shown)}
+function fillALL(){[...S.macro,...S.rows].forEach(r=>ALL[r.t]=r);
+  Object.values(S.trades).forEach(w=>Object.values(w).flat().forEach(s=>{if(!ALL[s.t])ALL[s.t]={t:s.t,src:s.src,close:s.close,under:s.under,name:s.name}}))}
+function applyS(again){
+  ALL={};fillALL();
   const b=new Date(S.built.replace('Z',':00Z'));
   stampUp();
+  if(again){render(true);stampUp();return}
   render(); resume(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t)));
   if(S.news)trTitles(S.news.market).then(ok=>{if(ok&&!detail&&(view==='home'||view==='news'))render(true)});
 }
@@ -128,8 +139,11 @@ function render(soft){if(!S)return;const y=soft?window.scrollY:0,v=$('#view');
 function homeHTML(){const R=S.regime,q=price('QQQ',R.qqq),reg=q>R.s200?(q>R.s50?['LONG ağırlık','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['TEMKİNLİ','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['SHORT ağırlık','var(--r)','QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.'];
   return `<input id="q" type="search" placeholder="Hisse ara (ör. NVDA)" value="${esc(store.get('q',''))}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="sres">${sresHTML()}</div><div id="hbody">${hbodyHTML()}</div>`}
 function searchHits(qv){const Q=qv.trim().toUpperCase();if(!Q)return[];const k=Object.keys(ALL);return [...k.filter(t=>t.startsWith(Q)),...k.filter(t=>!t.startsWith(Q)&&(t.includes(Q)||(ALL[t].name||'').toUpperCase().includes(Q)))].slice(0,15)}
-function sresHTML(){const qv=store.get('q','').trim();if(!qv)return'';const f=searchHits(qv),Q=qv.toUpperCase().replace(/[^A-Z0-9.\-]/g,'');
-  return f.map(t=>stockRow(t)).join('')+(Q&&!ALL[Q]?`<div class="row" data-pfadd="${esc(Q)}"><div class="mid"><div class="act">${esc(Q)}</div><div class="why">Analiz listesinde yok · portföye eklenebilir (canlı fiyat + bildirim)</div></div><div class="px"><b style="color:var(--gold)">＋</b></div></div>`:'')}
+function sresHTML(){const qv=store.get('q','').trim();if(!qv)return'';const f=searchHits(qv),Q=qv.toUpperCase().replace(/[^A-Z0-9.\-]/g,''),EN=(typeof LANG!=='undefined'&&LANG==='en');
+  if(!ALLX)allxLoad().then(()=>{if(view==='home'&&!detail&&store.get('q','').trim())render(true)});
+  const ex=(ALLX||[]).filter(x=>!ALL[x[0]]&&(x[0].startsWith(Q)||(x[1]||'').toUpperCase().includes(Q))).sort((a,b)=>(b[0]===Q)-(a[0]===Q)||(b[0].startsWith(Q)-a[0].startsWith(Q))||(a[0]<b[0]?-1:1)).slice(0,12);
+  const light=x=>`<div class="row" data-t="${esc(x[0])}"><div class="tk"><b>${esc(x[0])}</b><small>${esc(x[5]||'')}</small></div><div class="mid"><div class="act" style="color:var(--mute)">${esc(x[1]||x[0])}</div><div class="why">${x[6]?esc(tr(x[4]||'')):(EN?'No analysis yet':'Henüz analiz yok')} · ${EN?'whole-market list':'tüm piyasa listesi'}</div></div><div class="px"><b>${fmt(x[2])}</b><small>${x[3]==null?'':pct(x[3])}</small></div></div>`;
+  return f.map(t=>stockRow(t)).join('')+ex.map(light).join('')+(Q&&!ALL[Q]&&!ex.some(x=>x[0]===Q)?`<div class="row" data-pfadd="${esc(Q)}"><div class="mid"><div class="act">${esc(Q)}</div><div class="why">Analiz listesinde yok · portföye eklenebilir (canlı fiyat + bildirim)</div></div><div class="px"><b style="color:var(--gold)">＋</b></div></div>`:'')}
 function yonHTML(){const Y=S.yon;if(!Y||!Y.varliklar||!Y.varliklar.length)return '';const sel=store.get('ynSel',''),ind=store.get('olOpen',false),EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(tr,en)=>EN?en:tr,
   n1=(v,d=1)=>v==null?'—':Number(v).toLocaleString(LOC,{minimumFractionDigits:d,maximumFractionDigits:d}),
   sg=(v,d=2)=>v==null?'—':(v>0?'+':'')+n1(v,d),pp=(v,d=1)=>v==null?'—':(v>0?'+':'')+n1(v*100,d)+'%',
@@ -323,7 +337,7 @@ function go(v,dir){if(v==='trade')v=store.get('tradeWin','gunluk');if(v==='uzun'
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v)); $('#gear').onclick=()=>go('settings');if($('#pen'))$('#pen').onclick=()=>go('draw');
 // ---------- detay sayfaları ----------
 let candle=null,lastBar=null,curD=null;
-function shell(){$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</button><div id="dh"></div><div id="tfb" class="tfb"></div><div id="chart"></div><button class="btn" id="pfa" style="margin-bottom:10px">＋ Portföye ekle</button><button class="btn sec" id="godw" style="margin:0 0 10px">${(typeof LANG!=='undefined'&&LANG==='en')?'✎ Open in Analysis (draw on it)':'✎ Analiz sayfasında aç (üstüne çiz)'}</button><div id="dbody" class="empty">yükleniyor…</div>`;$('#bk2').onclick=()=>{const ly=store.get('ly',null);go(store.get('view2','home'));if(ly&&ly.v===view)requestAnimationFrame(()=>window.scrollTo(0,ly.y))};$('#godw').onclick=()=>{store.set('dwT',detail.t);if(detail.tf)store.set('dwTF',detail.tf);go('draw')};window.scrollTo(0,0)}
+function shell(){$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</button><div id="dh"></div><div id="tfb" class="tfb"></div><div id="tfv"></div><div id="chart"></div><button class="btn" id="pfa" style="margin-bottom:10px">＋ Portföye ekle</button><button class="btn sec" id="godw" style="margin:0 0 10px">${(typeof LANG!=='undefined'&&LANG==='en')?'✎ Open in Analysis (draw on it)':'✎ Analiz sayfasında aç (üstüne çiz)'}</button><div id="dbody" class="empty">yükleniyor…</div>`;$('#bk2').onclick=()=>{const ly=store.get('ly',null);go(store.get('view2','home'));if(ly&&ly.v===view)requestAnimationFrame(()=>window.scrollTo(0,ly.y))};$('#godw').onclick=()=>{store.set('dwT',detail.t);if(detail.tf)store.set('dwTF',detail.tf);go('draw')};window.scrollTo(0,0)}
 async function openTrade(w,s,rs){if(!detail)store.set('ly',{v:view,y:window.scrollY});detail={kind:'trade',t:s.t,w,s,def:{gunluk:'h1',haftalik:'h4',aylik:'d'}[w]};store.set('det',{kind:'trade',t:s.t,w,side:s.side});shell();pfButton();head();resub();
   try{curD=await (await fetch(`data/tf/${w}_${encodeURIComponent(s.t)}.json?`+S.built)).json()}catch(e){$('#dbody').textContent='Grafik verisi yok';return}
   detail.base={D:curD,spec:{lines:curD.spec?.lines||[],markers:curD.spec?.markers||[],levels:[...(curD.spec?.levels||[]),{price:s.entry,color:'#3B82F6',title:s.pending?'Tetik':'Giriş'},{price:s.stop,color:'#EF4444',title:'Stop'},{price:s.t1,color:'#22C55E',title:'H1'},{price:s.t2,color:'#22C55E',title:'H2',dashed:false}]}};draw(detail.base.D,detail.base.spec);tfBar();if(rs&&rs.tf&&rs.tf!==detail.def)setTF(rs.tf);
@@ -332,6 +346,7 @@ async function openTrade(w,s,rs){if(!detail)store.set('ly',{v:view,y:window.scro
   try{const r=await fetch(`data/t/${encodeURIComponent(s.t)}.json?`+S.built);if(r.ok){const D=await r.json();if(detail&&detail.t===s.t&&$('#tsec')){const keep=curD;$('#tsec').innerHTML=sections(D,ALL[s.t]||{},null,false);curD=keep;curD.news=D.news;liveNews(s.t)}}}catch(e){}}
 async function openStock(t,lt,rs){if(!detail)store.set('ly',{v:view,y:window.scrollY});detail={kind:'stock',t,lt,def:'d'};store.set('det',{kind:'stock',t,lt:!!lt});shell();pfButton();head();resub();
   try{const r=await fetch(`data/t/${encodeURIComponent(t)}.json?`+S.built);if(!r.ok)throw 0;curD=await r.json()}catch(e){$('#chart').style.display='none';$('#dbody').textContent='Bu hisse analiz listesinde değil; canlı fiyat ve portföy bildirimleri yine çalışır.';return}
+  if(curD.row&&!ALL[t]){ALL[t]=curD.row;head()}
   detail.base={D:{bars:curD.bars,ind:{...curD.ind,EMA50:null},intraday:false},spec:curD.spec||{}};draw(detail.base.D,detail.base.spec);tfBar();body();if(rs&&rs.tf&&rs.tf!=='d')setTF(rs.tf)}
 function head(){if(!detail||!$('#dh'))return;const t=detail.t,r=ALL[t]||{},p=price(t,detail.s?.close);
   const px=PF().find(x=>x.t===t);const [a,why,c]=detail.kind==='trade'?tradeStatus(detail.s,p):detail.lt?ltStatus(detail.lt,p):ALL[t]?general(r,p):px?pfStatus(px,p):['—','Analiz verisi yok',Gr];
@@ -386,9 +401,9 @@ function sections(D,r,lt,plan,ff){let h='';const ST=detail?detail.t:DW.t,p=price
   h+=`<div class="dsec">Haberler</div><div class="card" style="padding:4px 14px"><div id="newsbox">${newsHTML(D.news)||'<div class="note">Haber bulunamadı.</div>'}</div></div><div class="note" id="newssrc">Kaynak: Yahoo Finance / Google News · analiz anında</div>`;
   return h+'<p class="note">Yatırım tavsiyesi değildir.</p>'}
 function draw(D,spec){const el=$('#chart');if(chartObj){chartObj.remove();chartObj=null}const L=LightweightCharts;
-  const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();const ch=L.createChart(el,{autoSize:true,layout:{background:{color:cv('--chartbg')},textColor:cv('--axis'),fontFamily:"'IBM Plex Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif",fontSize:11,panes:{separatorColor:cv('--line')}},grid:{vertLines:{color:cv('--grid')},horzLines:{color:cv('--grid')}},rightPriceScale:{borderColor:cv('--line')},timeScale:{borderColor:cv('--line'),rightOffset:4,timeVisible:!!D.intraday},localization:{locale:LOC},crosshair:{mode:0}});
+  const cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();const ch=L.createChart(el,{autoSize:true,layout:{background:{color:cv('--chartbg')},textColor:cv('--axis'),fontFamily:"'Manrope', system-ui, -apple-system, Segoe UI, Roboto, sans-serif",fontSize:11,panes:{separatorColor:cv('--line')}},grid:{vertLines:{color:cv('--grid')},horzLines:{color:cv('--grid')}},rightPriceScale:{borderColor:cv('--line')},timeScale:{borderColor:cv('--line'),rightOffset:4,timeVisible:!!D.intraday},localization:{locale:LOC},crosshair:{mode:0}});
   chartObj=ch;const bars=D.bars,times=bars.map(b=>b[0]);
-  candle=ch.addSeries(L.CandlestickSeries,{upColor:'#26a69a',downColor:'#ef5350',borderVisible:false,wickUpColor:'#26a69a',wickDownColor:'#ef5350',priceLineVisible:false});
+  candle=ch.addSeries(L.CandlestickSeries,{upColor:'#2FD6A3',downColor:'#FF5D7C',borderVisible:false,wickUpColor:'#2FD6A3',wickDownColor:'#FF5D7C',priceLineVisible:false});
   candle.setData(bars.map(b=>({time:b[0],open:b[1],high:b[2],low:b[3],close:b[4]})));const lb=bars.at(-1);lastBar={time:lb[0],open:lb[1],high:lb[2],low:lb[3],close:lb[4]};
   const dark=document.documentElement.dataset.theme!=='light',fix=c=>{if(!c||c[0]!=='#'||c.length<7)return c;const v=parseInt(c.slice(1,7),16),l=(0.299*(v>>16)+0.587*((v>>8)&255)+0.114*(v&255));return dark&&l<70?'#E5E7EB':!dark&&l>215?'#374151':c};
   const line=(pts,color,w,dashed,noscale,pane)=>{if(!pts||!pts.length)return;color=fix(color);const o={color,lineWidth:w,lineStyle:dashed?2:0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false};if(noscale)o.autoscaleInfoProvider=()=>null;const s=ch.addSeries(L.LineSeries,o,pane||0);const seen=new Set();s.setData(pts.filter(p=>{if(seen.has(p.time))return false;seen.add(p.time);return true}).sort((a,b)=>a.time<b.time?-1:1));return s};
@@ -398,10 +413,10 @@ function draw(D,spec){const el=$('#chart');if(chartObj){chartObj.remove();chartO
   const tset=new Set(times);(sp.lines||[]).forEach(l=>{if(!tset.has(l.p1[0])&&!(typeof l.p1[0]==='number'))return;let p1={time:l.p1[0],value:l.p1[1]},p2={time:l.p2[0],value:l.p2[1]};if(l.extend){const i1=idx(l.p1[0]),i2=idx(l.p2[0]);if(i1>=0&&i2>i1){const m=(l.p2[1]-l.p1[1])/(i2-i1),n=times.length-1;p2={time:times[n],value:l.p1[1]+m*(n-i1)}}}line([p1,p2],l.color||'#3B82F6',Math.max(2,l.width||2),l.dashed,true)});
   (sp.polys||[]).forEach(pl=>line(pl.pts.map(p=>({time:p[0],value:p[1]})).filter(p=>tset.has(p.time)),pl.color||'#F97316',Math.max(2,pl.width||2),pl.dashed,true));
   (sp.levels||[]).filter(v=>!/^(POC|A[23]\b|S[23]\b|Stop \(çizgi|Hedef \(tam)/.test(v.title||'')).forEach(v=>candle.createPriceLine({price:v.price,color:fix(v.color),lineWidth:1,lineStyle:v.dashed===false?0:2,axisLabelVisible:true,title:tr(v.title||'').replace(/\s[\d.,]+$/,'')}));
-  if(sp.markers&&sp.markers.length)L.createSeriesMarkers(candle,sp.markers.filter(m=>tset.has(m.time)).map(m=>{const o={time:m.time,position:m.position,shape:m.shape,color:fix(m.color),text:tr(m.text||'')};if(m.size)o.size=m.size;if(m.price!=null)o.price=m.price;return o}));
-  const vs=ch.addSeries(L.HistogramSeries,{priceFormat:{type:'volume'},priceLineVisible:false,lastValueVisible:false},1);vs.setData(bars.map(b=>({time:b[0],value:b[5],color:b[4]>=b[1]?'rgba(38,166,154,.45)':'rgba(239,83,80,.45)'})));
+  if(sp.markers&&sp.markers.length)L.createSeriesMarkers(candle,sp.markers.filter(m=>tset.has(m.time)&&mkOK(m)).map(m=>{const o={time:m.time,position:m.position,shape:m.shape,color:fix(m.color),text:tr(m.text||'')};if(m.size)o.size=m.size;if(m.price!=null)o.price=m.price;return o}));
+  const vs=ch.addSeries(L.HistogramSeries,{priceFormat:{type:'volume'},priceLineVisible:false,lastValueVisible:false},1);vs.setData(bars.map(b=>({time:b[0],value:b[5],color:b[4]>=b[1]?'rgba(47,214,163,.4)':'rgba(255,93,124,.4)'})));
   const rs=ch.addSeries(L.LineSeries,{color:'#A78BFA',lineWidth:1.4,priceLineVisible:false},2);rs.setData(ser('RSI'));[70,30].forEach(p=>rs.createPriceLine({price:p,color:'#475569',lineWidth:1,lineStyle:2,axisLabelVisible:false}));
-  const hi=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false},3);hi.setData((D.ind.HIST||[]).map((v,i)=>v==null?null:{time:times[i],value:v,color:v>=0?'#26a69a':'#ef5350'}).filter(Boolean));line(ser('MACD'),'#3B82F6',1.1,false,false,3);line(ser('SIG'),'#F97316',1.1,false,false,3);
+  const hi=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false},3);hi.setData((D.ind.HIST||[]).map((v,i)=>v==null?null:{time:times[i],value:v,color:v>=0?'#2FD6A3':'#FF5D7C'}).filter(Boolean));line(ser('MACD'),'#3B82F6',1.1,false,false,3);line(ser('SIG'),'#F97316',1.1,false,false,3);
   const ps=ch.panes();[5,1,1.3,1.3].forEach((f,i)=>ps[i]&&ps[i].setStretchFactor&&ps[i].setStretchFactor(f));ch.timeScale().fitContent();if(detail&&LIVE[detail.t])liveCandle(LIVE[detail.t].p)}
 function liveCandle(p){if(!candle||!lastBar)return;const b={...lastBar,close:p,high:Math.max(lastBar.high,p),low:Math.min(lastBar.low,p)};try{candle.update(b)}catch(e){}}
 // ---------- kaldığı yerden devam ----------
@@ -415,23 +430,34 @@ let syT=0;window.addEventListener('scroll',()=>{clearTimeout(syT);syT=setTimeout
 // ---------- çoklu zaman dilimi ----------
 const TFS=[['m15','15dk','15m'],['h1','1s','1h'],['h4','4s','4h'],['d','G','D'],['w','H','W'],['mo','A','M']],MTF={};
 const tfLab=x=>(typeof LANG!=='undefined'&&LANG==='en')?x[2]:x[1];
-async function mtfLoad(t){if(MTF[t])return MTF[t];const r=await fetch(`data/mtf/${encodeURIComponent(t)}.json?`+S.built);if(!r.ok)throw 0;return MTF[t]=await r.json()}
+// günlük mumlardan haftalık / aylık türetir (yalnızca günlük verisi olan hisseler için)
+function aggBars(B,mo){const o=[];let k0=null;B.forEach(b=>{const d=new Date(b[0]*1000),k=mo?d.getUTCFullYear()*12+d.getUTCMonth():Math.floor((b[0]/86400+3)/7);if(k!==k0){o.push([b[0],b[1],b[2],b[3],b[4],b[5]||0]);k0=k}else{const x=o[o.length-1];x[2]=Math.max(x[2],b[2]);x[3]=Math.min(x[3],b[3]);x[4]=b[4];x[5]+=b[5]||0}});return o}
+async function mtfLoad(t){if(MTF[t])return MTF[t];const r=await fetch(`data/mtf/${encodeURIComponent(t)}.json?`+S.built);if(!r.ok)throw 0;const M=await r.json();if(M.d&&!M.w)M.w=aggBars(M.d,false);if(M.d&&!M.mo)M.mo=aggBars(M.d,true);return MTF[t]=M}
+// tüm piyasa dizini: [kod, ad, kapanış, günlük %, sınıf, sektör, durum(2 ana liste, 1 analizli, 0 analiz yok)] — ilk gerektiğinde yüklenir
+let ALLX=null,ALLXP=null;
+function allxLoad(){if(ALLX)return Promise.resolve(ALLX);if(!ALLXP)ALLXP=fetch('data/all.json?'+S.built).then(r=>r.ok?r.json():null).then(j=>{ALLX=(j&&j.list)||[];return ALLX}).catch(()=>{ALLXP=null;return []});return ALLXP}
 function indJS(B){const c=B.map(b=>b[4]),n=c.length,ema=(x,p)=>{const k=2/(p+1),o=[];let e=x[0];for(let i=0;i<x.length;i++){e=i?x[i]*k+e*(1-k):x[0];o.push(e)}return o},
   sma=p=>{const o=[];let sum=0;for(let i=0;i<n;i++){sum+=c[i];if(i>=p)sum-=c[i-p];o.push(i<p-1?null:sum/p)}return o};
   const rsi=[null];let u=0,d=0;for(let i=1;i<n;i++){const ch=c[i]-c[i-1],g=Math.max(ch,0),l=Math.max(-ch,0);if(i<=14){u+=g/14;d+=l/14}else{u=(u*13+g)/14;d=(d*13+l)/14}rsi.push(i<14?null:100-100/(1+u/(d||1e-9)))}
   const e12=ema(c,12),e26=ema(c,26),m=e12.map((v,i)=>v-e26[i]),sg=ema(m,9),cut=(a,k)=>a.map((v,i)=>i<k?null:v);
   return {EMA20:cut(ema(c,20),19),SMA50:sma(50),SMA200:sma(200),RSI:rsi,MACD:cut(m,26),SIG:cut(sg,34),HIST:cut(m.map((v,i)=>v-sg[i]),34)}}
+const KC={AL:'var(--g)',ALMA:'var(--r)',BEKLE:'var(--o)'},TFA={m15:['15 dakikalık','15-minute'],h1:['1 saatlik','1-hour'],h4:['4 saatlik','4-hour'],d:['Günlük','Daily'],w:['Haftalık','Weekly'],mo:['Aylık','Monthly']};
+function karHTML(an,k){if(!an||!an.karar)return '';const EN=(typeof LANG!=='undefined'&&LANG==='en'),c=KC[an.karar.k]||'var(--mute)';return `<div class="now" style="border-color:${c};background:color-mix(in srgb,${c} 10%,transparent);margin-bottom:10px"><b style="color:${c}">${EN?TFA[k][1]+' candles':TFA[k][0]+' mumlara göre'}: ${esc(tr(an.karar.k))}</b><p>${esc(tr(an.karar.neden))}</p></div>`}
+function tfVerdict(an,k){const el=$('#tfv');if(el)el.innerHTML=karHTML(an,k)}
 function tfBar(){const el=$('#tfb');if(!el||!detail)return;const cur=detail.tf||detail.def;el.innerHTML=TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===cur?'on':''}">${tfLab(x)}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>setTF(b.dataset.tf))}
 async function setTF(k){if(!detail||!detail.base)return;const t=detail.t,EN=(typeof LANG!=='undefined'&&LANG==='en');detail.tf=k;const dd=store.get('det',null);if(dd&&dd.t===t)store.set('det',{...dd,tf:k});tfBar();
-  if(k===detail.def){draw(detail.base.D,detail.base.spec);return}
+  if(k===detail.def){draw(detail.base.D,detail.base.spec);tfVerdict(null,k);return}
   try{const M=await mtfLoad(t);if(!detail||detail.t!==t||detail.tf!==k)return;const B=M[k];if(!B||B.length<5){toast(EN?'No data for this timeframe':'Bu zaman dilimi için veri yok');return}
-    draw({bars:B,ind:indJS(B),intraday:['m15','h1','h4'].includes(k)},mapSpec(detail.base.spec,B))}
+    const an=M.an&&M.an[k],kl=(detail.base.spec.levels||[]).filter(v=>/^(Giriş|Tetik|Stop$|H1|H2)/.test(v.title||''));
+    draw({bars:B,ind:indJS(B),intraday:['m15','h1','h4'].includes(k)},an?mapSpec({lines:an.lines,markers:an.markers,levels:[...(an.levels||[]),...kl]},B):mapSpec(detail.base.spec,B));tfVerdict(an,k)}
   catch(e){toast(EN?'Timeframe data will arrive with the next analysis':'Zaman dilimi verisi bir sonraki analizde gelecek');detail.tf=null;tfBar()}}
 // analiz çizimlerini (çizgi, formasyon, işaret) başka bir zaman dilimine taşır: zamanlar o dilimin mumlarına oturtulur, çizgiler veri aralığına kırpılır
 const toU=t=>typeof t==='number'?t:Date.parse(t+'T00:00:00Z')/1000;
+const MKX=/^(AT|AD|YT|YD|T\d|D\d)$|Yutan|Çekiç|Kayan yıldız|Asılı adam|Sabah yıldızı|Akşam yıldızı|Doji|Harami|Delen|Kara bulut|Topaç|Marubozu|Üç beyaz|Üç kara|Cımbız|Engulf|Hammer|Shooting|Hanging/i,mkOK=m=>!MKX.test(m.text||'');
 function mapSpec(sp,B){if(!sp||!B||B.length<3)return {levels:(sp&&sp.levels)||[]};const T=B.map(b=>b[0]),n=T.length,T0=T[0],Tn=T[n-1],
   snap=u=>{if(u<=T0)return T0;if(u>=Tn)return Tn;let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(T[m]<=u)lo=m;else hi=m}return T[lo]};
   const lines=[];(sp.lines||[]).forEach(l=>{const u1=toU(l.p1[0]),u2=toU(l.p2[0]);if(!(u2>u1))return;const end=l.extend?Tn:Math.min(u2,Tn),st=Math.max(u1,T0);if(end<=T0||st>=Tn)return;
+    const i1=T.indexOf(u1),i2=T.indexOf(u2);if(i1>=0&&i2>i1){const m=(l.p2[1]-l.p1[1])/(i2-i1),ie=l.extend?n-1:i2;lines.push({p1:[u1,l.p1[1]],p2:[T[ie],l.p1[1]+m*(ie-i1)],color:l.color,width:l.width,dashed:l.dashed});return}
     const val=u=>l.p1[1]+(l.p2[1]-l.p1[1])*(u-u1)/(u2-u1),a=snap(st),b=snap(end);if(b<=a)return;lines.push({p1:[a,val(Math.max(a,u1))],p2:[b,val(l.extend?b:Math.min(b,u2))],color:l.color,width:l.width,dashed:l.dashed})});
   const polys=[];(sp.polys||[]).forEach(pl=>{const seen=new Set(),pts=[];pl.pts.forEach(q=>{const u=toU(q[0]);if(u<T0||u>Tn+86400)return;const t=snap(u);if(seen.has(t))return;seen.add(t);pts.push([t,q[1]])});if(pts.length>=2)polys.push({...pl,pts})});
   const mk=new Map();(sp.markers||[]).forEach(m=>{const u=toU(m.time);if(u<T0||u>Tn+86400)return;const t=snap(u);mk.set(t+'|'+m.position,{...m,time:t})});
@@ -445,11 +471,11 @@ const DWH={trend:[['Çizginin başlangıcına dokun','Tap the start of the line'
   cup:[['Çanağın sol kenarına (sol tepe) dokun','Tap the left rim of the cup'],['Çanağın dibine dokun','Tap the bottom of the cup'],['Çanağın sağ kenarına (sağ tepe) dokun','Tap the right rim of the cup'],['Kulpun dibine dokun','Tap the low of the handle']],
   fib:[['Hareketin başladığı noktaya dokun','Tap where the move starts'],['Hareketin bittiği noktaya dokun','Tap where the move ends']],rect:[['Bölgenin bir köşesine dokun','Tap one corner of the zone'],['Karşı köşeye dokun','Tap the opposite corner']]};
 const dwEN=()=>(typeof LANG!=='undefined'&&LANG==='en');
-function dwHTML(){const t=store.get('dwT','QQQ'),tf=store.get('dwTF','d'),algo=store.get('dwAlgo',true),EN=dwEN(),L=(a,b)=>EN?b:a,r=ALL[t]||{};
+function dwHTML(){const t=store.get('dwT','QQQ'),tf=store.get('dwTF','d'),algo=store.get('dwAlgo',false),EN=dwEN(),L=(a,b)=>EN?b:a,r=ALL[t]||{};
   return `<div class="dw"><h2>${L('Analiz','Analysis')} <small>${L('algoritma + kendi çizimin','algorithm + your own drawing')}</small></h2>
   <button id="dwpick" class="dwpick"><span><b>${esc(t)}</b><i>${esc((r.name&&r.name!==t?r.name.split(' (')[0]+' · ':'')+(r.sector||''))}</i></span><em>${L('Hisse seç ▾','Pick a stock ▾')}</em></button>
   <div id="dwpanel" class="dwpanel" hidden></div>
-  <div class="seg" id="dwmode"><button data-m="1" class="${algo?'on':''}">${L('Algoritma analizi','Algorithm analysis')}</button><button data-m="0" class="${algo?'':'on'}">${L('Yalnızca kendi çizimim','My own drawing only')}</button></div>
+  <button id="dwrun" class="btn${algo?' sec':''}" style="margin:0 0 10px">${algo?L('Algoritma analizini gizle','Hide the algorithm analysis'):L('⚡ Teknik analiz yap','⚡ Run technical analysis')}</button>
   <div id="dwnow"></div>
   <div class="tfb" id="dwtf">${TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===tf?'on':''}">${tfLab(x)}</button>`).join('')}</div>
   <div class="dwtools" id="dwtools">${DWT.map(x=>`<button data-tool="${x[0]}">${L(x[1],x[2])}</button>`).join('')}</div>
@@ -516,36 +542,44 @@ function dwSpec(ch,cs,sp){const Lw=LightweightCharts,dark=document.documentEleme
   (sp.lines||[]).forEach(l=>line([{time:l.p1[0],value:l.p1[1]},{time:l.p2[0],value:l.p2[1]}],l.color||'#3B82F6',Math.max(2,l.width||2),l.dashed));
   (sp.polys||[]).forEach(pl=>line(pl.pts.map(p=>({time:p[0],value:p[1]})),pl.color||'#F97316',Math.max(2,pl.width||2),pl.dashed));
   (sp.levels||[]).filter(v=>!/^(POC|A[23]\b|S[23]\b|Stop \(çizgi|Hedef \(tam)/.test(v.title||'')).forEach(v=>cs.createPriceLine({price:v.price,color:fix(v.color),lineWidth:1,lineStyle:v.dashed===false?0:2,axisLabelVisible:true,title:tr(v.title||'').replace(/\s[\d.,]+$/,'')}));
-  if(sp.markers&&sp.markers.length)Lw.createSeriesMarkers(cs,sp.markers.map(m=>{const o={time:m.time,position:m.position,shape:m.shape,color:fix(m.color),text:tr(m.text||'')};if(m.size)o.size=m.size;if(m.price!=null)o.price=m.price;return o}))}
-function dwInfo(){const t=DW.t,D=DW.D,EN=dwEN(),L=(a,b)=>EN?b:a,algo=store.get('dwAlgo',true),r=ALL[t],nw=$('#dwnow'),bd=$('#dwbody');if(!nw||!bd)return;
-  if(algo&&r&&r.cls!==undefined){const p=price(t),[a,why,c]=general(r,p);nw.innerHTML=`<div class="now" style="border-color:${c};background:${c}18;margin-bottom:10px"><b style="color:${c}">${L('ALGORİTMA','ALGORITHM')}: ${esc(tr(a))}</b><p>${esc(tr(why))}</p></div>`}
+  if(sp.markers&&sp.markers.length)Lw.createSeriesMarkers(cs,sp.markers.filter(mkOK).map(m=>{const o={time:m.time,position:m.position,shape:m.shape,color:fix(m.color),text:tr(m.text||'')};if(m.size)o.size=m.size;if(m.price!=null)o.price=m.price;return o}))}
+function dwInfo(){const t=DW.t,D=DW.D,EN=dwEN(),L=(a,b)=>EN?b:a,algo=store.get('dwAlgo',false),r=ALL[t],nw=$('#dwnow'),bd=$('#dwbody');if(!nw||!bd)return;
+  const an=DW.an,tf=DW.tf||'d';
+  if(algo&&tf!=='d'&&an){nw.innerHTML=karHTML(an,tf)+(an.texts&&an.texts.length?`<div class="card" style="margin:0 0 10px"><ul class="tx">${an.texts.map(x=>`<li>${esc(tr(x))}</li>`).join('')}</ul></div>`:'')}
+  else if(algo&&r&&r.cls!==undefined){const p=price(t),[a,why,c]=general(r,p);nw.innerHTML=`<div class="now" style="border-color:${c};background:${c}18;margin-bottom:10px"><b style="color:${c}">${L('ALGORİTMA','ALGORITHM')}: ${esc(tr(a))}</b><p>${esc(tr(why))}</p></div>`}
   else nw.innerHTML=algo?`<div class="card note" style="margin:0 0 10px">${L('Bu hisse analiz listesinde değil; algoritma analizi yok. Kendi çizimini yapabilirsin.','This stock is not in the analysis list; no algorithm analysis. You can still draw your own.')}</div>`:'';
   if(!D){bd.innerHTML='';return}
-  try{bd.innerHTML=sections(D,r||{},algo?S.longterm.members.find(m=>m.t===t):null,algo,!algo);bindRows(bd)}catch(e){bd.innerHTML=''}}
-async function dwOpen(){const EN=dwEN(),t=(store.get('dwT','QQQ')||'QQQ').toUpperCase(),tf=store.get('dwTF','d'),algo=store.get('dwAlgo',true),el=$('#dwchart');if(!el)return;
+  try{bd.innerHTML=(algo&&tf!=='d'?`<p class="note" style="margin:10px 2px 0">${L('Aşağıdaki plan ve yorumlar günlük mumlara göredir.','The plan and notes below are based on daily candles.')}</p>`:'')+sections(D,r||{},algo?S.longterm.members.find(m=>m.t===t):null,algo,!algo);bindRows(bd)}catch(e){bd.innerHTML=''}}
+async function dwOpen(){const EN=dwEN(),t=(store.get('dwT','QQQ')||'QQQ').toUpperCase(),tf=store.get('dwTF','d'),algo=store.get('dwAlgo',false),el=$('#dwchart');if(!el)return;
   if(chartObj){chartObj.remove();chartObj=null}DW.cs=null;DW.pts=[];DW.hover=null;DW.sel=-1;DW.drag=null;DW.t=t;DW.shapes=store.get('dw_'+t,[]);DW.D=null;dwBar();let M;
   const dj=fetch(`data/t/${encodeURIComponent(t)}.json?`+S.built).then(r=>r.ok?r.json():null).catch(()=>null);
-  try{M=await mtfLoad(t)}catch(e){el.innerHTML=`<div class="empty">${EN?'No chart data for this symbol yet. Symbols in the analysis list get data with the next run.':'Bu sembol için grafik verisi yok. Analiz listesindeki semboller bir sonraki çalıştırmada veri alır.'}</div>`;DW.D=await dj;if(DW.t===t)dwInfo();return}
-  const D=await dj;if(view!=='draw'||!$('#dwchart')||DW.t!==t)return;DW.D=D;const B=M[tf]&&M[tf].length>5?M[tf]:M.d;if(!B){el.innerHTML='<div class="empty">—</div>';dwInfo();return}el.innerHTML='';
+  try{M=await mtfLoad(t)}catch(e){el.innerHTML=`<div class="empty">${EN?'No chart data for this symbol yet. Symbols in the analysis list get data with the next run.':'Bu sembol için grafik verisi yok. Analiz listesindeki semboller bir sonraki çalıştırmada veri alır.'}</div>`;DW.D=await dj;if(DW.D&&DW.D.row&&!ALL[t])ALL[t]=DW.D.row;if(DW.t===t)dwInfo();return}
+  const D=await dj;if(view!=='draw'||!$('#dwchart')||DW.t!==t)return;DW.D=D;if(D&&D.row&&!ALL[t])ALL[t]=D.row;const B=M[tf]&&M[tf].length>5?M[tf]:M.d;if(!B){el.innerHTML='<div class="empty">—</div>';dwInfo();return}el.innerHTML='';
   const Lw=LightweightCharts,cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim(),intra=['m15','h1','h4'].includes(tf);
-  const ch=Lw.createChart(el,{autoSize:true,layout:{background:{color:cv('--chartbg')},textColor:cv('--axis'),fontFamily:"'IBM Plex Sans', system-ui, sans-serif",fontSize:11},grid:{vertLines:{color:cv('--grid')},horzLines:{color:cv('--grid')}},rightPriceScale:{borderColor:cv('--line')},timeScale:{borderColor:cv('--line'),rightOffset:12,timeVisible:intra},localization:{locale:LOC},crosshair:{mode:0}});
+  const ch=Lw.createChart(el,{autoSize:true,layout:{background:{color:cv('--chartbg')},textColor:cv('--axis'),fontFamily:"'Manrope', system-ui, sans-serif",fontSize:11},grid:{vertLines:{color:cv('--grid')},horzLines:{color:cv('--grid')}},rightPriceScale:{borderColor:cv('--line')},timeScale:{borderColor:cv('--line'),rightOffset:12,timeVisible:intra},localization:{locale:LOC},crosshair:{mode:0}});
   chartObj=ch;candle=null;lastBar=null;DW.B=B;DW.T=B.map(b=>b[0]);const df=[];for(let i=1;i<B.length;i++)df.push(B[i][0]-B[i-1][0]);df.sort((a,b)=>a-b);DW.sp=df[df.length>>1]||86400;
-  DW.cs=ch.addSeries(Lw.CandlestickSeries,{upColor:'#26a69a',downColor:'#ef5350',borderVisible:false,wickUpColor:'#26a69a',wickDownColor:'#ef5350',priceLineVisible:false});
+  DW.cs=ch.addSeries(Lw.CandlestickSeries,{upColor:'#2FD6A3',downColor:'#FF5D7C',borderVisible:false,wickUpColor:'#2FD6A3',wickDownColor:'#FF5D7C',priceLineVisible:false});
   DW.cs.setData(B.map(b=>({time:b[0],open:b[1],high:b[2],low:b[3],close:b[4]})));
   const I=indJS(B),ln=(k,c,w)=>{const s=ch.addSeries(Lw.LineSeries,{color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>null});s.setData(I[k].map((v,i)=>v==null?null:{time:B[i][0],value:v}).filter(Boolean))};ln('SMA50','#F59E0B',1);ln('SMA200','#94A3B8',1.4);
-  if(algo&&D&&D.spec){try{dwSpec(ch,DW.cs,mapSpec(D.spec,B))}catch(e){}}
+  DW.an=(M.an&&M.an[tf])||null;DW.tf=tf;
+  if(algo){try{if(tf==='d'&&D&&D.spec)dwSpec(ch,DW.cs,mapSpec(D.spec,B));else if(DW.an)dwSpec(ch,DW.cs,mapSpec(DW.an,B));else if(D&&D.spec)dwSpec(ch,DW.cs,mapSpec(D.spec,B))}catch(e){}}
   const n=B.length;ch.timeScale().setVisibleLogicalRange({from:Math.max(0,n-140),to:n+12});DW.sig='';dwHint();dwInfo();requestAnimationFrame(dwLoop)}
-function dwPanel(){const pn=$('#dwpanel');if(!pn)return;const EN=dwEN(),L=(a,b)=>EN?b:a,all=Object.values(ALL).filter(r=>r&&r.t).sort((a,b)=>a.t<b.t?-1:1),secs=[...new Set(all.map(r=>r.sector||'').filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
-  let fs=store.get('dwSec','');
-  pn.innerHTML=`<input id="dwq" placeholder="${L('Hisse ara: kod ya da ad','Search: symbol or name')}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div class="chips" id="dwsec">${[['',L('Tümü','All')],...secs.map(x=>[x,x])].map(([k,l])=>`<button class="chip${k===fs?' on':''}" data-sec="${esc(k)}">${esc(l)}</button>`).join('')}</div><div id="dwlist" class="dwlist"></div>`;
-  const q=$('#dwq'),lst=$('#dwlist'),fill=()=>{const v=(q.value||'').trim().toUpperCase(),R=all.filter(r=>(!fs||r.sector===fs)&&(!v||r.t.startsWith(v)||(r.name||'').toUpperCase().includes(v)));
-    R.sort((a,b)=>(v&&(b.t.startsWith(v)-a.t.startsWith(v)))||(a.t<b.t?-1:1));
-    lst.innerHTML=`<div class="note" style="margin:0 0 4px">${R.length} ${L('hisse','stocks')}</div>`+(R.map(r=>`<button class="pkr" data-pk="${esc(r.t)}"><b>${esc(r.t)}</b><span>${esc(r.name&&r.name!==r.t?r.name.split(' (')[0]:'')}</span><i>${esc(r.sector||'')}</i></button>`).join('')||(v?`<button class="pkr" data-pk="${esc(v.replace(/[^A-Z0-9.\-]/g,''))}"><b>${esc(v)}</b><span>${L('listede yok, yine de aç','not in the list, open anyway')}</span><i></i></button>`:''));
-    lst.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{store.set('dwT',b.dataset.pk);DW.tool=null;render()})};
-  q.oninput=fill;pn.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{fs=b.dataset.sec;store.set('dwSec',fs);pn.querySelectorAll('[data-sec]').forEach(x=>x.classList.toggle('on',x===b));fill()});fill()}
+function dwPanel(){const pn=$('#dwpanel');if(!pn)return;const EN=dwEN(),L=(a,b)=>EN?b:a;let fs=store.get('dwSec',''),all=[];
+  const base=()=>Object.values(ALL).filter(r=>r&&r.t).map(r=>[r.t,r.name&&r.name!==r.t?r.name.split(' (')[0]:'',r.close,r.chg1,r.cls,r.sector||'',2]);
+  const build=()=>{const m=new Map();base().forEach(x=>m.set(x[0],x));(ALLX||[]).forEach(x=>{const o=m.get(x[0]);if(!o)m.set(x[0],x);else if(!o[1]&&x[1])o[1]=x[1]});all=[...m.values()].sort((a,b)=>a[0]<b[0]?-1:1)};build();
+  const secs=()=>[...new Set(all.filter(x=>x[6]===2).map(x=>x[5]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+  pn.innerHTML=`<input id="dwq" placeholder="${L('Hisse ara: kod ya da ad','Search: symbol or name')}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div class="chips" id="dwsec"></div><div id="dwlist" class="dwlist"></div>`;
+  const q=$('#dwq'),lst=$('#dwlist'),sc=$('#dwsec');
+  const chips=()=>{sc.innerHTML=[['',L('Tüm piyasa','Whole market')],['__u',L('Ana liste','Main list')],['ETF','ETF'],...secs().filter(x=>x!=='ETF').map(x=>[x,x])].map(([k,l])=>`<button class="chip${k===fs?' on':''}" data-sec="${esc(k)}">${esc(l)}</button>`).join('');
+    sc.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{fs=b.dataset.sec;store.set('dwSec',fs);chips();fill()})};
+  const fill=()=>{const v=(q.value||'').trim().toUpperCase(),R=all.filter(x=>(!fs||(fs==='__u'?x[6]===2:x[5]===fs))&&(!v||x[0].startsWith(v)||(x[1]||'').toUpperCase().includes(v)));
+    if(v)R.sort((a,b)=>(b[0]===v)-(a[0]===v)||(b[0].startsWith(v)-a[0].startsWith(v))||(a[0]<b[0]?-1:1));const N=R.length,show=R.slice(0,150);
+    lst.innerHTML=`<div class="note" style="margin:0 0 4px">${N.toLocaleString(LOC)} ${L('sembol','symbols')}${ALLX?'':L(' · tüm piyasa yükleniyor…',' · loading whole market…')}${N>150?L(' · ilk 150 gösteriliyor, aramayı daralt',' · showing first 150, narrow the search'):''}</div>`+(show.map(x=>`<button class="pkr" data-pk="${esc(x[0])}"><b>${esc(x[0])}</b><span>${esc(x[1]||'')}</span><i>${x[6]===0?L('analiz yok','no analysis'):esc(x[5]||'')}</i></button>`).join('')||(v?`<button class="pkr" data-pk="${esc(v.replace(/[^A-Z0-9.\-]/g,''))}"><b>${esc(v)}</b><span>${L('listede yok, yine de aç','not in the list, open anyway')}</span><i></i></button>`:''));
+    lst.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{store.set('dwT',b.dataset.pk);store.set('dwAlgo',false);DW.tool=null;render()})};
+  q.oninput=fill;chips();fill();if(!ALLX)allxLoad().then(()=>{if($('#dwlist')===lst){build();chips();fill()}})}
 function dwInit(){
   $('#dwpick').onclick=()=>{const pn=$('#dwpanel');pn.hidden=!pn.hidden;if(!pn.hidden){dwPanel();pn.scrollIntoView({block:'nearest'})}};
-  document.querySelectorAll('#dwmode button').forEach(b=>b.onclick=()=>{store.set('dwAlgo',b.dataset.m==='1');document.querySelectorAll('#dwmode button').forEach(x=>x.classList.toggle('on',x===b));dwOpen()});
+  $('#dwrun').onclick=()=>{const on=!store.get('dwAlgo',false),EN=dwEN(),b=$('#dwrun');store.set('dwAlgo',on);b.classList.toggle('sec',on);b.textContent=on?(EN?'Hide the algorithm analysis':'Algoritma analizini gizle'):(EN?'⚡ Run technical analysis':'⚡ Teknik analiz yap');dwOpen().then(()=>{if(on&&$('#dwnow'))$('#dwnow').scrollIntoView({block:'nearest',behavior:'smooth'})})};
   document.querySelectorAll('#dwtf button').forEach(b=>b.onclick=()=>{store.set('dwTF',b.dataset.tf);document.querySelectorAll('#dwtf button').forEach(x=>x.classList.toggle('on',x===b));DW.pts=[];dwOpen()});
   document.querySelectorAll('#dwtools button').forEach(b=>b.onclick=()=>{DW.tool=DW.tool===b.dataset.tool?null:b.dataset.tool;DW.pts=[];DW.hover=null;DW.sel=-1;dwBar();dwHint();dwDraw(true)});
   const svg=$('#dwsvg'),wrap=$('#dwwrap'),pos=e=>{const r=svg.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};

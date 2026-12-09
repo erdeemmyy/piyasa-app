@@ -138,7 +138,7 @@ def get(t):
     s4=lambda col: Q[col].iloc[:4].sum() if len(Q)>=4 and Q[col].iloc[:4].notna().all() else np.nan
     try: Y=yearly(g)
     except Exception: Y=[]
-    return t,dict(t=t,src='SEC',Y=Y,Q=Q,shares=sh,cash=cash,debt=debt,equity=eq,rev_ttm=s4('rev'),ni_ttm=s4('ni'),fcf_ttm=s4('fcf'),ebitda_ttm=s4('ebitda'),eps_ttm=s4('eps'),last=ends[0])
+    return t,dict(t=t,src='SEC',sic=sub.get('sicDescription') or '',ad=sub.get('name') or '',Y=Y,Q=Q,shares=sh,cash=cash,debt=debt,equity=eq,rev_ttm=s4('rev'),ni_ttm=s4('ni'),fcf_ttm=s4('fcf'),ebitda_ttm=s4('ebitda'),eps_ttm=s4('eps'),last=ends[0])
 def refresh(T,old,maxage=100,force=False):
     """yalnız eski (son çeyrek sonu > maxage gün) veya SEC dışı kayıtları yeniler"""
     today=date.today(); todo=[]

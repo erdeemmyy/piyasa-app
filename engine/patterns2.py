@@ -64,7 +64,7 @@ def detect(df,N):
         st,jb,vol=_state(df,s2[0],neck,not top,atr,inval=s2[2])
         bp=neck(jb) if jb else neck(n-1)
         tl=bp-0.51*h if top else bp+0.71*h; tf=bp-h if top else bp+h
-        out.append(dict(type='hs' if top else 'ihs',name='OBO' if top else 'TOBO',bull=not top,state=st,vol=vol,start=s1[0],end=s2[0],brk=jb,
+        out.append(dict(type='hs' if top else 'ihs',name='Omuz–baş–omuz' if top else 'Ters omuz–baş–omuz',bull=not top,state=st,vol=vol,start=s1[0],end=s2[0],brk=jb,
                         bp=float(bp),t_lo=float(tl),t_hi=float(tf),inval=float(s2[2]),pts=[(e[0],e[2]) for e in E],neck=((n1[0],n1[2]),(n2[0],n2[2])),
                         labels=['SO','B','SaO'],score=60+(20 if st=='teyitli' else 0)+(5 if vol else 0)))
         break
@@ -146,12 +146,12 @@ def analyze(df,tfmt):
             for a,b in zip(pts[:-1],pts[1:]): lines.append(dict(p1=(d(a[0]),a[1]),p2=(d(b[0]),b[1]),color=col,width=2,dashed=dash))
             (a,ya),(b,yb)=p['neck']; m=(yb-ya)/max(1,b-a); e2=min(n-1,(p['brk'] or p['end'])+15)
             lines.append(dict(p1=(d(a),ya),p2=(d(e2),ya+m*(e2-a)),color=col,width=2.5))
-            for (i,y),lab in zip([pts[0],pts[2],pts[4]],p['labels']): mk.append(dict(time=d(i),position='aboveBar' if p['type']=='hs' else 'belowBar',shape='circle',color=col,text=lab,size=0.7))
+            for (i,y),lab in zip([pts[0],pts[2],pts[4]],p['labels']): mk.append(dict(time=d(i),position='aboveBar' if p['type']=='hs' else 'belowBar',shape='circle',color=col,text='',size=0.7))
         elif p['type'] in ('dtop','dbot'):
             pts=p['pts']
             for a,b in zip(pts[:-1],pts[1:]): lines.append(dict(p1=(d(a[0]),a[1]),p2=(d(b[0]),b[1]),color=col,width=2,dashed=dash))
             e2=min(n-1,(p['brk'] or p['end'])+15); lines.append(dict(p1=(d(pts[1][0]),pts[1][1]),p2=(d(e2),pts[1][1]),color=col,width=2.5))
-            for (i,y),lab in zip([pts[0],pts[2]],p['labels']): mk.append(dict(time=d(i),position='aboveBar' if p['type']=='dtop' else 'belowBar',shape='circle',color=col,text=lab,size=0.7))
+            for (i,y),lab in zip([pts[0],pts[2]],p['labels']): mk.append(dict(time=d(i),position='aboveBar' if p['type']=='dtop' else 'belowBar',shape='circle',color=col,text='',size=0.7))
         else:
             for (a,ya),(b,yb) in (p['hl'],p['ll']):
                 m=(yb-ya)/max(1,b-a); e2=min(n-1,max(b,(p['brk'] or b))+12)
