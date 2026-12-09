@@ -1,5 +1,5 @@
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='33';
+const APPV='34';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -323,7 +323,7 @@ function go(v,dir){if(v==='trade')v=store.get('tradeWin','gunluk');if(v==='uzun'
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v)); $('#gear').onclick=()=>go('settings');if($('#pen'))$('#pen').onclick=()=>go('draw');
 // ---------- detay sayfaları ----------
 let candle=null,lastBar=null,curD=null;
-function shell(){$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</button><div id="dh"></div><div id="tfb" class="tfb"></div><div id="chart"></div><button class="btn" id="pfa" style="margin-bottom:10px">＋ Portföye ekle</button><button class="btn sec" id="godw" style="margin:0 0 10px">${(typeof LANG!=='undefined'&&LANG==='en')?'✎ Draw on this chart':'✎ Bu grafikte çizim yap'}</button><div id="dbody" class="empty">yükleniyor…</div>`;$('#bk2').onclick=()=>{const ly=store.get('ly',null);go(store.get('view2','home'));if(ly&&ly.v===view)requestAnimationFrame(()=>window.scrollTo(0,ly.y))};$('#godw').onclick=()=>{store.set('dwT',detail.t);if(detail.tf)store.set('dwTF',detail.tf);go('draw')};window.scrollTo(0,0)}
+function shell(){$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</button><div id="dh"></div><div id="tfb" class="tfb"></div><div id="chart"></div><button class="btn" id="pfa" style="margin-bottom:10px">＋ Portföye ekle</button><button class="btn sec" id="godw" style="margin:0 0 10px">${(typeof LANG!=='undefined'&&LANG==='en')?'✎ Open in Analysis (draw on it)':'✎ Analiz sayfasında aç (üstüne çiz)'}</button><div id="dbody" class="empty">yükleniyor…</div>`;$('#bk2').onclick=()=>{const ly=store.get('ly',null);go(store.get('view2','home'));if(ly&&ly.v===view)requestAnimationFrame(()=>window.scrollTo(0,ly.y))};$('#godw').onclick=()=>{store.set('dwT',detail.t);if(detail.tf)store.set('dwTF',detail.tf);go('draw')};window.scrollTo(0,0)}
 async function openTrade(w,s,rs){if(!detail)store.set('ly',{v:view,y:window.scrollY});detail={kind:'trade',t:s.t,w,s,def:{gunluk:'h1',haftalik:'h4',aylik:'d'}[w]};store.set('det',{kind:'trade',t:s.t,w,side:s.side});shell();pfButton();head();resub();
   try{curD=await (await fetch(`data/tf/${w}_${encodeURIComponent(s.t)}.json?`+S.built)).json()}catch(e){$('#dbody').textContent='Grafik verisi yok';return}
   detail.base={D:curD,spec:{lines:curD.spec?.lines||[],markers:curD.spec?.markers||[],levels:[...(curD.spec?.levels||[]),{price:s.entry,color:'#3B82F6',title:s.pending?'Tetik':'Giriş'},{price:s.stop,color:'#EF4444',title:'Stop'},{price:s.t1,color:'#22C55E',title:'H1'},{price:s.t2,color:'#22C55E',title:'H2',dashed:false}]}};draw(detail.base.D,detail.base.spec);tfBar();if(rs&&rs.tf&&rs.tf!==detail.def)setTF(rs.tf);
@@ -357,8 +357,8 @@ function analystHTML(D,p){const a=D.an||{},e=(D.fund||{}).ext||{},mean=a.mean??e
   else if(e.cons)h+=`<div class="lv"><span>Görüş</span><span>${esc(e.cons)} (${e.n||'—'} analist)</span></div>`;
   if(a.firms&&a.firms.length)h+=`<table style="margin-top:8px"><tr><th>Tarih</th><th style="text-align:left">Kurum</th><th>Not</th><th>Hedef</th></tr>${a.firms.map(f=>`<tr><td>${f.date.split('-').reverse().slice(0,2).join('.')}</td><td style="text-align:left">${esc(f.firm)}</td><td>${esc(f.to||'')}</td><td>${f.pt?fmt(f.pt):'—'}${f.ptact==='Raises'?' <span class="up">↑</span>':f.ptact==='Lowers'?' <span class="dn">↓</span>':''}</td></tr>`).join('')}</table>`;
   return h||'<div class="note" style="margin:4px 0">Analist verisi yok (ETF ya da kapsam dışı).</div>'}
-function sections(D,r,lt,plan){let h='';const p=price(detail.t),d=x=>`<small class="mt"> ${pct((x/p-1)*100,1)}</small>`;
-  const cm=((S.claude_pf||{}).members||[]).find(m=>m.t===detail.t);
+function sections(D,r,lt,plan,ff){let h='';const ST=detail?detail.t:DW.t,p=price(ST),d=x=>`<small class="mt"> ${pct((x/p-1)*100,1)}</small>`;
+  const cm=((S.claude_pf||{}).members||[]).find(m=>m.t===ST);
   if(plan&&cm)h+=`<div class="dsec">KEY portföyü · yatırım tezi</div><div class="card"><b style="color:var(--gold)">Ağırlık %${cm.weight}${cm.pt?` · analist hedefi ${fmt(cm.pt)} (${pct((cm.pt/p-1)*100,0)})`:''}</b>
     <p style="margin:8px 0 4px;font-size:13.5px;line-height:1.5"><b>Ne yapıyor:</b> ${esc(cm.what)}</p><p style="margin:4px 0 8px;font-size:13.5px;line-height:1.5"><b>Neden:</b> ${esc(cm.thesis)}</p>
     <b style="font-size:13px;color:var(--g)">Katalizörler</b><ul class="tx">${(cm.catalysts||[]).map(x=>`<li><b>${esc(x.when)}:</b> ${esc(x.what)}</li>`).join('')}</ul>
@@ -375,6 +375,12 @@ function sections(D,r,lt,plan){let h='';const p=price(detail.t),d=x=>`<small cla
     h+=`<div class="dsec">Temel analiz</div><div class="card" style="overflow-x:auto"><table><tr><th>Çeyrek</th>${Q.map(q=>`<th>${q.q}</th>`).join('')}</tr><tr><td>Gelir</td>${Q.map(q=>`<td>${B(q.rev)}</td>`).join('')}</tr><tr><td>YoY</td>${Q.map(q=>`<td>${pct(q.yoy,0)}</td>`).join('')}</tr><tr><td>Faal. marjı</td>${Q.map(q=>`<td>${q.om==null?'—':'%'+Math.round(q.om)}</td>`).join('')}</tr><tr><td>Net kâr</td>${Q.map(q=>`<td>${B(q.ni)}</td>`).join('')}</tr><tr><td>EPS</td>${Q.map(q=>`<td>${q.eps==null?'—':q.eps.toFixed(2).replace('.',',')}</td>`).join('')}</tr><tr><td>Serbest NA</td>${Q.map(q=>`<td>${B(q.fcf)}</td>`).join('')}</tr></table><div class="note">Kaynak: ${esc(f.src||'—')}</div></div>`;
     const x=f.fd||{},e=f.ext||{},M=v=>v==null||v<=0?'—':v.toFixed(1).replace('.',',');h+=`<div class="card"><table><tr><th>Çarpan</th><th>Hesaplanan</th><th>stockanalysis</th></tr>${[['F/K','pe'],['F/S','ps'],['PD/DD','pb'],['F/SNA','pfcf'],['FD/FAVÖK','eve']].map(([l,k])=>`<tr><td>${l}</td><td>${M(x[k])}</td><td>${M(e[k])}</td></tr>`).join('')}<tr><td>İleri F/K</td><td>—</td><td>${M(e.fpe)}</td></tr></table></div>`}
   else h+='<div class="dsec">Temel analiz</div><div class="card note" style="margin:0 0 10px">ETF / temel veri yok.</div>';
+  if(f.Y&&f.Y.length){const Y=[...f.Y].reverse(),B=v=>v==null?'—':Math.abs(v)>=1e9?(v/1e9).toLocaleString(LOC,{maximumFractionDigits:1,minimumFractionDigits:1})+' Mr$':Math.round(v/1e6).toLocaleString(LOC)+' M$',P=v=>v==null?'—':'%'+Math.round(v),EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(a,b)=>EN?b:a,
+      row=(t,fn)=>`<tr><td>${t}</td>${Y.map(y=>`<td>${fn(y)}</td>`).join('')}</tr>`;
+    h+=`<div class="dsec">${L('Geçmiş bilançolar · son '+Y.length+' mali yıl','Past financials · last '+Y.length+' fiscal years')}</div><div class="rpt"><table><tr><th>${L('Mali yıl sonu','Fiscal year end')}</th>${Y.map(y=>`<th>${y.y}</th>`).join('')}</tr>
+    ${row(L('Gelir','Revenue'),y=>B(y.rev))}${row(L('Gelir büyümesi','Revenue growth'),y=>y.yoy==null?'—':pct(y.yoy,0))}${row(L('Brüt marj','Gross margin'),y=>P(y.gm))}${row(L('Faaliyet marjı','Operating margin'),y=>P(y.om))}${row(L('Net kâr','Net income'),y=>B(y.ni))}${row(L('Hisse başı kâr','EPS'),y=>y.eps==null?'—':y.eps.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2}))}
+    ${row(L('İşletme nakit akışı','Operating cash flow'),y=>B(y.ocf))}${row(L('Serbest nakit akışı','Free cash flow'),y=>B(y.fcf))}${row(L('Nakit ve benzeri','Cash'),y=>B(y.cash))}${row(L('Finansal borç','Debt'),y=>B(y.debt))}${row(L('Özkaynak','Equity'),y=>B(y.equity))}${row(L('Toplam varlık','Total assets'),y=>B(y.assets))}${row(L('Toplam yükümlülük','Total liabilities'),y=>B(y.liab))}</table></div><div class="note" style="margin-top:-8px">${L('Kaynak: SEC yıllık raporları (10-K). Tabloyu yana kaydırabilirsin.','Source: SEC annual reports (10-K). Scroll the table sideways.')}</div>`}
+  if(ff)return h;
   const i=D.info||{};if(D.hb&&D.hb.length)h+=`<div class="dsec">Teknik analiz · trend, kanal, hacim, ADX, mumlar</div><div class="card"><ul class="tx">${D.hb.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;h+=`<div class="dsec">Teknik analiz · göstergeler ve formasyonlar</div><div class="card"><ul class="tx"><li>SMA50 ${fmt(i.s50)} · SMA200 ${fmt(i.s200)} · 52H zirveden ${pct(i.dhi,1)}</li><li>RSI ${Math.round(r.rsi||0)} · MACD ${i.macd_up?'yukarı':'aşağı'} · ATR %${(i.atrp||0).toFixed(1).replace('.',',')}</li>${(i.pats||[]).map(x=>`<li><b>${esc(x.name)}</b>${x.trigger?' · kırılım '+fmt(x.trigger):''}${x.target?' · hedef '+fmt(x.target):''}</li>`).join('')}${(D.texts||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
   h+=`<div class="dsec">Analist hedefleri</div><div class="card">${analystHTML(D,p)}</div>`;
   h+=`<div class="dsec">Haberler</div><div class="card" style="padding:4px 14px"><div id="newsbox">${newsHTML(D.news)||'<div class="note">Haber bulunamadı.</div>'}</div></div><div class="note" id="newssrc">Kaynak: Yahoo Finance / Google News · analiz anında</div>`;
@@ -419,91 +425,150 @@ function tfBar(){const el=$('#tfb');if(!el||!detail)return;const cur=detail.tf||
 async function setTF(k){if(!detail||!detail.base)return;const t=detail.t,EN=(typeof LANG!=='undefined'&&LANG==='en');detail.tf=k;const dd=store.get('det',null);if(dd&&dd.t===t)store.set('det',{...dd,tf:k});tfBar();
   if(k===detail.def){draw(detail.base.D,detail.base.spec);return}
   try{const M=await mtfLoad(t);if(!detail||detail.t!==t||detail.tf!==k)return;const B=M[k];if(!B||B.length<5){toast(EN?'No data for this timeframe':'Bu zaman dilimi için veri yok');return}
-    draw({bars:B,ind:indJS(B),intraday:['m15','h1','h4'].includes(k)},{levels:(detail.base.spec.levels||[])})}
+    draw({bars:B,ind:indJS(B),intraday:['m15','h1','h4'].includes(k)},mapSpec(detail.base.spec,B))}
   catch(e){toast(EN?'Timeframe data will arrive with the next analysis':'Zaman dilimi verisi bir sonraki analizde gelecek');detail.tf=null;tfBar()}}
-// ---------- çizim sayfası ----------
-const DW={cs:null,B:null,T:null,sp:86400,tool:null,pts:[],hover:null,down:null,shapes:[],t:null,sig:''};
+// analiz çizimlerini (çizgi, formasyon, işaret) başka bir zaman dilimine taşır: zamanlar o dilimin mumlarına oturtulur, çizgiler veri aralığına kırpılır
+const toU=t=>typeof t==='number'?t:Date.parse(t+'T00:00:00Z')/1000;
+function mapSpec(sp,B){if(!sp||!B||B.length<3)return {levels:(sp&&sp.levels)||[]};const T=B.map(b=>b[0]),n=T.length,T0=T[0],Tn=T[n-1],
+  snap=u=>{if(u<=T0)return T0;if(u>=Tn)return Tn;let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(T[m]<=u)lo=m;else hi=m}return T[lo]};
+  const lines=[];(sp.lines||[]).forEach(l=>{const u1=toU(l.p1[0]),u2=toU(l.p2[0]);if(!(u2>u1))return;const end=l.extend?Tn:Math.min(u2,Tn),st=Math.max(u1,T0);if(end<=T0||st>=Tn)return;
+    const val=u=>l.p1[1]+(l.p2[1]-l.p1[1])*(u-u1)/(u2-u1),a=snap(st),b=snap(end);if(b<=a)return;lines.push({p1:[a,val(Math.max(a,u1))],p2:[b,val(l.extend?b:Math.min(b,u2))],color:l.color,width:l.width,dashed:l.dashed})});
+  const polys=[];(sp.polys||[]).forEach(pl=>{const seen=new Set(),pts=[];pl.pts.forEach(q=>{const u=toU(q[0]);if(u<T0||u>Tn+86400)return;const t=snap(u);if(seen.has(t))return;seen.add(t);pts.push([t,q[1]])});if(pts.length>=2)polys.push({...pl,pts})});
+  const mk=new Map();(sp.markers||[]).forEach(m=>{const u=toU(m.time);if(u<T0||u>Tn+86400)return;const t=snap(u);mk.set(t+'|'+m.position,{...m,time:t})});
+  return {lines,polys,markers:[...mk.values()].sort((a,b)=>a.time-b.time),levels:sp.levels||[]}}
+// ---------- analiz sayfası: algoritmanın analizi + kendi çizimin ----------
+const DW={cs:null,B:null,T:null,sp:86400,tool:null,pts:[],hover:null,down:null,shapes:[],t:null,sig:'',sel:-1,drag:null,D:null};
+const DWC=['#C9A44C','#22C55E','#EF4444','#3B82F6','#E5E7EB'];
 const DWT=[['trend','Trend çizgisi','Trend line',2],['hline','Yatay çizgi','Horizontal',1],['chan','Kanal','Channel',3],['cup','Çanak–kulp','Cup & handle',4],['fib','Fibonacci','Fibonacci',2],['rect','Bölge','Zone',2]];
 const DWH={trend:[['Çizginin başlangıcına dokun','Tap the start of the line'],['Çizginin bitişine dokun','Tap the end of the line']],hline:[['Seviyeye dokun','Tap the level']],
   chan:[['Trend çizgisinin başlangıcına dokun','Tap the start of the trend line'],['Trend çizgisinin bitişine dokun','Tap the end of the trend line'],['Kanalın karşı kenarına dokun','Tap the opposite edge of the channel']],
   cup:[['Çanağın sol kenarına (sol tepe) dokun','Tap the left rim of the cup'],['Çanağın dibine dokun','Tap the bottom of the cup'],['Çanağın sağ kenarına (sağ tepe) dokun','Tap the right rim of the cup'],['Kulpun dibine dokun','Tap the low of the handle']],
   fib:[['Hareketin başladığı noktaya dokun','Tap where the move starts'],['Hareketin bittiği noktaya dokun','Tap where the move ends']],rect:[['Bölgenin bir köşesine dokun','Tap one corner of the zone'],['Karşı köşeye dokun','Tap the opposite corner']]};
-function dwHTML(){const t=store.get('dwT','QQQ'),tf=store.get('dwTF','d'),EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(a,b)=>EN?b:a;
-  return `<div class="dw"><h2>${L('Çizim','Drawing')} <small>${L('kendi teknik analizin','your own technical analysis')}</small></h2>
-  <div class="dwtop"><input id="dwq" value="${esc(t)}" placeholder="${L('Sembol (ör. NVDA)','Symbol (e.g. NVDA)')}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="dwgo">${L('Aç','Open')}</button></div>
+const dwEN=()=>(typeof LANG!=='undefined'&&LANG==='en');
+function dwHTML(){const t=store.get('dwT','QQQ'),tf=store.get('dwTF','d'),algo=store.get('dwAlgo',true),EN=dwEN(),L=(a,b)=>EN?b:a,r=ALL[t]||{};
+  return `<div class="dw"><h2>${L('Analiz','Analysis')} <small>${L('algoritma + kendi çizimin','algorithm + your own drawing')}</small></h2>
+  <button id="dwpick" class="dwpick"><span><b>${esc(t)}</b><i>${esc((r.name&&r.name!==t?r.name.split(' (')[0]+' · ':'')+(r.sector||''))}</i></span><em>${L('Hisse seç ▾','Pick a stock ▾')}</em></button>
+  <div id="dwpanel" class="dwpanel" hidden></div>
+  <div class="seg" id="dwmode"><button data-m="1" class="${algo?'on':''}">${L('Algoritma analizi','Algorithm analysis')}</button><button data-m="0" class="${algo?'':'on'}">${L('Yalnızca kendi çizimim','My own drawing only')}</button></div>
+  <div id="dwnow"></div>
   <div class="tfb" id="dwtf">${TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===tf?'on':''}">${tfLab(x)}</button>`).join('')}</div>
   <div class="dwtools" id="dwtools">${DWT.map(x=>`<button data-tool="${x[0]}">${L(x[1],x[2])}</button>`).join('')}</div>
-  <div id="dwhint" class="dwhint">${L('Bir araç seç, sonra grafikte noktalara dokun. Araç seçili değilken grafiği kaydırıp yakınlaştırabilirsin.','Pick a tool, then tap points on the chart. With no tool selected you can pan and zoom the chart.')}</div>
+  <div id="dwhint" class="dwhint"></div>
   <div id="dwwrap"><div id="dwchart"></div><svg id="dwsvg"></svg></div>
-  <div class="dwact"><button id="dwundo">${L('Geri al','Undo')}</button><button id="dwdel">${L('Tek tek sil','Delete one')}</button><button id="dwclr">${L('Hepsini temizle','Clear all')}</button></div>
-  <p class="note">${L('Çizimler bu telefonda, sembol bazında saklanır ve zaman dilimini değiştirince yerinde kalır. Noktalar mumun en yakın tepe ya da dibine yapışır. Çanak–kulpta hedef, kenar seviyesine çanak derinliği eklenerek hesaplanır. Yatırım tavsiyesi değildir.','Drawings are kept on this phone per symbol and stay in place when you change timeframe. Points snap to the nearest candle high or low. For cup & handle the target is the rim level plus the cup depth. Not investment advice.')}</p></div>`}
+  <div class="dwact" id="dwact"></div>
+  <div id="dwbody"></div>
+  <p class="note">${L('Çizimler bu telefonda, hisse bazında saklanır ve zaman dilimini değiştirince yerinde kalır. Bir çizime dokunarak seçebilir, noktalarından düzeltebilir, sürükleyerek taşıyabilir ya da silebilirsin. Algoritma analizi bilgi amaçlıdır; yatırım tavsiyesi değildir.','Drawings are kept on this phone per stock and stay in place when you change timeframe. Tap a drawing to select it, fix it by its points, drag to move it, or delete it. The algorithm analysis is for information only; not investment advice.')}</p></div>`}
 function dwSave(){store.set('dw_'+DW.t,DW.shapes)}
-function dwHint(){const el=$('#dwhint');if(!el)return;const EN=(typeof LANG!=='undefined'&&LANG==='en');document.querySelectorAll('#dwtools button').forEach(b=>b.classList.toggle('on',b.dataset.tool===DW.tool));$('#dwdel')&&$('#dwdel').classList.toggle('on',DW.tool==='del');
-  const w=$('#dwwrap');if(w)w.classList.toggle('tooling',!!DW.tool);
-  el.textContent=DW.tool==='del'?(EN?'Tap a drawing to delete it':'Silmek istediğin çizime dokun'):DW.tool?`${DW.pts.length+1}/${DWH[DW.tool].length} · ${DWH[DW.tool][DW.pts.length][EN?1:0]}`:(EN?'Pick a tool, then tap points on the chart. With no tool selected you can pan and zoom the chart.':'Bir araç seç, sonra grafikte noktalara dokun. Araç seçili değilken grafiği kaydırıp yakınlaştırabilirsin.')}
-function dwX(t){const T=DW.T,n=T.length,ts=chartObj.timeScale();if(n<2)return null;let lg;
-  if(t<=T[0])lg=(t-T[0])/(T[1]-T[0]);else if(t>=T[n-1])lg=n-1+(t-T[n-1])/DW.sp;else{let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(T[m]<=t)lo=m;else hi=m}lg=lo+(t-T[lo])/(T[hi]-T[lo])}
-  const i=Math.floor(lg),a=ts.logicalToCoordinate(i),b=ts.logicalToCoordinate(i+1);if(a==null||b==null)return a;return a+(lg-i)*(b-a)}
-function dwPt(x,y){const ts=chartObj.timeScale(),lg=ts.coordinateToLogical(x);if(lg==null)return null;const T=DW.T,n=T.length;let t,p=DW.cs.coordinateToPrice(y);if(p==null)return null;
-  if(lg<0)t=T[0]+lg*(T[1]-T[0]);else if(lg>n-1)t=T[n-1]+(lg-(n-1))*DW.sp;else{const i=Math.round(lg);t=T[i];const b=DW.B[i];let best=null;[b[2],b[3]].forEach(v=>{const yy=DW.cs.priceToCoordinate(v);if(yy!=null&&Math.abs(yy-y)<16&&(best==null||Math.abs(yy-y)<best[0]))best=[Math.abs(yy-y),v]});if(best)p=best[1]}
+function dwBar(){const el=$('#dwact');if(!el)return;const EN=dwEN(),L=(a,b)=>EN?b:a,s=DW.shapes[DW.sel];
+  if(s){el.innerHTML=`<button id="dwsdel" style="color:var(--r)">${L('Sil','Delete')}</button><button id="dwscol"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${s.c||DWC[0]};margin-right:6px;vertical-align:-1px"></span>${L('Renk','Colour')}</button><button id="dwsok" class="on">${L('Bitti','Done')}</button>`;
+    $('#dwsdel').onclick=()=>{DW.shapes.splice(DW.sel,1);DW.sel=-1;dwSave();dwBar();dwHint();dwDraw(true)};
+    $('#dwscol').onclick=()=>{const k=DWC.indexOf(s.c||DWC[0]);s.c=DWC[(k+1)%DWC.length];dwSave();dwBar();dwDraw(true)};
+    $('#dwsok').onclick=()=>{DW.sel=-1;dwBar();dwHint();dwDraw(true)}}
+  else{el.innerHTML=`<button id="dwundo">${L('Geri al','Undo')}</button><button id="dwclr">${L('Hepsini temizle','Clear all')}</button>`;
+    $('#dwundo').onclick=()=>{if(DW.pts.length)DW.pts.pop();else{DW.shapes.pop();dwSave()}dwHint();dwDraw(true)};
+    $('#dwclr').onclick=()=>{if(!DW.shapes.length)return;DW.shapes=[];DW.pts=[];DW.sel=-1;dwSave();dwHint();dwDraw(true)}}}
+function dwHint(){const el=$('#dwhint');if(!el)return;const EN=dwEN();document.querySelectorAll('#dwtools button').forEach(b=>b.classList.toggle('on',b.dataset.tool===DW.tool));
+  const w=$('#dwwrap');if(w)w.classList.toggle('tooling',!!DW.tool);const s=DW.shapes[DW.sel],nm=s&&DWT.find(x=>x[0]===s.type);
+  el.textContent=DW.tool?`${DW.pts.length+1}/${DWH[DW.tool].length} · ${DWH[DW.tool][DW.pts.length][EN?1:0]}`
+    :s?(EN?`Selected: ${nm[2]}. Drag a point to adjust it, drag the drawing to move it.`:`Seçili: ${nm[1]}. Noktayı sürükleyerek düzelt, çizimi sürükleyerek taşı.`)
+    :(EN?'Pick a tool and tap points on the chart, or tap a drawing to edit it. With no tool selected you can pan and zoom.':'Bir araç seçip grafikte noktalara dokun ya da düzenlemek için bir çizime dokun. Araç seçili değilken grafiği kaydırıp yakınlaştırabilirsin.')}
+// zaman <-> (kesirli) mum sırası
+function dwLg(t){const T=DW.T,n=T.length;if(t<=T[0])return (t-T[0])/(T[1]-T[0]);if(t>=T[n-1])return n-1+(t-T[n-1])/DW.sp;let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(T[m]<=t)lo=m;else hi=m}return lo+(t-T[lo])/(T[hi]-T[lo])}
+function dwTm(lg){const T=DW.T,n=T.length;if(lg<=0)return T[0]+lg*(T[1]-T[0]);if(lg>=n-1)return T[n-1]+(lg-(n-1))*DW.sp;const i=Math.floor(lg);return T[i]+(lg-i)*(T[i+1]-T[i])}
+function dwX(t){const ts=chartObj.timeScale(),lg=dwLg(t),i=Math.floor(lg),a=ts.logicalToCoordinate(i),b=ts.logicalToCoordinate(i+1);if(a==null||b==null)return a;return a+(lg-i)*(b-a)}
+function dwPt(x,y){const ts=chartObj.timeScale(),lg=ts.coordinateToLogical(x);if(lg==null)return null;const n=DW.T.length;let p=DW.cs.coordinateToPrice(y);if(p==null)return null;const t=dwTm(lg);
+  if(lg>=0&&lg<=n-1){const b=DW.B[Math.round(lg)];let best=null;[b[2],b[3]].forEach(v=>{const yy=DW.cs.priceToCoordinate(v);if(yy!=null&&Math.abs(yy-y)<16&&(best==null||Math.abs(yy-y)<best[0]))best=[Math.abs(yy-y),v]});if(best)p=best[1]}
   return {t,p}}
 function dwDraw(force){const svg=$('#dwsvg'),w=$('#dwwrap');if(!svg||!w||!chartObj||!DW.cs)return;const W=w.clientWidth-(chartObj.priceScale('right').width()||0),H=w.clientHeight-(chartObj.timeScale().height()||0);
-  const r=chartObj.timeScale().getVisibleLogicalRange(),p0=DW.cs.priceToCoordinate(DW.B[DW.B.length-1][4]),p1=DW.cs.priceToCoordinate(DW.B[DW.B.length-1][4]*1.1);
-  const sig=[W,H,r&&r.from.toFixed(3),r&&r.to.toFixed(3),p0&&p0.toFixed(1),p1&&p1.toFixed(1),DW.shapes.length,DW.pts.length,DW.hover&&DW.hover.t,DW.hover&&DW.hover.p,DW.tool].join('|');if(!force&&sig===DW.sig)return;DW.sig=sig;
-  const X=q=>dwX(q.t),Y=q=>DW.cs.priceToCoordinate(q.p),f=v=>v==null?0:+v.toFixed(1),C='var(--gold)',nf=v=>fmt(v),EN=(typeof LANG!=='undefined'&&LANG==='en');
-  const lbl=(x,y,txt,anchor)=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor||'start'}" class="dwl">${txt}</text>`;
-  const one=(s,ghost)=>{const P=s.pts,o=ghost?' opacity=".6"':'';let h='';const dot=q=>`<circle cx="${f(X(q))}" cy="${f(Y(q))}" r="3.5" fill="${C}"${o}/>`;
-    if(s.type==='hline'){const y=Y(P[0]);h+=`<line x1="0" x2="${W}" y1="${f(y)}" y2="${f(y)}" stroke="${C}" stroke-width="1.6"${o}/>`+lbl(W-4,y-5,nf(P[0].p),'end')}
-    else if(s.type==='trend'&&P.length>=2){const x1=X(P[0]),y1=Y(P[0]),x2=X(P[1]),y2=Y(P[1]);h+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${C}" stroke-width="2"${o}/>`;
+  const r=chartObj.timeScale().getVisibleLogicalRange(),lb=DW.B[DW.B.length-1][4],p0=DW.cs.priceToCoordinate(lb),p1=DW.cs.priceToCoordinate(lb*1.1);
+  const sig=[W,H,r&&r.from.toFixed(3),r&&r.to.toFixed(3),p0&&p0.toFixed(1),p1&&p1.toFixed(1),DW.shapes.length,DW.pts.length,DW.hover&&DW.hover.t,DW.hover&&DW.hover.p,DW.tool,DW.sel].join('|');if(!force&&sig===DW.sig)return;DW.sig=sig;
+  const X=q=>dwX(q.t),Y=q=>DW.cs.priceToCoordinate(q.p),f=v=>v==null||isNaN(v)?0:+v.toFixed(1),nf=v=>fmt(v),EN=dwEN();
+  const one=(s,ghost,idx)=>{const P=s.pts,C=s.c||DWC[0],sel=idx===DW.sel&&!ghost,o=ghost?' opacity=".6"':'',sw=k=>k+(sel?1:0),hi=idx==null?'':` data-i="${idx}"`;let h='';
+    const lbl=(x,y,txt,anchor,col)=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor||'start'}" class="dwl" style="fill:${col||C}">${txt}</text>`;
+    const dot=q=>`<circle cx="${f(X(q))}" cy="${f(Y(q))}" r="3.5" fill="${C}"${o}/>`,hitL=(x1,y1,x2,y2)=>idx==null?'':`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" class="dwhit"${hi}/>`,hitP=d=>idx==null?'':`<path d="${d}" class="dwhit" fill="none"${hi}/>`;
+    if(s.type==='hline'){const y=Y(P[0]);h+=`<line x1="0" x2="${W}" y1="${f(y)}" y2="${f(y)}" stroke="${C}" stroke-width="${sw(1.6)}"${o}/>`+lbl(W-4,y-5,nf(P[0].p),'end')+hitL(0,y,W,y)}
+    else if(s.type==='trend'&&P.length>=2){const x1=X(P[0]),y1=Y(P[0]),x2=X(P[1]),y2=Y(P[1]);h+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${C}" stroke-width="${sw(2)}"${o}/>`;
       if(x2!==x1){const m=(y2-y1)/(x2-x1),xe=x2>x1?W:0;h+=`<line x1="${f(x2)}" y1="${f(y2)}" x2="${f(xe)}" y2="${f(y2+m*(xe-x2))}" stroke="${C}" stroke-width="1.2" stroke-dasharray="5 4"${o}/>`}
-      h+=dot(P[0])+dot(P[1])+lbl(x2+6,y2-6,(P[1].p>=P[0].p?'+':'−')+Math.abs((P[1].p/P[0].p-1)*100).toLocaleString(LOC,{maximumFractionDigits:1})+'%')}
-    else if(s.type==='chan'&&P.length>=2){const x1=X(P[0]),y1=Y(P[0]),x2=X(P[1]),y2=Y(P[1]);h+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${C}" stroke-width="2"${o}/>`+dot(P[0])+dot(P[1]);
-      if(P.length>=3&&x2!==x1){const x3=X(P[2]),y3=Y(P[2]),dy=y3-(y1+(y2-y1)*(x3-x1)/(x2-x1));h+=`<polygon points="${f(x1)},${f(y1)} ${f(x2)},${f(y2)} ${f(x2)},${f(y2+dy)} ${f(x1)},${f(y1+dy)}" fill="${C}" opacity=".10"/><line x1="${f(x1)}" y1="${f(y1+dy)}" x2="${f(x2)}" y2="${f(y2+dy)}" stroke="${C}" stroke-width="2"${o}/><line x1="${f(x1)}" y1="${f(y1+dy/2)}" x2="${f(x2)}" y2="${f(y2+dy/2)}" stroke="${C}" stroke-width="1" stroke-dasharray="4 4"${o}/>`}}
-    else if(s.type==='rect'&&P.length>=2){const x1=X(P[0]),y1=Y(P[0]),x2=X(P[1]),y2=Y(P[1]);h+=`<rect x="${f(Math.min(x1,x2))}" y="${f(Math.min(y1,y2))}" width="${f(Math.abs(x2-x1))}" height="${f(Math.abs(y2-y1))}" fill="${C}" fill-opacity=".14" stroke="${C}" stroke-width="1.4"${o}/>`+lbl(Math.min(x1,x2)+4,Math.min(y1,y2)-5,nf(Math.max(P[0].p,P[1].p))+' – '+nf(Math.min(P[0].p,P[1].p)))}
-    else if(s.type==='fib'&&P.length>=2){const x1=Math.min(X(P[0]),X(P[1]));[0,0.236,0.382,0.5,0.618,0.786,1].forEach(k=>{const pr=P[1].p-(P[1].p-P[0].p)*k,y=DW.cs.priceToCoordinate(pr);h+=`<line x1="${f(x1)}" x2="${W}" y1="${f(y)}" y2="${f(y)}" stroke="${C}" stroke-width="${k===0||k===1||k===0.5?1.5:1}" ${k===0.618||k===0.382?'':'stroke-dasharray="4 3"'}${o}/>`+lbl(x1+4,y-4,(k*100).toLocaleString(LOC,{maximumFractionDigits:1})+'% · '+nf(pr))})}
+      h+=dot(P[0])+dot(P[1])+lbl(x2+6,y2-6,(P[1].p>=P[0].p?'+':'−')+Math.abs((P[1].p/P[0].p-1)*100).toLocaleString(LOC,{maximumFractionDigits:1})+'%')+hitL(x1,y1,x2,y2)}
+    else if(s.type==='chan'&&P.length>=2){const x1=X(P[0]),y1=Y(P[0]),x2=X(P[1]),y2=Y(P[1]);h+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${C}" stroke-width="${sw(2)}"${o}/>`+dot(P[0])+dot(P[1])+hitL(x1,y1,x2,y2);
+      if(P.length>=3&&x2!==x1){const x3=X(P[2]),y3=Y(P[2]),dy=y3-(y1+(y2-y1)*(x3-x1)/(x2-x1));h+=`<polygon points="${f(x1)},${f(y1)} ${f(x2)},${f(y2)} ${f(x2)},${f(y2+dy)} ${f(x1)},${f(y1+dy)}" fill="${C}" opacity=".10"/><line x1="${f(x1)}" y1="${f(y1+dy)}" x2="${f(x2)}" y2="${f(y2+dy)}" stroke="${C}" stroke-width="${sw(2)}"${o}/><line x1="${f(x1)}" y1="${f(y1+dy/2)}" x2="${f(x2)}" y2="${f(y2+dy/2)}" stroke="${C}" stroke-width="1" stroke-dasharray="4 4"${o}/>`+hitL(x1,y1+dy,x2,y2+dy)}}
+    else if(s.type==='rect'&&P.length>=2){const x1=X(P[0]),y1=Y(P[0]),x2=X(P[1]),y2=Y(P[1]),rx=f(Math.min(x1,x2)),ry=f(Math.min(y1,y2)),rw=f(Math.abs(x2-x1)),rh=f(Math.abs(y2-y1));h+=`<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${C}" fill-opacity=".14" stroke="${C}" stroke-width="${sw(1.4)}"${o}/>`+lbl(Math.min(x1,x2)+4,Math.min(y1,y2)-5,nf(Math.max(P[0].p,P[1].p))+' – '+nf(Math.min(P[0].p,P[1].p)))+(idx==null?'':`<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" class="dwhit dwhitf"${hi}/>`)}
+    else if(s.type==='fib'&&P.length>=2){const x1=Math.min(X(P[0]),X(P[1]));[0,0.236,0.382,0.5,0.618,0.786,1].forEach(k=>{const pr=P[1].p-(P[1].p-P[0].p)*k,y=DW.cs.priceToCoordinate(pr);h+=`<line x1="${f(x1)}" x2="${W}" y1="${f(y)}" y2="${f(y)}" stroke="${C}" stroke-width="${sw(k===0||k===1||k===0.5?1.5:1)}" ${k===0.618||k===0.382?'':'stroke-dasharray="4 3"'}${o}/>`+lbl(x1+4,y-4,(k*100).toLocaleString(LOC,{maximumFractionDigits:1})+'% · '+nf(pr))+hitL(x1,y,W,y)})}
     else if(s.type==='cup'&&P.length>=2){const q=P.map(a=>[X(a),Y(a)]),A=q[0],Bt=q[1];
       if(P.length===2)h+=`<line x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(Bt[0])}" y2="${f(Bt[1])}" stroke="${C}" stroke-width="1.5" stroke-dasharray="4 4"${o}/>`;
-      if(P.length>=3){const Cr=q[2],cx=2*Bt[0]-(A[0]+Cr[0])/2,cy=2*Bt[1]-(A[1]+Cr[1])/2;h+=`<path d="M${f(A[0])} ${f(A[1])} Q${f(cx)} ${f(cy)} ${f(Cr[0])} ${f(Cr[1])}" fill="none" stroke="${C}" stroke-width="2.2"${o}/>`;
+      if(P.length>=3){const Cr=q[2],cx=2*Bt[0]-(A[0]+Cr[0])/2,cy=2*Bt[1]-(A[1]+Cr[1])/2,d1=`M${f(A[0])} ${f(A[1])} Q${f(cx)} ${f(cy)} ${f(Cr[0])} ${f(Cr[1])}`;h+=`<path d="${d1}" fill="none" stroke="${C}" stroke-width="${sw(2.2)}"${o}/>`+hitP(d1);
         const rim=P[2].p,dip=P[1].p,tg=rim+(rim-dip),yr=Cr[1],yt=DW.cs.priceToCoordinate(tg);let xe=Cr[0]+(Cr[0]-A[0])*0.35;
-        if(P.length>=4){const Dh=q[3];xe=Dh[0]+(Dh[0]-Cr[0]);const hx=2*Dh[0]-(Cr[0]+xe)/2,hy=2*Dh[1]-(Cr[1]+yr)/2;h+=`<path d="M${f(Cr[0])} ${f(Cr[1])} Q${f(hx)} ${f(hy)} ${f(xe)} ${f(yr)}" fill="none" stroke="${C}" stroke-width="2.2"${o}/>`}
+        if(P.length>=4){const Dh=q[3];xe=Dh[0]+(Dh[0]-Cr[0]);const hx=2*Dh[0]-(Cr[0]+xe)/2,hy=2*Dh[1]-(Cr[1]+yr)/2,d2=`M${f(Cr[0])} ${f(Cr[1])} Q${f(hx)} ${f(hy)} ${f(xe)} ${f(yr)}`;h+=`<path d="${d2}" fill="none" stroke="${C}" stroke-width="${sw(2.2)}"${o}/>`+hitP(d2)}
         h+=`<line x1="${f(A[0])}" x2="${f(Math.max(xe,Cr[0])+60)}" y1="${f(yr)}" y2="${f(yr)}" stroke="${C}" stroke-width="1.2" stroke-dasharray="5 4"/>`+lbl(A[0]+4,yr-5,(EN?'Breakout ':'Kırılım ')+nf(rim));
-        if(yt!=null)h+=`<line x1="${f(Cr[0])}" x2="${W}" y1="${f(yt)}" y2="${f(yt)}" stroke="var(--g)" stroke-width="1.4" stroke-dasharray="6 4"/>`+`<text x="${f(W-4)}" y="${f(yt-5)}" text-anchor="end" class="dwl" style="fill:var(--g)">${EN?'Target ':'Hedef '}${nf(tg)} (+${((tg/rim-1)*100).toLocaleString(LOC,{maximumFractionDigits:1})}%)</text>`}
+        if(yt!=null)h+=`<line x1="${f(Cr[0])}" x2="${W}" y1="${f(yt)}" y2="${f(yt)}" stroke="var(--g)" stroke-width="1.4" stroke-dasharray="6 4"/>`+lbl(W-4,yt-5,(EN?'Target ':'Hedef ')+nf(tg)+' (+'+((tg/rim-1)*100).toLocaleString(LOC,{maximumFractionDigits:1})+'%)','end','var(--g)')}
       h+=P.map(dot).join('')}
     else if(P.length===1)h+=dot(P[0]);
+    if(sel)h+=P.map((q,j)=>`<circle cx="${f(X(q))}" cy="${f(Y(q))}" r="11" class="dwh" stroke="${C}" data-h="${idx}:${j}"/>`).join('');
     return h};
-  let h=`<defs><clipPath id="dwclip"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#dwclip)">`+DW.shapes.map(s=>one(s)).join('');
-  if(DW.tool&&DW.tool!=='del'){const g=[...DW.pts];if(DW.hover)g.push(DW.hover);if(g.length)h+=one({type:DW.tool,pts:g},true);
-    if(DW.hover){const hx=X(DW.hover),hy=Y(DW.hover);h+=`<line x1="${f(hx)}" x2="${f(hx)}" y1="0" y2="${H}" stroke="var(--mute)" stroke-width=".7" stroke-dasharray="2 3"/><line x1="0" x2="${W}" y1="${f(hy)}" y2="${f(hy)}" stroke="var(--mute)" stroke-width=".7" stroke-dasharray="2 3"/><circle cx="${f(hx)}" cy="${f(hy)}" r="5" fill="none" stroke="${C}" stroke-width="1.5"/>`+lbl(Math.min(hx+8,W-70),Math.max(hy-10,12),nf(DW.hover.p))}}
+  let h=`<defs><clipPath id="dwclip"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#dwclip)">`+DW.shapes.map((s,i)=>i===DW.sel?'':one(s,false,i)).join('')+(DW.shapes[DW.sel]?one(DW.shapes[DW.sel],false,DW.sel):'');
+  if(DW.tool){const g=[...DW.pts];if(DW.hover)g.push(DW.hover);if(g.length)h+=one({type:DW.tool,pts:g},true);
+    if(DW.hover){const hx=X(DW.hover),hy=Y(DW.hover);h+=`<line x1="${f(hx)}" x2="${f(hx)}" y1="0" y2="${H}" stroke="var(--mute)" stroke-width=".7" stroke-dasharray="2 3"/><line x1="0" x2="${W}" y1="${f(hy)}" y2="${f(hy)}" stroke="var(--mute)" stroke-width=".7" stroke-dasharray="2 3"/><circle cx="${f(hx)}" cy="${f(hy)}" r="5" fill="none" stroke="${DWC[0]}" stroke-width="1.5"/><text x="${f(Math.min(hx+8,W-70))}" y="${f(Math.max(hy-10,12))}" class="dwl" style="fill:${DWC[0]}">${nf(DW.hover.p)}</text>`}}
   svg.innerHTML=h+'</g>'}
 function dwLoop(){if(view!=='draw'||!$('#dwsvg')||!chartObj)return;try{dwDraw()}catch(e){}requestAnimationFrame(dwLoop)}
-async function dwOpen(){const EN=(typeof LANG!=='undefined'&&LANG==='en'),t=(store.get('dwT','QQQ')||'QQQ').toUpperCase(),tf=store.get('dwTF','d'),el=$('#dwchart');if(!el)return;
-  if(chartObj){chartObj.remove();chartObj=null}DW.cs=null;DW.pts=[];DW.hover=null;DW.t=t;DW.shapes=store.get('dw_'+t,[]);let M;
-  try{M=await mtfLoad(t)}catch(e){el.innerHTML=`<div class="empty">${EN?'No chart data for this symbol yet. Symbols in the analysis list get data with the next run.':'Bu sembol için grafik verisi yok. Analiz listesindeki semboller bir sonraki çalıştırmada veri alır.'}</div>`;return}
-  if(view!=='draw'||!$('#dwchart'))return;const B=M[tf]&&M[tf].length>5?M[tf]:M.d;if(!B){el.innerHTML='<div class="empty">—</div>';return}el.innerHTML='';
+// algoritmanın çizgileri, seviyeleri ve işaretleri
+function dwSpec(ch,cs,sp){const Lw=LightweightCharts,dark=document.documentElement.dataset.theme!=='light',fix=c=>{if(!c||c[0]!=='#'||c.length<7)return c;const v=parseInt(c.slice(1,7),16),l=(0.299*(v>>16)+0.587*((v>>8)&255)+0.114*(v&255));return dark&&l<70?'#E5E7EB':!dark&&l>215?'#374151':c};
+  const line=(pts,color,w,dashed)=>{if(!pts||pts.length<2)return;const s=ch.addSeries(Lw.LineSeries,{color:fix(color),lineWidth:w,lineStyle:dashed?2:0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>null});const seen=new Set();s.setData(pts.filter(p=>{if(seen.has(p.time))return false;seen.add(p.time);return true}).sort((a,b)=>a.time-b.time))};
+  (sp.lines||[]).forEach(l=>line([{time:l.p1[0],value:l.p1[1]},{time:l.p2[0],value:l.p2[1]}],l.color||'#3B82F6',Math.max(2,l.width||2),l.dashed));
+  (sp.polys||[]).forEach(pl=>line(pl.pts.map(p=>({time:p[0],value:p[1]})),pl.color||'#F97316',Math.max(2,pl.width||2),pl.dashed));
+  (sp.levels||[]).filter(v=>!/^(POC|A[23]\b|S[23]\b|Stop \(çizgi|Hedef \(tam)/.test(v.title||'')).forEach(v=>cs.createPriceLine({price:v.price,color:fix(v.color),lineWidth:1,lineStyle:v.dashed===false?0:2,axisLabelVisible:true,title:tr(v.title||'').replace(/\s[\d.,]+$/,'')}));
+  if(sp.markers&&sp.markers.length)Lw.createSeriesMarkers(cs,sp.markers.map(m=>{const o={time:m.time,position:m.position,shape:m.shape,color:fix(m.color),text:tr(m.text||'')};if(m.size)o.size=m.size;if(m.price!=null)o.price=m.price;return o}))}
+function dwInfo(){const t=DW.t,D=DW.D,EN=dwEN(),L=(a,b)=>EN?b:a,algo=store.get('dwAlgo',true),r=ALL[t],nw=$('#dwnow'),bd=$('#dwbody');if(!nw||!bd)return;
+  if(algo&&r&&r.cls!==undefined){const p=price(t),[a,why,c]=general(r,p);nw.innerHTML=`<div class="now" style="border-color:${c};background:${c}18;margin-bottom:10px"><b style="color:${c}">${L('ALGORİTMA','ALGORITHM')}: ${esc(tr(a))}</b><p>${esc(tr(why))}</p></div>`}
+  else nw.innerHTML=algo?`<div class="card note" style="margin:0 0 10px">${L('Bu hisse analiz listesinde değil; algoritma analizi yok. Kendi çizimini yapabilirsin.','This stock is not in the analysis list; no algorithm analysis. You can still draw your own.')}</div>`:'';
+  if(!D){bd.innerHTML='';return}
+  try{bd.innerHTML=sections(D,r||{},algo?S.longterm.members.find(m=>m.t===t):null,algo,!algo);bindRows(bd)}catch(e){bd.innerHTML=''}}
+async function dwOpen(){const EN=dwEN(),t=(store.get('dwT','QQQ')||'QQQ').toUpperCase(),tf=store.get('dwTF','d'),algo=store.get('dwAlgo',true),el=$('#dwchart');if(!el)return;
+  if(chartObj){chartObj.remove();chartObj=null}DW.cs=null;DW.pts=[];DW.hover=null;DW.sel=-1;DW.drag=null;DW.t=t;DW.shapes=store.get('dw_'+t,[]);DW.D=null;dwBar();let M;
+  const dj=fetch(`data/t/${encodeURIComponent(t)}.json?`+S.built).then(r=>r.ok?r.json():null).catch(()=>null);
+  try{M=await mtfLoad(t)}catch(e){el.innerHTML=`<div class="empty">${EN?'No chart data for this symbol yet. Symbols in the analysis list get data with the next run.':'Bu sembol için grafik verisi yok. Analiz listesindeki semboller bir sonraki çalıştırmada veri alır.'}</div>`;DW.D=await dj;if(DW.t===t)dwInfo();return}
+  const D=await dj;if(view!=='draw'||!$('#dwchart')||DW.t!==t)return;DW.D=D;const B=M[tf]&&M[tf].length>5?M[tf]:M.d;if(!B){el.innerHTML='<div class="empty">—</div>';dwInfo();return}el.innerHTML='';
   const Lw=LightweightCharts,cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim(),intra=['m15','h1','h4'].includes(tf);
   const ch=Lw.createChart(el,{autoSize:true,layout:{background:{color:cv('--chartbg')},textColor:cv('--axis'),fontFamily:"'IBM Plex Sans', system-ui, sans-serif",fontSize:11},grid:{vertLines:{color:cv('--grid')},horzLines:{color:cv('--grid')}},rightPriceScale:{borderColor:cv('--line')},timeScale:{borderColor:cv('--line'),rightOffset:12,timeVisible:intra},localization:{locale:LOC},crosshair:{mode:0}});
   chartObj=ch;candle=null;lastBar=null;DW.B=B;DW.T=B.map(b=>b[0]);const df=[];for(let i=1;i<B.length;i++)df.push(B[i][0]-B[i-1][0]);df.sort((a,b)=>a-b);DW.sp=df[df.length>>1]||86400;
   DW.cs=ch.addSeries(Lw.CandlestickSeries,{upColor:'#26a69a',downColor:'#ef5350',borderVisible:false,wickUpColor:'#26a69a',wickDownColor:'#ef5350',priceLineVisible:false});
   DW.cs.setData(B.map(b=>({time:b[0],open:b[1],high:b[2],low:b[3],close:b[4]})));
   const I=indJS(B),ln=(k,c,w)=>{const s=ch.addSeries(Lw.LineSeries,{color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>null});s.setData(I[k].map((v,i)=>v==null?null:{time:B[i][0],value:v}).filter(Boolean))};ln('SMA50','#F59E0B',1);ln('SMA200','#94A3B8',1.4);
-  const n=B.length;ch.timeScale().setVisibleLogicalRange({from:Math.max(0,n-140),to:n+12});DW.sig='';dwHint();requestAnimationFrame(dwLoop)}
-function dwInit(){const q=$('#dwq'),open=()=>{const v=(q.value||'').trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,'');if(!v)return;q.value=v;q.blur();store.set('dwT',v);DW.tool=null;dwOpen()};
-  $('#dwgo').onclick=open;q.onkeydown=e=>{if(e.key==='Enter')open()};
+  if(algo&&D&&D.spec){try{dwSpec(ch,DW.cs,mapSpec(D.spec,B))}catch(e){}}
+  const n=B.length;ch.timeScale().setVisibleLogicalRange({from:Math.max(0,n-140),to:n+12});DW.sig='';dwHint();dwInfo();requestAnimationFrame(dwLoop)}
+function dwPanel(){const pn=$('#dwpanel');if(!pn)return;const EN=dwEN(),L=(a,b)=>EN?b:a,all=Object.values(ALL).filter(r=>r&&r.t).sort((a,b)=>a.t<b.t?-1:1),secs=[...new Set(all.map(r=>r.sector||'').filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+  let fs=store.get('dwSec','');
+  pn.innerHTML=`<input id="dwq" placeholder="${L('Hisse ara: kod ya da ad','Search: symbol or name')}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div class="chips" id="dwsec">${[['',L('Tümü','All')],...secs.map(x=>[x,x])].map(([k,l])=>`<button class="chip${k===fs?' on':''}" data-sec="${esc(k)}">${esc(l)}</button>`).join('')}</div><div id="dwlist" class="dwlist"></div>`;
+  const q=$('#dwq'),lst=$('#dwlist'),fill=()=>{const v=(q.value||'').trim().toUpperCase(),R=all.filter(r=>(!fs||r.sector===fs)&&(!v||r.t.startsWith(v)||(r.name||'').toUpperCase().includes(v)));
+    R.sort((a,b)=>(v&&(b.t.startsWith(v)-a.t.startsWith(v)))||(a.t<b.t?-1:1));
+    lst.innerHTML=`<div class="note" style="margin:0 0 4px">${R.length} ${L('hisse','stocks')}</div>`+(R.map(r=>`<button class="pkr" data-pk="${esc(r.t)}"><b>${esc(r.t)}</b><span>${esc(r.name&&r.name!==r.t?r.name.split(' (')[0]:'')}</span><i>${esc(r.sector||'')}</i></button>`).join('')||(v?`<button class="pkr" data-pk="${esc(v.replace(/[^A-Z0-9.\-]/g,''))}"><b>${esc(v)}</b><span>${L('listede yok, yine de aç','not in the list, open anyway')}</span><i></i></button>`:''));
+    lst.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{store.set('dwT',b.dataset.pk);DW.tool=null;render()})};
+  q.oninput=fill;pn.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{fs=b.dataset.sec;store.set('dwSec',fs);pn.querySelectorAll('[data-sec]').forEach(x=>x.classList.toggle('on',x===b));fill()});fill()}
+function dwInit(){
+  $('#dwpick').onclick=()=>{const pn=$('#dwpanel');pn.hidden=!pn.hidden;if(!pn.hidden){dwPanel();pn.scrollIntoView({block:'nearest'})}};
+  document.querySelectorAll('#dwmode button').forEach(b=>b.onclick=()=>{store.set('dwAlgo',b.dataset.m==='1');document.querySelectorAll('#dwmode button').forEach(x=>x.classList.toggle('on',x===b));dwOpen()});
   document.querySelectorAll('#dwtf button').forEach(b=>b.onclick=()=>{store.set('dwTF',b.dataset.tf);document.querySelectorAll('#dwtf button').forEach(x=>x.classList.toggle('on',x===b));DW.pts=[];dwOpen()});
-  document.querySelectorAll('#dwtools button').forEach(b=>b.onclick=()=>{DW.tool=DW.tool===b.dataset.tool?null:b.dataset.tool;DW.pts=[];DW.hover=null;dwHint();dwDraw(true)});
-  $('#dwundo').onclick=()=>{if(DW.pts.length)DW.pts.pop();else{DW.shapes.pop();dwSave()}dwHint();dwDraw(true)};
-  $('#dwdel').onclick=()=>{DW.tool=DW.tool==='del'?null:'del';DW.pts=[];DW.hover=null;dwHint();dwDraw(true)};
-  $('#dwclr').onclick=()=>{if(!DW.shapes.length)return;DW.shapes=[];DW.pts=[];dwSave();dwHint();dwDraw(true)};
-  const svg=$('#dwsvg'),pos=e=>{const r=svg.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
-  svg.addEventListener('pointerdown',e=>{if(!DW.tool||!DW.cs)return;e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(_){ }const [x,y]=pos(e);DW.down=[x,y];if(DW.tool!=='del')DW.hover=dwPt(x,y)});
-  svg.addEventListener('pointermove',e=>{if(!DW.tool||DW.tool==='del'||!DW.cs)return;if(e.pointerType!=='mouse'&&!DW.down)return;const [x,y]=pos(e);DW.hover=dwPt(x,y)});
-  svg.addEventListener('pointerup',e=>{if(!DW.tool||!DW.cs||!DW.down)return;const [x,y]=pos(e),d0=DW.down;DW.down=null;
-    if(DW.tool==='del'){let best=null;DW.shapes.forEach((s,i)=>s.pts.forEach(q=>{const dx=(s.type==='hline'?x:dwX(q.t))-x,dy=DW.cs.priceToCoordinate(q.p)-y,dd=Math.hypot(dx,dy);if(dd<34&&(!best||dd<best[0]))best=[dd,i]}));if(best){DW.shapes.splice(best[1],1);dwSave()}dwDraw(true);return}
-    const need=DWH[DW.tool].length,p=dwPt(x,y);if(!p)return;
+  document.querySelectorAll('#dwtools button').forEach(b=>b.onclick=()=>{DW.tool=DW.tool===b.dataset.tool?null:b.dataset.tool;DW.pts=[];DW.hover=null;DW.sel=-1;dwBar();dwHint();dwDraw(true)});
+  const svg=$('#dwsvg'),wrap=$('#dwwrap'),pos=e=>{const r=svg.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  svg.addEventListener('pointerdown',e=>{if(!DW.cs)return;const [x,y]=pos(e);
+    if(DW.tool){e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(_){ }DW.down=[x,y];DW.hover=dwPt(x,y);return}
+    const tg=e.target,hd=tg.getAttribute&&tg.getAttribute('data-h'),si=tg.getAttribute&&tg.getAttribute('data-i');
+    if(hd){const a=hd.split(':').map(Number);DW.sel=a[0];DW.drag={k:'pt',i:a[0],j:a[1]}}
+    else if(si!=null){const i=+si;DW.sel=i;DW.drag={k:'mv',i,x0:x,y0:y,lg0:chartObj.timeScale().coordinateToLogical(x),p0:DW.cs.coordinateToPrice(y),orig:JSON.parse(JSON.stringify(DW.shapes[i].pts)),moved:false}}
+    else return;
+    e.preventDefault();e.stopPropagation();wrap.classList.add('dragging');try{svg.setPointerCapture(e.pointerId)}catch(_){ }dwBar();dwHint();dwDraw(true)});
+  svg.addEventListener('pointermove',e=>{if(!DW.cs)return;const [x,y]=pos(e);
+    if(DW.drag){const d=DW.drag,s=DW.shapes[d.i];if(!s)return;
+      if(d.k==='pt'){const p=dwPt(x,y);if(p){s.pts[d.j]=p;dwDraw(true)}}
+      else{if(!d.moved&&Math.hypot(x-d.x0,y-d.y0)<6)return;d.moved=true;const lg=chartObj.timeScale().coordinateToLogical(x),p=DW.cs.coordinateToPrice(y);if(lg==null||p==null||d.lg0==null||d.p0==null)return;const dl=lg-d.lg0,dp=p-d.p0;s.pts=d.orig.map(q=>({t:dwTm(dwLg(q.t)+dl),p:q.p+dp}));dwDraw(true)}
+      return}
+    if(!DW.tool)return;if(e.pointerType!=='mouse'&&!DW.down)return;DW.hover=dwPt(x,y)});
+  const up=e=>{if(!DW.cs)return;
+    if(DW.drag){DW.drag=null;wrap.classList.remove('dragging');dwSave();dwDraw(true);return}
+    if(!DW.tool||!DW.down)return;const [x,y]=pos(e),d0=DW.down;DW.down=null;const need=DWH[DW.tool].length,p=dwPt(x,y);if(!p)return;
     if(!DW.pts.length&&need>=2&&Math.hypot(x-d0[0],y-d0[1])>28){const a=dwPt(d0[0],d0[1]);if(a)DW.pts.push(a)}
-    DW.pts.push(p);DW.hover=null;if(DW.pts.length>=need){DW.shapes.push({type:DW.tool,pts:DW.pts});DW.pts=[];dwSave()}dwHint();dwDraw(true)});
-  svg.addEventListener('pointercancel',()=>{DW.down=null;DW.hover=null});
-  dwOpen()}
+    DW.pts.push(p);DW.hover=null;if(DW.pts.length>=need){DW.shapes.push({type:DW.tool,pts:DW.pts});DW.pts=[];dwSave()}dwHint();dwDraw(true)};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',()=>{DW.down=null;DW.hover=null;if(DW.drag){DW.drag=null;wrap.classList.remove('dragging');dwSave()}});
+  dwBar();dwHint();dwOpen()}
 // ---------- backtest raporu ----------
 let RPH=null;
 function rpHTML(){const EN=(typeof LANG!=='undefined'&&LANG==='en');return `<button class="back" id="rpb">‹ ${EN?'Back':'Geri'}</button>${EN?'<p class="note" style="margin-top:0">This report is available in Turkish only.</p>':''}<div class="rp" id="rp">${RPH||'<div class="empty">…</div>'}</div>`}

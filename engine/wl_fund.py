@@ -47,7 +47,8 @@ if __name__=='__main__':
     from wl_list import WL, SCAN
     import sec_fund
     T=[t for t in dict.fromkeys(WL+SCAN) if t not in ETF]
-    if os.path.exists('wl_res.pkl'): _R=pickle.load(open('wl_res.pkl','rb')); T=[t for t in T if t in _R]   # yalnız likidite filtresini geçenler
+    if os.path.exists('wl_res.pkl'):   # analiz listesindeki TÜM hisseler (her hissenin temel verisi ve geçmiş bilançosu olsun); ETF ve makro hariç
+        _R=pickle.load(open('wl_res.pkl','rb')); T=[t for t in dict.fromkeys(T+sorted(_R)) if t in _R and t not in ETF and _R[t].get('src') in ('izleme','tarama')]
     OLD=pickle.load(open('wl_fund.pkl','rb')) if os.path.exists('wl_fund.pkl') else {}
     ok=lambda v: bool(v) and 'Q' in v and not v['Q'].empty
     F={t:v for t,v in OLD.items() if ok(v)}

@@ -55,6 +55,41 @@ def quarterly(fs,derive=True):
                 e1,v1=L[i-1]; e2,v2=L[i]
                 if 80<=(D(e2)-D(e1)).days<=100 and e2 not in Q: Q[e2]=(e1,v2-v1)
     return {e:v for e,(s,v) in Q.items()}
+def annual(fs):
+    """{mali yıl sonu: değer} yıllık (≈365 gün) seriler; aynı dönem için en son dosyalanan kayıt"""
+    best={}
+    for f in fs:
+        if 'start' not in f or not f.get('form','').startswith(('10-K','20-F','40-F')): continue
+        if 350<=(D(f['end'])-D(f['start'])).days<=380:
+            if f['end'] not in best or f['filed']>best[f['end']]['filed']: best[f['end']]=f
+    return {e:f['val'] for e,f in best.items()}
+def instants(fs):
+    """{tarih: değer} bilanço kalemleri (anlık); aynı tarih için en son dosyalanan"""
+    best={}
+    for f in fs:
+        if 'start' in f: continue
+        if f['end'] not in best or f['filed']>best[f['end']]['filed']: best[f['end']]=f
+    return {e:f['val'] for e,f in best.items()}
+def yearly(g):
+    """Son 6 mali yıl: gelir tablosu, nakit akışı ve yıl sonu bilanço özeti (liste, en yeni başta)."""
+    F=lambda names,unit='USD':_facts(g,names,unit)
+    rev=annual(F(['RevenueFromContractWithCustomerExcludingAssessedTax','Revenues','SalesRevenueNet','RevenueFromContractWithCustomerIncludingAssessedTax','Revenue']))
+    if not rev: return []
+    gp=annual(F(['GrossProfit'])); oi=annual(F(['OperatingIncomeLoss','ProfitLossFromOperatingActivities'])); ni=annual(F(['NetIncomeLoss','ProfitLoss','ProfitLossAttributableToOwnersOfParent']))
+    eps=annual(F(['EarningsPerShareDiluted','EarningsPerShareBasicAndDiluted','EarningsPerShareBasic','DilutedEarningsLossPerShare'],'USD/shares'))
+    ocf=annual(F(['NetCashProvidedByUsedInOperatingActivities','NetCashProvidedByUsedInOperatingActivitiesContinuingOperations','CashFlowsFromUsedInOperatingActivities']))
+    cap=annual(F(['PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAssets','PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities']))
+    c1=instants(F(['CashAndCashEquivalentsAtCarryingValue','CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents','CashAndCashEquivalents'])); c2=instants(F(['ShortTermInvestments','MarketableSecuritiesCurrent','AvailableForSaleSecuritiesDebtSecuritiesCurrent']))
+    d1=instants(F(['LongTermDebtNoncurrent','LongTermDebt'])); d2=instants(F(['LongTermDebtCurrent','DebtCurrent']))
+    eq=instants(F(['StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','Equity'])); ta=instants(F(['Assets'])); tl=instants(F(['Liabilities']))
+    nz=lambda v: None if v is None or (isinstance(v,float) and v!=v) else float(v)
+    ends=sorted(rev,reverse=True)[:6]; out=[]
+    for i,e in enumerate(ends):
+        r=rev[e]; pv=rev.get(ends[i+1]) if i+1<len(ends) else None; g_=lambda d: d.get(e)
+        cs=(c1.get(e) or 0)+(c2.get(e) or 0) if (e in c1 or e in c2) else None; db=(d1.get(e) or 0)+(d2.get(e) or 0) if (e in d1 or e in d2) else None
+        out.append(dict(y=e[:7],rev=nz(r),yoy=nz((r/pv-1)*100) if pv and pv>0 else None,gm=nz(gp[e]/r*100) if e in gp and r else None,om=nz(oi[e]/r*100) if e in oi and r else None,
+            ni=nz(g_(ni)),eps=nz(g_(eps)),ocf=nz(g_(ocf)),fcf=nz(ocf[e]-(cap.get(e) or 0)) if e in ocf else None,cash=nz(cs),debt=nz(db),equity=nz(g_(eq)),assets=nz(g_(ta)),liab=nz(g_(tl))))
+    return out[:5]
 def instant(fs):
     fs=[f for f in fs if 'start' not in f]
     if not fs: return np.nan
@@ -101,14 +136,16 @@ def get(t):
     debt=np.nansum([instant(_facts(g,['LongTermDebtNoncurrent','LongTermDebt'])),instant(_facts(g,['LongTermDebtCurrent','DebtCurrent']))])
     eq=instant(_facts(g,['StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','Equity']))
     s4=lambda col: Q[col].iloc[:4].sum() if len(Q)>=4 and Q[col].iloc[:4].notna().all() else np.nan
-    return t,dict(t=t,src='SEC',Q=Q,shares=sh,cash=cash,debt=debt,equity=eq,rev_ttm=s4('rev'),ni_ttm=s4('ni'),fcf_ttm=s4('fcf'),ebitda_ttm=s4('ebitda'),eps_ttm=s4('eps'),last=ends[0])
+    try: Y=yearly(g)
+    except Exception: Y=[]
+    return t,dict(t=t,src='SEC',Y=Y,Q=Q,shares=sh,cash=cash,debt=debt,equity=eq,rev_ttm=s4('rev'),ni_ttm=s4('ni'),fcf_ttm=s4('fcf'),ebitda_ttm=s4('ebitda'),eps_ttm=s4('eps'),last=ends[0])
 def refresh(T,old,maxage=100,force=False):
     """yalnız eski (son çeyrek sonu > maxage gün) veya SEC dışı kayıtları yeniler"""
     today=date.today(); todo=[]
     for t in T:
         v=old.get(t)
         if t not in CIK: continue
-        if force or not v or v.get('src')!='SEC' or (today-D(v['last'])).days>maxage: todo.append(t)
+        if force or not v or v.get('src')!='SEC' or 'Y' not in v or (today-D(v['last'])).days>maxage: todo.append(t)
     out={}
     def job(t):
         time.sleep(0.15); return get(t)
