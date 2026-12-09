@@ -67,6 +67,32 @@ def market():
         seen.add(k); out.append(x)
     return out[:50]
 
+TRFN='news_tr.json'
+def _gtx(text):
+    r=requests.get('https://translate.googleapis.com/translate_a/single',params={'client':'gtx','sl':'en','tl':'tr','dt':'t','q':text},headers=UA,timeout=20)
+    if r.status_code!=200: raise RuntimeError(r.status_code)
+    return ''.join(seg[0] for seg in r.json()[0] if seg and seg[0])
+def translate(titles,cache):
+    """başlıkları Türkçeye çevirir (önbellekli); hata olursa orijinali bırakır"""
+    todo=[t for t in dict.fromkeys(titles) if t and t not in cache]; ok=0; fail=0
+    chunk=[]; size=0; chunks=[]
+    for t in todo:
+        t1=t.replace('\n',' ')
+        if size+len(t1)>3500 or len(chunk)>=40: chunks.append(chunk); chunk=[]; size=0
+        chunk.append(t); size+=len(t1)+1
+    if chunk: chunks.append(chunk)
+    for ch in chunks:
+        if fail>=4: break
+        try:
+            out=_gtx('\n'.join(x.replace('\n',' ') for x in ch)).split('\n')
+            if len(out)==len(ch):
+                for a,b in zip(ch,out): cache[a]=b.strip(); ok+=1
+            else:
+                for a in ch: cache[a]=_gtx(a).strip(); ok+=1; time.sleep(0.15)
+            time.sleep(0.3)
+        except Exception: fail+=1; time.sleep(2)
+    return ok,len(todo)
+
 def analyst(t):
     k=yf.Ticker(t); o={}
     try:
@@ -108,5 +134,16 @@ if __name__=='__main__':
     m=market()
     if m: C['_market']={'news':m,'news_ts':int(NOW)}
     C={t:v for t,v in C.items() if t in R or t=='_market'}
+    TRC=json.load(open(TRFN)) if os.path.exists(TRFN) else {}
+    allt=[x['title'] for v in C.values() for x in (v.get('news') or [])]
+    # önce piyasa ve en yeni haberler çevrilsin
+    allt=[x['title'] for x in (C.get('_market') or {}).get('news',[])]+allt
+    tok,ttot=translate(allt,TRC)
+    TRC={k:v for k,v in TRC.items() if k in set(allt)}
+    json.dump(TRC,open(TRFN,'w'),ensure_ascii=False,separators=(',',':'))
+    for v in C.values():
+        for x in (v.get('news') or []):
+            if TRC.get(x['title']): x['tt']=TRC[x['title']]
+    print(f'çeviri: {tok}/{ttot} yeni başlık')
     json.dump(C,open(FN,'w'),ensure_ascii=False,separators=(',',':'))
     print(f"piyasa haberi {len(m)} · haber: {sum(1 for t in T if C.get(t,{}).get('news_ts')==int(NOW))}/{len(T)} · analist yenilenen {ok}/{len(due)}")

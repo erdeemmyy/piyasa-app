@@ -9,7 +9,7 @@ import wl_chart, ts_feat, wl_status as WS
 from wl_engine import ind
 from wl_fund import fscore, ETF
 from etf_map import ETF_UNIV
-import trade_engine as TE, longterm, hb_ta, patterns2, claude_pf, key_pf
+import trade_engine as TE, longterm, hb_ta, patterns2, claude_pf, key_pf, funds
 _pp=wl_chart.pick_pats
 wl_chart.pick_pats=lambda r:[p for p in _pp(r) if p['type'] in ('cup','saucer','bflag','sflag')][:1]   # klasik formasyonlar patterns2'den
 OUT=sys.argv[1] if len(sys.argv)>1 else '../docs/data'
@@ -172,6 +172,6 @@ for _t,_v in NEWS.items():
 _sn.sort(key=lambda x:-x['ts'])
 NWS=dict(market=(NEWS.get('_market') or {}).get('news',[])[:40],stocks=_sn[:120])
 CPF=key_pf.update(R,F,EXT,NEWS,today=CUT)
-summ=dict(claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
+summ=dict(gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
 json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
 print('yazıldı:',len(rows),'satır,',len(macro),'makro ·',{w:{k:len(v) for k,v in d.items()} for w,d in TR.items()},'· uzun vade',len(ltm))
