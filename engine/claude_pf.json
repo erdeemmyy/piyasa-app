@@ -1,0 +1,122 @@
+{
+ "created": "2026-12-09",
+ "members": {
+  "MU": {
+   "added": "2026-12-09",
+   "price_add": 665.1500244140625
+  },
+  "ASML": {
+   "added": "2026-12-09",
+   "price_add": 1329.5699462890625
+  },
+  "NTAP": {
+   "added": "2026-12-09",
+   "price_add": 176.27000427246094
+  },
+  "HUBS": {
+   "added": "2026-12-09",
+   "price_add": 189.19000244140625
+  },
+  "WK": {
+   "added": "2026-12-09",
+   "price_add": 69.04000091552734
+  },
+  "ATRO": {
+   "added": "2026-12-09",
+   "price_add": 64.18000030517578
+  },
+  "PODD": {
+   "added": "2026-12-09",
+   "price_add": 137.60000610351562
+  },
+  "MEDP": {
+   "added": "2026-12-09",
+   "price_add": 631.0399780273438
+  },
+  "SANM": {
+   "added": "2026-12-09",
+   "price_add": 154.08999633789062
+  },
+  "ABBV": {
+   "added": "2026-12-09",
+   "price_add": 290.9100036621094
+  }
+ },
+ "log": [
+  {
+   "date": "2026-12-09",
+   "t": "ABBV",
+   "action": "EKLENDİ",
+   "price": 290.9100036621094,
+   "reason": "birleşik skor 61.9"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "SANM",
+   "action": "EKLENDİ",
+   "price": 154.08999633789062,
+   "reason": "birleşik skor 62.2"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "MEDP",
+   "action": "EKLENDİ",
+   "price": 631.0399780273438,
+   "reason": "birleşik skor 63.3"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "PODD",
+   "action": "EKLENDİ",
+   "price": 137.60000610351562,
+   "reason": "birleşik skor 63.5"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "ATRO",
+   "action": "EKLENDİ",
+   "price": 64.18000030517578,
+   "reason": "birleşik skor 65.2"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "WK",
+   "action": "EKLENDİ",
+   "price": 69.04000091552734,
+   "reason": "birleşik skor 65.5"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "HUBS",
+   "action": "EKLENDİ",
+   "price": 189.19000244140625,
+   "reason": "birleşik skor 67.1"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "NTAP",
+   "action": "EKLENDİ",
+   "price": 176.27000427246094,
+   "reason": "birleşik skor 69.0"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "ASML",
+   "action": "EKLENDİ",
+   "price": 1329.5699462890625,
+   "reason": "birleşik skor 69.0"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "MU",
+   "action": "EKLENDİ",
+   "price": 665.1500244140625,
+   "reason": "birleşik skor 86.4"
+  }
+ ],
+ "last_eval": "2026-12-09",
+ "bench": {
+  "SPY": 724.3599853515625,
+  "QQQ": 649.72998046875
+ }
+}
