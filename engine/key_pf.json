@@ -1,0 +1,275 @@
+{
+ "created": "2026-12-09",
+ "members": {
+  "RKLB": {
+   "added": "2026-12-09",
+   "price_add": 57.13999938964844
+  },
+  "SPCX": {
+   "added": "2026-12-09",
+   "price_add": 135.1300048828125
+  },
+  "ASTS": {
+   "added": "2026-12-09",
+   "price_add": 27.18000030517578
+  },
+  "KRMN": {
+   "added": "2026-12-09",
+   "price_add": 30.549999237060547
+  },
+  "KTOS": {
+   "added": "2026-12-09",
+   "price_add": 30.469999313354492
+  },
+  "NTRA": {
+   "added": "2026-12-09",
+   "price_add": 313.8500061035156
+  },
+  "RVMD": {
+   "added": "2026-12-09",
+   "price_add": 176.11000061035156
+  },
+  "MDGL": {
+   "added": "2026-12-09",
+   "price_add": 435.3500061035156
+  },
+  "TEM": {
+   "added": "2026-12-09",
+   "price_add": 62.16999816894531
+  },
+  "NTLA": {
+   "added": "2026-12-09",
+   "price_add": 10.430000305175781
+  },
+  "SYM": {
+   "added": "2026-12-09",
+   "price_add": 36.54999923706055
+  },
+  "TER": {
+   "added": "2026-12-09",
+   "price_add": 221.44000244140625
+  },
+  "ISRG": {
+   "added": "2026-12-09",
+   "price_add": 423.1700134277344
+  },
+  "OUST": {
+   "added": "2026-12-09",
+   "price_add": 28.940000534057617
+  },
+  "MU": {
+   "added": "2026-12-09",
+   "price_add": 665.1500244140625
+  },
+  "CRDO": {
+   "added": "2026-12-09",
+   "price_add": 90.8499984741211
+  },
+  "VRT": {
+   "added": "2026-12-09",
+   "price_add": 178.85000610351562
+  },
+  "ALAB": {
+   "added": "2026-12-09",
+   "price_add": 181.1999969482422
+  },
+  "GEV": {
+   "added": "2026-12-09",
+   "price_add": 739.5499877929688
+  },
+  "CEG": {
+   "added": "2026-12-09",
+   "price_add": 240.1199951171875
+  },
+  "BWXT": {
+   "added": "2026-12-09",
+   "price_add": 131.35000610351562
+  },
+  "LEU": {
+   "added": "2026-12-09",
+   "price_add": 76.98999786376953
+  },
+  "MP": {
+   "added": "2026-12-09",
+   "price_add": 36.45000076293945
+  },
+  "IONQ": {
+   "added": "2026-12-09",
+   "price_add": 31.049999237060547
+  }
+ },
+ "bench": {
+  "SPY": 724.3599853515625,
+  "QQQ": 649.72998046875
+ },
+ "log": [
+  {
+   "date": "2026-12-09",
+   "t": "IONQ",
+   "action": "EKLENDİ",
+   "price": 31.049999237060547,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "MP",
+   "action": "EKLENDİ",
+   "price": 36.45000076293945,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "LEU",
+   "action": "EKLENDİ",
+   "price": 76.98999786376953,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "BWXT",
+   "action": "EKLENDİ",
+   "price": 131.35000610351562,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "CEG",
+   "action": "EKLENDİ",
+   "price": 240.1199951171875,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "GEV",
+   "action": "EKLENDİ",
+   "price": 739.5499877929688,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "ALAB",
+   "action": "EKLENDİ",
+   "price": 181.1999969482422,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "VRT",
+   "action": "EKLENDİ",
+   "price": 178.85000610351562,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "CRDO",
+   "action": "EKLENDİ",
+   "price": 90.8499984741211,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "MU",
+   "action": "EKLENDİ",
+   "price": 665.1500244140625,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "OUST",
+   "action": "EKLENDİ",
+   "price": 28.940000534057617,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "ISRG",
+   "action": "EKLENDİ",
+   "price": 423.1700134277344,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "TER",
+   "action": "EKLENDİ",
+   "price": 221.44000244140625,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "SYM",
+   "action": "EKLENDİ",
+   "price": 36.54999923706055,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "NTLA",
+   "action": "EKLENDİ",
+   "price": 10.430000305175781,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "TEM",
+   "action": "EKLENDİ",
+   "price": 62.16999816894531,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "MDGL",
+   "action": "EKLENDİ",
+   "price": 435.3500061035156,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "RVMD",
+   "action": "EKLENDİ",
+   "price": 176.11000061035156,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "NTRA",
+   "action": "EKLENDİ",
+   "price": 313.8500061035156,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "KTOS",
+   "action": "EKLENDİ",
+   "price": 30.469999313354492,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "KRMN",
+   "action": "EKLENDİ",
+   "price": 30.549999237060547,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "ASTS",
+   "action": "EKLENDİ",
+   "price": 27.18000030517578,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "SPCX",
+   "action": "EKLENDİ",
+   "price": 135.1300048828125,
+   "reason": "KEY portföyü kuruluşu"
+  },
+  {
+   "date": "2026-12-09",
+   "t": "RKLB",
+   "action": "EKLENDİ",
+   "price": 57.13999938964844,
+   "reason": "KEY portföyü kuruluşu"
+  }
+ ]
+}
