@@ -1,5 +1,5 @@
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='43';
+const APPV='44';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -817,3 +817,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S){lastRE
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(store.get('theme','dark')==='auto')applyTheme('auto')});
 const setHH=()=>document.documentElement.style.setProperty('--hh',$('#top').offsetHeight+'px');setHH();addEventListener('resize',setHH);addEventListener('load',setHH);
 gate();load();
+
+// ---------- sayfa yakınlaşmasını kapat (grafikler kendi yakınlaşmasını kullanır) ----------
+['gesturestart','gesturechange','gestureend'].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!(e.target.closest&&e.target.closest('.chart,#dwwrap,[data-chart],canvas')))e.preventDefault()},{passive:false});
+(()=>{let son=0;document.addEventListener('touchend',e=>{const n=Date.now(),g=e.target.closest&&e.target.closest('canvas,#dwwrap,input,select,textarea,button,a');if(n-son<320&&!g)e.preventDefault();son=n},{passive:false})})();

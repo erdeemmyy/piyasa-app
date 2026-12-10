@@ -177,3 +177,7 @@ nav button.on{color:var(--gold)}nav button.on i{text-shadow:0 0 14px var(--gold)
 .rp h2{font-family:var(--disp)}.rp h3{font-family:var(--disp)}
 nav button{font-size:10px}nav button i{font-size:18px}
 .btn.sec{display:block;color:var(--txt)}.btn.sec::before{content:none}
+
+/* sayfa yakınlaşması kapalı: yalnızca grafikler yakınlaşır */
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input,select,textarea{font-size:16px!important}
