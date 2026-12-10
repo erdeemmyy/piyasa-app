@@ -11,7 +11,8 @@ from wl_fund import fscore, ETF
 from etf_map import ETF_UNIV
 import trade_engine as TE, longterm, hb_ta, patterns2, claude_pf, key_pf, funds, yon
 _pp=wl_chart.pick_pats
-wl_chart.pick_pats=lambda r:[p for p in _pp(r) if p['type'] in ('cup','saucer','bflag','sflag')][:1]   # klasik formasyonlar patterns2'den
+import pat_fix
+wl_chart.pick_pats=lambda r:pat_fix.secim(r,_pp)   # klasik formasyonlar patterns2'den
 OUT=sys.argv[1] if len(sys.argv)>1 else '../docs/data'
 CUT=sys.argv[2] if len(sys.argv)>2 else (dt.datetime.utcnow()-dt.timedelta(hours=1)).strftime('%Y-%m-%d')
 os.makedirs(OUT+'/t',exist_ok=True)

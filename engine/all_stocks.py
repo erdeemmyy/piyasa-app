@@ -18,7 +18,8 @@ from wl_engine import ind
 from wl_fund import fscore
 from wl_analyze import analyze
 _pp=wl_chart.pick_pats
-wl_chart.pick_pats=lambda r:[p for p in _pp(r) if p['type'] in ('cup','saucer','bflag','sflag')][:1]
+import pat_fix
+wl_chart.pick_pats=lambda r:pat_fix.secim(r,_pp)
 OUT=sys.argv[1] if len(sys.argv)>1 else '../docs/data'
 CUT=sys.argv[2] if len(sys.argv)>2 else (dt.datetime.utcnow()-dt.timedelta(hours=1)).strftime('%Y-%m-%d')
 FC=os.path.join(HERE,'fundcache'); SYMS=os.path.join(HERE,'all_syms.json')
@@ -132,7 +133,7 @@ def bir(a):
     """Tek hisse: analiz + detay dosyası + günlük mum dosyası. Dizin satırını döner."""
     t,d,q3,meta=a
     try:
-        r=analyze(t,d,CUT,q3); f=fund_yukle(t); f=None if (not f or f.get('yok')) else f
+        r=pat_fix.duzelt(analyze(t,d,CUT,q3)); f=fund_yukle(t); f=None if (not f or f.get('yok')) else f
         r['src']='piyasa'; r['sector']=('ETF' if meta.get('etf') else ((f or {}).get('sic') or '').title()[:40]); r['under']=''
         df=ind(d); df=df[df.index<CUT]; r['ts']=ts_feat.features(df,r)
         s,fd=fscore(f,r['price']) if f else (np.nan,{}); r['fs'],r['fd']=s,fd
