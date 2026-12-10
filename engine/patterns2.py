@@ -3,7 +3,14 @@ Tek pivot listesi (fraktal N=5 ve N=13), yüzde/ATR toleransları, durum (oluşu
 kapanış + tampon ile kırılım, hacim teyidi (≥1,5×SMA20), Bulkowski hedef oranları (aralık olarak)."""
 import numpy as np, pandas as pd
 P=dict(N1=5,N2=13,hs_tol=0.015,neck_tol=0.03,dt_tol=0.03,dt_min=22,dt_depth=0.10,rect_tol=0.0075*2,
-       touch=0.25,flat=0.10,min_len=15,buf_atr=0.5,buf_pct=0.01,vol_mult=1.5,fail_closes=2,track=40)
+       touch=0.25,flat=0.10,min_len=15,buf_atr=0.5,buf_pct=0.01,vol_mult=1.5,fail_closes=2,track=40,
+       hmax=0.45,tmin=0.4,tmax=2.0,conv_len=90,recent=60,minbars=80)
+# Zaman dilimine göre ayar: haftalık / aylık mumlarda salınımlar yüzde olarak daha büyük, formasyonlar mum sayısı olarak daha kısadır.
+# Günlük için yazılmış toleranslar (omuz farkı %1,5, ikili tepe en az 22 mum, yükseklik en çok fiyatın %45'i…) bu mumlarda neredeyse hiçbir şeyi kabul etmiyordu.
+TFP=dict(
+    w =dict(N1=4,N2=9,hs_tol=0.03,neck_tol=0.05,dt_tol=0.04,dt_min=10,dt_depth=0.12,min_len=10,hmax=0.65,tmin=0.3,tmax=2.6,conv_len=70,recent=40,track=26,minbars=60),
+    mo=dict(N1=3,N2=6,hs_tol=0.05,neck_tol=0.08,dt_tol=0.06,dt_min=6,dt_depth=0.15,min_len=7,hmax=0.9,tmin=0.2,tmax=3.5,conv_len=48,recent=30,track=18,minbars=36))
+P0=dict(P)
 GRAY='#9CA3AF'; UP='#16A34A'; DN='#DC2626'; FAIL='#6B7280'
 
 def _atr(df,n=14):
@@ -90,7 +97,7 @@ def detect(df,N):
         fh,mh=_line((Hs[0][0],Hs[0][2]),(Hs[-1][0],Hs[-1][2])); fl,ml=_line((Ls[0][0],Ls[0][2]),(Ls[-1][0],Ls[-1][2]))
         i0=min(Hs[0][0],Ls[0][0]); i1=max(Hs[-1][0],Ls[-1][0]); g0=fh(i0)-fl(i0); g1=fh(i1)-fl(i1)
         if g0>0 and g1>0:
-            L_=i1-i0; flatH=abs(mh*L_)<P['flat']*g0; flatL=abs(ml*L_)<P['flat']*g0; conv=g1<0.65*g0 and L_<=90; par=0.8<=g1/g0<=1.25
+            L_=i1-i0; flatH=abs(mh*L_)<P['flat']*g0; flatL=abs(ml*L_)<P['flat']*g0; conv=g1<0.65*g0 and L_<=P['conv_len']; par=0.8<=g1/g0<=1.25
             th=sum(1 for e in E if e[1]=='H' and abs(e[2]-fh(e[0]))<=P['touch']*atr*2)+sum(1 for e in E if e[1]=='L' and abs(e[2]-fl(e[0]))<=P['touch']*atr*2)
             ty=None
             if flatH and flatL: ty,nm='rect','Dikdörtgen'
@@ -100,7 +107,7 @@ def detect(df,N):
             elif mh>0 and ml>0 and conv: ty,nm='rwedge','Yükselen kama'
             elif mh<0 and ml<0 and conv: ty,nm='fwedge','Düşen kama'
             elif par and not (flatH and flatL): ty,nm=('chup','Yükselen kanal') if mh>0 else ('chdn','Alçalan kanal')
-            if ty and th>=5 and g0<0.45*fh(i0):
+            if ty and th>=5 and g0<P['hmax']*fh(i0):
                 # apex kontrolü (üçgen/kama): kırılım apex yolunun %75'inden önce olmalı
                 apex=None
                 if conv and abs(mh-ml)>1e-12: apex=i0+(g0/(ml-mh)) if (ml-mh)!=0 else None
@@ -119,20 +126,25 @@ def detect(df,N):
                 if ty in ('rwedge','fwedge'): tf=(Ls[0][2] if not bull else Hs[0][2]); tl=bp+(tf-bp)*0.6
                 else: tl=bp+(1 if bull else -1)*r*h; tf=bp+(1 if bull else -1)*h
                 buf=max(P['buf_atr']*atr,P['buf_pct']*bp)
-                if not (0.4*bp<min(tl,tf) and max(tl,tf)<2.0*bp): continue_=True
+                if not (P['tmin']*bp<min(tl,tf) and max(tl,tf)<P['tmax']*bp): continue_=True
                 else: continue_=False
                 if not continue_: out.append(dict(type=ty,name=nm,bull=bull,state=st,vol=vol,start=i0,end=i1,brk=jb,bp=float(bp),t_lo=float(tl),t_hi=float(tf),
                                 inval=float((bp-buf) if bull else (bp+buf)) if jb else float(fl(n-1) if bull else fh(n-1)),hl=((Hs[0][0],Hs[0][2]),(Hs[-1][0],Hs[-1][2])),ll=((Ls[0][0],Ls[0][2]),(Ls[-1][0],Ls[-1][2])),
                                 touch=[(e[0],e[2]) for e in E],score=45+th*3+(20 if st=='teyitli' else 0)+(5 if vol else 0)))
     return out
 
-def analyze(df,tfmt):
+def analyze(df,tfmt,tf=None):
+    P.clear(); P.update(P0); P.update(TFP.get(tf) or {})
+    try: return _analyze(df,tfmt)
+    finally: P.clear(); P.update(P0)
+
+def _analyze(df,tfmt):
     df=df.dropna(subset=['Close'])
-    if len(df)<80: return None
+    if len(df)<P['minbars']: return None
     R=detect(df,P['N1'])+detect(df,P['N2'])
     c_=float(df.Close.iloc[-1])
     R=[p for p in R if not (p['state']=='teyitli' and ((p['bull'] and c_>=max(p['t_lo'],p['t_hi'])) or (not p['bull'] and c_<=min(p['t_lo'],p['t_hi']))))]   # hedefe ulaşan arşive
-    R=[p for p in R if p['state']!='arşiv' and p['end']>=len(df)-60 and 0.4*p['bp']<min(p['t_lo'],p['t_hi']) and max(p['t_lo'],p['t_hi'])<2.0*p['bp']]
+    R=[p for p in R if p['state']!='arşiv' and p['end']>=len(df)-P['recent'] and P['tmin']*p['bp']<min(p['t_lo'],p['t_hi']) and max(p['t_lo'],p['t_hi'])<P['tmax']*p['bp']]
     # çakışma: aynı bölgeyi kapsayanlardan yüksek puanlıyı tut; en fazla 1 klasik formasyon
     R.sort(key=lambda p:(-p['score'],-p['end']))
     best=R[:1]

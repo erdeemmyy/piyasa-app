@@ -183,3 +183,8 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjus
 input,select,textarea{font-size:16px!important}
 
 .px .xp{display:block;font-style:normal;font-size:10.5px;color:var(--mut,#8a8aa0);white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:1px}.xph b{font-family:var(--num);color:var(--tx,inherit)}
+
+.seg.seg4 button{font-size:12.5px;padding-left:4px;padding-right:4px}.puan.tkg{font-size:15px}.puan.tkg i{font-style:normal;font-size:10px;opacity:.6}.row.tkr.bit{opacity:.72}.tkbox{margin-bottom:10px}.tkh{margin:18px 4px 8px;font-size:13px;color:var(--mute);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.tag.r{color:var(--o)}
+.tkw{font-size:12.5px;line-height:1.45;color:var(--mute);margin-top:6px}
+.tkw.full{flex-basis:100%;padding-left:44px}

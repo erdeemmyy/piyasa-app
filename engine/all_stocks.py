@@ -129,9 +129,28 @@ def fund_yenile(T,son,azami=1500):
             else: json.dump(dict(yok=1,tarih=str(today)),open(os.path.join(FC,t+'.json'),'w'))
     return n,len(todo)
 
+def indir_uzun(T,son):
+    """Haftalık (5 yıl) ve aylık (15 yıl) mumlar: günlük veriden türetilen ~2 yıllık haftalık / aylık mum formasyon ve trend için yetmiyordu.
+    Önce aylık, sonra haftalık; süre biterse kalan hisseler eskisi gibi günlükten türetilir."""
+    import yfinance as yf
+    W={}; M={}
+    for hedef,kw in ((M,dict(period='15y',interval='1mo')),(W,dict(period='5y',interval='1wk'))):
+        for i in range(0,len(T),150):
+            if time.time()>son: break
+            try: x=yf.download(T[i:i+150],auto_adjust=True,group_by='ticker',progress=False,threads=True,**kw)
+            except Exception: continue
+            for t in T[i:i+150]:
+                try:
+                    d=x[t][['Open','High','Low','Close','Volume']].dropna(subset=['Close'])
+                    if d.index.tz is not None: d.index=d.index.tz_localize(None)
+                    d=d[d.index<CUT]
+                    if len(d)>=30: hedef[t]=d
+                except Exception: pass
+    return W,M
+
 def bir(a):
     """Tek hisse: analiz + detay dosyası + günlük mum dosyası. Dizin satırını döner."""
-    t,d,q3,meta=a
+    t,d,q3,meta,dw,dm=a
     try:
         r=pat_fix.duzelt(analyze(t,d,CUT,q3)); f=fund_yukle(t); f=None if (not f or f.get('yok')) else f
         r['src']='piyasa'; r['sector']=('ETF' if meta.get('etf') else ((f or {}).get('sic') or '').title()[:40]); r['under']=''
@@ -173,7 +192,7 @@ def bir(a):
         AG={'Open':'first','High':'max','Low':'min','Close':'last','Volume':'sum'}
         def grup(per):
             g=d.groupby(d.index.to_period(per)); x=g.agg(AG); x.index=pd.DatetimeIndex(g.apply(lambda z:z.index[0]).values); return x
-        for tf,df_ in (('d',d),('w',grup('W-FRI')),('mo',grup('M'))):
+        for tf,df_ in (('d',d),('w',dw.iloc[-300:] if dw is not None else grup('W-FRI')),('mo',dm.iloc[-200:] if dm is not None else grup('M'))):
             if tf!='d': mo_[tf]=[[int(pd.Timestamp(i.date()).timestamp()),sig(x[0]),sig(x[1]),sig(x[2]),sig(x[3]),int(x[4]) if x[4]==x[4] else 0] for i,x in zip(df_.index,df_[['Open','High','Low','Close','Volume']].values)]
             try:
                 a2=tf_an.analiz(df_,tf)
@@ -205,9 +224,12 @@ if __name__=='__main__':
     try: nf,nt=fund_yenile([t for t in D if not S[t].get('etf')],min(son-150,time.time()+max(60,(son-time.time())*0.30)))
     except Exception as e: print('  temel veri yenilenemedi:',type(e).__name__,e)
     ordr=sorted(D,key=lambda t:-float((D[t].Close*D[t].Volume).iloc[-20:].mean())); ek=[]; yapilan=0
+    WU,MU_={},{}
+    try: WU,MU_=indir_uzun(ordr,time.time()+min(420,max(30,(son-time.time())*0.15))); print(f'  uzun geçmiş: aylık {len(MU_)} · haftalık {len(WU)} hisse')
+    except Exception as e: print('  uzun geçmiş indirilemedi:',type(e).__name__)
     import multiprocessing as mp
     with mp.Pool(min(4,os.cpu_count() or 2)) as pool:
-        it=pool.imap(bir,((t,D[t],q3,S[t]) for t in ordr),chunksize=1)
+        it=pool.imap(bir,((t,D[t],q3,S[t],WU.get(t),MU_.get(t)) for t in ordr),chunksize=1)
         for k,t in enumerate(ordr):
             if time.time()>son-45:
                 pool.terminate(); ek+=[[x,S[x].get('name') or '',round(float(D[x].Close.iloc[-1]),2),None,None,'ETF' if S[x].get('etf') else '',0] for x in ordr[k:]]; print('  analiz süre sınırında durdu:',k,'/',len(ordr)); break

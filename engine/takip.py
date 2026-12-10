@@ -1,0 +1,106 @@
+"""İşlem takibi: haftalık ve aylık penceredeki kurulumlar ilk yayımlandıkları günkü seviyeleriyle kaydedilir ve süreleri dolana kadar izlenir.
+Haftalık kayıt 7, aylık kayıt 30 takvim günü listede kalır; her analizde günlük mumlarla durumu yeniden hesaplanır (giriş tetiklendi mi, hedef, stop).
+Kayıt dosyası: takip.json (depoda kalıcı). Günlük penceredeki kurulumlar kaydedilmez.
+
+Değerlendirme kuralları (temkinli):
+- Giriş: sinyal gününden sonraki bir günlük mum giriş seviyesine değerse (ya da boşlukla üzerinden geçerse açılış fiyatından) tetiklenmiş sayılır.
+- Giriş tetiklenmeden stop görülürse kurulum İPTAL olur (sonuca sayılmaz).
+- Aynı mumda hem stop hem hedef görülürse stop sayılır.
+- Sonuç R cinsindendir (R = giriş ile stop arası mesafe). 1. hedef görülmüşse pozisyonun yarısı orada kapatılmış varsayılır.
+- Süre dolduğunda açık pozisyon son kapanıştan kapatılmış sayılır.
+- Teknik bozulma: kayıt açıldığında olumsuz değilken hissenin teknik sınıfı olumsuza dönerse ya da 50 günlük ortalamanın üstündeyken altına inerse
+  (SHORT için tersi) kurulum TEKNİK BOZULDU olur: giriş gelmemişse iptal edilir, pozisyon açıksa o günün kapanışından kapatılmış sayılır.
+- Sonuçlanan (hedef, stop, iptal, bozuldu) kayıt bir gün daha listede görünür, ertesi günkü analizde "listeden çıkanlar"a taşınır."""
+import json, os, datetime as dt
+HERE=os.path.dirname(os.path.abspath(__file__)); DOSYA=os.environ.get('TAKIP_DOSYA') or os.path.join(HERE,'takip.json')
+SURE={'haftalik':7,'aylik':30}
+BITTI=('h2','stop','h1stop','iptal','sure','tetiklenmedi','bozuldu')
+OLUMSUZ=('ZAYIF / BEKLE','SWING SHORT'); OLUMLU=('TEKNİK OLUMLU','ALIM BÖLGESİNDE','SWING LONG')
+
+def _gun(s): return dt.date.fromisoformat(s)
+
+def _ust50(r,df,side):
+    """Kayıt açılırken fiyat 50 günlük ortalamanın doğru tarafında mı (LONG: üstünde)."""
+    try:
+        s50=float(df.Close.iloc[-50:].mean()); c=float(df.Close.iloc[-1]); return bool(c>=s50) if side=='LONG' else bool(c<=s50)
+    except Exception: return False
+
+def degerlendir(k, df, CUT):
+    """k kaydını df (günlük OHLC) ile baştan değerlendirir; kaydı yerinde günceller."""
+    L=k['side']=='LONG'; e,st,t1,t2=k['entry'],k['stop'],k['t1'],k['t2']; risk=abs(e-st) or 1e-9
+    yon=lambda x:(x-g)/risk if L else (g-x)/risk
+    b=df[(df.index>k['sinyal'])&(df.index<CUT)&(df.index<=k['bitis'])]
+    g=None; gt=None; h1=False; durum='bekliyor'; cikis=None; ct=None; onceki=k['ref']; son=k['ref']
+    for i,(o,h,l,c) in zip(b.index,zip(b.Open.values,b.High.values,b.Low.values,b.Close.values)):
+        d=str(i.date()); son=float(c); tetik=False
+        if g is None:
+            if (onceki<e<o) or (onceki>e>o): g=float(o); tetik=True                 # boşlukla geçti: açılıştan
+            elif l<=e<=h: g=float(e); tetik=True
+            elif (l<=st if L else h>=st): durum='iptal'; ct=d; break
+            if tetik: gt=d; durum='acik'
+        if g is not None:
+            stopta=(l<=st) if L else (h>=st)
+            if tetik: stopta=stopta and ((c<g) if L else (c>g))                      # giriş mumunda yalnızca mum girişin tersinde kapandıysa
+            if stopta: durum='h1stop' if h1 else 'stop'; cikis=float(st); ct=d; break
+            if (h>=t2) if L else (l<=t2): durum='h2'; cikis=float(t2); ct=d; h1=True; break
+            if (h>=t1) if L else (l<=t1): h1=True; durum='h1'
+        onceki=float(c)
+    suredoldu=CUT>k['bitis']
+    if durum in ('bekliyor',) and suredoldu: durum='tetiklenmedi'
+    if durum in ('acik','h1') and suredoldu: cikis=son; ct=k['bitis']; durum='sure'
+    R=None; anlik=None
+    if g is not None:
+        yarim=0.5*((t1-g)/risk if L else (g-t1)/risk) if h1 else 0.0
+        if cikis is not None: R=round((yarim+0.5*yon(cikis)) if h1 else yon(cikis),2)
+        else: anlik=round((yarim+0.5*yon(son)) if h1 else yon(son),2)
+    k.update(durum=durum,giris=g,giris_t=gt,h1=h1,cikis=cikis,cikis_t=ct,R=R,anlik=anlik,son=son)
+    return k
+
+def guncelle(TR, D, CUT, RES=None):
+    """Yeni kurulumları kaydeder, hepsini değerlendirir, süresi dolanı arşive alır. Uygulamaya gidecek özeti döner."""
+    try: K=json.load(open(DOSYA))
+    except Exception: K=dict(kayit=[])
+    RES=RES or {}
+    kay=K.get('kayit',[]); aktif={(k['w'],k['t'],k['side']) for k in kay if not k.get('arsiv')}
+    f=lambda v: None if v is None else round(float(v),4)
+    for w,gunler in SURE.items():
+        for grp in ('long','short','etf','risk'):
+            for s in (TR.get(w) or {}).get(grp,[]):
+                key=(w,s['t'],s['side'])
+                if key in aktif or s['t'] not in D or s.get('t1') is None or s.get('t2') is None: continue
+                df=D[s['t']]; df=df[df.index<CUT]
+                if not len(df): continue
+                kay.append(dict(w=w,grp=grp,t=s['t'],side=s['side'],name=s.get('name',''),sector=s.get('sector') or s.get('under',''),tip=s.get('type',''),
+                    entry=f(s['entry']),stop=f(s['stop']),t1=f(s['t1']),t2=f(s['t2']),rr=f(s.get('rr')),puan=int(round(min(100,s.get('score',0)))),
+                    sinyal=str(df.index[-1].date()),acildi=CUT,bitis=str(_gun(CUT)+dt.timedelta(days=gunler)),ref=f(s.get('close') or df.Close.iloc[-1]),durum='bekliyor',
+                    neg0=bool((RES.get(s['t']) or {}).get('cls') in (OLUMSUZ if s['side']=='LONG' else OLUMLU)),ust50=_ust50(RES.get(s['t']),df,s['side'])))
+                aktif.add(key)
+    for k in kay:
+        if k.get('arsiv'): continue
+        if k['t'] in D and not k.get('kilit'):
+            try:
+                degerlendir(k,D[k['t']],CUT); r=RES.get(k['t'])
+                if k['durum'] not in BITTI and r:
+                    L=k['side']=='LONG'; ned=None; s50=r.get('s50')
+                    if r.get('cls') in (OLUMSUZ if L else OLUMLU) and not k.get('neg0'): ned='teknik görünüm “%s” oldu'%str(r.get('cls')).lower()
+                    elif s50 and k.get('ust50') and ((k['son']<s50) if L else (k['son']>s50)): ned='fiyat 50 günlük ortalamanın %s' % ('altına indi' if L else 'üstüne çıktı')
+                    if ned:
+                        if k.get('giris') is not None:
+                            g=k['giris']; risk=abs(k['entry']-k['stop']) or 1e-9; yon=((k['son']-g) if L else (g-k['son']))/risk
+                            yarim=0.5*abs(k['t1']-g)/risk if k.get('h1') else 0.0
+                            k.update(cikis=k['son'],R=round(yarim+0.5*yon if k.get('h1') else yon,2),anlik=None)
+                        k.update(durum='bozuldu',neden=ned,cikis_t=CUT)
+            except Exception as e: print('takip hatası',type(e).__name__)
+        if k.get('durum') in BITTI and not k.get('kilit'): k['kilit']=True; k['bitti_t']=CUT
+        if CUT>k['bitis'] or (k.get('bitti_t') and CUT>k['bitti_t']): k['arsiv']=True
+    kay=kay[-800:]; K['kayit']=kay
+    json.dump(K,open(DOSYA,'w'),separators=(',',':'))
+    cik={}
+    for w in SURE:
+        acik=[k for k in kay if k['w']==w and not k.get('arsiv')]; arsiv=[k for k in kay if k['w']==w and k.get('arsiv')]
+        kapali=[k for k in kay if k['w']==w and k.get('R') is not None]
+        oz=dict(n=len(kapali),kazan=(sum(1 for k in kapali if k['R']>0)/len(kapali)) if kapali else None,R=(sum(k['R'] for k in kapali)/len(kapali)) if kapali else None,
+                iptal=sum(1 for k in kay if k['w']==w and k.get('R') is None and k.get('durum') in ('iptal','tetiklenmedi','bozuldu')),ilk=min((k['acildi'] for k in kay if k['w']==w),default=None))
+        acik.sort(key=lambda k:(k['acildi'],k['puan']),reverse=True)
+        cik[w]=dict(acik=acik,gecmis=arsiv[::-1][:40],ozet=oz)
+    return cik
