@@ -1,0 +1,32 @@
+name: Fiyat
+on:
+  schedule:
+    - cron: '*/5 9-23 * * 1-5'   # ABD seans öncesi 04:00 ET'den itibaren (UTC)
+    - cron: '*/5 0-1 * * 2-6'    # seans sonrası 20:00 ET'ye kadar
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fiyat
+  cancel-in-progress: false
+jobs:
+  fiyat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Paketler
+        run: pip install -q yfinance pandas
+      - name: Fiyatları çek ve "fiyat" dalına yaz
+        run: |
+          mkdir -p out
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/fiyat/durum.json" -o out/onceki.json || true
+          FIYAT_ONCEKI=out/onceki.json python engine/fiyat.py out
+          cd out && rm -f onceki.json
+          git init -q -b fiyat
+          git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+          git add -A && git commit -qm "fiyat $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fiyat
