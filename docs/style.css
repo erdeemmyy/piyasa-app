@@ -181,3 +181,5 @@ nav button{font-size:10px}nav button i{font-size:18px}
 /* sayfa yakınlaşması kapalı: yalnızca grafikler yakınlaşır */
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 input,select,textarea{font-size:16px!important}
+
+.px .xp{display:block;font-style:normal;font-size:10.5px;color:var(--mut,#8a8aa0);white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:1px}.xph b{font-family:var(--num);color:var(--tx,inherit)}

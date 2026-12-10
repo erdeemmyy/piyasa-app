@@ -1,5 +1,5 @@
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='44';
+const APPV='47';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -93,7 +93,10 @@ setInterval(stampUp,30000);
 setInterval(async()=>{if(document.hidden||!S||!key())return;const ph=mktPhase(),lim=ph==='acik'?12000:ph==='kapali'?300000:40000,now=Date.now();let best=null;
   wanted().forEach(t=>{const a=now-(LIVE[t]?.rx||0);if(a>lim&&(!best||a>best[1]))best=[t,a]});if(!best||!fhOK())return;const t=best[0];LIVE[t]={...(LIVE[t]||{}),rx:now};
   try{const r=await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(FH_SYM[t]||t)}&token=${encodeURIComponent(key())}`);if(!r.ok)return;const q=await r.json();if(q&&q.c)tick(t,q.c,(q.t||0)*1000,q.pc)}catch(e){}},1100);
-function tick(t,p,ts,pc){if(!p)return;const prev=LIVE[t]?.p;LIVE[t]={p,ts:ts||Date.now(),pc:pc??LIVE[t]?.pc,rx:Date.now()};dirty=true;if(prev!=null)alerts(t,prev,p);pfCheck(t,p);if(detail&&detail.t===t&&chartObj&&view!=='draw')liveCandle(p);
+function tick(t,p,ts,pc,src){if(!p)return;const L0=LIVE[t];
+  // piyasa kapalıyken gelen daha yeni fiyat ana fiyatın (kapanış) yerine geçmez; ayrı 'seans dışı' fiyat olarak tutulur
+  if(src!=='q'&&L0&&L0.qf&&mktPhase()!=='acik'&&(ts||Date.now())>L0.ts+60000){L0.rx=Date.now();if(L0.xp!==p){L0.xp=p;L0.xts=ts||Date.now();xpDirty=true;if(detail&&detail.t===t)head()}return}
+  const prev=L0?.p;LIVE[t]={p,ts:ts||Date.now(),pc:pc??L0?.pc,rx:Date.now(),xp:L0?.xp,xts:L0?.xts,qf:L0?.qf};dirty=true;if(prev!=null)alerts(t,prev,p);pfCheck(t,p);if(detail&&detail.t===t&&chartObj&&view!=='draw')liveCandle(p);
   if(prev!==p){paintQ.set(t,[paintQ.has(t)?paintQ.get(t)[0]:prev,p]);if(!paintR)paintR=requestAnimationFrame(paint)}}
 // fiyat hücrelerini yerinde günceller (tüm sayfayı yeniden çizmeden) ve yeşil/kırmızı yanıp söndürür
 const paintQ=new Map();let paintR=0;
@@ -107,7 +110,15 @@ setInterval(()=>{if(!dirty)return;const ae=document.activeElement;if(ae&&/INPUT|
 // Ayrı bir iş akışı (fiyat.yml) fiyatları deponun "fiyat" dalına yazar; buradan dakikada bir okunur. Finnhub'dan daha yeni fiyat varsa o korunur.
 const QURL='https://raw.githubusercontent.com/'+REPO+'/fiyat/';let QTS=0,Q2=null,Q2T=0;
 function qBadge(){const b=$('#livebadge');if(!b||key())return;const ok=QTS&&Date.now()/1000-QTS<1800,EN=(typeof LANG!=='undefined'&&LANG==='en');b.textContent=ok?(EN?'● ~5 min':'● ~5 dk'):(EN?'● live off':'● canlı kapalı');b.classList.toggle('on',!!ok)}
-function qApply(t,v){if(!v||!v[0])return;const ts=(v[2]||0)*1000,cur=LIVE[t];if(cur&&cur.ts&&cur.ts>=ts)return;tick(t,v[0],ts,v[1]??undefined);if(LIVE[t])LIVE[t].ext=!!v[3]}
+function qApply(t,v){if(!v||!v[0])return;const ts=(v[2]||0)*1000,cur=LIVE[t];if(!(cur&&cur.ts&&cur.ts>=ts))tick(t,v[0],ts,v[1]??undefined,'q');const L=LIVE[t];if(!L)return;L.qf=1;const xts=(v[4]||0)*1000;
+  if(v[3]&&xts&&xts>L.ts&&Date.now()-xts<4*86400e3){if(xts>=(L.xts||0)&&L.xp!==v[3]){L.xp=v[3];L.xts=xts;xpDirty=true;if(detail&&detail.t===t)head()}}else if(L.xp&&mktPhase()==='acik'){L.xp=L.xts=null;xpDirty=true;if(detail&&detail.t===t)head()}}
+// seans dışı fiyat: piyasa kapalıyken kapanışın yanında, hangi döngüdeyse o adla gösterilir; piyasa açıkken hiç gösterilmez
+let xpDirty=false;
+function xLab(xts){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date(xts)),g=k=>+p.find(x=>x.type===k).value,m=(g('hour')%24)*60+g('minute');return m>=240&&m<570?'piyasa öncesi':m>=960&&m<=1200?'piyasa sonrası':'gece piyasası'}catch(e){return 'seans dışı'}}
+function xOf(t){const L=LIVE[t];return L&&L.xp&&L.xts>L.ts&&mktPhase()!=='acik'?L:null}
+function xpAll(){document.querySelectorAll('.row[data-t],.row[data-tr]').forEach(row=>{const t=row.dataset.t||(row.dataset.tr||'').split('|')[1],px=row.querySelector('.px');if(!t||!px)return;const X=xOf(t);let e=px.querySelector('.xp');
+    if(!X){if(e)e.remove();return}const h=`${xLab(X.xts).replace('piyasa ','').replace(' piyasası','')} ${fmt(X.xp)} ${pct((X.xp/X.p-1)*100)}`;if(!e){e=document.createElement('i');e.className='xp';px.appendChild(e)}if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}})}
+setInterval(()=>{if(!document.hidden)xpAll()},1500);
 async function quotePoll(){if(document.hidden||!S)return;try{const r=await fetch(QURL+'q1.json?'+Math.floor(Date.now()/60000),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.q)return;QTS=j.ts||0;
     const now=Date.now()/1000;if(now-QTS>6*3600)return qBadge();Object.keys(j.q).forEach(t=>qApply(t,j.q[t]));qBadge();const t=detail?detail.t:(view==='draw'?DW.t:null);if(t&&!j.q[t])quoteOne(t)}catch(e){}}
 async function quoteOne(t){try{if(!Q2||Date.now()-Q2T>180000){const r=await fetch(QURL+'q2.json?'+Math.floor(Date.now()/180000),{cache:'no-store'});if(!r.ok)return;Q2=(await r.json()).q||{};Q2T=Date.now()}if(Q2[t])qApply(t,Q2[t])}catch(e){}}
@@ -359,8 +370,8 @@ async function openStock(t,lt,rs){if(!detail)store.set('ly',{v:view,y:window.scr
   detail.base={D:{bars:curD.bars,ind:{...curD.ind,EMA50:null},intraday:false},spec:curD.spec||{}};draw(detail.base.D,detail.base.spec);tfBar();body();if(rs&&rs.tf&&rs.tf!=='d')setTF(rs.tf)}
 function head(){if(!detail||!$('#dh'))return;const t=detail.t,r=ALL[t]||{},p=price(t,detail.s?.close);
   const px=PF().find(x=>x.t===t);const [a,why,c]=detail.kind==='trade'?tradeStatus(detail.s,p):detail.lt?ltStatus(detail.lt,p):ALL[t]?general(r,p):px?pfStatus(px,p):['—','Analiz verisi yok',Gr];
-  const lv=LIVE[t]?`${LIVE[t].ext?'seans dışı':'canlı'} ${new Date(LIVE[t].ts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}`:'son kapanış';
-  $('#dh').innerHTML=`<div class="detail-h"><div><h1>${esc(r.name||t)}</h1><div class="sub">${esc(r.sector||detail.s?.sector||'')}${r.sector||detail.s?.sector?' · ':''}${esc(r.cls||'')}${r.under?' · '+esc(r.under):''} · ZD ${arrows(r.mtf||detail.s?.mtf)}</div></div><div><div class="big">${fmt(p)}</div><div class="sub" style="text-align:right">${LIVE[t]?.pc?pct((p/LIVE[t].pc-1)*100):''} · ${lv}</div></div></div>
+  const hm=x=>new Date(x).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}),X=xOf(t),acik=mktPhase()==='acik',lv=LIVE[t]?(acik?`canlı ${hm(LIVE[t].ts)}`:'kapanış'):'son kapanış';const xh=X?`<div class="sub xph" style="text-align:right">${xLab(X.xts)} <b>${fmt(X.xp)}</b> ${pct((X.xp/p-1)*100)} · ${hm(X.xts)}</div>`:'';
+  $('#dh').innerHTML=`<div class="detail-h"><div><h1>${esc(r.name||t)}</h1><div class="sub">${esc(r.sector||detail.s?.sector||'')}${r.sector||detail.s?.sector?' · ':''}${esc(r.cls||'')}${r.under?' · '+esc(r.under):''} · ZD ${arrows(r.mtf||detail.s?.mtf)}</div></div><div><div class="big">${fmt(p)}</div><div class="sub" style="text-align:right">${LIVE[t]?.pc?pct((p/LIVE[t].pc-1)*100):''} · ${lv}</div>${xh}</div></div>
   <div class="now" style="border-color:${c};background:${c}18"><b style="color:${c}">ŞİMDİ: ${esc(a)}</b><p>${esc(why)}</p></div>`}
 function body(){const b=$('#dbody');if(!b)return;b.className='';b.innerHTML=sections(curD,ALL[detail.t]||{},detail.lt,true);const t0=detail.t;trTitles(curD.news).then(ok=>{if(ok&&detail&&detail.t===t0&&$('#newsbox'))$('#newsbox').innerHTML=newsHTML(curD.news)});liveNews(detail.t)}
 const ago=ts=>{if(!ts)return'';const m=(Date.now()/1000-ts)/60;return m<60?Math.max(1,Math.round(m))+' dk önce':m<1440?Math.round(m/60)+' saat önce':Math.round(m/1440)+' gün önce'};
