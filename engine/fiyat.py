@@ -13,14 +13,25 @@ def liste():
     from wl_list import WL, SCAN, MACRO
     from etf_map import ETF_UNIV
     A=list(dict.fromkeys(WL+SCAN+MACRO+['QQQ','SPY']+list(ETF_UNIV))); B=[]
-    try: B=[x['t'] for x in json.load(open(os.path.join(HERE,'all_syms.json'))) if x['t'] not in set(A)]
+    As=set(A)
+    try: B=[x['t'] for x in json.load(open(os.path.join(HERE,'all_syms.json'))) if x['t'] not in As]
     except Exception: pass
+    if len(B)<1000:                                   # sembol dizini önbelleği yoksa SEC şirket listesi
+        try:
+            import re
+            for v in json.load(open(os.path.join(HERE,'cik_all.json'))).values():
+                t=str(v.get('ticker','')).upper().replace('.','-')
+                if re.fullmatch(r'[A-Z]{1,5}(-[A-Z])?',t) and t not in As: B.append(t)
+            B=list(dict.fromkeys(B))
+        except Exception: pass
     return A,B
 
 def ny_gun():
     return str(pd.Timestamp.now(tz='America/New_York').date())
 
 NYC=lambda d,h,m: int(pd.Timestamp(str(d)+f' {h:02d}:{m:02d}',tz='America/New_York').timestamp())
+
+TAZE=set()   # bu turda mum verisinden güncellenen hisseler
 
 def cek(T,Q,PC,son):
     """T için fiyat. Ana fiyat her zaman NORMAL SEANS fiyatıdır (son resmi kapanış ya da seans içi son fiyat); yüzde bir önceki resmi kapanışa göredir.
@@ -43,8 +54,12 @@ def cek(T,Q,PC,son):
             except Exception: pass
         for t in part:
             try:
-                x=m[t]['Close'].dropna()
-                if not len(x): continue
+                try: x=m[t]['Close'].dropna()
+                except Exception: x=[]
+                if not len(x):                                          # bugün hiç işlem yok (ör. seans öncesinde işlem görmemiş): son resmi kapanış yazılır
+                    kp=[(g,c) for g,c in (PC.get(t) or []) if g<ny_gun()]
+                    if kp and t not in Q: Q[t]=[kp[-1][1],kp[-2][1] if len(kp)>1 else None,NYC(kp[-1][0],16,0)]
+                    continue
                 ix=x.index.tz_convert('America/New_York') if x.index.tz is not None else x.index.tz_localize('America/New_York')
                 gl=ix[-1].date(); hm=ix.hour*60+ix.minute; ns=(ix.date==gl)&(hm>=570)&(hm<960)
                 once=[c for g,c in (PC.get(t) or []) if g<str(gl)]     # gl'den önceki resmi kapanışlar
@@ -56,29 +71,41 @@ def cek(T,Q,PC,son):
                     if not once: continue
                     ana=once[-1]; og=[g for g,c in PC[t] if g<str(gl)][-1]; ats=NYC(og,16,0); pc=once[-2] if len(once)>1 else None
                 h=ix[-1].hour*60+ix[-1].minute; dis=not(570<=h<960)
-                Q[t]=[round(ana,4),pc,ats]+([round(float(x.iloc[-1]),4),int(ix[-1].timestamp())+300] if dis else [])
+                Q[t]=[round(ana,4),pc,ats]+([round(float(x.iloc[-1]),4),int(ix[-1].timestamp())+300] if dis else []); TAZE.add(t)
             except Exception: pass
         n+=len(part)
     return n
 
 def gece(T,Q):
-    """DENEYSEL: Yahoo'nun toplu fiyat ucunda gece piyasası (ABD 20:00–04:00, Blue Ocean) fiyatı varsa onu seans dışı fiyat olarak ekler.
-    Alan adları kesin bilinmediği için 'overnight...Price' / 'overnight...Time' kalıbı aranır; ne bulunduğu tanı olarak döner (hisse adı içermez)."""
+    """Yahoo'nun toplu fiyat ucu (150 sembol / istek; hızlı): eksik hisseleri tamamlar ve seans dışı fiyatı (piyasa öncesi, sonrası, varsa gece) ekler.
+    - Q'da olmayan hisse: normal seans fiyatı + önceki kapanış buradan yazılır (mum verisi gelmeyen ya da sırası gelmemiş hisseler).
+    - Seans dışı fiyat: pre / post / overnight alanlarından zamanı en yeni olan, normal seans fiyatından yeniyse eklenir.
+    Tanı (hisse adı içermez) dosyaya yazılır."""
     import re
-    tani=dict(n=0,alan=[],durum=[],hata='')
+    tani=dict(n=0,yeni=0,dis=0,alan=[],durum=[],hata='')
     try:
         from yfinance.data import YfData
-        d=YfData(); alan=set(); durum=set()
+        d=YfData(); alan=set(); durum=set(); num=lambda v:isinstance(v,(int,float)) and v>0
+        sn=lambda v:int(v/1000) if v>1e11 else int(v)
         for i in range(0,len(T),150):
             r=d.get('https://query1.finance.yahoo.com/v7/finance/quote',params={'symbols':','.join(T[i:i+150])})
             if r.status_code!=200: tani['hata']=f'http {r.status_code}'; break
             for j in r.json().get('quoteResponse',{}).get('result',[]) or []:
                 t=j.get('symbol'); durum.add(str(j.get('marketState'))); ks=[k for k in j if k.lower().startswith('overnight')]; alan.update(ks)
-                pk=next((k for k in ks if re.fullmatch(r'overnight\w*Price',k) and isinstance(j[k],(int,float))),None)
-                tk=next((k for k in ks if re.fullmatch(r'overnight\w*Time',k) and isinstance(j[k],(int,float))),None)
-                if not(pk and tk and t in Q and j[pk]>0): continue
-                zt=int(j[tk]/1000) if j[tk]>1e11 else int(j[tk]); v=Q[t]; son=v[4] if len(v)>4 else v[2]
-                if zt>son: Q[t]=v[:3]+[round(float(j[pk]),4),zt]; tani['n']+=1
+                if not t: continue
+                if t not in TAZE:                               # mumdan güncellenmeyenler (tüm piyasa, işlem görmeyenler) her turda buradan yazılır
+                    rp,rt,pc=j.get('regularMarketPrice'),j.get('regularMarketTime'),j.get('regularMarketPreviousClose')
+                    if not(num(rp) and num(rt)):
+                        if t not in Q: continue
+                    else: Q[t]=[round(float(rp),4),round(float(pc),4) if num(pc) else None,sn(rt)]; tani['yeni']+=1
+                v=Q[t]; aday=[]
+                for pk,tk in (('preMarketPrice','preMarketTime'),('postMarketPrice','postMarketTime')):
+                    if num(j.get(pk)) and num(j.get(tk)): aday.append((sn(j[tk]),float(j[pk]),0))
+                pk=next((k for k in ks if re.fullmatch(r'overnight\w*Price',k) and num(j[k])),None); tk=next((k for k in ks if re.fullmatch(r'overnight\w*Time',k) and num(j[k])),None)
+                if pk and tk: aday.append((sn(j[tk]),float(j[pk]),1))
+                if not aday: continue
+                zt,xp,gc=max(aday); son=v[4] if len(v)>4 else v[2]
+                if zt>son and 0.5<xp/v[0]<2: Q[t]=v[:3]+[round(xp,4),zt]; tani['dis']+=1; tani['n']+=gc
         tani['alan']=sorted(alan)[:12]; tani['durum']=sorted(durum)[:6]
     except Exception as e: tani['hata']=type(e).__name__
     return tani
@@ -91,9 +118,10 @@ if __name__=='__main__':
     Q=dict(E.get('q') or {}) if ayni else {}; PC=dict(E.get('pc') or {}) if ayni else {}; ka=int(E.get('ka') or 0); kb=int(E.get('kb') or 0)
     # ana liste her turda baştan sona; süre yetmezse kaldığı yerden devam eder. Tüm piyasa kalan sürede dilim dilim döner.
     ka%=max(1,len(A)); nA=cek(A[ka:]+A[:ka],Q,PC,son); ka=0 if nA>=len(A) else (ka+nA)%len(A); nB=0
-    if B and nA>=len(A) and time.time()<son-15:
+    G=gece(A+B,Q)                                     # toplu fiyat ucu: eksikleri ve tüm piyasayı tamamlar, seans dışı fiyatı ekler
+    if G.get('hata') and B and nA>=len(A) and time.time()<son-15:   # toplu uç çalışmadıysa tüm piyasa eskisi gibi dilim dilim
         kb%=len(B); nB=cek(B[kb:]+B[:kb],Q,PC,son); kb=(kb+nB)%len(B)
-    G=gece(A,Q) if time.time()<son+20 else dict(hata='süre')
+    G['kap']=[len([t for t in A if t in Q]),len(A),len([t for t in B if t in Q]),len(B)]
     now=int(time.time()); As=set(A)
     json.dump(dict(ts=now,gun=gun,gece=G,q={t:v for t,v in Q.items() if t in As}),open(os.path.join(OUTD,'q1.json'),'w'),separators=(',',':'))
     json.dump(dict(ts=now,gun=gun,q={t:v for t,v in Q.items() if t not in As}),open(os.path.join(OUTD,'q2.json'),'w'),separators=(',',':'))
