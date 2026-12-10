@@ -73,6 +73,84 @@ def hlevels(df,PH,PL,atr,look=250):
     sup=sorted([x for x in lv if x['y']<c],key=lambda x:-x['y'])[:2]; res=sorted([x for x in lv if x['y']>c],key=lambda x:x['y'])[:2]
     return sup,res
 
+def _pv2(df,ks):
+    """Birden çok ölçekte pivotlar: {indeks: en büyük ölçek}."""
+    H,L=df.High.values,df.Low.values; n=len(df); ph={}; pl={}
+    for k in ks:
+        for i in range(k,n-k):
+            if H[i]==H[i-k:i+k+1].max(): ph[i]=k
+            if L[i]==L[i-k:i+k+1].min(): pl[i]=k
+    return ph,pl
+
+def hlevels2(df,atr,look=None,ks=(5,10)):
+    """Yatay destek / direnç (2. sürüm): seviyeler mumların gerçekten tepki verdiği fiyatlara oturtulur ve puanlanır.
+    - Pivotlar iki ölçekte (5 ve 10 mum) ve tüm pencerede aranır; 0,6 ATR içindeki pivotlar aynı bölge sayılır.
+    - Seviye fiyatı: bölgedeki pivot fiyatlarından, 0,3 ATR içinde en çok teması olan fiyat.
+    - Puan: her temas için yakınlık (yeni temas daha değerli) × tepkinin büyüklüğü (sonraki 10 mumda kaç ATR uzaklaştı, en çok 3)
+      × büyük pivot ise 1,3; hem tepe hem dip olarak çalışmışsa (rol değişimi) ×1,4; kapanışların seviyeyi sık sık delmesi cezalandırılır.
+    - En az 2 temas (aralarında en az 5 mum). Fiyatın altında ve üstünde en güçlü iki seviye döner (yakından uzağa)."""
+    n=len(df); look=look or n; s0=max(0,n-look); H,L,C=df.High.values,df.Low.values,df.Close.values
+    ph,pl=_pv2(df,ks); pts=[(i,float(H[i]),'h',k) for i,k in ph.items() if i>=s0]+[(i,float(L[i]),'l',k) for i,k in pl.items() if i>=s0]
+    if not pts: return [],[]
+    pts.sort(key=lambda x:x[1]); cl=[[pts[0]]]
+    for q in pts[1:]:
+        if q[1]-cl[-1][0][1]<=0.9*atr and q[1]-cl[-1][-1][1]<=0.6*atr: cl[-1].append(q)
+        else: cl.append([q])
+    c=float(C[-1]); out=[]
+    for g in cl:
+        best=None
+        for q in g:
+            tc=[x for x in g if abs(x[1]-q[1])<=0.3*atr]
+            if best is None or len(tc)>len(best[1]): best=(q[1],tc)
+        y=float(np.median([x[1] for x in best[1]])); tch=sorted([x for x in g if abs(x[1]-y)<=0.45*atr],key=lambda x:x[0]); t2=[]
+        for x in tch:
+            if not t2 or x[0]-t2[-1][0]>=5: t2.append(x)
+        if len(t2)<2: continue
+        sc=0.0
+        for i,py,kd,k in t2:
+            j=min(n-1,i+10); seg=(py-L[i:j+1].min()) if kd=='h' else (H[i:j+1].max()-py)
+            sc+=(0.5+0.5*(i-s0)/max(1,n-1-s0))*min(3.0,max(0.3,seg/atr))*(1.3 if k>=max(ks) else 1.0)
+        kinds={x[2] for x in t2}; flip=len(kinds)==2
+        if flip: sc*=1.4
+        cr=int((np.diff(np.sign(C[s0:]-y))!=0).sum())
+        if cr>2*len(t2)+2: sc*=0.6
+        out.append(dict(y=y,n=len(t2),first=t2[0][0],last=t2[-1][0],flip=flip,sc=sc,idx=[x[0] for x in t2]))
+    def sec(L_,asc):
+        L_=sorted(L_,key=lambda x:-x['sc'])[:2]
+        if len(L_)==2 and abs(L_[0]['y']-L_[1]['y'])<1.2*atr: L_=L_[:1]
+        return sorted(L_,key=lambda x:x['y'] if asc else -x['y'])
+    return sec([x for x in out if x['y']<c and c-x['y']<=15*atr],False),sec([x for x in out if x['y']>c and x['y']-c<=15*atr],True)
+
+def trendline2(df,kind,atr,look=None,ks=(5,10)):
+    """Trend çizgisi (2. sürüm): tüm pencereden, uzun ve çok temaslı çizgiyi seçer.
+    - Aday çapalar iki ölçekli pivotlardır; çizgi pencerenin en az %20'sini (ve 20 mumu) kapsamalıdır.
+    - Geçerlilik: son 8 mum hariç, çizgiyi 0,5 ATR'den fazla aşan kapanış en çok 2 olabilir (fitil delmesi serbest).
+    - Temas: çizgiye 0,4 ATR içinde gelen pivotlar (aralarında en az 5 mum).
+    - Puan: temas sayısı ×10 (+8, üç ve üstü temasta) + kapsadığı süre ×24 + son temasın yakınlığı ×6 + büyük pivot çapası ×3 − kırıldıysa 6."""
+    n=len(df); look=look or n; s0=max(0,n-look); C=df.Close.values; Y=(df.Low if kind=='up' else df.High).values
+    ph,pl=_pv2(df,ks); PV=pl if kind=='up' else ph; P=sorted(i for i in PV if i>=s0); best=None; W=max(1,n-1-s0); xs_all=np.arange(n)
+    for ai in range(len(P)):
+        a=P[ai]
+        if (n-1-a)<max(20,0.2*W): break
+        for bi in range(ai+1,len(P)):
+            b=P[bi]
+            if b-a<8: continue
+            m=(Y[b]-Y[a])/(b-a)
+            if (kind=='up' and m<=0) or (kind=='dn' and m>=0): continue
+            ln=Y[a]+m*(xs_all[a:]-a); seg=C[a:]; viol=(seg<ln-0.5*atr) if kind=='up' else (seg>ln+0.5*atr)
+            if viol[:max(0,len(viol)-8)].sum()>2: continue
+            now=float(ln[-1])
+            if abs(now-C[-1])>6*atr: continue
+            tch=[]
+            for i in P:
+                if i<a: continue
+                if abs(Y[i]-(Y[a]+m*(i-a)))<=0.4*atr and (not tch or i-tch[-1]>=5): tch.append(i)
+            if len(tch)<2: continue
+            brk=bool(viol[-8:].any() and ((C[-1]<now-0.5*atr) if kind=='up' else (C[-1]>now+0.5*atr)))
+            sc=len(tch)*10+(8 if len(tch)>=3 else 0)+24*(n-1-a)/W+6*(tch[-1]-s0)/W+(3 if PV[a]>=max(ks) else 0)-(6 if brk else 0)
+            if best is None or sc>best['sc']: best=dict(a=a,b=b,m=m,y0=float(Y[a]),now=now,touch=tch,broken=brk,sc=sc,kind=kind)
+    return best
+
 def structure(df,PH,PL):
     H,L=df.High.values,df.Low.values
     if len(PH)<2 or len(PL)<2: return None,[]
@@ -128,7 +206,7 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
     rng20=(df.High.iloc[-20:].max()-df.Low.iloc[-20:].min())/atr
     if rng20<4.5: T.append(f'Son 20 mumda dar bant konsolidasyon ({rng20:.1f} ATR): hacimli kırılım yön belirler.'.replace('.',',',1))
     # 2) trend çizgileri + kanal
-    up=trendline(df,PL,'up',atr,look); dn=trendline(df,PH,'dn',atr,look)
+    up=trendline2(df,'up',atr); dn=trendline2(df,'dn',atr)   # tüm pencereden, uzun ve çok temaslı çizgi
     main=max([x for x in (up,dn) if x and not x['broken']],key=lambda x:x['b'],default=None)
     for tl in [x for x in (up,dn) if x]:
         U=tl['kind']=='up'; col=UPC if U else DNC; a=tl['a']
@@ -136,7 +214,7 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
         nt=len(tl['touch'])
         for j,i in enumerate(tl['touch']):
             y=float((df.Low if U else df.High).values[i])
-            mk.append(dict(time=d(i),position='atPriceMiddle',price=y,shape='circle',color=col,text='Doğrulama' if j==2 else '',size=0.9))
+            mk.append(dict(time=d(i),position='atPriceMiddle',price=y,shape='circle',color=col,text='',size=0.9))
         nm='Yükselen trend çizgisi' if U else 'Alçalan trend çizgisi'
         if tl['broken']:
             T.append(f"{nm} kırıldı ({tl['now']:.2f}): rol değişimi — eski {'destek artık direnç' if U else 'direnç artık destek'}. Trend dönebilir, yavaşlayabilir ya da yatay gidebilir.")
@@ -155,9 +233,10 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
             lines.append(dict(p1=(d(a),float(tl['y0']+ch['off'])),p2=(d(n-1),float(tl['now']+ch['off'])),color=col,width=1.6,dashed=True))
             T.append(f"Kanal: {'yükselen' if U else 'alçalan'} paralel kanal, karşı sınır {tl['now']+ch['off']:.2f}. Kanal sınırları küçük stoplu dönüş işlemleri için uygun; kanal dışına çıkış trendi bozar.")
     # 3) yatay destek / direnç ve rol değişimi
-    sup,res=hlevels(df,PH,PL,atr)
-    for x,isS in [(x,True) for x in sup[:1]]+[(x,False) for x in res[:1]]:
+    sup,res=hlevels2(df,atr)   # mumların tepki verdiği fiyata oturtulmuş, puanlanmış seviyeler
+    for x,isS in [(x,True) for x in sup[:2]]+[(x,False) for x in res[:2]]:
         lines.append(dict(p1=(d(x['first']),x['y']),p2=(d(n-1),x['y']),color=SUPC if isS else RESC,width=1.8))
+        for i in x['idx']: mk.append(dict(time=d(i),position='atPriceMiddle',price=x['y'],shape='circle',color=SUPC if isS else RESC,text='',size=0.7))
         T.append(f"{'Destek' if isS else 'Direnç'} {x['y']:.2f} ({x['n']} temas)"+(f" — rol değişimi: eski {'direnç artık destek' if isS else 'destek artık direnç'}." if x['flip'] else '.'))
     # 4) hacim – trend tablosu
     if 'Volume' in df and df.Volume.iloc[-60:].sum()>0 and n>=61:
@@ -195,3 +274,22 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
               candles=[dict(name=x_['name'],bull=x_['bull'],status=x_['status']) for x_ in cd[-3:]],score=score)
     mk.sort(key=lambda m:m['time']); T=[re.sub(r'(\d)\.(\d)',r'\1,\2',x) for x in T]
     return dict(texts=T,lines=lines,markers=mk,levels=levels,info=info)
+
+def uzun(full,v,tfmt,label='günlük',pencere=250):
+    """Analizi grafikte gösterilenden daha uzun geçmişle (en çok `pencere` mum) yapar; çizgiler grafiğin başladığı muma kırpılır.
+    Böylece trend çizgisi ve seviyeler uzun dönemden bulunur ama grafikteki mumlara oturur."""
+    full=full.dropna(subset=['Close'])
+    if len(full)<=len(v)+5 or not len(v): return analyze(v,tfmt,label)
+    big=full.iloc[-pencere:]; r=analyze(big,tfmt,label)
+    if not r: return analyze(v,tfmt,label)
+    pos={tfmt(i):k for k,i in enumerate(big.index)}; k0=pos.get(tfmt(v.index[0]))
+    if k0 is None: return analyze(v,tfmt,label)
+    t0=tfmt(v.index[0]); L=[]
+    for l in r['lines']:
+        a=pos.get(l['p1'][0]); b=pos.get(l['p2'][0])
+        if a is None or b is None or b<=k0: continue
+        if a<k0:
+            y=l['p1'][1]+(l['p2'][1]-l['p1'][1])*(k0-a)/(b-a); l=dict(l,p1=(t0,float(y)))
+        L.append(l)
+    r['lines']=L; r['markers']=[m for m in r['markers'] if pos.get(m['time'],-1)>=k0]
+    return r

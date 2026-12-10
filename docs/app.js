@@ -1,5 +1,5 @@
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='41';
+const APPV='43';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -71,7 +71,7 @@ async function restNow(list){ // anında: paralel 8'li istek, son 45 sn içinde 
       const q=await r.json(); if(q&&q.c)tick(t,q.c,(q.t||0)*1000,q.pc)}catch(e){}}};
   await Promise.all(Array.from({length:8},worker));}
 function live(){
-  if(!key()){$('#livebadge').textContent='● canlı kapalı';return}
+  if(!key()){qBadge();return}
   restNow(wanted());
   if(!ws||ws.readyState>1){ws=new WebSocket('wss://ws.finnhub.io?token='+encodeURIComponent(key()));
     ws.onopen=()=>{$('#livebadge').textContent='● canlı';$('#livebadge').classList.add('on');subs=new Set();resub()};
@@ -103,6 +103,15 @@ function paint(){paintR=0;paintQ.forEach(([prev,p],t)=>{const up=prev==null||p>=
       if(!row.dataset.lt){const sm=row.querySelector('.px small'),base=LIVE[t]?.pc||ALL[t]?.close;if(sm&&base)sm.innerHTML=pct((p/base-1)*100)}});
     if(detail&&detail.t===t&&$('#dh')){head();if(prev!=null)flash($('#dh .big'),up)}});paintQ.clear()}
 setInterval(()=>{if(!dirty)return;const ae=document.activeElement;if(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&ae.id!=='q')return;dirty=false;if(detail)head();else if(view!=='settings'&&view!=='pfedit'&&view!=='news'&&view!=='draw')render(true)},5000);
+// ---------- 5 dakikalık fiyat dosyası (Finnhub anahtarı olmadan, tüm hisseler) ----------
+// Ayrı bir iş akışı (fiyat.yml) fiyatları deponun "fiyat" dalına yazar; buradan dakikada bir okunur. Finnhub'dan daha yeni fiyat varsa o korunur.
+const QURL='https://raw.githubusercontent.com/'+REPO+'/fiyat/';let QTS=0,Q2=null,Q2T=0;
+function qBadge(){const b=$('#livebadge');if(!b||key())return;const ok=QTS&&Date.now()/1000-QTS<1800,EN=(typeof LANG!=='undefined'&&LANG==='en');b.textContent=ok?(EN?'● ~5 min':'● ~5 dk'):(EN?'● live off':'● canlı kapalı');b.classList.toggle('on',!!ok)}
+function qApply(t,v){if(!v||!v[0])return;const ts=(v[2]||0)*1000,cur=LIVE[t];if(cur&&cur.ts&&cur.ts>=ts)return;tick(t,v[0],ts,v[1]??undefined);if(LIVE[t])LIVE[t].ext=!!v[3]}
+async function quotePoll(){if(document.hidden||!S)return;try{const r=await fetch(QURL+'q1.json?'+Math.floor(Date.now()/60000),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.q)return;QTS=j.ts||0;
+    const now=Date.now()/1000;if(now-QTS>6*3600)return qBadge();Object.keys(j.q).forEach(t=>qApply(t,j.q[t]));qBadge();const t=detail?detail.t:(view==='draw'?DW.t:null);if(t&&!j.q[t])quoteOne(t)}catch(e){}}
+async function quoteOne(t){try{if(!Q2||Date.now()-Q2T>180000){const r=await fetch(QURL+'q2.json?'+Math.floor(Date.now()/180000),{cache:'no-store'});if(!r.ok)return;Q2=(await r.json()).q||{};Q2T=Date.now()}if(Q2[t])qApply(t,Q2[t])}catch(e){}}
+setInterval(quotePoll,60000);setTimeout(quotePoll,2500);
 // ---------- alarm (seviye geçişi) ----------
 function levelsFor(t){const L=[];['gunluk','haftalik','aylik'].forEach(w=>Object.values(S.trades[w]).flat().filter(s=>s.t===t).forEach(s=>{L.push([`${WIN[w].t} giriş`,s.entry],[`${WIN[w].t} stop`,s.stop],[`${WIN[w].t} H1`,s.t1])}));
   const m=S.longterm.members.find(x=>x.t===t);if(m){m.zones.forEach((z,i)=>L.push([`Uzun vade A${i+1}`,z[0]]));L.push(['Uzun vade stop',m.stop])}return L}
@@ -350,7 +359,7 @@ async function openStock(t,lt,rs){if(!detail)store.set('ly',{v:view,y:window.scr
   detail.base={D:{bars:curD.bars,ind:{...curD.ind,EMA50:null},intraday:false},spec:curD.spec||{}};draw(detail.base.D,detail.base.spec);tfBar();body();if(rs&&rs.tf&&rs.tf!=='d')setTF(rs.tf)}
 function head(){if(!detail||!$('#dh'))return;const t=detail.t,r=ALL[t]||{},p=price(t,detail.s?.close);
   const px=PF().find(x=>x.t===t);const [a,why,c]=detail.kind==='trade'?tradeStatus(detail.s,p):detail.lt?ltStatus(detail.lt,p):ALL[t]?general(r,p):px?pfStatus(px,p):['—','Analiz verisi yok',Gr];
-  const lv=LIVE[t]?`canlı ${new Date(LIVE[t].ts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}`:'son kapanış';
+  const lv=LIVE[t]?`${LIVE[t].ext?'seans dışı':'canlı'} ${new Date(LIVE[t].ts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}`:'son kapanış';
   $('#dh').innerHTML=`<div class="detail-h"><div><h1>${esc(r.name||t)}</h1><div class="sub">${esc(r.sector||detail.s?.sector||'')}${r.sector||detail.s?.sector?' · ':''}${esc(r.cls||'')}${r.under?' · '+esc(r.under):''} · ZD ${arrows(r.mtf||detail.s?.mtf)}</div></div><div><div class="big">${fmt(p)}</div><div class="sub" style="text-align:right">${LIVE[t]?.pc?pct((p/LIVE[t].pc-1)*100):''} · ${lv}</div></div></div>
   <div class="now" style="border-color:${c};background:${c}18"><b style="color:${c}">ŞİMDİ: ${esc(a)}</b><p>${esc(why)}</p></div>`}
 function body(){const b=$('#dbody');if(!b)return;b.className='';b.innerHTML=sections(curD,ALL[detail.t]||{},detail.lt,true);const t0=detail.t;trTitles(curD.news).then(ok=>{if(ok&&detail&&detail.t===t0&&$('#newsbox'))$('#newsbox').innerHTML=newsHTML(curD.news)});liveNews(detail.t)}
@@ -804,7 +813,7 @@ function bindOwner(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};const
 // ---------- başlat ----------
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(view==='settings'||view==='detail')view='home';if(view==='trade')view=store.get('tradeWin','gunluk');if(view==='pfedit')view='port';
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S){lastREST={};live();stampUp();if(key()){liveMarket();pfNewsPoll()}const age=Date.now()-new Date(S.built.replace('Z',':00Z'));if(age>2*3600e3)load()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S){lastREST={};live();stampUp();quotePoll();if(key()){liveMarket();pfNewsPoll()}const age=Date.now()-new Date(S.built.replace('Z',':00Z'));if(age>2*3600e3)load()}});
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(store.get('theme','dark')==='auto')applyTheme('auto')});
 const setHH=()=>document.documentElement.style.setProperty('--hh',$('#top').offsetHeight+'px');setHH();addEventListener('resize',setHH);addEventListener('load',setHH);
 gate();load();

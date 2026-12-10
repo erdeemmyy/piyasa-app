@@ -157,7 +157,7 @@ def bir(a):
             if p2: spec['lines']=spec.get('lines',[])+p2['lines']; spec['markers']=spec['markers']+p2['markers']; spec['levels']=spec.get('levels',[])+p2['levels']
         except Exception: pass
         try:
-            hb=hb_ta.analyze(v,fm,'günlük')
+            hb=hb_ta.uzun(d[d.index<CUT],v,fm,'günlük')
             if hb: spec['lines']=[l for l in spec.get('lines',[]) if not (l.get('color') in (wl_chart.UPC,wl_chart.DNC) and not l.get('extend'))]+hb['lines']; spec['markers']=sorted(spec['markers']+hb['markers'],key=lambda m:m['time']); spec['levels']=spec.get('levels',[])+hb['levels']
         except Exception: pass
         bars=[[fm(i),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()]

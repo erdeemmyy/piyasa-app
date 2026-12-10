@@ -72,7 +72,7 @@ for t,r in R.items():
             if p2: spec['lines']=spec.get('lines',[])+p2['lines']; spec['markers']=spec['markers']+p2['markers']; spec['levels']=spec.get('levels',[])+p2['levels']
         except Exception as e: print('formasyon hatası',t,e)
         try:
-            hb=hb_ta.analyze(v,lambda i:i.strftime('%Y-%m-%d'),'günlük')
+            hb=hb_ta.uzun(D[t][D[t].index<CUT],v,lambda i:i.strftime('%Y-%m-%d'),'günlük')
             if hb: spec['lines']=[l for l in spec.get('lines',[]) if not (l.get('color') in (wl_chart.UPC,wl_chart.DNC) and not l.get('extend'))]+hb['lines']; spec['markers']=sorted(spec['markers']+hb['markers'],key=lambda m:m['time']); spec['levels']=spec.get('levels',[])+hb['levels']
         except Exception as e: print('el kitabı hatası',t,e)
         bars=[[i.strftime('%Y-%m-%d'),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()]
