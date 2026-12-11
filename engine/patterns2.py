@@ -11,6 +11,7 @@ TFP=dict(
     w =dict(N1=4,N2=9,hs_tol=0.03,neck_tol=0.05,dt_tol=0.04,dt_min=10,dt_depth=0.12,min_len=10,hmax=0.65,tmin=0.3,tmax=2.6,conv_len=70,recent=40,track=26,minbars=60),
     mo=dict(N1=3,N2=6,hs_tol=0.05,neck_tol=0.08,dt_tol=0.06,dt_min=6,dt_depth=0.15,min_len=7,hmax=0.9,tmin=0.2,tmax=3.5,conv_len=48,recent=30,track=18,minbars=36))
 P0=dict(P)
+_TF=None; _TAM=None
 GRAY='#9CA3AF'; UP='#16A34A'; DN='#DC2626'; FAIL='#6B7280'
 
 def _atr(df,n=14):
@@ -133,7 +134,10 @@ def detect(df,N):
                                 touch=[(e[0],e[2]) for e in E],score=45+th*3+(20 if st=='teyitli' else 0)+(5 if vol else 0)))
     return out
 
-def analyze(df,tfmt,tf=None):
+def analyze(df,tfmt,tf=None,tam=None):
+    """tam: pencereden uzun geçmiş (varsa). Çanak 300 muma kadar sürebildiği için fincan–kulp / çanak araması son 430 mumda yapılır."""
+    global _TF,_TAM
+    _TF=tf; _TAM=tam
     P.clear(); P.update(P0); P.update(TFP.get(tf) or {})
     try: return _analyze(df,tfmt)
     finally: P.clear(); P.update(P0)
@@ -142,6 +146,16 @@ def _analyze(df,tfmt):
     df=df.dropna(subset=['Close'])
     if len(df)<P['minbars']: return None
     R=detect(df,P['N1'])+detect(df,P['N2'])
+    try:
+        import canak      # fincan–kulp ve çanak (kullanıcının formasyon.py kuralları)
+        g=_TAM.dropna(subset=['Close']).iloc[-430:] if (_TAM is not None and len(_TAM)>len(df)) else df; kay=len(g)-len(df)
+        for q in canak.bul(g,_TF):
+            if kay:
+                q['start']=max(0,q['start']-kay); q['end']-=kay; q['brk']=None if q['brk'] is None else q['brk']-kay
+                q['egri']=[(i-kay,y) for i,y in q['egri'] if i-kay>=0]; q['kulp']=[(i-kay,y) for i,y in (q.get('kulp') or []) if i-kay>=0] or None
+                if q['end']<0 or len(q['egri'])<2 or (q['brk'] is not None and q['brk']<0): continue
+            R.append(q)
+    except Exception: pass
     c_=float(df.Close.iloc[-1])
     R=[p for p in R if not (p['state']=='teyitli' and ((p['bull'] and c_>=max(p['t_lo'],p['t_hi'])) or (not p['bull'] and c_<=min(p['t_lo'],p['t_hi']))))]   # hedefe ulaşan arşive
     R=[p for p in R if p['state']!='arşiv' and p['end']>=len(df)-P['recent'] and P['tmin']*p['bp']<min(p['t_lo'],p['t_hi']) and max(p['t_lo'],p['t_hi'])<P['tmax']*p['bp']]
@@ -164,6 +178,11 @@ def _analyze(df,tfmt):
             for a,b in zip(pts[:-1],pts[1:]): lines.append(dict(p1=(d(a[0]),a[1]),p2=(d(b[0]),b[1]),color=col,width=2,dashed=dash))
             e2=min(n-1,(p['brk'] or p['end'])+15); lines.append(dict(p1=(d(pts[1][0]),pts[1][1]),p2=(d(e2),pts[1][1]),color=col,width=2.5))
             for (i,y),lab in zip([pts[0],pts[2]],p['labels']): mk.append(dict(time=d(i),position='aboveBar' if p['type']=='dtop' else 'belowBar',shape='circle',color=col,text='',size=0.7))
+        elif p['type'] in ('cup','rbot'):
+            eg=p['egri']
+            for a,b in zip(eg[:-1],eg[1:]): lines.append(dict(p1=(d(a[0]),a[1]),p2=(d(b[0]),b[1]),color=col,width=2.5))
+            for a,b in zip((p.get('kulp') or [])[:-1],(p.get('kulp') or [])[1:]): lines.append(dict(p1=(d(a[0]),a[1]),p2=(d(b[0]),b[1]),color='#D97706',width=2.2))
+            e2=min(n-1,(p['brk'] if p['brk'] is not None else p['end'])+8); lines.append(dict(p1=(d(p['start']),p['bp']),p2=(d(e2),p['bp']),color='#2962FF',width=1.6,dashed=True))
         else:
             for (a,ya),(b,yb) in (p['hl'],p['ll']):
                 m=(yb-ya)/max(1,b-a); e2=min(n-1,max(b,(p['brk'] or b))+12)

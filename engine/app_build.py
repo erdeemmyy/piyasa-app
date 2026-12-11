@@ -147,6 +147,11 @@ def _cesitli(L,n,sinir=SEKTOR_SINIR):
         say[k]=say.get(k,0)+1; out.append(s_)
         if len(out)>=n: break
     return out
+# ---- swing kuralları katmanı (kullanıcının raporu): ölçüler ve rejim; kurulum motoruna dokunmaz ----
+try:
+    import swing_kural
+    SK=swing_kural.olcum(D,CUT,[t_ for t_,r_ in R.items() if r_.get('src') in ('izleme','tarama')]); REJ=swing_kural.rejim(D,CUT)
+except Exception as e: print('swing kuralları hesaplanamadı',type(e).__name__,e); swing_kural=None; SK={}; REJ={}
 for t,r in R.items():
     if 'fd' not in r or t not in D: continue
     try:
@@ -195,6 +200,11 @@ for t,r in R.items():
             s_['tp']=float(tp); s_['beta']=bt
             rk=riskp(t,r)
             s_.update(t=t,src=r['src'],under=r.get('under',''),sector=r.get('sector',''),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=bool(rk),rk=rk)
+            if swing_kural and r['src'] in ('izleme','tarama') and s_['side']=='LONG':
+                try:
+                    s_['kural']=swing_kural.degerlendir(s_,SK.get(t),REJ,win,None,CUT)
+                    if s_['kural']['piyango'] and not s_['risk']: s_['risk']=True; s_['rk']='piyango profili: '+s_['kural']['neden']     # rapordaki eleme: normal listeden çıkar, Riskli'ye taşı
+                except Exception: pass
             W[win].append(s_)
             fn=f"{OUT}/tf/{win}_{t}.json"
             if not os.path.exists(fn):
@@ -210,6 +220,14 @@ for win,L in W.items():
     stock=[s for s in L if s['src'] not in ('etf',) and not s['risk']]; rk=[s for s in L if s['risk']]
     TR[win]=dict(long=_cesitli([s for s in stock if s['side']=='LONG'],15),short=_cesitli([s for s in stock if s['side']=='SHORT'],12),etf=[s for s in L if s['src']=='etf'][:10],
                  risk=_cesitli([s for s in rk if s['side']=='LONG'],12)+_cesitli([s for s in rk if s['side']=='SHORT'],6))
+if swing_kural:      # bilanço tarihi: yalnızca listeye giren hisseler için (az sayıda istek)
+    try:
+        LT_=sorted({s['t'] for d in TR.values() for k in d for s in d[k] if s.get('kural')}); BIL=swing_kural.bilanco(LT_)
+        for w_,d in TR.items():
+            for k in d:
+                for s in d[k]:
+                    if s.get('kural'): s['kural']=swing_kural.degerlendir(s,SK.get(s['t']),REJ,w_,BIL.get(s['t']),CUT)
+    except Exception as e: print('bilanço tarihleri alınamadı',type(e).__name__)
 keep={f"{w}_{s['t']}.json" for w,d in TR.items() for k in d for s in d[k]}
 for fn in os.listdir(OUT+'/tf'):
     if fn not in keep: os.remove(f"{OUT}/tf/{fn}")
@@ -241,6 +259,6 @@ except Exception: APPV=None
 try:
     import takip; TAKIP=takip.guncelle(TR,D,CUT,R)
 except Exception as e: print('takip yazılamadı',type(e).__name__,e); TAKIP={}
-summ=dict(takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
+summ=dict(swing=REJ,takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
 json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
 print('yazıldı:',len(rows),'satır,',len(macro),'makro ·',{w:{k:len(v) for k,v in d.items()} for w,d in TR.items()},'· uzun vade',len(ltm))

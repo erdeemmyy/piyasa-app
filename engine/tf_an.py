@@ -16,7 +16,7 @@ def analiz(df,tf):
     v=TE.ind(df).iloc[-PENCERE[tf]:]
     fm=(lambda i:int(i.timestamp())) if intra else (lambda i:int(pd.Timestamp(i.date()).timestamp()))
     p2=None; hb=None
-    try: p2=patterns2.analyze(v,fm,tf)
+    try: p2=patterns2.analyze(v,fm,tf,tam=df)
     except Exception: p2=None
     try: hb=hb_ta.analyze(v,fm,lab)
     except Exception: hb=None
@@ -29,7 +29,7 @@ def analiz(df,tf):
     elif st=='dn': ned.append('trend yapısı aşağı')
     pat=(p2['pats'] or [None])[0]
     if pat:
-        uz=tf in ('w','mo')    # haftalık / aylık formasyonların sınamada yön öngörüsü çıkmadı: karara etkisi küçük tutulur
+        uz=tf in ('w','mo') or pat.get('type') in ('cup','rbot')    # haftalık / aylık formasyonların ve fincan–kulp / çanağın sınamada yön öngörüsü çıkmadı: karara etkisi küçük tutulur
         k=(6 if uz else 15) if pat['state']=='teyitli' else (2 if uz else 5) if pat['state']=='oluşuyor' else 0
         puan+=k if pat['bull'] else -k
         if pat['state']=='başarısız': puan+=(-3 if uz else -8) if pat['bull'] else (3 if uz else 8)
