@@ -123,6 +123,14 @@ if __name__=='__main__':
         kb%=len(B); nB=cek(B[kb:]+B[:kb],Q,PC,son); kb=(kb+nB)%len(B)
     G['kap']=[len([t for t in A if t in Q]),len(A),len([t for t in B if t in Q]),len(B)]
     now=int(time.time()); As=set(A)
+    # diğer piyasalar: BIST (Yahoo'da ~15 dk gecikmeli) ve kripto — yalnızca toplu fiyat ucundan
+    try:
+        import pazar
+        for kod,dosya in (('bist','qb.json'),('kripto','qk.json')):
+            try: Lx=json.load(open(os.path.join(HERE,kod+'_syms.json')))
+            except Exception: Lx=list(pazar.PAZAR[kod]['evren'])+[pazar.PAZAR[kod]['endeks']]
+            Qx={}; Gx=gece(Lx,Qx); json.dump(dict(ts=now,gun=gun,tani=Gx,q=Qx),open(os.path.join(OUTD,dosya),'w'),separators=(',',':')); print(kod,'fiyat:',len(Qx),'/',len(Lx),Gx.get('hata'))
+    except Exception as e: print('diğer piyasalar yazılamadı:',type(e).__name__)
     json.dump(dict(ts=now,gun=gun,gece=G,q={t:v for t,v in Q.items() if t in As}),open(os.path.join(OUTD,'q1.json'),'w'),separators=(',',':'))
     json.dump(dict(ts=now,gun=gun,q={t:v for t,v in Q.items() if t not in As}),open(os.path.join(OUTD,'q2.json'),'w'),separators=(',',':'))
     json.dump(dict(ts=now,gun=gun,surum=2,ka=ka,kb=kb,q=Q,pc=PC),open(os.path.join(OUTD,'durum.json'),'w'),separators=(',',':'))

@@ -13,8 +13,10 @@ pip install -q openpyxl 2>/dev/null || true
 python yon.py $CUT || echo "piyasa yönü hesaplanamadı, önbellek kullanılıyor"
 python app_build.py ../docs/data $CUT
 python mtf.py ../docs/data || echo "çoklu zaman dilimi verisi yazılamadı"
+python piyasa2.py bist ../docs/data $CUT 9 || echo "BIST paketi yazılamadı"
+python piyasa2.py kripto ../docs/data $CUT 9 || echo "kripto paketi yazılamadı"
 python all_stocks.py ../docs/data $CUT || echo "tüm piyasa taraması yapılamadı"
 if [ -n "$GITHUB_ACTIONS" ]; then   # uzun vade listesi ve temel veri önbelleği kalıcı olsun
   git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
-  git add $(ls longterm.json wl_fund.pkl ext_mult.json news.json news_tr.json funds.json cik_all.json claude_pf.json claude_pf2.json key_pf.json yon.json takip.json putcall.json all_syms.json fundcache 2>/dev/null) && git commit -qm "Uzun vade listesi / temel veri güncellendi" && (git pull -q --rebase -X ours || true) && git push -q || true
+  git add $(ls longterm.json wl_fund.pkl ext_mult.json news.json news_tr.json funds.json cik_all.json claude_pf.json claude_pf2.json key_pf.json yon.json takip.json takip_bist.json takip_kripto.json bist_syms.json kripto_syms.json bist_evren.json kripto_evren.json longterm_bist.json fundcache_bist putcall.json all_syms.json fundcache 2>/dev/null) && git commit -qm "Uzun vade listesi / temel veri güncellendi" && (git pull -q --rebase -X ours || true) && git push -q || true
 fi

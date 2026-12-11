@@ -188,3 +188,5 @@ input,select,textarea{font-size:16px!important}
 .tag.r{color:var(--o)}
 .tkw{font-size:12.5px;line-height:1.45;color:var(--mute);margin-top:6px}
 .tkw.full{flex-basis:100%;padding-left:44px}
+
+#mkbar{display:flex;gap:6px;padding:8px 12px 0;max-width:760px;margin:0 auto}#mkbar button{flex:1;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 12.5px 'Manrope',sans-serif;letter-spacing:.3px}#mkbar button.on{background:var(--gold);color:#0B0B12;border-color:var(--gold)}.tag.pz{color:var(--b)}
