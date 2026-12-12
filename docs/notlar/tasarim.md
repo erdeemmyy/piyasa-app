@@ -32,6 +32,21 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 3 (2026-12-12): Sade al/sat uyarıları, sürüm 67
+- Bütün uyarılar 6 rozete indi (app.js rzK/rz): AL (yeşil dolu) · BEKLE (turuncu) · ALMA (gri) · TUT (mavi, portföy)
+  · KÂR AL (yeşil çerçeve) · SAT/STOP (kırmızı dolu); short kurulumlarda SHORT (kırmızı çerçeve). Ayrıntı rozetin altındaki
+  cümlede kalıyor. Motor metinleri değişmedi; eşleme arayüzde (AL (yakın), TETİKLENDİ, KAÇTI, UZAK DUR, SAT / ALMA vb. hepsi eşlenir).
+  Yeni bir aksiyon metni eklenirse rzK'ya bakın, eşleşmezse BEKLE gösterilir.
+- Hisse sayfası: tek karar rozeti. Zaman dilimi satırı artık AL/ALMA değil "… grafik: görünüm olumlu/olumsuz/belirsiz".
+- Sınıf etiketleri (ZAYIF / BEKLE, TEKNİK OLUMLU…) karar gibi okunmasın diye "trend zayıf / trend olumlu / alım bölgesi yakın / yön belirsiz".
+- Piyasa yönü: "LONG ağırlık / TEMKİNLİ / SHORT ağırlık" ve yön modelleri AL/ZAYIF AL/TUT/SAT → Olumlu / Olumlu (zayıf) / Temkinli / Olumsuz.
+- Grafik varsayılan sade: SMA200, Giriş/Tetik/Stop/H1/H2/A1/formasyon hedefi çizgileri, son işaret, hacim. "Detaylı" düğmesi
+  (chartDet) EMA/SMA50, RSI, MACD, tüm seviye ve işaretleri geri getirir. Analiz (çizim) sayfası değişmedi.
+- Takip kayıtlarının durum etiketleri (GİRİŞ BEKLİYOR, HEDEF 1 ✓…) karar değil kayıt olduğu için aynen bırakıldı.
+- Koordinatöre: kol/portfoy da APPV 66 kullanıyor; bu dal 67. Birleştirirken en yüksek sürümü ve sw.js pf-vNN eşini koruyun.
+- Motor kollarına: engine/all_stocks.py ve app_build.py aksiyon metinlerinin başına göre sıralama yapıyor (SHORT/SAT, BEKLE/DİKKAT/ALMA, KÂR);
+  arayüz eşlemesi bunu etkilemez.
+
 ## Güncelleme 2 (2026-12-12): TradingView / Midas havası, sürüm 66
 - Gömülü yazı tipleri (Manrope, Bricolage, JetBrains Mono) kaldırıldı; docs/fonts silindi. Yerine TradingView'in kullandığı
   sistem yazı tipi yığını: iPhone'da SF Pro, Android'de Roboto (--ui değişkeni). Sayılar eşit genişlikte (tabular), mono değil.

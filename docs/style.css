@@ -220,3 +220,13 @@ h2{font-size:22px;font-weight:700;letter-spacing:-.3px}
 .row,.card,details.katla{border-radius:12px}
 .btn{border-radius:12px;font-weight:600;letter-spacing:0}
 nav button.on i{text-shadow:none}
+
+/* ---- kol/tasarim: sade uyarılar (6 rozet) ---- */
+.rz{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.3px;line-height:1;padding:5px 8px;border-radius:6px;white-space:nowrap;border:1.5px solid transparent}
+.rz-al{background:var(--g);color:#fff}.rz-short{color:var(--r);border-color:var(--r)}.rz-bekle{background:color-mix(in srgb,var(--o) 16%,transparent);color:var(--o)}
+.rz-alma{background:var(--card2);color:var(--mute)}.rz-tut{background:color-mix(in srgb,var(--b) 16%,transparent);color:var(--b)}
+.rz-kar{color:var(--g);border-color:var(--g)}.rz-sat{background:var(--r);color:#fff}
+.now.karar{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.now.karar .rz{font-size:14px;padding:6px 11px}.now.karar p{margin:0}
+.tfg{display:flex;gap:10px;align-items:flex-start;padding:4px 4px 10px}.tfg i{flex:0 0 auto;width:8px;height:8px;border-radius:50%;margin-top:6px}
+.tfg b{display:block;font-size:13.5px;font-weight:600}.tfg small{display:block;color:var(--mute);font-size:12px;line-height:1.4;margin-top:2px}
+.chdet{display:block;margin:-4px 0 12px auto;background:none;border:0;color:var(--gold);font:600 13px var(--ui);padding:4px 2px}
