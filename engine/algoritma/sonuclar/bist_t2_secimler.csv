@@ -1,0 +1,61 @@
+,,yil,secilen,skor
+YÜRÜYEN en iyi Sharpe,0,2012,"DIP trend(n=200,t=0.03) + TEPE zigzag(thr=0.03) [sert]",0.064
+YÜRÜYEN en iyi Sharpe,1,2013,"DIP trend(n=200,t=0.03) + TEPE zigzag(thr=0.03) [sert]",0.071
+YÜRÜYEN en iyi Sharpe,2,2014,"DIP trend(n=200,t=0.03) + TEPE zigzag(thr=0.03) [sert]",0.058
+YÜRÜYEN en iyi Sharpe,3,2015,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0]",0.054
+YÜRÜYEN en iyi Sharpe,4,2016,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0]",0.049
+YÜRÜYEN en iyi Sharpe,5,2017,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0]",0.050
+YÜRÜYEN en iyi Sharpe,6,2018,"dusus(n=126,d=0.4,m=5,u=0.1) [sert]",0.049
+YÜRÜYEN en iyi Sharpe,7,2019,"rsi(n=14,lo=15,hi=85,trend=0) [anahtar0]",0.043
+YÜRÜYEN en iyi Sharpe,8,2020,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0]",0.044
+YÜRÜYEN en iyi Sharpe,9,2021,"dusus(n=126,d=0.4,m=20,u=0.1) [sert]",0.045
+YÜRÜYEN en iyi Sharpe,10,2022,"rsi(n=21,lo=20,hi=70,trend=0) [anahtar0]",0.040
+YÜRÜYEN en iyi Sharpe,11,2023,"dusus(n=126,d=0.4,m=20,u=0.1) [sert]",0.048
+YÜRÜYEN en iyi Sharpe,12,2024,"dusus(n=126,d=0.4,m=20,u=0.1) [sert]",0.043
+YÜRÜYEN en iyi Sharpe,13,2025,"dusus(n=63,d=0.4,m=20,u=0.1) [sert]",0.043
+YÜRÜYEN en iyi Sharpe,14,2026,"dusus(n=63,d=0.4,m=20,u=0.1) [sert]",0.040
+YÜRÜYEN ilk 10 ortalaması,0,2012,"DIP trend(n=200,t=0.03) + TEPE zigzag(thr=0.03) [sert] | DIP trend(n=150,t=0.03) + TEPE zigzag(thr=0.03) [sert] | DIP trend(n=150,t=0.01) + TEPE zigzag(thr=0.03) [sert]",0.064
+YÜRÜYEN ilk 10 ortalaması,1,2013,"DIP trend(n=200,t=0.03) + TEPE zigzag(thr=0.03) [sert] | DIP trend(n=150,t=0.03) + TEPE zigzag(thr=0.03) [sert] | DIP trend(n=150,t=0.01) + TEPE zigzag(thr=0.03) [sert]",0.071
+YÜRÜYEN ilk 10 ortalaması,2,2014,"DIP trend(n=200,t=0.03) + TEPE zigzag(thr=0.03) [sert] | dusus(n=252,d=0.07,m=20,u=0.1) [sert] | dusus(n=126,d=0.07,m=20,u=0.1) [sert]",0.058
+YÜRÜYEN ilk 10 ortalaması,3,2015,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0] | dusus(n=252,d=0.07,m=20,u=0.1) [sert] | dusus(n=252,d=0.15,m=20,u=0.1) [anahtar0]",0.054
+YÜRÜYEN ilk 10 ortalaması,4,2016,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0] | dusus(n=252,d=0.07,m=20,u=0.1) [sert] | dusus(n=126,d=0.07,m=20,u=0.1) [sert]",0.049
+YÜRÜYEN ilk 10 ortalaması,5,2017,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0] | dusus(n=252,d=0.4,m=20,u=0.2) [anahtar0] | dusus(n=252,d=0.4,m=20,u=0.3) [anahtar0]",0.050
+YÜRÜYEN ilk 10 ortalaması,6,2018,"dusus(n=126,d=0.4,m=5,u=0.1) [sert] | dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0] | dusus(n=252,d=0.4,m=20,u=0.2) [anahtar0]",0.049
+YÜRÜYEN ilk 10 ortalaması,7,2019,"rsi(n=14,lo=15,hi=85,trend=0) [anahtar0] | rsi(n=21,lo=20,hi=80,trend=0) [anahtar0] | dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0]",0.043
+YÜRÜYEN ilk 10 ortalaması,8,2020,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0] | rsi(n=14,lo=15,hi=85,trend=0) [anahtar0] | rsi(n=21,lo=20,hi=80,trend=0) [anahtar0]",0.044
+YÜRÜYEN ilk 10 ortalaması,9,2021,"dusus(n=126,d=0.4,m=20,u=0.1) [sert] | dusus(n=63,d=0.4,m=20,u=0.1) [sert] | dusus(n=252,d=0.3,m=20,u=0.1) [anahtar0]",0.045
+YÜRÜYEN ilk 10 ortalaması,10,2022,"rsi(n=21,lo=20,hi=70,trend=0) [anahtar0] | dusus(n=126,d=0.4,m=5,u=0.1) [sert] | rsi(n=14,lo=15,hi=75,trend=0) [anahtar0]",0.040
+YÜRÜYEN ilk 10 ortalaması,11,2023,"dusus(n=126,d=0.4,m=20,u=0.1) [sert] | dusus(n=63,d=0.4,m=20,u=0.1) [sert] | dusus(n=126,d=0.4,m=5,u=0.1) [sert]",0.048
+YÜRÜYEN ilk 10 ortalaması,12,2024,"dusus(n=126,d=0.4,m=20,u=0.1) [sert] | dusus(n=63,d=0.4,m=20,u=0.1) [sert] | dusus(n=126,d=0.4,m=5,u=0.1) [sert]",0.043
+YÜRÜYEN ilk 10 ortalaması,13,2025,"dusus(n=63,d=0.4,m=20,u=0.1) [sert] | dusus(n=126,d=0.4,m=20,u=0.1) [sert] | dusus(n=126,d=0.4,m=5,u=0.1) [sert]",0.043
+YÜRÜYEN ilk 10 ortalaması,14,2026,"dusus(n=63,d=0.4,m=20,u=0.1) [sert] | dusus(n=126,d=0.4,m=20,u=0.1) [sert] | rsi(n=21,lo=20,hi=70,trend=0) [anahtar0]",0.040
+YÜRÜYEN en iyi getiri/düşüş,0,2012,"dusus(n=126,d=0.4,m=10,u=0.1) [anahtar0]",0.990
+YÜRÜYEN en iyi getiri/düşüş,1,2013,"dusus(n=126,d=0.4,m=10,u=0.1) [sert]",1.008
+YÜRÜYEN en iyi getiri/düşüş,2,2014,"dusus(n=126,d=0.4,m=10,u=0.1) [sert]",0.815
+YÜRÜYEN en iyi getiri/düşüş,3,2015,"dusus(n=126,d=0.4,m=10,u=0.1) [sert]",0.680
+YÜRÜYEN en iyi getiri/düşüş,4,2016,"dusus(n=126,d=0.4,m=10,u=0.1) [anahtar0]",0.533
+YÜRÜYEN en iyi getiri/düşüş,5,2017,"dusus(n=252,d=0.4,m=20,u=0.2) [anahtar0]",0.499
+YÜRÜYEN en iyi getiri/düşüş,6,2018,"dusus(n=252,d=0.4,m=20,u=0.2) [anahtar0]",0.452
+YÜRÜYEN en iyi getiri/düşüş,7,2019,"dusus(n=126,d=0.4,m=5,u=0.1) [sert]",0.358
+YÜRÜYEN en iyi getiri/düşüş,8,2020,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0]",0.364
+YÜRÜYEN en iyi getiri/düşüş,9,2021,"dusus(n=63,d=0.2,m=20,u=0.1) [sert]",0.402
+YÜRÜYEN en iyi getiri/düşüş,10,2022,"dusus(n=126,d=0.4,m=5,u=0.1) [sert]",0.316
+YÜRÜYEN en iyi getiri/düşüş,11,2023,"dusus(n=63,d=0.4,m=20,u=0.1) [sert]",0.403
+YÜRÜYEN en iyi getiri/düşüş,12,2024,"dusus(n=63,d=0.4,m=20,u=0.1) [sert]",0.358
+YÜRÜYEN en iyi getiri/düşüş,13,2025,"dusus(n=63,d=0.4,m=20,u=0.1) [sert]",0.353
+YÜRÜYEN en iyi getiri/düşüş,14,2026,"dusus(n=63,d=0.4,m=20,u=0.1) [sert]",0.322
+"YÜRÜYEN ilk 10, son 15 yıl",0,2012,"DIP trend(n=200,t=0.03) + TEPE zigzag(thr=0.03) [sert] | DIP trend(n=150,t=0.03) + TEPE zigzag(thr=0.03) [sert] | DIP trend(n=150,t=0.01) + TEPE zigzag(thr=0.03) [sert]",0.064
+"YÜRÜYEN ilk 10, son 15 yıl",1,2013,"DIP trend(n=200,t=0.03) + TEPE zigzag(thr=0.03) [sert] | DIP trend(n=150,t=0.03) + TEPE zigzag(thr=0.03) [sert] | DIP trend(n=150,t=0.01) + TEPE zigzag(thr=0.03) [sert]",0.071
+"YÜRÜYEN ilk 10, son 15 yıl",2,2014,"DIP trend(n=200,t=0.03) + TEPE zigzag(thr=0.03) [sert] | dusus(n=252,d=0.07,m=20,u=0.1) [sert] | dusus(n=126,d=0.07,m=20,u=0.1) [sert]",0.058
+"YÜRÜYEN ilk 10, son 15 yıl",3,2015,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0] | dusus(n=252,d=0.07,m=20,u=0.1) [sert] | dusus(n=252,d=0.15,m=20,u=0.1) [anahtar0]",0.054
+"YÜRÜYEN ilk 10, son 15 yıl",4,2016,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0] | dusus(n=252,d=0.07,m=20,u=0.1) [sert] | dusus(n=126,d=0.07,m=20,u=0.1) [sert]",0.049
+"YÜRÜYEN ilk 10, son 15 yıl",5,2017,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0] | dusus(n=252,d=0.4,m=20,u=0.2) [anahtar0] | dusus(n=252,d=0.4,m=20,u=0.3) [anahtar0]",0.050
+"YÜRÜYEN ilk 10, son 15 yıl",6,2018,"dusus(n=126,d=0.4,m=5,u=0.1) [sert] | dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0] | dusus(n=252,d=0.4,m=20,u=0.2) [anahtar0]",0.049
+"YÜRÜYEN ilk 10, son 15 yıl",7,2019,"rsi(n=14,lo=15,hi=85,trend=0) [anahtar0] | rsi(n=21,lo=20,hi=80,trend=0) [anahtar0] | dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0]",0.043
+"YÜRÜYEN ilk 10, son 15 yıl",8,2020,"dusus(n=252,d=0.4,m=20,u=0.1) [anahtar0] | rsi(n=14,lo=15,hi=85,trend=0) [anahtar0] | rsi(n=21,lo=20,hi=80,trend=0) [anahtar0]",0.044
+"YÜRÜYEN ilk 10, son 15 yıl",9,2021,"dusus(n=126,d=0.4,m=20,u=0.1) [sert] | dusus(n=63,d=0.4,m=20,u=0.1) [sert] | dusus(n=252,d=0.3,m=20,u=0.1) [anahtar0]",0.045
+"YÜRÜYEN ilk 10, son 15 yıl",10,2022,"rsi(n=21,lo=20,hi=70,trend=0) [anahtar0] | dusus(n=126,d=0.4,m=5,u=0.1) [sert] | rsi(n=14,lo=15,hi=75,trend=0) [anahtar0]",0.040
+"YÜRÜYEN ilk 10, son 15 yıl",11,2023,"dusus(n=126,d=0.4,m=20,u=0.1) [sert] | dusus(n=63,d=0.4,m=20,u=0.1) [sert] | dusus(n=126,d=0.4,m=5,u=0.1) [sert]",0.055
+"YÜRÜYEN ilk 10, son 15 yıl",12,2024,"dusus(n=63,d=0.4,m=20,u=0.1) [sert] | dusus(n=126,d=0.4,m=20,u=0.1) [sert] | dusus(n=63,d=0.3,m=20,u=0.1) [sert]",0.051
+"YÜRÜYEN ilk 10, son 15 yıl",13,2025,"dusus(n=63,d=0.4,m=20,u=0.1) [sert] | rsi(n=21,lo=20,hi=70,trend=0) [anahtar0] | dusus(n=63,d=0.4,m=10,u=0.1) [sert]",0.044
+"YÜRÜYEN ilk 10, son 15 yıl",14,2026,"rsi(n=21,lo=20,hi=70,trend=0) [anahtar0] | dusus(n=63,d=0.4,m=20,u=0.1) [sert] | rsi(n=14,lo=15,hi=75,trend=0) [anahtar0]",0.040
