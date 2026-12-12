@@ -622,7 +622,7 @@ function draw(D,spec){draw.last=[D,spec];const det=store.get('chartDet',false);c
   if(det){const rs=ch.addSeries(L.LineSeries,{color:'#A78BFA',lineWidth:1.4,priceLineVisible:false},2);rs.setData(ser('RSI'));[70,30].forEach(p=>rs.createPriceLine({price:p,color:'#475569',lineWidth:1,lineStyle:2,axisLabelVisible:false}));
   const hi=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false},3);hi.setData((D.ind.HIST||[]).map((v,i)=>v==null?null:{time:times[i],value:v,color:v>=0?'#22AB94':'#F23645'}).filter(Boolean));line(ser('MACD'),'#3B82F6',1.1,false,false,3);line(ser('SIG'),'#F97316',1.1,false,false,3)}
   const ps=ch.panes();(det?[5,1,1.3,1.3]:[6,1]).forEach((f,i)=>ps[i]&&ps[i].setStretchFactor&&ps[i].setStretchFactor(f));ch.timeScale().fitContent();if(detail&&LIVE[detail.t])liveCandle(LIVE[detail.t].p)}
-function chBtn(){const b=$('#chdet');if(!b)return;const det=store.get('chartDet',false),EN=(typeof LANG!=='undefined'&&LANG==='en');b.textContent=det?(EN?'Simple chart':'Sade grafik'):(EN?'Detailed (RSI, MACD, all levels)':'Detaylı (RSI, MACD, tüm seviyeler)');b.onclick=()=>{store.set('chartDet',!store.get('chartDet',false));if(draw.last)draw(...draw.last)}}
+function chBtn(){const b=$('#chdet');if(!b)return;b.style.display='';const det=store.get('chartDet',false),EN=(typeof LANG!=='undefined'&&LANG==='en');b.textContent=det?(EN?'Simple chart':'Sade grafik'):(EN?'Detailed (RSI, MACD, all levels)':'Detaylı (RSI, MACD, tüm seviyeler)');b.onclick=()=>{store.set('chartDet',!store.get('chartDet',false));if(draw.last)draw(...draw.last)}}
 function liveCandle(p){if(!candle||!lastBar)return;const b={...lastBar,close:p,high:Math.max(lastBar.high,p),low:Math.min(lastBar.low,p)};try{candle.update(b)}catch(e){}}
 // ---------- kaldığı yerden devam ----------
 let resumed=false;
@@ -633,7 +633,7 @@ function resume(){if(resumed)return;resumed=true;const d=store.get('det',null),s
   if(sy&&!sy.d&&sy.v===view)back(sy.y)}
 let syT=0;window.addEventListener('scroll',()=>{clearTimeout(syT);syT=setTimeout(()=>{if(resumed)store.set('sy',{v:view,d:detail?detail.t:null,y:Math.round(window.scrollY)})},250)},{passive:true});
 // ---------- çoklu zaman dilimi ----------
-const TFS=[['m15','15dk','15m'],['h1','1s','1h'],['h4','4s','4h'],['d','G','D'],['w','H','W'],['mo','A','M']],MTF={};
+const TFS=[['m15','15dk','15m'],['h1','1s','1h'],['h4','4s','4h'],['d','G','D'],['w','H','W'],['mo','A','M'],['uv','Uzun','Long']],MTF={};
 const tfLab=x=>(typeof LANG!=='undefined'&&LANG==='en')?x[2]:x[1];
 // günlük mumlardan haftalık / aylık türetir (yalnızca günlük verisi olan hisseler için)
 function aggBars(B,mo){const o=[];let k0=null;B.forEach(b=>{const d=new Date(b[0]*1000),k=mo?d.getUTCFullYear()*12+d.getUTCMonth():Math.floor((b[0]/86400+3)/7);if(k!==k0){o.push([b[0],b[1],b[2],b[3],b[4],b[5]||0]);k0=k}else{const x=o[o.length-1];x[2]=Math.max(x[2],b[2]);x[3]=Math.min(x[3],b[3]);x[4]=b[4];x[5]+=b[5]||0}});return o}
@@ -653,10 +653,35 @@ function tfVerdict(an,k){const el=$('#tfv');if(el)el.innerHTML=karHTML(an,k)}
 function tfBar(){const el=$('#tfb');if(!el||!detail)return;const cur=detail.tf||detail.def;el.innerHTML=TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===cur?'on':''}">${tfLab(x)}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>setTF(b.dataset.tf))}
 async function setTF(k){if(!detail||!detail.base)return;const t=detail.t,EN=(typeof LANG!=='undefined'&&LANG==='en');detail.tf=k;const dd=store.get('det',null);if(dd&&dd.t===t)store.set('det',{...dd,tf:k});tfBar();
   if(k===detail.def){draw(detail.base.D,detail.base.spec);tfVerdict(null,k);return}
+  if(k==='uv'){uvDraw(t);return}
   try{const M=await mtfLoad(t);if(!detail||detail.t!==t||detail.tf!==k)return;const B=M[k];if(!B||B.length<5){toast(EN?'No data for this timeframe':'Bu zaman dilimi için veri yok');return}
     const an=M.an&&M.an[k],kl=(detail.base.spec.levels||[]).filter(v=>/^(Giriş|Tetik|Stop$|H1|H2)/.test(v.title||''));
     draw({bars:B,ind:indJS(B),intraday:['m15','h1','h4'].includes(k)},an?mapSpec({lines:an.lines,markers:an.markers,levels:[...(an.levels||[]),...kl]},B):mapSpec(detail.base.spec,B));tfVerdict(an,k)}
   catch(e){toast(EN?'Timeframe data will arrive with the next analysis':'Zaman dilimi verisi bir sonraki analizde gelecek');detail.tf=null;tfBar()}}
+// uzun vade (kol/uzun-vade): tüm geçmişin aylık kapanışı, log ölçek; 5–40 yıllık çanak / fincan–kulp aralığı mavi çizilir (engine/uzun_vade.py)
+const UV={};
+async function uvDraw(t){const EN=(typeof LANG!=='undefined'&&LANG==='en');let U=UV[t];
+  if(!U){try{const r=await fetch(`${DBT(t)}uzun/${encodeURIComponent(t)}.json?`+S.built);if(!r.ok)throw 0;U=UV[t]=await r.json()}catch(e){toast(EN?'Long-term data will arrive with the next analysis':'Uzun vade verisi bir sonraki analizde gelecek');detail.tf=null;tfBar();return}}
+  if(!detail||detail.t!==t||detail.tf!=='uv')return;
+  const el=$('#chart');if(chartObj){chartObj.remove();chartObj=null}candle=null;lastBar=null;const b=$('#chdet');if(b)b.style.display='none';
+  const L=LightweightCharts,cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim(),tm=m=>m+'-01';
+  const ch=L.createChart(el,{autoSize:true,layout:{background:{color:cv('--chartbg')},textColor:cv('--axis'),fontSize:11},grid:{vertLines:{color:cv('--grid')},horzLines:{color:cv('--grid')}},rightPriceScale:{borderColor:cv('--line'),mode:1},timeScale:{borderColor:cv('--line'),rightOffset:2},localization:{locale:LOC},crosshair:{mode:0}});
+  chartObj=ch;const S0=U.seri.map(x=>({time:tm(x[0]),value:x[1]}));
+  const ln=(pts,o)=>{const s=ch.addSeries(L.LineSeries,{priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,...o});s.setData(pts);return s};
+  const base=ln(S0,{color:cv('--mute')||'#94A3B8',lineWidth:1.5,lastValueVisible:true,crosshairMarkerVisible:true});
+  const F=U.formasyon||[],mk=[],son=U.seri.at(-1)[0];
+  F.forEach(p=>{const on=p.guncel,col=on?'#2962FF':(p.durum==='başarısız'?'#9CA3AF':'#60A5FA'),a=p.bas,e=p.kirilim||son;
+    ln(S0.filter(x=>x.time>=tm(a)&&x.time<=tm(e)),{color:col,lineWidth:on?2.6:2});
+    ln([{time:tm(a),value:p.kenar},{time:tm(e),value:p.kenar}],{color:col,lineWidth:1,lineStyle:2});
+    if(p.kirilim)ln([{time:tm(p.kirilim),value:p.hedef},{time:tm(son),value:p.hedef}],{color:'#22AB94',lineWidth:1,lineStyle:2});
+    const nm=EN?(p.tip==='Çanak'?'Cup':'Cup & handle'):p.tip;
+    mk.push({time:tm(a),position:'aboveBar',shape:'arrowDown',color:col,text:`${nm} ${Math.round(p.yil)}${EN?'y':' yıl'}`});
+    mk.push({time:tm(p.dip),position:'belowBar',shape:'circle',color:col,text:EN?'bottom':'dip'});
+    if(p.kirilim)mk.push({time:tm(p.kirilim),position:'aboveBar',shape:'arrowUp',color:'#22AB94',text:EN?'breakout':'kırılım'})});
+  if(mk.length)L.createSeriesMarkers(base,mk.sort((x,y)=>x.time<y.time?-1:1));
+  ch.timeScale().fitContent();
+  const g=F.filter(p=>p.guncel),st={'oluşuyor':['oluşuyor','forming'],'teyitli':['kırıldı','broke out'],'hedefe ulaştı':['hedefe ulaştı','target reached'],'başarısız':['başarısız','failed']};
+  const vv=$('#tfv');if(vv)vv.innerHTML=`<div class="tfg"><i style="background:${g.length?'#2962FF':'var(--mute)'}"></i><span><b>${EN?'Long-term chart ('+U.ilk.slice(0,4)+'–today, monthly, log scale)':'Uzun vade grafiği ('+U.ilk.slice(0,4)+'–bugün, aylık, log ölçek)'}</b><small>${F.length?F.map(p=>esc(EN?`${p.tip==='Çanak'?'Cup':'Cup & handle'} ${p.bas}–${p.kirilim||p.sag}: ${st[p.durum][1]}, rim ${p.kenar}, target ${p.hedef}`:p.msg)).join('<br>'):(EN?'No 5–40 year cup or cup-and-handle found.':'5–40 yıllık çanak / fincan–kulp bulunmadı.')}<br>${EN?'Information only, not a buy signal: in history these breakouts did not beat the same stocks\' average.':'Bilgi amaçlıdır, AL sinyali değildir: geçmişte bu kırılımlar aynı hisselerin ortalamasını geçmedi.'}</small></span></div>`}
 // analiz çizimlerini (çizgi, formasyon, işaret) başka bir zaman dilimine taşır: zamanlar o dilimin mumlarına oturtulur, çizgiler veri aralığına kırpılır
 const toU=t=>typeof t==='number'?t:Date.parse(t+'T00:00:00Z')/1000;
 const MKX=/^(AT|AD|YT|YD|T\d|D\d)$|Yutan|Çekiç|Kayan yıldız|Asılı adam|Sabah yıldızı|Akşam yıldızı|Doji|Harami|Delen|Kara bulut|Topaç|Marubozu|Üç beyaz|Üç kara|Cımbız|Engulf|Hammer|Shooting|Hanging/i,mkOK=m=>!MKX.test(m.text||'');

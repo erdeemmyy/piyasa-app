@@ -1,0 +1,41 @@
+# Uzun vade kolu (kol/uzun-vade)
+
+İstek (erdem, 13 Ara 2026): teknik analizde 20–40 yıllık grafiklere de bakılsın; oralarda büyük çanak / fincan–kulp
+formasyonları oluyor (gümüş, INTC). Gerekirse grafikte mum dışında bakılan aralık gösterilsin.
+
+## Yapılanlar
+
+- **engine/uzun_vade.py** (yeni): Yahoo'dan haftalık mumlar en eski tarihten (`period=max`, ABD hisselerinde 1980'lere kadar),
+  aylığa çevrilir, log fiyatla 5–40 yıllık çanak ve fincan–kulp aranır. Kurallar dosyanın başında yazılı
+  (sol kenar ±24 ayın tepesi, sağ kenar ≥5 yıl sonra kenarın %12 yakınına dönüş, derinlik %35–92, U şekli r2 ≥ 0,30,
+  kulp log derinliğin ≤%80'i ve ≤36 ay / fincanın yarısı, kırılım aylık kapanış > kenar × 1,02, hedef = kenar + yükseklik).
+  `engine/formasyon.py` ve `canak.py` değiştirilmedi.
+- Çıktı: `docs/data/uzun/<T>.json` (aylık kapanış serisi + formasyonlar ve Türkçe açıklama) ve `docs/data/uzun/_liste.json`
+  (şu an güncel olanlar: oluşuyor ya da son 3 yılda kırılmış).
+- **Uygulama**: hisse detayındaki zaman dilimi çubuğuna **Uzun** düğmesi. Tüm geçmiş aylık kapanış çizgisi, log ölçek;
+  formasyonun incelendiği aralık mavi çizilir, kenar kesikli çizgi, hedef yeşil kesikli, dip / kırılım işaretli.
+  Üstte formasyonun açıklaması ve "bilgi amaçlıdır, AL sinyali değildir" notu. EN çevirisi var.
+
+### Sınama (614 sembol: izleme + tarama listesi + endeks, emtia)
+- Kullanıcının örnekleri: **INTC** 2000-08 → 2020-01 fincan, kulp dibi 2025-04, kırılım 2026-04, hedef 139,6 2026-06'da görüldü
+  (sonra kenarın altına döndü). **Gümüş (SLV ve SI=F)** 2011-04 → 2025-10 çanak, kırılım 2025-11, hedef 2026-01'de görüldü.
+  Gümüşün 1980 tepesi görülemiyor: Yahoo'da gümüş vadeli 2000'den, SLV 2006'dan başlıyor. Uygulamada gümüş = SLV.
+- Gözle kontrol: MSFT 1999–2017, NDX 2000–2016, CSCO 2000–2026, GLD 2011–2024, GE 2000–2025 doğru yakalanıyor.
+- 144 formasyon, 128 sembol. **Kırılım sonrası getiri aynı hisselerin herhangi bir ayından iyi değil**:
+  12 ay medyan %12,7 (taban %11,4), 24 ay %18,6 (taban %21,9), 36 ay %29,0 (taban %34,5). İlk kırılımların yarısı
+  hedefe ulaşmadan başarısız oldu (69 başarısız / 65 hedef). Bu yüzden **AL sinyali ya da puana katkı yok**, yalnızca bilgi.
+
+## Bekleyen işler
+- BIST ve kripto için uzun vade verisi yok (Uzun düğmesi orada "bir sonraki analizde gelecek" der). BIST'te Yahoo .IS
+  verisi ~2000'den; istenirse aynı modül `piyasa2.py` akışına eklenebilir.
+- Gümüşün 1980'den bugüne serisi için Yahoo dışı bir kaynak gerekir (LBMA / FRED artık vermiyor).
+- `_liste.json` için ayrı bir liste ekranı yapılmadı (ör. "Uzun vadeli formasyonlar" kartı) — Tasarım koluna öneri.
+
+## Diğer kollara notlar
+- **Koordinatör**: Dokunduğum ortak dosyalar: `engine/run_all.sh` (mtf.py'den sonra 1 satır: `python uzun_vade.py ../docs/data`),
+  `docs/app.js` (TFS dizisine `['uv','Uzun','Long']`, setTF'de `if(k==='uv'){uvDraw(t);return}`, `uvDraw` işlevi `mapSpec`
+  açıklamasının hemen üstünde, chBtn'de `b.style.display=''`). APPV ve sw.js sürümünü artırmadım; yayında siz artırın.
+  Dal kol/koordinator (e31c423, APPV 67) üstüne kuruldu. Çalışma süresi: ~650 sembol haftalık indirme, 1–2 dk.
+- **Tasarım**: Uzun düğmesi ve açıklama kutusu mevcut `.tfb` / `.tfg` sınıflarını kullanıyor; görünümü istediğiniz gibi değiştirin.
+- **Algoritma**: Uzun vade kırılımı tek başına üstünlük vermedi (yukarıdaki sınama). Başka bir filtreyle (ör. SMA200, büyüme-trend)
+  birleşimi gece hipotezi olarak denenebilir; betik `/tmp`'deydi, `engine/uzun_vade.py` içindeki `tara()` yeterli.
