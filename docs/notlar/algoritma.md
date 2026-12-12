@@ -82,6 +82,26 @@ Kurallar: A trend200 [sert], **B dip: kapanış SMA200'ün %3 üstü / tepe: Bol
 - Hisse tepe bulgusu (RSI2>70 & SMA200 altı) 274 hisselik evrende **kayboldu** (60g fark −%0,07 / +%0,06). Tur 1'deki sonuç küçük evrenin şansıydı. Connors dip (RSI2<10 & SMA200 üstü) da sıfır.
 - Sonuç: B adayı tutarlı ama "çok iyi" değil; ileriye dönük gölge kayıtla izlenmesi önerildi.
 
+## Tur 4: fiyat dışı veri (13 Ara 2026 gecesi, erdem "daha iyisini araştır") — `makro.py`, `tara4.py`, `aile_topluluk.py`, `dogrula_issizlik.py`
+Yeni aileler. ABD: işsizlik + trend (büyüme-trend), BAA kredi farkı, faiz eğrisi (10y−3a), VIX ortalamaya göre, çoklu koşul oylaması.
+BIST: USDTRY momentumu ve trendi, S&P/EEM/dolar endeksi trendi, çoklu oylama. FRED verisi piyasa_yonu/data/fred.csv önbelleğinden, yayın gecikmeli (işsizlik 45 gün).
+- Tüm adaylar arasında yürüyen seçim makro eklenince **kötüleşti** (ABD %6,2-6,4). Aday sayısı arttıkça şanslıyı seçme hatası büyüyor.
+- Parametre yerine **aile topluluğu** (bir ailenin tüm parametrelerinin ortalaması) daha sağlam. Örneklem öncesi en iyi aile (faiz eğrisi) sonrasında vasat çıktı.
+  Buna karşılık **büyüme-trend ailesi** örneklem öncesinde de sonrasında da üst sırada (Sharpe 0,65 → 0,63-0,65).
+- **En iyi aday: büyüme-trend** (literatür: Philosophical Economics 2016). Merkez parametreler, ayar yok: tepe/çık = S&P SMA200 altında **ve** işsizlik 12 aylık ortalamasının üstünde;
+  dip/gir = fiyat SMA200 üstüne döner **ya da** işsizlik ortalamanın altına iner. Motor politikasıyla:
+| S&P 500 | yıllık | düşüş | Sharpe | 2001-13 | 2014-26 |
+|---|---|---|---|---|---|
+| Motor (dt_poz.SINAMA) | %7,6 | −%49 | 0,50 | %4,7 | %10,3 |
+| Büyüme-trend [motor politikası] | **%8,3** | **−%34** | **0,61** | %7,3 (−%21) | %9,3 (−%34) |
+| Al-tut | %6,7 | −%57 | 0,43 | %2,6 | %10,9 |
+  Diğer ABD endeksleri (2001-2026, al-tuta göre): Nasdaq %10,3/−%36/0,62 (al-tut %9,1/−%61/0,49), Dow %6,4/−%37/0,50 (%6,0/−%54/0,41),
+  Russell 2000 %6,4/−%43/0,41 (%6,8/−%60/0,39). 1950-1962 ve 1963-2000'de de al-tuttan iyi ya da eşit, düşüş hep daha küçük.
+  Zayıf yanı: 2014-2026'da getiri motordan 1 puan düşük, 2020 çöküşünden kaçmıyor (işsizlik gecikmeli). 2001-2026 günlerin %16'sında "çık" durumunda.
+  Bugünkü durum (11 Ara 2026): S&P SMA200'ün altında ama işsizlik (4,1) ortalamasının (4,27) altında → kural "içeride kal" diyor.
+- BIST: makro/kur filtreleri de örneklem dışında çalışmadı (örneklem öncesi/sonrası korelasyon −0,44 / topluluklarda −0,64: geçmişte iyi olan sonra kötü).
+  Hâlâ en iyi seçenek bist_kod sinyalleri + anahtar politikası.
+
 ## Bekleyen işler
 - ABD öneri (onay bekliyor): piyasa dip/tepe uyarısına 200 günlük ortalama filtresi eklemek (tepe: kapanış SMA200'ün altında; dip: SMA200'ün %2-3 üstüne dönüş).
 - BIST: bist_kod sinyalleri + anahtar politikasını ileriye dönük kayıtla izlemek; TL faizli çerçeve; hisse düzeyi (sektör/XU030) testleri.

@@ -64,7 +64,8 @@ def ozet(r, idx, ay):
     return o
 
 
-def calistir(piy):
+def calistir(piy, ek=None, ekle_teknik=True, on="t2"):
+    """ek: [(aile, params, fonksiyon, mk)] ek kural adayları (tur 4 makro)."""
     ay = AYAR[piy]; X = veri.yukle(piy); vx = X.get("vix")
     E = uzun_abd() if piy == "abd" else X["endeks"]
     E = E[E.index >= pd.Timestamp(ay["bas"]) - pd.Timedelta(days=420)].copy()
@@ -78,8 +79,10 @@ def calistir(piy):
         isim.append(ad); aile_.append(aile); pol_.append(pol); sut.append(r.astype(np.float32))
 
     t0 = time.time()
-    for aile, p in K.kombinasyonlar(vix_var=vx is not None):
-        try: dip, tepe = K.AILE[aile](E, vx=vx, **p)
+    gen = [(a, p, K.AILE[a], None) for a, p in K.kombinasyonlar(vix_var=vx is not None)] if ekle_teknik else []
+    if ek: gen += ek(E)
+    for aile, p, fn, mkk in gen:
+        try: dip, tepe = fn(E, vx=vx, mk=mkk, **p)
         except Exception as e: print("hata", aile, p, e); continue
         dip = np.nan_to_num(np.asarray(dip, float)).astype(bool); tepe = np.nan_to_num(np.asarray(tepe, float)).astype(bool)
         ad = K.ad(aile, p); sinyal[ad] = (dip, tepe)
@@ -135,9 +138,10 @@ def sabit(S):
     return M[:, i], f"{S['isim'][i]} [{S['pol'][i]}]", i
 
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("piyasa", choices=["abd", "bist"]); a = ap.parse_args(); piy = a.piyasa
-    os.makedirs(SON, exist_ok=True); S = calistir(piy); ay = S["ay"]; idx = S["idx"]; M = S["M"]
+def main(piy=None, ek=None, on="t2"):
+    if piy is None:
+        ap = argparse.ArgumentParser(); ap.add_argument("piyasa", choices=["abd", "bist"]); a = ap.parse_args(); piy = a.piyasa
+    os.makedirs(SON, exist_ok=True); S = calistir(piy, ek=ek); ay = S["ay"]; idx = S["idx"]; M = S["M"]
     satir = [dict(yontem="al-tut", **ozet(S["altut"], idx, ay))]
     for k, r in S["taban"].items(): satir.append(dict(yontem=k, **ozet(r, idx, ay)))
     r, ad, i_sabit = sabit(S); satir.append(dict(yontem="SABİT (öncesiyle seçilen tek kural)", secilen=ad, **ozet(r, idx, ay)))
@@ -145,8 +149,8 @@ def main():
     for yon, kk, pen, et in (("sharpe", 1, None, "YÜRÜYEN en iyi Sharpe"), ("ilk", 10, None, "YÜRÜYEN ilk 10 ortalaması"),
                              ("mar", 1, None, "YÜRÜYEN en iyi getiri/düşüş"), ("ilk", 10, 15, "YÜRÜYEN ilk 10, son 15 yıl")):
         r, kay = secim(S, yon, kk, pen); secimler[et] = kay; satir.append(dict(yontem=et, **ozet(r, idx, ay)))
-    Y = pd.DataFrame(satir); Y.to_csv(os.path.join(SON, f"{piy}_t2_ozet.csv"), index=False, float_format="%.3f")
-    pd.concat({k: v for k, v in secimler.items()}).to_csv(os.path.join(SON, f"{piy}_t2_secimler.csv"), float_format="%.3f")
+    Y = pd.DataFrame(satir); Y.to_csv(os.path.join(SON, f"{piy}_{on}_ozet.csv"), index=False, float_format="%.3f")
+    pd.concat({k: v for k, v in secimler.items()}).to_csv(os.path.join(SON, f"{piy}_{on}_secimler.csv"), float_format="%.3f")
     # tüm adayların örneklem öncesi ve sonrası Sharpe'ı (aşırı uydurma ölçüsü)
     tr = idx < pd.Timestamp(ay["oos"]); te = ~tr
     T = pd.DataFrame(dict(kural=S["isim"], aile=S["aile"], politika=S["pol"],
@@ -157,7 +161,7 @@ def main():
         eq = np.cumprod(1 + X, axis=0)
         T[f"{k}_yillik"] = 100 * (eq[-1] ** (252 / len(X)) - 1); T[f"{k}_mdd"] = 100 * (eq / np.maximum.accumulate(eq, axis=0) - 1).min(0)
         T[f"{k}_sharpe"] = X.mean(0) / X.std(0) * np.sqrt(252)
-    T.drop(columns="ort_w_yok").sort_values("once_sharpe", ascending=False).to_csv(os.path.join(SON, f"{piy}_t2_adaylar.csv"), index=False, float_format="%.3f")
+    T.drop(columns="ort_w_yok").sort_values("once_sharpe", ascending=False).to_csv(os.path.join(SON, f"{piy}_{on}_adaylar.csv"), index=False, float_format="%.3f")
     print(f"  korelasyon(örneklem öncesi Sharpe, sonrası Sharpe) = {np.corrcoef(np.nan_to_num(T.once_sharpe), np.nan_to_num(T.sonra_sharpe))[0,1]:.2f}")
     pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 80)
     print(Y.drop(columns=[c for c in Y if c == "secilen"]).to_string(float_format="%.2f"))
