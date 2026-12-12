@@ -10,7 +10,7 @@ concurrency: {group: opsiyon-veri, cancel-in-progress: false}
 jobs:
   cek:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with: {ref: kol/opsiyon}

@@ -16,15 +16,22 @@ def q(db,sql,tries=4):
         except Exception as e: print('istisna',e,file=sys.stderr)
         time.sleep(3*(i+1))
     return None
-def iv():
-    out=[]
+def iv(sure=45*60):
+    """Kaldığı yerden devam eder: mevcut iv.csv.gz'deki hisseleri yalnız son tarihten sonrasıyla günceller."""
+    p=os.path.join(V,'iv.csv.gz'); t0=time.time()
+    eski=pd.read_csv(p) if os.path.exists(p) else pd.DataFrame(columns=['date','t','iv','hv'])
+    son=eski.groupby('t').date.max().to_dict(); yeni=[]
     for t in EVREN:
-        n0=len(out)
-        for y in range(2019,2027):
-            rows=q('options',f"SELECT date,iv_current,hv_current FROM volatility_history WHERE act_symbol='{t}' AND date>='{y}-01-01' AND date<'{y+1}-01-01' ORDER BY date")
-            for r in rows or []: out.append((r['date'],t,r['iv_current'],r['hv_current']))
-        print(t,len(out)-n0,flush=True)
-    pd.DataFrame(out,columns=['date','t','iv','hv']).to_csv(os.path.join(V,'iv.csv.gz'),index=False)
+        if time.time()-t0>sure: print('süre doldu, kalanlar sonraki çalışmada'); break
+        bas=son.get(t,'2019-01-01'); n=0
+        for y in range(int(bas[:4]),2027):
+            lo=max(bas,f'{y}-01-01') if t in son else f'{y}-01-01'
+            rows=q('options',f"SELECT date,iv_current,hv_current FROM volatility_history WHERE act_symbol='{t}' AND date>'{lo}' AND date<'{y+1}-01-01' ORDER BY date") if t in son else \
+                 q('options',f"SELECT date,iv_current,hv_current FROM volatility_history WHERE act_symbol='{t}' AND date>='{lo}' AND date<'{y+1}-01-01' ORDER BY date")
+            for r in rows or []: yeni.append((r['date'],t,r['iv_current'],r['hv_current'])); n+=1
+        print(t,n,flush=True)
+    df=pd.concat([eski,pd.DataFrame(yeni,columns=['date','t','iv','hv'])]).drop_duplicates(['date','t']).sort_values(['t','date'])
+    df.to_csv(p,index=False); print('toplam',len(df),df.t.nunique(),'hisse')
 def earn():
     tabs=q('earnings','SHOW TABLES'); print('earnings tablolar',tabs)
     out=[]
@@ -34,4 +41,6 @@ def earn():
         for r in rows or []: out.append((r.get('date'),t,r.get('when')))
     pd.DataFrame(out,columns=['date','t','when']).to_csv(os.path.join(V,'earnings.csv.gz'),index=False); print('earnings',len(out))
 if __name__=='__main__':
-    os.makedirs(V,exist_ok=True); earn(); iv()
+    os.makedirs(V,exist_ok=True)
+    if not os.path.exists(os.path.join(V,'earnings.csv.gz')) or 'bilanco' in sys.argv: earn()
+    iv()
