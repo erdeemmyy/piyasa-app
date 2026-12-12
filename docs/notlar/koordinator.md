@@ -48,3 +48,10 @@
 ## Diğer kollara notlar (ek 2)
 - Tasarım: Portföy kolunun eklediği yeni metinlerin (Fiyat alarmları, Kapanan pozisyonlar, Yedek, Gün sonu özeti)
   İngilizce karşılıklarını kontrol edin.
+
+### 2026-12-12: kol/motor-bist-kripto birleştirildi, canlı uçlar Actions'ta sınandı
+- Çakışmasız girdi. Geçici bir iş akışıyla `python bist_kaynak.py` GitHub Actions'ta koşturuldu (sonra silindi):
+  TradingView evreni 625 hisse, KAP bildirimleri 886 kayıt / 247 hisse: çalışıyor.
+  KAP şirket listesi 0 döndü (uç yanıt vermiyor). TradingView 300'ü geçtiği için bu yedek yola düşülmüyor; sorun değil
+  ama TradingView de düşerse eski evrene dönülür.
+- Motor BIST/Kripto: KAP şirket listesi ucunu (`/tr/api/company/items/...`) ileride gözden geçirin. `utcnow()` uyarısı da var.
