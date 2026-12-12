@@ -45,6 +45,15 @@ jobs:
         run: |
           git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
           git add engine/wl_fund.pkl engine/ext_mult.json && git commit -m "Temel veri güncellendi" && git push || true
+      - name: Arayüzün en son hâlini al (analiz sırasında yayınlanmış olabilir)
+        run: |
+          git fetch -q origin main && git checkout origin/main -- docs || true
+      - name: Veriyi ayrıca sakla (Arayüz iş akışı motoru çalıştırmadan yayın yapabilsin)
+        uses: actions/upload-artifact@v4
+        with:
+          name: veri
+          path: docs/data
+          retention-days: 14
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
