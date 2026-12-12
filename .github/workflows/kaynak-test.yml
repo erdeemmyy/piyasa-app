@@ -1,0 +1,19 @@
+name: Canli site kontrolu (gecici)
+on:
+  push:
+    branches: ['kol/koordinator']
+    paths: ['.github/workflows/kaynak-test.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          U=https://erdeemmyy.github.io/piyasa-app
+          curl -fsS "$U/app.js?x=$RANDOM" | head -c 60; echo
+          curl -fsS "$U/sw.js?x=$RANDOM" | head -c 30; echo
+          curl -fsS -o /dev/null -w "index %{http_code}\n" "$U/"
+          curl -fsS -o /dev/null -w "bist-canli %{http_code}\n" "$U/bist-canli.js"
+          curl -fsS "$U/data/summary.json" | python3 -c "import json,sys;d=json.load(sys.stdin);print('summary built',d.get('built'),'rows',len(d.get('rows') or []))"
