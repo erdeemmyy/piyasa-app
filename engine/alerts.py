@@ -1,59 +1,181 @@
-# Portföy arka plan alarmı: GitHub Actions her 15 dk çalıştırır.
-# PORTFOLIO gizli değişkeni (secret) = {"topic": ntfy konusu, "pos": [...]}; SINCE = son başarılı çalışma (ISO).
-# Depo herkese açık olduğundan günlüğe HİSSE ADI YAZILMAZ; yalnız sayılar.
-import os, sys, io, json, contextlib, logging, datetime as dt
+# Portföy arka plan alarmı: GitHub Actions (alerts.yml) çalıştırır.
+# PORTFOLIO gizli değişkeni (secret) = {"topic": ntfy konusu, "pos": [...], "al": [...], "ozet": true}
+#   pos: {id,t,side,kind,entry,qty,stop,t1,t2,zones}   al: {id,t,p,yon:'ust'|'alt'} (pozisyondan bağımsız fiyat alarmı)
+# SINCE = son başarılı çalışmanın başlangıcı (ISO). STATE = durum dosyası (Actions cache'te durur, depoya yazılmaz).
+# Depo herkese açık olduğundan günlüğe ve durum dosyasına HİSSE ADI YAZILMAZ: yalnız sayılar ve özetler (hash).
+import os, sys, io, json, time, hashlib, contextlib, logging, datetime as dt
 import requests
 
-def main():
-    raw = os.environ.get('PORTFOLIO', '').strip()
-    if not raw:
-        print('PORTFOLIO secret yok – atlandı'); return
-    cfg = json.loads(raw); topic = cfg.get('topic'); pos = cfg.get('pos') or []
-    if not topic or not pos:
-        print('konu veya pozisyon yok'); return
-    now = dt.datetime.now(dt.timezone.utc)
-    try: since = dt.datetime.fromisoformat(os.environ.get('SINCE', '').replace('Z', '+00:00'))
-    except Exception: since = now - dt.timedelta(minutes=20)
-    since = max(since, now - dt.timedelta(minutes=90)) - dt.timedelta(minutes=5)   # en çok 90 dk geriye bak
-    tick = sorted({p['t'] for p in pos})
+LOOKBACK_MAX = dt.timedelta(hours=6)      # zamanlayıcı geciktiğinde en çok bu kadar geriye bak
+REARM = 0.015                             # seviyeden %1,5 uzaklaşınca alarm yeniden kurulur
+OZET_SAAT_UTC = 21                        # gün sonu özeti: hafta içi 21:00 UTC (TR 00:00) sonrası ilk çalışma
+STATE = os.environ.get('STATE', '.alarm_state.json')
+
+
+def h(topic, *parts):
+    return hashlib.sha256('|'.join([topic, *map(str, parts)]).encode()).hexdigest()[:16]
+
+
+def load_state():
+    try:
+        return json.load(open(STATE))
+    except Exception:
+        return {}
+
+
+def save_state(st):
+    with open(STATE, 'w') as f:
+        json.dump(st, f)
+
+
+def send(topic, title, msg, tags, prio):
+    """ntfy'ye gönder; 3 deneme. Başarısızsa False (alarm kurulu kalır, sonraki çalışmada tekrar denenir)."""
+    for i in range(3):
+        try:
+            r = requests.post('https://ntfy.sh/', json={'topic': topic, 'title': title, 'message': msg, 'tags': tags,
+                                                        'priority': prio}, timeout=15)
+            if r.ok:
+                return True
+        except Exception:
+            pass
+        time.sleep(2 * (i + 1))
+    return False
+
+
+def fmt(v):
+    return f'{v:,.2f}' if abs(v) >= 5 else f'{v:,.4f}'
+
+
+def levels(p):
+    L = p.get('side') != 'SHORT'
+    lv = []
+    if p.get('stop') is not None: lv.append(('stop', 'Stop', float(p['stop']), not L))
+    if p.get('t1') is not None: lv.append(('t1', 'Hedef 1', float(p['t1']), L))
+    if p.get('t2') is not None: lv.append(('t2', 'Hedef 2', float(p['t2']), L))
+    for i, z in enumerate(p.get('zones') or []):
+        if z is not None: lv.append((f'a{i}', f'Alım noktası A{i + 1}', float(z), not L))
+    return lv
+
+
+def frames(tick):
     logging.getLogger('yfinance').setLevel(logging.CRITICAL)
     import yfinance as yf
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-        df = yf.download(tick, period='5d', interval='5m', prepost=True, group_by='ticker', progress=False, auto_adjust=False, threads=True)
-    sent = 0; checked = 0
-    for p in pos:
-        t = p['t']
+        df = yf.download(tick, period='5d', interval='5m', prepost=True, group_by='ticker', progress=False,
+                         auto_adjust=False, threads=True)
+    out = {}
+    for t in tick:
         try:
             d = (df[t] if len(tick) > 1 else df).dropna(subset=['Close'])
         except Exception:
             continue
         if d.empty: continue
         idx = d.index.tz_convert('UTC') if d.index.tz is not None else d.index.tz_localize('UTC')
-        d = d.set_axis(idx)
-        before = d[d.index < since]; win = d[d.index >= since]
-        if win.empty or before.empty: continue
-        ref = float(before['Close'].iloc[-1]); hi = float(win['High'].max()); lo = float(win['Low'].min()); last = float(win['Close'].iloc[-1])
+        out[t] = d.set_axis(idx)
+    return out
+
+
+def check(v, up, before, win, armed, now_ts):
+    """Durumlu seviye kontrolü. armed: None (durum yok) | False (bildirildi) | kurulma zamanı (epoch sn).
+    Dönüş: (vuruldu mu, yeni durum)."""
+    last = float(win['Close'].iloc[-1])
+    if armed is None:                     # durum yok (ilk çalışma / önbellek silinmiş): yalnız pencere içi geçiş say
+        ref = float(before['Close'].iloc[-1]) if not before.empty else last
+        hit = (ref < v <= float(win['High'].max())) if up else (ref > v >= float(win['Low'].min()))
+        if hit: return True, False
+        return False, (now_ts if ((last < v) if up else (last > v)) else False)   # zaten geçilmişse kurma
+    if armed is False:                    # daha önce bildirildi: seviyeden yeterince uzaklaşınca yeniden kur
+        away = last < v * (1 - REARM) if up else last > v * (1 + REARM)
+        return False, (now_ts if away else False)
+    w = win[win.index >= dt.datetime.fromtimestamp(float(armed) - 300, dt.timezone.utc)]   # kurulmadan önceki mumlar sayılmaz
+    if w.empty: return False, armed
+    hit = float(w['High'].max()) >= v if up else float(w['Low'].min()) <= v
+    return (True, False) if hit else (False, armed)
+
+
+def main():
+    raw = os.environ.get('PORTFOLIO', '').strip()
+    if not raw:
+        print('PORTFOLIO secret yok – atlandı'); return 0
+    cfg = json.loads(raw); topic = cfg.get('topic'); pos = cfg.get('pos') or []; al = cfg.get('al') or []
+    if not topic or not (pos or al):
+        print('konu veya pozisyon/alarm yok'); return 0
+    now = dt.datetime.now(dt.timezone.utc)
+    try: since = dt.datetime.fromisoformat(os.environ.get('SINCE', '').replace('Z', '+00:00'))
+    except Exception: since = now - dt.timedelta(minutes=30)
+    since = max(since, now - LOOKBACK_MAX) - dt.timedelta(minutes=5)
+    st = load_state(); arm = st.setdefault('arm', {})
+    tick = sorted({p['t'] for p in pos} | {a['t'] for a in al})
+    F = frames(tick)
+    if tick and not F:
+        print('fiyat verisi alınamadı'); return 1
+    sent = fail = checked = 0
+    jobs = []   # (key, t, label, level, up, title, tags, prio, extra)
+    for p in pos:
+        for k, lab, v, up in levels(p):
+            tags = ['rotating_light'] if k == 'stop' else ['dart'] if k.startswith('t') else ['shopping_cart']
+            jobs.append((h(topic, p.get('id'), k, v), p['t'], lab, v, up, 5 if k == 'stop' else 4, tags, p))
+    for a in al:
+        if a.get('p') is None: continue
+        up = a.get('yon', 'ust') == 'ust'
+        jobs.append((h(topic, 'al', a.get('id'), a['p']), a['t'], 'Fiyat alarmı', float(a['p']), up, 4, ['bell'], None))
+    seen = set()
+    for key, t, lab, v, up, prio, tags, p in jobs:
+        seen.add(key)
+        d = F.get(t)
+        if d is None: continue
+        win = d[d.index >= since]; before = d[d.index < since]
+        if win.empty: continue
         checked += 1
-        L = p.get('side') != 'SHORT'
-        lv = []
-        if p.get('stop') is not None: lv.append(('Stop', p['stop'], not L))
-        if p.get('t1') is not None: lv.append(('Hedef 1', p['t1'], L))
-        if p.get('t2') is not None: lv.append(('Hedef 2', p['t2'], L))
-        for i, z in enumerate(p.get('zones') or []):
-            if z is not None: lv.append((f'Alım noktası A{i+1}', z, not L))
-        for lab, v, up in lv:
-            hit = (ref < v <= hi) if up else (ref > v >= lo)      # pencere içinde seviyeye ilk kez gelindi
-            if not hit: continue
-            e = p.get('entry'); pl = ((last / e - 1) * 100 * (1 if L else -1)) if e else None
-            msg = f"{t} {lab.lower()} {v:,.2f} seviyesine geldi · şimdi {last:,.2f}" + (f" · K/Z {pl:+.1f}%" if pl is not None else '')
-            tags = ['rotating_light'] if lab == 'Stop' else ['dart'] if lab.startswith('Hedef') else ['shopping_cart']
-            try:
-                r = requests.post('https://ntfy.sh/', json={'topic': topic, 'title': f'{t} · {lab}', 'message': msg, 'tags': tags,
-                                                            'priority': 5 if lab == 'Stop' else 4}, timeout=15)
-                sent += r.ok
-            except Exception:
-                pass
-    print(f'pozisyon {len(pos)} · kontrol {checked} · bildirim {sent}')
+        hit, new_arm = check(v, up, before, win, arm.get(key), now.timestamp())
+        if hit:
+            last = float(win['Close'].iloc[-1]); e = (p or {}).get('entry')
+            pl = ((last / e - 1) * 100 * (-1 if p.get('side') == 'SHORT' else 1)) if e else None
+            ad = t.replace('.IS', '')
+            yon = '' if p else (' (yukarı)' if up else ' (aşağı)')
+            msg = f"{ad} {lab[0].lower() + lab[1:]}{yon} {fmt(v)} seviyesine geldi · şimdi {fmt(last)}" + (f" · K/Z {pl:+.1f}%" if pl is not None else '')
+            if send(topic, f'{ad} · {lab}', msg, tags, prio): sent += 1
+            else: fail += 1; new_arm = arm.get(key) or since.timestamp()   # gönderilemedi: kurulu kalsın, sonra tekrar
+        arm[key] = new_arm
+    for k in [k for k in arm if k not in seen]:      # silinen pozisyon/alarmların durumu
+        del arm[k]
+    # gün sonu özeti (hafta içi, günde bir)
+    oz = ''
+    if cfg.get('ozet', True) and pos and now.weekday() < 5 and now.hour >= OZET_SAAT_UTC:
+        day = now.date().isoformat()
+        if st.get('ozet') != h(topic, day):
+            txt = summary(pos, F)
+            if txt and send(topic, 'Portföy · gün sonu', txt, ['bar_chart'], 3):
+                st['ozet'] = h(topic, day); oz = ' · özet gönderildi'
+    save_state(st)
+    print(f'pozisyon {len(pos)} · alarm {len(al)} · kontrol {checked} · bildirim {sent} · hata {fail}{oz}')
+    return 1 if fail else 0
+
+
+def summary(pos, F):
+    """Para birimine göre toplam K/Z ve günlük değişim; en iyi/kötü pozisyon."""
+    tot = {}; rows = []
+    for p in pos:
+        d = F.get(p['t']); e = p.get('entry')
+        if d is None or not e: continue
+        last = float(d['Close'].iloc[-1]); sg = -1 if p.get('side') == 'SHORT' else 1
+        days = sorted({i.date() for i in d.index})
+        prev = d[d.index.date < days[-1]] if len(days) > 1 else d.iloc[:0]
+        pc = float(prev['Close'].iloc[-1]) if not prev.empty else None
+        r = (last / e - 1) * 100 * sg
+        rows.append((r, p['t'].replace('.IS', '')))
+        q = p.get('qty')
+        if q:
+            cu = '₺' if p['t'].endswith('.IS') else '$'
+            T = tot.setdefault(cu, [0.0, 0.0, 0.0])
+            T[0] += e * q; T[1] += (last - e) * q * sg
+            if pc: T[2] += (last - pc) * q * sg
+    if not rows: return ''
+    rows.sort()
+    parts = [f"{cu} K/Z {v[1]:+,.0f} ({v[1] / v[0] * 100:+.1f}%) · bugün {v[2]:+,.0f}" for cu, v in tot.items() if v[0]]
+    parts.append(f"En iyi {rows[-1][1]} {rows[-1][0]:+.1f}% · en kötü {rows[0][1]} {rows[0][0]:+.1f}%")
+    return '\n'.join(parts)
+
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
