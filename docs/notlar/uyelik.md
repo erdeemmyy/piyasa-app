@@ -20,3 +20,6 @@
 ## Diğer kollara notlar
 - Koordinatör: `docs/app.js` üyelik bölümüne (gate, loadMembers, membersHTML, bindOwner) ve `setHTML` sonuna (Veriyi yenile düğmesinin hemen üstü) dokundum; `bindPF();bindOwner();` satırına bir çağrı ekledim. kol/portfoy ve kol/tasarim da APPV 66; birleştirirken tek numaraya çekin.
 - Paket (piyasa.yml untar) `docs/owner.json`'ı ezmemeli; bu dosya artık çalışma verisi (onay listesi). Pakete koymayın.
+
+## 2026-12-13 düzeltme (APPV 68)
+- Telefonda GitHub anahtarı (ghtok) kayıtlıysa üyelik ekranı artık açılışta onu sessizce dener ve sahibi otomatik yönetici sayar; sahibi kendi uygulamasının dışında kalmaz.
