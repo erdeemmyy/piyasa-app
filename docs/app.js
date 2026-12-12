@@ -1,5 +1,5 @@
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='67',APPN='Pusula';
+const APPV='68',APPN='Pusula';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -1016,6 +1016,7 @@ const mSt=h=>(OWNER?.ban||[]).includes(h)?'ban':(OWNER?.onay&&!(OWNER?.ok||[]).i
 function pingOpen(me){const d=new Date().toISOString().slice(0,10);if(store.get('mPing','')===d)return;sendMember({type:'acilis',name:me.name||'',email:me.email,ts:new Date().toISOString(),dev:(navigator.platform||'')+' · '+(navigator.language||'')}).then(ok=>{if(ok)store.set('mPing',d)})}
 async function gate(){const g=$('#gate');await loadOwner();
   const pend=store.get('memberPending',null);if(pend)sendMember(pend).then(ok=>{if(ok)store.set('memberPending',null)});
+  if(!isOwner()&&store.get('ghtok','')){try{await ownerCheck();store.set('ownerOK',true)}catch(e){}}
   if(!OWNER?.pk||OWNER.gate===false||isOwner()){g.hidden=true;return}
   const me=store.get('member',null);if(me){let st='ok';try{st=mSt(await mHash(me.email))}catch(e){}
     if(st==='ok'){g.hidden=true;pingOpen(me);return}
