@@ -65,3 +65,6 @@
 - kol/uyelik (kullanıcı yolu onayladı) alındı; sürüm 67'de tutuldu (app.js'te yalnız APPV satırı çakıştı, sw.js'te Tasarım'ın SHELL listesi korundu).
   Kontrol: owner.json'da `onay` yok, yani kayıt olan herkes hemen girer; sahibin telefonu `ownerSK` ya da Yönetici → GitHub
   anahtarı ile kapıyı geçer (Playwright ile denendi). `docs/owner.json` çalışma verisi: birleştirmeden önce hep main alınır, ezilmez.
+- kol/algoritma (büyüme-trend piyasa kuralı, yon.py bağlantısı) alındı, çakışma yok. FRED UNRATE'in Actions'tan
+  erişilebildiği geçici bir iş akışıyla doğrulandı (946 gözlem, kaynak "FRED"); erişilemezse fred.csv önbelleğine,
+  hesap hata verirse eski dip/tepe sinyaline düşüyor.
