@@ -1,18 +1,21 @@
 """Şirket tanıtımı (ne iş yapar): Yahoo Finance şirket profili (assetProfile: iş özeti, sektör, alt sektör, çalışan sayısı, web sitesi, merkez).
 Kullanım: python profil.py <docs/data> [dakika]
 - Önbellek: profil.json (hisse başına bir kez çekilir, 180 günde bir yenilenir). Her çalışmada süre yettiği kadar yeni hisse eklenir:
-  önce ABD ana liste, sonra BIST, sonra diğer ABD hisseleri.
-- Sonuç her hissenin detay dosyasına (t/<KOD>.json) 'prof' alanı olarak yazılır. Kripto için profil çekilmez.
+  önce ABD ana liste, sonra BIST, sonra kripto, sonra diğer ABD hisseleri.
+- Sonuç her hissenin/coinin detay dosyasına (t/<KOD>.json) 'prof' alanı olarak yazılır (ABD, BIST, kripto). Kriptoda Yahoo metninin eskiyen sayıları atılır.
 - Özet Yahoo'da İngilizcedir; uygulama Türkçe modda açılışta çevirir. Günlüğe sembol yazılmaz, yalnızca sayılar.
 - Yahoo yoğun indirmeden sonra yanıt vermeyebilir: ilk 24 istek boş dönerse 20 sn ve 60 sn bekleyip daha az iş parçacığıyla yeniden dener.
 - Önbellek dosyası satır başına bir hisse yazılır (geçerli JSON), böylece günlük küçük değişiklikler git'te küçük fark üretir.
 Tohumlama: python profil.py --tohum [dakika] → detay dosyası beklemeden SEC şirket listesindeki tüm ABD hisseleri ve BIST evreni önbelleğe alınır."""
-import os, sys, json, time, glob, datetime as dt
+import os, sys, re, json, time, glob, datetime as dt
+KRIPTO_ESKI=re.compile(r'(?i)current supply|last known price|traded over the last|active market|circulating supply|market cap|more information can be found')
 HERE=os.path.dirname(os.path.abspath(__file__)); FN=os.path.join(HERE,'profil.json')
 def cek(t):
     import yfinance as yf
     i=yf.Ticker(t).info or {}
     oz=(i.get('longBusinessSummary') or i.get('description') or '').strip()
+    if i.get('quoteType')=='CRYPTOCURRENCY':      # Yahoo'nun kripto metnindeki eskiyen sayıları (arz, son fiyat, hacim) at
+        oz=' '.join(c for c in re.split(r'(?<=[.!?])\s+(?=[A-Z])',oz) if not KRIPTO_ESKI.search(c)).strip()
     if not oz and not i.get('sector') and not i.get('longName') and not i.get('shortName'): raise ValueError('boş yanıt')
     g=lambda k:(str(i.get(k)).strip() if i.get(k) not in (None,'') else None)
     c=i.get('fullTimeEmployees')
@@ -31,11 +34,12 @@ def tohum(DK):
     son=time.time()+60*DK; bugun=str(dt.date.today())
     try: C=json.load(open(FN))
     except Exception: C={}
+    T=[]; sys.path.insert(0,HERE)
+    for pz in ('bist','kripto'):        # BIST: Yahoo tarayıcısından tüm hisseler (GitHub'da ~600), kripto: evren
+        try: import pazar; E=list(pazar.evren(pz,HERE)[0]); T+=E; print(' ',pz,'evreni',len(E))
+        except Exception as e: print(' ',pz,'evreni alınamadı',type(e).__name__)
     J=json.load(open(os.path.join(HERE,'cik_all.json')))
-    T=[v['ticker'].upper().replace('.','-') for _,v in sorted(J.items(),key=lambda x:int(x[0]))]
-    try:
-        sys.path.insert(0,HERE); import pazar; T+=list(pazar.evren('bist',HERE)[0])
-    except Exception as e: print('  BIST evreni alınamadı',type(e).__name__)
+    T+=[v['ticker'].upper().replace('.','-') for _,v in sorted(J.items(),key=lambda x:int(x[0]))]
     T=[t for t in dict.fromkeys(T) if t not in C]; print('tohum: önbellekte',len(C),'· çekilecek',len(T))
     from concurrent.futures import ThreadPoolExecutor
     def bir(t):
@@ -62,13 +66,14 @@ def main():
     try: C=json.load(open(FN))
     except Exception: C={}
     dos={}      # sembol -> detay dosyası
-    for kl in ('','bist'):
+    for kl in ('','bist','kripto'):
         for f in glob.glob(os.path.join(KOK,kl,'t','*.json')): dos[os.path.basename(f)[:-5]]=f
     ana=[]
     try: ana=[r['t'] for r in json.load(open(os.path.join(KOK,'summary.json')))['rows']]
     except Exception: pass
     eski=lambda t:(t not in C) or (bugun-dt.date.fromisoformat(C[t].get('t','2000-01-01'))).days>(180 if C[t].get('oz') else 30)
-    sira=[t for t in ana if t in dos]+sorted(t for t in dos if t.endswith('.IS'))+sorted(t for t in dos if not t.endswith('.IS') and t not in set(ana))
+    kr=lambda t:t.endswith('-USD')
+    sira=[t for t in ana if t in dos]+sorted(t for t in dos if t.endswith('.IS'))+sorted(t for t in dos if kr(t))+sorted(t for t in dos if not t.endswith('.IS') and not kr(t) and t not in set(ana))
     sira=[t for t in dict.fromkeys(sira) if eski(t)]
     yeni=hata=0
     if sira:
