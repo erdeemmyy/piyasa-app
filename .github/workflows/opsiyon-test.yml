@@ -1,0 +1,29 @@
+name: Opsiyon erisim testi (gecici)
+on:
+  push:
+    branches: [kol/opsiyon]
+    paths: ['.github/workflows/opsiyon-test.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q yfinance requests
+      - name: Yahoo opsiyon zinciri
+        run: python engine/opsiyon/tara.py SPY AAPL NVDA TSLA JPM && head -c 1500 opsiyon.json
+      - name: DoltHub gecmis IV veritabani
+        run: |
+          B="https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master?q="
+          curl -s "${B}SHOW%20TABLES" | head -c 800; echo
+          curl -s "${B}SELECT%20MIN(date),MAX(date),COUNT(*)%20FROM%20volatility_history%20WHERE%20act_symbol%3D'AAPL'" | head -c 800; echo
+          curl -s "${B}SELECT%20MAX(date),COUNT(DISTINCT%20act_symbol)%20FROM%20option_chain%20WHERE%20date%3E'2026-11-01'" | head -c 800; echo
+          curl -s "${B}SELECT%20*%20FROM%20volatility_history%20WHERE%20act_symbol%3D'AAPL'%20ORDER%20BY%20date%20DESC%20LIMIT%202" | head -c 1200; echo
+      - name: CBOE ucretsiz gecmis
+        run: |
+          curl -s -o /dev/null -w "cboe vix hist %{http_code}\n" https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv
+          curl -s -o /dev/null -w "cboe delayed quotes %{http_code}\n" https://cdn.cboe.com/api/global/delayed_quotes/options/AAPL.json
