@@ -29,9 +29,52 @@ mevcut kuraldan geçmiş veride daha iyi olana kadar testler sürecek. İki piya
   Taban ABD: dt_poz sınaması + al-tut. Taban BIST: bist_kod modelinin örneklem dışı sinyalleri (aynı politika ile yeniden hesaplanır).
 - Hisse: dip sinyali sonrası 60g endekse göre getiri tüm günlerden yüksek, tepe sinyali sonrası düşük, iki yarıda da.
 
+## Gerçek veriyle sonuçlar (12 Ara 2026, piyasa-app ortamı, Yahoo erişimi var)
+Veri: ABD ^GSPC 1962-2026 + 109 izleme listesi hissesi; BIST XU100 2006-2026 + 168 hisse, hepsi USD. Nakit getirisi 0, %0,1 maliyet, işlem t+1.
+Tur 2 (`tara2.py`): 11 aile (yeni: trend/SMA seviyesi, ortalama kesişimi, momentum), 7 pozisyon politikası, çapraz dip×tepe ile
+**ABD 11.684, BIST 11.328 aday**. Kurallar yalnız geçmişle seçilir; ABD'de 2001-2026, BIST'te 2012-2026 tamamen örneklem dışı.
+`hizli.py` motorun dt_poz.politika'sının numba kopyası (30/30 rastgele testte birebir aynı).
+
+### ABD (S&P 500, örneklem dışı 2001-2026)
+| | yıllık | en büyük düşüş | Sharpe | 2001-13 yıllık | 2014-26 yıllık |
+|---|---|---|---|---|---|
+| Motor (dt_poz.SINAMA) | %7,6 | −%49 | 0,50 | %4,7 | %10,3 |
+| Al-tut | %6,7 | −%57 | 0,43 | %2,6 | %10,9 |
+| **Yürüyen seçim, getiri/düşüş ölçütü** | **%7,7** | **−%34** | **0,59** | %5,1 (−%25) | %10,3 (−%34) |
+| Yürüyen seçim, en iyi Sharpe | %7,6 | −%41 | 0,54 | %4,9 | %10,3 |
+| Yürüyen, ilk 10 ortalaması | %6,3 | −%41 | 0,48 | %4,1 | %8,5 |
+| Sabit (2000'e kadarki en iyi tek kural) | %2,0 | −%56 | 0,20 | −%0,6 | %4,5 |
+| trend(SMA200, %2 tampon) + motor politikası | ≈%6,8 | −%21 | 0,63 | %5,9 | %7,7 |
+- Yürüyen seçimin seçtiği kural: 2002-2011 "kapanış 200 günlük ortalamanın altında = tepe/çık", 2012'den beri
+  "dip: kapanış SMA200'ün %3 üstünde / tepe: Bollinger(20,2) üst bandı aşıldı, anahtar politikası (tepede nakde, dipte tam)".
+- Yorum: getiri motorla **aynı**, düşüş belirgin **daha küçük** (−%34'e karşı −%49), Sharpe 0,59'a karşı 0,50. 2014-2026'da getiri eşit, ilk yarıda biraz iyi.
+  Kazancın kaynağı 200 günlük trend filtresi (literatürde bilinen, Faber 2007). SMA200 türevlerinin hepsi örneklem dışı Sharpe 0,55-0,63 verdi: sağlam bir bulgu, ama getiri artırmıyor, riski azaltıyor.
+- Uyarı: 4 seçim yönteminden en iyisini rapor etmek de küçük bir seçim yanlılığı. Sabit tek kural seçimi tamamen başarısız (en iyi görünen çapraz kural geleceği taşımadı).
+  Örneklem öncesi ve sonrası Sharpe korelasyonu 0,53 (ABD'de kurallar kısmen kalıcı).
+- Hisseler (tur 1, 109 hisse, hayatta kalma yanlılığı var): dip sinyallerinin hiçbiri endekse göre fazla getiri vermedi. Tek tutarlı bulgu tepe tarafında:
+  **RSI(2) > 70 iken fiyat 200 günlük ortalamanın altındaysa** (düşüş trendinde tepki yükselişi) sonraki 60 gün endeksten −%2,8 / −%2,7 kötü (iki yarıda da).
+
+### BIST (XU100, USD, örneklem dışı 2012-2026)
+| | yıllık | en büyük düşüş | Sharpe | 2012-18 | 2019-26 |
+|---|---|---|---|---|---|
+| Al-tut | −%1,6 | −%76 | 0,09 | −%6,1 | %2,5 |
+| Taban: bist_kod sinyalleri + motor politikası | −%1,9 | −%76 | 0,07 | −%6,0 | %1,9 |
+| bist_kod sinyalleri + anahtar politikası | %3,3 | −%63 | 0,26 | −%1,6 | %7,8 |
+| Yürüyen seçimler (4 yöntem) | −%6,1 … −%0,7 | −%46 … −%67 | −0,32 … 0,02 | | |
+- Yorum: **teknik kuralların hiçbiri BIST endeksinde örneklem dışında işe yaramadı.** Örneklem öncesi en iyi kurallar sonrasında en kötüler arasında
+  (Sharpe korelasyonu −0,45). Mevcut bist_kod modelinden iyisi bulunamadı.
+- Tek olumlu ipucu: bist_kod'un kendi dip/tepe sinyalleri, motor politikası yerine basit anahtar politikasıyla (tepe uyarısında nakde, dip uyarısında tam) kullanılınca
+  iki yarıda da daha iyi. Ancak yalnız 3 politika denendi ve sonuca bakılarak seçildi: kanıt zayıf, ileriye dönük kayıtla doğrulanmalı.
+- USD çerçevesi: nakit = getirisiz dolar. TL mevduat faizini içeren bir çerçeve sonucu değiştirebilir (veri yok, denenmedi).
+
+### Karar
+Motor değiştirilmedi. ABD sonucu "aynı getiri, daha az düşüş" düzeyinde: sınırda, entegrasyon için kullanıcı onayı bekleniyor.
+BIST'te mevcut modelden iyisi yok.
+
 ## Bekleyen işler
-- **Gerçek veriyle ilk tam tur yapılmadı**: bu oturumun ağında Yahoo kapalı. Veri yolu kullanıcı kararını bekliyor
-  (GitHub Actions'ta çalıştırma ya da Yahoo izinli ortam).
+- ABD öneri (onay bekliyor): piyasa dip/tepe uyarısına 200 günlük ortalama filtresi eklemek (tepe: kapanış SMA200'ün altında; dip: SMA200'ün %2-3 üstüne dönüş).
+- BIST: bist_kod sinyalleri + anahtar politikasını ileriye dönük kayıtla izlemek; TL faizli çerçeve; hisse düzeyi (sektör/XU030) testleri.
+- Hisse tepe bulgusu (RSI2>70 & SMA200 altı) S&P 500 geniş evreninde, hayatta kalma yanlılığı olmadan doğrulanmalı.
 - Gece görevi: her gece tek hipotez seç, test et, sonucu bu dosyaya ekle. Kurulumu veri yolu netleşince.
 - Sıradaki hipotezler: (1) tf_an AL/BEKLE/ALMA eşiklerinin (±15) getiri ayrıştırması, (2) wl_analyze sınıflarının (SWING LONG, ALIM BÖLGESİNDE,
   TEKNİK OLUMLU, İZLE, ZAYIF/BEKLE) sonraki 20/60 gün getirisi, (3) yeni formasyon.py'deki ikili dip ve TOBO (kol/koordinator dalında).

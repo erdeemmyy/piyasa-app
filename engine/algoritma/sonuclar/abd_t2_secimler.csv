@@ -1,0 +1,105 @@
+,,yil,secilen,skor
+YÜRÜYEN en iyi Sharpe,0,2001,"DIP trend(n=100,t=0.03) + TEPE rsi(n=9,lo=20,hi=65,trend=0) [sert]",0.052
+YÜRÜYEN en iyi Sharpe,1,2002,"DIP trend(n=100,t=0.03) + TEPE rsi(n=9,lo=30,hi=65,trend=0) [sert]",0.048
+YÜRÜYEN en iyi Sharpe,2,2003,"DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=5,hi=75,trend=200) [anahtar0]",0.044
+YÜRÜYEN en iyi Sharpe,3,2004,"DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=30,hi=75,trend=200) [anahtar0]",0.045
+YÜRÜYEN en iyi Sharpe,4,2005,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.046
+YÜRÜYEN en iyi Sharpe,5,2006,"DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=20,hi=75,trend=200) [anahtar0]",0.045
+YÜRÜYEN en iyi Sharpe,6,2007,"DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=25,hi=75,trend=200) [anahtar0]",0.046
+YÜRÜYEN en iyi Sharpe,7,2008,"DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=20,hi=75,trend=200) [anahtar0]",0.045
+YÜRÜYEN en iyi Sharpe,8,2009,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.044
+YÜRÜYEN en iyi Sharpe,9,2010,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN en iyi Sharpe,10,2011,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN en iyi Sharpe,11,2012,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.043
+YÜRÜYEN en iyi Sharpe,12,2013,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.044
+YÜRÜYEN en iyi Sharpe,13,2014,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN en iyi Sharpe,14,2015,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.046
+YÜRÜYEN en iyi Sharpe,15,2016,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN en iyi Sharpe,16,2017,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN en iyi Sharpe,17,2018,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.046
+YÜRÜYEN en iyi Sharpe,18,2019,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.044
+YÜRÜYEN en iyi Sharpe,19,2020,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.046
+YÜRÜYEN en iyi Sharpe,20,2021,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.044
+YÜRÜYEN en iyi Sharpe,21,2022,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN en iyi Sharpe,22,2023,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.043
+YÜRÜYEN en iyi Sharpe,23,2024,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.044
+YÜRÜYEN en iyi Sharpe,24,2025,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN en iyi Sharpe,25,2026,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN ilk 10 ortalaması,0,2001,"DIP trend(n=100,t=0.03) + TEPE rsi(n=9,lo=20,hi=65,trend=0) [sert] | DIP trend(n=100,t=0.03) + TEPE rsi(n=9,lo=25,hi=65,trend=0) [sert] | DIP trend(n=100,t=0.03) + TEPE rsi(n=9,lo=30,hi=65,trend=0) [sert]",0.052
+YÜRÜYEN ilk 10 ortalaması,1,2002,"DIP trend(n=100,t=0.03) + TEPE rsi(n=9,lo=30,hi=65,trend=0) [sert] | DIP trend(n=100,t=0.03) + TEPE rsi(n=9,lo=35,hi=65,trend=0) [sert] | DIP trend(n=100,t=0.03) + TEPE rsi(n=9,lo=5,hi=65,trend=0) [sert]",0.048
+YÜRÜYEN ilk 10 ortalaması,2,2003,"DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=5,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=10,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=15,hi=75,trend=200) [anahtar0]",0.044
+YÜRÜYEN ilk 10 ortalaması,3,2004,"DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=30,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=20,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=25,hi=75,trend=200) [anahtar0]",0.045
+YÜRÜYEN ilk 10 ortalaması,4,2005,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=10,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=5,hi=75,trend=200) [anahtar0]",0.046
+YÜRÜYEN ilk 10 ortalaması,5,2006,"DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=20,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=25,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=30,hi=75,trend=200) [anahtar0]",0.045
+YÜRÜYEN ilk 10 ortalaması,6,2007,"DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=25,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=35,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=30,hi=75,trend=200) [anahtar0]",0.046
+YÜRÜYEN ilk 10 ortalaması,7,2008,"DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=20,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=25,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=35,hi=75,trend=200) [anahtar0]",0.045
+YÜRÜYEN ilk 10 ortalaması,8,2009,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=5,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=15,hi=75,trend=200) [anahtar0]",0.044
+YÜRÜYEN ilk 10 ortalaması,9,2010,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=15,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=5,hi=75,trend=200) [anahtar0]",0.045
+YÜRÜYEN ilk 10 ortalaması,10,2011,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=15,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=10,hi=75,trend=200) [anahtar0]",0.045
+YÜRÜYEN ilk 10 ortalaması,11,2012,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.043
+YÜRÜYEN ilk 10 ortalaması,12,2013,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.044
+YÜRÜYEN ilk 10 ortalaması,13,2014,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN ilk 10 ortalaması,14,2015,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.046
+YÜRÜYEN ilk 10 ortalaması,15,2016,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN ilk 10 ortalaması,16,2017,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN ilk 10 ortalaması,17,2018,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.046
+YÜRÜYEN ilk 10 ortalaması,18,2019,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.044
+YÜRÜYEN ilk 10 ortalaması,19,2020,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.046
+YÜRÜYEN ilk 10 ortalaması,20,2021,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.044
+YÜRÜYEN ilk 10 ortalaması,21,2022,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN ilk 10 ortalaması,22,2023,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.043
+YÜRÜYEN ilk 10 ortalaması,23,2024,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.044
+YÜRÜYEN ilk 10 ortalaması,24,2025,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN ilk 10 ortalaması,25,2026,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.045
+YÜRÜYEN en iyi getiri/düşüş,0,2001,"DIP trend(n=200,t=0.0) + TEPE rsi(n=9,lo=30,hi=65,trend=0) [sert]",0.436
+YÜRÜYEN en iyi getiri/düşüş,1,2002,"trend(n=200,t=0.0) [sert]",0.291
+YÜRÜYEN en iyi getiri/düşüş,2,2003,"trend(n=200,t=0.0) [sert]",0.257
+YÜRÜYEN en iyi getiri/düşüş,3,2004,"trend(n=200,t=0.0) [sert]",0.272
+YÜRÜYEN en iyi getiri/düşüş,4,2005,"trend(n=200,t=0.0) [sert]",0.269
+YÜRÜYEN en iyi getiri/düşüş,5,2006,"trend(n=200,t=0.0) [sert]",0.263
+YÜRÜYEN en iyi getiri/düşüş,6,2007,"trend(n=200,t=0.0) [sert]",0.263
+YÜRÜYEN en iyi getiri/düşüş,7,2008,"trend(n=200,t=0.0) [sert]",0.253
+YÜRÜYEN en iyi getiri/düşüş,8,2009,"trend(n=200,t=0.0) [sert]",0.247
+YÜRÜYEN en iyi getiri/düşüş,9,2010,"trend(n=200,t=0.0) [sert]",0.253
+YÜRÜYEN en iyi getiri/düşüş,10,2011,"trend(n=200,t=0.0) [sert]",0.253
+YÜRÜYEN en iyi getiri/düşüş,11,2012,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.246
+YÜRÜYEN en iyi getiri/düşüş,12,2013,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.249
+YÜRÜYEN en iyi getiri/düşüş,13,2014,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.261
+YÜRÜYEN en iyi getiri/düşüş,14,2015,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.262
+YÜRÜYEN en iyi getiri/düşüş,15,2016,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.257
+YÜRÜYEN en iyi getiri/düşüş,16,2017,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.257
+YÜRÜYEN en iyi getiri/düşüş,17,2018,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.263
+YÜRÜYEN en iyi getiri/düşüş,18,2019,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.254
+YÜRÜYEN en iyi getiri/düşüş,19,2020,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.263
+YÜRÜYEN en iyi getiri/düşüş,20,2021,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.262
+YÜRÜYEN en iyi getiri/düşüş,21,2022,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.270
+YÜRÜYEN en iyi getiri/düşüş,22,2023,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.256
+YÜRÜYEN en iyi getiri/düşüş,23,2024,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.259
+YÜRÜYEN en iyi getiri/düşüş,24,2025,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.266
+YÜRÜYEN en iyi getiri/düşüş,25,2026,"DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.269
+"YÜRÜYEN ilk 10, son 15 yıl",0,2001,"rsi(n=2,lo=5,hi=65,trend=0) [anahtar0] | rsi(n=2,lo=5,hi=65,trend=0) [anahtar50] | DIP trend(n=50,t=0.0) + TEPE bant(n=20,k=2.0,trend=0) [sert]",0.064
+"YÜRÜYEN ilk 10, son 15 yıl",1,2002,"dusus(n=252,d=0.3,m=20,u=0.5) [anahtar0] | dusus(n=63,d=0.2,m=20,u=0.3) [anahtar0] | dusus(n=252,d=0.3,m=5,u=0.5) [anahtar0]",0.064
+"YÜRÜYEN ilk 10, son 15 yıl",2,2003,"dusus(n=63,d=0.3,m=20,u=0.3) [anahtar0] | dusus(n=63,d=0.3,m=5,u=0.3) [anahtar0] | dusus(n=63,d=0.3,m=10,u=0.3) [anahtar0]",0.060
+"YÜRÜYEN ilk 10, son 15 yıl",3,2004,"dusus(n=63,d=0.3,m=20,u=0.3) [anahtar0] | dusus(n=63,d=0.3,m=10,u=0.3) [anahtar0] | dusus(n=63,d=0.3,m=5,u=0.3) [anahtar0]",0.060
+"YÜRÜYEN ilk 10, son 15 yıl",4,2005,"rsi(n=2,lo=10,hi=85,trend=0) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=35,hi=75,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=30,hi=75,trend=200) [anahtar0]",0.056
+"YÜRÜYEN ilk 10, son 15 yıl",5,2006,"rsi(n=2,lo=10,hi=85,trend=0) [anahtar0] | dusus(n=63,d=0.3,m=20,u=0.3) [anahtar0] | dusus(n=63,d=0.3,m=10,u=0.3) [anahtar0]",0.062
+"YÜRÜYEN ilk 10, son 15 yıl",6,2007,"rsi(n=2,lo=10,hi=85,trend=0) [anahtar0] | bant(n=20,k=1.5,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=20,hi=75,trend=200) [anahtar0]",0.062
+"YÜRÜYEN ilk 10, son 15 yıl",7,2008,"rsi(n=2,lo=10,hi=85,trend=0) [anahtar0] | rsi(n=2,lo=10,hi=70,trend=0) [anahtar0] | rsi(n=2,lo=10,hi=65,trend=0) [anahtar0]",0.063
+"YÜRÜYEN ilk 10, son 15 yıl",8,2009,"DIP trend(n=250,t=0.03) + TEPE bant(n=10,k=1.5,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE bant(n=10,k=1.5,trend=200) [anahtar0] | DIP trend(n=250,t=0.01) + TEPE rsi(n=5,lo=25,hi=75,trend=200) [anahtar0]",0.053
+"YÜRÜYEN ilk 10, son 15 yıl",9,2010,"DIP trend(n=250,t=0.03) + TEPE bant(n=10,k=1.5,trend=200) [anahtar0] | DIP trend(n=200,t=0.03) + TEPE bant(n=10,k=1.5,trend=200) [anahtar0] | bant(n=10,k=1.5,trend=200) [anahtar0]",0.059
+"YÜRÜYEN ilk 10, son 15 yıl",10,2011,"DIP trend(n=250,t=0.03) + TEPE bant(n=10,k=1.5,trend=200) [anahtar0] | DIP trend(n=200,t=0.03) + TEPE bant(n=10,k=1.5,trend=200) [anahtar0] | DIP trend(n=100,t=0.05) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.050
+"YÜRÜYEN ilk 10, son 15 yıl",11,2012,"DIP trend(n=100,t=0.05) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=100,t=0.05) + TEPE rsi(n=9,lo=25,hi=65,trend=0) [anahtar0] | DIP trend(n=100,t=0.05) + TEPE rsi(n=9,lo=20,hi=65,trend=0) [anahtar0]",0.047
+"YÜRÜYEN ilk 10, son 15 yıl",12,2013,"DIP trend(n=100,t=0.05) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=100,t=0.05) + TEPE rsi(n=9,lo=15,hi=65,trend=0) [anahtar0] | DIP trend(n=100,t=0.05) + TEPE rsi(n=9,lo=30,hi=65,trend=0) [anahtar0]",0.042
+"YÜRÜYEN ilk 10, son 15 yıl",13,2014,"DIP trend(n=100,t=0.05) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=100,t=0.05) + TEPE bant(n=10,k=1.5,trend=200) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=10,k=1.5,trend=200) [anahtar0]",0.045
+"YÜRÜYEN ilk 10, son 15 yıl",14,2015,"DIP trend(n=100,t=0.05) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | rsi(n=14,lo=25,hi=70,trend=200) [anahtar0] | rsi(n=5,lo=5,hi=80,trend=200) [anahtar0]",0.043
+"YÜRÜYEN ilk 10, son 15 yıl",15,2016,"DIP trend(n=100,t=0.05) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=100,t=0.05) + TEPE bant(n=10,k=1.5,trend=200) [anahtar0]",0.048
+"YÜRÜYEN ilk 10, son 15 yıl",16,2017,"DIP trend(n=100,t=0.05) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=250,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.049
+"YÜRÜYEN ilk 10, son 15 yıl",17,2018,"DIP trend(n=100,t=0.05) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=100,t=0.05) + TEPE bant(n=10,k=1.5,trend=200) [anahtar0] | DIP trend(n=200,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.055
+"YÜRÜYEN ilk 10, son 15 yıl",18,2019,"DIP trend(n=100,t=0.05) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=150,t=0.03) + TEPE rsi(n=9,lo=25,hi=65,trend=0) [anahtar0] | DIP trend(n=150,t=0.03) + TEPE rsi(n=9,lo=15,hi=65,trend=0) [anahtar0]",0.046
+"YÜRÜYEN ilk 10, son 15 yıl",19,2020,"DIP trend(n=150,t=0.02) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0] | DIP trend(n=150,t=0.03) + TEPE rsi(n=9,lo=20,hi=65,trend=0) [anahtar0] | DIP trend(n=150,t=0.03) + TEPE rsi(n=9,lo=15,hi=65,trend=0) [anahtar0]",0.047
+"YÜRÜYEN ilk 10, son 15 yıl",20,2021,"trend(n=100,t=0.05) [anahtar0] | trend(n=200,t=0.03) [anahtar0] | DIP trend(n=150,t=0.03) + TEPE bant(n=20,k=2.0,trend=0) [anahtar0]",0.046
+"YÜRÜYEN ilk 10, son 15 yıl",21,2022,"trend(n=100,t=0.05) [anahtar0] | trend(n=200,t=0.02) [sert] | trend(n=200,t=0.03) [anahtar0]",0.050
+"YÜRÜYEN ilk 10, son 15 yıl",22,2023,"trend(n=100,t=0.05) [anahtar0] | DIP trend(n=150,t=0.03) + TEPE rsi(n=9,lo=10,hi=65,trend=0) [anahtar0] | DIP trend(n=150,t=0.03) + TEPE rsi(n=9,lo=25,hi=65,trend=0) [anahtar0]",0.048
+"YÜRÜYEN ilk 10, son 15 yıl",23,2024,"rsi(n=5,lo=20,hi=65,trend=0) [motor_piyasa] | rsi(n=5,lo=20,hi=70,trend=0) [motor_piyasa] | rsi(n=5,lo=20,hi=65,trend=0) [sert]",0.054
+"YÜRÜYEN ilk 10, son 15 yıl",24,2025,"rsi(n=5,lo=20,hi=70,trend=0) [motor_piyasa] | rsi(n=5,lo=20,hi=65,trend=0) [motor_piyasa] | zigzag(thr=0.1) [motor_piyasa]",0.056
+"YÜRÜYEN ilk 10, son 15 yıl",25,2026,"rsi(n=5,lo=20,hi=65,trend=0) [motor_piyasa] | zigzag(thr=0.1) [motor_piyasa] | zigzag(thr=0.1) [sert]",0.056

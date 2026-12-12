@@ -83,9 +83,30 @@ def vix(df, vx=None, pdip=0.95, ptepe=0.05, sic=0.0, **_):
     return ((p >= pdip) & (s >= sic) & (v < v.shift())).values, (p <= ptepe).values      # korku doruğu: yüzdelik yüksek ve VIX geri dönmeye başladı
 
 
-AILE = dict(rsi=rsi, bant=bant, zatr=zatr, dusus=dusus, zigzag=zigzag, hacim=hacim, macd=macd, vix=vix)
+def trend(df, n=200, t=0.0, **_):
+    """Trend seviyesi: kapanış SMA(n)'nin t kadar altına inince tepe/çıkış, t kadar üstüne çıkınca dip/giriş (Faber 2007 tipi)."""
+    c = df.Close; m = c.rolling(n, min_periods=n).mean()
+    return (c > m * (1 + t)).values, (c < m * (1 - t)).values
+
+
+def macapraz(df, f=50, s=200, **_):
+    """Kısa/uzun ortalama kesişimi (altın / ölüm kesişimi), seviye olarak."""
+    c = df.Close; a = c.rolling(f, min_periods=f).mean(); b = c.rolling(s, min_periods=s).mean()
+    return (a > b).values, (a < b).values
+
+
+def momentum(df, n=252, e=0.0, **_):
+    """Zaman serisi momentumu (Moskowitz-Ooi-Pedersen 2012): n günlük getiri > e ise giriş, < -e ise çıkış."""
+    c = df.Close; r = c / c.shift(n) - 1
+    return (r > e).values, (r < -e).values
+
+
+AILE = dict(trend=trend, macapraz=macapraz, momentum=momentum, rsi=rsi, bant=bant, zatr=zatr, dusus=dusus, zigzag=zigzag, hacim=hacim, macd=macd, vix=vix)
 
 IZGARA = dict(
+    trend=dict(n=[50, 100, 150, 200, 250], t=[0.0, 0.01, 0.02, 0.03, 0.05]),
+    macapraz=dict(f=[10, 20, 50, 100], s=[50, 100, 150, 200, 250]),
+    momentum=dict(n=[63, 126, 189, 252], e=[0.0, 0.02, 0.05]),
     rsi=dict(n=[2, 3, 5, 9, 14, 21], lo=[5, 10, 15, 20, 25, 30, 35], hi=[65, 70, 75, 80, 85, 90, 95], trend=[0, 100, 200]),
     bant=dict(n=[10, 20, 40, 60], k=[1.5, 2.0, 2.5, 3.0], trend=[0, 200]),
     zatr=dict(n=[20, 50, 100, 200], z=[1.5, 2.0, 3.0, 4.0, 5.0, 6.0]),

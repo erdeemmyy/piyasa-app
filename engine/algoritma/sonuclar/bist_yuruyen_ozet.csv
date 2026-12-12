@@ -1,0 +1,4 @@
+kural,tam_yillik,tam_mdd,tam_sharpe,y1_yillik,y1_mdd,y1_sharpe,y2_yillik,y2_mdd,y2_sharpe
+YÜRÜYEN SEÇİM (örneklem dışı),0.599,-41.254,0.122,-2.103,-31.752,-0.043,1.531,-41.254,0.175
+al-tut (aynı dönem),-4.622,-68.257,-0.006,-6.119,-47.576,-0.132,-4.110,-61.579,0.028
+TABAN bist_kod modeli (aynı dönem),-4.956,-68.834,-0.037,-5.532,-44.377,-0.123,-4.761,-62.954,-0.014
