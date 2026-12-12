@@ -81,3 +81,7 @@
 - kol/motor-bist-kripto @ a56de78 (BIST canlı fiyat) alındı: index.html'e bist-canli.js script satırı, sw.js SHELL'e eklendi
   (sürüm 67 yayınlanmadığı için 67'de kaldı). fiyat-bist dalına yazan bot Arayüz/Piyasa'yı tetiklemez (ikisi de yalnız main push).
 - kol/uzun-vade (c8d42c4) alındı, çakışma yok; run_all.sh'e uzun_vade.py satırı (~1-2 dk). Sürüm 67'de.
+
+### 2026-12-13: 67 · Pusula yayınlandı
+- Kullanıcının "onaylı işler bitince yayınla" talimatıyla kol/koordinator → main. İçerik SURUMLER.md'de.
+- Dışarıda kalan (sonraki sürüm): Motor ABD liste sıkılaştırması, opsiyon, profil.
