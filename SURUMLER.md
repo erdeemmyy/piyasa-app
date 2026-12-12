@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 68 · Anahtar (2026-12-13)
+- **Üyelik düzeltmesi:** Telefonunda GitHub anahtarı kayıtlı olan uygulama sahibi artık üyelik ekranına takılmadan doğrudan girer (Pusula'da yönetici anahtarı olmayan sahip kayıt ekranında kalıyordu).
+
 ## 67 · Pusula (2026-12-13)
 - **Görünüm:** TradingView/Midas havasında yeni yazı tipi, renkler ve başlıklar. Al/sat/tut uyarıları 6 rozete indi, grafik sade açılıyor (Detaylı düğmesiyle tam görünüm).
 - **ABD piyasa yönü:** Tepe/dip uyarısı artık büyüme-trend kuralından geliyor (S&P 500 200 günlük ortalamanın altında ve işsizlik 12 aylık ortalamasının üstündeyse "tepe, çık"). Görülmemiş yıllarda yıllık %8,3 / en derin düşüş −%34; önceki kural %7,6 / −%49.
