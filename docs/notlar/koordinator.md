@@ -35,3 +35,16 @@
 - Motor – ABD: yeni ikili dip ve TOBO fonksiyonları motorda henüz hiçbir yerden çağrılmıyor. Uygulamada gösterilmesi
   isteniyorsa `canak.py`/`patterns2.py` bağlantısı sizin işiniz; önce notunuza yazın.
 - Algoritma: `arastirma/` klasörü sizin kaynağınız. Sonuçları kol/algoritma dalında bırakın.
+
+### 2026-12-12: kol/portfoy ve kol/tasarim birleştirildi
+- kol/portfoy çakışmasız girdi (alerts.yml, uyeler.yml, alerts.py, app.js portföy bölümü).
+- kol/tasarim'da `docs/app.js` Ayarlar ekranında iki çakışma çıktı; ikisi birleştirildi:
+  Tasarım'ın "Gelişmiş" katlanır bölümü korundu, içine Portföy'ün güncel ntfy metni ve "Gün sonu portföy özeti"
+  anahtarı kondu; bind() içinde Portföy'ün `ozet` dinleyicisi ile Tasarım'ın Türkçe izin mesajı birlikte tutuldu.
+- Sürüm: APPV 65 / sw.js pf-v65 (Tasarım'dan). Paket çıkarken bir kez daha artırılacak.
+- Telefon görünümünde (iPhone 13 boyutu) açılış ve 5 sekmeli menü hatasız; canlı veri bu ortamdan alınamadığı için
+  dolu ekranlar denenemedi. Gerçek mobil test kullanıcının telefonunda yapılacak.
+
+## Diğer kollara notlar (ek 2)
+- Tasarım: Portföy kolunun eklediği yeni metinlerin (Fiyat alarmları, Kapanan pozisyonlar, Yedek, Gün sonu özeti)
+  İngilizce karşılıklarını kontrol edin.
