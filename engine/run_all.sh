@@ -13,8 +13,8 @@ pip install -q openpyxl scipy joblib 'scikit-learn==1.9.1' 2>/dev/null || pip in
 python yon.py $CUT || echo "piyasa yönü hesaplanamadı, önbellek kullanılıyor"
 python app_build.py ../docs/data $CUT
 python mtf.py ../docs/data || echo "çoklu zaman dilimi verisi yazılamadı"
-python piyasa2.py bist ../docs/data $CUT 9 || echo "BIST paketi yazılamadı"
-python piyasa2.py kripto ../docs/data $CUT 9 || echo "kripto paketi yazılamadı"
+python piyasa2.py bist ../docs/data $CUT 22 || echo "BIST paketi yazılamadı"
+python piyasa2.py kripto ../docs/data $CUT 16 || echo "kripto paketi yazılamadı"
 python all_stocks.py ../docs/data $CUT || echo "tüm piyasa taraması yapılamadı"
 if [ -n "$GITHUB_ACTIONS" ]; then   # uzun vade listesi ve temel veri önbelleği kalıcı olsun
   git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"

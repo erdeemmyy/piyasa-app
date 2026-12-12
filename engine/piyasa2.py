@@ -61,7 +61,7 @@ def bars_json(df,intra):
 if __name__=='__main__':
     T=list(EV)
     HAC=(lambda d:float(d.Volume.iloc[-20:].mean())) if PZ=='kripto' else (lambda d:float((d.Close*d.Volume).iloc[-20:].mean()))   # Yahoo kripto hacmi zaten dolar cinsinden
-    if PZ=='kripto': A.MIN_HACIM=0
+    A.MIN_HACIM=0; LIKIT=1e6 if PZ=='kripto' else 1e7      # önceki eşik: kurulum ve uzun vade listeleri için korunur
     D=A.indir(T,T0+0.35*(SON-T0)); D={t:d for t,d in D.items() if HAC(d)>=P['min_hacim']}
     try:
         import yfinance as yf
@@ -77,9 +77,9 @@ if __name__=='__main__':
         q=en[en.index<CUT]; q3=float(q.Close.iloc[-1]/q.Close.iloc[-64]-1) if len(q)>64 else 0.0
     ordr=sorted(D,key=lambda t:-HAC(D[t]))
     WU,MU={},{}
-    try: WU,MU=A.indir_uzun(ordr,time.time()+min(150,0.15*(SON-time.time())))
+    try: WU,MU=A.indir_uzun(ordr,time.time()+min(300,0.15*(SON-time.time())))
     except Exception as ex: print('  uzun geçmiş indirilemedi:',type(ex).__name__)
-    H1=gunici(ordr,time.time()+min(240,0.25*(SON-time.time())),period='60d',interval='1h')
+    H1=gunici(ordr,time.time()+min(420,0.25*(SON-time.time())),period='60d',interval='1h')
     M15=gunici(ordr[:150],time.time()+min(90,0.10*(SON-time.time())),period='10d',interval='15m')
     nf=nt=0
     if PZ=='bist':
@@ -127,6 +127,7 @@ if __name__=='__main__':
     MIN_HEDEF={'gunluk':0.05,'haftalik':0.10,'aylik':0.10}; W={'gunluk':[],'haftalik':[],'aylik':[]}; ET={'gunluk':'1 saatlik','haftalik':'4 saatlik','aylik':'günlük'}
     for t,r in RW.items():
         if t==P['endeks'] and PZ=='bist': continue
+        if HAC(D[t])<LIKIT: continue      # işlem önerileri yalnızca sınamanın yapıldığı likit evrenden; az işlem görenler listede ve analizde kalır
         try:
             dd=TE.ind(D[t][D[t].index<CUT]); wk=TE.ind(dd.resample('W-FRI').agg(AG).dropna())
             h1=TE.ind(H1[t]) if t in H1 else None; h4=TE.ind(H1[t].resample('4h').agg(AG).dropna(subset=['Close'])) if t in H1 else None
@@ -210,7 +211,7 @@ if __name__=='__main__':
             import longterm
             longterm.P=os.path.join(HERE,'longterm_bist.json'); Rl={}
             for t,r in RW.items():
-                if t==P['endeks'] or r.get('close') is None: continue
+                if t==P['endeks'] or r.get('close') is None or HAC(D[t])<LIKIT: continue
                 c=D[t].Close; c=c[c.index<CUT]; q=r.get('pattern')
                 Rl[t]=dict(src='tarama',price=float(r['close']),fs=r.get('fs'),fd=dict(yoy=r.get('yoy')),s200=float(c.iloc[-200:].mean()) if len(c)>=200 else float('nan'),pats=[q] if q else [],
                            buys=[tuple(x) for x in (r.get('buys') or [])],sells=[tuple(x) for x in (r.get('sells') or [])],cls=r.get('cls'),tscore=r.get('tscore') or 0,stop=r.get('stop') or 0,pattern=q)

@@ -57,7 +57,7 @@ def kesif(pz):
     try:
         if pz=='bist':
             import yfinance as yf
-            for o in range(0,1000,250):
+            for o in range(0,1500,250):
                 r=yf.screen(yf.EquityQuery('eq',['region','tr']),offset=o,size=250,sortField='dayvolume',sortAsc=False); q=r.get('quotes') or []
                 for x in q:
                     s_=x.get('symbol') or ''
@@ -66,19 +66,29 @@ def kesif(pz):
         else:
             from yfinance.data import YfData
             d=YfData()
-            for o in range(0,750,250):
-                body=dict(offset=o,size=250,sortField='intradaymarketcap',sortType='DESC',quoteType='CRYPTOCURRENCY',userId='',userIdType='guid',
-                          query=dict(operator='and',operands=[dict(operator='eq',operands=['currency','USD']),dict(operator='eq',operands=['exchange','CCC'])]))
-                r=d.post('https://query1.finance.yahoo.com/v1/finance/screener',data=_j.dumps(body,separators=(',',':')),params={'corsDomain':'finance.yahoo.com','formatted':'false','lang':'en-US','region':'US'})
-                q=((r.json().get('finance') or {}).get('result') or [{}])[0].get('quotes') or []
+            def al(q):
                 for x in q:
                     s_=x.get('symbol') or ''; nm=(x.get('shortName') or x.get('name') or '').replace(' USD','')
                     if not s_.endswith('-USD') or ad(s_).upper() in SABIT_PARA or re.search(r'(?i)wrapped|staked|bridged|\bUSD\b|stablecoin',nm): continue
                     p=x.get('regularMarketPrice')
                     if isinstance(p,(int,float)) and 0.985<p<1.015 and re.search(r'(?i)usd|dollar',s_+nm): continue
                     out[s_]=nm
+            try:      # 2. yol: Yahoo'nun hazır "tüm kripto paralar" listesi
+                for o in range(0,2000,250):
+                    r=d.get('https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved',params={'scrIds':'all_cryptocurrencies_us','count':250,'start':o,'formatted':'false','lang':'en-US','region':'US'})
+                    q=((r.json().get('finance') or {}).get('result') or [{}])[0].get('quotes') or []; al(q)
+                    if len(q)<250: break
+            except Exception as e: print('  kripto hazır liste alınamadı:',type(e).__name__)
+            print('  kripto keşif (hazır liste):',len(out))
+            for o in range(0,2000,250):
+                body=dict(offset=o,size=250,sortField='intradaymarketcap',sortType='DESC',quoteType='CRYPTOCURRENCY',userId='',userIdType='guid',
+                          query=dict(operator='and',operands=[dict(operator='eq',operands=['currency','USD']),dict(operator='eq',operands=['exchange','CCC'])]))
+                r=d.post('https://query1.finance.yahoo.com/v1/finance/screener',data=_j.dumps(body,separators=(',',':')),params={'corsDomain':'finance.yahoo.com','formatted':'false','lang':'en-US','region':'US'})
+                q=((r.json().get('finance') or {}).get('result') or [{}])[0].get('quotes') or []
+                al(q)
                 if len(q)<250: break
     except Exception as e: print('  evren keşfi yapılamadı (%s):'%pz,type(e).__name__)
+    print('  evren keşfi (%s):'%pz,len(out))
     return out
 
 def evren(pz,here):
@@ -104,9 +114,9 @@ def evren(pz,here):
     return ev,K
 
 PAZAR=dict(
-    bist=dict(ad='BIST',evren=BIST,endeks=BIST_ENDEKS,endeks_ad='BIST 100',para='TL',min_fiyat=1.0,min_hacim=1e7,min_bar=120,
+    bist=dict(ad='BIST',evren=BIST,endeks=BIST_ENDEKS,endeks_ad='BIST 100',para='TL',min_fiyat=0.0,min_hacim=2e5,min_bar=120,
         test=dict(aylik=dict(n=2630,hisse=179,varlik='BIST hissesi',donem='Ara 2023 – Ara 2026',sure='30 işlem günü',R=0.153,kazan=0.490,h1=0.450,h2=0.228,stop=0.396,yil={'2024':0.277,'2025':0.133,'2026':0.008},
             ek='Son yıl başa baş. Sınama bugün işlem gören hisselerle yapıldı; listeden çıkanlar yok (sonuç olduğundan iyi görünebilir). Kurulum puanı sonucu öngörmedi.'))),
-    kripto=dict(ad='Kripto',evren=KRIPTO,endeks=KRIPTO_ENDEKS,endeks_ad='Bitcoin',para='USD',min_fiyat=0.0,min_hacim=1e6,min_bar=120,cikar=('Geri çekilme',),
+    kripto=dict(ad='Kripto',evren=KRIPTO,endeks=KRIPTO_ENDEKS,endeks_ad='Bitcoin',para='USD',min_fiyat=0.0,min_hacim=1e5,min_bar=120,cikar=('Geri çekilme',),
         test=dict(aylik=dict(n=1484,hisse=195,varlik='kripto para',donem='2023 – Ara 2026',sure='30 gün',R=0.246,kazan=0.493,h1=0.443,h2=0.274,stop=0.393,yil={'2023':0.61,'2024':0.186,'2025':-0.004,'2026':-0.062},
             ek='Kazancın neredeyse tamamı 2023–2024 yükselişinden; son iki yılda başa baş ya da ekside. “Geri çekilme” kurulumları 2024–2026’da her yıl zarar ettirdiği için listeden çıkarıldı. Sınama bugün hâlâ işlem gören coinlerle yapıldı; batanlar yok (sonuç olduğundan iyi görünür).'))))
