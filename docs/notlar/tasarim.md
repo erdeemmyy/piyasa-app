@@ -32,6 +32,17 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 2 (2026-12-12): TradingView / Midas havası, sürüm 66
+- Gömülü yazı tipleri (Manrope, Bricolage, JetBrains Mono) kaldırıldı; docs/fonts silindi. Yerine TradingView'in kullandığı
+  sistem yazı tipi yığını: iPhone'da SF Pro, Android'de Roboto (--ui değişkeni). Sayılar eşit genişlikte (tabular), mono değil.
+- Renkler TradingView dili: vurgu mavi #2962FF (eski mor yerine), yükseliş #22AB94 / #089981, düşüş #F23645,
+  koyu tema #0B0D12 zemin + #1E222D panel + #2A2E39 çizgi; açık tema beyaz kart + #F0F3FA.
+- Bölüm başlıkları büyük harf yerine Midas gibi sade, kalın, cümle düzeni. Fiyatlar daha büyük ve kalın.
+- Değişiklik çoğunlukla style.css'te. app.js'te yalnız: grafik fontFamily (2 yer), mum renkleri (#2FD6A3→#22AB94, #FF5D7C→#F23645),
+  APPV 65→66. status.js: G/R_ renkleri. sw.js: pf-v66, font dosyaları önbellek listesinden çıktı. index.html/manifest: theme-color.
+- Portföy koluna not: app.js'e dokunuşum yukarıdaki küçük satırlar; çakışırsa APPV'yi en yüksek sürümde tutun ve sw.js ile eşleyin.
+- Logo (mark/full png) değişmedi; mavi vurguyla uyumu kullanıcıya soruldu.
+
 ## İlk inceleme: sorun listesi ve öneriler
 Öncelik: Y = yüksek, O = orta, D = düşük
 
