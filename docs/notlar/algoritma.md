@@ -71,6 +71,17 @@ Tur 2 (`tara2.py`): 11 aile (yeni: trend/SMA seviyesi, ortalama kesişimi, momen
 Motor değiştirilmedi. ABD sonucu "aynı getiri, daha az düşüş" düzeyinde: sınırda, entegrasyon için kullanıcı onayı bekleniyor.
 BIST'te mevcut modelden iyisi yok.
 
+## Tur 3: bağımsız doğrulama (12 Ara 2026, erdem "daha fazla test et" dedi) — `dogrula.py`
+Tur 2'de seçilen kurallar parametresi değiştirilmeden 9 endekste, nakit faizli senaryoda ve 274 hisselik evrende sınandı.
+Kurallar: A trend200 [sert], **B dip: kapanış SMA200'ün %3 üstü / tepe: Bollinger(20,2) üst bandı, anahtar politikası**, C trend200 %2 tampon [motor], D 50/200 kesişimi [motor].
+- Sharpe al-tuttan iyi olduğu endeks sayısı (9 endeks, yerel para): **B 6/9** (Nasdaq, DAX, Nikkei, Euro Stoxx, Hang Seng, S&P; Dow eşit; Russell 2000 ve FTSE kötü),
+  A 5/9, C 5/9, D 4/9. En büyük düşüşü B 8/9 endekste azalttı.
+- Saf SMA200 filtreleri (A, C, D) 2014-2026'da hemen her endekste ciddi getiri kaybettirdi (örn. DAX %7,8 → %2,4-4,6, FTSE %3,7 → %−4,3-1,5). Genel geçer değil.
+- Nakitte hazine bonosu faizi (S&P 500, 2001-2026): al-tut %6,7/−%57/0,43; A %6,4/−%23/0,61; **B %9,7/−%34/0,70**; C %7,2/−%20/0,66; D %7,7/−%34/0,61.
+- Dikkat: B'yi yürüyen seçim ancak 2012'den itibaren seçti; 2001-2011 için B'nin iyi sonucu geriye bakarak bilinen bir bilgi. Dürüst örneklem dışı rakam yürüyen seçimin %7,7/−%34/0,59'u.
+- Hisse tepe bulgusu (RSI2>70 & SMA200 altı) 274 hisselik evrende **kayboldu** (60g fark −%0,07 / +%0,06). Tur 1'deki sonuç küçük evrenin şansıydı. Connors dip (RSI2<10 & SMA200 üstü) da sıfır.
+- Sonuç: B adayı tutarlı ama "çok iyi" değil; ileriye dönük gölge kayıtla izlenmesi önerildi.
+
 ## Bekleyen işler
 - ABD öneri (onay bekliyor): piyasa dip/tepe uyarısına 200 günlük ortalama filtresi eklemek (tepe: kapanış SMA200'ün altında; dip: SMA200'ün %2-3 üstüne dönüş).
 - BIST: bist_kod sinyalleri + anahtar politikasını ileriye dönük kayıtla izlemek; TL faizli çerçeve; hisse düzeyi (sektör/XU030) testleri.
