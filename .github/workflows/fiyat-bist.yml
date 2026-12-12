@@ -1,0 +1,54 @@
+name: Fiyat BIST
+# Yedek BIST fiyat hattı: seans boyunca dakikada bir TradingView'den bütün BIST hisseleri + endeksler -> "fiyat-bist" dalı (qb.json).
+# Uygulama asıl olarak telefondan doğrudan TradingView'den çeker (docs/bist-canli.js); bu dosya o yol çalışmazsa kullanılır.
+# GitHub zamanlanmış işleri 5 dakikada bir çalıştırmıyor (gerçekte ~1,5 saatte bir), bu yüzden tek iş seans boyunca kendi içinde döner.
+# Birden çok başlangıç saati: biri gecikir ya da düşerse sonraki devralır (concurrency: aynı anda tek iş, sıradaki bekler; açılmış iş seans bitince kendiliğinden kapanır).
+on:
+  schedule:
+    - cron: '50 6 * * 1-5'    # 09:50 TR
+    - cron: '30 8 * * 1-5'    # 11:30 TR (yedek başlangıç)
+    - cron: '0 11 * * 1-5'    # 14:00 TR (yedek başlangıç)
+  workflow_dispatch:
+    inputs:
+      dakika:
+        description: 'Kaç dakika dönsün (boş: seans sonuna kadar)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: fiyat-bist
+  cancel-in-progress: false
+jobs:
+  fiyat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: engine/bist_canli.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+      - name: Seans boyunca dakikada bir yaz
+        env:
+          DAKIKA: ${{ github.event.inputs.dakika }}
+          HEDEF: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          T0=$(date +%s); mkdir -p out; cd out; git init -q -b fiyat-bist
+          git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+          bitis=$(TZ=Europe/Istanbul date -d '18:15' +%s)                       # kapanış seansı dahil
+          [ -n "$DAKIKA" ] && bitis=$((T0+60*DAKIKA))
+          sinir=$((T0+340*60)); [ $bitis -gt $sinir ] && bitis=$sinir               # iş süresi sınırı (6 saat) aşılmasın
+          n=0
+          while [ $(date +%s) -lt $bitis ]; do
+            t=$(date +%s)
+            if python ../engine/bist_canli.py . >/tmp/c.log 2>&1; then
+              git add -A && git commit -qm "bist $(date -u +%FT%TZ)" --amend --allow-empty 2>/dev/null || git commit -qm "bist $(date -u +%FT%TZ)"
+              git push -qf "$HEDEF" fiyat-bist && n=$((n+1)) || echo "push olmadı"
+            else tail -2 /tmp/c.log; fi
+            s=$((60-($(date +%s)-t))); [ $s -gt 0 ] && sleep $s
+          done
+          echo "yazılan tur: $n"
