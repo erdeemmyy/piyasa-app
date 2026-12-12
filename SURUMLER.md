@@ -7,6 +7,7 @@ Yatırım tavsiyesi değildir.
 - **Görünüm:** TradingView/Midas havasında yeni yazı tipi, renkler ve başlıklar. Al/sat/tut uyarıları 6 rozete indi, grafik sade açılıyor (Detaylı düğmesiyle tam görünüm).
 - **ABD piyasa yönü:** Tepe/dip uyarısı artık büyüme-trend kuralından geliyor (S&P 500 200 günlük ortalamanın altında ve işsizlik 12 aylık ortalamasının üstündeyse "tepe, çık"). Görülmemiş yıllarda yıllık %8,3 / en derin düşüş −%34; önceki kural %7,6 / −%49.
 - **Kripto:** BTC 50 günlük ortalamanın altındayken kripto kurulumları ana listelerden çıkıp "Riskli" bölümüne geçer; Özet'te BTC/ETH tut/nakit kartı, satırlarda "50G ↑/↓" etiketi. Kapı kapalıyken Günlük/Haftalık/Aylık listelerin boş olması beklenen durumdur.
+- **BIST canlı fiyat:** Uygulama açıkken BIST fiyatları telefondan doğrudan TradingView'den 30 saniyede bir yenilenir (ücretsiz kaynaklar gibi ~15 dk gecikmeli); TradingView çalışmazsa seans boyunca dakikada bir güncellenen yedek bot devreye girer. Önceden fiyat 1,5 saate kadar bayat kalabiliyordu.
 - **Portföy:** Portföy ve alarmlar GitHub'a kendiliğinden gönderilir, düğmeye basmak gerekmez.
 - **Üyelik:** Kayıt ekranı açıldı. Yeni kullanıcı ad ve e-postayla bir kez üye olur; Ayarlar → Üyeler'de liste, onay ve kaldırma.
 - **Hız:** Yalnız arayüz değişen sürümler ~2 dakikada yayına çıkar (motor değişiklikleri yine tam analiz, ~1 saat).
