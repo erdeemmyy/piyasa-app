@@ -1,0 +1,22 @@
+# Sürüm notları
+
+Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
+Yatırım tavsiyesi değildir.
+
+## 67 · Pusula (2026-12-13)
+- **Görünüm:** TradingView/Midas havasında yeni yazı tipi, renkler ve başlıklar. Al/sat/tut uyarıları 6 rozete indi, grafik sade açılıyor (Detaylı düğmesiyle tam görünüm).
+- **ABD piyasa yönü:** Tepe/dip uyarısı artık büyüme-trend kuralından geliyor (S&P 500 200 günlük ortalamanın altında ve işsizlik 12 aylık ortalamasının üstündeyse "tepe, çık"). Görülmemiş yıllarda yıllık %8,3 / en derin düşüş −%34; önceki kural %7,6 / −%49.
+- **Kripto:** BTC 50 günlük ortalamanın altındayken kripto kurulumları ana listelerden çıkıp "Riskli" bölümüne geçer; Özet'te BTC/ETH tut/nakit kartı, satırlarda "50G ↑/↓" etiketi. Kapı kapalıyken Günlük/Haftalık/Aylık listelerin boş olması beklenen durumdur.
+- **Portföy:** Portföy ve alarmlar GitHub'a kendiliğinden gönderilir, düğmeye basmak gerekmez.
+- **Üyelik:** Kayıt ekranı açıldı. Yeni kullanıcı ad ve e-postayla bir kez üye olur; Ayarlar → Üyeler'de liste, onay ve kaldırma.
+- **Hız:** Yalnız arayüz değişen sürümler ~2 dakikada yayına çıkar (motor değişiklikleri yine tam analiz, ~1 saat).
+
+## 65 · Birlik (2026-12-12)
+- İlk birleşik sürüm: kolların işleri tek dalda toplandı.
+- **Portföy:** Kademeli alım, pozisyon kapatma ve gerçekleşen kâr/zarar, fiyat alarmı, yedek indir/yükle, gün sonu özeti; arka plan alarmlarında kaçan/tekrarlanan bildirim düzeltildi.
+- **Tasarım:** Kısa Özet, 5 sekmeli alt menü, sade Ayarlar ("Gelişmiş" bölümü), yeni sürüm uyarı bandı.
+- **BIST/Kripto:** BIST evreni TradingView'dan genişledi (625 hisse), KAP bildirimleri haber olarak geliyor, kripto listesinde kopya eleği düzeltildi.
+- **Motor:** Formasyonlara ikili dip ve TOBO eklendi (henüz ekranda gösterilmiyor); önbellek dosyalarının kaydedilmeme hatası düzeltildi.
+
+## 63 ve öncesi
+- Tek paket dönemi (Drive). Ayrıntı yok.

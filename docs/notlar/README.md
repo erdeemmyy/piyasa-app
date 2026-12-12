@@ -16,3 +16,7 @@ Başka kolun dosyasına dokunmak gerekiyorsa önce notuna yaz, dokunma. Ortak do
 `engine/app_build.py`, `docs/app.js`, `docs/sw.js` sürüm numarası) birleştirmede koordinatör tarafından çözülür.
 
 Not: `docs/` GitHub Pages'te yayınlandığı için bu notlar da sitede açık durur; gizli bilgi yazmayın.
+
+## Sürüm adı
+Her yayının bir numarası (APPV, sw.js pf-vNN) ve bir adı (app.js `APPN`) vardır. Yayın kaydı kök dizindeki
+`SURUMLER.md` dosyasındadır; koordinatör her yayında buraya numara, ad ve kısa içerik listesi ekler.
