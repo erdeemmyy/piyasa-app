@@ -2,7 +2,7 @@
 ABD için kurulu hat ile aynı çıktıyı üretir (uygulama aynı ekranlarla okur), <docs/data>/<piyasa>/ altına yazar:
   summary.json (satırlar, işlem pencereleri, takip, rejim) · all.json (seçici) · t/<T>.json (detay) · mtf/<T>.json (15dk…aylık mumlar + analiz) · tf/<pencere>_<T>.json
 Kullanılanlar: aynı teknik analiz (wl_analyze + el kitabı + formasyonlar + zaman dilimi analizi), aynı kurulum motoru (trade_engine), aynı takip defteri.
-Olmayanlar: temel analiz (BIST için kaynak yok; kriptoda istenmiyor), haber, uzun vade listesi, piyasa yönü kartı.
+Kriptoda olmayanlar: temel analiz, haber (istenmiyor), uzun vade listesi. BIST'te haber = KAP bildirimleri + Google Haberler.
 Not: işlem puanı kurulum motorunun ham puanıdır; ABD hisselerinde sınanıp ayarlanan beklenti puanı bu piyasalarda sınanmadı."""
 import sys, os, json, time, math, warnings, datetime as dt
 warnings.filterwarnings('ignore')
@@ -66,16 +66,17 @@ if __name__=='__main__':
     D=A.indir(T,T0+0.35*(SON-T0)); D={t:d for t,d in D.items() if HAC(d)>=P['min_hacim']}
     if PZ=='kripto':      # tokenleştirilmiş ABD hisseleri (TSLAX, NVDAON …) kripto listesine girmesin
         US={}
-        try:
-            for x in json.load(open(os.path.join(os.path.abspath(KOK),'all.json')))['list']: US[x[0]]=x[2]
-            for x in json.load(open(os.path.join(os.path.abspath(KOK),'summary.json')))['rows']: US[x['t']]=x.get('close')
-        except Exception as ex: print('  ABD fiyatları okunamadı (kopya eleği yalnız ada bakar):',type(ex).__name__)
-        kop={t for t,d in D.items() if t not in ENDEKSLER and pazar.hisse_kopyasi(t,float(d.Close.iloc[-1]),US,ADLAR.get(t,''))}
+        for fn_,al_ in (('all.json',lambda J:[(x[0],x[2]) for x in J['list']]),('summary.json',lambda J:[(x['t'],x.get('close')) for x in J['rows']])):
+            try: US.update(al_(json.load(open(os.path.join(os.path.abspath(KOK),fn_)))))      # all.json tüm piyasa taramasından sonra yazılır; bu aşamada genelde yok
+            except Exception as ex: print('  ABD fiyatları okunamadı:',fn_,type(ex).__name__)
+        print('  kopya eleği için ABD fiyatı:',len(US))
+        ABD=pazar.abd_dizini(HERE); print('  ABD sembol dizini (kopya eleği):',len(ABD))
+        kop={t for t,d in D.items() if t not in ENDEKSLER and pazar.hisse_kopyasi(t,float(d.Close.iloc[-1]),US,ADLAR.get(t,''),ABD,P['evren'])}
         if kop: print('  hisse kopyası elendi:',len(kop),sorted(kop)[:12])
         D={t:d for t,d in D.items() if t not in kop}
         try:      # takip defterinde kalmış kopyalar da silinir
             tf_=os.environ['TAKIP_DOSYA']; K=json.load(open(tf_)); n0=len(K.get('kayit',[]))
-            K['kayit']=[k for k in K.get('kayit',[]) if k['t'] in D or k['t'] in EV or not pazar.hisse_kopyasi(k['t'],k.get('son') or k.get('entry'),US)]
+            K['kayit']=[k for k in K.get('kayit',[]) if k['t'] in D or k['t'] in EV or not pazar.hisse_kopyasi(k['t'],k.get('son') or k.get('entry'),US,'',ABD,P['evren'])]
             if len(K['kayit'])<n0: json.dump(K,open(tf_,'w'),ensure_ascii=False); print('  takipten silinen kopya:',n0-len(K['kayit']))
         except Exception: pass
     try:
@@ -186,7 +187,7 @@ if __name__=='__main__':
     YON2=None
     try:
         import yon2
-        ust=[float(d.Close.iloc[-1]>d.Close.iloc[-200:].mean()) for t,d in D.items() if len(d)>=200 and t not in ENDEKSLER]
+        ust=[float(d.Close.iloc[-1]>d.Close.iloc[-200:].mean()) for t,d in D.items() if len(d)>=200 and t not in ENDEKSLER and (PZ!='kripto' or HAC(d)>=LIKIT)]      # kriptoda genişlik yalnız likit coinlerden (çöp coinler ölçüyü bozmasın)
         YON2=yon2.kart(PZ,genislik=100*float(np.mean(ust)) if ust else None)
     except Exception as ex: print('  yön kartı hesaplanamadı:',type(ex).__name__,ex)
     # ---- swing kuralları (ABD ile aynı katman; ölçüt endeks BIST 100): kural uyumu, piyango elemesi → Riskli, pozisyon boyutu ----
@@ -227,7 +228,7 @@ if __name__=='__main__':
         if fn not in keep: os.remove(os.path.join(OUT,'tf',fn))
     try: TAKIP=takip.guncelle(TR,D,CUT,RES)
     except Exception as ex: print('  takip yazılamadı',type(ex).__name__,ex); TAKIP={}
-    # ---- haberler (yalnızca BIST): Google Haberler akışı, güvenilir yayıncılarla sınırlı ----
+    # ---- haberler (yalnızca BIST): KAP bildirimleri (tüm hisseler) + Google Haberler (kod ve kısa şirket adıyla, güvenilir yayıncılarla sınırlı) ----
     NEWS=dict(market=[],stocks=[])
     if PZ=='bist' and time.time()<SON-40:
         try:
@@ -238,18 +239,29 @@ if __name__=='__main__':
             try: NEWS['market']=sorted(G('"Borsa İstanbul" OR "BIST 100" OR TCMB',60),key=lambda x:-(x.get('ts') or 0))[:40]
             except Exception as ex: print('  piyasa haberi alınamadı:',type(ex).__name__)
             hedef=[t for t in ordr if t in RW and t not in ENDEKSLER][:int(os.environ.get('BIST_HABER_N','120'))]
+            KAPB={}
+            try:
+                import bist_kaynak; KAPB=bist_kaynak.kap_bildirim(int(os.environ.get('KAP_GUN','7')))      # şirket açıklamaları: tek istekte tüm hisseler
+            except Exception as ex: print('  KAP bildirimleri alınamadı:',type(ex).__name__)
+            def sorgu(t):      # kod + kısa şirket adı (ad keşiften gelir; yoksa yalnız kod)
+                try: ka=bist_kaynak.kisa_ad(ADLAR.get(t,''))
+                except Exception: ka=''
+                k=pazar.ad(t); return ('("%s" OR "%s") (hisse OR borsa)'%(k,ka)) if ka else '"%s" hisse'%k
             def hb1(t):
                 if time.time()>SON-30: return t,[]
-                try: return t,G('"%s" hisse'%pazar.ad(t),10)[:6]
+                try: return t,G(sorgu(t),12)[:6]
                 except Exception: return t,[]
-            lim=dt.datetime.utcnow().timestamp()-4*86400
-            with ThreadPoolExecutor(8) as ex_:
-                for t,L in ex_.map(hb1,hedef):
-                    if not L: continue
-                    try:
-                        fn=f'{OUT}/t/{t}.json'; j=json.load(open(fn)); j['news']=L; json.dump(j,open(fn,'w'),ensure_ascii=False,separators=(',',':'))
-                    except Exception: pass
-                    NEWS['stocks']+=[dict(t=t,**x) for x in L[:2] if (x.get('ts') or 0)>lim]
+            lim=dt.datetime.utcnow().timestamp()-7*86400
+            with ThreadPoolExecutor(8) as ex_: GN=dict(ex_.map(hb1,hedef))
+            for t in [x for x in ordr if x in RW and x not in ENDEKSLER]:
+                K_=KAPB.get(pazar.ad(t),[]); L=GN.get(t,[])
+                if not K_ and not L: continue
+                L=sorted(K_+L,key=lambda x:-(x.get('ts') or 0))[:8]      # KAP + haber, yeniden eskiye
+                try:
+                    fn=f'{OUT}/t/{t}.json'; j=json.load(open(fn)); j['news']=L; json.dump(j,open(fn,'w'),ensure_ascii=False,separators=(',',':'))
+                except Exception: pass
+                NEWS['stocks']+=[dict(t=t,**x) for x in (K_[:1]+GN.get(t,[])[:2]) if (x.get('ts') or 0)>lim]
+            print('  BIST haber: KAP',sum(1 for t in RW if KAPB.get(pazar.ad(t))),'hisse · Google',sum(1 for v in GN.values() if v),'hisse')
             NEWS['stocks']=sorted(NEWS['stocks'],key=lambda x:-x['ts'])[:120]
         except Exception as ex: print('  haber alınamadı:',type(ex).__name__,ex)
     # ---- uzun vade alım listesi (yalnızca BIST; temel veri gerekir) — ABD listesiyle aynı kurallar, ayrı kayıt dosyası ----
