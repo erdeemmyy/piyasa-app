@@ -1,0 +1,107 @@
+{
+ "members": {
+  "HRKET.IS": {
+   "added": "2026-12-13",
+   "price_add": 7.7,
+   "zones": [
+    [
+     7.48,
+     "SMA50 + Fib %50"
+    ],
+    [
+     6.24,
+     "SMA200 + Fib %61,8 + destek (3 temas) + yükselen TL (5 temas)"
+    ],
+    [
+     5.7,
+     "destek (4 temas)"
+    ]
+   ],
+   "targets": [
+    8.42,
+    10.33
+   ],
+   "stop": 5.13,
+   "fs_add": 59,
+   "score": 68.6,
+   "why": "temel skor 59, sınıf SWING LONG, fiyat alım kademesinde"
+  },
+  "TUPRS.IS": {
+   "added": "2026-12-13",
+   "price_add": 317.5,
+   "zones": [
+    [
+     315.31,
+     "yükselen TL (3 temas) + destek (3 temas)"
+    ],
+    [
+     297.96,
+     "SMA200 + Fib %50"
+    ],
+    [
+     265.9,
+     "destek (2 temas) + Fib %61,8 + destek (3 temas)"
+    ]
+   ],
+   "targets": [
+    354.9,
+    373.31
+   ],
+   "stop": 253.34,
+   "fs_add": 70,
+   "score": 58.4,
+   "why": "temel skor 70, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
+  },
+  "ALARK.IS": {
+   "added": "2026-12-13",
+   "price_add": 100.5,
+   "zones": [
+    [
+     97.93,
+     "destek (6 temas) + Fib %61,8"
+    ],
+    [
+     94.25,
+     "önceki dip"
+    ],
+    [
+     88.55,
+     "destek (2 temas)"
+    ]
+   ],
+   "targets": [
+    110.9,
+    116.3,
+    132.85
+   ],
+   "stop": 84.55,
+   "fs_add": 50,
+   "score": 47.4,
+   "why": "temel skor 50, sınıf İZLE, fiyat alım kademesinde"
+  }
+ },
+ "log": [
+  {
+   "date": "2026-12-13",
+   "t": "ALARK.IS",
+   "action": "EKLENDİ",
+   "reason": "temel skor 50, sınıf İZLE, fiyat alım kademesinde",
+   "price": 100.5
+  },
+  {
+   "date": "2026-12-13",
+   "t": "TUPRS.IS",
+   "action": "EKLENDİ",
+   "reason": "temel skor 70, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 317.5
+  },
+  {
+   "date": "2026-12-13",
+   "t": "HRKET.IS",
+   "action": "EKLENDİ",
+   "reason": "temel skor 59, sınıf SWING LONG, fiyat alım kademesinde",
+   "price": 7.7
+  }
+ ],
+ "last_eval": "2026-12-13"
+}
