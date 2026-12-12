@@ -1,0 +1,221 @@
+{
+ "piyasa": {
+  "T200_USD": false,
+  "T200_TL": false,
+  "T10AY_USD": false,
+  "KUR_SOKU_DEGIL": true,
+  "T200_USD+KUR": false,
+  "ABD_AYI_DEGIL": false,
+  "T200_USD+ABD": false,
+  "EEM200": false,
+  "OYLAMA_2/3": false,
+  "tarih": "2026-12-11",
+  "xu100_usd": 210.53495779259882,
+  "xu100_usd_200g": 281.72885954208033,
+  "usdtry_20g": 0.017938251919072723,
+  "usd_zirveden": -0.3690628826088249
+ },
+ "dip_tepe_piyasa": {
+  "tepe": {
+   "olasilik": 0.009,
+   "oos_esik_95": 0.65,
+   "oos_yuzdelik": 0.325,
+   "sinyal": false
+  },
+  "odip20": {
+   "olasilik": 0.607,
+   "oos_esik_95": 0.705,
+   "oos_yuzdelik": 0.889,
+   "sinyal": false
+  },
+  "tarih": "2026-12-11"
+ },
+ "aylik_momentum": {
+  "xu100_usd_200g_ustu": false,
+  "adaylar": [],
+  "not_": "XU100 USD 200g altinda: kural yeni giris yapmaz."
+ },
+ "formasyon_son5gun": [
+  {
+   "hisse": "QNBTR",
+   "tip": "Simetrik üçgen",
+   "yon": "short",
+   "tarih": "2026-12-10",
+   "kenar_tl": 131.15,
+   "hedef_tl": 76.85,
+   "stop_tl": 166.5
+  },
+  {
+   "hisse": "TAVHL",
+   "tip": "Yükselen üçgen",
+   "yon": "short",
+   "tarih": "2026-12-07",
+   "kenar_tl": 288.4,
+   "hedef_tl": 233.5,
+   "stop_tl": 308.0
+  },
+  {
+   "hisse": "DYOBY",
+   "tip": "Alçalan üçgen",
+   "yon": "short",
+   "tarih": "2026-12-08",
+   "kenar_tl": 7.33,
+   "hedef_tl": 5.42,
+   "stop_tl": 8.24
+  },
+  {
+   "hisse": "BRISA",
+   "tip": "OBO",
+   "yon": "short",
+   "tarih": "2026-12-07",
+   "kenar_tl": 67.39,
+   "hedef_tl": 54.51,
+   "stop_tl": 76.75
+  },
+  {
+   "hisse": "BRISA",
+   "tip": "Yükselen üçgen",
+   "yon": "short",
+   "tarih": "2026-12-07",
+   "kenar_tl": 67.39,
+   "hedef_tl": 54.51,
+   "stop_tl": 76.75
+  },
+  {
+   "hisse": "FROTO",
+   "tip": "İkili tepe",
+   "yon": "short",
+   "tarih": "2026-12-09",
+   "kenar_tl": 63.83,
+   "hedef_tl": 54.38,
+   "stop_tl": 73.28
+  },
+  {
+   "hisse": "FROTO",
+   "tip": "Simetrik üçgen",
+   "yon": "short",
+   "tarih": "2026-12-07",
+   "kenar_tl": 65.43,
+   "hedef_tl": 50.39,
+   "stop_tl": 71.2
+  },
+  {
+   "hisse": "VESTL",
+   "tip": "Düşen kama",
+   "yon": "long",
+   "tarih": "2026-12-10",
+   "kenar_tl": 11.61,
+   "hedef_tl": 22.1,
+   "stop_tl": 10.54
+  },
+  {
+   "hisse": "ASELS",
+   "tip": "Düşen kama",
+   "yon": "long",
+   "tarih": "2026-12-09",
+   "kenar_tl": 348.1,
+   "hedef_tl": 405.24,
+   "stop_tl": 310.59
+  },
+  {
+   "hisse": "CCOLA",
+   "tip": "Yükselen üçgen",
+   "yon": "short",
+   "tarih": "2026-12-09",
+   "kenar_tl": 77.42,
+   "hedef_tl": 61.4,
+   "stop_tl": 83.75
+  },
+  {
+   "hisse": "ERSU",
+   "tip": "Simetrik üçgen",
+   "yon": "short",
+   "tarih": "2026-12-07",
+   "kenar_tl": 15.28,
+   "hedef_tl": 7.64,
+   "stop_tl": 17.07
+  },
+  {
+   "hisse": "AYGAZ",
+   "tip": "Düşen kama",
+   "yon": "short",
+   "tarih": "2026-12-11",
+   "kenar_tl": 226.61,
+   "hedef_tl": 184.19,
+   "stop_tl": 263.0
+  },
+  {
+   "hisse": "AKENR",
+   "tip": "İkili dip",
+   "yon": "long",
+   "tarih": "2026-12-07",
+   "kenar_tl": 7.38,
+   "hedef_tl": 9.0,
+   "stop_tl": 5.76
+  },
+  {
+   "hisse": "ENKAI",
+   "tip": "Simetrik üçgen",
+   "yon": "short",
+   "tarih": "2026-12-11",
+   "kenar_tl": 77.46,
+   "hedef_tl": 62.42,
+   "stop_tl": 82.15
+  },
+  {
+   "hisse": "JANTS",
+   "tip": "Dikdörtgen",
+   "yon": "short",
+   "tarih": "2026-12-07",
+   "kenar_tl": 10.1,
+   "hedef_tl": 8.16,
+   "stop_tl": 11.88
+  },
+  {
+   "hisse": "IZMDC",
+   "tip": "İkili dip",
+   "yon": "long",
+   "tarih": "2026-12-10",
+   "kenar_tl": 6.75,
+   "hedef_tl": 8.13,
+   "stop_tl": 5.37
+  },
+  {
+   "hisse": "KCAER",
+   "tip": "İkili tepe",
+   "yon": "short",
+   "tarih": "2026-12-11",
+   "kenar_tl": 9.53,
+   "hedef_tl": 8.31,
+   "stop_tl": 10.75
+  },
+  {
+   "hisse": "KCAER",
+   "tip": "Yükselen üçgen",
+   "yon": "short",
+   "tarih": "2026-12-08",
+   "kenar_tl": 10.38,
+   "hedef_tl": 8.03,
+   "stop_tl": 10.75
+  },
+  {
+   "hisse": "CWENE",
+   "tip": "Yükselen kama",
+   "yon": "short",
+   "tarih": "2026-12-07",
+   "kenar_tl": 19.69,
+   "hedef_tl": 15.21,
+   "stop_tl": 21.0
+  },
+  {
+   "hisse": "BRYAT",
+   "tip": "Düşen kama",
+   "yon": "long",
+   "tarih": "2026-12-10",
+   "kenar_tl": 1177.79,
+   "hedef_tl": 1460.42,
+   "stop_tl": 1086.0
+  }
+ ],
+ "uyari": "Testlerde yalniz aylik momentum ve XU100 dip/tepe bilgisi tutarli bir sey gosterdi; formasyonlar ve kisa vadeli kurallar rastgeleden iyi degil. README.md"
+}

@@ -24,3 +24,14 @@
 - Motor BIST/Kripto kolunun bildirdiği hata: son `git add $(ls ...)` satırı klasörleri (`fundcache`, `fundcache_bist`)
   içerikleriyle ve `fundcache:` başlığıyla listelediği için git pathspec hatası veriyor, hiçbir önbellek işlenmiyordu.
 - `ls` → `ls -d` yapıldı (`kol/koordinator` dalında). Bu düzeltme bir sonraki paketle canlıya çıkar.
+
+### 2026-12-12: araştırma kodu ve yeni formasyon.py alındı (kullanıcı onayıyla)
+- tum_kod zip'i değiştirilmeden `arastirma/` klasörüne kondu (önbellek klasörleri hariç). Pakete girmez.
+- `engine/formasyon.py` zip'teki yeni sürümle değiştirildi: eski fonksiyonlar aynı, `plot_rounded`'a isteğe bağlı
+  `bilgi` parametresi ve ikili dip (`double_bottoms`), TOBO (`inverse_head_shoulders`), OBO fonksiyonları eklendi.
+  `canak.py` ile birlikte sorunsuz içe aktarılıyor.
+
+## Diğer kollara notlar (ek)
+- Motor – ABD: yeni ikili dip ve TOBO fonksiyonları motorda henüz hiçbir yerden çağrılmıyor. Uygulamada gösterilmesi
+  isteniyorsa `canak.py`/`patterns2.py` bağlantısı sizin işiniz; önce notunuza yazın.
+- Algoritma: `arastirma/` klasörü sizin kaynağınız. Sonuçları kol/algoritma dalında bırakın.

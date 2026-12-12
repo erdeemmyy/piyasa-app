@@ -1,0 +1,520 @@
+{
+  "tarih": "2026-12-11",
+  "piyasa_spy_200g_ustunde": false,
+  "piyasa_yonu_durumu": "AYI",
+  "rejim": "AYI",
+  "long_beta_araligi": [
+    -Infinity,
+    0.5
+  ],
+  "short_izinli": true,
+  "uyari": "Yatirim tavsiyesi degildir. Gecmis performans gelecegi garanti etmez.",
+  "stratejiler": {
+    "gunluk_donus": {
+      "vade": "1 gun",
+      "parametreler": {
+        "tut": 2,
+        "stop_atr": 2.5,
+        "atr": "atr10",
+        "hedef_R": null
+      },
+      "not_": "Kenarin buyuk kismi kapanista girildiginde var; ertesi acilista girmek getirinin yarisini goturuyor. Maliyete cok duyarli.",
+      "adaylar": [
+        {
+          "hisse": "CVX",
+          "yon": "long",
+          "sektor": "XLE",
+          "skor": 2.644,
+          "kapanis": 198.57,
+          "stop": 186.74,
+          "hedef": null,
+          "tutma_gun": 2,
+          "atr": 4.73,
+          "adet": 84,
+          "beta": -0.46,
+          "max21": 0.016,
+          "ozgul_oynaklik": 0.261,
+          "piyango": false,
+          "rsi14": 30.4,
+          "rsi2": 0.6
+        },
+        {
+          "hisse": "TRV",
+          "yon": "long",
+          "sektor": "XLF",
+          "skor": 1.955,
+          "kapanis": 384.07,
+          "stop": 363.78,
+          "hedef": null,
+          "tutma_gun": 2,
+          "atr": 8.12,
+          "adet": 49,
+          "beta": -0.03,
+          "max21": 0.02,
+          "ozgul_oynaklik": 0.215,
+          "piyango": false,
+          "rsi14": 38.5,
+          "rsi2": 2.0
+        },
+        {
+          "hisse": "MO",
+          "yon": "long",
+          "sektor": "XLP",
+          "skor": 1.846,
+          "kapanis": 76.19,
+          "stop": 72.35,
+          "hedef": null,
+          "tutma_gun": 2,
+          "atr": 1.54,
+          "adet": 260,
+          "beta": -0.39,
+          "max21": 0.028,
+          "ozgul_oynaklik": 0.241,
+          "piyango": false,
+          "rsi14": 48.2,
+          "rsi2": 4.2
+        }
+      ]
+    },
+    "gunluk_teknik": {
+      "vade": "1 gun",
+      "parametreler": {
+        "tut": 2,
+        "stop_atr": 1.5,
+        "atr": "atr14",
+        "hedef_R": 2.0
+      },
+      "not_": "Karsilastirma icin. Backtest'te her donemde zarar etti; kullanilmasi onerilmez.",
+      "adaylar": [
+        {
+          "hisse": "PAYX",
+          "yon": "long",
+          "sektor": "XLK",
+          "skor": -43.246,
+          "kapanis": 111.96,
+          "stop": 107.77,
+          "hedef": 120.34,
+          "tutma_gun": 2,
+          "atr": 2.79,
+          "adet": 178,
+          "beta": -0.11,
+          "max21": 0.03,
+          "ozgul_oynaklik": 0.342,
+          "piyango": false,
+          "rsi14": 43.2,
+          "rsi2": 2.0
+        },
+        {
+          "hisse": "DHR",
+          "yon": "long",
+          "sektor": "XLV",
+          "skor": -43.634,
+          "kapanis": 223.08,
+          "stop": 214.19,
+          "hedef": 240.87,
+          "tutma_gun": 2,
+          "atr": 5.93,
+          "adet": 89,
+          "beta": 0.56,
+          "max21": 0.024,
+          "ozgul_oynaklik": 0.247,
+          "piyango": false,
+          "rsi14": 43.6,
+          "rsi2": 20.6
+        },
+        {
+          "hisse": "ITW",
+          "yon": "long",
+          "sektor": "XLI",
+          "skor": -43.883,
+          "kapanis": 277.2,
+          "stop": 267.96,
+          "hedef": 295.68,
+          "tutma_gun": 2,
+          "atr": 6.16,
+          "adet": 72,
+          "beta": 0.54,
+          "max21": 0.027,
+          "ozgul_oynaklik": 0.195,
+          "piyango": false,
+          "rsi14": 43.9,
+          "rsi2": 26.7
+        }
+      ]
+    },
+    "haftalik_artik_donus": {
+      "vade": "1 hafta",
+      "parametreler": {
+        "tut": 5,
+        "stop_atr": 2.0,
+        "atr": "atr14",
+        "hedef_R": null
+      },
+      "not_": "Donem ve evrene gore tutarsiz; rastgele secimden belirgin iyi degil.",
+      "adaylar": [
+        {
+          "hisse": "MET",
+          "yon": "long",
+          "sektor": "XLF",
+          "skor": 2.508,
+          "kapanis": 90.5,
+          "stop": 85.08,
+          "hedef": null,
+          "tutma_gun": 5,
+          "atr": 2.71,
+          "adet": 184,
+          "beta": 0.69,
+          "max21": 0.032,
+          "ozgul_oynaklik": 0.225,
+          "piyango": false,
+          "rsi14": 27.4,
+          "rsi2": 1.5
+        },
+        {
+          "hisse": "APD",
+          "yon": "long",
+          "sektor": "XLB",
+          "skor": 1.879,
+          "kapanis": 297.05,
+          "stop": 283.78,
+          "hedef": null,
+          "tutma_gun": 5,
+          "atr": 6.64,
+          "adet": 67,
+          "beta": 0.29,
+          "max21": 0.024,
+          "ozgul_oynaklik": 0.201,
+          "piyango": false,
+          "rsi14": 38.4,
+          "rsi2": 1.3
+        },
+        {
+          "hisse": "TRV",
+          "yon": "long",
+          "sektor": "XLF",
+          "skor": 1.595,
+          "kapanis": 384.07,
+          "stop": 367.83,
+          "hedef": null,
+          "tutma_gun": 5,
+          "atr": 8.12,
+          "adet": 52,
+          "beta": -0.03,
+          "max21": 0.02,
+          "ozgul_oynaklik": 0.215,
+          "piyango": false,
+          "rsi14": 38.5,
+          "rsi2": 2.0
+        }
+      ]
+    },
+    "haftalik_teknik": {
+      "vade": "1 hafta",
+      "parametreler": {
+        "tut": 5,
+        "stop_atr": 2.0,
+        "atr": "atr14",
+        "hedef_R": 2.0
+      },
+      "not_": "Karsilastirma icin; rastgele secimle ayni duzeyde.",
+      "adaylar": [
+        {
+          "hisse": "AFL",
+          "yon": "long",
+          "sektor": "XLF",
+          "skor": -33.256,
+          "kapanis": 118.69,
+          "stop": 113.84,
+          "hedef": 128.4,
+          "tutma_gun": 5,
+          "atr": 2.43,
+          "adet": 168,
+          "beta": -0.08,
+          "max21": 0.014,
+          "ozgul_oynaklik": 0.178,
+          "piyango": false,
+          "rsi14": 33.3,
+          "rsi2": 2.5
+        },
+        {
+          "hisse": "AEE",
+          "yon": "long",
+          "sektor": "XLU",
+          "skor": -35.237,
+          "kapanis": 107.79,
+          "stop": 104.25,
+          "hedef": 114.89,
+          "tutma_gun": 5,
+          "atr": 1.77,
+          "adet": 185,
+          "beta": -0.02,
+          "max21": 0.013,
+          "ozgul_oynaklik": 0.17,
+          "piyango": false,
+          "rsi14": 35.2,
+          "rsi2": 0.3
+        },
+        {
+          "hisse": "XEL",
+          "yon": "long",
+          "sektor": "XLU",
+          "skor": -35.327,
+          "kapanis": 77.07,
+          "stop": 74.43,
+          "hedef": 82.33,
+          "tutma_gun": 5,
+          "atr": 1.32,
+          "adet": 259,
+          "beta": 0.08,
+          "max21": 0.015,
+          "ozgul_oynaklik": 0.175,
+          "piyango": false,
+          "rsi14": 35.3,
+          "rsi2": 0.8
+        }
+      ]
+    },
+    "aylik_momentum": {
+      "vade": "1 ay",
+      "parametreler": {
+        "tut": 21,
+        "stop_atr": 3.0,
+        "atr": "atr22",
+        "hedef_R": null
+      },
+      "not_": "2001-2018'de en iyi risk/getiri; 2019-2026'da SPY al-tut'un gerisinde.",
+      "adaylar": []
+    },
+    "aylik_teknik": {
+      "vade": "1 ay",
+      "parametreler": {
+        "tut": 21,
+        "stop_atr": 3.0,
+        "atr": "atr22",
+        "hedef_R": 3.0
+      },
+      "not_": "Karsilastirma icin; rastgele secimle ayni duzeyde.",
+      "adaylar": [
+        {
+          "hisse": "ALL",
+          "yon": "long",
+          "sektor": "XLF",
+          "skor": -42.216,
+          "kapanis": 256.04,
+          "stop": 237.35,
+          "hedef": 312.12,
+          "tutma_gun": 21,
+          "atr": 6.23,
+          "adet": 53,
+          "beta": -0.32,
+          "max21": 0.019,
+          "ozgul_oynaklik": 0.277,
+          "piyango": false,
+          "rsi14": 42.2,
+          "rsi2": 2.7
+        },
+        {
+          "hisse": "SWK",
+          "yon": "long",
+          "sektor": "XLI",
+          "skor": -43.614,
+          "kapanis": 103.46,
+          "stop": 92.04,
+          "hedef": 137.73,
+          "tutma_gun": 21,
+          "atr": 3.81,
+          "adet": 87,
+          "beta": 1.23,
+          "max21": 0.039,
+          "ozgul_oynaklik": 0.389,
+          "piyango": false,
+          "rsi14": 43.6,
+          "rsi2": 46.5
+        },
+        {
+          "hisse": "SBUX",
+          "yon": "long",
+          "sektor": "XLY",
+          "skor": -44.679,
+          "kapanis": 104.77,
+          "stop": 96.79,
+          "hedef": 128.72,
+          "tutma_gun": 21,
+          "atr": 2.66,
+          "adet": 125,
+          "beta": 0.58,
+          "max21": 0.031,
+          "ozgul_oynaklik": 0.239,
+          "piyango": false,
+          "rsi14": 44.7,
+          "rsi2": 21.3
+        }
+      ]
+    },
+    "gunluk_donus_kurallar": {
+      "vade": "1 gun",
+      "parametreler": {
+        "tut": 2,
+        "stop_atr": 2.5,
+        "atr": "atr10",
+        "hedef_R": null,
+        "sektor_siniri": 3
+      },
+      "not_": "Rapor kurallariyla (beta araligi, piyango elemesi, sektor siniri). Azami dususu yariya indirdi ama 2019-2026'da getiriyi dusurdu.",
+      "adaylar": [
+        {
+          "hisse": "CVX",
+          "yon": "long",
+          "sektor": "XLE",
+          "skor": 2.644,
+          "kapanis": 198.57,
+          "stop": 186.74,
+          "hedef": null,
+          "tutma_gun": 2,
+          "atr": 4.73,
+          "adet": 84,
+          "beta": -0.46,
+          "max21": 0.016,
+          "ozgul_oynaklik": 0.261,
+          "piyango": false,
+          "rsi14": 30.4,
+          "rsi2": 0.6,
+          "bilanco": "2027-01-29",
+          "bilanco_yakin": false
+        },
+        {
+          "hisse": "TRV",
+          "yon": "long",
+          "sektor": "XLF",
+          "skor": 1.955,
+          "kapanis": 384.07,
+          "stop": 363.78,
+          "hedef": null,
+          "tutma_gun": 2,
+          "atr": 8.12,
+          "adet": 49,
+          "beta": -0.03,
+          "max21": 0.02,
+          "ozgul_oynaklik": 0.215,
+          "piyango": false,
+          "rsi14": 38.5,
+          "rsi2": 2.0,
+          "bilanco": "2027-01-20",
+          "bilanco_yakin": false
+        },
+        {
+          "hisse": "MO",
+          "yon": "long",
+          "sektor": "XLP",
+          "skor": 1.846,
+          "kapanis": 76.19,
+          "stop": 72.35,
+          "hedef": null,
+          "tutma_gun": 2,
+          "atr": 1.54,
+          "adet": 260,
+          "beta": -0.39,
+          "max21": 0.028,
+          "ozgul_oynaklik": 0.241,
+          "piyango": false,
+          "rsi14": 48.2,
+          "rsi2": 4.2,
+          "bilanco": "2027-01-28",
+          "bilanco_yakin": false
+        }
+      ]
+    },
+    "haftalik_artik_donus_kurallar": {
+      "vade": "1 hafta",
+      "parametreler": {
+        "tut": 5,
+        "stop_atr": 2.0,
+        "atr": "atr14",
+        "hedef_R": null,
+        "sektor_siniri": 3
+      },
+      "not_": "Rapor kurallariyla. Azami dusus belirgin dustu; getiri/Sharpe karisik.",
+      "adaylar": [
+        {
+          "hisse": "APD",
+          "yon": "long",
+          "sektor": "XLB",
+          "skor": 1.879,
+          "kapanis": 297.05,
+          "stop": 283.78,
+          "hedef": null,
+          "tutma_gun": 5,
+          "atr": 6.64,
+          "adet": 67,
+          "beta": 0.29,
+          "max21": 0.024,
+          "ozgul_oynaklik": 0.201,
+          "piyango": false,
+          "rsi14": 38.4,
+          "rsi2": 1.3,
+          "bilanco": "2027-01-29",
+          "bilanco_yakin": false
+        },
+        {
+          "hisse": "TRV",
+          "yon": "long",
+          "sektor": "XLF",
+          "skor": 1.595,
+          "kapanis": 384.07,
+          "stop": 367.83,
+          "hedef": null,
+          "tutma_gun": 5,
+          "atr": 8.12,
+          "adet": 52,
+          "beta": -0.03,
+          "max21": 0.02,
+          "ozgul_oynaklik": 0.215,
+          "piyango": false,
+          "rsi14": 38.5,
+          "rsi2": 2.0,
+          "bilanco": "2027-01-20",
+          "bilanco_yakin": false
+        }
+      ]
+    },
+    "aylik_momentum_kurallar": {
+      "vade": "1 ay",
+      "parametreler": {
+        "tut": 21,
+        "stop_atr": 3.0,
+        "atr": "atr22",
+        "hedef_R": null,
+        "sektor_siniri": 3
+      },
+      "not_": "Rapor kurallariyla. 2001-2018'de Sharpe artti, 2019-2026'da beta filtresi yuksek betali kazananlari disarida biraktigi icin geriledi.",
+      "adaylar": []
+    },
+    "short_tepki": {
+      "vade": "1 hafta (short)",
+      "parametreler": {
+        "tut": 5,
+        "stop_atr": 2.0,
+        "atr": "atr14",
+        "hedef_R": null,
+        "yon": -1,
+        "risk_carpani": 0.5,
+        "sektor_siniri": 3
+      },
+      "not_": "Tek hisse short (yalniz AYI rejiminde). Backtest'te kenari yok, yilda ~20 islem; odunc maliyeti ve acik pozisyon orani mutlaka kontrol edilmeli.",
+      "adaylar": []
+    }
+  },
+  "beta_notr_hedge": {
+    "aciklama": "Long adaylarin tamami alinirsa, piyasa riskini sifirlamak icin satilacak SPY adedi (short tutari = long tutari x long betasi). Backtest'te hedge getiriyi sifira yakin indirdi; secim becerisi olmadan hedge yalniz riski azaltir.",
+    "gunluk_donus_kurallar": {
+      "long_tutar": 55309.0,
+      "beta_maruziyeti": -15963.0,
+      "spy_short_adet": -22
+    },
+    "haftalik_artik_donus_kurallar": {
+      "long_tutar": 39874.0,
+      "beta_maruziyeti": 5173.0,
+      "spy_short_adet": 7
+    }
+  }
+}
