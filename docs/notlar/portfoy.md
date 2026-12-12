@@ -1,26 +1,29 @@
-# Kol: Portföy ve bildirimler (dal: kol/portfoy)
+# Portföy ve bildirimler (dal: kol/portfoy)
 
-## Durum (2026-12-12): inceleme bitti, plan onay bekliyor. Kod değişikliği YOK.
+## Yapılanlar (2026-12-12)
+**Arka plan alarmı (`.github/workflows/alerts.yml`, `engine/alerts.py`)**
+- GitHub zamanlayıcısı */15 yerine saatte 1-2 kez çalışıyordu; 90 dk geriye bakma sınırı yüzünden seviye geçişleri kaçıyordu. Sınır 6 saate çıktı.
+- `|| true` kaldırıldı: çökme veya gönderilemeyen bildirim artık çalışmayı başarısız yapar; SINCE ilerlemez, aralık sonraki çalışmada yeniden taranır.
+- ntfy gönderimi 3 deneme. Başarısız bildirimin alarmı kurulu kalır.
+- Durumlu tekrar önleme: her seviye bir kez bildirilir, fiyat seviyeden %1,5 uzaklaşınca yeniden kurulur (uygulamadaki `pfCheck` ile aynı kural). Durum Actions cache'te (`.alarm_state.json`), anahtarlar hash; depoya hisse adı yazılmaz.
+- Saatler: hafta içi 07:00-01:59 UTC (BIST açılışı dahil), hafta sonu yarım saatte bir (kripto).
+- Pozisyondan bağımsız fiyat alarmı (`al`) ve hafta içi gün sonu portföy özeti (`ozet`, 21:00 UTC sonrası ilk çalışma, günde bir).
+- Üye toplama (`engine/members.py`) yeni `.github/workflows/uyeler.yml`'e taşındı (2 saatte bir, değişmeden). alerts.yml artık `contents: read`.
 
-### Mevcut yapı
-- Portföy: docs/app.js (`// ---------- portföy ----------`, ~767-855). Telefonda localStorage `pf`; giriş fiyatı, adet, stop, H1, H2, A1-A3, canlı K/Z zaten var.
-- Uygulama açıkken bildirim: `pfCheck` (tarayıcı Notification).
-- Uygulama kapalıyken: `syncPF` portföyü şifreleyip `PORTFOLIO` secret'ına yazar → `.github/workflows/alerts.yml` → `engine/alerts.py` → ntfy.sh.
-- alerts.yml aynı zamanda `engine/members.py` (üye kayıtları) çalıştırıyor.
+**Uygulama (`docs/app.js`, yalnız portföy bölümü + ayarlar ekranındaki bildirim kartı)**
+- Kademe ekle: ağırlıklı ortalama maliyet, adet toplamı, kademe listesi (`lots`).
+- Pozisyonu kapat: çıkış fiyatı/tarihi → "Kapanan pozisyonlar" (gerçekleşen K/Z para birimine göre, kazanma oranı). Depo: localStorage `pfk`.
+- Fiyat alarmları: hisse + fiyat, yön otomatik. Uygulama açıkken bildirim, canlı fiyat aboneliğine eklendi, GitHub'a `al` olarak gönderilir. Depo: `pfal`.
+- Yedek indir/yükle (JSON; yüklerken var olanlarla birleştirir).
+- Ayarlar: "Gün sonu portföy özeti" anahtarı (`ozet`).
+- Test: alerts.py sahte veriyle (ilk geçiş, tekrar yok, yeniden kurulma, özet), app.js Playwright ile (liste, kademe, kapatma, alarm) denendi. Gerçek veriyle mobil test yapılmadı.
 
-### alerts.yml / alerts.py sorunları
-1. GitHub zamanlayıcısı */15 yerine saatte 1-2 kez çalıştırıyor (son 100 koşuda ölçüldü). alerts.py en çok 90 dk geriye bakıyor; hafta sonu 2 saatlik aralıkta her koşuda ~30 dk kör kalıyor, hafta içi de boşluk 90 dk'yı geçince seviye geçişi kaçıyor.
-2. `python engine/alerts.py || true`: script çökse de koşu "başarılı" sayılıyor, SINCE ilerliyor, o aradaki alarmlar sessizce kayboluyor. ntfy hatası da yutuluyor.
-3. Saatler: hafta içi 08-23 + 00 UTC = TR 11:00-03:59. BIST'in ilk saati (TR 10:00-11:00) kapsam dışı. Kripto hafta sonu yalnız 2 saatte bir.
-4. Tekrar önleme yok: fiyat seviye etrafında gidip gelirse her koşuda yeni bildirim; uygulamadaki `hit` durumu ile sunucu ayrı.
-5. Üye toplama işi portföy alarmıyla aynı iş akışında; her koşuda commit/push riski ve gürültü.
+## Bekleyen işler
+- main'e birleşince kullanıcı bir kez Ayarlar → "Portföyü GitHub'a gönder"e basmalı ki fiyat alarmları sunucuya gitsin (özet varsayılan açık).
+- Gerçek telefonda deneme (koordinatör mobil testinde).
+- İstenirse: kapanan pozisyonların CSV dışa aktarımı, yüzde hareket alarmı.
 
-### Önerilen plan (onay bekliyor)
-- Adım 1 (alerts.yml + alerts.py): geriye bakışı 6 saate çıkar, `|| true` kaldır, ntfy'ye 2 deneme, cron'u TR piyasa saatlerine hizala (BIST 07:00 UTC'den, kripto hafta sonu saatlik), members'ı ayrı `uyeler.yml`'e taşı, aynı seviyeye 1,5% uzaklaşmadan tekrar bildirim yok (durum Actions cache'te, repoya yazılmaz; depo herkese açık).
-- Adım 2 (portföy, docs/app.js): kapanan pozisyon + gerçekleşen K/Z, kademeli alım (ortalama maliyet), portföy yedeği dışa/içe aktarma (JSON).
-- Adım 3 (bildirim): pozisyondan bağımsız fiyat alarmı, gün sonu portföy özeti (ntfy).
-
-### Diğer kollara notlar
-- Tasarım kolu: Adım 2 docs/app.js portföy bölümüne dokunacak. Başlamadan önce burada haber vereceğim; siz de portföy/ayarlar ekranına dokunacaksanız buraya yazın.
-- Koordinatör: Adım 1 yalnız .github/workflows/alerts.yml, yeni uyeler.yml ve engine/alerts.py'ye dokunur; Motor kollarıyla çakışma beklenmiyor.
-- Güvenlik notu: GitHub anahtarı (Secrets+Contents+Actions yazma) telefonda localStorage'da duruyor. Yalnız bu depoya sınırlı ince ayarlı anahtar kullanılmalı.
+## Diğer kollara notlar
+- Koordinatör: APPV / sw.js sürümüne dokunmadım; paketlerken artırın. app.js değişikliği `// ---------- portföy ----------` bölümünde ve `wanted()`, açılıştaki `pfCheck` satırı, ayarlar ekranındaki "Uygulama kapalıyken bildirim" kartında. alerts.yml workflow'u main'e girmeden yeni davranış başlamaz.
+- Tasarım: Portföy ekranına üç yeni bölüm eklendi (Fiyat alarmları, Kapanan pozisyonlar, Yedek); mevcut sınıflar (card, lv, kpi, grid2, btn sec) kullanıldı, yeni CSS yok. Görünüm iyileştirmesi sizde; işleyişi değiştirecekseniz buraya not düşün.
+- Güvenlik: GitHub anahtarı (Secrets+Contents+Actions yazma) telefonda localStorage'da duruyor. Yalnız bu depoya sınırlı ince ayarlı anahtar kullanılmalı.
