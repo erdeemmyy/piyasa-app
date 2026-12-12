@@ -1,5 +1,5 @@
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='65';
+const APPV='66';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -456,6 +456,7 @@ function setHTML(){const np={granted:'verildi',denied:'reddedildi',default:'soru
   <label>ntfy konusu</label><input id="ntfy" value="${esc(store.get('ntfy',''))}" placeholder="piyasa-…"><div class="grid2"><button class="btn sec" id="ntgen">Konu oluştur</button><button class="btn sec" id="nttest">Test bildirimi</button></div>
   <div class="note">GitHub anahtarına ek olarak <b>Secrets: Read and write</b> yetkisi gerekir (aşağıdaki alan).</div><div class="lv"><span>Gün sonu portföy özeti (hafta içi, TR 00:00 sonrası)</span><span><input type="checkbox" id="ozet" ${store.get('ozet',true)?'checked':''} style="width:auto;margin:0"></span></div><button class="btn" id="sync">Portföyü GitHub’a gönder</button><div class="note">Son gönderim: ${esc(store.get('synced','—'))}</div></div>
   <h2>Analizi şimdi çalıştır</h2><div class="card"><div class="note">GitHub’da analizi başlatır (~15 dk). Bu depoya yetkili GitHub anahtarı: <b>Actions</b>, <b>Secrets</b> ve <b>Contents</b> için “Read and write”.</div><input id="gh" value="${esc(store.get('ghtok',''))}" placeholder="github_pat_…"><button class="btn" id="run">Analizi başlat</button></div></div></details>
+  ${(isOwner()||store.get('ghtok',''))?`<h2>Üyeler</h2><div class="card">${membersHTML()}</div>`:store.get('member',null)?`<h2>Üyelik</h2><div class="card"><div class="note">${esc(store.get('member',{}).name||'')} · ${esc(store.get('member',{}).email||'')}</div><button class="btn sec" id="logout">Çıkış yap</button></div>`:''}
   <button class="btn sec" id="reload">Veriyi yenile</button><button class="btn sec" id="upd">Uygulamayı güncelle (sürüm ${APPV})</button><p class="note">Yöntem: J. J. Murphy + çoklu zaman dilimi, çapalı VWAP, hacim profili, mum formasyonları. Temel veri SEC EDGAR. Grafik: TradingView Lightweight Charts. Yatırım tavsiyesi değildir.</p>`}
 function bind(){
   document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{store.set('dtOpen',!store.get('dtOpen',false));render(true)});
@@ -479,7 +480,7 @@ function bind(){
   document.querySelectorAll('[data-nwf]').forEach(b=>b.onclick=()=>{store.set('nwf',b.dataset.nwf);render()});
   document.querySelectorAll('[data-rkf]').forEach(b=>b.onclick=()=>{store.set('rkf',b.dataset.rkf);render()});
   const q=$('#q');if(q&&!q._b){q._b=1;q.oninput=()=>{store.set('q',q.value);$('#sres').innerHTML=sresHTML();bindRows($('#sres'));clearTimeout(q._t);q._t=setTimeout(resub,600)}}
-  bindPF();bindOwner();const lo=$('#logout');if(lo)lo.onclick=()=>{store.set('member',null);gate()};
+  bindPF();bindOwner();if(view==='settings'&&hasSK()&&!MEMBERS)loadMembers();const lo=$('#logout');if(lo)lo.onclick=()=>{store.set('member',null);gate()};
   const fh=$('#fh');if(fh)fh.onchange=()=>{store.set('fhkey',fh.value.trim());lastREST={};if(ws)ws.close();live();toast('Kaydedildi')};
   const nt=$('#nt');if(nt)nt.onchange=()=>store.set('notif',nt.checked);const nta=$('#nta');if(nta)nta.onchange=()=>store.set('notifAll',nta.checked);const oz=$('#ozet');if(oz)oz.onchange=()=>{store.set('ozet',oz.checked);syncPF(true)};
   const np=$('#np');if(np)np.onclick=async()=>{if(!('Notification'in window))return toast('Bildirim desteklenmiyor');const r=await Notification.requestPermission();toast('İzin: '+({granted:'verildi',denied:'reddedildi',default:'sorulmadı'}[r]||r));render()};
@@ -955,9 +956,18 @@ async function loadOwner(){for(const u of [RAW+'owner.json?'+Math.floor(Date.now
 const hasSK=()=>!!store.get('ownerSK',''),isOwner=()=>hasSK()||!!store.get('ownerOK',false);
 const tfetch=(u,o={},ms=8000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
 async function sendMember(rec){if(!OWNER?.pk||typeof ghSeal!=='function')return false;try{const r=await tfetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:OWNER.topic,message:ghSeal(JSON.stringify(rec),OWNER.pk)})});return r.ok}catch(e){return false}}
-async function gate(){const g=$('#gate');g.hidden=true;return;if(!OWNER)await loadOwner();
+const mHash=async e=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode((OWNER?.topic||'')+':'+String(e||'').trim().toLowerCase()));return [...new Uint8Array(b)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('')};
+const mSt=h=>(OWNER?.ban||[]).includes(h)?'ban':(OWNER?.onay&&!(OWNER?.ok||[]).includes(h))?'bekle':'ok';
+function pingOpen(me){const d=new Date().toISOString().slice(0,10);if(store.get('mPing','')===d)return;sendMember({type:'acilis',name:me.name||'',email:me.email,ts:new Date().toISOString(),dev:(navigator.platform||'')+' · '+(navigator.language||'')}).then(ok=>{if(ok)store.set('mPing',d)})}
+async function gate(){const g=$('#gate');await loadOwner();
   const pend=store.get('memberPending',null);if(pend)sendMember(pend).then(ok=>{if(ok)store.set('memberPending',null)});
-  if(!OWNER?.pk||OWNER.gate===false||isOwner()||store.get('member',null)){g.hidden=true;return}
+  if(!OWNER?.pk||OWNER.gate===false||isOwner()){g.hidden=true;return}
+  const me=store.get('member',null);if(me){let st='ok';try{st=mSt(await mHash(me.email))}catch(e){}
+    if(st==='ok'){g.hidden=true;pingOpen(me);return}
+    g.innerHTML=`<div class="in"><div class="logo">${$('#logo').innerHTML}</div>${st==='ban'?`<h2 style="text-align:center">Erişimin kapatıldı</h2><p class="note" style="text-align:center">Uygulama sahibi bu hesabın erişimini kaldırdı. Yanlışlık olduğunu düşünüyorsan onunla iletişime geç.</p>`
+      :`<h2 style="text-align:center">Onay bekleniyor</h2><p class="note" style="text-align:center">Merhaba ${esc((me.name||'').split(' ')[0])}, kaydın uygulama sahibine ulaştı. Onaylayınca uygulama açılır (onaydan sonra birkaç dakika sürebilir).</p><button class="btn" id="g_re">Tekrar kontrol et</button>`}
+      <button class="btn sec" id="g_out">Farklı e-postayla gir</button></div>`;
+    g.hidden=false;const re=$('#g_re');if(re)re.onclick=()=>gate();$('#g_out').onclick=()=>{store.set('member',null);gate()};return}
   const mode=gate.mode||'kayit',em=`<label>E-posta</label><input id="g_e" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false">`;
   g.innerHTML=`<div class="in"><div class="logo">${$('#logo').innerHTML}</div><div class="tag2">ABD hisse senedi analizi · günlük / haftalık / aylık işlemler</div>
   <div class="seg"><button data-gm="kayit" class="${mode==='kayit'?'on':''}">Üye ol</button><button data-gm="giris" class="${mode==='giris'?'on':''}">Giriş yap</button><button data-gm="yonetici" class="${mode==='yonetici'?'on':''}">Yönetici</button></div>
@@ -979,7 +989,7 @@ async function gate(){const g=$('#gate');g.hidden=true;return;if(!OWNER)await lo
     if(mode==='kayit'){if(v('g_n').length<3)return err('Adını ve soyadını yaz.');if($('#g_ok').getAttribute('aria-checked')!=='true')return err('Devam etmek için onay kutusuna dokun.')}
     const rec={type:mode,name:v('g_n'),email:e,phone:v('g_p'),ts:new Date().toISOString(),dev:(navigator.platform||'')+' · '+(navigator.language||'')};
     btn.disabled=true;btn.textContent='Gönderiliyor…';const ok=await sendMember(rec);if(!ok)store.set('memberPending',rec);
-    store.set('member',{name:rec.name,email:rec.email,ts:rec.ts});g.hidden=true;toast(rec.name?`Hoş geldin, ${rec.name.split(' ')[0]}`:'Hoş geldin')}}
+    store.set('member',{name:rec.name,email:rec.email,ts:rec.ts});store.set('mPing',rec.ts.slice(0,10));toast(rec.name?`Hoş geldin, ${rec.name.split(' ')[0]}`:'Hoş geldin');gate()}}
 async function ownerCheck(){const r=await fetch(GH,{headers:ghH()});if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();if(!j.permissions?.admin)throw new Error('bu anahtar depo sahibine ait değil');return true}
 async function ownerInit(){try{await ownerCheck();const k=dsKeyPair(),a=new Uint8Array(10);crypto.getRandomValues(a);
   const o={pk:k.pk,topic:'ds-uye-'+[...a].map(b=>(b%36).toString(36)).join(''),created:new Date().toISOString()};
@@ -994,19 +1004,29 @@ async function loadMembers(){const sk=store.get('ownerSK',''),pk=store.get('owne
   try{const r=await fetch(RAW+'members.jsonl?'+Date.now(),{cache:'no-store'});if(r.ok)(await r.text()).split('\n').forEach(l=>{try{const j=JSON.parse(l);raw.push({id:j.id,time:j.time,c:j.c})}catch(e){}})}catch(e){}
   try{if(OWNER?.topic){const r=await fetch(`https://ntfy.sh/${OWNER.topic}/json?poll=1&since=12h`);if(r.ok)(await r.text()).split('\n').forEach(l=>{try{const j=JSON.parse(l);if(j.event==='message')raw.push({id:j.id,time:j.time,c:j.message})}catch(e){}})}}catch(e){}
   const seen=new Set(),by={};raw.forEach(x=>{if(seen.has(x.id))return;seen.add(x.id);const t=dsOpen(x.c,pk,sk);if(!t)return;let m;try{m=JSON.parse(t)}catch(e){return}
-    const k=(m.email||'').toLowerCase();if(!k)return;const o=by[k]||(by[k]={email:k,name:'',phone:'',first:m.ts,last:m.ts,logins:0,dev:''});
+    const k=(m.email||'').toLowerCase();if(!k)return;const o=by[k]||(by[k]={email:k,name:'',phone:'',first:m.ts,last:m.ts,logins:0,dev:m.dev||''});
     if(m.name)o.name=m.name;if(m.phone)o.phone=m.phone;if(m.ts<o.first)o.first=m.ts;if(m.ts>o.last){o.last=m.ts;o.dev=m.dev||o.dev}o.logins++});
-  MEMBERS=Object.values(by).sort((a,b)=>b.first.localeCompare(a.first));if(view==='settings')render()}
+  const L=Object.values(by);for(const m of L){try{m.h=await mHash(m.email)}catch(e){m.h=''}}
+  const rk={bekle:0,ok:1,ban:2};MEMBERS=L.sort((a,b)=>(rk[mSt(a.h)]-rk[mSt(b.h)])||b.last.localeCompare(a.last));if(view==='settings')render()}
+async function ownerSave(f,msg){await ownerCheck();const g=await fetch(GH+'/contents/docs/owner.json',{headers:ghH()});if(!g.ok)throw new Error('owner.json okunamadı '+g.status);const j=await g.json();
+  const o2=f(JSON.parse(atob(j.content.replace(/\n/g,''))));const r=await fetch(GH+'/contents/docs/owner.json',{method:'PUT',headers:ghH(),body:JSON.stringify({message:msg,content:btoa(JSON.stringify(o2)),sha:j.sha})});
+  if(!r.ok)throw new Error('kaydedilemedi '+r.status);OWNER=o2;return o2}
 function membersHTML(){if(!hasSK())return `<div class="note">Üyeliği başlatmak ya da üye listesini görmek için GitHub anahtarın (depo sahibi; <b>Contents: Read and write</b> yetkisi) aşağıdaki “Analizi şimdi çalıştır” alanında kayıtlı olmalı.</div>
   ${OWNER?`<label>Yedek yönetici anahtarı</label><input id="osk" placeholder="yedek anahtar"><button class="btn sec" id="orestore">Anahtarı yükle</button><div class="note">Üyelik zaten başlatılmış. Başka cihazda yönetici olmak için yedek anahtarı yapıştır.</div>`:''}
   <button class="btn sec" id="oinit">${OWNER?'Yeni anahtar oluştur (eski kayıtlar okunamaz)':'Üyeliği başlat'}</button>`;
   const L=MEMBERS;return `<div class="lv"><span>Toplam üye</span><span><b>${L?L.length:'…'}</b></span></div>
-  ${L?L.map(m=>`<div class="log"><b>${esc(m.name||'—')}</b> · ${esc(m.email)}${m.phone?' · '+esc(m.phone):''}<br><small class="mt">kayıt ${new Date(m.first).toLocaleString(LOC,{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${m.logins} giriş · ${esc(m.dev||'')}</small></div>`).join('')||'<div class="note">Henüz üye yok.</div>':'<div class="note">Yükleniyor…</div>'}
+  ${L?`<div class="lv"><span>Onay bekleyen</span><span><b>${L.filter(m=>mSt(m.h)==='bekle').length}</b></span></div>`:''}
+  ${L?L.map(m=>{const st=mSt(m.h),tf=x=>new Date(x).toLocaleString(LOC,{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}),bt=(a,t)=>`<button class="btn sec" style="display:inline-block;margin:6px 6px 0 0;width:auto;padding:6px 14px" data-mact="${a}" data-mh="${m.h}">${t}</button>`;
+    return `<div class="log"><b>${esc(m.name||'—')}</b> <span class="tag sm">${st==='ok'?'Açık':st==='bekle'?'Onay bekliyor':'Kaldırıldı'}</span><br>${esc(m.email)}${m.phone?' · '+esc(m.phone):''}<br><small class="mt">kayıt ${tf(m.first)} · son ${tf(m.last)} · ${m.logins} açılış · ${esc(m.dev||'')}</small><br>${st==='bekle'?bt('ok','Onayla')+bt('ban','Kaldır'):st==='ok'?bt('ban','Kaldır'):bt('ok','Geri aç')}</div>`}).join('')||'<div class="note">Henüz üye yok.</div>':'<div class="note">Yükleniyor…</div>'}
   <div class="grid2"><button class="btn sec" id="mref">Yenile</button><button class="btn sec" id="mcsv">CSV indir</button></div>
   <div class="lv" style="margin-top:8px"><span>Üyelik ekranı zorunlu</span><span><input type="checkbox" id="ogate" ${OWNER&&OWNER.gate===false?'':'checked'} style="width:auto;margin:0"></span></div><div class="note">Kapatırsan uygulama herkese üyeliksiz açılır (değişiklik ~5 dk içinde yansır; GitHub anahtarı gerekir).</div>
+  <div class="lv" style="margin-top:8px"><span>Yeni üyeler onayımı beklesin</span><span><input type="checkbox" id="oonay" ${OWNER?.onay?'checked':''} style="width:auto;margin:0"></span></div><div class="note">Açınca şu an listede olanlar otomatik onaylanır; sonra gelenler sen onaylayana kadar giremez. Kaldırdığın kişi uygulamayı bir sonraki açışında giremez. Listede yalnız e-postaların karması (hash) tutulur, isimler repoya yazılmaz.</div>
   <label style="margin-top:10px;display:block">Yedek yönetici anahtarı (gizli tut)</label><input readonly value="${esc(store.get('ownerSK',''))}" onclick="this.select()"><div class="note">Bu anahtar olmadan üye listesi açılamaz. Kopyalayıp güvenli bir yere kaydet.</div>`}
 function bindOwner(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};const og=$('#ogate');if(og)og.onchange=async()=>{try{await ownerCheck();const g=await fetch(GH+'/contents/docs/owner.json',{headers:ghH()});const j=await g.json();const o2={...OWNER,gate:og.checked};
-    const r=await fetch(GH+'/contents/docs/owner.json',{method:'PUT',headers:ghH(),body:JSON.stringify({message:'Üyelik ekranı '+(og.checked?'açık':'kapalı'),content:btoa(JSON.stringify(o2)),sha:j.sha})});if(!r.ok)throw new Error('kaydedilemedi '+r.status);OWNER=o2;toast('Üyelik ekranı '+(og.checked?'açıldı':'kapatıldı'))}catch(e){og.checked=!og.checked;toast(e.message)}};on('oinit',ownerInit);on('orestore',ownerRestore);on('mref',()=>{MEMBERS=null;render();loadMembers()});
+    const r=await fetch(GH+'/contents/docs/owner.json',{method:'PUT',headers:ghH(),body:JSON.stringify({message:'Üyelik ekranı '+(og.checked?'açık':'kapalı'),content:btoa(JSON.stringify(o2)),sha:j.sha})});if(!r.ok)throw new Error('kaydedilemedi '+r.status);OWNER=o2;toast('Üyelik ekranı '+(og.checked?'açıldı':'kapatıldı'))}catch(e){og.checked=!og.checked;toast(e.message)}};on('oinit',ownerInit);
+  const oo=$('#oonay');if(oo)oo.onchange=async()=>{const v=oo.checked;try{await ownerSave(o=>{o.onay=v;if(v){const b=new Set(o.ban||[]);o.ok=[...new Set([...(o.ok||[]),...(MEMBERS||[]).map(m=>m.h).filter(h=>h&&!b.has(h))])]}return o},'Üyelik onayı '+(v?'açık':'kapalı'));toast(v?'Yeni üyeler onay bekleyecek':'Onay kapatıldı');render()}catch(e){oo.checked=!v;toast(e.message)}};
+  document.querySelectorAll('[data-mact]').forEach(b=>b.onclick=async()=>{const h=b.dataset.mh,a=b.dataset.mact;if(!h)return;b.disabled=true;
+    try{await ownerSave(o=>{const add=k=>o[k]=[...new Set([...(o[k]||[]),h])],rm=k=>o[k]=(o[k]||[]).filter(x=>x!==h);if(a==='ban'){add('ban');rm('ok')}else{rm('ban');add('ok')}return o},'Üyelik listesi');toast(a==='ban'?'Erişim kaldırıldı':'Onaylandı');render()}catch(e){b.disabled=false;toast(e.message)}});on('orestore',ownerRestore);on('mref',()=>{MEMBERS=null;render();loadMembers()});
   on('mcsv',()=>{const L=MEMBERS||[],q=x=>'"'+String(x??'').replace(/"/g,'""')+'"',csv='ad,eposta,telefon,kayit,son_giris,giris_sayisi\n'+L.map(m=>[m.name,m.email,m.phone,m.first,m.last,m.logins].map(q).join(',')).join('\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='phantom-finance-uyeler.csv';a.click()});
   document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{store.set('lang',b.dataset.lang);location.reload()});
