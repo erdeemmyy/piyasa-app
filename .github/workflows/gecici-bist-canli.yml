@@ -8,26 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install -q yfinance requests
-      - name: test
-        shell: python
-        run: |
-          import requests, json, time
-          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-          H={'User-Agent':UA,'Origin':'https://www.tradingview.com','Referer':'https://www.tradingview.com/'}
-          base={'filter':[{'left':'exchange','operation':'equal','right':'BIST'},{'left':'type','operation':'in_range','right':['stock','dr']}],'sort':{'sortBy':'volume','sortOrder':'desc'},'range':[0,3],'markets':['turkey']}
-          for cols in (['name','close','change','volume'],['name','close','update_mode'],['name','close','update_time'],['name','close','lp_time'],['name','close','time'],['name','close','close_1d_ago'],['name','open','high','low','close','change_abs','prev_close_price']):
-              r=requests.post('https://scanner.tradingview.com/turkey/scan',json=dict(base,columns=cols),headers=H,timeout=30)
-              print('TV',cols,r.status_code,r.text[:400])
-          t0=time.time(); r=requests.post('https://scanner.tradingview.com/turkey/scan',json=dict(base,columns=['name','close','change','volume'],range=[0,1500]),headers=H,timeout=30); print('TV tam',r.status_code,len(r.content),'bayt',round(time.time()-t0,2),'sn',r.json().get('totalCount'))
-          for u,m in (('https://scanner.tradingview.com/turkey/scan','POST'),('https://query1.finance.yahoo.com/v8/finance/chart/THYAO.IS','GET'),('https://query2.finance.yahoo.com/v7/finance/quote?symbols=THYAO.IS','GET')):
-              r=requests.options(u,headers={'Origin':'https://erdeemmyy.github.io','Access-Control-Request-Method':m,'Access-Control-Request-Headers':'content-type','User-Agent':UA},timeout=20)
-              print('CORS preflight',u,r.status_code,{k:v for k,v in r.headers.items() if k.lower().startswith('access-control')})
-              r=requests.request('GET' if m=='GET' else 'POST',u,headers={'Origin':'https://erdeemmyy.github.io','User-Agent':UA},timeout=20)
-              print('CORS basit',u,r.status_code,{k:v for k,v in r.headers.items() if k.lower().startswith('access-control')})
-          from yfinance.data import YfData
-          d=YfData(); r=d.get('https://query1.finance.yahoo.com/v7/finance/quote',params={'symbols':'THYAO.IS,XU100.IS,AAPL'})
-          for j in r.json().get('quoteResponse',{}).get('result',[]): print('YF',j.get('symbol'),j.get('regularMarketPrice'),j.get('regularMarketTime'),'gecikme',j.get('exchangeDataDelayedBy'),j.get('quoteSourceName'),j.get('marketState'))
-          r=requests.get('https://raw.githubusercontent.com/erdeemmyy/piyasa-app/fiyat/qb.json?1',timeout=20); print('RAW',r.status_code,{k:v for k,v in r.headers.items() if k.lower() in ('cache-control','age','x-cache','access-control-allow-origin','etag')})
+      - run: pip install -q requests
+      - run: |
+          python engine/bist_canli.py out && python -c "import json;j=json.load(open('out/qb.json'));q=j['q'];print(len(q),{k:q.get(k) for k in ('THYAO.IS','XU100.IS','XU030.IS','XBANK.IS','GARAN.IS')})"
+          curl -s -X POST https://scanner.tradingview.com/turkey/scan -H 'Origin: https://erdeemmyy.github.io' -H 'Content-Type: text/plain;charset=UTF-8' -A 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)' --data '{"symbols":{"tickers":["BIST:THYAO","BIST:XU100"]},"columns":["name","close","change_abs","update_time"]}' -D - | grep -iE "^HTTP|access-control-allow-origin|^\{"
+          curl -s -X POST https://scanner.tradingview.com/turkey/scan -H 'Origin: https://ornek-site.example' -H 'Content-Type: text/plain' --data '{"symbols":{"tickers":["BIST:THYAO"]},"columns":["close"]}' -D - | grep -iE "^HTTP|access-control-allow-origin"
