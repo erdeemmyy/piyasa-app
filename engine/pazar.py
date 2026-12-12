@@ -49,30 +49,57 @@ def ad(t):
 
 KOPYA_AD=r'(?i)xstock|tokeni[sz]|\bstock\b|\bstocks\b|\betf\b|\bbacked\b|\bdinari\b|\bshares?\b|\binc\.?$|\bcorp(oration)?\.?$|\bplc$|\bholdings?$'
 def hisse_tabani(t):
-    """Kripto sembolünden olası hisse kodları: TSLAX → TSLA, NVDAON → NVDA, BCSPX → CSPX …"""
+    """Kripto sembolünden olası hisse kodları: TSLAX → TSLA, NVDAON → NVDA, NFLXB → NFLX, BCSPX → CSPX …"""
     a=ad(t).upper(); o={a}
-    for son in ('X','ON','XSTOCK','D'):
-        if a.endswith(son) and len(a)>len(son): o.add(a[:-len(son)])
+    for son in ('X','ON','XSTOCK','D','B'):
+        if a.endswith(son) and len(a)>len(son)+1: o.add(a[:-len(son)])
     if a[:1] in ('B','D','W') and len(a)>2: o.add(a[1:])
     return o
-def hisse_kopyasi(t,fiyat,US,isim=''):
-    """Kripto listesindeki tokenleştirilmiş ABD hissesi / fonu mu? Ad öyle diyorsa ya da kod bir ABD hissesine denk gelip fiyatı %2 içinde aynıysa evet."""
+def abd_dizini(here):
+    """Tüm ABD sembolleri (all_stocks.py'nin all_syms.json önbelleği): {kod: (ad, etf_mi)}. Yoksa boş."""
+    import os, json as _j
+    try: return {x['t']:(x.get('name') or '',bool(x.get('etf'))) for x in _j.load(open(os.path.join(here,'all_syms.json')))}
+    except Exception: return {}
+def _ad_kok(n):
+    """Şirket/fon adının ayırt edici ilk kelimesi: 'Netflix, Inc.' → 'netflix'."""
+    import re
+    w=[x for x in re.split(r'[^a-z0-9]+',(n or '').lower()) if len(x)>=4 and x not in ('ishares','spdr','vanguard','invesco','global','trust','the','fund','index','class')]
+    return w[0] if w else ''
+def hisse_kopyasi(t,fiyat,US,isim='',ABD=None,sabit=()):
+    """Kripto listesindeki tokenleştirilmiş ABD hissesi / fonu mu?
+    1) Ad öyle diyorsa (xStock, tokenized, ETF, Inc. …) evet.
+    2) Kod bir ABD hissesine denk gelip fiyatı %5 içinde aynıysa evet (az işlem gören token fiyatı sapabilir).
+    3) Tüm ABD dizini (ABD) varsa: kod son ekle (X/ON/B/D) bir ABD hissesine denk geliyor ve token adı o şirketin adını taşıyorsa evet;
+       kod birebir bir ABD fonunun (ETF) koduysa ve elle yazılan kripto listesinde (sabit) değilse evet."""
     import re
     if isim and re.search(KOPYA_AD,isim): return True
     for b in hisse_tabani(t):
         u=US.get(b)
-        if u and fiyat and abs(fiyat/u-1)<0.02: return True
+        if u and fiyat and abs(fiyat/u-1)<0.05: return True
+    if ABD and t not in sabit:
+        a=ad(t).upper()
+        for b in hisse_tabani(t):
+            x=ABD.get(b)
+            if not x: continue
+            if b!=a:
+                k=_ad_kok(x[0])
+                if k and isim and k in isim.lower(): return True
+            elif x[1] and len(a)>=3: return True
     return False
 
 SABIT_PARA={'USDT','USDC','DAI','FDUSD','TUSD','USDE','USDS','PYUSD','USDD','BUSD','USD1','USDP','GUSD','FRAX','LUSD','EURC','EURS','EURT','USDX','USDB','RLUSD','USDG','USD0','USTC','BSC-USD','SUSDE','SUSDS'}
 
 def kesif(pz):
-    """Yahoo tarayıcısından güncel evren (BIST: tüm hisseler; kripto: piyasa değerine göre ilk ~750). {sembol: ad} döner; olmazsa boş.
+    """Güncel evren (BIST: tüm hisseler, TradingView → KAP → Yahoo; kripto: Yahoo hazır listesi + piyasa değerine göre tarayıcı). {sembol: ad} döner; olmazsa boş.
     Bu uç bağlantı anahtarı ister; GitHub'da çalışır, kapalı ağlarda çalışmayabilir — o zaman önbellek ve sabit liste kullanılır."""
     import re, json as _j
     out={}
     try:
-        if pz=='bist':
+        if pz=='bist':      # sıra: TradingView → KAP → Yahoo (Yahoo'nun tarayıcısı GitHub'da çoğu zaman 401/429 veriyor ve uzun süre deniyor)
+            import bist_kaynak
+            out=bist_kaynak.tv_evren(); kay='TradingView'
+            if len(out)<300: out=bist_kaynak.kap_evren() or out; kay='KAP'
+            if len(out)>=300: print('  evren keşfi (bist) kaynak:',kay); print('  evren keşfi (%s):'%pz,len(out)); return out
             import yfinance as yf
             for o in range(0,1500,250):
                 r=yf.screen(yf.EquityQuery('eq',['region','tr']),offset=o,size=250,sortField='dayvolume',sortAsc=False); q=r.get('quotes') or []
@@ -134,6 +161,6 @@ PAZAR=dict(
     bist=dict(ad='BIST',evren=BIST,endeks=BIST_ENDEKS,endeks_ad='BIST 100',para='TL',min_fiyat=0.0,min_hacim=2e5,min_bar=120,
         test=dict(aylik=dict(n=2630,hisse=179,varlik='BIST hissesi',donem='Ara 2023 – Ara 2026',sure='30 işlem günü',R=0.153,kazan=0.490,h1=0.450,h2=0.228,stop=0.396,yil={'2024':0.277,'2025':0.133,'2026':0.008},
             ek='Son yıl başa baş. Sınama bugün işlem gören hisselerle yapıldı; listeden çıkanlar yok (sonuç olduğundan iyi görünebilir). Kurulum puanı sonucu öngörmedi.'))),
-    kripto=dict(ad='Kripto',evren=KRIPTO,endeks=KRIPTO_ENDEKS,endeks_ad='Bitcoin',para='USD',min_fiyat=0.0,min_hacim=1e5,min_bar=120,cikar=('Geri çekilme',),
+    kripto=dict(ad='Kripto',evren=KRIPTO,endeks=KRIPTO_ENDEKS,endeks_ad='Bitcoin',para='USD',min_fiyat=0.0,min_hacim=5e5,min_bar=120,cikar=('Geri çekilme',),
         test=dict(aylik=dict(n=1484,hisse=195,varlik='kripto para',donem='2023 – Ara 2026',sure='30 gün',R=0.246,kazan=0.493,h1=0.443,h2=0.274,stop=0.393,yil={'2023':0.61,'2024':0.186,'2025':-0.004,'2026':-0.062},
             ek='Kazancın neredeyse tamamı 2023–2024 yükselişinden; son iki yılda başa baş ya da ekside. “Geri çekilme” kurulumları 2024–2026’da her yıl zarar ettirdiği için listeden çıkarıldı. Sınama bugün hâlâ işlem gören coinlerle yapıldı; batanlar yok (sonuç olduğundan iyi görünür).'))))
