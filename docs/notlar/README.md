@@ -10,6 +10,7 @@ Her kol yalnızca kendi dalında (`kol/<ad>`) çalışır ve işini bitirince bu
 | Kullanılabilirlik ve tasarım | kol/tasarim | tasarim.md |
 | Portföy ve bildirimler | kol/portfoy | portfoy.md |
 | Algoritma araştırma | kol/algoritma | algoritma.md |
+| Uzun vade formasyonları | kol/uzun-vade | uzun-vade.md |
 
 Her not dosyasında üç başlık olsun: **Yapılanlar**, **Bekleyen işler**, **Diğer kollara notlar**.
 Başka kolun dosyasına dokunmak gerekiyorsa önce notuna yaz, dokunma. Ortak dosyalar (özellikle

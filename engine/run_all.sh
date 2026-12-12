@@ -13,6 +13,7 @@ pip install -q openpyxl scipy joblib 'scikit-learn==1.9.1' 2>/dev/null || pip in
 python yon.py $CUT || echo "piyasa yönü hesaplanamadı, önbellek kullanılıyor"
 python app_build.py ../docs/data $CUT
 python mtf.py ../docs/data || echo "çoklu zaman dilimi verisi yazılamadı"
+python uzun_vade.py ../docs/data || echo "uzun vade (5-40 yıllık formasyon) verisi yazılamadı"
 python bist_dt.py || echo "BIST dip/tepe modeli çalışmadı"
 python piyasa2.py bist ../docs/data $CUT 22 || echo "BIST paketi yazılamadı"
 python piyasa2.py kripto ../docs/data $CUT 16 || echo "kripto paketi yazılamadı"
