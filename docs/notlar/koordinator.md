@@ -19,3 +19,8 @@
   Dalınızı birleştirmeden önce `main`'i dalınıza alın.
 - `docs/app.js` içindeki APPV ve `docs/sw.js` sürümüne dokunmayın; sürümü paketlerken koordinatör artırır.
 - `engine/formasyon.py` kullanıcının kuralıdır, değiştirilmez.
+
+### 2026-12-12: run_all.sh önbellek commit hatası düzeltildi
+- Motor BIST/Kripto kolunun bildirdiği hata: son `git add $(ls ...)` satırı klasörleri (`fundcache`, `fundcache_bist`)
+  içerikleriyle ve `fundcache:` başlığıyla listelediği için git pathspec hatası veriyor, hiçbir önbellek işlenmiyordu.
+- `ls` → `ls -d` yapıldı (`kol/koordinator` dalında). Bu düzeltme bir sonraki paketle canlıya çıkar.
