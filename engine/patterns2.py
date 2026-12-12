@@ -216,6 +216,12 @@ def _analyze(df,tfmt):
     R.sort(key=lambda p:(-p['score'],-p['end']))
     best=R[:1]
     d=lambda i:tfmt(df.index[int(i)]); n=len(df); lines=[]; mk=[]; lv=[]; T=[]
+    for p in [q for q in R[1:] if q.get('gevsek') and q['state']!='başarısız'][:1]:      # geniş fincan başka bir formasyonla birlikteyse: yalnız eğrisi ve kenar çizgisi eklenir, karar ve seviyeler değişmez
+        eg=p['egri']
+        for a,b in zip(eg[:-1],eg[1:]): lines.append(dict(p1=(d(a[0]),a[1]),p2=(d(b[0]),b[1]),color=GRAY,width=2))
+        for a,b in zip((p.get('kulp') or [])[:-1],(p.get('kulp') or [])[1:]): lines.append(dict(p1=(d(a[0]),a[1]),p2=(d(b[0]),b[1]),color='#D97706',width=1.8))
+        e2=min(n-1,(p['brk'] if p['brk'] is not None else p['end'])+8); lines.append(dict(p1=(d(p['start']),p['bp']),p2=(d(e2),p['bp']),color='#2962FF',width=1.4,dashed=True))
+        mk.append(dict(time=d(eg[len(eg)//2][0]),position='belowBar',shape='circle',color=GRAY,text=f"{p['name']} · kenar {p['bp']:.2f}",size=0.5))
     for p in best:
         col=GRAY if p['state']=='oluşuyor' else FAIL if p['state']=='başarısız' else (UP if p['bull'] else DN); dash=p['state']!='teyitli'
         stx={'oluşuyor':'oluşuyor','teyitli':'teyitli','başarısız':'başarısız'}[p['state']]
@@ -251,6 +257,7 @@ def _analyze(df,tfmt):
              'teyitli':f"{p['name']} teyitli ({'yukarı' if p['bull'] else 'aşağı'} kırılım {p['bp']:.2f}{', hacimli' if p['vol'] else ', hacim teyidi zayıf'}).",
              'başarısız':f"{p['name']} başarısız: kırılım sonrası fiyat formasyonun içine döndü."}[p['state']]
         if p['state']!='başarısız': msg+=f" Hedef aralığı {rng} (Bulkowski oranı – tam yükseklik); geçersizlik {p['inval']:.2f}."
+        if p.get('gevsek'): msg+=' Not: bu fincan katı fincan–kulp kurallarını karşılamıyor (dip yeterince yuvarlak değil ya da kulp derin); geniş kurallarla bulundu, güvenilirliği daha düşüktür.'
         T.append(msg)
     import re
     T=[re.sub(r'(\d)\.(\d)',r'\1,\2',x) for x in T]

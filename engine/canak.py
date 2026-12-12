@@ -18,12 +18,43 @@ def ham(df,tf=None):
     rbs=[r for r in F.rounding_bottom(df,pv,**k['rb']) if all(r['sag']<c['sol'] or r['sol']>c['sag'] for c in cups)]
     return sorted(cups+rbs,key=lambda p:p['sol'])
 
+GV=dict(d=(40,320,12),w=(10,70,5),mo=(5,30,3))
+def genis(df,tf=None):
+    """Geniş fincan (gevşek): dosyadaki katı kurallar hiçbir şey bulamadığında bakılır; kayıt 'gevsek' diye işaretlenir.
+    Aynı ölçüler (formasyon.zigzag / _local_max / u_shape), daha geniş sınırlar: fincan günlükte 40–320 mum (haftalıkta 10–70, aylıkta 5–30),
+    iki kenar %6 içinde, derinlik %12–55, U uyumu r2 >= 0.5 ve dipte geçen süre >= %15, dip ortada. Kulp derin olabilir: sağ kenardan sonraki
+    geri çekilme fincan yüksekliğinin %75'ini geçmemeli ve fiyat şu an yüksekliğin en az yarısını geri almış olmalı. Kırılım: kapanış > sağ kenar × 1,005."""
+    mn,mx,w=GV.get(tf,GV['d']); hi,lo,cl=df['High'].values,df['Low'].values,df['Close'].values; n=len(df); out=[]
+    for (i,left,t) in F.zigzag(df,k=2.5):
+        if t!='H': continue
+        for j in range(i+mn,min(n-2,i+mx)+1):
+            right=hi[j]
+            if not F._local_max(hi,j,w) or abs(right-left)/((right+left)/2)>0.06: continue
+            if hi[i+1:j].size and hi[i+1:j].max()>min(left,right)*1.02: break
+            b=i+int(lo[i:j+1].argmin()); bottom=lo[b]; rim=min(left,right); h=right-bottom
+            if not 0.12<=(rim-bottom)/rim<=0.55: continue
+            u=F.u_shape(cl[i:j+1])
+            if u['a']<=0 or u['r2']<0.5 or u['bottom_frac']<0.15 or not 0.25<=u['vertex']<=0.75: continue
+            lvl=right*1.005; brk=next((k for k in range(j+1,n) if cl[k]>lvl),None); end=brk if brk is not None else n
+            if end-j-1<1 or n-1-j>max(mn,(j-i)//2)+(0 if brk is None else 10**6): continue
+            hl=lo[j+1:end].min(); hli=j+1+int(lo[j+1:end].argmin())
+            if (right-hl)/h>0.75: continue
+            if brk is None and cl[-1]<bottom+0.5*h: continue
+            out.append(dict(tip='Fincan-kulp',gevsek=True,sol=i,sag=j,dip=b,kulp_bitis=end-1,kenar=right,dip_fiyat=bottom,kulp_dip=hl,kulp_dip_idx=hli,egri=u['coef'],u=u,
+                            hedef=right+h,durum='teyit' if brk is not None else 'oluşuyor',kirilim_idx=brk,hacim_teyidi=F._vol_ok(df,brk) if brk is not None else None,
+                            noktalar=[(i,left),(b,bottom),(j,right)]))
+            break
+    return sorted(out,key=lambda p:p['sag']-p['sol'])[-1:]      # en geniş (asıl kenarlı) fincan
+
 def bul(df,tf=None):
     """En güncel geçerli fincan–kulp / çanak, uygulamanın kayıt biçiminde (en çok 1 kayıt)."""
     n=len(df)
     if n<40: return []
     try: L=ham(df,tf)
     except Exception: return []
+    if not L:
+        try: L=genis(df,tf)
+        except Exception: L=[]
     C=df['Close'].values; iz=IZ.get(tf,40); out=[]
     for p in L[::-1]:
         brk=p['kirilim_idx']; kenar=float(p['kenar']); dip=float(p['dip_fiyat']); h=kenar-dip; fk=p['tip']=='Fincan-kulp'
@@ -46,9 +77,9 @@ def bul(df,tf=None):
                 i=int(round(float(x)))
                 if not kulp or i>kulp[-1][0]: kulp.append((i,float(y)))
         u=p['u']
-        out.append(dict(type='cup' if fk else 'rbot',name='Fincan–kulp' if fk else 'Çanak',bull=True,state=st,vol=bool(p.get('hacim_teyidi')),start=int(p['sol']),end=int(p.get('kulp_bitis') or p['sag']),brk=brk,
+        out.append(dict(type='cup' if fk else 'rbot',name=('Geniş fincan–kulp' if p.get('gevsek') else 'Fincan–kulp') if fk else 'Çanak',gevsek=bool(p.get('gevsek')),bull=True,state=st,vol=bool(p.get('hacim_teyidi')),start=int(p['sol']),end=int(p.get('kulp_bitis') or p['sag']),brk=brk,
                         bp=kenar,t_lo=float(kenar+0.5*h),t_hi=float(p['hedef']),inval=float(p['kulp_dip']) if fk else float(kenar-0.3*h),egri=eg,kulp=kulp,
-                        score=58+(20 if st=='teyitli' else 0)+(5 if p.get('hacim_teyidi') else 0)+(4 if fk else 0)+min(8,int(10*u['r2']*u['bottom_frac']))))
+                        score=(8 if p.get('gevsek') else 58+(20 if st=='teyitli' else 0)+(5 if p.get('hacim_teyidi') else 0)+(4 if fk else 0)+min(8,int(10*u['r2']*u['bottom_frac'])))))
         break
     return out
 

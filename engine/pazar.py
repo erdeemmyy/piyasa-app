@@ -47,6 +47,23 @@ def ad(t):
     if t.endswith('-USD'): return re.sub(r'\d+$','',t[:-4]) or t[:-4]
     return t
 
+KOPYA_AD=r'(?i)xstock|tokeni[sz]|\bstock\b|\bstocks\b|\betf\b|\bbacked\b|\bdinari\b|\bshares?\b|\binc\.?$|\bcorp(oration)?\.?$|\bplc$|\bholdings?$'
+def hisse_tabani(t):
+    """Kripto sembolünden olası hisse kodları: TSLAX → TSLA, NVDAON → NVDA, BCSPX → CSPX …"""
+    a=ad(t).upper(); o={a}
+    for son in ('X','ON','XSTOCK','D'):
+        if a.endswith(son) and len(a)>len(son): o.add(a[:-len(son)])
+    if a[:1] in ('B','D','W') and len(a)>2: o.add(a[1:])
+    return o
+def hisse_kopyasi(t,fiyat,US,isim=''):
+    """Kripto listesindeki tokenleştirilmiş ABD hissesi / fonu mu? Ad öyle diyorsa ya da kod bir ABD hissesine denk gelip fiyatı %2 içinde aynıysa evet."""
+    import re
+    if isim and re.search(KOPYA_AD,isim): return True
+    for b in hisse_tabani(t):
+        u=US.get(b)
+        if u and fiyat and abs(fiyat/u-1)<0.02: return True
+    return False
+
 SABIT_PARA={'USDT','USDC','DAI','FDUSD','TUSD','USDE','USDS','PYUSD','USDD','BUSD','USD1','USDP','GUSD','FRAX','LUSD','EURC','EURS','EURT','USDX','USDB','RLUSD','USDG','USD0','USTC','BSC-USD','SUSDE','SUSDS'}
 
 def kesif(pz):
@@ -69,7 +86,7 @@ def kesif(pz):
             def al(q):
                 for x in q:
                     s_=x.get('symbol') or ''; nm=(x.get('shortName') or x.get('name') or '').replace(' USD','')
-                    if not s_.endswith('-USD') or ad(s_).upper() in SABIT_PARA or re.search(r'(?i)wrapped|staked|bridged|\bUSD\b|stablecoin',nm): continue
+                    if not s_.endswith('-USD') or ad(s_).upper() in SABIT_PARA or re.search(r'(?i)wrapped|staked|bridged|\bUSD\b|stablecoin',nm) or re.search(KOPYA_AD,nm): continue
                     p=x.get('regularMarketPrice')
                     if isinstance(p,(int,float)) and 0.985<p<1.015 and re.search(r'(?i)usd|dollar',s_+nm): continue
                     out[s_]=nm

@@ -68,7 +68,7 @@ for t,r in R.items():
         spec['markers']=[m for m in spec.get('markers',[]) if m.get('text') not in CN]
         hb=None; p2=None
         try:
-            p2=patterns2.analyze(v,lambda i:i.strftime('%Y-%m-%d'))
+            p2=patterns2.analyze(v,lambda i:i.strftime('%Y-%m-%d'),tam=D[t][D[t].index<=v.index[-1]])
             if p2: spec['lines']=spec.get('lines',[])+p2['lines']; spec['markers']=spec['markers']+p2['markers']; spec['levels']=spec.get('levels',[])+p2['levels']
         except Exception as e: print('formasyon hatası',t,e)
         try:

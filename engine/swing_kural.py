@@ -15,9 +15,9 @@ def _rsi2(c):
     d=c.diff(); u=d.clip(lower=0).ewm(alpha=0.5,adjust=False).mean(); a=(-d.clip(upper=0)).ewm(alpha=0.5,adjust=False).mean()
     return float((100-100/(1+u/a.replace(0,np.nan))).iloc[-1]) if len(c)>5 else float('nan')
 
-def olcum(D,CUT,T):
+def olcum(D,CUT,T,olcut='SPY'):
     """T'deki hisseler için ölçüler + evren içi yüzdelik sıralar."""
-    spy=D['SPY'].Close; spy=spy[spy.index<CUT].pct_change() if 'SPY' in D else None; M={}
+    spy=D[olcut].Close[D[olcut].index<CUT].pct_change() if olcut in D else None; M={}
     for t in T:
         try:
             c=D[t].Close; c=c[c.index<CUT].dropna()
@@ -50,6 +50,17 @@ def rejim(D,CUT):
     R['beta_aralik']={'normal':[0.5,1.2],'ayi':[0.0,0.5],'firsat':[1.2,1.8]}[R['mod']]
     return R
 
+
+def rejim_pazar(D,CUT,endeks,ad,rozet=None):
+    """ABD dışı piyasa (BIST): endeksin 200 gün durumu + o piyasanın yön kartı rozeti (AL / ZAYIF AL / TUT / SAT). 'Fırsat' durumu yalnız ABD modelinde var."""
+    R=dict(spy200=None,durum=rozet,ad=ad)
+    try:
+        c=D[endeks].Close; c=c[c.index<CUT].dropna(); R['spy200']=bool(c.iloc[-1]>c.iloc[-200:].mean())
+    except Exception: pass
+    R['mod']='ayi' if (R['spy200'] is False or rozet=='SAT') else 'normal'
+    R['beta_aralik']={'normal':[0.5,1.2],'ayi':[0.0,0.5]}[R['mod']]
+    return R
+
 def bilanco(T,azami=40):
     """Yaklaşan bilanço tarihleri (önbellekli, 5 günde bir). Alınamazsa boş döner; o zaman kural 'bilinmiyor' görünür."""
     fn=os.path.join(HERE,'bilanco.json'); today=dt.date.today()
@@ -78,10 +89,11 @@ def degerlendir(s,m,R,win,bil=None,today=None):
     K=[]; f=lambda v,d=1:('%.*f'%(d,v)).replace('.',',')
     def ek(ad,ok,txt): K.append([ad,None if ok is None else int(bool(ok)),txt])
     if R.get('spy200') is not None:
-        ek('Piyasa rejimi',R['mod']!='ayi','SPY 200 günlük ortalamanın '+('üstünde' if R['spy200'] else 'altında')+(' · piyasa yönü: '+R['durum'] if R.get('durum') else '')+({'ayi':' → yeni long açma ya da yarı boyut','firsat':' → dip sonrası toparlanma: küçük pozisyon','normal':''}[R['mod']]))
+        ek('Piyasa rejimi',R['mod']!='ayi',R.get('ad','SPY')+' 200 günlük ortalamanın '+('üstünde' if R['spy200'] else 'altında')+(' · piyasa yönü: '+R['durum'] if R.get('durum') else '')+({'ayi':' → yeni long açma ya da yarı boyut','firsat':' → dip sonrası toparlanma: küçük pozisyon','normal':''}[R['mod']]))
     if m:
         ek('Hisse trendi',m.get('ust200'),'kapanış 200 günlük ortalamanın '+('üstünde' if m.get('ust200') else 'altında') if m.get('ust200') is not None else 'veri yetersiz')
-        if win=='gunluk': ek('Kısa vadeli sinyal',m['rsi2']<10 if m['rsi2']==m['rsi2'] else None,'RSI(2) '+f(m['rsi2'],0)+' (kural: 10 altı aşırı satış)')
+        if win=='gunluk' and R.get('ad'): ek('Kısa vadeli sinyal',None,'BIST’te sayılmaz: sınamada kısa vadeli dönüş (RSI2) zarar ettirdi')
+        elif win=='gunluk': ek('Kısa vadeli sinyal',m['rsi2']<10 if m['rsi2']==m['rsi2'] else None,'RSI(2) '+f(m['rsi2'],0)+' (kural: 10 altı aşırı satış)')
         else:
             ok=None if m.get('mom') is None else (m['mom']>0 and m['d52']>=-10)
             ek('Momentum ve zirve yakınlığı',ok,('12-1 ay getirisi %'+f(m['mom'],0) if m.get('mom') is not None else '12-1 ay getirisi yok')+' · 52 hafta zirvesine uzaklık %'+f(m['d52'],0)+' (kural: pozitif ve en çok %10)')

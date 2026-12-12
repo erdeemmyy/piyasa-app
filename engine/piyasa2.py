@@ -18,6 +18,7 @@ import numpy as np, pandas as pd
 import all_stocks as A, pazar, trade_engine as TE, tf_an, hb_ta, patterns2, takip
 P=pazar.PAZAR[PZ]; EV,ADLAR=pazar.evren(PZ,HERE) if not os.environ.get('PZ_ONLY') else (dict(P['evren']),{}); ONLY=[x for x in os.environ.get('PZ_ONLY','').split(',') if x]
 if ONLY: EV={t:EV.get(t,'') for t in ONLY}
+EK_ENDEKS=['XU030.IS','XBANK.IS'] if PZ=='bist' else []; ENDEKSLER={P['endeks'],*EK_ENDEKS}; ENDEKS_AD={'XU100.IS':'BIST 100','XU030.IS':'BIST 30','XBANK.IS':'BIST Banka'}
 A.MIN_FIYAT=P['min_fiyat']; A.MIN_HACIM=P['min_hacim']; A.MIN_BAR=P['min_bar']
 if PZ=='bist': A.FC=os.path.join(HERE,'fundcache_bist')      # BIST temel verisi (bist_fund)
 else: A.fund_yukle=lambda t:None
@@ -63,6 +64,20 @@ if __name__=='__main__':
     HAC=(lambda d:float(d.Volume.iloc[-20:].mean())) if PZ=='kripto' else (lambda d:float((d.Close*d.Volume).iloc[-20:].mean()))   # Yahoo kripto hacmi zaten dolar cinsinden
     A.MIN_HACIM=0; LIKIT=1e6 if PZ=='kripto' else 1e7      # önceki eşik: kurulum ve uzun vade listeleri için korunur
     D=A.indir(T,T0+0.35*(SON-T0)); D={t:d for t,d in D.items() if HAC(d)>=P['min_hacim']}
+    if PZ=='kripto':      # tokenleştirilmiş ABD hisseleri (TSLAX, NVDAON …) kripto listesine girmesin
+        US={}
+        try:
+            for x in json.load(open(os.path.join(os.path.abspath(KOK),'all.json')))['list']: US[x[0]]=x[2]
+            for x in json.load(open(os.path.join(os.path.abspath(KOK),'summary.json')))['rows']: US[x['t']]=x.get('close')
+        except Exception as ex: print('  ABD fiyatları okunamadı (kopya eleği yalnız ada bakar):',type(ex).__name__)
+        kop={t for t,d in D.items() if t not in ENDEKSLER and pazar.hisse_kopyasi(t,float(d.Close.iloc[-1]),US,ADLAR.get(t,''))}
+        if kop: print('  hisse kopyası elendi:',len(kop),sorted(kop)[:12])
+        D={t:d for t,d in D.items() if t not in kop}
+        try:      # takip defterinde kalmış kopyalar da silinir
+            tf_=os.environ['TAKIP_DOSYA']; K=json.load(open(tf_)); n0=len(K.get('kayit',[]))
+            K['kayit']=[k for k in K.get('kayit',[]) if k['t'] in D or k['t'] in EV or not pazar.hisse_kopyasi(k['t'],k.get('son') or k.get('entry'),US)]
+            if len(K['kayit'])<n0: json.dump(K,open(tf_,'w'),ensure_ascii=False); print('  takipten silinen kopya:',n0-len(K['kayit']))
+        except Exception: pass
     try:
         import yfinance as yf
         e=yf.download(P['endeks'],start=(pd.Timestamp(CUT)-pd.Timedelta(days=560)).strftime('%Y-%m-%d'),interval='1d',auto_adjust=True,progress=False)
@@ -70,6 +85,14 @@ if __name__=='__main__':
         e=e[['Open','High','Low','Close','Volume']].dropna(subset=['Close'])
         if e.index.tz is not None: e.index=e.index.tz_localize(None)
         if len(e)>=A.MIN_BAR: D[P['endeks']]=e
+        for t_ in EK_ENDEKS:      # ek göstergeler (Makro satırları): hacim / fiyat eleğine girmez, kurulum üretmez
+            try:
+                e2=yf.download(t_,start=(pd.Timestamp(CUT)-pd.Timedelta(days=560)).strftime('%Y-%m-%d'),interval='1d',auto_adjust=True,progress=False)
+                if isinstance(e2.columns,pd.MultiIndex): e2.columns=e2.columns.get_level_values(0)
+                e2=e2[['Open','High','Low','Close','Volume']].dropna(subset=['Close'])
+                if e2.index.tz is not None: e2.index=e2.index.tz_localize(None)
+                if len(e2)>=A.MIN_BAR: D[t_]=e2
+            except Exception: pass
     except Exception as ex: print('  endeks indirilemedi:',type(ex).__name__)
     if not D: print(PZ,': veri indirilemedi, atlandı'); sys.exit(0)
     en=D.get(P['endeks']); q3=0.0
@@ -84,7 +107,7 @@ if __name__=='__main__':
     nf=nt=0
     if PZ=='bist':
         try:
-            import bist_fund; nf,nt=bist_fund.yenile([t for t in ordr if t!=P['endeks']],time.time()+min(180,0.2*(SON-time.time())),azami=int(os.environ.get('BIST_FUND_N','90')))
+            import bist_fund; nf,nt=bist_fund.yenile([t for t in ordr if t not in ENDEKSLER],time.time()+min(300,0.2*(SON-time.time())),azami=int(os.environ.get('BIST_FUND_N','160')))
         except Exception as ex: print('  BIST temel veri yenilenemedi:',type(ex).__name__,ex)
     # ---- hisse / coin başına analiz (ABD 2. kademe ile aynı işlev) ----
     import multiprocessing as mp
@@ -104,7 +127,7 @@ if __name__=='__main__':
         try:
             j=json.load(open(fn)); r=j.get('row')
             if not r: continue
-            r.update(name=pazar.ad(t),sector=EV.get(t,'') or ('Endeks' if t==P['endeks'] else (r.get('sector') or '')),src='makro' if (t==P['endeks'] and PZ=='bist') else 'piyasa',pz=PZ); j['row']=r
+            r.update(name=ENDEKS_AD.get(t,pazar.ad(t)),sector=EV.get(t,'') or ('Endeks' if t in ENDEKSLER else (r.get('sector') or '')),src='makro' if (t in ENDEKSLER and PZ=='bist') else 'piyasa',pz=PZ); j['row']=r
             json.dump(j,open(fn,'w'),ensure_ascii=False,separators=(',',':')); rows.append(r)
             c=D[t].Close; c=c[c.index<CUT]; RES[t]=dict(cls=r.get('cls'),s50=float(c.iloc[-50:].mean()))
             mf=f'{OUT}/mtf/{t}.json'; m=json.load(open(mf)) if os.path.exists(mf) else {}
@@ -126,7 +149,7 @@ if __name__=='__main__':
     # ---- işlem pencereleri (aynı kurulum motoru; yalnızca LONG) ----
     MIN_HEDEF={'gunluk':0.05,'haftalik':0.10,'aylik':0.10}; W={'gunluk':[],'haftalik':[],'aylik':[]}; ET={'gunluk':'1 saatlik','haftalik':'4 saatlik','aylik':'günlük'}
     for t,r in RW.items():
-        if t==P['endeks'] and PZ=='bist': continue
+        if t in ENDEKSLER and PZ=='bist': continue
         if HAC(D[t])<LIKIT: continue      # işlem önerileri yalnızca sınamanın yapıldığı likit evrenden; az işlem görenler listede ve analizde kalır
         try:
             dd=TE.ind(D[t][D[t].index<CUT]); wk=TE.ind(dd.resample('W-FRI').agg(AG).dropna())
@@ -159,26 +182,51 @@ if __name__=='__main__':
                 json.dump(clean(bj),open(f"{OUT}/tf/{win}_{t}.json",'w'),separators=(',',':'))
         except Exception as ex:
             if os.environ.get('TUM_HATA'): print('  kurulum hatası',t,type(ex).__name__,ex)
-    TR={}
-    for win,L in W.items():
-        L.sort(key=lambda s:(-s['score'],-s['rr'])); sec={}; sec_=[]
-        for s in L:
-            if sec.get(s['sector'],0)>=4 or any(x['t']==s['t'] for x in sec_): continue
-            sec[s['sector']]=sec.get(s['sector'],0)+1; sec_.append(s)
-            if len(sec_)>=15: break
-        TR[win]=dict(long=sec_,short=[],etf=[],risk=[])
-    keep={f"{w}_{s['t']}.json" for w,d in TR.items() for s in d['long']}
-    for fn in os.listdir(OUT+'/tf'):
-        if fn not in keep: os.remove(os.path.join(OUT,'tf',fn))
-    try: TAKIP=takip.guncelle(TR,D,CUT,RES)
-    except Exception as ex: print('  takip yazılamadı',type(ex).__name__,ex); TAKIP={}
     # ---- piyasa yönü kartı (yon2): merkez bankası faizi + trend + kur / küresel parametreler, dinamik ağırlık ----
     YON2=None
     try:
         import yon2
-        ust=[float(d.Close.iloc[-1]>d.Close.iloc[-200:].mean()) for t,d in D.items() if len(d)>=200 and t!=P['endeks']]
+        ust=[float(d.Close.iloc[-1]>d.Close.iloc[-200:].mean()) for t,d in D.items() if len(d)>=200 and t not in ENDEKSLER]
         YON2=yon2.kart(PZ,genislik=100*float(np.mean(ust)) if ust else None)
     except Exception as ex: print('  yön kartı hesaplanamadı:',type(ex).__name__,ex)
+    # ---- swing kuralları (ABD ile aynı katman; ölçüt endeks BIST 100): kural uyumu, piyango elemesi → Riskli, pozisyon boyutu ----
+    REJ={}
+    if PZ=='bist':
+        try:
+            import swing_kural
+            SK=swing_kural.olcum(D,CUT,[t for t in RW if t not in ENDEKSLER],olcut=P['endeks']); REJ=swing_kural.rejim_pazar(D,CUT,P['endeks'],P['endeks_ad'],(YON2 or {}).get('rozet'))
+            for win,L in W.items():
+                for s in L:
+                    try:
+                        s['kural']=swing_kural.degerlendir(s,SK.get(s['t']),REJ,win,None,CUT)
+                        if s['kural']['piyango']: s['risk']=True; s['rk']='piyango profili: '+s['kural']['neden']
+                    except Exception: pass
+        except Exception as ex: print('  swing kuralları hesaplanamadı:',type(ex).__name__,ex)
+    def cesitli(L,n):
+        sec={}; o=[]
+        for s in L:
+            if sec.get(s['sector'],0)>=4 or any(x['t']==s['t'] for x in o): continue
+            sec[s['sector']]=sec.get(s['sector'],0)+1; o.append(s)
+            if len(o)>=n: break
+        return o
+    TR={}
+    for win,L in W.items():
+        L.sort(key=lambda s:(-s['score'],-s['rr']))
+        TR[win]=dict(long=cesitli([s for s in L if not s.get('risk')],15),short=[],etf=[],risk=cesitli([s for s in L if s.get('risk')],12))
+    if REJ:      # bilanço tarihi: yalnızca listeye giren hisseler (az sayıda istek)
+        try:
+            BIL=swing_kural.bilanco(sorted({s['t'] for d in TR.values() for k in ('long','risk') for s in d[k]}))
+            for w_,d in TR.items():
+                for k in ('long','risk'):
+                    for s in d[k]:
+                        if s.get('kural'):
+                            rk=s.get('risk'); s['kural']=swing_kural.degerlendir(s,SK.get(s['t']),REJ,w_,BIL.get(s['t']),CUT)
+        except Exception as ex: print('  bilanço tarihleri alınamadı:',type(ex).__name__)
+    keep={f"{w}_{s['t']}.json" for w,d in TR.items() for k in ('long','risk') for s in d[k]}
+    for fn in os.listdir(OUT+'/tf'):
+        if fn not in keep: os.remove(os.path.join(OUT,'tf',fn))
+    try: TAKIP=takip.guncelle(TR,D,CUT,RES)
+    except Exception as ex: print('  takip yazılamadı',type(ex).__name__,ex); TAKIP={}
     # ---- haberler (yalnızca BIST): Google Haberler akışı, güvenilir yayıncılarla sınırlı ----
     NEWS=dict(market=[],stocks=[])
     if PZ=='bist' and time.time()<SON-40:
@@ -189,7 +237,7 @@ if __name__=='__main__':
             G=lambda q,n:[dict(x,tt=x['title']) for x in NW._rss('https://news.google.com/rss/search?q='+urllib.parse.quote(q)+'&hl=tr&gl=TR&ceid=TR:tr',n) if any(g in (x.get('src') or '').lower() for g in GUV)]
             try: NEWS['market']=sorted(G('"Borsa İstanbul" OR "BIST 100" OR TCMB',60),key=lambda x:-(x.get('ts') or 0))[:40]
             except Exception as ex: print('  piyasa haberi alınamadı:',type(ex).__name__)
-            hedef=[t for t in ordr if t in RW and t!=P['endeks']][:int(os.environ.get('BIST_HABER_N','120'))]
+            hedef=[t for t in ordr if t in RW and t not in ENDEKSLER][:int(os.environ.get('BIST_HABER_N','120'))]
             def hb1(t):
                 if time.time()>SON-30: return t,[]
                 try: return t,G('"%s" hisse'%pazar.ad(t),10)[:6]
@@ -211,7 +259,7 @@ if __name__=='__main__':
             import longterm
             longterm.P=os.path.join(HERE,'longterm_bist.json'); Rl={}
             for t,r in RW.items():
-                if t==P['endeks'] or r.get('close') is None or HAC(D[t])<LIKIT: continue
+                if t in ENDEKSLER or r.get('close') is None or HAC(D[t])<LIKIT: continue
                 c=D[t].Close; c=c[c.index<CUT]; q=r.get('pattern')
                 Rl[t]=dict(src='tarama',price=float(r['close']),fs=r.get('fs'),fd=dict(yoy=r.get('yoy')),s200=float(c.iloc[-200:].mean()) if len(c)>=200 else float('nan'),pats=[q] if q else [],
                            buys=[tuple(x) for x in (r.get('buys') or [])],sells=[tuple(x) for x in (r.get('sells') or [])],cls=r.get('cls'),tscore=r.get('tscore') or 0,stop=r.get('stop') or 0,pattern=q)
@@ -226,11 +274,30 @@ if __name__=='__main__':
     regime=None; macro=[]
     if en is not None:
         q=en[en.index<CUT].Close; regime=dict(qqq=float(q.iloc[-1]),s50=float(q.rolling(50).mean().iloc[-1]),s200=float(q.rolling(200).mean().iloc[-1]) if len(q)>=200 else float(q.mean()))
-        if P['endeks'] in RW: macro=[RW[P['endeks']]]
-    liste=[r for r in rows if not (r['t']==P['endeks'] and PZ=='bist')]
+        macro=[RW[t_] for t_ in [P['endeks']]+EK_ENDEKS if t_ in RW]
+    liste=[r for r in rows if not (r['t'] in ENDEKSLER and PZ=='bist')]
     built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ')
+    BMOM=None
+    if PZ=='bist':      # kullanıcının BIST raporu: aylık momentum (USD, XU100 USD 200g filtresi) + piyasa uyarıları
+        try:
+            import bist_kural; BMOM=bist_kural.hesapla(D,CUT,P['endeks'],haric=ENDEKSLER,ad=pazar.ad,sektor=lambda t:EV.get(t,''))
+            try:
+                dtj=json.load(open(os.path.join(HERE,'bist_dt.json')))
+                if (pd.Timestamp(CUT)-pd.Timestamp(dtj['tarih'])).days<=6: BMOM['dt']=dtj
+            except Exception: pass
+            if REJ and BMOM.get('xu200') is not None:      # swing rejimi de rapordaki gibi USD bazlı endekse göre
+                REJ['spy200']=BMOM['acik']; REJ['ad']=P['endeks_ad']+' (USD)'; REJ['mod']='ayi' if (not BMOM['acik'] or REJ.get('durum')=='SAT') else 'normal'; REJ['beta_aralik']={'normal':[0.5,1.2],'ayi':[0.0,0.5]}[REJ['mod']]
+        except Exception as ex: print('  BIST momentum hesaplanamadı:',type(ex).__name__,ex)
+    RISKL=[]
+    if PZ=='bist':      # yüksek risk / yüksek getiri: hızlı büyüyen + oynak + yükselen trend. Gelir büyümesi TL ve nominal olduğu için eşik ABD'deki %25 yerine %60 (enflasyon payı).
+        for r in liste:
+            try:
+                d=D[r['t']]; d=d[d.index<CUT]; c=d.Close; atrp=float(((d.High-d.Low).rolling(14).mean()/c).iloc[-1])*100
+                if r.get('yoy') is not None and r['yoy']>=60 and atrp>=4 and len(c)>=200 and c.iloc[-1]>c.iloc[-200:].mean() and HAC(D[r['t']])>=LIKIT: r['risk']=True; RISKL.append(r)
+            except Exception: pass
+        RISKL=sorted(RISKL,key=lambda r:-(r.get('yoy') or 0))[:12]
     summ=dict(mkt=dict(id=PZ,ad=P['ad'],endeks=P['endeks'],endeks_ad=P['endeks_ad'],para=P['para']),takip=TAKIP,appver=None,trade_test=dict(pencere=P['test']) if P.get('test') else None,yon=None,yon2=YON2,gurus=None,claude_pf=None,news=NEWS,
-              built=built,close_date=str(max(d.index[-1] for d in D.values()).date()),regime=regime,macro=macro,rows=liste,trades=TR,longterm=LTM,risk=[])
+              built=built,close_date=str(max(d.index[-1] for d in D.values()).date()),regime=regime,macro=macro,rows=liste,trades=TR,longterm=LTM,risk=RISKL,swing=REJ or None,bmom=BMOM)
     json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
     json.dump(dict(built=built,n=len(rows),not_='',list=clean([[r['t'],r['name'],r['close'],r.get('chg1'),r.get('cls'),r.get('sector',''),2] for r in rows])),open(f'{OUT}/all.json','w'),ensure_ascii=False,separators=(',',':'))
     json.dump(sorted(RW),open(os.path.join(HERE,f'{PZ}_syms.json'),'w'))
