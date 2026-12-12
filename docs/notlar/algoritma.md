@@ -113,12 +113,29 @@ BIST: USDTRY momentumu ve trendi, S&P/EEM/dolar endeksi trendi, çoklu oylama. F
 - Gece görevi: her gece 02:35 (TR) yeni bir oturum: izleme + tek hipotez + rapor; açıkça daha iyi kural çıkarsa kol/algoritma'da motora bağlar, sınırdakini yalnız önerir.
   Kapsam şimdilik ABD ve BIST tepe/dip; kripto ve opsiyon kollarının algoritmaları dahil değil.
 
+## Gece 13 Ara 2026 (ilk zamanlanmış çalışma) — `dogrula_kredi.py`
+**İzleme (gece.py, veri 11 Ara 2026):** durum İÇERİDE KAL, kötüleşme yok. ABD büyüme-trend son 3 yıl %10,9 / −%15,6 / Sharpe 0,83 (al-tut %15,3 / −%18,9 / 0,98),
+son 1 yıl Sharpe 0,11 (al-tut 0,24). BIST bist_kod+anahtar son 3 yıl Sharpe −0,38 (al-tut −0,20), eşiğin içinde ama izlenmeli.
+FRED bu ortamda kapalı (403): işsizlik önbellekten (piyasa_yonu/data/fred.csv, UNRATE son değer Kasım 2026 = 4,0). Actions'ta FRED açık.
+
+**Hipotez:** büyüme-trendin zayıf yanı işsizliğin gecikmesi (2020'den kaçmıyor). Makro "kötü" koşuluna hızlı kredi göstergesi eklenirse
+(çık = SMA200 altı VE (işsizlik > 12a ort. YA DA BAA10Y > 126g ort. ×1,10); merkez değerler, ayar yok) daha iyi mi? Şans ölçüsü: 12 kredi parametresinin topluluğu.
+| S&P 500 | 1987-2000 | 2001-2013 | 2014-2026 | 2001-2026 | 2020 düşüşü |
+|---|---|---|---|---|---|
+| Büyüme-trend (motor) | %11,8 / 0,77 | %7,3 / 0,61 | %9,3 / 0,61 | %8,3 / −%34 / 0,61 | −%34 |
+| + kredi (aday) | %11,0 / 0,76 | %5,8 / 0,52 | %8,0 / 0,62 | %6,9 / −%29 / 0,57 | −%14 |
+| + kredi topluluğu | %10,5 / 0,74 | %6,1 / 0,56 | %7,9 / 0,64 | %7,0 / −%26 / 0,60 | −%17 |
+- Nasdaq, Dow, Russell 2000'de de aynı tablo: 2020 düşüşü yarıya iniyor (Russell −%42 → −%20) ama 2001-2026 Sharpe dört endeksin dördünde de düşük
+  (Nasdaq 0,62 → 0,57, Dow 0,50 → 0,48, Russell 0,41 → 0,34). Kredi koşulu sık tetikleniyor ("çık" günleri %14 → %18), 2022'de ve 2001-2013'te getiri kaybettiriyor.
+- **Karar: reddedildi, motor değişmedi.** Entegrasyon ölçütü (iki yarıda da Sharpe yüksek) sağlanmıyor. Ani çöküş koruması için kredi farkı tek başına
+  fazla gürültülü; daha seçici bir tetik (ör. kredi farkının hızlı sıçraması, yalnız SMA200'ün belirgin altında) ayrı hipotez olarak denenebilir.
+
 ## Bekleyen işler
 - ABD öneri (onay bekliyor): piyasa dip/tepe uyarısına 200 günlük ortalama filtresi eklemek (tepe: kapanış SMA200'ün altında; dip: SMA200'ün %2-3 üstüne dönüş).
 - BIST: bist_kod sinyalleri + anahtar politikasını ileriye dönük kayıtla izlemek; TL faizli çerçeve; hisse düzeyi (sektör/XU030) testleri.
 - Hisse tepe bulgusu (RSI2>70 & SMA200 altı) S&P 500 geniş evreninde, hayatta kalma yanlılığı olmadan doğrulanmalı.
 - Gece görevi: her gece tek hipotez seç, test et, sonucu bu dosyaya ekle. Kurulumu veri yolu netleşince.
-- Sıradaki hipotezler: (1) tf_an AL/BEKLE/ALMA eşiklerinin (±15) getiri ayrıştırması, (2) wl_analyze sınıflarının (SWING LONG, ALIM BÖLGESİNDE,
+- Sıradaki hipotezler: (0) ani çöküş için seçici kredi tetiği (kredi farkı 20 günde ≥%30 sıçrama VE fiyat SMA200'ün %5 altı), (1) tf_an AL/BEKLE/ALMA eşiklerinin (±15) getiri ayrıştırması, (2) wl_analyze sınıflarının (SWING LONG, ALIM BÖLGESİNDE,
   TEKNİK OLUMLU, İZLE, ZAYIF/BEKLE) sonraki 20/60 gün getirisi, (3) yeni formasyon.py'deki ikili dip ve TOBO (kol/koordinator dalında).
 
 ## Diğer kollara notlar
