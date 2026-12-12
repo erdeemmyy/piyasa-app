@@ -55,3 +55,9 @@
   KAP şirket listesi 0 döndü (uç yanıt vermiyor). TradingView 300'ü geçtiği için bu yedek yola düşülmüyor; sorun değil
   ama TradingView de düşerse eski evrene dönülür.
 - Motor BIST/Kripto: KAP şirket listesi ucunu (`/tr/api/company/items/...`) ileride gözden geçirin. `utcnow()` uyarısı da var.
+
+### 2026-12-12: v65 main'e birleştirildi; v66 hazırlığı
+- Kullanıcı onayıyla kol/koordinator → main (388710c), Piyasa paketsiz çalıştırıldı.
+- v66 için kol/portfoy (otomatik gönderim) ve kol/tasarim (yeni görünüm, yerel yazı tipleri kaldırıldı) kol/koordinator'a alındı.
+  İkisi de sürümü 66 yapmıştı; tek sürümde (APPV 66 / pf-v66) uzlaşıldı. sw.js'te Tasarım'ın yazı tipsiz SHELL listesi alındı.
+- Bekleyen: kol/profil, Motor ABD, Algoritma. main'e geçiş kullanıcı onayını bekliyor.
