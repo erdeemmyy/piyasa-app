@@ -102,6 +102,17 @@ BIST: USDTRY momentumu ve trendi, S&P/EEM/dolar endeksi trendi, çoklu oylama. F
 - BIST: makro/kur filtreleri de örneklem dışında çalışmadı (örneklem öncesi/sonrası korelasyon −0,44 / topluluklarda −0,64: geçmişte iyi olan sonra kötü).
   Hâlâ en iyi seçenek bist_kod sinyalleri + anahtar politikası.
 
+## Entegrasyon (13 Ara 2026) — erdem: "daha iyi sonuç verenle devam et", "iyi çalışmalar direk entegre edilsin"
+- **ABD piyasa pozisyon kuralı artık büyüme-trend sinyaliyle çalışıyor.** Yeni `engine/buyume_trend.py` (S&P 500 + FRED UNRATE, FRED kapalıysa
+  piyasa_yonu/data/fred.csv önbelleği). `yon.py` içinde `dt_poz` pozisyonu bu sinyalle hesaplanır (`piyasa_poz`). Eski model sinyaliyle hesaplanan pozisyon
+  `piyasa_poz_onceki` olarak kalır; büyüme-trend hata verirse otomatik olarak eskiye düşer. `par.piyasa` metinleri ve `sinama.piyasa` yeni kuralın sınamasıyla
+  doldurulur, böylece arayüz (dtPoz/dtSinama) değişmeden doğru metni gösterir. Ek çıktı: `engine/buyume_trend.json`, yon çıktısında `piyasa_bt`.
+- Neden: 2001-2026 görülmemiş yıllarda %8,3 / −%34 / Sharpe 0,61 (önceki %7,6 / −%49 / 0,50); Nasdaq, Dow, Russell, 1950-2000'de tutarlı. Zayıf yan: 2014-26 getirisi 1 puan düşük.
+- Uçtan uca denendi (yon.py, 11 Ara 2026 verisi): durum "İÇERİDE KAL", piyasa_poz [1,0, dip_al].
+- İzleme: `algoritma/gece.py` her gece güncel veriyle 1/3 yıllık performansı `sonuclar/izleme.csv`'ye yazar; 3 yılda al-tutun belirgin gerisine düşerse "KÖTÜLEŞME" der.
+- Gece görevi: her gece 02:35 (TR) yeni bir oturum: izleme + tek hipotez + rapor; açıkça daha iyi kural çıkarsa kol/algoritma'da motora bağlar, sınırdakini yalnız önerir.
+  Kapsam şimdilik ABD ve BIST tepe/dip; kripto ve opsiyon kollarının algoritmaları dahil değil.
+
 ## Bekleyen işler
 - ABD öneri (onay bekliyor): piyasa dip/tepe uyarısına 200 günlük ortalama filtresi eklemek (tepe: kapanış SMA200'ün altında; dip: SMA200'ün %2-3 üstüne dönüş).
 - BIST: bist_kod sinyalleri + anahtar politikasını ileriye dönük kayıtla izlemek; TL faizli çerçeve; hisse düzeyi (sektör/XU030) testleri.
@@ -111,5 +122,8 @@ BIST: USDTRY momentumu ve trendi, S&P/EEM/dolar endeksi trendi, çoklu oylama. F
   TEKNİK OLUMLU, İZLE, ZAYIF/BEKLE) sonraki 20/60 gün getirisi, (3) yeni formasyon.py'deki ikili dip ve TOBO (kol/koordinator dalında).
 
 ## Diğer kollara notlar
+- **Motor-ABD / Koordinatör (13 Ara):** erdem'in "direk entegre edilsin" talimatıyla `engine/yon.py` (piyasa pozisyon bloğu ve dönüş sözlüğü) bu dalda değiştirildi,
+  `engine/buyume_trend.py` eklendi. run_all.sh değişmedi (yon.py modülü kendisi çağırır). Gereken paketler: yfinance, pandas, numpy, requests (Actions'ta var).
+  dt_durum.json'a yeni anahtar `^GSPC_onceki` eklenir. Birleştirirken yon.py'de çakışma olursa bu bloğu koruyun. APPV/sw.js değişmedi (arayüz dokunulmadı).
 - Koordinatör: `engine/algoritma/` yalnız araştırma kodudur, run_all.sh'e eklenmemeli. `engine/algoritma/veri/` ve `sonuclar/*_sentetik_*` .gitignore'da.
 - Motor kolları: dt_poz.py, bist_kod/sonuclar/oos_*.csv ve wl_list.py okunuyor; bunların biçimi değişirse bu nota yazın.

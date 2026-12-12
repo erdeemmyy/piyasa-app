@@ -89,7 +89,7 @@ def dip_tepe_hisse(eng,piyasa=None):
     except Exception as e: print('  evren dışı hisseler hesaplanamadı:',type(e).__name__,str(e)[:120])
     os.chdir(HERE)
     # kademeli pozisyon kuralı (dt_poz): durum dosyası günden güne taşınır
-    PZ=None
+    PZ=None; PZ0=None; BT=None
     try:
         import dt_poz, numpy as np
         try: ST=json.load(open(HERE/'dt_durum.json'))
@@ -102,11 +102,31 @@ def dip_tepe_hisse(eng,piyasa=None):
         for t,x in H.items():
             if t in KAP and len(KAP[t])>=60: x['poz']=poz(t,KAP[t],x['tepe'][1],x['dip'][1],dt_poz.PAR['hisse'])
         if piyasa and piyasa.get('dip') and getattr(dt_,'_g',None) is not None:
-            o=piyasa.get('onceden') or {}; PZ=poz('^GSPC',dt_._g.Close.dropna(),(o.get('tepe20') or {}).get('sinyal'),piyasa['dip']['sinyal'] or (o.get('dip20') or {}).get('sinyal'),dt_poz.PAR['piyasa'])
+            o=piyasa.get('onceden') or {}; gc=dt_._g.Close.dropna()
+            # Büyüme-trend (algoritma kolu, 13 Ara 2026): piyasa tepe/dip uyarısı artık S&P SMA200 + işsizlik kuralından gelir.
+            # Eski model sinyaliyle hesaplanan pozisyon karşılaştırma için 'piyasa_poz_onceki' olarak kalır. Hata olursa eskiye düşer.
+            try:
+                import buyume_trend as BTR
+                BT=BTR.hesapla(gc)
+                PZ=poz('^GSPC',gc,BT['tepe'],BT['dip'],dt_poz.PAR['piyasa'])
+                PZ0=poz('^GSPC_onceki',gc,(o.get('tepe20') or {}).get('sinyal'),piyasa['dip']['sinyal'] or (o.get('dip20') or {}).get('sinyal'),dt_poz.PAR['piyasa'])
+                json.dump(BT,open(HERE/'buyume_trend.json','w'),ensure_ascii=False,indent=1)
+            except Exception as e:
+                print('  büyüme-trend hesaplanamadı, eski piyasa sinyali kullanılıyor:',type(e).__name__,str(e)[:120]); BT=None
+                PZ=poz('^GSPC',gc,(o.get('tepe20') or {}).get('sinyal'),piyasa['dip']['sinyal'] or (o.get('dip20') or {}).get('sinyal'),dt_poz.PAR['piyasa'])
         json.dump(ST,open(HERE/'dt_durum.json','w'))
     except Exception as e: print('  pozisyon kuralı hesaplanamadı:',type(e).__name__,str(e)[:120]); dt_poz=None
     m=dt_.meta; om=getattr(on,'om',{}) if on is not None else {}
-    return dict(tarih=str(T.tarih.max()),n=len(H),n_ek=ek,piyasa_poz=PZ,par=(dt_poz.PAR if dt_poz else None),sinama=(dt_poz.SINAMA if dt_poz else None),hisse=H,ozet=dict(dip=int(T.dip_sinyal.sum()),tepe=int(T.tepe_sinyal.sum()),kural_a=na,**ons),
+    PAR_=SIN_=None
+    if dt_poz:
+        PAR_={k:dict(v) for k,v in dt_poz.PAR.items()}; SIN_={k:dict(v) for k,v in dt_poz.SINAMA.items()}
+        if BT:
+            PAR_['piyasa'].update(tepe='S&P 500 200 günlük ortalamanın altında ve işsizlik 12 aylık ortalamasının üstünde (büyüme-trend)',
+                                  dip='fiyat 200 günlük ortalamanın üstüne döndü ya da işsizlik ortalamanın altında')
+            q=BT['sinama']; SIN_['piyasa']=dict(donem=q['donem']+', büyüme-trend kuralı',kural=q['kural'],altut=q['altut'],
+                yari1=dict(donem=q['yari1']['donem'],kural=q['yari1']['kural'],altut=2.6),yari2=dict(donem=q['yari2']['donem'],kural=q['yari2']['kural'],altut=10.9),
+                notu=q['notu']+' Önceki kural (dip/tepe modeli): %7,6 / -%49 / Sharpe 0,50.')
+    return dict(tarih=str(T.tarih.max()),n=len(H),n_ek=ek,piyasa_poz=PZ,piyasa_poz_onceki=PZ0,piyasa_bt=BT,par=PAR_,sinama=SIN_,hisse=H,ozet=dict(dip=int(T.dip_sinyal.sum()),tepe=int(T.tepe_sinyal.sum()),kural_a=na,**ons),
                 esik=dict(dip=round(m['hisse_dip']['esik'],3),tepe=round(m['hisse_tepe']['esik'],3),**{h:round(om['hisse_'+h]['esik'],3) for h in HED if 'hisse_'+h in om}))
 
 def build(today=None,download=True):
