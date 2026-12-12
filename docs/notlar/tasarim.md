@@ -32,6 +32,13 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 4 (2026-12-13): Kripto trend kuralı ekranda (kol/kripto-algoritma verisiyle)
+- Özet (Kripto): "Kripto trend kuralı" kartı, summary.ktrend'den BTC/ETH satırı (TUT mavi / NAKİT gri rozet, 50 gün ort. uzaklığı),
+  kural cümlesi ve sınama özeti. Rejim kapalıysa "BTC rejimi olumsuz… Riskli sekmesinde →" bağlantısı.
+- Satırlarda "50G ↑/↓" etiketi (rows[].trend50; kurulum satırında listedeki karşılığından okunur). Riskli satırlarda da görünür.
+- Rejim kapalıyken boş Long listesi ve boş "En iyi kurulumlar" yerine açıklama + "Riskli sekmesinde gör" düğmesi.
+- ktrend yoksa (ABD, BIST, Genel ya da eski veri) hiçbir şey görünmez. APPV 67 aynı kaldı (henüz main'e girmedi).
+
 ## Güncelleme 3 (2026-12-12): Sade al/sat uyarıları, sürüm 67
 - Bütün uyarılar 6 rozete indi (app.js rzK/rz): AL (yeşil dolu) · BEKLE (turuncu) · ALMA (gri) · TUT (mavi, portföy)
   · KÂR AL (yeşil çerçeve) · SAT/STOP (kırmızı dolu); short kurulumlarda SHORT (kırmızı çerçeve). Ayrıntı rozetin altındaki
