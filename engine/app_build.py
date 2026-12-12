@@ -185,7 +185,8 @@ for t,r in R.items():
             if r['src'] in ('izleme','tarama'):
                 if s_['side']=='SHORT': continue                      # sınamada açığa satış kurulumları her yıl zarar etti
                 e_,b_,ned_=_beklenti(s_,df,dd,r['atrp'],win=='aylik')
-                if b_[1]=='zayıf': continue                           # sınamada beklentisi sıfıra yakın
+                if b_[1] in ('zayıf','orta'): continue                # sınamada beklentisi sıfıra yakın; 'orta' bant da üç pencerede, iki dönemde ortalamayı düşürdü (Motor-ABD sınaması, 12 Ara 2026)
+                if win!='aylik' and s_['type']=='Tetik bekliyor': continue   # 1s/4s 'tetik bekliyor' kurulumları iki dönemde de başa baş/ekside (−0,05R / −0,01R)
                 s_['eski_puan']=s_['score']; s_['score']=float(round(50+150*(e_-BEKLENTI0)+min(s_['rr'],4)))
                 s_['expR']=float(e_); s_['bant']=b_[1]
                 if win=='gunluk' and abs(s_['entry']-s_['stop'])/s_['entry']<MIN_STOP_GUNLUK: continue

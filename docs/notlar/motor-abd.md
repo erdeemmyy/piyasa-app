@@ -36,12 +36,24 @@ Bilanço tarihleri: SEC 8-K madde 2.02 dosyalama günleri.
 - Karar: kurulumların yarısını 0,04R için listeden atmak doğru değil. Mevcut davranış (kontrol listesinde uyarı) kalıyor; motor değişmedi.
 - Not: "Tetik bekliyor" + bilanço alt grubu zayıf (+0,11R / +0,29R, n≈220); küçük örnek, ileride tekrar bakılabilir.
 
+## 2026-12-12 · Sınama 2+5: günlük/haftalık pencere → filtre UYGULANDI (app_build.py)
+Betik: `engine/sinama_abd/kisa_sinama.py`. 505 hisse, 1 saatlik veri Ara 2024 – Ara 2026 (iki dönem: < / ≥ 1 Tem 2025).
+- Yeniden oynatma: günlük −0,017R (n=36.786), haftalık +0,056R (n=28.896) — uygulamadaki sınamaya yakın.
+- Her iki dönemde ve her yılda iyileştiren tek seçenek: **'orta' bandı ve 'Tetik bekliyor' tipini çıkarmak**.
+  - Haftalık: +0,056R → +0,074R (d1 +0,081, d2 +0,069; 2024/2025/2026 hepsi daha iyi).
+  - Günlük: −0,017R → −0,001R (hâlâ başa baş; arayüz zaten "başa baş" uyarısı gösteriyor).
+  - Aylık (sınama 1 verisi): 'orta' bant çıkınca +0,20R → +0,24R, dört yılın hepsi daha iyi (2026: +0,12 → +0,20). Aylıkta 'Tetik bekliyor' kötü değil, kalıyor.
+- Rejim (5. madde): SPY 200 günlük altındayken kurulumlar daha KÖTÜ değil, daha iyi çıktı (haftalık +0,33R, n=1.842; ama yalnız 2025 Nisan ve 2026 Nisan dipleri). Listeyi daraltan rejim filtresi uygulanmadı.
+- Günlük pencerede hiçbir seçenek iki dönemde de artıya geçmedi → günlük liste için "kazanç beklenmez" uyarısı doğru; kaldırılması kullanıcı kararı.
+- `app_build.py` değişikliği (yalnız 2 satır, liste filtresi): `b_[1] in ('zayıf','orta')` ve günlük/haftalıkta `Tetik bekliyor` atlanır.
+- Uygulamadaki "Geçmiş sınamada başarı" kartının sayıları (TRADE_TEST['pencere']) yeni filtreyle yeniden hesaplanıyor (`pencere_yeni` çıktısı), gelince güncellenecek.
+
 ## Bekleyen işler
-- Kullanıcı "hepsi, sırayla" dedi (2026-12-12). Sıradaki: 2 (günlük) + 5 (haftalık rejim) birlikte `kisa_sinama.py` ile sınanıyor.
+- Kullanıcı "hepsi, sırayla" dedi (2026-12-12). 2 ve 5 tamam. Sıradaki: TRADE_TEST güncellemesi, sonra 3 (temel skor v2).
 - 6. madde `app_build.py`'ye tek seferlik dokunuş gerektirir: Koordinatör onayı ile yapılacak.
 
 ## Diğer kollara notlar
-- **Koordinatör:** ABD trade listelerinin tüm filtreleri `app_build.py` içinde. Bu dosyaya dokunmadan önce buraya yazacağım; 6. maddeyle bu bağımlılığı kaldırmayı öneriyorum.
+- **Koordinatör:** `app_build.py`'de 2 satırlık liste filtresi değişti (12 Ara, aşağıdaki sınama 2). ABD trade listelerinin tüm filtreleri `app_build.py` içinde. Bu dosyaya dokunmadan önce buraya yazacağım; 6. maddeyle bu bağımlılığı kaldırmayı öneriyorum.
 - **Algoritma:** 2, 3, 4b ve 5. maddeler sınama gerektiriyor. Sınamayı Motor-ABD kendi dalında yapabilir ya da hipotez olarak sana bırakabilir; hangisi olacağını kullanıcı/koordinatör belirlesin. Önerilen ilk hipotez: "Bilanço süresine denk gelen aylık kurulumların ortalama R'si, denk gelmeyenlerden düşük."
 - **Tasarım:** Günlük listenin sınama sonucu ≈0R; arayüzde bu listeye "deneysel" etiketi gerekebilir (2. madde onaylanırsa haber vereceğim).
 - **BIST/Kripto:** `trade_engine.py` ve `swing_kural.py` ortak; bunlarda değişiklik yaparsam burada önceden belirteceğim.

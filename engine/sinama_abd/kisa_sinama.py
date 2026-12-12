@@ -11,7 +11,27 @@ import trade_engine as TE
 from wl_list import WL, SCAN
 from bilanco_sinama import beklenti as _bk0, BANT, ETKEN, oyna, ETF
 MALIYET=0.002; ADIM=int(os.environ.get('ADIM','3'))
-PEN=dict(gunluk=dict(min_rr=1.5,gun=3,min_h=0.05),haftalik=dict(min_rr=1.8,gun=10,min_h=0.10))
+PEN=dict(gunluk=dict(min_rr=1.5,gun=3,min_h=0.05),haftalik=dict(min_rr=1.8,gun=10,min_h=0.10),aylik=dict(min_rr=2.0,gun=40,min_h=0.10))
+
+def oyna_d(s,fut):
+    """oyna() ile aynı kurallar; (R, h1 görüldü mü, h2, stop) döner, tetiklenmediyse None."""
+    e,st,t1,t2=s['entry'],s['stop'],s['t1'],s['t2']; risk=abs(e-st) or 1e-9; onceki=s['ref']; g=None; h1=False
+    O,H,L,C=fut.Open.values,fut.High.values,fut.Low.values,fut.Close.values; m=lambda g_:MALIYET*g_/risk
+    for i in range(len(fut)):
+        o,h,l,c=O[i],H[i],L[i],C[i]; tetik=False
+        if g is None:
+            if onceki<e<o: g=o; tetik=True
+            elif l<=e<=h: g=e; tetik=True
+            elif l<=st: return None
+        if g is not None:
+            stopta=l<=st
+            if tetik: stopta=stopta and c<g
+            if stopta: return (((0.5*(t1-g)+0.5*(st-g)) if h1 else (st-g))/risk-m(g),h1,False,True)
+            if h>=t2: return ((0.5*(t1-g)+0.5*(t2-g))/risk-m(g),True,True,False)
+            if h>=t1: h1=True
+        onceki=c
+    if g is None: return None
+    return (((0.5*(t1-g)+0.5*(C[-1]-g)) if h1 else (C[-1]-g))/risk-m(g),h1,False,False)
 
 def veri():
     fn=os.path.join(HERE,'saatlik_2y.pkl'); fd=os.path.join(HERE,'gunluk_5y.pkl')
@@ -63,15 +83,22 @@ def hisse(args):
         sp=spy.Close; sp200=sp.rolling(200).mean()
         x=pd.concat([d.Close.pct_change(),sp.pct_change()],axis=1).dropna(); x.columns=['h','m']
         gun_h1=h1.index.tz_localize(None).normalize()
-        for win,df,htf_df in (('gunluk',h1,h4),('haftalik',h4,None)):
-            P=PEN[win]; idx=df.index; gl=idx.tz_localize(None).normalize(); son=None
-            for i in range(120,len(df),ADIM if win=='gunluk' else 1):
+        for win,df,htf_df in (('gunluk',h1,h4),('haftalik',h4,None),('aylik',None,None)):
+            P=PEN[win]
+            if win=='aylik': df=dd; idx=df.index; gl=idx                 # aylık: 5 yıllık günlük verinin tamamı
+            else: idx=df.index; gl=idx.tz_localize(None).normalize()
+            son=None
+            for i in range(120 if win!='aylik' else 260,len(df),1 if win=='haftalik' else ADIM):
                 g=gl[i]; ts=idx[i]
-                if son is not None and (g-son).days<1: continue
+                if son is not None and (g-son).days<(7 if win=='aylik' else 1): continue
                 dprev=dd[dd.index<g]                                    # yalnız kapanmış günlük mumlar
                 if len(dprev)<200: continue
                 sub=df.iloc[:i+1]
-                if win=='gunluk':
+                if win=='aylik':
+                    dprev=dd[dd.index<=g]; w_=wk[wk.index<g]
+                    if len(w_)<60: continue
+                    htf=TE.trend(w_)
+                elif win=='gunluk':
                     hh=htf_df[htf_df.index<=ts]; htf=TE.trend(hh) if len(hh)>=60 else 0
                 else: htf=TE.trend(dprev)
                 for s in TE.setup(sub,htf,P['min_rr'],win):
@@ -85,13 +112,18 @@ def hisse(args):
                     y=x[x.index<g].iloc[-252:]; bt=float(y.h.cov(y.m)/y.m.var()) if len(y)>=120 else None
                     if atrp<2 or not ((bt is not None and bt>=1) or atrp>=3.5): continue
                     # izleme: 1 saatlik mumlarla, sinyalden sonraki P['gun'] işlem günü
-                    j=int(np.searchsorted(h1.index,ts,side='right')); gunler=np.unique(gun_h1[j:])[:P['gun']]
-                    if len(gunler)<P['gun']: continue
-                    fut=h1.iloc[j:][gun_h1[j:]<=gunler[-1]]
-                    s['ref']=float(sub.Close.iloc[-1]); r=oyna(s,fut)
-                    if r is None: continue
+                    if win=='aylik':
+                        fut=dd.iloc[i+1:i+1+P['gun']]
+                        if len(fut)<P['gun']: continue
+                    else:
+                        j=int(np.searchsorted(h1.index,ts,side='right')); gunler=np.unique(gun_h1[j:])[:P['gun']]
+                        if len(gunler)<P['gun']: continue
+                        fut=h1.iloc[j:][gun_h1[j:]<=gunler[-1]]
+                    s['ref']=float(sub.Close.iloc[-1]); rr_=oyna_d(s,fut)
+                    if rr_ is None: continue
+                    r,o_h1,o_h2,o_st=rr_
                     spg=sp[sp.index<g]
-                    out.append(dict(w=win,t=t,ts=str(ts),gun=str(g.date()),yil=g.year,R=float(r),bant=b,e=round(e,3),tip=s['type'],
+                    out.append(dict(w=win,t=t,ts=str(ts),gun=str(g.date()),yil=g.year,R=float(r),h1=o_h1,h2=o_h2,stop_oldu=o_st,bant=b,e=round(e,3),tip=s['type'],
                         d_tr=TE.trend(dprev),w_tr=TE.trend(wk[wk.index<g]) if (wk.index<g).sum()>=60 else 0,htf=htf,
                         spy200=bool(spg.iloc[-1]>sp200[sp200.index<g].iloc[-1]),stop=round(stp,4),tp=round(abs(s['t2']/s['entry']-1),4),rr=round(s['rr'],2),
                         saat=int(ts.hour),rsi=round(float(sub.RSI.iloc[-1]),1),drsi=round(float(dprev.RSI.iloc[-1]),1),atrp=round(atrp,2),beta=bt))
@@ -126,6 +158,15 @@ if __name__=='__main__':
     with cf.ProcessPoolExecutor() as ex: res=[r for L in ex.map(hisse,[(t,H[t],D[t],spy) for t in H if t in D and t!='SPY'],chunksize=3) for r in L]
     X=pd.DataFrame(res); X.to_csv(os.path.join(HERE,'islemler_kisa.csv'),index=False)
     S=dict(tarih=str(dt.date.today()),adim=ADIM,donem_ayrimi='2025-07-01',hisse=int(X.t.nunique()),sure_sn=round(time.time()-t0))
-    for w in ('gunluk','haftalik'):
+    for w in ('gunluk','haftalik','aylik'):
         Xw=X[X.w==w]; S[w]={k:oz(f(Xw)) for k,f in SECENEK.items()}
+    # uygulamadaki "Geçmiş sınamada başarı" kartı için: eski ve yeni (orta bant yok; günlük/haftalıkta 'Tetik bekliyor' yok) filtre
+    AY={'01':'Oca','02':'Şub','03':'Mar','04':'Nis','05':'May','06':'Haz','07':'Tem','08':'Ağu','09':'Eyl','10':'Eki','11':'Kas','12':'Ara'}
+    def pen(Y):
+        g0,g1=Y.gun.min(),Y.gun.max()
+        return dict(n=int(len(Y)),hisse=int(Y.t.nunique()),donem=f"{AY[g0[5:7]]} {g0[:4]} – {AY[g1[5:7]]} {g1[:4]}",R=round(float(Y.R.mean()),3),kazan=round(float((Y.R>0).mean()),3),
+                    h1=round(float(Y.h1.mean()),3),h2=round(float(Y.h2.mean()),3),stop=round(float(Y.stop_oldu.mean()),3),yil={str(k):round(float(v),3) for k,v in Y.groupby('yil').R.mean().items()})
+    yeni=lambda Y,w:Y[(Y.bant!='orta')&~((Y.tip=='Tetik bekliyor')&(w!='aylik'))]
+    S['pencere_eski']={w:pen(X[X.w==w]) for w in ('gunluk','haftalik','aylik')}
+    S['pencere_yeni']={w:pen(yeni(X[X.w==w],w)) for w in ('gunluk','haftalik','aylik')}
     json.dump(S,open(os.path.join(HERE,'sonuc_kisa.json'),'w'),ensure_ascii=False,indent=1); print(json.dumps(S,ensure_ascii=False,indent=1))
