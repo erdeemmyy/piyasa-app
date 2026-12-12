@@ -183,6 +183,15 @@ if __name__=='__main__':
                 json.dump(clean(bj),open(f"{OUT}/tf/{win}_{t}.json",'w'),separators=(',',':'))
         except Exception as ex:
             if os.environ.get('TUM_HATA'): print('  kurulum hatası',t,type(ex).__name__,ex)
+    # ---- kripto: BTC rejim kapısı + coin trendi (kripto_kural.py, sınama arastirma/kripto_algoritma) ----
+    KTR=None
+    if PZ=='kripto':
+        try:
+            import kripto_kural
+            KTR=kripto_kural.ozet(D,CUT,P['endeks'])
+            for t_,r_ in RW.items(): r_['trend50']=kripto_kural.trend(D[t_].Close[D[t_].index<CUT])
+            print('  kripto rejim kapısı:','KAPALI' if KTR['rejim_kapali'] else 'açık','· riskli işaretlenen kurulum:',kripto_kural.kapi(W,KTR),'·',{k:v['durum'] for k,v in KTR['coin'].items()})
+        except Exception as ex: print('  kripto kuralı uygulanamadı:',type(ex).__name__,ex)
     # ---- piyasa yönü kartı (yon2): merkez bankası faizi + trend + kur / küresel parametreler, dinamik ağırlık ----
     YON2=None
     try:
@@ -309,7 +318,7 @@ if __name__=='__main__':
             except Exception: pass
         RISKL=sorted(RISKL,key=lambda r:-(r.get('yoy') or 0))[:12]
     summ=dict(mkt=dict(id=PZ,ad=P['ad'],endeks=P['endeks'],endeks_ad=P['endeks_ad'],para=P['para']),takip=TAKIP,appver=None,trade_test=dict(pencere=P['test']) if P.get('test') else None,yon=None,yon2=YON2,gurus=None,claude_pf=None,news=NEWS,
-              built=built,close_date=str(max(d.index[-1] for d in D.values()).date()),regime=regime,macro=macro,rows=liste,trades=TR,longterm=LTM,risk=RISKL,swing=REJ or None,bmom=BMOM)
+              built=built,close_date=str(max(d.index[-1] for d in D.values()).date()),regime=regime,macro=macro,rows=liste,trades=TR,longterm=LTM,risk=RISKL,swing=REJ or None,bmom=BMOM,ktrend=KTR)
     json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
     json.dump(dict(built=built,n=len(rows),not_='',list=clean([[r['t'],r['name'],r['close'],r.get('chg1'),r.get('cls'),r.get('sector',''),2] for r in rows])),open(f'{OUT}/all.json','w'),ensure_ascii=False,separators=(',',':'))
     json.dump(sorted(RW),open(os.path.join(HERE,f'{PZ}_syms.json'),'w'))
