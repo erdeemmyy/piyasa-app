@@ -230,3 +230,9 @@ nav button.on i{text-shadow:none}
 .tfg{display:flex;gap:10px;align-items:flex-start;padding:4px 4px 10px}.tfg i{flex:0 0 auto;width:8px;height:8px;border-radius:50%;margin-top:6px}
 .tfg b{display:block;font-size:13.5px;font-weight:600}.tfg small{display:block;color:var(--mute);font-size:12px;line-height:1.4;margin-top:2px}
 .chdet{display:block;margin:-4px 0 12px auto;background:none;border:0;color:var(--gold);font:600 13px var(--ui);padding:4px 2px}
+.tag.t50u{color:var(--g)}.tag.t50d{color:var(--r)}
+.kt50 .rz{font-size:11.5px;padding:4px 8px}
+.kapi{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--o)}.kapi b{color:var(--gold);cursor:pointer;font-weight:600}
+.kapi-bos{line-height:1.5}
+.row.rk-gunluk .tag.t50u,.row.rk-gunluk .tag.t50d,.row.rk-haftalik .tag.t50u,.row.rk-haftalik .tag.t50d,.row.rk-aylik .tag.t50u,.row.rk-aylik .tag.t50d{display:inline}
+.tag{white-space:nowrap}

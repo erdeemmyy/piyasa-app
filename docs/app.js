@@ -33,7 +33,9 @@ async function genelEk(N){   // Genel: ABD özeti temel alınır; BIST ve kripto
           const oa=ta.ozet||{},ob=tb.ozet||{},n=(oa.n||0)+(ob.n||0);ta.ozet={n,kazan:n?((oa.kazan||0)*(oa.n||0)+(ob.kazan||0)*(ob.n||0))/n:null,R:n?((oa.R||0)*(oa.n||0)+(ob.R||0)*(ob.n||0))/n:null,iptal:(oa.iptal||0)+(ob.iptal||0),ilk:[oa.ilk,ob.ilk].filter(Boolean).sort()[0]||null}}}})}catch(e){}}
   return N}
 const arrows=m=>m?['d','w','m'].map(k=>`<span class="${m[k]>0?'up':m[k]<0?'dn':'mt'}">${m[k]>0?'↑':m[k]<0?'↓':'→'}</span>`).join(''):'';
-const tags=r=>(r.src==='tarama'?'<span class="tag t">T</span>':r.src==='etf'?'<span class="tag e">ETF</span>':'')+(r.risk?'<span class="tag k">RİSK</span>':'');
+const tags=r=>(r.src==='tarama'?'<span class="tag t">T</span>':r.src==='etf'?'<span class="tag e">ETF</span>':'')+(r.risk?'<span class="tag k">RİSK</span>':'')+t50(r);
+// kripto: kapanış 50 günlük ortalamanın üstünde mi (motor: kripto_kural.trend)
+const t50=r=>{const v=r.trend50??ALL[r.t]?.trend50;return v==null?'':`<span class="tag ${v>0?'t50u':'t50d'}">50G ${v>0?'↑':'↓'}</span>`};
 const rowCls=r=>r.src==='tarama'?'tr':r.src==='etf'?'etf':r.src==='izleme'?'iz':'';
 // ---------- işlem durumu (anlık fiyata göre) ----------
 function tradeStatus(s,p){const L=s.side==='LONG',E=s.entry,band=Math.max(0.35*s.atr,E*0.004),pr=x=>`%${Math.abs((x/p-1)*100).toFixed(1).replace('.',',')}`;
@@ -301,7 +303,7 @@ function hbodyHTML(){const R=S.regime,q=price(BN(),R.qqq),reg=q>R.s200?(q>R.s50?
   const pzK=MK==='genel'&&S.pz?`<div class="sec">Piyasalar</div><div class="card">${S.pz.map(z=>{const r=z.regime;if(!r)return'';const st=r.qqq>r.s200?(r.qqq>r.s50?['Olumlu','var(--g)']:['Temkinli','var(--o)']):['Olumsuz','var(--r)'];return `<div class="lv"><span><b>${esc(z.ad)}</b> <small class="mt">${esc(z.endeks_ad)} ${fmt(r.qqq)}</small></span><span style="color:${st[1]};font-weight:700">${st[0]}</span></div>`}).join('')}</div>`:'';
   const models=yonHTML()+dtHTML()+(MK==='genel'?'':yon2HTML()+bmomHTML()),rk=S.risk||[];
   return pzK+`<div class="card regime"><b style="color:${reg[1]}">Piyasa: ${reg[0]}</b><div class="why" style="-webkit-line-clamp:3">${BNA()} ${fmt(q)} · SMA50 ${fmt(R.s50)} · SMA200 ${fmt(R.s200)} — ${reg[2]}</div></div>
-  ${pfAksiyonHTML()}
+  ${ktrendHTML()}${pfAksiyonHTML()}
   <div class="sec">En iyi kurulumlar <span data-gotrade class="seclink">Tümü →</span></div>${enIyiHTML(5)}
   ${(S.news&&S.news.market&&S.news.market.length)?`<div class="sec">Gündem <span data-gonews class="seclink">Tüm haberler →</span></div><div class="card" style="padding:4px 14px">${(LIVEMKT||S.news.market).slice(0,3).map(nrow).join('')}</div>`:''}
   ${models?katla('hmod','Piyasa yönü ve modeller','',models):''}
@@ -314,7 +316,13 @@ function katla(k,baslik,n,ic){return `<details class="katla" data-katla="${k}" $
 function aciklama(t){return `<details class="acik"><summary>ⓘ Açıklama</summary><p class="note">${t} Yatırım tavsiyesi değildir.</p></details>`}
 // En iyi kurulumlar: üç pencerenin long listesi tek listede, hisse başına bir satır, puana göre
 function enIyiHTML(n){const B=new Map();['gunluk','haftalik','aylik'].forEach(w=>(S.trades[w].long||[]).forEach(s=>{const o=B.get(s.t);if(!o||s.score>o.s.score)B.set(s.t,{s,w})}));
-  const L=[...B.values()].sort((a,b)=>b.s.score-a.s.score||b.s.rr-a.s.rr).slice(0,n);return L.map(x=>tradeRow(x.s,x.w,false,true)).join('')||'<div class="empty">Bugün kurulum yok</div>'}
+  const L=[...B.values()].sort((a,b)=>b.s.score-a.s.score||b.s.rr-a.s.rr).slice(0,n);return L.map(x=>tradeRow(x.s,x.w,false,true)).join('')||kapiNot()||'<div class="empty">Bugün kurulum yok</div>'}
+// Kripto: BTC 50 gün kuralı kartı (summary.ktrend, kol/kripto-algoritma)
+function ktrendHTML(){const K=S.ktrend;if(!K||!K.coin||!Object.keys(K.coin).length)return '';const n1=v=>(v>0?'+':'')+Number(v).toLocaleString(LOC,{maximumFractionDigits:1});
+  const sat=Object.entries(K.coin).map(([ad,c])=>`<div class="lv kt50"><span><b>${esc(ad)}</b> <small class="mt">${K.gun} gün ort. %${n1(Math.abs(c.uzaklik)).replace('+','')} ${c.uzaklik>=0?'üstünde':'altında'}</small></span><span>${c.durum==='TUT'?'<span class="rz rz-tut">TUT</span>':'<span class="rz rz-alma">NAKİT</span>'}</span></div>`).join('');
+  const T=K.sinama||{},a=T.btc_eth_trend,b=T.btc_al_tut,f=v=>Number(v).toLocaleString(LOC,{maximumFractionDigits:1});
+  return `<div class="sec">Kripto trend kuralı</div><div class="card">${sat}<div class="note" style="margin-top:8px">${esc(K.kural)}.${a&&b?` Sınama ${esc(T.donem||'')}: kural yıllık %${f(a.yillik)}, en büyük düşüş %${f(a.dusus)}; BTC al-tut yıllık %${f(b.yillik)}, düşüş %${f(b.dusus)}.`:''}</div>${K.rejim_kapali?`<div class="kapi">BTC rejimi olumsuz: yeni kripto kurulumları <b data-sub="risk">Riskli sekmesinde →</b></div>`:''}</div>`}
+function kapiNot(){const K=S.ktrend;if(!K||!K.rejim_kapali)return '';return `<div class="empty kapi-bos">BTC 50 günlük ortalamasının altında. Bu rejimde kripto kurulumları geçmişte zarar ettirdi, bu yüzden listeden çıkarıldı.<br><button class="btn sec" data-sub="risk" style="margin-top:10px">Riskli sekmesinde gör</button></div>`}
 // Portföyde aksiyon gerektiren pozisyonlar (stop, hedef, alım noktası)
 function pfAksiyonHTML(){const A=PF().filter(x=>MK==='genel'||pzT(x.t)===MK);if(!A.length)return '';
   const L=A.map(x=>{const p=price(x.t,ALL[x.t]?.close??x.entry),[a,why,c]=pfStatus(x,p);return {x,p,a,why,c}}).filter(o=>o.a!=='TUT');
@@ -393,7 +401,7 @@ function winHTML(w){const tkOK=w!=='gunluk';if(side==='takip'&&!tkOK)side='long'
   if(side==='takip')return `${subtabs()}<h2>${WIN[w].t} <small>${WIN[w].s}</small></h2><div class="seg seg4">${[['long',`Long ${d.long.length}`],['short',`Short ${d.short.length}`],['etf',`ETF ${d.etf.length}`],['takip',`Takip ${tkN}`]].map(([k,l])=>`<button data-side="${k}" class="${k===side?'on':''}">${l}</button>`).join('')}</div>${takipHTML(w)}`;
   return `${subtabs()}<h2>${WIN[w].t} <small>${WIN[w].s}</small></h2><div class="seg${tkOK?' seg4':''}">${[['long',`Long ${d.long.length}`],['short',`Short ${d.short.length}`],['etf',tkOK?`ETF ${d.etf.length}`:`Kaldıraçlı ETF ${d.etf.length}`]].concat(tkOK?[['takip',`Takip ${tkN}`]]:[]).map(([k,l])=>`<button data-side="${k}" class="${k===side?'on':''}">${l}</button>`).join('')}</div>
   ${side==='long'?swingNot():''}${side==='long'?(testHTML(w)||(S.mkt&&S.mkt.id==='bist'&&w!=='aylik'?`<p class="note" style="margin:0 2px 10px;border-left:3px solid var(--o);padding-left:8px">BIST sınamasında kısa vadeli dönüş ve klasik teknik kurallar rastgele seçimden iyi çıkmadı; bu penceredeki kurulumları yalnızca bilgi olarak oku. Sınamadan geçen tek strateji ana ekrandaki aylık momentumdur.</p>`:'')+(S.mkt?`<p class="note" style="margin:0 2px 10px">${esc(S.mkt.ad)} için bu pencerede geçmiş sınama yapılmadı (yalnızca Aylık pencere sınandı). Takip sekmesi gerçek karneyi zamanla gösterecek.</p>`:'')):''}
-  ${L.map(s=>tradeRow(s,w)).join('')||(side==='short'&&S.trade_test?'<div class="empty">Hisselerde açığa satış kurulumları listeden çıkarıldı: geçmiş sınamada her yıl zarar ettirdi (ortalama −0,14R). Düşüş beklentisi için “Kaldıraçlı ETF” sekmesindeki ters ETF’lere bakabilirsin.</div>':'<div class="empty">Bu pencerede kurulum yok</div>')}
+  ${L.map(s=>tradeRow(s,w)).join('')||(side==='long'&&kapiNot())||(side==='short'&&S.trade_test?'<div class="empty">Hisselerde açığa satış kurulumları listeden çıkarıldı: geçmiş sınamada her yıl zarar ettirdi (ortalama −0,14R). Düşüş beklentisi için “Kaldıraçlı ETF” sekmesindeki ters ETF’lere bakabilirsin.</div>':'<div class="empty">Bu pencerede kurulum yok</div>')}
 
   <p class="note">G giriş · S stop · H1/H2 hedefler. “Tetik bekliyor” kurulumlarında giriş, tetik seviyesinin mum kapanışıyla geçilmesidir. Üst zaman dilimine ters işlem listelenmez (Murphy). ETF’ler yalnız alım yönünde; ters ETF (SQQQ, SPXU, GLL…) almak dayanakta düşüş beklentisidir.</p>`}
 function riskHTML(){const f=store.get('rkf','hepsi'),W3=['gunluk','haftalik','aylik'],sel=f==='hepsi'?W3:[f];
