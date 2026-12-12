@@ -1,0 +1,30 @@
+name: Sinama ABD
+# Motor-ABD kolunun geçmiş veri sınamaları. Yalnız kol/motor-abd dalında, sınama betikleri değişince çalışır; main'de tetiklenmez.
+on:
+  push:
+    branches: ['kol/motor-abd']
+    paths: ['engine/sinama_abd/*.py', '.github/workflows/sinama-abd.yml']
+permissions:
+  contents: write
+concurrency:
+  group: sinama-abd
+  cancel-in-progress: true
+jobs:
+  sinama:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q yfinance pandas numpy requests
+      - name: Sınamalar
+        run: |
+          cd engine
+          for f in sinama_abd/*_sinama.py; do echo "== $f"; python "$f" || echo "$f başarısız"; done
+      - name: Sonuçları dala yaz
+        run: |
+          git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+          git add engine/sinama_abd/*.json engine/sinama_abd/*.csv 2>/dev/null || true
+          git commit -qm "Sınama ABD: sonuçlar" && (git pull -q --rebase || true) && git push -q || echo "yeni sonuç yok"
