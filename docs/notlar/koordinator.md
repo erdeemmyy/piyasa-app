@@ -62,3 +62,6 @@
 - v66 için kol/portfoy (otomatik gönderim) ve kol/tasarim (yeni görünüm, yerel yazı tipleri kaldırıldı) kol/koordinator'a alındı.
   İkisi de sürümü 66 yapmıştı; tek sürümde (APPV 66 / pf-v66) uzlaşıldı. sw.js'te Tasarım'ın yazı tipsiz SHELL listesi alındı.
 - Bekleyen: kol/profil, Motor ABD, Algoritma. main'e geçiş kullanıcı onayını bekliyor.
+- kol/uyelik (kullanıcı yolu onayladı) alındı; sürüm 67'de tutuldu (app.js'te yalnız APPV satırı çakıştı, sw.js'te Tasarım'ın SHELL listesi korundu).
+  Kontrol: owner.json'da `onay` yok, yani kayıt olan herkes hemen girer; sahibin telefonu `ownerSK` ya da Yönetici → GitHub
+  anahtarı ile kapıyı geçer (Playwright ile denendi). `docs/owner.json` çalışma verisi: birleştirmeden önce hep main alınır, ezilmez.
