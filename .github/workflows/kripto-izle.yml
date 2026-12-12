@@ -3,6 +3,7 @@ name: Kripto izleme
 # Sonuç: arastirma/kripto_algoritma/sonuclar/izle.md. Kurallar kötüleşirse iş kırmızı biter (GitHub e-posta gönderir).
 on:
   push:
+    branches: [main]
     paths: ['.github/workflows/kripto-izle.yml']
   schedule:
     - cron: '17 3 * * 0'     # Pazar 06:17 TR

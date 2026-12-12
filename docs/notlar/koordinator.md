@@ -75,3 +75,6 @@
 - `piyasa.yml`: verinin ayrı `veri` çıktısı olarak saklanması (14 gün); yayından önce `main`'deki en son `docs/` alınır
   (analiz sırasında yayınlanan arayüzü geri almasın); push tetikleyicisi yalnız `main` ile sınırlandı.
 - Kollar için: arayüz değişikliği artık ~2 dk'da canlıda. Motor değişikliği yine tam analiz (~1 saat) ister.
+- kol/kripto-algoritma (BTC rejim kapısı, coin trend50, haftalık kripto-izle.yml) alındı, çakışma yok.
+  kripto-izle.yml push tetikleyicisi `main` ile sınırlandı (kol dallarında çalışıp dala commit atmasın).
+  Not: kapı kapalıyken kripto Günlük/Haftalık/Aylık listeleri boş, kurulumlar "Riskli"de görünür (beklenen).
