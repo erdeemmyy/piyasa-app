@@ -141,9 +141,46 @@ class Engine:
                        "zirveden_1yil": dd(252), "zirveden_5yil": dd(1260)},
             "tahmin": {"dayanak_kosul": code, "istatistik_grubu": grp, "ufuklar": st, "karsilastirma_tum_gunler": base,
                        "not": "Olasiliklar, bu kosulun 1990-2026 arasinda goruldugu gunlerden sonraki gerceklesmelerin sikligidir."},
+            "hisse_firsat": None if known else self._hisse_firsat(p),
+            "dip_tepe": self._dip_tepe(sym),
             "dogrulanmis_varlik": known,
             "uyari": UYARI if known else UYARI + " Kurallar yalnizca endeks ve sektor ETF'lerinde sinandi; tekil hisselerde dogrulanmadi.",
         }
+
+    def _dip_tepe(self, sym: str):
+        """Ogrenen dip/tepe modeli (dip_tepe/tahmin.py). Model dosyalari yoksa None. SPY ve sektor ETF'leri icin piyasa modeli, hisseler icin hisse modeli."""
+        try:
+            if not hasattr(self, "_dt"):
+                import sys as _s; _s.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "dip_tepe")); from tahmin import DipTepe; self._dt = DipTepe()
+            r = self._dt.piyasa() if sym == data.MARKET else self._dt.hisse(sym)
+            try:
+                if not hasattr(self, "_on"):
+                    from onceden_tahmin import Onceden; self._on = Onceden()
+                r["onceden"] = self._on.onceden_piyasa() if sym == data.MARKET else self._on.onceden_hisse(sym)
+                r["onceden"]["not"] = ("20/60 islem gunu icinde tepe/dip donumu olusma skoru. Ornek-disi: piyasada 'dip20' sinyalinin %38'i dogru (baz %7), 'tepe20' %19 (baz %7); "
+                                       "hissede 'dip20' %41, 'tepe20' %28 (baz %7). Tepe sinyali yon degil, buyuk hareket riski gosterir.")
+            except Exception as e:
+                r["onceden"] = {"hata": str(e)[:200]}
+            r["not"] = ("Skor kalibre olasilik degildir; sinyal = skor esigin ustunde. 1999-2026 ornek-disi: piyasa dip sinyalinde gunlerin %34'u gercek dip bolgesindeydi (22 dipten 16'si yakalandi), "
+                        "hisse dip sinyalinde %30 (diplerin %54'u). Tepe sinyali satis sinyali olarak dogrulanmadi.")
+            return r
+        except Exception as e:
+            return {"hata": str(e)[:200]}
+
+    def _hisse_firsat(self, p: pd.Series) -> dict:
+        """Hisse FIRSAT kurali A (2001-2018'de secildi, 2019-2026 gorulmemis veride sinandi):
+        korku sonrasi piyasa VE hisse 52 hafta zirvesinden en az %20 asagida."""
+        spy = self._run(data.MARKET); sp = spy.fiyat; m = self.ctx.reindex(sp.index, method="ffill").iloc[-1]
+        ayi = spy.durum.iloc[-1] == "AYI"; alt200 = bool(sp.iloc[-1] < sp.rolling(200).mean().iloc[-1])
+        k1 = (not ayi) and alt200; k2 = bool(m.vix_zirve_120g >= 40 and m.enflasyon_yillik <= 3)
+        dd = float(p.iloc[-1] / p.iloc[-252:].max() - 1)
+        uy = bool(m.enflasyon_yillik > 3)
+        return {"aktif": bool((k1 or k2) and dd < -0.20),
+                "kosullar": {"piyasa_ayi_degil_ve_200g_alti": k1, "vix_zirve>=40_ve_enflasyon<=3": k2, "hisse_52h_zirveden": _f(dd), "esik": "< -0.20"},
+                "enflasyon_uyarisi": uy,
+                "isabet_6ay_arti_orani": {"ilk_evren_2019_2026_gorulmemis": 0.81, "yeni_hisseler_2001_2018": 0.79, "yeni_hisseler_2019_2026": 0.79, "yeni_hisseler_1994_2000": 0.65,
+                                          "tum_gunler_baz": 0.65, "enflasyon>3_iken_2019_2026": 0.37, "enflasyon>3_iken_2001_2018": 0.86},
+                "not": "Kural 1994-2000'de baz oranini gecemedi. Enflasyon %3 ustundeyken 2022'de isabet %23-37'ye dustu, 2001-2018'de dusmedi; uyari bayragi kesin filtre degildir. Sagkalim yanliligi var."}
 
     def predict_all(self) -> dict:
         items = [self.predict(s) for s in [data.MARKET, *data.SECTORS]]

@@ -8,8 +8,8 @@ P=dict(N1=5,N2=13,hs_tol=0.015,neck_tol=0.03,dt_tol=0.03,dt_min=22,dt_depth=0.10
 # Zaman dilimine göre ayar: haftalık / aylık mumlarda salınımlar yüzde olarak daha büyük, formasyonlar mum sayısı olarak daha kısadır.
 # Günlük için yazılmış toleranslar (omuz farkı %1,5, ikili tepe en az 22 mum, yükseklik en çok fiyatın %45'i…) bu mumlarda neredeyse hiçbir şeyi kabul etmiyordu.
 TFP=dict(
-    w =dict(N1=4,N2=9,hs_tol=0.03,neck_tol=0.05,dt_tol=0.04,dt_min=10,dt_depth=0.12,min_len=10,hmax=0.65,tmin=0.3,tmax=2.6,conv_len=70,recent=40,track=26,minbars=60),
-    mo=dict(N1=3,N2=6,hs_tol=0.05,neck_tol=0.08,dt_tol=0.06,dt_min=6,dt_depth=0.15,min_len=7,hmax=0.9,tmin=0.2,tmax=3.5,conv_len=48,recent=30,track=18,minbars=36))
+    w =dict(bayrak=dict(geri=40,direk=0.20,min_mum=5),N1=4,N2=9,hs_tol=0.03,neck_tol=0.05,dt_tol=0.04,dt_min=10,dt_depth=0.12,min_len=10,hmax=0.65,tmin=0.3,tmax=2.6,conv_len=70,recent=40,track=26,minbars=60),
+    mo=dict(bayrak=dict(geri=14,direk=0.30,min_mum=4),N1=3,N2=6,hs_tol=0.05,neck_tol=0.08,dt_tol=0.06,dt_min=6,dt_depth=0.15,min_len=7,hmax=0.9,tmin=0.2,tmax=3.5,conv_len=48,recent=30,track=18,minbars=36))
 P0=dict(P)
 _TF=None; _TAM=None
 GRAY='#9CA3AF'; UP='#16A34A'; DN='#DC2626'; FAIL='#6B7280'
@@ -108,7 +108,7 @@ def detect(df,N):
             elif mh>0 and ml>0 and conv: ty,nm='rwedge','Yükselen kama'
             elif mh<0 and ml<0 and conv: ty,nm='fwedge','Düşen kama'
             elif par and not (flatH and flatL): ty,nm=('chup','Yükselen kanal') if mh>0 else ('chdn','Alçalan kanal')
-            if ty and th>=5 and g0<P['hmax']*fh(i0):
+            if ty and th>=P.get('touch_min',5) and g0<P['hmax']*fh(i0):
                 # apex kontrolü (üçgen/kama): kırılım apex yolunun %75'inden önce olmalı
                 apex=None
                 if conv and abs(mh-ml)>1e-12: apex=i0+(g0/(ml-mh)) if (ml-mh)!=0 else None
@@ -134,6 +134,56 @@ def detect(df,N):
                                 touch=[(e[0],e[2]) for e in E],score=45+th*3+(20 if st=='teyitli' else 0)+(5 if vol else 0)))
     return out
 
+def bayrak(df):
+    """Sert bir yükselişin (direk) zirvesinden sonra gelen aşağı eğimli kanal; düşüş için aynası (yukarı eğimli kanal).
+    Kurallar: zirve son 'geri' mumun en yükseği ve üzerinden en az 'min_mum' mum geçmiş; zirveden önceki yükseliş >= 'direk';
+    üst çizgi zirveden başlar ve sonraki tepelerin hiçbirinin altında kalmaz (en az 2 temas); alt çizgi zirveden sonraki iki dibi birleştirir ve
+    diğer diplerin üstünde kalmaz (en az 2 temas); iki çizgi de aynı yöne eğimli. Geri çekilme direğin yarısını aşmıyorsa "bayrak",
+    aşıyorsa "kanal" (düzeltme) adını alır. Yukarı kırılım: kapanışın üst çizgiyi tamponla aşması; hedef = kırılım + kanal genişliği … + direğin yarısı."""
+    B=P['bayrak']; n=len(df); out=[]; atr=float(_atr(df).iloc[-1]); C0=df.Close.values.astype(float)
+    for ayna in (False,True):
+        H=(-df.Low.values if ayna else df.High.values).astype(float); L=(-df.High.values if ayna else df.Low.values).astype(float); C=-C0 if ayna else C0
+        s0=max(1,n-B['geri']); ip=s0+int(np.argmax(H[s0:]))
+        if n-1-ip<B['min_mum'] or ip<3: continue
+        g=max(0,ip-max(6,2*(n-1-ip))); taban=float(L[g:ip+1].min()); direk=H[ip]-taban
+        if direk<=0 or direk/abs(taban if not ayna else H[ip])<B['direk']: continue
+        tol=0.35*atr
+        # üst çizgi: zirveden çıkan, sonraki tüm tepelerin üstünde kalan en dik olmayan çizgi
+        j=max(range(ip+1,n),key=lambda k:(H[k]-H[ip])/(k-ip)); mu=(H[j]-H[ip])/(j-ip)
+        fu=lambda x:H[ip]+mu*(x-ip)
+        # alt çizgi: zirveden sonraki diplerden, hepsinin altında kalan ve en uzun aralığı kapsayan çift
+        en=None
+        for a in range(ip+1,n-1):
+            for b in range(a+2,n):
+                m=(L[b]-L[a])/(b-a)
+                if all(L[k]>=L[a]+m*(k-a)-tol for k in range(ip+1,n)) and (en is None or (b-a)>(en[1]-en[0])): en=(a,b,m)
+        if en is None: continue
+        a,b,ml=en; fl=lambda x:L[a]+ml*(x-a)
+        if not (mu<0 and ml<0): continue                                      # ikisi de direğin tersine eğimli olmalı
+        g0=fu(ip)-fl(ip); g1=fu(n-1)-fl(n-1)
+        if g0<=0 or g1<=0 or not (0.35<=g1/g0<=1.6): continue                    # kabaca paralel ya da hafif daralan
+        tu=1+sum(1 for k in range(ip+1,n) if abs(H[k]-fu(k))<=tol); tl=sum(1 for k in range(ip+1,n) if abs(L[k]-fl(k))<=tol)
+        if tu<2 or tl<2: continue
+        geri_c=(H[ip]-float(L[ip:].min()))/direk; flag=geri_c<=0.5
+        # gerçek fiyat uzayına dön
+        S_=-1.0 if ayna else 1.0; up=lambda x:S_*fu(x); lo=lambda x:S_*fl(x)
+        ust=(lambda x:lo(x)) if ayna else (lambda x:up(x)); alt=(lambda x:up(x)) if ayna else (lambda x:lo(x))      # aynada üst/alt yer değiştirir
+        kir=alt if ayna else ust; bull=not ayna
+        st,jb,vol=_state(df,ip+1,kir,bull,atr)
+        if flag: nm='Ayı bayrağı' if ayna else 'Boğa bayrağı'; yon=bull
+        else: nm='Yükselen kanal (tepki)' if ayna else 'Alçalan kanal (düzeltme)'; yon=bull      # kanal bandının direğin yönüne kırılması beklenen sinyaldir; kırılana kadar kanal sürer
+        if jb is None: st='oluşuyor'
+        bp=float(kir(jb if jb is not None else n-1)); gen=abs(g1); h=(0.5*direk if flag else gen)
+        tl_=bp+(1 if bull else -1)*0.6*h; tf_=bp+(1 if bull else -1)*h
+        inval=float((alt if bull else ust)(n-1))
+        if ayna: hl=((a,-L[a]),(b,-L[b])); ll=((ip,-H[ip]),(j,-H[j]))
+        else: hl=((ip,H[ip]),(j,H[j])); ll=((a,L[a]),(b,L[b]))
+        hl=(hl[0],(n-1,float(ust(n-1)))); ll=(ll[0],(n-1,float(alt(n-1))))
+        out.append(dict(type='bflag' if (flag and bull) else 'sflag' if flag else ('chup' if ayna else 'chdn'),name=nm,bull=bool(yon),state=st,vol=vol,start=int(ip),end=int(n-1),brk=jb,bp=bp,t_lo=float(tl_),t_hi=float(tf_),inval=inval,
+                        hl=hl,ll=ll,touch=[(int(ip),float(df.Low.values[ip] if ayna else df.High.values[ip])),(int(j),float(df.Low.values[j] if ayna else df.High.values[j])),(int(a),float(df.High.values[a] if ayna else df.Low.values[a])),(int(b),float(df.High.values[b] if ayna else df.Low.values[b]))],
+                        score=50+3*(tu+tl)+(20 if st=='teyitli' else 0)+(6 if flag else 0)))
+    return out
+
 def analyze(df,tfmt,tf=None,tam=None):
     """tam: pencereden uzun geçmiş (varsa). Çanak 300 muma kadar sürebildiği için fincan–kulp / çanak araması son 430 mumda yapılır."""
     global _TF,_TAM
@@ -146,6 +196,9 @@ def _analyze(df,tfmt):
     df=df.dropna(subset=['Close'])
     if len(df)<P['minbars']: return None
     R=detect(df,P['N1'])+detect(df,P['N2'])
+    if P.get('bayrak'):      # haftalık / aylık: sert hareketten sonra gelen birkaç mumluk eğimli kanal (bayrak / düzeltme kanalı)
+        try: R+=bayrak(df)
+        except Exception: pass
     try:
         import canak      # fincan–kulp ve çanak (kullanıcının formasyon.py kuralları)
         g=_TAM.dropna(subset=['Close']).iloc[-430:] if (_TAM is not None and len(_TAM)>len(df)) else df; kay=len(g)-len(df)

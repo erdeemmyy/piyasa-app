@@ -22,13 +22,105 @@ def refresh():
             bad.append(name); print('  indirilemedi, önbellek kullanılıyor:',name,type(e).__name__)
     return bad
 
+def dip_tepe_indir(dk=14):
+    """Dip/tepe modelinin girdisi: endeks + 365 hissenin 1990'dan bugüne verisi (piyasa_yonu/dip_tepe/indir.py). Büyük dosyalar depoya yazılmaz."""
+    import subprocess
+    try:
+        r=subprocess.run([sys.executable,str(ROOT/'dip_tepe'/'indir.py')],capture_output=True,text=True,timeout=60*dk,env=dict(os.environ,OMP_NUM_THREADS='1'))
+        if r.returncode!=0: print('  dip/tepe verisi indirilemedi:',(r.stderr or '').strip().split('\n')[-1][:160]); return False
+        return True
+    except Exception as e: print('  dip/tepe verisi indirilemedi:',type(e).__name__); return False
+
+def dip_tepe_hisse(eng,piyasa=None):
+    """Modelin kendi evrenindeki (365 hisse) güncel skorlar. Kullanılanlar: DipTepe.tara, Onceden.onceden_tara, Engine._hisse_firsat (değiştirilmeden)."""
+    import pandas as pd
+    if os.environ.get('YON_DT')=='0': return None
+    dt_=getattr(eng,'_dt',None); on=getattr(eng,'_on',None)
+    if dt_ is None: return None
+    os.chdir(ROOT); T=dt_.tara(); T=T[T.tarih==T.tarih.max()]; H={}
+    for r in T.itertuples(): H[r.ticker]=dict(dip=[round(float(r.p_dip),3),bool(r.dip_sinyal),int(r.dip_yuzdelik)],tepe=[round(float(r.p_tepe),3),bool(r.tepe_sinyal),int(r.tepe_yuzdelik)])
+    HED=('dip20','dip60','tepe20','tepe60'); ons={}
+    if on is not None:
+        try:
+            O=on.onceden_tara(); O=O[O.tarih==O.tarih.max()]
+            for r in O.itertuples():
+                if r.ticker in H: H[r.ticker]['on']={h:[round(float(getattr(r,h+'_skor')),3),bool(getattr(r,h+'_sinyal'))] for h in HED}
+            ons={h:int(O[h+'_sinyal'].sum()) for h in HED}
+        except Exception as e: print('  önceden taraması yapılamadı:',type(e).__name__)
+    na=0
+    for fn in ('data/hisse_ohlcv_1990.pkl','data/hisse2_ohlcv.pkl'):      # hisse FIRSAT kuralı A
+        try:
+            pan=pd.read_pickle(fn)
+            for t in pan.columns.get_level_values(0).unique():
+                if t not in H: continue
+                try:
+                    p=pan[t]['Close'].dropna(); f=eng._hisse_firsat(p); H[t]['fa']=[bool(f['aktif']),f['kosullar']['hisse_52h_zirveden'],bool(f['enflasyon_uyarisi'])]; na+=int(bool(f['aktif']))
+                except Exception: pass
+        except Exception: pass
+    KAP={}                                                                   # pozisyon kuralı için kapanış serileri
+    for fn in ('data/hisse_ohlcv_1990.pkl','data/hisse2_ohlcv.pkl'):
+        try:
+            pan=pd.read_pickle(fn)
+            for t in pan.columns.get_level_values(0).unique():
+                if t in H: KAP[t]=pan[t]['Close'].dropna()
+        except Exception: pass
+    # uygulamadaki diğer hisseler (model evreni dışındakiler): aynı model, hissenin 1990'dan bugüne verisiyle
+    ek=0
+    try:
+        import pickle, time as _t, yfinance as yf
+        RR=pickle.load(open(HERE/'wl_res.pkl','rb')); EK=[t for t,r in RR.items() if r.get('src') in ('izleme','tarama') and t not in H][:int(os.environ.get('YON_EK_N','450'))]; son=_t.time()+60*float(os.environ.get('YON_EK_DK','7'))
+        for i in range(0,len(EK),45):
+            if _t.time()>son: break
+            df=yf.download(EK[i:i+45],start='1990-01-01',progress=False,auto_adjust=True,threads=True,group_by='ticker'); df.index=pd.to_datetime(df.index).tz_localize(None)
+            for t in EK[i:i+45]:
+                try:
+                    d=df[t][['Open','High','Low','Close','Volume']].dropna(subset=['Close'])
+                    if len(d)<300: continue
+                    r=dt_.hisse(t,d); x=dict(dip=[round(r['dip']['olasilik_skoru'],3),bool(r['dip']['sinyal']),int(r['dip']['gecmis_yuzdelik'])],tepe=[round(r['tepe']['olasilik_skoru'],3),bool(r['tepe']['sinyal']),int(r['tepe']['gecmis_yuzdelik'])],ek=1)
+                    if on is not None and len(d)>=800:
+                        try:
+                            o=on.onceden_hisse(t,d); x['on']={h:[round(o[h]['skor'],3),bool(o[h]['sinyal'])] for h in HED}
+                        except Exception: pass
+                    try:
+                        f=eng._hisse_firsat(d.Close); x['fa']=[bool(f['aktif']),f['kosullar']['hisse_52h_zirveden'],bool(f['enflasyon_uyarisi'])]
+                    except Exception: pass
+                    H[t]=x; KAP[t]=d.Close; ek+=1
+                except Exception: pass
+    except Exception as e: print('  evren dışı hisseler hesaplanamadı:',type(e).__name__,str(e)[:120])
+    os.chdir(HERE)
+    # kademeli pozisyon kuralı (dt_poz): durum dosyası günden güne taşınır
+    PZ=None
+    try:
+        import dt_poz, numpy as np
+        try: ST=json.load(open(HERE/'dt_durum.json'))
+        except Exception: ST={}
+        gun=int(np.busday_count('2000-01-03',str(T.tarih.max())[:10]))
+        def poz(key,c,tepe,dip,par):
+            d=ST.setdefault(key,{})
+            if d.get('gun')==gun: return [d.get('w',1.0),d.get('kod','tam')]
+            r=dt_poz.adim(d,gun,float(c.iloc[-1]),float(c.iloc[-50:].mean()),float(c.iloc[-20:].mean()),bool(tepe),bool(dip),par['a'],par['b'],par['c'],par['K']); d['gun']=gun; d['kod']=r['kod']; return [r['w'],r['kod']]
+        for t,x in H.items():
+            if t in KAP and len(KAP[t])>=60: x['poz']=poz(t,KAP[t],x['tepe'][1],x['dip'][1],dt_poz.PAR['hisse'])
+        if piyasa and piyasa.get('dip') and getattr(dt_,'_g',None) is not None:
+            o=piyasa.get('onceden') or {}; PZ=poz('^GSPC',dt_._g.Close.dropna(),(o.get('tepe20') or {}).get('sinyal'),piyasa['dip']['sinyal'] or (o.get('dip20') or {}).get('sinyal'),dt_poz.PAR['piyasa'])
+        json.dump(ST,open(HERE/'dt_durum.json','w'))
+    except Exception as e: print('  pozisyon kuralı hesaplanamadı:',type(e).__name__,str(e)[:120]); dt_poz=None
+    m=dt_.meta; om=getattr(on,'om',{}) if on is not None else {}
+    return dict(tarih=str(T.tarih.max()),n=len(H),n_ek=ek,piyasa_poz=PZ,par=(dt_poz.PAR if dt_poz else None),sinama=(dt_poz.SINAMA if dt_poz else None),hisse=H,ozet=dict(dip=int(T.dip_sinyal.sum()),tepe=int(T.tepe_sinyal.sum()),kural_a=na,**ons),
+                esik=dict(dip=round(m['hisse_dip']['esik'],3),tepe=round(m['hisse_tepe']['esik'],3),**{h:round(om['hisse_'+h]['esik'],3) for h in HED if 'hisse_'+h in om}))
+
 def build(today=None,download=True):
     import pandas as pd
     from phantom_direction.engine import Engine
     from phantom_direction import data
     bad=refresh() if download else []
+    if download and os.environ.get('YON_DT')!='0' and not dip_tepe_indir(): bad.append('Dip/tepe verisi')
     eng=Engine(str(DATA)); eng.load()
-    out=eng.predict_all()
+    out=eng.predict_all(); os.chdir(HERE)      # dip/tepe modülü çalışma klasörünü değiştirir; geri al
+    # öğrenen dip/tepe modeli + önceden uyarı + hisse FIRSAT kuralı A: algoritmanın kendi işlevleri çağrılır, sonuçlar olduğu gibi aktarılır
+    try: out['dt']=dip_tepe_hisse(eng,(out['varliklar'][0] or {}).get('dip_tepe'))
+    except Exception as e: print('  hisse dip/tepe taraması yapılamadı:',type(e).__name__,str(e)[:150]); out['dt']=None
+    os.chdir(HERE)
     # grafik için her varlığın son ~1 yıllık geçmişi: [fiyat, durum harfi (N/A/F), bayrak (0 yok, 1 erken fırsat, 2 teyitli fırsat, 3 şok)], 2 günde bir
     for v in out['varliklar']:
         h=eng.history(v['sembol'],260)['gunler']; G=[]

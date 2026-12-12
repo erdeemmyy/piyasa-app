@@ -49,3 +49,18 @@ python guncelle.py     # veriyi indirir, surum 4 durumlarini hesaplar, canli/ kl
 
 ## Uygulama entegrasyonu
 Tahmin motoru (`phantom_direction/engine.py`) ve HTTP servisi (`api/server.py`) icin bkz. `ENTEGRASYON.md`.
+
+
+## Dip/tepe modeli (dip_tepe/)
+
+Agirliklari veriden ogrenen (gradyan artirma) dip ve tepe bolgesi modeli; piyasa (S&P 500) ve hisse icin ayri modeller.
+
+- `python dip_tepe/indir.py` : endeks + 365 hissenin 1990'dan bugune verisi
+- `python dip_tepe/piyasa.py` : piyasa ozellikleri, etiketler, 1997-2026 walk-forward (results/dt_piyasa_ilk.csv)
+- `python dip_tepe/piyasa_grup.py` : parametre grubu ekleme/cikarma karsilastirmasi (results/dt_piyasa_grup.csv)
+- `python dip_tepe/hisse_dt.py` sonra `python dip_tepe/hisse_wf.py` : hisse paneli ve walk-forward (results/dt_hisse_ilk.csv)
+- `python dip_tepe/tahmin.py egit` : nihai modelleri egitir (dip_tepe/model/)
+- `python dip_tepe/tahmin.py` veya `python dip_tepe/tahmin.py NVDA` : guncel skorlar
+- `python dip_tepe/gunluk.py` : veriyi indirir, skorlar, canli/dip_tepe_gunlugu.csv'ye ekler (guncelle.py bunu cagirir)
+
+Kucuk veride OMP_NUM_THREADS=1 ile calistirin (aksi halde cok yavaslar). Yatirim tavsiyesi degildir.
