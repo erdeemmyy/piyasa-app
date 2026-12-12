@@ -1,6 +1,6 @@
 # Kripto algoritması: ne iyileştirilebilir, nasıl yapılır
 
-13 Aralık 2026 · kol/kripto-algoritma · motor değiştirilmedi, yalnız araştırma ve öneri.
+13 Aralık 2026 · kol/kripto-algoritma · Öneri 1 (rejim kapısı) ve 2'nin verisi (trend) motora bağlandı: `engine/kripto_kural.py`. Haftalık izleme: `izle.py`, iş akışı "Kripto izleme".
 
 ## Kısa sonuç
 
@@ -85,6 +85,7 @@ Yıllara göre (bugünkü kurulumlar, işlem başı %): 2018 -8,1 · 2019 3,0 ·
 | `kurulum_test.py` | Motorun `trade_engine.setup` kurulumlarını geçmişte birebir üretip sınar (~5 dk, 4 çekirdek) |
 | `kurulum_ozet.py` | Filtre ve dönem tabloları |
 | `portfoy_test.py` | Portföy düzeyi kurallar |
+| `izle.py` | Haftalık izleme: veriyi yeniler, yeniden sınar, kötüleşirse uyarır |
 | `sonuclar/` | İşlemler ve tablolar (CSV) |
 
 Çalıştırma: `python veri.py && python kurulum_test.py && python kurulum_ozet.py && python portfoy_test.py`

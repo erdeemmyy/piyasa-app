@@ -4,7 +4,7 @@ C="BTC ETH BNB SOL XRP ADA DOGE TRX AVAX LINK DOT LTC BCH XLM ATOM ETC XMR FIL A
 ALT={'UNI':'UNI7083','GRT':'GRT6719','ICP':'ICP','1INCH':'1INCH','RUNE':'RUNE','SUSHI':'SUSHI','COMP':'COMP5692','REP':'REP','XNO':'XNO','FTM':'FTM','OMG':'OMG'}
 out={}
 def get(ts):
-    d=yf.download([t+'-USD' for t in ts],start='2017-01-01',end='2026-12-12',progress=False,group_by='ticker',auto_adjust=True,threads=True)
+    d=yf.download([t+'-USD' for t in ts],start='2017-01-01',progress=False,group_by='ticker',auto_adjust=True,threads=True)
     r={}
     for t in ts:
         try:

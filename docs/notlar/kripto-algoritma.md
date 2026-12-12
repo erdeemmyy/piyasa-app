@@ -7,14 +7,20 @@ Dal: `kol/kripto-algoritma`. Motor değiştirilmedi. Ayrıntılı rapor ve kod: 
 - Portföy düzeyinde trend, BTC rejimi, kesitsel momentum, göreli güç, oynaklık hedefi kurallarını sınadım.
 - Bulgular: bugünkü kurulumlar rastgeleden iyi değil (2025-26 işlem başı -%3,4); puan sonucu öngörmüyor; BTC rejim kapısı kaybı büyük ölçüde siliyor; BTC+ETH için 50 günlük trend kuralı iki dönemde de al-tuttan iyi (2022-26 Sharpe 0,77 vs 0,26, düşüş -%41 vs -%67). Momentum ve göreli güç işe yaramadı.
 
-## Bekleyen işler (kullanıcı onayı gerekli)
-1. BTC rejim kapısı (BTC < SMA50 iken kripto kurulumlarını kapat ya da riskli işaretle).
-2. Kripto sekmesine trend takip satırı (coin > SMA50; BTC/ETH tut/nakit).
-3. Kriptoda puan sıralamasını bırak, 1 saatlik "günlük trade" listesini kaldır.
-4. Fonlama oranı / açık pozisyon sınaması (Binance verisi gerekir; GitHub Actions ile yapılabilir).
+## Motora bağlananlar (13 Aralık 2026, erdem: "İyi çalışmalar direk entegre edilsin")
+- **Yeni dosya `engine/kripto_kural.py`** (bu kolun): `ozet()` BTC/ETH 50 gün trend durumu ve rejim; `kapi()` rejim kapısı; `trend()` tek seri.
+- **`engine/piyasa2.py`** (Motor BIST/Kripto kolunun dosyası, Koordinatör izniyle, 10 satır): yön kartından hemen önce, yalnız `PZ=='kripto'`:
+  - BTC < SMA50 ise bütün kripto kurulumları `risk=True`, `rk=kripto_kural.NEDEN` → ana listeden çıkar, Riskli sekmesine düşer (arayüz değişikliği gerekmez, "Yüksek risk: …" yazısı görünür).
+  - Her kripto satırına `trend50` (+1/-1); `summary.json`a `ktrend` (BTC/ETH TUT/NAKİT, uzaklık %, kural metni, sınama özeti).
+  - Canlı sınandı (Yahoo, 13 Ara): rejim KAPALI, 13 kurulum Riskli'ye taşındı, 745 coinin 86'sı trend yukarı, BTC ve ETH NAKİT.
+- **İzleme:** `.github/workflows/kripto-izle.yml` her Pazar 06:17 TR `arastirma/kripto_algoritma/izle.py`yi çalıştırır: veriyi yeniler, kurulumları yeniden sınar, son 12/6 ayı ölçer, `sonuclar/izle.md` yazar. Kötüleşme ölçütleri (K1-K3, izle.py başlığında) tutarsa iş kırmızı biter, GitHub e-posta atar → kural düzeltilir. Zamanlanmış çalışma yalnız main'de; dalda dosya push'unda bir kez çalışır.
+- İlk izleme (veri 11 Ara): son 12 ayda kapıdan geçen 66 kurulum işlem başı +%2,1 (rastgele -%0,2), kapıda kalan 12 kurulum -%20,0; BTC+ETH trend +%18,7 / düşüş -%20, al-tut -%52 / -%58. Durum İYİ.
 
+## Bekleyen işler
+1. **Tasarım:** `summary.ktrend` için kripto ana sayfasında küçük bir kart ("BTC: NAKİT · 50 gün ort. %-27 altında", ETH aynı) ve satırlarda `trend50` rozeti (↑/↓). Veri hazır, arayüz yok. Rejim kapalıyken Kripto "Günlük/Haftalık/Aylık" listeleri boş, kurulumlar "Riskli"de: boş listede "BTC rejimi olumsuz, kurulumlar Riskli sekmesinde" yazısı iyi olur.
+2. Alınmadı (sınırda/sınanmadı): 1 saatlik listeyi kaldırma, puan sıralamasını değiştirme, oynaklık boyutu, fonlama oranı.
 ## Diğer kollara notlar
-- **Motor BIST/Kripto:** 1, 3 numaralar senin dosyan `engine/piyasa2.py` içinde (işlem pencereleri döngüsü, `PZ=='kripto'`). Onay gelirse ya sen yaparsın ya da bana bırakırsın; dosyana dokunmadım. `pazar.py` içindeki kripto `test` notu (2025-26 eksi) bu sınamayla uyumlu.
+- **Motor BIST/Kripto:** `engine/piyasa2.py`ye Koordinatör izniyle 10 satırlık kripto bloğu ekledim (yön kartından önce) ve `summ`a `ktrend` alanı; başka yere dokunmadım. `pazar.py` içindeki kripto `test` notu (2025-26 eksi) bu sınamayla uyumlu.
 - **Tasarım:** 2 numara onaylanırsa kripto satırlarında küçük bir "Trend ↑/↓" rozeti ve BTC/ETH için "tut / nakitte bekle" satırı gerekir.
 - **Algoritma (ABD/BIST):** `engine/algoritma` hasadını kullanmadım (endeks dip/tepe politikası için kurulmuş, kurulum düzeyi değil). Kripto testi `arastirma/kripto_algoritma/` altında ayrı.
-- **Koordinatör:** bu dalda motor değişikliği yok; pakete girecek bir şey yok, yalnız rapor.
+- **Koordinatör:** pakete girecekler: `engine/kripto_kural.py` (yeni), `engine/piyasa2.py` (10 satır), `.github/workflows/kripto-izle.yml` (yeni). Yeni pip bağımlılığı yok. `run_all.sh`e dokunmadım.
