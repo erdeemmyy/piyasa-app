@@ -3,7 +3,7 @@ name: Sinama ABD
 on:
   push:
     branches: ['kol/motor-abd']
-    paths: ['engine/sinama_abd/*.py', '.github/workflows/sinama-abd.yml']
+    paths: ['engine/sinama_abd/*.py', 'engine/sinama_abd/calistir.txt', '.github/workflows/sinama-abd.yml']
 permissions:
   contents: write
 concurrency:
@@ -22,7 +22,7 @@ jobs:
       - name: Sınamalar
         run: |
           cd engine
-          for f in sinama_abd/*_sinama.py; do echo "== $f"; python "$f" || echo "$f başarısız"; done
+          for f in $(cat sinama_abd/calistir.txt); do echo "== $f"; python "sinama_abd/$f" || echo "$f başarısız"; done   # yalnız calistir.txt içindekiler
       - name: Sonuçları dala yaz
         run: |
           git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"

@@ -26,8 +26,18 @@ Dal: `kol/motor-abd` · Kapsam: `engine/` içinde ABD teknik + temel analiz, gü
 5. **Haftalık pencere:** piyasa rejimi filtresi (SPY 200 günlük altındayken liste daralt) sınansın.
 6. **Kod düzeni:** ABD liste kurma mantığını `app_build.py`'den yeni `engine/abd_liste.py` modülüne taşı; `app_build.py` yalnızca çağırsın. Böylece tasarım kolu ile `app_build.py` çakışması azalır.
 
+## 2026-12-12 · Sınama 1: bilanço filtresi → UYGULANMADI (kanıt yetersiz)
+Betik: `engine/sinama_abd/bilanco_sinama.py` (Actions "Sinama ABD"). Aylık pencere app_build filtreleriyle yeniden oynatıldı; 467 hisse, Ara 2022 – Eki 2026, 5.443 işlem.
+Bilanço tarihleri: SEC 8-K madde 2.02 dosyalama günleri.
+- Yeniden oynatma doğrulaması: ortalama +0,20R (uygulamadaki sınama +0,22R) → betik motoru doğru taklit ediyor.
+- Bilanço 30 işlem günü içinde: +0,179R (n=2.627) · bilanço yok: +0,223R (n=2.810). Fark −0,044R, t = −1,35 (anlamlı değil).
+- İki dönemde yön aynı (−0,02R / −0,07R) ama yıllara göre karışık (2024 ve 2026'da bilançolu daha iyi).
+- Boşluk kaybı (−1,2R'den kötü) çok nadir: %0,3 / %0,1.
+- Karar: kurulumların yarısını 0,04R için listeden atmak doğru değil. Mevcut davranış (kontrol listesinde uyarı) kalıyor; motor değişmedi.
+- Not: "Tetik bekliyor" + bilanço alt grubu zayıf (+0,11R / +0,29R, n≈220); küçük örnek, ileride tekrar bakılabilir.
+
 ## Bekleyen işler
-- Kullanıcının hangi öneriyle başlanacağına onayı.
+- Kullanıcı "hepsi, sırayla" dedi (2026-12-12). Sıradaki: 2 (günlük) + 5 (haftalık rejim) birlikte `kisa_sinama.py` ile sınanıyor.
 - 6. madde `app_build.py`'ye tek seferlik dokunuş gerektirir: Koordinatör onayı ile yapılacak.
 
 ## Diğer kollara notlar
