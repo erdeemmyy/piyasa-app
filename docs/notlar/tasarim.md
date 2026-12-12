@@ -1,11 +1,38 @@
 # Kol: Kullanılabilirlik ve tasarım (kol/tasarim)
 
 ## Durum (2026-12-12)
-İnceleme yapıldı, **sorun listesi + öneriler kullanıcı onayı bekliyor**. Henüz koda dokunulmadı.
-İnceleme yöntemi: docs/ kodu okundu; canlı veri bu ortamdan indirilemediği için gerçek şemaya uygun sahte
-summary.json ile uygulama iPhone 13 ekranında (390×844) açılıp ekran görüntüleri alındı.
+Kullanıcı "yüksek + orta öncelikliler"i onayladı; uygulandı (kol/tasarim). Ayrıca arkadaşının telefonuna
+güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 
-## Sorun listesi ve öneriler
+### Yapılanlar
+- Özet sadeleşti: endeks yönü → portföyde aksiyon gerekenler → en iyi 5 kurulum (3 pencere tek liste, hisse başına bir,
+  puana göre, GÜNLÜK/HAFTALIK/AYLIK rozetli) → 3 haber. Piyasa yönü kartları, Makro ve Yüksek risk katlanır bölümlerde
+  (açık/kapalı durumu hatırlanır). Uzun açıklama notu "ⓘ Açıklama" altında. (madde 1, 2, 9)
+- İşlem / hisse / uzun vade satırlarında talimat ("Giriş bölgesinde… Stop…") artık tam genişlikte, kesilmiyor;
+  kurulum türü talimatın başında. (6)
+- Alt menü 6 → 5: Özet · İşlemler · Uzun vade · Portföy · Daha fazla (Haberler, Analiz, Ayarlar). Yeni haber noktası
+  "Daha fazla"da da görünür. (3)
+- Yazı boyutu en az 11px, alt menü 11,5px; sayfa yakınlaştırma açıldı. (7, 8)
+- Ayarlar: ntfy ve GitHub bölümleri "Gelişmiş" katlanır kutuda; bildirim izni Türkçe yazılıyor. (14, 15)
+- EN sözlüğüne yeni metinler + sektör adları + "20Y Tahvil" eklendi. (13, kısmi)
+- Piyasa değiştirince buton hemen seçili olur ve "… yükleniyor" görünür. (4, kısmi)
+- style.css'te alt menünün 4 katmanlı tanımı tek yerde toplandı. (10, kısmi)
+- Sürüm güncelleme: sw.js değişince uygulama açılışın ilk 8 sn'sinde (ya da 10 dk+ arka plandan dönüşte) sormadan
+  yenilenir; kullanım sırasında altta "Yeni sürüm hazır · Güncelle" bandı çıkar. Arka planda 30 dk'da bir ve her
+  öne gelişte kontrol eder. Eski "summary.appver" denetimi de duruyor.
+
+### Bekleyen işler
+- (4) Piyasa geçişi hâlâ sayfayı yeniden yüklüyor; MK sabiti her yerde kullanıldığı için tam çözüm büyük bir yeniden yapılanma.
+- (13) EN modu hâlâ sözlükle değiştirme; kalıcı çözüm anahtar tabanlı metinler + motordan EN alanlar.
+- (10) style.css'teki diğer üst üste binen katmanlar.
+- Düşük öncelikliler (5, 11, 12) uygulanmadı.
+- Sahte veriyle sınandı; gerçek veriyle mobilde bakılmalı (özellikle piyasa yönü/dip-tepe kartları katlanır kutu içinde).
+
+### ÖNEMLİ: sürüm kuralı (bütün kollar)
+docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
+Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
+
+## İlk inceleme: sorun listesi ve öneriler
 Öncelik: Y = yüksek, O = orta, D = düşük
 
 ### Akış ve sekmeler
@@ -37,9 +64,6 @@ summary.json ile uygulama iPhone 13 ekranında (390×844) açılıp ekran görü
 
 ### Ayarlar
 15. (O) Ayarlar'da tema/dil gibi gündelik seçeneklerle GitHub anahtarı, ntfy, "Analizi başlat" gibi geliştirici işleri aynı sayfada. Öneri: "Gelişmiş" katlanır bölümü.
-
-## Bekleyen işler
-- Kullanıcı onayı: hangi maddeler uygulanacak.
 
 ## Diğer kollara notlar
 - Motor kolları: formasyon/kurulum türü ve "why" metinleri için İngilizce karşılık alanı (ör. type_en, why_en) gelirse EN mod düzgün olur. app_build.py'ye dokunmadım.
