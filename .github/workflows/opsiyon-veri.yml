@@ -1,0 +1,24 @@
+name: Opsiyon veri (kol/opsiyon)
+on:
+  push:
+    branches: [kol/opsiyon]
+    paths: ['.github/workflows/opsiyon-veri.yml','engine/opsiyon/dolt_cek.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: opsiyon-veri, cancel-in-progress: false}
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: kol/opsiyon}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pandas requests
+      - run: python engine/opsiyon/dolt_cek.py
+      - name: Kaydet
+        run: |
+          git config user.name "opsiyon-bot"; git config user.email "actions@users.noreply.github.com"
+          git add engine/opsiyon/veri && git commit -qm "Opsiyon veri: DoltHub IV geçmişi" && git pull -q --rebase && git push -q || echo "degisiklik yok"
