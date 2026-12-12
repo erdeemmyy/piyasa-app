@@ -1,6 +1,7 @@
 name: Piyasa
 on:
   push:
+    branches: [main]   # kol/* dallarında tam analiz başlamasın
     paths: ['.github/workflows/piyasa.yml']
   schedule:
     - cron: '41 4 * * 2-6'    # 07:41 TR – sabah (kapanmış mumlar)

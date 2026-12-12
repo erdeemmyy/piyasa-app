@@ -68,3 +68,10 @@
 - kol/algoritma (büyüme-trend piyasa kuralı, yon.py bağlantısı) alındı, çakışma yok. FRED UNRATE'in Actions'tan
   erişilebildiği geçici bir iş akışıyla doğrulandı (946 gözlem, kaynak "FRED"); erişilemezse fred.csv önbelleğine,
   hesap hata verirse eski dip/tepe sinyaline düşüyor.
+
+### 2026-12-12: güncelleme hızlandırıldı
+- Yeni `.github/workflows/arayuz.yml`: `main`'de yalnız `docs/` değişince motoru çalıştırmadan 1-2 dakikada yayın yapar.
+  Veriyi son başarılı Piyasa çalışmasının `veri` çıktısından (yoksa Pages çıktısından) alır. Actions'ta denendi (17 bin dosya).
+- `piyasa.yml`: verinin ayrı `veri` çıktısı olarak saklanması (14 gün); yayından önce `main`'deki en son `docs/` alınır
+  (analiz sırasında yayınlanan arayüzü geri almasın); push tetikleyicisi yalnız `main` ile sınırlandı.
+- Kollar için: arayüz değişikliği artık ~2 dk'da canlıda. Motor değişikliği yine tam analiz (~1 saat) ister.
