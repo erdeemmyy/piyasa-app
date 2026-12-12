@@ -1,5 +1,5 @@
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='65';
+const APPV='66';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -70,7 +70,7 @@ function applyS(again){
   const b=new Date(S.built.replace('Z',':00Z'));
   stampUp();
   if(again){render(true);stampUp();return}
-  render(); resume(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t)));PFAL().forEach(a=>pfCheck(a.t,price(a.t)));
+  render(); resume(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t)));PFAL().forEach(a=>pfCheck(a.t,price(a.t)));syncPF(true);
   if(S.news)trTitles(S.news.market).then(ok=>{if(ok&&!detail&&(view==='home'||view==='news'))render(true)});
 }
 // ---------- canlı fiyat ----------
@@ -454,7 +454,7 @@ function setHTML(){const np={granted:'verildi',denied:'reddedildi',default:'soru
   <details class="katla gel" data-katla="gelismis" ${store.get('k_gelismis',false)?'open':''}><summary><span>Gelişmiş</span><small>ntfy · GitHub</small></summary><div class="katla-ic">
   <h2>Uygulama kapalıyken bildirim</h2><div class="card"><div class="note">Portföyün GitHub’a şifreli gizli değişken (secret) olarak kaydedilir; GitHub yaklaşık 15-30 dakikada bir fiyatları kontrol eder (aradaki hareketleri de tarar) ve <b>ntfy</b> uygulamasına bildirim yollar; fiyat alarmları da dahildir.</div>
   <label>ntfy konusu</label><input id="ntfy" value="${esc(store.get('ntfy',''))}" placeholder="piyasa-…"><div class="grid2"><button class="btn sec" id="ntgen">Konu oluştur</button><button class="btn sec" id="nttest">Test bildirimi</button></div>
-  <div class="note">GitHub anahtarına ek olarak <b>Secrets: Read and write</b> yetkisi gerekir (aşağıdaki alan).</div><div class="lv"><span>Gün sonu portföy özeti (hafta içi, TR 00:00 sonrası)</span><span><input type="checkbox" id="ozet" ${store.get('ozet',true)?'checked':''} style="width:auto;margin:0"></span></div><button class="btn" id="sync">Portföyü GitHub’a gönder</button><div class="note">Son gönderim: ${esc(store.get('synced','—'))}</div></div>
+  <div class="note">GitHub anahtarına ek olarak <b>Secrets: Read and write</b> yetkisi gerekir (aşağıdaki alan).</div><div class="lv"><span>Gün sonu portföy özeti (hafta içi, TR 00:00 sonrası)</span><span><input type="checkbox" id="ozet" ${store.get('ozet',true)?'checked':''} style="width:auto;margin:0"></span></div><div class="note">Portföy, alarmlar ve bu ayarlar <b>değiştikçe kendiliğinden</b> gönderilir. Son gönderim: ${esc(store.get('synced','—'))}${store.get('syncErr','')?` · <b style="color:var(--r)">son deneme başarısız (${esc(store.get('syncErr',''))}), tekrar denenecek</b>`:''}</div><button class="btn sec" id="sync">Şimdi gönder</button></div>
   <h2>Analizi şimdi çalıştır</h2><div class="card"><div class="note">GitHub’da analizi başlatır (~15 dk). Bu depoya yetkili GitHub anahtarı: <b>Actions</b>, <b>Secrets</b> ve <b>Contents</b> için “Read and write”.</div><input id="gh" value="${esc(store.get('ghtok',''))}" placeholder="github_pat_…"><button class="btn" id="run">Analizi başlat</button></div></div></details>
   <button class="btn sec" id="reload">Veriyi yenile</button><button class="btn sec" id="upd">Uygulamayı güncelle (sürüm ${APPV})</button><p class="note">Yöntem: J. J. Murphy + çoklu zaman dilimi, çapalı VWAP, hacim profili, mum formasyonları. Temel veri SEC EDGAR. Grafik: TradingView Lightweight Charts. Yatırım tavsiyesi değildir.</p>`}
 function bind(){
@@ -483,7 +483,7 @@ function bind(){
   const fh=$('#fh');if(fh)fh.onchange=()=>{store.set('fhkey',fh.value.trim());lastREST={};if(ws)ws.close();live();toast('Kaydedildi')};
   const nt=$('#nt');if(nt)nt.onchange=()=>store.set('notif',nt.checked);const nta=$('#nta');if(nta)nta.onchange=()=>store.set('notifAll',nta.checked);const oz=$('#ozet');if(oz)oz.onchange=()=>{store.set('ozet',oz.checked);syncPF(true)};
   const np=$('#np');if(np)np.onclick=async()=>{if(!('Notification'in window))return toast('Bildirim desteklenmiyor');const r=await Notification.requestPermission();toast('İzin: '+({granted:'verildi',denied:'reddedildi',default:'sorulmadı'}[r]||r));render()};
-  const gh=$('#gh');if(gh)gh.onchange=()=>store.set('ghtok',gh.value.trim());
+  const gh=$('#gh');if(gh)gh.onchange=()=>{store.set('ghtok',gh.value.trim());syncPF(true)};
   const run=$('#run');if(run)run.onclick=async()=>{const tok=store.get('ghtok','');if(!tok)return toast('Önce GitHub anahtarını gir');try{const r=await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,{method:'POST',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},body:JSON.stringify({ref:'main'})});toast(r.status===204?'Analiz başladı, ~10 dk sonra yenile':'Başlatılamadı ('+r.status+')')}catch(e){toast('Bağlantı hatası')}};
   const rl=$('#reload');if(rl)rl.onclick=()=>load();const up=$('#upd');if(up)up.onclick=()=>hardReload(); const bk=$('#bk');if(bk)bk.onclick=()=>go(store.get('view2','home'));
 }
@@ -868,15 +868,20 @@ function pfFormHTML(){const x=pfEdit||{},f=(id,lab,v,ph='')=>`<div><label>${lab}
   <p class="note">Ondalık için virgül veya nokta kullanabilirsin. Yatırım tavsiyesi değildir.</p>`}
 const pfSym=s=>{s=s.trim().toUpperCase();if(!s||ALL[s]||/\.IS$|-USD$/.test(s))return s;if(MK==='bist')return s+'.IS';if(MK==='kripto'){const k=Object.keys(ALL).find(t=>pfAd(t)===s);return k||s+'-USD'}if(MK==='genel'){if(ALL[s+'.IS'])return s+'.IS';const k=Object.keys(ALL).find(t=>/-USD$/.test(t)&&pfAd(t)===s);if(k)return k}return s};
 function pfRead(){const v=id=>$('#'+id)?.value??'';return{...pfEdit,t:pfSym(v('f_t')),side:v('f_side'),kind:v('f_kind'),entry:num(v('f_entry')),qty:num(v('f_qty')),date:v('f_date'),stop:num(v('f_stop')),t1:num(v('f_t1')),t2:num(v('f_t2')),zones:[num(v('f_a0')),num(v('f_a1')),num(v('f_a2'))].filter(z=>z!=null),note:v('f_note')}}
+// Otomatik gönderim: portföy/alarm/ayar değişince, açılışta ve uygulama öne gelince; içerik değişmediyse GitHub'a gitmez.
+var syncBusy=false,syncWarned=false,sHash=x=>{let h=5381;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)};
 async function syncPF(quiet){const tok=store.get('ghtok',''),topic=store.get('ntfy','');if(!tok||!topic){if(!quiet)toast('Önce ntfy konusu ve GitHub anahtarı gir');return}
-  if(typeof ghSeal!=='function')return toast('Şifreleme modülü yüklenemedi');
-  const body=JSON.stringify({topic,pos:PF().map(x=>({id:x.id,t:x.t,side:x.side,kind:x.kind,entry:x.entry,qty:x.qty,stop:x.stop,t1:x.t1,t2:x.t2,zones:x.zones||[]})),al:PFAL().map(a=>({id:a.id,t:a.t,p:a.p,yon:a.yon})),ozet:store.get('ozet',true)});
+  if(typeof ghSeal!=='function'){if(!quiet)toast('Şifreleme modülü yüklenemedi');return}
+  const body=JSON.stringify({topic,pos:PF().map(x=>({id:x.id,t:x.t,side:x.side,kind:x.kind,entry:x.entry,qty:x.qty,stop:x.stop,t1:x.t1,t2:x.t2,zones:x.zones||[]})),al:PFAL().map(a=>({id:a.id,t:a.t,p:a.p,yon:a.yon})),ozet:store.get('ozet',true)}),hs=sHash(body+tok.slice(-6));
+  if(quiet&&(hs===store.get('syncHash','')||syncBusy||!navigator.onLine))return;syncBusy=true;
   try{const h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
     const kr=await fetch(`https://api.github.com/repos/${REPO}/actions/secrets/public-key`,{headers:h}),k=await kr.json();if(!k.key)throw new Error('anahtar '+kr.status);
     const r=await fetch(`https://api.github.com/repos/${REPO}/actions/secrets/PORTFOLIO`,{method:'PUT',headers:h,body:JSON.stringify({encrypted_value:ghSeal(body,k.key),key_id:k.key_id})});
     if(r.status!==201&&r.status!==204)throw new Error(String(r.status));
-    store.set('synced',new Date().toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}));if(!quiet)toast('Portföy GitHub’a gönderildi');if(view==='settings')render()}
-  catch(e){toast('GitHub’a gönderilemedi ('+e.message+'). Anahtarın Secrets yetkisini kontrol et.')}}
+    store.set('syncHash',hs);store.set('syncErr','');store.set('synced',new Date().toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}));if(!quiet)toast('Portföy GitHub’a gönderildi');if(view==='settings')render()}
+  catch(e){store.set('syncErr',e.message);if(!quiet||!syncWarned){syncWarned=true;toast('Portföy GitHub’a gönderilemedi ('+e.message+'). Anahtarın Secrets yetkisini kontrol et; tekrar denenecek.')}if(view==='settings')render()}
+  finally{syncBusy=false}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPF(true)});addEventListener('online',()=>syncPF(true));setTimeout(()=>syncPF(true),4000);  // veri yüklenemese de gönder
 function bindPF(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
   document.querySelectorAll('[data-pf]').forEach(e=>e.onclick=()=>pfOpen(e.dataset.pf));
   on('pfnew',()=>pfNew(''));on('pfback',()=>go('port'));
@@ -887,8 +892,8 @@ function bindPF(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
     toast('Kaydedildi · bildirimler açık');go('port');pfCheck(d.t,price(d.t,d.entry));syncPF(true)});
   on('pfdel',()=>{if(!pfEdit?.id)return;store.set('pf',PF().filter(p=>p.id!==pfEdit.id));pfEdit=null;toast('Silindi');go('port');syncPF(true)});
   on('pfstock',()=>{const t=pfEdit.t;openStock(t,S.longterm.members.find(m=>m.t===t))});
-  const nf=$('#ntfy');if(nf)nf.onchange=()=>store.set('ntfy',nf.value.trim());
-  on('ntgen',()=>{const a=new Uint8Array(9);crypto.getRandomValues(a);store.set('ntfy','piyasa-'+[...a].map(b=>(b%36).toString(36)).join(''));render()});
+  const nf=$('#ntfy');if(nf)nf.onchange=()=>{store.set('ntfy',nf.value.trim());syncPF(true)};
+  on('ntgen',()=>{const a=new Uint8Array(9);crypto.getRandomValues(a);store.set('ntfy','piyasa-'+[...a].map(b=>(b%36).toString(36)).join(''));render();syncPF(true)});
   on('nttest',async()=>{const tp=store.get('ntfy','');if(!tp)return toast('Önce konu oluştur');try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:tp,title:'Phantom Finance',message:'Test bildirimi: arka plan bildirimleri çalışıyor.',tags:['white_check_mark']})});toast(r.ok?'Gönderildi – ntfy uygulamasına bak':'Hata '+r.status)}catch(e){toast('Bağlantı hatası')}});
   on('sync',()=>syncPF(false));
   on('pflot',()=>{const d=pfRead(),lp=num($('#f_lp').value),lq=num($('#f_lq').value);if(lp==null||!lq)return toast('Kademe fiyatı ve adedi gir');

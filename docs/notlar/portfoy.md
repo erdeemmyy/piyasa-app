@@ -16,10 +16,11 @@
 - Fiyat alarmları: hisse + fiyat, yön otomatik. Uygulama açıkken bildirim, canlı fiyat aboneliğine eklendi, GitHub'a `al` olarak gönderilir. Depo: `pfal`.
 - Yedek indir/yükle (JSON; yüklerken var olanlarla birleştirir).
 - Ayarlar: "Gün sonu portföy özeti" anahtarı (`ozet`).
+- Otomatik gönderim (2026-12-12, kullanıcı isteği): portföy, alarm, ntfy konusu, GitHub anahtarı veya özet ayarı değişince; açılışta ve uygulama öne gelince/internete bağlanınca GitHub'a kendiliğinden gönderilir. İçerik değişmediyse istek atılmaz (localStorage `syncHash`). Hata ekranda bir kez söylenir, Ayarlar'da görünür, sonra tekrar denenir. Elle düğme "Şimdi gönder" olarak Gelişmiş'te kaldı. APPV 66, sw.js pf-v66.
 - Test: alerts.py sahte veriyle (ilk geçiş, tekrar yok, yeniden kurulma, özet), app.js Playwright ile (liste, kademe, kapatma, alarm) denendi. Gerçek veriyle mobil test yapılmadı.
 
 ## Bekleyen işler
-- main'e birleşince kullanıcı bir kez Ayarlar → "Portföyü GitHub'a gönder"e basmalı ki fiyat alarmları sunucuya gitsin (özet varsayılan açık).
+- main'e birleşince elle bir şey gerekmez: uygulama ilk açılışta yeni biçimi kendiliğinden gönderir (ntfy konusu ve GitHub anahtarı daha önce girilmişse).
 - Gerçek telefonda deneme (koordinatör mobil testinde).
 - İstenirse: kapanan pozisyonların CSV dışa aktarımı, yüzde hareket alarmı.
 
