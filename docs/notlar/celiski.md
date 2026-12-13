@@ -16,6 +16,8 @@
 
 - 14.12 02:50 TR: canlı 105 tarandı; 9 maddenin hepsi kapandı. Yalnız 3 küçük EN çeviri eksiği kaldı (`celiski/acik_liste.md`). kontrol.py hisse sayfasındaki tek kararla (birincil) karşılaştırıyor.
 
+- 14.12 03:00 TR: canlı 106 tarandı; 3 EN eksiği kapandı. Tek kalan: EN portföyde "KRİPTO portfolio" (pazar adı çevrilmemiş, Ürün).
+
 ## Bekleyen işler
 - Kural ekle: aynı sayının farklı ekranlarda farklı olması (sınama kartı ↔ rapor.html/SURUMLER), portföy ekranı.
 
