@@ -1,19 +1,21 @@
-const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13']});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push('PE '+e.message));p.on('console',m=>{if(m.type()==='error'||/Security Policy/i.test(m.text()))errs.push(m.text().slice(0,200))});
-await p.addInitScript(()=>{localStorage.setItem('mkt',JSON.stringify('bist'))});
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();
+for(const [mk,t] of [['abd','AAPL'],['bist','THYAO.IS'],['kripto','BTC-USD']]){
+const c=await b.newContext({...devices['iPhone 13']});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push('PE '+e.message));p.on('console',m=>{if(/Security Policy|Refused/i.test(m.text()))errs.push(m.text().slice(0,200))});
+await p.addInitScript(mk=>{localStorage.setItem('mkt',JSON.stringify(mk))},mk);
 await p.goto('http://localhost:8765/',{waitUntil:'networkidle'});await p.waitForTimeout(2500);
 await p.evaluate(()=>{const g=document.querySelector('#gate');if(g)g.hidden=true});
-const ac=async()=>{await p.evaluate(()=>tvAc('THYAO.IS','d'));await p.waitForTimeout(4000)};
-await ac();
-console.log('KL canvas',await p.evaluate(()=>document.querySelectorAll('#tvfs canvas').length),'metin',await p.evaluate(()=>(document.getElementById('tvfs')||{}).innerText?.slice(0,160).replace(/\n/g,' ')));
-await p.click('#klind').catch(e=>console.log('klind yok'));await p.waitForTimeout(500);
-const rsi=await p.$('[data-ki="RSI"]');if(rsi){await rsi.check().catch(()=>rsi.click());await p.waitForTimeout(800)}
-console.log('klInd',await p.evaluate(()=>localStorage.getItem('klInd')),'canvas',await p.evaluate(()=>document.querySelectorAll('#tvfs canvas').length));
-await p.evaluate(()=>{const pn=document.getElementById('klpan');if(pn)pn.hidden=true});
-const seg=await p.$('[data-kc="segment"]');if(seg){await p.evaluate(()=>{const pn=document.getElementById('klpan');if(pn)pn.hidden=false});await seg.click().catch(e=>console.log('seg click',e.message))}
-const box=await (await p.$('#klw')).boundingBox();console.log('box',JSON.stringify(box));
+await p.evaluate(t=>tvAc(t,'d'),t);await p.waitForTimeout(4000);
+const cv=await p.evaluate(()=>document.querySelectorAll('#tvfs canvas').length);
+await p.click('#klind').catch(()=>{});await p.waitForTimeout(400);const n=await p.$$eval('[data-ki]',x=>x.length).catch(()=>0);
+const rsi=await p.$('[data-ki="MACD"]');if(rsi){await rsi.click();await p.waitForTimeout(700)}
+await p.evaluate(()=>{const pn=document.getElementById('klpan');if(pn)pn.hidden=false});const nc=await p.$$eval('[data-kc]',x=>x.length).catch(()=>0);
+const seg=await p.$('[data-kc="segment"]');if(seg)await seg.click().catch(()=>{});const box=await (await p.$('#klw')).boundingBox();
 await p.mouse.click(box.x+box.width*0.3,box.y+box.height*0.4);await p.waitForTimeout(300);await p.mouse.click(box.x+box.width*0.6,box.y+box.height*0.3);await p.waitForTimeout(800);
-console.log('ciz',await p.evaluate(()=>localStorage.getItem('klCiz_THYAO.IS')));
-await p.screenshot({path:'kl1.png'});
-await p.click('#tvx');await p.waitForTimeout(500);await ac();
-console.log('yeniden ciz',await p.evaluate(()=>localStorage.getItem('klCiz_THYAO.IS')?.length));await p.screenshot({path:'kl2.png'});
-console.log('ERRS',JSON.stringify(errs.slice(0,10)));await b.close()})();
+const ciz=await p.evaluate(t=>(localStorage.getItem('klCiz_'+t)||'').length,t);
+await p.click('#tvx').catch(()=>{});await p.waitForTimeout(400);
+await p.evaluate(()=>go('trade'));await p.waitForTimeout(600);
+const tvl=await p.evaluate(()=>[...document.querySelectorAll('a[href*="tradingview"]')].map(a=>a.closest('#view')?'view':'other').length);
+const frames=p.frames().filter(f=>/tradingview/.test(f.url())).length;
+console.log('SON',mk,t,'canvas',cv,'gosterge',n,'cizimarac',nc,'kayitli_ciz',ciz,'tv_link',tvl,'tv_frame',frames,'errs',JSON.stringify(errs.slice(0,5)));
+await c.close()}
+await b.close()})();
