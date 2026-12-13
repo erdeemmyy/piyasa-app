@@ -3,6 +3,11 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 73 · Tanıtım (2026-12-13)
+- **Kripto tanıtımları:** 1.400'den fazla coinin ne olduğu Şirket sekmesinde; şirket açıklaması olan kayıt sayısı 11.500'ü geçti.
+- **Uzun vade listesi rotasyonu:** Liste doluyken, puanı en zayıf üyeden belirgin yüksek (≥10) aday onun yerine geçer; haftada en çok 3 değişiklik. Alım kademeleri aynen gösterilmeye devam eder.
+- **Motor düzeni:** ABD liste kuralları ayrı dosyaya taşındı; aylık listede puan bandı ataması düzeltildi (sınama kartı aylık +0,204R).
+
 ## 72 · Kırılım (2026-12-13)
 - **Büyük kırılım:** Uzun vade sekmesinde yeni "Büyük kırılım" alt sekmesi: bütün ABD piyasasında uzun yıllık formasyon kırılımları taranır. Yalnız bilgi olarak gösterilir, AL sinyali değildir.
 - **Şirket açıklamaları:** 9.880 ABD ve BIST şirketinin (606 BIST) ne iş yaptığı önceden toplandı; hisse sayfasındaki Şirket sekmesi artık neredeyse her hissede dolu. Kripto tanıtımları sonraki sürümde.

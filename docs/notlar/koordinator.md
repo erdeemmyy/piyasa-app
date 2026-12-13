@@ -91,3 +91,8 @@
   profil-tohum.yml silindi. Profil notundaki openTrade yaması gerekmedi (69'da profHTML zaten var). Piyasa elle başlatıldı.
 - 72 tam analizi app_build.py:46'da NameError ile durdu: c8fd21a'da yorum satırı `a=WS.general(...); mt=...` atamalarını yuttu.
   Düzeltildi (main), Piyasa yeniden başlatıldı. Motor ABD: dalınızda aynı satır hâlâ bozuk, main'i alın.
+
+### 2026-12-13: 73 · Tanıtım
+- 72 analizi (2. deneme) başarılı; uzun_tarama.json ve profil.json main'e işlendi (ls -d düzeltmesi çalışıyor).
+- kol/profil 0c8fea0 (kripto; profil.json main ile birleştirildi, oz'u dolu olan tercih edildi: 12.063 kayıt / 11.514 açıklama), profil-tohum.yml alınmadı.
+- kol/motor-abd 1159819 (rotasyon, abd_liste.py, aylık bant düzeltmesi). "Kademe şartını kaldır" uygulanmadı, kullanıcıda.
