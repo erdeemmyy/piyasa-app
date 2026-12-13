@@ -156,7 +156,7 @@ if __name__=='__main__':
     t0=time.time(); H,D=veri(); spy=D['SPY']
     print(len(H),'hisse 1s,',len(D),'günlük',round(time.time()-t0),'sn')
     with cf.ProcessPoolExecutor() as ex: res=[r for L in ex.map(hisse,[(t,H[t],D[t],spy) for t in H if t in D and t!='SPY'],chunksize=3) for r in L]
-    X=pd.DataFrame(res); X.to_csv(os.path.join(HERE,'islemler_kisa.csv'),index=False)
+    X=pd.DataFrame(res); X.to_csv(os.path.join(HERE,'islemler_kisa.csv.gz'),index=False)
     S=dict(tarih=str(dt.date.today()),adim=ADIM,donem_ayrimi='2025-07-01',hisse=int(X.t.nunique()),sure_sn=round(time.time()-t0))
     for w in ('gunluk','haftalik','aylik'):
         Xw=X[X.w==w]; S[w]={k:oz(f(Xw)) for k,f in SECENEK.items()}

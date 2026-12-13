@@ -119,7 +119,7 @@ if __name__=='__main__':
     t0=time.time(); D=veri(); B=bilanco_gunleri(list(D)); spy=D['SPY'].Close.pct_change()
     print(len(D),'hisse,',sum(1 for v in B.values() if v),'bilanço listesi',round(time.time()-t0),'sn')
     with cf.ProcessPoolExecutor() as ex: res=[r for L in ex.map(hisse,[(t,d,spy,B.get(t)) for t,d in D.items() if t!='SPY'],chunksize=4) for r in L]
-    X=pd.DataFrame(res); X.to_csv(os.path.join(HERE,'islemler_bilanco.csv'),index=False)
+    X=pd.DataFrame(res); X.to_csv(os.path.join(HERE,'islemler_bilanco.csv.gz'),index=False)
     k=X[X.bil.notna()]; ilk=k[k.gun<'2025-01-01']; ikinci=k[k.gun>='2025-01-01']
     S=dict(tarih=str(dt.date.today()),adim=ADIM,tut=TUT,tum=ozet(X),bilanco_var=ozet(k[k.bil==True]),bilanco_yok=ozet(k[k.bil==False]),
            donem1=dict(var=ozet(ilk[ilk.bil==True]),yok=ozet(ilk[ilk.bil==False])),donem2=dict(var=ozet(ikinci[ikinci.bil==True]),yok=ozet(ikinci[ikinci.bil==False])),
