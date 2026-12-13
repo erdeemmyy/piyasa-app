@@ -113,7 +113,7 @@ def main(fn):
             s0,k0,k1=mevcut(r,mcap)
             eq=r['equity']; ast=r['assets']
             yag=r['yag'] if 'yag' in r and r['yag']==r['yag'] else 0.0; nia=r['ni']-yag if r['ni']==r['ni'] else np.nan
-            rows.append(dict(t=t,gyo=t in GYO,ocfe=r['ocf']/eq if eq==eq and eq>0 and r['ocf']==r['ocf'] else np.nan,roea=nia/eq if eq==eq and eq>0 else np.nan,yagp=yag/r['ni'] if r['ni']==r['ni'] and r['ni']>0 else np.nan,fs=s0,sec_mevcut=k0,sec_mevcut_deg=k1,
+            rows.append(dict(t=t,gyo=t in GYO,roec=(r['op'] if t in GYO else r['ni'])/eq if eq==eq and eq>0 else np.nan,ocfe=r['ocf']/eq if eq==eq and eq>0 and r['ocf']==r['ocf'] else np.nan,roea=nia/eq if eq==eq and eq>0 else np.nan,yagp=yag/r['ni'] if r['ni']==r['ni'] and r['ni']>0 else np.nan,fs=s0,sec_mevcut=k0,sec_mevcut_deg=k1,
                 roe=r['ni']/eq if eq==eq and eq>0 else np.nan, om=r['op']/r['rev'] if r['rev']==r['rev'] and r['rev']>0 and r['op']==r['op'] else np.nan,
                 fcfa=r['fcf']/ast if ast==ast and ast>0 else np.nan, de=-(r['findebt']/eq) if eq==eq and eq>0 and r['findebt']==r['findebt'] else np.nan,
                 ey=r['ni']/mcap if mcap>0 else np.nan, bp=eq/mcap if mcap>0 and eq==eq else np.nan, fy=r['fcf']/mcap if mcap>0 else np.nan,
@@ -124,7 +124,7 @@ def main(fn):
             D[c_]=D[c_].replace([np.inf,-np.inf],np.nan)
             if c_ in ('ey','fy','bp'): D.loc[D[c_].abs()>5,c_]=np.nan
             D['p_'+c_]=D[c_].rank(pct=True)*100
-        for c_ in ('ocfe','roea'): D[c_]=D[c_].replace([np.inf,-np.inf],np.nan); D['p_'+c_]=D[c_].rank(pct=True)*100
+        for c_ in ('ocfe','roea','roec'): D[c_]=D[c_].replace([np.inf,-np.inf],np.nan); D['p_'+c_]=D[c_].rank(pct=True)*100
         D['kal']=D[['p_roe','p_om','p_fcfa','p_de']].mean(axis=1)
         # GYO düzeltmeleri: V1 nakit (GYO'da özkaynak kârlılığı ve marj yerine işletme nakit akışı/özkaynak), V3 GYO'lar kendi içinde (nakit ölçüleriyle) sıralanır, V4 değer artışı kârdan ayıklanır
         D['kal_nakit']=np.where(D.gyo,D[['p_ocfe','p_fcfa','p_de']].mean(axis=1),D.kal)
@@ -132,12 +132,19 @@ def main(fn):
         g=D.gyo
         D['kal_ayri']=D.kal.rank(pct=True)*100
         if g.sum()>=5: D.loc[g,'kal_ayri']=D.loc[g,['ocfe','fcfa','de']].rank(pct=True).mean(axis=1).rank(pct=True)*100
+        # V5 çekirdek (değer artışı ve vergi oynaklığı dışarıda): GYO'da özkaynak kârlılığı = esas faaliyet kârı / özkaynak
+        D['kal_cek']=D[['p_roec','p_om','p_fcfa','p_de']].mean(axis=1)
+        D['kal_cek_ayri']=D.kal.rank(pct=True)*100; D['kal_cek_nav']=D.kal.rank(pct=True)*100
+        if g.sum()>=5:
+            D.loc[g,'kal_cek_ayri']=D.loc[g,['roec','om','ocfe','fcfa','de']].rank(pct=True).mean(axis=1).rank(pct=True)*100
+            D.loc[g,'kal_cek_nav']=D.loc[g,['roec','om','ocfe','fcfa','de','bp']].rank(pct=True).mean(axis=1).rank(pct=True)*100
+        D['kal_filtre']=np.where(D.gyo&(D.yagp>0.5),-1,D.kal)     # değer artışı net kârın yarısından çoksa GYO alınmaz
         D['kal_haric']=np.where(D.gyo,-1,D.kal); D['deg']=D[['p_ey','p_bp','p_fy']].mean(axis=1); D['kf']=D[['p_roe','p_om','p_fcfa','p_de','p_ey','p_bp','p_fy']].mean(axis=1)
-        for sk in ('kf','kal','deg','kal_nakit','kal_yag','kal_ayri'): D['sec_'+sk]=D[sk]>=D[sk].quantile(0.8)
-        D['sec_kal_haric']=(~D.gyo)&(D.kal>=D.loc[~D.gyo,'kal'].quantile(0.8))
+        for sk in ('kf','kal','deg','kal_nakit','kal_yag','kal_ayri','kal_cek','kal_cek_ayri','kal_cek_nav'): D['sec_'+sk]=D[sk]>=D[sk].quantile(0.8)
+        D['sec_kal_haric']=(~D.gyo)&(D.kal>=D.loc[~D.gyo,'kal'].quantile(0.8)); D['sec_kal_filtre']=(D.kal_filtre>=0)&(D.kal>=D.kal.quantile(0.8))
         D['q']=pd.qcut(D.kf.rank(method='first'),5,labels=False)+1
         x=dict(yil=Y,bitis=str(b.date()),n=len(D),evren=D.r.mean(),evren_tr=D[D.trend].r.mean())
-        for sk in SEC+('kal_nakit','kal_yag','kal_ayri','kal_haric'):
+        for sk in SEC+('kal_nakit','kal_yag','kal_ayri','kal_haric','kal_cek','kal_cek_ayri','kal_cek_nav','kal_filtre'):
             s_=D[D['sec_'+sk]]; st=s_[s_.trend]
             x[sk+'_gyo']=float(st.gyo.mean()*100) if len(st) else np.nan
             x[sk]=s_.r.mean() if len(s_) else np.nan; x[sk+'_tr']=st.r.mean() if len(st) else np.nan; x[sk+'_n']=len(st)
@@ -162,7 +169,7 @@ def main(fn):
               (tam[c]-tam.evren_tr)[tam.yil<=2016].mean(),(tam[c]-tam.evren_tr)[tam.yil>2016].mean()))
     print('  Q5 > Q1: %d/%d yıl'%((tam.Q5>tam.Q1).sum(),len(tam)))
     print('\nGYO düzeltmeleri (trend şartlı, tam yıllar):')
-    for c in ('kal','kal_nakit','kal_yag','kal_ayri','kal_haric'):
+    for c in ('kal',)+('kal_nakit','kal_yag','kal_ayri','kal_haric','kal_cek','kal_cek_ayri','kal_cek_nav','kal_filtre'):
         o_=ozet(c+'_tr'); print('  ',c.ljust(11),o_,'· seçimde GYO payı %%%.0f'%tam[c+'_gyo'].mean(),'· > kal: %d/%d yıl'%((tam[c+'_tr']>tam.kal_tr).sum(),len(tam)),'· ilk yarı evrene fark %.1f · ikinci yarı %.1f'%((tam[c+'_tr']-tam.evren_tr)[tam.yil<=2016].mean(),(tam[c+'_tr']-tam.evren_tr)[tam.yil>2016].mean()))
     print('  GYO\'larda değer artışı / net kâr medyanı (yıllara göre):',tam.set_index('yil').gyo_yag_ort.round(2).to_dict())
     print('\nZamanlama kurguları (tam yıllar; ort = yıllık ortalama, yillik = bileşik):')
