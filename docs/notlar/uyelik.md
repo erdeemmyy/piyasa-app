@@ -23,3 +23,10 @@
 
 ## 2026-12-13 düzeltme (APPV 68)
 - Telefonda GitHub anahtarı (ghtok) kayıtlıysa üyelik ekranı artık açılışta onu sessizce dener ve sahibi otomatik yönetici sayar; sahibi kendi uygulamasının dışında kalmaz.
+
+## 2026-12-13 tek telefon (APPV 70)
+- Her cihaz rastgele bir kimlik (`did`, localStorage) üretir; kayıt/giriş/günlük açılış kayıtlarında şifreli gider.
+- owner.json yeni alanlar: `tekCihaz` (açık/kapalı), `cihaz` {e-posta karması: cihaz karması}. Yalnız karma tutulur.
+- Ayarlar → Üyeler → "Her üyelik tek telefonda": açılınca onay da açılır, mevcut üyeler onaylanır ve son telefonlarına bağlanır. Cihazı henüz bilinmeyen üyeler, yönetici listeyi bir sonraki açışında otomatik bağlanır.
+- Başka telefondan aynı e-postayla girilirse o telefon "Bu üyelik başka telefonda" ekranında kalır; yöneticide "Başka telefondan giriş" + "Yeni telefona taşı".
+- Sınır: iPhone'da Safari ve ana ekran uygulaması ayrı cihaz sayılır; uygulamayı silmek/veri temizlemek yeni cihaz demektir. Bilgili biri cihaz kimliğini kopyalayarak atlatabilir (site herkese açık).
