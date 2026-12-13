@@ -16,7 +16,7 @@ def q(db,sql,tries=4):
         except Exception as e: print('istisna',e,file=sys.stderr)
         time.sleep(3*(i+1))
     return None
-def iv(sure=45*60):
+def iv(sure=8*60):
     """Tablo tarihe göre sıralı: haftalık tarih aralığı + hisse listesiyle sorgulanır (hisse bazlı sorgu çok yavaş).
     Kaldığı yerden devam eder (iv.csv.gz'deki son tarihten sonrası)."""
     p=os.path.join(V,'iv.csv.gz'); t0=time.time()
