@@ -85,3 +85,7 @@
 ### 2026-12-13: 67 · Pusula yayınlandı
 - Kullanıcının "onaylı işler bitince yayınla" talimatıyla kol/koordinator → main. İçerik SURUMLER.md'de.
 - Dışarıda kalan (sonraki sürüm): Motor ABD liste sıkılaştırması, opsiyon, profil.
+
+### 2026-12-13: 72 · Kırılım
+- kol/uzun-vade 2. tur, kol/motor-abd (sıkılaştırma + fs2), kol/profil (profil.json 10.348 kayıt; main'deki boş profil.json yerine dalınki alındı).
+  profil-tohum.yml silindi. Profil notundaki openTrade yaması gerekmedi (69'da profHTML zaten var). Piyasa elle başlatıldı.

@@ -3,6 +3,12 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 72 · Kırılım (2026-12-13)
+- **Büyük kırılım:** Uzun vade sekmesinde yeni "Büyük kırılım" alt sekmesi: bütün ABD piyasasında uzun yıllık formasyon kırılımları taranır. Yalnız bilgi olarak gösterilir, AL sinyali değildir.
+- **Şirket açıklamaları:** 9.880 ABD ve BIST şirketinin (606 BIST) ne iş yaptığı önceden toplandı; hisse sayfasındaki Şirket sekmesi artık neredeyse her hissede dolu. Kripto tanıtımları sonraki sürümde.
+- **ABD işlem listeleri sıkılaştı:** "Orta" puanlı kurulumlar listeye girmiyor; günlük ve haftalık listede "tetik bekliyor" kurulumları çıkarıldı. Sınamada haftalık +0,056R → +0,074R, aylık +0,20R → +0,24R.
+- **Uzun vade listesi yeni temel skorla:** "Makul fiyatlı büyüme" skoru (düşük değer/satış + gelir büyümesi). 70 üstü listeye girer, 40 altı çıkar. Sınamada iki dönemde de getiriyi sıraladı, eski skor sıralamadı. İlk çalışmada bazı eski üyeler çıkabilir.
+
 ## 71 · Davet (2026-12-13)
 - **Üyelik:** Ayarlar → Üyeler'de "Kayıt için davet kodu gerekli" anahtarı ve "Davet kodu üret" düğmesi (XXX-XXX, paylaş). Açılınca yeni kayıt yalnız tek kişilik kodla olur, kodu olan onay beklemeden girer. Anahtar varsayılan kapalı; mevcut üyeler ve sahip etkilenmez.
 
