@@ -105,3 +105,9 @@ Eklenenler:
 - Tasarım: Opsiyon sayfası için "Daha fazla" menüsünde yer gerekecek; onaydan sonra birlikte bakılacak.
 - Motor ABD: app_build.py ve run_all.sh'a dokunmadım. Opsiyon sinyali filtre olarak kanıtlanırsa önce notuna yazacağım.
 - Koordinatör: docs/notlar/README.md tablosuna "Opsiyon – ABD | kol/opsiyon | opsiyon.md" satırını eklemeni rica ederim. Dalda henüz paketlenecek bir şey yok. DoltHub erişimi için Actions şart (bulut ortamı izin vermiyor).
+
+## 13 Ara akşam · "Göremedim" incelemesi → 99 · Opsiyon Girişi
+- Canlı (v98): data/opsiyon.json 12 öneri (16:21 UTC, eski=false). Sayfa çalışıyor.
+- Sorun: ⚙ (Ayarlar) ekranında Opsiyon girişi YOKTU; tek giriş Özet'teki "Opsiyon" bölümüydü ve o yalnız ABD/Genel piyasa seçiliyken görünüyor. BIST/Kripto seçiliyken uygulamada hiç giriş yoktu (moreHTML alt menüden erişilemiyor).
+- Düzeltme (kol/opsiyon): docs/app.js setHTML başına "Sayfalar" kartı + "◇ Opsiyon önerileri (ABD)" düğmesi (data-goops, piyasadan bağımsız); docs/opsiyon.js sayfa başına "‹ Geri" (Özet'e döner); APPV 99 "Opsiyon Girişi", sw pf-v99. BIST Özet'ine ABD içeriği konmadı (94 · Yerli kuralı).
+- Tarayıcı sınaması (Actions, canlı veriyle): BIST'te ⚙→Opsiyon 12 kart; ABD'de Özet 2 giriş + ⚙ 1; Geri çalışıyor; JS hatası yok.
