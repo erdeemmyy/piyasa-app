@@ -213,6 +213,14 @@ if __name__=='__main__':
                         if s['kural']['piyango']: s['risk']=True; s['rk']='piyango profili: '+s['kural']['neden']
                     except Exception: pass
         except Exception as ex: print('  swing kuralları hesaplanamadı:',type(ex).__name__,ex)
+    # ---- genel karar ↔ kurulum tutarlılığı (Çelişki 101, ARTMS): hissenin genel kararı ALMA (haftalık trend aşağı / swing short) ya da üç zaman diliminde düşüş (↓↓↓)
+    # ise kurulum "En iyi kurulumlar"da gösterilmez, nedeniyle Riskli'ye iner. Sınama (arastirma/bist_kurulum_sinama.py, 2016–2025, 4.667 BIST günlük kurulumu):
+    # bu tür kurulumlar seyrek (%0,7) ve çıkarılınca ortalama sonuç değişmiyor (%3,89 → %3,89) → kazanç kaybı yok, çelişki kalkar.
+    for L in W.values():
+        for s in L:
+            ms=(s.get('mtf') or {}).get('score')
+            if not s.get('risk') and (s.get('cls') in ('ZAYIF / BEKLE','SWING SHORT') or ms==-3):
+                s['risk']=True; s['rk']='genel görünüm ALMA: '+('üç zaman diliminde düşüş (↓↓↓)' if ms==-3 else 'haftalık trend aşağı')+'; kurulum trende karşı'
     def cesitli(L,n):
         sec={}; o=[]
         for s in L:
