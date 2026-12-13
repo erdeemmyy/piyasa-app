@@ -52,6 +52,20 @@ Yarılar: 2019-22 / 2023-26. Kod: `engine/opsiyon/sina.py`, sonuç: `engine/opsi
    Straddle alış-satış farkı medyanı %11,7. Yalnız likit olanlar (fark < %5, 50 olay) +%7,9 / +%5,1 / +%2,3 ama örneklem
    küçük ve örneklem dışı dönem yok. "Beklenen hareket geçmişten büyükse sat" filtresi sonucu kötüleştirdi. → Şimdilik kullanılmaz.
 
+## İkinci tur sınama (13 Ara 2026) — yine hiçbir şey entegre edilmedi
+Kod: `engine/opsiyon/sina2.py`, `sina3.py`; sonuç: `veri/sonuc3.json`. Getiriler opsiyon primine göre %.
+4. **Bilanço öncesi call (erdem: bilançosu yakın, iyi açıklama ihtimali, teknik olumlu):** Yahoo bilanço geçmişi (2.222 olay,
+   2019-26). Call DoltHub IV ile BS'den fiyatlandı, gidiş-dönüş maliyet %10. Ortalama: tümü −%9,2 / −%5,0; teknik olumlu −%10,5 / −%4,1;
+   son 4 bilançoda 4 beat −%8,8 / −%7,8; ikisi birden −%10,8 / −%7,8. Gerçek zincir fiyatlarıyla (375 olay): orta fiyat +%4,8 (medyan −%19),
+   bid/ask ile −%10,8. Bilançonun gerçekten beat edeceğini bilsek bile −%2,6 / +%1,2 (IV çöküşü kazancı yiyor). → Kullanılmaz.
+5. **Piyasa dibi sonrası 3 aylık ATM call:** Dip kuralı vekili: S&P 500 son 20 günde zirveden ≥%10 aşağıda ve VIX ≥ 30, kapanış 20g ortalamanın
+   üstüne dönünce (2000-2026, 26 sinyal; projenin ML dip modeli değil, geçmiş sinyal dosyası yok). IV ≈ hisse HV × VIX/SPY HV, maliyet %6.
+   Call ortalaması +%7,7 (medyan −%51, isabet %39), aynı hisseyi almak +%7,6 (medyan +%4,8, isabet %63). Teknik olumlu filtresi call'da −%2,0.
+   26 sinyalin 13'ünde call zararda. → Hisse almaktan iyi değil, çok daha riskli. Kullanılmaz.
+6. **Bilançodan 3 gün önce straddle alımı (Gao-Xing-Zhang):** gerçek zincir, 220 olay (209'u 2023-26). Orta fiyat −%0,5, fark çeyreği −%6,8,
+   ask/bid −%13,1. Makaledeki etki küçük/likit olmayan hisselerde; bizim büyük hisselerde yok. → Kullanılmaz.
+7. **Put eğimi:** DoltHub toplu sorgusu zaman aşımına düştü; hisse-gün bazlı dar sorguyla yeniden çekiliyor (DoltHub'da ayın ilk günlerinde zincir olan yalnız ~28 ay var).
+
 ## Bekleyen işler
 - Bilanço adayı likit hisselerde yeniden sınanmalı: veri biriktikçe (her bilanço sezonu ~400 olay) ya da daha geniş likit evrenle.
 - "Opsiyon veri" iş akışı (.github/workflows/opsiyon-veri.yml) elle ya da dal itmesiyle çalışır; GitHub zamanlanmış
