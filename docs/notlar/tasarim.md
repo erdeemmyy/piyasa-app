@@ -13,6 +13,11 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
   haberi BIST'te çekilmiyor (kriptoda crypto kategorisi), Haberler → Portföyüm yalnız seçili piyasanın pozisyonları,
   BIST haber kaynağı yazısı düzeldi.
 
+- 2026-12-13 "kaydırırken alt menü ortada kalıyor" (erdem): iOS 26 WebKit görünüm alanı hatası (fixed bottom öğeler kayar;
+  ana ekran uygulamasında viewport-fit=cover + black-translucent ile). app.js sonunda visualViewport'a göre alt menüyü
+  hizalayan küçük düzeltme (görünüm doğruysa dokunmaz, yazı yazarken ve yakınlaştırmada kapalı). Gerçek telefonda doğrulanmadı;
+  sürerse kalıcı çözüm: sayfa yerine #view'ın kaydığı "app-shell" düzeni (scrollY/scrollTo ve sticky ofsetleri değişir).
+
 ## Bekleyen işler
 - BIST haberlerinde kaynak "KAP / Google Haberler" + KAP rozeti (müdürlük listesi 3).
 - (4) Piyasa geçişinde sayfa yeniden yükleniyor (MK sabiti her yerde; büyük iş).

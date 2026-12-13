@@ -1215,3 +1215,10 @@ gate();load();
 ['gesturestart','gesturechange','gestureend'].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!(e.target.closest&&e.target.closest('.chart,#dwwrap,[data-chart],canvas')))e.preventDefault()},{passive:false});
 (()=>{let son=0;document.addEventListener('touchend',e=>{const n=Date.now(),g=e.target.closest&&e.target.closest('canvas,#dwwrap,input,select,textarea,button,a');if(n-son<320&&!g)e.preventDefault();son=n},{passive:false})})();
+// iOS 26 Safari / ana ekran uygulaması: kaydırırken alt menünün ekranın ortasında kalması (WebKit görünüm alanı hatası).
+// Alt menüyü görünen alanın (visualViewport) altına hizalar; görünüm doğruysa hiçbir şey yapmaz.
+(function(){const vv=window.visualViewport,n=document.getElementById('tabs');if(!vv||!n)return;let raf=0,son='';
+  const fix=()=>{raf=0;let t='';const ae=document.activeElement,yaz=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);if(vv.scale<1.02&&!yaz){const gap=Math.round(window.innerHeight-(vv.offsetTop+vv.height));if(Math.abs(gap)>2&&Math.abs(gap)<window.innerHeight*.6)t=`translateY(${-gap}px)`}if(t!==son){son=t;n.style.transform=t}};
+  const q=()=>{if(!raf)raf=requestAnimationFrame(fix)};
+  vv.addEventListener('resize',q);vv.addEventListener('scroll',q);window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);
+  window.addEventListener('orientationchange',()=>setTimeout(q,300));document.addEventListener('visibilitychange',q);document.addEventListener('focusout',()=>setTimeout(q,350));q()})();
