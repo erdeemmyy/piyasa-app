@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 102 · Hızlı Açılış (2026-12-13)
+- **Açılış:** Uygulama sürümü yenilense de son analiz önbellekten hemen gösteriliyor, güncel veri arkadan geliyor (önceden sürüm farkında önbellek atlanıyor, açılış yavaşlıyordu). Yalnız arayüz.
+
 ## 101 · Riskli Ucuz Opsiyon (2026-12-13)
 - **Opsiyon:** Opsiyon sayfasında yeni "Riskli ucuz opsiyonlar (uzun vade)" bölümü: yaklaşık 1 yıl vadeli, fiyatın %20 üstünde call; son 4 bilançoda beklentiyi aşmış şirketler; en çok 6 öneri, risk 9–10. Piyango gibi: ortanca işlem primin tamamını kaybediyor, kazanç az sayıda çok büyük işlemden ve piyasa yükselişinden geliyor. Takip: +%200'de yarısını sat. Yeni analizle dolar.
 
