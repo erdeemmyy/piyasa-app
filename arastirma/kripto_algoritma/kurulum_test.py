@@ -4,11 +4,12 @@ import os; K=os.path.dirname(os.path.abspath(__file__)); os.makedirs(os.path.joi
 sys.path.insert(0,os.path.join(K,'..','..','engine'))
 import trade_engine as TE
 AG={'Open':'first','High':'max','Low':'min','Close':'last','Volume':'sum'}
-D=pd.read_pickle(os.path.join(K,'veri','gunluk.pkl'))
+VERI=os.environ.get('KVERI','gunluk'); D=pd.read_pickle(os.path.join(K,'veri',VERI+'.pkl'))
 MAL=0.003; SURE=30; RNG=np.random.default_rng(7)
 BTC=D['BTC'].Close; B200=BTC.rolling(200).mean(); B50=BTC.rolling(50).mean()
 # kesitsel momentum sırası (28 gün), yalnız likit (20g ort. hacim >= 1M$) coinler arasında
 CL=pd.DataFrame({c:d.Close for c,d in D.items()}); VO=pd.DataFrame({c:d.Volume for c,d in D.items()}).rolling(20).mean()
+RT=CL.pct_change(fill_method=None); KOR=RT.rolling(60,min_periods=40).corr(RT['BTC']); RS28=(CL/CL.shift(28)).div(CL.BTC/CL.BTC.shift(28),axis=0)-1
 M28=CL/CL.shift(28)-1; M28=M28.where(VO>=1e6); RANK=M28.rank(axis=1,pct=True)
 
 def cik(d,i0,giris,stop,hedef,iz=False,atr=None):
@@ -50,10 +51,10 @@ def coin(c):
             t=idx[i]
             out.append(dict(coin=c,t=t,yil=t.year,tip=s['type'],skor=s['score'],rr=s['rr'],ret=r[0],gun=r[1],ret_iz=r2[0] if r2 else np.nan,
                 rast=np.mean(rs) if rs else np.nan,btc200=bool(BTC.get(t,np.nan)>B200.get(t,np.nan)),btc50=bool(BTC.get(t,np.nan)>B50.get(t,np.nan)),
-                coin200=bool(d.Close.values[i]>d.SMA200.values[i]),mom=RANK.at[t,c] if t in RANK.index else np.nan,hac=hac[i]))
+                coin200=bool(d.Close.values[i]>d.SMA200.values[i]),mom=RANK.at[t,c] if t in RANK.index else np.nan,kor=KOR.at[t,c] if t in KOR.index else np.nan,rs28=RS28.at[t,c] if t in RS28.index else np.nan,hac=hac[i]))
             mesgul=j+r[1]-1; break
     return out
 
 if __name__=='__main__':
     with mp.Pool(4) as p: R=sum(p.map(coin,list(D)),[])
-    T=pd.DataFrame(R); T.to_csv(os.path.join(K,'sonuclar','islemler.csv'),index=False); print(len(T),'işlem')
+    T=pd.DataFrame(R); T.to_csv(os.path.join(K,'sonuclar','islemler.csv' if VERI=='gunluk' else f'islemler_{VERI}.csv'),index=False); print(len(T),'işlem')

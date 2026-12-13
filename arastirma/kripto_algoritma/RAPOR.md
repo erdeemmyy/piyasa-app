@@ -91,3 +91,46 @@ Yıllara göre (bugünkü kurulumlar, işlem başı %): 2018 -8,1 · 2019 3,0 ·
 Çalıştırma: `python veri.py && python kurulum_test.py && python kurulum_ozet.py && python portfoy_test.py`
 
 Yatırım tavsiyesi değildir.
+
+---
+
+## Ek (13 Aralık 2026): BTC'den bağımsız coinler ve ani yükselişler
+
+erdem'in sorusu: bazı kriptolar BTC/ETH'ye bağlı hareket etmiyor; ani yükselenlerde önceden ne oluyor, benzerleri trade listesine girsin mi? Kapı kapalıyken ayrışan coinler muaf tutulmalı mı?
+
+**Yöntem.** Evren 233 coine çıkarıldı (motorun kripto listesi + çöken eski büyükler, `veri_genis.py`). Hayatta kalma yanlılığına karşı yalnız yükselenlere bakılmadı: 2018-2026'daki **tüm likit coin-günlerde** (452 bin) özellikler o güne kadarki veriyle hesaplandı, sonra "sonraki 7 günde %30+ yükseliş" olasılığı ve sonraki 7/30 günün getirisi ölçüldü (`ani_yukselis.py`). Umut veren kural işlem olarak (stop 2,5 ATR, 7/30 gün, %0,3 maliyet, rastgele girişle kıyas) sınandı (`hacimli_kirilim.py`). Motor kurulumları 233 coinde yeniden üretildi ve kapı kapalıyken açılanlar BTC korelasyonu ve göreli güce göre ayrıldı (`ayrisan.py`).
+
+**1. Ayrışan coinler kapıdan muaf tutulmamalı (net sonuç).** BTC < SMA50 iken açılan motor kurulumları (işlem başı net %):
+
+| Grup | 2018-21 | 2022-26 | 2025-26 |
+|---|---|---|---|
+| Kapı açık (BTC > SMA50), tümü | +16,5 (1353) | +4,2 (2133) | -1,4 (455) |
+| Kapı kapalı, tümü | -1,1 (286) | -7,1 (309) | -15,0 (127) |
+| Kapı kapalı, BTC korelasyonu < 0,3 | +5,5 (52) | -12,2 (58) | -18,6 (29) |
+| Kapı kapalı, göreli güç ≥ +%20 | -0,8 (160) | -7,0 (162) | -17,5 (67) |
+| Kapı kapalı, göreli güç ≥ +%20 ve kor < 0,5 | -1,7 (91) | -8,0 (95) | -18,0 (40) |
+
+Ayrışan, BTC'den güçlü görünen coinler de BTC zayıfken açılan kurulumlarda kaybettiriyor; hatta biraz daha kötü. Geniş evrende kapının kendisi daha da güçlü doğrulandı.
+
+**2. Ani yükselişten önce ne oluyor.** Taban: herhangi bir günde sonraki 7 günde %30+ yükseliş olasılığı %15 (2018-21) / %7 (2022-26).
+
+| Önceki gün durumu | Olasılık 2018-21 | 2022-26 | 30 gün ort. getiri 2022-26 (taban -0,6) |
+|---|---|---|---|
+| 60 gün zirve kırılımı + hacim ≥ 3x | %36 | %24 | +10,0 |
+| 20 gün zirve kırılımı + hacim ≥ 3x | %33 | %21 | +8,0 |
+| BTC korelasyonu < 0,3 | %22 | %11 | +1,8 |
+| Son 7 günde +%40 (pompa sonrası) | %34 | %23 | +5,1 (medyan 7 gün -%5,2) |
+| Sıkışma (ATR10/ATR60 ≤ 0,6) | %9 | %6 | +1,0 |
+| Kırılım + hacim, BTC < SMA50 | %27 | %20 | **-9,4** |
+
+Hacimli kırılım ani yükseliş ihtimalini 2-3 kat artırıyor; sıkışma artırmıyor. Ama işlem olarak:
+
+| Kural (BTC > SMA50, 30 gün) | Dönem | İşlem | Ort. % | Medyan % | Rastgele % | Kazanan % | Ay kümeli t |
+|---|---|---|---|---|---|---|---|
+| 60 gün kırılım + hacim ≥ 3x | 2022-26 | 1282 | +8,0 | -12,4 | -0,7 | 35 | -0,6 |
+| aynı | 2025-26 | 381 | -3,0 | -13,3 | 0,0 | 25 | -1,5 |
+| Pompayı kovalamak (son 7 gün ≥ +%40) | 2022-26 | 1016 | +5,3 | -15,4 | +0,1 | 28 | -0,3 |
+
+Ortalama birkaç büyük kazanana dayanıyor (medyan -%12, işlemlerin üçte ikisi zararda); tipik bir ayda rastgeleden iyi değil ve 2025-26'da eksi. Kanıtlanmış sayılmaz, motora **eklenmedi**. BTC zayıfken hacimli kırılım ve pompa kovalama açıkça zarar ettiriyor (7 gün -%6 / -%11).
+
+**Sonuç:** Motorda değişiklik yok. Kripto trade listeleri zaten tamamen teknik (kırılım, geri çekilme, sıkışma); kapı kapalıyken boş kalmaları doğru davranış. Hacimli kırılım, BTC kapısı açıldığında haftalık izlemeye aday olarak eklenebilir; tekrar bakılacak.

@@ -16,6 +16,10 @@ Dal: `kol/kripto-algoritma`. Motor değiştirilmedi. Ayrıntılı rapor ve kod: 
 - **İzleme:** `.github/workflows/kripto-izle.yml` her Pazar 06:17 TR `arastirma/kripto_algoritma/izle.py`yi çalıştırır: veriyi yeniler, kurulumları yeniden sınar, son 12/6 ayı ölçer, `sonuclar/izle.md` yazar. Kötüleşme ölçütleri (K1-K3, izle.py başlığında) tutarsa iş kırmızı biter, GitHub e-posta atar → kural düzeltilir. Zamanlanmış çalışma yalnız main'de; dalda dosya push'unda bir kez çalışır.
 - İlk izleme (veri 11 Ara): son 12 ayda kapıdan geçen 66 kurulum işlem başı +%2,1 (rastgele -%0,2), kapıda kalan 12 kurulum -%20,0; BTC+ETH trend +%18,7 / düşüş -%20, al-tut -%52 / -%58. Durum İYİ.
 
+## 13 Aralık: BTC'den bağımsız coinler ve ani yükselişler (motor değişmedi)
+- 233 coin, 452 bin coin-gün. Kapı kapalıyken BTC korelasyonu düşük / göreli gücü yüksek coinlerdeki kurulumlar da kaybettiriyor (2022-26 işlem başı -%7 ile -%12, 2025-26 -%15 ile -%19). Muafiyet yok.
+- Hacimli kırılım (60 gün zirve + hacim ≥3x) ani yükseliş olasılığını 2-3 kat artırıyor ama işlem olarak medyan -%12, ay bazında rastgeleden iyi değil, 2025-26 eksi. Eklenmedi. Ayrıntı RAPOR.md "Ek" bölümü.
+
 ## Bekleyen işler
 1. **Tasarım:** `summary.ktrend` için kripto ana sayfasında küçük bir kart ("BTC: NAKİT · 50 gün ort. %-27 altında", ETH aynı) ve satırlarda `trend50` rozeti (↑/↓). Veri hazır, arayüz yok. Rejim kapalıyken Kripto "Günlük/Haftalık/Aylık" listeleri boş, kurulumlar "Riskli"de: boş listede "BTC rejimi olumsuz, kurulumlar Riskli sekmesinde" yazısı iyi olur.
 2. Alınmadı (sınırda/sınanmadı): 1 saatlik listeyi kaldırma, puan sıralamasını değiştirme, oynaklık boyutu, fonlama oranı.
