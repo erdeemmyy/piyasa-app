@@ -156,12 +156,31 @@ trend VE büyüme-trend 0,174R. Piyasa filtresi işlem başına getiriyi neredey
 Trend filtresi 2022'de kötüleştirdi (−0,44R, filtresiz −0,13R: ayı piyasası tepkilerinde long). regime4 (ABD yön modeli) geçmiş durumları burada yeniden üretilmedi.
 Karar koordinatörde/erdem'de; bu kol hiçbir şeyi bağlamadı.
 
+## Gece 14 Ara 2026 — `dogrula_kredi2.py` (seçici kredi tetiği)
+**İzleme (gece.py, veri 11 Ara 2026):** durum İÇERİDE KAL, kötüleşme yok (dünkü değerlerle aynı; hafta sonu yeni veri yok). ABD büyüme-trend son 3 yıl %10,9 / −%15,6 / Sharpe 0,83
+(al-tut %15,3 / −%18,9 / 0,98); BIST bist_kod+anahtar son 3 yıl Sharpe −0,38 (al-tut −0,20). FRED bu ortamda yine kapalı (403): önbellek kullanıldı
+(piyasa_yonu/data/fred.csv; BAA10Y 10 Ara 2026'ya, UNRATE Kasım 2026'ya kadar güncel).
+
+**Hipotez:** 13 Ara'daki geniş kredi koşulu fazla sık tetikleniyordu. Yalnız ani kredi sıçramasında çıkılırsa?
+Çık = büyüme-trend YA DA (BAA10Y 20 günde ≥ %30 arttı [son 20 gün içinde] VE S&P SMA200'ün %5 altında). Merkez değerler, ayar yok.
+Şans ölçüsü: 27 adaylı topluluk (L 10/20/40 × sıçrama %20/30/50 × fiyat boşluğu 0/%5/%10).
+| S&P 500 | 1987-2000 | 2001-2013 | 2014-2026 | 2001-2026 | 2020 düşüşü |
+|---|---|---|---|---|---|
+| Büyüme-trend (motor) | %11,8 / 0,77 | %7,3 / 0,61 | %9,3 / −%34 / 0,62 | %8,3 / −%34 / 0,61 | −%34 |
+| + seçici kredi (aday) | %10,8 / 0,73 | %7,3 / 0,61 | %9,1 / −%25 / 0,65 | %8,2 / −%25 / 0,63 | −%22 |
+| + seçici kredi topluluğu | %11,5 / 0,77 | %7,2 / 0,61 | %8,7 / −%26 / 0,62 | %7,9 / −%26 / 0,61 | −%25 |
+- 2001-2013'te tetik hiç fark yaratmıyor (2008'den büyüme-trend zaten çıkıyordu); bütün iyileşme tek bir olaydan, 2020'den geliyor.
+- Diğer endeksler 2001-2026 Sharpe: Nasdaq 0,62 → 0,61 (düşük), Dow 0,50 → 0,52, Russell 0,41 → 0,41. En büyük düşüş hepsinde azalıyor (Dow −%37 → −%27, Russell −%43 → −%32).
+- Topluluk motorla aynı Sharpe'ı veriyor: seçilen merkez değerlerin artısı büyük ölçüde şans. 1987-2000'de aday motordan kötü (0,73 vs 0,77).
+- **Karar: sınırda, motora bağlanmadı.** Ölçüt (iki yarıda da Sharpe yüksek, diğer endekslerde tutarlı) sağlanmıyor: ilk yarı eşit, Nasdaq'ta düşük, kazanç tek olaya dayalı.
+  Düşüşü yaklaşık 10 puan azaltması dikkate değer; erdem "düşüş tarafını da söyle" dediği için öneri olarak duruyor (getiri ~0,1-0,4 puan/yıl düşük).
+
 ## Bekleyen işler
 - ABD öneri (onay bekliyor): piyasa dip/tepe uyarısına 200 günlük ortalama filtresi eklemek (tepe: kapanış SMA200'ün altında; dip: SMA200'ün %2-3 üstüne dönüş).
 - BIST: bist_kod sinyalleri + anahtar politikasını ileriye dönük kayıtla izlemek; TL faizli çerçeve; hisse düzeyi (sektör/XU030) testleri.
 - Hisse tepe bulgusu (RSI2>70 & SMA200 altı) S&P 500 geniş evreninde, hayatta kalma yanlılığı olmadan doğrulanmalı.
 - Gece görevi: her gece tek hipotez seç, test et, sonucu bu dosyaya ekle. Kurulumu veri yolu netleşince.
-- Sıradaki hipotezler: (0) ani çöküş için seçici kredi tetiği (kredi farkı 20 günde ≥%30 sıçrama VE fiyat SMA200'ün %5 altı), (1) tf_an AL/BEKLE/ALMA eşiklerinin (±15) getiri ayrıştırması, (2) wl_analyze sınıflarının (SWING LONG, ALIM BÖLGESİNDE,
+- Sıradaki hipotezler: ((0) seçici kredi tetiği 14 Ara denendi: sınırda, öneri) (1) tf_an AL/BEKLE/ALMA eşiklerinin (±15) getiri ayrıştırması, (2) wl_analyze sınıflarının (SWING LONG, ALIM BÖLGESİNDE,
   TEKNİK OLUMLU, İZLE, ZAYIF/BEKLE) sonraki 20/60 gün getirisi, (3) yeni formasyon.py'deki ikili dip ve TOBO (kol/koordinator dalında).
 
 ## Diğer kollara notlar
