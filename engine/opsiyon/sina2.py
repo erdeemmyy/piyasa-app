@@ -24,7 +24,7 @@ def A():
     return out
 
 def B(C):
-    E=pd.read_csv(os.path.join(V,'egim.csv.gz'),parse_dates=['date']).dropna()
+    E=pd.read_csv(os.path.join(V,'egim2.csv.gz'),parse_dates=['date']).dropna()
     E=E[~E.t.isin(ETF)&(E.p25d.abs().between(0.15,0.35))]
     E['egim']=E.p25-E.catm; E['cp']=E.catm-E.patm
     C.index=pd.to_datetime(C.index).tz_localize(None); idx=C.index; res={}
