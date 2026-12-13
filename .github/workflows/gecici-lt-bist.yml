@@ -1,0 +1,44 @@
+name: Gecici BIST uzun vade huni
+on:
+  push:
+    branches: [kol/motor-bist-kripto]
+    paths: ['.github/workflows/gecici-lt-bist.yml']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q yfinance pandas requests
+      - shell: python
+        run: |
+          import requests, json, collections, pandas as pd, yfinance as yf
+          S=requests.get('https://erdeemmyy.github.io/piyasa-app/data/bist/summary.json',timeout=60).json()
+          R=[r for r in S['rows'] if r.get('src')!='makro']
+          print('built',S.get('built'),'satır',len(R),'uzun vade üyeleri',[m['t'] for m in S['longterm']['members']],'last_eval',S['longterm'].get('last_eval'))
+          T=[r['t'] for r in R]
+          D=yf.download(T,period='14mo',auto_adjust=True,group_by='ticker',progress=False,threads=True)
+          adim=collections.Counter(); fsl=[]; yoyl=[]; ornek=collections.defaultdict(list)
+          for r in R:
+              t=r['t']
+              try: d=D[t].dropna(subset=['Close'])
+              except Exception: d=None
+              if d is None or len(d)<30: adim['0 fiyat verisi yok']+=1; continue
+              hac=float((d.Close*d.Volume).iloc[-20:].mean())
+              if hac<1e7: adim['1 likidite < 10 M TL/gün']+=1; continue
+              fs=r.get('fs'); y=r.get('yoy'); fsl.append(fs); yoyl.append(y)
+              if fs is None: adim['2 temel skor yok (veri eksik)']+=1; continue
+              if not (fs>=60 or (fs>=50 and y is not None and y>=20)): adim['3 temel skor düşük']+=1; ornek['3'].append((t,fs,y)); continue
+              s200=float(d.Close.iloc[-200:].mean()) if len(d)>=200 else None
+              if s200 is None or r['close']<0.85*s200: adim['4 trend: fiyat < 0,85×SMA200']+=1; continue
+              q=r.get('pattern')
+              if q and q.get('bull') is False and ('TAMAMLANDI' in q['name'] or 'KIRILDI' in q['name']): adim['5 ayı formasyonu']+=1; continue
+              bs=[x for x,_ in (r.get('buys') or [])]
+              inz=r.get('cls')=='ALIM BÖLGESİNDE' or any(abs(r['close']/a-1)<=0.03 for a in bs) or (bs and r['close']<bs[0])
+              if not inz or not bs: adim['6 fiyat alım kademesinde değil']+=1; ornek['6'].append((t,fs,r['close'],bs[:1])); continue
+              adim['7 GEÇTİ']+=1; ornek['7'].append((t,fs,y,r.get('cls')))
+          for k in sorted(adim): print(k,adim[k])
+          f=[x for x in fsl if x is not None]; print('temel skor dağılımı (likit):',len(f),'var /',len(fsl),'· ≥60:',sum(x>=60 for x in f),'· 50–59:',sum(50<=x<60 for x in f),'· <50:',sum(x<50 for x in f))
+          yy=[x for x in yoyl if x is not None]; print('yoy ≥20:',sum(x>=20 for x in yy),'/',len(yy))
+          print('GEÇENLER',ornek['7']); print('kademe dışı örnek',ornek['6'][:12]); print('skor düşük örnek',ornek['3'][:12])
