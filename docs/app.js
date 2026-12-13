@@ -944,6 +944,8 @@ function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,S0=x.stop0??x.stop,be=(
   if(r!=null&&r<0)return o('TUT',`${r>-0.5?'Hafif zararda':'Zararda, stopa yakın'} (${rs}${pc}). Stop ${fmt(x.stop)}’e ${d(x.stop)} kaldı. Stopu ${L?'aşağı':'yukarı'} çekme; plan geçerli.`,Gr);
   const parts=[];if(z.length)parts.push(`A1 ${fmt(z[0])} (${d(z[0])})`);if(x.t1!=null)parts.push(`H1 ${fmt(x.t1)} (${d(x.t1)})`);if(x.stop!=null)parts.push(`stop ${fmt(x.stop)} (${d(x.stop)})`);
   return o('TUT',(r!=null?`Az kârda (${rs}${pc}). `:'')+(parts.join(' · ')||'Seviye girilmemiş: düzenleyip stop/hedef ekle.'),Gr)}
+// Seviyenin kullanıcının KENDİ alış fiyatına göre kâr/zarar oranı (SHORT'ta ters): " +%4,6"
+function pfKp(x,v){if(!x.entry||v==null)return'';const k=(x.side==='SHORT'?1-v/x.entry:v/x.entry-1)*100;return ` <small class="${k>=0?'up':'dn'}">${k>=0?'+':'−'}%${Math.abs(k).toFixed(1).replace('.',',')}</small>`}
 function pfStatus(x,p){const g=pfGuide(x,p);return[g.a,g.why,g.c]}
 function pfCheck(t,p){if(!p)return;const L=PF();let ch=false;
   L.filter(x=>x.t===t).forEach(x=>{x.hit=x.hit||{};pfLevels(x).forEach(([k,lab,lv,up])=>{const reached=up?p>=lv:p<=lv;
@@ -975,7 +977,7 @@ function pfListHTML(){const A=PF(),L=A.filter(x=>MK==='genel'||pzT(x.t)===MK);if
     <div class="mid"><div class="act">${rz(a)}</div></div>
     <div class="px"><b>${fmt(p)}</b><small>${pct(plp)}</small>${pl!=null?`<small class="${pl>=0?'up':'dn'}">${pl>=0?'+':''}${fmt(pl)} ${cu}</small>`:''}</div>
     <div class="why full" style="-webkit-line-clamp:8">${esc(why)}${GD.an?`<br><span class="mt">Analiz bugün: ${esc(GD.an)}</span>`:''}</div>
-    <div class="lvls full"><span>Stop <b>${fmt(x.stop)}</b></span><span>H1 <b>${fmt(x.t1)}</b></span><span>H2 <b>${fmt(x.t2)}</b></span>${(x.zones||[]).map((z,i)=>z==null?'':`<span>A${i+1} <b>${fmt(z)}</b></span>`).join('')}</div></div>`}).join('');
+    <div class="lvls full"><span>Stop <b>${fmt(x.stop)}</b>${pfKp(x,x.stop)}</span><span>H1 <b>${fmt(x.t1)}</b>${pfKp(x,x.t1)}</span><span>H2 <b>${fmt(x.t2)}</b>${pfKp(x,x.t2)}</span>${(x.zones||[]).map((z,i)=>z==null?'':`<span>A${i+1} <b>${fmt(z)}</b></span>`).join('')}</div></div>`}).join('');
   return Object.entries(T).filter(([c,k])=>k.cost).map(([cu,{cost,val}])=>`<div class="grid2" style="margin-bottom:10px"><div class="kpi"><small>Maliyet ${cu}</small><b>${fmt(cost)}</b></div><div class="kpi"><small>Güncel değer ${cu}</small><b>${fmt(val)}</b></div><div class="kpi"><small>Kâr/zarar ${cu}</small><b class="${val>=cost?'up':'dn'}">${val>=cost?'+':''}${fmt(val-cost)}</b></div><div class="kpi"><small>Kâr/zarar %</small><b>${pct((val/cost-1)*100)}</b></div></div>`).join('')+rows}
 function pfFormHTML(){const x=pfEdit||{},f=(id,lab,v,ph='')=>`<div><label>${lab}</label><input id="${id}" inputmode="decimal" autocomplete="off" value="${esc(nv(v))}" placeholder="${ph}"></div>`;
   return `<button class="back" id="pfback">‹ Portföy</button><h2>${x.id?'Pozisyonu düzenle':'Portföye ekle'}</h2>
