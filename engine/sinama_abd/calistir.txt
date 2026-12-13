@@ -1,1 +1,1 @@
-kademe_sinama.py
+formasyon_sinama.py
