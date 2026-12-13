@@ -1,0 +1,156 @@
+[
+ {
+  "id": "WF_ENJEKSIYON:.github/workflows/piyasa.yml:30",
+  "kod": "WF_ENJEKSIYON",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/piyasa.yml:30",
+  "ozet": "Kullanıcı girdisi doğrudan betiğe yazılıyor"
+ },
+ {
+  "id": "WF_DIS_PAKET:.github/workflows/piyasa.yml:33",
+  "kod": "WF_DIS_PAKET",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/piyasa.yml:33",
+  "ozet": "Doğrulanmamış dış paket indirilip kuruluyor"
+ },
+ {
+  "id": "CSP_YOK:docs/index.html",
+  "kod": "CSP_YOK",
+  "onem": "ORTA",
+  "yer": "docs/index.html",
+  "ozet": "İçerik güvenlik politikası (CSP) yok"
+ },
+ {
+  "id": "HOST:docs/*.js",
+  "kod": "HOST",
+  "onem": "BİLGİ",
+  "yer": "docs/*.js",
+  "ozet": "api.github.com"
+ },
+ {
+  "id": "HOST:docs/*.js",
+  "kod": "HOST",
+  "onem": "BİLGİ",
+  "yer": "docs/*.js",
+  "ozet": "finnhub.io"
+ },
+ {
+  "id": "HOST:docs/*.js",
+  "kod": "HOST",
+  "onem": "BİLGİ",
+  "yer": "docs/*.js",
+  "ozet": "github.com"
+ },
+ {
+  "id": "HOST:docs/*.js",
+  "kod": "HOST",
+  "onem": "BİLGİ",
+  "yer": "docs/*.js",
+  "ozet": "ntfy.sh"
+ },
+ {
+  "id": "HOST:docs/*.js",
+  "kod": "HOST",
+  "onem": "BİLGİ",
+  "yer": "docs/*.js",
+  "ozet": "raw.githubusercontent.com"
+ },
+ {
+  "id": "HOST:docs/*.js",
+  "kod": "HOST",
+  "onem": "BİLGİ",
+  "yer": "docs/*.js",
+  "ozet": "scanner.tradingview.com"
+ },
+ {
+  "id": "HOST:docs/*.js",
+  "kod": "HOST",
+  "onem": "BİLGİ",
+  "yer": "docs/*.js",
+  "ozet": "stream.binance.com"
+ },
+ {
+  "id": "HOST:docs/*.js",
+  "kod": "HOST",
+  "onem": "BİLGİ",
+  "yer": "docs/*.js",
+  "ozet": "translate.googleapis.com"
+ },
+ {
+  "id": "HOST:docs/*.js",
+  "kod": "HOST",
+  "onem": "BİLGİ",
+  "yer": "docs/*.js",
+  "ozet": "ws.finnhub.io"
+ },
+ {
+  "id": "URL_SEMA:docs/app.js newsHTML/nrow",
+  "kod": "URL_SEMA",
+  "onem": "DÜŞÜK",
+  "yer": "docs/app.js newsHTML/nrow",
+  "ozet": "Haber linkinde http(s) şema denetimi yok"
+ },
+ {
+  "id": "NTFY_ACIK:docs/owner.json topic",
+  "kod": "NTFY_ACIK",
+  "onem": "ORTA",
+  "yer": "docs/owner.json topic",
+  "ozet": "Üye kayıt kanalı (ntfy) herkese açık; sahte kayıt gönderilebilir"
+ },
+ {
+  "id": "PIP_SABIT_DEGIL:.github/workflows/alerts.yml",
+  "kod": "PIP_SABIT_DEGIL",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/alerts.yml",
+  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
+ },
+ {
+  "id": "PIP_SABIT_DEGIL:.github/workflows/fiyat-bist.yml",
+  "kod": "PIP_SABIT_DEGIL",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/fiyat-bist.yml",
+  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
+ },
+ {
+  "id": "PIP_SABIT_DEGIL:.github/workflows/fiyat-gece.yml",
+  "kod": "PIP_SABIT_DEGIL",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/fiyat-gece.yml",
+  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
+ },
+ {
+  "id": "PIP_SABIT_DEGIL:.github/workflows/fiyat.yml",
+  "kod": "PIP_SABIT_DEGIL",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/fiyat.yml",
+  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
+ },
+ {
+  "id": "PIP_SABIT_DEGIL:.github/workflows/kripto-izle.yml",
+  "kod": "PIP_SABIT_DEGIL",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/kripto-izle.yml",
+  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
+ },
+ {
+  "id": "PIP_SABIT_DEGIL:.github/workflows/piyasa.yml",
+  "kod": "PIP_SABIT_DEGIL",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/piyasa.yml",
+  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
+ },
+ {
+  "id": "PIP_SABIT_DEGIL:.github/workflows/sinama-abd.yml",
+  "kod": "PIP_SABIT_DEGIL",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/sinama-abd.yml",
+  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
+ },
+ {
+  "id": "PIP_SABIT_DEGIL:.github/workflows/uyeler.yml",
+  "kod": "PIP_SABIT_DEGIL",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/uyeler.yml",
+  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
+ }
+]
