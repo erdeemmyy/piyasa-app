@@ -2,7 +2,7 @@
 
 # Opsiyon – ABD kolu (kol/opsiyon)
 
-**Özet:** Üç opsiyon algoritması adayı sınandı, hiçbiri açıkça iyi çıkmadı; motora ve arayüze hiçbir şey eklenmedi.
+**Özet:** Bilanço ve oynaklık stratejileri sınamada geçemedi. erdem'in isteğiyle, sınanmış rakamlarıyla birlikte 3 aylık call önerileri ve takip kuralları eklendi (3. tur). Yeni literatür turu sürüyor.
 
 ## Yapılanlar (13 Ara 2026)
 - `engine/opsiyon/tara.py`: prototip. Motora ve run_all.sh'a bağlı değil. Her hisse için Yahoo opsiyon zincirinden
@@ -65,6 +65,34 @@ Kod: `engine/opsiyon/sina2.py`, `sina3.py`; sonuç: `veri/sonuc3.json`. Getirile
 6. **Bilançodan 3 gün önce straddle alımı (Gao-Xing-Zhang):** gerçek zincir, 220 olay (209'u 2023-26). Orta fiyat −%0,5, fark çeyreği −%6,8,
    ask/bid −%13,1. Makaledeki etki küçük/likit olmayan hisselerde; bizim büyük hisselerde yok. → Kullanılmaz.
 7. **Put eğimi:** DoltHub toplu sorgusu zaman aşımına düştü; hisse-gün bazlı dar sorguyla yeniden çekiliyor (DoltHub'da ayın ilk günlerinde zincir olan yalnız ~28 ay var).
+
+## Üçüncü tur: takip kuralları ve uygulamaya eklenen opsiyon önerileri (13 Ara 2026)
+erdem açıkça istedi: "opsiyon önerisi gelsin, riskini puanla, ihtimal ve getirisini söyle, portföye eklendikten sonra takip et, kademeli al/sat ver".
+Sınama (`engine/opsiyon/sina4.py`, `veri/sonuc4.json`): 3 aylık ATM call, günlük BS yeniden fiyatlama, maliyet %6, getiri prime göre.
+| Strateji / takip | Ortalama | Ortanca | Kârda | İlk yarı / son yarı ort. |
+|---|---|---|---|---|
+| Trend (teknik olumlu, 2019-26, 1.925 işlem) vadeye tut | +%35 | −%57 | %41 | +23 / +46 |
+| Trend, kademeli sat (+%50 yarı, +%100 kalanın yarısı) | +%16 | +%25 | %55 | +12 / +19 |
+| Trend, kademeli al (−%30'da yarım ekle) | +%42 | −%53 | %42 | +29 / +53 |
+| Trend, aynı hisse (karşılaştırma, sermayeye göre) | +%4,7 | +%2,7 | %58 | |
+| Dip dönüşü (2000-26, 26 sinyal) vadeye tut | +%7,7 | −%51 | %39 | −1 / +21 |
+| Dip, kademeli sat | +%0,7 | +%2,1 | %50 | −5 / +9 |
+Stop (−%50) ve 21 gün kala kapatma ortalamayı düşürdü, eklenmedi. Uyarı: trend testi 2019-26 boğa dönemi ve bugünkü büyük şirketler
+(hayatta kalma yanlılığı); call getirisi büyük ölçüde kaldıraçlı hisse getirisi, opsiyona özgü bir avantaj kanıtlanmadı.
+
+Eklenenler:
+- `engine/opsiyon/oneri.py`: günlük en çok 12 öneri (dip sinyali etkinse dip, değilse trend), kontrat (~3 ay ATM call), risk puanı 1-10,
+  kâr olasılığı (IV'ye göre vadede başabaş üstü), sınanmış isabet/ortalama/ortanca, vade içinde bilanço uyarısı; önerilen her kontrat
+  `engine/opsiyon/takip.json`'da kâğıt üzerinde takip edilir (canlı başarı kaydı). Çıktı `docs/data/opsiyon.json`.
+- `docs/opsiyon.js` (yeni): Opsiyon sayfası; opsiyon portföyü localStorage `opf` (Portföy kolunun verisine dokunmaz), günlük tavsiye
+  (tut / kademeli sat / kademeli al) ve güncel risk puanı.
+
+## Diğer kolların dosyalarına dokunulan yerler (Koordinatör ve ilgili kollar için)
+- `engine/run_all.sh` (Motor): profil.py satırından sonra `python opsiyon/oneri.py ../docs/data || echo ...`; git add listesine `opsiyon/takip.json`.
+- `docs/app.js` (Tasarım): APPV 95→96; Özet sayfasına "Opsiyon → Öneriler" bölümü (ABD/Genel); `data-goops` bağlama; render'da `view==='opsiyon'`;
+  MOREV'e 'opsiyon'; eski Daha fazla listesine satır (menü artık alt çubukta yok).
+- `docs/index.html`: `opsiyon.js` script satırı. `docs/sw.js`: önbellek pf-v96 ve SHELL'e opsiyon.js.
+- Tasarım: sayfa mevcut sınıflarla (card, note, dsec, why, btn) yazıldı; yer ve görünüm değiştirilebilir.
 
 ## Bekleyen işler
 - Bilanço adayı likit hisselerde yeniden sınanmalı: veri biriktikçe (her bilanço sezonu ~400 olay) ya da daha geniş likit evrenle.
