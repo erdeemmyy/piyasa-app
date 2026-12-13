@@ -255,3 +255,29 @@ nav button,nav button i,.subtabs button,.chip,.seg button,#mkbar button,.dtb but
 details>summary~*{animation:fi .18s ease-out}
 @media (prefers-reduced-motion:reduce){#view.fi,#view.sl,#view.sr,.dpane.sl,.dpane.sr,details>summary~*{animation:none}#view{transition:none}}
 .dpane.fi{animation:fi .2s ease-out}@media (prefers-reduced-motion:reduce){.dpane.fi{animation:none}}
+/* gelişmiş grafik (TradingView) */
+.chrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 12px}.chrow .chdet{margin:0}
+.tvbtn{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;font:600 12.5px var(--ui);padding:7px 10px}
+.dw .tvbtn{display:block;width:100%;margin:0 0 10px;padding:10px}
+.tvfs{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);animation:fi .2s ease-out}
+.tvbar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}.tvbar small{color:var(--mute);flex:1;font-size:12px}
+.tvbar button{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;width:38px;height:34px;font-size:16px}
+#tvw{flex:1;min-height:0}#tvw iframe{width:100%!important;height:100%!important;border:0}
+.tvnot{font-size:11.5px;color:var(--mute);padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
+html.tvacik,html.tvacik body{overflow:hidden}html.tvacik nav{display:none}
+/* Özet kısa kurulum satırı */
+.row.kisa{padding-top:10px;padding-bottom:10px}.row.kisa .khd{display:flex;gap:14px;flex-wrap:wrap;margin-top:2px;font-size:12.5px;color:var(--mute)}.row.kisa .khd b{font-weight:600}
+/* hisse sayfası: tek satır işlem düğmeleri (erdem 13.12, öneri 3) */
+.dbtn{display:flex;gap:6px;align-items:stretch;margin:4px 0 10px}.dbtn .btn{flex:1;margin:0;padding:10px 8px;font-size:14px}
+.dbtn #tvslot{display:contents}
+.ikb{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--txt);font:600 17px/1 var(--ui);padding:6px 2px}
+.ikb small{font-size:10.5px;color:var(--mute);font-weight:600}.ikb.on{border-color:var(--gold);color:var(--gold)}.ikb.on small{color:var(--gold)}
+.ozdet{display:flex;justify-content:flex-end;margin:-4px 2px 6px}.ozdet button{background:none;border:0;color:var(--gold);font:600 12.5px var(--ui);padding:2px}
+/* kendi verimizle gelişmiş grafik (KLineChart) */
+.klfs .tvbar{gap:6px}.kltf{display:flex;gap:4px;flex:1;overflow-x:auto}.kltf button{background:var(--card2);border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:5px 9px;font:600 12.5px var(--ui)}.kltf button.on{color:#fff;background:var(--gold);border-color:var(--gold)}
+.kltb{display:flex;gap:4px;overflow-x:auto;padding:6px 8px;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.kltb button{flex:0 0 auto;min-width:46px;display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--txt);font:600 16px/1.1 var(--ui);padding:5px 6px}
+.kltb button small{font-size:10px;color:var(--mute);font-weight:600}.kltb button.on{border-color:var(--gold);color:var(--gold)}.kltb #klind{flex-direction:row;font-size:13px;padding:0 10px}
+.klw{flex:1;min-height:0;position:relative;touch-action:none}
+.klpan{position:absolute;z-index:3;left:8px;right:8px;top:108px;max-height:60%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.klpan label{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.klph{padding:8px 0 2px}.klph small{color:var(--mute);margin-left:6px}

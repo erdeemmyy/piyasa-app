@@ -133,3 +133,19 @@ Eklenenler:
 - oneri.py ucuz(): en çok 40 hisseye bakar (teknik olumlu + düşük oynaklık önce), son 4 bilanço beat şartı, ~365 gün (270-500) vade, ~%20 OTM, aralık ≤%25, prim ≤%8; en çok 6; risk ≥9. Kâğıt takibe tur 'ucuz' ile girer, kural +%200'de yarısını sat. Yahoo vermezse son geçerli liste (T['son_ucuz']).
 - opsiyon.js: "Riskli ucuz opsiyonlar (uzun vade)" bölümü (piyango uyarısı + sınama + yıllar), ucuzKart, portföyde ucuz pozisyon için +%200 kuralı; alt sekme sayısı ucuz dahil. APPV 101, sw pf-v101.
 - Klinik/şirket olayı takvimi: ücretsiz erişilebilir kaynak yok, kullanılmadı.
+
+## 13 Ara 21:55 UTC · 103 · Opsiyon Netliği (Çelişki taraması: ORTA 3, KÜÇÜK 6 ve 8)
+- İki ölçü ayrı etiketlendi: "Vadede kârda olma ihtimali" (bugünkü örtük oynaklıktan) ve "Geçmiş sınamada kârla kapanan" (aynı tip, takip kuralıyla). Sayfanın başında ikisinin tanımı var.
+- EN modu: opsiyon.js kendi metinlerini window.LANG'a göre veriyor (L(tr,en)); i18n.js'e dokunulmadı. app.js'te Özet opsiyon kartı, ⚙ "Pages" düğmesi ve İşlemler alt sekmesi "Options" İngilizce. Sayılar dil yerel ayarıyla.
+- Türkçe ek hatası ("%6’i") yok: yüzdeler ek almadan yazılıyor ("prim / hisse fiyatı: %6").
+- Tasarım koluna not: i18n.js'te 'Not'→'Note' eşlemesi İngilizce cümlelerdeki "Not" kelimesini bozuyor ("Not investment advice" → "Note investment advice"); opsiyon tarafında cümleyi değiştirerek kaçındım.
+
+## 13 Ara 23:20 UTC · Tur 3 ikinci dönem (egim2 2019-05 → 2026-12, 85 ay)
+- Call-put IV farkı (Cremers-Weinbaum) 21g LS: 2019-22 +%1,62/ay (t 2,53) → 2023-26 −%1,21 (t −1,63). İşaret döndü, GEÇMEDİ.
+- Put eğimi: 2019-22 etkisiz, 2023-26 teorinin tersi (dik eğim daha iyi, t −3,4). Tutarsız, GEÇMEDİ.
+- Goyal-Saretto gerçek bid/ask, 83 ay: orta fiyat +%11,8/ay (t 3,0) ama gerçek dolum −%3,8/ay. GEÇMEDİ.
+- Sıradaki fikir: Vasquez vade yapısı (volatility_history'de farklı vadeli IV varsa), Cboe tarzı sistematik prim satışı ETF'lerde (BXM/PUT) gerçek fiyatla.
+
+## 14 Ara 00:00 UTC · OI kaydı analizden ayrıldı
+- 13 Ara akşam iki Piyasa çalışmasında (49166054788, 49168086560) analiz sonundaki maxpain.py 106/106 hata verdi (Yahoo kısıtlaması; başta çalışan oneri.py sorunsuz: 12 öneri + 6 ucuz).
+- Çözüm: run_all.sh'tan maxpain satırı çıkarıldı; .github/workflows/opsiyon-oi.yml ayrı iş akışı (hafta içi 13:30 UTC = 16:30 TR, kendi eşzamanlılık grubu, bot olarak engine/opsiyon/veri/maxpain.csv.gz commit eder, 4 kez pull --rebase --autostash -X ours + push dener). maxpain.py artık oneri.opsiyonlar ile 429'da bekleyip yeniden deniyor ve ilk 3 hatayı yazdırıyor. Bulutta deneme: 224 satır, 0 hata.
