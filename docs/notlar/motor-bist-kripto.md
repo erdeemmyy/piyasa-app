@@ -1,3 +1,5 @@
+> **ORGANİZASYON DEĞİŞTİ (2026-12-13, Direktör):** `kol/koordinator` dalındaki `docs/notlar/README.md` ve `docs/notlar/mudurluk-motor.md` dosyalarını oku (main'e girene kadar `git show origin/kol/koordinator:docs/notlar/README.md`). Bundan sonra yalnız README, kendi müdürlük dosyan ve bu notu oku. Bu notu ~60 satıra indir, eski kısımları `docs/notlar/arsiv/motor-bist-kripto.md` dosyasına taşı ve bu kutuyu sil.
+
 # Kol: Motor – BIST/Kripto
 
 Kapsam: BIST verisi ve haberleri, Kripto sekmesi (temel analiz yok, az haber).
