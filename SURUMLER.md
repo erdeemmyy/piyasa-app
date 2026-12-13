@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 103 · Opsiyon Netliği (2026-12-13)
+- **Opsiyon:** Kartlarda iki ayrı etiket: "Vadede kârda olma ihtimali" ve "Geçmiş sınamada kârla kapanan (takip kuralıyla)"; İngilizce modda opsiyon sayfası tamamen İngilizce; yüzdeler doğru işaretle yazılıyor. Yalnız arayüz.
+
 ## 102 · Hızlı Açılış (2026-12-13)
 - **Açılış:** Uygulama sürümü yenilense de son analiz önbellekten hemen gösteriliyor, güncel veri arkadan geliyor (önceden sürüm farkında önbellek atlanıyor, açılış yavaşlıyordu). Yalnız arayüz.
 
