@@ -59,3 +59,8 @@
 ## 2026-12-13 kod açık yazılmıyor (APPV 90, Güvenlik kolu bulgu 3 kalan not)
 - Kod üretilirken owner.json'a `kodKanit[kh] = H('kk:'+H('kanit:'+KOD))` da yazılır. Kayıt bildirimi kodun kendisi yerine `p = H('kanit:'+KOD)` yollar; members.py `H('kk:'+p)` ile doğrular. Kanalı izleyen biri p'yi görse de kodu çıkaramaz, kayıt olamaz; p'yi tekrar yollaması da işe yaramaz (ilk gelen kazanır).
 - kodKanit'i olmayan (v89'da üretilmiş) kodlar için eski açık kod biçimi hâlâ kabul edilir; kodKanit'i olan kod için açık kod bildirimi yok sayılır.
+
+## 2026-12-13 davet düzeni (APPV 96)
+- Davet linki 10 dakika geçerli (`kodSon`). Süre, bildirimin gönderildiği ana göre ölçülür: 9. dakikada kaydolan, members.py geç çalışsa da kodu alır. Üyenin telefonu da kendi kayıt anına göre bakar (mSt/kodOk'a `ts`).
+- Süresi dolmuş, kullanılmamış kodlar 1 saat payla owner.json'dan düşer (uygulama ve members.py).
+- Ayarlar → Üyeler: "Davet linki oluştur" düğmesi kalır; linkler kapalı duran "Davet linkleri" bölümünde (aktif · kullanıldı sayısı). Aktifte kalan dakika ve Paylaş, kullanılanlarda kimin kullandığı. Süresi dolan kullanılmamışlar yerel listeden de silinir.
