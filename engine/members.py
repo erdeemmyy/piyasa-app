@@ -25,7 +25,9 @@ print('yeni kayıt:',len(new))
 # karması owner.json'daki listeyle eşleşirse ilk gelen kodu alır, kod tek kullanımlık olur. Kişisel veri yazılmaz.
 import hashlib
 from datetime import datetime, timezone
-def kh_of(c): return hashlib.sha256((topic+':'+('kod:'+c).strip().lower()).encode()).hexdigest()[:16]
+def mh(x): return hashlib.sha256((topic+':'+x.strip().lower()).encode()).hexdigest()[:16]
+def kh_of(c): return mh('kod:'+c)
+KK=(json.load(open(OJ)).get('kodKanit') or {})
 try:
     r2=requests.get(f'https://ntfy.sh/{topic}/json',params={'poll':'1','since':'12h'},timeout=30)
     cl=[]
@@ -33,7 +35,11 @@ try:
         try:
             j=json.loads(l); c=json.loads(j.get('message','')) if j.get('event')=='message' else None
         except Exception: continue
-        if isinstance(c,dict) and c.get('t')=='kod' and isinstance(c.get('c'),str) and isinstance(c.get('h'),str) and 6<=len(c['c'])<=32 and len(c['h'])==16:
+        # yeni biçim: kod açık yazılmaz; kanıt p'nin karması owner.json'daki kodKanit ile eşleşmeli
+        if isinstance(c,dict) and c.get('t')=='kod' and isinstance(c.get('k'),str) and isinstance(c.get('p'),str) and isinstance(c.get('h'),str) and len(c['h'])==16 and KK.get(c['k']) and KK[c['k']]==mh('kk:'+c['p']):
+            cl.append((j['time'],c['k'],c['h'])); continue
+        # eski biçim (kanıtı olmayan kodlar): kodun kendisi
+        if isinstance(c,dict) and c.get('t')=='kod' and isinstance(c.get('c'),str) and not KK.get(kh_of(c['c'])) and isinstance(c.get('h'),str) and 6<=len(c['c'])<=32 and len(c['h'])==16:
             cl.append((j['time'],kh_of(c['c']),c['h']))
     O=json.load(open(OJ)); kul=O.setdefault('kullanilan',{}); now=datetime.now(timezone.utc).isoformat(); deg=0
     for t,k,h in sorted(cl):
@@ -45,7 +51,7 @@ try:
     eski=[k for k in (O.get('kodlar') or []) if k not in kul and (O.get('kodSon') or {}).get(k,'9')<now]
     if eski:
         O['kodlar']=[k for k in O['kodlar'] if k not in eski]
-        for k in eski: O['kodSon'].pop(k,None)
+        for k in eski: O['kodSon'].pop(k,None); (O.get('kodKanit') or {}).pop(k,None)
         deg+=len(eski)
     if deg:
         json.dump(O,open(OJ,'w'),ensure_ascii=False,separators=(',',':'))

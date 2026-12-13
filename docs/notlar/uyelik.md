@@ -55,3 +55,7 @@
 - Telefon bağlama yalnız tek telefonu görülmüş üyede kendiliğinden; birden çok telefon görülmüşse yönetici "Son telefona bağla" ile karar verir (sahte kayıtla başkasının üyeliğini ele geçirme kapandı).
 - Süresi dolmuş, kullanılmamış kodlar hem yeni kod üretilirken hem members.py'de listeden düşer.
 - Gizli tuz önerisini uygulamadım: üyenin telefonu kodu doğrulamak için tuzu bilmek zorunda, statik sitede tuz gizli kalamaz; uzun kod aynı korumayı sağlıyor.
+
+## 2026-12-13 kod açık yazılmıyor (APPV 90, Güvenlik kolu bulgu 3 kalan not)
+- Kod üretilirken owner.json'a `kodKanit[kh] = H('kk:'+H('kanit:'+KOD))` da yazılır. Kayıt bildirimi kodun kendisi yerine `p = H('kanit:'+KOD)` yollar; members.py `H('kk:'+p)` ile doğrular. Kanalı izleyen biri p'yi görse de kodu çıkaramaz, kayıt olamaz; p'yi tekrar yollaması da işe yaramaz (ilk gelen kazanır).
+- kodKanit'i olmayan (v89'da üretilmiş) kodlar için eski açık kod biçimi hâlâ kabul edilir; kodKanit'i olan kod için açık kod bildirimi yok sayılır.
