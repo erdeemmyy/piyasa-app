@@ -1,7 +1,7 @@
 const kp=(s,v)=>s.entry&&v!=null?(s.side==='SHORT'?(1-v/s.entry):(v/s.entry-1))*100:null,kpS=(s,v)=>{const x=kp(s,v);return x==null?'':` <small class="${x>=0?'up':'dn'}">${pct(x,1)}</small>`};
 const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='99',APPN='Opsiyon Girişi';
+const APPV='100',APPN='İşlemlerde Opsiyon';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -198,7 +198,7 @@ function render(soft){if(!S)return;const y=soft?window.scrollY:0,v=$('#view');
   if(soft&&view==='draw'&&$('#dwchart'))return;if(soft&&view==='rapor')return;
   if(soft&&view==='home'&&$('#q')){$('#sres').innerHTML=sresHTML();$('#hbody').innerHTML=hbodyHTML();bind();return}
   if(soft&&view==='port'&&$('#pfl')){$('#pfl').innerHTML=pfListHTML();bind();return}
-  v.innerHTML=view==='rapor'?rpHTML():view==='draw'?dwHTML():view==='gurus'?gurusHTML():view==='kirilim'?kirHTML():view==='cpf'?cpfHTML():view==='news'?newsViewHTML():view==='risk'?riskHTML():view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():view==='more'?moreHTML():view==='opsiyon'&&window.opsHTML?window.opsHTML():'';
+  v.innerHTML=view==='rapor'?rpHTML():view==='draw'?dwHTML():view==='gurus'?gurusHTML():view==='kirilim'?kirHTML():view==='cpf'?cpfHTML():view==='news'?newsViewHTML():view==='risk'?riskHTML():view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():view==='more'?moreHTML():view==='opsiyon'&&window.opsHTML?(TRG.includes('opsiyon')&&S?subtabs():'')+window.opsHTML():'';
   bind();if(view==='opsiyon'&&window.opsBind)window.opsBind();if(view==='draw')dwInit();if(view==='rapor')rpLoad();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(b.dataset.v==='trade'&&TRG.includes(view))||(b.dataset.v==='uzun'&&LTG.includes(view))))}
 function homeHTML(){const R=S.regime,q=price(BN(),R.qqq),reg=q>R.s200?(q>R.s50?['Olumlu','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['Temkinli','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['Olumsuz','var(--r)',(S.mkt?BNA()+' 200 günlük ortalamanın altında; long’larda temkinli ol.':'QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.')];
   return `<input id="q" type="search" placeholder="Hisse ara (ör. NVDA)" value="${esc(store.get('q',''))}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="sres">${sresHTML()}</div><div id="hbody">${hbodyHTML()}</div>`}
@@ -375,8 +375,8 @@ function gorunumler(t,p){const o=[];['gunluk','haftalik','aylik'].forEach(w=>{co
   const k=((S.claude_pf||{}).members||[]).find(x=>x.t===t);if(k)try{o.push(['KEY portföyü',keyAct(k)[0]])}catch(e){}
   if(ALL[t]&&ALL[t].cls)o.push(['Genel teknik görünüm (günlük)',general(ALL[t],p)[0]]);
   const seen=new Set();return o.filter(g=>{if(seen.has(g[0]))return false;seen.add(g[0]);return true})}
-const TRG=['gunluk','haftalik','aylik','risk'],TRL={gunluk:'Günlük',haftalik:'Haftalık',aylik:'Aylık',risk:'Riskli'};
-function subtabs(){const n=k=>k==='risk'?['gunluk','haftalik','aylik'].reduce((a,w)=>a+(S.trades[w].risk||[]).length,0):S.trades[k].long.length+S.trades[k].short.length;
+const TRG=['gunluk','haftalik','aylik','risk'],TRL={gunluk:'Günlük',haftalik:'Haftalık',aylik:'Aylık',risk:'Riskli',opsiyon:'Opsiyon'};if(MK==='abd'||MK==='genel')TRG.push('opsiyon');   // opsiyon alt sekmesi yalnız ABD/Genel (kol/opsiyon)
+function subtabs(){const n=k=>k==='opsiyon'?(window.opsSay?window.opsSay():''):k==='risk'?['gunluk','haftalik','aylik'].reduce((a,w)=>a+(S.trades[w].risk||[]).length,0):S.trades[k].long.length+S.trades[k].short.length;
   return `<div class="subtabs">${TRG.map(k=>`<button data-sub="${k}" class="${k===view?'on':''} ${k==='risk'?'rk':''}">${TRL[k]}<small>${n(k)}</small></button>`).join('')}</div>
   ${store.get('swHint',0)<3?'<div class="swhint">← Pencereler arasında sağa-sola kaydırarak geçebilirsin →</div>':''}`}
 function testHTML(w){const T=S.trade_test&&S.trade_test.pencere&&S.trade_test.pencere[w];if(!T)return '';const EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(tr,en)=>EN?en:tr,pr=v=>'%'+Math.round(v*100),
@@ -563,7 +563,7 @@ function bindRows(root){
   root.querySelectorAll('[data-lt]').forEach(e=>e.onclick=()=>openStock(e.dataset.lt,S.longterm.members.find(m=>m.t===e.dataset.lt)));
   root.querySelectorAll('[data-pfadd]').forEach(e=>e.onclick=()=>pfNew(e.dataset.pfadd));}
 function gecis(c){const el=$('#view');if(!el)return;el.classList.remove('sl','sr','fi');void el.offsetWidth;el.classList.add(c)}
-function go(v,dir){{const vv=$('#view');if(vv)vv.classList.remove('grafiksiz')}if(v==='trade')v=store.get('tradeWin','gunluk');if(v==='uzun'&&!dir&&!LTG.includes(view))v=store.get('ltWin','uzun');if(LTG.includes(v)&&S&&!ltVar(v))v='uzun';if(LTG.includes(v))store.set('ltWin',v);if(TRG.includes(v))store.set('tradeWin',v);view=v;if(v!=='settings'&&v!=='pfedit')store.set('view2',v);detail=null;store.set('det',null);if(chartObj){chartObj.remove();chartObj=null}render();gecis(dir?(dir>0?'sl':'sr'):'fi');resub()}
+function go(v,dir){{const vv=$('#view');if(vv)vv.classList.remove('grafiksiz')}if(v==='trade'){v=store.get('tradeWin','gunluk');if(!TRG.includes(v))v='gunluk'}if(v==='uzun'&&!dir&&!LTG.includes(view))v=store.get('ltWin','uzun');if(LTG.includes(v)&&S&&!ltVar(v))v='uzun';if(LTG.includes(v))store.set('ltWin',v);if(TRG.includes(v))store.set('tradeWin',v);view=v;if(v!=='settings'&&v!=='pfedit')store.set('view2',v);detail=null;store.set('det',null);if(chartObj){chartObj.remove();chartObj=null}render();gecis(dir?(dir>0?'sl':'sr'):'fi');resub()}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v)); $('#gear').onclick=()=>go('settings');if($('#pen'))$('#pen').onclick=()=>go('draw');
 // ---------- detay sayfaları ----------
 let candle=null,lastBar=null,curD=null;

@@ -2,6 +2,8 @@
 // Rakamlar geçmiş sınamanın kendisidir; kâr olasılığı piyasanın örtük oynaklığından hesaplanır. Yatırım tavsiyesi değildir.
 (function(){
 let OJ=null,OLOAD=null;
+const BK=()=>(typeof TRG!=='undefined'&&TRG.includes('opsiyon'))?'':'<button class="back" id="opsbk">‹ Geri</button>';
+window.opsSay=()=>{load();return OJ&&OJ.oneriler?OJ.oneriler.length:''};
 const st={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const es=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f2=x=>x==null?'–':Number(x).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -37,11 +39,11 @@ function pozKart(p,J,K){const q=(J.fiyatlar||{})[p.sym];const gun=gunKal(p.vade)
    <div class="why" style="margin:6px 0"><b>${es(metin)}</b></div>
    ${kod==='sat1'||kod==='sat2'||kod==='al'?`<button class="btn" data-opsadim="${es(p.sym)}|${kod}">Yaptım</button> `:''}<button class="btn sec" data-opssil="${es(p.sym)}">Sil</button></div>`}
 window.opsHTML=function(){load();const J=OJ;
-  if(!J)return `<div id="ops"><button class="back" id="opsbk">‹ Geri</button><h2>Opsiyon</h2><div class="empty">Yükleniyor…</div></div>`;
-  if(!J.oneriler&&!J.istatistik)return `<div id="ops"><button class="back" id="opsbk">‹ Geri</button><h2>Opsiyon</h2><div class="empty">Opsiyon verisi bir sonraki analizde gelecek.</div></div>`;
+  if(!J)return `<div id="ops">${BK()}<h2>Opsiyon</h2><div class="empty">Yükleniyor…</div></div>`;
+  if(!J.oneriler&&!J.istatistik)return `<div id="ops">${BK()}<h2>Opsiyon</h2><div class="empty">Opsiyon verisi bir sonraki analizde gelecek.</div></div>`;
   const K=J.kural||{sat1:0.5,sat2:1,al:-0.3,al_gun:45},P=st.get('opf',[]),var_=new Set(P.map(p=>p.sym)),pz=J.piyasa||{},kay=J.kayit||{};
   const durum=pz.aktif?`Piyasa dip dönüşü sinyali etkin (son sinyal ${es(pz.son_sinyal)}). Öneriler dip dönüşü tipinde.`:`Dip dönüşü sinyali yok (S&P 500 zirveden ${pc(pz.dusus)}, VIX ${pz.vix??'–'}). Öneriler trend tipinde.`;
-  return `<div id="ops"><button class="back" id="opsbk">‹ Geri</button><h2>Opsiyon</h2>
+  return `<div id="ops">${BK()}<h2>Opsiyon</h2>
   <div class="card ol"><div class="olx"><b>Önemli:</b> Opsiyon alıcısı primin tamamını kaybedebilir. Geçmiş sınamada önerilen takip kuralıyla işlemlerin yaklaşık yarısı kârda kapandı, ortanca işlem küçük kâr; vadeye kadar tutulan işlemlerin yarısından fazlası primin yarısından çoğunu kaybetti. Bilanço öncesi opsiyon alımı sınamada zarar ettiği için önerilmiyor. Sınamada opsiyon fiyatı geçmiş örtük oynaklıktan hesaplandı; hisse listesi bugünkü büyük şirketlerden oluştuğu için geçmiş sonuç olduğundan iyi görünebilir. Yatırım tavsiyesi değildir.</div></div>
   <div class="note">${durum} Veri: ${es((J.tarih||'').replace('T',' ').slice(0,16))} UTC, Yahoo (yaklaşık 15 dk gecikmeli).</div>
   <div class="dsec">Opsiyon portföyüm</div>${P.length?P.map(p=>pozKart(p,J,K)).join(''):'<div class="empty">Henüz opsiyon eklemedin. Aşağıdaki önerilerden “Portföye ekle” ile ekleyebilirsin; giriş fiyatı o anki satış (ask) fiyatı alınır.</div>'}
@@ -57,5 +59,5 @@ window.opsBind=function(){
   document.querySelectorAll('[data-opsadim]').forEach(b=>b.onclick=()=>{const[s,k]=b.dataset.opsadim.split('|'),P=st.get('opf',[]),p=P.find(x=>x.sym===s),q=(OJ.fiyatlar||{})[s];if(!p||!q)return;p.adim=p.adim||{};
     if(k==='sat1'||k==='sat2'){p.adet=p.adet/2;p.adim[k]=1}else if(k==='al'){p.maliyet+=0.5*p.adet*q.ask;p.adet*=1.5;p.adim.al=1}
     st.set('opf',P);window.opsRender()})};
-window.opsRender=function(){const v=document.querySelector('#view');if(!v||!document.querySelector('#ops'))return;v.innerHTML=window.opsHTML();window.opsBind()};
+window.opsRender=function(){const o=document.querySelector('#ops');if(!o)return;o.outerHTML=window.opsHTML();window.opsBind();document.querySelectorAll('.subtabs [data-sub="opsiyon"] small').forEach(e=>e.textContent=window.opsSay())};
 })();
