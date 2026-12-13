@@ -1,0 +1,31 @@
+name: Profil tohum (geçici)
+# Profil kolu: şirket tanıtımı önbelleğini (engine/profil.json) tüm ABD + BIST hisseleri için doldurur ve kol/profil dalına yazar.
+# Birleştirmeden önce silinebilir; main'de çalışmaz.
+on:
+  push:
+    branches: [kol/profil]
+    paths: ['.github/workflows/profil-tohum.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: profil-tohum
+  cancel-in-progress: false
+jobs:
+  tohum:
+    if: github.ref == 'refs/heads/kol/profil'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Paketler
+        run: pip install -q yfinance pandas numpy requests
+      - name: Profilleri çek
+        run: cd engine && python profil.py --tohum 60 2>&1 | grep -v "HTTP Error" || true
+      - name: Kaydet
+        run: |
+          git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+          git add engine/profil.json && git commit -qm "Profil tohum: şirket tanıtımı önbelleği" && (git pull -q --rebase -X theirs || true) && git push -q || true
