@@ -56,6 +56,8 @@ def sirket(kod,s=None):
             for ad,x in sec.items(): o[ad]=_f(x.get(f'value{i}')) if x else None
             if grup=='XI_29':
                 o['findebt']=sum(_f(x.get(f'value{i}')) or 0 for x in v if x.get('itemCode') in ('2AA','2BA'))
+                # GYO: yatırım amaçlı gayrimenkul değer artışı (gelir tablosunda; nakit değil). Satır adı şirkete göre değişebilir.
+                o['yag']=sum(_f(x.get(f'value{i}')) or 0 for x in v if str(x.get('itemCode','')).startswith('3') and 'gayrimenkul' in (x.get('itemDescTr') or '').lower() and ('değer' in (x.get('itemDescTr') or '').lower() or 'deger' in (x.get('itemDescTr') or '').lower()))
             if o.get('assets'): satir[y]=o
         if not any(y in satir for y in yl): break      # bu dört yılda hiç veri yoksa daha eskiye gidilmez
     return list(satir.values())
