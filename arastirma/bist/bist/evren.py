@@ -1,0 +1,55 @@
+"""BIST hisse evreni. Bugun islem goren, BIST 100/BIST Tum'de bilinen buyuk/likit hisseler (2026 listesi, el ile).
+UYARI: Yahoo yalniz bugun islem goren hisseleri verir; borsadan cikmis/batmis hisseler yok (sagkalim yanliligi,
+long stratejileri olumlu yonde sisirir). Sektor kodlari kaba gruplamadir."""
+
+SEKTOR = {
+ # Bankalar
+ "AKBNK": "BANKA", "GARAN": "BANKA", "ISCTR": "BANKA", "YKBNK": "BANKA", "HALKB": "BANKA", "VAKBN": "BANKA",
+ "TSKB": "BANKA", "SKBNK": "BANKA", "ALBRK": "BANKA", "QNBTR": "BANKA", "ICBCT": "BANKA",
+ # Holding / finans
+ "KCHOL": "HOLDING", "SAHOL": "HOLDING", "DOHOL": "HOLDING", "AGHOL": "HOLDING", "ALARK": "HOLDING",
+ "TKFEN": "HOLDING", "GLYHO": "HOLDING", "NTHOL": "HOLDING", "ECZYT": "HOLDING", "TAVHL": "ULASIM",
+ "ANSGR": "SIGORTA", "AKGRT": "SIGORTA", "TURSG": "SIGORTA", "AGESA": "SIGORTA", "ISMEN": "FINANS", "GSDHO": "HOLDING",
+ # Sanayi / metal / kimya
+ "EREGL": "METAL", "KRDMD": "METAL", "ISDMR": "METAL", "SARKY": "METAL", "BRSAN": "METAL", "CEMTS": "METAL",
+ "PETKM": "KIMYA", "TUPRS": "ENERJI", "SASA": "KIMYA", "GUBRF": "KIMYA", "HEKTS": "KIMYA", "ALKIM": "KIMYA",
+ "AKSA": "KIMYA", "BAGFS": "KIMYA", "DYOBY": "KIMYA", "KORDS": "KIMYA", "BRISA": "OTOMOTIV",
+ "SISE": "CAM", "TRKCM": "CAM", "ANACM": "CAM", "CIMSA": "CIMENTO", "AKCNS": "CIMENTO", "OYAKC": "CIMENTO",
+ "NUHCM": "CIMENTO", "BTCIM": "CIMENTO", "BUCIM": "CIMENTO", "ADANA": "CIMENTO", "KONYA": "CIMENTO",
+ # Otomotiv / dayanikli
+ "FROTO": "OTOMOTIV", "TOASO": "OTOMOTIV", "DOAS": "OTOMOTIV", "OTKAR": "OTOMOTIV", "TTRAK": "OTOMOTIV",
+ "KARSN": "OTOMOTIV", "ASUZU": "OTOMOTIV", "EGEEN": "OTOMOTIV", "ARCLK": "DAYANIKLI", "VESTL": "DAYANIKLI",
+ "VESBE": "DAYANIKLI",
+ # Savunma / teknoloji / iletisim
+ "ASELS": "SAVUNMA", "LOGO": "TEKNOLOJI", "NETAS": "TEKNOLOJI", "KAREL": "TEKNOLOJI", "INDES": "TEKNOLOJI",
+ "ARENA": "TEKNOLOJI", "ALCTL": "TEKNOLOJI", "LINK": "TEKNOLOJI", "TCELL": "ILETISIM", "TTKOM": "ILETISIM",
+ # Ulasim
+ "THYAO": "ULASIM", "PGSUS": "ULASIM", "CLEBI": "ULASIM", "RYSAS": "ULASIM",
+ # Perakende / gida / icecek
+ "BIMAS": "PERAKENDE", "MGROS": "PERAKENDE", "SOKM": "PERAKENDE", "BIZIM": "PERAKENDE", "MAVI": "PERAKENDE",
+ "CCOLA": "GIDA", "AEFES": "GIDA", "ULKER": "GIDA", "TATGD": "GIDA", "BANVT": "GIDA", "PNSUT": "GIDA",
+ "KNFRT": "GIDA", "PETUN": "GIDA", "TUKAS": "GIDA", "ERSU": "GIDA", "PENGD": "GIDA",
+ # Enerji / altyapi
+ "AKSEN": "ENERJI", "ZOREN": "ENERJI", "AYGAZ": "ENERJI", "ENJSA": "ENERJI", "AKENR": "ENERJI", "ODAS": "ENERJI",
+ "AYEN": "ENERJI", "IPEKE": "MADEN", "KOZAL": "MADEN", "KOZAA": "MADEN", "TRCAS": "ENERJI",
+ # GYO / insaat
+ "EKGYO": "GYO", "ISGYO": "GYO", "TRGYO": "GYO", "ALGYO": "GYO", "SNGYO": "GYO", "OZKGY": "GYO", "HLGYO": "GYO",
+ "YKGYO": "GYO", "VKGYO": "GYO", "ENKAI": "INSAAT", "GOLTS": "INSAAT",
+ # Tekstil / diger sanayi
+ "YATAS": "DAYANIKLI", "KARTN": "KAGIT", "ALKA": "KAGIT", "OLMIP": "KAGIT", "SELEC": "SAGLIK", "DEVA": "SAGLIK",
+ "ECILC": "SAGLIK", "GEDZA": "DIGER", "KLMSN": "DAYANIKLI", "PARSN": "OTOMOTIV", "FMIZP": "OTOMOTIV",
+ "JANTS": "OTOMOTIV", "DITAS": "OTOMOTIV", "GOODY": "OTOMOTIV", "PRKME": "MADEN", "SODA": "KIMYA",
+ "KUTPO": "DIGER", "USAK": "DIGER", "IZMDC": "METAL", "BURCE": "METAL", "ERBOS": "METAL", "KCAER": "METAL",
+ "TMSN": "METAL", "BOLUC": "CIMENTO", "GOLDS": "DIGER", "MPARK": "SAGLIK", "DOCO": "ULASIM", "ULUSE": "GIDA",
+ "AFYON": "CIMENTO", "MRSHL": "KIMYA", "HURGZ": "DIGER", "IHLAS": "HOLDING", "IHEVA": "DAYANIKLI",
+ "NTGAZ": "ENERJI", "GSRAY": "SPOR", "FENER": "SPOR", "BJKAS": "SPOR", "TSPOR": "SPOR",
+ # Son 5 yilda halka acilan buyukler (kisa gecmis)
+ "ASTOR": "ENERJI", "KONTR": "ENERJI", "SMRTG": "ENERJI", "EUPWR": "ENERJI", "CWENE": "ENERJI", "MIATK": "TEKNOLOJI",
+ "GESAN": "ENERJI", "YEOTK": "ENERJI", "REEDR": "TEKNOLOJI", "KCAER2": "METAL", "TABGD": "GIDA", "BINHO": "HOLDING",
+ "ALFAS": "ENERJI", "QUAGR": "KIMYA", "PASEU": "ULASIM", "TUREX": "ULASIM", "AGROT": "GIDA", "OBAMS": "GIDA",
+ "CVKMD": "MADEN", "KTLEV": "FINANS", "MAGEN": "ENERJI", "BRYAT": "OTOMOTIV", "ENERY": "ENERJI", "GRSEL": "ULASIM",
+}
+SEKTOR.pop("KCAER2")
+
+ENDEKSLER = ["XU100.IS", "XU030.IS", "XBANK.IS", "XUSIN.IS", "XHOLD.IS", "XUTEK.IS"]
+DIS = ["USDTRY=X", "EURTRY=X", "^VIX", "SPY", "EEM", "TUR", "GC=F", "BZ=F"]

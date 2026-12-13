@@ -1,0 +1,40 @@
+name: Kripto izleme
+# Kripto kurallarını (BTC rejim kapısı, BTC+ETH 50 gün trend) haftada bir güncel veriyle yeniden sınar.
+# Sonuç: arastirma/kripto_algoritma/sonuclar/izle.md. Kurallar kötüleşirse iş kırmızı biter (GitHub e-posta gönderir).
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/kripto-izle.yml']
+  schedule:
+    - cron: '17 3 * * 0'     # Pazar 06:17 TR
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kripto-izle
+  cancel-in-progress: false
+jobs:
+  izle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Paketler
+        run: pip install -q yfinance pandas numpy
+      - name: Yeniden sına
+        id: izle
+        run: python arastirma/kripto_algoritma/izle.py
+        continue-on-error: true
+      - name: Sonucu kaydet
+        run: |
+          git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+          git add arastirma/kripto_algoritma/sonuclar && git commit -m "Kripto izleme: $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+      - name: Kötüleşme uyarısı
+        if: steps.izle.outcome == 'failure'
+        run: |
+          cat arastirma/kripto_algoritma/sonuclar/izle.md || true
+          echo "::error::Kripto kuralları kötüleşti ya da izleme çalışamadı; izle.md dosyasına bakın." && exit 1

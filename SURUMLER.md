@@ -1,0 +1,42 @@
+# Sürüm notları
+
+Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
+Yatırım tavsiyesi değildir.
+
+## 72 · Kırılım (2026-12-13)
+- **Büyük kırılım:** Uzun vade sekmesinde yeni "Büyük kırılım" alt sekmesi: bütün ABD piyasasında uzun yıllık formasyon kırılımları taranır. Yalnız bilgi olarak gösterilir, AL sinyali değildir.
+- **Şirket açıklamaları:** 9.880 ABD ve BIST şirketinin (606 BIST) ne iş yaptığı önceden toplandı; hisse sayfasındaki Şirket sekmesi artık neredeyse her hissede dolu. Kripto tanıtımları sonraki sürümde.
+- **ABD işlem listeleri sıkılaştı:** "Orta" puanlı kurulumlar listeye girmiyor; günlük ve haftalık listede "tetik bekliyor" kurulumları çıkarıldı. Sınamada haftalık +0,056R → +0,074R, aylık +0,20R → +0,24R.
+- **Uzun vade listesi yeni temel skorla:** "Makul fiyatlı büyüme" skoru (düşük değer/satış + gelir büyümesi). 70 üstü listeye girer, 40 altı çıkar. Sınamada iki dönemde de getiriyi sıraladı, eski skor sıralamadı. İlk çalışmada bazı eski üyeler çıkabilir.
+
+## 71 · Davet (2026-12-13)
+- **Üyelik:** Ayarlar → Üyeler'de "Kayıt için davet kodu gerekli" anahtarı ve "Davet kodu üret" düğmesi (XXX-XXX, paylaş). Açılınca yeni kayıt yalnız tek kişilik kodla olur, kodu olan onay beklemeden girer. Anahtar varsayılan kapalı; mevcut üyeler ve sahip etkilenmez.
+
+## 70 · Tek Telefon (2026-12-13)
+- **Üyelik:** Ayarlar → Üyeler'de "Her üyelik tek telefonda" anahtarı. Açılınca her üye son kullandığı telefona bağlanır; aynı üyelikle başka telefondan girilirse o telefon bekler, yönetici "Yeni telefona taşı" ile izin verir. Anahtar varsayılan kapalı, açılana kadar hiçbir şey değişmez. iPhone'da Safari ile ana ekran uygulaması ayrı telefon sayılır.
+
+## 69 · Sekme (2026-12-13)
+- **Hisse sayfası:** Hisseye hangi yoldan girilirse girilsin Şirket, Plan, Temel, Teknik, Analist ve Haberler sekmeleri görünür; verisi olmayan sekmede "veri yok" yazar. (Şirket açıklamalarının tüm hisselere yayılması ayrı bir işte, sonraki sürümde.)
+
+## 68 · Anahtar (2026-12-13)
+- **Üyelik düzeltmesi:** Telefonunda GitHub anahtarı kayıtlı olan uygulama sahibi artık üyelik ekranına takılmadan doğrudan girer (Pusula'da yönetici anahtarı olmayan sahip kayıt ekranında kalıyordu).
+
+## 67 · Pusula (2026-12-13)
+- **Görünüm:** TradingView/Midas havasında yeni yazı tipi, renkler ve başlıklar. Al/sat/tut uyarıları 6 rozete indi, grafik sade açılıyor (Detaylı düğmesiyle tam görünüm).
+- **ABD piyasa yönü:** Tepe/dip uyarısı artık büyüme-trend kuralından geliyor (S&P 500 200 günlük ortalamanın altında ve işsizlik 12 aylık ortalamasının üstündeyse "tepe, çık"). Görülmemiş yıllarda yıllık %8,3 / en derin düşüş −%34; önceki kural %7,6 / −%49.
+- **Kripto:** BTC 50 günlük ortalamanın altındayken kripto kurulumları ana listelerden çıkıp "Riskli" bölümüne geçer; Özet'te BTC/ETH tut/nakit kartı, satırlarda "50G ↑/↓" etiketi. Kapı kapalıyken Günlük/Haftalık/Aylık listelerin boş olması beklenen durumdur.
+- **BIST canlı fiyat:** Uygulama açıkken BIST fiyatları telefondan doğrudan TradingView'den 30 saniyede bir yenilenir (ücretsiz kaynaklar gibi ~15 dk gecikmeli); TradingView çalışmazsa seans boyunca dakikada bir güncellenen yedek bot devreye girer. Önceden fiyat 1,5 saate kadar bayat kalabiliyordu.
+- **Uzun vade grafiği:** ABD hisse detayında "Uzun" düğmesi: 1980'e uzanan aylık grafikte 5-40 yıllık çanak ve fincan-kulp formasyonları (kenar, dip, kırılım, hedef). Sınamada kırılım sonrası getiri sıradan aylardan iyi çıkmadığı için yalnız bilgi olarak gösterilir, AL sinyali değildir. BIST ve kriptoda henüz veri yok.
+- **Portföy:** Portföy ve alarmlar GitHub'a kendiliğinden gönderilir, düğmeye basmak gerekmez.
+- **Üyelik:** Kayıt ekranı açıldı. Yeni kullanıcı ad ve e-postayla bir kez üye olur; Ayarlar → Üyeler'de liste, onay ve kaldırma.
+- **Hız:** Yalnız arayüz değişen sürümler ~2 dakikada yayına çıkar (motor değişiklikleri yine tam analiz, ~1 saat).
+
+## 65 · Birlik (2026-12-12)
+- İlk birleşik sürüm: kolların işleri tek dalda toplandı.
+- **Portföy:** Kademeli alım, pozisyon kapatma ve gerçekleşen kâr/zarar, fiyat alarmı, yedek indir/yükle, gün sonu özeti; arka plan alarmlarında kaçan/tekrarlanan bildirim düzeltildi.
+- **Tasarım:** Kısa Özet, 5 sekmeli alt menü, sade Ayarlar ("Gelişmiş" bölümü), yeni sürüm uyarı bandı.
+- **BIST/Kripto:** BIST evreni TradingView'dan genişledi (625 hisse), KAP bildirimleri haber olarak geliyor, kripto listesinde kopya eleği düzeltildi.
+- **Motor:** Formasyonlara ikili dip ve TOBO eklendi (henüz ekranda gösterilmiyor); önbellek dosyalarının kaydedilmeme hatası düzeltildi.
+
+## 63 ve öncesi
+- Tek paket dönemi (Drive). Ayrıntı yok.

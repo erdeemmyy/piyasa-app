@@ -1,0 +1,77 @@
+{
+ "tarih": "2026-12-11",
+ "kaynak_issizlik": "önbellek",
+ "durum": "İÇERİDE KAL",
+ "tepe": false,
+ "dip": true,
+ "w": 1.0,
+ "kapanis": 7066.17,
+ "sma200": 7374.05,
+ "sma_uzaklik": -4.18,
+ "issizlik": 4.1,
+ "issizlik_ort12a": 4.27,
+ "gecisler": [
+  {
+   "tarih": "2023-10-25",
+   "durum": "cik"
+  },
+  {
+   "tarih": "2023-11-02",
+   "durum": "iceride"
+  },
+  {
+   "tarih": "2025-03-18",
+   "durum": "cik"
+  },
+  {
+   "tarih": "2025-03-24",
+   "durum": "iceride"
+  },
+  {
+   "tarih": "2025-03-26",
+   "durum": "cik"
+  },
+  {
+   "tarih": "2025-05-12",
+   "durum": "iceride"
+  },
+  {
+   "tarih": "2026-03-19",
+   "durum": "cik"
+  },
+  {
+   "tarih": "2026-04-08",
+   "durum": "iceride"
+  }
+ ],
+ "sinama": {
+  "donem": "2001-2026, S&P 500, görülmemiş yıllar",
+  "kural": {
+   "getiri": 8.3,
+   "dusus": -34,
+   "sharpe": 0.61
+  },
+  "onceki_kural": {
+   "getiri": 7.6,
+   "dusus": -49,
+   "sharpe": 0.5
+  },
+  "altut": {
+   "getiri": 6.7,
+   "dusus": -57,
+   "sharpe": 0.43
+  },
+  "yari1": {
+   "donem": "2001-2013",
+   "kural": 7.3,
+   "onceki": 4.7
+  },
+  "yari2": {
+   "donem": "2014-2026",
+   "kural": 9.3,
+   "onceki": 10.3
+  },
+  "notu": "Düşüşü belirgin azaltır; 2014-2026'da getiri önceki kuraldan ~1 puan düşük; ani çöküşlerde (2020) gecikmeli. Nasdaq, Dow, Russell 2000 ve 1950-2000'de de doğrulandı."
+ },
+ "olusturma": "2026-12-12 23:36 UTC"
+}

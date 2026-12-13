@@ -1,5 +1,5 @@
 // wl_status.py'nin birebir JS karşılığı: anlık fiyata göre net aksiyon -> [aksiyon, açıklama, renk]
-const G='#22C55E',R_='#F87171',O='#F59E0B',Gr='#94A3B8';
+const G='#22AB94',R_='#F23645',O='#F59E0B',Gr='#94A3B8';
 const f2=v=>v==null?'—':Number(v).toLocaleString((window.LOC||'tr-TR'),{minimumFractionDigits:2,maximumFractionDigits:2});
 const f1=v=>Number(v).toLocaleString((window.LOC||'tr-TR'),{minimumFractionDigits:1,maximumFractionDigits:1});
 const pc=(a,b)=>(a/b-1)*100;

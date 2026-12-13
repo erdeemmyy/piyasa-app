@@ -319,7 +319,7 @@ def _smooth_handle(x0, y0, x1, y1, x2, y2, n=60):
     return np.r_[xa, xb[1:]], np.r_[ya, yb[1:]]
 
 
-def plot_rounded(df, p, path="yuvarlak.png", title=None, pad=25):
+def plot_rounded(df, p, path="yuvarlak.png", title=None, pad=25, bilgi=None):
     """Fincan-kulp / çanak için ders kitabı tarzı çizim:
     - Kase: fiyata uydurulmuş yumuşak U eğrisi, içi hafif dolgulu
     - Kulp: kenardan kulp dibine ve kırılıma yumuşak eğri
@@ -382,6 +382,9 @@ def plot_rounded(df, p, path="yuvarlak.png", title=None, pad=25):
         ax.set_ylim(lo_, max(hi_, tgt + 0.06 * span))
     lo_, hi_ = ax.get_ylim()
     ax.set_ylim(min(lo_, yb - 0.2 * span), hi_)
+    if bilgi:
+        ax.text(0.01, 0.98, bilgi, transform=ax.transAxes, va="top", fontsize=8.5,
+                family="monospace", bbox=dict(boxstyle="round", fc="white", ec="#d0d7de"))
     fig.savefig(path, dpi=110, bbox_inches="tight")
     import matplotlib.pyplot as plt
     plt.close(fig)
@@ -395,3 +398,282 @@ def find_rounded(df, k=2.5, **kw):
     rbs = [r for r in rounding_bottom(df, pv)
            if all(r["sag"] < c["sol"] or r["sol"] > c["sag"] for c in cups)]
     return sorted(cups + rbs, key=lambda p: p["sol"])
+
+
+# ---------------------------------------------------------------------------
+# Boğa dönüş formasyonları: ikili dip ve TOBO (ters omuz-baş-omuz)
+# ---------------------------------------------------------------------------
+
+def double_bottoms(df, pivots, tol=0.03, min_gap=15, min_height=0.08, brk_buf=0.005,
+                   max_wait=60):
+    """İkili dip: L-H-L. Dipler ortalamalarının tol (%3) içinde, aralarında en az
+    min_gap mum, aradaki tepe diplerden en az %8 yukarıda (StockCharts %10 der;
+    büyük hisselerde %8 daha çok örnek verir). Kırılım: kapanış > ara tepe.
+    Hedef: tepe - dip yüksekliği kırılıma eklenir."""
+    cl, lo = df["Close"].values, df["Low"].values
+    out = []
+    for (i1, p1, t1), (i2, p2, t2), (i3, p3, t3) in zip(pivots, pivots[1:], pivots[2:]):
+        if (t1, t2, t3) != ("L", "H", "L"):
+            continue
+        if abs(p1 - p3) / ((p1 + p3) / 2) > tol or i3 - i1 < min_gap:
+            continue
+        base = max(p1, p3)
+        if (p2 - base) / base < min_height:
+            continue
+        level = p2 * (1 + brk_buf)
+        stop = min(p1, p3)
+        brk = None
+        for k in range(i3 + 1, min(len(df), i3 + max_wait + 1)):
+            if lo[k] < stop * 0.99:
+                break                                   # ikinci dip kırıldı, geçersiz
+            if cl[k] > level:
+                brk = k
+                break
+        else:
+            if len(df) - 1 > i3 + max_wait:
+                continue
+        if brk is None and (lo[i3 + 1:] < stop * 0.99).any():
+            continue
+        out.append(dict(tip="İkili dip", sol=i1, sag=i3, noktalar=[(i1, p1), (i2, p2), (i3, p3)],
+                        kenar=p2, dip_fiyat=stop, stop=stop, hedef=p2 + (p2 - stop),
+                        durum="teyit" if brk is not None else "oluşuyor", kirilim_idx=brk))
+    return out
+
+
+def inverse_head_shoulders(df, pivots, tol=0.04, brk_buf=0.005, max_wait=60):
+    """TOBO: L-H-L-H-L; baş en düşük, omuzlar ortalamalarının tol (%4) içinde,
+    boyun çizgisi iki ara tepeden geçer. Kırılım: kapanış > boyun çizgisi.
+    Akademik tanım %1,5 der; gerçek veride neredeyse hiç örnek çıkmadığı için
+    %4 kullanıldı. Hedef: baş-boyun yüksekliği kırılıma eklenir."""
+    cl, lo = df["Close"].values, df["Low"].values
+    out = []
+    for s in range(len(pivots) - 4):
+        seq = pivots[s:s + 5]
+        if [x[2] for x in seq] != ["L", "H", "L", "H", "L"]:
+            continue
+        (a, ls, _), (b, n1, _), (c, hd, _), (d, n2, _), (e, rs, _) = seq
+        if not (hd < ls and hd < rs and abs(ls - rs) / ((ls + rs) / 2) <= tol):
+            continue
+        if abs(n1 - n2) / ((n1 + n2) / 2) > 2 * tol:
+            continue
+        slope = (n2 - n1) / (d - b)
+        neck = lambda i: n1 + slope * (i - b)
+        height = neck(c) - hd
+        brk = None
+        for k in range(e + 1, min(len(df), e + max_wait + 1)):
+            if lo[k] < hd:
+                break
+            if cl[k] > neck(k) * (1 + brk_buf):
+                brk = k
+                break
+        else:
+            if len(df) - 1 > e + max_wait:
+                continue
+        if brk is None and (lo[e + 1:] < hd).any():
+            continue
+        lvl = neck(brk if brk is not None else len(df) - 1)
+        out.append(dict(tip="TOBO", sol=a, sag=e, noktalar=[(x[0], x[1]) for x in seq],
+                        boyun=(b, n1, d, n2), kenar=lvl, dip_fiyat=hd, stop=rs,
+                        hedef=lvl + height, durum="teyit" if brk is not None else "oluşuyor",
+                        kirilim_idx=brk))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Teyit göstergeleri (hacim, göreli güç, trend) ve puanlama
+# ---------------------------------------------------------------------------
+
+def teyit_gostergeleri(df, i, spy=None):
+    """i. mumdaki (sadece geçmiş veriyle) teyit göstergeleri.
+    hacim_kuruma : son 10 gün ort. hacim / 50 gün ort. hacim (<0,8 kuruma)
+    kirilim_hacmi: i. gün hacmi / 50 gün ort. hacim
+    yukari_asagi : son 50 günde yükselen günlerin hacmi / düşen günlerin hacmi
+    zirve_orani  : kapanış / 52 hafta en yüksek (George-Hwang)
+    getiri_6a    : 126 günlük getiri; spy verilirse SPY'ye göre fark
+    trend_sablonu: Minervini trend şablonunun 7 fiyat koşulundan kaçı sağlanıyor"""
+    c, v = df["Close"], df["Volume"]
+    c_, v_ = c.iloc[:i + 1], v.iloc[:i + 1]
+    v50 = v_.iloc[-51:-1].mean()
+    out = dict(
+        hacim_kuruma=float(v_.iloc[-10:].mean() / v50) if v50 else np.nan,
+        kirilim_hacmi=float(v_.iloc[-1] / v50) if v50 else np.nan)
+    d = c_.diff().iloc[-50:]
+    vv = v_.iloc[-50:]
+    dn = vv[d < 0].sum()
+    out["yukari_asagi"] = float(vv[d > 0].sum() / dn) if dn else np.nan
+    hi52, lo52 = c_.iloc[-252:].max(), c_.iloc[-252:].min()
+    px = c_.iloc[-1]
+    out["zirve_orani"] = float(px / hi52)
+    r6 = px / c_.iloc[-127] - 1 if len(c_) > 127 else np.nan
+    if spy is not None and len(c_) > 127:
+        s = spy.loc[:c_.index[-1]]
+        r6 -= s.iloc[-1] / s.iloc[-127] - 1
+    out["getiri_6a"] = float(r6)
+    m50, m150, m200 = (c_.iloc[-n:].mean() for n in (50, 150, 200))
+    m200_eski = c_.iloc[-220:-20].mean()
+    kosul = [px > m150 and px > m200, m150 > m200, m200 > m200_eski,
+             m50 > m150 and m50 > m200, px > m50, px >= 1.25 * lo52, px >= 0.75 * hi52]
+    out["trend_sablonu"] = int(sum(kosul))
+    return out
+
+
+def bull_patterns(df, k=2.5):
+    """Tüm boğa formasyonları (fincan-kulp, çanak, ikili dip, TOBO)."""
+    pv = zigzag(df, k=k)
+    return (cup_with_handle(df, pv) + rounding_bottom(df, pv)
+            + double_bottoms(df, pv) + inverse_head_shoulders(df, pv))
+
+
+def plot_bull(df, p, path, title=None, pad=30, bilgi=None):
+    """Her boğa formasyonu için ders kitabı tarzı çizim. Fincan/çanak için
+    plot_rounded; ikili dip ve TOBO için pivotları birleştiren kalın çizgi,
+    kesikli boyun çizgisi, kırılım halkası, hedef oku ve kırmızı stop çizgisi."""
+    import mplfinance as mpf
+    import matplotlib.pyplot as plt
+    if p["tip"] in ("Fincan-kulp", "Çanak"):
+        return plot_rounded(df, p, path, title=title, pad=pad, bilgi=bilgi)
+    k = p["kirilim_idx"]
+    last = len(df) - 1
+    s = max(0, p["sol"] - pad)
+    e = min(len(df), max(p["sag"], k or 0, last if k is None else 0) + pad)
+    sub = df.iloc[s:e]
+    teyit = p["durum"] == "teyit"
+    main = "#1a7f37" if teyit else "#9a6700"
+    mc = mpf.make_marketcolors(up="#9fd3b0", down="#f2a7a7", edge="inherit",
+                               wick="#b0b0b0", volume={"up": "#cfe8d7", "down": "#f6d0d0"})
+    style = mpf.make_mpf_style(base_mpf_style="yahoo", marketcolors=mc,
+                               gridstyle=":", gridcolor="#eaeef2")
+    fig, axes = mpf.plot(sub, type="candle", volume=True, style=style, figsize=(12, 6.5),
+                         returnfig=True, title=title or f'{p["tip"]} ({p["durum"]})')
+    ax = axes[0]
+    off = lambda x: np.asarray(x, dtype=float) - s
+    pts = p["noktalar"]
+    xs = [x for x, _ in pts]; ys = [y for _, y in pts]
+    lab = dict(fontsize=9, ha="center", color="#24292f",
+               bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#d0d7de", lw=0.8))
+    span = max(ys) - min(ys)
+    names = {"İkili dip": ["Dip 1", "Tepe", "Dip 2"], "İkili tepe": ["Tepe 1", "Dip", "Tepe 2"]
+             }.get(p["tip"], ["Sol omuz", "", "Baş", "", "Sağ omuz"])
+    short = p.get("yon") == "short"
+    if short:
+        main = "#cf222e" if teyit else "#bc4c00"
+    sgn = 1 if short else -1
+    for (x, y), nm in zip(pts, names):
+        if nm and nm not in ("Tepe", "Dip"):
+            ax.annotate(nm, (off(x), y), (off(x), y + sgn * 0.12 * span), **lab)
+    ax.plot(off(xs), ys, color=main, lw=3, solid_joinstyle="round", zorder=5)
+    # boyun çizgisi
+    x_end = (k if k is not None else last) + 8
+    if p["tip"] in ("TOBO", "OBO"):
+        b, n1, d, n2 = p["boyun"]
+        sl = (n2 - n1) / (d - b)
+        xx = np.array([b, min(last, x_end)])
+        ax.plot(off(xx), n1 + sl * (xx - b), color="#1f6feb", ls=(0, (6, 4)), lw=1.6, zorder=4)
+    else:
+        ax.hlines(p["kenar"], off(pts[1][0]), off(min(last, x_end)), colors="#1f6feb",
+                  linestyles=(0, (6, 4)), lw=1.6, zorder=4)
+    ax.text(off(min(last, x_end)), p["kenar"], " Boyun / kırılım\n", color="#1f6feb",
+            va="center", fontsize=9)
+    stop = p["stop"]
+    ax.hlines(stop, off(p["sag"]), off(min(last, x_end)), colors="#cf222e", lw=1.2,
+              linestyles=(0, (2, 2)))
+    ax.text(off(min(last, x_end)), stop, f" Stop {stop:.2f}", color="#cf222e", va="center", fontsize=9)
+    xa = k if k is not None else last
+    ya = p["kenar"]
+    if k is not None:
+        ax.plot(off(k), ya, "o", ms=9, mfc="white", mec=main, mew=2.2, zorder=6)
+    ax.annotate("", (off(xa), p["hedef"]), (off(xa), ya),
+                arrowprops=dict(arrowstyle="-|>", color=main, lw=1.6, linestyle=(0, (3, 3))))
+    ax.hlines(p["hedef"], off(xa) - 3, off(min(last, xa + 15)), colors=main, lw=1.6)
+    ax.text(off(min(last, xa + 15)), p["hedef"], f' Hedef {p["hedef"]:.2f}', color=main,
+            va="center", fontsize=9)
+    lo_, hi_ = ax.get_ylim()
+    ax.set_ylim(min(lo_, min(ys) - 0.2 * span, stop * 0.98, p["hedef"] * 0.98),
+                max(hi_, max(ys) + 0.2 * span, stop * 1.02, p["hedef"] * 1.02))
+    if bilgi:
+        yb_, va_ = (0.02, "bottom") if short else (0.98, "top")
+        ax.text(0.01, yb_, bilgi, transform=ax.transAxes, va=va_, fontsize=8.5,
+                family="monospace", bbox=dict(boxstyle="round", fc="white", ec="#d0d7de"))
+    fig.savefig(path, dpi=110, bbox_inches="tight")
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------------------
+# Ayı (short) formasyonları: ikili tepe ve OBO, kırılım/stop/hedef ile
+# ---------------------------------------------------------------------------
+
+def double_tops_bear(df, pivots, tol=0.03, min_gap=15, min_depth=0.08, brk_buf=0.005,
+                     max_wait=60):
+    """İkili tepe (short): H-L-H. Tepeler ortalamalarının %3'ü içinde, aralarında en az
+    15 mum, aradaki dip tepelerden en az %8 aşağıda. Kırılım: kapanış < ara dip.
+    Stop: tepelerin en yükseği. Hedef: ara dip - (tepe - dip)."""
+    cl, hi = df["Close"].values, df["High"].values
+    out = []
+    for (i1, p1, t1), (i2, p2, t2), (i3, p3, t3) in zip(pivots, pivots[1:], pivots[2:]):
+        if (t1, t2, t3) != ("H", "L", "H"):
+            continue
+        if abs(p1 - p3) / ((p1 + p3) / 2) > tol or i3 - i1 < min_gap:
+            continue
+        top = min(p1, p3)
+        if (top - p2) / top < min_depth:
+            continue
+        level = p2 * (1 - brk_buf)
+        stop = max(p1, p3)
+        brk = None
+        for k in range(i3 + 1, min(len(df), i3 + max_wait + 1)):
+            if hi[k] > stop * 1.01:
+                break
+            if cl[k] < level:
+                brk = k
+                break
+        else:
+            if len(df) - 1 > i3 + max_wait:
+                continue
+        if brk is None and (hi[i3 + 1:] > stop * 1.01).any():
+            continue
+        out.append(dict(tip="İkili tepe", yon="short", sol=i1, sag=i3,
+                        noktalar=[(i1, p1), (i2, p2), (i3, p3)], kenar=p2, stop=stop,
+                        hedef=p2 - (stop - p2), durum="teyit" if brk is not None else "oluşuyor",
+                        kirilim_idx=brk))
+    return out
+
+
+def head_shoulders_bear(df, pivots, tol=0.04, brk_buf=0.005, max_wait=60):
+    """OBO (short): H-L-H-L-H; baş en yüksek, omuzlar %4 içinde, boyun iki ara dipten
+    geçer. Kırılım: kapanış < boyun. Stop: sağ omuz. Hedef: boyun - (baş - boyun)."""
+    cl, hi = df["Close"].values, df["High"].values
+    out = []
+    for s in range(len(pivots) - 4):
+        seq = pivots[s:s + 5]
+        if [x[2] for x in seq] != ["H", "L", "H", "L", "H"]:
+            continue
+        (a, ls, _), (b, n1, _), (c, hd, _), (d, n2, _), (e, rs, _) = seq
+        if not (hd > ls and hd > rs and abs(ls - rs) / ((ls + rs) / 2) <= tol):
+            continue
+        if abs(n1 - n2) / ((n1 + n2) / 2) > 2 * tol:
+            continue
+        slope = (n2 - n1) / (d - b)
+        neck = lambda i: n1 + slope * (i - b)
+        height = hd - neck(c)
+        brk = None
+        for k in range(e + 1, min(len(df), e + max_wait + 1)):
+            if hi[k] > hd:
+                break
+            if cl[k] < neck(k) * (1 - brk_buf):
+                brk = k
+                break
+        else:
+            if len(df) - 1 > e + max_wait:
+                continue
+        if brk is None and (hi[e + 1:] > hd).any():
+            continue
+        lvl = neck(brk if brk is not None else len(df) - 1)
+        out.append(dict(tip="OBO", yon="short", sol=a, sag=e, noktalar=[(x[0], x[1]) for x in seq],
+                        boyun=(b, n1, d, n2), kenar=lvl, stop=rs, hedef=lvl - height,
+                        durum="teyit" if brk is not None else "oluşuyor", kirilim_idx=brk))
+    return out
+
+
+def bear_patterns(df, k=2.5):
+    pv = zigzag(df, k=k)
+    return double_tops_bear(df, pv) + head_shoulders_bear(df, pv)
