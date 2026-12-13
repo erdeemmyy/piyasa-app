@@ -1,0 +1,7 @@
+gunluk_5y.pkl
+saatlik_2y.pkl
+sec_facts.pkl
+fiyat_8y.pkl
+*.csv
+__pycache__/
+ohlc_8y.pkl

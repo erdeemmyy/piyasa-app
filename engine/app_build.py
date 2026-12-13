@@ -37,10 +37,13 @@ for t,r in R.items():
         s,fd=fscore(F.get(t),r['price']) if (t not in ETF and r['src'] not in ('etf','makro')) else (np.nan,{})
         r['fs'],r['fd']=s,fd
     except Exception as e: print('hata',t,e); continue
+try:
+    import temel2; temel2.hesapla(R)      # temel skor v2 (makul fiyatlı büyüme); uzun vade listesi bunu kullanır — Motor-ABD sınaması 13 Ara 2026
+except Exception as e: print('temel skor v2 hesaplanamadı',type(e).__name__,e)
 for t,r in R.items():
     if 'fd' not in r: continue
     if r['src']=='etf' and r['cls'] not in LONGCATS: continue
-    tech=r['tscore']; fs=r['fs'] if pd.notna(r['fs']) else tech; a=WS.general(r,r['price'])[0]; mt=r['ts']['mtf']['score']
+    tech=r['tscore']; fs=r['fs2'] if r.get('fs2') is not None else (r['fs'] if pd.notna(r['fs']) else tech);   # puanda temel skor v2 öncelikli (eski fscore sınamada getiriyi sıralamadı) a=WS.general(r,r['price'])[0]; mt=r['ts']['mtf']['score']
     if r['cls'] in SHORTCAT:
         aS=100 if a.startswith(('SHORT','SAT')) else 60 if a.startswith(('BEKLE','DİKKAT','ALMA')) else 40 if a.startswith('KÂR') else 0
         opp=(0.5*min(100,r['swing']['rr']*25)+0.5*aS) if r['swing'] else aS
@@ -52,7 +55,7 @@ for t,r in R.items():
     d=r['fd']; q=r['pattern']; up=(max([x for x,_ in r['sells']]+[r['price']])/r['price']-1)*100 if r['sells'] else 0
     bear=any(p.get('bull') is False for p in r['pats']); bullset=r['cls'] in LONGCATS or any(p.get('bull') is True for p in r['pats'])
     risk=bool(r['src'] not in ('etf','makro') and t not in ETF and not bear and bullset and (r['atrp']>=4 or (pd.notna(d.get('mcap',np.nan)) and d['mcap']<25e9)) and pd.notna(d.get('yoy',np.nan)) and d['yoy']>=25 and up>=30)
-    row=dict(t=t,src=r['src'],sector=r.get('sector',''),under=r.get('under',''),cls=r['cls'],puan=puan,mtf=r['ts']['mtf'],tscore=tech,fs=r['fs'],
+    row=dict(t=t,src=r['src'],sector=r.get('sector',''),under=r.get('under',''),cls=r['cls'],puan=puan,mtf=r['ts']['mtf'],tscore=tech,fs=r['fs'],fs2=r.get('fs2'),
              close=r['price'],chg1=r['chg1'],chg5=r['chg5'],rsi=r['rsi'],wtrend=r['wtrend'],risk=risk,
              pattern=dict(name=q['name'],bull=q.get('bull'),trigger=q.get('trigger'),target=q.get('target'),stop=q.get('stop')) if q else None,
              swing=r['swing'],buys=r['buys'],sells=r['sells'],stop=r['stop'],poc=(r['ts']['vp'] or {}).get('poc'),
@@ -115,10 +118,11 @@ TRADE_TEST=dict(tarih='2026-12-09',n=38095,hisse=535,donem='Ara 2022 – Eki 202
     bant={b[1]:dict(R=b[2],kazan=b[3]) for b in BANT})
 # Pencere bazında sınama (uygulamadaki filtrelerle: en az hedef, zayıf bant yok; yalnızca alım). kazan = maliyet sonrası artıda kapanan işlem oranı.
 #   günlük: 1 saatlik mum, giriş sonrası 3 işlem günü, 219 hisse.  haftalık: 4 saatlik mum, 10 işlem günü, 219 hisse.  aylık: günlük mum, 40 işlem günü, 535 hisse.
+# 13 Ara 2026 Motor-ABD yeniden sınaması (engine/sinama_abd/kisa_sinama.py), uygulamadaki filtrelerle: 'orta'/'zayıf' bant yok, günlük/haftalıkta 'Tetik bekliyor' yok.
 TRADE_TEST['pencere']=dict(
-    gunluk=dict(n=16295,hisse=219,donem='Mar 2024 – Ara 2026',R=-0.003,kazan=0.434,h1=0.256,h2=0.080,stop=0.368,yil={'2024':-0.03,'2025':-0.004,'2026':0.022}),
-    haftalik=dict(n=9484,hisse=219,donem='Ağu 2024 – Kas 2026',R=0.082,kazan=0.462,h1=0.285,h2=0.097,stop=0.369,yil={'2024':-0.017,'2025':0.129,'2026':0.065}),
-    aylik=dict(n=16493,hisse=535,donem='Ara 2022 – Eki 2026',R=0.223,kazan=0.439,h1=0.423,h2=0.218,stop=0.483,yil={'2023':0.155,'2024':0.245,'2025':0.321,'2026':0.151}))
+    gunluk=dict(n=21154,hisse=495,donem='Şub 2024 – Ara 2026',R=-0.002,kazan=0.47,h1=0.218,h2=0.053,stop=0.28,yil={'2024': -0.025, '2025': 0.019, '2026': -0.005}),
+    haftalik=dict(n=16758,hisse=488,donem='Nis 2024 – Kas 2026',R=0.074,kazan=0.489,h1=0.286,h2=0.094,stop=0.342,yil={'2024': 0.033, '2025': 0.12, '2026': 0.048}),
+    aylik=dict(n=2492,hisse=427,donem='Şub 2023 – Eki 2026',R=0.237,kazan=0.511,h1=0.431,h2=0.226,stop=0.427,yil={'2023': 0.194, '2024': 0.202, '2025': 0.332, '2026': 0.187}))
 MIN_STOP_GUNLUK=0.027     # 1 saatlik kurulumlarda stop %2,7'den yakınsa maliyet kazancı yiyor (sınamada üç yılda da ekside)
 def _beklenti(s_,df,dd,atrp,gunluk):
     """Alım kurulumu için sınamaya dayalı beklenen R ve bant."""
@@ -185,7 +189,8 @@ for t,r in R.items():
             if r['src'] in ('izleme','tarama'):
                 if s_['side']=='SHORT': continue                      # sınamada açığa satış kurulumları her yıl zarar etti
                 e_,b_,ned_=_beklenti(s_,df,dd,r['atrp'],win=='aylik')
-                if b_[1]=='zayıf': continue                           # sınamada beklentisi sıfıra yakın
+                if b_[1] in ('zayıf','orta'): continue                # sınamada beklentisi sıfıra yakın; 'orta' bant da üç pencerede, iki dönemde ortalamayı düşürdü (Motor-ABD sınaması, 12 Ara 2026)
+                if win!='aylik' and s_['type']=='Tetik bekliyor': continue   # 1s/4s 'tetik bekliyor' kurulumları iki dönemde de başa baş/ekside (−0,05R / −0,01R)
                 s_['eski_puan']=s_['score']; s_['score']=float(round(50+150*(e_-BEKLENTI0)+min(s_['rr'],4)))
                 s_['expR']=float(e_); s_['bant']=b_[1]
                 if win=='gunluk' and abs(s_['entry']-s_['stop'])/s_['entry']<MIN_STOP_GUNLUK: continue
@@ -239,9 +244,9 @@ for t,m in LT['members'].items():
     if not r: continue
     d=r.get('fd') or {}; e=EXT.get(t) or {}; f=F.get(t) or {}
     ltm.append(dict(t=t,src=r['src'],cls=r['cls'],close=r['price'],added=m['added'],price_add=m['price_add'],zones=m['zones'],targets=m['targets'],stop=m['stop'],why=m['why'],
-                    fs=r.get('fs'),tscore=r['tscore'],mtf=r['ts']['mtf'],yoy=d.get('yoy'),om=d.get('om'),gm=d.get('gm'),pe=d.get('pe'),ps=d.get('ps'),pfcf=d.get('pfcf'),mcap=d.get('mcap'),
+                    fs=r.get('fs'),fs2=r.get('fs2'),tscore=r['tscore'],mtf=r['ts']['mtf'],yoy=d.get('yoy'),om=d.get('om'),gm=d.get('gm'),pe=d.get('pe'),ps=d.get('ps'),pfcf=d.get('pfcf'),mcap=d.get('mcap'),
                     fpe=e.get('fpe'),pt=e.get('pt'),cons=e.get('cons'),n=e.get('n'),fsrc=f.get('src')))
-ltm.sort(key=lambda x:-(x['fs'] or 0))
+ltm.sort(key=lambda x:-(x['fs2'] if x.get('fs2') is not None else (x['fs'] or 0)))
 riskl=[x for x in rows if x.get('risk')]
 qq=D['QQQ'].dropna(); qq=qq[qq.index<CUT]
 regime=dict(qqq=qq.Close.iloc[-1],s50=qq.Close.rolling(50).mean().iloc[-1],s200=qq.Close.rolling(200).mean().iloc[-1])
