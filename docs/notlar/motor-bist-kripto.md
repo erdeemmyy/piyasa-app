@@ -103,6 +103,20 @@ erdem: "Hangi yöntem bana daha çok para kazandıracaksa onu seçelim" → sın
 - **Geri alma şartı:** üstünlük çoğunlukla 2017–2025'ten geliyor. Düzenli sınamada (bist_temel_sinama.py) kalite seçimi likit BIST'in gerisine düşerse eski kurala (`longterm.py`, kademe şartı Motor-ABD'nin `kademe_sart` parametresiyle) dönülecek.
 - Tasarım için: BIST `summary.longterm` üyelerinde yeni `kal` alanı (kalite skoru 0–100) ve `longterm.kural='kalite'` var; liste kaliteye göre sıralı. Ekranda "Temel skor" yerine BIST'te "Kalite" göstermek doğru olur.
 
+## 3f. GYO düzeltmesi sınaması (13 Aralık 2026)
+
+58 GYO (kod sonu GYO/GY ya da adı "gayrimenkul yatırım"). 2009–2025, trend şartlı, yıllık bileşik (kalite seçimi düzeltmesiz %14,5; likit BIST %11,0):
+| Düzeltme | Yıllık | En kötü yıl | Seçimde GYO payı | Düzeltmesizi geçtiği yıl |
+|---|---|---|---|---|
+| Yok (bugünkü) | %14,5 | −21,6 | %16 | – |
+| GYO'da nakit ölçüleri (işletme nakit akışı/özkaynak) | %14,6 | −21,9 | %11 | 8/17 |
+| GYO'lar kendi içinde sıralanır | %15,2 | −19,9 | %11 | 10/17 |
+| GYO hariç | %15,2 | −21,8 | %0 | 10/17 |
+| Değer artışı kârdan ayıklanır | sınanamadı: İş Yatırım özet tablosunda ayrı satır yok (hepsi 0) |
+Farklar küçük (+0,1…+0,7 puan/yıl), yılların yarısında öne geçiyor → net iyi değil, erdem'e soruldu. Kod hazır: `longterm_bist.GYO_MOD` ('yok' | 'nakit' | 'ayri' | 'haric'), varsayılan 'yok'.
+Canlı liste (13 Ara): yok 17 hisse / 6 GYO (RYGYO, KRGYO, MHRGY, AKSGY, ADGYO, ZRGYO) · ayri 14 / 3 GYO (KRGYO, ADGYO, DZGYO; çıkan RYGYO, MHRGY, AKSGY, ZRGYO) · nakit 16 / 4 GYO (KRGYO, ADGYO, DZGYO, RYGYO; + KRONT) · haric 13 / 0 GYO (+ KRONT, MPARK).
+İş Yatırım verisi artık dalda: `engine/arastirma/isy_mali.csv` (607 şirket, 2007–2025).
+
 ## 4. Diğer kollara notlar
 
 - **Koordinatör:** A senin dalında. B ve D'nin kalıcı önbelleği (bist_evren.json, all_syms.json) A'ya bağlı. Yeni dosya `engine/bist_kaynak.py` pakete girmeli; yeni pip bağımlılığı yok (requests zaten var). Bu daldaki değişiklikler yalnız pazar.py, piyasa2.py, bist_kaynak.py ve bu not.

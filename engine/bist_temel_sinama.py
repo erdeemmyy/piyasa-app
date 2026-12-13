@@ -47,6 +47,10 @@ def mevcut(r,mcap):
 def main(fn):
     import yfinance as yf
     M=pd.read_csv(fn); M=M.sort_values(['t','yil'])
+    import re, bist_kaynak
+    AD=bist_kaynak.tv_evren()
+    GYO={t for t,a in AD.items() if re.search(r'(GYO|GY)\.IS$',t) or re.search(r'(?i)gayr[iı]menkul yat',a or '')}
+    print('GYO sayısı:',len(GYO))
     M['yoy']=M.groupby('t').rev.pct_change()*100
     cap_son=M.dropna(subset=['cap']).groupby('t').cap.last()
     T=sorted(set(M.t)&set(cap_son.index)); print('şirket:',len(T),'· yıl aralığı',int(M.yil.min()),'–',int(M.yil.max()))
@@ -108,7 +112,8 @@ def main(fn):
             r=Mi.loc[(t,Y-1)]; mcap=cap_son[t]*float(p.iloc[-1])
             s0,k0,k1=mevcut(r,mcap)
             eq=r['equity']; ast=r['assets']
-            rows.append(dict(t=t,fs=s0,sec_mevcut=k0,sec_mevcut_deg=k1,
+            yag=r['yag'] if 'yag' in r and r['yag']==r['yag'] else 0.0; nia=r['ni']-yag if r['ni']==r['ni'] else np.nan
+            rows.append(dict(t=t,gyo=t in GYO,ocfe=r['ocf']/eq if eq==eq and eq>0 and r['ocf']==r['ocf'] else np.nan,roea=nia/eq if eq==eq and eq>0 else np.nan,yagp=yag/r['ni'] if r['ni']==r['ni'] and r['ni']>0 else np.nan,fs=s0,sec_mevcut=k0,sec_mevcut_deg=k1,
                 roe=r['ni']/eq if eq==eq and eq>0 else np.nan, om=r['op']/r['rev'] if r['rev']==r['rev'] and r['rev']>0 and r['op']==r['op'] else np.nan,
                 fcfa=r['fcf']/ast if ast==ast and ast>0 else np.nan, de=-(r['findebt']/eq) if eq==eq and eq>0 and r['findebt']==r['findebt'] else np.nan,
                 ey=r['ni']/mcap if mcap>0 else np.nan, bp=eq/mcap if mcap>0 and eq==eq else np.nan, fy=r['fcf']/mcap if mcap>0 else np.nan,
@@ -119,19 +124,29 @@ def main(fn):
             D[c_]=D[c_].replace([np.inf,-np.inf],np.nan)
             if c_ in ('ey','fy','bp'): D.loc[D[c_].abs()>5,c_]=np.nan
             D['p_'+c_]=D[c_].rank(pct=True)*100
-        D['kal']=D[['p_roe','p_om','p_fcfa','p_de']].mean(axis=1); D['deg']=D[['p_ey','p_bp','p_fy']].mean(axis=1); D['kf']=D[['p_roe','p_om','p_fcfa','p_de','p_ey','p_bp','p_fy']].mean(axis=1)
-        for sk in ('kf','kal','deg'): D['sec_'+sk]=D[sk]>=D[sk].quantile(0.8)
+        for c_ in ('ocfe','roea'): D[c_]=D[c_].replace([np.inf,-np.inf],np.nan); D['p_'+c_]=D[c_].rank(pct=True)*100
+        D['kal']=D[['p_roe','p_om','p_fcfa','p_de']].mean(axis=1)
+        # GYO düzeltmeleri: V1 nakit (GYO'da özkaynak kârlılığı ve marj yerine işletme nakit akışı/özkaynak), V3 GYO'lar kendi içinde (nakit ölçüleriyle) sıralanır, V4 değer artışı kârdan ayıklanır
+        D['kal_nakit']=np.where(D.gyo,D[['p_ocfe','p_fcfa','p_de']].mean(axis=1),D.kal)
+        D['kal_yag']=np.where(D.gyo,D[['p_roea','p_om','p_fcfa','p_de']].mean(axis=1),D.kal)
+        g=D.gyo
+        D['kal_ayri']=D.kal.rank(pct=True)*100
+        if g.sum()>=5: D.loc[g,'kal_ayri']=D.loc[g,['ocfe','fcfa','de']].rank(pct=True).mean(axis=1).rank(pct=True)*100
+        D['kal_haric']=np.where(D.gyo,-1,D.kal); D['deg']=D[['p_ey','p_bp','p_fy']].mean(axis=1); D['kf']=D[['p_roe','p_om','p_fcfa','p_de','p_ey','p_bp','p_fy']].mean(axis=1)
+        for sk in ('kf','kal','deg','kal_nakit','kal_yag','kal_ayri'): D['sec_'+sk]=D[sk]>=D[sk].quantile(0.8)
+        D['sec_kal_haric']=(~D.gyo)&(D.kal>=D.loc[~D.gyo,'kal'].quantile(0.8))
         D['q']=pd.qcut(D.kf.rank(method='first'),5,labels=False)+1
         x=dict(yil=Y,bitis=str(b.date()),n=len(D),evren=D.r.mean(),evren_tr=D[D.trend].r.mean())
-        for sk in SEC:
+        for sk in SEC+('kal_nakit','kal_yag','kal_ayri','kal_haric'):
             s_=D[D['sec_'+sk]]; st=s_[s_.trend]
+            x[sk+'_gyo']=float(st.gyo.mean()*100) if len(st) else np.nan
             x[sk]=s_.r.mean() if len(s_) else np.nan; x[sk+'_tr']=st.r.mean() if len(st) else np.nan; x[sk+'_n']=len(st)
         for q in range(1,6): x[f'Q{q}']=D[D.q==q].r.mean()
         for sk in ('mevcut','kal','kf'):
             L=list(D[D['sec_'+sk]].t)
             if not L: continue
             for ad,kw in ZAMAN.items(): x[f'{sk}:{ad}']=sim(L,o,b,**kw)
-        x['rejim_acik']=bool(REJ.loc[o])
+        x['rejim_acik']=bool(REJ.loc[o]); x['gyo_yag_ort']=float(D[D.gyo].yagp.median()) if D.gyo.any() else np.nan
         S.append(x); ADAY.append(D.assign(yil=Y))
     S=pd.DataFrame(S); pd.set_option('display.width',300); pd.set_option('display.max_columns',50)
     print('\nUSD getiri %, eşit ağırlık. _tr: uzun vade trend şartıyla (asıl karşılaştırma); _n: trend şartlı seçilen hisse sayısı')
@@ -146,6 +161,10 @@ def main(fn):
         print('  %s > mevcut_tr: %d/%d yıl · > evren_tr: %d/%d · ilk yarı fark %.1f · ikinci yarı fark %.1f'%(c,(tam[c]>tam.mevcut_tr).sum(),len(tam),(tam[c]>tam.evren_tr).sum(),len(tam),
               (tam[c]-tam.evren_tr)[tam.yil<=2016].mean(),(tam[c]-tam.evren_tr)[tam.yil>2016].mean()))
     print('  Q5 > Q1: %d/%d yıl'%((tam.Q5>tam.Q1).sum(),len(tam)))
+    print('\nGYO düzeltmeleri (trend şartlı, tam yıllar):')
+    for c in ('kal','kal_nakit','kal_yag','kal_ayri','kal_haric'):
+        o_=ozet(c+'_tr'); print('  ',c.ljust(11),o_,'· seçimde GYO payı %%%.0f'%tam[c+'_gyo'].mean(),'· > kal: %d/%d yıl'%((tam[c+'_tr']>tam.kal_tr).sum(),len(tam)),'· ilk yarı evrene fark %.1f · ikinci yarı %.1f'%((tam[c+'_tr']-tam.evren_tr)[tam.yil<=2016].mean(),(tam[c+'_tr']-tam.evren_tr)[tam.yil>2016].mean()))
+    print('  GYO\'larda değer artışı / net kâr medyanı (yıllara göre):',tam.set_index('yil').gyo_yag_ort.round(2).to_dict())
     print('\nZamanlama kurguları (tam yıllar; ort = yıllık ortalama, yillik = bileşik):')
     for sk in ('mevcut','kal','kf'):
         for ad in ZAMAN:

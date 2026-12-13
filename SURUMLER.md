@@ -3,6 +3,15 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 85 · Yol Gösterici (2026-12-13)
+- **Portföy:** Her pozisyon için günlük yönlendirme: STOP ÇEK / TUT / DİKKAT / SÜRE DOLDU. Telefonda, sizin giriş fiyatınıza göre hesaplanır. Yalnız arayüz değişikliği.
+
+## 84 · İşlem Günü (2026-12-13)
+- **Tutma süresi tek tanım:** Günlük/haftalık/aylık işlemler 3/10/40 işlem günü tutulur (eskiden takipte 7/30 takvim günü). Motor (tutma.py, takip, swing raporu) ve ekrandaki takip kutusu aynı süreyi kullanır. Takip listesine yeni analizle yansır.
+
+## 83 · Süre (2026-12-13)
+- **Tutma süresi:** Her trade listesinin başında "Ne kadar tutulur?" satırı, kartlarda "Süre ≤N iş g.", hisse detayında "Planlanan süre". Yalnız arayüz değişikliği.
+
 ## 82 · Temkin (2026-12-13)
 - **BIST uyarısı:** Trend aşağı ama model olumluyken "Ayı rejimi: yeni long açma" yerine turuncu "Temkinli: trend aşağı, model olumlu; alım listesi görünür, pozisyonları küçük tut" uyarısı. İkisi de olumsuzsa eski uyarı kalır. Yalnız arayüz değişikliği.
 

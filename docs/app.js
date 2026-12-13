@@ -1,8 +1,14 @@
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='82',APPN='Temkin';
+const APPV='85',APPN='Yol Gösterici';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
+// Pencerelerin anlamı (motor: app_build.py pencere tanımı, sinama_abd/kisa_sinama.py PEN elde tutma süresi, takip.py SURE, piyasa.yml çalışma saatleri)
+const SURE_IG={gunluk:3,haftalik:10,aylik:40};
+const WACK={gunluk:'Gün içi al-sat değildir. Kurulum 1 saatlik grafikte bulunur ve en çok 3 işlem günü tutulmak üzere planlanır (sınama böyle yapıldı). Giriş, stop ve hedefler; stop ya da 2. hedef gelene ya da süre dolana kadar geçerlidir.',
+  haftalik:'Kurulum 4 saatlik grafikte bulunur ve en çok 10 işlem günü (yaklaşık 2 hafta) tutulmak üzere planlanır. Giriş, stop ve hedefler; stop ya da 2. hedef gelene ya da süre dolana kadar geçerlidir. Takip sekmesi kaydı da 10 işlem günü izler.',
+  aylik:'Kurulum günlük grafikte bulunur ve en çok 40 işlem günü (yaklaşık 2 ay) tutulmak üzere planlanır. Giriş, stop ve hedefler; stop ya da 2. hedef gelene ya da süre dolana kadar geçerlidir. Takip sekmesi kaydı da 40 işlem günü izler.'};
+const WACK_ORTAK='Liste her iş günü iki kez (07:41 ve 00:35) yeniden hesaplanır; bir kurulum sonraki analizde listeden düşebilir. Aldığın pozisyonu Portföy\'e eklersen seviyeleri orada sabit kalır ve bildirim alırsın.';
 const FH_SYM={'BTC-USD':'BINANCE:BTCUSDT'};
 const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let S=null, ALL={}, LIVE={}, view=store.get('view2','home'), side=store.get('side','long'), detail=null, chartObj=null, dirty=false;
@@ -171,7 +177,7 @@ function tradeRow(s,w,rk,wt){const r=ALL[s.t]||s,p=price(s.t,s.close),[a,why,c]=
 </div>
   <div class="px"><b>${fmt(p)}</b><small>${pct(ch)}</small></div>
   <div class="why full"><span class="kt">${esc(s.type)}</span> ${esc(why)}</div>
-  <div class="lvls full"><span>Giriş <b>${fmt(s.entry)}</b></span><span>Stop <b>${fmt(s.stop)}</b></span><span>H1 <b>${fmt(s.t1)}</b></span><span>H2 <b>${fmt(s.t2)}</b></span><span>R/R <b>${s.rr.toFixed(1).replace('.',',')}</b></span>${s.kural?`<span>Kural <b>${s.kural.uyan}/${s.kural.toplam}</b></span>`:''}</div>${rk&&s.rk?`<div class="rkwhy">Yüksek risk: ${esc(s.rk)}</div>`:''}</div>`}
+  <div class="lvls full"><span>Giriş <b>${fmt(s.entry)}</b></span><span>Stop <b>${fmt(s.stop)}</b></span><span>H1 <b>${fmt(s.t1)}</b></span><span>H2 <b>${fmt(s.t2)}</b></span><span>R/R <b>${s.rr.toFixed(1).replace('.',',')}</b></span><span>Süre <b>≤${SURE_IG[w]} iş g.</b></span>${s.kural?`<span>Kural <b>${s.kural.uyan}/${s.kural.toplam}</b></span>`:''}</div>${rk&&s.rk?`<div class="rkwhy">Yüksek risk: ${esc(s.rk)}</div>`:''}</div>`}
 function stockRow(t,opt={}){const r=ALL[t];if(!r)return'';const p=price(t),[a,why,c]=general(r,p),ch=LIVE[t]?.pc?(p/LIVE[t].pc-1)*100:(p/r.close-1)*100;
   return `<div class="row ${rowCls(r)}" data-t="${esc(t)}"><div class="tk"><b>${esc(r.name?r.name.split(' (')[0]:t)}</b>${tags(r)}<small>${esc(opt.sub||clsT(r.cls))}</small><small>${arrows(r.mtf)}</small></div>
   <div class="mid"><div class="act">${rz(a)}</div></div><div class="px"><b>${fmt(p)}</b><small>${pct(ch)}</small></div><div class="why full nopad">${esc(why)}</div></div>`}
@@ -336,6 +342,9 @@ function moreHTML(){const it=[['news','≡','Haberler','Piyasa, hisse ve portfö
   return `<h2>Daha fazla</h2>`+it.map(([v,i,t,a])=>`<button class="mrow${v==='news'&&nwNew>0?' dot':''}" data-more="${v}"><i>${i}</i><span><b>${t}</b><small>${a}</small></span><em>›</em></button>`).join('')}
 // ---------- rozetler: bütün al/sat uyarıları 6 sabit rozete indirilir; ayrıntı rozetin altındaki cümlede kalır ----------
 function rzK(a){const A=String(a||'').toLocaleUpperCase('tr-TR');
+  if(/^STOPU (YUKARI|AŞAĞI) ÇEK/.test(A))return['tut','STOP ÇEK'];   // portföy takibi (kol/portfoy)
+  if(/^SÜRE DOLDU/.test(A))return['bekle','SÜRE DOLDU'];
+  if(/^DİKKAT$/.test(A))return['bekle','DİKKAT'];
   if(/^STOP|TEKNİK BOZULDU/.test(A))return['sat','STOP'];
   if(/^SAT\b/.test(A))return['sat','SAT'];
   if(/KÂR AL|^HEDEF|^H[12]\b|KADEMELİ SAT/.test(A))return['kar','KÂR AL'];
@@ -376,22 +385,23 @@ function testHTML(w){const T=S.trade_test&&S.trade_test.pencere&&S.trade_test.pe
   <div class="olx">${ok?'':`<b style="color:var(--o)">${L('Bu pencerede sınama başa baş çıktı: maliyet düşüldükten sonra kazanç kalmadı.','In this window the test broke even: no gain was left after costs.')}</b> `}${L(`${T.hisse} ${T.varlik||'ABD hissesi'}, ${T.donem}; her kurulum girişten sonra ${T.sure||sure} izlendi, işlem başına %0,2 maliyet sayıldı. Yıllara göre ortalama: `,`${T.hisse} ${({'ABD hissesi':'US stocks','BIST hissesi':'BIST stocks','kripto para':'cryptocurrencies'})[T.varlik||'ABD hissesi']||'assets'}, ${T.donem}; each setup was followed for ${T.sure?String(T.sure).replace(/işlem günü/,'trading days').replace(/(\d)\s*gün\b/,'$1 days'):sure} after entry with 0.2% cost per trade. Average by year: `)}${Object.keys(T.yil).map(y=>`${y} ${r(T.yil[y])}`).join(' · ')}. ${L('R = stop mesafesi kadar risk. Geçmiş sonuç geleceği garanti etmez.','R = risk equal to the stop distance. Past results do not guarantee the future.')}${T.ek?' '+esc(T.ek):''}</div></div>`}
 // ---------- işlem takibi: haftalık / aylık kurulumlar ilk çıktıkları günkü seviyeleriyle süreleri dolana kadar listede kalır ----------
 const TKD={bekliyor:['GİRİŞ BEKLİYOR','var(--o)'],acik:['AÇIK','var(--b)'],h1:['HEDEF 1 ✓','var(--g)'],h2:['HEDEF 2 ✓','var(--g)'],stop:['STOP','var(--r)'],h1stop:['H1 SONRASI STOP','var(--o)'],iptal:['İPTAL','var(--mute)'],sure:['SÜRE DOLDU','var(--mute)'],tetiklenmedi:['TETİKLENMEDİ','var(--mute)'],bozuldu:['TEKNİK BOZULDU','var(--r)']};
+const isG=(a,b)=>{let n=0;const d=new Date(a+'T00:00:00'),e=new Date(b);while(d<=e){const g=d.getDay();if(g&&g<6)n++;d.setDate(d.getDate()+1)}return n},tkSure=w=>((S.takip||{})[w]||{}).sure||SURE_IG[w];
 const tkG=d=>d?d.slice(8,10)+'.'+d.slice(5,7):'',tkR=v=>v==null?'':`<span class="${v>0?'up':v<0?'dn':'mt'}">${v>0?'+':''}${v.toFixed(2).replace('.',',')}R</span>`;
 function takipRow(k,arsiv){const bit=['h2','stop','h1stop','iptal','sure','tetiklenmedi','bozuldu'].includes(k.durum),p=bit?(k.cikis??k.son):price(k.t,k.son),[a,c]=TKD[k.durum]||[k.durum,'var(--mute)'],L=k.side==='LONG';
-  const top=k.w==='haftalik'?7:30,gun=Math.min(top,Math.max(1,Math.floor((Date.now()-new Date(k.acildi+'T00:00:00'))/864e5)+1)),kalan=Math.max(0,Math.ceil((new Date(k.bitis+'T00:00:00')-Date.now())/864e5));
+  const top=tkSure(k.w),gun=Math.min(top,Math.max(1,isG(k.acildi,Date.now()))),bt=new Date(k.bitis+'T00:00:00'),kalan=bt>Date.now()?isG(new Date(Date.now()+864e5).toISOString().slice(0,10),bt):0;
   const yz=k.giris?((L?p/k.giris-1:k.giris/p-1)*100):null,risk=Math.abs(k.entry-k.stop)||1,ar=k.giris&&!bit?((k.h1?0.5*Math.abs(k.t1-k.giris)/risk:0)+(k.h1?0.5:1)*(L?p-k.giris:k.giris-p)/risk):null;
   const why={bekliyor:`Fiyat henüz giriş seviyesine (${fmt(k.entry)}) gelmedi.`,acik:`Giriş ${tkG(k.giris_t)} günü ${fmt(k.giris)} seviyesinden tetiklendi. Şu an girişe göre ${yz==null?'':pct(yz)} ${tkR(ar)}`,
     h1:`1. hedef (${fmt(k.t1)}) görüldü; 2. hedef (${fmt(k.t2)}) bekleniyor. Girişe göre ${yz==null?'':pct(yz)} ${tkR(ar)}`,h2:`Son hedef (${fmt(k.t2)}) ${tkG(k.cikis_t)} günü görüldü. Sonuç ${tkR(k.R)}`,
     stop:`Stop (${fmt(k.stop)}) ${tkG(k.cikis_t)} günü çalıştı. Sonuç ${tkR(k.R)}`,h1stop:`1. hedef görüldü, kalan yarı ${tkG(k.cikis_t)} günü stop oldu. Sonuç ${tkR(k.R)}`,
     iptal:`Giriş tetiklenmeden stop seviyesi görüldü (${tkG(k.cikis_t)}); kurulum geçersiz, sonuca sayılmadı.`,sure:`Süre doldu; ${fmt(k.cikis)} seviyesinden kapatılmış sayıldı. Sonuç ${tkR(k.R)}`,tetiklenmedi:'Süre içinde giriş seviyesi görülmedi; sonuca sayılmadı.',bozuldu:k.giris?`Teknik bozuldu: ${esc(k.neden||'')}. ${fmt(k.cikis)} seviyesinden kapatılmış sayıldı. Sonuç ${tkR(k.R)}`:`Giriş gelmeden teknik bozuldu: ${esc(k.neden||'')}. Kurulum iptal edildi, sonuca sayılmadı.`}[k.durum]||'';
   return `<div class="row tkr${bit?' bit':''}" data-t="${esc(k.t)}"><div class="puan tkg" style="color:${c}">${arsiv?tkG(k.acildi):gun+'<i>/'+top+'</i>'}</div>
-  <div class="tk"><b>${esc(k.name?k.name.split(' (')[0]:k.t)}</b>${pzTag(k.t)}<span class="side ${k.side[0]}">${k.side}</span>${k.grp==='risk'?'<span class="tag r">RİSKLİ</span>':k.grp==='etf'?'<span class="tag e">ETF</span>':''}<small>${esc(k.sector||k.tip||'')}</small><small>açıldı ${tkG(k.acildi)}${arsiv?' · çıktı '+tkG(k.cikis_t||k.bitis):bit?' · yarın çıkar':' · kalan '+kalan+' gün'}</small></div>
+  <div class="tk"><b>${esc(k.name?k.name.split(' (')[0]:k.t)}</b>${pzTag(k.t)}<span class="side ${k.side[0]}">${k.side}</span>${k.grp==='risk'?'<span class="tag r">RİSKLİ</span>':k.grp==='etf'?'<span class="tag e">ETF</span>':''}<small>${esc(k.sector||k.tip||'')}</small><small>açıldı ${tkG(k.acildi)}${arsiv?' · çıktı '+tkG(k.cikis_t||k.bitis):bit?' · yarın çıkar':' · kalan '+kalan+' iş günü'}</small></div>
   <div class="mid"><div class="act" style="color:${c}">${a}</div></div>
   <div class="px"><b>${fmt(p)}</b><small>${bit?tkR(k.R):(LIVE[k.t]?.pc?pct((p/LIVE[k.t].pc-1)*100):'')}</small></div>
   <div class="lvls full"><span>Giriş <b>${fmt(k.entry)}</b></span><span>Stop <b>${fmt(k.stop)}</b></span><span>H1 <b>${fmt(k.t1)}</b></span><span>H2 <b>${fmt(k.t2)}</b></span><span>Puan <b>${k.puan}</b></span></div><div class="tkw full">${why}</div></div>`}
-function takipHTML(w){const T=(S.takip||{})[w];if(!T)return '<div class="empty">Takip kaydı bir sonraki analizde başlayacak.</div>';const o=T.ozet||{},gun=w==='haftalik'?7:30;
+function takipHTML(w){const T=(S.takip||{})[w];if(!T)return '<div class="empty">Takip kaydı bir sonraki analizde başlayacak.</div>';const o=T.ozet||{},gun=tkSure(w);
   const oz=o.n?`Sonuçlanan ${o.n} işlem: %${Math.round(o.kazan*100)} kazanan, ortalama ${tkR(o.R)}${o.iptal?` · ${o.iptal} kurulum tetiklenmedi, iptal oldu ya da giriş gelmeden bozuldu`:''}.`:'Henüz sonuçlanan işlem yok; kayıt '+(o.ilk?tkG(o.ilk)+' günü':'ilk analizle')+' başladı.';
-  return `<div class="ol tkbox"><div class="olx"><b>Takip nasıl çalışır?</b> Bu pencerede çıkan her kurulum ilk çıktığı günkü giriş, stop ve hedefleriyle kaydedilir ve ${gun} gün boyunca burada kalır; her analizde durumu güncellenir. Hedefe ulaşan, stop olan ya da teknik olarak bozulan kurulum bir gün daha görünür, ertesi gün aşağıdaki “Listeden çıkanlar”a taşınır. Sonuç R cinsindendir (1R = giriş ile stop arası); 1. hedef görülünce pozisyonun yarısı kapatılmış sayılır. ${oz} Gerçek alım satım değil, kâğıt üzerinde takiptir; yatırım tavsiyesi değildir.</div></div>
+  return `<div class="ol tkbox"><div class="olx"><b>Takip nasıl çalışır?</b> Bu pencerede çıkan her kurulum ilk çıktığı günkü giriş, stop ve hedefleriyle kaydedilir ve ${gun} işlem günü boyunca burada kalır; her analizde durumu güncellenir. Hedefe ulaşan, stop olan ya da teknik olarak bozulan kurulum bir gün daha görünür, ertesi gün aşağıdaki “Listeden çıkanlar”a taşınır. Sonuç R cinsindendir (1R = giriş ile stop arası); 1. hedef görülünce pozisyonun yarısı kapatılmış sayılır. ${oz} Gerçek alım satım değil, kâğıt üzerinde takiptir; yatırım tavsiyesi değildir.</div></div>
   ${T.acik.map(k=>takipRow(k)).join('')||'<div class="empty">Şu an takipte kurulum yok</div>'}
   ${T.gecmis.length?`<h3 class="tkh">Listeden çıkanlar</h3>${T.gecmis.map(k=>takipRow(k,true)).join('')}`:''}`}
 // ---------- swing kuralları (kullanıcının raporu): kural uyumu, piyango elemesi, pozisyon boyutu ----------
@@ -415,9 +425,10 @@ function swingNot(){const R=S.swing;if(!R||!R.mod||(S.mkt&&!R.ad))return '';cons
   // BIST: trend aşağı (mod 'ayi') ama piyasa yönü modeli olumlu → liste kalır, temkin uyarısı (erdem kararı 13.12, Algoritma kolu sınaması)
   const tk=R.mod==='ayi'&&S.mkt&&['AL','ZAYIF AL'].includes(R.durum);const m2=tk?['var(--o)','Temkinli: '+esc(R.ad||'Endeks')+' 200 günlük ortalamanın altında (trend aşağı) ama piyasa yönü modeli olumlu. Alım listesi görünür; pozisyonları küçük tut. Sınamada bu durumdaki long kurulumlar ortalama +0,44R getirdi ama sonuçlar oynaktı.']:m;
   return `<p class="note" style="margin:0 2px 10px;border-left:3px solid ${m2[0]};padding-left:8px"><b>Swing rejimi:</b> ${m2[1]}${R.durum?' Piyasa yönü modeli: '+esc(({'AL':'Olumlu','ZAYIF AL':'Olumlu (zayıf)','TUT':'Temkinli','SAT':'Olumsuz'})[R.durum]||R.durum)+'.':''}${R.olcek?` <b>Oynaklık ölçekleme (aylık momentum):</b> yeni pozisyonu ${String(R.olcek.k).replace('.',',')} ile çarp (${R.olcek.tarih.split('-').reverse().join('.')} değeri; kural: en çok 1, %${R.olcek.hedef} ÷ stratejinin son ${R.olcek.gun} günlük oynaklığı). Ayrılan %${Math.round((1-R.olcek.k)*100)}’yi nakitte bekletmek yerine S&amp;P 500 fonunda (SPY) tut: benzer stratejiyle yapılan sınamada ortalama getiri korunurken en büyük düşüş dört dilimin dördünde azaldı (iki dilimde getiri 1,7 puan düştü, ikisinde arttı).`:''}</p>`}
+function pencereNot(w){return `<details class="acik pnot"><summary><b>Ne kadar tutulur?</b> En çok ${SURE_IG[w]} işlem günü · gün içi al-sat değil ›</summary><p class="note">${WACK[w]} ${WACK_ORTAK}</p></details>`}
 function winHTML(w){const tkOK=w!=='gunluk';if(side==='takip'&&!tkOK)side='long';const d=S.trades[w],L=side==='long'?d.long:side==='short'?d.short:d.etf,tkN=((S.takip||{})[w]?.acik||[]).length;
   if(side==='takip')return `${subtabs()}<h2>${WIN[w].t} <small>${WIN[w].s}</small></h2><div class="seg seg4">${[['long',`Long ${d.long.length}`],['short',`Short ${d.short.length}`],['etf',`ETF ${d.etf.length}`],['takip',`Takip ${tkN}`]].map(([k,l])=>`<button data-side="${k}" class="${k===side?'on':''}">${l}</button>`).join('')}</div>${takipHTML(w)}`;
-  return `${subtabs()}<h2>${WIN[w].t} <small>${WIN[w].s}</small></h2><div class="seg${tkOK?' seg4':''}">${[['long',`Long ${d.long.length}`],['short',`Short ${d.short.length}`],['etf',tkOK?`ETF ${d.etf.length}`:`Kaldıraçlı ETF ${d.etf.length}`]].concat(tkOK?[['takip',`Takip ${tkN}`]]:[]).map(([k,l])=>`<button data-side="${k}" class="${k===side?'on':''}">${l}</button>`).join('')}</div>
+  return `${subtabs()}<h2>${WIN[w].t} <small>${WIN[w].s}</small></h2>${pencereNot(w)}<div class="seg${tkOK?' seg4':''}">${[['long',`Long ${d.long.length}`],['short',`Short ${d.short.length}`],['etf',tkOK?`ETF ${d.etf.length}`:`Kaldıraçlı ETF ${d.etf.length}`]].concat(tkOK?[['takip',`Takip ${tkN}`]]:[]).map(([k,l])=>`<button data-side="${k}" class="${k===side?'on':''}">${l}</button>`).join('')}</div>
   ${side==='long'?swingNot():''}${side==='long'?(testHTML(w)||(S.mkt&&S.mkt.id==='bist'&&w!=='aylik'?`<p class="note" style="margin:0 2px 10px;border-left:3px solid var(--o);padding-left:8px">BIST sınamasında kısa vadeli dönüş ve klasik teknik kurallar rastgele seçimden iyi çıkmadı; bu penceredeki kurulumları yalnızca bilgi olarak oku. Sınamadan geçen tek strateji ana ekrandaki aylık momentumdur.</p>`:'')+(S.mkt?`<p class="note" style="margin:0 2px 10px">${esc(S.mkt.ad)} için bu pencerede geçmiş sınama yapılmadı (yalnızca Aylık pencere sınandı). Takip sekmesi gerçek karneyi zamanla gösterecek.</p>`:'')):''}
   ${L.map(s=>tradeRow(s,w)).join('')||(side==='long'&&kapiNot())||(side==='short'&&S.swing&&S.swing.mod==='firsat'?'<div class="empty">Fırsat rejimi (dip sonrası toparlanma): bu rejimde short açılmaz, liste bilerek boş.</div>':'')||(side==='short'&&S.trade_test?'<div class="empty">Hisselerde açığa satış kurulumları listeden çıkarıldı: geçmiş sınamada her yıl zarar ettirdi (ortalama −0,14R). Düşüş beklentisi için “Kaldıraçlı ETF” sekmesindeki ters ETF’lere bakabilirsin.</div>':'<div class="empty">Bu pencerede kurulum yok</div>')}
 
@@ -553,7 +564,7 @@ function shell(){$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</b
 async function openTrade(w,s,rs){if(!detail)store.set('ly',{v:view,y:window.scrollY});detail={kind:'trade',t:s.t,w,s,def:{gunluk:'h1',haftalik:'h4',aylik:'d'}[w]};store.set('det',{kind:'trade',t:s.t,w,side:s.side});shell();pfButton();head();resub();
   try{curD=await (await fetch(`${DBT(s.t)}tf/${w}_${encodeURIComponent(s.t)}.json?`+S.built)).json()}catch(e){$('#dbody').textContent='Grafik verisi yok';return}
   detail.base={D:curD,spec:{lines:curD.spec?.lines||[],markers:curD.spec?.markers||[],levels:[...(curD.spec?.levels||[]),{price:s.entry,color:'#3B82F6',title:s.pending?'Tetik':'Giriş'},{price:s.stop,color:'#EF4444',title:'Stop'},{price:s.t1,color:'#22C55E',title:'H1'},{price:s.t2,color:'#22C55E',title:'H2',dashed:false}]}};draw(detail.base.D,detail.base.spec);tfBar();if(rs&&rs.tf&&rs.tf!==detail.def)setTF(rs.tf);
-  const planH=`<div class="dsec">Plan</div><div class="card"><b>${esc(WIN[w].t)} · ${s.side} · ${esc(s.type)}</b><p class="why" style="-webkit-line-clamp:5">${esc(s.why)}</p>${[['Giriş'+(s.pending?' (tetik)':''),s.entry],['Stop',s.stop],['H1 – yarı kâr',s.t1],['H2',s.t2]].map(([l,v])=>`<div class="lv"><span>${l}</span><span>${fmt(v)} <small class="mt">${pct((v/price(s.t,s.close)-1)*100,1)}</small></span></div>`).join('')}<div class="lv"><span>Risk/getiri</span><span>${s.rr.toFixed(1).replace('.',',')}</span></div><div class="lv"><span>Puan</span><span>${Math.min(100,Math.round(s.score))}</span></div></div>${curD.hb&&curD.hb.length?`<div class="dsec">Grafik analizi · ${w==='gunluk'?'1 saatlik':w==='haftalik'?'4 saatlik':'günlük'} mumlar</div><div class="card"><ul class="tx">${curD.hb.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  const planH=`<div class="dsec">Plan</div><div class="card"><b>${esc(WIN[w].t)} · ${s.side} · ${esc(s.type)}</b><p class="why" style="-webkit-line-clamp:5">${esc(s.why)}</p>${[['Giriş'+(s.pending?' (tetik)':''),s.entry],['Stop',s.stop],['H1 – yarı kâr',s.t1],['H2',s.t2]].map(([l,v])=>`<div class="lv"><span>${l}</span><span>${fmt(v)} <small class="mt">${pct((v/price(s.t,s.close)-1)*100,1)}</small></span></div>`).join('')}<div class="lv"><span>Planlanan süre</span><span>en çok ${SURE_IG[w]} işlem günü</span></div><div class="lv"><span>Risk/getiri</span><span>${s.rr.toFixed(1).replace('.',',')}</span></div><div class="lv"><span>Puan</span><span>${Math.min(100,Math.round(s.score))}</span></div></div>${curD.hb&&curD.hb.length?`<div class="dsec">Grafik analizi · ${w==='gunluk'?'1 saatlik':w==='haftalik'?'4 saatlik':'günlük'} mumlar</div><div class="card"><ul class="tx">${curD.hb.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
   ${kuralHTML(s)}<button class="btn sec" id="gostk">Günlük grafik ve tam plan →</button>`;
   const ciz=(D,yuk)=>{const b=$('#dbody');if(!b||!detail||detail.t!==s.t)return;b.className='';try{document.documentElement.style.setProperty('--hh',(document.querySelector('header').offsetHeight-1)+'px')}catch(e){}dtabs.yuk=yuk;b.innerHTML=dtabs(profHTML(D||{})+planH+(D?sections(D,ALL[s.t]||{},null,false):''));dtbYerlestir();dtabs.yuk=false;const g=$('#gostk');if(g)g.onclick=()=>openStock(s.t,S.longterm.members.find(m=>m.t===s.t))};
   ciz(null,true);
@@ -900,14 +911,35 @@ function pfLevels(x){const L=x.side!=='SHORT',o=[];
   if(x.stop!=null)o.push(['stop','Stop',x.stop,!L]);
   if(x.t1!=null)o.push(['t1','Hedef 1',x.t1,L]);if(x.t2!=null)o.push(['t2','Hedef 2',x.t2,L]);
   (x.zones||[]).forEach((z,i)=>{if(z!=null)o.push(['a'+i,`Alım noktası A${i+1}`,z,!L])});return o}
-function pfStatus(x,p){const L=x.side!=='SHORT',be=(lv,up)=>lv!=null&&(up?p>=lv:p<=lv),d=lv=>`%${Math.abs((lv/p-1)*100).toFixed(1).replace('.',',')}`;
-  if(be(x.stop,!L))return['STOP',`Stop ${fmt(x.stop)} ${L?'altında':'üstünde'}: pozisyonu kapat.`,R_];
-  if(be(x.t2,L))return['HEDEF 2',`H2 ${fmt(x.t2)} görüldü: kalan pozisyonu kapat.`,G];
-  if(be(x.t1,L))return['HEDEF 1',`H1 ${fmt(x.t1)} görüldü: kısmi kâr al, stopu girişe çek.`,G];
+// Portföy takibi: motor her hisse için ortak analizi üretir; telefon bunu kullanıcının kendi giriş fiyatı, tarihi ve stopuyla birleştirir.
+// R = giriş ile İLK stop arası mesafe (stop0). Süre: SURE_IG (günlük 3 / haftalık 10 / aylık 40 işlem günü), sınamalarla aynı.
+const LONGC=['SWING LONG','ALIM BÖLGESİNDE','TEKNİK OLUMLU'],SHORTC=['SWING SHORT','ZAYIF / BEKLE'];
+function pfGun(x){if(!x.date)return null;return Math.max(0,isG(x.date,new Date())-1)}
+function pfAnaliz(x){const r=ALL[x.t];if(!r)return{txt:'',zayif:false};const L=x.side!=='SHORT',w=x.kind,d=S&&S.trades&&S.trades[w],ins=d?[...(d.long||[]),...(d.short||[]),...(d.etf||[])].find(s=>s.t===x.t):null;
+  const tr=r.wtrend==='↑'?'trend yukarı':r.wtrend==='↓'?'trend aşağı':'trend yatay',zayif=L?(SHORTC.includes(r.cls)||r.wtrend==='↓'):(LONGC.includes(r.cls)||r.wtrend==='↑');
+  const ls=WIN[w]?(ins?(ins.side===x.side?'kurulum hâlâ listede, aynı yönde':'listede ters yönde kurulum var'):'kurulum bugün listede yok'):'';
+  return{txt:[tr,ls,zayif?'analiz pozisyonun tersine döndü':(ls&&!ins?'analiz bozulmadı':'')].filter(Boolean).join(', '),zayif,ins}}
+function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,S0=x.stop0??x.stop,be=(lv,up)=>lv!=null&&(up?p>=lv:p<=lv),d=lv=>`%${Math.abs((lv/p-1)*100).toFixed(1).replace('.',',')}`,
+    R=E!=null&&S0!=null?Math.abs(E-S0):null,r=R?((L?p-E:E-p)/R):null,rs=r==null?'':`${r>=0?'+':'−'}${Math.abs(r).toFixed(1).replace('.',',')}R, `,pc=E?(v=>`${v<0?'−':''}%${Math.abs(v).toFixed(1).replace('.',',')}`)((L?p/E-1:E/p-1)*100):'',
+    N=SURE_IG[x.kind],g=pfGun(x),A=pfAnaliz(x),an=A.txt,ra=ALL[x.t],o=(a,why,c,ns)=>({a,why,c,ns,an,gun:N&&g!=null?`${Math.min(g,N)}/${N}. gün`:''});
+  const better=v=>v!=null&&x.stop!=null&&(L?v>x.stop*1.001&&v<p:v<x.stop*0.999&&v>p);
+  if(be(x.stop,!L))return o('STOP',`Stop ${fmt(x.stop)} ${L?'altında':'üstünde'}: pozisyonu kapat.`,R_);
+  if(be(x.t2,L))return o('HEDEF 2',`H2 ${fmt(x.t2)} görüldü: kalan pozisyonu kapat.`,G);
+  const h1=be(x.t1,L)||(x.hit&&x.hit.t1);
+  if(h1){const ns=E!=null&&better(E)?E:null;return o('HEDEF 1',`H1 ${fmt(x.t1)} görüldü: yarısını sat, stopu girişe çek${ns?` (${fmt(E)})`:' (stop zaten girişte ya da üstünde)'}. Kalan için hedef H2 ${fmt(x.t2)}.`,G,ns)}
   const z=(x.zones||[]).filter(v=>v!=null);let k=-1;z.forEach((a,i)=>{if(L?p<=a*1.005:p>=a*0.995)k=i});
-  if(k>=0)return[`ALIM NOKTASI A${k+1}`,`A${k+1} ${fmt(z[k])} seviyesinde: kademe ekle.`,G];
+  if(k>=0)return o(`ALIM NOKTASI A${k+1}`,`A${k+1} ${fmt(z[k])} seviyesinde: kademe ekle.`,G);
+  if(N&&g!=null&&g>=N){const T=S&&S.sure_sonu;   // Motor-ABD süre sonu sınaması sonucu gelince: S.sure_sonu = {metin}
+    return o('SÜRE DOLDU',`${N} işlem günü doldu${r!=null?` (${rs}${pc})`:''}. Sınamada bu noktada işlem kapatılıyor. ${T&&T.metin?T.metin:'Kârdayken “stopu girişe çekip tut” ve “yarısını sat” seçenekleri sınanıyor; sonuç gelince burada gösterilecek.'}`,'var(--o)')}
+  if(r!=null&&r>=0.5){const sup=L&&ra&&ra.stop!=null?ra.stop:null,cand=r>=1?(L?Math.max(E,sup&&sup<p?sup:-Infinity):E):(sup&&sup<p?sup:null),ns=better(cand)?cand:null;
+    const h=x.t1!=null?` H1’e ${d(x.t1)} kaldı.`:'';
+    if(ns)return o('STOPU YUKARI ÇEK'.replace('YUKARI',L?'YUKARI':'AŞAĞI'),`Kârda (${rs}${pc}).${h} Yeni stop önerisi: ${fmt(ns)} (${ns===E?'giriş':'bugünkü destek'}, eski ${fmt(x.stop)}).`,G,ns);
+    return o('TUT',`Kârda (${rs}${pc}).${h} Stop ${fmt(x.stop)} yerinde kalsın.`,Gr)}
+  if(A.zayif&&r!=null&&r<0.5)return o('DİKKAT',`${r>=0?'Az kârda':'Zararda'} (${rs}${pc}) ve analiz döndü: stopu bekleme, küçültmeyi ya da kapatmayı düşün. Stop ${fmt(x.stop)} (${d(x.stop)}).`,'var(--o)');
+  if(r!=null&&r<0)return o('TUT',`${r>-0.5?'Hafif zararda':'Zararda, stopa yakın'} (${rs}${pc}). Stop ${fmt(x.stop)}’e ${d(x.stop)} kaldı. Stopu ${L?'aşağı':'yukarı'} çekme; plan geçerli.`,Gr);
   const parts=[];if(z.length)parts.push(`A1 ${fmt(z[0])} (${d(z[0])})`);if(x.t1!=null)parts.push(`H1 ${fmt(x.t1)} (${d(x.t1)})`);if(x.stop!=null)parts.push(`stop ${fmt(x.stop)} (${d(x.stop)})`);
-  return['TUT',parts.join(' · ')||'Seviye girilmemiş: düzenleyip stop/hedef ekle.',Gr]}
+  return o('TUT',(r!=null?`Az kârda (${rs}${pc}). `:'')+(parts.join(' · ')||'Seviye girilmemiş: düzenleyip stop/hedef ekle.'),Gr)}
+function pfStatus(x,p){const g=pfGuide(x,p);return[g.a,g.why,g.c]}
 function pfCheck(t,p){if(!p)return;const L=PF();let ch=false;
   L.filter(x=>x.t===t).forEach(x=>{x.hit=x.hit||{};pfLevels(x).forEach(([k,lab,lv,up])=>{const reached=up?p>=lv:p<=lv;
     if(reached&&!x.hit[k]){x.hit[k]=Date.now();ch=true;if(store.get('notif',true)){const pl=x.entry?((p/x.entry-1)*100*(x.side==='SHORT'?-1:1)):null;
@@ -932,11 +964,12 @@ function pfClosedHTML(){const K=PFK().filter(x=>MK==='genel'||pzT(x.t)===MK);if(
   return `<h2>Kapanan pozisyonlar <small>${K.length} işlem · kazanan %${Math.round(W/K.length*100)}</small></h2>${Object.entries(T).map(([cu,k])=>`<div class="grid2" style="margin-bottom:10px"><div class="kpi"><small>Gerçekleşen K/Z ${cu}</small><b class="${k.pl>=0?'up':'dn'}">${k.pl>=0?'+':''}${fmt(k.pl)}</b></div><div class="kpi"><small>Maliyete göre</small><b>${pct(k.pl/k.cost*100,1)}</b></div></div>`).join('')}<div class="card">${rows}</div>`}
 const pfCur=t=>pzT(t)==='bist'?'₺':'$',pfAd=t=>String(t).replace(/\.IS$|\d*-USD$/,'');
 function pfListHTML(){const A=PF(),L=A.filter(x=>MK==='genel'||pzT(x.t)===MK);if(!L.length)return `<div class="empty">${MK==='genel'?'Henüz pozisyon yok.':PZL[MK]+' portföyünde pozisyon yok.'}<br>Bir hisse sayfasında “Portföye ekle”ye bas ya da aşağıdan ekle.${A.length>L.length?`<br><small>Diğer piyasalardaki ${A.length-L.length} pozisyonun o piyasanın sekmesinde ve Genel’de görünür.</small>`:''}</div>`;
-  const T={};const rows=L.map(x=>{const cu=pfCur(x.t),K=T[cu]=T[cu]||{cost:0,val:0};const p=price(x.t,ALL[x.t]?.close??x.entry),sg=x.side==='SHORT'?-1:1,[a,why,c]=pfStatus(x,p),plp=x.entry?(p/x.entry-1)*100*sg:null,pl=x.qty&&x.entry?(p-x.entry)*x.qty*sg:null;
+  const T={};const rows=L.map(x=>{const cu=pfCur(x.t),K=T[cu]=T[cu]||{cost:0,val:0};const p=price(x.t,ALL[x.t]?.close??x.entry),sg=x.side==='SHORT'?-1:1,GD=pfGuide(x,p),[a,why,c]=[GD.a,GD.why,GD.c],plp=x.entry?(p/x.entry-1)*100*sg:null,pl=x.qty&&x.entry?(p-x.entry)*x.qty*sg:null;
     if(x.qty&&x.entry){K.cost+=x.entry*x.qty;K.val+=x.entry*x.qty+pl}
-    return `<div class="row pf" data-pf="${esc(x.id)}"><div class="tk"><b>${esc(pfAd(x.t))}</b>${pzTag(x.t)}<span class="side ${x.side==='SHORT'?'S':'L'}">${x.side==='SHORT'?'SHORT':'LONG'}</span><small>${esc(KIND[x.kind]||'')}</small><small>${x.qty?nv(x.qty)+' adet · ':''}@ ${fmt(x.entry)}</small></div>
-    <div class="mid"><div class="act">${rz(a)}</div><div class="why">${esc(why)}</div></div>
+    return `<div class="row pf" data-pf="${esc(x.id)}"><div class="tk"><b>${esc(pfAd(x.t))}</b>${pzTag(x.t)}<span class="side ${x.side==='SHORT'?'S':'L'}">${x.side==='SHORT'?'SHORT':'LONG'}</span><small>${esc(KIND[x.kind]||'')}${GD.gun?' · '+GD.gun:''}</small><small>${x.qty?nv(x.qty)+' adet · ':''}@ ${fmt(x.entry)}</small></div>
+    <div class="mid"><div class="act">${rz(a)}</div></div>
     <div class="px"><b>${fmt(p)}</b><small>${pct(plp)}</small>${pl!=null?`<small class="${pl>=0?'up':'dn'}">${pl>=0?'+':''}${fmt(pl)} ${cu}</small>`:''}</div>
+    <div class="why full" style="-webkit-line-clamp:8">${esc(why)}${GD.an?`<br><span class="mt">Analiz bugün: ${esc(GD.an)}</span>`:''}</div>
     <div class="lvls full"><span>Stop <b>${fmt(x.stop)}</b></span><span>H1 <b>${fmt(x.t1)}</b></span><span>H2 <b>${fmt(x.t2)}</b></span>${(x.zones||[]).map((z,i)=>z==null?'':`<span>A${i+1} <b>${fmt(z)}</b></span>`).join('')}</div></div>`}).join('');
   return Object.entries(T).filter(([c,k])=>k.cost).map(([cu,{cost,val}])=>`<div class="grid2" style="margin-bottom:10px"><div class="kpi"><small>Maliyet ${cu}</small><b>${fmt(cost)}</b></div><div class="kpi"><small>Güncel değer ${cu}</small><b>${fmt(val)}</b></div><div class="kpi"><small>Kâr/zarar ${cu}</small><b class="${val>=cost?'up':'dn'}">${val>=cost?'+':''}${fmt(val-cost)}</b></div><div class="kpi"><small>Kâr/zarar %</small><b>${pct((val/cost-1)*100)}</b></div></div>`).join('')+rows}
 function pfFormHTML(){const x=pfEdit||{},f=(id,lab,v,ph='')=>`<div><label>${lab}</label><input id="${id}" inputmode="decimal" autocomplete="off" value="${esc(nv(v))}" placeholder="${ph}"></div>`;
@@ -948,7 +981,7 @@ function pfFormHTML(){const x=pfEdit||{},f=(id,lab,v,ph='')=>`<div><label>${lab}
   <label>Tarih</label><input id="f_date" type="date" value="${esc(x.date||'')}"></div>
   <div class="card"><b>Bildirim seviyeleri</b><div class="note" style="margin:4px 0 6px">${x.src?'Öneri kaynağı: '+esc(x.src)+'. ':''}Boş bıraktığın seviye için bildirim gelmez.</div>
   <div class="grid2">${f('f_stop','Stop',x.stop)}${f('f_t1','Hedef 1',x.t1)}${f('f_t2','Hedef 2',x.t2)}<div></div>${f('f_a0','Alım noktası A1',x.zones?.[0],'uzun vade')}${f('f_a1','Alım noktası A2',x.zones?.[1],'uzun vade')}${f('f_a2','Alım noktası A3',x.zones?.[2],'uzun vade')}</div>
-  <button class="btn sec" id="pfsug">Analizden seviyeleri doldur</button></div>
+  ${x.id&&x.entry!=null?(()=>{const g=pfGuide(x,price(x.t,x.entry));return g.ns!=null?`<div class="note" style="margin:6px 0">Takip önerisi: stop ${fmt(g.ns)} (${esc(g.a.toLocaleLowerCase('tr-TR'))}).</div><button class="btn sec" id="pfns" data-ns="${g.ns}">Önerilen stopu yaz</button>`:''})():''}<button class="btn sec" id="pfsug">Analizden seviyeleri doldur</button></div>
   <label>Not</label><input id="f_note" value="${esc(x.note||'')}" placeholder="isteğe bağlı">
   ${x.id?`<div class="card"><b>Kademe ekle</b><div class="note" style="margin:4px 0 6px">Aynı hisseden yeniden aldıysan gir: giriş fiyatı ağırlıklı ortalama maliyete, adet toplama güncellenir.${(x.lots||[]).length?' Kademeler: '+x.lots.map(l=>`${nv(l.q)} @ ${fmt(l.p)}`).join(' · '):''}</div><div class="grid2">${f('f_lp','Fiyat',null)}${f('f_lq','Adet',null)}</div><button class="btn sec" id="pflot">Kademeyi ekle</button></div>
   <div class="card"><b>Pozisyonu kapat</b><div class="note" style="margin:4px 0 6px">Kapanan pozisyon gerçekleşen K/Z ile “Kapanan pozisyonlar”a taşınır, bildirimleri durur.</div><div class="grid2">${f('f_ex','Çıkış fiyatı',price(x.t))}<div><label>Çıkış tarihi</label><input id="f_exd" type="date" value="${new Date().toISOString().slice(0,10)}"></div></div><button class="btn sec" id="pfclose">Pozisyonu kapat</button></div>`:''}
@@ -975,7 +1008,7 @@ function bindPF(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
   on('pfnew',()=>pfNew(''));on('pfback',()=>go('port'));
   on('pfsug',()=>{const d=pfRead();if(!d.t)return toast('Önce hisseyi yaz');const sg=suggest(d.t,d.kind);if(!sg)return toast('Bu hisse için analiz seviyesi yok');pfEdit={...d,side:sg.side||d.side,stop:sg.stop,t1:sg.t1,t2:sg.t2,zones:sg.zones||[],src:sg.src,entry:d.entry??price(d.t)};render()});
   on('pfsave',async()=>{const d=pfRead();if(!d.t)return toast('Hisse gir');if(d.entry==null)return toast('Giriş fiyatı gir');
-    const L=PF(),i=L.findIndex(p=>p.id===d.id);d.hit={};if(!d.id){d.id=Date.now().toString(36);L.push(d)}else L[i]=d;store.set('pf',L);pfEdit=null;
+    const L=PF(),i=L.findIndex(p=>p.id===d.id),h1=d.hit&&d.hit.t1;d.hit=h1&&d.t1===(L[i]||{}).t1?{t1:h1}:{};if(d.stop0==null||!d.id)d.stop0=d.stop;if(!d.id){d.id=Date.now().toString(36);L.push(d)}else L[i]=d;store.set('pf',L);pfEdit=null;
     if('Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
     toast('Kaydedildi · bildirimler açık');go('port');pfCheck(d.t,price(d.t,d.entry));syncPF(true)});
   on('pfdel',()=>{if(!pfEdit?.id)return;store.set('pf',PF().filter(p=>p.id!==pfEdit.id));pfEdit=null;toast('Silindi');go('port');syncPF(true)});
@@ -984,6 +1017,7 @@ function bindPF(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
   on('ntgen',()=>{const a=new Uint8Array(9);crypto.getRandomValues(a);store.set('ntfy','piyasa-'+[...a].map(b=>(b%36).toString(36)).join(''));render();syncPF(true)});
   on('nttest',async()=>{const tp=store.get('ntfy','');if(!tp)return toast('Önce konu oluştur');try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:tp,title:'Phantom Finance',message:'Test bildirimi: arka plan bildirimleri çalışıyor.',tags:['white_check_mark']})});toast(r.ok?'Gönderildi – ntfy uygulamasına bak':'Hata '+r.status)}catch(e){toast('Bağlantı hatası')}});
   on('sync',()=>syncPF(false));
+  on('pfns',()=>{const e=$('#f_stop'),b=$('#pfns');if(e&&b){e.value=nv(+b.dataset.ns);toast('Stop yazıldı · Kaydet’e bas')}});
   on('pflot',()=>{const d=pfRead(),lp=num($('#f_lp').value),lq=num($('#f_lq').value);if(lp==null||!lq)return toast('Kademe fiyatı ve adedi gir');
     const q0=d.qty||0,lots=d.lots&&d.lots.length?d.lots:(q0&&d.entry!=null?[{p:d.entry,q:q0,d:d.date}]:[]);lots.push({p:lp,q:lq,d:new Date().toISOString().slice(0,10)});
     const Q=lots.reduce((a,l)=>a+l.q,0);pfEdit={...d,lots,qty:Q,entry:+(lots.reduce((a,l)=>a+l.p*l.q,0)/Q).toFixed(6)};render();toast('Kademe eklendi · Kaydet’e bas')});
