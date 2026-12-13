@@ -929,8 +929,11 @@ function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,S0=x.stop0??x.stop,be=(
   if(h1){const ns=E!=null&&better(E)?E:null;return o('HEDEF 1',`H1 ${fmt(x.t1)} görüldü: yarısını sat, stopu girişe çek${ns?` (${fmt(E)})`:' (stop zaten girişte ya da üstünde)'}. Kalan için hedef H2 ${fmt(x.t2)}.`,G,ns)}
   const z=(x.zones||[]).filter(v=>v!=null);let k=-1;z.forEach((a,i)=>{if(L?p<=a*1.005:p>=a*0.995)k=i});
   if(k>=0)return o(`ALIM NOKTASI A${k+1}`,`A${k+1} ${fmt(z[k])} seviyesinde: kademe ekle.`,G);
-  if(N&&g!=null&&g>=N){const T=S&&S.sure_sonu;   // Motor-ABD süre sonu sınaması sonucu gelince: S.sure_sonu = {metin}
-    return o('SÜRE DOLDU',`${N} işlem günü doldu${r!=null?` (${rs}${pc})`:''}. Sınamada bu noktada işlem kapatılıyor. ${T&&T.metin?T.metin:'Kârdayken “stopu girişe çekip tut” ve “yarısını sat” seçenekleri sınanıyor; sonuç gelince burada gösterilecek.'}`,'var(--o)')}
+  if(N&&g!=null&&g>=N){const T=S&&S.sure_sonu,kar=r!=null&&r>0,uz=T&&T.kural==='stop_giris_uzat';   // Motor-ABD süre sonu sınaması (S.sure_sonu)
+    const ns=kar&&uz&&E!=null&&better(E)?E:null,h=`${N} işlem günü doldu${r!=null?` (${rs}${pc})`:''}.`;
+    if(!T||!T.metin)return o('SÜRE DOLDU',`${h} Sınamada bu noktada işlem kapatılıyor. Kârdayken “stopu girişe çekip tut” ve “yarısını sat” seçenekleri sınanıyor; sonuç gelince burada gösterilecek.`,'var(--o)');
+    if(kar)return o('SÜRE DOLDU',`${h} ${T.metin}${ns?` Yeni stop önerisi: ${fmt(E)} (giriş, eski ${fmt(x.stop)}).`:''}`,'var(--o)',ns);
+    return o('SÜRE DOLDU',`${h} Kârda değil: sınamada bu noktada işlem kapatılıyor; süreyi uzatmak yalnız kârdaki işlemler için sınandı.`,'var(--o)')}
   if(r!=null&&r>=0.5){const sup=L&&ra&&ra.stop!=null?ra.stop:null,cand=r>=1?(L?Math.max(E,sup&&sup<p?sup:-Infinity):E):(sup&&sup<p?sup:null),ns=better(cand)?cand:null;
     const h=x.t1!=null?` H1’e ${d(x.t1)} kaldı.`:'';
     if(ns)return o('STOPU YUKARI ÇEK'.replace('YUKARI',L?'YUKARI':'AŞAĞI'),`Kârda (${rs}${pc}).${h} Yeni stop önerisi: ${fmt(ns)} (${ns===E?'giriş':'bugünkü destek'}, eski ${fmt(x.stop)}).`,G,ns);

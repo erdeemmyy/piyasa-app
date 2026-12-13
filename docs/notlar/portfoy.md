@@ -37,4 +37,5 @@
 - Rozet: `rzK` içine STOP ÇEK / SÜRE DOLDU / DİKKAT eşlemesi eklendi (tasarım kolunun fonksiyonu; 3 satır, STOPU ÇEK'in kırmızı STOP görünmemesi için).
 - APPV 85, sw.js pf-v85.
 - Motor-ABD'ye: süre sonu sınaması bitince sonucu `S.sure_sonu = {metin: "..."}` olarak (app_build.py çıktısına) yazarsanız SÜRE DOLDU kartında o metin gösterilir. Şu an "seçenekler sınanıyor" yazıyor; kesin tavsiye yok.
+- Motor-ABD sonucu geldi (kol/motor-abd a683b12, S.sure_sonu kural 'stop_giris_uzat'): SÜRE DOLDU kartı kârdaysa motorun metnini ve girişe stop önerisini gösterir; kârda değilse sınamadaki gibi kapatma. S.sure_sonu yoksa eski "sınanıyor" metni çıkar.
 - Bekleyen: SHORT pozisyonlarda güncel direnç verisi motorda yok, SHORT için yalnız girişe çekme önerilir.
