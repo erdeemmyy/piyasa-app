@@ -3,6 +3,10 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 97 · Yumuşak (2026-12-13)
+- **Davet linkleri:** Link 10 dakika geçerli. Linkler Ayarlar → Üyeler'de kapalı duran "Davet linkleri" bölümünde: aktifler kalan dakika ve Paylaş ile, kullanılanlar kimin kullandığıyla; süresi dolanlar siliniyor.
+- **Akış:** Sekme, sayfa ve piyasa geçişleri kısa solma ve hafif kaymayla; açılan kutular yumuşak; sayfa yerinde güncellenirken başa zıplamıyor. "Hareketi azalt" açıksa animasyon yok. Yalnız arayüz.
+
 ## 96 · Opsiyon (2026-12-13)
 - **Yeni Opsiyon sayfası (ABD):** Günlük en çok 12 call önerisi; her biri için risk puanı (1–10), piyasanın örtük oynaklığına göre kâr olasılığı, başabaş fiyatı ve geçmiş sınamada aynı tip işlemlerin sonucu (kârda kapanan oranı, ortalama, ortanca). Portföye eklenen opsiyonlar her gün takip edilir: +%50'de yarısını sat, +%100'de kalanın yarısını sat, isteğe bağlı −%30'da kademeli al. Sınamada opsiyonların çoğu zararla kapandı; kazanç az sayıda büyük kârdan geliyor. Önerilerin canlı başarısı henüz kanıtlanmadı. Yeni analizle (~1 saat) dolar.
 
