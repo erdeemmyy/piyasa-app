@@ -7,17 +7,18 @@ permissions: {contents: write}
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q yfinance pandas numpy requests
-      - name: İş Yatırım mali tabloları
-        run: cd engine && mkdir -p arastirma && python isy_mali.py arastirma/isy_mali.csv
-      - name: Sınama
-        run: cd engine && python bist_temel_sinama.py arastirma/isy_mali.csv && mv bist_temel_sinama_*.csv arastirma/
-      - name: Veriyi dala kaydet
+      - name: İş Yatırım mali tabloları (varsa daldaki veri kullanılır)
         run: |
-          git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
-          git add engine/arastirma && git commit -qm "Araştırma verisi: İş Yatırım yıllık mali tablolar + BIST temel skor sınaması" && git push -q || true
+          cd engine && mkdir -p arastirma
+          if [ ! -s arastirma/isy_mali.csv ]; then python isy_mali.py arastirma/isy_mali.csv
+            git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+            git add arastirma/isy_mali.csv && git commit -qm "Araştırma verisi: İş Yatırım yıllık mali tablolar (2007–2025)" && git push -q || true
+          fi
+      - name: Sınama
+        run: cd engine && python bist_temel_sinama.py arastirma/isy_mali.csv
