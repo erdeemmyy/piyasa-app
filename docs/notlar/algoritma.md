@@ -130,6 +130,30 @@ FRED bu ortamda kapalı (403): işsizlik önbellekten (piyasa_yonu/data/fred.csv
 - **Karar: reddedildi, motor değişmedi.** Entegrasyon ölçütü (iki yarıda da Sharpe yüksek) sağlanmıyor. Ani çöküş koruması için kredi farkı tek başına
   fazla gürültülü; daha seçici bir tetik (ör. kredi farkının hızlı sıçraması, yalnız SMA200'ün belirgin altında) ayrı hipotez olarak denenebilir.
 
+## Swing kurulumlarında "yeni long açılsın mı" filtresi (13 Ara 2026, koordinatör sorusu) — `swing_rejim.py`, `swing_kadran.py`
+Soru: BIST'te swing kuralı (rejim_pazar: BIST 100 < SMA200 → 'ayı', yeni long açma) ile yon2 piyasa yönü kartı ("Olumlu") çelişiyor; hangisi yönetmeli?
+Yöntem: motorun kurulum motoru (trade_engine.setup, aylık pencere: günlük mum, haftalık yön, RR ≥ 2, hedef ≥ %10) her gün her hissede çalıştırıldı;
+giriş kapanışta ya da 5 gün içinde tetikle, çıkış stop (−1R) / 2. hedef / 30 işlem günü. Aynı hissede açık işlem varken yenisi yok. Motor dosyaları yalnız okundu.
+yon2 rozeti geçmişte yon2.agirlikli ile (yalnız geçmişle ağırlık) yeniden üretildi. BIST TL nominal (enflasyon her şeyi yukarı iter), bugünkü hisselerle (hayatta kalma yanlılığı).
+
+**BIST (275 hisse, 2011-2026; işlem başına ortalama R, iki yarı 2011-18 / 2019-26):**
+| Filtre | işlem | R | kazanan | 2011-18 R | 2019-26 R | gün payı |
+|---|---|---|---|---|---|---|
+| Filtre yok | 17.276 | 0,39 | %48 | 0,21 | 0,50 | %100 |
+| Trend (XU100 > SMA200) | 15.219 | 0,40 | %49 | **0,27** | 0,47 | %70 |
+| yon2 olumlu (AL/ZAYIF AL) | 7.419 | 0,48 | %52 | 0,20 | 0,77 | %40 |
+| yon2 SAT değil | 10.254 | 0,43 | %50 | 0,20 | 0,60 | %57 |
+| Trend VE yon2 olumlu | 5.570 | **0,52** | %53 | 0,25 | **0,80** | %24 |
+| Motorun bugünkü kuralı (trend VE yon2≠SAT) | 8.347 | 0,45 | %50 | 0,26 | 0,58 | %35 |
+Dört durum ayrı: trend+/yon2+ 0,52R · trend+/yon2− 0,41R · **trend−/yon2+ (bugünkü çelişki) 0,44R** (2011-18: 0,02; 2019-26: 0,80; 2026: −0,85) · trend−/yon2− 0,21R.
+Yorum: yon2 olumluyken açılan longlar ortalamada daha iyi, ama bu fark tamamen 2019 sonrasından; 2011-2018'de trend filtresi biraz daha iyi.
+Çelişki durumunda long açmak tarihsel olarak zarar ettirmedi (0,44R) ama ilk yarıda başa baş, 2026'da belirgin zararda. Net kazanan yok: sınırda.
+
+**ABD (274 hisse, 2003-2026):** filtre yok 0,171R (en kötü kümülatif düşüş −393R) · trend (SPY>SMA200) 0,175R (−345R) · **büyüme-trend 'içeride' 0,183R (−250R)** ·
+trend VE büyüme-trend 0,174R. Piyasa filtresi işlem başına getiriyi neredeyse değiştirmiyor; büyüme-trend 2008'de long açtırmadığı için düşüşü en çok azaltıyor.
+Trend filtresi 2022'de kötüleştirdi (−0,44R, filtresiz −0,13R: ayı piyasası tepkilerinde long). regime4 (ABD yön modeli) geçmiş durumları burada yeniden üretilmedi.
+Karar koordinatörde/erdem'de; bu kol hiçbir şeyi bağlamadı.
+
 ## Bekleyen işler
 - ABD öneri (onay bekliyor): piyasa dip/tepe uyarısına 200 günlük ortalama filtresi eklemek (tepe: kapanış SMA200'ün altında; dip: SMA200'ün %2-3 üstüne dönüş).
 - BIST: bist_kod sinyalleri + anahtar politikasını ileriye dönük kayıtla izlemek; TL faizli çerçeve; hisse düzeyi (sektör/XU030) testleri.

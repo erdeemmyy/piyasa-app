@@ -4,3 +4,4 @@ engine/wl_res.pkl
 engine/live.json
 __pycache__/
 *.pyc
+engine/algoritma/sonuclar/swing_*_adaylar.pkl
