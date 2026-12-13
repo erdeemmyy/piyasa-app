@@ -32,6 +32,12 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 13 (2026-12-13): Takip süresi işlem günü, sürüm 84
+Motor ABD tutma süresini tek tanıma indirdi (engine/tutma.py: 3/10/40 işlem günü; takip özetinde sure + birim).
+Takip kutusu artık sabit 7/30 takvim günü yerine S.takip[w].sure kullanıyor (yoksa SURE_IG): "N işlem günü boyunca",
+satırda "gün/toplam" işlem günü olarak sayılıyor, "kalan N iş günü". Pencere açıklamasındaki "Takip 7/30 gün" metni 10/40 işlem günü oldu.
+Not: bu, Motor ABD'nin takip.py değişikliğiyle birlikte yayınlanmalı (eski veride sure alanı yoksa SURE_IG'ye düşer, sorun çıkmaz).
+
 ## Güncelleme 12 (2026-12-13): Günlük/Haftalık/Aylık ne demek, sürüm 83
 erdem sordu: "günlük al-sat mı yapmam lazım, hedefler günlük mü?" Ekranda netleştirildi (motor koduna göre, tahminsiz):
 - Her liste sekmesinin başında katlanır "Ne kadar tutulur? En çok N işlem günü · gün içi al-sat değil" satırı (pencereNot).
