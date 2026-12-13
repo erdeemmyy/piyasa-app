@@ -89,3 +89,5 @@
 ### 2026-12-13: 72 · Kırılım
 - kol/uzun-vade 2. tur, kol/motor-abd (sıkılaştırma + fs2), kol/profil (profil.json 10.348 kayıt; main'deki boş profil.json yerine dalınki alındı).
   profil-tohum.yml silindi. Profil notundaki openTrade yaması gerekmedi (69'da profHTML zaten var). Piyasa elle başlatıldı.
+- 72 tam analizi app_build.py:46'da NameError ile durdu: c8fd21a'da yorum satırı `a=WS.general(...); mt=...` atamalarını yuttu.
+  Düzeltildi (main), Piyasa yeniden başlatıldı. Motor ABD: dalınızda aynı satır hâlâ bozuk, main'i alın.

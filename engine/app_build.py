@@ -43,7 +43,7 @@ except Exception as e: print('temel skor v2 hesaplanamadı',type(e).__name__,e)
 for t,r in R.items():
     if 'fd' not in r: continue
     if r['src']=='etf' and r['cls'] not in LONGCATS: continue
-    tech=r['tscore']; fs=r['fs2'] if r.get('fs2') is not None else (r['fs'] if pd.notna(r['fs']) else tech);   # puanda temel skor v2 öncelikli (eski fscore sınamada getiriyi sıralamadı) a=WS.general(r,r['price'])[0]; mt=r['ts']['mtf']['score']
+    tech=r['tscore']; fs=r['fs2'] if r.get('fs2') is not None else (r['fs'] if pd.notna(r['fs']) else tech); a=WS.general(r,r['price'])[0]; mt=r['ts']['mtf']['score']   # puanda temel skor v2 öncelikli (eski fscore sınamada getiriyi sıralamadı)
     if r['cls'] in SHORTCAT:
         aS=100 if a.startswith(('SHORT','SAT')) else 60 if a.startswith(('BEKLE','DİKKAT','ALMA')) else 40 if a.startswith('KÂR') else 0
         opp=(0.5*min(100,r['swing']['rr']*25)+0.5*aS) if r['swing'] else aS
