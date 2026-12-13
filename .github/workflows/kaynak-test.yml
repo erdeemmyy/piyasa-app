@@ -1,0 +1,19 @@
+name: Canli site kontrolu (gecici)
+on:
+  push:
+    branches: [kol/koordinator]
+    paths: ['.github/workflows/kaynak-test.yml']
+permissions:
+  contents: read
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          B=https://erdeemmyy.github.io/piyasa-app/data
+          mkdir -p docs/data/t
+          curl -sf "$B/summary.json" -o docs/data/summary.json
+          for t in $(python3 -c "import json;S=json.load(open('docs/data/summary.json'));print(' '.join([r['t'] for w in ('gunluk','haftalik','aylik') for r in S['trades'][w]['long']][:6]))"); do curl -sf "$B/t/$t.json" -o docs/data/t/$t.json || true; done
+          npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+          cd docs && (python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 1 && cd .. && node .github/kt/s.js
