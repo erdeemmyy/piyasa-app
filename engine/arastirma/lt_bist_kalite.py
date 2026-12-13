@@ -18,8 +18,16 @@ for r in R:
         f=json.load(open(f'fundcache_bist/{t}.json'))
         if f.get('Y'): FY[t]=f['Y'][0]
     except Exception: pass
-LB.P='/tmp/lt_test.json'
-L,K=LB.update(Rl,FY,today='2026-12-13',force=True)
+import bist_kaynak
+AD=bist_kaynak.tv_evren()
+for mod in ('yok','nakit','ayri','haric'):
+    LB.GYO_MOD=mod; LB.P=f'/tmp/lt_{mod}.json'
+    try: os.remove(LB.P)
+    except Exception: pass
+    L,K=LB.update(Rl,FY,today='2026-12-13',force=True,ADLAR=AD)
+    U=sorted(L['members'].items(),key=lambda x:-x[1]['kal_add'])
+    print(f'MOD {mod}: {len(U)} hisse · GYO {sum(LB.gyo_mu(t,AD.get(t)) for t,_ in U)} :',[t[:-3]+('*' if LB.gyo_mu(t,AD.get(t)) else '') for t,_ in U])
+L,K=L,K
 print('likit:',len(Rl),'· kalite hesaplanan:',len(K),'· en iyi %20:',sum(1 for v in K.values() if v[1]>=0.8))
 print('LİSTE',len(L['members']),':',[(t,m['kal_add'],Rl[t]['cls']) for t,m in sorted(L['members'].items(),key=lambda x:-x[1]['kal_add'])])
 top=[t for t,v in K.items() if v[1]>=0.8 and t not in L['members']]
