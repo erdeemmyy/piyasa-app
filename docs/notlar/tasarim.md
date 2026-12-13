@@ -18,6 +18,11 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
   hizalayan küçük düzeltme (görünüm doğruysa dokunmaz, yazı yazarken ve yakınlaştırmada kapalı). Gerçek telefonda doğrulanmadı;
   sürerse kalıcı çözüm: sayfa yerine #view'ın kaydığı "app-shell" düzeni (scrollY/scrollTo ve sticky ofsetleri değişir).
 
+- 2026-12-13 "akış daha yumuşak olsun" (erdem): sekme, alt sekme, hisse sayfası, geri ve hisse içi sekmelerde kısa
+  solma+kayma (gecis('fi'), 0,22 sn); piyasa değişiminde içerik solup yükleniyor; düğme renk geçişleri; açılan kutular yumuşak.
+  Yerinde güncellemeler (ayar, portföy formu, alarm, üyelik) artık sayfayı başa zıplatmıyor: render(true).
+  "Hareketi azalt" açık telefonlarda animasyon yok.
+
 ## Bekleyen işler
 - BIST haberlerinde kaynak "KAP / Google Haberler" + KAP rozeti (müdürlük listesi 3).
 - (4) Piyasa geçişinde sayfa yeniden yükleniyor (MK sabiti her yerde; büyük iş).
