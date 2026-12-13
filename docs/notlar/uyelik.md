@@ -30,3 +30,9 @@
 - Ayarlar → Üyeler → "Her üyelik tek telefonda": açılınca onay da açılır, mevcut üyeler onaylanır ve son telefonlarına bağlanır. Cihazı henüz bilinmeyen üyeler, yönetici listeyi bir sonraki açışında otomatik bağlanır.
 - Başka telefondan aynı e-postayla girilirse o telefon "Bu üyelik başka telefonda" ekranında kalır; yöneticide "Başka telefondan giriş" + "Yeni telefona taşı".
 - Sınır: iPhone'da Safari ve ana ekran uygulaması ayrı cihaz sayılır; uygulamayı silmek/veri temizlemek yeni cihaz demektir. Bilgili biri cihaz kimliğini kopyalayarak atlatabilir (site herkese açık).
+
+## 2026-12-13 davet kodu (APPV 71)
+- owner.json yeni alanlar: `davet` (açık/kapalı), `kodlar` [kod karması], `kullanilan` {kod karması: e-posta karması}. Kodun kendisi repoya yazılmaz, yalnız `mHash('kod:'+KOD)`.
+- Ayarlar → Üyeler: "Kayıt için davet kodu gerekli" anahtarı, "Davet kodu üret" (XXX-XXX, paylaş düğmesi). Üretilen kodların açık hali yalnız yöneticinin telefonunda (localStorage `kodlarim`).
+- Kayıt formunda kod alanı; geçersiz ya da başkasının kullandığı kod reddedilir. Geçerli kodu olan, onay açık olsa da beklemeden girer.
+- Kodu kimin kullandığı yönetici listeyi açınca owner.json'a yazılır (üyeler repoya yazamaz). Bu arada ikinci kişi aynı kodu kullanırsa, işaretlemeden sonra "Davet kodu başkasına ait" ekranına düşer.
