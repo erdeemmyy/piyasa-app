@@ -32,6 +32,13 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 11 (2026-12-13): BIST "trend aşağı + model olumlu" uyarısı, sürüm 82
+- erdem kararı ("Liste kalsın, uyarı yazılsın"; Algoritma kolu sınaması: çelişki günlerinde long ort. +0,44R, oynak).
+  swingNot(): S.mkt varken swing.mod==='ayi' ve swing.durum AL/ZAYIF AL ise "Ayı rejimi: yeni long açma" yerine turuncu
+  "Temkinli: … trend aşağı ama piyasa yönü modeli olumlu. Alım listesi görünür; pozisyonları küçük tut…". İkisi de olumsuzsa eski uyarı.
+  Motor (swing_kural.py) değişmedi.
+- APPV 82, sw.js pf-v82 (main 81 üstüne).
+
 ## Güncelleme 10 (2026-12-13): Motor-ABD notları, sürüm 78
 - Fırsat rejiminde (swing.mod==='firsat') boş short listesinde "Fırsat rejimi …: bu rejimde short açılmaz, liste bilerek boş."
 - Uzun vade satırındaki puan kutusu fs2 (makul fiyatlı büyüme) gösteriyor, yoksa eski fs. Sayfa altındaki ekleme/çıkarma notu
