@@ -3,6 +3,10 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+
+## 88 · Kilit (2026-12-13)
+- **Üyelik:** Uygulamaya yalnız davetliler girer. Davet linki tek kullanımlık ve 7 gün geçerli; kullanılmış link başkasına iletilse de işe yaramaz. Mevcut üyeler ve sahibi etkilenmez; "Giriş yap" yalnız bilinen üyeye çalışır (liste, sahibi Ayarlar → Üyeler'i ilk açınca oluşur).
+
 ## 87 · Davet Linki (2026-12-13)
 - **Üyelik:** Ayarlar → Üyeler'de "Davet linki oluştur" ve "Linki paylaş". Link tek kişilik; açan kişinin kayıt ekranı kod dolu gelir. Yalnız arayüz.
 
