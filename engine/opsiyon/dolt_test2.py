@@ -72,20 +72,19 @@ def ay_gunu(y,m):
         if r: return min(x['date'] for x in r)
     return None
 def egim_gun(args):
-    d,grup=args; liste=",".join(f"'{t}'" for t in grup)
-    lo=(pd.Timestamp(d)+pd.Timedelta(days=20)).date(); hi=(pd.Timestamp(d)+pd.Timedelta(days=60)).date()
-    r=q(f"SELECT act_symbol,expiration,strike,call_put,vol,delta FROM option_chain WHERE date='{d}' AND act_symbol IN ({liste}) "
-        f"AND expiration>='{lo}' AND expiration<='{hi}' AND ((call_put='Put' AND delta<=-0.10 AND delta>=-0.60) OR (call_put='Call' AND delta>=0.35 AND delta<=0.65))")
-    out=[]
-    if not r: return out
-    z=num(pd.DataFrame(r),['strike','vol','delta']).dropna()
-    for t,g in z.groupby('act_symbol'):
-        ex=g.expiration.min(); g=g[g.expiration==ex]
-        P=g[g.call_put=='Put']; C=g[g.call_put=='Call']
-        if P.empty or C.empty: continue
-        p25=P.loc[(P.delta+0.25).abs().idxmin()]; patm=P.loc[(P.delta+0.5).abs().idxmin()]; catm=C.loc[(C.delta-0.5).abs().idxmin()]
-        out.append((d,t,ex,p25.vol,p25.delta,catm.vol,patm.vol,catm.strike))
-    return out
+    """Tek hisse-gün: dar sorgular (tarih+hisse ile vade listesi, sonra o vade). Toplu IN sorgusu API'de zaman aşımına düşüyordu."""
+    d,t=args
+    ex=q(f"SELECT DISTINCT expiration FROM option_chain WHERE date='{d}' AND act_symbol='{t}'")
+    lo=str((pd.Timestamp(d)+pd.Timedelta(days=20)).date()); hi=str((pd.Timestamp(d)+pd.Timedelta(days=60)).date())
+    ex=sorted(r['expiration'] for r in (ex or []) if lo<=r['expiration']<=hi)
+    if not ex: return []
+    r=q(f"SELECT strike,call_put,vol,delta FROM option_chain WHERE date='{d}' AND act_symbol='{t}' AND expiration='{ex[0]}'")
+    if not r: return []
+    g=num(pd.DataFrame(r),['strike','vol','delta']).dropna()
+    P=g[g.call_put=='Put']; C=g[g.call_put=='Call']
+    if P.empty or C.empty: return []
+    p25=P.loc[(P.delta+0.25).abs().idxmin()]; patm=P.loc[(P.delta+0.5).abs().idxmin()]; catm=C.loc[(C.delta-0.5).abs().idxmin()]
+    return [(d,t,ex[0],p25.vol,p25.delta,catm.vol,patm.vol,catm.strike)]
 def B(sure):
     t0=time.time(); p=os.path.join(V,'egim.csv.gz')
     eski=pd.read_csv(p) if os.path.exists(p) else pd.DataFrame(columns=['date','t','exp','p25','p25d','catm','patm','K'])
@@ -97,14 +96,14 @@ def B(sure):
             if any(str(x).startswith(f'{y}-{m:02d}') for x in bitti): continue
             gunler.append((y,m))
     print('B kalan ay',len(gunler),flush=True)
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(12) as ex:
         dates=[d for d in ex.map(lambda a: ay_gunu(*a),gunler) if d]
         print('B gün',len(dates),flush=True)
-        gr=[EVREN[i:i+15] for i in range(0,len(EVREN),15)]
         for d in dates:
             if time.time()-t0>sure: print('B süre doldu'); break
-            for res in ex.map(egim_gun,[(d,g) for g in gr]): out+=res
+            for res in ex.map(egim_gun,[(d,t) for t in EVREN]): out+=res
             print('B',d,len(out),flush=True)
+            pd.concat([eski,pd.DataFrame(out,columns=eski.columns)]).to_csv(p,index=False)
     df=pd.concat([eski,pd.DataFrame(out,columns=eski.columns)]); df.to_csv(p,index=False); print('B toplam',len(df))
 
 if __name__=='__main__':
