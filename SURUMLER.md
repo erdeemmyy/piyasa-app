@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 83 · Süre (2026-12-13)
+- **Tutma süresi:** Her trade listesinin başında "Ne kadar tutulur?" satırı, kartlarda "Süre ≤N iş g.", hisse detayında "Planlanan süre". Yalnız arayüz değişikliği.
+
 ## 82 · Temkin (2026-12-13)
 - **BIST uyarısı:** Trend aşağı ama model olumluyken "Ayı rejimi: yeni long açma" yerine turuncu "Temkinli: trend aşağı, model olumlu; alım listesi görünür, pozisyonları küçük tut" uyarısı. İkisi de olumsuzsa eski uyarı kalır. Yalnız arayüz değişikliği.
 
