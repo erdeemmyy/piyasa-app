@@ -48,3 +48,10 @@
 - `uyeler` listesi (e-posta karmaları): yönetici Ayarlar → Üyeler'i ilk açtığında oluşur. Liste oluşunca "Giriş yap" yalnız bilinen üyeye çalışır; listede olmayan, kodu da olmayan cihaz "Davet gerekli" ekranında kalır. Liste oluşmadan kimse kilitlenmez (Pusula kilitlenmesi tekrarlanmasın diye).
 - Portföy koluna not: `engine/members.py` ve `.github/workflows/uyeler.yml` dosyalarına dokundum (davet kodu işleme, cron 10 dk, owner.json commit). Alarm tarafına dokunulmadı.
 - Sınır: site ve docs/*.json veri dosyaları herkese açık adreste. Kilit uygulama ekranını kapatır; teknik biri ham veriye yine ulaşabilir.
+
+## 2026-12-13 güvenlik düzeltmeleri (APPV 89, Güvenlik kolu bulgu 3 ve 4)
+- Davet kodu 16 karakter (XXXX-XXXX-XXXX-XXXX, ~3·10^23 olasılık, rastgelelik sapmasız). Link kullanıldığı için uzunluk kullanıcıyı yormaz.
+- Kod harcama artık kanıt istiyor: kayıt olan telefon kodun kendisini yollar, `engine/members.py` karmasını owner.json'daki listeyle karşılaştırır. owner.json'dan kopyalanan karmayla sahte bildirim kod harcayamaz. Yöneticinin telefonu artık (sahtelenebilen) üye kayıtlarından kod işaretlemiyor.
+- Telefon bağlama yalnız tek telefonu görülmüş üyede kendiliğinden; birden çok telefon görülmüşse yönetici "Son telefona bağla" ile karar verir (sahte kayıtla başkasının üyeliğini ele geçirme kapandı).
+- Süresi dolmuş, kullanılmamış kodlar hem yeni kod üretilirken hem members.py'de listeden düşer.
+- Gizli tuz önerisini uygulamadım: üyenin telefonu kodu doğrulamak için tuzu bilmek zorunda, statik sitede tuz gizli kalamaz; uzun kod aynı korumayı sağlıyor.
