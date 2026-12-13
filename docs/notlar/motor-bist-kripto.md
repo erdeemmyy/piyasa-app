@@ -130,3 +130,15 @@ Canlı liste (13 Ara): yok 17 hisse / 6 GYO (RYGYO, KRGYO, MHRGY, AKSGY, ADGYO, 
 - Birleştirmeden sonraki ilk seans günü: `Fiyat BIST` iş akışının 09:50'de başladığını ve telefonda fiyatların 30 sn'de bir değiştiğini kontrol et.
 - Birleştirmeden sonraki ilk Actions koşusunda yukarıdaki log satırlarını kontrol et; TradingView ya da KAP reddederse başlıkları/uçları gözden geçir.
 - BIST evreni ~600'e çıkınca BIST süresi (şu an ~100 sn / 22 dk bütçe) ve temel veri sırası (`BIST_FUND_N`=160) izlenmeli.
+
+## 3g. GYO yeniden analizi: değer artışı ayıklandı (13 Ara 2026, erdem: "Gyo lar bi sıkıntı varsa tekrar analiz edilsin")
+- Sorun bulundu: GYO net kârının büyük kısmı yatırım amaçlı gayrimenkul DEĞER ARTIŞI (İş Yatırım XI_29 kalemi 3HA "Yatırım Faaliyetlerinden Gelirler"; nakit değil). Ertelenmiş vergi (3IC) de kârı oynatıyor.
+- 2025, değer artışı / net kâr ve esas faaliyet ROE (3DF/özkaynak) ↔ bildirilen ROE: RYGYO %62, %3,6 ↔ %30,6 · KRGYO %120, %7,0 (serbest nakit −%15) · MHRGY %213, %1,7 · AKSGY %77, %6,8 (NAV iskontosu %66, orta)
+  · ADGYO 2025 zarar, %2,7, NAV'ın %33 üstünde · ZRGYO değer artışı yok, %13,1 (en sağlamı ama trend dışı) · DZGYO %185, esas faaliyet zararda.
+- Sınama 2009–2025 (bist_temel_sinama.py, isy_mali + GYO kalemleri arastirma/gyo_analiz.py): düzeltmesiz %14,5 (en kötü −21,6) · ayri %15,2 · haric %15,2 (−21,8)
+  · kal_cek (GYO ROE = esas faaliyet) %14,8 · kal_cek_ayri %14,2 · **kal_cek_nav (GYO'lar kendi içinde: esas faaliyet ROE, marj, işletme nakdi/özkaynak, serbest nakit/varlık, borç, defter/piyasa) %15,4, en kötü −19,5, 10/17 yıl önde** · kal_filtre %14,7.
+  Not: 3HA geçmişte çoğu GYO'da boş (değer artışı payı medyanı 2009–2021 ≈ 0), fark asıl 2022 sonrası; farklar küçük ama bütün GYO düzeltmeleri düzeltmesizden iyi.
+- Motora girdi: longterm_bist.GYO_MOD='cekirdek'. GYO verisi İş Yatırım'dan (gyo_isy(), engine/gyo_isy.json 7 gün önbellek, ≤120 sn) + TradingView piyasa değeri; alınamazsa 'ayri'ya düşer.
+  Canlı deneme: liste 17 → 11, GYO 6 → 0 (RYGYO, KRGYO, MHRGY, AKSGY, ADGYO, ZRGYO çıkar). GYO içinde en iyiler VKGYO, SRVGY, AHSGY, HLGYO, YGGYO, TRGYO ama şu an trend şartını geçmiyor.
+- Geri dönüş: GYO_MOD='yok' tek satır. Düzenli sınamada 'yok'un gerisine düşerse geri alınır.
+- Koordinatör'e: gyo_isy.json run_all.sh git add listesinde yok (önbellek kalıcı değil, her çalışmada ~35 istek; sorun değil, istenirse eklenir).
