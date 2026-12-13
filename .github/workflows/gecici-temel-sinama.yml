@@ -1,0 +1,23 @@
+name: Gecici BIST temel skor sinamasi (uzun gecmis)
+on:
+  push:
+    branches: [kol/motor-bist-kripto]
+    paths: ['.github/workflows/gecici-temel-sinama.yml']
+permissions: {contents: write}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q yfinance pandas numpy requests
+      - name: İş Yatırım mali tabloları
+        run: cd engine && mkdir -p arastirma && python isy_mali.py arastirma/isy_mali.csv
+      - name: Sınama
+        run: cd engine && python bist_temel_sinama.py arastirma/isy_mali.csv && mv bist_temel_sinama_*.csv arastirma/
+      - name: Veriyi dala kaydet
+        run: |
+          git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+          git add engine/arastirma && git commit -qm "Araştırma verisi: İş Yatırım yıllık mali tablolar + BIST temel skor sınaması" && git push -q || true
