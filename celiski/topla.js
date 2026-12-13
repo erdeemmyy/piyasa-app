@@ -21,7 +21,8 @@ const VIEWS=['home','opsiyon','gunluk','haftalik','aylik','risk','uzun','kirilim
    const add=(t,src,a)=>{(out.rozet[t]=out.rozet[t]||[]).push([src,rzK(a)[1],a])};
    for(const w of ['gunluk','haftalik','aylik'])for(const[g,L]of Object.entries(S.trades[w]||{})){out.liste[w+'.'+g]=L.length;
      for(const s of L){try{add(s.t,w+'.'+g+'.'+s.side,tradeStatus(s,price(s.t,s.close))[0])}catch(e){}}}
-   for(const t of Object.keys(ALL)){try{add(t,'genel',general(ALL[t],price(t))[0])}catch(e){}}
+   for(const t of Object.keys(ALL)){try{add(t,'genel',general(ALL[t],price(t))[0])}catch(e){}
+     try{if(typeof birincil==='function'){const B=birincil(t,price(t));add(t,'arama',B?B[0]:general(ALL[t],price(t))[0])}}catch(e){}}
    for(const m of (S.longterm&&S.longterm.members)||[]){try{add(m.t,'uzun',ltStatus(m,price(m.t,m.close))[0])}catch(e){}}
    out.liste.uzun=((S.longterm&&S.longterm.members)||[]).length;
    if(S.claude_pf&&S.claude_pf.members)for(const m of S.claude_pf.members){try{add(m.t,'key',keyAct(m)[0])}catch(e){}}

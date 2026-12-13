@@ -9,7 +9,7 @@ AD = {'abd': 'ABD', 'bist': 'BIST', 'kripto': 'Kripto', 'genel': 'Genel'}
 POS = {'AL'}; NEG = {'ALMA', 'SAT', 'STOP', 'SHORT'}
 def ek(k, o, m): B.append((k, o, m))
 def kaynak(s):
-    if s == 'genel': return 'arama/hisse sayfası'
+    if s in ('genel', 'arama'): return 'arama/hisse sayfası'
     if s == 'uzun': return 'uzun vade listesi'
     if s == 'key': return 'KEY portföyü'
     w = {'gunluk': 'günlük', 'haftalik': 'haftalık', 'aylik': 'aylık'}.get(s.split('.')[0], s)
@@ -38,8 +38,10 @@ for mk in ['abd', 'bist', 'kripto']:
     if v.get('appver') and v.get('APPV') and int(v['appver'] or 0) > int(v['APPV'] or 0):
         ek(f'{mk}:appver', 2, f'Veri sürümü ({v["appver"]}) uygulama sürümüyle ({v["APPV"]}) aynı değil: bir sonraki tam analize kadar uygulama her açılışta "Yeni sürüm yükleniyor…" deyip kendini bir kez yeniden yükler ve önbellekteki veriyi kullanmaz.')
     for t, Ls in v.get('rozet', {}).items():
-        pos = [s for s, r, a in Ls if r in POS and not s.startswith('takip')]
-        neg = [(s, a) for s, r, a in Ls if r in NEG and not s.startswith('takip')]
+        # arayüz artık hisse sayfasında tek karar (birincil) gösteriyor: varsa onunla karşılaştır
+        ara = [x for x in Ls if x[0] == 'arama']
+        pos = [s for s, r, a in Ls if r in POS and not s.startswith('takip') and s not in ('genel', 'arama')] if ara else [s for s, r, a in Ls if r in POS and not s.startswith('takip')]
+        neg = [(s, a) for s, r, a in (ara if ara else Ls) if r in NEG and not s.startswith('takip')]
         if pos and neg:
             ad = t.replace('.IS', '').replace('-USD', '')
             ek(f'{mk}:rozet:{t}', 3 if all(p.split('.')[1:2] == ['risk'] for p in pos) else 2,
