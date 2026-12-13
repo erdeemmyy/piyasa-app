@@ -142,3 +142,21 @@ Canlı liste (13 Ara): yok 17 hisse / 6 GYO (RYGYO, KRGYO, MHRGY, AKSGY, ADGYO, 
   Canlı deneme: liste 17 → 11, GYO 6 → 0 (RYGYO, KRGYO, MHRGY, AKSGY, ADGYO, ZRGYO çıkar). GYO içinde en iyiler VKGYO, SRVGY, AHSGY, HLGYO, YGGYO, TRGYO ama şu an trend şartını geçmiyor.
 - Geri dönüş: GYO_MOD='yok' tek satır. Düzenli sınamada 'yok'un gerisine düşerse geri alınır.
 - Koordinatör'e: gyo_isy.json run_all.sh git add listesinde yok (önbellek kalıcı değil, her çalışmada ~35 istek; sorun değil, istenirse eklenir).
+
+## 3h. Tasarım'a not: EN modda motordan gelen Türkçe metinler (Çelişki 101, madde 7)
+Bu metinler motordan geliyor; docs/i18n.js P listesine (Tasarım'ın dosyası) şu çiftler eklenirse EN modda çevrilir. Sayılar metnin içinde kalır, parça çevirisi yeterli.
+- kripto Riskli nedeni (kripto_kural.NEDEN, tam cümle): 'BTC 50 günlük ortalamasının altında: bu rejimde kripto kurulumları geçmişte zarar ettirdi' → 'BTC below its 50-day average: crypto setups lost money in this regime in the past' ; '(2025-26 işlem başı ort.' → '(2025-26 avg. per trade'
+- BIST Riskli nedeni (swing_kural, Motor ABD ile ortak): 'piyango profili:' → 'lottery profile:' ; 'son 21 günde tek günde' → 'single-day gain in the last 21 days of' ; 'yükseliş (evrenin en üst %20’si)' → '(top 20% of universe)' ; 'hisseye özgü oynaklık evrenin en üst %20’sinde' → 'stock-specific volatility in the top 20% of universe'
+- BIST uzun vade ekleme nedeni (longterm_bist): 'kalite skoru' → 'quality score' ; "BIST içinde ilk" → 'top in BIST:' ; "GYO'lar içinde ilk" → 'top among REITs:' ; 'değer artışı hariç' → 'excluding revaluation gains' ; 'esas faaliyet kârlılığı' → 'core operating return on equity' ; 'özkaynak kârlılığı' → 'return on equity' ; 'faaliyet marjı' → 'operating margin'
+- BIST uzun vade çıkarma nedeni: 'kalite sırası en iyi %30 dışına düştü' → 'quality rank fell out of the top 30%' ; 'GYO: değer artışı ayıklanınca kalite sırası en iyi %30 dışında' → 'REIT: quality rank outside the top 30% once revaluation gains are removed' ; '(skor' → '(score'
+- Eski ABD uzun vade kayıtları ('makul fiyatlı büyüme 40 altına' vb.) longterm.py'den (Motor ABD).
+Not: uzun vade nedenleri artık ek almadan yazılıyor ("BIST içinde ilk %5"), EN'de "%5'i" artığı kalmaz.
+
+## 3i. Genel karar ↔ kurulum tutarlılığı (Çelişki 101 madde 2, ARTMS; 14 Ara 2026)
+- Sorun: BIST/kripto kurulum listesinde ABD'deki sınama elemesi yok; genel kararı ALMA (cls ZAYIF / BEKLE ya da SWING SHORT) veya ZD ↓↓↓ olan hisse en iyi kurulum olabiliyordu.
+- Sınama (engine/arastirma/bist_kurulum_sinama.py; 143 likit BIST hissesi, 2016–2025, günlük/aylık pencere, 40 iş günü, %0,2 maliyet): 4.667 kurulum, ort %3,89, ort +0,36R, %46 kazanan.
+  Genel ALMA 17 kurulum (%2,84; 2021–25 −%3,1), ↓↓↓ 15 kurulum (%4,48; 2021–25 −%2,2) → seyrek, örnek küçük. Çıkarınca hepsi %3,89, haftalık ilk 15 %3,76 → %3,75: sonuç değişmiyor.
+  1 saatlik / 4 saatlik pencereler uzun geçmişle sınanamaz (Yahoo saatlik veri 2 yıl); aynı kural uygulanıyor.
+- Uygulama (piyasa2.py): bu kurulumlar "En iyi kurulumlar"dan Riskli'ye iner, neden: "genel görünüm ALMA: haftalık trend aşağı / üç zaman diliminde düşüş (↓↓↓); kurulum trende karşı".
+- Yan bulgu: BIST'te "Geri çekilme" türü daha zayıf (%1,9, +0,24R) ama kârda; çıkarılmadı.
+- Tasarım'a (i18n): 'genel görünüm ALMA:' → 'overall view DON'T BUY:' ; 'üç zaman diliminde düşüş' → 'downtrend on all three timeframes' ; 'haftalık trend aşağı' → 'weekly trend down' ; 'kurulum trende karşı' → 'setup is against the trend'

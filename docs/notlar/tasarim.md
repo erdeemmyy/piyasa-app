@@ -23,6 +23,30 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
   Yerinde güncellemeler (ayar, portföy formu, alarm, üyelik) artık sayfayı başa zıplatmıyor: render(true).
   "Hareketi azalt" açık telefonlarda animasyon yok.
 
+- 2026-12-13 gece: Gelişmiş grafik: hisse sayfası ve Analiz'de "⛶ Gelişmiş grafik" → tam ekran TradingView Advanced Chart
+  widget'ı (ücretsiz, hesap yok; 80+ gösterge, 100+ çizim; çizimler kalıcı değil). CSP: script-src s3.tradingview.com,
+  frame-src tradingview-widget.com / s.tradingview.com / www.tradingview.com. tvSym() sembol eşlemesi (BIST:, CRYPTO:…USD, vadeli).
+  Bulut oturumundan TradingView'e erişilemedi: gerçek telefonda bakılmalı.
+- Çelişki düzeltmeleri (canlı 101 taraması 1, 5, 7, 9): hisse sayfası ve arama satırı birincil() ile listedeki kararı gösterir
+  (diğerleri "Başka zaman ufkunda"), EN "%23," ve ay adları, 'Not' yalnız tek başına "Rating", swing satırı/Riskli nedenleri/
+  uzun vade kayıtları/portföy EN, −0,00R ve −0,0% yok.
+
+- Sadeleştirme (erdem: 1, 3, 5 + "hiçbir şeyi eksiltme, katmanlı yap"): Özet'te en iyi kurulumlar kısa satır (H1/H2/Stop %),
+  "Ayrıntılı göster" ile tam kart (ozDet); hisse sayfasında Portföye ekle + ⛶ Gelişmiş + ✎ Çiz + ≋ Detaylı tek satır, "Günlük
+  grafik ve tam plan" yerinde; listelerde açıklamalar tek "ⓘ Bu liste nasıl çalışır?" kutusunda, uyarılar (olumsuz swing
+  rejimi, başa baş) görünür kalır. Hiçbir bilgi kaldırılmadı.
+
+- BIST gelişmiş grafik: TradingView gömülü grafiği BIST vermiyor → klAc(): KLineChart 10.1.1 (Apache 2.0, docs/vendor'da sabit
+  sürüm + lisans, ilk açılışta yüklenir, ~240 KB) kendi mtf verimizle; 27 gösterge (ana grafik/alt panel), 12 çizim aracı + mıknatıs,
+  geri al, temizle; çizimler hisse başına (klCiz_<t>), göstergeler ortak (klInd) localStorage'da. tvAc .IS'te klAc'a yönlenir.
+  Üçüncü taraf kökenden betik yok (Koordinatör ilkesi, 104).
+
+- erdem 13.12 gece: TradingView bağlantısı tamamen kalktı. Gelişmiş grafik her piyasada klAc (tvAc → klAc), CSP'de
+  frame-src yok, Lightweight Charts logosu (attributionLogo:false; atıf Ayarlar altında metin olarak). Ek göstergeler (klEk):
+  Ichimoku, Supertrend, Keltner, Donchian, VWMA, ATR, ADX/DI, Stokastik, Stokastik RSI, MFI (toplam 37). Ek çizimler: kutu, üçgen,
+  ok, ölçüm (%), long/short pozisyon (stop/hedef %, R/Ö) (toplam 18). Veri: mtf/<t>.json; analiz dışı hissede açık mesaj.
+  scanner.tradingview.com (BIST canlı fiyat verisi, connect-src) duruyor: bu bağlantı değil veri kaynağı.
+
 ## Bekleyen işler
 - BIST haberlerinde kaynak "KAP / Google Haberler" + KAP rozeti (müdürlük listesi 3).
 - (4) Piyasa geçişinde sayfa yeniden yükleniyor (MK sabiti her yerde; büyük iş).

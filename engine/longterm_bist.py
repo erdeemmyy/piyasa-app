@@ -113,7 +113,7 @@ def update(R,F,today,force=False,ADLAR=None):
             tg=sorted(set([round(x,2) for x,_ in r['sells']]+([round(r['pattern']['target'],2)] if r['pattern'] and r['pattern'].get('bull') and r['pattern'].get('target') else [])))
             tg=[x for x in tg if x>r['price']*1.03]
             gy=GYO_MOD=='cekirdek' and bool(GYO_ISY) and gyo_mu(t,(ADLAR or {}).get(t,''))
-            why=f"kalite skoru {sc:.0f} ("+(f"GYO'ların en iyi %{max(1,round((1-k[1])*100))}'i, değer artışı hariç" if gy else f"BIST'in en iyi %{max(1,round((1-k[1])*100))}'i")+(f"; {'esas faaliyet' if gy else 'özkaynak'} kârlılığı %{k[2]['roe']:.0f}" if k[2]['roe'] is not None else '')+(f", faaliyet marjı %{k[2]['om']:.0f}" if k[2]['om'] is not None else '')+')'
+            why=f"kalite skoru {sc:.0f} ("+(f"GYO'lar içinde ilk %{max(1,round((1-k[1])*100))}, değer artışı hariç" if gy else f"BIST içinde ilk %{max(1,round((1-k[1])*100))}")+(f"; {'esas faaliyet' if gy else 'özkaynak'} kârlılığı %{k[2]['roe']:.0f}" if k[2]['roe'] is not None else '')+(f", faaliyet marjı %{k[2]['om']:.0f}" if k[2]['om'] is not None else '')+')'
             M[t]=dict(added=today,price_add=r['price'],zones=[[round(x,2),lab] for x,lab in r['buys']],targets=tg[:4],stop=round(r['stop'],2) if r.get('stop') else None,fs_add=r.get('fs'),kal_add=round(sc,1),score=round(sc,1),why=why)
             L['log'].insert(0,dict(date=today,t=t,action='EKLENDİ',reason=why,price=r['price']))
         L['last_eval']=today
