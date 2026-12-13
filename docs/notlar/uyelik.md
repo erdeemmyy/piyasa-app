@@ -41,3 +41,10 @@
 - "Davet linki oluştur" kod üretir; "Linki paylaş" telefonun paylaş menüsünü açar (yoksa panoya kopyalar). Link, uygulamanın o an açıldığı adresten üretilir (`davetLink`, `?davet=KOD`); alan adı değişse de çalışır.
 - Linkle açılışta kod `davetKod` olarak saklanır, adres çubuğundan silinir, kayıt ekranı kod dolu açılır. Kod zorunluluğu kapalıysa link yalnız kayıt ekranını açar ve kodu not olarak gösterir.
 - iPhone: linke Safari'den dokunulur; ana ekran uygulaması ayrı depolama kullandığı için orada kod yeniden istenebilir (ekranda not var).
+
+## 2026-12-13 kilit (APPV 87 'Kilit', davet linkiyle aynı sürüm)
+- Davet zorunluluğu artık varsayılan açık (`owner.json` içinde `davet:false` yoksa açık).
+- Kodlar 7 gün geçerli (`kodSon`), tek kullanımlık. Kayıt olan telefon ntfy konusuna yalnız karmalardan oluşan bir bildirim yollar ({t:'kod',k,h}); `engine/members.py` bunu okuyup kodu `kullanilan`'a yazar. `uyeler.yml` artık 10 dakikada bir çalışıyor ve owner.json'ı da commit ediyor.
+- `uyeler` listesi (e-posta karmaları): yönetici Ayarlar → Üyeler'i ilk açtığında oluşur. Liste oluşunca "Giriş yap" yalnız bilinen üyeye çalışır; listede olmayan, kodu da olmayan cihaz "Davet gerekli" ekranında kalır. Liste oluşmadan kimse kilitlenmez (Pusula kilitlenmesi tekrarlanmasın diye).
+- Portföy koluna not: `engine/members.py` ve `.github/workflows/uyeler.yml` dosyalarına dokundum (davet kodu işleme, cron 10 dk, owner.json commit). Alarm tarafına dokunulmadı.
+- Sınır: site ve docs/*.json veri dosyaları herkese açık adreste. Kilit uygulama ekranını kapatır; teknik biri ham veriye yine ulaşabilir.
