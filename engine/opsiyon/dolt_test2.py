@@ -4,7 +4,7 @@ A) Bilanço öncesi straddle ALIMI (Gao-Xing-Zhang): giriş d0'dan 2-4 iş gün�
 B) Put eğimi: her ayın ilk zincir gününde hisse başına ~25 delta put IV, ATM call IV ve ATM put IV (vade 20-60 gün).
    Çıktı veri/egim.csv.gz
 Kaldığı yerden devam eder."""
-import os, sys, time, requests, pandas as pd
+import os, sys, time, requests, numpy as np, pandas as pd
 from concurrent.futures import ThreadPoolExecutor
 from pandas.tseries.holiday import USFederalHolidayCalendar
 from pandas.tseries.offsets import CustomBusinessDay
@@ -66,10 +66,12 @@ def A(sure):
     df=pd.concat([eski,pd.DataFrame(out)]); df.to_csv(p,index=False); print('A toplam',len(df),'tamam',int(df.ok.sum()))
 
 def ay_gunu(y,m):
-    for k in range(0,12,3):
-        lo=pd.Timestamp(y,m,1)+pd.Timedelta(days=k); hi=lo+pd.Timedelta(days=3)
-        r=q(f"SELECT DISTINCT date FROM option_chain WHERE date>='{lo.date()}' AND date<='{hi.date()}' AND act_symbol='SPY'")
-        if r: return min(x['date'] for x in r)
+    """Ayın ilk zincir günü: gün gün nokta sorgusu (tarih aralığı taraması çok yavaş)."""
+    for k in range(0,12):
+        g=pd.Timestamp(y,m,1)+pd.Timedelta(days=k)
+        if g.weekday()>=5: continue
+        r=q(f"SELECT expiration FROM option_chain WHERE date='{g.date()}' AND act_symbol='SPY' LIMIT 1")
+        if r: return str(g.date())
     return None
 def egim_gun(args):
     """Tek hisse-gün: dar sorgular (tarih+hisse ile vade listesi, sonra o vade). Toplu IN sorgusu API'de zaman aşımına düşüyordu."""
@@ -78,16 +80,19 @@ def egim_gun(args):
     lo=str((pd.Timestamp(d)+pd.Timedelta(days=20)).date()); hi=str((pd.Timestamp(d)+pd.Timedelta(days=60)).date())
     ex=sorted(r['expiration'] for r in (ex or []) if lo<=r['expiration']<=hi)
     if not ex: return []
-    r=q(f"SELECT strike,call_put,vol,delta FROM option_chain WHERE date='{d}' AND act_symbol='{t}' AND expiration='{ex[0]}'")
+    ex=sorted(ex,key=lambda e: abs((pd.Timestamp(e)-pd.Timestamp(d)).days-30))
+    r=q(f"SELECT strike,call_put,vol,delta,bid,ask FROM option_chain WHERE date='{d}' AND act_symbol='{t}' AND expiration='{ex[0]}'")
     if not r: return []
-    g=num(pd.DataFrame(r),['strike','vol','delta']).dropna()
+    g=num(pd.DataFrame(r),['strike','vol','delta','bid','ask']).dropna(subset=['strike','vol','delta'])
     P=g[g.call_put=='Put']; C=g[g.call_put=='Call']
     if P.empty or C.empty: return []
     p25=P.loc[(P.delta+0.25).abs().idxmin()]; patm=P.loc[(P.delta+0.5).abs().idxmin()]; catm=C.loc[(C.delta-0.5).abs().idxmin()]
-    return [(d,t,ex[0],p25.vol,p25.delta,catm.vol,patm.vol,catm.strike)]
+    K=catm.strike; pk=P[P.strike==K]
+    pb,pa=(float(pk.bid.iloc[0]),float(pk.ask.iloc[0])) if len(pk) else (np.nan,np.nan)
+    return [(d,t,ex[0],p25.vol,p25.delta,catm.vol,patm.vol,K,catm.bid,catm.ask,pb,pa)]
 def B(sure):
-    t0=time.time(); p=os.path.join(V,'egim.csv.gz')
-    eski=pd.read_csv(p) if os.path.exists(p) else pd.DataFrame(columns=['date','t','exp','p25','p25d','catm','patm','K'])
+    t0=time.time(); p=os.path.join(V,'egim2.csv.gz')
+    eski=pd.read_csv(p) if os.path.exists(p) else pd.DataFrame(columns=['date','t','exp','p25','p25d','catm','patm','K','cb','ca','pb','pa'])
     bitti=set(eski.date.unique()); out=[]
     gunler=[]
     for y in range(2019,2027):
