@@ -41,6 +41,12 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
   geri al, temizle; çizimler hisse başına (klCiz_<t>), göstergeler ortak (klInd) localStorage'da. tvAc .IS'te klAc'a yönlenir.
   Üçüncü taraf kökenden betik yok (Koordinatör ilkesi, 104).
 
+- erdem 13.12 gece: TradingView bağlantısı tamamen kalktı. Gelişmiş grafik her piyasada klAc (tvAc → klAc), CSP'de
+  frame-src yok, Lightweight Charts logosu (attributionLogo:false; atıf Ayarlar altında metin olarak). Ek göstergeler (klEk):
+  Ichimoku, Supertrend, Keltner, Donchian, VWMA, ATR, ADX/DI, Stokastik, Stokastik RSI, MFI (toplam 37). Ek çizimler: kutu, üçgen,
+  ok, ölçüm (%), long/short pozisyon (stop/hedef %, R/Ö) (toplam 18). Veri: mtf/<t>.json; analiz dışı hissede açık mesaj.
+  scanner.tradingview.com (BIST canlı fiyat verisi, connect-src) duruyor: bu bağlantı değil veri kaynağı.
+
 ## Bekleyen işler
 - BIST haberlerinde kaynak "KAP / Google Haberler" + KAP rozeti (müdürlük listesi 3).
 - (4) Piyasa geçişinde sayfa yeniden yükleniyor (MK sabiti her yerde; büyük iş).
