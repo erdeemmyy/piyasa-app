@@ -89,3 +89,53 @@ def yenile(T,son,azami=80,yas=35):
 if __name__=='__main__':
     import sys
     v=get(sys.argv[1] if len(sys.argv)>1 else 'THYAO.IS'); print({k:x for k,x in v.items() if k not in ('Q','Y')}); print(pd.DataFrame(v.get('Q') or [])); print(pd.DataFrame(v.get('Y') or []))
+
+# ---- TradingView ile düzeltme (13 Ara 2026): Yahoo'nun şirket bilgisi ucu (.info) GitHub'da 401 verdiği için raporlama para birimi ve hisse sayısı gelmiyordu.
+# Sonuç: BIST'te değerleme puanları (fiyat/satış, F/K; en çok 20 puan) hiç verilmiyor, dolarla raporlayan şirketler (ör. THYAO) TL'ye çevrilmiyordu.
+# Düzeltme: hisse sayısı TradingView'den; para birimi, son mali yıl gelirinin TradingView'deki TL karşılığıyla oranından (≈ USDTRY → dolar, ≈ EURTRY → avro).
+# Tekrar çalıştırmak güvenlidir: çevrilmiş kayıtta oran ≈ 1 çıkar, ikinci kez çevrilmez.
+PARA_ALAN=('rev','ni','eps','fcf','ebitda','ocf','cash','debt','equity','assets','liab')
+def _olcekle(v,k):
+    for r in v.get('Q') or []:
+        for a in PARA_ALAN:
+            if isinstance(r.get(a),(int,float)): r[a]=r[a]*k
+    for r in v.get('Y') or []:
+        for a in PARA_ALAN:
+            if isinstance(r.get(a),(int,float)): r[a]=r[a]*k
+    for a in ('cash','debt','equity','rev_ttm','ni_ttm','fcf_ttm','ebitda_ttm','eps_ttm'):
+        if isinstance(v.get(a),(int,float)): v[a]=v[a]*k
+def tv_duzelt(kur=None):
+    """fundcache_bist kayıtlarına TradingView hisse sayısını yazar, dolar/avro raporlayanları TL'ye çevirir. (düzeltilen, çevrilen) döner."""
+    import requests
+    try:
+        r=requests.post('https://scanner.tradingview.com/turkey/scan',json={'filter':[{'left':'exchange','operation':'equal','right':'BIST'}],'columns':['name','total_shares_outstanding','total_revenue_fy'],'range':[0,1500],'markets':['turkey']},
+                        headers={'User-Agent':'Mozilla/5.0','Origin':'https://www.tradingview.com'},timeout=30); r.raise_for_status()
+        TV={x['d'][0]+'.IS':(x['d'][1],x['d'][2]) for x in r.json().get('data') or []}
+    except Exception as e: print('  TradingView hisse sayısı alınamadı:',type(e).__name__); return 0,0
+    if not kur:
+        kur={}
+        try:
+            import yfinance as yf
+            for p,s in (('USD','TRY=X'),('EUR','EURTRY=X')):
+                c=yf.download(s,period='400d',interval='1d',progress=False,auto_adjust=True)['Close'].dropna(); kur[p]=float(c.values.ravel()[-250:].mean())      # yıllık ortalamaya yakın
+        except Exception: pass
+    n=nc=0
+    for fn in os.listdir(FC) if os.path.isdir(FC) else []:
+        t=fn[:-5]
+        if t not in TV: continue
+        try: v=json.load(open(os.path.join(FC,fn)))
+        except Exception: continue
+        if v.get('yok'): continue
+        sh,trev=TV[t]; deg=False
+        Y=v.get('Y') or []
+        if trev and Y and isinstance(Y[0].get('rev'),(int,float)) and Y[0]['rev']>0:
+            oran=trev/Y[0]['rev']
+            for p in ('USD','EUR'):
+                k=kur.get(p)
+                if k and 0.65*k<oran<1.5*k: _olcekle(v,k); v['para']=p; nc+=1; deg=True; break
+            else:      # dolar/avro oranına yakın değilse TL raporlayan (bankalarda Yahoo gelir tanımı farklı olduğu için oran 1'den uzak olabilir)
+                if v.get('para') in (None,'para?') and oran<0.65*min([x for x in kur.values() if x] or [30]): v['para']='TRY'; deg=True
+        if sh and v.get('para') not in (None,'para?') and v.get('shares')!=sh: v['shares']=float(sh); deg=True
+        if deg: json.dump(_temiz(v),open(os.path.join(FC,fn),'w'),ensure_ascii=False,separators=(',',':')); n+=1
+    print('  BIST temel veri düzeltme (TradingView): kayıt',n,'· dolar/avrodan TL\'ye çevrilen',nc)
+    return n,nc
