@@ -37,10 +37,13 @@ for t,r in R.items():
         s,fd=fscore(F.get(t),r['price']) if (t not in ETF and r['src'] not in ('etf','makro')) else (np.nan,{})
         r['fs'],r['fd']=s,fd
     except Exception as e: print('hata',t,e); continue
+try:
+    import temel2; temel2.hesapla(R)      # temel skor v2 (makul fiyatlı büyüme); uzun vade listesi bunu kullanır — Motor-ABD sınaması 13 Ara 2026
+except Exception as e: print('temel skor v2 hesaplanamadı',type(e).__name__,e)
 for t,r in R.items():
     if 'fd' not in r: continue
     if r['src']=='etf' and r['cls'] not in LONGCATS: continue
-    tech=r['tscore']; fs=r['fs'] if pd.notna(r['fs']) else tech; a=WS.general(r,r['price'])[0]; mt=r['ts']['mtf']['score']
+    tech=r['tscore']; fs=r['fs2'] if r.get('fs2') is not None else (r['fs'] if pd.notna(r['fs']) else tech);   # puanda temel skor v2 öncelikli (eski fscore sınamada getiriyi sıralamadı) a=WS.general(r,r['price'])[0]; mt=r['ts']['mtf']['score']
     if r['cls'] in SHORTCAT:
         aS=100 if a.startswith(('SHORT','SAT')) else 60 if a.startswith(('BEKLE','DİKKAT','ALMA')) else 40 if a.startswith('KÂR') else 0
         opp=(0.5*min(100,r['swing']['rr']*25)+0.5*aS) if r['swing'] else aS
@@ -52,7 +55,7 @@ for t,r in R.items():
     d=r['fd']; q=r['pattern']; up=(max([x for x,_ in r['sells']]+[r['price']])/r['price']-1)*100 if r['sells'] else 0
     bear=any(p.get('bull') is False for p in r['pats']); bullset=r['cls'] in LONGCATS or any(p.get('bull') is True for p in r['pats'])
     risk=bool(r['src'] not in ('etf','makro') and t not in ETF and not bear and bullset and (r['atrp']>=4 or (pd.notna(d.get('mcap',np.nan)) and d['mcap']<25e9)) and pd.notna(d.get('yoy',np.nan)) and d['yoy']>=25 and up>=30)
-    row=dict(t=t,src=r['src'],sector=r.get('sector',''),under=r.get('under',''),cls=r['cls'],puan=puan,mtf=r['ts']['mtf'],tscore=tech,fs=r['fs'],
+    row=dict(t=t,src=r['src'],sector=r.get('sector',''),under=r.get('under',''),cls=r['cls'],puan=puan,mtf=r['ts']['mtf'],tscore=tech,fs=r['fs'],fs2=r.get('fs2'),
              close=r['price'],chg1=r['chg1'],chg5=r['chg5'],rsi=r['rsi'],wtrend=r['wtrend'],risk=risk,
              pattern=dict(name=q['name'],bull=q.get('bull'),trigger=q.get('trigger'),target=q.get('target'),stop=q.get('stop')) if q else None,
              swing=r['swing'],buys=r['buys'],sells=r['sells'],stop=r['stop'],poc=(r['ts']['vp'] or {}).get('poc'),
@@ -241,9 +244,9 @@ for t,m in LT['members'].items():
     if not r: continue
     d=r.get('fd') or {}; e=EXT.get(t) or {}; f=F.get(t) or {}
     ltm.append(dict(t=t,src=r['src'],cls=r['cls'],close=r['price'],added=m['added'],price_add=m['price_add'],zones=m['zones'],targets=m['targets'],stop=m['stop'],why=m['why'],
-                    fs=r.get('fs'),tscore=r['tscore'],mtf=r['ts']['mtf'],yoy=d.get('yoy'),om=d.get('om'),gm=d.get('gm'),pe=d.get('pe'),ps=d.get('ps'),pfcf=d.get('pfcf'),mcap=d.get('mcap'),
+                    fs=r.get('fs'),fs2=r.get('fs2'),tscore=r['tscore'],mtf=r['ts']['mtf'],yoy=d.get('yoy'),om=d.get('om'),gm=d.get('gm'),pe=d.get('pe'),ps=d.get('ps'),pfcf=d.get('pfcf'),mcap=d.get('mcap'),
                     fpe=e.get('fpe'),pt=e.get('pt'),cons=e.get('cons'),n=e.get('n'),fsrc=f.get('src')))
-ltm.sort(key=lambda x:-(x['fs'] or 0))
+ltm.sort(key=lambda x:-(x['fs2'] if x.get('fs2') is not None else (x['fs'] or 0)))
 riskl=[x for x in rows if x.get('risk')]
 qq=D['QQQ'].dropna(); qq=qq[qq.index<CUT]
 regime=dict(qqq=qq.Close.iloc[-1],s50=qq.Close.rolling(50).mean().iloc[-1],s200=qq.Close.rolling(200).mean().iloc[-1])

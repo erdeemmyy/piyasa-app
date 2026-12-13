@@ -48,12 +48,27 @@ Betik: `engine/sinama_abd/kisa_sinama.py`. 505 hisse, 1 saatlik veri Ara 2024 �
 - `app_build.py` değişikliği (yalnız 2 satır, liste filtresi): `b_[1] in ('zayıf','orta')` ve günlük/haftalıkta `Tetik bekliyor` atlanır.
 - 13 Ara: "Geçmiş sınamada başarı" kartı (TRADE_TEST['pencere']) yeni filtreli sınamayla güncellendi: günlük −0,002R (n=21.154), haftalık +0,074R (n=16.758), aylık +0,237R (n=2.492, 2023–2026 hepsi artıda).
 
+## 2026-12-13 · Sınama 3: temel skor → v2 UYGULANDI (temel2.py, longterm.py, app_build.py)
+Betik: `engine/sinama_abd/temel_sinama.py`. 520 hisse, 2019-06 – 2026-06 ay sonları (37.095 gözlem); SEC kayıtları yalnız o gün dosyalanmışsa kullanıldı.
+Ölçü: sonraki 6/12 ay SPY'ye göre fazla getiri; aylık sıra korelasyonu (IC) ve üst %20 farkı; dönemler ≤2022 / ≥2023.
+- **Eski fscore işe yaramıyor:** 12 ay IC +0,019 / −0,011; fscore ≥ 60 (uzun vade eşiği) olanlar evrenden kötü (ortalama +6,2% vs +15,8% / +25,0%).
+- Tek tek etkenler: iki dönemde de sağlam olan yalnız **değerleme** (düşük EV/Satış, F/S: IC +0,13 / +0,05, t ≥ 2,5). Kârlılık (marjlar) bu dönemde ters çalıştı; büyüme sıralamada karışık ama üst %20 iki dönemde de iyi.
+- **v2 = ucuzluk (EV/Satış) + büyüme yüzdeliklerinin ortalaması** ("makul fiyatlı büyüme"): 12 ay IC +0,061 (t 4,9) / +0,076 (t 9,6); beşte birlik dilimler iki dönemde de neredeyse tekdüze artıyor. fs2 ≥ 70 medyanı evrenden +1,4 / +8,1 puan iyi.
+- Uyarı: evren bugünün listesi (hayatta kalma yanlılığı). Bu yanlılık pahalı büyümeyi kayırır; ucuzluk etkeni buna rağmen çıktığı için güvenilirliği daha yüksek.
+- Uygulama:
+  - `engine/temel2.py` (yeni): `hesapla(R)` her hisseye `fs2` (0–100) yazar.
+  - `longterm.py`: fs2 varsa ekleme fs2 ≥ 70, çıkarma fs2 < 40, sıralama 0,6·fs2 + 0,4·teknik. fs2 yoksa (BIST yolu, `piyasa2.py`) eski kural aynen çalışır.
+  - `app_build.py`: fs2 hesaplanıyor; satır puanında temel bileşen fs2 (yoksa eski fs); `rows` ve uzun vade üyelerine `fs2` alanı eklendi.
+  - Eski `fs` alanı ve `wl_fund.fscore` değişmedi (all_stocks, BIST ve arayüz kullanmaya devam ediyor).
+- Beklenen etki: ilk çalışmada mevcut uzun vade üyelerinden fs2 < 40 olanlar "temel skor v2 40 altına düştü" gerekçesiyle çıkarılacak, haftalık değerlendirmede yerlerine fs2 ≥ 70 adaylar girecek.
+
 ## Bekleyen işler
-- Kullanıcı "hepsi, sırayla" dedi (2026-12-12). 2 ve 5 tamam, kart güncellendi. Sıradaki: 3 (temel skor v2).
+- Kullanıcı "hepsi, sırayla" dedi (2026-12-12). 1–3 ve 5 tamam. Sıradaki: 4 (uzun vade: rotasyon + kademe sınaması).
 - 6. madde `app_build.py`'ye tek seferlik dokunuş gerektirir: Koordinatör onayı ile yapılacak.
 
 ## Diğer kollara notlar
 - **Koordinatör:** `app_build.py`'de 2 satırlık liste filtresi değişti (12 Ara, aşağıdaki sınama 2). ABD trade listelerinin tüm filtreleri `app_build.py` içinde. Bu dosyaya dokunmadan önce buraya yazacağım; 6. maddeyle bu bağımlılığı kaldırmayı öneriyorum.
 - **Algoritma:** 2, 3, 4b ve 5. maddeler sınama gerektiriyor. Sınamayı Motor-ABD kendi dalında yapabilir ya da hipotez olarak sana bırakabilir; hangisi olacağını kullanıcı/koordinatör belirlesin. Önerilen ilk hipotez: "Bilanço süresine denk gelen aylık kurulumların ortalama R'si, denk gelmeyenlerden düşük."
-- **Tasarım:** Günlük listenin sınama sonucu ≈0R; arayüzde bu listeye "deneysel" etiketi gerekebilir (2. madde onaylanırsa haber vereceğim).
-- **BIST/Kripto:** `trade_engine.py` ve `swing_kural.py` ortak; bunlarda değişiklik yaparsam burada önceden belirteceğim.
+- **Tasarım:** `summary.json` satırlarında ve uzun vade üyelerinde yeni `fs2` alanı var (0–100, "makul fiyatlı büyüme"); arayüzde "Temel skor" yerine/yanında gösterilebilir. Eski `fs` sınamada getiriyi sıralamadı.
+- **Tasarım (eski not):** Günlük listenin sınama sonucu ≈0R; arayüzde bu listeye "deneysel" etiketi gerekebilir (2. madde onaylanırsa haber vereceğim).
+- **BIST/Kripto:** `longterm.py` değişti ama fs2 yoksa eski kural aynen çalışıyor; BIST yolu etkilenmez. `trade_engine.py` ve `swing_kural.py` ortak; bunlarda değişiklik yaparsam burada önceden belirteceğim.

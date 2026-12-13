@@ -119,7 +119,7 @@ def degerlendir(X,col,yon,hedef):
     for d,g in X.groupby('tarih'):
         g=g[[col,hedef]].dropna()
         if len(g)<40: continue
-        ic.append(g[col].corr(g[hedef],method='spearman')*yon)
+        ic.append(g[col].rank().corr(g[hedef].rank())*yon)
         q=g[col].rank(pct=True) if yon>0 else (-g[col]).rank(pct=True)
         ust.append(g[hedef][q>=0.8].mean()-g[hedef].mean())
     if not ic: return None
