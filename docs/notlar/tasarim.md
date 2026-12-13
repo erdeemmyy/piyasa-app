@@ -32,6 +32,18 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 15 (2026-12-13): Güvenlik önerileri (CSP + link süzgeci), sürüm 86
+Güvenlik kolunun raporu (kol/guvenlik guvenlik/rapor-2026-12-13.md, bulgu 5 ve 6):
+- index.html'e meta CSP: betikler yalnız siteden + satır içi tema betiği sha256 karmasıyla; bağlantılar yalnız api.github.com,
+  raw.githubusercontent.com, ntfy.sh, finnhub.io, wss://ws.finnhub.io, scanner.tradingview.com, wss://stream.binance.com(:9443),
+  translate.googleapis.com; object-src none, base-uri self, form-action none. Stil için 'unsafe-inline' gerekli (satır içi style).
+- DİKKAT (tüm kollar): index.html'deki satır içi <script> değişirse CSP'deki sha256 karması yeniden hesaplanmalı, yoksa tema
+  betiği çalışmaz. Yeni bir dış adrese bağlanan kod eklenirse connect-src'ye eklenmeli.
+- Linkler: safeU() (app.js başı) yalnız http(s) adresi geçirir, diğerleri '#'. Haber, kaynak, EDGAR, şirket sitesi ve market.js linkleri.
+- Sınama (Playwright, yerel): izinli adreslerin hiçbiri CSP'ye takılmadı, izinsiz adres engellendi; servis çalışanı kaydoldu;
+  tema betiği çalıştı; javascript: linki '#' oldu. Canlı TradingView/Finnhub/GitHub yanıtı buradan denenemedi (ağ kapalı),
+  yalnız CSP izni doğrulandı.
+
 ## Güncelleme 14 (2026-12-13): Süre sonu uzatma ve başa baş, sürüm 85
 Motor ABD (kol/motor-abd a683b12) takip.py'ye "süre dolunca kârdaysa stop girişe, bitis2'ye kadar tut" kuralını ekledi.
 Ekran: k.uzatildi ve açık → "SÜRE UZADI" rozeti, "Süre doldu, kârda: stop girişe çekildi (stop2), {bitis2} tarihine kadar

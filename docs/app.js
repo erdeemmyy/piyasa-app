@@ -1,5 +1,6 @@
+const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='85',APPN='Temkin';
+const APPV='86',APPN='Temkin';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -497,7 +498,7 @@ function gurusHTML(){const Gd=S.gurus;if(!Gd||!Gd.funds)return ltsub()+'<div cla
       <div class="dsec" style="margin-top:14px;color:var(--r)">Satışlar</div>${live&&f.sells.length?f.sells.map(x=>`<div class="lv"><span>${nm(x)}${x.t?star(x.t):''}</span><span class="dn">${x.chg===-100?'tamamen sattı':'−%'+Math.abs(x.chg)} <small class="mt">${usd(x.usd)}</small></span></div>`).join(''):`<ul class="tx">${(f.note_sells||[]).map(x=>`<li>${esc(x)}</li>`).join('')||'<li>—</li>'}</ul>`}
       ${live?`<div class="dsec" style="margin-top:14px">Öne çıkanlar</div><ul class="tx">${[...(f.note_buys||[]),...(f.note_sells||[])].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
       ${f.news&&f.news.length?`<div class="dsec" style="margin-top:14px">Haberler</div>${newsHTML(f.news)}`:''}
-      <div class="dsec" style="margin-top:14px">Kaynaklar</div>${(f.sources||[]).map(x=>`<a class="news" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b></a>`).join('')}<a class="news" href="${esc(f.edgar)}" target="_blank" rel="noopener"><b>SEC’teki resmi 13F bildirimleri</b><small>sec.gov</small></a>
+      <div class="dsec" style="margin-top:14px">Kaynaklar</div>${(f.sources||[]).map(x=>`<a class="news" href="${esc(safeU(x.url))}" target="_blank" rel="noopener"><b>${esc(x.title)}</b></a>`).join('')}<a class="news" href="${esc(safeU(f.edgar))}" target="_blank" rel="noopener"><b>SEC’teki resmi 13F bildirimleri</b><small>sec.gov</small></a>
     </div>`:''}</div>`}).join('')}
   <p class="note">Veri: fonların SEC’e verdiği 13F bildirimleri (${esc(Gd.asof||'')}). Bildirimler çeyrek bittikten yaklaşık 45 gün sonra açıklanır; fon o tarihten sonra pozisyonu değiştirmiş olabilir. Yalnız ABD’de işlem gören hisse ve opsiyonları kapsar; açığa satışları, tahvilleri ve yurt dışı pozisyonları göstermez. “KEY” etiketi hissenin KEY portföyünde olduğunu gösterir. Yeni çeyrek bildirimleri (Şubat, Mayıs, Ağustos, Kasım ortası) otomatik çekilir. Yatırım tavsiyesi değildir.</p>`}
 function ltHTML(){const L=S.longterm;
@@ -581,7 +582,7 @@ function head(){if(!detail||!$('#dh'))return;const t=detail.t,r=ALL[t]||{},p=pri
 const PRC={};
 function profHTML(D){const p=D&&D.prof;if(!p||!(p.oz||p.sek))return '';const EN=LANG==='en',oz=p.oz?((!EN&&PRC[p.oz])||p.oz):'';
   const m=[[EN?'Sector':'Sektör',[p.sek,p.alt].filter(Boolean).join(' · ')],[EN?'Employees':'Çalışan',p.cal?p.cal.toLocaleString(LOC):''],[EN?'Headquarters':'Merkez',p.yer||'']].filter(x=>x[1]);
-  const w=p.web&&/^https?:\/\//.test(p.web)?`<div class="lv"><span>Web</span><span><a href="${esc(p.web)}" target="_blank" rel="noopener" style="color:var(--gold)">${esc(p.web.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></span></div>`:'';
+  const w=p.web&&/^https?:\/\//.test(p.web)?`<div class="lv"><span>Web</span><span><a href="${esc(safeU(p.web))}" target="_blank" rel="noopener" style="color:var(--gold)">${esc(p.web.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></span></div>`:'';
   return `<div class="dsec">${EN?'Company':'Şirket'}</div><div class="card">${p.ad?`<b>${esc(p.ad)}</b>`:''}${oz?`<p id="profoz" style="margin:8px 0 6px;font-size:13.5px;line-height:1.55">${esc(oz)}</p>`:''}${m.map(x=>`<div class="lv"><span>${x[0]}</span><span style="text-align:right;max-width:66%">${esc(x[1])}</span></div>`).join('')}${w}<p class="note" style="margin:8px 0 0">${EN?'Source: Yahoo Finance company profile.':'Kaynak: Yahoo Finance şirket profili'+(oz&&PRC[p.oz]?' · otomatik çeviri':'')+'.'}</p></div>`}
 async function profTR(D){const p=D&&D.prof;if(!p||!p.oz||LANG!=='tr'||PRC[p.oz])return false;
   try{const P=p.oz.match(/[^.!?]+[.!?]*\s*/g)||[p.oz],G=[];let c='';P.forEach(s=>{if((c+s).length>900&&c){G.push(c);c=''}c+=s});if(c)G.push(c);const out=[];
@@ -608,7 +609,7 @@ const ago=ts=>{if(!ts)return'';const m=(Date.now()/1000-ts)/60;return m<60?Math.
 const NT=n=>(LANG==='tr'&&(n.tt||TRC[n.title]))||n.title,TRC={};
 async function trTitles(L){if(LANG!=='tr')return false;const todo=[...new Set((L||[]).filter(n=>n.title&&!n.tt&&!TRC[n.title]).map(n=>n.title))].slice(0,40);if(!todo.length)return false;
   try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=tr&dt=t&q='+encodeURIComponent(todo.map(t=>t.replace(/\n/g,' ')).join('\n')));if(!r.ok)return false;const j=await r.json(),out=j[0].map(s=>s[0]).join('').split('\n');if(out.length!==todo.length)return false;todo.forEach((t,i)=>TRC[t]=out[i].trim());return true}catch(e){return false}}
-function newsHTML(L){return (L||[]).slice(0,8).map(n=>`<a class="news" href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(NT(n))}</b><small>${esc(n.src||'')}${n.src&&n.ts?' · ':''}${ago(n.ts)}</small></a>`).join('')}
+function newsHTML(L){return (L||[]).slice(0,8).map(n=>`<a class="news" href="${esc(safeU(n.url))}" target="_blank" rel="noopener"><b>${esc(NT(n))}</b><small>${esc(n.src||'')}${n.src&&n.ts?' · ':''}${ago(n.ts)}</small></a>`).join('')}
 async function liveNews(t){const k=key();if(!k||!$('#newsbox'))return;try{const to=new Date().toISOString().slice(0,10),fr=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
   const r=await fetch(`https://finnhub.io/api/v1/company-news?symbol=${encodeURIComponent(t)}&from=${fr}&to=${to}&token=${encodeURIComponent(k)}`);if(!r.ok)return;const J=await r.json();if(!Array.isArray(J)||!J.length)return;
   const seen=new Set(),L=[...J.map(x=>({title:x.headline,url:x.url,src:x.source,ts:x.datetime})),...(curD?.news||[])].filter(n=>{const k2=(n.title||'').slice(0,60).toLowerCase();if(seen.has(k2))return false;seen.add(k2);return true}).sort((a,b)=>(b.ts||0)-(a.ts||0));
@@ -629,7 +630,7 @@ function sections(D,r,lt,plan,ff){let h='';const ST=detail?detail.t:DW.t,p=price
     <b style="font-size:13px;color:var(--g)">Katalizörler</b><ul class="tx">${(cm.catalysts||[]).map(x=>`<li><b>${esc(x.when)}:</b> ${esc(x.what)}</li>`).join('')}</ul>
     <b style="font-size:13px;color:var(--r)">Riskler · tezi bozacaklar</b><ul class="tx">${(cm.risks||[]).map(x=>`<li>${esc(x)}</li>`).join('')}<li>Fiyat alımdan %25 düşerse (${fmt(cm.stop_review)}) tez yeniden incelenir.</li></ul>
     <b style="font-size:13px">Kim alıyor</b><p style="margin:4px 0 8px;font-size:13.5px;line-height:1.5">${esc(cm.buyers||'—')}</p>
-    <b style="font-size:13px">Makaleler ve kaynaklar</b>${(cm.sources||[]).map(x=>`<a class="news" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(x.title)}</b><small>${esc((x.url.split('/')[2]||'').replace('www.',''))}</small></a>`).join('')}</div>`;
+    <b style="font-size:13px">Makaleler ve kaynaklar</b>${(cm.sources||[]).map(x=>`<a class="news" href="${esc(safeU(x.url))}" target="_blank" rel="noopener"><b>${esc(x.title)}</b><small>${esc((x.url.split('/')[2]||'').replace('www.',''))}</small></a>`).join('')}</div>`;
   if(plan){h+='<div class="dsec">Plan</div>';
     if(lt)h+=`<div class="card"><b style="color:var(--gold)">Uzun vade planı</b><div class="note">${esc(lt.why)} · eklendi ${lt.added.split('-').reverse().join('.')} (${fmt(lt.price_add)})</div>${lt.zones.map((z,i)=>`<div class="lv"><span><b>A${i+1}</b> ${esc((z[1]||'').slice(0,34))}</span><span>${fmt(z[0])}${d(z[0])}</span></div>`).join('')}${lt.targets.map((x,i)=>`<div class="lv"><span><b>Hedef ${i+1}</b></span><span>${fmt(x)}${d(x)}</span></div>`).join('')}<div class="lv"><span><b style="color:var(--r)">Stop</b></span><span>${fmt(lt.stop)}${d(lt.stop)}</span></div></div>`;
     if(r.swing){const s=r.swing;h+=`<div class="card"><b>Günlük swing ${s.side}</b> <span class="mt">· ${esc(s.why)}</span>${[['Giriş',s.entry],['Stop',s.stop],['H1',s.t1],['H2',s.t2]].map(([l,v])=>`<div class="lv"><span>${l}</span><span>${fmt(v)}${d(v)}</span></div>`).join('')}</div>`}
@@ -1010,7 +1011,7 @@ function pfButton(){const t=detail.t,x=PF().find(p=>p.t===t),b=$('#pfa');if(!b)r
   b.onclick=()=>x?pfOpen(x.id):pfNew(t,detail.kind==='trade'?detail.w:detail.lt?'uzun':null)}
 // ---------- haberler sekmesi ----------
 let LIVEMKT=null,PFN={};
-function nrow(x){return `<div class="nrow">${x.t?`<button class="ntk" data-t="${esc(x.t)}">${esc(x.t)}</button>`:''}<a class="news" href="${esc(x.url)}" target="_blank" rel="noopener"><b>${esc(NT(x))}</b><small>${esc(x.src||'')}${x.src&&x.ts?' · ':''}${ago(x.ts)}</small></a></div>`}
+function nrow(x){return `<div class="nrow">${x.t?`<button class="ntk" data-t="${esc(x.t)}">${esc(x.t)}</button>`:''}<a class="news" href="${esc(safeU(x.url))}" target="_blank" rel="noopener"><b>${esc(NT(x))}</b><small>${esc(x.src||'')}${x.src&&x.ts?' · ':''}${ago(x.ts)}</small></a></div>`}
 function newsViewHTML(){const f=store.get('nwf','piyasa'),N=S.news||{market:[],stocks:[]};
   const seg=`<div class="seg">${[['piyasa','Piyasa'],['hisse','Hisseler'],['port','Portföyüm']].map(([k,l])=>`<button data-nwf="${k}" class="${k===f?'on':''}">${l}</button>`).join('')}</div>`;
   let body='';
