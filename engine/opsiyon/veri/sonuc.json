@@ -705,5 +705,45 @@
   "olay sayısı": 1898,
   "ort beklenen %": 5.98,
   "ort gerçek %": 4.95
+ },
+ "aday3_gercek": {
+  "olay": 61,
+  "ort beklenen %": 9.0,
+  "ort gerçek %": 3.95,
+  "hep sat (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": {
+    "n": 61,
+    "ort": -1.026,
+    "isabet": 34.4,
+    "en_kotu": -9.4,
+    "prim_basi_%": -15.5
+   }
+  },
+  "hep sat (orta fiyat)": {
+   "2019-22": null,
+   "2023-26": {
+    "n": 61,
+    "ort": 1.128,
+    "isabet": 83.6,
+    "en_kotu": -7.2,
+    "prim_basi_%": 10.5
+   }
+  },
+  "beklenen>geçmiş×1.0 sat (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": null
+  },
+  "beklenen<geçmiş/1.0 AL (kötü fiyat)": null,
+  "beklenen>geçmiş×1.2 sat (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": null
+  },
+  "beklenen<geçmiş/1.2 AL (kötü fiyat)": null,
+  "beklenen>geçmiş×1.5 sat (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": null
+  },
+  "beklenen<geçmiş/1.5 AL (kötü fiyat)": null
  }
 }

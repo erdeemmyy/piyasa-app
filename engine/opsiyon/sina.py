@@ -123,9 +123,40 @@ def aday3(C,IV,HV,E,O=None):
     out['olay sayısı']=int(len(df)); out['ort beklenen %']=round(df.im.mean()*100,2); out['ort gerçek %']=round(df.rm.mean()*100,2)
     return out
 
+# ---------- Aday 3 doğrulama: gerçek zincir fiyatlarıyla ----------
+def aday3_gercek(C):
+    p=os.path.join(V,'bilanco_zincir.csv.gz')
+    if not os.path.exists(p): return {'hata':'zincir verisi yok'}
+    Z=pd.read_csv(p); Z=Z[Z.ok==1].copy()
+    for c in ('c0b','c0a','p0b','p0a','c1b','c1a','p1b','p1a','K'): Z[c]=pd.to_numeric(Z[c])
+    Z=Z[(Z.c0b>0)&(Z.p0b>0)&(Z.c1a>0)&(Z.p1a>0)]
+    Z['m0']=(Z.c0b+Z.c0a+Z.p0b+Z.p0a)/2; Z['S0']=Z.K+(Z.c0b+Z.c0a)/2-(Z.p0b+Z.p0a)/2
+    Z['beklenen']=Z.m0/Z.S0
+    Z['sat_kotu']=((Z.c0b+Z.p0b)-(Z.c1a+Z.p1a))/Z.S0                  # alışta bid, kapanışta ask
+    Z['sat_orta']=(Z.m0-(Z.c1b+Z.c1a+Z.p1b+Z.p1a)/2)/Z.S0
+    idx=C.index; mv=[]
+    for _,z in Z.iterrows():
+        try:
+            i=idx.get_indexer([pd.Timestamp(z.d0)])[0]; j=idx.get_indexer([pd.Timestamp(z.d1)])[0]
+            mv.append(abs(C[z.t].iloc[j]/C[z.t].iloc[i]-1) if i>=0 and j>=0 else np.nan)
+        except Exception: mv.append(np.nan)
+    Z['gercek']=mv; Z=Z.dropna(subset=['gercek']).sort_values('d0')
+    Z['gecmis']=Z.groupby('t').gercek.transform(lambda s: s.shift(1).rolling(8,min_periods=3).mean())
+    Z['date']=pd.to_datetime(Z.d0); out={'olay':int(len(Z)),'ort beklenen %':round(Z.beklenen.mean()*100,2),'ort gerçek %':round(Z.gercek.mean()*100,2)}
+    def oz(z,k): 
+        r=yarilar(z.assign(pnl=z[k]),lambda x: ozet(x.pnl))
+        for h in r.values():
+            if h: h['prim_basi_%']=round(float((z[k]/z.beklenen).mean()*100),1) if len(z) else None
+        return r
+    out['hep sat (kötü fiyat)']=oz(Z,'sat_kotu'); out['hep sat (orta fiyat)']=oz(Z,'sat_orta')
+    for e in (1.0,1.2,1.5):
+        m=Z.beklenen>Z.gecmis*e; out[f'beklenen>geçmiş×{e} sat (kötü fiyat)']=oz(Z[m],'sat_kotu')
+        m=Z.beklenen<Z.gecmis/e; out[f'beklenen<geçmiş/{e} AL (kötü fiyat)']=oz(Z[m].assign(al=((Z.c1b+Z.p1b)-(Z.c0a+Z.p0a))[m]/Z.S0[m]),'al') if m.any() else None
+    return out
+
 if __name__=='__main__':
     C,IV,HV,E=yukle(sys.argv[1] if len(sys.argv)>1 else None)
     print('veri',C.shape,IV.notna().sum().sum(),'IV gözlem', None if E is None else len(E),'bilanço',file=sys.stderr)
-    S=dict(aday1=aday1(C,IV,HV),aday2=aday2(C,IV,HV),aday3=aday3(C,IV,HV,E))
+    S=dict(aday1=aday1(C,IV,HV),aday2=aday2(C,IV,HV),aday3=aday3(C,IV,HV,E),aday3_gercek=aday3_gercek(C))
     json.dump(S,open(os.path.join(V,'sonuc.json'),'w'),ensure_ascii=False,indent=1,default=str)
     print(json.dumps(S,ensure_ascii=False,indent=1,default=str))
