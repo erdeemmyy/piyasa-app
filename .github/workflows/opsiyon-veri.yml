@@ -2,7 +2,7 @@ name: Opsiyon veri (kol/opsiyon)
 on:
   push:
     branches: [kol/opsiyon]
-    paths: ['.github/workflows/opsiyon-veri.yml','engine/opsiyon/dolt_cek.py','engine/opsiyon/dolt_bilanco.py']
+    paths: ['.github/workflows/opsiyon-veri.yml','engine/opsiyon/dolt_cek.py','engine/opsiyon/dolt_bilanco.py','engine/opsiyon/dolt_test2.py']
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,7 +19,9 @@ jobs:
       - run: pip install -q pandas requests
       - run: python engine/opsiyon/dolt_cek.py
       - run: python engine/opsiyon/dolt_bilanco.py
-        env: {SURE_DK: '240', PARALEL: '12'}
+        env: {SURE_DK: '5', PARALEL: '12'}
+      - run: python engine/opsiyon/dolt_test2.py
+        env: {B_DK: '60', A_DK: '160'}
       - name: Kaydet
         run: |
           git config user.name "opsiyon-bot"; git config user.email "actions@users.noreply.github.com"
