@@ -82,7 +82,7 @@ def bilanco(T,azami=40):
     except Exception: pass
     return {t:(C[t].get('d') if t in C else None) for t in T}
 
-SURE={'gunluk':5,'haftalik':10,'aylik':30}      # elde tutma süresi (işlem günü) — bilanço kontrolü için
+from tutma import TUTMA as SURE                 # elde tutma süresi (işlem günü) — bilanço kontrolü için; tek tanım tutma.py (3/10/40)
 
 def degerlendir(s,m,R,win,bil=None,today=None):
     """Bir long kurulum için kural uyumu. Döner: dict(k=[[ad, durum(1 uygun / 0 uymuyor / None bilinmiyor), açıklama]…], uyan, toplam, piyango, neden, boyut)."""
