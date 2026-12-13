@@ -116,3 +116,8 @@ Eklenenler:
 - Put eğimi (Xing-Zhang-Zhao): etki yok, işaret ters (21g LS +%0,07 t 0,07; 63g −%1,1). GEÇMEDİ.
 - Goyal-Saretto (HV12/IV, aylık ATM straddle, uzun ask / kısa bid, vadede içsel değer; sina6.py): orta fiyatla +%12,4/ay (t 2,2), gerçek dolumla −%3,5/ay (2019-21 −7,2, 2022-23 +1,7). Medyan straddle aralığı %8,6. GEÇMEDİ (maliyet kârı yiyor).
 - Call-put IV farkı (Cremers-Weinbaum, hisse sinyali): 21g yüksek-düşük beşli +%1,62/ay t 2,53, isabet %62; 63g +%1,41. Yalnız ilk dönem var → 2023-26 verisi çekiliyor (run 49151053661), ikinci dönemde tutarsa ABD hisse/opsiyon filtresi olarak önerilecek.
+
+## 13 Ara 19:35 UTC · 100 · İşlemlerde Opsiyon (erdem: "Opsiyonu işlemler ABD ye ekle")
+- **Tasarım koluna not:** İşlemler alt sekmelerine (docs/app.js) dokunuldu. ABD/Genel seçiliyken TRG'ye 'opsiyon' eklenir (Günlük / Haftalık / Aylık / Riskli / Opsiyon N). BIST/Kripto'da yok (94 kuralı). subtabs() opsiyon sayısını window.opsSay()'den alır; render'da opsiyon görünümü subtabs()+opsHTML(); go('trade') kayıtlı tradeWin TRG'de yoksa 'gunluk'a döner.
+- opsiyon.js: opsRender yalnız #ops'u yeniler (alt sekmeler kalır); İşlemler içindeyken Geri düğmesi gizli; ⚙ girişi duruyor. APPV 100, sw pf-v100.
+- Actions tarayıcı sınaması (canlı veri): ABD ve Genel'de alt sekme "Opsiyon 12", 12 kart, portföye ekle çalışıyor, İşlemler'e dönünce Opsiyon açık kalıyor; BIST'te sekme yok, eski tradeWin=opsiyon → Günlük; JS hatası yok.
