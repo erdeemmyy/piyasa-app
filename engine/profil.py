@@ -20,7 +20,9 @@ def cek(t):
     g=lambda k:(str(i.get(k)).strip() if i.get(k) not in (None,'') else None)
     c=i.get('fullTimeEmployees')
     if len(oz)>1200: oz=oz[:1200].rsplit('. ',1)[0]+'.'     # ilk cümleler: ne iş yapar, ürünleri
-    return dict(oz=oz or None,ad=g('longName') or g('shortName'),sek=g('sector'),alt=g('industry') or g('category'),cal=int(c) if isinstance(c,(int,float)) and c==c else None,
+    ad=g('longName') or g('shortName')
+    if ad and i.get('quoteType')=='CRYPTOCURRENCY': ad=re.sub(r' USD$','',ad)
+    return dict(oz=oz or None,ad=ad,sek=g('sector'),alt=g('industry') or g('category'),cal=int(c) if isinstance(c,(int,float)) and c==c else None,
                 web=g('website'),yer=', '.join(x for x in (g('city'),g('country')) if x) or None,tur=g('quoteType'))
 def kaydet(C):
     """Satır başına bir hisse; sıralı. Geçerli JSON."""
