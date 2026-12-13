@@ -32,6 +32,13 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 14 (2026-12-13): Süre sonu uzatma ve başa baş, sürüm 85
+Motor ABD (kol/motor-abd a683b12) takip.py'ye "süre dolunca kârdaysa stop girişe, bitis2'ye kadar tut" kuralını ekledi.
+Ekran: k.uzatildi ve açık → "SÜRE UZADI" rozeti, "Süre doldu, kârda: stop girişe çekildi (stop2), {bitis2} tarihine kadar
+izleniyor" satırı, Stop seviyesi stop2, kalan süre bitis2'den. k.basabas → "BAŞA BAŞ" / "H1 + BAŞA BAŞ" rozeti ve açıklaması.
+summary.json sure_sonu.metin takip kutusunda "Süre dolunca:" ve pencere açıklamasında gösteriliyor (alan yoksa görünmez).
+Motor ABD'nin a683b12 değişikliğiyle birlikte yayınlanmalı; eski veride alanlar yoksa ekran eskisi gibi kalır.
+
 ## Güncelleme 13 (2026-12-13): Takip süresi işlem günü, sürüm 84
 Motor ABD tutma süresini tek tanıma indirdi (engine/tutma.py: 3/10/40 işlem günü; takip özetinde sure + birim).
 Takip kutusu artık sabit 7/30 takvim günü yerine S.takip[w].sure kullanıyor (yoksa SURE_IG): "N işlem günü boyunca",
