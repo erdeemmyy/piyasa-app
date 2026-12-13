@@ -105,3 +105,4 @@
 - Yeni: `README.md` (şema ve kurallar), `mudurluk-motor.md`, `mudurluk-arge.md`, `mudurluk-urun.md`, `mudurluk-portfoy.md`, `KARARLAR.md`.
 - Her kol artık yalnız README + kendi müdürlük dosyası + kendi notunu okur; not dosyaları ~60 satıra, eskiler `arsiv/` altına.
 - Müdürlük içini lider kol, müdürlükler arasını Direktör çözer. Açık dallar (opsiyon 17, celiski 7, algoritma/arge/kripto-algoritma/app 1'er) ilgili müdürlük dosyasında kayıtlı; hiçbiri silinmedi.
+- 102 · Hızlı Açılış: app.js load() önbellek kabulünde `S.appver===APPV` şartı kaldırıldı (çelişki 4). summary.appver yalnız "yeni sürüm var" yeniden yüklemesi için kullanılıyor. Tasarım'a not: load() içindeki bu satıra dokunurken şartı geri getirmeyin.

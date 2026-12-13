@@ -1,7 +1,7 @@
 const kp=(s,v)=>s.entry&&v!=null?(s.side==='SHORT'?(1-v/s.entry):(v/s.entry-1))*100:null,kpS=(s,v)=>{const x=kp(s,v);return x==null?'':` <small class="${x>=0?'up':'dn'}">${pct(x,1)}</small>`};
 const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='101',APPN='Riskli Ucuz Opsiyon';
+const APPV='102',APPN='Hızlı Açılış';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -64,7 +64,7 @@ function ltStatus(m,p){const zs=m.zones.map(z=>z[0]),W=['%40','%35','%25'];
 // ---------- veri ----------
 // Açılış: son analiz önbellekten hemen gösterilir; güncel veri arka planda indirilir ve değiştiyse ekran yenilenir
 async function load(){let shown=false;
-  if(!S&&window.caches){try{const h=MK==='genel'?null:await caches.match(DB+'summary.json',{ignoreSearch:true});if(h){S=await h.json();if(S&&S.rows&&(!S.appver||S.appver===APPV)){applyS();shown=true}else S=null}}catch(e){S=null}}
+  if(!S&&window.caches){try{const h=MK==='genel'?null:await caches.match(DB+'summary.json',{ignoreSearch:true});if(h){S=await h.json();if(S&&S.rows){applyS();shown=true}else S=null}}catch(e){S=null}}
   let N;try{const r=await fetch(DB+'summary.json?'+Date.now(),{cache:'no-store'});N=await r.json();if(MK==='genel')N=await genelEk(N);else if(window.caches){try{const c=await caches.open('pf-data');c.put(DB+'summary.json',new Response(JSON.stringify(N),{headers:{'Content-Type':'application/json'}}))}catch(e){}}}
   catch(e){if(!S&&!shown)$('#view').innerHTML='<div class="empty">Veri yüklenemedi. Analiz henüz çalışmamış olabilir.</div>';return}
   if(N.appver&&(+N.appver||0)>(+APPV||0)&&sessionStorage.getItem('upd')!==N.appver){sessionStorage.setItem('upd',N.appver);toast('Yeni sürüm yükleniyor…');return hardReload()}
