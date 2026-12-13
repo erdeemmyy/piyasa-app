@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 85 · Yol Gösterici (2026-12-13)
+- **Portföy:** Her pozisyon için günlük yönlendirme: STOP ÇEK / TUT / DİKKAT / SÜRE DOLDU. Telefonda, sizin giriş fiyatınıza göre hesaplanır. Yalnız arayüz değişikliği.
+
 ## 84 · İşlem Günü (2026-12-13)
 - **Tutma süresi tek tanım:** Günlük/haftalık/aylık işlemler 3/10/40 işlem günü tutulur (eskiden takipte 7/30 takvim günü). Motor (tutma.py, takip, swing raporu) ve ekrandaki takip kutusu aynı süreyi kullanır. Takip listesine yeni analizle yansır.
 
