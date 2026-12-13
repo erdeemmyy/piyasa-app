@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           B=https://erdeemmyy.github.io/piyasa-app/data
-          mkdir -p docs/data/bist/t
+          mkdir -p docs/data/bist/t docs/data/bist/mtf; curl -sf "$B/bist/mtf/THYAO.IS.json" -o docs/data/bist/mtf/THYAO.IS.json || echo MTF_YOK
           curl -sf "$B/bist/summary.json" -o docs/data/bist/summary.json; curl -sf "$B/bist/t/THYAO.IS.json" -o docs/data/bist/t/THYAO.IS.json; ls -la docs/data/bist docs/data/bist/t
           npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
           cd docs && (python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 1 && cd .. && node .github/kt/kl.js
