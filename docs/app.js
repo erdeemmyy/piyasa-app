@@ -64,7 +64,7 @@ function ltStatus(m,p){const zs=m.zones.map(z=>z[0]),W=['%40','%35','%25'];
 // ---------- veri ----------
 // Açılış: son analiz önbellekten hemen gösterilir; güncel veri arka planda indirilir ve değiştiyse ekran yenilenir
 async function load(){let shown=false;
-  if(!S&&window.caches){try{const h=MK==='genel'?null:await caches.match(DB+'summary.json',{ignoreSearch:true});if(h){S=await h.json();if(S&&S.rows&&(!S.appver||S.appver===APPV)){applyS();shown=true}else S=null}}catch(e){S=null}}
+  if(!S&&window.caches){try{const h=MK==='genel'?null:await caches.match(DB+'summary.json',{ignoreSearch:true});if(h){S=await h.json();if(S&&S.rows){applyS();shown=true}else S=null}}catch(e){S=null}}
   let N;try{const r=await fetch(DB+'summary.json?'+Date.now(),{cache:'no-store'});N=await r.json();if(MK==='genel')N=await genelEk(N);else if(window.caches){try{const c=await caches.open('pf-data');c.put(DB+'summary.json',new Response(JSON.stringify(N),{headers:{'Content-Type':'application/json'}}))}catch(e){}}}
   catch(e){if(!S&&!shown)$('#view').innerHTML='<div class="empty">Veri yüklenemedi. Analiz henüz çalışmamış olabilir.</div>';return}
   if(N.appver&&(+N.appver||0)>(+APPV||0)&&sessionStorage.getItem('upd')!==N.appver){sessionStorage.setItem('upd',N.appver);toast('Yeni sürüm yükleniyor…');return hardReload()}
