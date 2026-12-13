@@ -36,3 +36,8 @@
 - Ayarlar → Üyeler: "Kayıt için davet kodu gerekli" anahtarı, "Davet kodu üret" (XXX-XXX, paylaş düğmesi). Üretilen kodların açık hali yalnız yöneticinin telefonunda (localStorage `kodlarim`).
 - Kayıt formunda kod alanı; geçersiz ya da başkasının kullandığı kod reddedilir. Geçerli kodu olan, onay açık olsa da beklemeden girer.
 - Kodu kimin kullandığı yönetici listeyi açınca owner.json'a yazılır (üyeler repoya yazamaz). Bu arada ikinci kişi aynı kodu kullanırsa, işaretlemeden sonra "Davet kodu başkasına ait" ekranına düşer.
+
+## 2026-12-13 davet linki (APPV 87)
+- "Davet linki oluştur" kod üretir; "Linki paylaş" telefonun paylaş menüsünü açar (yoksa panoya kopyalar). Link, uygulamanın o an açıldığı adresten üretilir (`davetLink`, `?davet=KOD`); alan adı değişse de çalışır.
+- Linkle açılışta kod `davetKod` olarak saklanır, adres çubuğundan silinir, kayıt ekranı kod dolu açılır. Kod zorunluluğu kapalıysa link yalnız kayıt ekranını açar ve kodu not olarak gösterir.
+- iPhone: linke Safari'den dokunulur; ana ekran uygulaması ayrı depolama kullandığı için orada kod yeniden istenebilir (ekranda not var).
