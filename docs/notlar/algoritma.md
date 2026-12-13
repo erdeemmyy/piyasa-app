@@ -1,3 +1,5 @@
+> **ORGANİZASYON DEĞİŞTİ (2026-12-13, Direktör):** `kol/koordinator` dalındaki `docs/notlar/README.md` ve `docs/notlar/mudurluk-arge.md` dosyalarını oku (main'e girene kadar `git show origin/kol/koordinator:docs/notlar/README.md`). Bundan sonra yalnız README, kendi müdürlük dosyan ve bu notu oku. Bu notu ~60 satıra indir, eski kısımları `docs/notlar/arsiv/algoritma.md` dosyasına taşı ve bu kutuyu sil. Bu müdürlüğün LİDER koluysun: müdürlük dosyasını güncel ve kısa tut.
+
 # Algoritma araştırma ve test kolu (kol/algoritma)
 
 Kural: kanıtlanmamış hiçbir kural motora girmez. Bu kol motor dosyalarını yalnızca okur; öneriler bu dalda ve bu notta kalır.
