@@ -32,6 +32,12 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 10 (2026-12-13): Motor-ABD notları, sürüm 78
+- Fırsat rejiminde (swing.mod==='firsat') boş short listesinde "Fırsat rejimi …: bu rejimde short açılmaz, liste bilerek boş."
+- Uzun vade satırındaki puan kutusu fs2 (makul fiyatlı büyüme) gösteriyor, yoksa eski fs. Sayfa altındaki ekleme/çıkarma notu
+  fs2 varsa yeni kural (≥70 ekle, <40 çıkar, haftada en çok 3 rotasyon), yoksa eski kural (BIST).
+- APPV 78, sw.js pf-v78.
+
 ## Güncelleme 9 (2026-12-13): Kripto başlığı BTC kuralı, sürüm 77
 - erdem kararı (13.12): "BTC kuralı esas olsun". Kripto Özet başlığı ve Genel'deki Kripto satırı summary.ktrend.coin.BTC'den:
   "Olumlu (BTC kuralı: TUT)" / "Olumsuz (BTC kuralı: NAKİT)". 6 göstergeli yon2 modeli altında bilgi satırı olarak yazıyor.
