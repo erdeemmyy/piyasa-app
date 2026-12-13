@@ -92,6 +92,17 @@ Zamanlama (yalnız kalite seçimiyle; tek seferde alım %14,6): 3 dilim zamana y
 **BofA (aracı kurum dağılımı):** Borsa İstanbul lisanslı, kişi başı ücretli (Fintables ₺299+₺290/ay, Midas/Matriks). Ücretsiz düzenli kaynak ve geçmiş arşiv yok; haber sitelerinin günlük "ilk 5" yazıları sınama için yetersiz. Sınanamadı.
 İş Yatırım verisi dala kaydedilemedi (push çakışması); `python isy_mali.py arastirma/isy_mali.csv` ~20–30 dk'da yeniden üretir.
 
+## 3e. BIST uzun vade kuralı değişti: kalite skoru, kademe şartı yok (13 Aralık 2026)
+
+erdem: "Hangi yöntem bana daha çok para kazandıracaksa onu seçelim" → sınamada en yüksek getiri: yalnız kalite + tek seferde giriş (%14,6/yıl; eski kural %8,6, likit BIST %11,0).
+- Yeni dosya `engine/longterm_bist.py`; `piyasa2.py` artık `longterm.py`'yi BIST için çağırmıyor (ABD'nin ortak dosyasına dokunulmadı, çakışma yok).
+- Giriş: kalite (özkaynak kârlılığı, faaliyet marjı, serbest nakit/varlık, düşük borç/özkaynak; son mali yıl) BIST likit evreninde en iyi %20 + fiyat ≥ 0,85×SMA200 + ayı formasyonu yok. En çok 30 hisse. Kademe şartı yok; A1–A3, hedef ve stop bilgi olarak duruyor.
+- Çıkış: kalite sırası en iyi %30 dışına düşerse (sınamada yıllık yenileme vardı; %20/%30 aralığı sınanmamış bir ayrıntı).
+- Canlı veriyle (13 Ara) liste 17 hisse: LOGO, RYGYO, KRGYO, ATATP, AGESA, ORGE, PCILT, EGPRO, MHRGY, AKSGY, RYSAS, ADGYO, ZRGYO, ASELS, KLSYN, OZSUB, DOCO. En iyi %20'deki 78 hisseden 61'i trend şartına takıldı (ASTOR, KTLEV, TRALT, ENKAI, MAVI …).
+- Dikkat: listede çok GYO var; GYO'larda değer artışı kârı özkaynak kârlılığını şişirebilir. Sınamada GYO ayrımı yapılmadı.
+- **Geri alma şartı:** üstünlük çoğunlukla 2017–2025'ten geliyor. Düzenli sınamada (bist_temel_sinama.py) kalite seçimi likit BIST'in gerisine düşerse eski kurala (`longterm.py`, kademe şartı Motor-ABD'nin `kademe_sart` parametresiyle) dönülecek.
+- Tasarım için: BIST `summary.longterm` üyelerinde yeni `kal` alanı (kalite skoru 0–100) ve `longterm.kural='kalite'` var; liste kaliteye göre sıralı. Ekranda "Temel skor" yerine BIST'te "Kalite" göstermek doğru olur.
+
 ## 4. Diğer kollara notlar
 
 - **Koordinatör:** A senin dalında. B ve D'nin kalıcı önbelleği (bist_evren.json, all_syms.json) A'ya bağlı. Yeni dosya `engine/bist_kaynak.py` pakete girmeli; yeni pip bağımlılığı yok (requests zaten var). Bu daldaki değişiklikler yalnız pazar.py, piyasa2.py, bist_kaynak.py ve bu not.
