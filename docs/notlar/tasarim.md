@@ -1,3 +1,5 @@
+> **ORGANİZASYON DEĞİŞTİ (2026-12-13, Direktör):** `kol/koordinator` dalındaki `docs/notlar/README.md` ve `docs/notlar/mudurluk-urun.md` dosyalarını oku (main'e girene kadar `git show origin/kol/koordinator:docs/notlar/README.md`). Bundan sonra yalnız README, kendi müdürlük dosyan ve bu notu oku. Bu notu ~60 satıra indir, eski kısımları `docs/notlar/arsiv/tasarim.md` dosyasına taşı ve bu kutuyu sil. Bu müdürlüğün LİDER koluysun: müdürlük dosyasını güncel ve kısa tut.
+
 # Kol: Kullanılabilirlik ve tasarım (kol/tasarim)
 
 ## Durum (2026-12-12)
@@ -31,6 +33,13 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 ### ÖNEMLİ: sürüm kuralı (bütün kollar)
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
+
+## Güncelleme 16 (2026-12-13): H1/H2 beklenen kâr oranı, sürüm 87
+erdem istedi. Trade kartında Stop/H1/H2 yanında girişe göre yüzde (stop kırmızı, hedefler yeşil). Hisse detayı Plan'da
+"girişe göre %" ve "İkisi de gelirse ortalama %" (yarısı H1, yarısı H2) satırı; Giriş satırında şimdiki fiyata uzaklık.
+SHORT'ta yön ters hesaplanır (kp() app.js başında). EN karşılıkları eklendi.
+Portföy kolu için not: portföy kartında (app.js ~950, x.stop/x.t1/x.t2) kullanıcının kendi giriş fiyatına göre aynı yüzde
+gösterilebilir; kp({side,entry:alış},seviye) kullanılabilir. O kart Portföy kolunun, dokunmadım.
 
 ## Güncelleme 15 (2026-12-13): Güvenlik önerileri (CSP + link süzgeci), sürüm 86
 Güvenlik kolunun raporu (kol/guvenlik guvenlik/rapor-2026-12-13.md, bulgu 5 ve 6):

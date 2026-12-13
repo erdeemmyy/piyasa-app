@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 91 · Yüzde (2026-12-13)
+- **Trade kartı:** Stop, H1 ve H2'nin yanında girişe göre yüzde; Plan'da satır başına yüzde ve "ikisi de gelirse ortalama" satırı (short'ta ters yön). Yalnız arayüz.
+
 ## 90 · Kalkan (2026-12-13)
 - **Güvenlik:** Uygulama yalnız izinli adreslerle konuşur (içerik güvenlik politikası); dış linkler yalnız http(s). Eski Drive paket kurulum adımı analiz iş akışından kaldırıldı.
 
