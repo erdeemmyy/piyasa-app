@@ -1,5 +1,5 @@
 """İşlem takibi: haftalık ve aylık penceredeki kurulumlar ilk yayımlandıkları günkü seviyeleriyle kaydedilir ve süreleri dolana kadar izlenir.
-Haftalık kayıt 7, aylık kayıt 30 takvim günü listede kalır; her analizde günlük mumlarla durumu yeniden hesaplanır (giriş tetiklendi mi, hedef, stop).
+Haftalık kayıt 10, aylık kayıt 40 işlem günü listede kalır (tutma.py; sınamayla aynı süre); her analizde günlük mumlarla durumu yeniden hesaplanır (giriş tetiklendi mi, hedef, stop).
 Kayıt dosyası: takip.json (depoda kalıcı). Günlük penceredeki kurulumlar kaydedilmez.
 
 Değerlendirme kuralları (temkinli):
@@ -13,7 +13,8 @@ Değerlendirme kuralları (temkinli):
 - Sonuçlanan (hedef, stop, iptal, bozuldu) kayıt bir gün daha listede görünür, ertesi günkü analizde "listeden çıkanlar"a taşınır."""
 import json, os, datetime as dt
 HERE=os.path.dirname(os.path.abspath(__file__)); DOSYA=os.environ.get('TAKIP_DOSYA') or os.path.join(HERE,'takip.json')
-SURE={'haftalik':7,'aylik':30}
+from tutma import TUTMA, bitis as _bitis
+SURE={w:TUTMA[w] for w in ('haftalik','aylik')}   # işlem günü
 BITTI=('h2','stop','h1stop','iptal','sure','tetiklenmedi','bozuldu')
 OLUMSUZ=('ZAYIF / BEKLE','SWING SHORT'); OLUMLU=('TEKNİK OLUMLU','ALIM BÖLGESİNDE','SWING LONG')
 
@@ -72,7 +73,7 @@ def guncelle(TR, D, CUT, RES=None):
                 if not len(df): continue
                 kay.append(dict(w=w,grp=grp,t=s['t'],side=s['side'],name=s.get('name',''),sector=s.get('sector') or s.get('under',''),tip=s.get('type',''),
                     entry=f(s['entry']),stop=f(s['stop']),t1=f(s['t1']),t2=f(s['t2']),rr=f(s.get('rr')),puan=int(round(min(100,s.get('score',0)))),
-                    sinyal=str(df.index[-1].date()),acildi=CUT,bitis=str(_gun(CUT)+dt.timedelta(days=gunler)),ref=f(s.get('close') or df.Close.iloc[-1]),durum='bekliyor',
+                    sinyal=str(df.index[-1].date()),acildi=CUT,bitis=_bitis(CUT,w),ref=f(s.get('close') or df.Close.iloc[-1]),durum='bekliyor',
                     neg0=bool((RES.get(s['t']) or {}).get('cls') in (OLUMSUZ if s['side']=='LONG' else OLUMLU)),ust50=_ust50(RES.get(s['t']),df,s['side'])))
                 aktif.add(key)
     for k in kay:
@@ -102,5 +103,5 @@ def guncelle(TR, D, CUT, RES=None):
         oz=dict(n=len(kapali),kazan=(sum(1 for k in kapali if k['R']>0)/len(kapali)) if kapali else None,R=(sum(k['R'] for k in kapali)/len(kapali)) if kapali else None,
                 iptal=sum(1 for k in kay if k['w']==w and k.get('R') is None and k.get('durum') in ('iptal','tetiklenmedi','bozuldu')),ilk=min((k['acildi'] for k in kay if k['w']==w),default=None))
         acik.sort(key=lambda k:(k['acildi'],k['puan']),reverse=True)
-        cik[w]=dict(acik=acik,gecmis=arsiv[::-1][:40],ozet=oz)
+        cik[w]=dict(acik=acik,gecmis=arsiv[::-1][:40],ozet=oz,sure=SURE[w],birim='işlem günü')
     return cik
