@@ -54,6 +54,44 @@ Dokunmadıklarım: `docs/` (Tasarım kolu), `engine/bist_kod/` ve kullanıcını
 2. `docs/sw.js`: `SHELL` listesine `'bist-canli.js'` ekle ve önbellek sürümünü (`pf-v65`) bir artır.
 3. İsteğe bağlı: `fiyat.yml` artık BIST için gerekli değil; `fiyat.py` içindeki BIST bölümü kalabilir (üçüncü yedek).
 
+## 3c. BIST uzun vade: neden az hisse ve BIST'e özgü temel skor sınaması (13 Aralık 2026)
+
+**Huni (13 Ara sabah, 588 hisse):** likidite 173 · temel veri yok 25 · **temel skor düşük 316** · trend 55 · formasyon/kademe 15 · geçen 4. Liste ilk kez 13 Ara'da değerlendirildi (önceden kayıt hatası), ekleme haftada bir.
+**Bulunan veri hatası:** `fundcache_bist`'te 480 kaydın 451'inde `para='para?'` (Yahoo `.info` Actions'ta 401) → `shares` boş → BIST'te değerleme puanları (en çok 20 puan) hiç verilmiyor, USD raporlayan şirketler (ör. THYAO) TL'ye çevrilmiyor. Fiilî tavan 80; 60 eşiği bu yüzden zor.
+**Sınama** (`engine/bist_temel_sinama.py`; Haziran oluşumu, 12 ay USD getiri, likit %60, yıllık tablolar FY2022–2025, büyüme kullanılmadan):
+
+| Oluşum | Evren | Mevcut kural | BIST kalite+değer (en iyi %20) | Yalnız kalite | Yalnız değer |
+|---|---|---|---|---|---|
+| Haz 2023 | +47,0 | +26,3 (3 hisse) | +71,7 | +71,2 | +65,1 |
+| Haz 2024 | −13,1 | −18,5 | −9,2 | −19,0 | −19,2 |
+| Haz 2025 | +44,5 | +44,6 | +11,3 | +106,5 | +8,0 |
+| Haz 2026 (yarım) | −48,8 | −44,5 | −36,8 | −45,0 | −36,7 |
+| 3 tam yıl ort. | +26,2 | +17,5 | +24,6 | +52,9 | +18,0 |
+
+Beşte birlik dilimler tekdüze değil (Q1 19,9 · Q2 17,7 · Q3 27,9 · Q4 40,7 · Q5 24,6). **Sonuç: kanıtlanmadı, motora girmedi.** Yeni skor mevcut kuraldan 2/3 yılda iyi ama evreni geçemiyor; "yalnız kalite"nin ortalaması tek yıla (2025: +106) dayanıyor. Dönem sayısı (3 tam yıl) karar için az.
+**Öneriler:** (1) Uzun geçmişli BIST mali tablo kaynağıyla (İş Yatırım, 2008'den) sınamayı 15+ yıla çıkar. (2) Hisse sayısı ve raporlama para birimini TradingView'den al (veri hatası). Ancak bu BIST'te değerleme puanlarını açar ve listeye girmeyi kolaylaştırır, yani bir kural değişikliği. Önce sınanmalı.
+
+## 3d. BIST uzun vade: veri düzeltmeleri ve uzun geçmiş sınaması (13 Aralık 2026)
+
+**Veri düzeltmeleri (uygulandı, `bist_fund.tv_duzelt`, `piyasa2.py`):** hisse sayısı TradingView'den (`total_shares_outstanding`); dolar/avro raporlayanlar TradingView'deki TL yıllık gelirle oranlanıp TL'ye çevriliyor (6 şirket, ör. THYAO). Temel veri yenileme sınırı 160 → 700 (bütün evren; süre sınırı 480 sn). Liste 10 hisseden kısayken her çalışmada değerlendirme (ilk kurulumda haftalık bekleme yok).
+**Etki (13 Ara verisiyle):** temel skor ≥60 olan 40 → 133 / 437; listeye girecek 4 → 15: TUPRS, ZRGYO, EGPRO, HRKET, RYSAS, AKSA, DOCO, ALARK, AKSGY, AGESA, KRONT, AKFIS, CCOLA, KNFRT, ASELS. Yalnız "alım kademesinde" şartına takılan 18 (ORGE, LOGO, DZGYO, MHRGY, KRDMD, ARSAN, AHGAZ, GARAN, ENERY, EBEBK, TCKRC, PGSUS, BRSAN, RYGYO, MPARK, TAVHL, HALKB, VAKBN).
+Not: THYAO hâlâ 51; `wl_fund.fscore`'daki "F/K<4 ve F/S<1,2 ise hisse sayısı güvenilmez" eleği ucuz BIST hisselerinde değerlemeyi siliyor (ABD kolunun dosyası, dokunmadım).
+
+**Uzun geçmiş sınaması** (`isy_mali.py` + `bist_temel_sinama.py`; İş Yatırım yıllık tablolar 2007–2025, 607 şirket; Haziran oluşumu, 12 ay, USD, trend şartlı; 17 yıl 2009–2025; bileşik yıllık):
+| Seçim | Yıllık | En kötü yıl | Evreni geçtiği yıl | İlk yarı / ikinci yarı evrene fark |
+|---|---|---|---|---|
+| Likit BIST (trend şartlı) | %11,0 | −22,5 | – | – |
+| Bugünkü kural | %8,6 | −22,2 | – | – |
+| Bugünkü kural + değerleme (veri düzeltmesi) | %8,2 | −22,5 | 8/17 | −1,8 / −0,7 |
+| Kalite + değer (BIST içi en iyi %20) | %12,4 | −18,0 | 9/17 | +4,4 / −1,8 |
+| Yalnız kalite | %14,5 | −21,6 | 8/17 | −1,9 / +10,7 |
+| Yalnız değer | %12,4 | −20,0 | 9/17 | +6,6 / −3,1 |
+Zamanlama (yalnız kalite seçimiyle; tek seferde alım %14,6): 3 dilim zamana yayılmış %11,6 · düşüşte dilim %8,7 (en kötü yıl −17) · genel gösterge açıkken al %12,0 · genel gösterge kapanınca sat %4,2 · + teknik %8,9 · alım kademesini bekle %8,7. Bugünkü kuralda da kademe beklemek %9,1 → %5,9.
+**Sonuç:** hiçbir kural değişikliği "net iyi" değil (yarılarda tutarsız). Kademe bekleme ve kademeli/genel gösterge zamanlaması BIST'te de getiriyi düşürüyor. Haber geçmişi yok, sınanamaz. Kalite skoru umut verici ama ikinci yarıya dayanıyor → erdem'e soruldu.
+**Dönüş yapan riskli hisse taraması** (`bist_donus_sinama.py`, 2008–2026): TEMEL 1.184 sinyal; 252 günde ortalama +%33,6 ama evrene göre medyan −23 puan, evreni geçen %30, −%30 altı %26 (batan hisseler veride yok, gerçek sonuç daha kötü). GENEL/D60/HACIMSIZ kurguları da negatif. KTLEV hiç sinyal vermedi. **Girmedi.**
+**BofA (aracı kurum dağılımı):** Borsa İstanbul lisanslı, kişi başı ücretli (Fintables ₺299+₺290/ay, Midas/Matriks). Ücretsiz düzenli kaynak ve geçmiş arşiv yok; haber sitelerinin günlük "ilk 5" yazıları sınama için yetersiz. Sınanamadı.
+İş Yatırım verisi dala kaydedilemedi (push çakışması); `python isy_mali.py arastirma/isy_mali.csv` ~20–30 dk'da yeniden üretir.
+
 ## 4. Diğer kollara notlar
 
 - **Koordinatör:** A senin dalında. B ve D'nin kalıcı önbelleği (bist_evren.json, all_syms.json) A'ya bağlı. Yeni dosya `engine/bist_kaynak.py` pakete girmeli; yeni pip bağımlılığı yok (requests zaten var). Bu daldaki değişiklikler yalnız pazar.py, piyasa2.py, bist_kaynak.py ve bu not.
