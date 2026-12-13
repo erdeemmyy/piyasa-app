@@ -31,6 +31,11 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
   (diğerleri "Başka zaman ufkunda"), EN "%23," ve ay adları, 'Not' yalnız tek başına "Rating", swing satırı/Riskli nedenleri/
   uzun vade kayıtları/portföy EN, −0,00R ve −0,0% yok.
 
+- Sadeleştirme (erdem: 1, 3, 5 + "hiçbir şeyi eksiltme, katmanlı yap"): Özet'te en iyi kurulumlar kısa satır (H1/H2/Stop %),
+  "Ayrıntılı göster" ile tam kart (ozDet); hisse sayfasında Portföye ekle + ⛶ Gelişmiş + ✎ Çiz + ≋ Detaylı tek satır, "Günlük
+  grafik ve tam plan" yerinde; listelerde açıklamalar tek "ⓘ Bu liste nasıl çalışır?" kutusunda, uyarılar (olumsuz swing
+  rejimi, başa baş) görünür kalır. Hiçbir bilgi kaldırılmadı.
+
 ## Bekleyen işler
 - BIST haberlerinde kaynak "KAP / Google Haberler" + KAP rozeti (müdürlük listesi 3).
 - (4) Piyasa geçişinde sayfa yeniden yükleniyor (MK sabiti her yerde; büyük iş).
