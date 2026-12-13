@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 75 · Tek Ses (2026-12-13)
+- **Piyasa etiketi:** BIST'te (ve ABD'de) üstteki "Piyasa" başlığı artık "Piyasa yönü ve modeller" kartıyla aynı kararı gösterir. Endeksin 50/200 günlük ortalamaya göre konumu altında ayrıca yazar; ikisi ayrışırsa nedeni tek cümleyle açıklanır. Yalnız arayüz değişikliği.
+
 ## 74 · El Altında (2026-12-13)
 - **Menü:** "Daha fazla" kaldırıldı; alt menü 6 sekme: Özet, İşlemler, Uzun vade, Portföy, Analiz, Haberler. Ayarlar sağ üstteki ⚙ simgesinde. Yalnız arayüz değişikliği.
 
