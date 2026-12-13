@@ -32,6 +32,17 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 12 (2026-12-13): Günlük/Haftalık/Aylık ne demek, sürüm 83
+erdem sordu: "günlük al-sat mı yapmam lazım, hedefler günlük mü?" Ekranda netleştirildi (motor koduna göre, tahminsiz):
+- Her liste sekmesinin başında katlanır "Ne kadar tutulur? En çok N işlem günü · gün içi al-sat değil" satırı (pencereNot).
+  Açılınca: hangi grafikte bulunduğu (1 saatlik / 4 saatlik / günlük), sınamadaki tutma süresi (3 / 10 / 40 işlem günü),
+  seviyelerin stop, 2. hedef ya da süre dolana kadar geçerli olduğu, listenin 07:41 ve 00:35'te yeniden hesaplandığı.
+- Kurulum kartında "Süre ≤N iş g.", hisse detayında "Planlanan süre: en çok N işlem günü" satırı.
+- Sabitler app.js'te SURE_IG / WACK / WACK_ORTAK. EN sözlüğüne karşılıkları eklendi.
+- Diğer kollara not (Motor ABD / Koordinatör): tutma süreleri üç yerde farklı: sınama (kisa_sinama.py PEN) 3/10/40 işlem günü,
+  Takip (takip.py SURE) –/7/30 takvim günü, swing_kural.py SURE 5/10/30. Ekranda sınamadaki süre yazıldı; tek değere
+  inilirse SURE_IG güncellenmeli.
+
 ## Güncelleme 11 (2026-12-13): BIST "trend aşağı + model olumlu" uyarısı, sürüm 82
 - erdem kararı ("Liste kalsın, uyarı yazılsın"; Algoritma kolu sınaması: çelişki günlerinde long ort. +0,44R, oynak).
   swingNot(): S.mkt varken swing.mod==='ayi' ve swing.durum AL/ZAYIF AL ise "Ayı rejimi: yeni long açma" yerine turuncu
