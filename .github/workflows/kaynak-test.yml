@@ -1,0 +1,25 @@
+name: Opsiyon canli kontrol (gecici)
+on: {push: {branches: [kol/opsiyon], paths: ['.github/workflows/kaynak-test.yml','.github/kt/o.js']}}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: kol/opsiyon}
+      - name: Canli veri
+        run: |
+          B=https://erdeemmyy.github.io/piyasa-app
+          curl -s $B/app.js | head -c 120; echo
+          curl -s $B/sw.js | head -c 40; echo
+          curl -s -o /tmp/o.json -w "opsiyon.json HTTP %{http_code}\n" $B/data/opsiyon.json
+          python3 -c "import json;j=json.load(open('/tmp/o.json'));print('tarih',j.get('tarih'),'eski',j.get('eski'),'oneri',len(j.get('oneriler') or []),'sayac',j.get('sayac'));[print(o['sym'],o.get('tur'),o.get('risk_puani'),o.get('kar_olasiligi')) for o in (j.get('oneriler') or [])[:12]]"
+          mkdir -p docs/data/bist
+          cp /tmp/o.json docs/data/opsiyon.json
+          for f in summary.json bist/summary.json; do curl -s -o docs/data/$f $B/data/$f; done
+          ls -la docs/data docs/data/bist
+      - name: Tarayici
+        run: |
+          cd docs && (python3 -m http.server 8080 >/dev/null 2>&1 &) && cd ..
+          cd .github/kt && npm i -s playwright@1 >/dev/null 2>&1 && npx playwright install chromium >/dev/null 2>&1 && node o.js
+      - uses: actions/upload-artifact@v4
+        with: {name: ekran, path: /tmp/o_*.png}

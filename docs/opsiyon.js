@@ -37,11 +37,11 @@ function pozKart(p,J,K){const q=(J.fiyatlar||{})[p.sym];const gun=gunKal(p.vade)
    <div class="why" style="margin:6px 0"><b>${es(metin)}</b></div>
    ${kod==='sat1'||kod==='sat2'||kod==='al'?`<button class="btn" data-opsadim="${es(p.sym)}|${kod}">Yaptım</button> `:''}<button class="btn sec" data-opssil="${es(p.sym)}">Sil</button></div>`}
 window.opsHTML=function(){load();const J=OJ;
-  if(!J)return `<div id="ops"><h2>Opsiyon</h2><div class="empty">Yükleniyor…</div></div>`;
-  if(!J.oneriler&&!J.istatistik)return `<div id="ops"><h2>Opsiyon</h2><div class="empty">Opsiyon verisi bir sonraki analizde gelecek.</div></div>`;
+  if(!J)return `<div id="ops"><button class="back" id="opsbk">‹ Geri</button><h2>Opsiyon</h2><div class="empty">Yükleniyor…</div></div>`;
+  if(!J.oneriler&&!J.istatistik)return `<div id="ops"><button class="back" id="opsbk">‹ Geri</button><h2>Opsiyon</h2><div class="empty">Opsiyon verisi bir sonraki analizde gelecek.</div></div>`;
   const K=J.kural||{sat1:0.5,sat2:1,al:-0.3,al_gun:45},P=st.get('opf',[]),var_=new Set(P.map(p=>p.sym)),pz=J.piyasa||{},kay=J.kayit||{};
   const durum=pz.aktif?`Piyasa dip dönüşü sinyali etkin (son sinyal ${es(pz.son_sinyal)}). Öneriler dip dönüşü tipinde.`:`Dip dönüşü sinyali yok (S&P 500 zirveden ${pc(pz.dusus)}, VIX ${pz.vix??'–'}). Öneriler trend tipinde.`;
-  return `<div id="ops"><h2>Opsiyon</h2>
+  return `<div id="ops"><button class="back" id="opsbk">‹ Geri</button><h2>Opsiyon</h2>
   <div class="card ol"><div class="olx"><b>Önemli:</b> Opsiyon alıcısı primin tamamını kaybedebilir. Geçmiş sınamada önerilen takip kuralıyla işlemlerin yaklaşık yarısı kârda kapandı, ortanca işlem küçük kâr; vadeye kadar tutulan işlemlerin yarısından fazlası primin yarısından çoğunu kaybetti. Bilanço öncesi opsiyon alımı sınamada zarar ettiği için önerilmiyor. Sınamada opsiyon fiyatı geçmiş örtük oynaklıktan hesaplandı; hisse listesi bugünkü büyük şirketlerden oluştuğu için geçmiş sonuç olduğundan iyi görünebilir. Yatırım tavsiyesi değildir.</div></div>
   <div class="note">${durum} Veri: ${es((J.tarih||'').replace('T',' ').slice(0,16))} UTC, Yahoo (yaklaşık 15 dk gecikmeli).</div>
   <div class="dsec">Opsiyon portföyüm</div>${P.length?P.map(p=>pozKart(p,J,K)).join(''):'<div class="empty">Henüz opsiyon eklemedin. Aşağıdaki önerilerden “Portföye ekle” ile ekleyebilirsin; giriş fiyatı o anki satış (ask) fiyatı alınır.</div>'}
@@ -50,6 +50,7 @@ window.opsHTML=function(){load();const J=OJ;
   <div class="card"><b>Takip kuralları</b><div class="note">• Kâr +%50’ye ulaşınca yarısını sat; +%100’e ulaşınca kalanın yarısını sat; kalanı vadeye kadar tut.<br>• Zarar −%30’a inip vadeye en az 45 gün varsa yarım pozisyon eklemek isteğe bağlıdır (geçmişte ortalamayı artırdı, ama riski ve maliyeti büyütür).<br>• Risk puanı (1–10): primin hisse fiyatına oranı, örtük oynaklık, vadeye kalan gün, vade içinde bilanço, alış-satış farkı ve mevcut zarar ile her gün yeniden hesaplanır.<br>• Kâr olasılığı: piyasanın bugünkü örtük oynaklığına göre hissenin vadede başabaş fiyatının üstünde olma ihtimali.</div></div>
   <div class="card"><b>Önerilerin canlı kaydı</b><div class="note">Uygulamanın verdiği her öneri kâğıt üzerinde takip edilir. Açık: ${kay.acik??0}, kapanan: ${kay.kapanan??0}${kay.kapanan?`, ortalama ${pc(kay.ort)}, kârda kapanan %${kay.isabet}`:''}.</div></div></div>`};
 window.opsBind=function(){
+  const ob=document.querySelector('#opsbk');if(ob)ob.onclick=()=>{if(typeof go==='function')go('home')};
   document.querySelectorAll('[data-opsekle]').forEach(b=>b.onclick=()=>{const s=b.dataset.opsekle,o=(OJ.oneriler||[]).find(x=>x.sym===s);if(!o)return;const P=st.get('opf',[]);if(P.some(p=>p.sym===s))return;
     P.push({sym:s,t:o.t,tur:o.tur,K:o.K,vade:o.vade,giris:o.ask,maliyet:o.ask,adet:1,adim:{},tarih:new Date().toISOString().slice(0,10)});st.set('opf',P);window.opsRender()});
   document.querySelectorAll('[data-opssil]').forEach(b=>b.onclick=()=>{st.set('opf',st.get('opf',[]).filter(p=>p.sym!==b.dataset.opssil));window.opsRender()});
