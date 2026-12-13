@@ -21,9 +21,11 @@ if new:
         if tp: requests.post('https://ntfy.sh/',json={'topic':tp,'title':'Phantom Finance','message':f'{len(new)} yeni üye kaydı/girişi. Ayarlar → Üyeler.','tags':['bust_in_silhouette']},timeout=15)
     except Exception: pass
 print('yeni kayıt:',len(new))
-# Davet kodu kullanım bildirimleri (yalnız karmalar: {"t":"kod","k":kod_karmasi,"h":eposta_karmasi}).
-# İlk kullanan kodu alır; kod tek kullanımlık olur. Kişisel veri yazılmaz.
+# Davet kodu kullanım bildirimleri: {"t":"kod","c":KOD,"h":eposta_karmasi}. Kodun kendisi gelir (kanıt);
+# karması owner.json'daki listeyle eşleşirse ilk gelen kodu alır, kod tek kullanımlık olur. Kişisel veri yazılmaz.
+import hashlib
 from datetime import datetime, timezone
+def kh_of(c): return hashlib.sha256((topic+':'+('kod:'+c).strip().lower()).encode()).hexdigest()[:16]
 try:
     r2=requests.get(f'https://ntfy.sh/{topic}/json',params={'poll':'1','since':'12h'},timeout=30)
     cl=[]
@@ -31,14 +33,20 @@ try:
         try:
             j=json.loads(l); c=json.loads(j.get('message','')) if j.get('event')=='message' else None
         except Exception: continue
-        if isinstance(c,dict) and c.get('t')=='kod' and isinstance(c.get('k'),str) and isinstance(c.get('h'),str) and len(c['k'])==16 and len(c['h'])==16:
-            cl.append((j['time'],c['k'],c['h']))
+        if isinstance(c,dict) and c.get('t')=='kod' and isinstance(c.get('c'),str) and isinstance(c.get('h'),str) and 6<=len(c['c'])<=32 and len(c['h'])==16:
+            cl.append((j['time'],kh_of(c['c']),c['h']))
     O=json.load(open(OJ)); kul=O.setdefault('kullanilan',{}); now=datetime.now(timezone.utc).isoformat(); deg=0
     for t,k,h in sorted(cl):
         son=(O.get('kodSon') or {}).get(k)
         if k in (O.get('kodlar') or []) and k not in kul and not (son and son<now) and h not in (O.get('ban') or []):
             kul[k]=h; deg+=1
             if 'uyeler' in O and h not in O['uyeler']: O['uyeler'].append(h)
+    # süresi dolmuş, kullanılmamış kodları listeden düşür
+    eski=[k for k in (O.get('kodlar') or []) if k not in kul and (O.get('kodSon') or {}).get(k,'9')<now]
+    if eski:
+        O['kodlar']=[k for k in O['kodlar'] if k not in eski]
+        for k in eski: O['kodSon'].pop(k,None)
+        deg+=len(eski)
     if deg:
         json.dump(O,open(OJ,'w'),ensure_ascii=False,separators=(',',':'))
     print('kullanılan davet:',deg)
