@@ -134,3 +134,13 @@ Betik: `engine/sinama_abd/rejim_kademe_sinama.py` (kademe paneli + SPY 200 günl
 - `swing_kural.py`: bilanço kontrolü SURE = TUTMA.
 - BIST de aynı takip.py ve swing_kural.py'yi kullandığı için BIST takip süreleri de 10/40 işlem günü oldu.
 - **Tasarım'a not:** `docs/app.js` takip kutusunda süre hâlâ sabit `haftalik?7:30` (satır ~381 ve ~392). Bunun yerine `S.takip[w].sure` (işlem günü) kullanılmalı; ilerleme için `k.bitis` zaten doğru tarihi veriyor.
+
+## 2026-12-13 · Sınama 8: süre sonunda kârdaki işlem → "stop girişe, bir süre daha" UYGULANDI
+Betik: `engine/sinama_abd/uzatma_sinama.py` (kisa_sinama yeniden oynatması, süre 2 katına uzatıldı). İşlem başına R (≤ / ≥ Tem 2025):
+- Haftalık: kapat +0,075 · stop girişe + uzat +0,101 (+0,117 / +0,088) · yarısını sat + iz süren +0,083
+- Aylık: kapat +0,236 · stop girişe + uzat +0,246 (+0,223 / +0,280) · yarısını sat +0,238
+- Günlük: kapat 0,000 · stop girişe + uzat +0,010 · yarısını sat +0,007
+- Süre sonu kârda olan işlemler (haftalık %38, aylık %24): uzatınca en kötü %5 yine ≈ 0R (stop girişte). Kazanma oranı düşer (başa baş çıkışlar), ortalama artar.
+- Uygulama: `takip.py` → süre sonunda kârdaysa `uzatildi=True`, `bitis2` (bir süre daha), stop = giriş; başa baş çıkışta `basabas=True`. Arşivleme `bitis2`'ye göre. `UZAT` bayrağı ile kapatılabilir.
+- `summary.json` → `sure_sonu = {metin, kural}` (portföy kartı bunu gösterir).
+- **Tasarım'a not:** takip satırında `k.uzatildi` ise "Süre doldu, kârda: stop girişe çekildi, {k.bitis2}'e kadar izleniyor"; `k.basabas` ise stop çıkışı "girişten (başa baş)" diye yazılmalı.
