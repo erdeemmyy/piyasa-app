@@ -1,0 +1,28 @@
+name: Opsiyon OI kaydı
+# Opsiyon açık pozisyon (OI) / max pain günlük görüntüsü (kol/opsiyon, engine/opsiyon/maxpain.py).
+# Piyasa analizinden ayrı çalışır: analiz sonunda Yahoo 429 verdiği için orada her istek başarısız oldu (13 Ara).
+on:
+  schedule:
+    - cron: '30 13 * * 1-5'   # 16:30 TR, ABD açılışından önce (OI bir önceki günün kapanışı)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: opsiyon-oi
+  cancel-in-progress: false
+jobs:
+  oi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q yfinance pandas numpy
+      - run: cd engine && python opsiyon/maxpain.py
+      - name: Kaydet
+        run: |
+          git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+          git add engine/opsiyon/veri/maxpain.csv.gz && git commit -qm "Opsiyon OI kaydı" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase --autostash -X ours && git push -q && break; sleep $((i*10)); done

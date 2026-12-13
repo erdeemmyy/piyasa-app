@@ -1,10 +1,11 @@
 """Vade yaklaşırken opsiyon açık pozisyonu (OI) anlık görüntüsü: max pain, put/call OI, gamma ağırlıklı strike.
 Her çalıştırmada en yakın 2 vadeyi (<=35 gün) kaydeder -> veri/maxpain.csv.gz (günde bir satır/hisse/vade).
 Sonra degerlendir(): vade günü kapanışı ile karşılaştırır (fiyat max pain'e çekildi mi)."""
-import os,sys,time,math,datetime as dt
+import os,sys,time,datetime as dt
 import numpy as np,pandas as pd,yfinance as yf
 sys.path.insert(0,os.path.dirname(__file__))
 from dolt_cek import EVREN
+from oneri import opsiyonlar   # 429'da bekleyip yeniden dener
 V=os.path.join(os.path.dirname(__file__),'veri');P=os.path.join(V,'maxpain.csv.gz')
 def mp(ch,S):
     c,p=ch.calls[['strike','openInterest','impliedVolatility']].fillna(0),ch.puts[['strike','openInterest','impliedVolatility']].fillna(0)
@@ -23,7 +24,7 @@ def topla():
     bug=dt.date.today();rows=[];say=dict(ok=0,bos=0,hata=0)
     for t in EVREN:
         try:
-            tk=yf.Ticker(t);oo=[e for e in tk.options if 0<=(dt.date.fromisoformat(e)-bug).days<=35]
+            tk=yf.Ticker(t);oo=[e for e in opsiyonlar(tk) if 0<=(dt.date.fromisoformat(e)-bug).days<=35]
             ay=[e for e in oo if dt.date.fromisoformat(e).weekday()==4 and 15<=dt.date.fromisoformat(e).day<=21]
             ex=list(dict.fromkeys(oo[:2]+ay[:1]))
             if not ex:say['bos']+=1;continue
@@ -31,7 +32,9 @@ def topla():
             for e in ex:
                 r=mp(tk.option_chain(e),S)
                 if r:rows.append(dict(tarih=str(bug),t=t,vade=e,S=round(S,4),**r));say['ok']+=1
-        except Exception as x:say['hata']+=1
+        except Exception as x:
+            say['hata']+=1
+            if say['hata']<=3:print('maxpain',t,repr(x)[:150])
         time.sleep(0.3)
     eski=pd.read_csv(P) if os.path.exists(P) else pd.DataFrame()
     df=pd.concat([eski,pd.DataFrame(rows)]).drop_duplicates(['tarih','t','vade'],keep='last')
