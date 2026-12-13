@@ -32,6 +32,11 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 6 (2026-12-13): "Daha fazla" kaldırıldı, sürüm 74
+- erdem'in isteği: alt menü yeniden 6 sekme: Özet · İşlemler · Uzun vade · Portföy · Analiz · Haberler. Ayarlar sağ üstteki ⚙ ile.
+- moreHTML/MOREV kodda duruyor ama menüde yok; kayıtlı görünüm "more" ise açılışta Özet'e döner.
+- Dar ekranda (≤380px, iPhone SE) etiketler 10,5px ve tek satır. APPV 73 → 74, sw.js pf-v74.
+
 ## Güncelleme 5 (2026-12-13): Hisse sayfasında sekmeler her zaman, sürüm 69
 - Neden yoktu: (1) Kurulum satırından (Özet "En iyi kurulumlar", İşlemler) açılan sayfa (openTrade) hiç sekme kullanmıyordu,
   düz kart + bölümler gösteriyordu; Özet sadeleşince çoğu dokunma buraya gittiği için sekmeler hiç görünmez oldu. Şirket tanıtımı
