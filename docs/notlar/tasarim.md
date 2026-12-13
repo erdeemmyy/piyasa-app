@@ -32,6 +32,15 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 7 (2026-12-13): Piyasa başlığı ile model çelişkisi, sürüm 75
+- Neden (arayüz): Özet'teki "Piyasa: …" yalnız endeksin 50/200 günlük ortalamaya göre konumuydu (summary.regime). "Piyasa yönü ve
+  modeller"deki kart ise çok göstergeli model (BIST/kripto: yon2.rozet = endeks trendi + TCMB faizi + dolar bazında trend + kur +
+  banka endeksi + EEM + oynaklık + genişlik; ABD: yon.varliklar[0].sinyal). Güncelleme 3'te ikisine de aynı kelimeleri
+  (Olumlu/Olumsuz) verdiğim için çelişki gibi göründü. Motor doğru çalışıyor, motor koluna iş yok.
+- Düzeltme: Özet başlığı artık modelin kararı (modelKarar()); model yoksa trend. Endeks trendi altta olgu olarak yazılıyor
+  ("Endeks trendi aşağı: …"), ikisi ayrışırsa nedenini tek cümleyle söylüyor. Genel sekmesindeki piyasa satırları "Trend yukarı/zayıflıyor/aşağı".
+- APPV 75, sw.js pf-v75.
+
 ## Güncelleme 6 (2026-12-13): "Daha fazla" kaldırıldı, sürüm 74
 - erdem'in isteği: alt menü yeniden 6 sekme: Özet · İşlemler · Uzun vade · Portföy · Analiz · Haberler. Ayarlar sağ üstteki ⚙ ile.
 - moreHTML/MOREV kodda duruyor ama menüde yok; kayıtlı görünüm "more" ise açılışta Özet'e döner.
