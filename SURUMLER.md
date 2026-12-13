@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 70 · Tek Telefon (2026-12-13)
+- **Üyelik:** Ayarlar → Üyeler'de "Her üyelik tek telefonda" anahtarı. Açılınca her üye son kullandığı telefona bağlanır; aynı üyelikle başka telefondan girilirse o telefon bekler, yönetici "Yeni telefona taşı" ile izin verir. Anahtar varsayılan kapalı, açılana kadar hiçbir şey değişmez. iPhone'da Safari ile ana ekran uygulaması ayrı telefon sayılır.
+
 ## 69 · Sekme (2026-12-13)
 - **Hisse sayfası:** Hisseye hangi yoldan girilirse girilsin Şirket, Plan, Temel, Teknik, Analist ve Haberler sekmeleri görünür; verisi olmayan sekmede "veri yok" yazar. (Şirket açıklamalarının tüm hisselere yayılması ayrı bir işte, sonraki sürümde.)
 
