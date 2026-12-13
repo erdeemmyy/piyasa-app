@@ -13,3 +13,8 @@
 
 ## Bekleyen
 - Bulguların düzeltmeleri ilgili kollarda; düzeltildikçe günlük tarama "KAPANDI" yazar.
+
+## 2026-12-13 Üyelik düzeltmesi incelendi (kol/uyelik bbce109)
+- Bulgu 4 (davet kodu) KAPANDI: 16 karakter, sapmasız rastgele (~78 bit); açık tuzla bile tahmin edilemez. Gizli tuz önerisi geri çekildi (Üyelik haklı: istemci tuzu bilmek zorunda).
+- Bulgu 3 (sahte kayıt) büyük ölçüde KAPANDI: kod harcamak için kodun kendisi gerekiyor; sahte kayıtlar artık kod bağlamıyor; telefon bağlama yalnız tek telefonlu kayıtta kendiliğinden. Kalan küçük risk: sahte kayıt kendiliğinden bağlamayı durdurup yöneticiyi elle "Son telefona bağla"ya düşürebilir (yönetici hangi telefon olduğuna bakmalı).
+- Yeni küçük not (DÜŞÜK): kod harcama bildirimi kodu açık metin olarak herkese açık ntfy kanalına yazıyor. İlk gelen kazandığı için kod çalınamaz; ama uyeler.yml'in bir sonraki koşusuna kadar (≤2 saat) kanalı izleyen biri aynı kodla geçici olarak girebilir, bağlama yapılınca dışarı düşer. İstenirse bildirim owner pk ile şifrelenebilir ya da uyeler.yml sıklığı artırılabilir.
