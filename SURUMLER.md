@@ -4,6 +4,10 @@ Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "U
 Yatırım tavsiyesi değildir.
 
 
+
+## 106 · English (2026-12-14)
+- **İngilizce:** Çelişki taramasında kalan çeviri eksikleri giderildi ("En çok N işlem günü", Ayarlar'daki Yöntem satırı, ABD uzun vade Ekleme satırı) ve liste açıklamaları İngilizce. Yalnız arayüz.
+
 ## 105 · Kendi Grafiğimiz (2026-12-13)
 - **Gelişmiş grafik:** TradingView bağlantısı kalktı. "⛶ Gelişmiş" düğmesi her piyasada (ABD, BIST, kripto) uygulamanın kendi tam ekran grafiğini açıyor: 37 gösterge, 18 çizim aracı (trend, kanal, Fibonacci, not, kalem…), mıknatıs, geri al; çizimler ve göstergeler hisse başına telefonda saklanıyor. Grafiğe dokununca dışarı gitmiyor. Analiz dışı hisselerde "veri yok" yazar. Lisans gereği grafik kütüphanelerinin atfı Ayarlar'ın altında.
 
