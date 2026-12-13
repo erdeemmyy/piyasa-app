@@ -3,8 +3,7 @@
 set -e; cd "$(dirname "$0")"
 export RUN_T0=$(date +%s)   # tüm piyasa taraması kalan süreye göre kendini sınırlar
 CUT=$(TZ=Europe/Istanbul date +%F)
-mkdir -p ../docs/data; python opsiyon/oneri.py ../docs/data || echo "opsiyon önerileri yazılamadı"
-python opsiyon/maxpain.py || echo "opsiyon OI görüntüsü alınamadı"   # vade sabitlenmesi / max pain sınaması için veri (kol/opsiyon)   # Yahoo opsiyon zinciri ağır taramalardan önce (sonra 429 veriyor)
+mkdir -p ../docs/data; python opsiyon/oneri.py ../docs/data || echo "opsiyon önerileri yazılamadı"   # Yahoo opsiyon zinciri ağır taramalardan önce (sonra 429 veriyor)
 python wl_data.py
 python run_an.py $CUT
 python wl_data_intraday.py
@@ -21,6 +20,7 @@ python piyasa2.py bist ../docs/data $CUT 22 || echo "BIST paketi yazılamadı"
 python piyasa2.py kripto ../docs/data $CUT 16 || echo "kripto paketi yazılamadı"
 python all_stocks.py ../docs/data $CUT || echo "tüm piyasa taraması yapılamadı"
 python profil.py ../docs/data 3 || echo "şirket profilleri yazılamadı"
+python opsiyon/maxpain.py || echo "opsiyon OI görüntüsü alınamadı"   # max pain verisi (kol/opsiyon); en sonda: ~300 Yahoo isteği ana analize 429 getirmesin
 if [ -n "$GITHUB_ACTIONS" ]; then   # uzun vade listesi ve temel veri önbelleği kalıcı olsun
   git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
   git add $(ls -d opsiyon/takip.json opsiyon/veri/maxpain.csv.gz uzun_tarama.json profil.json bist_abd_durum.json longterm.json wl_fund.pkl ext_mult.json news.json news_tr.json funds.json cik_all.json claude_pf.json claude_pf2.json key_pf.json yon.json dt_durum.json bilanco.json takip.json takip_bist.json takip_kripto.json bist_syms.json kripto_syms.json bist_evren.json kripto_evren.json longterm_bist.json gyo_isy.json fundcache_bist putcall.json all_syms.json fundcache 2>/dev/null) && git commit -qm "Uzun vade listesi / temel veri güncellendi" && (git pull -q --rebase --autostash -X ours || true) && git push -q || true

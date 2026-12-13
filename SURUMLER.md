@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 100 · İşlemlerde Opsiyon (2026-12-13)
+- **Opsiyon:** ABD veya Genel seçiliyken İşlemler'de beşinci alt sekme "Opsiyon" (Günlük / Haftalık / Aylık / Riskli / Opsiyon). ⚙ girişi de duruyor. BIST ve Kripto'da yok.
+
 ## 99 · Opsiyon Girişi (2026-12-13)
 - **Opsiyon:** ⚙ ekranının en üstünde "Sayfalar → Opsiyon önerileri (ABD)" düğmesi (hangi piyasa seçili olursa olsun); opsiyon sayfasında "‹ Geri".
 
