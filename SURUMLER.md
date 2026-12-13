@@ -3,6 +3,12 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 90 · Kalkan (2026-12-13)
+- **Güvenlik:** Uygulama yalnız izinli adreslerle konuşur (içerik güvenlik politikası); dış linkler yalnız http(s). Eski Drive paket kurulum adımı analiz iş akışından kaldırıldı.
+
+## 89 · Kilit+ (2026-12-13)
+- **Üyelik:** Davet kodları 16 karakter; kodu harcamak için kodun kendisi gerekiyor; süresi dolan kullanılmamış kodlar listeden düşüyor.
+
 ## 88 · Kilit (2026-12-13)
 - **Üyelik:** Uygulamaya yalnız davetliler girer. Davet linki tek kullanımlık ve 7 gün geçerli; kullanılmış link başkasına iletilse de işe yaramaz. Mevcut üyeler ve sahibi etkilenmez; "Giriş yap" yalnız bilinen üyeye çalışır (liste, sahibi Ayarlar → Üyeler'i ilk açınca oluşur).
 
