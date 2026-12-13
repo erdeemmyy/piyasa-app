@@ -5,6 +5,7 @@ fiyat alım kademesinde (A1–A3, ±%3) veya ALIM BÖLGESİNDE sınıfında, akt
 Çıkarma: günlük kapanış stopun altında (kurgu bozuldu), en üst hedefe ulaştı (kâr al), temel skor < 40 (temel bozuldu)."""
 import json, os, datetime as dt, numpy as np, pandas as pd
 P='longterm.json'
+ROT_FARK=10; ROT_AZAMI=3
 def load():
     return json.load(open(P)) if os.path.exists(P) else dict(members={},log=[],last_eval=None)
 def save(L): json.dump(L,open(P,'w'),ensure_ascii=False,indent=1)
@@ -43,6 +44,18 @@ def update(R,EXT,today=None,force=False,maxn=25):
             if not inzone or not bs: continue
             cands.append((0.6*(f2 if f2 is not None else fs)+0.4*r['tscore'],t))
         cands.sort(reverse=True)
+        # rotasyon: liste doluysa, puanı en zayıf üyeden ≥ ROT_FARK yüksek aday en zayıfın yerine geçer (haftada en çok ROT_AZAMI).
+        # Dayanak: fs2'nin beşte birlik dilimleri getiriyi tekdüze sıralıyor (sinama_abd/temel_sinama.py); yalnız fs2'li (ABD) üyeler değiştirilir.
+        if len(M)>=maxn and cands:
+            def _uye(t):
+                r=R.get(t); f2=_fs2(r) if r else None
+                return None if f2 is None else 0.6*f2+0.4*r['tscore']
+            zayif=sorted([(v,t) for t in M for v in [_uye(t)] if v is not None])
+            k=0
+            for sc,t in list(cands):
+                if k>=ROT_AZAMI or not zayif or sc<zayif[0][0]+ROT_FARK: break
+                v,u=zayif.pop(0); p_=R[u]['price']
+                L['log'].insert(0,dict(date=today,t=u,action='ÇIKARILDI',reason=f'rotasyon: {t} daha güçlü aday (puan {sc:.0f} > {v:.0f})',price=p_)); del M[u]; k+=1
         for sc,t in cands[:max(0,maxn-len(M))]:
             r=R[t]; e=EXT.get(t) or {}
             tg=sorted(set([round(x,2) for x,_ in r['sells']]+([round(r['pattern']['target'],2)] if r['pattern'] and r['pattern'].get('bull') and r['pattern'].get('target') else [])+([round(e['pt'],2)] if e.get('pt') else [])))

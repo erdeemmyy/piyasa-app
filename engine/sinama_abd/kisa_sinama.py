@@ -104,7 +104,7 @@ def hisse(args):
                 for s in TE.setup(sub,htf,P['min_rr'],win):
                     if s['side']!='LONG' or s['t2']<s['t1']: continue
                     atrp=float(dprev.ATR.iloc[-1]/dprev.Close.iloc[-1]*100)
-                    e,b=beklenti(s,sub,dprev,atrp,win=='gunluk')
+                    e,b=beklenti(s,sub,dprev,atrp,win=='aylik')   # app_build ile aynı: 'geniş stop' etkeni aylık pencerede
                     if b=='zayıf': continue
                     stp=abs(s['entry']-s['stop'])/s['entry']
                     if win=='gunluk' and stp<0.027: continue

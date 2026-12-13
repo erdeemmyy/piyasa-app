@@ -1,0 +1,59 @@
+"""ABD trade listeleri: filtre, puan ve sınama sabitleri (Motor-ABD kolu, 13 Ara 2026'da app_build.py'den taşındı).
+Liste kuralı değişiklikleri bu dosyada yapılır; app_build.py yalnız çağırır. Dayanak sınamalar: engine/sinama_abd/ ve docs/notlar/motor-abd.md."""
+import pandas as pd
+def riskp(t,r):   # yüksek risk profili: oynaklık / küçük şirket / zarar
+    d=r.get('fd') or {}; a=r['atrp']; mc=d.get('mcap'); nm=d.get('nm'); why=[]
+    small=mc is not None and pd.notna(mc) and mc<5e9; loss=nm is not None and pd.notna(nm) and nm<0
+    if a>=4.5: why.append(f'yüksek oynaklık (ATR %{a:.1f})'.replace('.',','))
+    if small: why.append(f'küçük şirket ({mc/1e9:.1f} Mr$)'.replace('.',','))
+    if loss: why.append('zarar ediyor')
+    ok=r['src'] in ('izleme','tarama') and (a>=4.5 or (a>=3 and (small or loss)))
+    return (' · '.join(why) or 'yüksek oynaklık') if ok else None
+# --- işlem filtresi: en az hedef getirisi, hız (beta / oynaklık) ve sektör çeşitliliği
+MIN_HEDEF={'gunluk':0.05,'haftalik':0.10,'aylik':0.10}     # son hedefin (H2) girişe uzaklığı
+MIN_BETA=1.0; HIZLI_ATR=3.5; MIN_ATR=2.0                    # beta >= 1 ya da günlük oynaklık >= %3,5; her durumda oynaklık >= %2
+# --- kurulum puanı: uygulamanın kendi kurulumlarının geçmiş sınamasına dayanır (9 Ara 2026).
+# Sınama: 535 ABD hissesi, günlük grafik, Ara 2022 – Eki 2026, 38.095 kurulum; giriş sonrası 40 işlem günü izlendi, her işlemde %0,2 maliyet.
+#   Alım kurulumları: ortalama +0,19R, %42 kazanan; her yıl artıda.   Açığa satış kurulumları: ortalama −0,14R; her yıl ekside -> hisse listelerinden çıkarıldı.
+#   Eski puan (üst zaman dilimi uyumu, mum teyidi vb.) sonucu sıralayamadı. Aşağıdaki etkenler iki ayrı dönemde (<=2024, 2025+) aynı yönde çalıştı:
+BEKLENTI0=0.18
+ETKEN=dict(hacim=0.056,rsi65=0.067,m6neg=0.12,m6yuk=-0.078,stopgenis=0.062,atr23=-0.074)
+BANT=[(0.28,'güçlü',0.28,0.47),(0.20,'iyi',0.27,0.455),(0.12,'orta',0.15,0.40),(-9,'zayıf',0.05,0.35)]   # (eşik, ad, sınamadaki ort. R, kazanma oranı)
+TRADE_TEST=dict(tarih='2026-12-09',n=38095,hisse=535,donem='Ara 2022 – Eki 2026',long_R=0.185,long_kazan=0.417,short_R=-0.136,short_kazan=0.339,
+    bant={b[1]:dict(R=b[2],kazan=b[3]) for b in BANT})
+# Pencere bazında sınama (uygulamadaki filtrelerle: en az hedef, zayıf bant yok; yalnızca alım). kazan = maliyet sonrası artıda kapanan işlem oranı.
+#   günlük: 1 saatlik mum, giriş sonrası 3 işlem günü, 219 hisse.  haftalık: 4 saatlik mum, 10 işlem günü, 219 hisse.  aylık: günlük mum, 40 işlem günü, 535 hisse.
+# 13 Ara 2026 Motor-ABD yeniden sınaması (engine/sinama_abd/kisa_sinama.py), uygulamadaki filtrelerle: 'orta'/'zayıf' bant yok, günlük/haftalıkta 'Tetik bekliyor' yok.
+TRADE_TEST['pencere']=dict(
+    gunluk=dict(n=19866,hisse=495,donem='Şub 2024 – Ara 2026',R=-0.002,kazan=0.47,h1=0.219,h2=0.053,stop=0.282,yil={'2024': -0.029, '2025': 0.016, '2026': 0.0}),
+    haftalik=dict(n=16758,hisse=488,donem='Nis 2024 – Kas 2026',R=0.074,kazan=0.489,h1=0.286,h2=0.094,stop=0.342,yil={'2024': 0.033, '2025': 0.12, '2026': 0.048}),
+    aylik=dict(n=4869,hisse=446,donem='Şub 2023 – Eki 2026',R=0.204,kazan=0.499,h1=0.422,h2=0.221,stop=0.455,yil={'2023': 0.178, '2024': 0.206, '2025': 0.29, '2026': 0.12}))
+MIN_STOP_GUNLUK=0.027     # 1 saatlik kurulumlarda stop %2,7'den yakınsa maliyet kazancı yiyor (sınamada üç yılda da ekside)
+def _beklenti(s_,df,dd,atrp,gunluk):
+    """Alım kurulumu için sınamaya dayalı beklenen R ve bant."""
+    e=BEKLENTI0; ned=[]
+    if 'hacimli' in s_['why']: e+=ETKEN['hacim']; ned.append('hacim teyidi')
+    if float(df.RSI.iloc[-1])>65: e+=ETKEN['rsi65']; ned.append('güçlü momentum (RSI 65+)')
+    m6=float(dd.Close.iloc[-1]/dd.Close.iloc[-127]-1) if len(dd)>127 else None
+    if m6 is not None and m6<0: e+=ETKEN['m6neg']; ned.append('6 aylık düşüşten dönüş')
+    elif m6 is not None and m6>0.2: e+=ETKEN['m6yuk']; ned.append('6 ayda çok yükselmiş (−)')
+    if gunluk and abs(s_['entry']-s_['stop'])/s_['entry']>=0.07: e+=ETKEN['stopgenis']; ned.append('geniş stop')
+    if 2<atrp<=3: e+=ETKEN['atr23']; ned.append('orta oynaklık (−)')
+    b=next(x for x in BANT if e>=x[0])
+    return e,b,ned
+SEKTOR_SINIR=3                                              # bir listede aynı sektörden en çok 3 hisse
+def _cesitli(L,n,sinir=SEKTOR_SINIR):
+    out=[]; say={}
+    for s_ in L:
+        k=s_.get('sector') or s_['t']
+        if say.get(k,0)>=sinir: continue
+        say[k]=say.get(k,0)+1; out.append(s_)
+        if len(out)>=n: break
+    return out
+def elendi(s_,bant,win):
+    """Sınamaya dayalı liste elemesi (True = listeye girmez).
+    'zayıf' bant: beklenti sıfıra yakın. 'orta' bant: üç pencerede, iki dönemde ortalamayı düşürdü (sinama_abd/kisa_sinama.py, 12 Ara 2026).
+    1s/4s 'Tetik bekliyor': iki dönemde de başa baş/ekside (−0,05R / −0,01R); aylıkta sorun yok."""
+    if bant in ('zayıf','orta'): return True
+    if win!='aylik' and s_.get('type')=='Tetik bekliyor': return True
+    return False
