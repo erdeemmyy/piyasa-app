@@ -15,24 +15,33 @@ def load():
     try: return json.load(open(P))
     except Exception: return dict(members={},log=[],last_eval=None)
 
-def kalite(F):
-    """F: {t: Y[0] kaydı}. {t: (kalite 0–100, ölçüler)} döner; yüzdelik sıralar verilen hisseler içinde."""
+GYO_MOD='yok'      # GYO düzeltmesi: 'yok' | 'nakit' (GYO'da kârlılık/marj yerine işletme nakit akışı/özkaynak) | 'ayri' (GYO'lar kendi içinde) | 'haric'
+def gyo_mu(t,ad=''):
+    import re
+    return bool(re.search(r'(GYO|GY)\.IS$',t) or re.search(r'(?i)gayr[iı]menkul yat',ad or ''))
+def kalite(F,ADLAR=None,mod=None):
+    """F: {t: Y[0] kaydı}. {t: (kalite 0–100, sıra 0–1, ölçüler)} döner; yüzdelik sıralar verilen hisseler içinde."""
+    mod=mod or GYO_MOD; ADLAR=ADLAR or {}
     D=[]
     for t,y in F.items():
         g=lambda a:(y.get(a) if isinstance(y.get(a),(int,float)) else np.nan)
         ni,eq,ast,fcf,debt=g('ni'),g('equity'),g('assets'),g('fcf'),g('debt')
-        D.append(dict(t=t,roe=ni/eq if eq==eq and eq>0 else np.nan,om=g('om'),fcfa=fcf/ast if ast==ast and ast>0 else np.nan,de=-(debt/eq) if eq==eq and eq>0 and debt==debt else np.nan))
+        ocf=g('ocf')
+        D.append(dict(t=t,gyo=gyo_mu(t,ADLAR.get(t,'')),ocfe=ocf/eq if eq==eq and eq>0 and ocf==ocf else np.nan,roe=ni/eq if eq==eq and eq>0 else np.nan,om=g('om'),fcfa=fcf/ast if ast==ast and ast>0 else np.nan,de=-(debt/eq) if eq==eq and eq>0 and debt==debt else np.nan))
     D=pd.DataFrame(D)
     if D.empty: return {}
-    for c in ('roe','om','fcfa','de'): D['p_'+c]=D[c].rank(pct=True)*100
+    for c in ('roe','om','fcfa','de','ocfe'): D['p_'+c]=D[c].rank(pct=True)*100
     D['kal']=D[['p_roe','p_om','p_fcfa','p_de']].mean(axis=1,skipna=True)
+    if mod=='nakit': D.loc[D.gyo,'kal']=D.loc[D.gyo,['p_ocfe','p_fcfa','p_de']].mean(axis=1,skipna=True)
     D=D[D[['roe','om','fcfa','de']].notna().sum(axis=1)>=2]      # en az iki ölçü
     D['sira']=D.kal.rank(pct=True)
+    if mod=='ayri' and D.gyo.sum()>=5: D.loc[D.gyo,'sira']=D.loc[D.gyo,['ocfe','fcfa','de']].rank(pct=True).mean(axis=1).rank(pct=True)
+    if mod=='haric': D=D[~D.gyo]; D['sira']=D.kal.rank(pct=True)
     return {r.t:(float(r.kal),float(r.sira),dict(roe=None if r.roe!=r.roe else round(r.roe*100,1),om=None if r.om!=r.om else round(r.om,1))) for r in D.itertuples()}
 
-def update(R,F,today,force=False):
+def update(R,F,today,force=False,ADLAR=None):
     """R: {t: dict(price,s200,pats,buys,sells,cls,tscore,stop,pattern,fs)} (likit hisseler). F: {t: son mali yıl kaydı}."""
-    L=load(); M=L['members']; K=kalite({t:F[t] for t in R if t in F})
+    L=load(); M=L['members']; K=kalite({t:F[t] for t in R if t in F},ADLAR)
     for t in list(M):      # çıkarma
         k=K.get(t); r=R.get(t)
         if r is None or k is None: continue

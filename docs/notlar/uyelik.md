@@ -36,3 +36,26 @@
 - Ayarlar → Üyeler: "Kayıt için davet kodu gerekli" anahtarı, "Davet kodu üret" (XXX-XXX, paylaş düğmesi). Üretilen kodların açık hali yalnız yöneticinin telefonunda (localStorage `kodlarim`).
 - Kayıt formunda kod alanı; geçersiz ya da başkasının kullandığı kod reddedilir. Geçerli kodu olan, onay açık olsa da beklemeden girer.
 - Kodu kimin kullandığı yönetici listeyi açınca owner.json'a yazılır (üyeler repoya yazamaz). Bu arada ikinci kişi aynı kodu kullanırsa, işaretlemeden sonra "Davet kodu başkasına ait" ekranına düşer.
+
+## 2026-12-13 davet linki (APPV 87)
+- "Davet linki oluştur" kod üretir; "Linki paylaş" telefonun paylaş menüsünü açar (yoksa panoya kopyalar). Link, uygulamanın o an açıldığı adresten üretilir (`davetLink`, `?davet=KOD`); alan adı değişse de çalışır.
+- Linkle açılışta kod `davetKod` olarak saklanır, adres çubuğundan silinir, kayıt ekranı kod dolu açılır. Kod zorunluluğu kapalıysa link yalnız kayıt ekranını açar ve kodu not olarak gösterir.
+- iPhone: linke Safari'den dokunulur; ana ekran uygulaması ayrı depolama kullandığı için orada kod yeniden istenebilir (ekranda not var).
+
+## 2026-12-13 kilit (APPV 88 'Kilit')
+- Davet zorunluluğu artık varsayılan açık (`owner.json` içinde `davet:false` yoksa açık).
+- Kodlar 7 gün geçerli (`kodSon`), tek kullanımlık. Kayıt olan telefon ntfy konusuna yalnız karmalardan oluşan bir bildirim yollar ({t:'kod',k,h}); `engine/members.py` bunu okuyup kodu `kullanilan`'a yazar. `uyeler.yml` artık 10 dakikada bir çalışıyor ve owner.json'ı da commit ediyor.
+- `uyeler` listesi (e-posta karmaları): yönetici Ayarlar → Üyeler'i ilk açtığında oluşur. Liste oluşunca "Giriş yap" yalnız bilinen üyeye çalışır; listede olmayan, kodu da olmayan cihaz "Davet gerekli" ekranında kalır. Liste oluşmadan kimse kilitlenmez (Pusula kilitlenmesi tekrarlanmasın diye).
+- Portföy koluna not: `engine/members.py` ve `.github/workflows/uyeler.yml` dosyalarına dokundum (davet kodu işleme, cron 10 dk, owner.json commit). Alarm tarafına dokunulmadı.
+- Sınır: site ve docs/*.json veri dosyaları herkese açık adreste. Kilit uygulama ekranını kapatır; teknik biri ham veriye yine ulaşabilir.
+
+## 2026-12-13 güvenlik düzeltmeleri (APPV 89, Güvenlik kolu bulgu 3 ve 4)
+- Davet kodu 16 karakter (XXXX-XXXX-XXXX-XXXX, ~3·10^23 olasılık, rastgelelik sapmasız). Link kullanıldığı için uzunluk kullanıcıyı yormaz.
+- Kod harcama artık kanıt istiyor: kayıt olan telefon kodun kendisini yollar, `engine/members.py` karmasını owner.json'daki listeyle karşılaştırır. owner.json'dan kopyalanan karmayla sahte bildirim kod harcayamaz. Yöneticinin telefonu artık (sahtelenebilen) üye kayıtlarından kod işaretlemiyor.
+- Telefon bağlama yalnız tek telefonu görülmüş üyede kendiliğinden; birden çok telefon görülmüşse yönetici "Son telefona bağla" ile karar verir (sahte kayıtla başkasının üyeliğini ele geçirme kapandı).
+- Süresi dolmuş, kullanılmamış kodlar hem yeni kod üretilirken hem members.py'de listeden düşer.
+- Gizli tuz önerisini uygulamadım: üyenin telefonu kodu doğrulamak için tuzu bilmek zorunda, statik sitede tuz gizli kalamaz; uzun kod aynı korumayı sağlıyor.
+
+## 2026-12-13 kod açık yazılmıyor (APPV 90, Güvenlik kolu bulgu 3 kalan not)
+- Kod üretilirken owner.json'a `kodKanit[kh] = H('kk:'+H('kanit:'+KOD))` da yazılır. Kayıt bildirimi kodun kendisi yerine `p = H('kanit:'+KOD)` yollar; members.py `H('kk:'+p)` ile doğrular. Kanalı izleyen biri p'yi görse de kodu çıkaramaz, kayıt olamaz; p'yi tekrar yollaması da işe yaramaz (ilk gelen kazanır).
+- kodKanit'i olmayan (v89'da üretilmiş) kodlar için eski açık kod biçimi hâlâ kabul edilir; kodKanit'i olan kod için açık kod bildirimi yok sayılır.

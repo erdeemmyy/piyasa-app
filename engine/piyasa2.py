@@ -289,7 +289,7 @@ if __name__=='__main__':
                     f=json.load(open(os.path.join(HERE,'fundcache_bist',t+'.json')))
                     if f.get('Y'): FY[t]=f['Y'][0]
                 except Exception: pass
-            LT,KAL=LB.update(Rl,FY,today=CUT,force=os.environ.get('LT_FORCE')=='1'); mem=[]
+            LT,KAL=LB.update(Rl,FY,today=CUT,force=os.environ.get('LT_FORCE')=='1',ADLAR=ADLAR); mem=[]
             for t,m in LT['members'].items():
                 r=RW.get(t)
                 if not r: continue

@@ -3,6 +3,33 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 90 · Kalkan (2026-12-13)
+- **Güvenlik:** Uygulama yalnız izinli adreslerle konuşur (içerik güvenlik politikası); dış linkler yalnız http(s). Eski Drive paket kurulum adımı analiz iş akışından kaldırıldı.
+
+## 89 · Kilit+ (2026-12-13)
+- **Üyelik:** Davet kodları 16 karakter; kodu harcamak için kodun kanıtı gerekiyor, kod bildirimde açık yazılmıyor; süresi dolan kullanılmamış kodlar listeden düşüyor.
+
+## 88 · Kilit (2026-12-13)
+- **Üyelik:** Uygulamaya yalnız davetliler girer. Davet linki tek kullanımlık ve 7 gün geçerli; kullanılmış link başkasına iletilse de işe yaramaz. Mevcut üyeler ve sahibi etkilenmez; "Giriş yap" yalnız bilinen üyeye çalışır (liste, sahibi Ayarlar → Üyeler'i ilk açınca oluşur).
+
+## 87 · Davet Linki (2026-12-13)
+- **Üyelik:** Ayarlar → Üyeler'de "Davet linki oluştur" ve "Linki paylaş". Link tek kişilik; açan kişinin kayıt ekranı kod dolu gelir. Yalnız arayüz.
+
+## 86 · Başa Baş (2026-12-13)
+- **Süre sonu kuralı:** Tutma süresi dolduğunda işlem kârdaysa stop giriş fiyatına çekilir, 2. hedefe ya da bir süre daha izlenir (sınama: haftalık +0,075→+0,101R, aylık +0,236→+0,246R, günlük 0→+0,010R).
+- **Takip:** "SÜRE UZADI" ve "BAŞA BAŞ" rozetleri; takip açıklamasında süre sonu metni.
+- **Portföy:** "SÜRE DOLDU" kartı bu kuralı gösteriyor.
+- Motor kısmı yeni analizle (~1 saat) yansır.
+
+## 85 · Yol Gösterici (2026-12-13)
+- **Portföy:** Her pozisyon için günlük yönlendirme: STOP ÇEK / TUT / DİKKAT / SÜRE DOLDU. Telefonda, sizin giriş fiyatınıza göre hesaplanır. Yalnız arayüz değişikliği.
+
+## 84 · İşlem Günü (2026-12-13)
+- **Tutma süresi tek tanım:** Günlük/haftalık/aylık işlemler 3/10/40 işlem günü tutulur (eskiden takipte 7/30 takvim günü). Motor (tutma.py, takip, swing raporu) ve ekrandaki takip kutusu aynı süreyi kullanır. Takip listesine yeni analizle yansır.
+
+## 83 · Süre (2026-12-13)
+- **Tutma süresi:** Her trade listesinin başında "Ne kadar tutulur?" satırı, kartlarda "Süre ≤N iş g.", hisse detayında "Planlanan süre". Yalnız arayüz değişikliği.
+
 ## 82 · Temkin (2026-12-13)
 - **BIST uyarısı:** Trend aşağı ama model olumluyken "Ayı rejimi: yeni long açma" yerine turuncu "Temkinli: trend aşağı, model olumlu; alım listesi görünür, pozisyonları küçük tut" uyarısı. İkisi de olumsuzsa eski uyarı kalır. Yalnız arayüz değişikliği.
 
