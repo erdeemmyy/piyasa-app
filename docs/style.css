@@ -241,3 +241,6 @@ nav button.on i{text-shadow:none}
 .dbtn{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin:0 0 8px}.dbtn .btn{margin:0;padding:10px 8px;font-size:14px}
 #view.grafiksiz #tfb,#view.grafiksiz #tfv,#view.grafiksiz #chart,#view.grafiksiz #chdet{display:none!important}
 #dtbslot .dtb{margin-top:0}
+/* 6 sekmeli alt menü: dar telefonlarda (iPhone SE) etiketler tek satırda */
+nav button{white-space:nowrap}
+@media (max-width:380px){nav button{font-size:10.5px;letter-spacing:-.2px}nav button i{font-size:18px}}
