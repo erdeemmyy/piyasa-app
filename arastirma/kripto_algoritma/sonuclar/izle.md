@@ -1,4 +1,4 @@
-# Kripto kuralları izleme · 2026-12-12
+# Kripto kuralları izleme · 2026-12-13
 
 **Durum: İYİ**
 
@@ -11,6 +11,6 @@
 | Son 12 ay | Getiri % | En büyük düşüş % |
 |---|---|---|
 | BTC+ETH 50 gün trend | 18.7 | -20.2 |
-| BTC+ETH al-tut | -51.5 | -57.7 |
+| BTC+ETH al-tut | -49.1 | -57.7 |
 
 Ölçütler ve ayrıntı: izle.py başlığı, RAPOR.md.

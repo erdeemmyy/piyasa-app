@@ -1,6 +1,6 @@
 {
- "tarih": "2026-12-12",
- "calisma": "2026-12-12T23:54Z",
+ "tarih": "2026-12-13",
+ "calisma": "2026-12-13T05:08Z",
  "kurulum_12ay": {
   "kapidan_gecen": {
    "n": 66,
@@ -47,7 +47,7 @@
    "dusus": -20.2
   },
   "al_tut": {
-   "getiri": -51.5,
+   "getiri": -49.1,
    "dusus": -57.7
   }
  },
@@ -57,7 +57,7 @@
    "dusus": -8.7
   },
   "al_tut": {
-   "getiri": -18.8,
+   "getiri": -18.7,
    "dusus": -51.2
   }
  },
