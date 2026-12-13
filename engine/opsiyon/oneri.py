@@ -21,6 +21,8 @@ ETF={'SPY','QQQ','IWM','GLD','SLV','TLT','XLE','XLF','EEM'}
 HISSE=[t for t in EVREN if t not in ETF]
 KURAL=dict(sat1=0.5,sat2=1.0,al=-0.3,al_gun=45)
 EN_COK=12   # günde en çok öneri
+KURAL_UCUZ=dict(sat1=2.0)   # riskli ucuz grup: +%200'de yarısını sat, kalan vadeye (sina8_ucuz.py)
+UCUZ_EN_COK=6
 
 def N(x): return 0.5*(1+math.erf(x/math.sqrt(2)))
 
@@ -35,9 +37,12 @@ def kar_olasiligi(S,K,prim,iv,gun):
     T=max(gun,1)/365; s=max(iv,0.05)
     return N((math.log(S/(K+prim))-0.5*s*s*T)/(s*math.sqrt(T)))
 
-def tavsiye(r,gun,adim):
+def tavsiye(r,gun,adim,tur=None):
     """r: giriş primine göre getiri, gun: vadeye kalan gün, adim: {'sat1','sat2','al'} yapılmış adımlar."""
     if gun<=0: return ('vade','Vade doldu')
+    if tur=='ucuz':
+        if not adim.get('sat1') and r>=KURAL_UCUZ['sat1']: return ('kademeli_sat','Kademeli sat: pozisyonun yarısını sat (+%200 kâr), kalanı vadeye tut')
+        return ('tut','Tut')
     if not adim.get('sat1') and r>=KURAL['sat1']: return ('kademeli_sat','Kademeli sat: pozisyonun yarısını sat (+%50 kâr)')
     if adim.get('sat1') and not adim.get('sat2') and r>=KURAL['sat2']: return ('kademeli_sat2','Kademeli sat: kalanın yarısını sat (+%100 kâr)')
     if not adim.get('al') and r<=KURAL['al'] and gun>=KURAL['al_gun']: return ('kademeli_al','İsteğe bağlı kademeli al: yarım pozisyon ekle (riski artırır)')
@@ -104,6 +109,57 @@ def bilanco_tarihi(tk):
         return str(min(f)) if f else None
     except Exception: return None
 
+def bilanco_bilgi(tk):
+    """(sonraki bilanço tarihi, son 4 bilançodan beklentiyi aşan sayısı, son 4'ün ortalama sürprizi %)"""
+    try:
+        d=tk.get_earnings_dates(limit=12)
+        if d is None or d.empty: return None,0,None
+        bug=dt.date.today(); f=[x.date() for x in d.index if x.date()>=bug]
+        g=d[[x.date()<bug for x in d.index]].dropna(subset=['Reported EPS']).sort_index().tail(4)
+        return (str(min(f)) if f else None),int((g['Surprise(%)']>0).sum()) if len(g)==4 else 0,(round(float(g['Surprise(%)'].mean()),1) if len(g) else None)
+    except Exception: return None,0,None
+
+def ucuz_istatistik():
+    p=os.path.join(V,'sonuc8.json')
+    if not os.path.exists(p): return None
+    return json.load(open(p)).get('_uygulama')
+
+def ucuz_sec(tk,S,hedef=365,otm=0.20):
+    bugun=dt.date.today(); o=opsiyonlar(tk)
+    if not o: return None
+    ex=[(e,(dt.date.fromisoformat(e)-bugun).days) for e in o]; ex=[x for x in ex if 270<=x[1]<=500]
+    if not ex: return None
+    e,g=min(ex,key=lambda x:abs(x[1]-hedef))
+    c=tk.option_chain(e).calls; c=c[(c.bid>0)&(c.ask>0)]
+    if c.empty: return None
+    r=c.loc[(c.strike-S*(1+otm)).abs().idxmin()]
+    if r.strike<S*1.1: return None
+    return dict(sym=r.contractSymbol,vade=e,gun=g,K=float(r.strike),bid=float(r.bid),ask=float(r.ask),iv=float(r.impliedVolatility),
+                oi=int(0 if r.openInterest!=r.openInterest else r.openInterest),hacim=int(0 if r.volume!=r.volume else r.volume))
+
+def ucuz(C,tek,vol):
+    """Riskli ucuz uzun vade: ~1 yıl, ~%20 yukarıda kullanım fiyatlı call; son 4 bilançoda beklentiyi aşmış hisse; teknik olumlu olanlar önde.
+    Sınama (sina8_ucuz.py): ortanca işlem primin tamamını kaybeder; kazanç az sayıda çok büyük işlemden gelir ve yükselen piyasaya bağlıdır."""
+    ad=[t for t in HISSE if t in C and C[t].notna().any()]
+    ad.sort(key=lambda t:(not bool(tek.get(t,False)),float(vol.get(t,1))))
+    out=[];bak=0
+    for t in ad:
+        if len(out)>=UCUZ_EN_COK or bak>=40: break
+        try:
+            tk=yf.Ticker(t); bak+=1; bil,beat,sur=bilanco_bilgi(tk)
+            if beat<4: continue
+            S=float(C[t].dropna().iloc[-1]); z=ucuz_sec(tk,S)
+            if not z: continue
+            orta=(z['bid']+z['ask'])/2; sp=(z['ask']-z['bid'])/orta; pp=orta/S*100
+            if sp>0.25 or pp>8 or z['iv']<0.05: continue
+            out.append(dict(t=t,tur='ucuz',fiyat=round(S,2),**z,orta=round(orta,2),prim_pct=round(pp,1),spread=round(sp*100,1),
+                bilanco=bil,bilanco_vadede=bool(bil and bil<=z['vade']),beat=beat,surpriz=sur,teknik=bool(tek.get(t,False)),
+                risk=max(9,risk_puani(pp,z['iv'],z['gun'],False,sp)),kar_olasiligi=round(kar_olasiligi(S,z['K'],orta,z['iv'],z['gun'])*100),
+                basabas=round(z['K']+orta,2),yukselis=round((z['K']+orta)/S*100-100,1),kat3=round(z['K']+3*orta,2)))
+        except Exception as e: print('ucuz',t,repr(e)[:100])
+    out.sort(key=lambda x:(not x['teknik'],x['prim_pct']))
+    print('ucuz opsiyon',len(out),'bakılan',bak); return out
+
 def main():
     os.makedirs(OUT,exist_ok=True)
     C=yf.download(HISSE+['SPY','^VIX'],period='15mo',auto_adjust=True,progress=False,threads=True)['Close']
@@ -132,16 +188,19 @@ def main():
                 kar_olasiligi=round(kar_olasiligi(S,z['K'],orta,z['iv'],z['gun'])*100),
                 basabas=round(z['K']+orta,2),gecmis=dict(isabet=(st.get('kademeli') or {}).get('isabet'),ort=(st.get('kademeli') or {}).get('ort'),medyan=(st.get('kademeli') or {}).get('medyan'))))
         except Exception as e: SAY['hata']+=1; print('oneri',t,repr(e)[:100])
+    U=ucuz(C,tek,vol)
     oneriler.sort(key=lambda x:(x['risk'],-x['kar_olasiligi']))
     oneriler=oneriler[:EN_COK]
     print('opsiyon adaylar',len(adaylar),'sayac',SAY)
     # takip: önerilen kontratların kâğıt kaydı
     T=json.load(open(TAKIP)) if os.path.exists(TAKIP) else dict(acik={},kapanan=[])
     eski=False
+    if U: T['son_ucuz']=dict(tarih=bugun,liste=U)
+    elif T.get('son_ucuz'): U=T['son_ucuz']['liste']
     if oneriler: T['son_oneriler']=dict(tarih=bugun,liste=oneriler)
     elif adaylar and T.get('son_oneriler'):              # Yahoo bugün zincir vermediyse son geçerli öneriler (tarihiyle) gösterilir
         oneriler=T['son_oneriler']['liste']; eski=T['son_oneriler']['tarih']
-    for o in ([] if eski else oneriler):
+    for o in ([] if eski else oneriler)+(U if T.get('son_ucuz',{}).get('tarih')==bugun else []):
         if o['sym'] not in T['acik']:
             T['acik'][o['sym']]=dict(t=o['t'],tur=o['tur'],K=o['K'],vade=o['vade'],tarih=bugun,giris=o['orta'],S0=o['fiyat'],adim={},nakit=0.0,adet=1.0,maliyet=o['orta'])
     fiyatlar={}
@@ -151,7 +210,7 @@ def main():
         except Exception: q=None
         if q and q['bid']>=0 and q['ask']>0:
             m=(q['bid']+q['ask'])/2; S=float(C[k['t']].dropna().iloc[-1]) if k['t'] in C else None
-            r=m/k['giris']-1; kod,metin=tavsiye(r,gun,k['adim'])
+            r=m/k['giris']-1; kod,metin=tavsiye(r,gun,k['adim'],k.get('tur'))
             if kod=='kademeli_sat': k['nakit']+=0.5*k['adet']*m; k['adet']*=0.5; k['adim']['sat1']=bugun
             elif kod=='kademeli_sat2': k['nakit']+=0.5*k['adet']*m; k['adet']*=0.5; k['adim']['sat2']=bugun
             sp=(q['ask']-q['bid'])/m if m>0 else 1
@@ -166,7 +225,7 @@ def main():
     kap=T['kapanan']
     kayit=dict(acik=len(T['acik']),kapanan=len(kap),ort=round(float(np.mean([x['getiri'] for x in kap])),1) if kap else None,
                isabet=round(float(np.mean([x['getiri']>0 for x in kap]))*100) if kap else None)
-    J=dict(tarih=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),oneri_tarihi=eski or bugun,eski=bool(eski),sayac=SAY,piyasa=dip,istatistik=ist,kural=KURAL,oneriler=oneriler,
+    J=dict(tarih=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),oneri_tarihi=eski or bugun,eski=bool(eski),sayac=SAY,piyasa=dip,istatistik=ist,kural=KURAL,oneriler=oneriler,ucuz=U,ucuz_ist=ucuz_istatistik(),kural_ucuz=KURAL_UCUZ,
            fiyatlar=fiyatlar,kagit={s:{**{x:k[x] for x in ('t','tur','K','vade','tarih','giris')},**k.get('son',{})} for s,k in T['acik'].items()},kayit=kayit)
     json.dump(J,open(os.path.join(OUT,'opsiyon.json'),'w'),ensure_ascii=False)
     print('opsiyon:',len(oneriler),'öneri,',len(T['acik']),'takipte; dip aktif' if dip['aktif'] else '')
