@@ -54,6 +54,23 @@ Dokunmadıklarım: `docs/` (Tasarım kolu), `engine/bist_kod/` ve kullanıcını
 2. `docs/sw.js`: `SHELL` listesine `'bist-canli.js'` ekle ve önbellek sürümünü (`pf-v65`) bir artır.
 3. İsteğe bağlı: `fiyat.yml` artık BIST için gerekli değil; `fiyat.py` içindeki BIST bölümü kalabilir (üçüncü yedek).
 
+## 3c. BIST uzun vade: neden az hisse ve BIST'e özgü temel skor sınaması (13 Aralık 2026)
+
+**Huni (13 Ara sabah, 588 hisse):** likidite 173 · temel veri yok 25 · **temel skor düşük 316** · trend 55 · formasyon/kademe 15 · geçen 4. Liste ilk kez 13 Ara'da değerlendirildi (önceden kayıt hatası), ekleme haftada bir.
+**Bulunan veri hatası:** `fundcache_bist`'te 480 kaydın 451'inde `para='para?'` (Yahoo `.info` Actions'ta 401) → `shares` boş → BIST'te değerleme puanları (en çok 20 puan) hiç verilmiyor, USD raporlayan şirketler (ör. THYAO) TL'ye çevrilmiyor. Fiilî tavan 80; 60 eşiği bu yüzden zor.
+**Sınama** (`engine/bist_temel_sinama.py`; Haziran oluşumu, 12 ay USD getiri, likit %60, yıllık tablolar FY2022–2025, büyüme kullanılmadan):
+
+| Oluşum | Evren | Mevcut kural | BIST kalite+değer (en iyi %20) | Yalnız kalite | Yalnız değer |
+|---|---|---|---|---|---|
+| Haz 2023 | +47,0 | +26,3 (3 hisse) | +71,7 | +71,2 | +65,1 |
+| Haz 2024 | −13,1 | −18,5 | −9,2 | −19,0 | −19,2 |
+| Haz 2025 | +44,5 | +44,6 | +11,3 | +106,5 | +8,0 |
+| Haz 2026 (yarım) | −48,8 | −44,5 | −36,8 | −45,0 | −36,7 |
+| 3 tam yıl ort. | +26,2 | +17,5 | +24,6 | +52,9 | +18,0 |
+
+Beşte birlik dilimler tekdüze değil (Q1 19,9 · Q2 17,7 · Q3 27,9 · Q4 40,7 · Q5 24,6). **Sonuç: kanıtlanmadı, motora girmedi.** Yeni skor mevcut kuraldan 2/3 yılda iyi ama evreni geçemiyor; "yalnız kalite"nin ortalaması tek yıla (2025: +106) dayanıyor. Dönem sayısı (3 tam yıl) karar için az.
+**Öneriler:** (1) Uzun geçmişli BIST mali tablo kaynağıyla (İş Yatırım, 2008'den) sınamayı 15+ yıla çıkar. (2) Hisse sayısı ve raporlama para birimini TradingView'den al (veri hatası). Ancak bu BIST'te değerleme puanlarını açar ve listeye girmeyi kolaylaştırır, yani bir kural değişikliği. Önce sınanmalı.
+
 ## 4. Diğer kollara notlar
 
 - **Koordinatör:** A senin dalında. B ve D'nin kalıcı önbelleği (bist_evren.json, all_syms.json) A'ya bağlı. Yeni dosya `engine/bist_kaynak.py` pakete girmeli; yeni pip bağımlılığı yok (requests zaten var). Bu daldaki değişiklikler yalnız pazar.py, piyasa2.py, bist_kaynak.py ve bu not.
