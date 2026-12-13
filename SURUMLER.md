@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 76 · Uyum (2026-12-13)
+- **Çelişki taraması düzeltmeleri:** Açılışta yeniden yükleme döngüsü giderildi. Hisse karar kartı kararın kaynağını yazıyor, diğer zaman ufkundaki farklı görünümü de gösteriyor. Genel sekmesi pazar sekmeleriyle aynı model başlığını gösteriyor. Sınama kartı İngilizcede de doğru; küçük metin düzeltmeleri. Yalnız arayüz değişikliği.
+
 ## 75 · Tek Ses (2026-12-13)
 - **Piyasa etiketi:** BIST'te (ve ABD'de) üstteki "Piyasa" başlığı artık "Piyasa yönü ve modeller" kartıyla aynı kararı gösterir. Endeksin 50/200 günlük ortalamaya göre konumu altında ayrıca yazar; ikisi ayrışırsa nedeni tek cümleyle açıklanır. Yalnız arayüz değişikliği.
 
