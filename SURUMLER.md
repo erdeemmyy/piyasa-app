@@ -3,6 +3,10 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 77 · BTC Pusulası (2026-12-13)
+- **Kripto başlığı:** Kripto Özet'te ve Genel'deki Kripto satırında başlık artık BTC kuralını gösterir ("Olumsuz (BTC kuralı: NAKİT)" / "Olumlu (BTC kuralı: TUT)"); 6 göstergeli model bilgi satırı olarak altta.
+- **ABD açığa satış:** Piyasa "fırsat" rejimindeyken ABD short listesi boş kalır (motor değişikliği, yeni analizle yansır).
+
 ## 76 · Uyum (2026-12-13)
 - **Çelişki taraması düzeltmeleri:** Açılışta yeniden yükleme döngüsü giderildi. Hisse karar kartı kararın kaynağını yazıyor, diğer zaman ufkundaki farklı görünümü de gösteriyor. Genel sekmesi pazar sekmeleriyle aynı model başlığını gösteriyor. Sınama kartı İngilizcede de doğru; küçük metin düzeltmeleri. Yalnız arayüz değişikliği.
 
