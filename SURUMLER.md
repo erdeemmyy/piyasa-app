@@ -3,6 +3,10 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 78 · Açıklık (2026-12-13)
+- **Boş short listesi:** Fırsat rejiminde "bu rejimde short açılmaz, liste bilerek boş" açıklaması.
+- **Uzun vade:** Puan kutusunda yeni temel skor (makul fiyatlı büyüme; yoksa eski skor), sayfa altındaki ekleme/çıkarma notu yeni skora göre. Yalnız arayüz değişikliği.
+
 ## 77 · BTC Pusulası (2026-12-13)
 - **Kripto başlığı:** Kripto Özet'te ve Genel'deki Kripto satırında başlık artık BTC kuralını gösterir ("Olumsuz (BTC kuralı: NAKİT)" / "Olumlu (BTC kuralı: TUT)"); 6 göstergeli model bilgi satırı olarak altta.
 - **ABD açığa satış:** Piyasa "fırsat" rejimindeyken ABD short listesi boş kalır (motor değişikliği, yeni analizle yansır).
