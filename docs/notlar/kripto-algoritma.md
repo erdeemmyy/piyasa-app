@@ -1,3 +1,5 @@
+> **ORGANİZASYON DEĞİŞTİ (2026-12-13, Direktör):** `kol/koordinator` dalındaki `docs/notlar/README.md` ve `docs/notlar/mudurluk-arge.md` dosyalarını oku (main'e girene kadar `git show origin/kol/koordinator:docs/notlar/README.md`). Bundan sonra yalnız README, kendi müdürlük dosyan ve bu notu oku. Bu notu ~60 satıra indir, eski kısımları `docs/notlar/arsiv/kripto-algoritma.md` dosyasına taşı ve bu kutuyu sil.
+
 # Kol: Kripto algoritma araştırması
 
 Dal: `kol/kripto-algoritma`. Motor değiştirilmedi. Ayrıntılı rapor ve kod: `arastirma/kripto_algoritma/RAPOR.md`.
