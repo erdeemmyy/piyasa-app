@@ -1,7 +1,7 @@
 const kp=(s,v)=>s.entry&&v!=null?(s.side==='SHORT'?(1-v/s.entry):(v/s.entry-1))*100:null,kpS=(s,v)=>{const x=kp(s,v);return x==null?'':` <small class="${x>=0?'up':'dn'}">${pct(x,1)}</small>`};
 const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='95',APPN='Sabit Menü';
+const APPV='96',APPN='Sabit Menü';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -198,8 +198,8 @@ function render(soft){if(!S)return;const y=soft?window.scrollY:0,v=$('#view');
   if(soft&&view==='draw'&&$('#dwchart'))return;if(soft&&view==='rapor')return;
   if(soft&&view==='home'&&$('#q')){$('#sres').innerHTML=sresHTML();$('#hbody').innerHTML=hbodyHTML();bind();return}
   if(soft&&view==='port'&&$('#pfl')){$('#pfl').innerHTML=pfListHTML();bind();return}
-  v.innerHTML=view==='rapor'?rpHTML():view==='draw'?dwHTML():view==='gurus'?gurusHTML():view==='kirilim'?kirHTML():view==='cpf'?cpfHTML():view==='news'?newsViewHTML():view==='risk'?riskHTML():view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():view==='more'?moreHTML():'';
-  bind();if(view==='draw')dwInit();if(view==='rapor')rpLoad();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(b.dataset.v==='trade'&&TRG.includes(view))||(b.dataset.v==='uzun'&&LTG.includes(view))))}
+  v.innerHTML=view==='rapor'?rpHTML():view==='draw'?dwHTML():view==='gurus'?gurusHTML():view==='kirilim'?kirHTML():view==='cpf'?cpfHTML():view==='news'?newsViewHTML():view==='risk'?riskHTML():view==='port'?pfHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():view==='more'?moreHTML():view==='opsiyon'&&window.opsHTML?window.opsHTML():'';
+  bind();if(view==='opsiyon'&&window.opsBind)window.opsBind();if(view==='draw')dwInit();if(view==='rapor')rpLoad();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(b.dataset.v==='trade'&&TRG.includes(view))||(b.dataset.v==='uzun'&&LTG.includes(view))))}
 function homeHTML(){const R=S.regime,q=price(BN(),R.qqq),reg=q>R.s200?(q>R.s50?['Olumlu','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['Temkinli','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['Olumsuz','var(--r)',(S.mkt?BNA()+' 200 günlük ortalamanın altında; long’larda temkinli ol.':'QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.')];
   return `<input id="q" type="search" placeholder="Hisse ara (ör. NVDA)" value="${esc(store.get('q',''))}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="sres">${sresHTML()}</div><div id="hbody">${hbodyHTML()}</div>`}
 function searchHits(qv){const Q=qv.trim().toUpperCase();if(!Q)return[];const k=Object.keys(ALL);return [...k.filter(t=>t.startsWith(Q)),...k.filter(t=>!t.startsWith(Q)&&(t.includes(Q)||(ALL[t].name||'').toUpperCase().includes(Q)))].slice(0,15)}
@@ -315,6 +315,7 @@ function hbodyHTML(){const R=S.regime,q=price(BN(),R.qqq),reg=q>R.s200?(q>R.s50?
   return pzK+`${MK==='genel'?'':`<div class="card regime"><b style="color:${bas[1]}">Piyasa: ${bas[0]}</b>${M?`<small class="mt" style="display:block;margin-top:2px">${esc(M[2])}</small>`:''}${KB?`<div class="why" style="-webkit-line-clamp:4;margin-top:6px">Bitcoin 50 günlük ortalamanın %${Math.abs(KB.uzaklik).toLocaleString(LOC,{maximumFractionDigits:1})} ${KB.uzaklik>=0?'üstünde':'altında'}.${M[4]?' '+esc(M[4])+'; ayrıntı aşağıda “Piyasa yönü ve modeller”de.':''}</div>`:`<div class="why" style="-webkit-line-clamp:4;margin-top:6px">Endeks trendi ${tw}: ${BNA()} ${fmt(q)} · 50 gün ort. ${fmt(R.s50)} · 200 gün ort. ${fmt(R.s200)}.${M?(farkli?` Model trendle aynı yönde değil çünkü ${M[3]} gibi başka göstergelere de bakıyor; ayrıntı aşağıda “Piyasa yönü ve modeller”de.`:''):' '+reg[2]}</div>`}</div>`}
   ${ktrendHTML()}${pfAksiyonHTML()}
   <div class="sec">En iyi kurulumlar <span data-gotrade class="seclink">Tümü →</span></div>${enIyiHTML(5)}
+  ${MK==='abd'||MK==='genel'?`<div class="sec">Opsiyon <span data-goops class="seclink">Öneriler →</span></div><div class="card note" style="margin:0 0 10px" data-goops>ABD opsiyon önerileri, risk puanı ve opsiyon portföyünün takibi.</div>`:''}
   ${(S.news&&S.news.market&&S.news.market.length)?`<div class="sec">Gündem <span data-gonews class="seclink">Tüm haberler →</span></div><div class="card" style="padding:4px 14px">${(LIVEMKT||S.news.market).slice(0,3).map(nrow).join('')}</div>`:''}
   ${models?katla('hmod','Piyasa yönü ve modeller','',models):''}
   ${katla('hmak','Makro',S.macro.length,S.macro.map(m=>stockRow(m.t,{sub:m.t})).join(''))}
@@ -339,8 +340,8 @@ function pfAksiyonHTML(){const A=PF().filter(x=>MK==='genel'||pzT(x.t)===MK);if(
   if(!L.length)return `<div class="sec">Portföyüm <span data-goport class="seclink">Aç →</span></div><div class="card note" style="margin:0 0 10px">${A.length} pozisyonun var, şu an aksiyon gerektiren yok.</div>`;
   return `<div class="sec">Portföyünde aksiyon <span data-goport class="seclink">Portföy →</span></div>`+L.map(o=>`<div class="row pf" data-pf="${esc(o.x.id)}"><div class="tk"><b>${esc(pfAd(o.x.t))}</b>${pzTag(o.x.t)}</div><div class="mid"><div class="act">${rz(o.a)}</div></div><div class="px"><b>${fmt(o.p)}</b></div><div class="why full">${esc(o.why)}</div></div>`).join('')}
 // Daha fazla: alt menüde yer almayan sayfalar
-const MOREV=['more','news','draw','settings','rapor'];
-function moreHTML(){const it=[['news','≡','Haberler','Piyasa, hisse ve portföy haberleri'],['draw','✎','Analiz','Grafik üzerine çizim: trend, kanal, Fibonacci'],['settings','⚙','Ayarlar','Tema, dil, canlı fiyat, bildirimler']];
+const MOREV=['more','news','draw','settings','rapor','opsiyon'];
+function moreHTML(){const it=[['news','≡','Haberler','Piyasa, hisse ve portföy haberleri'],['draw','✎','Analiz','Grafik üzerine çizim: trend, kanal, Fibonacci'],['opsiyon','◇','Opsiyon','ABD opsiyon önerileri, risk puanı ve takip'],['settings','⚙','Ayarlar','Tema, dil, canlı fiyat, bildirimler']];
   return `<h2>Daha fazla</h2>`+it.map(([v,i,t,a])=>`<button class="mrow${v==='news'&&nwNew>0?' dot':''}" data-more="${v}"><i>${i}</i><span><b>${t}</b><small>${a}</small></span><em>›</em></button>`).join('')}
 // ---------- rozetler: bütün al/sat uyarıları 6 sabit rozete indirilir; ayrıntı rozetin altındaki cümlede kalır ----------
 function rzK(a){const A=String(a||'').toLocaleUpperCase('tr-TR');
@@ -543,6 +544,7 @@ function bind(){
   document.querySelectorAll('[data-gotrade]').forEach(b=>b.onclick=()=>go('trade'));document.querySelectorAll('[data-goport]').forEach(b=>b.onclick=()=>go('port'));
   document.querySelectorAll('details[data-katla]').forEach(d=>d.ontoggle=()=>store.set('k_'+d.dataset.katla,d.open));
   document.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const v=b.dataset.more;if(v==='news')store.set('nwf','piyasa');go(v)});
+  document.querySelectorAll('[data-goops]').forEach(b=>b.onclick=()=>go('opsiyon'));
   document.querySelectorAll('[data-gonews]').forEach(b=>b.onclick=()=>{store.set('nwf','piyasa');go('news')});
   document.querySelectorAll('[data-nwf]').forEach(b=>b.onclick=()=>{store.set('nwf',b.dataset.nwf);render()});
   document.querySelectorAll('[data-rkf]').forEach(b=>b.onclick=()=>{store.set('rkf',b.dataset.rkf);render()});

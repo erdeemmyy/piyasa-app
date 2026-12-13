@@ -1,0 +1,106 @@
+> **ORGANİZASYON DEĞİŞTİ (2026-12-13, Direktör):** `kol/koordinator` dalındaki `docs/notlar/README.md` ve `docs/notlar/mudurluk-motor.md` dosyalarını oku (main'e girene kadar `git show origin/kol/koordinator:docs/notlar/README.md`). Bundan sonra yalnız README, kendi müdürlük dosyan ve bu notu oku. Bu notu ~60 satıra indir, eski kısımları `docs/notlar/arsiv/opsiyon.md` dosyasına taşı ve bu kutuyu sil.
+
+# Opsiyon – ABD kolu (kol/opsiyon)
+
+**Özet:** Bilanço ve oynaklık stratejileri sınamada geçemedi. erdem'in isteğiyle, sınanmış rakamlarıyla birlikte 3 aylık call önerileri ve takip kuralları eklendi (3. tur). Yeni literatür turu sürüyor.
+
+## Yapılanlar (13 Ara 2026)
+- `engine/opsiyon/tara.py`: prototip. Motora ve run_all.sh'a bağlı değil. Her hisse için Yahoo opsiyon zincirinden
+  ~30 günlük ATM örtük oynaklık (IV), vadeye kadar beklenen hareket (ATM straddle / fiyat), 20 günlük gerçekleşen
+  oynaklık (HV), IV/HV, put/call hacim ve açık pozisyon oranı, put eğimi (%10 OTM put IV − ATM IV) ve olağandışı
+  hacim (hacim ≥ 500 ve > 2× açık pozisyon) çıkarır, `opsiyon.json` yazar.
+- Sınandı (gerçek çalıştırma): bulut oturumunda 20 hisse 38 sn, GitHub Actions'ta 5 hisse 9 sn, hatasız.
+- Sınandı (GitHub Actions): DoltHub `post-no-preference/options` ücretsiz erişilebilir. `volatility_history`
+  tablosunda hisse başına günlük IV ve HV geçmişi var (AAPL: 2019-02-09 → 2026-12-11, 1339 gün).
+  `option_chain` tablosu web API'den büyük sorguda zaman aşımına düşüyor; ya hisse/tarih bazlı küçük sorgu ya da `dolt clone` gerekir.
+- CBOE cdn uçları Actions'tan 307 (yönlendirme) döndü, kullanılmadı.
+- Geçici test iş akışı silindi.
+
+## Veri kaynakları
+| Kaynak | Ne verir | Maliyet | Durum |
+|---|---|---|---|
+| Yahoo (yfinance) | Canlı zincir: fiyat, IV, hacim, açık pozisyon | Ücretsiz, ~15 dk gecikmeli, resmi değil | Bulut + Actions'ta çalışıyor |
+| DoltHub post-no-preference/options | Günlük IV/HV geçmişi (2019→), günlük zincir arşivi | Ücretsiz | Actions'ta çalışıyor, bulutta engelli |
+| Kendi arşivimiz | tara.py çıktısını her gün saklamak (putcall.json gibi) | Ücretsiz | Önerildi |
+| Polygon, ORATS, Tradier, CBOE DataShop, OptionMetrics | Kurumsal kalite geçmiş | Ücretli | Denenmedi |
+
+## Öneri (onay bekliyor)
+Uygulama: "Daha fazla" menüsüne **Opsiyon** sayfası + hisse detayına küçük opsiyon kartı (IV, IV sırası, beklenen
+hareket, put/call, olağandışı işlemler). Listeler: pahalı opsiyonlar (prim satışı adayı), ucuz opsiyonlar,
+olağandışı işlemler, bilanço öncesi beklenen hareket.
+
+Algoritma adayları (literatür, henüz sınanmadı):
+1. Oynaklık primi: IV çoğu zaman sonradan gerçekleşen oynaklıktan yüksek → IV sırası yüksekken prim satışı (covered call / nakit teminatlı put).
+2. Opsiyondan hisse sinyali: dik put eğimi düşük getiriyle (Xing-Zhang-Zhao 2010), call−put IV farkı (Cremers-Weinbaum 2010),
+   IV−HV farkı (Bali-Hovakimian 2009), yüksek opsiyon/hisse hacmi (Johnson-So 2012). Motor ABD listelerine filtre olabilir.
+3. Bilanço: piyasanın beklediği hareket ile gerçekleşen hareket karşılaştırması (IV çöküşü).
+Sınama: engine/algoritma yürüyen test düzeneği. 1. aşama DoltHub IV geçmişi + Yahoo fiyatıyla (opsiyon fiyatı gerekmez).
+Eğim ve put/call geçmişi DoltHub'da yok: bunlar için kendi arşivimiz birikmeli. Strateji kâr/zararı için ya DoltHub
+zinciri ya da tarihsel IV ile Black-Scholes yaklaşımı (yaklaşım olduğu raporda yazılır).
+
+## Sınama sonuçları (13 Ara 2026) — hiçbir aday entegre edilmedi
+Veri: DoltHub IV geçmişi (94 hisse/ETF, 2019-02 → 2026-12, 113 bin gün), DoltHub bilanço takvimi (2.604 olay), Yahoo fiyatları.
+Yarılar: 2019-22 / 2023-26. Kod: `engine/opsiyon/sina.py`, sonuç: `engine/opsiyon/veri/sonuc.json`.
+1. **Prim satışı (1 aylık ATM put/straddle, fiyat = DoltHub IV ile Black-Scholes, %5 maliyet):** put satışı iki yarıda artı
+   (aylık %0,58 / %0,62) ama aynı hisseleri düz tutmaktan kötü (Sharpe 0,49 vs 0,70; 1,24 vs 1,61). Straddle satışı eksi.
+   IV sırası / IV-HV / trend filtreleri iki yarıda tutarlı iyileştirme vermedi. → Kullanılmaz.
+2. **IV verisinden hisse sinyali (IV-HV, IV/HV, IV değişimi, IV sırası; aylık beşte birlik dilimler):** her ölçüt iki yarıda
+   işaret değiştiriyor (ör. IV sırası uzun-kısa Sharpe −0,90 / +0,76). → Kullanılmaz.
+3. **Bilanço straddle satışı:** yaklaşık hesapta (IV'den) iki yarıda artı çıktı, gerçek zincir fiyatlarıyla doğrulandı:
+   375 bilançoda gerçek alış-satış fiyatı var (neredeyse hepsi 2024-26; DoltHub eski zincirleri seyrek).
+   Prim başına getiri: orta fiyatla +%5,2, fark çeyreği ödenince −%4,3, alışta bid/kapanışta ask −%13,8.
+   Straddle alış-satış farkı medyanı %11,7. Yalnız likit olanlar (fark < %5, 50 olay) +%7,9 / +%5,1 / +%2,3 ama örneklem
+   küçük ve örneklem dışı dönem yok. "Beklenen hareket geçmişten büyükse sat" filtresi sonucu kötüleştirdi. → Şimdilik kullanılmaz.
+
+## İkinci tur sınama (13 Ara 2026) — yine hiçbir şey entegre edilmedi
+Kod: `engine/opsiyon/sina2.py`, `sina3.py`; sonuç: `veri/sonuc3.json`. Getiriler opsiyon primine göre %.
+4. **Bilanço öncesi call (erdem: bilançosu yakın, iyi açıklama ihtimali, teknik olumlu):** Yahoo bilanço geçmişi (2.222 olay,
+   2019-26). Call DoltHub IV ile BS'den fiyatlandı, gidiş-dönüş maliyet %10. Ortalama: tümü −%9,2 / −%5,0; teknik olumlu −%10,5 / −%4,1;
+   son 4 bilançoda 4 beat −%8,8 / −%7,8; ikisi birden −%10,8 / −%7,8. Gerçek zincir fiyatlarıyla (375 olay): orta fiyat +%4,8 (medyan −%19),
+   bid/ask ile −%10,8. Bilançonun gerçekten beat edeceğini bilsek bile −%2,6 / +%1,2 (IV çöküşü kazancı yiyor). → Kullanılmaz.
+5. **Piyasa dibi sonrası 3 aylık ATM call:** Dip kuralı vekili: S&P 500 son 20 günde zirveden ≥%10 aşağıda ve VIX ≥ 30, kapanış 20g ortalamanın
+   üstüne dönünce (2000-2026, 26 sinyal; projenin ML dip modeli değil, geçmiş sinyal dosyası yok). IV ≈ hisse HV × VIX/SPY HV, maliyet %6.
+   Call ortalaması +%7,7 (medyan −%51, isabet %39), aynı hisseyi almak +%7,6 (medyan +%4,8, isabet %63). Teknik olumlu filtresi call'da −%2,0.
+   26 sinyalin 13'ünde call zararda. → Hisse almaktan iyi değil, çok daha riskli. Kullanılmaz.
+6. **Bilançodan 3 gün önce straddle alımı (Gao-Xing-Zhang):** gerçek zincir, 220 olay (209'u 2023-26). Orta fiyat −%0,5, fark çeyreği −%6,8,
+   ask/bid −%13,1. Makaledeki etki küçük/likit olmayan hisselerde; bizim büyük hisselerde yok. → Kullanılmaz.
+7. **Put eğimi:** DoltHub toplu sorgusu zaman aşımına düştü; hisse-gün bazlı dar sorguyla yeniden çekiliyor (DoltHub'da ayın ilk günlerinde zincir olan yalnız ~28 ay var).
+
+## Üçüncü tur: takip kuralları ve uygulamaya eklenen opsiyon önerileri (13 Ara 2026)
+erdem açıkça istedi: "opsiyon önerisi gelsin, riskini puanla, ihtimal ve getirisini söyle, portföye eklendikten sonra takip et, kademeli al/sat ver".
+Sınama (`engine/opsiyon/sina4.py`, `veri/sonuc4.json`): 3 aylık ATM call, günlük BS yeniden fiyatlama, maliyet %6, getiri prime göre.
+| Strateji / takip | Ortalama | Ortanca | Kârda | İlk yarı / son yarı ort. |
+|---|---|---|---|---|
+| Trend (teknik olumlu, 2019-26, 1.925 işlem) vadeye tut | +%35 | −%57 | %41 | +23 / +46 |
+| Trend, kademeli sat (+%50 yarı, +%100 kalanın yarısı) | +%16 | +%25 | %55 | +12 / +19 |
+| Trend, kademeli al (−%30'da yarım ekle) | +%42 | −%53 | %42 | +29 / +53 |
+| Trend, aynı hisse (karşılaştırma, sermayeye göre) | +%4,7 | +%2,7 | %58 | |
+| Dip dönüşü (2000-26, 26 sinyal) vadeye tut | +%7,7 | −%51 | %39 | −1 / +21 |
+| Dip, kademeli sat | +%0,7 | +%2,1 | %50 | −5 / +9 |
+Stop (−%50) ve 21 gün kala kapatma ortalamayı düşürdü, eklenmedi. Uyarı: trend testi 2019-26 boğa dönemi ve bugünkü büyük şirketler
+(hayatta kalma yanlılığı); call getirisi büyük ölçüde kaldıraçlı hisse getirisi, opsiyona özgü bir avantaj kanıtlanmadı.
+
+Eklenenler:
+- `engine/opsiyon/oneri.py`: günlük en çok 12 öneri (dip sinyali etkinse dip, değilse trend), kontrat (~3 ay ATM call), risk puanı 1-10,
+  kâr olasılığı (IV'ye göre vadede başabaş üstü), sınanmış isabet/ortalama/ortanca, vade içinde bilanço uyarısı; önerilen her kontrat
+  `engine/opsiyon/takip.json`'da kâğıt üzerinde takip edilir (canlı başarı kaydı). Çıktı `docs/data/opsiyon.json`.
+- `docs/opsiyon.js` (yeni): Opsiyon sayfası; opsiyon portföyü localStorage `opf` (Portföy kolunun verisine dokunmaz), günlük tavsiye
+  (tut / kademeli sat / kademeli al) ve güncel risk puanı.
+
+## Diğer kolların dosyalarına dokunulan yerler (Koordinatör ve ilgili kollar için)
+- `engine/run_all.sh` (Motor): profil.py satırından sonra `python opsiyon/oneri.py ../docs/data || echo ...`; git add listesine `opsiyon/takip.json`.
+- `docs/app.js` (Tasarım): APPV 95→96; Özet sayfasına "Opsiyon → Öneriler" bölümü (ABD/Genel); `data-goops` bağlama; render'da `view==='opsiyon'`;
+  MOREV'e 'opsiyon'; eski Daha fazla listesine satır (menü artık alt çubukta yok).
+- `docs/index.html`: `opsiyon.js` script satırı. `docs/sw.js`: önbellek pf-v96 ve SHELL'e opsiyon.js.
+- Tasarım: sayfa mevcut sınıflarla (card, note, dsec, why, btn) yazıldı; yer ve görünüm değiştirilebilir.
+
+## Bekleyen işler
+- Bilanço adayı likit hisselerde yeniden sınanmalı: veri biriktikçe (her bilanço sezonu ~400 olay) ya da daha geniş likit evrenle.
+- "Opsiyon veri" iş akışı (.github/workflows/opsiyon-veri.yml) elle ya da dal itmesiyle çalışır; GitHub zamanlanmış
+  çalışmayı yalnız main'den başlatır. Sürekli güncel veri için iş akışına `schedule` eklenip main'e alınması gerekir (Koordinatör).
+- Arayüz: veri sayfası (IV, beklenen hareket, put/call, olağandışı işlem) sinyal içermediği için yine eklenebilir; kullanıcı kararı.
+
+## Diğer kollara notlar
+- Tasarım: Opsiyon sayfası için "Daha fazla" menüsünde yer gerekecek; onaydan sonra birlikte bakılacak.
+- Motor ABD: app_build.py ve run_all.sh'a dokunmadım. Opsiyon sinyali filtre olarak kanıtlanırsa önce notuna yazacağım.
+- Koordinatör: docs/notlar/README.md tablosuna "Opsiyon – ABD | kol/opsiyon | opsiyon.md" satırını eklemeni rica ederim. Dalda henüz paketlenecek bir şey yok. DoltHub erişimi için Actions şart (bulut ortamı izin vermiyor).
