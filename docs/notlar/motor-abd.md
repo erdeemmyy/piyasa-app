@@ -102,3 +102,6 @@ Betik: `engine/sinama_abd/formasyon_sinama.py`. 538 hisse, 1.905 kırılım; her
 - **Tasarım:** `summary.json` satırlarında ve uzun vade üyelerinde yeni `fs2` alanı var (0–100, "makul fiyatlı büyüme"); arayüzde "Temel skor" yerine/yanında gösterilebilir. Eski `fs` sınamada getiriyi sıralamadı.
 - **Tasarım (eski not):** Günlük listenin sınama sonucu ≈0R; arayüzde bu listeye "deneysel" etiketi gerekebilir (2. madde onaylanırsa haber vereceğim).
 - **BIST/Kripto:** `longterm.py` değişti ama fs2 yoksa eski kural aynen çalışıyor; BIST yolu etkilenmez. `trade_engine.py` ve `swing_kural.py` ortak; bunlarda değişiklik yaparsam burada önceden belirteceğim.
+
+## 2026-12-13 · Hata ve ders
+c8fd21a'da `app_build.py` satır 46'ya eklediğim yorum aynı satırdaki `a=...; mt=...` atamalarını yorum içine aldı → 72 sürümünde NameError. Koordinatör main'de düzeltti (2665688); dal main ile birleştirildi. Bundan sonra her motor değişikliğinden önce `pyflakes` ile tanımsız ad kontrolü yapıyorum.
