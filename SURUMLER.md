@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 96 · Opsiyon (2026-12-13)
+- **Yeni Opsiyon sayfası (ABD):** Günlük en çok 12 call önerisi; her biri için risk puanı (1–10), piyasanın örtük oynaklığına göre kâr olasılığı, başabaş fiyatı ve geçmiş sınamada aynı tip işlemlerin sonucu (kârda kapanan oranı, ortalama, ortanca). Portföye eklenen opsiyonlar her gün takip edilir: +%50'de yarısını sat, +%100'de kalanın yarısını sat, isteğe bağlı −%30'da kademeli al. Sınamada opsiyonların çoğu zararla kapandı; kazanç az sayıda büyük kârdan geliyor. Önerilerin canlı başarısı henüz kanıtlanmadı. Yeni analizle (~1 saat) dolar.
+
 ## 95 · Sabit Menü (2026-12-13)
 - **Hata düzeltmesi:** iPhone'da kaydırırken alt menünün ekranın ortasında kalması giderildi; menü görünen alanın altına hizalanıyor. Yalnız arayüz.
 
