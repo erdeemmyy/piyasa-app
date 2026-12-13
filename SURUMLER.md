@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 82 · Temkin (2026-12-13)
+- **BIST uyarısı:** Trend aşağı ama model olumluyken "Ayı rejimi: yeni long açma" yerine turuncu "Temkinli: trend aşağı, model olumlu; alım listesi görünür, pozisyonları küçük tut" uyarısı. İkisi de olumsuzsa eski uyarı kalır. Yalnız arayüz değişikliği.
+
 ## 81 · BIST Kalite (2026-12-13)
 - **BIST uzun vade:** Liste artık BIST'e özgü kalite skoruyla seçiliyor, alım kademesi şartı yok (17 yıllık sınamaya dayanıyor). Canlı veriyle deneme listesi 17 hisse. Düzenli sınamada kalite seçimi likit BIST'in gerisine düşerse eski kurala dönülecek.
 
