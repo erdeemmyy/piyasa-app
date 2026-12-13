@@ -688,7 +688,7 @@ function draw(D,spec){draw.last=[D,spec];const det=store.get('chartDet',false);c
   if(det){const rs=ch.addSeries(L.LineSeries,{color:'#A78BFA',lineWidth:1.4,priceLineVisible:false},2);rs.setData(ser('RSI'));[70,30].forEach(p=>rs.createPriceLine({price:p,color:'#475569',lineWidth:1,lineStyle:2,axisLabelVisible:false}));
   const hi=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false},3);hi.setData((D.ind.HIST||[]).map((v,i)=>v==null?null:{time:times[i],value:v,color:v>=0?'#22AB94':'#F23645'}).filter(Boolean));line(ser('MACD'),'#3B82F6',1.1,false,false,3);line(ser('SIG'),'#F97316',1.1,false,false,3)}
   const ps=ch.panes();(det?[5,1,1.3,1.3]:[6,1]).forEach((f,i)=>ps[i]&&ps[i].setStretchFactor&&ps[i].setStretchFactor(f));ch.timeScale().fitContent();if(detail&&LIVE[detail.t])liveCandle(LIVE[detail.t].p)}
-function chBtn(){const ts=$('#tvslot');if(ts&&detail&&!ts.firstChild&&!/\.IS$/.test(detail.t)){ts.innerHTML=`<button class="ikb" id="tvgo" title="${(typeof LANG!=='undefined'&&LANG==='en')?'Advanced chart: indicators, drawing, full screen':'Gelişmiş grafik: göstergeler, çizim, tam ekran'}">⛶<small>${(typeof LANG!=='undefined'&&LANG==='en')?'Advanced':'Gelişmiş'}</small></button>`;$('#tvgo').onclick=()=>tvAc(detail.t,detail.tf||detail.def)}const b=$('#chdet');if(!b)return;b.style.display='';const det=store.get('chartDet',false),EN=(typeof LANG!=='undefined'&&LANG==='en');b.innerHTML=det?(EN?'▭<small>Simple</small>':'▭<small>Sade</small>'):(EN?'≋<small>Detailed</small>':'≋<small>Detaylı</small>');b.title=det?(EN?'Simple chart':'Sade grafik'):(EN?'Detailed: RSI, MACD, all levels':'Detaylı: RSI, MACD, tüm seviyeler');b.classList.toggle('on',det);b.onclick=()=>{store.set('chartDet',!store.get('chartDet',false));if(draw.last)draw(...draw.last)}}
+function chBtn(){const ts=$('#tvslot');if(ts&&detail&&!ts.firstChild){ts.innerHTML=`<button class="ikb" id="tvgo" title="${(typeof LANG!=='undefined'&&LANG==='en')?'Advanced chart: indicators, drawing, full screen':'Gelişmiş grafik: göstergeler, çizim, tam ekran'}">⛶<small>${(typeof LANG!=='undefined'&&LANG==='en')?'Advanced':'Gelişmiş'}</small></button>`;$('#tvgo').onclick=()=>tvAc(detail.t,detail.tf||detail.def)}const b=$('#chdet');if(!b)return;b.style.display='';const det=store.get('chartDet',false),EN=(typeof LANG!=='undefined'&&LANG==='en');b.innerHTML=det?(EN?'▭<small>Simple</small>':'▭<small>Sade</small>'):(EN?'≋<small>Detailed</small>':'≋<small>Detaylı</small>');b.title=det?(EN?'Simple chart':'Sade grafik'):(EN?'Detailed: RSI, MACD, all levels':'Detaylı: RSI, MACD, tüm seviyeler');b.classList.toggle('on',det);b.onclick=()=>{store.set('chartDet',!store.get('chartDet',false));if(draw.last)draw(...draw.last)}}
 function liveCandle(p){if(!candle||!lastBar)return;const b={...lastBar,close:p,high:Math.max(lastBar.high,p),low:Math.min(lastBar.low,p)};try{candle.update(b)}catch(e){}}
 // ---------- kaldığı yerden devam ----------
 let resumed=false;
@@ -1248,7 +1248,7 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!(e.target.clos
 function tvSym(t){t=String(t||'');const F={'^GSPC':'SP:SPX','^IXIC':'NASDAQ:IXIC','^NDX':'NASDAQ:NDX','^DJI':'DJ:DJI','^VIX':'CBOE:VIX','^RUT':'TVC:RUT','^TNX':'TVC:US10Y','DX-Y.NYB':'TVC:DXY','GC=F':'COMEX:GC1!','SI=F':'COMEX:SI1!','HG=F':'COMEX:HG1!','CL=F':'NYMEX:CL1!','BZ=F':'NYMEX:BB1!','NG=F':'NYMEX:NG1!','XU100.IS':'BIST:XU100','XU030.IS':'BIST:XU030','XBANK.IS':'BIST:XBANK'};
   if(F[t])return F[t];if(/\.IS$/.test(t))return 'BIST:'+t.slice(0,-3);if(/-USD$/.test(t))return 'CRYPTO:'+t.slice(0,-4)+'USD';if(/=X$/.test(t))return 'FX_IDC:'+t.slice(0,-2);return t.replace(/^\^/,'').replace('-','.')}
 const TVI={m15:'15',h1:'60',h4:'240',d:'D',w:'W',mo:'M',uv:'M'};
-function tvAc(t,tf){const EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(a,b)=>EN?b:a;let o=document.getElementById('tvfs');if(o)o.remove();
+function tvAc(t,tf){if(/\.IS$/.test(t))return klAc(t,tf);const EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(a,b)=>EN?b:a;let o=document.getElementById('tvfs');if(o)o.remove();
   o=document.createElement('div');o.id='tvfs';o.className='tvfs';
   o.innerHTML=`<div class="tvbar"><b>${esc(t)}</b><small>${L('Gelişmiş grafik · TradingView verisi','Advanced chart · TradingView data')}</small><button id="tvx" aria-label="${L('Kapat','Close')}">✕</button></div><div class="tradingview-widget-container" id="tvw"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div><div class="tvnot">${L('Göstergeler: üstteki ƒx · Çizim: soldaki araçlar (telefonu yan çevirirsen daha rahat) · Çizimler kaydedilmez; kalıcı çizim için Analiz sekmesi.','Indicators: ƒx at the top · Drawing: tools on the left (rotate the phone for more room) · Drawings are not saved; use the Analysis tab for saved drawings.')}</div>`;
   document.body.appendChild(o);document.documentElement.classList.add('tvacik');
@@ -1260,4 +1260,57 @@ function tvAc(t,tf){const EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(a,b)=>E
   const kapat=()=>{o.remove();document.documentElement.classList.remove('tvacik');window.removeEventListener('popstate',kapat)};
   document.getElementById('tvx').onclick=()=>{if(history.state&&history.state.tv)history.back();else kapat()};
   try{history.pushState({tv:1},'');window.addEventListener('popstate',kapat)}catch(e){}}
-function tvBtnHTML(id){const EN=(typeof LANG!=='undefined'&&LANG==='en');if(MK==='bist')return '';return `<button class="tvbtn" id="${id}">⛶ ${EN?'Advanced chart (indicators, drawing)':'Gelişmiş grafik (göstergeler, çizim)'}</button>`}
+function tvBtnHTML(id){const EN=(typeof LANG!=='undefined'&&LANG==='en');return `<button class="tvbtn" id="${id}">⛶ ${EN?'Advanced chart (indicators, drawing)':'Gelişmiş grafik (göstergeler, çizim)'}</button>`}
+// ---------- Kendi verimizle gelişmiş grafik (KLineChart 10.1.1, Apache 2.0, docs/vendor'da sabit sürüm) ----------
+// TradingView'in gömülü grafiği BIST verisi vermediği için BIST'te (ve verimiz olan her hissede) kullanılır.
+// 27 gösterge, 16 çizim aracı; çizimler ve göstergeler telefonda saklanır. Üçüncü taraf kökenden betik yok.
+let KLP=null;
+function klYukle(){if(window.klinecharts)return Promise.resolve();if(!KLP)KLP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/klinecharts-10.1.1.min.js';s.onload=ok;s.onerror=()=>{KLP=null;no()};document.head.appendChild(s)});return KLP}
+const KLTF=[['h1','1s','1h',{type:'hour',span:1}],['h4','4s','4h',{type:'hour',span:4}],['d','G','D',{type:'day',span:1}],['w','H','W',{type:'week',span:1}],['mo','A','M',{type:'month',span:1}]];
+const KLI=[['MA','Hareketli ort. (MA)',1],['EMA','Üssel ort. (EMA)',1],['SMA','SMA',1],['BOLL','Bollinger',1],['SAR','Parabolik SAR',1],['BBI','BBI',1],['VOL','Hacim',0],['MACD','MACD',0],['RSI','RSI',0],['KDJ','KDJ (Stokastik)',0],['WR','Williams %R',0],['CCI','CCI',0],['DMI','DMI / ADX',0],['OBV','OBV',0],['ROC','ROC',0],['MTM','Momentum',0],['TRIX','TRIX',0],['BIAS','BIAS',0],['BRAR','BRAR',0],['CR','CR',0],['DMA','DMA',0],['EMV','EMV',0],['PSY','PSY',0],['PVT','PVT',0],['VR','VR',0],['AO','Awesome Osc.',0],['AVP','Ort. fiyat (AVP)',1]];
+const KLC=[['segment','／','Trend'],['rayLine','↗','Işın'],['straightLine','⟋','Doğru'],['horizontalStraightLine','―','Yatay'],['horizontalRayLine','→','Yatay ışın'],['verticalStraightLine','│','Dikey'],['priceLine','$','Fiyat'],['parallelStraightLine','⫽','Paralel'],['priceChannelLine','▱','Kanal'],['fibonacciLine','φ','Fibo'],['simpleAnnotation','✎','Not'],['brush','✍','Kalem']];
+async function klAc(t,tf){const EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(a,b)=>EN?b:a;let o=document.getElementById('tvfs');if(o)o.remove();
+  o=document.createElement('div');o.id='tvfs';o.className='tvfs klfs';
+  o.innerHTML=`<div class="tvbar"><b>${esc(t)}</b><div class="kltf" id="kltf"></div><button id="tvx" aria-label="${L('Kapat','Close')}">✕</button></div>
+  <div class="kltb"><button id="klind">ƒx ${L('Göstergeler','Indicators')}</button>${KLC.map(c=>`<button data-kc="${c[0]}" title="${c[2]}">${c[1]}<small>${L(c[2],({Trend:'Trend','Işın':'Ray','Doğru':'Line',Yatay:'Horiz.','Yatay ışın':'H-ray',Dikey:'Vert.',Fiyat:'Price',Paralel:'Parallel',Kanal:'Channel',Fibo:'Fib',Not:'Note',Kalem:'Pen'})[c[2]])}</small></button>`).join('')}<button id="klmag" title="${L('Mıknatıs: çizim mumlara yapışır','Magnet: snap to candles')}">🧲<small>${L('Mıknatıs','Magnet')}</small></button><button id="klgeri">↶<small>${L('Geri al','Undo')}</small></button><button id="klsil">🗑<small>${L('Temizle','Clear')}</small></button></div>
+  <div id="klpan" class="klpan" hidden></div><div id="klw" class="klw"><div class="empty">${L('yükleniyor…','loading…')}</div></div>
+  <div class="tvnot" id="klnot">${L('Çizim: bir araç seç, grafiğe dokun. Çizime dokunup basılı tutarak taşı. Çizimler ve göstergeler bu telefonda saklanır. Veri: uygulamanın kendi fiyat verisi.','Drawing: pick a tool and tap the chart. Press and hold a drawing to move it. Drawings and indicators are saved on this phone. Data: the app’s own price data.')}</div>`;
+  document.body.appendChild(o);document.documentElement.classList.add('tvacik');
+  const kapat=()=>{try{if(o._ch)klinecharts.dispose(o._ch)}catch(e){}o.remove();document.documentElement.classList.remove('tvacik');window.removeEventListener('popstate',kapat);window.removeEventListener('resize',rs)};
+  const rs=()=>{try{o._ch&&o._ch.resize()}catch(e){}};window.addEventListener('resize',rs);
+  document.getElementById('tvx').onclick=()=>{if(history.state&&history.state.tv)history.back();else kapat()};
+  try{history.pushState({tv:1},'');window.addEventListener('popstate',kapat)}catch(e){}
+  let M;try{await klYukle();M=await mtfLoad(t)}catch(e){document.getElementById('klw').innerHTML=`<div class="empty">${L('Bu hisse için grafik verisi yok.','No chart data for this stock.')}</div>`;return}
+  if(!document.body.contains(o))return;
+  const var_=KLTF.filter(x=>M[x[0]]&&M[x[0]].length>5);if(!var_.length){document.getElementById('klw').innerHTML=`<div class="empty">${L('Bu hisse için grafik verisi yok.','No chart data for this stock.')}</div>`;return}
+  let k=var_.find(x=>x[0]===tf)?tf:(var_.find(x=>x[0]==='d')||var_[0])[0];
+  const kok=document.getElementById('klw');kok.innerHTML='';
+  const koyu=document.documentElement.dataset.theme!=='light',cs=getComputedStyle(document.documentElement),V=n=>cs.getPropertyValue(n).trim(),tx=V('--mute')||'#878B96',ln=V('--grid')||'#1C202A',up=V('--g')||'#22AB94',dn=V('--r')||'#F23645';
+  if(!klinecharts.getSupportedLocales().includes('tr-TR'))klinecharts.registerLocale('tr-TR',{time:'Zaman: ',open:'Açılış: ',high:'Yüksek: ',low:'Düşük: ',close:'Kapanış: ',volume:'Hacim: ',change:'Değişim: ',turnover:'Tutar: ',second:'sn',minute:'dk',hour:'sa',day:'G',week:'H',month:'A',year:'Y'});
+  const ch=klinecharts.init(kok,{locale:EN?'en-US':'tr-TR',timezone:'Europe/Istanbul',styles:{grid:{horizontal:{color:ln},vertical:{color:ln}},
+    candle:{bar:{upColor:up,downColor:dn,noChangeColor:tx,upBorderColor:up,downBorderColor:dn,noChangeBorderColor:tx,upWickColor:up,downWickColor:dn,noChangeWickColor:tx},tooltip:{text:{color:tx}},priceMark:{last:{upColor:up,downColor:dn}}},
+    indicator:{tooltip:{text:{color:tx}}},xAxis:{axisLine:{color:ln},tickText:{color:tx},tickLine:{color:ln}},yAxis:{axisLine:{color:ln},tickText:{color:tx},tickLine:{color:ln}},separator:{color:ln},
+    crosshair:{horizontal:{line:{color:tx},text:{backgroundColor:koyu?'#2A2E39':'#6A6D78'}},vertical:{line:{color:tx},text:{backgroundColor:koyu?'#2A2E39':'#6A6D78'}}}}});
+  o._ch=ch;const px=Math.max(...M[k].slice(-50).map(b=>b[4]))<1?6:Math.max(...M[k].slice(-50).map(b=>b[4]))<10?4:2;
+  const veri=kk=>(M[kk]||[]).map(b=>({timestamp:b[0]*1000,open:+b[1],high:+b[2],low:+b[3],close:+b[4],volume:+(b[5]||0)}));
+  ch.setSymbol({ticker:t,pricePrecision:px,volumePrecision:0});
+  ch.setDataLoader({getBars:({type,callback})=>{if(type!=='init'){callback([],false);return}const d=veri(k);if(d.length&&LIVE[t]&&LIVE[t].p&&['d','w','mo'].includes(k)){const x=d[d.length-1],p=LIVE[t].p;x.close=p;x.high=Math.max(x.high,p);x.low=Math.min(x.low,p)}callback(d,false)}});
+  // göstergeler (hepsi için ortak, saklanır)
+  const IK='klInd',ind=()=>store.get(IK,['MA','VOL']),gAc=n=>{const m=(KLI.find(x=>x[0]===n)||[])[2];return m?ch.createIndicator({name:n,paneId:'candle_pane'},true):ch.createIndicator(n)};
+  const cizK='klCiz_'+t,kaydet=()=>{try{store.set(cizK,ch.getOverlays().filter(x=>x.name&&KLC.some(c=>c[0]===x.name)).map(x=>({name:x.name,points:x.points.map(p=>({timestamp:p.timestamp,value:p.value})),extendData:x.extendData}))) }catch(e){}};
+  const ciz=(n)=>ch.createOverlay({name:n,mode:store.get('klMag',false)?'weak_magnet':'normal',onDrawEnd:()=>{kaydet();aracSec(null);return false},onPressedMoveEnd:()=>{kaydet();return false},onRemoved:()=>{kaydet();return false}});
+  const aracSec=n=>{o.querySelectorAll('[data-kc]').forEach(b=>b.classList.toggle('on',b.dataset.kc===n))};
+  const geriYukle=()=>{(store.get(cizK,[])||[]).forEach(x=>{try{ch.createOverlay({name:x.name,points:x.points,extendData:x.extendData,onPressedMoveEnd:()=>{kaydet();return false},onRemoved:()=>{kaydet();return false}})}catch(e){}})};
+  const periyot=()=>{ch.setPeriod((KLTF.find(x=>x[0]===k)||KLTF[2])[3])};
+  const tfCiz=()=>{document.getElementById('kltf').innerHTML=var_.map(x=>`<button data-ktf="${x[0]}" class="${x[0]===k?'on':''}">${EN?x[2]:x[1]}</button>`).join('');
+    document.querySelectorAll('[data-ktf]').forEach(b=>b.onclick=()=>{if(b.dataset.ktf===k)return;k=b.dataset.ktf;tfCiz();ch.removeOverlay();periyot();setTimeout(geriYukle,60)})};
+  tfCiz();periyot();ind().forEach(gAc);setTimeout(geriYukle,60);
+  // gösterge paneli
+  const pan=document.getElementById('klpan');
+  document.getElementById('klind').onclick=()=>{if(!pan.hidden){pan.hidden=true;return}const A=ind();
+    pan.innerHTML=`<div class="klph"><b>${L('Göstergeler','Indicators')}</b><small>${L('Ana grafik üstünde','On the price chart')}</small></div>${KLI.filter(x=>x[2]).map(x=>`<label><input type="checkbox" data-ki="${x[0]}" ${A.includes(x[0])?'checked':''}> ${esc(L(x[1],x[0]))}</label>`).join('')}<div class="klph"><small>${L('Alt panelde','In a lower pane')}</small></div>${KLI.filter(x=>!x[2]).map(x=>`<label><input type="checkbox" data-ki="${x[0]}" ${A.includes(x[0])?'checked':''}> ${esc(L(x[1],x[0]))}</label>`).join('')}`;
+    pan.hidden=false;pan.querySelectorAll('[data-ki]').forEach(c=>c.onchange=()=>{const n=c.dataset.ki,B=ind().filter(x=>x!==n);if(c.checked){B.push(n);gAc(n)}else ch.removeIndicator({name:n});store.set(IK,B)})};
+  o.querySelectorAll('[data-kc]').forEach(b=>b.onclick=()=>{pan.hidden=true;aracSec(b.dataset.kc);ciz(b.dataset.kc)});
+  const mg=document.getElementById('klmag');mg.classList.toggle('on',store.get('klMag',false));mg.onclick=()=>{store.set('klMag',!store.get('klMag',false));mg.classList.toggle('on')};
+  document.getElementById('klgeri').onclick=()=>{const O=ch.getOverlays().filter(x=>KLC.some(c=>c[0]===x.name));if(O.length){ch.removeOverlay({id:O[O.length-1].id});kaydet()}};
+  document.getElementById('klsil').onclick=()=>{ch.removeOverlay();store.set(cizK,[])}}

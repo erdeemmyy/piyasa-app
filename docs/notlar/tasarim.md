@@ -36,6 +36,11 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
   grafik ve tam plan" yerinde; listelerde açıklamalar tek "ⓘ Bu liste nasıl çalışır?" kutusunda, uyarılar (olumsuz swing
   rejimi, başa baş) görünür kalır. Hiçbir bilgi kaldırılmadı.
 
+- BIST gelişmiş grafik: TradingView gömülü grafiği BIST vermiyor → klAc(): KLineChart 10.1.1 (Apache 2.0, docs/vendor'da sabit
+  sürüm + lisans, ilk açılışta yüklenir, ~240 KB) kendi mtf verimizle; 27 gösterge (ana grafik/alt panel), 12 çizim aracı + mıknatıs,
+  geri al, temizle; çizimler hisse başına (klCiz_<t>), göstergeler ortak (klInd) localStorage'da. tvAc .IS'te klAc'a yönlenir.
+  Üçüncü taraf kökenden betik yok (Koordinatör ilkesi, 104).
+
 ## Bekleyen işler
 - BIST haberlerinde kaynak "KAP / Google Haberler" + KAP rozeti (müdürlük listesi 3).
 - (4) Piyasa geçişinde sayfa yeniden yükleniyor (MK sabiti her yerde; büyük iş).
