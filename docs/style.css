@@ -244,3 +244,14 @@ nav button.on i{text-shadow:none}
 /* 6 sekmeli alt menü: dar telefonlarda (iPhone SE) etiketler tek satırda */
 nav button{white-space:nowrap}
 @media (max-width:380px){nav button{font-size:10.5px;letter-spacing:-.2px}nav button i{font-size:18px}}
+.kkay{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kkay small{color:var(--mute);font-size:12px}
+.kdiger{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:2px;padding-top:8px;border-top:1px solid var(--line);width:100%}.kdiger>small{flex-basis:100%;color:var(--mute);font-size:12px}.kdiger .rz{font-size:11px;padding:3px 6px}.kdiger span small{color:var(--mute);font-size:12px}
+.pnot{margin:0 2px 10px}.pnot>summary{font-size:12.5px;color:var(--mute)}.pnot>summary b{color:var(--txt);font-weight:600}
+/* yumuşak geçişler (erdem: sekme değişirken keskin değişim olmasın) */
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#view.fi{animation:fi .22s cubic-bezier(.2,.7,.3,1)}
+#view{transition:opacity .14s ease}#view.fo{opacity:0}
+nav button,nav button i,.subtabs button,.chip,.seg button,#mkbar button,.dtb button{transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+details>summary~*{animation:fi .18s ease-out}
+@media (prefers-reduced-motion:reduce){#view.fi,#view.sl,#view.sr,.dpane.sl,.dpane.sr,details>summary~*{animation:none}#view{transition:none}}
+.dpane.fi{animation:fi .2s ease-out}@media (prefers-reduced-motion:reduce){.dpane.fi{animation:none}}

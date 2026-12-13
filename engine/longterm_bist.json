@@ -1,31 +1,5 @@
 {
  "members": {
-  "HRKET.IS": {
-   "added": "2026-12-13",
-   "price_add": 7.7,
-   "zones": [
-    [
-     7.48,
-     "SMA50 + Fib %50"
-    ],
-    [
-     6.24,
-     "SMA200 + Fib %61,8 + destek (3 temas) + yükselen TL (5 temas)"
-    ],
-    [
-     5.7,
-     "destek (4 temas)"
-    ]
-   ],
-   "targets": [
-    8.42,
-    10.33
-   ],
-   "stop": 5.13,
-   "fs_add": 59,
-   "score": 68.6,
-   "why": "temel skor 59, sınıf SWING LONG, fiyat alım kademesinde"
-  },
   "TUPRS.IS": {
    "added": "2026-12-13",
    "price_add": 317.5,
@@ -50,37 +24,398 @@
    "stop": 253.34,
    "fs_add": 70,
    "score": 58.4,
-   "why": "temel skor 70, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
+   "why": "temel skor 70, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "kal": 63.1
   },
-  "ALARK.IS": {
+  "LOGO.IS": {
    "added": "2026-12-13",
-   "price_add": 100.5,
+   "price_add": 117.5,
    "zones": [
     [
-     97.93,
-     "destek (6 temas) + Fib %61,8"
-    ],
-    [
-     94.25,
-     "önceki dip"
-    ],
-    [
-     88.55,
+     110.15,
      "destek (2 temas)"
     ]
    ],
    "targets": [
-    110.9,
-    116.3,
-    132.85
+    123.6,
+    128.8,
+    134.89
    ],
-   "stop": 84.55,
-   "fs_add": 50,
-   "score": 47.4,
-   "why": "temel skor 50, sınıf İZLE, fiyat alım kademesinde"
+   "stop": 105.15,
+   "fs_add": 95,
+   "kal_add": 90.2,
+   "score": 90.2,
+   "why": "kalite skoru 90 (BIST'in en iyi %1'i; özkaynak kârlılığı %40, faaliyet marjı %21)",
+   "kal": 90.2
+  },
+  "ATATP.IS": {
+   "added": "2026-12-13",
+   "price_add": 178.3,
+   "zones": [
+    [
+     172.64,
+     "destek (3 temas) + destek (4 temas)"
+    ],
+    [
+     149.83,
+     "önceki dip + destek (4 temas)"
+    ]
+   ],
+   "targets": [
+    190.92,
+    212.2
+   ],
+   "stop": 140.96,
+   "fs_add": 53,
+   "kal_add": 82.7,
+   "score": 82.7,
+   "why": "kalite skoru 83 (BIST'in en iyi %3'i; özkaynak kârlılığı %47, faaliyet marjı %66)",
+   "kal": 82.7
+  },
+  "AGESA.IS": {
+   "added": "2026-12-13",
+   "price_add": 199.5,
+   "zones": [
+    [
+     196.21,
+     "destek (7 temas)"
+    ],
+    [
+     189.3,
+     "önceki dip"
+    ],
+    [
+     173.85,
+     "önceki dip"
+    ]
+   ],
+   "targets": [
+    211.49,
+    218.97,
+    245.7
+   ],
+   "stop": 167.73,
+   "fs_add": 69,
+   "kal_add": 80.1,
+   "score": 80.1,
+   "why": "kalite skoru 80 (BIST'in en iyi %6'i; özkaynak kârlılığı %55)",
+   "kal": 80.1
+  },
+  "ORGE.IS": {
+   "added": "2026-12-13",
+   "price_add": 17.07,
+   "zones": [
+    [
+     16.25,
+     "önceki dip"
+    ],
+    [
+     15.29,
+     "önceki dip"
+    ],
+    [
+     14.63,
+     "destek (3 temas)"
+    ]
+   ],
+   "targets": [
+    19.5,
+    21.93
+   ],
+   "stop": 13.91,
+   "fs_add": 95,
+   "kal_add": 79.6,
+   "score": 79.6,
+   "why": "kalite skoru 80 (BIST'in en iyi %6'i; özkaynak kârlılığı %15, faaliyet marjı %50)",
+   "kal": 79.6
+  },
+  "PCILT.IS": {
+   "added": "2026-12-13",
+   "price_add": 25.06,
+   "zones": [
+    [
+     23.7,
+     "önceki dip + destek (3 temas)"
+    ],
+    [
+     21.4,
+     "önceki dip + destek (3 temas)"
+    ]
+   ],
+   "targets": [
+    27.89,
+    28.97
+   ],
+   "stop": 20.35,
+   "fs_add": 55,
+   "kal_add": 78.7,
+   "score": 78.7,
+   "why": "kalite skoru 79 (BIST'in en iyi %7'i; özkaynak kârlılığı %26, faaliyet marjı %5)",
+   "kal": 78.7
+  },
+  "EGPRO.IS": {
+   "added": "2026-12-13",
+   "price_add": 30.04,
+   "zones": [
+    [
+     29.62,
+     "önceki dip"
+    ],
+    [
+     28.32,
+     "destek (2 temas)"
+    ],
+    [
+     27.04,
+     "destek (4 temas)"
+    ]
+   ],
+   "targets": [
+    32.26,
+    33.68
+   ],
+   "stop": 25.84,
+   "fs_add": 76,
+   "kal_add": 77.4,
+   "score": 77.4,
+   "why": "kalite skoru 77 (BIST'in en iyi %8'i; özkaynak kârlılığı %13, faaliyet marjı %17)",
+   "kal": 77.4
+  },
+  "RYSAS.IS": {
+   "added": "2026-12-13",
+   "price_add": 22.72,
+   "zones": [
+    [
+     21.98,
+     "Fib %50 + destek (6 temas)"
+    ],
+    [
+     19.73,
+     "destek (3 temas) + Fib %61,8 + destek (2 temas)"
+    ],
+    [
+     17.92,
+     "destek (3 temas)"
+    ]
+   ],
+   "targets": [
+    23.8,
+    25.09
+   ],
+   "stop": 16.95,
+   "fs_add": 73,
+   "kal_add": 73.3,
+   "score": 73.3,
+   "why": "kalite skoru 73 (BIST'in en iyi %12'i; özkaynak kârlılığı %12, faaliyet marjı %33)",
+   "kal": 73.3
+  },
+  "ASELS.IS": {
+   "added": "2026-12-13",
+   "price_add": 349.0,
+   "zones": [
+    [
+     343.34,
+     "Fib %38,2 + destek (6 temas) + SMA50"
+    ],
+    [
+     330.75,
+     "destek (4 temas)"
+    ],
+    [
+     315.86,
+     "destek (6 temas) + Fib %50"
+    ]
+   ],
+   "targets": [
+    365.57,
+    387.43,
+    410.81
+   ],
+   "stop": 303.16,
+   "fs_add": 54,
+   "kal_add": 69.7,
+   "score": 69.7,
+   "why": "kalite skoru 70 (BIST'in en iyi %16'i; özkaynak kârlılığı %12, faaliyet marjı %23)",
+   "kal": 69.7
+  },
+  "KLSYN.IS": {
+   "added": "2026-12-13",
+   "price_add": 13.16,
+   "zones": [
+    [
+     12.9,
+     "SMA200 + destek (6 temas) + yükselen TL (4 temas) + Fib %38,2"
+    ],
+    [
+     12.07,
+     "destek (2 temas) + destek (3 temas)"
+    ],
+    [
+     11.36,
+     "Fib %50"
+    ]
+   ],
+   "targets": [
+    13.66,
+    14.2,
+    15.19
+   ],
+   "stop": 10.77,
+   "fs_add": 10,
+   "kal_add": 69.6,
+   "score": 69.6,
+   "why": "kalite skoru 70 (BIST'in en iyi %16'i; özkaynak kârlılığı %17, faaliyet marjı %18)",
+   "kal": 69.6
+  },
+  "OZSUB.IS": {
+   "added": "2026-12-13",
+   "price_add": 27.0,
+   "zones": [
+    [
+     25.88,
+     "yükselen TL (4 temas) + destek (2 temas)"
+    ],
+    [
+     24.45,
+     "destek (3 temas)"
+    ],
+    [
+     21.99,
+     "önceki dip + destek (3 temas)"
+    ]
+   ],
+   "targets": [
+    29.18,
+    30.83,
+    33.1
+   ],
+   "stop": 20.45,
+   "fs_add": 35,
+   "kal_add": 67.2,
+   "score": 67.2,
+   "why": "kalite skoru 67 (BIST'in en iyi %18'i; özkaynak kârlılığı %28, faaliyet marjı %16)",
+   "kal": 67.2
+  },
+  "DOCO.IS": {
+   "added": "2026-12-13",
+   "price_add": 13320.0,
+   "zones": [
+    [
+     13092.5,
+     "önceki dip"
+    ],
+    [
+     12549.82,
+     "önceki dip + önceki dip"
+    ],
+    [
+     12001.8,
+     "destek (5 temas) + SMA50"
+    ]
+   ],
+   "targets": [
+    15192.5
+   ],
+   "stop": 11642.28,
+   "fs_add": 71,
+   "kal_add": 66.7,
+   "score": 66.7,
+   "why": "kalite skoru 67 (BIST'in en iyi %19'i; özkaynak kârlılığı %22, faaliyet marjı %9)",
+   "kal": 66.7
   }
  },
  "log": [
+  {
+   "date": "2026-12-13",
+   "t": "DOCO.IS",
+   "action": "EKLENDİ",
+   "reason": "kalite skoru 67 (BIST'in en iyi %19'i; özkaynak kârlılığı %22, faaliyet marjı %9)",
+   "price": 13320.0
+  },
+  {
+   "date": "2026-12-13",
+   "t": "OZSUB.IS",
+   "action": "EKLENDİ",
+   "reason": "kalite skoru 67 (BIST'in en iyi %18'i; özkaynak kârlılığı %28, faaliyet marjı %16)",
+   "price": 27.0
+  },
+  {
+   "date": "2026-12-13",
+   "t": "KLSYN.IS",
+   "action": "EKLENDİ",
+   "reason": "kalite skoru 70 (BIST'in en iyi %16'i; özkaynak kârlılığı %17, faaliyet marjı %18)",
+   "price": 13.16
+  },
+  {
+   "date": "2026-12-13",
+   "t": "ASELS.IS",
+   "action": "EKLENDİ",
+   "reason": "kalite skoru 70 (BIST'in en iyi %16'i; özkaynak kârlılığı %12, faaliyet marjı %23)",
+   "price": 349.0
+  },
+  {
+   "date": "2026-12-13",
+   "t": "RYSAS.IS",
+   "action": "EKLENDİ",
+   "reason": "kalite skoru 73 (BIST'in en iyi %12'i; özkaynak kârlılığı %12, faaliyet marjı %33)",
+   "price": 22.72
+  },
+  {
+   "date": "2026-12-13",
+   "t": "EGPRO.IS",
+   "action": "EKLENDİ",
+   "reason": "kalite skoru 77 (BIST'in en iyi %8'i; özkaynak kârlılığı %13, faaliyet marjı %17)",
+   "price": 30.04
+  },
+  {
+   "date": "2026-12-13",
+   "t": "PCILT.IS",
+   "action": "EKLENDİ",
+   "reason": "kalite skoru 79 (BIST'in en iyi %7'i; özkaynak kârlılığı %26, faaliyet marjı %5)",
+   "price": 25.06
+  },
+  {
+   "date": "2026-12-13",
+   "t": "ORGE.IS",
+   "action": "EKLENDİ",
+   "reason": "kalite skoru 80 (BIST'in en iyi %6'i; özkaynak kârlılığı %15, faaliyet marjı %50)",
+   "price": 17.07
+  },
+  {
+   "date": "2026-12-13",
+   "t": "AGESA.IS",
+   "action": "EKLENDİ",
+   "reason": "kalite skoru 80 (BIST'in en iyi %6'i; özkaynak kârlılığı %55)",
+   "price": 199.5
+  },
+  {
+   "date": "2026-12-13",
+   "t": "ATATP.IS",
+   "action": "EKLENDİ",
+   "reason": "kalite skoru 83 (BIST'in en iyi %3'i; özkaynak kârlılığı %47, faaliyet marjı %66)",
+   "price": 178.3
+  },
+  {
+   "date": "2026-12-13",
+   "t": "LOGO.IS",
+   "action": "EKLENDİ",
+   "reason": "kalite skoru 90 (BIST'in en iyi %1'i; özkaynak kârlılığı %40, faaliyet marjı %21)",
+   "price": 117.5
+  },
+  {
+   "date": "2026-12-13",
+   "t": "ALARK.IS",
+   "action": "ÇIKARILDI",
+   "reason": "kalite sırası en iyi %30 dışına düştü (skor 23)",
+   "price": 100.5
+  },
+  {
+   "date": "2026-12-13",
+   "t": "HRKET.IS",
+   "action": "ÇIKARILDI",
+   "reason": "kalite sırası en iyi %30 dışına düştü (skor 21)",
+   "price": 7.7
+  },
   {
    "date": "2026-12-13",
    "t": "ALARK.IS",

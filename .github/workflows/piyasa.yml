@@ -5,13 +5,11 @@ on:
     paths: ['.github/workflows/piyasa.yml']
   schedule:
     - cron: '41 4 * * 2-6'    # 07:41 TR – sabah (kapanmış mumlar)
-    - cron: '35 21 * * 1-5'   # 00:35 TR – gün sonu (ABD kapanışından sonra)
+    # Gün sonu: ABD kapanışından 35 dk sonra. Cron UTC bilir, yaz saatini bilmez; ikisi de tetiklenir,
+    # "zaman" işi New York saatine bakıp yalnız doğru olanı çalıştırır.
+    - cron: '35 20 * * 1-5'   # 23:35 TR – ABD yaz saatindeyken (kapanış 23:00 TR)
+    - cron: '35 21 * * 1-5'   # 00:35 TR – ABD kış saatindeyken (kapanış 00:00 TR)
   workflow_dispatch:
-    inputs:
-      paket:
-        description: 'Motor paketi (Google Drive dosya ID) – yalnız güncelleme için'
-        required: false
-        default: ''
 permissions:
   contents: write
   pages: write
@@ -20,21 +18,24 @@ concurrency:
   group: piyasa
   cancel-in-progress: false
 jobs:
+  zaman:
+    runs-on: ubuntu-latest
+    outputs:
+      calis: ${{ steps.k.outputs.calis }}
+    steps:
+      - id: k
+        run: |
+          Z=$(TZ=America/New_York date +%Z); S='${{ github.event.schedule }}'; C=true
+          if [ "$S" = '35 20 * * 1-5' ] && [ "$Z" != EDT ]; then C=false; fi
+          if [ "$S" = '35 21 * * 1-5' ] && [ "$Z" = EDT ]; then C=false; fi
+          echo "New York $Z, zamanlama '$S' -> calis=$C"; echo "calis=$C" >> "$GITHUB_OUTPUT"
   analiz:
+    needs: zaman
+    if: needs.zaman.outputs.calis == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - name: Motoru kur / güncelle
-        run: |
-          ID="${{ github.event.inputs.paket }}"
-          if [ -z "$ID" ] && [ ! -f engine/run_all.sh ]; then ID="156Ltltle1GsJPjX5Rz_TsOP_l9H5YMKV"; fi
-          if [ -n "$ID" ]; then
-            curl -sSL -o paket.tgz "https://drive.usercontent.google.com/download?id=$ID&export=download&confirm=t" || curl -sSL -o paket.tgz "https://drive.google.com/uc?export=download&id=$ID&confirm=t"
-            tar xzf paket.tgz && rm paket.tgz
-            git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
-            git add -A engine docs README.md .gitignore && git commit -m "Motor kuruldu/güncellendi" && git push || true
-          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -96,3 +96,12 @@
 - 72 analizi (2. deneme) başarılı; uzun_tarama.json ve profil.json main'e işlendi (ls -d düzeltmesi çalışıyor).
 - kol/profil 0c8fea0 (kripto; profil.json main ile birleştirildi, oz'u dolu olan tercih edildi: 12.063 kayıt / 11.514 açıklama), profil-tohum.yml alınmadı.
 - kol/motor-abd 1159819 (rotasyon, abd_liste.py, aylık bant düzeltmesi). "Kademe şartını kaldır" uygulanmadı, kullanıcıda.
+
+## 13 Ara 86–90
+- 86 · Başa Baş (motor-abd a683b12 + portföy 9c5e9eb + tasarım 4915e49), 87 · Davet Linki, 88 · Kilit (uyeler.yml 10 dk'da bir, owner.json'ı da commit eder; uygulama ownerSave her yazışta güncel sha'yı okur), 89 · Kilit+, 90 · Kalkan (CSP). Hepsi canlıda doğrulandı.
+- piyasa.yml: eski Drive paket kurulum adımı ve `paket` girdisi kaldırıldı (Güvenlik kolu notu).
+- Tasarım/Üyelik'e not: app.js'deki tek satır içi `onclick="this.select()"` (yedek yönetici anahtarı) CSP'ye takıldığı için kaldırıldı.
+### 2026-12-13: organizasyon dört müdürlüğe bağlandı (kol kapatılmadı)
+- Yeni: `README.md` (şema ve kurallar), `mudurluk-motor.md`, `mudurluk-arge.md`, `mudurluk-urun.md`, `mudurluk-portfoy.md`, `KARARLAR.md`.
+- Her kol artık yalnız README + kendi müdürlük dosyası + kendi notunu okur; not dosyaları ~60 satıra, eskiler `arsiv/` altına.
+- Müdürlük içini lider kol, müdürlükler arasını Direktör çözer. Açık dallar (opsiyon 17, celiski 7, algoritma/arge/kripto-algoritma/app 1'er) ilgili müdürlük dosyasında kayıtlı; hiçbiri silinmedi.

@@ -105,3 +105,42 @@ Betik: `engine/sinama_abd/formasyon_sinama.py`. 538 hisse, 1.905 kırılım; her
 
 ## 2026-12-13 · Hata ve ders
 c8fd21a'da `app_build.py` satır 46'ya eklediğim yorum aynı satırdaki `a=...; mt=...` atamalarını yorum içine aldı → 72 sürümünde NameError. Koordinatör main'de düzeltti (2665688); dal main ile birleştirildi. Bundan sonra her motor değişikliğinden önce `pyflakes` ile tanımsız ad kontrolü yapıyorum.
+
+## 2026-12-13 · Fırsat rejiminde short listesi kapatıldı (çelişki düzeltmesi)
+Çelişki tarama kolunun bulgusu: swing satırı "Fırsat rejimi … short yok" diyor, short listesinde ise kurulum vardı.
+Hisse short'ları zaten listede değil; görünenler makro (SPY, QQQ, GLD, SLV, BTC) short'larıydı. Metindeki kural kullanıcının swing raporundan geliyor, niyet açık.
+- `abd_liste.short_acik(REJ)`: rejim 'firsat' ise False. `app_build.py` TR kurulurken short listesi bu durumda boş.
+- Getiri etkisi: makro short'ları hiç sınanmadı (hisse short'ları −0,14R); örnek çok az olduğu için ayrı sınama yapılmadı, kural metne uyduruldu.
+- **Tasarım'a not:** short listesi boşken arayüz "hisselerde açığa satış kaldırıldı" metnini gösteriyor; fırsat rejiminde "fırsat rejiminde short yok" demesi daha doğru olur (`S.swing.mod==='firsat'`).
+
+## 2026-12-13 · Uzun vade: alım kademesi şartı kaldırıldı (ABD) — kullanıcı onayı
+Kullanıcı: "Hangi yöntem bana daha çok para kazandıracaksa onu seçelim" → "Kaldır".
+- `longterm.update(..., kademe_sart=True)` parametresi eklendi; varsayılan eski davranış. `app_build.py` ABD için `kademe_sart=False` geçiyor.
+- ABD ekleme koşulu: fs2 ≥ 70, fiyat ≥ 0,85 × SMA200, tamamlanmış ayı formasyonu yok, en az bir alım kademesi var. A1–A3 kaydedilip kademeli alım seviyesi olarak gösterilmeye devam eder.
+- Dayanak (sınama 4): şartsız +16,7 / +32,6 puan, şartlı +13,5 / +22,9 (12 ay SPY'ye göre ortalama fazla getiri, ≤2022 / ≥2023).
+- **BIST/Kripto'ya not:** aynı şartı BIST için kaldıracaksanız `longterm.py`'ye dokunmanıza gerek yok; `piyasa2.py`'deki `longterm.update(...)` çağrısına `kademe_sart=False` eklemeniz yeterli.
+
+## 2026-12-13 · Sınama 4b: ayı rejiminde kademe şartı geri geliyor → UYGULANDI
+Betik: `engine/sinama_abd/rejim_kademe_sinama.py` (kademe paneli + SPY 200 günlük durumu; 16 ay SPY 200 altı: 2020 Şub–Nis, 2022, 2023 Eki, 2025 Mar–Nis, 2026 Mar).
+12 ay SPY'ye göre fazla getiri (fs2 ≥ 70 + trend):
+- SPY 200 altındaki aylarda şartlı daha iyi: ortalama +33,4 vs +25,3 (≤2022 +25,8 vs +20,6; ≥2023 +69,0 vs +51,4), medyan +1,3 vs −3,0, geride kalan %49 vs %54, en kötü %5 −49 vs −53. 2020'de şartsız daha iyiydi (tek istisna).
+- Birleşik kural (ayıda şartlı, değilse şartsız): ortalama +25,3 (şartsız +24,7), medyan +0,1 (−0,8); iki dönemde eşit ya da daha iyi, 2022 girişleri +19,6 (şartsız +13,0).
+- Uygulama: `app_build.py` → `longterm.update(..., kademe_sart=(REJ['spy200'] is False))`. Kullanıcının "düşüşlerde daha mı çok kaybediyorum" sorusuna yanıt olarak düşüş tarafını iyileştiriyor.
+- Uyarı: ayı ayı sayısı az (212 gözlem); kural gece sınamalarıyla izlenmeli.
+
+## 2026-12-13 · Elde tutma süresi tek tanıma indirildi (tutma.py)
+Önce: sınama 3/10/40 işlem günü, takip.py 7/30 takvim günü, swing_kural.py 5/10/30. Şimdi hepsi `engine/tutma.py` → TUTMA = günlük 3, haftalık 10, aylık 40 işlem günü (sınamayla aynı).
+- `takip.py`: yeni kayıtların bitişi `tutma.bitis()` (hafta sonu atlanır). Eski kayıtlar kendi bitiş tarihleriyle biter. Takip özetine `sure` ve `birim` alanı eklendi.
+- `swing_kural.py`: bilanço kontrolü SURE = TUTMA.
+- BIST de aynı takip.py ve swing_kural.py'yi kullandığı için BIST takip süreleri de 10/40 işlem günü oldu.
+- **Tasarım'a not:** `docs/app.js` takip kutusunda süre hâlâ sabit `haftalik?7:30` (satır ~381 ve ~392). Bunun yerine `S.takip[w].sure` (işlem günü) kullanılmalı; ilerleme için `k.bitis` zaten doğru tarihi veriyor.
+
+## 2026-12-13 · Sınama 8: süre sonunda kârdaki işlem → "stop girişe, bir süre daha" UYGULANDI
+Betik: `engine/sinama_abd/uzatma_sinama.py` (kisa_sinama yeniden oynatması, süre 2 katına uzatıldı). İşlem başına R (≤ / ≥ Tem 2025):
+- Haftalık: kapat +0,075 · stop girişe + uzat +0,101 (+0,117 / +0,088) · yarısını sat + iz süren +0,083
+- Aylık: kapat +0,236 · stop girişe + uzat +0,246 (+0,223 / +0,280) · yarısını sat +0,238
+- Günlük: kapat 0,000 · stop girişe + uzat +0,010 · yarısını sat +0,007
+- Süre sonu kârda olan işlemler (haftalık %38, aylık %24): uzatınca en kötü %5 yine ≈ 0R (stop girişte). Kazanma oranı düşer (başa baş çıkışlar), ortalama artar.
+- Uygulama: `takip.py` → süre sonunda kârdaysa `uzatildi=True`, `bitis2` (bir süre daha), stop = giriş; başa baş çıkışta `basabas=True`. Arşivleme `bitis2`'ye göre. `UZAT` bayrağı ile kapatılabilir.
+- `summary.json` → `sure_sonu = {metin, kural}` (portföy kartı bunu gösterir).
+- **Tasarım'a not:** takip satırında `k.uzatildi` ise "Süre doldu, kârda: stop girişe çekildi, {k.bitis2}'e kadar izleniyor"; `k.basabas` ise stop çıkışı "girişten (başa baş)" diye yazılmalı.

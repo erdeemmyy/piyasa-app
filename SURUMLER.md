@@ -3,6 +3,90 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 101 · Riskli Ucuz Opsiyon (2026-12-13)
+- **Opsiyon:** Opsiyon sayfasında yeni "Riskli ucuz opsiyonlar (uzun vade)" bölümü: yaklaşık 1 yıl vadeli, fiyatın %20 üstünde call; son 4 bilançoda beklentiyi aşmış şirketler; en çok 6 öneri, risk 9–10. Piyango gibi: ortanca işlem primin tamamını kaybediyor, kazanç az sayıda çok büyük işlemden ve piyasa yükselişinden geliyor. Takip: +%200'de yarısını sat. Yeni analizle dolar.
+
+## 100 · İşlemlerde Opsiyon (2026-12-13)
+- **Opsiyon:** ABD veya Genel seçiliyken İşlemler'de beşinci alt sekme "Opsiyon" (Günlük / Haftalık / Aylık / Riskli / Opsiyon). ⚙ girişi de duruyor. BIST ve Kripto'da yok.
+
+## 99 · Opsiyon Girişi (2026-12-13)
+- **Opsiyon:** ⚙ ekranının en üstünde "Sayfalar → Opsiyon önerileri (ABD)" düğmesi (hangi piyasa seçili olursa olsun); opsiyon sayfasında "‹ Geri".
+
+## 98 · Opsiyon Onarım (2026-12-13)
+- **Opsiyon:** Öneriler analizin başında hesaplanıyor (sonda veri kaynağı yanıt kesiyordu); boş gelen veri iki kez yeniden deneniyor; o gün veri gelmezse son öneriler tarihiyle gösteriliyor.
+
+## 97 · Yumuşak (2026-12-13)
+- **Davet linkleri:** Link 10 dakika geçerli. Linkler Ayarlar → Üyeler'de kapalı duran "Davet linkleri" bölümünde: aktifler kalan dakika ve Paylaş ile, kullanılanlar kimin kullandığıyla; süresi dolanlar siliniyor.
+- **Akış:** Sekme, sayfa ve piyasa geçişleri kısa solma ve hafif kaymayla; açılan kutular yumuşak; sayfa yerinde güncellenirken başa zıplamıyor. "Hareketi azalt" açıksa animasyon yok. Yalnız arayüz.
+
+## 96 · Opsiyon (2026-12-13)
+- **Yeni Opsiyon sayfası (ABD):** Günlük en çok 12 call önerisi; her biri için risk puanı (1–10), piyasanın örtük oynaklığına göre kâr olasılığı, başabaş fiyatı ve geçmiş sınamada aynı tip işlemlerin sonucu (kârda kapanan oranı, ortalama, ortanca). Portföye eklenen opsiyonlar her gün takip edilir: +%50'de yarısını sat, +%100'de kalanın yarısını sat, isteğe bağlı −%30'da kademeli al. Sınamada opsiyonların çoğu zararla kapandı; kazanç az sayıda büyük kârdan geliyor. Önerilerin canlı başarısı henüz kanıtlanmadı. Yeni analizle (~1 saat) dolar.
+
+## 95 · Sabit Menü (2026-12-13)
+- **Hata düzeltmesi:** iPhone'da kaydırırken alt menünün ekranın ortasında kalması giderildi; menü görünen alanın altına hizalanıyor. Yalnız arayüz.
+
+## 94 · Yerli (2026-12-13)
+- **BIST ekranı:** BIST seçiliyken ABD haberleri çekilmiyor; Haberler → Portföyüm seçili piyasaya göre süzülüyor; Uzun vade'de yalnız ABD'ye ait alt sekmeler (Büyük kırılım, KEY portföyü, Büyük yatırımcılar) BIST'te gizli. Yalnız arayüz.
+
+## 93 · GYO Ayarı (2026-12-13)
+- **BIST uzun vade:** GYO'lar değer artışı kazancı ayıklanmış esas faaliyet kârıyla, kendi içlerinde ve NAV iskontosu dahil sıralanıyor (sınama 2009–2025: yıllık %15,4, önceki %14,5; en kötü yıl −19,5, önceki −21,6). Liste ~17'den ~11'e iner. Yeni analizle (~1 saat) yansır.
+
+## 92 · Kendi Yüzdem (2026-12-13)
+- **Portföy:** Pozisyon kartında Stop, H1 ve H2'nin sizin alış fiyatınıza göre yüzdesi. Yalnız arayüz.
+
+## 91 · Yüzde (2026-12-13)
+- **Trade kartı:** Stop, H1 ve H2'nin yanında girişe göre yüzde; Plan'da satır başına yüzde ve "ikisi de gelirse ortalama" satırı (short'ta ters yön). Yalnız arayüz.
+
+## 90 · Kalkan (2026-12-13)
+- **Güvenlik:** Uygulama yalnız izinli adreslerle konuşur (içerik güvenlik politikası); dış linkler yalnız http(s). Eski Drive paket kurulum adımı analiz iş akışından kaldırıldı.
+
+## 89 · Kilit+ (2026-12-13)
+- **Üyelik:** Davet kodları 16 karakter; kodu harcamak için kodun kanıtı gerekiyor, kod bildirimde açık yazılmıyor; süresi dolan kullanılmamış kodlar listeden düşüyor.
+
+## 88 · Kilit (2026-12-13)
+- **Üyelik:** Uygulamaya yalnız davetliler girer. Davet linki tek kullanımlık ve 7 gün geçerli; kullanılmış link başkasına iletilse de işe yaramaz. Mevcut üyeler ve sahibi etkilenmez; "Giriş yap" yalnız bilinen üyeye çalışır (liste, sahibi Ayarlar → Üyeler'i ilk açınca oluşur).
+
+## 87 · Davet Linki (2026-12-13)
+- **Üyelik:** Ayarlar → Üyeler'de "Davet linki oluştur" ve "Linki paylaş". Link tek kişilik; açan kişinin kayıt ekranı kod dolu gelir. Yalnız arayüz.
+
+## 86 · Başa Baş (2026-12-13)
+- **Süre sonu kuralı:** Tutma süresi dolduğunda işlem kârdaysa stop giriş fiyatına çekilir, 2. hedefe ya da bir süre daha izlenir (sınama: haftalık +0,075→+0,101R, aylık +0,236→+0,246R, günlük 0→+0,010R).
+- **Takip:** "SÜRE UZADI" ve "BAŞA BAŞ" rozetleri; takip açıklamasında süre sonu metni.
+- **Portföy:** "SÜRE DOLDU" kartı bu kuralı gösteriyor.
+- Motor kısmı yeni analizle (~1 saat) yansır.
+
+## 85 · Yol Gösterici (2026-12-13)
+- **Portföy:** Her pozisyon için günlük yönlendirme: STOP ÇEK / TUT / DİKKAT / SÜRE DOLDU. Telefonda, sizin giriş fiyatınıza göre hesaplanır. Yalnız arayüz değişikliği.
+
+## 84 · İşlem Günü (2026-12-13)
+- **Tutma süresi tek tanım:** Günlük/haftalık/aylık işlemler 3/10/40 işlem günü tutulur (eskiden takipte 7/30 takvim günü). Motor (tutma.py, takip, swing raporu) ve ekrandaki takip kutusu aynı süreyi kullanır. Takip listesine yeni analizle yansır.
+
+## 83 · Süre (2026-12-13)
+- **Tutma süresi:** Her trade listesinin başında "Ne kadar tutulur?" satırı, kartlarda "Süre ≤N iş g.", hisse detayında "Planlanan süre". Yalnız arayüz değişikliği.
+
+## 82 · Temkin (2026-12-13)
+- **BIST uyarısı:** Trend aşağı ama model olumluyken "Ayı rejimi: yeni long açma" yerine turuncu "Temkinli: trend aşağı, model olumlu; alım listesi görünür, pozisyonları küçük tut" uyarısı. İkisi de olumsuzsa eski uyarı kalır. Yalnız arayüz değişikliği.
+
+## 81 · BIST Kalite (2026-12-13)
+- **BIST uzun vade:** Liste artık BIST'e özgü kalite skoruyla seçiliyor, alım kademesi şartı yok (17 yıllık sınamaya dayanıyor). Canlı veriyle deneme listesi 17 hisse. Düzenli sınamada kalite seçimi likit BIST'in gerisine düşerse eski kurala dönülecek.
+
+## 80 · Kademesiz (2026-12-13)
+- **ABD uzun vade:** "Fiyat alım kademesinde olsun" şartı, S&P 500 (SPY) 200 günlük ortalamanın üstündeyken kaldırıldı (kullanıcı kararı); piyasa ortalamanın altına inerse şart yeniden uygulanır (düşüş dönemlerini sınırlamak için). Temel skoru 70 ve üstü, trendi sağlam hisse listeye hemen girer; A1–A3 kademeleri kademeli alım seviyesi olarak görünmeye devam eder. Sınamada şartsız hal iki dönemde de daha çok kazandırdı.
+
+## 79 · BIST Tarama (2026-12-13)
+- **BIST uzun vade:** Temel veri artık bütün BIST hisseleri için yenileniyor (160 yerine ~700). Hisse sayısı TradingView'den alınıyor, dolar/avro raporlayan şirketler TL'ye çevriliyor, böylece değerleme puanı hesaplanabiliyor. Liste 10 hisseden kısayken şartı geçenler haftayı beklemeden girer. Kurallar değişmedi (alım kademesi şartı duruyor). Beklenen: liste 3-4 hisseden ~15'e.
+
+## 78 · Açıklık (2026-12-13)
+- **Boş short listesi:** Fırsat rejiminde "bu rejimde short açılmaz, liste bilerek boş" açıklaması.
+- **Uzun vade:** Puan kutusunda yeni temel skor (makul fiyatlı büyüme; yoksa eski skor), sayfa altındaki ekleme/çıkarma notu yeni skora göre. Yalnız arayüz değişikliği.
+
+## 77 · BTC Pusulası (2026-12-13)
+- **Kripto başlığı:** Kripto Özet'te ve Genel'deki Kripto satırında başlık artık BTC kuralını gösterir ("Olumsuz (BTC kuralı: NAKİT)" / "Olumlu (BTC kuralı: TUT)"); 6 göstergeli model bilgi satırı olarak altta.
+- **ABD açığa satış:** Piyasa "fırsat" rejimindeyken ABD short listesi boş kalır (motor değişikliği, yeni analizle yansır).
+
+## 76 · Uyum (2026-12-13)
+- **Çelişki taraması düzeltmeleri:** Açılışta yeniden yükleme döngüsü giderildi. Hisse karar kartı kararın kaynağını yazıyor, diğer zaman ufkundaki farklı görünümü de gösteriyor. Genel sekmesi pazar sekmeleriyle aynı model başlığını gösteriyor. Sınama kartı İngilizcede de doğru; küçük metin düzeltmeleri. Yalnız arayüz değişikliği.
+
 ## 75 · Tek Ses (2026-12-13)
 - **Piyasa etiketi:** BIST'te (ve ABD'de) üstteki "Piyasa" başlığı artık "Piyasa yönü ve modeller" kartıyla aynı kararı gösterir. Endeksin 50/200 günlük ortalamaya göre konumu altında ayrıca yazar; ikisi ayrışırsa nedeni tek cümleyle açıklanır. Yalnız arayüz değişikliği.
 

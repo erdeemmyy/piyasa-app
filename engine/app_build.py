@@ -96,7 +96,7 @@ def bars_json(df,intraday):
     return dict(bars=[[tf(i),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()],
                 ind={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','EMA50','RSI','MACD','SIG','HIST')},intraday=intraday)
 W={'gunluk':[],'haftalik':[],'aylik':[]}
-from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi   # ABD liste kuralları (Motor-ABD)
+from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik   # ABD liste kuralları (Motor-ABD)
 _spy=D['SPY'].Close.pct_change() if 'SPY' in D else None
 def _beta(t):
     try:
@@ -174,7 +174,7 @@ TR={}
 for win,L in W.items():
     L.sort(key=lambda s:(-s['score'],-s['rr']))
     stock=[s for s in L if s['src'] not in ('etf',) and not s['risk']]; rk=[s for s in L if s['risk']]
-    TR[win]=dict(long=_cesitli([s for s in stock if s['side']=='LONG'],15),short=_cesitli([s for s in stock if s['side']=='SHORT'],12),etf=[s for s in L if s['src']=='etf'][:10],
+    TR[win]=dict(long=_cesitli([s for s in stock if s['side']=='LONG'],15),short=_cesitli([s for s in stock if s['side']=='SHORT'],12) if short_acik(REJ) else [],etf=[s for s in L if s['src']=='etf'][:10],
                  risk=_cesitli([s for s in rk if s['side']=='LONG'],12)+_cesitli([s for s in rk if s['side']=='SHORT'],6))
 if swing_kural:      # bilanço tarihi: yalnızca listeye giren hisseler için (az sayıda istek)
     try:
@@ -188,7 +188,7 @@ keep={f"{w}_{s['t']}.json" for w,d in TR.items() for k in d for s in d[k]}
 for fn in os.listdir(OUT+'/tf'):
     if fn not in keep: os.remove(f"{OUT}/tf/{fn}")
 # ---------- uzun vade alım listesi ----------
-LT=longterm.update(R,EXT,today=CUT,force=os.environ.get('LT_FORCE')=='1')
+LT=longterm.update(R,EXT,today=CUT,force=os.environ.get('LT_FORCE')=='1',kademe_sart=(REJ.get('spy200') is False))   # ABD: kademe şartı yalnız SPY 200 günlük ortalamanın altındayken (sinama_abd/rejim_kademe_sinama.py, 13 Ara 2026)
 ltm=[]
 for t,m in LT['members'].items():
     r=R.get(t); 
@@ -216,5 +216,8 @@ try:
     import takip; TAKIP=takip.guncelle(TR,D,CUT,R)
 except Exception as e: print('takip yazılamadı',type(e).__name__,e); TAKIP={}
 summ=dict(swing=REJ,takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
+try:
+    import takip as _tk; summ['sure_sonu']=dict(metin=_tk.SURE_SONU_METIN,kural='stop_giris_uzat')   # portföy kartı ve takip için süre sonu tavsiyesi (Motor-ABD)
+except Exception: pass
 json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
 print('yazıldı:',len(rows),'satır,',len(macro),'makro ·',{w:{k:len(v) for k,v in d.items()} for w,d in TR.items()},'· uzun vade',len(ltm))

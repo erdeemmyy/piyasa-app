@@ -1,0 +1,776 @@
+{
+ "aday1": {
+  "put | hep": {
+   "islem": {
+    "2019-22": {
+     "n": 2807,
+     "ort": 0.58,
+     "isabet": 69.9,
+     "en_kotu": -57.3
+    },
+    "2023-26": {
+     "n": 4029,
+     "ort": 0.628,
+     "isabet": 69.9,
+     "en_kotu": -37.3
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 35,
+     "aylik_ort": 0.58,
+     "sharpe": 0.49,
+     "max_dusus": -15.1
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": 0.62,
+     "sharpe": 1.24,
+     "max_dusus": -7.0
+    }
+   }
+  },
+  "stra | hep": {
+   "islem": {
+    "2019-22": {
+     "n": 2807,
+     "ort": -0.32,
+     "isabet": 57.0,
+     "en_kotu": -50.8
+    },
+    "2023-26": {
+     "n": 4029,
+     "ort": -0.663,
+     "isabet": 54.7,
+     "en_kotu": -162.6
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 35,
+     "aylik_ort": -0.32,
+     "sharpe": -0.37,
+     "max_dusus": -10.5
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": -0.67,
+     "sharpe": -1.27,
+     "max_dusus": -30.0
+    }
+   }
+  },
+  "put | IV sırası>=0.5": {
+   "islem": {
+    "2019-22": {
+     "n": 565,
+     "ort": 0.893,
+     "isabet": 72.6,
+     "en_kotu": -40.9
+    },
+    "2023-26": {
+     "n": 948,
+     "ort": 0.884,
+     "isabet": 69.9,
+     "en_kotu": -33.3
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 21,
+     "aylik_ort": -0.71,
+     "sharpe": -0.64,
+     "max_dusus": -27.3
+    },
+    "2023-26": {
+     "ay": 45,
+     "aylik_ort": 0.71,
+     "sharpe": 0.68,
+     "max_dusus": -18.1
+    }
+   }
+  },
+  "stra | IV sırası>=0.5": {
+   "islem": {
+    "2019-22": {
+     "n": 565,
+     "ort": -0.003,
+     "isabet": 57.5,
+     "en_kotu": -35.3
+    },
+    "2023-26": {
+     "n": 948,
+     "ort": -0.486,
+     "isabet": 57.5,
+     "en_kotu": -162.6
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 21,
+     "aylik_ort": 0.22,
+     "sharpe": 0.21,
+     "max_dusus": -11.9
+    },
+    "2023-26": {
+     "ay": 45,
+     "aylik_ort": -0.65,
+     "sharpe": -0.53,
+     "max_dusus": -31.2
+    }
+   }
+  },
+  "put | IV sırası>=0.8": {
+   "islem": {
+    "2019-22": {
+     "n": 135,
+     "ort": 2.452,
+     "isabet": 85.2,
+     "en_kotu": -40.9
+    },
+    "2023-26": {
+     "n": 257,
+     "ort": 0.253,
+     "isabet": 63.8,
+     "en_kotu": -33.3
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 12,
+     "aylik_ort": -1.77,
+     "sharpe": -0.48,
+     "max_dusus": -42.6
+    },
+    "2023-26": {
+     "ay": 30,
+     "aylik_ort": 1.07,
+     "sharpe": 0.92,
+     "max_dusus": -9.8
+    }
+   }
+  },
+  "stra | IV sırası>=0.8": {
+   "islem": {
+    "2019-22": {
+     "n": 135,
+     "ort": 0.652,
+     "isabet": 60.7,
+     "en_kotu": -35.3
+    },
+    "2023-26": {
+     "n": 257,
+     "ort": -0.366,
+     "isabet": 58.0,
+     "en_kotu": -93.0
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 12,
+     "aylik_ort": -1.08,
+     "sharpe": -0.33,
+     "max_dusus": -35.3
+    },
+    "2023-26": {
+     "ay": 30,
+     "aylik_ort": -1.66,
+     "sharpe": -0.49,
+     "max_dusus": -44.6
+    }
+   }
+  },
+  "put | IV/HV>=1.2": {
+   "islem": {
+    "2019-22": {
+     "n": 1003,
+     "ort": 0.488,
+     "isabet": 70.7,
+     "en_kotu": -50.7
+    },
+    "2023-26": {
+     "n": 1575,
+     "ort": 0.424,
+     "isabet": 67.3,
+     "en_kotu": -33.3
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 34,
+     "aylik_ort": 0.47,
+     "sharpe": 0.39,
+     "max_dusus": -18.9
+    },
+    "2023-26": {
+     "ay": 46,
+     "aylik_ort": 0.34,
+     "sharpe": 0.62,
+     "max_dusus": -7.4
+    }
+   }
+  },
+  "stra | IV/HV>=1.2": {
+   "islem": {
+    "2019-22": {
+     "n": 1003,
+     "ort": -0.722,
+     "isabet": 56.6,
+     "en_kotu": -46.0
+    },
+    "2023-26": {
+     "n": 1575,
+     "ort": -0.58,
+     "isabet": 56.3,
+     "en_kotu": -80.6
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 34,
+     "aylik_ort": -0.36,
+     "sharpe": -0.35,
+     "max_dusus": -19.0
+    },
+    "2023-26": {
+     "ay": 46,
+     "aylik_ort": -0.63,
+     "sharpe": -1.09,
+     "max_dusus": -26.5
+    }
+   }
+  },
+  "put | IV sırası<0.3": {
+   "islem": {
+    "2019-22": {
+     "n": 1380,
+     "ort": 1.137,
+     "isabet": 73.2,
+     "en_kotu": -38.2
+    },
+    "2023-26": {
+     "n": 2045,
+     "ort": 0.412,
+     "isabet": 69.9,
+     "en_kotu": -25.5
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 28,
+     "aylik_ort": 0.88,
+     "sharpe": 1.13,
+     "max_dusus": -10.1
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": 0.4,
+     "sharpe": 0.69,
+     "max_dusus": -7.7
+    }
+   }
+  },
+  "stra | IV sırası<0.3": {
+   "islem": {
+    "2019-22": {
+     "n": 1380,
+     "ort": 0.064,
+     "isabet": 60.4,
+     "en_kotu": -47.2
+    },
+    "2023-26": {
+     "n": 2045,
+     "ort": -0.86,
+     "isabet": 52.7,
+     "en_kotu": -91.0
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 28,
+     "aylik_ort": -0.02,
+     "sharpe": -0.02,
+     "max_dusus": -11.8
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": -0.68,
+     "sharpe": -1.17,
+     "max_dusus": -32.7
+    }
+   }
+  },
+  "put | trend(200g üstü)": {
+   "islem": {
+    "2019-22": {
+     "n": 1657,
+     "ort": 0.826,
+     "isabet": 71.2,
+     "en_kotu": -27.6
+    },
+    "2023-26": {
+     "n": 2607,
+     "ort": 0.41,
+     "isabet": 68.2,
+     "en_kotu": -37.3
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 35,
+     "aylik_ort": 0.91,
+     "sharpe": 1.12,
+     "max_dusus": -7.6
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": 0.45,
+     "sharpe": 0.86,
+     "max_dusus": -7.1
+    }
+   }
+  },
+  "stra | trend(200g üstü)": {
+   "islem": {
+    "2019-22": {
+     "n": 1657,
+     "ort": -0.069,
+     "isabet": 59.2,
+     "en_kotu": -47.2
+    },
+    "2023-26": {
+     "n": 2607,
+     "ort": -0.798,
+     "isabet": 54.1,
+     "en_kotu": -162.6
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 35,
+     "aylik_ort": -0.31,
+     "sharpe": -0.44,
+     "max_dusus": -12.4
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": -0.84,
+     "sharpe": -1.63,
+     "max_dusus": -44.0
+    }
+   }
+  },
+  "put | trend + IV/HV>=1.2": {
+   "islem": {
+    "2019-22": {
+     "n": 658,
+     "ort": 1.233,
+     "isabet": 74.3,
+     "en_kotu": -24.1
+    },
+    "2023-26": {
+     "n": 1031,
+     "ort": 0.348,
+     "isabet": 66.7,
+     "en_kotu": -33.3
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 34,
+     "aylik_ort": 0.92,
+     "sharpe": 1.19,
+     "max_dusus": -9.9
+    },
+    "2023-26": {
+     "ay": 46,
+     "aylik_ort": 0.29,
+     "sharpe": 0.55,
+     "max_dusus": -9.9
+    }
+   }
+  },
+  "stra | trend + IV/HV>=1.2": {
+   "islem": {
+    "2019-22": {
+     "n": 658,
+     "ort": -0.135,
+     "isabet": 59.1,
+     "en_kotu": -44.8
+    },
+    "2023-26": {
+     "n": 1031,
+     "ort": -0.707,
+     "isabet": 56.0,
+     "en_kotu": -80.6
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 34,
+     "aylik_ort": 0.11,
+     "sharpe": 0.14,
+     "max_dusus": -8.7
+    },
+    "2023-26": {
+     "ay": 46,
+     "aylik_ort": -0.86,
+     "sharpe": -1.38,
+     "max_dusus": -41.1
+    }
+   }
+  },
+  "put | yalnız ETF": {
+   "islem": {
+    "2019-22": {
+     "n": 105,
+     "ort": 0.609,
+     "isabet": 71.4,
+     "en_kotu": -31.0
+    },
+    "2023-26": {
+     "n": 141,
+     "ort": 0.74,
+     "isabet": 80.1,
+     "en_kotu": -11.7
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 35,
+     "aylik_ort": 0.61,
+     "sharpe": 0.42,
+     "max_dusus": -21.3
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": 0.74,
+     "sharpe": 1.56,
+     "max_dusus": -5.3
+    }
+   }
+  },
+  "stra | yalnız ETF": {
+   "islem": {
+    "2019-22": {
+     "n": 105,
+     "ort": -0.646,
+     "isabet": 52.4,
+     "en_kotu": -25.0
+    },
+    "2023-26": {
+     "n": 141,
+     "ort": 0.062,
+     "isabet": 56.7,
+     "en_kotu": -9.3
+    }
+   },
+   "portfoy": {
+    "2019-22": {
+     "ay": 35,
+     "aylik_ort": -0.65,
+     "sharpe": -0.52,
+     "max_dusus": -23.2
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": 0.06,
+     "sharpe": 0.15,
+     "max_dusus": -6.6
+    }
+   }
+  }
+ },
+ "aday2": {
+  "IV-HV (yüksek al)": {
+   "ls": {
+    "2019-22": {
+     "ay": 35,
+     "aylik_ort": 0.45,
+     "sharpe": 0.28,
+     "max_dusus": -30.7
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": -0.75,
+     "sharpe": -0.44,
+     "max_dusus": -83.4
+    }
+   },
+   "ust_fazla": {
+    "2019-22": {
+     "ay": 35,
+     "aylik_ort": 0.27,
+     "sharpe": 0.29,
+     "max_dusus": -14.7
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": -0.2,
+     "sharpe": -0.18,
+     "max_dusus": -47.4
+    }
+   },
+   "alt_fazla": {
+    "2019-22": {
+     "ay": 35,
+     "aylik_ort": -0.17,
+     "sharpe": -0.19,
+     "max_dusus": -22.0
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": 0.55,
+     "sharpe": 0.64,
+     "max_dusus": -15.0
+    }
+   }
+  },
+  "IV/HV (yüksek al)": {
+   "ls": {
+    "2019-22": {
+     "ay": 35,
+     "aylik_ort": 0.16,
+     "sharpe": 0.13,
+     "max_dusus": -14.1
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": -1.39,
+     "sharpe": -1.02,
+     "max_dusus": -70.0
+    }
+   },
+   "ust_fazla": {
+    "2019-22": {
+     "ay": 35,
+     "aylik_ort": -0.12,
+     "sharpe": -0.16,
+     "max_dusus": -13.0
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": -1.04,
+     "sharpe": -1.34,
+     "max_dusus": -46.5
+    }
+   },
+   "alt_fazla": {
+    "2019-22": {
+     "ay": 35,
+     "aylik_ort": -0.28,
+     "sharpe": -0.4,
+     "max_dusus": -18.1
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": 0.35,
+     "sharpe": 0.4,
+     "max_dusus": -17.6
+    }
+   }
+  },
+  "IV 1 ay değişim (yüksek al)": {
+   "ls": {
+    "2019-22": {
+     "ay": 34,
+     "aylik_ort": -0.94,
+     "sharpe": -0.59,
+     "max_dusus": -36.0
+    },
+    "2023-26": {
+     "ay": 46,
+     "aylik_ort": 0.42,
+     "sharpe": 0.28,
+     "max_dusus": -37.7
+    }
+   },
+   "ust_fazla": {
+    "2019-22": {
+     "ay": 34,
+     "aylik_ort": -0.35,
+     "sharpe": -0.33,
+     "max_dusus": -24.0
+    },
+    "2023-26": {
+     "ay": 46,
+     "aylik_ort": 0.9,
+     "sharpe": 0.73,
+     "max_dusus": -23.0
+    }
+   },
+   "alt_fazla": {
+    "2019-22": {
+     "ay": 34,
+     "aylik_ort": 0.59,
+     "sharpe": 0.86,
+     "max_dusus": -4.9
+    },
+    "2023-26": {
+     "ay": 46,
+     "aylik_ort": 0.48,
+     "sharpe": 0.64,
+     "max_dusus": -8.5
+    }
+   }
+  },
+  "IV sırası (yüksek al)": {
+   "ls": {
+    "2019-22": {
+     "ay": 30,
+     "aylik_ort": -1.22,
+     "sharpe": -0.9,
+     "max_dusus": -54.7
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": 1.06,
+     "sharpe": 0.76,
+     "max_dusus": -20.3
+    }
+   },
+   "ust_fazla": {
+    "2019-22": {
+     "ay": 30,
+     "aylik_ort": -0.59,
+     "sharpe": -0.68,
+     "max_dusus": -31.5
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": 0.4,
+     "sharpe": 0.46,
+     "max_dusus": -13.4
+    }
+   },
+   "alt_fazla": {
+    "2019-22": {
+     "ay": 30,
+     "aylik_ort": 0.63,
+     "sharpe": 0.83,
+     "max_dusus": -8.7
+    },
+    "2023-26": {
+     "ay": 47,
+     "aylik_ort": -0.66,
+     "sharpe": -0.89,
+     "max_dusus": -25.8
+    }
+   }
+  }
+ },
+ "aday3": {
+  "hep sat": {
+   "2019-22": {
+    "n": 751,
+    "ort": 1.279,
+    "isabet": 68.7,
+    "en_kotu": -24.6
+   },
+   "2023-26": {
+    "n": 1147,
+    "ort": 0.379,
+    "isabet": 59.5,
+    "en_kotu": -28.0
+   }
+  },
+  "beklenen > geçmiş×1.2 ise sat": {
+   "2019-22": {
+    "n": 329,
+    "ort": 1.671,
+    "isabet": 72.9,
+    "en_kotu": -24.6
+   },
+   "2023-26": {
+    "n": 575,
+    "ort": 1.001,
+    "isabet": 63.7,
+    "en_kotu": -17.2
+   }
+  },
+  "beklenen < geçmiş×0.8 ise al": {
+   "2019-22": {
+    "n": 65,
+    "ort": 0.762,
+    "isabet": 55.4,
+    "en_kotu": -6.4
+   },
+   "2023-26": {
+    "n": 155,
+    "ort": 1.228,
+    "isabet": 55.5,
+    "en_kotu": -10.9
+   }
+  },
+  "olay sayısı": 1898,
+  "ort beklenen %": 5.98,
+  "ort gerçek %": 4.95
+ },
+ "aday3_gercek": {
+  "olay": 222,
+  "ort beklenen %": 8.64,
+  "ort gerçek %": 4.7,
+  "hep sat (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": {
+    "n": 222,
+    "ort": -1.131,
+    "isabet": 40.5,
+    "en_kotu": -24.5,
+    "prim_basi_%": -15.5
+   }
+  },
+  "hep sat (orta fiyat)": {
+   "2019-22": null,
+   "2023-26": {
+    "n": 222,
+    "ort": 0.621,
+    "isabet": 73.4,
+    "en_kotu": -23.1,
+    "prim_basi_%": 6.2
+   }
+  },
+  "beklenen>geçmiş×1.0 sat (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": {
+    "n": 42,
+    "ort": -1.371,
+    "isabet": 23.8,
+    "en_kotu": -6.1,
+    "prim_basi_%": -21.2
+   }
+  },
+  "beklenen<geçmiş/1.0 AL (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": null
+  },
+  "beklenen>geçmiş×1.2 sat (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": {
+    "n": 35,
+    "ort": -1.509,
+    "isabet": 20.0,
+    "en_kotu": -4.9,
+    "prim_basi_%": -22.9
+   }
+  },
+  "beklenen<geçmiş/1.2 AL (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": null
+  },
+  "beklenen>geçmiş×1.5 sat (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": {
+    "n": 29,
+    "ort": -1.29,
+    "isabet": 24.1,
+    "en_kotu": -4.9,
+    "prim_basi_%": -19.6
+   }
+  },
+  "beklenen<geçmiş/1.5 AL (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": null
+  }
+ }
+}

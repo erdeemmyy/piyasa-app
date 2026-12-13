@@ -1,129 +1,45 @@
-# Kol: Kullanılabilirlik ve tasarım (kol/tasarim)
+# Kol: Kullanılabilirlik ve tasarım (kol/tasarim) · Ürün Müdürlüğü lideri
 
-## Durum (2026-12-12)
-Kullanıcı "yüksek + orta öncelikliler"i onayladı; uygulandı (kol/tasarim). Ayrıca arkadaşının telefonuna
-güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
+Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme listesi).
 
-### Yapılanlar
-- Özet sadeleşti: endeks yönü → portföyde aksiyon gerekenler → en iyi 5 kurulum (3 pencere tek liste, hisse başına bir,
-  puana göre, GÜNLÜK/HAFTALIK/AYLIK rozetli) → 3 haber. Piyasa yönü kartları, Makro ve Yüksek risk katlanır bölümlerde
-  (açık/kapalı durumu hatırlanır). Uzun açıklama notu "ⓘ Açıklama" altında. (madde 1, 2, 9)
-- İşlem / hisse / uzun vade satırlarında talimat ("Giriş bölgesinde… Stop…") artık tam genişlikte, kesilmiyor;
-  kurulum türü talimatın başında. (6)
-- Alt menü 6 → 5: Özet · İşlemler · Uzun vade · Portföy · Daha fazla (Haberler, Analiz, Ayarlar). Yeni haber noktası
-  "Daha fazla"da da görünür. (3)
-- Yazı boyutu en az 11px, alt menü 11,5px; sayfa yakınlaştırma açıldı. (7, 8)
-- Ayarlar: ntfy ve GitHub bölümleri "Gelişmiş" katlanır kutuda; bildirim izni Türkçe yazılıyor. (14, 15)
-- EN sözlüğüne yeni metinler + sektör adları + "20Y Tahvil" eklendi. (13, kısmi)
-- Piyasa değiştirince buton hemen seçili olur ve "… yükleniyor" görünür. (4, kısmi)
-- style.css'te alt menünün 4 katmanlı tanımı tek yerde toplandı. (10, kısmi)
-- Sürüm güncelleme: sw.js değişince uygulama açılışın ilk 8 sn'sinde (ya da 10 dk+ arka plandan dönüşte) sormadan
-  yenilenir; kullanım sırasında altta "Yeni sürüm hazır · Güncelle" bandı çıkar. Arka planda 30 dk'da bir ve her
-  öne gelişte kontrol eder. Eski "summary.appver" denetimi de duruyor.
+## Durum (2026-12-13)
+- kol/tasarim main (90 · Kalkan) ile birleşik. Üstüne bekleyen: H1/H2/stop için girişe göre % (trade kartı + Plan,
+  "İkisi de gelirse ortalama %"), takip süre uzatma/başa baş ekranı, takip süresi işlem günü. Sürüm numarası Direktör'de.
+- Görünüm: TradingView paleti, sistem yazı tipi, 6 sekme (Ayarlar ⚙), 6 rozet (rzK), sade grafik + "Detaylı".
+- Sınama yalnız sahte veriyle (yerel Playwright); canlı site ve canlı fiyat adresleri bulut oturumundan kapalı.
 
-### Bekleyen işler
-- (4) Piyasa geçişi hâlâ sayfayı yeniden yüklüyor; MK sabiti her yerde kullanıldığı için tam çözüm büyük bir yeniden yapılanma.
-- (13) EN modu hâlâ sözlükle değiştirme; kalıcı çözüm anahtar tabanlı metinler + motordan EN alanlar.
-- (10) style.css'teki diğer üst üste binen katmanlar.
-- Düşük öncelikliler (5, 11, 12) uygulanmadı.
-- Sahte veriyle sınandı; gerçek veriyle mobilde bakılmalı (özellikle piyasa yönü/dip-tepe kartları katlanır kutu içinde).
+- 2026-12-13 "BIST'te ABD hisseleri" (erdem): BIST/kripto'da ABD'ye özel bölümler gizlendi: Uzun vade alt sekmeleri
+  (Büyük kırılım yalnız ABD/Genel; KEY portföyü ve Büyük yatırımcılar yalnız verisi varsa, ltVar()), Finnhub genel (ABD)
+  haberi BIST'te çekilmiyor (kriptoda crypto kategorisi), Haberler → Portföyüm yalnız seçili piyasanın pozisyonları,
+  BIST haber kaynağı yazısı düzeldi.
 
-### ÖNEMLİ: sürüm kuralı (bütün kollar)
-docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
-Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
+- 2026-12-13 "kaydırırken alt menü ortada kalıyor" (erdem): iOS 26 WebKit görünüm alanı hatası (fixed bottom öğeler kayar;
+  ana ekran uygulamasında viewport-fit=cover + black-translucent ile). app.js sonunda visualViewport'a göre alt menüyü
+  hizalayan küçük düzeltme (görünüm doğruysa dokunmaz, yazı yazarken ve yakınlaştırmada kapalı). Gerçek telefonda doğrulanmadı;
+  sürerse kalıcı çözüm: sayfa yerine #view'ın kaydığı "app-shell" düzeni (scrollY/scrollTo ve sticky ofsetleri değişir).
 
-## Güncelleme 7 (2026-12-13): Piyasa başlığı ile model çelişkisi, sürüm 75
-- Neden (arayüz): Özet'teki "Piyasa: …" yalnız endeksin 50/200 günlük ortalamaya göre konumuydu (summary.regime). "Piyasa yönü ve
-  modeller"deki kart ise çok göstergeli model (BIST/kripto: yon2.rozet = endeks trendi + TCMB faizi + dolar bazında trend + kur +
-  banka endeksi + EEM + oynaklık + genişlik; ABD: yon.varliklar[0].sinyal). Güncelleme 3'te ikisine de aynı kelimeleri
-  (Olumlu/Olumsuz) verdiğim için çelişki gibi göründü. Motor doğru çalışıyor, motor koluna iş yok.
-- Düzeltme: Özet başlığı artık modelin kararı (modelKarar()); model yoksa trend. Endeks trendi altta olgu olarak yazılıyor
-  ("Endeks trendi aşağı: …"), ikisi ayrışırsa nedenini tek cümleyle söylüyor. Genel sekmesindeki piyasa satırları "Trend yukarı/zayıflıyor/aşağı".
-- APPV 75, sw.js pf-v75.
+- 2026-12-13 "akış daha yumuşak olsun" (erdem): sekme, alt sekme, hisse sayfası, geri ve hisse içi sekmelerde kısa
+  solma+kayma (gecis('fi'), 0,22 sn); piyasa değişiminde içerik solup yükleniyor; düğme renk geçişleri; açılan kutular yumuşak.
+  Yerinde güncellemeler (ayar, portföy formu, alarm, üyelik) artık sayfayı başa zıplatmıyor: render(true).
+  "Hareketi azalt" açık telefonlarda animasyon yok.
 
-## Güncelleme 6 (2026-12-13): "Daha fazla" kaldırıldı, sürüm 74
-- erdem'in isteği: alt menü yeniden 6 sekme: Özet · İşlemler · Uzun vade · Portföy · Analiz · Haberler. Ayarlar sağ üstteki ⚙ ile.
-- moreHTML/MOREV kodda duruyor ama menüde yok; kayıtlı görünüm "more" ise açılışta Özet'e döner.
-- Dar ekranda (≤380px, iPhone SE) etiketler 10,5px ve tek satır. APPV 73 → 74, sw.js pf-v74.
+## Bekleyen işler
+- BIST haberlerinde kaynak "KAP / Google Haberler" + KAP rozeti (müdürlük listesi 3).
+- (4) Piyasa geçişinde sayfa yeniden yükleniyor (MK sabiti her yerde; büyük iş).
+- (13) EN modu sözlükle değiştirme; kalıcı çözüm anahtar tabanlı metin + motordan type_en/why_en.
+- Portföy kolunun yeni metinlerinin EN karşılıkları.
+- (10) style.css katmanları; düşük öncelikliler (5, 11, 12).
+- Gerçek veriyle mobilde kontrol (katlanır kutular, piyasa yönü kartları, canlı fiyat rozeti CSP sonrası).
 
-## Güncelleme 5 (2026-12-13): Hisse sayfasında sekmeler her zaman, sürüm 69
-- Neden yoktu: (1) Kurulum satırından (Özet "En iyi kurulumlar", İşlemler) açılan sayfa (openTrade) hiç sekme kullanmıyordu,
-  düz kart + bölümler gösteriyordu; Özet sadeleşince çoğu dokunma buraya gittiği için sekmeler hiç görünmez oldu. Şirket tanıtımı
-  da bu yolda hiç çağrılmıyordu. (2) dtabs() yalnız içeriği olan sekmeleri, en az 2 tane varsa gösteriyordu. (3) Analiz listesinde
-  olmayan hissede yalnız düz yazı vardı. ABD/BIST/Kripto aynı kodu kullanıyor, üçünde de aynı sorun.
-- Düzeltme: Şirket · Plan · Temel · Teknik · Analist · Haberler sekmeleri her hissede, her yoldan; veri yoksa sekmede
-  "… verisi yok" (yüklenirken "yükleniyor…"). Sekme çubuğu karar kartının hemen altında (ilk ekranda); grafik yalnız Plan ve
-  Teknik sekmesinde görünür. Portföye ekle / Üstüne çiz tek satırda. Grafik yüksekliği 420 → 330.
-- openTrade artık t/<hisse>.json gelince profHTML + sections ile sekmeli çizer (curD grafik verisi korunur, prof ve news eklenir).
-- Profil koluna: şirket tanıtımının içeriğine dokunmadım; yalnız kurulumdan açılan sayfada da profHTML çağrılıyor.
-- Koordinatöre: APPV 69, sw.js pf-v69.
-
-## Güncelleme 4 (2026-12-13): Kripto trend kuralı ekranda (kol/kripto-algoritma verisiyle)
-- Özet (Kripto): "Kripto trend kuralı" kartı, summary.ktrend'den BTC/ETH satırı (TUT mavi / NAKİT gri rozet, 50 gün ort. uzaklığı),
-  kural cümlesi ve sınama özeti. Rejim kapalıysa "BTC rejimi olumsuz… Riskli sekmesinde →" bağlantısı.
-- Satırlarda "50G ↑/↓" etiketi (rows[].trend50; kurulum satırında listedeki karşılığından okunur). Riskli satırlarda da görünür.
-- Rejim kapalıyken boş Long listesi ve boş "En iyi kurulumlar" yerine açıklama + "Riskli sekmesinde gör" düğmesi.
-- ktrend yoksa (ABD, BIST, Genel ya da eski veri) hiçbir şey görünmez. APPV 67 aynı kaldı (henüz main'e girmedi).
-
-## Güncelleme 3 (2026-12-12): Sade al/sat uyarıları, sürüm 67
-- Bütün uyarılar 6 rozete indi (app.js rzK/rz): AL (yeşil dolu) · BEKLE (turuncu) · ALMA (gri) · TUT (mavi, portföy)
-  · KÂR AL (yeşil çerçeve) · SAT/STOP (kırmızı dolu); short kurulumlarda SHORT (kırmızı çerçeve). Ayrıntı rozetin altındaki
-  cümlede kalıyor. Motor metinleri değişmedi; eşleme arayüzde (AL (yakın), TETİKLENDİ, KAÇTI, UZAK DUR, SAT / ALMA vb. hepsi eşlenir).
-  Yeni bir aksiyon metni eklenirse rzK'ya bakın, eşleşmezse BEKLE gösterilir.
-- Hisse sayfası: tek karar rozeti. Zaman dilimi satırı artık AL/ALMA değil "… grafik: görünüm olumlu/olumsuz/belirsiz".
-- Sınıf etiketleri (ZAYIF / BEKLE, TEKNİK OLUMLU…) karar gibi okunmasın diye "trend zayıf / trend olumlu / alım bölgesi yakın / yön belirsiz".
-- Piyasa yönü: "LONG ağırlık / TEMKİNLİ / SHORT ağırlık" ve yön modelleri AL/ZAYIF AL/TUT/SAT → Olumlu / Olumlu (zayıf) / Temkinli / Olumsuz.
-- Grafik varsayılan sade: SMA200, Giriş/Tetik/Stop/H1/H2/A1/formasyon hedefi çizgileri, son işaret, hacim. "Detaylı" düğmesi
-  (chartDet) EMA/SMA50, RSI, MACD, tüm seviye ve işaretleri geri getirir. Analiz (çizim) sayfası değişmedi.
-- Takip kayıtlarının durum etiketleri (GİRİŞ BEKLİYOR, HEDEF 1 ✓…) karar değil kayıt olduğu için aynen bırakıldı.
-- Koordinatöre: kol/portfoy da APPV 66 kullanıyor; bu dal 67. Birleştirirken en yüksek sürümü ve sw.js pf-vNN eşini koruyun.
-- Motor kollarına: engine/all_stocks.py ve app_build.py aksiyon metinlerinin başına göre sıralama yapıyor (SHORT/SAT, BEKLE/DİKKAT/ALMA, KÂR);
-  arayüz eşlemesi bunu etkilemez.
-
-## Güncelleme 2 (2026-12-12): TradingView / Midas havası, sürüm 66
-- Gömülü yazı tipleri (Manrope, Bricolage, JetBrains Mono) kaldırıldı; docs/fonts silindi. Yerine TradingView'in kullandığı
-  sistem yazı tipi yığını: iPhone'da SF Pro, Android'de Roboto (--ui değişkeni). Sayılar eşit genişlikte (tabular), mono değil.
-- Renkler TradingView dili: vurgu mavi #2962FF (eski mor yerine), yükseliş #22AB94 / #089981, düşüş #F23645,
-  koyu tema #0B0D12 zemin + #1E222D panel + #2A2E39 çizgi; açık tema beyaz kart + #F0F3FA.
-- Bölüm başlıkları büyük harf yerine Midas gibi sade, kalın, cümle düzeni. Fiyatlar daha büyük ve kalın.
-- Değişiklik çoğunlukla style.css'te. app.js'te yalnız: grafik fontFamily (2 yer), mum renkleri (#2FD6A3→#22AB94, #FF5D7C→#F23645),
-  APPV 65→66. status.js: G/R_ renkleri. sw.js: pf-v66, font dosyaları önbellek listesinden çıktı. index.html/manifest: theme-color.
-- Portföy koluna not: app.js'e dokunuşum yukarıdaki küçük satırlar; çakışırsa APPV'yi en yüksek sürümde tutun ve sw.js ile eşleyin.
-- Logo (mark/full png) değişmedi; mavi vurguyla uyumu kullanıcıya soruldu.
-
-## İlk inceleme: sorun listesi ve öneriler
-Öncelik: Y = yüksek, O = orta, D = düşük
-
-### Akış ve sekmeler
-1. (Y) Özet sayfası çok uzun: piyasa seçici, endeks yönü, piyasa yönü/dip-tepe/yön2/momentum kartları, 4 haber, 6 makro, 9 kurulum, riskli liste, not. Gerçek veriyle 4–6 ekran boyu kaydırma.
-   Öneri: Özet = "bugün ne yapmalıyım" ekranı. Sıra: endeks yönü → portföyümde aksiyon gerekenler → en iyi 3 kurulum → 3 haber. Makro ve yön kartları tek satırlık katlanır kutulara.
-2. (Y) "En iyi long kurulumlar" pencere etiketi taşımıyor (günlük/haftalık/aylık ayırt edilemiyor), puana göre sıralı değil, aynı hisse birden çok kez çıkabiliyor.
-   Öneri: tek liste, puana göre sırala, hisse başına bir satır, satırda GÜNLÜK/HAFTALIK/AYLIK rozeti.
-3. (O) Alt menüde 6 sekme + üstte 4'lü piyasa seçici + İşlemler'de 4 alt sekme + 3–4'lü Long/Short/ETF/Takip = 4 kat gezinme.
-   Öneri: alt menüyü 5'e indir (Özet · İşlemler · Uzun vade · Portföy · Daha fazla[Analiz, Haberler, Ayarlar]) ya da Haberler'i Özet'e bağla.
-4. (O) Piyasa değiştirme (ABD/Kripto/BIST/Genel) sayfayı baştan yüklüyor; her geçişte beyaz/boş an.
-5. (D) "Analiz" sekmesi (çizim) ile hisse sayfasındaki "Analiz sayfasında aç" adlandırması belirsiz. Öneri: sekme adı "Çizim".
-
-### Okunabilirlik
-6. (Y) İşlem satırında en önemli talimat ("Giriş bölgesinde… Stop…") dar sütunda 2 satıra kesiliyor ("Giriş…"). Kullanıcı ne yapacağını satırda okuyamıyor.
-   Öneri: aksiyon + kısa talimat satırın tam genişliğinde; teknik tür (Bayrak kırılımı vb.) küçük etiket.
-7. (O) Küçük yazılar: alt menü 10px, etiketler 9,5px, alt başlıklar 10,5–11,5px. Öneri: en az 11px, alt menü 11–12px.
-8. (O) Sayfa yakınlaştırma kapalı (user-scalable=no). Erişilebilirlik sorunu; öneri: açmak (grafik kendi yakınlaştırmasını korur).
-9. (D) Her listenin altında uzun açıklama notu tekrarlanıyor. Öneri: "?" ile açılan tek bir açıklama.
-
-### Tema
-10. (O) style.css'te üst üste eklenmiş düzeltme katmanları var (ör. alt menü yazı boyutu iki kez tanımlı, renkler hem gold hem mor). Görünüm tutarlı ama bakım zor. Öneri: tek değişken setinde toplamak (görünüm değişmeden).
-11. (D) Açık temada arama kutusu bej, kartlar beyaz: ton uyumsuz.
-12. (D) Ayarlar'da tema butonlarından "Sistem" diğerleriyle aynı biçimde değil.
-
-### TR / EN
-13. (Y) İngilizce mod, ekrana basılan Türkçe metni sözlükle parça parça değiştiriyor. Sonuç karışık: haber başlıkları, sektör ("Teknoloji"), formasyon adları ("Çapalı VWAP geri çekilme", "Destekten dönüş"), "20Y Tahvil" Türkçe kalıyor; "ve→and", "var→yes" gibi kelime değişimleri cümleleri bozabiliyor.
-    Öneri: kısa vadede eksik terimleri sözlüğe ekle; orta vadede arayüz metinlerini anahtar tabanlı (t('key')) yap. Motor metinleri (formasyon/haber) için motor kollarından EN alan iste.
-14. (D) Türkçe modda ayarlarda "İzin: denied" gibi İngilizce ham değer görünüyor.
-
-### Ayarlar
-15. (O) Ayarlar'da tema/dil gibi gündelik seçeneklerle GitHub anahtarı, ntfy, "Analizi başlat" gibi geliştirici işleri aynı sayfada. Öneri: "Gelişmiş" katlanır bölümü.
+## Kurallar ve dikkat
+- APPV (app.js) ve pf-vNN (sw.js) Direktör'ündür; kol dalında değiştirme, main'den al.
+- index.html'deki CSP: satır içi tema betiği değişirse sha256 karması yeniden hesaplanmalı; yeni dış adres → connect-src.
+- Linkler safeU() ile yalnız http(s); dış metin esc() ile basılır.
+- Yüzde yardımcıları: kp(s,seviye) girişe göre (SHORT ters), kpS() renkli küçük etiket. Süre: SURE_IG (3/10/40 işlem günü),
+  takipte S.takip[w].sure öncelikli.
 
 ## Diğer kollara notlar
-- Motor kolları: formasyon/kurulum türü ve "why" metinleri için İngilizce karşılık alanı (ör. type_en, why_en) gelirse EN mod düzgün olur. app_build.py'ye dokunmadım.
-- Koordinatör: docs/market.js index.html'de yüklenmiyor; ölü dosya gibi görünüyor, sahibi teyit etsin.
+- Portföy: portföy kartında (app.js ~950) kullanıcının kendi alışına göre H1/H2/stop yüzdesi gösterilebilir:
+  kp({side,entry:alış},seviye). Kart Portföy kolunun, dokunmadım.
+- Motor: EN mod için type_en / why_en alanları.
+- Direktör: docs/market.js index.html'de yüklenmiyor (ölü dosya mı?); safeU süzgeci yine de eklendi.

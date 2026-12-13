@@ -1,0 +1,1370 @@
+{
+ "126g %20 OTM | hepsi | tut": {
+  "2019-22": {
+   "n": 2666,
+   "ort": 46.6,
+   "ortanca": -100.0,
+   "karda": 24,
+   "buyuk": 16,
+   "hisse": 10.4
+  },
+  "2023-26": {
+   "n": 2486,
+   "ort": 98.6,
+   "ortanca": -100.0,
+   "karda": 23,
+   "buyuk": 16,
+   "hisse": 11.7
+  }
+ },
+ "126g %20 OTM | hepsi | yarim_3x": {
+  "2019-22": {
+   "n": 2666,
+   "ort": 33.5,
+   "ortanca": -100.0,
+   "karda": 38,
+   "buyuk": 16,
+   "hisse": 10.4
+  },
+  "2023-26": {
+   "n": 2486,
+   "ort": 72.8,
+   "ortanca": -100.0,
+   "karda": 46,
+   "buyuk": 17,
+   "hisse": 11.7
+  }
+ },
+ "126g %20 OTM | hepsi | hepsi_4x": {
+  "2019-22": {
+   "n": 2666,
+   "ort": 28.5,
+   "ortanca": -100.0,
+   "karda": 33,
+   "buyuk": 27,
+   "hisse": 10.4
+  },
+  "2023-26": {
+   "n": 2486,
+   "ort": 57.0,
+   "ortanca": -100.0,
+   "karda": 38,
+   "buyuk": 35,
+   "hisse": 11.7
+  }
+ },
+ "126g %20 OTM | trend | tut": {
+  "2019-22": {
+   "n": 970,
+   "ort": 49.4,
+   "ortanca": -100.0,
+   "karda": 20,
+   "buyuk": 14,
+   "hisse": 8.2
+  },
+  "2023-26": {
+   "n": 1001,
+   "ort": 128.6,
+   "ortanca": -100.0,
+   "karda": 22,
+   "buyuk": 16,
+   "hisse": 11.5
+  }
+ },
+ "126g %20 OTM | trend | yarim_3x": {
+  "2019-22": {
+   "n": 970,
+   "ort": 36.8,
+   "ortanca": -100.0,
+   "karda": 38,
+   "buyuk": 15,
+   "hisse": 8.2
+  },
+  "2023-26": {
+   "n": 1001,
+   "ort": 86.2,
+   "ortanca": -100.0,
+   "karda": 45,
+   "buyuk": 17,
+   "hisse": 11.5
+  }
+ },
+ "126g %20 OTM | trend | hepsi_4x": {
+  "2019-22": {
+   "n": 970,
+   "ort": 32.2,
+   "ortanca": -100.0,
+   "karda": 32,
+   "buyuk": 29,
+   "hisse": 8.2
+  },
+  "2023-26": {
+   "n": 1001,
+   "ort": 67.3,
+   "ortanca": -100.0,
+   "karda": 39,
+   "buyuk": 37,
+   "hisse": 11.5
+  }
+ },
+ "126g %20 OTM | trend+beat | tut": {
+  "2019-22": {
+   "n": 569,
+   "ort": 27.5,
+   "ortanca": -100.0,
+   "karda": 19,
+   "buyuk": 14,
+   "hisse": 7.3
+  },
+  "2023-26": {
+   "n": 586,
+   "ort": 130.7,
+   "ortanca": -100.0,
+   "karda": 21,
+   "buyuk": 15,
+   "hisse": 12.6
+  }
+ },
+ "126g %20 OTM | trend+beat | yarim_3x": {
+  "2019-22": {
+   "n": 569,
+   "ort": 27.8,
+   "ortanca": -100.0,
+   "karda": 39,
+   "buyuk": 14,
+   "hisse": 7.3
+  },
+  "2023-26": {
+   "n": 586,
+   "ort": 85.7,
+   "ortanca": -100.0,
+   "karda": 44,
+   "buyuk": 16,
+   "hisse": 12.6
+  }
+ },
+ "126g %20 OTM | trend+beat | hepsi_4x": {
+  "2019-22": {
+   "n": 569,
+   "ort": 40.2,
+   "ortanca": -100.0,
+   "karda": 33,
+   "buyuk": 31,
+   "hisse": 7.3
+  },
+  "2023-26": {
+   "n": 586,
+   "ort": 67.4,
+   "ortanca": -100.0,
+   "karda": 40,
+   "buyuk": 37,
+   "hisse": 12.6
+  }
+ },
+ "126g %20 OTM | trend+beat+ucuz | tut": {
+  "2019-22": {
+   "n": 442,
+   "ort": 12.1,
+   "ortanca": -100.0,
+   "karda": 15,
+   "buyuk": 12,
+   "hisse": 5.0
+  },
+  "2023-26": {
+   "n": 452,
+   "ort": 136.6,
+   "ortanca": -100.0,
+   "karda": 20,
+   "buyuk": 14,
+   "hisse": 8.6
+  }
+ },
+ "126g %20 OTM | trend+beat+ucuz | yarim_3x": {
+  "2019-22": {
+   "n": 442,
+   "ort": 18.3,
+   "ortanca": -100.0,
+   "karda": 38,
+   "buyuk": 12,
+   "hisse": 5.0
+  },
+  "2023-26": {
+   "n": 452,
+   "ort": 90.8,
+   "ortanca": -100.0,
+   "karda": 46,
+   "buyuk": 15,
+   "hisse": 8.6
+  }
+ },
+ "126g %20 OTM | trend+beat+ucuz | hepsi_4x": {
+  "2019-22": {
+   "n": 442,
+   "ort": 32.8,
+   "ortanca": -100.0,
+   "karda": 31,
+   "buyuk": 29,
+   "hisse": 5.0
+  },
+  "2023-26": {
+   "n": 452,
+   "ort": 71.0,
+   "ortanca": -100.0,
+   "karda": 41,
+   "buyuk": 38,
+   "hisse": 8.6
+  }
+ },
+ "126g %20 OTM | beat | tut": {
+  "2019-22": {
+   "n": 1412,
+   "ort": 15.5,
+   "ortanca": -100.0,
+   "karda": 20,
+   "buyuk": 13,
+   "hisse": 6.9
+  },
+  "2023-26": {
+   "n": 1334,
+   "ort": 102.1,
+   "ortanca": -100.0,
+   "karda": 22,
+   "buyuk": 16,
+   "hisse": 11.6
+  }
+ },
+ "126g %20 OTM | beat | yarim_3x": {
+  "2019-22": {
+   "n": 1412,
+   "ort": 14.4,
+   "ortanca": -100.0,
+   "karda": 35,
+   "buyuk": 14,
+   "hisse": 6.9
+  },
+  "2023-26": {
+   "n": 1334,
+   "ort": 73.4,
+   "ortanca": -100.0,
+   "karda": 45,
+   "buyuk": 16,
+   "hisse": 11.6
+  }
+ },
+ "126g %20 OTM | beat | hepsi_4x": {
+  "2019-22": {
+   "n": 1412,
+   "ort": 22.4,
+   "ortanca": -100.0,
+   "karda": 30,
+   "buyuk": 26,
+   "hisse": 6.9
+  },
+  "2023-26": {
+   "n": 1334,
+   "ort": 58.4,
+   "ortanca": -100.0,
+   "karda": 38,
+   "buyuk": 35,
+   "hisse": 11.6
+  }
+ },
+ "126g %20 OTM | yuksek_iv | tut": {
+  "2019-22": {
+   "n": 1457,
+   "ort": 53.5,
+   "ortanca": -100.0,
+   "karda": 31,
+   "buyuk": 20,
+   "hisse": 15.5
+  },
+  "2023-26": {
+   "n": 1119,
+   "ort": 82.2,
+   "ortanca": -100.0,
+   "karda": 27,
+   "buyuk": 18,
+   "hisse": 17.5
+  }
+ },
+ "126g %20 OTM | yuksek_iv | yarim_3x": {
+  "2019-22": {
+   "n": 1457,
+   "ort": 33.4,
+   "ortanca": -100.0,
+   "karda": 37,
+   "buyuk": 20,
+   "hisse": 15.5
+  },
+  "2023-26": {
+   "n": 1119,
+   "ort": 56.9,
+   "ortanca": -100.0,
+   "karda": 42,
+   "buyuk": 18,
+   "hisse": 17.5
+  }
+ },
+ "126g %20 OTM | yuksek_iv | hepsi_4x": {
+  "2019-22": {
+   "n": 1457,
+   "ort": 23.3,
+   "ortanca": -100.0,
+   "karda": 34,
+   "buyuk": 25,
+   "hisse": 15.5
+  },
+  "2023-26": {
+   "n": 1119,
+   "ort": 37.0,
+   "ortanca": -100.0,
+   "karda": 34,
+   "buyuk": 29,
+   "hisse": 17.5
+  }
+ },
+ "126g %30 OTM | hepsi | tut": {
+  "2019-22": {
+   "n": 2666,
+   "ort": 61.9,
+   "ortanca": -100.0,
+   "karda": 16,
+   "buyuk": 12,
+   "hisse": 10.4
+  },
+  "2023-26": {
+   "n": 2486,
+   "ort": 134.4,
+   "ortanca": -100.0,
+   "karda": 15,
+   "buyuk": 12,
+   "hisse": 11.7
+  }
+ },
+ "126g %30 OTM | hepsi | yarim_3x": {
+  "2019-22": {
+   "n": 2666,
+   "ort": 48.4,
+   "ortanca": -100.0,
+   "karda": 39,
+   "buyuk": 13,
+   "hisse": 10.4
+  },
+  "2023-26": {
+   "n": 2486,
+   "ort": 99.7,
+   "ortanca": -100.0,
+   "karda": 48,
+   "buyuk": 13,
+   "hisse": 11.7
+  }
+ },
+ "126g %30 OTM | hepsi | hepsi_4x": {
+  "2019-22": {
+   "n": 2666,
+   "ort": 45.4,
+   "ortanca": -100.0,
+   "karda": 32,
+   "buyuk": 29,
+   "hisse": 10.4
+  },
+  "2023-26": {
+   "n": 2486,
+   "ort": 76.7,
+   "ortanca": -100.0,
+   "karda": 40,
+   "buyuk": 39,
+   "hisse": 11.7
+  }
+ },
+ "126g %30 OTM | trend | tut": {
+  "2019-22": {
+   "n": 970,
+   "ort": 97.7,
+   "ortanca": -100.0,
+   "karda": 13,
+   "buyuk": 11,
+   "hisse": 8.2
+  },
+  "2023-26": {
+   "n": 1001,
+   "ort": 214.7,
+   "ortanca": -100.0,
+   "karda": 14,
+   "buyuk": 12,
+   "hisse": 11.5
+  }
+ },
+ "126g %30 OTM | trend | yarim_3x": {
+  "2019-22": {
+   "n": 970,
+   "ort": 72.3,
+   "ortanca": -100.0,
+   "karda": 42,
+   "buyuk": 13,
+   "hisse": 8.2
+  },
+  "2023-26": {
+   "n": 1001,
+   "ort": 140.6,
+   "ortanca": -100.0,
+   "karda": 48,
+   "buyuk": 13,
+   "hisse": 11.5
+  }
+ },
+ "126g %30 OTM | trend | hepsi_4x": {
+  "2019-22": {
+   "n": 970,
+   "ort": 58.8,
+   "ortanca": -100.0,
+   "karda": 34,
+   "buyuk": 33,
+   "hisse": 8.2
+  },
+  "2023-26": {
+   "n": 1001,
+   "ort": 86.6,
+   "ortanca": -100.0,
+   "karda": 41,
+   "buyuk": 41,
+   "hisse": 11.5
+  }
+ },
+ "126g %30 OTM | trend+beat | tut": {
+  "2019-22": {
+   "n": 569,
+   "ort": 12.4,
+   "ortanca": -100.0,
+   "karda": 12,
+   "buyuk": 9,
+   "hisse": 7.3
+  },
+  "2023-26": {
+   "n": 586,
+   "ort": 225.1,
+   "ortanca": -100.0,
+   "karda": 13,
+   "buyuk": 11,
+   "hisse": 12.6
+  }
+ },
+ "126g %30 OTM | trend+beat | yarim_3x": {
+  "2019-22": {
+   "n": 569,
+   "ort": 34.0,
+   "ortanca": -100.0,
+   "karda": 44,
+   "buyuk": 12,
+   "hisse": 7.3
+  },
+  "2023-26": {
+   "n": 586,
+   "ort": 144.1,
+   "ortanca": -100.0,
+   "karda": 47,
+   "buyuk": 12,
+   "hisse": 12.6
+  }
+ },
+ "126g %30 OTM | trend+beat | hepsi_4x": {
+  "2019-22": {
+   "n": 569,
+   "ort": 65.3,
+   "ortanca": -100.0,
+   "karda": 36,
+   "buyuk": 35,
+   "hisse": 7.3
+  },
+  "2023-26": {
+   "n": 586,
+   "ort": 77.4,
+   "ortanca": -100.0,
+   "karda": 39,
+   "buyuk": 39,
+   "hisse": 12.6
+  }
+ },
+ "126g %30 OTM | trend+beat+ucuz | tut": {
+  "2019-22": {
+   "n": 511,
+   "ort": -3.0,
+   "ortanca": -100.0,
+   "karda": 9,
+   "buyuk": 8,
+   "hisse": 6.0
+  },
+  "2023-26": {
+   "n": 517,
+   "ort": 217.5,
+   "ortanca": -100.0,
+   "karda": 10,
+   "buyuk": 9,
+   "hisse": 8.4
+  }
+ },
+ "126g %30 OTM | trend+beat+ucuz | yarim_3x": {
+  "2019-22": {
+   "n": 511,
+   "ort": 28.5,
+   "ortanca": -100.0,
+   "karda": 45,
+   "buyuk": 10,
+   "hisse": 6.0
+  },
+  "2023-26": {
+   "n": 517,
+   "ort": 140.3,
+   "ortanca": -100.0,
+   "karda": 47,
+   "buyuk": 9,
+   "hisse": 8.4
+  }
+ },
+ "126g %30 OTM | trend+beat+ucuz | hepsi_4x": {
+  "2019-22": {
+   "n": 511,
+   "ort": 69.5,
+   "ortanca": -100.0,
+   "karda": 36,
+   "buyuk": 36,
+   "hisse": 6.0
+  },
+  "2023-26": {
+   "n": 517,
+   "ort": 77.6,
+   "ortanca": -100.0,
+   "karda": 39,
+   "buyuk": 39,
+   "hisse": 8.4
+  }
+ },
+ "126g %30 OTM | beat | tut": {
+  "2019-22": {
+   "n": 1412,
+   "ort": 3.5,
+   "ortanca": -100.0,
+   "karda": 13,
+   "buyuk": 9,
+   "hisse": 6.9
+  },
+  "2023-26": {
+   "n": 1334,
+   "ort": 135.6,
+   "ortanca": -100.0,
+   "karda": 13,
+   "buyuk": 11,
+   "hisse": 11.6
+  }
+ },
+ "126g %30 OTM | beat | yarim_3x": {
+  "2019-22": {
+   "n": 1412,
+   "ort": 18.6,
+   "ortanca": -100.0,
+   "karda": 38,
+   "buyuk": 11,
+   "hisse": 6.9
+  },
+  "2023-26": {
+   "n": 1334,
+   "ort": 99.6,
+   "ortanca": -100.0,
+   "karda": 47,
+   "buyuk": 12,
+   "hisse": 11.6
+  }
+ },
+ "126g %30 OTM | beat | hepsi_4x": {
+  "2019-22": {
+   "n": 1412,
+   "ort": 41.9,
+   "ortanca": -100.0,
+   "karda": 32,
+   "buyuk": 30,
+   "hisse": 6.9
+  },
+  "2023-26": {
+   "n": 1334,
+   "ort": 72.2,
+   "ortanca": -100.0,
+   "karda": 39,
+   "buyuk": 38,
+   "hisse": 11.6
+  }
+ },
+ "126g %30 OTM | yuksek_iv | tut": {
+  "2019-22": {
+   "n": 1457,
+   "ort": 53.2,
+   "ortanca": -100.0,
+   "karda": 24,
+   "buyuk": 17,
+   "hisse": 15.5
+  },
+  "2023-26": {
+   "n": 1119,
+   "ort": 100.1,
+   "ortanca": -100.0,
+   "karda": 20,
+   "buyuk": 16,
+   "hisse": 17.5
+  }
+ },
+ "126g %30 OTM | yuksek_iv | yarim_3x": {
+  "2019-22": {
+   "n": 1457,
+   "ort": 32.7,
+   "ortanca": -100.0,
+   "karda": 35,
+   "buyuk": 17,
+   "hisse": 15.5
+  },
+  "2023-26": {
+   "n": 1119,
+   "ort": 66.7,
+   "ortanca": -100.0,
+   "karda": 40,
+   "buyuk": 17,
+   "hisse": 17.5
+  }
+ },
+ "126g %30 OTM | yuksek_iv | hepsi_4x": {
+  "2019-22": {
+   "n": 1457,
+   "ort": 20.7,
+   "ortanca": -100.0,
+   "karda": 30,
+   "buyuk": 25,
+   "hisse": 15.5
+  },
+  "2023-26": {
+   "n": 1119,
+   "ort": 38.7,
+   "ortanca": -100.0,
+   "karda": 33,
+   "buyuk": 31,
+   "hisse": 17.5
+  }
+ },
+ "252g %20 OTM | hepsi | tut": {
+  "2019-22": {
+   "n": 2557,
+   "ort": 51.8,
+   "ortanca": -100.0,
+   "karda": 33,
+   "buyuk": 19,
+   "hisse": 19.3
+  },
+  "2023-26": {
+   "n": 1335,
+   "ort": 212.9,
+   "ortanca": -99.0,
+   "karda": 41,
+   "buyuk": 28,
+   "hisse": 32.4
+  }
+ },
+ "252g %20 OTM | hepsi | yarim_3x": {
+  "2019-22": {
+   "n": 2557,
+   "ort": 44.2,
+   "ortanca": -74.8,
+   "karda": 46,
+   "buyuk": 19,
+   "hisse": 19.3
+  },
+  "2023-26": {
+   "n": 1335,
+   "ort": 145.2,
+   "ortanca": 50.7,
+   "karda": 58,
+   "buyuk": 28,
+   "hisse": 32.4
+  }
+ },
+ "252g %20 OTM | hepsi | hepsi_4x": {
+  "2019-22": {
+   "n": 2557,
+   "ort": 47.9,
+   "ortanca": -100.0,
+   "karda": 41,
+   "buyuk": 31,
+   "hisse": 19.3
+  },
+  "2023-26": {
+   "n": 1335,
+   "ort": 93.8,
+   "ortanca": 20.7,
+   "karda": 51,
+   "buyuk": 43,
+   "hisse": 32.4
+  }
+ },
+ "252g %20 OTM | trend | tut": {
+  "2019-22": {
+   "n": 938,
+   "ort": 42.1,
+   "ortanca": -100.0,
+   "karda": 30,
+   "buyuk": 17,
+   "hisse": 12.5
+  },
+  "2023-26": {
+   "n": 527,
+   "ort": 195.8,
+   "ortanca": -100.0,
+   "karda": 39,
+   "buyuk": 28,
+   "hisse": 27.0
+  }
+ },
+ "252g %20 OTM | trend | yarim_3x": {
+  "2019-22": {
+   "n": 938,
+   "ort": 43.4,
+   "ortanca": -66.3,
+   "karda": 48,
+   "buyuk": 18,
+   "hisse": 12.5
+  },
+  "2023-26": {
+   "n": 527,
+   "ort": 136.7,
+   "ortanca": 49.2,
+   "karda": 58,
+   "buyuk": 29,
+   "hisse": 27.0
+  }
+ },
+ "252g %20 OTM | trend | hepsi_4x": {
+  "2019-22": {
+   "n": 938,
+   "ort": 53.1,
+   "ortanca": -100.0,
+   "karda": 41,
+   "buyuk": 33,
+   "hisse": 12.5
+  },
+  "2023-26": {
+   "n": 527,
+   "ort": 91.4,
+   "ortanca": -8.5,
+   "karda": 50,
+   "buyuk": 43,
+   "hisse": 27.0
+  }
+ },
+ "252g %20 OTM | trend+beat | tut": {
+  "2019-22": {
+   "n": 552,
+   "ort": 25.1,
+   "ortanca": -100.0,
+   "karda": 28,
+   "buyuk": 15,
+   "hisse": 10.1
+  },
+  "2023-26": {
+   "n": 345,
+   "ort": 219.0,
+   "ortanca": -99.0,
+   "karda": 40,
+   "buyuk": 29,
+   "hisse": 30.1
+  }
+ },
+ "252g %20 OTM | trend+beat | yarim_3x": {
+  "2019-22": {
+   "n": 552,
+   "ort": 37.1,
+   "ortanca": -33.1,
+   "karda": 49,
+   "buyuk": 16,
+   "hisse": 10.1
+  },
+  "2023-26": {
+   "n": 345,
+   "ort": 151.4,
+   "ortanca": 51.7,
+   "karda": 61,
+   "buyuk": 29,
+   "hisse": 30.1
+  }
+ },
+ "252g %20 OTM | trend+beat | hepsi_4x": {
+  "2019-22": {
+   "n": 552,
+   "ort": 54.5,
+   "ortanca": -100.0,
+   "karda": 42,
+   "buyuk": 34,
+   "hisse": 10.1
+  },
+  "2023-26": {
+   "n": 345,
+   "ort": 96.0,
+   "ortanca": 29.2,
+   "karda": 51,
+   "buyuk": 45,
+   "hisse": 30.1
+  }
+ },
+ "252g %20 OTM | trend+beat+ucuz | tut": {
+  "2019-22": {
+   "n": 232,
+   "ort": -1.4,
+   "ortanca": -100.0,
+   "karda": 15,
+   "buyuk": 11,
+   "hisse": 1.9
+  },
+  "2023-26": {
+   "n": 125,
+   "ort": 301.8,
+   "ortanca": -90.0,
+   "karda": 42,
+   "buyuk": 34,
+   "hisse": 19.5
+  }
+ },
+ "252g %20 OTM | trend+beat+ucuz | yarim_3x": {
+  "2019-22": {
+   "n": 232,
+   "ort": 27.9,
+   "ortanca": -5.7,
+   "karda": 50,
+   "buyuk": 11,
+   "hisse": 1.9
+  },
+  "2023-26": {
+   "n": 125,
+   "ort": 198.5,
+   "ortanca": 51.6,
+   "karda": 63,
+   "buyuk": 34,
+   "hisse": 19.5
+  }
+ },
+ "252g %20 OTM | trend+beat+ucuz | hepsi_4x": {
+  "2019-22": {
+   "n": 232,
+   "ort": 66.1,
+   "ortanca": -100.0,
+   "karda": 41,
+   "buyuk": 40,
+   "hisse": 1.9
+  },
+  "2023-26": {
+   "n": 125,
+   "ort": 111.9,
+   "ortanca": 109.7,
+   "karda": 54,
+   "buyuk": 50,
+   "hisse": 19.5
+  }
+ },
+ "252g %20 OTM | beat | tut": {
+  "2019-22": {
+   "n": 1367,
+   "ort": 19.0,
+   "ortanca": -100.0,
+   "karda": 27,
+   "buyuk": 15,
+   "hisse": 12.9
+  },
+  "2023-26": {
+   "n": 761,
+   "ort": 213.8,
+   "ortanca": -100.0,
+   "karda": 40,
+   "buyuk": 28,
+   "hisse": 30.3
+  }
+ },
+ "252g %20 OTM | beat | yarim_3x": {
+  "2019-22": {
+   "n": 1367,
+   "ort": 23.5,
+   "ortanca": -100.0,
+   "karda": 43,
+   "buyuk": 16,
+   "hisse": 12.9
+  },
+  "2023-26": {
+   "n": 761,
+   "ort": 144.6,
+   "ortanca": 50.6,
+   "karda": 58,
+   "buyuk": 28,
+   "hisse": 30.3
+  }
+ },
+ "252g %20 OTM | beat | hepsi_4x": {
+  "2019-22": {
+   "n": 1367,
+   "ort": 35.6,
+   "ortanca": -100.0,
+   "karda": 37,
+   "buyuk": 29,
+   "hisse": 12.9
+  },
+  "2023-26": {
+   "n": 761,
+   "ort": 91.1,
+   "ortanca": 5.7,
+   "karda": 50,
+   "buyuk": 44,
+   "hisse": 30.3
+  }
+ },
+ "252g %20 OTM | yuksek_iv | tut": {
+  "2019-22": {
+   "n": 1361,
+   "ort": 78.4,
+   "ortanca": -70.6,
+   "karda": 43,
+   "buyuk": 23,
+   "hisse": 30.5
+  },
+  "2023-26": {
+   "n": 584,
+   "ort": 215.5,
+   "ortanca": -76.6,
+   "karda": 42,
+   "buyuk": 25,
+   "hisse": 48.1
+  }
+ },
+ "252g %20 OTM | yuksek_iv | yarim_3x": {
+  "2019-22": {
+   "n": 1361,
+   "ort": 57.4,
+   "ortanca": -19.5,
+   "karda": 48,
+   "buyuk": 23,
+   "hisse": 30.5
+  },
+  "2023-26": {
+   "n": 584,
+   "ort": 134.6,
+   "ortanca": 21.1,
+   "karda": 51,
+   "buyuk": 24,
+   "hisse": 48.1
+  }
+ },
+ "252g %20 OTM | yuksek_iv | hepsi_4x": {
+  "2019-22": {
+   "n": 1361,
+   "ort": 50.3,
+   "ortanca": -50.3,
+   "karda": 45,
+   "buyuk": 29,
+   "hisse": 30.5
+  },
+  "2023-26": {
+   "n": 584,
+   "ort": 69.2,
+   "ortanca": -44.5,
+   "karda": 46,
+   "buyuk": 36,
+   "hisse": 48.1
+  }
+ },
+ "252g %30 OTM | hepsi | tut": {
+  "2019-22": {
+   "n": 2557,
+   "ort": 50.0,
+   "ortanca": -100.0,
+   "karda": 26,
+   "buyuk": 17,
+   "hisse": 19.3
+  },
+  "2023-26": {
+   "n": 1335,
+   "ort": 258.9,
+   "ortanca": -100.0,
+   "karda": 32,
+   "buyuk": 24,
+   "hisse": 32.4
+  }
+ },
+ "252g %30 OTM | hepsi | yarim_3x": {
+  "2019-22": {
+   "n": 2557,
+   "ort": 46.0,
+   "ortanca": -100.0,
+   "karda": 46,
+   "buyuk": 17,
+   "hisse": 19.3
+  },
+  "2023-26": {
+   "n": 1335,
+   "ort": 174.6,
+   "ortanca": 49.2,
+   "karda": 60,
+   "buyuk": 24,
+   "hisse": 32.4
+  }
+ },
+ "252g %30 OTM | hepsi | hepsi_4x": {
+  "2019-22": {
+   "n": 2557,
+   "ort": 50.7,
+   "ortanca": -100.0,
+   "karda": 39,
+   "buyuk": 32,
+   "hisse": 19.3
+  },
+  "2023-26": {
+   "n": 1335,
+   "ort": 106.6,
+   "ortanca": 65.6,
+   "karda": 51,
+   "buyuk": 48,
+   "hisse": 32.4
+  }
+ },
+ "252g %30 OTM | trend | tut": {
+  "2019-22": {
+   "n": 938,
+   "ort": 37.8,
+   "ortanca": -100.0,
+   "karda": 23,
+   "buyuk": 15,
+   "hisse": 12.5
+  },
+  "2023-26": {
+   "n": 527,
+   "ort": 242.9,
+   "ortanca": -100.0,
+   "karda": 30,
+   "buyuk": 24,
+   "hisse": 27.0
+  }
+ },
+ "252g %30 OTM | trend | yarim_3x": {
+  "2019-22": {
+   "n": 938,
+   "ort": 44.4,
+   "ortanca": -100.0,
+   "karda": 48,
+   "buyuk": 15,
+   "hisse": 12.5
+  },
+  "2023-26": {
+   "n": 527,
+   "ort": 167.0,
+   "ortanca": 48.2,
+   "karda": 61,
+   "buyuk": 24,
+   "hisse": 27.0
+  }
+ },
+ "252g %30 OTM | trend | hepsi_4x": {
+  "2019-22": {
+   "n": 938,
+   "ort": 61.6,
+   "ortanca": -100.0,
+   "karda": 41,
+   "buyuk": 35,
+   "hisse": 12.5
+  },
+  "2023-26": {
+   "n": 527,
+   "ort": 107.1,
+   "ortanca": 41.2,
+   "karda": 50,
+   "buyuk": 48,
+   "hisse": 27.0
+  }
+ },
+ "252g %30 OTM | trend+beat | tut": {
+  "2019-22": {
+   "n": 552,
+   "ort": 15.0,
+   "ortanca": -100.0,
+   "karda": 20,
+   "buyuk": 12,
+   "hisse": 10.1
+  },
+  "2023-26": {
+   "n": 345,
+   "ort": 275.5,
+   "ortanca": -100.0,
+   "karda": 30,
+   "buyuk": 23,
+   "hisse": 30.1
+  }
+ },
+ "252g %30 OTM | trend+beat | yarim_3x": {
+  "2019-22": {
+   "n": 552,
+   "ort": 34.5,
+   "ortanca": -18.2,
+   "karda": 50,
+   "buyuk": 12,
+   "hisse": 10.1
+  },
+  "2023-26": {
+   "n": 345,
+   "ort": 185.2,
+   "ortanca": 48.3,
+   "karda": 62,
+   "buyuk": 24,
+   "hisse": 30.1
+  }
+ },
+ "252g %30 OTM | trend+beat | hepsi_4x": {
+  "2019-22": {
+   "n": 552,
+   "ort": 67.4,
+   "ortanca": -100.0,
+   "karda": 42,
+   "buyuk": 37,
+   "hisse": 10.1
+  },
+  "2023-26": {
+   "n": 345,
+   "ort": 111.8,
+   "ortanca": 180.6,
+   "karda": 52,
+   "buyuk": 50,
+   "hisse": 30.1
+  }
+ },
+ "252g %30 OTM | trend+beat+ucuz | tut": {
+  "2019-22": {
+   "n": 368,
+   "ort": 5.2,
+   "ortanca": -100.0,
+   "karda": 15,
+   "buyuk": 10,
+   "hisse": 4.7
+  },
+  "2023-26": {
+   "n": 220,
+   "ort": 308.4,
+   "ortanca": -100.0,
+   "karda": 31,
+   "buyuk": 25,
+   "hisse": 21.8
+  }
+ },
+ "252g %30 OTM | trend+beat+ucuz | yarim_3x": {
+  "2019-22": {
+   "n": 368,
+   "ort": 31.7,
+   "ortanca": 35.2,
+   "karda": 51,
+   "buyuk": 10,
+   "hisse": 4.7
+  },
+  "2023-26": {
+   "n": 220,
+   "ort": 213.7,
+   "ortanca": 51.0,
+   "karda": 69,
+   "buyuk": 26,
+   "hisse": 21.8
+  }
+ },
+ "252g %30 OTM | trend+beat+ucuz | hepsi_4x": {
+  "2019-22": {
+   "n": 368,
+   "ort": 78.3,
+   "ortanca": -100.0,
+   "karda": 42,
+   "buyuk": 40,
+   "hisse": 4.7
+  },
+  "2023-26": {
+   "n": 220,
+   "ort": 142.7,
+   "ortanca": 283.9,
+   "karda": 59,
+   "buyuk": 57,
+   "hisse": 21.8
+  }
+ },
+ "252g %30 OTM | beat | tut": {
+  "2019-22": {
+   "n": 1367,
+   "ort": 11.1,
+   "ortanca": -100.0,
+   "karda": 21,
+   "buyuk": 13,
+   "hisse": 12.9
+  },
+  "2023-26": {
+   "n": 761,
+   "ort": 266.0,
+   "ortanca": -100.0,
+   "karda": 31,
+   "buyuk": 23,
+   "hisse": 30.3
+  }
+ },
+ "252g %30 OTM | beat | yarim_3x": {
+  "2019-22": {
+   "n": 1367,
+   "ort": 22.8,
+   "ortanca": -100.0,
+   "karda": 44,
+   "buyuk": 13,
+   "hisse": 12.9
+  },
+  "2023-26": {
+   "n": 761,
+   "ort": 177.9,
+   "ortanca": 48.7,
+   "karda": 60,
+   "buyuk": 24,
+   "hisse": 30.3
+  }
+ },
+ "252g %30 OTM | beat | hepsi_4x": {
+  "2019-22": {
+   "n": 1367,
+   "ort": 40.8,
+   "ortanca": -100.0,
+   "karda": 36,
+   "buyuk": 31,
+   "hisse": 12.9
+  },
+  "2023-26": {
+   "n": 761,
+   "ort": 106.2,
+   "ortanca": 75.2,
+   "karda": 51,
+   "buyuk": 48,
+   "hisse": 30.3
+  }
+ },
+ "252g %30 OTM | yuksek_iv | tut": {
+  "2019-22": {
+   "n": 1361,
+   "ort": 76.1,
+   "ortanca": -100.0,
+   "karda": 37,
+   "buyuk": 21,
+   "hisse": 30.5
+  },
+  "2023-26": {
+   "n": 584,
+   "ort": 246.2,
+   "ortanca": -100.0,
+   "karda": 34,
+   "buyuk": 23,
+   "hisse": 48.1
+  }
+ },
+ "252g %30 OTM | yuksek_iv | yarim_3x": {
+  "2019-22": {
+   "n": 1361,
+   "ort": 54.3,
+   "ortanca": -88.5,
+   "karda": 45,
+   "buyuk": 22,
+   "hisse": 30.5
+  },
+  "2023-26": {
+   "n": 584,
+   "ort": 148.5,
+   "ortanca": -49.5,
+   "karda": 48,
+   "buyuk": 23,
+   "hisse": 48.1
+  }
+ },
+ "252g %30 OTM | yuksek_iv | hepsi_4x": {
+  "2019-22": {
+   "n": 1361,
+   "ort": 41.9,
+   "ortanca": -100.0,
+   "karda": 40,
+   "buyuk": 29,
+   "hisse": 30.5
+  },
+  "2023-26": {
+   "n": 584,
+   "ort": 64.9,
+   "ortanca": -100.0,
+   "karda": 42,
+   "buyuk": 37,
+   "hisse": 48.1
+  }
+ },
+ "_uygulama": {
+  "grup": "252g %20 OTM, son 4 bilanço beklenti üstü",
+  "n": 2128,
+  "tut": {
+   "2019-22": {
+    "n": 1367,
+    "ort": 19.0,
+    "ortanca": -100.0,
+    "karda": 27,
+    "buyuk": 15,
+    "hisse": 12.9
+   },
+   "2023-26": {
+    "n": 761,
+    "ort": 213.8,
+    "ortanca": -100.0,
+    "karda": 40,
+    "buyuk": 28,
+    "hisse": 30.3
+   }
+  },
+  "yarim_3x": {
+   "2019-22": {
+    "n": 1367,
+    "ort": 23.5,
+    "ortanca": -100.0,
+    "karda": 43,
+    "buyuk": 16,
+    "hisse": 12.9
+   },
+   "2023-26": {
+    "n": 761,
+    "ort": 144.6,
+    "ortanca": 50.6,
+    "karda": 58,
+    "buyuk": 28,
+    "hisse": 30.3
+   }
+  },
+  "yil": {
+   "2020": {
+    "n": 372,
+    "ort": 140,
+    "karda": 71,
+    "hisse": 44
+   },
+   "2021": {
+    "n": 504,
+    "ort": 8,
+    "karda": 47,
+    "hisse": -1
+   },
+   "2022": {
+    "n": 491,
+    "ort": -49,
+    "karda": 17,
+    "hisse": 4
+   },
+   "2024": {
+    "n": 179,
+    "ort": 125,
+    "karda": 57,
+    "hisse": 22
+   },
+   "2025": {
+    "n": 582,
+    "ort": 151,
+    "karda": 58,
+    "hisse": 33
+   }
+  }
+ }
+}
