@@ -14,6 +14,8 @@
 - Canlı 101 yeniden tarandı (opsiyon sayfası dahil). 18 bulgudan 12'si kapandı; 9 madde açık: `celiski/acik_liste.md` (sahip kol ve dosya yazılı). Düzeltmeleri Direktör dağıtıyor.
 - kontrol.py: BIST rejim kuralı artık ekrandaki metne bakıyor; opsiyon iki oran, EN yüzde biçimi, önbellek sürüm kuralları eklendi.
 
+- 14.12 02:50 TR: canlı 105 tarandı; 9 maddenin hepsi kapandı. Yalnız 3 küçük EN çeviri eksiği kaldı (`celiski/acik_liste.md`). kontrol.py hisse sayfasındaki tek kararla (birincil) karşılaştırıyor.
+
 ## Bekleyen işler
 - Kural ekle: aynı sayının farklı ekranlarda farklı olması (sınama kartı ↔ rapor.html/SURUMLER), portföy ekranı.
 

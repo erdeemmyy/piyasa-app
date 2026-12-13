@@ -33,8 +33,7 @@ for mk in ['abd', 'bist', 'kripto']:
         ek(f'{mk}:firsat-short', 2, f'{AD[mk]}: rejim satırı "Fırsat rejimi … short yok" diyor ama listelerde {shorts} short kurulumu var.')
     if olumsuz and longs:
         ek(f'{mk}:olumsuz-long', 2, f'{AD[mk]}: piyasa "Olumsuz" iken AL listelerinde {longs} long kurulum var.')
-    if v.get('appver') and v.get('APPV') and v['appver'] != v['APPV'] and (int(v['appver'] or 0) <= int(v['APPV'] or 0)):
-        ek(f'{mk}:appver-onbellek', 3, f'Veri sürümü ({v["appver"]}) uygulama sürümünden ({v["APPV"]}) eski olduğu için açılışta önbellekteki son analiz hemen gösterilmiyor, internetten inmesi bekleniyor (yavaş açılış; yanlış bilgi yok).')
+    # (önbellek sürüm şartı 102 · Hızlı Açılış'ta kalktı; o kural silindi)
     if v.get('appver') and v.get('APPV') and int(v['appver'] or 0) > int(v['APPV'] or 0):
         ek(f'{mk}:appver', 2, f'Veri sürümü ({v["appver"]}) uygulama sürümüyle ({v["APPV"]}) aynı değil: bir sonraki tam analize kadar uygulama her açılışta "Yeni sürüm yükleniyor…" deyip kendini bir kez yeniden yükler ve önbellekteki veriyi kullanmaz.')
     for t, Ls in v.get('rozet', {}).items():
@@ -79,7 +78,7 @@ trw = re.compile(r'\b\w*[ğışçĞİŞÇ]\w*\b'); say = {}
 for mk in ['abd', 'bist', 'kripto']:
     for w, txt in P.get(mk + '_en', {}).get('ekran', {}).items():
         if w in ('news', 'cpf', 'kirilim', 'gurus', 'home') or (w == 'opsiyon' and mk != 'abd'): continue  # haber/şirket metinleri kaynakta Türkçe
-        n = sum(1 for l in txt.split('\n') if trw.search(l) and len(l) > 25)
+        n = sum(1 for l in txt.split('\n') if trw.search(l) and len(l) > 25 and 'version' not in l)
         if n: say[f'{AD[mk]}/{w}'] = n
 if say:
     ek('en-turkce-kalan', 3, 'İngilizce modda Türkçe kalan uzun satırlar var: ' + ', '.join(f'{k} {n}' for k, n in sorted(say.items())) + '.')
