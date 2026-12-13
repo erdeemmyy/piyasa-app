@@ -66,10 +66,12 @@ def A(sure):
     df=pd.concat([eski,pd.DataFrame(out)]); df.to_csv(p,index=False); print('A toplam',len(df),'tamam',int(df.ok.sum()))
 
 def ay_gunu(y,m):
-    for k in range(0,12,3):
-        lo=pd.Timestamp(y,m,1)+pd.Timedelta(days=k); hi=lo+pd.Timedelta(days=3)
-        r=q(f"SELECT DISTINCT date FROM option_chain WHERE date>='{lo.date()}' AND date<='{hi.date()}' AND act_symbol='SPY'")
-        if r: return min(x['date'] for x in r)
+    """Ayın ilk zincir günü: gün gün nokta sorgusu (tarih aralığı taraması çok yavaş)."""
+    for k in range(0,12):
+        g=pd.Timestamp(y,m,1)+pd.Timedelta(days=k)
+        if g.weekday()>=5: continue
+        r=q(f"SELECT expiration FROM option_chain WHERE date='{g.date()}' AND act_symbol='SPY' LIMIT 1")
+        if r: return str(g.date())
     return None
 def egim_gun(args):
     """Tek hisse-gün: dar sorgular (tarih+hisse ile vade listesi, sonra o vade). Toplu IN sorgusu API'de zaman aşımına düşüyordu."""
