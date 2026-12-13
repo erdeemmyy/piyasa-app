@@ -32,6 +32,18 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 5 (2026-12-13): Hisse sayfasında sekmeler her zaman, sürüm 69
+- Neden yoktu: (1) Kurulum satırından (Özet "En iyi kurulumlar", İşlemler) açılan sayfa (openTrade) hiç sekme kullanmıyordu,
+  düz kart + bölümler gösteriyordu; Özet sadeleşince çoğu dokunma buraya gittiği için sekmeler hiç görünmez oldu. Şirket tanıtımı
+  da bu yolda hiç çağrılmıyordu. (2) dtabs() yalnız içeriği olan sekmeleri, en az 2 tane varsa gösteriyordu. (3) Analiz listesinde
+  olmayan hissede yalnız düz yazı vardı. ABD/BIST/Kripto aynı kodu kullanıyor, üçünde de aynı sorun.
+- Düzeltme: Şirket · Plan · Temel · Teknik · Analist · Haberler sekmeleri her hissede, her yoldan; veri yoksa sekmede
+  "… verisi yok" (yüklenirken "yükleniyor…"). Sekme çubuğu karar kartının hemen altında (ilk ekranda); grafik yalnız Plan ve
+  Teknik sekmesinde görünür. Portföye ekle / Üstüne çiz tek satırda. Grafik yüksekliği 420 → 330.
+- openTrade artık t/<hisse>.json gelince profHTML + sections ile sekmeli çizer (curD grafik verisi korunur, prof ve news eklenir).
+- Profil koluna: şirket tanıtımının içeriğine dokunmadım; yalnız kurulumdan açılan sayfada da profHTML çağrılıyor.
+- Koordinatöre: APPV 69, sw.js pf-v69.
+
 ## Güncelleme 4 (2026-12-13): Kripto trend kuralı ekranda (kol/kripto-algoritma verisiyle)
 - Özet (Kripto): "Kripto trend kuralı" kartı, summary.ktrend'den BTC/ETH satırı (TUT mavi / NAKİT gri rozet, 50 gün ort. uzaklığı),
   kural cümlesi ve sınama özeti. Rejim kapalıysa "BTC rejimi olumsuz… Riskli sekmesinde →" bağlantısı.

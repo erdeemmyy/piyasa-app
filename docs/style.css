@@ -236,3 +236,8 @@ nav button.on i{text-shadow:none}
 .kapi-bos{line-height:1.5}
 .row.rk-gunluk .tag.t50u,.row.rk-gunluk .tag.t50d,.row.rk-haftalik .tag.t50u,.row.rk-haftalik .tag.t50d,.row.rk-aylik .tag.t50u,.row.rk-aylik .tag.t50d{display:inline}
 .tag{white-space:nowrap}
+/* hisse sayfası: sekmeler ilk ekranda görünsün */
+#chart{height:330px}
+.dbtn{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin:0 0 8px}.dbtn .btn{margin:0;padding:10px 8px;font-size:14px}
+#view.grafiksiz #tfb,#view.grafiksiz #tfv,#view.grafiksiz #chart,#view.grafiksiz #chdet{display:none!important}
+#dtbslot .dtb{margin-top:0}
