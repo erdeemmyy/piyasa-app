@@ -3,11 +3,15 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 87 · Davet Linki (2026-12-13)
+- **Üyelik:** Ayarlar → Üyeler'de "Davet linki oluştur" ve "Linki paylaş". Link tek kişilik; açan kişinin kayıt ekranı kod dolu gelir. Yalnız arayüz.
+
 ## 86 · Başa Baş (2026-12-13)
 - **Süre sonu kuralı:** Tutma süresi dolduğunda işlem kârdaysa stop giriş fiyatına çekilir, 2. hedefe ya da bir süre daha izlenir (sınama: haftalık +0,075→+0,101R, aylık +0,236→+0,246R, günlük 0→+0,010R).
 - **Takip:** "SÜRE UZADI" ve "BAŞA BAŞ" rozetleri; takip açıklamasında süre sonu metni.
 - **Portföy:** "SÜRE DOLDU" kartı bu kuralı gösteriyor.
 - Motor kısmı yeni analizle (~1 saat) yansır.
+
 ## 85 · Yol Gösterici (2026-12-13)
 - **Portföy:** Her pozisyon için günlük yönlendirme: STOP ÇEK / TUT / DİKKAT / SÜRE DOLDU. Telefonda, sizin giriş fiyatınıza göre hesaplanır. Yalnız arayüz değişikliği.
 
