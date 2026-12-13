@@ -138,6 +138,8 @@ if __name__=='__main__':
     for c in ('ps','evs','fcfy','ey'):
         X[c+'_sek']=X.groupby(['tarih','sektor'])[c].rank(pct=True)
         ETKEN[c+'_sek']=ETKEN[c]
+    pr=lambda c,asc=True: X.groupby('tarih')[c].rank(pct=True,ascending=asc)
+    X['fs2']=(pr('evs',False)+pr('yoy'))/2; ETKEN['fs2']=1          # temel2.py ile aynı tanım
     S=dict(tarih=str(dt.date.today()),gozlem=int(len(X)),hisse=int(X.t.nunique()),sure_sn=round(time.time()-t0))
     for h in ('r6','r12'):
         for ad,Y in (('tum',X),('d1',X[X.tarih<'2023-01-01']),('d2',X[X.tarih>='2023-01-01'])):
