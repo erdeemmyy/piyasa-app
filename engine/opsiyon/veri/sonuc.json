@@ -707,43 +707,70 @@
   "ort gerçek %": 4.95
  },
  "aday3_gercek": {
-  "olay": 61,
-  "ort beklenen %": 9.0,
-  "ort gerçek %": 3.95,
+  "olay": 222,
+  "ort beklenen %": 8.64,
+  "ort gerçek %": 4.7,
   "hep sat (kötü fiyat)": {
    "2019-22": null,
    "2023-26": {
-    "n": 61,
-    "ort": -1.026,
-    "isabet": 34.4,
-    "en_kotu": -9.4,
+    "n": 222,
+    "ort": -1.131,
+    "isabet": 40.5,
+    "en_kotu": -24.5,
     "prim_basi_%": -15.5
    }
   },
   "hep sat (orta fiyat)": {
    "2019-22": null,
    "2023-26": {
-    "n": 61,
-    "ort": 1.128,
-    "isabet": 83.6,
-    "en_kotu": -7.2,
-    "prim_basi_%": 10.5
+    "n": 222,
+    "ort": 0.621,
+    "isabet": 73.4,
+    "en_kotu": -23.1,
+    "prim_basi_%": 6.2
    }
   },
   "beklenen>geçmiş×1.0 sat (kötü fiyat)": {
    "2019-22": null,
+   "2023-26": {
+    "n": 42,
+    "ort": -1.371,
+    "isabet": 23.8,
+    "en_kotu": -6.1,
+    "prim_basi_%": -21.2
+   }
+  },
+  "beklenen<geçmiş/1.0 AL (kötü fiyat)": {
+   "2019-22": null,
    "2023-26": null
   },
-  "beklenen<geçmiş/1.0 AL (kötü fiyat)": null,
   "beklenen>geçmiş×1.2 sat (kötü fiyat)": {
    "2019-22": null,
-   "2023-26": null
+   "2023-26": {
+    "n": 35,
+    "ort": -1.509,
+    "isabet": 20.0,
+    "en_kotu": -4.9,
+    "prim_basi_%": -22.9
+   }
   },
-  "beklenen<geçmiş/1.2 AL (kötü fiyat)": null,
-  "beklenen>geçmiş×1.5 sat (kötü fiyat)": {
+  "beklenen<geçmiş/1.2 AL (kötü fiyat)": {
    "2019-22": null,
    "2023-26": null
   },
-  "beklenen<geçmiş/1.5 AL (kötü fiyat)": null
+  "beklenen>geçmiş×1.5 sat (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": {
+    "n": 29,
+    "ort": -1.29,
+    "isabet": 24.1,
+    "en_kotu": -4.9,
+    "prim_basi_%": -19.6
+   }
+  },
+  "beklenen<geçmiş/1.5 AL (kötü fiyat)": {
+   "2019-22": null,
+   "2023-26": null
+  }
  }
 }
