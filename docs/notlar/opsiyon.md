@@ -139,3 +139,9 @@ Eklenenler:
 - EN modu: opsiyon.js kendi metinlerini window.LANG'a göre veriyor (L(tr,en)); i18n.js'e dokunulmadı. app.js'te Özet opsiyon kartı, ⚙ "Pages" düğmesi ve İşlemler alt sekmesi "Options" İngilizce. Sayılar dil yerel ayarıyla.
 - Türkçe ek hatası ("%6’i") yok: yüzdeler ek almadan yazılıyor ("prim / hisse fiyatı: %6").
 - Tasarım koluna not: i18n.js'te 'Not'→'Note' eşlemesi İngilizce cümlelerdeki "Not" kelimesini bozuyor ("Not investment advice" → "Note investment advice"); opsiyon tarafında cümleyi değiştirerek kaçındım.
+
+## 13 Ara 23:20 UTC · Tur 3 ikinci dönem (egim2 2019-05 → 2026-12, 85 ay)
+- Call-put IV farkı (Cremers-Weinbaum) 21g LS: 2019-22 +%1,62/ay (t 2,53) → 2023-26 −%1,21 (t −1,63). İşaret döndü, GEÇMEDİ.
+- Put eğimi: 2019-22 etkisiz, 2023-26 teorinin tersi (dik eğim daha iyi, t −3,4). Tutarsız, GEÇMEDİ.
+- Goyal-Saretto gerçek bid/ask, 83 ay: orta fiyat +%11,8/ay (t 3,0) ama gerçek dolum −%3,8/ay. GEÇMEDİ.
+- Sıradaki fikir: Vasquez vade yapısı (volatility_history'de farklı vadeli IV varsa), Cboe tarzı sistematik prim satışı ETF'lerde (BXM/PUT) gerçek fiyatla.
