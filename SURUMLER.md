@@ -2,6 +2,7 @@
 
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
+
 ## 104 · Tek Karar (2026-12-13)
 - **Tutarlılık:** Hisse sayfası nereden açılırsa açılsın tek karar gösteriyor (listenin kararı esas, genel teknik görünüm ikinci satırda); İngilizce düzeltmeleri; işaretsiz 0. BIST/kriptoda genel kararı ALMA olan ya da ↓↓↓ gösteren kurulumlar artık en iyi kurulumlarda değil, Riskli'de (sınama: ortalama sonuç değişmiyor; analizle yansır).
 - **Gelişmiş grafik:** Hisse sayfasında ve Analiz'de "Gelişmiş" düğmesi tam ekran TradingView grafiği açıyor (göstergeler, çizim). ABD ve kripto için; TradingView'in gömülü grafiğinde BIST verisi olmadığı için BIST'te düğme yok. Grafik güvenlik için ayrı çerçevede açılıyor.
