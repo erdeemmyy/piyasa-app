@@ -1,5 +1,5 @@
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='76',APPN='Uyum';
+const APPV='77',APPN='Uyum';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -27,7 +27,7 @@ if(document.readyState!=='loading')mkBar();else document.addEventListener('DOMCo
 async function genelEk(N){   // Genel: ABD özeti temel alınır; BIST ve kripto satırları, kurulumları ve takibi eklenir
   N.pz=[{id:'abd',ad:'ABD',endeks_ad:'Nasdaq-100 (QQQ)',regime:N.regime,oz:{yon:N.yon,yon2:N.yon2,mkt:{id:'abd'}}}];
   for(const z of ['bist','kripto']){try{const r=await fetch(pzDir(z)+'summary.json?'+Date.now(),{cache:'no-store'});if(!r.ok)continue;const J=await r.json();
-      N.pz.push({id:z,ad:J.mkt.ad,endeks_ad:J.mkt.endeks_ad,regime:J.regime,oz:{yon:J.yon,yon2:J.yon2,mkt:J.mkt}});N.rows=N.rows.concat(J.rows||[]);N.macro=N.macro.concat(J.macro||[]);
+      N.pz.push({id:z,ad:J.mkt.ad,endeks_ad:J.mkt.endeks_ad,regime:J.regime,oz:{yon:J.yon,yon2:J.yon2,ktrend:J.ktrend,mkt:J.mkt}});N.rows=N.rows.concat(J.rows||[]);N.macro=N.macro.concat(J.macro||[]);
       ['gunluk','haftalik','aylik'].forEach(w=>{const a=N.trades[w],b=(J.trades||{})[w];if(!b)return;a.long=a.long.concat(b.long||[]).sort((x,y)=>y.score-x.score);
         const ta=(N.takip=N.takip||{})[w],tb=(J.takip||{})[w];if(tb){if(!ta)N.takip[w]=tb;else{ta.acik=ta.acik.concat(tb.acik||[]);ta.gecmis=ta.gecmis.concat(tb.gecmis||[]);
           const oa=ta.ozet||{},ob=tb.ozet||{},n=(oa.n||0)+(ob.n||0);ta.ozet={n,kazan:n?((oa.kazan||0)*(oa.n||0)+(ob.kazan||0)*(ob.n||0))/n:null,R:n?((oa.R||0)*(oa.n||0)+(ob.R||0)*(ob.n||0))/n:null,iptal:(oa.iptal||0)+(ob.iptal||0),ilk:[oa.ilk,ob.ilk].filter(Boolean).sort()[0]||null}}}})}catch(e){}}
@@ -303,8 +303,8 @@ function hbodyHTML(){const R=S.regime,q=price(BN(),R.qqq),reg=q>R.s200?(q>R.s50?
   const pzK=MK==='genel'&&S.pz?`<div class="sec">Piyasalar</div><div class="card">${S.pz.map(z=>{const r=z.regime;if(!r)return'';const mk=modelKarar(z.oz||{}),st=mk||(r.qqq>r.s200?(r.qqq>r.s50?['Trend yukarı','var(--g)']:['Trend zayıflıyor','var(--o)']):['Trend aşağı','var(--r)']);return `<div class="lv"><span><b>${esc(z.ad)}</b> <small class="mt">${esc(z.endeks_ad)} ${fmt(r.qqq)}</small></span><span style="color:${st[1]};font-weight:700">${st[0]}</span></div>`}).join('')}</div>`:'';
   const models=yonHTML()+dtHTML()+(MK==='genel'?'':yon2HTML()+bmomHTML()),rk=S.risk||[];
   // Tek başlık: varsa çok göstergeli piyasa yönü modeli (endeks trendini de içerir), yoksa endeks trendi. Trend ayrıca olgu olarak yazılır.
-  const M=MK==='genel'?null:modelKarar(),tw=q>R.s200?(q>R.s50?'yukarı':'zayıflıyor'):'aşağı',bas=M||[reg[0],reg[1]],farkli=M&&((M[0].startsWith('Olumlu')&&tw==='aşağı')||(M[0]==='Olumsuz'&&tw==='yukarı'));
-  return pzK+`${MK==='genel'?'':`<div class="card regime"><b style="color:${bas[1]}">Piyasa: ${bas[0]}</b>${M?`<small class="mt" style="display:block;margin-top:2px">${esc(M[2])}</small>`:''}<div class="why" style="-webkit-line-clamp:4;margin-top:6px">Endeks trendi ${tw}: ${BNA()} ${fmt(q)} · 50 gün ort. ${fmt(R.s50)} · 200 gün ort. ${fmt(R.s200)}.${M?(farkli?` Model trendle aynı yönde değil çünkü ${M[3]} gibi başka göstergelere de bakıyor; ayrıntı aşağıda “Piyasa yönü ve modeller”de.`:''):' '+reg[2]}</div></div>`}
+  const M=MK==='genel'?null:modelKarar(),KB=M&&M[4]!==undefined&&S.ktrend&&S.ktrend.coin.BTC,tw=q>R.s200?(q>R.s50?'yukarı':'zayıflıyor'):'aşağı',bas=M||[reg[0],reg[1]],farkli=M&&((M[0].startsWith('Olumlu')&&tw==='aşağı')||(M[0]==='Olumsuz'&&tw==='yukarı'));
+  return pzK+`${MK==='genel'?'':`<div class="card regime"><b style="color:${bas[1]}">Piyasa: ${bas[0]}</b>${M?`<small class="mt" style="display:block;margin-top:2px">${esc(M[2])}</small>`:''}${KB?`<div class="why" style="-webkit-line-clamp:4;margin-top:6px">Bitcoin 50 günlük ortalamanın %${Math.abs(KB.uzaklik).toLocaleString(LOC,{maximumFractionDigits:1})} ${KB.uzaklik>=0?'üstünde':'altında'}.${M[4]?' '+esc(M[4])+'; ayrıntı aşağıda “Piyasa yönü ve modeller”de.':''}</div>`:`<div class="why" style="-webkit-line-clamp:4;margin-top:6px">Endeks trendi ${tw}: ${BNA()} ${fmt(q)} · 50 gün ort. ${fmt(R.s50)} · 200 gün ort. ${fmt(R.s200)}.${M?(farkli?` Model trendle aynı yönde değil çünkü ${M[3]} gibi başka göstergelere de bakıyor; ayrıntı aşağıda “Piyasa yönü ve modeller”de.`:''):' '+reg[2]}</div>`}</div>`}
   ${ktrendHTML()}${pfAksiyonHTML()}
   <div class="sec">En iyi kurulumlar <span data-gotrade class="seclink">Tümü →</span></div>${enIyiHTML(5)}
   ${(S.news&&S.news.market&&S.news.market.length)?`<div class="sec">Gündem <span data-gonews class="seclink">Tüm haberler →</span></div><div class="card" style="padding:4px 14px">${(LIVEMKT||S.news.market).slice(0,3).map(nrow).join('')}</div>`:''}
@@ -350,7 +350,9 @@ const RZC={al:'var(--g)',short:'var(--r)',bekle:'var(--o)',alma:'var(--mute)',tu
 const clsT=c=>({'TEKNİK OLUMLU':'trend olumlu','ALIM BÖLGESİNDE':'alım bölgesi yakın','ZAYIF / BEKLE':'trend zayıf','İZLE':'yön belirsiz'})[c]||c||'';
 const rz=a=>{const[k,l]=rzK(a);return `<span class="rz rz-${k}">${l}</span>`};
 // Piyasa yönü modelinin kararı: BIST/kripto yon2 rozeti, ABD yön modeli (ilk varlık) sinyali. [etiket, renk, açıklama, trendden ayrışma nedeni]
-function modelKarar(X){X=X||S;const Y2=X.yon2,pz=(X.mkt&&X.mkt.id)||(Y2&&Y2.pz)||'abd';
+function modelKarar(X,salt){X=X||S;const Y2=X.yon2,pz=(X.mkt&&X.mkt.id)||(Y2&&Y2.pz)||'abd',B=X.ktrend&&X.ktrend.coin&&X.ktrend.coin.BTC;
+  if(!salt&&pz==='kripto'&&B){const m=B.durum==='TUT'?['Olumlu (BTC kuralı: TUT)','var(--g)']:['Olumsuz (BTC kuralı: NAKİT)','var(--r)'];const y=modelKarar(X,true);
+    return [...m,'BTC kuralı: kapanış 50 günlük ortalamanın üstündeyse tut, altındaysa nakitte bekle. Kurulum listeleri de bu kurala uyar.','',y?'Piyasa yönü modeli (6 gösterge): '+y[0]:'']}
   if(Y2&&Y2.rozet){const m={'AL':['Olumlu','var(--g)'],'ZAYIF AL':['Olumlu (zayıf)','var(--g)'],'TUT':['Temkinli','var(--o)'],'SAT':['Olumsuz','var(--r)']}[Y2.rozet];
     if(m)return pz==='kripto'?[...m,'Piyasa yönü modeli: Bitcoin trendi, ABD faizi, dolar endeksi, Nasdaq, ETH/BTC ve genişlik','ABD faizi, dolar endeksi, Nasdaq ve piyasa genişliği']:[...m,'Piyasa yönü modeli: endeks trendi, TCMB faizi, kur, dolar bazında endeks, bankalar, gelişen piyasalar ve genişlik','TCMB faizi, kur ve piyasa genişliği']}
   const v=X.yon&&X.yon.varliklar&&X.yon.varliklar[0],k=v&&v.sinyal&&v.sinyal.kod,m={firsat_guclu:['Olumlu','var(--g)'],erken_firsat_guclu:['Olumlu','var(--g)'],firsat_zayif:['Olumlu (zayıf)','var(--g)'],erken_firsat_zayif:['Olumlu (zayıf)','var(--g)'],normal:['Temkinli','var(--o)'],ayi:['Olumsuz','var(--r)']}[k];
