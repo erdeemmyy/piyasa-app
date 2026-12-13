@@ -62,8 +62,21 @@ Betik: `engine/sinama_abd/temel_sinama.py`. 520 hisse, 2019-06 – 2026-06 ay so
   - Eski `fs` alanı ve `wl_fund.fscore` değişmedi (all_stocks, BIST ve arayüz kullanmaya devam ediyor).
 - Beklenen etki: ilk çalışmada mevcut uzun vade üyelerinden fs2 < 40 olanlar "temel skor v2 40 altına düştü" gerekçesiyle çıkarılacak, haftalık değerlendirmede yerlerine fs2 ≥ 70 adaylar girecek.
 
+## 2026-12-13 · Sınama 4: uzun vade alım kademeleri + rotasyon
+Betik: `engine/sinama_abd/kademe_sinama.py`. 518 hisse, 2019-06 – 2026-06 ay sonları; `wl_analyze.analyze()` her ay sonu o güne kadarki veriyle yeniden çalıştırıldı.
+12 ay SPY'ye göre fazla getiri (ortalama / medyan), dönemler ≤2022 / ≥2023:
+- Evren: +10,7 / +15,6 (medyan −0,7 / −7,7)
+- Eski kural (fs ≥ 60 + kademede + trend): +4,2 / +1,7 → evrenden kötüydü.
+- Yeni kural (fs2 ≥ 70 + kademede + trend): +13,5 / +22,9 (medyan +0,7 / −3,7) → eski kurala göre belirgin iyi (fs2 geçişi doğrulandı).
+- fs2 ≥ 70 + trend, kademe ŞARTI OLMADAN: +16,7 / +32,6 (medyan +0,4 / −2,2).
+- fs2 ≥ 70 + kademe DIŞI + trend: +19,8 / +41,4 (medyan +0,4 / +0,4).
+- Kademede olmak tek başına da evrenden kötü (+6,8 vs +13,4). Yorum: alım kademesini beklemek, güçlü hisselerde fırsatı kaçırtıyor (momentum etkisi).
+- Çıkış kuralları (stop altı kapanış / en üst hedef, 12 ay): yeni kuralda %58 hedef, %35 stop, %7 süre doldu.
+- **Uygulandı:** rotasyon (`longterm.py`): liste doluysa, puanı (0,6·fs2 + 0,4·teknik) en zayıf üyeden ≥ 10 yüksek aday onun yerine geçer, haftada en çok 3. Dayanak: fs2 dilimleri getiriyi tekdüze sıralıyor.
+- **Karar bekliyor:** kademe şartını kaldırmak. Ortalamalar iki dönemde de kaldırmayı destekliyor, medyanlar ilk dönemde karışık. Bu, listenin anlamını değiştirdiği için kullanıcıya soruldu. Kademeler (A1–A3) her durumda kademeli alım seviyesi olarak gösterilmeye devam eder.
+
 ## Bekleyen işler
-- Kullanıcı "hepsi, sırayla" dedi (2026-12-12). 1–3 ve 5 tamam. Sıradaki: 4 (uzun vade: rotasyon + kademe sınaması).
+- Kullanıcı "hepsi, sırayla" dedi (2026-12-12). 1–5 tamam (4'te kademe şartı kararı kullanıcıda). Sıradaki: 7 (yeni formasyon.py sınaması), sonra 6 (abd_liste.py).
 - 6. madde `app_build.py`'ye tek seferlik dokunuş gerektirir: Koordinatör onayı ile yapılacak.
 
 ## Diğer kollara notlar
