@@ -3,7 +3,7 @@
 // Kullanım: node topla.js <site_kökü_url> <çıktı.json>
 const {chromium}=require('playwright');
 const URL=process.argv[2]||'http://localhost:8765/', OUT=process.argv[3]||'durum.json';
-const VIEWS=['home','gunluk','haftalik','aylik','risk','uzun','kirilim','cpf','gurus','port','news','settings'];
+const VIEWS=['home','opsiyon','gunluk','haftalik','aylik','risk','uzun','kirilim','cpf','gurus','port','news','settings'];
 (async()=>{
  const b=await chromium.launch(); const res={zaman:new Date().toISOString(),pazar:{}};
  for(const mk of ['abd','bist','kripto','genel']) for(const lang of ['tr','en']){
@@ -13,7 +13,7 @@ const VIEWS=['home','gunluk','haftalik','aylik','risk','uzun','kirilim','cpf','g
   await p.goto(URL+'index.html'); await p.waitForTimeout(2500); await p.waitForFunction(()=>typeof S!=='undefined'&&S&&S.rows,{timeout:30000}).catch(()=>{});
   await p.waitForTimeout(1500);
   const ekran={};
-  for(const v of VIEWS){try{await p.evaluate(v=>{go(v)},v);await p.waitForTimeout(v==='uzun'||v==='kirilim'?1200:300);ekran[v]=await p.evaluate(()=>document.querySelector('#view').innerText)}catch(e){ekran[v]='HATA '+e.message.slice(0,100)}}
+  for(const v of VIEWS){try{await p.evaluate(v=>{go(v)},v);await p.waitForTimeout(['uzun','kirilim','opsiyon'].includes(v)?1500:300);ekran[v]=await p.evaluate(()=>document.querySelector('#view').innerText)}catch(e){ekran[v]='HATA '+e.message.slice(0,100)}}
   const veri= lang==='tr'? await p.evaluate(()=>{
    const out={karar:(typeof modelKarar==='function'?modelKarar():null),regime:S.regime,swing:S.swing||null,ktrend:S.ktrend?{kapali:!!S.ktrend.rejim_kapali,btc:S.ktrend.coin&&S.ktrend.coin.BTC}:null,
      yon2:S.yon2?{rozet:S.yon2.rozet,puan:S.yon2.puan}:null,appver:S.appver,APPV,built:S.built,trade_test:S.trade_test,

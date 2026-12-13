@@ -21,7 +21,7 @@ jobs:
         run: |
           B=https://erdeemmyy.github.io/piyasa-app
           rm -rf celiski/veri; mkdir -p celiski/veri
-          for p in data/summary.json data/bist/summary.json data/kripto/summary.json data/all.json data/bist/all.json data/kripto/all.json data/uzun/_liste.json data/bist/uzun/_liste.json app.js i18n.js sw.js; do
+          for p in data/summary.json data/bist/summary.json data/kripto/summary.json data/all.json data/bist/all.json data/kripto/all.json data/uzun/_liste.json data/bist/uzun/_liste.json data/opsiyon.json app.js i18n.js sw.js; do
             f=celiski/veri/$(echo $p | tr / _)
             curl -sS -m 60 -o "$f" "$B/$p?x=$RANDOM" -w "$p %{http_code} %{size_download}\n" || true
             head -c1 "$f" | grep -q '<' && rm -f "$f" || true
