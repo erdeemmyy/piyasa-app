@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 94 · Yerli (2026-12-13)
+- **BIST ekranı:** BIST seçiliyken ABD haberleri çekilmiyor; Haberler → Portföyüm seçili piyasaya göre süzülüyor; Uzun vade'de yalnız ABD'ye ait alt sekmeler (Büyük kırılım, KEY portföyü, Büyük yatırımcılar) BIST'te gizli. Yalnız arayüz.
+
 ## 93 · GYO Ayarı (2026-12-13)
 - **BIST uzun vade:** GYO'lar değer artışı kazancı ayıklanmış esas faaliyet kârıyla, kendi içlerinde ve NAV iskontosu dahil sıralanıyor (sınama 2009–2025: yıllık %15,4, önceki %14,5; en kötü yıl −19,5, önceki −21,6). Liste ~17'den ~11'e iner. Yeni analizle (~1 saat) yansır.
 
