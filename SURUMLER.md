@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 99 · Opsiyon Girişi (2026-12-13)
+- **Opsiyon:** ⚙ ekranının en üstünde "Sayfalar → Opsiyon önerileri (ABD)" düğmesi (hangi piyasa seçili olursa olsun); opsiyon sayfasında "‹ Geri".
+
 ## 98 · Opsiyon Onarım (2026-12-13)
 - **Opsiyon:** Öneriler analizin başında hesaplanıyor (sonda veri kaynağı yanıt kesiyordu); boş gelen veri iki kez yeniden deneniyor; o gün veri gelmezse son öneriler tarihiyle gösteriliyor.
 
