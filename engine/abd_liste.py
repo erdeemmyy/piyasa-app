@@ -57,3 +57,7 @@ def elendi(s_,bant,win):
     if bant in ('zayıf','orta'): return True
     if win!='aylik' and s_.get('type')=='Tetik bekliyor': return True
     return False
+def short_acik(rej):
+    """Short listesi açık mı? Kullanıcının swing raporu: fırsat rejiminde (dip sonrası toparlanma) short yok.
+    Hisse short'ları zaten her rejimde listede değil (sınamada her yıl zarar); bu kural kalan makro (SPY, QQQ, GLD, SLV, BTC) short'larını da kapatır."""
+    return (rej or {}).get('mod')!='firsat'
