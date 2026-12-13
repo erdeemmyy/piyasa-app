@@ -1,0 +1,119 @@
+# Sürüm notları
+
+Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
+Yatırım tavsiyesi değildir.
+
+## 95 · Sabit Menü (2026-12-13)
+- **Hata düzeltmesi:** iPhone'da kaydırırken alt menünün ekranın ortasında kalması giderildi; menü görünen alanın altına hizalanıyor. Yalnız arayüz.
+
+## 94 · Yerli (2026-12-13)
+- **BIST ekranı:** BIST seçiliyken ABD haberleri çekilmiyor; Haberler → Portföyüm seçili piyasaya göre süzülüyor; Uzun vade'de yalnız ABD'ye ait alt sekmeler (Büyük kırılım, KEY portföyü, Büyük yatırımcılar) BIST'te gizli. Yalnız arayüz.
+
+## 93 · GYO Ayarı (2026-12-13)
+- **BIST uzun vade:** GYO'lar değer artışı kazancı ayıklanmış esas faaliyet kârıyla, kendi içlerinde ve NAV iskontosu dahil sıralanıyor (sınama 2009–2025: yıllık %15,4, önceki %14,5; en kötü yıl −19,5, önceki −21,6). Liste ~17'den ~11'e iner. Yeni analizle (~1 saat) yansır.
+
+## 92 · Kendi Yüzdem (2026-12-13)
+- **Portföy:** Pozisyon kartında Stop, H1 ve H2'nin sizin alış fiyatınıza göre yüzdesi. Yalnız arayüz.
+
+## 91 · Yüzde (2026-12-13)
+- **Trade kartı:** Stop, H1 ve H2'nin yanında girişe göre yüzde; Plan'da satır başına yüzde ve "ikisi de gelirse ortalama" satırı (short'ta ters yön). Yalnız arayüz.
+
+## 90 · Kalkan (2026-12-13)
+- **Güvenlik:** Uygulama yalnız izinli adreslerle konuşur (içerik güvenlik politikası); dış linkler yalnız http(s). Eski Drive paket kurulum adımı analiz iş akışından kaldırıldı.
+
+## 89 · Kilit+ (2026-12-13)
+- **Üyelik:** Davet kodları 16 karakter; kodu harcamak için kodun kanıtı gerekiyor, kod bildirimde açık yazılmıyor; süresi dolan kullanılmamış kodlar listeden düşüyor.
+
+## 88 · Kilit (2026-12-13)
+- **Üyelik:** Uygulamaya yalnız davetliler girer. Davet linki tek kullanımlık ve 7 gün geçerli; kullanılmış link başkasına iletilse de işe yaramaz. Mevcut üyeler ve sahibi etkilenmez; "Giriş yap" yalnız bilinen üyeye çalışır (liste, sahibi Ayarlar → Üyeler'i ilk açınca oluşur).
+
+## 87 · Davet Linki (2026-12-13)
+- **Üyelik:** Ayarlar → Üyeler'de "Davet linki oluştur" ve "Linki paylaş". Link tek kişilik; açan kişinin kayıt ekranı kod dolu gelir. Yalnız arayüz.
+
+## 86 · Başa Baş (2026-12-13)
+- **Süre sonu kuralı:** Tutma süresi dolduğunda işlem kârdaysa stop giriş fiyatına çekilir, 2. hedefe ya da bir süre daha izlenir (sınama: haftalık +0,075→+0,101R, aylık +0,236→+0,246R, günlük 0→+0,010R).
+- **Takip:** "SÜRE UZADI" ve "BAŞA BAŞ" rozetleri; takip açıklamasında süre sonu metni.
+- **Portföy:** "SÜRE DOLDU" kartı bu kuralı gösteriyor.
+- Motor kısmı yeni analizle (~1 saat) yansır.
+
+## 85 · Yol Gösterici (2026-12-13)
+- **Portföy:** Her pozisyon için günlük yönlendirme: STOP ÇEK / TUT / DİKKAT / SÜRE DOLDU. Telefonda, sizin giriş fiyatınıza göre hesaplanır. Yalnız arayüz değişikliği.
+
+## 84 · İşlem Günü (2026-12-13)
+- **Tutma süresi tek tanım:** Günlük/haftalık/aylık işlemler 3/10/40 işlem günü tutulur (eskiden takipte 7/30 takvim günü). Motor (tutma.py, takip, swing raporu) ve ekrandaki takip kutusu aynı süreyi kullanır. Takip listesine yeni analizle yansır.
+
+## 83 · Süre (2026-12-13)
+- **Tutma süresi:** Her trade listesinin başında "Ne kadar tutulur?" satırı, kartlarda "Süre ≤N iş g.", hisse detayında "Planlanan süre". Yalnız arayüz değişikliği.
+
+## 82 · Temkin (2026-12-13)
+- **BIST uyarısı:** Trend aşağı ama model olumluyken "Ayı rejimi: yeni long açma" yerine turuncu "Temkinli: trend aşağı, model olumlu; alım listesi görünür, pozisyonları küçük tut" uyarısı. İkisi de olumsuzsa eski uyarı kalır. Yalnız arayüz değişikliği.
+
+## 81 · BIST Kalite (2026-12-13)
+- **BIST uzun vade:** Liste artık BIST'e özgü kalite skoruyla seçiliyor, alım kademesi şartı yok (17 yıllık sınamaya dayanıyor). Canlı veriyle deneme listesi 17 hisse. Düzenli sınamada kalite seçimi likit BIST'in gerisine düşerse eski kurala dönülecek.
+
+## 80 · Kademesiz (2026-12-13)
+- **ABD uzun vade:** "Fiyat alım kademesinde olsun" şartı, S&P 500 (SPY) 200 günlük ortalamanın üstündeyken kaldırıldı (kullanıcı kararı); piyasa ortalamanın altına inerse şart yeniden uygulanır (düşüş dönemlerini sınırlamak için). Temel skoru 70 ve üstü, trendi sağlam hisse listeye hemen girer; A1–A3 kademeleri kademeli alım seviyesi olarak görünmeye devam eder. Sınamada şartsız hal iki dönemde de daha çok kazandırdı.
+
+## 79 · BIST Tarama (2026-12-13)
+- **BIST uzun vade:** Temel veri artık bütün BIST hisseleri için yenileniyor (160 yerine ~700). Hisse sayısı TradingView'den alınıyor, dolar/avro raporlayan şirketler TL'ye çevriliyor, böylece değerleme puanı hesaplanabiliyor. Liste 10 hisseden kısayken şartı geçenler haftayı beklemeden girer. Kurallar değişmedi (alım kademesi şartı duruyor). Beklenen: liste 3-4 hisseden ~15'e.
+
+## 78 · Açıklık (2026-12-13)
+- **Boş short listesi:** Fırsat rejiminde "bu rejimde short açılmaz, liste bilerek boş" açıklaması.
+- **Uzun vade:** Puan kutusunda yeni temel skor (makul fiyatlı büyüme; yoksa eski skor), sayfa altındaki ekleme/çıkarma notu yeni skora göre. Yalnız arayüz değişikliği.
+
+## 77 · BTC Pusulası (2026-12-13)
+- **Kripto başlığı:** Kripto Özet'te ve Genel'deki Kripto satırında başlık artık BTC kuralını gösterir ("Olumsuz (BTC kuralı: NAKİT)" / "Olumlu (BTC kuralı: TUT)"); 6 göstergeli model bilgi satırı olarak altta.
+- **ABD açığa satış:** Piyasa "fırsat" rejimindeyken ABD short listesi boş kalır (motor değişikliği, yeni analizle yansır).
+
+## 76 · Uyum (2026-12-13)
+- **Çelişki taraması düzeltmeleri:** Açılışta yeniden yükleme döngüsü giderildi. Hisse karar kartı kararın kaynağını yazıyor, diğer zaman ufkundaki farklı görünümü de gösteriyor. Genel sekmesi pazar sekmeleriyle aynı model başlığını gösteriyor. Sınama kartı İngilizcede de doğru; küçük metin düzeltmeleri. Yalnız arayüz değişikliği.
+
+## 75 · Tek Ses (2026-12-13)
+- **Piyasa etiketi:** BIST'te (ve ABD'de) üstteki "Piyasa" başlığı artık "Piyasa yönü ve modeller" kartıyla aynı kararı gösterir. Endeksin 50/200 günlük ortalamaya göre konumu altında ayrıca yazar; ikisi ayrışırsa nedeni tek cümleyle açıklanır. Yalnız arayüz değişikliği.
+
+## 74 · El Altında (2026-12-13)
+- **Menü:** "Daha fazla" kaldırıldı; alt menü 6 sekme: Özet, İşlemler, Uzun vade, Portföy, Analiz, Haberler. Ayarlar sağ üstteki ⚙ simgesinde. Yalnız arayüz değişikliği.
+
+## 73 · Tanıtım (2026-12-13)
+- **Kripto tanıtımları:** 1.400'den fazla coinin ne olduğu Şirket sekmesinde; şirket açıklaması olan kayıt sayısı 11.500'ü geçti.
+- **Uzun vade listesi rotasyonu:** Liste doluyken, puanı en zayıf üyeden belirgin yüksek (≥10) aday onun yerine geçer; haftada en çok 3 değişiklik. Alım kademeleri aynen gösterilmeye devam eder.
+- **Motor düzeni:** ABD liste kuralları ayrı dosyaya taşındı; aylık listede puan bandı ataması düzeltildi (sınama kartı aylık +0,204R).
+
+## 72 · Kırılım (2026-12-13)
+- **Büyük kırılım:** Uzun vade sekmesinde yeni "Büyük kırılım" alt sekmesi: bütün ABD piyasasında uzun yıllık formasyon kırılımları taranır. Yalnız bilgi olarak gösterilir, AL sinyali değildir.
+- **Şirket açıklamaları:** 9.880 ABD ve BIST şirketinin (606 BIST) ne iş yaptığı önceden toplandı; hisse sayfasındaki Şirket sekmesi artık neredeyse her hissede dolu. Kripto tanıtımları sonraki sürümde.
+- **ABD işlem listeleri sıkılaştı:** "Orta" puanlı kurulumlar listeye girmiyor; günlük ve haftalık listede "tetik bekliyor" kurulumları çıkarıldı. Sınamada haftalık +0,056R → +0,074R, aylık +0,20R → +0,24R.
+- **Uzun vade listesi yeni temel skorla:** "Makul fiyatlı büyüme" skoru (düşük değer/satış + gelir büyümesi). 70 üstü listeye girer, 40 altı çıkar. Sınamada iki dönemde de getiriyi sıraladı, eski skor sıralamadı. İlk çalışmada bazı eski üyeler çıkabilir.
+- **Düzeltme (02:15):** İlk tam analiz puan satırındaki bir yazım hatası yüzünden durdu; düzeltildi, analiz yeniden başlatıldı.
+
+## 71 · Davet (2026-12-13)
+- **Üyelik:** Ayarlar → Üyeler'de "Kayıt için davet kodu gerekli" anahtarı ve "Davet kodu üret" düğmesi (XXX-XXX, paylaş). Açılınca yeni kayıt yalnız tek kişilik kodla olur, kodu olan onay beklemeden girer. Anahtar varsayılan kapalı; mevcut üyeler ve sahip etkilenmez.
+
+## 70 · Tek Telefon (2026-12-13)
+- **Üyelik:** Ayarlar → Üyeler'de "Her üyelik tek telefonda" anahtarı. Açılınca her üye son kullandığı telefona bağlanır; aynı üyelikle başka telefondan girilirse o telefon bekler, yönetici "Yeni telefona taşı" ile izin verir. Anahtar varsayılan kapalı, açılana kadar hiçbir şey değişmez. iPhone'da Safari ile ana ekran uygulaması ayrı telefon sayılır.
+
+## 69 · Sekme (2026-12-13)
+- **Hisse sayfası:** Hisseye hangi yoldan girilirse girilsin Şirket, Plan, Temel, Teknik, Analist ve Haberler sekmeleri görünür; verisi olmayan sekmede "veri yok" yazar. (Şirket açıklamalarının tüm hisselere yayılması ayrı bir işte, sonraki sürümde.)
+
+## 68 · Anahtar (2026-12-13)
+- **Üyelik düzeltmesi:** Telefonunda GitHub anahtarı kayıtlı olan uygulama sahibi artık üyelik ekranına takılmadan doğrudan girer (Pusula'da yönetici anahtarı olmayan sahip kayıt ekranında kalıyordu).
+
+## 67 · Pusula (2026-12-13)
+- **Görünüm:** TradingView/Midas havasında yeni yazı tipi, renkler ve başlıklar. Al/sat/tut uyarıları 6 rozete indi, grafik sade açılıyor (Detaylı düğmesiyle tam görünüm).
+- **ABD piyasa yönü:** Tepe/dip uyarısı artık büyüme-trend kuralından geliyor (S&P 500 200 günlük ortalamanın altında ve işsizlik 12 aylık ortalamasının üstündeyse "tepe, çık"). Görülmemiş yıllarda yıllık %8,3 / en derin düşüş −%34; önceki kural %7,6 / −%49.
+- **Kripto:** BTC 50 günlük ortalamanın altındayken kripto kurulumları ana listelerden çıkıp "Riskli" bölümüne geçer; Özet'te BTC/ETH tut/nakit kartı, satırlarda "50G ↑/↓" etiketi. Kapı kapalıyken Günlük/Haftalık/Aylık listelerin boş olması beklenen durumdur.
+- **BIST canlı fiyat:** Uygulama açıkken BIST fiyatları telefondan doğrudan TradingView'den 30 saniyede bir yenilenir (ücretsiz kaynaklar gibi ~15 dk gecikmeli); TradingView çalışmazsa seans boyunca dakikada bir güncellenen yedek bot devreye girer. Önceden fiyat 1,5 saate kadar bayat kalabiliyordu.
+- **Uzun vade grafiği:** ABD hisse detayında "Uzun" düğmesi: 1980'e uzanan aylık grafikte 5-40 yıllık çanak ve fincan-kulp formasyonları (kenar, dip, kırılım, hedef). Sınamada kırılım sonrası getiri sıradan aylardan iyi çıkmadığı için yalnız bilgi olarak gösterilir, AL sinyali değildir. BIST ve kriptoda henüz veri yok.
+- **Portföy:** Portföy ve alarmlar GitHub'a kendiliğinden gönderilir, düğmeye basmak gerekmez.
+- **Üyelik:** Kayıt ekranı açıldı. Yeni kullanıcı ad ve e-postayla bir kez üye olur; Ayarlar → Üyeler'de liste, onay ve kaldırma.
+- **Hız:** Yalnız arayüz değişen sürümler ~2 dakikada yayına çıkar (motor değişiklikleri yine tam analiz, ~1 saat).
+
+## 65 · Birlik (2026-12-12)
+- İlk birleşik sürüm: kolların işleri tek dalda toplandı.
+- **Portföy:** Kademeli alım, pozisyon kapatma ve gerçekleşen kâr/zarar, fiyat alarmı, yedek indir/yükle, gün sonu özeti; arka plan alarmlarında kaçan/tekrarlanan bildirim düzeltildi.
+- **Tasarım:** Kısa Özet, 5 sekmeli alt menü, sade Ayarlar ("Gelişmiş" bölümü), yeni sürüm uyarı bandı.
+- **BIST/Kripto:** BIST evreni TradingView'dan genişledi (625 hisse), KAP bildirimleri haber olarak geliyor, kripto listesinde kopya eleği düzeltildi.
+- **Motor:** Formasyonlara ikili dip ve TOBO eklendi (henüz ekranda gösterilmiyor); önbellek dosyalarının kaydedilmeme hatası düzeltildi.
+
+## 63 ve öncesi
+- Tek paket dönemi (Drive). Ayrıntı yok.

@@ -1,14 +1,19 @@
 """Uzun vade alım listesi: nadir güncellenir (haftada bir aday değerlendirmesi), çıkarma her çalışmada kontrol edilir.
+Temel skor v2 (fs2, temel2.py) varsa o kullanılır: ekleme fs2 ≥ 70, çıkarma fs2 < 40 (Motor-ABD sınaması, 13 Ara 2026). kademe_sart=False ise alım kademesi aranmaz (ABD). fs2 yoksa (ör. BIST) eski kural:
 Ekleme: temel skor ≥ 60 (veya ≥ 50 ve gelir büyümesi ≥ %20), uzun vadeli trend korunuyor (fiyat ≥ 0,85 × SMA200),
 fiyat alım kademesinde (A1–A3, ±%3) veya ALIM BÖLGESİNDE sınıfında, aktif/teyitli ayı formasyonu yok. En fazla 25 hisse.
 Çıkarma: günlük kapanış stopun altında (kurgu bozuldu), en üst hedefe ulaştı (kâr al), temel skor < 40 (temel bozuldu)."""
 import json, os, datetime as dt, numpy as np, pandas as pd
 P='longterm.json'
+ROT_FARK=10; ROT_AZAMI=3
 def load():
     return json.load(open(P)) if os.path.exists(P) else dict(members={},log=[],last_eval=None)
 def save(L): json.dump(L,open(P,'w'),ensure_ascii=False,indent=1)
 def _num(v): return None if v is None or (isinstance(v,float) and np.isnan(v)) else float(v)
-def update(R,EXT,today=None,force=False,maxn=25):
+def _fs2(r): return _num(r.get('fs2')) if r.get('fs2') is not None else None
+def update(R,EXT,today=None,force=False,maxn=25,kademe_sart=True):
+    """kademe_sart=False: fiyatın alım kademesinde olması aranmaz (A1–A3 yine kaydedilir ve kademeli alım seviyesi olarak gösterilir).
+    ABD (app_build.py) SPY 200 günlük ortalamanın üstündeyken False, altındayken True geçer (sinama_abd/kademe_sinama.py + rejim_kademe_sinama.py; kullanıcı onayı 13 Ara 2026)."""
     L=load(); today=today or dt.date.today().isoformat(); M=L['members']
     # 1) çıkarma kontrolü (her çalışma)
     for t in list(M):
@@ -17,6 +22,8 @@ def update(R,EXT,today=None,force=False,maxn=25):
         p=r['price']; why=None
         if p<m['stop']: why=f"stop ({m['stop']:.2f}) altında kapanış – kurgu bozuldu"
         elif m['targets'] and p>=max(m['targets']): why=f"en üst hedefe ({max(m['targets']):.2f}) ulaştı – kâr al"
+        elif _fs2(r) is not None:
+            if _fs2(r)<40: why='temel skor v2 (makul fiyatlı büyüme) 40 altına düştü'
         elif r.get('fs') is not None and not (isinstance(r['fs'],float) and np.isnan(r['fs'])) and r['fs']<40: why='temel skor 40 altına düştü'
         if why:
             L['log'].insert(0,dict(date=today,t=t,action='ÇIKARILDI',reason=why,price=p)); del M[t]
@@ -28,20 +35,35 @@ def update(R,EXT,today=None,force=False,maxn=25):
             if r['src'] not in ('izleme','tarama') or t in M: continue
             fs=r.get('fs'); fs=None if fs is None or (isinstance(fs,float) and np.isnan(fs)) else fs
             y=(r.get('fd') or {}).get('yoy')
-            if fs is None or not (fs>=60 or (fs>=50 and y is not None and y==y and y>=20)): continue
+            f2=_fs2(r)
+            if f2 is not None:
+                if f2<70: continue
+            elif fs is None or not (fs>=60 or (fs>=50 and y is not None and y==y and y>=20)): continue
             if pd.isna(r['s200']) or r['price']<0.85*r['s200']: continue
             if any(q.get('bull') is False and ('TAMAMLANDI' in q['name'] or 'KIRILDI' in q['name']) for q in r['pats']): continue
             bs=[x for x,_ in r['buys']]
             inzone=r['cls']=='ALIM BÖLGESİNDE' or any(abs(r['price']/a-1)<=0.03 for a in bs) or (bs and r['price']<bs[0])
-            if not inzone or not bs: continue
-            cands.append((0.6*fs+0.4*r['tscore'],t))
+            if not bs or (kademe_sart and not inzone): continue
+            cands.append((0.6*(f2 if f2 is not None else fs)+0.4*r['tscore'],t))
         cands.sort(reverse=True)
+        # rotasyon: liste doluysa, puanı en zayıf üyeden ≥ ROT_FARK yüksek aday en zayıfın yerine geçer (haftada en çok ROT_AZAMI).
+        # Dayanak: fs2'nin beşte birlik dilimleri getiriyi tekdüze sıralıyor (sinama_abd/temel_sinama.py); yalnız fs2'li (ABD) üyeler değiştirilir.
+        if len(M)>=maxn and cands:
+            def _uye(t):
+                r=R.get(t); f2=_fs2(r) if r else None
+                return None if f2 is None else 0.6*f2+0.4*r['tscore']
+            zayif=sorted([(v,t) for t in M for v in [_uye(t)] if v is not None])
+            k=0
+            for sc,t in list(cands):
+                if k>=ROT_AZAMI or not zayif or sc<zayif[0][0]+ROT_FARK: break
+                v,u=zayif.pop(0); p_=R[u]['price']
+                L['log'].insert(0,dict(date=today,t=u,action='ÇIKARILDI',reason=f'rotasyon: {t} daha güçlü aday (puan {sc:.0f} > {v:.0f})',price=p_)); del M[u]; k+=1
         for sc,t in cands[:max(0,maxn-len(M))]:
             r=R[t]; e=EXT.get(t) or {}
             tg=sorted(set([round(x,2) for x,_ in r['sells']]+([round(r['pattern']['target'],2)] if r['pattern'] and r['pattern'].get('bull') and r['pattern'].get('target') else [])+([round(e['pt'],2)] if e.get('pt') else [])))
             tg=[x for x in tg if x>r['price']*1.03]
-            M[t]=dict(added=today,price_add=r['price'],zones=[[round(x,2),lab] for x,lab in r['buys']],targets=tg[:4],stop=round(r['stop'],2),fs_add=r['fs'],score=round(sc,1),
-                      why=f"temel skor {r['fs']:.0f}, sınıf {r['cls']}, fiyat alım kademesinde")
+            M[t]=dict(added=today,price_add=r['price'],zones=[[round(x,2),lab] for x,lab in r['buys']],targets=tg[:4],stop=round(r['stop'],2),fs_add=r['fs'],fs2_add=_fs2(r),score=round(sc,1),
+                      why=(f"temel skor v2 {_fs2(r):.0f} (ucuz + büyüyen)" if _fs2(r) is not None else f"temel skor {r['fs']:.0f}")+f", sınıf {r['cls']}"+(", fiyat alım kademesinde" if kademe_sart else ", trend sağlam; A1–A3 kademeli alım seviyeleri"))
             L['log'].insert(0,dict(date=today,t=t,action='EKLENDİ',reason=M[t]['why'],price=r['price']))
         L['last_eval']=today
     L['log']=L['log'][:80]; save(L); return L

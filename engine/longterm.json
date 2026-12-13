@@ -78,29 +78,6 @@
    "score": 77.9,
    "why": "temel skor 90, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
   },
-  "MNST": {
-   "added": "2026-12-08",
-   "price_add": 45.189998626708984,
-   "zones": [
-    [
-     43.97,
-     "destek (2 temas) + SMA50 + Fib %38,2 + destek (3 temas) + SMA200"
-    ],
-    [
-     41.43,
-     "Fib %50 + önceki dip + yükselen TL (3 temas) + destek (3 temas) + Fib %61,8"
-    ]
-   ],
-   "targets": [
-    47.33,
-    49.98,
-    50.25
-   ],
-   "stop": 40.28,
-   "fs_add": 76,
-   "score": 77.8,
-   "why": "temel skor 76, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
   "MPWR": {
    "added": "2026-12-08",
    "price_add": 1307.280029296875,
@@ -258,32 +235,6 @@
    "score": 72.2,
    "why": "temel skor 65, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
   },
-  "AAPL": {
-   "added": "2026-12-08",
-   "price_add": 349.4599914550781,
-   "zones": [
-    [
-     340.63,
-     "SMA50 + destek (3 temas) + yükselen TL (4 temas)"
-    ],
-    [
-     327.94,
-     "önceki dip + destek (2 temas)"
-    ],
-    [
-     316.27,
-     "önceki dip + Fib %38,2"
-    ]
-   ],
-   "targets": [
-    360.5,
-    392.55
-   ],
-   "stop": 308.8,
-   "fs_add": 66,
-   "score": 71.6,
-   "why": "temel skor 66, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
   "KDP": {
    "added": "2026-12-08",
    "price_add": 34.779998779296875,
@@ -310,33 +261,6 @@
    "fs_add": 80,
    "score": 71.6,
    "why": "temel skor 80, sınıf İZLE, fiyat alım kademesinde"
-  },
-  "TRI": {
-   "added": "2026-12-08",
-   "price_add": 109.87999725341797,
-   "zones": [
-    [
-     107.07,
-     "SMA50 + destek (3 temas)"
-    ],
-    [
-     101.13,
-     "yükselen TL (3 temas) + destek (4 temas)"
-    ],
-    [
-     95.51,
-     "SMA200 + destek (5 temas)"
-    ]
-   ],
-   "targets": [
-    113.3,
-    119.46,
-    123.91
-   ],
-   "stop": 91.28,
-   "fs_add": 68,
-   "score": 70.8,
-   "why": "temel skor 68, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
   },
   "HON": {
    "added": "2026-12-08",
@@ -394,33 +318,6 @@
    "score": 68.9,
    "why": "temel skor 74, sınıf SWING LONG, fiyat alım kademesinde"
   },
-  "CTAS": {
-   "added": "2026-12-08",
-   "price_add": 220.13999938964844,
-   "zones": [
-    [
-     216.2,
-     "destek (3 temas) + SMA50"
-    ],
-    [
-     204.95,
-     "destek (4 temas) + Fib %38,2 + önceki dip"
-    ],
-    [
-     194.48,
-     "Fib %50 + destek (5 temas) + SMA200"
-    ]
-   ],
-   "targets": [
-    227.62,
-    232.93,
-    261.69
-   ],
-   "stop": 189.19,
-   "fs_add": 66,
-   "score": 68.8,
-   "why": "temel skor 66, sınıf SWING LONG, fiyat alım kademesinde"
-  },
   "FAST": {
    "added": "2026-12-08",
    "price_add": 53.040000915527344,
@@ -472,32 +369,6 @@
    "score": 67.6,
    "why": "temel skor 76, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
   },
-  "PAYX": {
-   "added": "2026-12-08",
-   "price_add": 115.91999816894531,
-   "zones": [
-    [
-     114.03,
-     "önceki dip + destek (3 temas)"
-    ],
-    [
-     110.24,
-     "SMA50 + destek (2 temas) + Fib %38,2"
-    ],
-    [
-     104.31,
-     "destek (2 temas) + Fib %50 + yükselen TL (4 temas) + SMA200"
-    ]
-   ],
-   "targets": [
-    123.39,
-    126.69
-   ],
-   "stop": 101.22,
-   "fs_add": 68,
-   "score": 66.9,
-   "why": "temel skor 68, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
   "MDLZ": {
    "added": "2026-12-08",
    "price_add": 66.4000015258789,
@@ -523,61 +394,6 @@
    "fs_add": 63,
    "score": 66.8,
    "why": "temel skor 63, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "ILMN": {
-   "added": "2026-12-08",
-   "price_add": 212.25,
-   "zones": [
-    [
-     211.0,
-     "Fib %50"
-    ],
-    [
-     188.69,
-     "önceki dip + önceki dip + Fib %61,8 + SMA200"
-    ],
-    [
-     155.53,
-     "önceki dip"
-    ]
-   ],
-   "targets": [
-    226.64,
-    241.54,
-    254.0,
-    256.95
-   ],
-   "stop": 143.54,
-   "fs_add": 68,
-   "score": 66.2,
-   "why": "temel skor 68, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "MSFT": {
-   "added": "2026-12-08",
-   "price_add": 458.57000732421875,
-   "zones": [
-    [
-     447.71,
-     "Fib %50 + önceki dip + SMA200"
-    ],
-    [
-     425.41,
-     "destek (2 temas) + Fib %61,8 + önceki dip"
-    ],
-    [
-     410.59,
-     "önceki dip"
-    ]
-   ],
-   "targets": [
-    479.76,
-    508.63,
-    636.18
-   ],
-   "stop": 395.34,
-   "fs_add": 81,
-   "score": 66.1,
-   "why": "temel skor 81, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
   },
   "PYPL": {
    "added": "2026-12-08",
@@ -605,61 +421,72 @@
    "fs_add": 68,
    "score": 65.9,
    "why": "temel skor 68, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "ZS": {
-   "added": "2026-12-08",
-   "price_add": 273.8500061035156,
-   "zones": [
-    [
-     267.87,
-     "önceki dip"
-    ],
-    [
-     229.53,
-     "Fib %38,2 + SMA50"
-    ],
-    [
-     212.1,
-     "Fib %50"
-    ]
-   ],
-   "targets": [
-    287.74,
-    309.58,
-    336.99
-   ],
-   "stop": 194.0,
-   "fs_add": 59,
-   "score": 65.8,
-   "why": "temel skor 59, sınıf TEKNİK OLUMLU, fiyat alım kademesinde"
-  },
-  "VRTX": {
-   "added": "2026-12-08",
-   "price_add": 546.0499877929688,
-   "zones": [
-    [
-     530.62,
-     "önceki dip + SMA50"
-    ],
-    [
-     489.82,
-     "Fib %38,2 + yükselen TL (4 temas) + destek (6 temas) + Fib %50 + SMA200 + destek (2 temas)"
-    ],
-    [
-     466.01,
-     "Fib %61,8 + destek (4 temas)"
-    ]
-   ],
-   "targets": [
-    569.32
-   ],
-   "stop": 447.55,
-   "fs_add": 66,
-   "score": 65.5,
-   "why": "temel skor 66, sınıf İZLE, fiyat alım kademesinde"
   }
  },
  "log": [
+  {
+   "date": "2026-12-13",
+   "t": "VRTX",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 521.3800048828125
+  },
+  {
+   "date": "2026-12-13",
+   "t": "ZS",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 257.9800109863281
+  },
+  {
+   "date": "2026-12-13",
+   "t": "MSFT",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 439.9100036621094
+  },
+  {
+   "date": "2026-12-13",
+   "t": "ILMN",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 198.64999389648438
+  },
+  {
+   "date": "2026-12-13",
+   "t": "PAYX",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 110.62000274658203
+  },
+  {
+   "date": "2026-12-13",
+   "t": "CTAS",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 223.08999633789062
+  },
+  {
+   "date": "2026-12-13",
+   "t": "TRI",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 105.0
+  },
+  {
+   "date": "2026-12-13",
+   "t": "AAPL",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 338.6499938964844
+  },
+  {
+   "date": "2026-12-13",
+   "t": "MNST",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 42.7400016784668
+  },
   {
    "date": "2026-12-08",
    "t": "VRTX",

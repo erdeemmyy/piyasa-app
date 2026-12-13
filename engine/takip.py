@@ -1,5 +1,5 @@
 """İşlem takibi: haftalık ve aylık penceredeki kurulumlar ilk yayımlandıkları günkü seviyeleriyle kaydedilir ve süreleri dolana kadar izlenir.
-Haftalık kayıt 7, aylık kayıt 30 takvim günü listede kalır; her analizde günlük mumlarla durumu yeniden hesaplanır (giriş tetiklendi mi, hedef, stop).
+Haftalık kayıt 10, aylık kayıt 40 işlem günü listede kalır (tutma.py; sınamayla aynı süre); her analizde günlük mumlarla durumu yeniden hesaplanır (giriş tetiklendi mi, hedef, stop).
 Kayıt dosyası: takip.json (depoda kalıcı). Günlük penceredeki kurulumlar kaydedilmez.
 
 Değerlendirme kuralları (temkinli):
@@ -13,7 +13,10 @@ Değerlendirme kuralları (temkinli):
 - Sonuçlanan (hedef, stop, iptal, bozuldu) kayıt bir gün daha listede görünür, ertesi günkü analizde "listeden çıkanlar"a taşınır."""
 import json, os, datetime as dt
 HERE=os.path.dirname(os.path.abspath(__file__)); DOSYA=os.environ.get('TAKIP_DOSYA') or os.path.join(HERE,'takip.json')
-SURE={'haftalik':7,'aylik':30}
+from tutma import TUTMA, bitis as _bitis
+SURE={w:TUTMA[w] for w in ('haftalik','aylik')}   # işlem günü
+UZAT=True   # süre sonunda kârdaki pozisyon: stop girişe, bir süre daha (sinama_abd/uzatma_sinama.py, 13 Ara 2026)
+SURE_SONU_METIN='Süre doldu ama kârdaysan: stopu giriş fiyatına çek, 2. hedefe ya da bir süre daha bekle (sınamada kapatmaktan daha iyi: haftalık +0,10R / aylık +0,25R).'
 BITTI=('h2','stop','h1stop','iptal','sure','tetiklenmedi','bozuldu')
 OLUMSUZ=('ZAYIF / BEKLE','SWING SHORT'); OLUMLU=('TEKNİK OLUMLU','ALIM BÖLGESİNDE','SWING LONG')
 
@@ -47,7 +50,21 @@ def degerlendir(k, df, CUT):
         onceki=float(c)
     suredoldu=CUT>k['bitis']
     if durum in ('bekliyor',) and suredoldu: durum='tetiklenmedi'
-    if durum in ('acik','h1') and suredoldu: cikis=son; ct=k['bitis']; durum='sure'
+    if durum in ('acik','h1') and suredoldu:
+        kar=(son>g) if L else (son<g)
+        if kar and UZAT:
+            # süre sonunda kârda: stop girişe çekilir, 2. hedefe, stopa ya da ikinci bir süre bitene kadar tutulur
+            # (sinama_abd/uzatma_sinama.py: üç pencerede, iki dönemde 'kapat'tan iyi; haftalık +0,075 → +0,101R)
+            k.setdefault('bitis2',_bitis(k['bitis'],k['w'])); k['uzatildi']=True; k['stop2']=float(g)
+            b2=df[(df.index>k['bitis'])&(df.index<CUT)&(df.index<=k['bitis2'])]
+            for i,(h,l,c) in zip(b2.index,zip(b2.High.values,b2.Low.values,b2.Close.values)):
+                d=str(i.date()); son=float(c)
+                if (l<=g) if L else (h>=g): durum='h1stop' if h1 else 'stop'; cikis=float(g); ct=d; k['basabas']=True; break
+                if (h>=t2) if L else (l<=t2): durum='h2'; cikis=float(t2); ct=d; h1=True; break
+                if not h1 and ((h>=t1) if L else (l<=t1)): h1=True; durum='h1'
+            else:
+                if CUT>k['bitis2']: cikis=son; ct=k['bitis2']; durum='sure'
+        else: cikis=son; ct=k['bitis']; durum='sure'
     R=None; anlik=None
     if g is not None:
         yarim=0.5*((t1-g)/risk if L else (g-t1)/risk) if h1 else 0.0
@@ -72,7 +89,7 @@ def guncelle(TR, D, CUT, RES=None):
                 if not len(df): continue
                 kay.append(dict(w=w,grp=grp,t=s['t'],side=s['side'],name=s.get('name',''),sector=s.get('sector') or s.get('under',''),tip=s.get('type',''),
                     entry=f(s['entry']),stop=f(s['stop']),t1=f(s['t1']),t2=f(s['t2']),rr=f(s.get('rr')),puan=int(round(min(100,s.get('score',0)))),
-                    sinyal=str(df.index[-1].date()),acildi=CUT,bitis=str(_gun(CUT)+dt.timedelta(days=gunler)),ref=f(s.get('close') or df.Close.iloc[-1]),durum='bekliyor',
+                    sinyal=str(df.index[-1].date()),acildi=CUT,bitis=_bitis(CUT,w),ref=f(s.get('close') or df.Close.iloc[-1]),durum='bekliyor',
                     neg0=bool((RES.get(s['t']) or {}).get('cls') in (OLUMSUZ if s['side']=='LONG' else OLUMLU)),ust50=_ust50(RES.get(s['t']),df,s['side'])))
                 aktif.add(key)
     for k in kay:
@@ -92,7 +109,7 @@ def guncelle(TR, D, CUT, RES=None):
                         k.update(durum='bozuldu',neden=ned,cikis_t=CUT)
             except Exception as e: print('takip hatası',type(e).__name__)
         if k.get('durum') in BITTI and not k.get('kilit'): k['kilit']=True; k['bitti_t']=CUT
-        if CUT>k['bitis'] or (k.get('bitti_t') and CUT>k['bitti_t']): k['arsiv']=True
+        if CUT>(k.get('bitis2') or k['bitis']) or (k.get('bitti_t') and CUT>k['bitti_t']): k['arsiv']=True
     kay=kay[-800:]; K['kayit']=kay
     json.dump(K,open(DOSYA,'w'),separators=(',',':'))
     cik={}
@@ -102,5 +119,5 @@ def guncelle(TR, D, CUT, RES=None):
         oz=dict(n=len(kapali),kazan=(sum(1 for k in kapali if k['R']>0)/len(kapali)) if kapali else None,R=(sum(k['R'] for k in kapali)/len(kapali)) if kapali else None,
                 iptal=sum(1 for k in kay if k['w']==w and k.get('R') is None and k.get('durum') in ('iptal','tetiklenmedi','bozuldu')),ilk=min((k['acildi'] for k in kay if k['w']==w),default=None))
         acik.sort(key=lambda k:(k['acildi'],k['puan']),reverse=True)
-        cik[w]=dict(acik=acik,gecmis=arsiv[::-1][:40],ozet=oz)
+        cik[w]=dict(acik=acik,gecmis=arsiv[::-1][:40],ozet=oz,sure=SURE[w],birim='işlem günü')
     return cik

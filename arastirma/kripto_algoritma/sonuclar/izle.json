@@ -1,0 +1,66 @@
+{
+ "tarih": "2026-12-13",
+ "calisma": "2026-12-13T05:08Z",
+ "kurulum_12ay": {
+  "kapidan_gecen": {
+   "n": 66,
+   "getiri": 2.07,
+   "rastgele": -0.2,
+   "kazanan": 40.9
+  },
+  "kapida_kalan": {
+   "n": 12,
+   "getiri": -19.97,
+   "rastgele": -1.88,
+   "kazanan": 8.3
+  },
+  "hepsi": {
+   "n": 78,
+   "getiri": -1.32,
+   "rastgele": -0.46,
+   "kazanan": 35.9
+  }
+ },
+ "kurulum_6ay": {
+  "kapidan_gecen": {
+   "n": 45,
+   "getiri": 4.73,
+   "rastgele": -0.31,
+   "kazanan": 44.4
+  },
+  "kapida_kalan": {
+   "n": 4,
+   "getiri": -34.64,
+   "rastgele": -2.41,
+   "kazanan": 0.0
+  },
+  "hepsi": {
+   "n": 49,
+   "getiri": 1.52,
+   "rastgele": -0.48,
+   "kazanan": 40.8
+  }
+ },
+ "trend_12ay": {
+  "trend": {
+   "getiri": 18.7,
+   "dusus": -20.2
+  },
+  "al_tut": {
+   "getiri": -49.1,
+   "dusus": -57.7
+  }
+ },
+ "trend_6ay": {
+  "trend": {
+   "getiri": 28.3,
+   "dusus": -8.7
+  },
+  "al_tut": {
+   "getiri": -18.7,
+   "dusus": -51.2
+  }
+ },
+ "durum": "İYİ",
+ "uyari": []
+}

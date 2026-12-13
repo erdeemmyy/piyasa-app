@@ -1,0 +1,14 @@
+# Kullanıcı kararı bekleyenler
+
+Bir satır = bir soru. Karar verilince satır silinir ve ilgili müdürlük dosyasına "karar: …" diye yazılır.
+
+| # | Konu | Öneren | Kolun önerisi |
+|---|---|---|---|
+| 1 | ABD piyasa dip/tepe uyarısına SMA200 filtresi | Algoritma | Ekle (tepe: kapanış SMA200 altı; dip: SMA200'ün %2–3 üstüne dönüş) |
+| 2 | Kripto ana sayfasında BTC/ETH trend kartı ve `trend50` rozeti | Kripto-algoritma | Ekle (veri hazır) |
+| 3 | Günlük trade listesine "deneysel" etiketi (sınama ≈0R) | Motor-ABD | Ekle |
+| 4 | Opsiyon veri sayfası (IV, beklenen hareket, put/call; sinyal içermez) | Opsiyon | Kullanıcıya bırakıldı |
+| 5 | Ar-Ge raporu düzenli tekrarlansın mı (ne sıklıkla)? | Ar-Ge | Ayda bir |
+| 6 | Üyelik yolu: var olanı aç / onaylı / Cloudflare | Üyelik | Dal "onaylı" yolu uyguluyor |
+| 7 | `docs/market.js` silinsin mi (yüklenmiyor) | Tasarım | Sil |
+| 8 | Algoritma için zamanlanmış araştırma görevi kurulsun mu (haftada 1–2) | Direktör | Kur |

@@ -108,7 +108,8 @@ if __name__=='__main__':
     nf=nt=0
     if PZ=='bist':
         try:
-            import bist_fund; nf,nt=bist_fund.yenile([t for t in ordr if t not in ENDEKSLER],time.time()+min(300,0.2*(SON-time.time())),azami=int(os.environ.get('BIST_FUND_N','160')))
+            import bist_fund; nf,nt=bist_fund.yenile([t for t in ordr if t not in ENDEKSLER],time.time()+min(480,0.25*(SON-time.time())),azami=int(os.environ.get('BIST_FUND_N','700')))      # bütün evren; süre sınırı korur
+            bist_fund.tv_duzelt()      # hisse sayısı + dolar/avro raporlayanların TL'ye çevrilmesi (Yahoo .info Actions'ta çalışmıyor)
         except Exception as ex: print('  BIST temel veri yenilenemedi:',type(ex).__name__,ex)
     # ---- hisse / coin başına analiz (ABD 2. kademe ile aynı işlev) ----
     import multiprocessing as mp
@@ -183,6 +184,15 @@ if __name__=='__main__':
                 json.dump(clean(bj),open(f"{OUT}/tf/{win}_{t}.json",'w'),separators=(',',':'))
         except Exception as ex:
             if os.environ.get('TUM_HATA'): print('  kurulum hatası',t,type(ex).__name__,ex)
+    # ---- kripto: BTC rejim kapısı + coin trendi (kripto_kural.py, sınama arastirma/kripto_algoritma) ----
+    KTR=None
+    if PZ=='kripto':
+        try:
+            import kripto_kural
+            KTR=kripto_kural.ozet(D,CUT,P['endeks'])
+            for t_,r_ in RW.items(): r_['trend50']=kripto_kural.trend(D[t_].Close[D[t_].index<CUT])
+            print('  kripto rejim kapısı:','KAPALI' if KTR['rejim_kapali'] else 'açık','· riskli işaretlenen kurulum:',kripto_kural.kapi(W,KTR),'·',{k:v['durum'] for k,v in KTR['coin'].items()})
+        except Exception as ex: print('  kripto kuralı uygulanamadı:',type(ex).__name__,ex)
     # ---- piyasa yönü kartı (yon2): merkez bankası faizi + trend + kur / küresel parametreler, dinamik ağırlık ----
     YON2=None
     try:
@@ -264,24 +274,29 @@ if __name__=='__main__':
             print('  BIST haber: KAP',sum(1 for t in RW if KAPB.get(pazar.ad(t))),'hisse · Google',sum(1 for v in GN.values() if v),'hisse')
             NEWS['stocks']=sorted(NEWS['stocks'],key=lambda x:-x['ts'])[:120]
         except Exception as ex: print('  haber alınamadı:',type(ex).__name__,ex)
-    # ---- uzun vade alım listesi (yalnızca BIST; temel veri gerekir) — ABD listesiyle aynı kurallar, ayrı kayıt dosyası ----
+    # ---- uzun vade alım listesi (yalnızca BIST): kalite skoru, kademe şartı yok (longterm_bist.py; 17 yıllık sınama, 13 Ara 2026) ----
     LTM=dict(members=[],log=[],last_eval='')
     if PZ=='bist':
         try:
-            import longterm
-            longterm.P=os.path.join(HERE,'longterm_bist.json'); Rl={}
+            import longterm_bist as LB
+            LB.P=os.path.join(HERE,'longterm_bist.json'); Rl={}; FY={}
             for t,r in RW.items():
                 if t in ENDEKSLER or r.get('close') is None or HAC(D[t])<LIKIT: continue
                 c=D[t].Close; c=c[c.index<CUT]; q=r.get('pattern')
-                Rl[t]=dict(src='tarama',price=float(r['close']),fs=r.get('fs'),fd=dict(yoy=r.get('yoy')),s200=float(c.iloc[-200:].mean()) if len(c)>=200 else float('nan'),pats=[q] if q else [],
+                Rl[t]=dict(price=float(r['close']),fs=r.get('fs'),s200=float(c.iloc[-200:].mean()) if len(c)>=200 else float('nan'),pats=[q] if q else [],
                            buys=[tuple(x) for x in (r.get('buys') or [])],sells=[tuple(x) for x in (r.get('sells') or [])],cls=r.get('cls'),tscore=r.get('tscore') or 0,stop=r.get('stop') or 0,pattern=q)
-            LT=longterm.update(Rl,{},today=CUT,force=os.environ.get('LT_FORCE')=='1'); mem=[]
+                try:
+                    f=json.load(open(os.path.join(HERE,'fundcache_bist',t+'.json')))
+                    if f.get('Y'): FY[t]=f['Y'][0]
+                except Exception: pass
+            LT,KAL=LB.update(Rl,FY,today=CUT,force=os.environ.get('LT_FORCE')=='1',ADLAR=ADLAR); mem=[]
             for t,m in LT['members'].items():
                 r=RW.get(t)
                 if not r: continue
-                mem.append(dict(t=t,src='piyasa',cls=r.get('cls'),close=r['close'],added=m['added'],price_add=m['price_add'],zones=m['zones'],targets=m['targets'],stop=m['stop'],why=m['why'],fs=r.get('fs'),tscore=r.get('tscore'),
+                mem.append(dict(t=t,src='piyasa',cls=r.get('cls'),close=r['close'],added=m['added'],price_add=m['price_add'],zones=m['zones'],targets=m['targets'],stop=m['stop'],why=m['why'],fs=r.get('fs'),kal=(KAL.get(t) or (m.get('kal'),))[0],tscore=r.get('tscore'),
                                 mtf=r.get('mtf'),yoy=r.get('yoy'),om=None,gm=None,pe=None,ps=None,pfcf=None,mcap=r.get('mcap'),fpe=None,pt=None,cons=None,n=None,fsrc='Yahoo'))
-            mem.sort(key=lambda x:-(x['fs'] or 0)); LTM=dict(members=mem,log=LT['log'][:40],last_eval=LT['last_eval'])
+            mem.sort(key=lambda x:-(x['kal'] or 0)); LTM=dict(members=mem,log=LT['log'][:40],last_eval=LT['last_eval'],kural='kalite')
+            print('  BIST uzun vade (kalite):',len(mem),'hisse · kalite hesaplanan',len(KAL))
         except Exception as ex: print('  uzun vade listesi yazılamadı:',type(ex).__name__,ex)
     regime=None; macro=[]
     if en is not None:
@@ -309,7 +324,7 @@ if __name__=='__main__':
             except Exception: pass
         RISKL=sorted(RISKL,key=lambda r:-(r.get('yoy') or 0))[:12]
     summ=dict(mkt=dict(id=PZ,ad=P['ad'],endeks=P['endeks'],endeks_ad=P['endeks_ad'],para=P['para']),takip=TAKIP,appver=None,trade_test=dict(pencere=P['test']) if P.get('test') else None,yon=None,yon2=YON2,gurus=None,claude_pf=None,news=NEWS,
-              built=built,close_date=str(max(d.index[-1] for d in D.values()).date()),regime=regime,macro=macro,rows=liste,trades=TR,longterm=LTM,risk=RISKL,swing=REJ or None,bmom=BMOM)
+              built=built,close_date=str(max(d.index[-1] for d in D.values()).date()),regime=regime,macro=macro,rows=liste,trades=TR,longterm=LTM,risk=RISKL,swing=REJ or None,bmom=BMOM,ktrend=KTR)
     json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
     json.dump(dict(built=built,n=len(rows),not_='',list=clean([[r['t'],r['name'],r['close'],r.get('chg1'),r.get('cls'),r.get('sector',''),2] for r in rows])),open(f'{OUT}/all.json','w'),ensure_ascii=False,separators=(',',':'))
     json.dump(sorted(RW),open(os.path.join(HERE,f'{PZ}_syms.json'),'w'))
