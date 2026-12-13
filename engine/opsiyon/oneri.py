@@ -61,13 +61,28 @@ def piyasa_dip(C):
     aktif=bool(len(son)) and (len(C.index)-1-C.index.get_loc(son[-1]))<=10
     return dict(aktif=aktif,son_sinyal=str(son[-1].date()) if len(son) else None,dusus=round(float(dd.iloc[-1])*100,1),vix=round(float(vix.iloc[-1]),1))
 
+SAY=dict(zincir_bos=0,kontrat_yok=0,fark_genis=0,hata=0,ok=0)
+def opsiyonlar(tk,deneme=(0,15,45)):
+    """Yahoo yoğunlukta (429, crumb alınamadı) vade listesini boş döndürür: bekleyip yeniden dene."""
+    import time
+    for b in deneme:
+        if b: time.sleep(b)
+        try:
+            o=tk.options
+            if o: return o
+        except Exception: pass
+        tk=yf.Ticker(tk.ticker)
+    return ()
+
 def zincir_sec(tk,S,hedef=91,en_az=60):
-    bugun=dt.date.today(); ex=[(e,(dt.date.fromisoformat(e)-bugun).days) for e in tk.options]
+    bugun=dt.date.today(); o=opsiyonlar(tk)
+    if not o: SAY['zincir_bos']+=1; return None
+    ex=[(e,(dt.date.fromisoformat(e)-bugun).days) for e in o]
     ex=[x for x in ex if x[1]>=en_az]
-    if not ex: return None
+    if not ex: SAY['kontrat_yok']+=1; return None
     e,g=min(ex,key=lambda x:abs(x[1]-hedef))
     c=tk.option_chain(e).calls; c=c[(c.bid>0)&(c.ask>0)]
-    if c.empty: return None
+    if c.empty: SAY['kontrat_yok']+=1; return None
     r=c.loc[(c.strike-S).abs().idxmin()]
     return dict(sym=r.contractSymbol,vade=e,gun=g,K=float(r.strike),bid=float(r.bid),ask=float(r.ask),iv=float(r.impliedVolatility),
                 oi=int(0 if r.openInterest!=r.openInterest else r.openInterest),hacim=int(0 if r.volume!=r.volume else r.volume))
@@ -76,7 +91,7 @@ def kontrat_fiyat(sym):
     """Takipteki kontratın güncel alış/satış fiyatı (zincirden)."""
     t=sym[:-15]; e='20'+sym[-15:-13]+'-'+sym[-13:-11]+'-'+sym[-11:-9]; K=int(sym[-8:])/1000
     tk=yf.Ticker(t)
-    if e not in tk.options: return None
+    if e not in opsiyonlar(tk,(0,10)): return None
     c=tk.option_chain(e).calls; c=c[c.contractSymbol==sym]
     if c.empty: return None
     r=c.iloc[0]; return dict(bid=float(r.bid),ask=float(r.ask),iv=float(r.impliedVolatility),K=K,vade=e)
@@ -99,24 +114,34 @@ def main():
     adaylar=[(t,'dip') for t in HISSE] if dip['aktif'] else []
     adaylar+=[(t,'trend') for t in HISSE if bool(tek.get(t,False)) and not dip['aktif']]
     oneriler=[]
+    adaylar=[(t,tur) for t,tur in adaylar if t in C and C[t].notna().any()]
+    vol=np.log(C).diff().tail(63).std()
+    adaylar.sort(key=lambda x: float(vol.get(x[0],1)))     # düşük oynaklık önce: düşük prim oranı, düşük risk puanı
     for t,tur in adaylar:
+        if len(oneriler)>=EN_COK*2: break                  # Yahoo'yu gereksiz yormamak için
         try:
             S=float(C[t].dropna().iloc[-1]); tk=yf.Ticker(t); z=zincir_sec(tk,S)
             if not z: continue
             orta=(z['bid']+z['ask'])/2; spread=(z['ask']-z['bid'])/orta
-            if spread>0.15 or z['iv']<0.05: continue
-            bil=bilanco_tarihi(tk); bil_ic=bool(bil and bil<=z['vade'])
+            if spread>0.15 or z['iv']<0.05: SAY['fark_genis']+=1; continue
+            SAY['ok']+=1
+            bil=bilanco_tarihi(tk) if SAY['ok']<=EN_COK*2 else None; bil_ic=bool(bil and bil<=z['vade'])
             pp=orta/S*100; st=ist.get(tur,{})
             oneriler.append(dict(t=t,tur=tur,fiyat=round(S,2),**z,orta=round(orta,2),prim_pct=round(pp,1),spread=round(spread*100,1),
                 bilanco=bil,bilanco_vadede=bil_ic,risk=risk_puani(pp,z['iv'],z['gun'],bil_ic,spread),
                 kar_olasiligi=round(kar_olasiligi(S,z['K'],orta,z['iv'],z['gun'])*100),
                 basabas=round(z['K']+orta,2),gecmis=dict(isabet=(st.get('kademeli') or {}).get('isabet'),ort=(st.get('kademeli') or {}).get('ort'),medyan=(st.get('kademeli') or {}).get('medyan'))))
-        except Exception as e: print('oneri',t,repr(e)[:100])
+        except Exception as e: SAY['hata']+=1; print('oneri',t,repr(e)[:100])
     oneriler.sort(key=lambda x:(x['risk'],-x['kar_olasiligi']))
     oneriler=oneriler[:EN_COK]
+    print('opsiyon adaylar',len(adaylar),'sayac',SAY)
     # takip: önerilen kontratların kâğıt kaydı
     T=json.load(open(TAKIP)) if os.path.exists(TAKIP) else dict(acik={},kapanan=[])
-    for o in oneriler:
+    eski=False
+    if oneriler: T['son_oneriler']=dict(tarih=bugun,liste=oneriler)
+    elif adaylar and T.get('son_oneriler'):              # Yahoo bugün zincir vermediyse son geçerli öneriler (tarihiyle) gösterilir
+        oneriler=T['son_oneriler']['liste']; eski=T['son_oneriler']['tarih']
+    for o in ([] if eski else oneriler):
         if o['sym'] not in T['acik']:
             T['acik'][o['sym']]=dict(t=o['t'],tur=o['tur'],K=o['K'],vade=o['vade'],tarih=bugun,giris=o['orta'],S0=o['fiyat'],adim={},nakit=0.0,adet=1.0,maliyet=o['orta'])
     fiyatlar={}
@@ -141,7 +166,7 @@ def main():
     kap=T['kapanan']
     kayit=dict(acik=len(T['acik']),kapanan=len(kap),ort=round(float(np.mean([x['getiri'] for x in kap])),1) if kap else None,
                isabet=round(float(np.mean([x['getiri']>0 for x in kap]))*100) if kap else None)
-    J=dict(tarih=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),piyasa=dip,istatistik=ist,kural=KURAL,oneriler=oneriler,
+    J=dict(tarih=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),oneri_tarihi=eski or bugun,eski=bool(eski),sayac=SAY,piyasa=dip,istatistik=ist,kural=KURAL,oneriler=oneriler,
            fiyatlar=fiyatlar,kagit={s:{**{x:k[x] for x in ('t','tur','K','vade','tarih','giris')},**k.get('son',{})} for s,k in T['acik'].items()},kayit=kayit)
     json.dump(J,open(os.path.join(OUT,'opsiyon.json'),'w'),ensure_ascii=False)
     print('opsiyon:',len(oneriler),'öneri,',len(T['acik']),'takipte; dip aktif' if dip['aktif'] else '')

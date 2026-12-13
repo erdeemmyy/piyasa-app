@@ -88,7 +88,8 @@ Eklenenler:
   (tut / kademeli sat / kademeli al) ve güncel risk puanı.
 
 ## Diğer kolların dosyalarına dokunulan yerler (Koordinatör ve ilgili kollar için)
-- `engine/run_all.sh` (Motor): profil.py satırından sonra `python opsiyon/oneri.py ../docs/data || echo ...`; git add listesine `opsiyon/takip.json`.
+- `engine/run_all.sh` (Motor): `python opsiyon/oneri.py ../docs/data || echo ...` artık EN BAŞTA (CUT satırından hemen sonra, `mkdir -p ../docs/data` ile). Neden: 96'nın tam analizinde (run 49124322644) Yahoo crumb isteği 429 aldı, opsiyon zincirleri boş döndü, 0 öneri çıktı. Git add listesine `opsiyon/takip.json`.
+- oneri.py: boş zincirde 15 sn ve 45 sn bekleyip yeniden dener; atlananları sayıp log'a yazar (`opsiyon adaylar … sayac …`); en çok 24 geçerli adayda durur; o gün hiç zincir gelmezse son geçerli öneriler tarihiyle gösterilir (sayfada not çıkar).
 - `docs/app.js` (Tasarım): APPV 95→96; Özet sayfasına "Opsiyon → Öneriler" bölümü (ABD/Genel); `data-goops` bağlama; render'da `view==='opsiyon'`;
   MOREV'e 'opsiyon'; eski Daha fazla listesine satır (menü artık alt çubukta yok).
 - `docs/index.html`: `opsiyon.js` script satırı. `docs/sw.js`: önbellek pf-v96 ve SHELL'e opsiyon.js.
