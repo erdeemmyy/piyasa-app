@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 71 · Davet (2026-12-13)
+- **Üyelik:** Ayarlar → Üyeler'de "Kayıt için davet kodu gerekli" anahtarı ve "Davet kodu üret" düğmesi (XXX-XXX, paylaş). Açılınca yeni kayıt yalnız tek kişilik kodla olur, kodu olan onay beklemeden girer. Anahtar varsayılan kapalı; mevcut üyeler ve sahip etkilenmez.
+
 ## 70 · Tek Telefon (2026-12-13)
 - **Üyelik:** Ayarlar → Üyeler'de "Her üyelik tek telefonda" anahtarı. Açılınca her üye son kullandığı telefona bağlanır; aynı üyelikle başka telefondan girilirse o telefon bekler, yönetici "Yeni telefona taşı" ile izin verir. Anahtar varsayılan kapalı, açılana kadar hiçbir şey değişmez. iPhone'da Safari ile ana ekran uygulaması ayrı telefon sayılır.
 
