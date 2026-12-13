@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 81 · BIST Kalite (2026-12-13)
+- **BIST uzun vade:** Liste artık BIST'e özgü kalite skoruyla seçiliyor, alım kademesi şartı yok (17 yıllık sınamaya dayanıyor). Canlı veriyle deneme listesi 17 hisse. Düzenli sınamada kalite seçimi likit BIST'in gerisine düşerse eski kurala dönülecek.
+
 ## 80 · Kademesiz (2026-12-13)
 - **ABD uzun vade:** "Fiyat alım kademesinde olsun" şartı kaldırıldı (kullanıcı kararı). Temel skoru 70 ve üstü, trendi sağlam hisse listeye hemen girer; A1–A3 kademeleri kademeli alım seviyesi olarak görünmeye devam eder. Sınamada şartsız hal iki dönemde de daha çok kazandırdı.
 
