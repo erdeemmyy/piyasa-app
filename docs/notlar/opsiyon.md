@@ -145,3 +145,7 @@ Eklenenler:
 - Put eğimi: 2019-22 etkisiz, 2023-26 teorinin tersi (dik eğim daha iyi, t −3,4). Tutarsız, GEÇMEDİ.
 - Goyal-Saretto gerçek bid/ask, 83 ay: orta fiyat +%11,8/ay (t 3,0) ama gerçek dolum −%3,8/ay. GEÇMEDİ.
 - Sıradaki fikir: Vasquez vade yapısı (volatility_history'de farklı vadeli IV varsa), Cboe tarzı sistematik prim satışı ETF'lerde (BXM/PUT) gerçek fiyatla.
+
+## 14 Ara 00:00 UTC · OI kaydı analizden ayrıldı
+- 13 Ara akşam iki Piyasa çalışmasında (49166054788, 49168086560) analiz sonundaki maxpain.py 106/106 hata verdi (Yahoo kısıtlaması; başta çalışan oneri.py sorunsuz: 12 öneri + 6 ucuz).
+- Çözüm: run_all.sh'tan maxpain satırı çıkarıldı; .github/workflows/opsiyon-oi.yml ayrı iş akışı (hafta içi 13:30 UTC = 16:30 TR, kendi eşzamanlılık grubu, bot olarak engine/opsiyon/veri/maxpain.csv.gz commit eder, 4 kez pull --rebase --autostash -X ours + push dener). maxpain.py artık oneri.opsiyonlar ile 429'da bekleyip yeniden deniyor ve ilk 3 hatayı yazdırıyor. Bulutta deneme: 224 satır, 0 hata.
