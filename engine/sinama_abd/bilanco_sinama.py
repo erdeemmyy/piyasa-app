@@ -54,6 +54,7 @@ def beklenti(s,dd,atrp):
     m6=float(dd.Close.iloc[-1]/dd.Close.iloc[-127]-1) if len(dd)>127 else None
     if m6 is not None and m6<0: e+=ETKEN['m6neg']
     elif m6 is not None and m6>0.2: e+=ETKEN['m6yuk']
+    if abs(s['entry']-s['stop'])/s['entry']>=0.07: e+=ETKEN['stopgenis']   # app_build: aylık pencerede 'geniş stop' etkeni
     if 2<atrp<=3: e+=ETKEN['atr23']
     return e,next(b[1] for b in BANT if e>=b[0])
 

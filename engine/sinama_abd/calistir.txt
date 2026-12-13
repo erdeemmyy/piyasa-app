@@ -1,1 +1,0 @@
-formasyon_sinama.py

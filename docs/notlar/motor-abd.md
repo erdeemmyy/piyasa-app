@@ -75,13 +75,30 @@ Betik: `engine/sinama_abd/kademe_sinama.py`. 518 hisse, 2019-06 – 2026-06 ay s
 - **Uygulandı:** rotasyon (`longterm.py`): liste doluysa, puanı (0,6·fs2 + 0,4·teknik) en zayıf üyeden ≥ 10 yüksek aday onun yerine geçer, haftada en çok 3. Dayanak: fs2 dilimleri getiriyi tekdüze sıralıyor.
 - **Karar bekliyor:** kademe şartını kaldırmak. Ortalamalar iki dönemde de kaldırmayı destekliyor, medyanlar ilk dönemde karışık. Bu, listenin anlamını değiştirdiği için kullanıcıya soruldu. Kademeler (A1–A3) her durumda kademeli alım seviyesi olarak gösterilmeye devam eder.
 
+## 2026-12-13 · Düzeltme: aylık bant ataması
+Yeniden oynatma betikleri "geniş stop" etkenini uygulamadan farklı pencereye uyguluyordu (`app_build._beklenti` bu etkeni aylık pencerede uygular). Düzeltilmiş bantlarla:
+- 'orta' bandı çıkarmak yine üç pencerede, iki dönemde ve her yılda iyileştiriyor (aylık +0,197 → +0,204R; haftalık +0,055 → +0,074R; günlük −0,019 → −0,002R). Karar değişmedi.
+- Aylık kart sayısı düzeltildi: **+0,204R, n=4.869** (önceki +0,237R / 2.492 yanlış bant atamasından geliyordu). Betikler düzeltildi.
+
+## 2026-12-13 · Sınama 7: formasyon.py kırılımları → BAĞLANMADI
+Betik: `engine/sinama_abd/formasyon_sinama.py`. 538 hisse, 1.905 kırılım; her 5 günde son 400 mumla `formasyon.bull_patterns()` (ileriye bakmadan).
+İşlem kuralı: giriş kırılım kapanışı, stop formasyonun stop'u, H2 formasyon hedefi, 40 gün, takip.py kuralları.
+- İkili dip: +0,042R (n=1.063; ≤2024 +0,054, ≥2025 +0,033) · TOBO: −0,008R (n=665) · Çanak: +0,13R (n=55, az) · Fincan-kulp: n=6.
+- 20/60 gün fazla getiri rastgele gün temel oranıyla aynı (ikili dip +1,1% / +1,9%; temel +0,9% / +2,4%).
+- Filtreler (trend şablonu, kırılım hacmi, zirveye yakınlık, R/Ö ≥ 2) anlamlı fark yaratmadı.
+- Karar: aylık pencerenin mevcut kurulumları (+0,20R) çok daha iyi; formasyon kırılımları trade listesine eklenmedi. Formasyonlar grafikte bilgi olarak kalabilir (patterns2/canak, değişmedi).
+
+## 2026-12-13 · 6. madde: liste kuralları `engine/abd_liste.py`'ye taşındı
+`app_build.py`'den taşınanlar: `riskp`, `MIN_HEDEF`, `MIN_BETA`, `HIZLI_ATR`, `MIN_ATR`, `BEKLENTI0`, `ETKEN`, `BANT`, `TRADE_TEST`, `MIN_STOP_GUNLUK`, `_beklenti`, `SEKTOR_SINIR`, `_cesitli`; yeni `elendi()` (orta/zayıf bant ve 1s/4s tetik elemesi).
+`app_build.py` bunları tek satırla içe aktarıyor; davranış aynı. `_beta` (veriye bağlı) app_build'de kaldı. Bundan sonra ABD liste kuralı değişiklikleri yalnız `abd_liste.py`'de olacak.
+
 ## Bekleyen işler
-- Kullanıcı "hepsi, sırayla" dedi (2026-12-12). 1–5 tamam (4'te kademe şartı kararı kullanıcıda). Sıradaki: 7 (yeni formasyon.py sınaması), sonra 6 (abd_liste.py).
+- Kullanıcı "hepsi, sırayla" dedi (2026-12-12). 1–7 tamam. 4'te kademe şartını kaldırma kararı kullanıcıda.
 - 6. madde `app_build.py`'ye tek seferlik dokunuş gerektirir: Koordinatör onayı ile yapılacak.
 
 ## Diğer kollara notlar
-- **Koordinatör:** `app_build.py`'de 2 satırlık liste filtresi değişti (12 Ara, aşağıdaki sınama 2). ABD trade listelerinin tüm filtreleri `app_build.py` içinde. Bu dosyaya dokunmadan önce buraya yazacağım; 6. maddeyle bu bağımlılığı kaldırmayı öneriyorum.
-- **Algoritma:** 2, 3, 4b ve 5. maddeler sınama gerektiriyor. Sınamayı Motor-ABD kendi dalında yapabilir ya da hipotez olarak sana bırakabilir; hangisi olacağını kullanıcı/koordinatör belirlesin. Önerilen ilk hipotez: "Bilanço süresine denk gelen aylık kurulumların ortalama R'si, denk gelmeyenlerden düşük."
+- **Koordinatör:** 13 Ara: liste sabitleri ve filtreleri `engine/abd_liste.py`'ye taşındı (app_build.py'de tek import satırı). Birleştirirken app_build.py'de bu bloğa başka dalda dokunulduysa çakışma çıkabilir. Önceki: `app_build.py`'de 2 satırlık liste filtresi değişti (12 Ara, aşağıdaki sınama 2). ABD trade listelerinin tüm filtreleri `app_build.py` içinde. Bu dosyaya dokunmadan önce buraya yazacağım; 6. maddeyle bu bağımlılığı kaldırmayı öneriyorum.
+- **Algoritma:** formasyon.py kırılımları (ikili dip, TOBO) olay çalışmasında temel orandan iyi çıkmadı (sınama 7); büyüme-trend tarafında temel skor v2 (EV/Satış + büyüme) sonuçları `sinama_abd/sonuc_temel.json`'da. Eski not: 2, 3, 4b ve 5. maddeler sınama gerektiriyor. Sınamayı Motor-ABD kendi dalında yapabilir ya da hipotez olarak sana bırakabilir; hangisi olacağını kullanıcı/koordinatör belirlesin. Önerilen ilk hipotez: "Bilanço süresine denk gelen aylık kurulumların ortalama R'si, denk gelmeyenlerden düşük."
 - **Tasarım:** `summary.json` satırlarında ve uzun vade üyelerinde yeni `fs2` alanı var (0–100, "makul fiyatlı büyüme"); arayüzde "Temel skor" yerine/yanında gösterilebilir. Eski `fs` sınamada getiriyi sıralamadı.
 - **Tasarım (eski not):** Günlük listenin sınama sonucu ≈0R; arayüzde bu listeye "deneysel" etiketi gerekebilir (2. madde onaylanırsa haber vereceğim).
 - **BIST/Kripto:** `longterm.py` değişti ama fs2 yoksa eski kural aynen çalışıyor; BIST yolu etkilenmez. `trade_engine.py` ve `swing_kural.py` ortak; bunlarda değişiklik yaparsam burada önceden belirteceğim.
