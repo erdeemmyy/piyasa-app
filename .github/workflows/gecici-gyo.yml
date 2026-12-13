@@ -2,7 +2,7 @@ name: Gecici GYO kesif
 on:
   push:
     branches: [kol/motor-bist-kripto]
-    paths: ['.github/workflows/gecici-gyo.yml','engine/arastirma/gyo_*.py','engine/bist_temel_sinama.py']
+    paths: ['.github/workflows/gecici-gyo.yml','engine/arastirma/lt_bist_kalite.py','engine/longterm_bist.py']
 jobs:
   t:
     runs-on: ubuntu-latest
@@ -12,13 +12,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q yfinance pandas numpy requests
-      - run: python engine/arastirma/gyo_analiz.py
-      - run: cd engine && python bist_temel_sinama.py arastirma/isy_mali_gyo.csv | sed -n '/Tam yıllar/,$p'
-      - run: |
-          cd engine && python - <<'P'
-          import pandas as pd
-          A=pd.read_csv('bist_temel_sinama_aday.csv'); y=A.yil.max(); d=A[(A.yil==y)&A.gyo]
-          for c in ('kal','kal_cek','kal_cek_ayri','kal_cek_nav'):
-              q=A[A.yil==y][c].quantile(0.8); print(y,c,'seçilen GYO:',sorted(d[(d[c]>=q)&d.trend].t.str[:-3]))
-          print(d[['t','roe','roec','om','ocfe','fcfa','de','bp','yagp','trend','kal','kal_cek']].round(3).sort_values('kal_cek',ascending=False).to_string(index=False))
-          P
+      - run: python engine/arastirma/lt_bist_kalite.py
