@@ -1,3 +1,5 @@
+> **ORGANİZASYON DEĞİŞTİ (2026-12-13, Direktör):** `kol/koordinator` dalındaki `docs/notlar/README.md` ve `docs/notlar/mudurluk-motor.md` dosyalarını oku (main'e girene kadar `git show origin/kol/koordinator:docs/notlar/README.md`). Bundan sonra yalnız README, kendi müdürlük dosyan ve bu notu oku. Bu notu ~60 satıra indir, eski kısımları `docs/notlar/arsiv/uzun-vade.md` dosyasına taşı ve bu kutuyu sil.
+
 # Uzun vade kolu (kol/uzun-vade)
 
 İstek (erdem, 13 Ara 2026): teknik analizde 20–40 yıllık grafiklere de bakılsın; oralarda büyük çanak / fincan–kulp
