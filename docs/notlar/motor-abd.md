@@ -119,3 +119,11 @@ Kullanıcı: "Hangi yöntem bana daha çok para kazandıracaksa onu seçelim" �
 - ABD ekleme koşulu: fs2 ≥ 70, fiyat ≥ 0,85 × SMA200, tamamlanmış ayı formasyonu yok, en az bir alım kademesi var. A1–A3 kaydedilip kademeli alım seviyesi olarak gösterilmeye devam eder.
 - Dayanak (sınama 4): şartsız +16,7 / +32,6 puan, şartlı +13,5 / +22,9 (12 ay SPY'ye göre ortalama fazla getiri, ≤2022 / ≥2023).
 - **BIST/Kripto'ya not:** aynı şartı BIST için kaldıracaksanız `longterm.py`'ye dokunmanıza gerek yok; `piyasa2.py`'deki `longterm.update(...)` çağrısına `kademe_sart=False` eklemeniz yeterli.
+
+## 2026-12-13 · Sınama 4b: ayı rejiminde kademe şartı geri geliyor → UYGULANDI
+Betik: `engine/sinama_abd/rejim_kademe_sinama.py` (kademe paneli + SPY 200 günlük durumu; 16 ay SPY 200 altı: 2020 Şub–Nis, 2022, 2023 Eki, 2025 Mar–Nis, 2026 Mar).
+12 ay SPY'ye göre fazla getiri (fs2 ≥ 70 + trend):
+- SPY 200 altındaki aylarda şartlı daha iyi: ortalama +33,4 vs +25,3 (≤2022 +25,8 vs +20,6; ≥2023 +69,0 vs +51,4), medyan +1,3 vs −3,0, geride kalan %49 vs %54, en kötü %5 −49 vs −53. 2020'de şartsız daha iyiydi (tek istisna).
+- Birleşik kural (ayıda şartlı, değilse şartsız): ortalama +25,3 (şartsız +24,7), medyan +0,1 (−0,8); iki dönemde eşit ya da daha iyi, 2022 girişleri +19,6 (şartsız +13,0).
+- Uygulama: `app_build.py` → `longterm.update(..., kademe_sart=(REJ['spy200'] is False))`. Kullanıcının "düşüşlerde daha mı çok kaybediyorum" sorusuna yanıt olarak düşüş tarafını iyileştiriyor.
+- Uyarı: ayı ayı sayısı az (212 gözlem); kural gece sınamalarıyla izlenmeli.

@@ -13,7 +13,7 @@ def _num(v): return None if v is None or (isinstance(v,float) and np.isnan(v)) e
 def _fs2(r): return _num(r.get('fs2')) if r.get('fs2') is not None else None
 def update(R,EXT,today=None,force=False,maxn=25,kademe_sart=True):
     """kademe_sart=False: fiyatın alım kademesinde olması aranmaz (A1–A3 yine kaydedilir ve kademeli alım seviyesi olarak gösterilir).
-    ABD (app_build.py) False geçer: sınamada şartsız hal iki dönemde de daha çok kazandırdı (sinama_abd/kademe_sinama.py), kullanıcı onayı 13 Ara 2026."""
+    ABD (app_build.py) SPY 200 günlük ortalamanın üstündeyken False, altındayken True geçer (sinama_abd/kademe_sinama.py + rejim_kademe_sinama.py; kullanıcı onayı 13 Ara 2026)."""
     L=load(); today=today or dt.date.today().isoformat(); M=L['members']
     # 1) çıkarma kontrolü (her çalışma)
     for t in list(M):
