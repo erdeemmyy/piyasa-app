@@ -105,3 +105,10 @@ Betik: `engine/sinama_abd/formasyon_sinama.py`. 538 hisse, 1.905 kırılım; her
 
 ## 2026-12-13 · Hata ve ders
 c8fd21a'da `app_build.py` satır 46'ya eklediğim yorum aynı satırdaki `a=...; mt=...` atamalarını yorum içine aldı → 72 sürümünde NameError. Koordinatör main'de düzeltti (2665688); dal main ile birleştirildi. Bundan sonra her motor değişikliğinden önce `pyflakes` ile tanımsız ad kontrolü yapıyorum.
+
+## 2026-12-13 · Fırsat rejiminde short listesi kapatıldı (çelişki düzeltmesi)
+Çelişki tarama kolunun bulgusu: swing satırı "Fırsat rejimi … short yok" diyor, short listesinde ise kurulum vardı.
+Hisse short'ları zaten listede değil; görünenler makro (SPY, QQQ, GLD, SLV, BTC) short'larıydı. Metindeki kural kullanıcının swing raporundan geliyor, niyet açık.
+- `abd_liste.short_acik(REJ)`: rejim 'firsat' ise False. `app_build.py` TR kurulurken short listesi bu durumda boş.
+- Getiri etkisi: makro short'ları hiç sınanmadı (hisse short'ları −0,14R); örnek çok az olduğu için ayrı sınama yapılmadı, kural metne uyduruldu.
+- **Tasarım'a not:** short listesi boşken arayüz "hisselerde açığa satış kaldırıldı" metnini gösteriyor; fırsat rejiminde "fırsat rejiminde short yok" demesi daha doğru olur (`S.swing.mod==='firsat'`).
