@@ -1,5 +1,4 @@
 {
-"abd:firsat-short": "2026-12-13",
 "abd:appver": "2026-12-13",
 "abd:rozet:DASH": "2026-12-13",
 "abd:rozet:LEU": "2026-12-13",
@@ -8,13 +7,6 @@
 "bist:rozet:ARTMS.IS": "2026-12-13",
 "bist:rozet:KTLEV.IS": "2026-12-13",
 "bist:rozet:INFO.IS": "2026-12-13",
-"kripto:baslik-olumlu-kapi-kapali": "2026-12-13",
-"kripto:rozet:DYM-USD": "2026-12-13",
-"kripto:rozet:DOT-USD": "2026-12-13",
-"kripto:rozet:LQTY-USD": "2026-12-13",
-"genel:abd-karar-farkli": "2026-12-13",
-"abd:aciklama-gosterge": "2026-12-13",
-"bist:en-us-stocks:aylik": "2026-12-13",
-"kripto:en-us-stocks:aylik": "2026-12-13",
-"en-turkce-kalan": "2026-12-13"
+"en-turkce-kalan": "2026-12-13",
+"kripto:rozet:NOM38464-USD": "2026-12-13"
 }
