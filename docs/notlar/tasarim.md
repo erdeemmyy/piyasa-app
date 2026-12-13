@@ -23,6 +23,14 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
   Yerinde güncellemeler (ayar, portföy formu, alarm, üyelik) artık sayfayı başa zıplatmıyor: render(true).
   "Hareketi azalt" açık telefonlarda animasyon yok.
 
+- 2026-12-13 gece: Gelişmiş grafik: hisse sayfası ve Analiz'de "⛶ Gelişmiş grafik" → tam ekran TradingView Advanced Chart
+  widget'ı (ücretsiz, hesap yok; 80+ gösterge, 100+ çizim; çizimler kalıcı değil). CSP: script-src s3.tradingview.com,
+  frame-src tradingview-widget.com / s.tradingview.com / www.tradingview.com. tvSym() sembol eşlemesi (BIST:, CRYPTO:…USD, vadeli).
+  Bulut oturumundan TradingView'e erişilemedi: gerçek telefonda bakılmalı.
+- Çelişki düzeltmeleri (canlı 101 taraması 1, 5, 7, 9): hisse sayfası ve arama satırı birincil() ile listedeki kararı gösterir
+  (diğerleri "Başka zaman ufkunda"), EN "%23," ve ay adları, 'Not' yalnız tek başına "Rating", swing satırı/Riskli nedenleri/
+  uzun vade kayıtları/portföy EN, −0,00R ve −0,0% yok.
+
 ## Bekleyen işler
 - BIST haberlerinde kaynak "KAP / Google Haberler" + KAP rozeti (müdürlük listesi 3).
 - (4) Piyasa geçişinde sayfa yeniden yükleniyor (MK sabiti her yerde; büyük iş).
