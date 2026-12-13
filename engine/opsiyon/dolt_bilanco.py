@@ -41,7 +41,7 @@ def olay(e):
         rec.update(ok=1,exp=ex,K=K,c0b=a.bid.iloc[0],c0a=a.ask.iloc[0],p0b=b.bid.iloc[0],p0a=b.ask.iloc[0],
                    c1b=c_.bid.iloc[0],c1a=c_.ask.iloc[0],p1b=d_.bid.iloc[0],p1a=d_.ask.iloc[0])
     return rec
-def main(sure=40*60):
+def main(sure=int(os.environ.get('SURE_DK','40'))*60):
     from concurrent.futures import ThreadPoolExecutor
     t0=time.time(); p=os.path.join(V,'bilanco_zincir.csv.gz')
     E=pd.read_csv(os.path.join(V,'earnings.csv.gz'),parse_dates=['date']).dropna(subset=['date'])
@@ -50,10 +50,11 @@ def main(sure=40*60):
     bitti=set(zip(eski.t,eski.edate)) if len(eski) else set()
     is_=[e for _,e in E.sort_values('date',ascending=False).iterrows() if (e.t,str(e.date.date())) not in bitti]
     print('kalan',len(is_),flush=True); out=[]
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(int(os.environ.get('PARALEL','12'))) as ex:
         for i in range(0,len(is_),60):
             if time.time()-t0>sure: print('süre doldu'); break
             out+=list(ex.map(olay,is_[i:i+60])); print(len(out),flush=True)
+            if len(out)%300==0: pd.concat([eski,pd.DataFrame(out)]).to_csv(p,index=False)
     df=pd.concat([eski,pd.DataFrame(out)]); df.to_csv(p,index=False)
     print('toplam',len(df),'tamam',int(df.ok.sum()))
 if __name__=='__main__': main()

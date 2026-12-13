@@ -10,7 +10,7 @@ concurrency: {group: opsiyon-veri, cancel-in-progress: false}
 jobs:
   cek:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with: {ref: kol/opsiyon}
@@ -19,6 +19,7 @@ jobs:
       - run: pip install -q pandas requests
       - run: python engine/opsiyon/dolt_cek.py
       - run: python engine/opsiyon/dolt_bilanco.py
+        env: {SURE_DK: '240', PARALEL: '12'}
       - name: Kaydet
         run: |
           git config user.name "opsiyon-bot"; git config user.email "actions@users.noreply.github.com"
