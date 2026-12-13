@@ -574,7 +574,7 @@ function go(v,dir){{const vv=$('#view');if(vv)vv.classList.remove('grafiksiz')}i
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v)); $('#gear').onclick=()=>go('settings');if($('#pen'))$('#pen').onclick=()=>go('draw');
 // ---------- detay sayfaları ----------
 let candle=null,lastBar=null,curD=null;
-function shell(){$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</button><div id="dh"></div><div id="dtbslot"></div><div id="tfb" class="tfb"></div><div id="tfv"></div><div id="chart"></div><button class="chdet" id="chdet"></button><div class="dbtn"><button class="btn" id="pfa">＋ Portföye ekle</button><button class="btn sec" id="godw">${(typeof LANG!=='undefined'&&LANG==='en')?'✎ Draw':'✎ Üstüne çiz'}</button></div><div id="dbody" class="empty">yükleniyor…</div>`;gecis('fi');$('#bk2').onclick=()=>{const ly=store.get('ly',null);go(store.get('view2','home'));if(ly&&ly.v===view)requestAnimationFrame(()=>window.scrollTo(0,ly.y))};$('#godw').onclick=()=>{store.set(DWK,detail.t);if(detail.tf)store.set('dwTF',detail.tf);go('draw')};window.scrollTo(0,0)}
+function shell(){$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</button><div id="dh"></div><div id="dtbslot"></div><div id="tfb" class="tfb"></div><div id="tfv"></div><div id="chart"></div><div class="chrow"><span id="tvslot"></span><button class="chdet" id="chdet"></button></div><div class="dbtn"><button class="btn" id="pfa">＋ Portföye ekle</button><button class="btn sec" id="godw">${(typeof LANG!=='undefined'&&LANG==='en')?'✎ Draw':'✎ Üstüne çiz'}</button></div><div id="dbody" class="empty">yükleniyor…</div>`;gecis('fi');$('#bk2').onclick=()=>{const ly=store.get('ly',null);go(store.get('view2','home'));if(ly&&ly.v===view)requestAnimationFrame(()=>window.scrollTo(0,ly.y))};$('#godw').onclick=()=>{store.set(DWK,detail.t);if(detail.tf)store.set('dwTF',detail.tf);go('draw')};window.scrollTo(0,0)}
 async function openTrade(w,s,rs){if(!detail)store.set('ly',{v:view,y:window.scrollY});detail={kind:'trade',t:s.t,w,s,def:{gunluk:'h1',haftalik:'h4',aylik:'d'}[w]};store.set('det',{kind:'trade',t:s.t,w,side:s.side});shell();pfButton();head();resub();
   try{curD=await (await fetch(`${DBT(s.t)}tf/${w}_${encodeURIComponent(s.t)}.json?`+S.built)).json()}catch(e){$('#dbody').textContent='Grafik verisi yok';return}
   detail.base={D:curD,spec:{lines:curD.spec?.lines||[],markers:curD.spec?.markers||[],levels:[...(curD.spec?.levels||[]),{price:s.entry,color:'#3B82F6',title:s.pending?'Tetik':'Giriş'},{price:s.stop,color:'#EF4444',title:'Stop'},{price:s.t1,color:'#22C55E',title:'H1'},{price:s.t2,color:'#22C55E',title:'H2',dashed:false}]}};draw(detail.base.D,detail.base.spec);tfBar();if(rs&&rs.tf&&rs.tf!==detail.def)setTF(rs.tf);
@@ -684,7 +684,7 @@ function draw(D,spec){draw.last=[D,spec];const det=store.get('chartDet',false);c
   if(det){const rs=ch.addSeries(L.LineSeries,{color:'#A78BFA',lineWidth:1.4,priceLineVisible:false},2);rs.setData(ser('RSI'));[70,30].forEach(p=>rs.createPriceLine({price:p,color:'#475569',lineWidth:1,lineStyle:2,axisLabelVisible:false}));
   const hi=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false},3);hi.setData((D.ind.HIST||[]).map((v,i)=>v==null?null:{time:times[i],value:v,color:v>=0?'#22AB94':'#F23645'}).filter(Boolean));line(ser('MACD'),'#3B82F6',1.1,false,false,3);line(ser('SIG'),'#F97316',1.1,false,false,3)}
   const ps=ch.panes();(det?[5,1,1.3,1.3]:[6,1]).forEach((f,i)=>ps[i]&&ps[i].setStretchFactor&&ps[i].setStretchFactor(f));ch.timeScale().fitContent();if(detail&&LIVE[detail.t])liveCandle(LIVE[detail.t].p)}
-function chBtn(){const b=$('#chdet');if(!b)return;b.style.display='';const det=store.get('chartDet',false),EN=(typeof LANG!=='undefined'&&LANG==='en');b.textContent=det?(EN?'Simple chart':'Sade grafik'):(EN?'Detailed (RSI, MACD, all levels)':'Detaylı (RSI, MACD, tüm seviyeler)');b.onclick=()=>{store.set('chartDet',!store.get('chartDet',false));if(draw.last)draw(...draw.last)}}
+function chBtn(){const ts=$('#tvslot');if(ts&&detail&&!ts.firstChild){ts.innerHTML=tvBtnHTML('tvgo');$('#tvgo').onclick=()=>tvAc(detail.t,detail.tf||detail.def)}const b=$('#chdet');if(!b)return;b.style.display='';const det=store.get('chartDet',false),EN=(typeof LANG!=='undefined'&&LANG==='en');b.textContent=det?(EN?'Simple chart':'Sade grafik'):(EN?'Detailed (RSI, MACD, all levels)':'Detaylı (RSI, MACD, tüm seviyeler)');b.onclick=()=>{store.set('chartDet',!store.get('chartDet',false));if(draw.last)draw(...draw.last)}}
 function liveCandle(p){if(!candle||!lastBar)return;const b={...lastBar,close:p,high:Math.max(lastBar.high,p),low:Math.min(lastBar.low,p)};try{candle.update(b)}catch(e){}}
 // ---------- kaldığı yerden devam ----------
 let resumed=false;
@@ -770,7 +770,7 @@ function dwHTML(){const t=store.get(DWK,MK==='bist'?'THYAO.IS':MK==='kripto'?'BT
   <div id="dwpanel" class="dwpanel" hidden></div>
   <button id="dwrun" class="btn${algo?' sec':''}" style="margin:0 0 10px">${algo?L('Algoritma analizini gizle','Hide the algorithm analysis'):L('⚡ Teknik analiz yap','⚡ Run technical analysis')}</button>
   <div id="dwnow"></div>
-  <div class="tfb" id="dwtf">${TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===tf?'on':''}">${tfLab(x)}</button>`).join('')}</div>
+  ${tvBtnHTML('dwtv')}<div class="tfb" id="dwtf">${TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===tf?'on':''}">${tfLab(x)}</button>`).join('')}</div>
   <div class="dwtools" id="dwtools">${DWT.map(x=>`<button data-tool="${x[0]}">${L(x[1],x[2])}</button>`).join('')}</div>
   <div id="dwhint" class="dwhint"></div>
   <div id="dwwrap"><div id="dwchart"></div><svg id="dwsvg"></svg></div>
@@ -870,7 +870,7 @@ function dwPanel(){const pn=$('#dwpanel');if(!pn)return;const EN=dwEN(),L=(a,b)=
     lst.innerHTML=`<div class="note" style="margin:0 0 4px">${N.toLocaleString(LOC)} ${L('sembol','symbols')}${ALLX?'':L(' · tüm piyasa yükleniyor…',' · loading whole market…')}${N>150?L(' · ilk 150 gösteriliyor, aramayı daralt',' · showing first 150, narrow the search'):''}</div>`+(show.map(x=>`<button class="pkr" data-pk="${esc(x[0])}"><b>${esc(x[0])}</b><span>${esc(x[1]||'')}</span><i>${x[6]===0?L('analiz yok','no analysis'):esc(x[5]||'')}</i></button>`).join('')||(v?`<button class="pkr" data-pk="${esc(v.replace(/[^A-Z0-9.\-]/g,''))}"><b>${esc(v)}</b><span>${L('listede yok, yine de aç','not in the list, open anyway')}</span><i></i></button>`:''));
     lst.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{store.set(DWK,b.dataset.pk);store.set('dwAlgo',false);DW.tool=null;render(true)})};
   q.oninput=fill;chips();fill();if(!ALLX)allxLoad().then(()=>{if($('#dwlist')===lst){build();chips();fill()}})}
-function dwInit(){
+function dwInit(){{const b=$('#dwtv');if(b)b.onclick=()=>tvAc(store.get(DWK,MK==='bist'?'THYAO.IS':MK==='kripto'?'BTC-USD':'QQQ'),store.get('dwTF','d'))}
   $('#dwpick').onclick=()=>{const pn=$('#dwpanel');pn.hidden=!pn.hidden;if(!pn.hidden){dwPanel();pn.scrollIntoView({block:'nearest'})}};
   $('#dwrun').onclick=()=>{const on=!store.get('dwAlgo',false),EN=dwEN(),b=$('#dwrun');store.set('dwAlgo',on);b.classList.toggle('sec',on);b.textContent=on?(EN?'Hide the algorithm analysis':'Algoritma analizini gizle'):(EN?'⚡ Run technical analysis':'⚡ Teknik analiz yap');dwOpen().then(()=>{if(on&&$('#dwnow'))$('#dwnow').scrollIntoView({block:'nearest',behavior:'smooth'})})};
   document.querySelectorAll('#dwtf button').forEach(b=>b.onclick=()=>{store.set('dwTF',b.dataset.tf);document.querySelectorAll('#dwtf button').forEach(x=>x.classList.toggle('on',x===b));DW.pts=[];dwOpen()});
@@ -1238,3 +1238,22 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!(e.target.clos
   const q=()=>{if(!raf)raf=requestAnimationFrame(fix)};
   vv.addEventListener('resize',q);vv.addEventListener('scroll',q);window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);
   window.addEventListener('orientationchange',()=>setTimeout(q,300));document.addEventListener('visibilitychange',q);document.addEventListener('focusout',()=>setTimeout(q,350));q()})();
+// ---------- Gelişmiş grafik (TradingView ücretsiz Advanced Chart widget'ı) ----------
+// Hisse sayfasındaki sade grafik aynen kalır; bu ekran tam ekran açılır: 80+ gösterge, 100+ çizim aracı, TradingView verisi.
+// Hesap gerekmez. Çizimler TradingView'de kalıcı değildir (kalıcı çizim: Analiz sekmesi).
+function tvSym(t){t=String(t||'');const F={'^GSPC':'SP:SPX','^IXIC':'NASDAQ:IXIC','^NDX':'NASDAQ:NDX','^DJI':'DJ:DJI','^VIX':'CBOE:VIX','^RUT':'TVC:RUT','^TNX':'TVC:US10Y','DX-Y.NYB':'TVC:DXY','GC=F':'COMEX:GC1!','SI=F':'COMEX:SI1!','HG=F':'COMEX:HG1!','CL=F':'NYMEX:CL1!','BZ=F':'NYMEX:BB1!','NG=F':'NYMEX:NG1!','XU100.IS':'BIST:XU100','XU030.IS':'BIST:XU030','XBANK.IS':'BIST:XBANK'};
+  if(F[t])return F[t];if(/\.IS$/.test(t))return 'BIST:'+t.slice(0,-3);if(/-USD$/.test(t))return 'CRYPTO:'+t.slice(0,-4)+'USD';if(/=X$/.test(t))return 'FX_IDC:'+t.slice(0,-2);return t.replace(/^\^/,'').replace('-','.')}
+const TVI={m15:'15',h1:'60',h4:'240',d:'D',w:'W',mo:'M',uv:'M'};
+function tvAc(t,tf){const EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(a,b)=>EN?b:a;let o=document.getElementById('tvfs');if(o)o.remove();
+  o=document.createElement('div');o.id='tvfs';o.className='tvfs';
+  o.innerHTML=`<div class="tvbar"><b>${esc(t)}</b><small>${L('Gelişmiş grafik · TradingView verisi','Advanced chart · TradingView data')}</small><button id="tvx" aria-label="${L('Kapat','Close')}">✕</button></div><div class="tradingview-widget-container" id="tvw"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div></div><div class="tvnot">${L('Göstergeler: üstteki ƒx · Çizim: soldaki araçlar (telefonu yan çevirirsen daha rahat) · Çizimler kaydedilmez; kalıcı çizim için Analiz sekmesi.','Indicators: ƒx at the top · Drawing: tools on the left (rotate the phone for more room) · Drawings are not saved; use the Analysis tab for saved drawings.')}</div>`;
+  document.body.appendChild(o);document.documentElement.classList.add('tvacik');
+  const cfg={autosize:true,symbol:tvSym(t),interval:TVI[tf]||'D',timezone:'Europe/Istanbul',theme:document.documentElement.dataset.theme==='light'?'light':'dark',style:'1',locale:EN?'en':'tr',
+    allow_symbol_change:true,hide_side_toolbar:false,hide_top_toolbar:false,withdateranges:true,save_image:false,calendar:false,details:false,hotlist:false,support_host:'https://www.tradingview.com'};
+  const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';sc.async=true;sc.type='text/javascript';sc.textContent=JSON.stringify(cfg);
+  sc.onerror=()=>{const w=document.getElementById('tvw');if(w)w.innerHTML=`<div class="empty">${L('TradingView açılamadı. İnternet bağlantını kontrol et.','Could not open TradingView. Check your connection.')}</div>`};
+  document.getElementById('tvw').appendChild(sc);
+  const kapat=()=>{o.remove();document.documentElement.classList.remove('tvacik');window.removeEventListener('popstate',kapat)};
+  document.getElementById('tvx').onclick=()=>{if(history.state&&history.state.tv)history.back();else kapat()};
+  try{history.pushState({tv:1},'');window.addEventListener('popstate',kapat)}catch(e){}}
+function tvBtnHTML(id){const EN=(typeof LANG!=='undefined'&&LANG==='en');return `<button class="tvbtn" id="${id}">⛶ ${EN?'Advanced chart (indicators, drawing)':'Gelişmiş grafik (göstergeler, çizim)'}</button>`}
