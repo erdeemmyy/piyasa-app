@@ -111,3 +111,8 @@ Eklenenler:
 - Sorun: ⚙ (Ayarlar) ekranında Opsiyon girişi YOKTU; tek giriş Özet'teki "Opsiyon" bölümüydü ve o yalnız ABD/Genel piyasa seçiliyken görünüyor. BIST/Kripto seçiliyken uygulamada hiç giriş yoktu (moreHTML alt menüden erişilemiyor).
 - Düzeltme (kol/opsiyon): docs/app.js setHTML başına "Sayfalar" kartı + "◇ Opsiyon önerileri (ABD)" düğmesi (data-goops, piyasadan bağımsız); docs/opsiyon.js sayfa başına "‹ Geri" (Özet'e döner); APPV 99 "Opsiyon Girişi", sw pf-v99. BIST Özet'ine ABD içeriği konmadı (94 · Yerli kuralı).
 - Tarayıcı sınaması (Actions, canlı veriyle): BIST'te ⚙→Opsiyon 12 kart; ABD'de Özet 2 giriş + ⚙ 1; Geri çalışıyor; JS hatası yok.
+
+## 13 Ara 19:10 UTC · Literatür turu 3 (gerçek alış/satış fiyatıyla), veri 2019-05 → 2023-05 (42 ay, ~81 hisse)
+- Put eğimi (Xing-Zhang-Zhao): etki yok, işaret ters (21g LS +%0,07 t 0,07; 63g −%1,1). GEÇMEDİ.
+- Goyal-Saretto (HV12/IV, aylık ATM straddle, uzun ask / kısa bid, vadede içsel değer; sina6.py): orta fiyatla +%12,4/ay (t 2,2), gerçek dolumla −%3,5/ay (2019-21 −7,2, 2022-23 +1,7). Medyan straddle aralığı %8,6. GEÇMEDİ (maliyet kârı yiyor).
+- Call-put IV farkı (Cremers-Weinbaum, hisse sinyali): 21g yüksek-düşük beşli +%1,62/ay t 2,53, isabet %62; 63g +%1,41. Yalnız ilk dönem var → 2023-26 verisi çekiliyor (run 49151053661), ikinci dönemde tutarsa ABD hisse/opsiyon filtresi olarak önerilecek.
