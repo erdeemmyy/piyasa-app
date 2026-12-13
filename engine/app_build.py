@@ -115,10 +115,11 @@ TRADE_TEST=dict(tarih='2026-12-09',n=38095,hisse=535,donem='Ara 2022 – Eki 202
     bant={b[1]:dict(R=b[2],kazan=b[3]) for b in BANT})
 # Pencere bazında sınama (uygulamadaki filtrelerle: en az hedef, zayıf bant yok; yalnızca alım). kazan = maliyet sonrası artıda kapanan işlem oranı.
 #   günlük: 1 saatlik mum, giriş sonrası 3 işlem günü, 219 hisse.  haftalık: 4 saatlik mum, 10 işlem günü, 219 hisse.  aylık: günlük mum, 40 işlem günü, 535 hisse.
+# 13 Ara 2026 Motor-ABD yeniden sınaması (engine/sinama_abd/kisa_sinama.py), uygulamadaki filtrelerle: 'orta'/'zayıf' bant yok, günlük/haftalıkta 'Tetik bekliyor' yok.
 TRADE_TEST['pencere']=dict(
-    gunluk=dict(n=16295,hisse=219,donem='Mar 2024 – Ara 2026',R=-0.003,kazan=0.434,h1=0.256,h2=0.080,stop=0.368,yil={'2024':-0.03,'2025':-0.004,'2026':0.022}),
-    haftalik=dict(n=9484,hisse=219,donem='Ağu 2024 – Kas 2026',R=0.082,kazan=0.462,h1=0.285,h2=0.097,stop=0.369,yil={'2024':-0.017,'2025':0.129,'2026':0.065}),
-    aylik=dict(n=16493,hisse=535,donem='Ara 2022 – Eki 2026',R=0.223,kazan=0.439,h1=0.423,h2=0.218,stop=0.483,yil={'2023':0.155,'2024':0.245,'2025':0.321,'2026':0.151}))
+    gunluk=dict(n=21154,hisse=495,donem='Şub 2024 – Ara 2026',R=-0.002,kazan=0.47,h1=0.218,h2=0.053,stop=0.28,yil={'2024': -0.025, '2025': 0.019, '2026': -0.005}),
+    haftalik=dict(n=16758,hisse=488,donem='Nis 2024 – Kas 2026',R=0.074,kazan=0.489,h1=0.286,h2=0.094,stop=0.342,yil={'2024': 0.033, '2025': 0.12, '2026': 0.048}),
+    aylik=dict(n=2492,hisse=427,donem='Şub 2023 – Eki 2026',R=0.237,kazan=0.511,h1=0.431,h2=0.226,stop=0.427,yil={'2023': 0.194, '2024': 0.202, '2025': 0.332, '2026': 0.187}))
 MIN_STOP_GUNLUK=0.027     # 1 saatlik kurulumlarda stop %2,7'den yakınsa maliyet kazancı yiyor (sınamada üç yılda da ekside)
 def _beklenti(s_,df,dd,atrp,gunluk):
     """Alım kurulumu için sınamaya dayalı beklenen R ve bant."""

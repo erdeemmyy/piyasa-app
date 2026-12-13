@@ -46,10 +46,10 @@ Betik: `engine/sinama_abd/kisa_sinama.py`. 505 hisse, 1 saatlik veri Ara 2024 �
 - Rejim (5. madde): SPY 200 günlük altındayken kurulumlar daha KÖTÜ değil, daha iyi çıktı (haftalık +0,33R, n=1.842; ama yalnız 2025 Nisan ve 2026 Nisan dipleri). Listeyi daraltan rejim filtresi uygulanmadı.
 - Günlük pencerede hiçbir seçenek iki dönemde de artıya geçmedi → günlük liste için "kazanç beklenmez" uyarısı doğru; kaldırılması kullanıcı kararı.
 - `app_build.py` değişikliği (yalnız 2 satır, liste filtresi): `b_[1] in ('zayıf','orta')` ve günlük/haftalıkta `Tetik bekliyor` atlanır.
-- Uygulamadaki "Geçmiş sınamada başarı" kartının sayıları (TRADE_TEST['pencere']) yeni filtreyle yeniden hesaplanıyor (`pencere_yeni` çıktısı), gelince güncellenecek.
+- 13 Ara: "Geçmiş sınamada başarı" kartı (TRADE_TEST['pencere']) yeni filtreli sınamayla güncellendi: günlük −0,002R (n=21.154), haftalık +0,074R (n=16.758), aylık +0,237R (n=2.492, 2023–2026 hepsi artıda).
 
 ## Bekleyen işler
-- Kullanıcı "hepsi, sırayla" dedi (2026-12-12). 2 ve 5 tamam. Sıradaki: TRADE_TEST güncellemesi, sonra 3 (temel skor v2).
+- Kullanıcı "hepsi, sırayla" dedi (2026-12-12). 2 ve 5 tamam, kart güncellendi. Sıradaki: 3 (temel skor v2).
 - 6. madde `app_build.py`'ye tek seferlik dokunuş gerektirir: Koordinatör onayı ile yapılacak.
 
 ## Diğer kollara notlar
