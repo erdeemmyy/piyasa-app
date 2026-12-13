@@ -24,15 +24,18 @@ for mk in ['abd', 'bist', 'kripto']:
     longs = sum(n for x, n in L.items() if x.endswith('.long')); shorts = sum(n for x, n in L.items() if x.endswith('.short'))
     if v.get('ktrend') and v['ktrend'].get('kapali') and olumlu:
         ek(f'{mk}:baslik-olumlu-kapi-kapali', 1, f'{AD[mk]}: üstte "Piyasa: {kl}" yazıyor, hemen altında BTC kuralı "NAKİT" diyor ve kurulumlar "rejim olumsuz" diye listeden çıkarılmış.')
-    if sw.get('mod') == 'ayi' and olumlu:
+    ek_tr = P.get(mk + '_tr', {}).get('ekran', {})
+    if 'Ayı rejimi' in ek_tr.get('gunluk', '') and olumlu:
         ek(f'{mk}:baslik-olumlu-swing-ayi', 1, f'{AD[mk]}: üstte "Piyasa: {kl}", trade sekmelerinde ise "Ayı rejimi: yeni long açma" yazıyor; aynı satırda "Piyasa yönü: {sw.get("durum")}" ve listede {longs} long var.')
-    if sw.get('mod') == 'ayi' and sw.get('durum') in ('AL', 'FIRSAT'):
+    if 'Ayı rejimi' in ek_tr.get('gunluk', '') and re.search(r'Piyasa yönü[^:\n]*: (AL|FIRSAT)', ek_tr.get('gunluk', '')):
         ek(f'{mk}:swing-ici-celiski', 2, f'{AD[mk]}: trade sekmelerindeki rejim satırı kendi içinde çelişiyor: "Ayı rejimi … yeni long açma" ile "Piyasa yönü: {sw.get("durum")}" yan yana.')
     if sw.get('mod') == 'firsat' and shorts:
         ek(f'{mk}:firsat-short', 2, f'{AD[mk]}: rejim satırı "Fırsat rejimi … short yok" diyor ama listelerde {shorts} short kurulumu var.')
     if olumsuz and longs:
         ek(f'{mk}:olumsuz-long', 2, f'{AD[mk]}: piyasa "Olumsuz" iken AL listelerinde {longs} long kurulum var.')
-    if v.get('appver') and v.get('APPV') and v['appver'] != v['APPV']:
+    if v.get('appver') and v.get('APPV') and v['appver'] != v['APPV'] and (int(v['appver'] or 0) <= int(v['APPV'] or 0)):
+        ek(f'{mk}:appver-onbellek', 3, f'Veri sürümü ({v["appver"]}) uygulama sürümünden ({v["APPV"]}) eski olduğu için açılışta önbellekteki son analiz hemen gösterilmiyor, internetten inmesi bekleniyor (yavaş açılış; yanlış bilgi yok).')
+    if v.get('appver') and v.get('APPV') and int(v['appver'] or 0) > int(v['APPV'] or 0):
         ek(f'{mk}:appver', 2, f'Veri sürümü ({v["appver"]}) uygulama sürümüyle ({v["APPV"]}) aynı değil: bir sonraki tam analize kadar uygulama her açılışta "Yeni sürüm yükleniyor…" deyip kendini bir kez yeniden yükler ve önbellekteki veriyi kullanmaz.')
     for t, Ls in v.get('rozet', {}).items():
         pos = [s for s, r, a in Ls if r in POS and not s.startswith('takip')]
@@ -51,6 +54,17 @@ for mk in ['abd']:
     if 'çünkü faiz, kur ve piyasa genişliği' in h:
         alt = re.search(r'Piyasa yönü modeli: ([^\n]+)', h)
         ek(f'{mk}:aciklama-gosterge', 3, f'{AD[mk]}: açıklama "model faiz, kur ve piyasa genişliğine de bakıyor" diyor ama model satırı "{alt.group(1) if alt else "?"}" diyor; bu pazarın modeli o göstergeleri kullanmıyor olabilir.')
+# Opsiyon kartı: "Kâr olasılığı" ile "Geçmişte bu tipte: kârda" farklı oranlar
+op = P.get('abd_tr', {}).get('ekran', {}).get('opsiyon', '')
+ko = re.findall(r'Kâr olasılığı %(\d+)', op); kg = re.findall(r'kârda %(\d+)', op)
+if ko and kg and any(a != b for a, b in zip(ko, kg)):
+    ek('opsiyon:kar-olasiligi-iki-oran', 2, f'Opsiyon önerilerinde aynı kartta "Kâr olasılığı %{ko[0]}" ve "Geçmişte bu tipte: kârda %{kg[0]}" yazıyor; hangisinin neyi ölçtüğü (vadede mi, takip kuralıyla mı) yazmıyor.')
+# EN sayı biçimi bozuk (ör. "50,%")
+for k, v in P.items():
+    if not k.endswith('_en'): continue
+    for w, txt in v.get('ekran', {}).items():
+        m = re.search(r'\d+,%', txt)
+        if m: ek(f'en-sayi-bicimi:{w}', 3, f'İngilizce {w} ekranında bozuk yüzde biçimi: "{txt[max(0,m.start()-20):m.end()+5]}"'); break
 # EN: sınama kartı her pazarda "US stocks"
 for mk in ['bist', 'kripto']:
     e = P.get(mk + '_en', {}).get('ekran', {}); t_ = P.get(mk + '_tr', {}).get('ekran', {})
@@ -62,7 +76,7 @@ for mk in ['bist', 'kripto']:
 trw = re.compile(r'\b\w*[ğışçĞİŞÇ]\w*\b'); say = {}
 for mk in ['abd', 'bist', 'kripto']:
     for w, txt in P.get(mk + '_en', {}).get('ekran', {}).items():
-        if w in ('news', 'cpf', 'kirilim', 'gurus', 'home'): continue
+        if w in ('news', 'cpf', 'kirilim', 'gurus', 'home') or (w == 'opsiyon' and mk != 'abd'): continue  # haber/şirket metinleri kaynakta Türkçe
         n = sum(1 for l in txt.split('\n') if trw.search(l) and len(l) > 25)
         if n: say[f'{AD[mk]}/{w}'] = n
 if say:
@@ -70,6 +84,7 @@ if say:
 for k, v in P.items():
     for h in v.get('hata', [])[:2]: ek(f'js-hata:{k}:{h[:60]}', 2, f'{k}: sayfada JavaScript hatası: {h}')
 # yalnız yenileri raporla
+_g = set(); B = [b for b in B if not (b[0] in _g or _g.add(b[0]))]
 bil = json.load(open(BIL)) if os.path.exists(BIL) else {}
 yeni = [b for b in B if b[0] not in bil]; giden = [k for k in bil if k not in {b[0] for b in B}]
 bugun = datetime.date.today().isoformat()

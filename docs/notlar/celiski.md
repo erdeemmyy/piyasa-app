@@ -10,6 +10,10 @@
   - `calistir.sh`: hepsini sırayla yapar. Günlük görev her sabah 09:22 TR çalıştırır.
 - İlk tarama 13.12.2026: 18 bulgu (celiski/gecmis/2026-12-13.md).
 
+## Durum (14.12 00:40 TR)
+- Canlı 101 yeniden tarandı (opsiyon sayfası dahil). 18 bulgudan 12'si kapandı; 9 madde açık: `celiski/acik_liste.md` (sahip kol ve dosya yazılı). Düzeltmeleri Direktör dağıtıyor.
+- kontrol.py: BIST rejim kuralı artık ekrandaki metne bakıyor; opsiyon iki oran, EN yüzde biçimi, önbellek sürüm kuralları eklendi.
+
 ## Bekleyen işler
 - Kural ekle: aynı sayının farklı ekranlarda farklı olması (sınama kartı ↔ rapor.html/SURUMLER), portföy ekranı.
 
