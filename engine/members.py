@@ -44,11 +44,14 @@ try:
     O=json.load(open(OJ)); kul=O.setdefault('kullanilan',{}); now=datetime.now(timezone.utc).isoformat(); deg=0
     for t,k,h in sorted(cl):
         son=(O.get('kodSon') or {}).get(k)
-        if k in (O.get('kodlar') or []) and k not in kul and not (son and son<now) and h not in (O.get('ban') or []):
+        tc=datetime.fromtimestamp(t,timezone.utc).isoformat()  # süre, bildirimin gönderildiği ana göre
+        if k in (O.get('kodlar') or []) and k not in kul and not (son and son<tc) and h not in (O.get('ban') or []):
             kul[k]=h; deg+=1
             if 'uyeler' in O and h not in O['uyeler']: O['uyeler'].append(h)
     # süresi dolmuş, kullanılmamış kodları listeden düşür
-    eski=[k for k in (O.get('kodlar') or []) if k not in kul and (O.get('kodSon') or {}).get(k,'9')<now]
+    # süresi dolmuş, kullanılmamış kodlar (geç gelen bildirimler için 1 saat pay)
+    pay=datetime.fromtimestamp(datetime.now(timezone.utc).timestamp()-3600,timezone.utc).isoformat()
+    eski=[k for k in (O.get('kodlar') or []) if k not in kul and (O.get('kodSon') or {}).get(k,'9')<pay]
     if eski:
         O['kodlar']=[k for k in O['kodlar'] if k not in eski]
         for k in eski: O['kodSon'].pop(k,None); (O.get('kodKanit') or {}).pop(k,None)
