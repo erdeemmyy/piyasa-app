@@ -8,6 +8,11 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
 - Görünüm: TradingView paleti, sistem yazı tipi, 6 sekme (Ayarlar ⚙), 6 rozet (rzK), sade grafik + "Detaylı".
 - Sınama yalnız sahte veriyle (yerel Playwright); canlı site ve canlı fiyat adresleri bulut oturumundan kapalı.
 
+- 2026-12-13 "BIST'te ABD hisseleri" (erdem): BIST/kripto'da ABD'ye özel bölümler gizlendi: Uzun vade alt sekmeleri
+  (Büyük kırılım yalnız ABD/Genel; KEY portföyü ve Büyük yatırımcılar yalnız verisi varsa, ltVar()), Finnhub genel (ABD)
+  haberi BIST'te çekilmiyor (kriptoda crypto kategorisi), Haberler → Portföyüm yalnız seçili piyasanın pozisyonları,
+  BIST haber kaynağı yazısı düzeldi.
+
 ## Bekleyen işler
 - BIST haberlerinde kaynak "KAP / Google Haberler" + KAP rozeti (müdürlük listesi 3).
 - (4) Piyasa geçişinde sayfa yeniden yükleniyor (MK sabiti her yerde; büyük iş).
