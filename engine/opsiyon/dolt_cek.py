@@ -17,21 +17,21 @@ def q(db,sql,tries=4):
         time.sleep(3*(i+1))
     return None
 def iv(sure=45*60):
-    """Kaldığı yerden devam eder: mevcut iv.csv.gz'deki hisseleri yalnız son tarihten sonrasıyla günceller."""
+    """Tablo tarihe göre sıralı: haftalık tarih aralığı + hisse listesiyle sorgulanır (hisse bazlı sorgu çok yavaş).
+    Kaldığı yerden devam eder (iv.csv.gz'deki son tarihten sonrası)."""
     p=os.path.join(V,'iv.csv.gz'); t0=time.time()
     eski=pd.read_csv(p) if os.path.exists(p) else pd.DataFrame(columns=['date','t','iv','hv'])
-    son=eski.groupby('t').date.max().to_dict(); yeni=[]
-    for t in EVREN:
+    bas=pd.Timestamp(eski.date.max()) if len(eski) else pd.Timestamp('2019-01-01')
+    liste=",".join(f"'{t}'" for t in EVREN); yeni=[]; d=bas
+    while d<pd.Timestamp.today():
         if time.time()-t0>sure: print('süre doldu, kalanlar sonraki çalışmada'); break
-        bas=son.get(t,'2019-01-01'); n=0
-        for y in range(int(bas[:4]),2027):
-            lo=max(bas,f'{y}-01-01') if t in son else f'{y}-01-01'
-            rows=q('options',f"SELECT date,iv_current,hv_current FROM volatility_history WHERE act_symbol='{t}' AND date>'{lo}' AND date<'{y+1}-01-01' ORDER BY date") if t in son else \
-                 q('options',f"SELECT date,iv_current,hv_current FROM volatility_history WHERE act_symbol='{t}' AND date>='{lo}' AND date<'{y+1}-01-01' ORDER BY date")
-            for r in rows or []: yeni.append((r['date'],t,r['iv_current'],r['hv_current'])); n+=1
-        print(t,n,flush=True)
-    df=pd.concat([eski,pd.DataFrame(yeni,columns=['date','t','iv','hv'])]).drop_duplicates(['date','t']).sort_values(['t','date'])
-    df.to_csv(p,index=False); print('toplam',len(df),df.t.nunique(),'hisse')
+        e=d+pd.Timedelta(days=7)
+        rows=q('options',f"SELECT date,act_symbol,iv_current,hv_current FROM volatility_history WHERE date>'{d.date()}' AND date<='{e.date()}' AND act_symbol IN ({liste})")
+        if rows is None: print('atlandı',d.date()); break
+        for r in rows: yeni.append((r['date'],r['act_symbol'],r['iv_current'],r['hv_current']))
+        print(d.date(),len(rows),flush=True); d=e
+    df=pd.concat([eski,pd.DataFrame(yeni,columns=['date','t','iv','hv'])]).drop_duplicates(['date','t']).sort_values(['date','t'])
+    df.to_csv(p,index=False); print('toplam',len(df),df.t.nunique(),'hisse',df.date.max())
 def earn():
     tabs=q('earnings','SHOW TABLES'); print('earnings tablolar',tabs)
     out=[]
