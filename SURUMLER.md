@@ -3,6 +3,10 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+
+## 105 · Kendi Grafiğimiz (2026-12-13)
+- **Gelişmiş grafik:** TradingView bağlantısı kalktı. "⛶ Gelişmiş" düğmesi her piyasada (ABD, BIST, kripto) uygulamanın kendi tam ekran grafiğini açıyor: 37 gösterge, 18 çizim aracı (trend, kanal, Fibonacci, not, kalem…), mıknatıs, geri al; çizimler ve göstergeler hisse başına telefonda saklanıyor. Grafiğe dokununca dışarı gitmiyor. Analiz dışı hisselerde "veri yok" yazar. Lisans gereği grafik kütüphanelerinin atfı Ayarlar'ın altında.
+
 ## 104 · Tek Karar (2026-12-13)
 - **Tutarlılık:** Hisse sayfası nereden açılırsa açılsın tek karar gösteriyor (listenin kararı esas, genel teknik görünüm ikinci satırda); İngilizce düzeltmeleri; işaretsiz 0. BIST/kriptoda genel kararı ALMA olan ya da ↓↓↓ gösteren kurulumlar artık en iyi kurulumlarda değil, Riskli'de (sınama: ortalama sonuç değişmiyor; analizle yansır).
 - **Gelişmiş grafik:** Hisse sayfasında ve Analiz'de "Gelişmiş" düğmesi tam ekran TradingView grafiği açıyor (göstergeler, çizim). ABD ve kripto için; TradingView'in gömülü grafiğinde BIST verisi olmadığı için BIST'te düğme yok. Grafik güvenlik için ayrı çerçevede açılıyor.
