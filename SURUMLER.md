@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 69 · Sekme (2026-12-13)
+- **Hisse sayfası:** Hisseye hangi yoldan girilirse girilsin Şirket, Plan, Temel, Teknik, Analist ve Haberler sekmeleri görünür; verisi olmayan sekmede "veri yok" yazar. (Şirket açıklamalarının tüm hisselere yayılması ayrı bir işte, sonraki sürümde.)
+
 ## 68 · Anahtar (2026-12-13)
 - **Üyelik düzeltmesi:** Telefonunda GitHub anahtarı kayıtlı olan uygulama sahibi artık üyelik ekranına takılmadan doğrudan girer (Pusula'da yönetici anahtarı olmayan sahip kayıt ekranında kalıyordu).
 
