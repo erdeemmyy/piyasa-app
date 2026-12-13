@@ -1,3 +1,5 @@
+> **ORGANİZASYON DEĞİŞTİ (2026-12-13, Direktör):** `kol/koordinator` dalındaki `docs/notlar/README.md` ve `docs/notlar/mudurluk-motor.md` dosyalarını oku (main'e girene kadar `git show origin/kol/koordinator:docs/notlar/README.md`). Bundan sonra yalnız README, kendi müdürlük dosyan ve bu notu oku. Bu notu ~60 satıra indir, eski kısımları `docs/notlar/arsiv/opsiyon.md` dosyasına taşı ve bu kutuyu sil.
+
 # Opsiyon – ABD kolu (kol/opsiyon)
 
 **Özet:** Üç opsiyon algoritması adayı sınandı, hiçbiri açıkça iyi çıkmadı; motora ve arayüze hiçbir şey eklenmedi.
