@@ -244,3 +244,5 @@ nav button.on i{text-shadow:none}
 /* 6 sekmeli alt menü: dar telefonlarda (iPhone SE) etiketler tek satırda */
 nav button{white-space:nowrap}
 @media (max-width:380px){nav button{font-size:10.5px;letter-spacing:-.2px}nav button i{font-size:18px}}
+.kkay{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kkay small{color:var(--mute);font-size:12px}
+.kdiger{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:2px;padding-top:8px;border-top:1px solid var(--line);width:100%}.kdiger>small{flex-basis:100%;color:var(--mute);font-size:12px}.kdiger .rz{font-size:11px;padding:3px 6px}.kdiger span small{color:var(--mute);font-size:12px}

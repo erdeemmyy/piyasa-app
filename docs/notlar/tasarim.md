@@ -32,6 +32,19 @@ güncelleme gelmesi için sürüm güncelleme bandı eklendi. Sürüm 64 → 65.
 docs/ altında her yayında **app.js içindeki APPV ve sw.js içindeki önbellek adı (pf-vNN) birlikte** artırılmalı.
 Güncelleme bandı sw.js değişince tetiklenir; değişmezse arkadaşların telefonu eski sürümde kalır.
 
+## Güncelleme 8 (2026-12-13): Çelişki taraması bulguları (arayüz), sürüm 76
+- (7) Sürüm döngüsü: veri sürümü uygulamadan YENİ ise yenilenir (sayısal karşılaştırma); yalnız arayüz yayınında eski appver artık her açılışta yeniden yükletmez.
+- (4) Aynı hissede AL/ALMA: kararlar farklı kaynaklardan (günlük/haftalık/aylık kurulum, uzun vade, KEY, genel günlük görünüm). Hisse
+  sayfasındaki karar kartı artık kaynağını yazıyor ve diğer kaynaklarda farklı karar varsa "Başka zaman ufkunda farklı görünüm"
+  altında rozetleriyle listeliyor (gorunumler()). Hangi kaynağın üstün olduğuna arayüz karar vermiyor.
+- (3) Genel sekmesi: pazar satırları da modelKarar() kullanıyor (ABD/BIST/Kripto aynı başlık); Genel'de ayrı ABD trend kartı kaldırıldı.
+- (6) EN sınama kartı: varlık türü ve süre veriden (T.varlik, T.sure) çevriliyor; "US stocks / 40 days" sabiti kalktı.
+- Küçük: model ayrışma cümlesi pazara göre (ABD: oynaklık ve kredi farkı; BIST: TCMB faizi, kur, genişlik; Kripto: ABD faizi, dolar endeksi, Nasdaq).
+  Swing rejimi satırındaki "Piyasa yönü: AL" → "Piyasa yönü modeli: Olumlu".
+- Kararı erdem'e bırakılanlar (iki kolun kuralı çelişiyor, Koordinatöre yazıldı): Kripto başlığı (yon2 modeli) ↔ BTC 50 gün kapısı;
+  BIST swing rejimi "ayı" (endeks 200 gün altı) ↔ yon2 "Olumlu"; ABD "fırsat rejimi, short yok" ↔ short listesi.
+- APPV 76, sw.js pf-v76.
+
 ## Güncelleme 7 (2026-12-13): Piyasa başlığı ile model çelişkisi, sürüm 75
 - Neden (arayüz): Özet'teki "Piyasa: …" yalnız endeksin 50/200 günlük ortalamaya göre konumuydu (summary.regime). "Piyasa yönü ve
   modeller"deki kart ise çok göstergeli model (BIST/kripto: yon2.rozet = endeks trendi + TCMB faizi + dolar bazında trend + kur +
