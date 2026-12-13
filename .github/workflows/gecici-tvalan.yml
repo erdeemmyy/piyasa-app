@@ -1,0 +1,17 @@
+name: Gecici TV alan testi
+on:
+  push:
+    branches: [kol/motor-bist-kripto]
+    paths: ['.github/workflows/gecici-tvalan.yml']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - shell: python
+        run: |
+          import requests, json
+          H={'User-Agent':'Mozilla/5.0','Origin':'https://www.tradingview.com'}
+          for c in ['total_shares_outstanding','total_shares_outstanding_fundamental','market_cap_basic','total_revenue_ttm','total_revenue','total_revenue_fy','revenue_ttm','net_income','net_income_ttm','fundamental_currency_code','price_revenue_ttm','float_shares_outstanding']:
+              r=requests.post('https://scanner.tradingview.com/turkey/scan',json={'symbols':{'tickers':['BIST:THYAO','BIST:BIMAS','BIST:PGSUS','BIST:AKBNK']},'columns':['name',c]},headers=H,timeout=20)
+              print(c,r.status_code,[x['d'] for x in r.json().get('data',[])] if r.status_code==200 else r.text[:150])
