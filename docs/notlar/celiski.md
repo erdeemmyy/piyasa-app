@@ -1,0 +1,18 @@
+# Çelişki tarama kolu (kol/celiski)
+
+## Yapılanlar
+- `celiski/` klasörü: uygulamayı canlı veriyle açıp birbiriyle çelişen bilgileri arayan günlük tarama.
+  - `.github/workflows/celiski-veri.yml`: yalnız kol/celiski'de `celiski/tetik.txt` push'unda çalışır; canlı siteden summary/all verisini `celiski/veri/`ye yazar (piyasa.yml'e dokunmaz).
+  - `topla.js`: main'deki arayüzü bu veriyle Playwright'ta açar; ABD/BIST/Kripto/Genel × TR/EN, her sekmenin metnini ve her sembolün farklı yollardan (trade listeleri, arama/hisse sayfası, uzun vade, KEY) aldığı rozeti toplar.
+  - `kontrol.py`: kurallar (başlık kararı ↔ BTC kapısı / rejim satırı / listeler, Genel ↔ ABD kararı, aynı hissede AL ↔ ALMA/SAT/SHORT, EN sınama kartı, veri sürümü ↔ uygulama sürümü, JS hataları). Yalnız yeni bulguları `rapor.md`'ye yazar; `bilinen.json` önceki bulguları tutar.
+  - `calistir.sh`: hepsini sırayla yapar. Günlük görev her sabah 09:22 TR çalıştırır.
+- İlk tarama 13.12.2026: 18 bulgu (celiski/gecmis/2026-12-13.md).
+
+## Bekleyen işler
+- Kural ekle: aynı sayının farklı ekranlarda farklı olması (sınama kartı ↔ rapor.html/SURUMLER), portföy ekranı.
+
+## Diğer kollara notlar (düzeltme ilgili kolda; ben dokunmadım)
+- Tasarım / Koordinatör: Kripto başlığı "Olumlu (zayıf)" iken BTC kapısı NAKİT. Genel sekmesi ABD için "Olumsuz", ABD sekmesi "Olumlu (zayıf)" (Genel hâlâ trende bakıyor). Aynı hisse listeden açılınca AL, aramadan açılınca ALMA olabiliyor (tradeStatus ↔ general). EN sınama kartında "US stocks"/süre sabit (app.js satır ~366).
+- Motor BIST/Kripto: BIST swing satırı mod "ayi" + durum "AL" aynı anda (piyasa2.py).
+- Motor ABD: swing "Fırsat rejimi … short yok" ama short listesi dolu.
+- Koordinatör: UI-only yayınlarda summary.appver eski kalıyor (73 ↔ APPV 75) → her açılışta "Yeni sürüm yükleniyor…" + yeniden yükleme.
