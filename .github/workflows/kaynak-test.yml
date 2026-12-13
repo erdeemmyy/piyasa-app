@@ -1,0 +1,14 @@
+name: Canli site kontrolu (gecici)
+on:
+  push:
+    branches: [kol/koordinator]
+    paths: ['.github/workflows/kaynak-test.yml']
+permissions:
+  contents: read
+jobs:
+  k:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 150
+          curl -s "https://erdeemmyy.github.io/piyasa-app/app.js?x=$RANDOM" | grep -o "APPV='[0-9]*',APPN='[^']*'"
