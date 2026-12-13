@@ -13,15 +13,19 @@
 3. Arayüz: işlem listesinden açılan hisse ekranı (`openTrade`) şirket kartını hiç göstermiyor; yalnız normal hisse ekranı (`openStock`) gösteriyor.
 
 ## Yapılanlar (yalnız engine/profil.py ve engine/profil.json)
-- **Önbellek önceden dolduruldu**: `python profil.py --tohum` ile SEC listesindeki tüm ABD hisseleri + BIST evreni (280)
-  için Yahoo şirket profili çekildi ve `engine/profil.json` dalda. Böylece Actions'ta her gün yalnız yeni hisseler ve
+- **Önbellek önceden dolduruldu**: `python profil.py --tohum` (geçici iş akışı `profil-tohum.yml` ile GitHub'da) SEC listesindeki
+  tüm ABD hisseleri, Yahoo tarayıcısındaki tüm BIST hisseleri (606) ve kripto evreni için Yahoo profili çekildi; `engine/profil.json` dalda
+  (ABD+BIST 9.880 şirketin açıklaması var; SEC listesinde olup Yahoo'da hiç verisi olmayan ~470 sembol boş). Böylece Actions'ta her gün yalnız yeni hisseler ve
   180 günü geçen kayıtlar çekilecek (günde birkaç düzine), Yahoo kısıtlasa bile tüm detay dosyalarına önbellekten yazılır.
 - profil.py: ilk grup boş dönerse 20 sn ve 60 sn bekleyip 2 iş parçacığıyla yeniden dener.
 - Önbellek satır başına bir hisse yazılıyor (geçerli JSON, sıralı) → günlük değişiklik git'te küçük fark.
 - Özet en fazla ~1200 karakter, cümle sonunda kesiliyor (ilk cümleler zaten ne iş yaptığını ve ürünleri anlatıyor). Dosya boyutu ~10-12 MB.
-- Kripto: Yahoo'da coin tanıtımı yok, profil çekilmiyor (değişmedi).
+- Kripto da kapsamda: profil.py artık `docs/data/kripto/t` dosyalarına da yazıyor. Yahoo'nun kripto metni kısa ve kalıp
+  (CoinMarketCap tarzı); içindeki eskiyen sayılar (arz, son fiyat, hacim, "more information") atılıyor, ad sonundaki " USD" kaldırılıyor.
+  Bazı coinlerde geriye yalnız "X is a cryptocurrency launched in 20xx" gibi tek cümle kalıyor; CoinGecko gibi daha zengin kaynaklar bu ortamın ağında kapalı.
 
 ## Bekleyen işler / diğer kollara notlar
+- **Koordinatör**: main'e birleştirmeden önce `.github/workflows/profil-tohum.yml` dosyasını sil (geçici, yalnız kol/profil'de çalışır).
 - **Koordinatör**: `run_all.sh` `ls -d` düzeltmesi (sende) birleşmeden profil.json kalıcı olmaz. run_all.sh'e dokunmadım.
 - **Koordinatör / Tasarım** (`docs/app.js`, dokunmadım): işlem listesinden açılan ekranda da şirket kartı görünsün diye
   `openTrade` içindeki şu satır:
@@ -30,5 +34,4 @@
   `$('#tsec').innerHTML=profHTML(D)+sections(D,ALL[s.t]||{},null,false);profTR(D).then(ok=>{if(ok&&detail&&detail.t===s.t&&$('#profoz'))$('#profoz').textContent=PRC[D.prof.oz]});`
   Uygulanırsa APPV (app.js) ve sw.js önbellek adı birlikte artırılmalı.
 - Ana listede olmayıp "analiz yok" kalan hisselerin detay dosyası yok; onlarda profil de görünmez (detay ekranı zaten açılmıyor).
-- Tohumlamada Yahoo bu ortamda da ~2000 istekte bir kısıtladı; tohum kendi kendine bekleyip devam ediyor. Eksik kalan
-  hisseler Actions'ta günlük çalışmada tamamlanır.
+- Tohumlamada Yahoo ~2000 istekte bir kısıtlayabiliyor; tohum bekleyip devam ediyor. Yeni giren hisseler günlük çalışmada eklenir.
