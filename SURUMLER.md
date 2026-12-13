@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 79 · BIST Tarama (2026-12-13)
+- **BIST uzun vade:** Temel veri artık bütün BIST hisseleri için yenileniyor (160 yerine ~700). Hisse sayısı TradingView'den alınıyor, dolar/avro raporlayan şirketler TL'ye çevriliyor, böylece değerleme puanı hesaplanabiliyor. Liste 10 hisseden kısayken şartı geçenler haftayı beklemeden girer. Kurallar değişmedi (alım kademesi şartı duruyor). Beklenen: liste 3-4 hisseden ~15'e.
+
 ## 78 · Açıklık (2026-12-13)
 - **Boş short listesi:** Fırsat rejiminde "bu rejimde short açılmaz, liste bilerek boş" açıklaması.
 - **Uzun vade:** Puan kutusunda yeni temel skor (makul fiyatlı büyüme; yoksa eski skor), sayfa altındaki ekleme/çıkarma notu yeni skora göre. Yalnız arayüz değişikliği.
