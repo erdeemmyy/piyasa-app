@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 95 · Sabit Menü (2026-12-13)
+- **Hata düzeltmesi:** iPhone'da kaydırırken alt menünün ekranın ortasında kalması giderildi; menü görünen alanın altına hizalanıyor. Yalnız arayüz.
+
 ## 94 · Yerli (2026-12-13)
 - **BIST ekranı:** BIST seçiliyken ABD haberleri çekilmiyor; Haberler → Portföyüm seçili piyasaya göre süzülüyor; Uzun vade'de yalnız ABD'ye ait alt sekmeler (Büyük kırılım, KEY portföyü, Büyük yatırımcılar) BIST'te gizli. Yalnız arayüz.
 
