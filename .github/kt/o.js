@@ -26,3 +26,4 @@ await p.evaluate(()=>{localStorage.setItem('mkt','"bist"');localStorage.setItem(
 await p.evaluate(()=>{const g=document.querySelector('#gate');if(g)g.remove()});await p.click('#tabs button[data-v="trade"]');await p.waitForTimeout(1500);
 console.log('BIST tradeWin=opsiyon ->',await p.locator('.subtabs button.on').innerText().catch(()=>'?'),'ops var mi',await p.locator('#ops').count());
 console.log('hatalar',errs.slice(0,5));await b.close()})();
+// 2

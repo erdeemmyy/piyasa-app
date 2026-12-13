@@ -16,7 +16,7 @@ function riskRenk(r){return r<=4?'var(--g,#2a9d5c)':r<=6?'var(--o,#e09a2b)':'var
 function riskPuani(prem,iv,gun,bil,spread,r){let p=3+Math.min(4,prem/2.5)+(iv>0.6)+(gun<45)+(gun<21)+(bil?1:0)+(spread>0.08);if(r!=null&&r<=-0.3)p+=1;return Math.max(1,Math.min(10,Math.round(p)))}
 function tavsiye(r,gun,ad,K){if(gun<=0)return['vade','Vade doldu'];if(!ad.sat1&&r>=K.sat1)return['sat1','Kademeli sat: yarısını sat (+%50 kâr)'];
   if(ad.sat1&&!ad.sat2&&r>=K.sat2)return['sat2','Kademeli sat: kalanın yarısını sat (+%100 kâr)'];if(!ad.al&&r<=K.al&&gun>=K.al_gun)return['al','İsteğe bağlı kademeli al: yarım pozisyon ekle (riski artırır)'];return['tut','Tut']}
-function load(){if(OJ||OLOAD)return OLOAD;OLOAD=fetch('data/opsiyon.json?'+Math.floor(Date.now()/600000),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{OJ=j||{};if(document.querySelector('#ops'))window.opsRender()}).catch(()=>{OJ={}});return OLOAD}
+function load(){if(OJ||OLOAD)return OLOAD;OLOAD=fetch('data/opsiyon.json?'+Math.floor(Date.now()/600000),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{OJ=j||{};if(document.querySelector('#ops'))window.opsRender();else document.querySelectorAll('.subtabs [data-sub="opsiyon"] small').forEach(e=>e.textContent=window.opsSay())}).catch(()=>{OJ={}});return OLOAD}
 function istKutu(I){if(!I)return'';const s=(o,b)=>o?`${b}: ortalama ${pc(o.ort)}, ortanca ${pc(o.medyan)}, kârda kapanan %${o.isabet}`:'';
   return Object.entries(I).map(([k,v])=>`<div class="card"><b>${TUR[k]||k}</b><div class="note" style="margin:4px 0">${es(TURA[k]||'')}</div>
    <div class="note">Geçmiş sınama (${k==='dip'?'2000–2026, '+v.sinyal+' sinyal':'2019–2026, '+v.sinyal+' ay'}, ${v.islem} işlem; getiri ödenen prime göre, maliyet dahil):<br>
