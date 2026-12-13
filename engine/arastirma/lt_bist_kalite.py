@@ -20,7 +20,7 @@ for r in R:
     except Exception: pass
 import bist_kaynak
 AD=bist_kaynak.tv_evren()
-for mod in ('yok','nakit','ayri','haric'):
+for mod in ('yok','ayri','cekirdek'):
     LB.GYO_MOD=mod; LB.P=f'/tmp/lt_{mod}.json'
     try: os.remove(LB.P)
     except Exception: pass
@@ -32,3 +32,6 @@ print('likit:',len(Rl),'· kalite hesaplanan:',len(K),'· en iyi %20:',sum(1 for
 print('LİSTE',len(L['members']),':',[(t,m['kal_add'],Rl[t]['cls']) for t,m in sorted(L['members'].items(),key=lambda x:-x[1]['kal_add'])])
 top=[t for t,v in K.items() if v[1]>=0.8 and t not in L['members']]
 print('en iyi %20 olup trend/formasyona takılan:',len(top),top[:30])
+print('GYO çekirdek sıraları:',sorted([(t[:-3],round(K[t][1],2),K[t][2]) for t in K if LB.gyo_mu(t,AD.get(t))],key=lambda x:-x[1]))
+for t,m in L['members'].items():
+    if LB.gyo_mu(t,AD.get(t)): print(' ',t,m['why'])
