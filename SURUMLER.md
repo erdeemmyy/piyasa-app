@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 74 · El Altında (2026-12-13)
+- **Menü:** "Daha fazla" kaldırıldı; alt menü 6 sekme: Özet, İşlemler, Uzun vade, Portföy, Analiz, Haberler. Ayarlar sağ üstteki ⚙ simgesinde. Yalnız arayüz değişikliği.
+
 ## 73 · Tanıtım (2026-12-13)
 - **Kripto tanıtımları:** 1.400'den fazla coinin ne olduğu Şirket sekmesinde; şirket açıklaması olan kayıt sayısı 11.500'ü geçti.
 - **Uzun vade listesi rotasyonu:** Liste doluyken, puanı en zayıf üyeden belirgin yüksek (≥10) aday onun yerine geçer; haftada en çok 3 değişiklik. Alım kademeleri aynen gösterilmeye devam eder.
