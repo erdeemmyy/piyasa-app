@@ -188,7 +188,7 @@ keep={f"{w}_{s['t']}.json" for w,d in TR.items() for k in d for s in d[k]}
 for fn in os.listdir(OUT+'/tf'):
     if fn not in keep: os.remove(f"{OUT}/tf/{fn}")
 # ---------- uzun vade alım listesi ----------
-LT=longterm.update(R,EXT,today=CUT,force=os.environ.get('LT_FORCE')=='1')
+LT=longterm.update(R,EXT,today=CUT,force=os.environ.get('LT_FORCE')=='1',kademe_sart=False)   # ABD: alım kademesi şartı yok (Motor-ABD sınaması + kullanıcı onayı, 13 Ara 2026)
 ltm=[]
 for t,m in LT['members'].items():
     r=R.get(t); 

@@ -112,3 +112,10 @@ Hisse short'ları zaten listede değil; görünenler makro (SPY, QQQ, GLD, SLV, 
 - `abd_liste.short_acik(REJ)`: rejim 'firsat' ise False. `app_build.py` TR kurulurken short listesi bu durumda boş.
 - Getiri etkisi: makro short'ları hiç sınanmadı (hisse short'ları −0,14R); örnek çok az olduğu için ayrı sınama yapılmadı, kural metne uyduruldu.
 - **Tasarım'a not:** short listesi boşken arayüz "hisselerde açığa satış kaldırıldı" metnini gösteriyor; fırsat rejiminde "fırsat rejiminde short yok" demesi daha doğru olur (`S.swing.mod==='firsat'`).
+
+## 2026-12-13 · Uzun vade: alım kademesi şartı kaldırıldı (ABD) — kullanıcı onayı
+Kullanıcı: "Hangi yöntem bana daha çok para kazandıracaksa onu seçelim" → "Kaldır".
+- `longterm.update(..., kademe_sart=True)` parametresi eklendi; varsayılan eski davranış. `app_build.py` ABD için `kademe_sart=False` geçiyor.
+- ABD ekleme koşulu: fs2 ≥ 70, fiyat ≥ 0,85 × SMA200, tamamlanmış ayı formasyonu yok, en az bir alım kademesi var. A1–A3 kaydedilip kademeli alım seviyesi olarak gösterilmeye devam eder.
+- Dayanak (sınama 4): şartsız +16,7 / +32,6 puan, şartlı +13,5 / +22,9 (12 ay SPY'ye göre ortalama fazla getiri, ≤2022 / ≥2023).
+- **BIST/Kripto'ya not:** aynı şartı BIST için kaldıracaksanız `longterm.py`'ye dokunmanıza gerek yok; `piyasa2.py`'deki `longterm.update(...)` çağrısına `kademe_sart=False` eklemeniz yeterli.
