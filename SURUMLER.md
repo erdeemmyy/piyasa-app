@@ -3,6 +3,9 @@
 Her yayının bir numarası ve adı var. Uygulamada Ayarlar'ın en altındaki "Uygulamayı güncelle" düğmesinde görünür.
 Yatırım tavsiyesi değildir.
 
+## 98 · Opsiyon Onarım (2026-12-13)
+- **Opsiyon:** Öneriler analizin başında hesaplanıyor (sonda veri kaynağı yanıt kesiyordu); boş gelen veri iki kez yeniden deneniyor; o gün veri gelmezse son öneriler tarihiyle gösteriliyor.
+
 ## 97 · Yumuşak (2026-12-13)
 - **Davet linkleri:** Link 10 dakika geçerli. Linkler Ayarlar → Üyeler'de kapalı duran "Davet linkleri" bölümünde: aktifler kalan dakika ve Paylaş ile, kullanılanlar kimin kullandığıyla; süresi dolanlar siliniyor.
 - **Akış:** Sekme, sayfa ve piyasa geçişleri kısa solma ve hafif kaymayla; açılan kutular yumuşak; sayfa yerinde güncellenirken başa zıplamıyor. "Hareketi azalt" açıksa animasyon yok. Yalnız arayüz.
