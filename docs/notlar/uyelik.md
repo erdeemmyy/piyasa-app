@@ -5,6 +5,8 @@
 - Davet linki tek kişilik, 10 dakika geçerli; kod harcama kanıtla (`kodKanit`) `engine/members.py` + `uyeler.yml` (10 dk) ile yapılır.
 - Son iş (2026-12-13): 10 dakikalık link + kapalı "Davet linkleri" bölümü (aktif · kullanılanlar). APPV/sw'ye dokunulmadı, Direktör artırır.
 
+- 2026-12-14: üyelik ekranlarına sade açıklamalar (kayıt/giriş/yönetici kutusu, Üyeler'de "Nasıl çalışır?" + durum anlamları). Geç gelme düzeltmesi: üye olmayan telefonda uygulama hemen "Yükleniyor…" ile örtülür (önce içerik görünüp sonra kayıt ekranı fırlamaz); owner.json yerelde önbelleklenir (`ownerC`); Üye ol/Giriş yap sekmeleri arası geçiş ağı beklemez (`gate(1)`).
+
 ## owner.json alanları (çalışma verisi, pakete konmaz)
 pk, topic, gate, onay, ok[], ban[], tekCihaz, cihaz{e→c}, davet, kodlar[], kodSon{k→zaman}, kodKanit{k→kanıt}, kullanilan{k→e}, uyeler[].
 Hepsi karma (SHA-256(topic:...) ilk 16 hane); isim/e-posta yazılmaz.
