@@ -5,6 +5,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+
+## 107 · English+ (2026-12-14)
+- **İngilizce:** Boş portföy mesajı İngilizce modda İngilizce ("Crypto portfolio has no positions."). Yalnız arayüz.
+
 ## 106 · English (2026-12-14)
 - **İngilizce:** Çelişki taramasında kalan çeviri eksikleri giderildi ("En çok N işlem günü", Ayarlar'daki Yöntem satırı, ABD uzun vade Ekleme satırı) ve liste açıklamaları İngilizce. Yalnız arayüz.
 
