@@ -351,6 +351,7 @@ function moreHTML(){const it=[['news','≡','Haberler','Piyasa, hisse ve portfö
 function rzK(a){const A=String(a||'').toLocaleUpperCase('tr-TR');
   if(/^STOPU (YUKARI|AŞAĞI) ÇEK/.test(A))return['tut','STOP ÇEK'];   // portföy takibi (kol/portfoy)
   if(/^SÜRE DOLDU/.test(A))return['bekle','SÜRE DOLDU'];
+  if(/^STOP UZAK/.test(A))return['bekle','STOP UZAK'];
   if(/^DİKKAT$/.test(A))return['bekle','DİKKAT'];
   if(/^STOP|TEKNİK BOZULDU/.test(A))return['sat','STOP'];
   if(/^SAT\b/.test(A))return['sat','SAT'];
@@ -911,20 +912,26 @@ const PF=()=>store.get('pf',[]),PFK=()=>store.get('pfk',[]),PFAL=()=>store.get('
 let pfEdit=null;
 const num=v=>{if(v==null)return null;const x=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isNaN(x)?null:x};
 const nv=v=>v==null?'':String(+(+v).toFixed(Math.abs(v)<5?4:2)).replace('.',',');
-function suggest(t,kind){const r=ALL[t],win=s=>s&&{side:s.side,stop:s.stop,t1:s.t1,t2:s.t2,zones:[],src:WIN[kind]?.t+' kurulumu'};
-  const inWin=w=>{const d=S.trades[w];return [...d.long,...d.short,...d.etf].find(x=>x.t===t)};
-  const m=S.longterm.members.find(x=>x.t===t);
-  const lt=()=>m?{side:'LONG',stop:m.stop,t1:m.targets[0]??null,t2:m.targets[1]??null,zones:m.zones.map(z=>z[0]).slice(0,3),src:'Uzun vade listesi'}
-    :r&&r.buys&&r.buys.length?{side:'LONG',stop:r.stop,t1:r.sells?.[0]?.[0]??null,t2:r.sells?.[1]?.[0]??null,zones:r.buys.map(x=>x[0]).slice(0,3),src:'Günlük analiz: kademeli alım/satış'}:null;
-  if(WIN[kind]){const s=inWin(kind);if(s)return{...win(s),src:WIN[kind].t+' kurulumu'}}
-  if(kind==='uzun'){const o=lt();if(o)return o}
-  for(const w of ['gunluk','haftalik','aylik']){const s=inWin(w);if(s)return{side:s.side,stop:s.stop,t1:s.t1,t2:s.t2,zones:[],src:WIN[w].t+' kurulumu'}}
-  if(r&&r.swing)return{side:r.swing.side,stop:r.swing.stop,t1:r.swing.t1,t2:r.swing.t2,zones:[],src:'Günlük swing'};
-  return lt()}
+// Amaca göre seviye önerisi. Kural: her amaç kendi SINANMIŞ seviyesini alır.
+// - Günlük/haftalık/aylık trade: o pencerenin kurulumu (Motor-ABD sınaması). Yoksa başka pencerenin kurulumu, yoksa günlük swing.
+//   Uzun vade kademe stopu (en derin alım kademesinin 1 ATR altı, fiyatın ~%10-35 altı) trade için ASLA önerilmez.
+// - Uzun vade: kademeli alım planı (A1-A3) ve onun stopu; 12 aylık sınamada bu stop/hedef kuralı kullanıldı.
+// - Serbest: trade kurulumu ya da swing varsa o, yoksa boş (kullanıcı kendi girer).
+function suggest(t,kind){const r=ALL[t],inWin=w=>{const d=S.trades[w];return [...d.long,...d.short,...d.etf].find(x=>x.t===t)},m=S.longterm.members.find(x=>x.t===t),
+    set=(x,src)=>({side:x.side,stop:x.stop,t1:x.t1,t2:x.t2,zones:[],src});
+  const lt=()=>m?{side:'LONG',stop:m.stop,t1:m.targets[0]??null,t2:m.targets[1]??null,zones:m.zones.map(z=>z[0]).slice(0,3),src:'Uzun vade listesi: kademeli alım planı'}
+    :r&&r.buys&&r.buys.length?{side:'LONG',stop:r.stop,t1:r.sells?.[0]?.[0]??null,t2:r.sells?.[1]?.[0]??null,zones:r.buys.map(x=>x[0]).slice(0,3),src:'Uzun vade: kademeli alım planı (günlük analiz)'}:null;
+  if(kind==='uzun')return lt();
+  if(WIN[kind]){const s=inWin(kind);if(s)return set(s,WIN[kind].t+' kurulumu')}
+  for(const w of ['gunluk','haftalik','aylik']){const s=inWin(w);if(s)return set(s,WIN[w].t+' kurulumu'+(WIN[kind]?` (${WIN[kind].t.toLocaleLowerCase('tr-TR')} listesinde yok)`:''))}
+  if(r&&r.swing)return set(r.swing,'Günlük analiz: swing kurulumu');
+  return null}
+// Eski sürümde trade/serbest pozisyonlara uzun vade kademe stopu yazılıyordu: bunu tanı
+const pfDerinStop=x=>x.kind!=='uzun'&&/kademeli/i.test(x.src||'')&&(x.srcStop==null||x.stop===x.srcStop);   // elle değiştirilmiş stop işaretlenmez
 function guessKind(t){if(detail?.kind==='trade'&&detail.t===t)return detail.w;if(S.longterm.members.some(m=>m.t===t))return'uzun';
   for(const w of ['gunluk','haftalik','aylik']){const d=S.trades[w];if([...d.long,...d.short,...d.etf].some(x=>x.t===t))return w}return'serbest'}
 function pfNew(t,kind){t=(t||'').toUpperCase();kind=kind||(t?guessKind(t):'serbest');const sg=t?suggest(t,kind):null;
-  pfEdit={id:null,t,kind,side:sg?.side||'LONG',entry:t?price(t):null,qty:null,date:new Date().toISOString().slice(0,10),stop:sg?.stop??null,t1:sg?.t1??null,t2:sg?.t2??null,zones:sg?.zones||[],note:'',src:sg?.src||''};go('pfedit')}
+  pfEdit={id:null,t,kind,side:sg?.side||'LONG',entry:t?price(t):null,qty:null,date:new Date().toISOString().slice(0,10),stop:sg?.stop??null,t1:sg?.t1??null,t2:sg?.t2??null,zones:sg?.zones||[],note:'',src:sg?.src||'',srcStop:sg?.stop??null};go('pfedit')}
 function pfOpen(id){const x=PF().find(p=>p.id===id);if(!x)return;pfEdit={...x,zones:[...(x.zones||[])]};go('pfedit')}
 function pfLevels(x){const L=x.side!=='SHORT',o=[];
   if(x.stop!=null)o.push(['stop','Stop',x.stop,!L]);
@@ -946,6 +953,8 @@ function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,S0=x.stop0??x.stop,be=(
   if(be(x.t2,L))return o('HEDEF 2',`H2 ${fmt(x.t2)} görüldü: kalan pozisyonu kapat.`,G);
   const h1=be(x.t1,L)||(x.hit&&x.hit.t1);
   if(h1){const ns=E!=null&&better(E)?E:null;return o('HEDEF 1',`H1 ${fmt(x.t1)} görüldü: yarısını sat, stopu girişe çek${ns?` (${fmt(E)})`:' (stop zaten girişte ya da üstünde)'}. Kalan için hedef H2 ${fmt(x.t2)}.`,G,ns)}
+  if(pfDerinStop(x)&&E!=null&&x.stop!=null){const sg=suggest(x.t,x.kind),ns=sg&&sg.stop!=null&&better(sg.stop)?sg.stop:null;
+    return o('STOP UZAK',`Stop alış fiyatının ${pc&&`%${Math.abs((x.stop/E-1)*100).toFixed(1).replace('.',',')}`} ${L?'altında':'üstünde'}: bu, uzun vade kademeli alım planının stopu (en derin alım kademesinin altı). ${KIND[x.kind]} için ${ns?`önerilen stop ${fmt(ns)} (${esc(sg.src)}${sg.t1!=null?`, H1 ${fmt(sg.t1)}`:''}). Pozisyona dokun → “Analizden seviyeleri doldur”.`:'bu hisse için sınanmış trade seviyesi yok; kendi stopunu gir ya da amacı “Uzun vade” yap.'}`,'var(--o)',ns)}
   const z=(x.zones||[]).filter(v=>v!=null);let k=-1;z.forEach((a,i)=>{if(L?p<=a*1.005:p>=a*0.995)k=i});
   if(k>=0)return o(`ALIM NOKTASI A${k+1}`,`A${k+1} ${fmt(z[k])} seviyesinde: kademe ekle.`,G);
   if(N&&g!=null&&g>=N){const T=S&&S.sure_sonu,kar=r!=null&&r>0,uz=T&&T.kural==='stop_giris_uzat';   // Motor-ABD süre sonu sınaması (S.sure_sonu)
@@ -1002,7 +1011,7 @@ function pfFormHTML(){const x=pfEdit||{},f=(id,lab,v,ph='')=>`<div><label>${lab}
   return `<button class="back" id="pfback">‹ Portföy</button><h2>${x.id?'Pozisyonu düzenle':'Portföye ekle'}</h2>
   <div class="card"><label>Hisse</label><input id="f_t" list="tklist" value="${esc(x.t||'')}" placeholder="${MK==='bist'?'ör. THYAO':MK==='kripto'?'ör. BTC':'ör. NVDA'}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"><datalist id="tklist">${Object.keys(ALL).map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
   <div class="grid2"><div><label>Yön</label><select id="f_side"><option value="LONG" ${x.side!=='SHORT'?'selected':''}>Long (alış)</option><option value="SHORT" ${x.side==='SHORT'?'selected':''}>Short (açığa satış)</option></select></div>
-  <div><label>Pencere</label><select id="f_kind">${Object.entries(KIND).map(([k,l])=>`<option value="${k}" ${k===x.kind?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div><label>Ne için aldın?</label><select id="f_kind">${Object.entries(KIND).map(([k,l])=>`<option value="${k}" ${k===x.kind?'selected':''}>${l}</option>`).join('')}</select></div>
   ${f('f_entry','Giriş fiyatı',x.entry)}${f('f_qty','Adet',x.qty,'isteğe bağlı')}</div>
   <label>Tarih</label><input id="f_date" type="date" value="${esc(x.date||'')}"></div>
   <div class="card"><b>Bildirim seviyeleri</b><div class="note" style="margin:4px 0 6px">${x.src?'Öneri kaynağı: '+esc(x.src)+'. ':''}Boş bıraktığın seviye için bildirim gelmez.</div>
@@ -1032,7 +1041,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPF(tru
 function bindPF(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
   document.querySelectorAll('[data-pf]').forEach(e=>e.onclick=()=>pfOpen(e.dataset.pf));
   on('pfnew',()=>pfNew(''));on('pfback',()=>go('port'));
-  on('pfsug',()=>{const d=pfRead();if(!d.t)return toast('Önce hisseyi yaz');const sg=suggest(d.t,d.kind);if(!sg)return toast('Bu hisse için analiz seviyesi yok');pfEdit={...d,side:sg.side||d.side,stop:sg.stop,t1:sg.t1,t2:sg.t2,zones:sg.zones||[],src:sg.src,entry:d.entry??price(d.t)};render(true)});
+  const fk=$('#f_kind');if(fk)fk.onchange=()=>{const d=pfRead();if(!d.t)return;const sg=suggest(d.t,d.kind);if(!sg){pfEdit={...d,src:''};render(true);return toast('Bu amaç için analiz seviyesi yok: stop ve hedefi kendin gir')}
+    pfEdit={...d,side:sg.side||d.side,stop:sg.stop,t1:sg.t1,t2:sg.t2,zones:sg.zones||[],src:sg.src,srcStop:sg.stop,entry:d.entry??price(d.t)};render(true);toast('Seviyeler amaca göre dolduruldu')};
+  on('pfsug',()=>{const d=pfRead();if(!d.t)return toast('Önce hisseyi yaz');const sg=suggest(d.t,d.kind);if(!sg)return toast('Bu amaç için analiz seviyesi yok');pfEdit={...d,side:sg.side||d.side,stop:sg.stop,t1:sg.t1,t2:sg.t2,zones:sg.zones||[],src:sg.src,srcStop:sg.stop,entry:d.entry??price(d.t)};render(true)});
   on('pfsave',async()=>{const d=pfRead();if(!d.t)return toast('Hisse gir');if(d.entry==null)return toast('Giriş fiyatı gir');
     const L=PF(),i=L.findIndex(p=>p.id===d.id),h1=d.hit&&d.hit.t1;d.hit=h1&&d.t1===(L[i]||{}).t1?{t1:h1}:{};if(d.stop0==null||!d.id)d.stop0=d.stop;if(!d.id){d.id=Date.now().toString(36);L.push(d)}else L[i]=d;store.set('pf',L);pfEdit=null;
     if('Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
