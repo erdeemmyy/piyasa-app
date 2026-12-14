@@ -12,6 +12,7 @@ DK=float(sys.argv[4]) if len(sys.argv)>4 else float(os.environ.get('PZ_DK','8'))
 OUT=os.path.join(os.path.abspath(KOK),PZ); T0=time.time(); SON=T0+60*DK
 HERE=os.path.dirname(os.path.abspath(__file__))
 os.environ['TAKIP_DOSYA']=os.path.join(HERE,f'takip_{PZ}.json')
+os.environ.setdefault('TAKIP_KURAL','tek')      # tek takip kuralı (ABD ile aynı): BIST/kripto sınaması arastirma/bk_takip_sinama.py, 14 Ara 2026 — bozulma çıkışı kalktı
 for d in ('t','mtf','tf'): os.makedirs(os.path.join(OUT,d),exist_ok=True)
 sys.argv=[sys.argv[0],OUT,CUT]
 import numpy as np, pandas as pd
