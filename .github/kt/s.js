@@ -1,0 +1,11 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();
+const c=await b.newContext({...devices['Pixel 7']});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push('PE '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push('CE '+m.text())});
+await p.addInitScript(()=>{localStorage.setItem('mkt',JSON.stringify('abd'))});
+await p.goto('https://erdeemmyy.github.io/piyasa-app/?x='+Date.now(),{waitUntil:'networkidle'});await p.waitForTimeout(3000);
+console.log('APPV',await p.evaluate(()=>APPV+' '+APPN));
+await p.evaluate(()=>{const g=document.querySelector('#gate');if(g)g.hidden=true;go('settings')});await p.waitForTimeout(1500);
+console.log('AYAR',await p.evaluate(()=>{const k=document.querySelector('#kirb');return k?('kirb '+k.checked+' | '+k.closest('.lv').innerText):'kirb yok (portföy bildirim kartı kapalı olabilir)'}));
+console.log('TAKIP',await p.evaluate(()=>JSON.stringify(Object.keys(S.takip||{}))+' tetiklenen '+((S.takip||{}).tetiklenen||[]).length));
+await p.evaluate(()=>{try{pfNew('AAPL','haftalik')}catch(e){console.error('pfNew '+e.message)}});await p.waitForTimeout(1000);
+console.log('PFEDIT',await p.evaluate(()=>typeof pfEdit!=='undefined'&&pfEdit?JSON.stringify({t:pfEdit.t,kind:pfEdit.kind,entry:pfEdit.entry,stop:pfEdit.stop,src:pfEdit.src}):'yok'));
+console.log('errs',JSON.stringify(errs.slice(0,6)));await b.close()})();
