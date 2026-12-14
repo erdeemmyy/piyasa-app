@@ -20,6 +20,8 @@
 
 - 14.12 03:15 TR: canlı 108 tarandı; çelişki yok. EN tarama ana sayfa üst kısmını da kapsayacak şekilde genişletildi: ana sayfa başlık kartları, BTC kuralı kartı ve BIST sektör adları EN'de Türkçe; tr() haber başlıklarını da kelime kelime bozuyor ("10 bin puan" → "10 bin score").
 
+- 14.12 03:30 TR: canlı 109 tarandı: SIFIR bulgu (TR/EN, tüm pazarlar, opsiyon dahil, JS hatası yok). Haber başlıkları EN'de özgün dilinde (bilinçli).
+
 ## Bekleyen işler
 - Kural ekle: aynı sayının farklı ekranlarda farklı olması (sınama kartı ↔ rapor.html/SURUMLER), portföy ekranı.
 
