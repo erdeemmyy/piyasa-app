@@ -14,6 +14,11 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 121 · Kırılım Bildirimi (2026-12-14)
+- **Bildirim:** gün sonu analizinde girişi gerçekleşen (BEKLE → AL) takip kurulumları için pencere başına tek bildirim (uygulama içi; uygulama kapalıyken ntfy). Ayarlar'da "Kırılım bildirimi" ile kapatılabilir.
+- **Portföye ekle:** takipte girişi olmuş hissede giriş, stop ve hedefler takipteki seviyelerle dolar.
+- Alarm mesajlarında Türkçe sayı biçimi (1.234,56).
+
 ## 120 · Takip Kuralı (2026-12-14)
 - **Motor (ABD):** işlem takibi tek kurala geçti. Günlük kurulumlar da takibe girer (3 iş günü; haftalık 10, aylık 40). Kurulum ertesi gün listeden düşse de süresi dolana kadar takipte kalır. Her kayıtta durum: BEKLE (giriş gelmedi), AL (giriş bugün geldi), TUT (pozisyon açık), KAPANDI. Giriş gelmiş kayıt BEKLE'ye dönmez.
 - "Teknik bozuldu" çıkışı ABD'de kaldırıldı; tek çıkış stop. Sınama: aylık işlem başına +0,20R → +0,26R, haftalık +0,07R → +0,10R. BIST/kripto eski kuralla devam eder.
