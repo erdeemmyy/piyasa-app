@@ -1,7 +1,7 @@
 const kp=(s,v)=>s.entry&&v!=null?(s.side==='SHORT'?(1-v/s.entry):(v/s.entry-1))*100:null,kpS=(s,v)=>{const x=kp(s,v);return x==null?'':` <small class="${x>=0?'up':'dn'}">${pct(x,1)}</small>`};
 const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='106',APPN='English';
+const APPV='108',APPN='Tek Dil';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -27,7 +27,7 @@ const pzDir=z=>z==='abd'?'data/':'data/'+z+'/';
 const DB=pzDir(MK==='genel'?'abd':MK);
 const DBT=t=>MK==='genel'?pzDir(pzT(t)):DB;
 const BN=()=>(S&&S.mkt&&S.mkt.endeks)||'QQQ',BNA=()=>(S&&S.mkt&&S.mkt.endeks_ad)||'QQQ';
-const PZL={abd:'ABD',bist:'BIST',kripto:'KRİPTO'};const DWK='dwT'+(MK==='abd'?'':'_'+MK);const pzTag=t=>MK==='genel'?`<span class="tag pz">${PZL[pzT(t)]}</span>`:'';
+const PZL={abd:'ABD',bist:'BIST',kripto:'KRİPTO'};const DWK='dwT'+(MK==='abd'?'':'_'+MK);const pzTag=t=>MK==='genel'?`<span class="tag pz">${pzT(t)==='kripto'?LN('KRİPTO','CRYPTO'):PZL[pzT(t)]}</span>`:'';
 function mkBar(){const h=document.getElementById('top');if(!h||document.getElementById('mkbar'))return;const d=document.createElement('div');d.id='mkbar';
   d.innerHTML=MKS.map(([k,l])=>`<button data-mk="${k}" class="${k===MK?'on':''}">${l}</button>`).join('');h.insertAdjacentElement('afterend',d);
   d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.mk===MK)return;store.set('mkt',b.dataset.mk);store.set('det',null);store.set('ly',null);store.set('q','');d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const v=$('#view');if(v){v.classList.add('fo');setTimeout(()=>{v.innerHTML=`<div class="empty yuk">${b.textContent} yükleniyor…</div>`;v.classList.remove('fo')},140)}setTimeout(()=>location.reload(),190)})}
@@ -987,7 +987,9 @@ function pfClosedHTML(){const K=PFK().filter(x=>MK==='genel'||pzT(x.t)===MK);if(
   const W=K.filter(x=>(x.exit-x.entry)*(x.side==='SHORT'?-1:1)>0).length;
   return `<h2>Kapanan pozisyonlar <small>${K.length} işlem · kazanan %${Math.round(W/K.length*100)}</small></h2>${Object.entries(T).map(([cu,k])=>`<div class="grid2" style="margin-bottom:10px"><div class="kpi"><small>Gerçekleşen K/Z ${cu}</small><b class="${k.pl>=0?'up':'dn'}">${k.pl>=0?'+':''}${fmt(k.pl)}</b></div><div class="kpi"><small>Maliyete göre</small><b>${pct(k.pl/k.cost*100,1)}</b></div></div>`).join('')}<div class="card">${rows}</div>`}
 const pfCur=t=>pzT(t)==='bist'?'₺':'$',pfAd=t=>String(t).replace(/\.IS$|\d*-USD$/,'');
-function pfListHTML(){const A=PF(),L=A.filter(x=>MK==='genel'||pzT(x.t)===MK);if(!L.length)return `<div class="empty">${MK==='genel'?'Henüz pozisyon yok.':PZL[MK]+' portföyünde pozisyon yok.'}<br>Bir hisse sayfasında “Portföye ekle”ye bas ya da aşağıdan ekle.${A.length>L.length?`<br><small>Diğer piyasalardaki ${A.length-L.length} pozisyonun o piyasanın sekmesinde ve Genel’de görünür.</small>`:''}</div>`;
+// Pazar adı cümle içinde (dile göre): "Kripto portföyünde…" / "Crypto portfolio…"
+const pfPzAd=k=>((typeof LANG!=='undefined'&&LANG==='en')?{abd:'US',bist:'BIST',kripto:'Crypto'}:{abd:'ABD',bist:'BIST',kripto:'Kripto'})[k]||k;
+function pfListHTML(){const A=PF(),L=A.filter(x=>MK==='genel'||pzT(x.t)===MK);if(!L.length)return `<div class="empty">${MK==='genel'?'Henüz pozisyon yok.':pfPzAd(MK)+' portföyünde pozisyon yok.'}<br>Bir hisse sayfasında “Portföye ekle”ye bas ya da aşağıdan ekle.${A.length>L.length?`<br><small>Diğer piyasalardaki ${A.length-L.length} pozisyonun o piyasanın sekmesinde ve Genel’de görünür.</small>`:''}</div>`;
   const T={};const rows=L.map(x=>{const cu=pfCur(x.t),K=T[cu]=T[cu]||{cost:0,val:0};const p=price(x.t,ALL[x.t]?.close??x.entry),sg=x.side==='SHORT'?-1:1,GD=pfGuide(x,p),[a,why,c]=[GD.a,GD.why,GD.c],plp=x.entry?(p/x.entry-1)*100*sg:null,pl=x.qty&&x.entry?(p-x.entry)*x.qty*sg:null;
     if(x.qty&&x.entry){K.cost+=x.entry*x.qty;K.val+=x.entry*x.qty+pl}
     return `<div class="row pf" data-pf="${esc(x.id)}"><div class="tk"><b>${esc(pfAd(x.t))}</b>${pzTag(x.t)}<span class="side ${x.side==='SHORT'?'S':'L'}">${x.side==='SHORT'?'SHORT':'LONG'}</span><small>${esc(KIND[x.kind]||'')}${GD.gun?' · '+GD.gun:''}</small><small>${x.qty?nv(x.qty)+' adet · ':''}@ ${fmt(x.entry)}</small></div>
@@ -1065,7 +1067,7 @@ function newsViewHTML(){const f=store.get('nwf','piyasa'),N=S.news||{market:[],s
   let body='';
   if(f==='piyasa'){nwDot(null);if(LIVEMKT&&LIVEMKT.length)store.set('nwSeen',LIVEMKT[0].ts||0);const L=LIVEMKT||N.market||[];body=`<div class="card" style="padding:4px 14px" id="nwbox">${L.map(nrow).join('')||'<div class="note">Haber yok.</div>'}</div><div class="note">${LIVEMKT?'Finnhub (canlı) + ':''}${MK==='bist'?'Google Haberler (Borsa İstanbul, BIST 100, TCMB)':'Yahoo Finance · CNBC · MarketWatch · Google News'}</div>`;if(!LIVEMKT)liveMarket()}
   else if(f==='hisse'){const L=N.stocks||[];trTitles(L).then(ok=>{if(ok&&view==='news'&&store.get('nwf','piyasa')==='hisse')render(true)});body=`<div class="note" style="margin-top:0">İzleme ve tarama listesindeki hisselerin son 4 günlük haberleri. Hisse koduna dokun → hisse sayfası.</div><div class="card" style="padding:4px 14px">${L.map(nrow).join('')||'<div class="note">Haber yok.</div>'}</div>`}
-  else{const T=[...new Set(PF().filter(x=>MK==='genel'||pzT(x.t)===MK).map(x=>x.t))];if(!T.length)body=`<div class="empty">${MK==='genel'?'Portföyün boş.':PZL[MK]+' portföyünde pozisyon yok.'} Portföy sekmesinden hisse ekle.</div>`;
+  else{const T=[...new Set(PF().filter(x=>MK==='genel'||pzT(x.t)===MK).map(x=>x.t))];if(!T.length)body=`<div class="empty">${MK==='genel'?'Portföyün boş.':LN((MK==='kripto'?'Kripto':PZL[MK])+' portföyünde pozisyon yok.',(MK==='kripto'?'Crypto':PZL[MK])+' portfolio has no positions.')} Portföy sekmesinden hisse ekle.</div>`;
     else{const L=T.flatMap(t=>(PFN[t]||[]).map(x=>({...x,t}))).sort((a,b)=>(b.ts||0)-(a.ts||0));body=`<div class="card" style="padding:4px 14px" id="nwbox">${L.slice(0,80).map(nrow).join('')||'<div class="note">Yükleniyor…</div>'}</div>`;loadPFNews(T)}}
   return `<h2>Haberler <small>piyasa · hisseler · portföy</small></h2>${seg}${body}<p class="note">Her hissenin kendi haberleri hisse sayfasının altında da yer alır. Haberler bilgi amaçlıdır, yatırım tavsiyesi değildir.</p>`}
 async function liveMarket(){const k=key();if(!k||MK==='bist'||!fhOK())return;try{const r=await fetch(`https://finnhub.io/api/v1/news?category=${MK==='kripto'?'crypto':'general'}&token=${encodeURIComponent(k)}`);if(!r.ok)return;const J=await r.json();if(!Array.isArray(J))return;

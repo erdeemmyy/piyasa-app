@@ -68,3 +68,4 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
 - Motor: EN mod için type_en / why_en alanları.
 - Direktör: docs/market.js index.html'de yüklenmiyor (ölü dosya mı?); safeU süzgeci yine de eklendi.
 - 14 Ara: Çelişki 105 taraması EN eksikleri: 'En çok N işlem günü' özeti, Ayarlar Yöntem satırı, ABD uzun vade Ekleme (fs2) satırı LN(tr,en) ile; ayrıca WACK ve WACK_ORTAK metinleri i18n'e eklendi.
+- 14 Ara: Portföy notundan EN: Genel'deki pazar rozeti KRİPTO→CRYPTO, Haberler→Portföyüm boş mesajı (Kripto/Crypto, pfPzAd ile aynı).
