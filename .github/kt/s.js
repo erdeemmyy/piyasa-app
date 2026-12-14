@@ -1,7 +1,10 @@
-const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13']});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push('PE '+e.message));
-const snap=async l=>console.log('T',l,JSON.stringify(await p.evaluate(()=>{const g=document.querySelector('#gate');return {gate:!!g&&!g.hidden,gtxt:g&&!g.hidden?g.innerText.slice(0,80).replace(/\n/g,' '):''}})));
-await p.goto('https://erdeemmyy.github.io/piyasa-app/?x='+Date.now(),{waitUntil:'commit'});
-for(const ms of [300,800,1500,3000,6000]){await p.waitForTimeout(ms/2);await snap(ms)}
-console.log('APPV',await p.evaluate(()=>APPV+' '+APPN));
-const gm=await p.$$('[data-gm]');for(const x of gm){await x.click();await p.waitForTimeout(150);await snap('mod')}
-console.log('ERRS',JSON.stringify(errs.slice(0,6)));await b.close()})();
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();
+for(const [ad,vp] of [['dikey',{width:390,height:844}],['yatay',{width:844,height:390}]]){
+const c=await b.newContext({...devices['iPhone 13'],viewport:vp});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push('PE '+e.message));
+await p.addInitScript(()=>{localStorage.setItem('mkt',JSON.stringify('abd'))});
+await p.goto('https://erdeemmyy.github.io/piyasa-app/?x='+Date.now(),{waitUntil:'networkidle'});await p.waitForTimeout(3000);
+const t=await p.evaluate(()=>S.trades.aylik.long[0]?.t||'AAPL');
+await p.evaluate(t=>{const g=document.querySelector('#gate');if(g)g.hidden=true;tvAc(t,'d')},t);await p.waitForTimeout(5000);
+const r=await p.evaluate(()=>{const w=document.getElementById('klw').getBoundingClientRect();return {appv:APPV,canvas:document.querySelectorAll('#tvfs canvas').length,w:Math.round(w.width),h:Math.round(w.height)}});
+console.log('CANLI',ad,t,JSON.stringify(r),'errs',JSON.stringify(errs.slice(0,4)));await c.close()}
+await b.close()})();
