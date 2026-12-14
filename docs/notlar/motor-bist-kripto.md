@@ -179,3 +179,5 @@ Not: uzun vade nedenleri artık ek almadan yazılıyor ("BIST içinde ilk %5"), 
   BIST aylık +0,368R (eski +0,307R) · BIST haftalık +0,220R (+0,209R) · kripto aylık +0,308R (+0,292R) · kripto haftalık +0,263R (+0,255R).
   Tek istisna: kripto aylık 2022–25 +0,151R (eski +0,178R). Haftalık pencere günlük kurulumlarla yaklaşık (4 saatlik geçmiş veri yok).
 - Açık eski kayıtlar yeni kuralla devam eder (bozulma çıkışı artık uygulanmaz); kapanmış kayıtlar değişmez.
+- Motor ABD ekleri (e591295: aylıkta kırılım kapanışında hemen AL, stop boşlukla geçilince açılıştan çıkış) BIST/kriptoda da sınandı (arastirma/bk_takip2_sinama.py, 12.538 kurulum):
+  BIST aylık +0,377R → +0,411R (toplam +1662 → +1893R) · kripto aylık +0,322 → +0,326R · haftalık pencerelerde yalnız boşluk etkisi (BIST +0,229 → +0,220R; daha gerçekçi ölçüm, kural farkı değil). Ekler kalır, çelişki yok.
