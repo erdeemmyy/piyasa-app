@@ -9,6 +9,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+
+## 111 · Kolay Üyelik (2026-12-14)
+- **Üyelik:** Kayıt, giriş ve yönetici ekranlarında kısa açıklamalar; Üyeler sayfasında 3 adımlık "Nasıl çalışır?" ve durumların anlamı. Üye olmayan telefonda uygulamanın bir an görünüp sonra kayıt ekranının gelmesi giderildi (önce "Yükleniyor…"); Üye ol / Giriş yap arası geçiş beklemeden. Yalnız arayüz.
+
 ## 110 · Kripto Haber Notu (2026-12-14)
 - **Haberler:** Kripto seçiliyken boş listede "Haber yok." yerine neden boş olduğu yazıyor (haber yalnız ABD ve BIST için toplanıyor). Yalnız arayüz.
 
