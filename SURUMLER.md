@@ -11,6 +11,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+
+## 113 · Temiz Haber (2026-12-14)
+- **Kripto haberleri:** Kriptoda artık süzülmüş haberler var: yalnız güvenilir yayıncılar (Google Haberler, TR + EN); dolandırıcılık, ön satış, fiyat tahmini ve sponsorlu içerik eleniyor. Haberler sayfasında kriptoda "Coinler" sekmesi; süzgeçsiz canlı haber eklenmiyor. Yeni analizle dolar.
+
 ## 112 · Toplu (2026-12-14)
 - **Gelişmiş grafik:** Telefon yatayken araçlar solda dikey sütun, grafik alanı büyüyor, döndürünce düzen yenileniyor; göstergeler paneli sıkı ızgara; OHLC kutusu yalnız dokununca. Sade grafik yatayda ekranı dolduruyor; dikey sürükleme sayfayı, yana sürükleme grafiği kaydırıyor. Hiçbir gösterge ya da araç çıkarılmadı.
 - **Portföy stopları:** "Ne için aldın?" seçimi seviyeleri belirliyor: trade pozisyonlarına artık uzun vade kademe stopu (fiyatın ~%19 altı) önerilmiyor, o pencerenin sınanmış kurulum seviyeleri öneriliyor. Eski pozisyonlarda stop çok uzaksa "STOP UZAK" uyarısı ve önerilen stop çıkıyor; senin girdiğin değerler değişmiyor.
