@@ -931,6 +931,8 @@ function suggest(t,kind){const r=ALL[t],inWin=w=>{const d=S.trades[w];return [..
   if(kind==='uzun')return lt();
   const tk=w=>(((S.takip||{})[w]||{}).acik||[]).find(k=>k.t===t&&k.giris!=null&&!['h2','stop','h1stop','iptal','sure','tetiklenmedi','bozuldu'].includes(k.durum)),
     tko=(k,w)=>({side:k.side,stop:k.stop2??k.stop,t1:k.t1,t2:k.t2,zones:[],entry:k.giris,src:`${WIN[w].t} takibi: kırılım ${tkG(k.giris_t)}`});
+  const sa=((kirSaat&&kirSaat.j&&kirSaat.j.al)||[]).find(k=>k.t===t);   // seans içi AL (gece takibe girmeden önce)
+  if(sa&&(kind==='gunluk'||kind==='serbest'))return{side:sa.side||'LONG',stop:sa.stop,t1:sa.t1,t2:sa.t2,zones:[],entry:sa.entry,src:'Günlük trade: gün içi kırılım '+(sa.sinyal_saat||'')};
   if(WIN[kind]){const k=tk(kind);if(k)return tko(k,kind);const s=inWin(kind);if(s)return set(s,WIN[kind].t+' kurulumu')}
   if(kind==='serbest')for(const w of ['gunluk','haftalik','aylik']){const k=tk(w);if(k)return tko(k,w)}
   for(const w of ['gunluk','haftalik','aylik']){const s=inWin(w);if(s)return set(s,WIN[w].t+' kurulumu'+(WIN[kind]?` (${WIN[kind].t.toLocaleLowerCase('tr-TR')} listesinde yok)`:''))}
@@ -939,7 +941,8 @@ function suggest(t,kind){const r=ALL[t],inWin=w=>{const d=S.trades[w];return [..
 // Eski sürümde trade/serbest pozisyonlara uzun vade kademe stopu yazılıyordu: bunu tanı
 const pfDerinStop=x=>x.kind!=='uzun'&&/kademeli/i.test(x.src||'')&&(x.srcStop==null||x.stop===x.srcStop);   // elle değiştirilmiş stop işaretlenmez
 function guessKind(t){if(detail?.kind==='trade'&&detail.t===t)return detail.w;
-  for(const w of ['gunluk','haftalik','aylik'])if((((S.takip||{})[w]||{}).acik||[]).some(k=>k.t===t&&k.giris!=null))return w;   // takipte girişi olmuş kurulum
+  for(const w of ['gunluk','haftalik','aylik'])if((((S.takip||{})[w]||{}).acik||[]).some(k=>k.t===t&&k.giris!=null))return w;
+  if(((kirSaat&&kirSaat.j&&kirSaat.j.al)||[]).some(k=>k.t===t))return'gunluk';   // takipte girişi olmuş kurulum
   if(S.longterm.members.some(m=>m.t===t))return'uzun';
   for(const w of ['gunluk','haftalik','aylik']){const d=S.trades[w];if([...d.long,...d.short,...d.etf].some(x=>x.t===t))return w}return'serbest'}
 function pfNew(t,kind){t=(t||'').toUpperCase();kind=kind||(t?guessKind(t):'serbest');const sg=t?suggest(t,kind):null;
@@ -984,13 +987,21 @@ function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,S0=x.stop0??x.stop,be=(
   return o('TUT',(r!=null?`Az kârda (${rs}${pc}). `:'')+(parts.join(' · ')||'Seviye girilmemiş: düzenleyip stop/hedef ekle.'),Gr)}
 // Seviyenin kullanıcının KENDİ alış fiyatına göre kâr/zarar oranı (SHORT'ta ters): " +%4,6"
 function pfKp(x,v){if(!x.entry||v==null)return'';const k=(x.side==='SHORT'?1-v/x.entry:v/x.entry-1)*100;return ` <small class="${k>=0?'up':'dn'}">${k>=0?'+':'−'}%${Math.abs(k).toFixed(1).replace('.',',')}</small>`}
-// Kırılım bildirimi: gün sonu analizinde BEKLE → AL olan kurulumlar (Motor-ABD takip.py: summary.takip.tetiklenen). Her kurulum bir kez.
-function kirilimKontrol(){try{const T=((S||{}).takip||{}).tetiklenen||[];if(!T.length||!store.get('kirilim',true))return;const seen=store.get('kirSeen',{}),yeni=T.filter(k=>!seen[k.w+k.t+k.side+k.tarih]);if(!yeni.length)return;
-  yeni.forEach(k=>seen[k.w+k.t+k.side+k.tarih]=Date.now());const ks=Object.keys(seen).sort((a,b)=>seen[b]-seen[a]).slice(0,400),S2={};ks.forEach(k=>S2[k]=seen[k]);store.set('kirSeen',S2);
+// Kırılım bildirimi (BEKLE → AL): gün sonu (summary.takip.tetiklenen, Motor-ABD takip.py) + seans içi saatlik tarama ('saatlik' dalı, saatlik.json al).
+// Aynı hisse + pencere + yön için 5 gün içinde tek bildirim (gece ve gün içi aynı kurulum iki kez gelmez); liste boşsa bildirim yok.
+let kirSaat=null;
+async function kirilimKontrol(){try{if(!store.get('kirilim',true)||!S)return;
+  if(!kirSaat||Date.now()-kirSaat.ts>10*60e3){try{const r=await fetch(`https://raw.githubusercontent.com/${REPO}/saatlik/saatlik.json?`+Date.now(),{cache:'no-store'});kirSaat={ts:Date.now(),j:r.ok?await r.json():{}}}catch(e){kirSaat={ts:Date.now(),j:{}}}}
+  const SJ=kirSaat.j||{},T=[...(((S.takip||{}).tetiklenen)||[]).map(k=>({w:k.w,t:k.t,side:k.side,giris:k.giris,stop:k.stop,t1:k.t1,gi:false})),
+    ...((SJ.al)||[]).filter(k=>!SJ.gun||k.sinyal===SJ.gun).map(k=>({w:k.w||'gunluk',t:k.t,side:k.side||'LONG',giris:k.entry,stop:k.stop,t1:k.t1,gi:true}))].filter(k=>k.t&&k.giris!=null);
+  if(!T.length)return;const seen=store.get('kirSeen2',{}),now=Date.now();Object.keys(seen).forEach(k=>{if(now-seen[k]>5*864e5)delete seen[k]});
+  const yeni=[],ks=new Set();T.forEach(k=>{const key=k.w+'|'+k.t+'|'+k.side;if(seen[key]||ks.has(key))return;ks.add(key);yeni.push(k)});if(!yeni.length)return;
+  yeni.forEach(k=>seen[k.w+'|'+k.t+'|'+k.side]=now);store.set('kirSeen2',seen);
   const sat=k=>`${pfAd(k.t)} ${k.side==='SHORT'?'SHORT':'AL'} · giriş ${fmt(k.giris)} · stop ${fmt(k.stop)} · H1 ${fmt(k.t1)}`;
-  ['gunluk','haftalik','aylik'].forEach(w=>{const L=yeni.filter(k=>k.w===w);if(!L.length)return;
-    if(L.length===1)notify(`${pfAd(L[0].t)} · ${WIN[w].t}: kırılım`,sat(L[0]),'kir'+w+L[0].t);
-    else notify(`${WIN[w].t}: ${L.length} kırılım`,L.slice(0,6).map(sat).join('\n')+(L.length>6?`\n+${L.length-6} daha · Takip sekmesi`:''),'kir'+w)})}catch(e){}}
+  ['gunluk','haftalik','aylik'].forEach(w=>{const L=yeni.filter(k=>k.w===w);if(!L.length)return;const gi=L.every(k=>k.gi)?' (gün içi)':'';
+    if(L.length===1)notify(`${pfAd(L[0].t)} · ${WIN[w].t}: kırılım${gi}`,sat(L[0]),'kir'+w+L[0].t);
+    else notify(`${WIN[w].t}: ${L.length} kırılım${gi}`,L.slice(0,6).map(sat).join('\n')+(L.length>6?`\n+${L.length-6} daha · Takip sekmesi`:''),'kir'+w)})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kirilimKontrol()});setInterval(()=>{if(!document.hidden)kirilimKontrol()},15*60e3);
 function pfStatus(x,p){const g=pfGuide(x,p);return[g.a,g.why,g.c]}
 function pfCheck(t,p){if(!p)return;const L=PF();let ch=false;
   L.filter(x=>x.t===t).forEach(x=>{x.hit=x.hit||{};pfLevels(x).forEach(([k,lab,lv,up])=>{const reached=up?p>=lv:p<=lv;
