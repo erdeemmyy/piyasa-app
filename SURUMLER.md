@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 116 · Geniş Grafik (2026-12-14)
+- **Gelişmiş grafik:** çok gösterge açıkken alt bölmeler ana grafiği artık sıkıştırmıyor; fiyat grafiği yüksekliğin yarısından fazlasını (~%55) koruyor. 1–3 göstergede değişiklik yok. Yalnız arayüz.
+
 ## 115 · Gösterge Rehberi (2026-12-14)
 - **Gelişmiş grafik:** 37 göstergenin hepsinde ⓘ ile açılan kısa kart: "Ne gösterir?" ve "Nasıl bakılır?" (TR/EN), altında "tek başına al-sat sinyali değildir" notu. Bölme değerleri ve sağ eksen kısaltılmış (50,45M gibi). AVP göstergesinin hep 0 çıkması düzeltildi. Yalnız arayüz.
 
