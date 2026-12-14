@@ -14,6 +14,16 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 121 · Kırılım Bildirimi (2026-12-14)
+- **Bildirim:** gün sonu analizinde girişi gerçekleşen (BEKLE → AL) takip kurulumları için pencere başına tek bildirim (uygulama içi; uygulama kapalıyken ntfy). Ayarlar'da "Kırılım bildirimi" ile kapatılabilir.
+- **Portföye ekle:** takipte girişi olmuş hissede giriş, stop ve hedefler takipteki seviyelerle dolar.
+- Alarm mesajlarında Türkçe sayı biçimi (1.234,56).
+
+## 120 · Takip Kuralı (2026-12-14)
+- **Motor (ABD):** işlem takibi tek kurala geçti. Günlük kurulumlar da takibe girer (3 iş günü; haftalık 10, aylık 40). Kurulum ertesi gün listeden düşse de süresi dolana kadar takipte kalır. Her kayıtta durum: BEKLE (giriş gelmedi), AL (giriş bugün geldi), TUT (pozisyon açık), KAPANDI. Giriş gelmiş kayıt BEKLE'ye dönmez.
+- "Teknik bozuldu" çıkışı ABD'de kaldırıldı; tek çıkış stop. Sınama: aylık işlem başına +0,20R → +0,26R, haftalık +0,07R → +0,10R. BIST/kripto eski kuralla devam eder.
+- Gece analizinden sonra görünür.
+
 ## 119 · Davetle Giriş (2026-12-14)
 - **Üyelik:** davet linkine dokununca yalnız "Ad soyad" yazıp "Gir"e basılır; e-posta, telefon ve onay kutusu kalktı. Eski e-postalı üyeler "Giriş yap" ile devam eder. iPhone Safari'de linkle açılınca "Ana Ekrana Ekle" yönergesi ve "Kodu kopyala" düğmesi çıkar. Davet linki yine tek kullanımlık ve 10 dakikalık. Yalnız arayüz.
 

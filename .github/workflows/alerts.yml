@@ -40,7 +40,8 @@ jobs:
         env:
           PORTFOLIO: ${{ secrets.PORTFOLIO }}
           STATE: .alarm_state.json
-        run: python engine/alerts.py
+        # gün sonu kırılım bildirimi için yayımlanmış analiz özeti (GitHub Pages)
+        run: SUMMARY_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/data/summary.json" python engine/alerts.py
       - name: Alarm durumunu kaydet
         if: always() && hashFiles('.alarm_state.json') != ''
         uses: actions/cache/save@v4

@@ -43,7 +43,13 @@ def send(topic, title, msg, tags, prio):
 
 
 def fmt(v):
-    return f'{v:,.2f}' if abs(v) >= 5 else f'{v:,.4f}'
+    """Türkçe sayı biçimi: 1.234,56"""
+    x = f'{v:,.2f}' if abs(v) >= 5 else f'{v:,.4f}'
+    return x.replace(',', '_').replace('.', ',').replace('_', '.')
+
+
+def pct(v):
+    return f"{'+' if v >= 0 else '−'}%{abs(v):.1f}".replace('.', ',')
 
 
 def levels(p):
@@ -98,13 +104,16 @@ def main():
     if not raw:
         print('PORTFOLIO secret yok – atlandı'); return 0
     cfg = json.loads(raw); topic = cfg.get('topic'); pos = cfg.get('pos') or []; al = cfg.get('al') or []
-    if not topic or not (pos or al):
-        print('konu veya pozisyon/alarm yok'); return 0
+    if not topic:
+        print('konu yok'); return 0
+    st0 = load_state(); kir = kirilim(topic, cfg, st0); save_state(st0)   # gün sonu kırılım bildirimi (pozisyondan bağımsız)
+    if not (pos or al):
+        print(f'pozisyon/alarm yok · kırılım bildirimi {kir}'); return 0
     now = dt.datetime.now(dt.timezone.utc)
     try: since = dt.datetime.fromisoformat(os.environ.get('SINCE', '').replace('Z', '+00:00'))
     except Exception: since = now - dt.timedelta(minutes=30)
     since = max(since, now - LOOKBACK_MAX) - dt.timedelta(minutes=5)
-    st = load_state(); arm = st.setdefault('arm', {})
+    st = load_state(); arm = st.setdefault('arm', {})   # (kırılım durumu yukarıda kaydedildi)
     tick = sorted({p['t'] for p in pos} | {a['t'] for a in al})
     F = frames(tick)
     if tick and not F:
@@ -133,7 +142,7 @@ def main():
             pl = ((last / e - 1) * 100 * (-1 if p.get('side') == 'SHORT' else 1)) if e else None
             ad = t.replace('.IS', '')
             yon = '' if p else (' (yukarı)' if up else ' (aşağı)')
-            msg = f"{ad} {lab[0].lower() + lab[1:]}{yon} {fmt(v)} seviyesine geldi · şimdi {fmt(last)}" + (f" · K/Z {pl:+.1f}%" if pl is not None else '')
+            msg = f"{ad} {lab[0].lower() + lab[1:]}{yon} {fmt(v)} seviyesine geldi · şimdi {fmt(last)}" + (f" · K/Z {pct(pl)}" if pl is not None else '')
             if send(topic, f'{ad} · {lab}', msg, tags, prio): sent += 1
             else: fail += 1; new_arm = arm.get(key) or since.timestamp()   # gönderilemedi: kurulu kalsın, sonra tekrar
         arm[key] = new_arm
@@ -148,8 +157,39 @@ def main():
             if txt and send(topic, 'Portföy · gün sonu', txt, ['bar_chart'], 3):
                 st['ozet'] = h(topic, day); oz = ' · özet gönderildi'
     save_state(st)
-    print(f'pozisyon {len(pos)} · alarm {len(al)} · kontrol {checked} · bildirim {sent} · hata {fail}{oz}')
+    print(f'pozisyon {len(pos)} · alarm {len(al)} · kontrol {checked} · bildirim {sent} · hata {fail}{oz} · kırılım {kir}')
     return 1 if fail else 0
+
+
+WN = {'gunluk': 'Günlük trade', 'haftalik': 'Haftalık trade', 'aylik': 'Aylık trade'}
+
+
+def kirilim(topic, cfg, st):
+    """Gün sonu analizinde BEKLE -> AL olan kurulumlar (Motor-ABD takip.py: summary.takip.tetiklenen), yayımlanmış
+    summary.json'dan okunur; her kurulum bir kez, pencere başına tek bildirim. Dönüş: gönderilen kurulum sayısı."""
+    url = os.environ.get('SUMMARY_URL')
+    if not url or not cfg.get('kirilim', True):
+        return 0
+    try:
+        T = ((requests.get(url, params={'t': int(time.time())}, timeout=30).json() or {}).get('takip') or {}).get('tetiklenen') or []
+    except Exception:
+        return 0
+    seen = st.setdefault('kir', {}); today = dt.date.today()
+    for k in [k for k, v in seen.items() if (today - dt.date.fromisoformat(v)).days > 20]:
+        del seen[k]
+    yeni = [k for k in T if h(topic, 'kir', k.get('w'), k.get('t'), k.get('side'), k.get('tarih')) not in seen]
+    n = 0
+    for w, ad in WN.items():
+        L = [k for k in yeni if k.get('w') == w]
+        if not L: continue
+        sat = lambda k: (f"{str(k['t']).replace('.IS', '')} {'SHORT' if k.get('side') == 'SHORT' else 'AL'} · giriş {fmt(k['giris'])}"
+                         f" · stop {fmt(k['stop'])} · H1 {fmt(k['t1'])}")
+        title = f"{str(L[0]['t']).replace('.IS', '')} · {ad}: kırılım" if len(L) == 1 else f'{ad}: {len(L)} kırılım'
+        msg = '\n'.join(sat(k) for k in L[:8]) + (f'\n+{len(L) - 8} daha · uygulamada Takip' if len(L) > 8 else '')
+        if send(topic, title, msg, ['chart_with_upwards_trend'], 4):
+            n += len(L)
+            for k in L: seen[h(topic, 'kir', k.get('w'), k.get('t'), k.get('side'), k.get('tarih'))] = today.isoformat()
+    return n
 
 
 def summary(pos, F):
@@ -172,8 +212,8 @@ def summary(pos, F):
             if pc: T[2] += (last - pc) * q * sg
     if not rows: return ''
     rows.sort()
-    parts = [f"{cu} K/Z {v[1]:+,.0f} ({v[1] / v[0] * 100:+.1f}%) · bugün {v[2]:+,.0f}" for cu, v in tot.items() if v[0]]
-    parts.append(f"En iyi {rows[-1][1]} {rows[-1][0]:+.1f}% · en kötü {rows[0][1]} {rows[0][0]:+.1f}%")
+    parts = [f"{cu} K/Z {f'{v[1]:+,.0f}'.replace(',', '.')} ({pct(v[1] / v[0] * 100)}) · bugün {f'{v[2]:+,.0f}'.replace(',', '.')}" for cu, v in tot.items() if v[0]]
+    parts.append(f"En iyi {rows[-1][1]} {pct(rows[-1][0])} · en kötü {rows[0][1]} {pct(rows[0][0])}")
     return '\n'.join(parts)
 
 
