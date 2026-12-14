@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 128 · Gün İçi Bildirim (2026-12-14)
+- **Kırılım bildirimi:** saatlik taramada AL olan kurulumlar için de bildirim (uygulama açıkken 15 dakikada bir ve uygulamaya dönünce; kapalıyken ntfy). Aynı kurulum için gece ve gün içi 5 gün içinde tek bildirim. Liste boşken bildirim gitmez.
+
 ## 127 · Günlük Kural (2026-12-14)
 - **Motor (ABD), erdem'in kararı:** günlük pencerede AL yalnız S&P 500 (SPY) 200 günlük ortalamanın altındayken; kapanışta hemen, 10 iş günü tutulur (sınama: SPY altında +0,29R, üstünde −0,03R). SPY üstündeyken günlük liste yalnız izleme, takibe girmez.
 - **Saatlik tarama:** ABD seansında saat başı günlük pencere taraması (yalnız SPY 200 altındayken AL üretir); gün içi AL'lar gece takibe eklenir.
