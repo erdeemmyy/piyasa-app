@@ -123,7 +123,7 @@ def hisse(args):
                     if rr_ is None: continue
                     r,o_h1,o_h2,o_st=rr_
                     spg=sp[sp.index<g]
-                    out.append(dict(w=win,t=t,ts=str(ts),gun=str(g.date()),yil=g.year,R=float(r),h1=o_h1,h2=o_h2,stop_oldu=o_st,bant=b,e=round(e,3),tip=s['type'],
+                    out.append(dict(w=win,t=t,ts=str(ts),gun=str(g.date()),yil=g.year,R=float(r),entry=float(s['entry']),stop_px=float(s['stop']),t1=float(s['t1']),t2=float(s['t2']),ref=float(s['ref']),h1=o_h1,h2=o_h2,stop_oldu=o_st,bant=b,e=round(e,3),tip=s['type'],
                         d_tr=TE.trend(dprev),w_tr=TE.trend(wk[wk.index<g]) if (wk.index<g).sum()>=60 else 0,htf=htf,
                         spy200=bool(spg.iloc[-1]>sp200[sp200.index<g].iloc[-1]),stop=round(stp,4),tp=round(abs(s['t2']/s['entry']-1),4),rr=round(s['rr'],2),
                         saat=int(ts.hour),rsi=round(float(sub.RSI.iloc[-1]),1),drsi=round(float(dprev.RSI.iloc[-1]),1),atrp=round(atrp,2),beta=bt))
