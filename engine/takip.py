@@ -4,6 +4,10 @@ günlük 3, haftalık 10, aylık 40 işlem günü. Her analizde (gün sonu) gün
 Kayıt dosyası: takip.json (depoda kalıcı).
 
 Tavsiye: BEKLE (giriş gelmedi) → AL (giriş bugün tetiklendi; stop ve hedefler kayıttaki gibi) → TUT (pozisyon açık) → KAPANDI.
+AL anı (sinama_abd/takip2_sinama.py): aylıkta kırılım/geri çekilme sinyal mumunun kapanışında hemen AL (+0,23 → +0,25R, iki dönemde);
+'Tetik bekliyor' günlük kapanış girişi geçince. Günlük/haftalıkta hemen AL kötüleştirdi (haftalık +0,065 → +0,021R): AL, fiyat sonraki
+günlerde giriş seviyesine dönünce (dokunuş) gelir. Gece haberi için açılış boşluğu çıkışı sınandı, üç pencerede kötüleştirdi; eklenmedi.
+Stop açılışta boşlukla geçilirse çıkış açılış fiyatından sayılır (gerçekçi).
 Tetiklenen kayıt bir daha BEKLE'ye dönmez; fiyat geri düşse de stop görülene kadar TUT kalır.
 
 Değerlendirme kuralları:
@@ -22,6 +26,7 @@ from tutma import TUTMA, bitis as _bitis
 TEK=(os.environ.get('TAKIP_KURAL')=='tek') or not os.environ.get('TAKIP_DOSYA')   # ABD: tek kural; BIST/kripto: sınanana dek eski kural
 SURE={w:TUTMA[w] for w in (('gunluk','haftalik','aylik') if TEK else ('haftalik','aylik'))}   # işlem günü
 BOZULMA=not TEK
+HEMEN=('aylik',) if TEK else ()   # AL anı: aylıkta kırılım kapanışında hemen; günlük/haftalıkta fiyat giriş seviyesine dönünce (sinama_abd/takip2_sinama.py, 14 Ara 2026)
 UZAT=True   # süre sonunda kârdaki pozisyon: stop girişe, bir süre daha (sinama_abd/uzatma_sinama.py, 13 Ara 2026)
 SURE_SONU_METIN='Süre doldu ama kârdaysan: stopu giriş fiyatına çek, 2. hedefe ya da bir süre daha bekle (sınamada kapatmaktan daha iyi: haftalık +0,10R / aylık +0,25R).'
 BITTI=('h2','stop','h1stop','iptal','sure','tetiklenmedi','bozuldu')
@@ -41,8 +46,14 @@ def degerlendir(k, df, CUT):
     yon=lambda x:(x-g)/risk if L else (g-x)/risk
     b=df[(df.index>k['sinyal'])&(df.index<CUT)&(df.index<=k['bitis'])]
     g=None; gt=None; h1=False; durum='bekliyor'; cikis=None; ct=None; onceki=k['ref']; son=k['ref']
+    hemen=k['w'] in HEMEN; bekle=k.get('tip')=='Tetik bekliyor'
+    if hemen and not bekle: g=float(e); gt=k['sinyal']; durum='acik'          # kırılım/geri çekilme: sinyal mumunun kapanışında AL
     for i,(o,h,l,c) in zip(b.index,zip(b.Open.values,b.High.values,b.Low.values,b.Close.values)):
         d=str(i.date()); son=float(c); tetik=False
+        if g is None and hemen:                                                  # tetik bekleyen: günlük kapanış girişi geçince AL (o kapanıştan)
+            if (l<=st if L else h>=st): durum='iptal'; ct=d; break
+            if (c>=e) if L else (c<=e): g=float(c); gt=d; durum='acik'
+            onceki=float(c); continue
         if g is None:
             if (onceki<e<o) or (onceki>e>o): g=float(o); tetik=True                 # boşlukla geçti: açılıştan
             elif l<=e<=h: g=float(e); tetik=True
@@ -51,7 +62,7 @@ def degerlendir(k, df, CUT):
         if g is not None:
             stopta=(l<=st) if L else (h>=st)
             if tetik: stopta=stopta and ((c<g) if L else (c>g))                      # giriş mumunda yalnızca mum girişin tersinde kapandıysa
-            if stopta: durum='h1stop' if h1 else 'stop'; cikis=float(st); ct=d; break
+            if stopta: durum='h1stop' if h1 else 'stop'; cikis=float(min(o,st) if L else max(o,st)) if TEK else float(st); ct=d; break   # stop boşlukla geçildiyse açılıştan
             if (h>=t2) if L else (l<=t2): durum='h2'; cikis=float(t2); ct=d; h1=True; break
             if (h>=t1) if L else (l<=t1): h1=True; durum='h1'
         onceki=float(c)
@@ -64,9 +75,9 @@ def degerlendir(k, df, CUT):
             # (sinama_abd/uzatma_sinama.py: üç pencerede, iki dönemde 'kapat'tan iyi; haftalık +0,075 → +0,101R)
             k.setdefault('bitis2',_bitis(k['bitis'],k['w'])); k['uzatildi']=True; k['stop2']=float(g)
             b2=df[(df.index>k['bitis'])&(df.index<CUT)&(df.index<=k['bitis2'])]
-            for i,(h,l,c) in zip(b2.index,zip(b2.High.values,b2.Low.values,b2.Close.values)):
+            for i,(o,h,l,c) in zip(b2.index,zip(b2.Open.values,b2.High.values,b2.Low.values,b2.Close.values)):
                 d=str(i.date()); son=float(c)
-                if (l<=g) if L else (h>=g): durum='h1stop' if h1 else 'stop'; cikis=float(g); ct=d; k['basabas']=True; break
+                if (l<=g) if L else (h>=g): durum='h1stop' if h1 else 'stop'; cikis=float(min(o,g) if L else max(o,g)) if TEK else float(g); ct=d; k['basabas']=True; break
                 if (h>=t2) if L else (l<=t2): durum='h2'; cikis=float(t2); ct=d; h1=True; break
                 if not h1 and ((h>=t1) if L else (l<=t1)): h1=True; durum='h1'
             else:
@@ -77,7 +88,7 @@ def degerlendir(k, df, CUT):
         yarim=0.5*((t1-g)/risk if L else (g-t1)/risk) if h1 else 0.0
         if cikis is not None: R=round((yarim+0.5*yon(cikis)) if h1 else yon(cikis),2)
         else: anlik=round((yarim+0.5*yon(son)) if h1 else yon(son),2)
-    son_t=str(b.index[-1].date()) if len(b) else None
+    son_t=str(b.index[-1].date()) if len(b) else k['sinyal']
     k.update(durum=durum,giris=g,giris_t=gt,h1=h1,cikis=cikis,cikis_t=ct,R=R,anlik=anlik,son=son,son_t=son_t)
     return k
 

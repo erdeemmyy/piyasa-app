@@ -10,7 +10,7 @@ Sınamalar Actions "Sinama ABD" iş akışında çalışır (yalnız `kol/motor-
 - Temel skor v2 (`temel2.py`, fs2 = ucuzluk EV/Satış + büyüme): uzun vade listesi ve puan bunu kullanır; eski fscore getiriyi sıralamadı.
 - Uzun vade (`longterm.py`): fs2 ≥ 70 ekle, < 40 çıkar, rotasyon (haftada ≤ 3); alım kademesi şartı yalnız SPY 200 günlük altındayken.
 - Tutma süresi tek tanım `tutma.py` (3/10/40 işlem günü); takip süre sonunda kârdaysa stop girişe, bir süre daha (`takip.UZAT`).
-- Takip tek kural (14 Ara, `takip.py`): günlük/haftalık/aylık her kurulum 3/10/40 iş günü takipte kalır, listeden düşse de; tavsiye BEKLE → AL (giriş bugün) → TUT → KAPANDI, BEKLE'ye dönmez. Teknik bozulma çıkışı kaldırıldı (sınama C: günlük −0,004R, haftalık +0,099R, aylık +0,255R; bozulmalı aylık +0,199R). Çıkış yalnız stop/H2/süre (+uzatma). Bugün tetiklenenler `summary.takip.tetiklenen`.
+- Takip tek kural (14 Ara, `takip.py`): günlük/haftalık/aylık her kurulum 3/10/40 iş günü takipte kalır, listeden düşse de; tavsiye BEKLE → AL (giriş bugün) → TUT → KAPANDI, BEKLE'ye dönmez. Teknik bozulma çıkışı kaldırıldı (sınama C: günlük −0,004R, haftalık +0,099R, aylık +0,255R; bozulmalı aylık +0,199R). Çıkış yalnız stop/H2/süre (+uzatma). Bugün tetiklenenler `summary.takip.tetiklenen`. AL anı (takip2_sinama): aylıkta sinyal kapanışında hemen AL (+0,227 → +0,251R); günlük/haftalıkta hemen AL kötü (haftalık +0,065 → +0,021R), AL fiyat girişe dönünce. Gece gap çıkışı kötüleştirdi (aylık 0,25 → 0,17R), eklenmedi. Stop boşlukla geçilirse çıkış açılıştan. Gerçekçi muhasebeyle günlük pencere iki dönemde eksi (−0,07/−0,03R).
 - Uygulanmayanlar (sınamada iyi çıkmadı): bilanço filtresi, ayıda liste daraltma, formasyon.py kırılımlarını listeye eklemek.
 
 ## Bekleyen işler
