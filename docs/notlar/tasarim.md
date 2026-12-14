@@ -70,3 +70,4 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
 - 14 Ara: Çelişki 105 taraması EN eksikleri: 'En çok N işlem günü' özeti, Ayarlar Yöntem satırı, ABD uzun vade Ekleme (fs2) satırı LN(tr,en) ile; ayrıca WACK ve WACK_ORTAK metinleri i18n'e eklendi.
 - 14 Ara: Portföy notundan EN: Genel'deki pazar rozeti KRİPTO→CRYPTO, Haberler→Portföyüm boş mesajı (Kripto/Crypto, pfPzAd ile aynı).
 - 14 Ara: Çelişki 108 EN: model kartı/başlık tam cümle LN (ABD/BIST/kripto), BTC kuralı ve sınama satırı, Genel piyasa satırları, BIST/kripto sektör adları (i18n; tek kelimeler yalnız tam düğümde), haber başlıklarına translate="no" (i18n bunları atlar).
+- 14 Ara: Kripto haber sayfası boş mesajı açıklayıcı (TR/EN): kripto için haber toplanmıyor (erdem 13 Ara kararı, Motor BIST/Kripto).
