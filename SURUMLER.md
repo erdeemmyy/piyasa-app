@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 126 · Ters ETF Ayıklama (2026-12-14)
+- **Motor (ABD):** ters ETF'ler (−1x/−2x/−3x) aylık ETF listesinden çıktı (sınama 83 ETF, 2022–26: aylık ETF ortalaması +0,15R → +0,24R, iki dönemde de iyi). Kaldıraçlı ETF kurulumlarının gerekçesine "zamanla erime" notu eklendi. Gece analizinden sonra görünür.
+
 ## 125 · Takip Metni (2026-12-14)
 - **Takip açıklaması:** BIST ve kriptoda da ABD ile aynı kural metni ("Ne zaman AL?" her piyasada; "teknik bozuldu" ifadesi kalktı). TR ve EN. Yalnız arayüz.
 
