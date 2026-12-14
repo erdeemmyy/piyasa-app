@@ -7,6 +7,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+
+## 109 · Tam Çeviri (2026-12-14)
+- **İngilizce:** Başlık kartı tam cümle çeviriyle (ABD, BIST, Kripto); kripto piyasa/BTC kuralı satırları; BIST ve kripto sektör adları İngilizce; haber başlıkları kendi dilinde kalıyor (yarım çeviri yok). Yalnız arayüz.
+
 ## 108 · Tek Dil (2026-12-14)
 - **İngilizce:** Genel görünümdeki pazar rozeti İngilizce modda İngilizce ("CRYPTO"); Haberler → Portföyüm boş mesajı dile göre. Yalnız arayüz.
 
