@@ -172,3 +172,10 @@ Not: uzun vade nedenleri artık ek almadan yazılıyor ("BIST içinde ilk %5"), 
 - Yeni dış adres yok (veri motorda toplanıyor; CSP değişmez). Tasarım'ın "Kripto için haber gösterilmiyor" satırı yalnız liste boşken çıkıyor, haber gelince kendiliğinden kaybolur.
 - Tasarım'a: (1) kripto görünümünde Finnhub anahtarı varsa arayüz finnhub "crypto" haberlerini süzgeçsiz ekliyor (app.js liveMarket); aynı süzgeç uygulanmalı ya da kriptoda kapatılmalı.
   (2) Haberler → hisseler sekmesindeki "İzleme ve tarama listesindeki hisselerin…" ve boş liste metni kriptoda "coinlerin" olmalı; boş metin artık "Güvenilir kaynakta son günlerde haber yok" gibi olmalı.
+
+## 3k. Tek takip kuralına geçiş (14 Ara 2026, erdem: kırılım olunca takibe al, AL ver, stop/hedef göster, fiyat düşünce BEKLE'ye dönmesin; haftalık ve aylık için de)
+- piyasa2.py TAKIP_KURAL=tek → takip.py'nin ABD ile aynı kuralı: günlük/haftalık/aylık 3/10/40 iş günü takipte, listeden düşse de; BEKLE → AL → TUT → KAPANDI; teknik bozulma çıkışı yok; süre sonunda kârdaysa stop girişe.
+- Sınama (engine/arastirma/bk_takip_sinama.py; 120 varlık, 2017–2025, takip.degerlendir birebir, 12.682 kayıt):
+  BIST aylık +0,368R (eski +0,307R) · BIST haftalık +0,220R (+0,209R) · kripto aylık +0,308R (+0,292R) · kripto haftalık +0,263R (+0,255R).
+  Tek istisna: kripto aylık 2022–25 +0,151R (eski +0,178R). Haftalık pencere günlük kurulumlarla yaklaşık (4 saatlik geçmiş veri yok).
+- Açık eski kayıtlar yeni kuralla devam eder (bozulma çıkışı artık uygulanmaz); kapanmış kayıtlar değişmez.
