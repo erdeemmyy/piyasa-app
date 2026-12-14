@@ -149,3 +149,9 @@ Eklenenler:
 ## 14 Ara 00:00 UTC · OI kaydı analizden ayrıldı
 - 13 Ara akşam iki Piyasa çalışmasında (49166054788, 49168086560) analiz sonundaki maxpain.py 106/106 hata verdi (Yahoo kısıtlaması; başta çalışan oneri.py sorunsuz: 12 öneri + 6 ucuz).
 - Çözüm: run_all.sh'tan maxpain satırı çıkarıldı; .github/workflows/opsiyon-oi.yml ayrı iş akışı (hafta içi 13:30 UTC = 16:30 TR, kendi eşzamanlılık grubu, bot olarak engine/opsiyon/veri/maxpain.csv.gz commit eder, 4 kez pull --rebase --autostash -X ours + push dener). maxpain.py artık oneri.opsiyonlar ile 429'da bekleyip yeniden deniyor ve ilk 3 hatayı yazdırıyor. Bulutta deneme: 224 satır, 0 hata.
+
+## 14 Ara 14:20 UTC · 117 · Opsiyon Fiyat Filtresi (erdem: 1 opsiyon fiyatı aralıkları 0-300 … 3000-5000, diğerleri)
+- "1 kontrat fiyatı" = alış (ask) × 100 hisse, $. Kartlarda "1 kontrat: X$" yazıyor.
+- oneri.py: adaylar tahmini kontrat fiyatına (0,4·S·σ·√T·100) göre aralıklara dağıtılıp sırayla denenir (en çok 48 geçerli, aralık başına 8); J['havuz'] her aralıktan en iyi 6 öneri, J['aralik'] sınırlar. Ana liste (Tümü) eskisi gibi en düşük riskli 12. Yahoo boş dönerse son havuz (T['son_havuz']). Ucuz grup 12'ye, bakılan 50'ye çıktı (Tümü'de ilk 6).
+- opsiyon.js: "1 kontrat fiyatı" düğmeleri (Tümü + 8 aralık, sayılarıyla; localStorage 'opsAr'), filtre bugünkü önerilere ve riskli ucuz bölüme uygulanır; boş aralıkta öneri olan aralıklar yazılır. TR/EN.
+- Not: ABD piyasası açılmadan (14:30 UTC öncesi) Yahoo'da bid 0 → kontrat_yok; gece analizinde sorun yok.
