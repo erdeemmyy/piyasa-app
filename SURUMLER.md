@@ -8,6 +8,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+
+## 110 · Kripto Haber Notu (2026-12-14)
+- **Haberler:** Kripto seçiliyken boş listede "Haber yok." yerine neden boş olduğu yazıyor (haber yalnız ABD ve BIST için toplanıyor). Yalnız arayüz.
+
 ## 109 · Tam Çeviri (2026-12-14)
 - **İngilizce:** Başlık kartı tam cümle çeviriyle (ABD, BIST, Kripto); kripto piyasa/BTC kuralı satırları; BIST ve kripto sektör adları İngilizce; haber başlıkları kendi dilinde kalıyor (yarım çeviri yok). Yalnız arayüz.
 
