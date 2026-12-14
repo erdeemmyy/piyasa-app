@@ -13,6 +13,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+
+## 115 · Gösterge Rehberi (2026-12-14)
+- **Gelişmiş grafik:** 37 göstergenin hepsinde ⓘ ile açılan kısa kart: "Ne gösterir?" ve "Nasıl bakılır?" (TR/EN), altında "tek başına al-sat sinyali değildir" notu. Bölme değerleri ve sağ eksen kısaltılmış (50,45M gibi). AVP göstergesinin hep 0 çıkması düzeltildi. Yalnız arayüz.
+
 ## 114 · Bölmeler (2026-12-14)
 - **Gelişmiş grafik:** Eklenen gösterge bölmeleri en altta; boyları gösterge sayısına göre ayarlanıyor ve toplamı ekranın en çok %45'i, ana grafik en az %55 kalıyor. Araç çubuğunda ⇕ "Bölmeler/İnce" düğmesi; bölme çizgisi sürüklenebiliyor. Hiçbir gösterge eksilmedi. İngilizcede mesai dışı etiketi düzeltildi. Yalnız arayüz.
 
