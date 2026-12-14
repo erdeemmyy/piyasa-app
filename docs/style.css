@@ -315,3 +315,6 @@ html,body{overscroll-behavior-x:none}
 .klpan .klph small{color:var(--mute);font-size:11px}
 .klbilgi{position:sticky;top:0;z-index:2;background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:8px 10px;margin:2px 0 8px;font-size:13px;line-height:1.4}
 .klbilgi p{margin:5px 0}.klbilgi .mt{color:var(--mute);font-size:11.5px}.klbh{display:flex;align-items:center;gap:8px}.klbh .klpx{margin-left:auto}
+/* Takip tavsiyesi (BEKLE/AL/TUT) satırda ve liste kartında */
+.tag.tkv{display:inline;color:var(--mute)}.tag.tkv.al{color:var(--g)}.tag.tkv.tut{color:var(--b,#2962FF)}
+.tkyeni{display:block;font-size:10.5px;color:var(--g);margin-top:2px}.tkr .mid .act+.act{margin-top:3px}
