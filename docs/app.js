@@ -1281,9 +1281,9 @@ function klAltH(){return matchMedia('(orientation:landscape) and (max-height:520
 // Alt bölmeleri yerleştir: en yeni en altta; ana fiyat grafiği en az yarıyı korur; "küçük" kipinde her bölme ince şerit.
 // Bölme çizgisi parmakla sürüklenerek de boyutlanır (KLineChart); gösterge ekleme/çıkarma ve döndürmede yeniden dağıtılır.
 function klBolYerles(ch,kok){try{const ids=[...new Set((ch.getIndicators()||[]).map(i=>i.paneId).filter(x=>x&&x!=='candle_pane'))],n=ids.length;if(!n)return;
-  const yat=klAltH()===60,H=(kok&&kok.clientHeight)||400,kucuk=store.get('klBol','oto')==='kucuk';
-  let h=kucuk?(yat?26:32):Math.min(yat?72:110,Math.max(yat?40:52,Math.floor(H*(yat?0.38:0.42)/n)));if(n*h>H*0.45)h=Math.max(24,Math.floor(H*0.45/n));
-  ids.forEach((id,i)=>ch.setPaneOptions({id,height:h,minHeight:24,order:i+1,dragEnabled:true}));ch.resize()}catch(e){}}
+  const yat=klAltH()===60,H=Math.max(120,((kok&&kok.clientHeight)||400)-30),kucuk=store.get('klBol','oto')==='kucuk';
+  let h=kucuk?(yat?26:32):Math.min(yat?72:110,Math.max(yat?40:52,Math.floor(H*(yat?0.38:0.42)/n)));const B=Math.floor(H+30)*0.43-30;if(n*h>B)h=Math.max(14,Math.floor(B/n));   /* ana fiyat bölmesi her durumda yüksekliğin ~%55'i */
+  ids.forEach((id,i)=>ch.setPaneOptions({id,height:h,minHeight:14,order:i+1,dragEnabled:true}));ch.resize()}catch(e){}}
 async function klAc(t,tf){const EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(a,b)=>EN?b:a;let o=document.getElementById('tvfs');if(o)o.remove();
   o=document.createElement('div');o.id='tvfs';o.className='tvfs klfs';
   o.innerHTML=`<div class="tvbar"><b>${esc(t)}</b><div class="kltf" id="kltf"></div><button id="tvx" aria-label="${L('Kapat','Close')}">✕</button></div>
