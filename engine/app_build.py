@@ -96,7 +96,7 @@ def bars_json(df,intraday):
     return dict(bars=[[tf(i),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()],
                 ind={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','EMA50','RSI','MACD','SIG','HIST')},intraday=intraday)
 W={'gunluk':[],'haftalik':[],'aylik':[]}
-from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT   # ABD liste kuralları (Motor-ABD)
+from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT, gunluk_isaretle   # ABD liste kuralları (Motor-ABD)
 _spy=D['SPY'].Close.pct_change() if 'SPY' in D else None
 def _beta(t):
     try:
@@ -216,11 +216,11 @@ import re as _re
 try: APPV=_re.search(r"const APPV='([^']+)'",open(os.path.join(os.path.dirname(os.path.abspath(OUT)),'app.js')).read()).group(1)
 except Exception: APPV=None
 try:
-    import takip; TAKIP=takip.guncelle(TR,D,CUT,R)
+    import takip; takip.GUNLUK_AL=gunluk_isaretle(TR,REJ); TAKIP=takip.guncelle(TR,D,CUT,R)   # günlük AL yalnız SPY<200 (abd_liste, Motor-ABD 14 Ara)
 except Exception as e: print('takip yazılamadı',type(e).__name__,e); TAKIP={}
 summ=dict(swing=REJ,takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
 try:
-    import takip as _tk; summ['sure_sonu']=dict(metin=_tk.SURE_SONU_METIN,kural='stop_giris_uzat')   # portföy kartı ve takip için süre sonu tavsiyesi (Motor-ABD)
+    import takip as _tk; summ['sure_sonu']=dict(metin=_tk.SURE_SONU_METIN,kural='stop_giris_uzat'); summ['gunluk_al']=bool(_tk.GUNLUK_AL)   # portföy kartı ve takip için süre sonu tavsiyesi (Motor-ABD)
 except Exception: pass
 json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
 print('yazıldı:',len(rows),'satır,',len(macro),'makro ·',{w:{k:len(v) for k,v in d.items()} for w,d in TR.items()},'· uzun vade',len(ltm))

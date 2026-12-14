@@ -5,7 +5,7 @@ Kayıt dosyası: takip.json (depoda kalıcı).
 
 Tavsiye: BEKLE (giriş gelmedi) → AL (giriş bugün tetiklendi; stop ve hedefler kayıttaki gibi) → TUT (pozisyon açık) → KAPANDI.
 AL anı (sinama_abd/takip2_sinama.py): aylıkta kırılım/geri çekilme sinyal mumunun kapanışında hemen AL (+0,23 → +0,25R, iki dönemde);
-'Tetik bekliyor' günlük kapanış girişi geçince. Günlük/haftalıkta hemen AL kötüleştirdi (haftalık +0,065 → +0,021R): AL, fiyat sonraki
+'Tetik bekliyor' günlük kapanış girişi geçince. Günlükte de hemen AL (yalnız SPY<200, 10 gün: +0,29R). Haftalıkta hemen AL kötüleştirdi (haftalık +0,065 → +0,021R): AL, fiyat sonraki
 günlerde giriş seviyesine dönünce (dokunuş) gelir. Gece haberi için açılış boşluğu çıkışı sınandı, üç pencerede kötüleştirdi; eklenmedi.
 Stop açılışta boşlukla geçilirse çıkış açılış fiyatından sayılır (gerçekçi).
 Tetiklenen kayıt bir daha BEKLE'ye dönmez; fiyat geri düşse de stop görülene kadar TUT kalır.
@@ -26,7 +26,10 @@ from tutma import TUTMA, bitis as _bitis
 TEK=(os.environ.get('TAKIP_KURAL')=='tek') or not os.environ.get('TAKIP_DOSYA')   # ABD: tek kural; BIST/kripto: sınanana dek eski kural
 SURE={w:TUTMA[w] for w in (('gunluk','haftalik','aylik') if TEK else ('haftalik','aylik'))}   # işlem günü
 BOZULMA=not TEK
-HEMEN=('aylik',) if TEK else ()   # AL anı: aylıkta kırılım kapanışında hemen; günlük/haftalıkta fiyat giriş seviyesine dönünce (sinama_abd/takip2_sinama.py, 14 Ara 2026)
+HEMEN=('gunluk','aylik') if TEK else ()   # AL anı: aylık ve günlükte kırılım kapanışında hemen; haftalıkta fiyat giriş seviyesine dönünce (sinama_abd/takip2_sinama.py, gunluk_sinama.py, 14 Ara 2026)
+HEMEN_T='2026-12-15'   # bu kural bu tarihten sonra açılan kayıtlara uygulanır (eski kayıtlar açıldıkları kuralla biter)
+SAATLIK=os.environ.get('SAATLIK_DOSYA') or os.path.join(HERE,'saatlik.json')   # gece çalışmasında 'saatlik' dalından alınır
+GUNLUK_AL=True   # app_build ayarlar: günlük AL yalnız SPY 200 günlük ortalamanın altındayken (abd_liste.gunluk_al)
 UZAT=True   # süre sonunda kârdaki pozisyon: stop girişe, bir süre daha (sinama_abd/uzatma_sinama.py, 13 Ara 2026)
 SURE_SONU_METIN='Süre doldu ama kârdaysan: stopu giriş fiyatına çek, 2. hedefe ya da bir süre daha bekle (sınamada kapatmaktan daha iyi: haftalık +0,10R / aylık +0,25R).'
 BITTI=('h2','stop','h1stop','iptal','sure','tetiklenmedi','bozuldu')
@@ -46,7 +49,7 @@ def degerlendir(k, df, CUT):
     yon=lambda x:(x-g)/risk if L else (g-x)/risk
     b=df[(df.index>k['sinyal'])&(df.index<CUT)&(df.index<=k['bitis'])]
     g=None; gt=None; h1=False; durum='bekliyor'; cikis=None; ct=None; onceki=k['ref']; son=k['ref']
-    hemen=k['w'] in HEMEN; bekle=k.get('tip')=='Tetik bekliyor'
+    hemen=k['w'] in HEMEN and k.get('acildi','')>=HEMEN_T; bekle=k.get('tip')=='Tetik bekliyor'
     if hemen and not bekle: g=float(e); gt=k['sinyal']; durum='acik'          # kırılım/geri çekilme: sinyal mumunun kapanışında AL
     for i,(o,h,l,c) in zip(b.index,zip(b.Open.values,b.High.values,b.Low.values,b.Close.values)):
         d=str(i.date()); son=float(c); tetik=False
@@ -99,10 +102,18 @@ def guncelle(TR, D, CUT, RES=None):
     RES=RES or {}
     kay=K.get('kayit',[]); aktif={(k['w'],k['t'],k['side']) for k in kay if not k.get('arsiv')}
     f=lambda v: None if v is None else round(float(v),4)
+    try:      # seans içi saatlik taramanın AL kayıtları (saatlik.py): gün içinde açılmış sayılır, gece listesinde olmasa da takibe girer
+        for k in (json.load(open(SAATLIK)).get('al') or []) if (TEK and GUNLUK_AL and os.path.exists(SAATLIK)) else []:
+            key=(k['w'],k['t'],k['side'])
+            if key in aktif or any(x['t']==k['t'] and x['w']==k['w'] and x.get('sinyal_saat')==k.get('sinyal_saat') and x['acildi']==k['acildi'] for x in kay): continue
+            kay.append({**{x:k[x] for x in ('w','grp','t','side','tip','entry','stop','t1','t2','rr','puan','sinyal','sinyal_saat','acildi','bitis','ref')},'name':'','sector':'','durum':'bekliyor','saatlik':True})
+            aktif.add(key)
+    except Exception as e: print('saatlik kayıtları okunamadı',type(e).__name__,e)
     for w,gunler in SURE.items():
         for grp in ('long','short','etf','risk'):
             for s in (TR.get(w) or {}).get(grp,[]):
                 key=(w,s['t'],s['side'])
+                if w=='gunluk' and not GUNLUK_AL: continue   # izleme listesi: takibe alınmaz
                 if key in aktif or s['t'] not in D or s.get('t1') is None or s.get('t2') is None: continue
                 df=D[s['t']]; df=df[df.index<CUT]
                 if not len(df): continue

@@ -75,3 +75,17 @@ def ters_etf(t):
 def etf_elendi(t,win):
     """True = ETF bu pencerede listeye girmez (ters ETF aylıkta)."""
     return win=='aylik' and ters_etf(t)
+# --- günlük pencere (sinama_abd/gunluk_sinama.py, 14 Ara 2026; kullanıcı kararı "Evet, 10 gün tut") ---
+# 1 saatlik kurulumlar SPY 200 günlük ortalamanın üstündeyken 18 seçeneğin hepsinde zarar etti; altındayken hepsinde kâr
+# (kapanışta AL + 10 işlem günü: +0,29R, 2025 ve 2026'da artı). Bu yüzden günlük AL yalnız SPY<200; diğer zamanlarda liste yalnız izleme.
+GUNLUK_IZLEME_NOT=' · İZLEME: SPY 200 günlük ortalamanın üstünde; sınamada günlük kurulumlar bu piyasada zarar etti, AL verilmez'
+def gunluk_al(rej):
+    return (rej or {}).get('spy200') is False
+def gunluk_isaretle(TR,rej):
+    """SPY 200 üstündeyse günlük listedeki kurulumlara izleme işareti koyar. Döner: AL açık mı."""
+    al=gunluk_al(rej)
+    for k,L in (TR.get('gunluk') or {}).items():
+        for s_ in L:
+            s_['izleme']=not al
+            if not al and GUNLUK_IZLEME_NOT not in s_.get('why',''): s_['why']=s_.get('why','')+GUNLUK_IZLEME_NOT
+    return al
