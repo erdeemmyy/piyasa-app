@@ -164,31 +164,55 @@ def main():
 WN = {'gunluk': 'Günlük trade', 'haftalik': 'Haftalık trade', 'aylik': 'Aylık trade'}
 
 
-def kirilim(topic, cfg, st):
-    """Gün sonu analizinde BEKLE -> AL olan kurulumlar (Motor-ABD takip.py: summary.takip.tetiklenen), yayımlanmış
-    summary.json'dan okunur; her kurulum bir kez, pencere başına tek bildirim. Dönüş: gönderilen kurulum sayısı."""
-    url = os.environ.get('SUMMARY_URL')
-    if not url or not cfg.get('kirilim', True):
-        return 0
+TEKRAR_GUN = 5   # aynı hisse + pencere + yön için bu kadar gün içinde ikinci kırılım bildirimi gitmez (gece ve gün içi aynı kurulum)
+
+
+def _json(url):
     try:
-        T = ((requests.get(url, params={'t': int(time.time())}, timeout=30).json() or {}).get('takip') or {}).get('tetiklenen') or []
+        return requests.get(url, params={'t': int(time.time())}, timeout=30).json() or {}
     except Exception:
+        return {}
+
+
+def kirilim(topic, cfg, st):
+    """Kırılım bildirimi: BEKLE -> AL olan kurulumlar. İki kaynak:
+    - gün sonu: yayımlanmış summary.json -> takip.tetiklenen (Motor-ABD takip.py)
+    - seans içi: 'saatlik' dalındaki saatlik.json -> al (o günün gün içi AL kayıtları, saatlik.py)
+    Aynı kurulum için tek bildirim (TEKRAR_GUN), pencere başına tek mesaj; liste boşsa hiçbir şey gitmez. Dönüş: bildirilen kurulum sayısı."""
+    if not cfg.get('kirilim', True):
+        return 0
+    K = []
+    if os.environ.get('SUMMARY_URL'):
+        for k in ((_json(os.environ['SUMMARY_URL']).get('takip') or {}).get('tetiklenen') or []):
+            K.append(dict(w=k.get('w'), t=k.get('t'), side=k.get('side'), giris=k.get('giris'), stop=k.get('stop'), t1=k.get('t1'), kay='gece'))
+    if os.environ.get('SAATLIK_URL'):
+        J = _json(os.environ['SAATLIK_URL'])
+        for k in (J.get('al') or []):
+            if J.get('gun') and k.get('sinyal') != J.get('gun'): continue          # yalnız bugünün gün içi AL'ları
+            K.append(dict(w=k.get('w', 'gunluk'), t=k.get('t'), side=k.get('side', 'LONG'), giris=k.get('entry'), stop=k.get('stop'), t1=k.get('t1'), kay='gün içi'))
+    K = [k for k in K if k['t'] and k['giris'] is not None and k['stop'] is not None and k['t1'] is not None]
+    if not K:
         return 0
     seen = st.setdefault('kir', {}); today = dt.date.today()
-    for k in [k for k, v in seen.items() if (today - dt.date.fromisoformat(v)).days > 20]:
+    for k in [k for k, v in seen.items() if (today - dt.date.fromisoformat(v)).days > TEKRAR_GUN]:
         del seen[k]
-    yeni = [k for k in T if h(topic, 'kir', k.get('w'), k.get('t'), k.get('side'), k.get('tarih')) not in seen]
+    key = lambda k: h(topic, 'kir', k['w'], k['t'], k['side'])
+    yeni = []; ks = set()
+    for k in K:
+        if key(k) in seen or key(k) in ks: continue
+        ks.add(key(k)); yeni.append(k)
     n = 0
     for w, ad in WN.items():
-        L = [k for k in yeni if k.get('w') == w]
+        L = [k for k in yeni if k['w'] == w]
         if not L: continue
-        sat = lambda k: (f"{str(k['t']).replace('.IS', '')} {'SHORT' if k.get('side') == 'SHORT' else 'AL'} · giriş {fmt(k['giris'])}"
+        sat = lambda k: (f"{str(k['t']).replace('.IS', '')} {'SHORT' if k['side'] == 'SHORT' else 'AL'} · giriş {fmt(k['giris'])}"
                          f" · stop {fmt(k['stop'])} · H1 {fmt(k['t1'])}")
-        title = f"{str(L[0]['t']).replace('.IS', '')} · {ad}: kırılım" if len(L) == 1 else f'{ad}: {len(L)} kırılım'
+        gi = ' (gün içi)' if all(k['kay'] == 'gün içi' for k in L) else ''
+        title = f"{str(L[0]['t']).replace('.IS', '')} · {ad}: kırılım{gi}" if len(L) == 1 else f'{ad}: {len(L)} kırılım{gi}'
         msg = '\n'.join(sat(k) for k in L[:8]) + (f'\n+{len(L) - 8} daha · uygulamada Takip' if len(L) > 8 else '')
         if send(topic, title, msg, ['chart_with_upwards_trend'], 4):
             n += len(L)
-            for k in L: seen[h(topic, 'kir', k.get('w'), k.get('t'), k.get('side'), k.get('tarih'))] = today.isoformat()
+            for k in L: seen[key(k)] = today.isoformat()
     return n
 
 
