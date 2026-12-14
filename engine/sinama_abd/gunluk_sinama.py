@@ -12,7 +12,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import kisa_sinama as K
 TE=K.TE; MAL=0.002
 
-def oyna(s,fut,gunler_idx,n,giris,cikis):
+def oyna(s,fut,gunler_idx,n,giris,cikis,durum=None):
     """fut: sinyalden sonraki 1s mumlar; gunler_idx: her mumun gün sırası (0..). n gün."""
     e,st,t1,t2=s['entry'],s['stop'],s['t1'],s['t2']; risk=abs(e-st) or 1e-9
     m=fut[gunler_idx<n]; O,H,L,C=m.Open.values,m.High.values,m.Low.values,m.Close.values
@@ -28,15 +28,20 @@ def oyna(s,fut,gunler_idx,n,giris,cikis):
                 if l<=stp and c<g: return R(stp)
                 onceki=c; continue
             onceki=c; continue
-        if o<=stp: return R(o)
-        if l<=stp: return R(stp)
+        if o<=stp or l<=stp:
+            if durum is not None: durum.update(stop=True,h1=h1)
+            return R(o) if o<=stp else R(stp)
         if cikis=='h1' and h>=t1: h1=False; return (t1-g)/risk-MAL*g/risk
-        if h>=t2: h1=True; return R(t2)
+        if h>=t2:
+            h1=True
+            if durum is not None: durum.update(h2=True,h1=True)
+            return R(t2)
         if h>=t1 and not h1:
             h1=True
             if cikis=='basabas': stp=max(stp,g)
         onceki=c
     if g is None: return None
+    if durum is not None: durum.update(h1=h1)
     return R(C[-1])
 
 SEC=list(itertools.product(('dokun','hemen'),(3,5,10),('yarim','h1','basabas')))
@@ -72,6 +77,7 @@ def hisse(args):
                 k=dict(t=t,gun=str(g.date()),saat=int(ts.hour),son_saat=bool(i+1<len(h1) and gl[i+1]!=g),tip=s['type'],
                        spy200=bool(spg.iloc[-1]>sp200[sp200.index<g].iloc[-1]))
                 for gs,n,c in SEC: k[f'{gs}_{n}_{c}']=oyna(s,fut,gi,n,gs,c)
+                du={}; oyna(s,fut,gi,10,'hemen','yarim',du); k.update(sec_stop=bool(du.get('stop')),sec_h1=bool(du.get('h1')),sec_h2=bool(du.get('h2')))   # seçilen kural (14 Ara): kart oranları
                 out.append(k); son=g
     except Exception as ex: print('hata',t,type(ex).__name__,ex)
     return out
@@ -89,5 +95,8 @@ if __name__=='__main__':
     S=dict(tarih=str(dt.date.today()),n=int(len(X)))
     for ad,Y in dict(hepsi=X,son_saat=X[X.son_saat],spy200_ustu=X[X.spy200],spy200_alti=X[~X.spy200],kirilim=X[X.tip=='Kırılım'],geri_cekilme=X[X.tip=='Geri çekilme']).items():
         S[ad]={f'{a}_{n}_{c}':oz(Y,f'{a}_{n}_{c}') for a,n,c in SEC}
+    Y=X[~X.spy200]; S['secilen']=dict(kural='SPY<200, hemen, 10 gün, yarı H1',n=int(Y.hemen_10_yarim.notna().sum()),hisse=int(Y.t.nunique()),donem=f'{Y.gun.min()} – {Y.gun.max()}',
+        R=round(float(Y.hemen_10_yarim.mean()),3),kazan=round(float((Y.hemen_10_yarim>0).mean()),3),h1=round(float(Y.sec_h1.mean()),3),h2=round(float(Y.sec_h2.mean()),3),stop=round(float(Y.sec_stop.mean()),3),
+        yil={str(a):round(float(b),3) for a,b in Y.groupby(Y.gun.str[:4]).hemen_10_yarim.mean().items()})
     S['sure_sn']=round(time.time()-t0)
     json.dump(S,open(os.path.join(HERE,'sonuc_gunluk.json'),'w'),ensure_ascii=False,indent=1,default=str); print(json.dumps(S['hepsi'],ensure_ascii=False,indent=1))
