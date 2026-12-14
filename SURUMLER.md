@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 123 · Bilanço Opsiyonu (2026-12-14)
+- **Opsiyon:** yeni "Bilanço öncesi (kısa süreli)" bölümü: teknik olumlu, son 4 bilançonun en az 3'ünde yükselmiş ve bilançosu 30 gün içinde olan hisselerde ~%5 yukarı call; bilanço ertesi günü satılır. Sınamada avantaj kanıtlanmadı (2.221 bilanço: −%0,9 / −%4,2), bölüm başında bu yazar; erdem'in isteğiyle eklendi.
+- Her öneride risk kategorisi ve puanı (1–5 düşük, 6 orta, 7–8 yüksek, 9–10 çok yüksek) ve risk düğmeleri; kartlar kısaldı, uzun metin "Açıklama" altında.
+
 ## 122 · Takip Rozeti (2026-12-14)
 - **İşlemler:** günlük pencerede de Takip sekmesi. Takip satırında BEKLE / AL / TUT rozeti, "giriş bugün" notu, tek cümlelik tavsiye; stop, H1, H2 yanında girişe göre %. Liste kartında "Takip: AL/TUT/BEKLE" etiketi.
 - ABD takip açıklaması yeni kurala göre güncellendi; EN modda takip ve giriş ekranı çevirileri düzeltildi. Yalnız arayüz; günlük takip verisi gece analizinden sonra gelir.
