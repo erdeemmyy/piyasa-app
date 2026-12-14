@@ -15,6 +15,7 @@ Sınamalar Actions "Sinama ABD" iş akışında çalışır (yalnız `kol/motor-
 - Uygulanmayanlar (sınamada iyi çıkmadı): bilanço filtresi, ayıda liste daraltma, formasyon.py kırılımlarını listeye eklemek.
 
 ## Bekleyen işler
+- Günlük pencere (gunluk_sinama, 14 Ara): SPY>200'de 18 seçeneğin hepsi eksi; SPY<200'de hepsi artı (hemen AL + 10 gün +0,29R). Kullanıcı kararı bekleniyor (kart). Sonra saatlik seans içi tarama (kullanıcı istedi).
 - Gece sınaması: yeni kuralların (fs2, kademe/ayı, uzatma) güncel veriyle izlenmesi.
 
 ## Diğer kollara notlar
