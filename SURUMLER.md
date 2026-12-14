@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 122 · Takip Rozeti (2026-12-14)
+- **İşlemler:** günlük pencerede de Takip sekmesi. Takip satırında BEKLE / AL / TUT rozeti, "giriş bugün" notu, tek cümlelik tavsiye; stop, H1, H2 yanında girişe göre %. Liste kartında "Takip: AL/TUT/BEKLE" etiketi.
+- ABD takip açıklaması yeni kurala göre güncellendi; EN modda takip ve giriş ekranı çevirileri düzeltildi. Yalnız arayüz; günlük takip verisi gece analizinden sonra gelir.
+
 ## 121 · Kırılım Bildirimi (2026-12-14)
 - **Bildirim:** gün sonu analizinde girişi gerçekleşen (BEKLE → AL) takip kurulumları için pencere başına tek bildirim (uygulama içi; uygulama kapalıyken ntfy). Ayarlar'da "Kırılım bildirimi" ile kapatılabilir.
 - **Portföye ekle:** takipte girişi olmuş hissede giriş, stop ve hedefler takipteki seviyelerle dolar.
