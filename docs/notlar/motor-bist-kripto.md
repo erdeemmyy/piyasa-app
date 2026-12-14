@@ -160,3 +160,15 @@ Not: uzun vade nedenleri artık ek almadan yazılıyor ("BIST içinde ilk %5"), 
 - Uygulama (piyasa2.py): bu kurulumlar "En iyi kurulumlar"dan Riskli'ye iner, neden: "genel görünüm ALMA: haftalık trend aşağı / üç zaman diliminde düşüş (↓↓↓); kurulum trende karşı".
 - Yan bulgu: BIST'te "Geri çekilme" türü daha zayıf (%1,9, +0,24R) ama kârda; çıkarılmadı.
 - Tasarım'a (i18n): 'genel görünüm ALMA:' → 'overall view DON'T BUY:' ; 'üç zaman diliminde düşüş' → 'downtrend on all three timeframes' ; 'haftalık trend aşağı' → 'weekly trend down' ; 'kurulum trende karşı' → 'setup is against the trend'
+
+## 3j. Kripto haberleri açıldı, scam süzgeciyle (14 Ara 2026, erdem: "Kripto haberleri boş olmasın ama haberler de scam haber olmasın mantıklı haberleri yayınla"; 13 Ara'daki "habere gerek yok" kararının yerine geçer)
+- engine/kripto_haber.py + piyasa2.py (PZ=='kripto'). Kaynak: Google Haberler RSS, son 7 gün, İngilizce + Türkçe, YALNIZ güvenilir yayıncılar
+  (EN: Reuters, Bloomberg, CNBC, CoinDesk, The Block, Decrypt, Blockworks, DL News, FT, WSJ, AP, Axios, Fortune, Barron's, MarketWatch, Economist, Forbes, BI, Guardian, BBC, NYT, CNN;
+  TR: AA, Bloomberg HT, Dünya, Ekonomim, NTV, Habertürk, CNBC-e, TRT, Ekonomist, Hürriyet, Milliyet, Sözcü, BBC).
+- Elenen: basın bülteni dağıtıcıları ve tanıtım ağırlıklı siteler (kara liste), başlıkta presale / airdrop / "100x" / "next bitcoin" / fiyat tahmini / "best crypto to buy" / sponsorlu / "ön satış" / "uçacak" vb.,
+  veri sayfaları (price chart, "Current price of …"). Coin haberi: başlıkta coin adı ya da BÜYÜK harfli kodu geçmeli (NEAR, LINK gibi sıradan kelime adlarında tam ad).
+- Canlı deneme (Actions): piyasa 40 haber, hepsi gerçek gelişme (ETF, SEC/AB düzenlemesi, Fed, kuantum güvenliği, borsalar); BTC 6, ETH 3, SOL 2, XRP 4, SUI 1 haber.
+  Güvenilir kaynakta haberi olmayan coinler (BNB, DOGE, ADA, AVAX, PEPE… kaynakları 24/7 Wall St., CryptoPotato, Benzinga vb.) bilerek habersiz kalır.
+- Yeni dış adres yok (veri motorda toplanıyor; CSP değişmez). Tasarım'ın "Kripto için haber gösterilmiyor" satırı yalnız liste boşken çıkıyor, haber gelince kendiliğinden kaybolur.
+- Tasarım'a: (1) kripto görünümünde Finnhub anahtarı varsa arayüz finnhub "crypto" haberlerini süzgeçsiz ekliyor (app.js liveMarket); aynı süzgeç uygulanmalı ya da kriptoda kapatılmalı.
+  (2) Haberler → hisseler sekmesindeki "İzleme ve tarama listesindeki hisselerin…" ve boş liste metni kriptoda "coinlerin" olmalı; boş metin artık "Güvenilir kaynakta son günlerde haber yok" gibi olmalı.

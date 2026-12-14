@@ -8,6 +8,23 @@ Yatırım tavsiyesi değildir.
 
 
 
+
+
+
+
+## 113 · Temiz Haber (2026-12-14)
+- **Kripto haberleri:** Kriptoda artık süzülmüş haberler var: yalnız güvenilir yayıncılar (Google Haberler, TR + EN); dolandırıcılık, ön satış, fiyat tahmini ve sponsorlu içerik eleniyor. Haberler sayfasında kriptoda "Coinler" sekmesi; süzgeçsiz canlı haber eklenmiyor. Yeni analizle dolar.
+
+## 112 · Toplu (2026-12-14)
+- **Gelişmiş grafik:** Telefon yatayken araçlar solda dikey sütun, grafik alanı büyüyor, döndürünce düzen yenileniyor; göstergeler paneli sıkı ızgara; OHLC kutusu yalnız dokununca. Sade grafik yatayda ekranı dolduruyor; dikey sürükleme sayfayı, yana sürükleme grafiği kaydırıyor. Hiçbir gösterge ya da araç çıkarılmadı.
+- **Portföy stopları:** "Ne için aldın?" seçimi seviyeleri belirliyor: trade pozisyonlarına artık uzun vade kademe stopu (fiyatın ~%19 altı) önerilmiyor, o pencerenin sınanmış kurulum seviyeleri öneriliyor. Eski pozisyonlarda stop çok uzaksa "STOP UZAK" uyarısı ve önerilen stop çıkıyor; senin girdiğin değerler değişmiyor.
+
+## 111 · Kolay Üyelik (2026-12-14)
+- **Üyelik:** Kayıt, giriş ve yönetici ekranlarında kısa açıklamalar; Üyeler sayfasında 3 adımlık "Nasıl çalışır?" ve durumların anlamı. Üye olmayan telefonda uygulamanın bir an görünüp sonra kayıt ekranının gelmesi giderildi (önce "Yükleniyor…"); Üye ol / Giriş yap arası geçiş beklemeden. Yalnız arayüz.
+
+## 110 · Kripto Haber Notu (2026-12-14)
+- **Haberler:** Kripto seçiliyken boş listede "Haber yok." yerine neden boş olduğu yazıyor (haber yalnız ABD ve BIST için toplanıyor). Yalnız arayüz.
+
 ## 109 · Tam Çeviri (2026-12-14)
 - **İngilizce:** Başlık kartı tam cümle çeviriyle (ABD, BIST, Kripto); kripto piyasa/BTC kuralı satırları; BIST ve kripto sektör adları İngilizce; haber başlıkları kendi dilinde kalıyor (yarım çeviri yok). Yalnız arayüz.
 
