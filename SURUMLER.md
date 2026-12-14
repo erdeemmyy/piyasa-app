@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 129 · İzleme Bandı (2026-12-14)
+- **Günlük pencere:** SPY 200 günlük ortalamanın üstündeyken günlük liste İZLEME rozeti ve açıklama bandıyla gösterilir (AL değil). Günlük tutma süresi 10 iş günü. "Bugün gün içi AL" bölümü saatlik taramanın sonuçlarını gösterir. Yalnız arayüz.
+
 ## 128 · Gün İçi Bildirim (2026-12-14)
 - **Kırılım bildirimi:** saatlik taramada AL olan kurulumlar için de bildirim (uygulama açıkken 15 dakikada bir ve uygulamaya dönünce; kapalıyken ntfy). Aynı kurulum için gece ve gün içi 5 gün içinde tek bildirim. Liste boşken bildirim gitmez.
 
