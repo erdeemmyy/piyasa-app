@@ -1,6 +1,7 @@
 # Çelişki taraması 2026-12-14
 
-Toplam 0 bulgu, 0 yeni, 1 düzelmiş.
+Toplam 1 bulgu, 1 yeni, 0 düzelmiş.
 
-## Düzelmiş
-- en-turkce-kalan
+## Küçük
+- İngilizce modda Türkçe kalan uzun satırlar var: ABD/gunluk 1.
+
