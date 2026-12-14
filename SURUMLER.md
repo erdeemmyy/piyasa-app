@@ -12,6 +12,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+
+## 114 · Bölmeler (2026-12-14)
+- **Gelişmiş grafik:** Eklenen gösterge bölmeleri en altta; boyları gösterge sayısına göre ayarlanıyor ve toplamı ekranın en çok %45'i, ana grafik en az %55 kalıyor. Araç çubuğunda ⇕ "Bölmeler/İnce" düğmesi; bölme çizgisi sürüklenebiliyor. Hiçbir gösterge eksilmedi. İngilizcede mesai dışı etiketi düzeltildi. Yalnız arayüz.
+
 ## 113 · Temiz Haber (2026-12-14)
 - **Kripto haberleri:** Kriptoda artık süzülmüş haberler var: yalnız güvenilir yayıncılar (Google Haberler, TR + EN); dolandırıcılık, ön satış, fiyat tahmini ve sponsorlu içerik eleniyor. Haberler sayfasında kriptoda "Coinler" sekmesi; süzgeçsiz canlı haber eklenmiyor. Yeni analizle dolar.
 
