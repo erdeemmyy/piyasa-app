@@ -14,6 +14,7 @@ Bildirimle ilgili her iş (fiyat alarmı, gün sonu özeti, ntfy, zamanlanmış 
 3. Ar-Ge'den: "alım bölgesine girince alarm" ve bildirim saati ayarı (TradingView'deki gibi).
 
 ## Birleşme bekleyen dallar
+- kol/portfoy – kırılım bildirimi (uygulama içi + ntfy) ve takipten portföye ekleme; kol/motor-abd takip.py ile birlikte yayınlanmalı.
 - kol/portfoy – main ile güncel; yeni: portföy kartında Stop/H1/H2 yüzdesi (kullanıcının alış fiyatına göre). APPV'ye dokunulmadı.
 
 ## Müdürlükler arası

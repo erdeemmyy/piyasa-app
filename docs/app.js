@@ -80,7 +80,7 @@ function applyS(again){
   const b=new Date(S.built.replace('Z',':00Z'));
   stampUp();
   if(again){render(true);stampUp();return}
-  render(true); resume(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t)));PFAL().forEach(a=>pfCheck(a.t,price(a.t)));syncPF(true);
+  render(true); resume(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t)));kirilimKontrol();PFAL().forEach(a=>pfCheck(a.t,price(a.t)));syncPF(true);
   if(S.news)trTitles(S.news.market).then(ok=>{if(ok&&!detail&&(view==='home'||view==='news'))render(true)});
 }
 // ---------- canlı fiyat ----------
@@ -534,7 +534,7 @@ function setHTML(){const np={granted:'verildi',denied:'reddedildi',default:'soru
   <details class="katla gel" data-katla="gelismis" ${store.get('k_gelismis',false)?'open':''}><summary><span>Gelişmiş</span><small>ntfy · GitHub</small></summary><div class="katla-ic">
   <h2>Uygulama kapalıyken bildirim</h2><div class="card"><div class="note">Portföyün GitHub’a şifreli gizli değişken (secret) olarak kaydedilir; GitHub yaklaşık 15-30 dakikada bir fiyatları kontrol eder (aradaki hareketleri de tarar) ve <b>ntfy</b> uygulamasına bildirim yollar; fiyat alarmları da dahildir.</div>
   <label>ntfy konusu</label><input id="ntfy" value="${esc(store.get('ntfy',''))}" placeholder="piyasa-…"><div class="grid2"><button class="btn sec" id="ntgen">Konu oluştur</button><button class="btn sec" id="nttest">Test bildirimi</button></div>
-  <div class="note">GitHub anahtarına ek olarak <b>Secrets: Read and write</b> yetkisi gerekir (aşağıdaki alan).</div><div class="lv"><span>Gün sonu portföy özeti (hafta içi, TR 00:00 sonrası)</span><span><input type="checkbox" id="ozet" ${store.get('ozet',true)?'checked':''} style="width:auto;margin:0"></span></div><div class="note">Portföy, alarmlar ve bu ayarlar <b>değiştikçe kendiliğinden</b> gönderilir. Son gönderim: ${esc(store.get('synced','—'))}${store.get('syncErr','')?` · <b style="color:var(--r)">son deneme başarısız (${esc(store.get('syncErr',''))}), tekrar denenecek</b>`:''}</div><button class="btn sec" id="sync">Şimdi gönder</button></div>
+  <div class="note">GitHub anahtarına ek olarak <b>Secrets: Read and write</b> yetkisi gerekir (aşağıdaki alan).</div><div class="lv"><span>Kırılım bildirimi (BEKLE → AL, gün sonu)</span><span><input type="checkbox" id="kirb" ${store.get('kirilim',true)?'checked':''} style="width:auto;margin:0"></span></div><div class="lv"><span>Gün sonu portföy özeti (hafta içi, TR 00:00 sonrası)</span><span><input type="checkbox" id="ozet" ${store.get('ozet',true)?'checked':''} style="width:auto;margin:0"></span></div><div class="note">Portföy, alarmlar ve bu ayarlar <b>değiştikçe kendiliğinden</b> gönderilir. Son gönderim: ${esc(store.get('synced','—'))}${store.get('syncErr','')?` · <b style="color:var(--r)">son deneme başarısız (${esc(store.get('syncErr',''))}), tekrar denenecek</b>`:''}</div><button class="btn sec" id="sync">Şimdi gönder</button></div>
   <h2>Analizi şimdi çalıştır</h2><div class="card"><div class="note">GitHub’da analizi başlatır (~15 dk). Bu depoya yetkili GitHub anahtarı: <b>Actions</b>, <b>Secrets</b> ve <b>Contents</b> için “Read and write”.</div><input id="gh" value="${esc(store.get('ghtok',''))}" placeholder="github_pat_…"><button class="btn" id="run">Analizi başlat</button></div></div></details>
   ${(isOwner()||store.get('ghtok',''))?`<h2>Üyeler</h2><div class="card">${membersHTML()}</div>`:store.get('member',null)?`<h2>Üyelik</h2><div class="card"><div class="note">${esc(store.get('member',{}).name||'')} · ${esc(store.get('member',{}).email||'')}</div><button class="btn sec" id="logout">Çıkış yap</button></div>`:''}
   <button class="btn sec" id="reload">Veriyi yenile</button><button class="btn sec" id="upd">Uygulamayı güncelle (sürüm ${APPV} · ${APPN})</button><p class="note" style="text-align:center"><a href="https://github.com/erdeemmyy/piyasa-app/blob/main/SURUMLER.md" target="_blank" rel="noopener">Sürüm notları</a></p><p class="note">${LN('Yöntem: J. J. Murphy + çoklu zaman dilimi, çapalı VWAP, hacim profili, mum formasyonları. Temel veri SEC EDGAR. Grafik: TradingView Lightweight Charts™, Copyright (c) 2025 TradingView, Inc., <a href="https://www.tradingview.com/" target="_blank" rel="noopener">tradingview.com</a> (Apache 2.0; lisansı bu atfı ve bağlantıyı istiyor) ve KLineChart (Apache 2.0). Grafik üstünde dış bağlantı yoktur. Yatırım tavsiyesi değildir.','Method: J. J. Murphy + multi-timeframe, anchored VWAP, volume profile, candlestick patterns. Fundamentals: SEC EDGAR. Charts: TradingView Lightweight Charts™, Copyright (c) 2025 TradingView, Inc., <a href="https://www.tradingview.com/" target="_blank" rel="noopener">tradingview.com</a> (Apache 2.0; its license requires this attribution and link) and KLineChart (Apache 2.0). There are no external links on the charts. Not investment advice.')}</p>`}
@@ -564,7 +564,7 @@ function bind(){document.querySelectorAll('[data-ozdet]').forEach(b=>b.onclick=(
   const q=$('#q');if(q&&!q._b){q._b=1;q.oninput=()=>{store.set('q',q.value);$('#sres').innerHTML=sresHTML();bindRows($('#sres'));clearTimeout(q._t);q._t=setTimeout(resub,600)}}
   bindPF();bindOwner();if(view==='settings'&&hasSK()&&!MEMBERS)loadMembers();const lo=$('#logout');if(lo)lo.onclick=()=>{store.set('member',null);gate()};
   const fh=$('#fh');if(fh)fh.onchange=()=>{store.set('fhkey',fh.value.trim());lastREST={};if(ws)ws.close();live();toast('Kaydedildi')};
-  const nt=$('#nt');if(nt)nt.onchange=()=>store.set('notif',nt.checked);const nta=$('#nta');if(nta)nta.onchange=()=>store.set('notifAll',nta.checked);const oz=$('#ozet');if(oz)oz.onchange=()=>{store.set('ozet',oz.checked);syncPF(true)};
+  const nt=$('#nt');if(nt)nt.onchange=()=>store.set('notif',nt.checked);const nta=$('#nta');if(nta)nta.onchange=()=>store.set('notifAll',nta.checked);const kb=$('#kirb');if(kb)kb.onchange=()=>{store.set('kirilim',kb.checked);syncPF(true)};const oz=$('#ozet');if(oz)oz.onchange=()=>{store.set('ozet',oz.checked);syncPF(true)};
   const np=$('#np');if(np)np.onclick=async()=>{if(!('Notification'in window))return toast('Bildirim desteklenmiyor');const r=await Notification.requestPermission();toast('İzin: '+({granted:'verildi',denied:'reddedildi',default:'sorulmadı'}[r]||r));render(true)};
   const gh=$('#gh');if(gh)gh.onchange=()=>{store.set('ghtok',gh.value.trim());syncPF(true)};
   const run=$('#run');if(run)run.onclick=async()=>{const tok=store.get('ghtok','');if(!tok)return toast('Önce GitHub anahtarını gir');try{const r=await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,{method:'POST',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},body:JSON.stringify({ref:'main'})});toast(r.status===204?'Analiz başladı, ~10 dk sonra yenile':'Başlatılamadı ('+r.status+')')}catch(e){toast('Bağlantı hatası')}};
@@ -922,16 +922,21 @@ function suggest(t,kind){const r=ALL[t],inWin=w=>{const d=S.trades[w];return [..
   const lt=()=>m?{side:'LONG',stop:m.stop,t1:m.targets[0]??null,t2:m.targets[1]??null,zones:m.zones.map(z=>z[0]).slice(0,3),src:'Uzun vade listesi: kademeli alım planı'}
     :r&&r.buys&&r.buys.length?{side:'LONG',stop:r.stop,t1:r.sells?.[0]?.[0]??null,t2:r.sells?.[1]?.[0]??null,zones:r.buys.map(x=>x[0]).slice(0,3),src:'Uzun vade: kademeli alım planı (günlük analiz)'}:null;
   if(kind==='uzun')return lt();
-  if(WIN[kind]){const s=inWin(kind);if(s)return set(s,WIN[kind].t+' kurulumu')}
+  const tk=w=>(((S.takip||{})[w]||{}).acik||[]).find(k=>k.t===t&&k.giris!=null&&!['h2','stop','h1stop','iptal','sure','tetiklenmedi','bozuldu'].includes(k.durum)),
+    tko=(k,w)=>({side:k.side,stop:k.stop2??k.stop,t1:k.t1,t2:k.t2,zones:[],entry:k.giris,src:`${WIN[w].t} takibi: kırılım ${tkG(k.giris_t)}`});
+  if(WIN[kind]){const k=tk(kind);if(k)return tko(k,kind);const s=inWin(kind);if(s)return set(s,WIN[kind].t+' kurulumu')}
+  if(kind==='serbest')for(const w of ['gunluk','haftalik','aylik']){const k=tk(w);if(k)return tko(k,w)}
   for(const w of ['gunluk','haftalik','aylik']){const s=inWin(w);if(s)return set(s,WIN[w].t+' kurulumu'+(WIN[kind]?` (${WIN[kind].t.toLocaleLowerCase('tr-TR')} listesinde yok)`:''))}
   if(r&&r.swing)return set(r.swing,'Günlük analiz: swing kurulumu');
   return null}
 // Eski sürümde trade/serbest pozisyonlara uzun vade kademe stopu yazılıyordu: bunu tanı
 const pfDerinStop=x=>x.kind!=='uzun'&&/kademeli/i.test(x.src||'')&&(x.srcStop==null||x.stop===x.srcStop);   // elle değiştirilmiş stop işaretlenmez
-function guessKind(t){if(detail?.kind==='trade'&&detail.t===t)return detail.w;if(S.longterm.members.some(m=>m.t===t))return'uzun';
+function guessKind(t){if(detail?.kind==='trade'&&detail.t===t)return detail.w;
+  for(const w of ['gunluk','haftalik','aylik'])if((((S.takip||{})[w]||{}).acik||[]).some(k=>k.t===t&&k.giris!=null))return w;   // takipte girişi olmuş kurulum
+  if(S.longterm.members.some(m=>m.t===t))return'uzun';
   for(const w of ['gunluk','haftalik','aylik']){const d=S.trades[w];if([...d.long,...d.short,...d.etf].some(x=>x.t===t))return w}return'serbest'}
 function pfNew(t,kind){t=(t||'').toUpperCase();kind=kind||(t?guessKind(t):'serbest');const sg=t?suggest(t,kind):null;
-  pfEdit={id:null,t,kind,side:sg?.side||'LONG',entry:t?price(t):null,qty:null,date:new Date().toISOString().slice(0,10),stop:sg?.stop??null,t1:sg?.t1??null,t2:sg?.t2??null,zones:sg?.zones||[],note:'',src:sg?.src||'',srcStop:sg?.stop??null};go('pfedit')}
+  pfEdit={id:null,t,kind,side:sg?.side||'LONG',entry:sg?.entry??(t?price(t):null),qty:null,date:new Date().toISOString().slice(0,10),stop:sg?.stop??null,t1:sg?.t1??null,t2:sg?.t2??null,zones:sg?.zones||[],note:'',src:sg?.src||'',srcStop:sg?.stop??null};go('pfedit')}
 function pfOpen(id){const x=PF().find(p=>p.id===id);if(!x)return;pfEdit={...x,zones:[...(x.zones||[])]};go('pfedit')}
 function pfLevels(x){const L=x.side!=='SHORT',o=[];
   if(x.stop!=null)o.push(['stop','Stop',x.stop,!L]);
@@ -972,6 +977,13 @@ function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,S0=x.stop0??x.stop,be=(
   return o('TUT',(r!=null?`Az kârda (${rs}${pc}). `:'')+(parts.join(' · ')||'Seviye girilmemiş: düzenleyip stop/hedef ekle.'),Gr)}
 // Seviyenin kullanıcının KENDİ alış fiyatına göre kâr/zarar oranı (SHORT'ta ters): " +%4,6"
 function pfKp(x,v){if(!x.entry||v==null)return'';const k=(x.side==='SHORT'?1-v/x.entry:v/x.entry-1)*100;return ` <small class="${k>=0?'up':'dn'}">${k>=0?'+':'−'}%${Math.abs(k).toFixed(1).replace('.',',')}</small>`}
+// Kırılım bildirimi: gün sonu analizinde BEKLE → AL olan kurulumlar (Motor-ABD takip.py: summary.takip.tetiklenen). Her kurulum bir kez.
+function kirilimKontrol(){try{const T=((S||{}).takip||{}).tetiklenen||[];if(!T.length||!store.get('kirilim',true))return;const seen=store.get('kirSeen',{}),yeni=T.filter(k=>!seen[k.w+k.t+k.side+k.tarih]);if(!yeni.length)return;
+  yeni.forEach(k=>seen[k.w+k.t+k.side+k.tarih]=Date.now());const ks=Object.keys(seen).sort((a,b)=>seen[b]-seen[a]).slice(0,400),S2={};ks.forEach(k=>S2[k]=seen[k]);store.set('kirSeen',S2);
+  const sat=k=>`${pfAd(k.t)} ${k.side==='SHORT'?'SHORT':'AL'} · giriş ${fmt(k.giris)} · stop ${fmt(k.stop)} · H1 ${fmt(k.t1)}`;
+  ['gunluk','haftalik','aylik'].forEach(w=>{const L=yeni.filter(k=>k.w===w);if(!L.length)return;
+    if(L.length===1)notify(`${pfAd(L[0].t)} · ${WIN[w].t}: kırılım`,sat(L[0]),'kir'+w+L[0].t);
+    else notify(`${WIN[w].t}: ${L.length} kırılım`,L.slice(0,6).map(sat).join('\n')+(L.length>6?`\n+${L.length-6} daha · Takip sekmesi`:''),'kir'+w)})}catch(e){}}
 function pfStatus(x,p){const g=pfGuide(x,p);return[g.a,g.why,g.c]}
 function pfCheck(t,p){if(!p)return;const L=PF();let ch=false;
   L.filter(x=>x.t===t).forEach(x=>{x.hit=x.hit||{};pfLevels(x).forEach(([k,lab,lv,up])=>{const reached=up?p>=lv:p<=lv;
@@ -1028,7 +1040,7 @@ function pfRead(){const v=id=>$('#'+id)?.value??'';return{...pfEdit,t:pfSym(v('f
 var syncBusy=false,syncWarned=false,sHash=x=>{let h=5381;for(let i=0;i<x.length;i++)h=(h*33^x.charCodeAt(i))>>>0;return h.toString(36)};
 async function syncPF(quiet){const tok=store.get('ghtok',''),topic=store.get('ntfy','');if(!tok||!topic){if(!quiet)toast('Önce ntfy konusu ve GitHub anahtarı gir');return}
   if(typeof ghSeal!=='function'){if(!quiet)toast('Şifreleme modülü yüklenemedi');return}
-  const body=JSON.stringify({topic,pos:PF().map(x=>({id:x.id,t:x.t,side:x.side,kind:x.kind,entry:x.entry,qty:x.qty,stop:x.stop,t1:x.t1,t2:x.t2,zones:x.zones||[]})),al:PFAL().map(a=>({id:a.id,t:a.t,p:a.p,yon:a.yon})),ozet:store.get('ozet',true)}),hs=sHash(body+tok.slice(-6));
+  const body=JSON.stringify({topic,pos:PF().map(x=>({id:x.id,t:x.t,side:x.side,kind:x.kind,entry:x.entry,qty:x.qty,stop:x.stop,t1:x.t1,t2:x.t2,zones:x.zones||[]})),al:PFAL().map(a=>({id:a.id,t:a.t,p:a.p,yon:a.yon})),ozet:store.get('ozet',true),kirilim:store.get('kirilim',true)}),hs=sHash(body+tok.slice(-6));
   if(quiet&&(hs===store.get('syncHash','')||syncBusy||!navigator.onLine))return;syncBusy=true;
   try{const h={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
     const kr=await fetch(`https://api.github.com/repos/${REPO}/actions/secrets/public-key`,{headers:h}),k=await kr.json();if(!k.key)throw new Error('anahtar '+kr.status);
