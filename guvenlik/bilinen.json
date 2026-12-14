@@ -1,26 +1,5 @@
 [
  {
-  "id": "WF_ENJEKSIYON:.github/workflows/piyasa.yml:30",
-  "kod": "WF_ENJEKSIYON",
-  "onem": "DÜŞÜK",
-  "yer": ".github/workflows/piyasa.yml:30",
-  "ozet": "Kullanıcı girdisi doğrudan betiğe yazılıyor"
- },
- {
-  "id": "WF_DIS_PAKET:.github/workflows/piyasa.yml:33",
-  "kod": "WF_DIS_PAKET",
-  "onem": "DÜŞÜK",
-  "yer": ".github/workflows/piyasa.yml:33",
-  "ozet": "Doğrulanmamış dış paket indirilip kuruluyor"
- },
- {
-  "id": "CSP_YOK:docs/index.html",
-  "kod": "CSP_YOK",
-  "onem": "ORTA",
-  "yer": "docs/index.html",
-  "ozet": "İçerik güvenlik politikası (CSP) yok"
- },
- {
   "id": "HOST:docs/*.js",
   "kod": "HOST",
   "onem": "BİLGİ",
@@ -84,11 +63,11 @@
   "ozet": "ws.finnhub.io"
  },
  {
-  "id": "URL_SEMA:docs/app.js newsHTML/nrow",
-  "kod": "URL_SEMA",
-  "onem": "DÜŞÜK",
-  "yer": "docs/app.js newsHTML/nrow",
-  "ozet": "Haber linkinde http(s) şema denetimi yok"
+  "id": "HOST:docs/*.js",
+  "kod": "HOST",
+  "onem": "BİLGİ",
+  "yer": "docs/*.js",
+  "ozet": "www.tradingview.com"
  },
  {
   "id": "NTFY_ACIK:docs/owner.json topic",
@@ -130,6 +109,20 @@
   "kod": "PIP_SABIT_DEGIL",
   "onem": "DÜŞÜK",
   "yer": ".github/workflows/kripto-izle.yml",
+  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
+ },
+ {
+  "id": "PIP_SABIT_DEGIL:.github/workflows/opsiyon-oi.yml",
+  "kod": "PIP_SABIT_DEGIL",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/opsiyon-oi.yml",
+  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
+ },
+ {
+  "id": "PIP_SABIT_DEGIL:.github/workflows/opsiyon-veri.yml",
+  "kod": "PIP_SABIT_DEGIL",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/opsiyon-veri.yml",
   "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
  },
  {

@@ -25,7 +25,7 @@ oj = dosya('docs/owner.json')
 try:
     o = json.loads(oj or '{}')
     for k in ('sk', 'ownerSK', 'kodlarim', 'emails', 'uyeler'):
-        if k in o: bul('OWNER_ALAN', 'ACİL', f'docs/owner.json:{k}', 'owner.json içinde gizli kalması gereken alan')
+        if k in o and (k != 'uyeler' or '@' in json.dumps(o[k])): bul('OWNER_ALAN', 'ACİL', f'docs/owner.json:{k}', 'owner.json içinde gizli kalması gereken alan')
     if not o.get('davet'): bul('DAVET_KAPALI', 'BİLGİ', 'docs/owner.json', 'Davet kodu zorunluluğu kapalı')
     if not o.get('onay'): bul('ONAY_KAPALI', 'BİLGİ', 'docs/owner.json', 'Yönetici onayı kapalı')
 except Exception: bul('OWNER_BOZUK', 'ORTA', 'docs/owner.json', 'owner.json okunamadı')
@@ -70,7 +70,8 @@ for f, s in js.items():
         if re.search(r'localStorage\.setItem\([^)]*(ghtok|ownerSK)', line): pass
 if re.search(r"g\.hidden=true;return;", app[app.find('async function gate'):app.find('async function gate') + 200]):
     bul('KAPI_KAPALI', 'ORTA', 'docs/app.js gate()', 'Üyelik kapısı kapatılmış')
-if re.search(r"'kod:'", app) and '"kodlar"' in oj: bul('KOD_KARMA', 'ORTA', 'docs/owner.json kodlar', 'Davet kodu karmaları herkese açık; kısa kodlar çevrimdışı çözülebilir')
+m16 = re.search(r'while\(raw\.length<(\d+)\)', app)
+if re.search(r"'kod:'", app) and '"kodlar"' in oj and not (m16 and int(m16.group(1)) >= 12): bul('KOD_KARMA', 'ORTA', 'docs/owner.json kodlar', 'Davet kodu karmaları herkese açık; kısa kodlar çevrimdışı çözülebilir')
 if 'topic' in oj: bul('NTFY_ACIK', 'ORTA', 'docs/owner.json topic', 'Üye kayıt kanalı (ntfy) herkese açık; sahte kayıt gönderilebilir')
 
 # 5) Bağımlılıklar sabitlenmemiş
