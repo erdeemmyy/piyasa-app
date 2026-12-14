@@ -18,6 +18,8 @@
 
 - 14.12 03:00 TR: canlı 106 tarandı; 3 EN eksiği kapandı. Tek kalan: EN portföyde "KRİPTO portfolio" (pazar adı çevrilmemiş, Ürün).
 
+- 14.12 03:15 TR: canlı 108 tarandı; çelişki yok. EN tarama ana sayfa üst kısmını da kapsayacak şekilde genişletildi: ana sayfa başlık kartları, BTC kuralı kartı ve BIST sektör adları EN'de Türkçe; tr() haber başlıklarını da kelime kelime bozuyor ("10 bin puan" → "10 bin score").
+
 ## Bekleyen işler
 - Kural ekle: aynı sayının farklı ekranlarda farklı olması (sınama kartı ↔ rapor.html/SURUMLER), portföy ekranı.
 

@@ -77,8 +77,9 @@ for mk in ['bist', 'kripto']:
 trw = re.compile(r'\b\w*[ğışçĞİŞÇ]\w*\b'); say = {}
 for mk in ['abd', 'bist', 'kripto']:
     for w, txt in P.get(mk + '_en', {}).get('ekran', {}).items():
-        if w in ('news', 'cpf', 'kirilim', 'gurus', 'home') or (w == 'opsiyon' and mk != 'abd'): continue  # haber/şirket metinleri kaynakta Türkçe
-        n = sum(1 for l in txt.split('\n') if trw.search(l) and len(l) > 25 and 'version' not in l)
+        if w in ('news', 'cpf', 'kirilim', 'gurus') or (w == 'opsiyon' and mk != 'abd'): continue  # haber/şirket metinleri kaynakta Türkçe
+        if w == 'home': txt = txt.split('\nHeadlines\n')[0]  # ana sayfada haber başlıklarından öncesi
+        n = sum(1 for l in txt.split('\n') if trw.search(l) and len(l) > 12 and 'version' not in l)
         if n: say[f'{AD[mk]}/{w}'] = n
 if say:
     ek('en-turkce-kalan', 3, 'İngilizce modda Türkçe kalan uzun satırlar var: ' + ', '.join(f'{k} {n}' for k, n in sorted(say.items())) + '.')
