@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 117 · Opsiyon Fiyat Filtresi (2026-12-14)
+- **İşlemler → Opsiyon:** "1 kontrat fiyatı" düğmeleri (Tümü, 0–300, 300–500, 500–1.000, 1.000–1.500, 1.500–2.000, 2.000–3.000, 3.000–5.000, 5.000$ üstü); her düğmede öneri sayısı. Seçim bugünkü önerilere ve riskli ucuz bölüme uygulanır; kartta "1 kontrat: X$" yazar; boş aralıkta öneri olan aralıklar gösterilir.
+- **Motor:** öneri adayları fiyat aralıklarına dağıtılarak aranıyor (aralık başına en çok 6). Liste analizden sonra dolar.
+
 ## 116 · Geniş Grafik (2026-12-14)
 - **Gelişmiş grafik:** çok gösterge açıkken alt bölmeler ana grafiği artık sıkıştırmıyor; fiyat grafiği yüksekliğin yarısından fazlasını (~%55) koruyor. 1–3 göstergede değişiklik yok. Yalnız arayüz.
 
