@@ -1,1 +1,0 @@
-takip2_sinama.py
