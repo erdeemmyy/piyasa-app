@@ -282,6 +282,20 @@ if __name__=='__main__':
             print('  BIST haber: KAP',sum(1 for t in RW if KAPB.get(pazar.ad(t))),'hisse · Google',sum(1 for v in GN.values() if v),'hisse')
             NEWS['stocks']=sorted(NEWS['stocks'],key=lambda x:-x['ts'])[:120]
         except Exception as ex: print('  haber alınamadı:',type(ex).__name__,ex)
+    if PZ=='kripto' and time.time()<SON-40:      # kripto haberleri: güvenilir yayıncılar + scam süzgeci (kripto_haber.py)
+        try:
+            import kripto_haber as KH
+            sira=[s['t'] for d in TR.values() for k in ('long','risk') for s in d[k]]+[t for t in ordr if t in RW and t not in ENDEKSLER and HAC(D[t])>=LIKIT]
+            sira=list(dict.fromkeys(sira)); lim=dt.datetime.utcnow().timestamp()-7*86400
+            NEWS['market'],KC=KH.topla(sira,ADLAR,pazar.ad,SON,int(os.environ.get('KRIPTO_HABER_N','40')))
+            for t,L in KC.items():
+                try:
+                    fn=f'{OUT}/t/{t}.json'; j=json.load(open(fn)); j['news']=L; json.dump(j,open(fn,'w'),ensure_ascii=False,separators=(',',':'))
+                except Exception: pass
+                NEWS['stocks']+=[dict(t=t,**x) for x in L[:2] if (x.get('ts') or 0)>lim]
+            NEWS['stocks']=sorted(NEWS['stocks'],key=lambda x:-x['ts'])[:120]
+            print('  kripto haber: piyasa',len(NEWS['market']),'· coin',len(KC))
+        except Exception as ex: print('  kripto haberi alınamadı:',type(ex).__name__,ex)
     # ---- uzun vade alım listesi (yalnızca BIST): kalite skoru, kademe şartı yok (longterm_bist.py; 17 yıllık sınama, 13 Ara 2026) ----
     LTM=dict(members=[],log=[],last_eval='')
     if PZ=='bist':
