@@ -297,7 +297,7 @@ html.tvacik,html.tvacik body{overflow:hidden}html.tvacik nav{display:none}
 /* Gelişmiş grafik: sıkı gösterge paneli (çip ızgarası) ve daha sıkı araç çubuğu */
 .klpan{padding:6px 10px 10px}.klpan .klph{display:flex;align-items:center;gap:6px;padding:6px 0 4px}.klpan .klph small{margin:0}
 .klpx{margin-left:auto;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;width:30px;height:28px;font-size:13px}
-.klgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:4px}
+.klgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px}
 .klpan .klgr label{display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:9px;font-size:12.5px;line-height:1.2;background:var(--card2)}
 .klpan .klgr label:has(input:checked){border-color:var(--gold);color:var(--gold)}
 .klpan .klgr input{width:15px;height:15px;accent-color:var(--gold)}
@@ -309,3 +309,9 @@ html,body{overscroll-behavior-x:none}
   nav button{flex-direction:row;justify-content:center;gap:6px;padding:6px 0}nav button i{font-size:17px}
   #chart{height:calc(100svh - 90px);min-height:240px}
 }
+/* Gösterge açıklaması: çipte ⓘ, panelin üstünde açılan kısa kart */
+.klch{display:flex;align-items:stretch;gap:3px}.klch label{flex:1;min-width:0}
+.kli{flex:0 0 30px;background:var(--card2);border:1px solid var(--line);border-radius:9px;color:var(--mute);font-size:14px;padding:0}
+.klpan .klph small{color:var(--mute);font-size:11px}
+.klbilgi{position:sticky;top:0;z-index:2;background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:8px 10px;margin:2px 0 8px;font-size:13px;line-height:1.4}
+.klbilgi p{margin:5px 0}.klbilgi .mt{color:var(--mute);font-size:11.5px}.klbh{display:flex;align-items:center;gap:8px}.klbh .klpx{margin-left:auto}
