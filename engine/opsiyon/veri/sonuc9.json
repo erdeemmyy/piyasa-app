@@ -1,0 +1,377 @@
+{
+ "hepsi": {
+  "2019-22": {
+   "atm": {
+    "n": 923,
+    "ort": -9.2,
+    "ortanca": -23.9,
+    "karda": 35
+   },
+   "otm5": {
+    "n": 923,
+    "ort": -6.2,
+    "ortanca": -30.1,
+    "karda": 35
+   },
+   "hisse": {
+    "n": 923,
+    "ort": -0.3,
+    "ortanca": -0.5,
+    "karda": 45
+   }
+  },
+  "2023-26": {
+   "atm": {
+    "n": 1298,
+    "ort": -5.0,
+    "ortanca": -23.6,
+    "karda": 38
+   },
+   "otm5": {
+    "n": 1298,
+    "ort": -2.5,
+    "ortanca": -34.4,
+    "karda": 36
+   },
+   "hisse": {
+    "n": 1298,
+    "ort": 0.3,
+    "ortanca": -0.0,
+    "karda": 50
+   }
+  }
+ },
+ "geçmiş tepki ort>+%2": {
+  "2019-22": {
+   "atm": {
+    "n": 171,
+    "ort": -14.1,
+    "ortanca": -28.5,
+    "karda": 33
+   },
+   "otm5": {
+    "n": 171,
+    "ort": -14.4,
+    "ortanca": -33.1,
+    "karda": 32
+   },
+   "hisse": {
+    "n": 171,
+    "ort": -0.7,
+    "ortanca": -1.0,
+    "karda": 42
+   }
+  },
+  "2023-26": {
+   "atm": {
+    "n": 318,
+    "ort": -10.0,
+    "ortanca": -28.8,
+    "karda": 36
+   },
+   "otm5": {
+    "n": 318,
+    "ort": -9.7,
+    "ortanca": -40.1,
+    "karda": 34
+   },
+   "hisse": {
+    "n": 318,
+    "ort": 0.0,
+    "ortanca": -0.3,
+    "karda": 47
+   }
+  }
+ },
+ "geçmiş tepki ort>+%4": {
+  "2019-22": {
+   "atm": {
+    "n": 53,
+    "ort": -14.6,
+    "ortanca": -29.6,
+    "karda": 30
+   },
+   "otm5": {
+    "n": 53,
+    "ort": -14.6,
+    "ortanca": -35.2,
+    "karda": 26
+   },
+   "hisse": {
+    "n": 53,
+    "ort": -0.7,
+    "ortanca": -1.9,
+    "karda": 36
+   }
+  },
+  "2023-26": {
+   "atm": {
+    "n": 127,
+    "ort": -10.8,
+    "ortanca": -37.9,
+    "karda": 33
+   },
+   "otm5": {
+    "n": 127,
+    "ort": -10.0,
+    "ortanca": -51.6,
+    "karda": 32
+   },
+   "hisse": {
+    "n": 127,
+    "ort": -0.0,
+    "ortanca": -1.2,
+    "karda": 43
+   }
+  }
+ },
+ "4 tepkinin ≥3 artı": {
+  "2019-22": {
+   "atm": {
+    "n": 240,
+    "ort": -10.1,
+    "ortanca": -20.7,
+    "karda": 36
+   },
+   "otm5": {
+    "n": 240,
+    "ort": -8.8,
+    "ortanca": -28.3,
+    "karda": 35
+   },
+   "hisse": {
+    "n": 240,
+    "ort": -0.3,
+    "ortanca": -0.2,
+    "karda": 47
+   }
+  },
+  "2023-26": {
+   "atm": {
+    "n": 378,
+    "ort": -11.0,
+    "ortanca": -31.0,
+    "karda": 35
+   },
+   "otm5": {
+    "n": 378,
+    "ort": -8.7,
+    "ortanca": -41.7,
+    "karda": 33
+   },
+   "hisse": {
+    "n": 378,
+    "ort": -0.3,
+    "ortanca": -0.4,
+    "karda": 45
+   }
+  }
+ },
+ "≥3 artı + 4 beat": {
+  "2019-22": {
+   "atm": {
+    "n": 145,
+    "ort": -12.9,
+    "ortanca": -28.3,
+    "karda": 32
+   },
+   "otm5": {
+    "n": 145,
+    "ort": -12.1,
+    "ortanca": -34.4,
+    "karda": 32
+   },
+   "hisse": {
+    "n": 145,
+    "ort": -0.6,
+    "ortanca": -0.9,
+    "karda": 43
+   }
+  },
+  "2023-26": {
+   "atm": {
+    "n": 215,
+    "ort": -16.7,
+    "ortanca": -33.9,
+    "karda": 31
+   },
+   "otm5": {
+    "n": 215,
+    "ort": -16.2,
+    "ortanca": -50.0,
+    "karda": 30
+   },
+   "hisse": {
+    "n": 215,
+    "ort": -0.5,
+    "ortanca": -0.7,
+    "karda": 42
+   }
+  }
+ },
+ "≥3 artı + teknik": {
+  "2019-22": {
+   "atm": {
+    "n": 113,
+    "ort": -4.5,
+    "ortanca": -16.3,
+    "karda": 42
+   },
+   "otm5": {
+    "n": 113,
+    "ort": -0.9,
+    "ortanca": -23.5,
+    "karda": 42
+   },
+   "hisse": {
+    "n": 113,
+    "ort": 0.2,
+    "ortanca": 0.0,
+    "karda": 50
+   }
+  },
+  "2023-26": {
+   "atm": {
+    "n": 182,
+    "ort": -8.9,
+    "ortanca": -37.8,
+    "karda": 32
+   },
+   "otm5": {
+    "n": 182,
+    "ort": -4.2,
+    "ortanca": -54.5,
+    "karda": 32
+   },
+   "hisse": {
+    "n": 182,
+    "ort": -0.1,
+    "ortanca": -0.7,
+    "karda": 42
+   }
+  }
+ },
+ "≥3 artı + ort>%2 + teknik": {
+  "2019-22": {
+   "atm": {
+    "n": 59,
+    "ort": -19.7,
+    "ortanca": -33.1,
+    "karda": 32
+   },
+   "otm5": {
+    "n": 59,
+    "ort": -23.0,
+    "ortanca": -39.0,
+    "karda": 32
+   },
+   "hisse": {
+    "n": 59,
+    "ort": -0.6,
+    "ortanca": -0.9,
+    "karda": 42
+   }
+  },
+  "2023-26": {
+   "atm": {
+    "n": 127,
+    "ort": -14.8,
+    "ortanca": -44.1,
+    "karda": 31
+   },
+   "otm5": {
+    "n": 127,
+    "ort": -14.0,
+    "ortanca": -60.6,
+    "karda": 30
+   },
+   "hisse": {
+    "n": 127,
+    "ort": -0.4,
+    "ortanca": -1.0,
+    "karda": 41
+   }
+  }
+ },
+ "geçmiş hareket > ima (oran>1,2)": {
+  "2019-22": {
+   "atm": {
+    "n": 16,
+    "ort": 7.0,
+    "ortanca": -33.5,
+    "karda": 44
+   },
+   "otm5": {
+    "n": 16,
+    "ort": 21.9,
+    "ortanca": -38.8,
+    "karda": 44
+   },
+   "hisse": {
+    "n": 16,
+    "ort": 0.5,
+    "ortanca": -1.6,
+    "karda": 44
+   }
+  },
+  "2023-26": {
+   "atm": {
+    "n": 62,
+    "ort": -13.2,
+    "ortanca": -54.9,
+    "karda": 32
+   },
+   "otm5": {
+    "n": 62,
+    "ort": -12.2,
+    "ortanca": -73.3,
+    "karda": 31
+   },
+   "hisse": {
+    "n": 62,
+    "ort": -0.3,
+    "ortanca": -2.0,
+    "karda": 44
+   }
+  }
+ },
+ "oran>1,2 + ≥3 artı": {
+  "2019-22": {
+   "atm": null,
+   "otm5": null,
+   "hisse": null
+  },
+  "2023-26": {
+   "atm": {
+    "n": 27,
+    "ort": -16.9,
+    "ortanca": -70.2,
+    "karda": 30
+   },
+   "otm5": {
+    "n": 27,
+    "ort": -14.6,
+    "ortanca": -77.0,
+    "karda": 30
+   },
+   "hisse": {
+    "n": 27,
+    "ort": -0.5,
+    "ortanca": -2.5,
+    "karda": 37
+   }
+  }
+ },
+ "oran>1,5 + ort>%2": {
+  "2019-22": {
+   "atm": null,
+   "otm5": null,
+   "hisse": null
+  },
+  "2023-26": {
+   "atm": null,
+   "otm5": null,
+   "hisse": null
+  }
+ }
+}
