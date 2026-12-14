@@ -22,10 +22,11 @@ BANT=[(0.28,'güçlü',0.28,0.47),(0.20,'iyi',0.27,0.455),(0.12,'orta',0.15,0.40
 TRADE_TEST=dict(tarih='2026-12-09',n=38095,hisse=535,donem='Ara 2022 – Eki 2026',long_R=0.185,long_kazan=0.417,short_R=-0.136,short_kazan=0.339,
     bant={b[1]:dict(R=b[2],kazan=b[3]) for b in BANT})
 # Pencere bazında sınama (uygulamadaki filtrelerle: en az hedef, zayıf bant yok; yalnızca alım). kazan = maliyet sonrası artıda kapanan işlem oranı.
-#   günlük: 1 saatlik mum, giriş sonrası 3 işlem günü, 219 hisse.  haftalık: 4 saatlik mum, 10 işlem günü, 219 hisse.  aylık: günlük mum, 40 işlem günü, 535 hisse.
+#   günlük: 1 saatlik mum, kapanışta AL, 10 işlem günü, yalnız SPY<200 (14 Ara 2026; önceki: 3 gün, her rejim, −0,002R).  haftalık: 4 saatlik mum, 10 işlem günü, 219 hisse.  aylık: günlük mum, 40 işlem günü, 535 hisse.
 # 13 Ara 2026 Motor-ABD yeniden sınaması (engine/sinama_abd/kisa_sinama.py), uygulamadaki filtrelerle: 'orta'/'zayıf' bant yok, günlük/haftalıkta 'Tetik bekliyor' yok.
 TRADE_TEST['pencere']=dict(
-    gunluk=dict(n=19866,hisse=495,donem='Şub 2024 – Ara 2026',R=-0.002,kazan=0.47,h1=0.219,h2=0.053,stop=0.282,yil={'2024': -0.029, '2025': 0.016, '2026': 0.0}),
+    gunluk=dict(n=1856,hisse=449,donem='Mar 2025 – Kas 2026, yalnız SPY 200 günlük altındaki günler',R=0.288,kazan=0.527,h1=0.517,h2=0.292,stop=0.467,yil={'2025': 0.292, '2026': 0.275},sure='10 işlem günü',
+                kosul='SPY 200 günlük ortalamanın altında'),   # sinama_abd/gunluk_sinama.py (14 Ara 2026); SPY üstündeyken aynı kurulumlar −0,03R
     haftalik=dict(n=16758,hisse=488,donem='Nis 2024 – Kas 2026',R=0.074,kazan=0.489,h1=0.286,h2=0.094,stop=0.342,yil={'2024': 0.033, '2025': 0.12, '2026': 0.048}),
     aylik=dict(n=4869,hisse=446,donem='Şub 2023 – Eki 2026',R=0.204,kazan=0.499,h1=0.422,h2=0.221,stop=0.455,yil={'2023': 0.178, '2024': 0.206, '2025': 0.29, '2026': 0.12}))
 MIN_STOP_GUNLUK=0.027     # 1 saatlik kurulumlarda stop %2,7'den yakınsa maliyet kazancı yiyor (sınamada üç yılda da ekside)

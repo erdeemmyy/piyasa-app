@@ -11,16 +11,17 @@ Sınamalar Actions "Sinama ABD" iş akışında çalışır (yalnız `kol/motor-
 - Uzun vade (`longterm.py`): fs2 ≥ 70 ekle, < 40 çıkar, rotasyon (haftada ≤ 3); alım kademesi şartı yalnız SPY 200 günlük altındayken.
 - Tutma süresi tek tanım `tutma.py` (3/10/40 işlem günü); takip süre sonunda kârdaysa stop girişe, bir süre daha (`takip.UZAT`).
 - Takip tek kural (14 Ara, `takip.py`): günlük/haftalık/aylık her kurulum 3/10/40 iş günü takipte kalır, listeden düşse de; tavsiye BEKLE → AL (giriş bugün) → TUT → KAPANDI, BEKLE'ye dönmez. Teknik bozulma çıkışı kaldırıldı (sınama C: günlük −0,004R, haftalık +0,099R, aylık +0,255R; bozulmalı aylık +0,199R). Çıkış yalnız stop/H2/süre (+uzatma). Bugün tetiklenenler `summary.takip.tetiklenen`. AL anı (takip2_sinama): aylıkta sinyal kapanışında hemen AL (+0,227 → +0,251R); günlük/haftalıkta hemen AL kötü (haftalık +0,065 → +0,021R), AL fiyat girişe dönünce. Gece gap çıkışı kötüleştirdi (aylık 0,25 → 0,17R), eklenmedi. Stop boşlukla geçilirse çıkış açılıştan. Gerçekçi muhasebeyle günlük pencere iki dönemde eksi (−0,07/−0,03R).
+- Günlük pencere (gunluk_sinama, 14 Ara, kullanıcı kararı): AL yalnız SPY<200 (`abd_liste.gunluk_isaretle`), kapanışta hemen, 10 iş günü (tutma.py); SPY üstündeyken liste izleme (`izleme`, `summary.gunluk_al`). Seans içi `saatlik.py` + `.github/workflows/saatlik.yml` (saat başı :32 UTC 14-20, sonuç `saatlik` dalı `saatlik.json`; %90 veri altında tur atlanır); gece `takip.py` saatlik kayıtları ekler.
 - Kaldıraçlı ETF (etf_sinama, 14 Ara): ters ETF aylık listeden çıktı (aylık ETF +0,15 → +0,24R, iki dönemde); ETF kurulumlarına erime notu (`abd_liste.ETF_NOT`). Dayanak trend/kurulum şartı ek fayda vermedi.
 - Uygulanmayanlar (sınamada iyi çıkmadı): bilanço filtresi, ayıda liste daraltma, formasyon.py kırılımlarını listeye eklemek.
 
 ## Bekleyen işler
-- Günlük pencere (gunluk_sinama, 14 Ara): SPY>200'de 18 seçeneğin hepsi eksi; SPY<200'de hepsi artı (hemen AL + 10 gün +0,29R). Kullanıcı kararı bekleniyor (kart). Sonra saatlik seans içi tarama (kullanıcı istedi).
 - Gece sınaması: yeni kuralların (fs2, kademe/ayı, uzatma) güncel veriyle izlenmesi.
 
 ## Diğer kollara notlar
+- **Ürün/Tasarım:** günlük: `summary.gunluk_al` false ise günlük liste İZLEME (kurulumda `izleme: true`), true ise AL; günlük tutma 10 gün (app.js SURE_IG, testHTML sure); gün içi AL'lar raw `saatlik/saatlik.json` (`al` listesi, `durum`). 
 - **Ürün/Tasarım:** `fs2` alanı; takip kaydında `uzatildi`, `bitis2`, `basabas`; `summary.sure_sonu.metin` (bağlandı, APPV 85).
 - **Ürün/Tasarım:** takip kaydında `tavsiye` (BEKLE/AL/TUT/KAPANDI), `yeni_tetik`; günlük pencerede de `takip.gunluk` var (app.js `tkOK=w!=='gunluk'` kaldırılmalı); bozuldu artık ABD'de oluşmaz, metindeki "teknik olarak bozulan" ifadesi çıkmalı.
-- **Portföy:** `summary.sure_sonu` hazır. Kırılım bildirimi için `summary.takip.tetiklenen` (w, t, side, giris, stop, t1, t2, tarih) — gün sonu analizinde dolar.
+- **Portföy:** `summary.sure_sonu` hazır. Gün içi kırılım bildirimi: `saatlik/saatlik.json` `yeni` (son turda AL olan hisseler). Kırılım bildirimi için `summary.takip.tetiklenen` (w, t, side, giris, stop, t1, t2, tarih) — gün sonu analizinde dolar.
 - **BIST/Kripto:** `longterm.update(..., kademe_sart=)` parametresi; takip/swing_kural süreleri 3/10/40 işlem günü (ortak dosyalar). `takip.py` BIST/kripto defterinde eski kuralla çalışır (yalnız haftalık/aylık, bozulma çıkışı); kendi sınamanızdan sonra piyasa2.py'de `TAKIP_KURAL=tek` ile tek kurala geçebilirsiniz.
-- **Direktör:** `app_build.py`'ye dokunuşlar: abd_liste importu, ETF satırı (etf_elendi + ETF_NOT, 14 Ara), temel2, kademe_sart, short_acik, sure_sonu satırları.
+- **Direktör:** run_all.sh'ye app_build'den önce: `git fetch -q origin saatlik && git show origin/saatlik:saatlik.json > saatlik.json || true` (gece takibe saatlik AL'ları ekler). Yeni iş akışı saatlik.yml (main'de çalışır). `app_build.py`'ye dokunuşlar: gunluk_isaretle + summary.gunluk_al, abd_liste importu, ETF satırı (etf_elendi + ETF_NOT, 14 Ara), temel2, kademe_sart, short_acik, sure_sonu satırları.
