@@ -14,6 +14,11 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 127 · Günlük Kural (2026-12-14)
+- **Motor (ABD), erdem'in kararı:** günlük pencerede AL yalnız S&P 500 (SPY) 200 günlük ortalamanın altındayken; kapanışta hemen, 10 iş günü tutulur (sınama: SPY altında +0,29R, üstünde −0,03R). SPY üstündeyken günlük liste yalnız izleme, takibe girmez.
+- **Saatlik tarama:** ABD seansında saat başı günlük pencere taraması (yalnız SPY 200 altındayken AL üretir); gün içi AL'lar gece takibe eklenir.
+- Gece analizinden sonra görünür; arayüzdeki izleme görünümü Tasarım'dan gelecek.
+
 ## 126 · Ters ETF Ayıklama (2026-12-14)
 - **Motor (ABD):** ters ETF'ler (−1x/−2x/−3x) aylık ETF listesinden çıktı (sınama 83 ETF, 2022–26: aylık ETF ortalaması +0,15R → +0,24R, iki dönemde de iyi). Kaldıraçlı ETF kurulumlarının gerekçesine "zamanla erime" notu eklendi. Gece analizinden sonra görünür.
 
