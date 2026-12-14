@@ -281,3 +281,31 @@ html.tvacik,html.tvacik body{overflow:hidden}html.tvacik nav{display:none}
 .klw{flex:1;min-height:0;position:relative;touch-action:none}
 .klpan{position:absolute;z-index:3;left:8px;right:8px;top:108px;max-height:60%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .klpan label{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.klph{padding:8px 0 2px}.klph small{color:var(--mute);margin-left:6px}
+/* Gelişmiş grafik: gösterge listesi hizası + telefon yatay tutulunca araçlar solda dikey, grafik alanı büyük */
+.klpan label input{width:auto;flex:0 0 auto;margin:0}.klpan label{justify-content:flex-start;text-align:left}
+.klfs .tvnot{cursor:pointer}.kltb #klind small{font-size:13px;color:var(--txt);margin-left:5px}
+@media (orientation:landscape) and (max-height:520px){
+  .klfs{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .klfs .tvbar{grid-column:1/3;padding:4px 10px}.klfs .tvbar button{height:30px}.kltf button{padding:3px 9px}
+  .klfs .kltb{grid-column:1;grid-row:2/4;flex-direction:column;overflow-y:auto;overflow-x:hidden;width:64px;padding:6px 5px;border-bottom:0;border-right:1px solid var(--line)}
+  .klfs .kltb button{min-width:0;width:100%}.kltb #klind{flex-direction:column;font-size:16px;padding:5px 2px;line-height:1.1}.kltb #klind small{font-size:9px;color:var(--mute);margin:0}
+  .klfs .klw{grid-column:2;grid-row:2}
+  .klfs .tvnot{grid-column:2;grid-row:3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 10px;font-size:11px}
+  .klfs .tvnot.ac{white-space:normal}
+  .klpan{top:46px;left:74px;max-height:calc(100% - 56px)}
+}
+/* Gelişmiş grafik: sıkı gösterge paneli (çip ızgarası) ve daha sıkı araç çubuğu */
+.klpan{padding:6px 10px 10px}.klpan .klph{display:flex;align-items:center;gap:6px;padding:6px 0 4px}.klpan .klph small{margin:0}
+.klpx{margin-left:auto;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;width:30px;height:28px;font-size:13px}
+.klgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:4px}
+.klpan .klgr label{display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:9px;font-size:12.5px;line-height:1.2;background:var(--card2)}
+.klpan .klgr label:has(input:checked){border-color:var(--gold);color:var(--gold)}
+.klpan .klgr input{width:15px;height:15px;accent-color:var(--gold)}
+.kltb{gap:3px;padding:4px 6px}.kltb button{min-width:40px;padding:3px 4px;font-size:15px;border-radius:9px}.kltb button small{font-size:9.5px}
+/* Telefon yatay: üst başlık kayıp gider, alt menü ince, sade grafik ekranı doldurur; yana kaydırmada sayfa oynamaz */
+html,body{overscroll-behavior-x:none}
+@media (orientation:landscape) and (max-height:520px){
+  header{position:static}
+  nav button{flex-direction:row;justify-content:center;gap:6px;padding:6px 0}nav button i{font-size:17px}
+  #chart{height:calc(100svh - 90px);min-height:240px}
+}
