@@ -61,3 +61,17 @@ def short_acik(rej):
     """Short listesi açık mı? Kullanıcının swing raporu: fırsat rejiminde (dip sonrası toparlanma) short yok.
     Hisse short'ları zaten her rejimde listede değil (sınamada her yıl zarar); bu kural kalan makro (SPY, QQQ, GLD, SLV, BTC) short'larını da kapatır."""
     return (rej or {}).get('mod')!='firsat'
+# --- kaldıraçlı ETF'ler (sinama_abd/etf_sinama.py, 14 Ara 2026; 83 ETF, Tem 2022 – Ara 2026, günlük mumlar) ---
+# Ters (-1x/-2x/-3x) ETF kurulumları aylık pencerede iki dönemde de zarar etti (−0,40R / −0,11R); çıkarınca aylık ETF ortalaması +0,15 → +0,24R.
+# Haftalıkta fark küçük ve karışık (+0,09 / −0,005R): haftalıkta kalır.
+# Erime: dayanak yatay/testereyken (verimlilik < 0,2) 2x ETF 40 günde kaldıraç × dayanak getirisinin medyan %3,1 gerisinde; trendde önde.
+# Aynı gün dayanakta da kurulum varsa dayanak hisse risk başına daha iyi: aylık +0,27R / ETF +0,22R, haftalık +0,11R / +0,08R (iki dönemde).
+ETF_NOT=' · kaldıraçlı ETF: yatay/testere piyasada günlük yeniden dengeleme yüzünden eriyor (2x, 40 günde medyan −%3,1); düşüşten sonra eski yere dönmek için dayanaktan çok daha fazla yükseliş gerekir. Dayanakta da kurulum varsa sınamada dayanak hisse risk başına daha iyi çıktı'
+def ters_etf(t):
+    try:
+        from etf_map import ETF_UNIV
+        return '-' in (ETF_UNIV.get(t) or '').rsplit(' ',1)[-1]
+    except Exception: return False
+def etf_elendi(t,win):
+    """True = ETF bu pencerede listeye girmez (ters ETF aylıkta)."""
+    return win=='aylik' and ters_etf(t)

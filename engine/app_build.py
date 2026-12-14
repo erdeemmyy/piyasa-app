@@ -96,7 +96,7 @@ def bars_json(df,intraday):
     return dict(bars=[[tf(i),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()],
                 ind={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','EMA50','RSI','MACD','SIG','HIST')},intraday=intraday)
 W={'gunluk':[],'haftalik':[],'aylik':[]}
-from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik   # ABD liste kuralları (Motor-ABD)
+from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT   # ABD liste kuralları (Motor-ABD)
 _spy=D['SPY'].Close.pct_change() if 'SPY' in D else None
 def _beta(t):
     try:
@@ -136,6 +136,9 @@ for t,r in R.items():
                 if cf_: s_['score']+=3; s_['why']+=f" · teyitli {cf_[-1]['name'].lower()}"
 
             if r['src']=='etf' and s_['side']!='LONG': continue
+            if r['src']=='etf':                                       # kaldıraçlı ETF kuralları: abd_liste.etf_elendi / ETF_NOT (Motor-ABD, etf_sinama 14 Ara 2026)
+                if etf_elendi(t,win): continue
+                if ETF_NOT not in s_['why']: s_['why']+=ETF_NOT
             if r['src']=='makro' and t not in ('QQQ','SPY','GLD','SLV','BTC-USD'): continue
             if s_.get('t1') is not None and s_.get('t2') is not None and ((s_['side']=='LONG' and s_['t2']<s_['t1']) or (s_['side']=='SHORT' and s_['t2']>s_['t1'])): s_['t1'],s_['t2']=s_['t2'],s_['t1']
             if r['src'] in ('izleme','tarama'):
