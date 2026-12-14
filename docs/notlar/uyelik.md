@@ -6,6 +6,7 @@
 - Son iş (2026-12-13): 10 dakikalık link + kapalı "Davet linkleri" bölümü (aktif · kullanılanlar). APPV/sw'ye dokunulmadı, Direktör artırır.
 
 - 2026-12-14: üyelik ekranlarına sade açıklamalar (kayıt/giriş/yönetici kutusu, Üyeler'de "Nasıl çalışır?" + durum anlamları). Geç gelme düzeltmesi: üye olmayan telefonda uygulama hemen "Yükleniyor…" ile örtülür (önce içerik görünüp sonra kayıt ekranı fırlamaz); owner.json yerelde önbelleklenir (`ownerC`); Üye ol/Giriş yap sekmeleri arası geçiş ağı beklemez (`gate(1)`).
+- 2026-12-14: davet linkiyle doğrudan giriş: link açılınca yalnız "Ad soyad" + "Gir" (e-posta, telefon, onay kutusu yok). Üye kimliği telefonda üretilen rastgele `id:<hex>` (member.email alanında; karması diğer listelerde aynı yerde). iPhone Safari'de linkle açılınca önce "Ana Ekrana Ekle" yönergesi + kodu kopyala (ana ekran uygulaması ayrı depolama kullanır). Eski e-postalı üyeler "Giriş yap" ile girebilir.
 
 ## owner.json alanları (çalışma verisi, pakete konmaz)
 pk, topic, gate, onay, ok[], ban[], tekCihaz, cihaz{e→c}, davet, kodlar[], kodSon{k→zaman}, kodKanit{k→kanıt}, kullanilan{k→e}, uyeler[].
