@@ -155,3 +155,7 @@ Eklenenler:
 - oneri.py: adaylar tahmini kontrat fiyatına (0,4·S·σ·√T·100) göre aralıklara dağıtılıp sırayla denenir (en çok 48 geçerli, aralık başına 8); J['havuz'] her aralıktan en iyi 6 öneri, J['aralik'] sınırlar. Ana liste (Tümü) eskisi gibi en düşük riskli 12. Yahoo boş dönerse son havuz (T['son_havuz']). Ucuz grup 12'ye, bakılan 50'ye çıktı (Tümü'de ilk 6).
 - opsiyon.js: "1 kontrat fiyatı" düğmeleri (Tümü + 8 aralık, sayılarıyla; localStorage 'opsAr'), filtre bugünkü önerilere ve riskli ucuz bölüme uygulanır; boş aralıkta öneri olan aralıklar yazılır. TR/EN.
 - Not: ABD piyasası açılmadan (14:30 UTC öncesi) Yahoo'da bid 0 → kontrat_yok; gece analizinde sorun yok.
+
+## 14 Ara 20:25 UTC · 118 · Opsiyon Fiyat Aralığı (erdem: "min ve maks olarak gireyim")
+- Fiyat filtresi artık "En az $" / "En çok $" kutuları + Göster (Enter da çalışır); hazır aralık düğmeleri kaldı ve kutulara yazar. Boş kutu = sınırsız; min>max ise yer değiştirir. localStorage 'opsFiyat' {min,max} (eski 'opsAr' kullanılmıyor). Boş sonuçta en yakın alt/üst öneri fiyatı yazılır. Riskli ucuz bölüme de uygulanır.
+- oneri.py: havuz artık tüm geçerli adaylar (en çok 48; aday toplama aralık başına en çok 8), serbest aralıkta eksik kalmasın.

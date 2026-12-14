@@ -24,7 +24,7 @@ EN_COK=12   # günde en çok öneri
 KURAL_UCUZ=dict(sat1=2.0)   # riskli ucuz grup: +%200'de yarısını sat, kalan vadeye (sina8_ucuz.py)
 UCUZ_EN_COK=12
 ARALIK=[0,300,500,1000,1500,2000,3000,5000]   # 1 kontrat fiyatı ($, prim × 100) aralıkları; son aralık 5000 üstü
-ARALIK_HAVUZ=6      # her aralıktan en çok bu kadar geçerli aday (uygulamadaki fiyat filtresi için)
+ARALIK_HAVUZ=99     # fiyat filtresi için tüm geçerli adaylar havuza girer (aday toplama aralık başına en çok 8)
 def aralik(dolar):
     i=0
     for j,a in enumerate(ARALIK):
@@ -192,7 +192,7 @@ def main():
     adaylar=sira; dolu={}
     for t,tur in adaylar:
         if len(oneriler)>=EN_COK*4: break                  # Yahoo'yu gereksiz yormamak için
-        if dolu.get(aralik(tahmin(t)),0)>=ARALIK_HAVUZ+2: continue
+        if dolu.get(aralik(tahmin(t)),0)>=8: continue
         try:
             S=float(C[t].dropna().iloc[-1]); tk=yf.Ticker(t); z=zincir_sec(tk,S)
             if not z: continue
