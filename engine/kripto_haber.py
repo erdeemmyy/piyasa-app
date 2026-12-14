@@ -48,7 +48,7 @@ def topla(coinler,ADLAR,ad,son=None,n_coin=40):
     M=_tekil(M)[:40]
     def bir(t):
         if time.time()>son-30: return t,[]
-        k=ad(t); tam=(ADLAR.get(t) or '').strip() or k; nm=re.sub(r'(?i)\s*(token|coin|network|protocol)$','',tam) or k
+        k=ad(t); tam=(ADLAR.get(t) or '').strip() or k; nm=re.sub(r'(?i)\s+(token|coin|network|protocol)$','',tam) or k
         q='"%s" crypto'%nm
         L=[]
         for den in range(2):
