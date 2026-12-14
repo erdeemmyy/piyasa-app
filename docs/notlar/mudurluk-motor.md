@@ -13,7 +13,7 @@ Lider: **Motor-ABD**. Bu dosyayı lider günceller (kısa tut).
 `trade_engine.py` ve `swing_kural.py` ABD ve BIST'te ortak: değiştiren kol önce bu dosyaya yazar.
 
 ## Açık işler (öncelik sırasıyla)
-1. Motor-ABD: kırılım takibi (kullanıcı, 14 Ara) – listeye giren kurulum kaybolmasın, bekleyen kırılınca AL + stop/hedef, bildirim. Sınanıyor.
+1. Motor-ABD: kırılım takibi YAPILDI (14 Ara, takip.py tek kural, ABD). Kalan: Tasarım (günlük takip sekmesi, tavsiye), Portföy (tetiklenen bildirimi), BIST/Kripto (kendi sınaması sonrası TAKIP_KURAL=tek).
 2. Motor-BIST/Kripto: ilk seans günü `Fiyat BIST` iş akışının 09:50 başlangıcını ve 30 sn fiyat yenilemesini kontrol; BIST evreni ~600'de süre ve `BIST_FUND_N` izlemesi; KAP şirket listesi ucu.
 3. Motor-BIST/Kripto: swing satırında mod "ayi" + durum "AL" aynı anda çıkıyor (`piyasa2.py`) – Çelişki kolunun bulgusu.
 5. Uzun vade: BIST ve kripto için uzun vade verisi yok (`piyasa2.py` akışına eklenebilir); analizde yetişmeyen hisselerde "analiz listesinde değil".

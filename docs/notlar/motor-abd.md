@@ -10,14 +10,15 @@ Sınamalar Actions "Sinama ABD" iş akışında çalışır (yalnız `kol/motor-
 - Temel skor v2 (`temel2.py`, fs2 = ucuzluk EV/Satış + büyüme): uzun vade listesi ve puan bunu kullanır; eski fscore getiriyi sıralamadı.
 - Uzun vade (`longterm.py`): fs2 ≥ 70 ekle, < 40 çıkar, rotasyon (haftada ≤ 3); alım kademesi şartı yalnız SPY 200 günlük altındayken.
 - Tutma süresi tek tanım `tutma.py` (3/10/40 işlem günü); takip süre sonunda kârdaysa stop girişe, bir süre daha (`takip.UZAT`).
+- Takip tek kural (14 Ara, `takip.py`): günlük/haftalık/aylık her kurulum 3/10/40 iş günü takipte kalır, listeden düşse de; tavsiye BEKLE → AL (giriş bugün) → TUT → KAPANDI, BEKLE'ye dönmez. Teknik bozulma çıkışı kaldırıldı (sınama C: günlük −0,004R, haftalık +0,099R, aylık +0,255R; bozulmalı aylık +0,199R). Çıkış yalnız stop/H2/süre (+uzatma). Bugün tetiklenenler `summary.takip.tetiklenen`.
 - Uygulanmayanlar (sınamada iyi çıkmadı): bilanço filtresi, ayıda liste daraltma, formasyon.py kırılımlarını listeye eklemek.
 
 ## Bekleyen işler
-- Kırılım takibi (kullanıcı, 14 Ara): listeye giren kurulum kaybolmasın, bekleyen kırılınca AL + stop/hedef ile takipte kalsın, bildirim. Takip kuralları sınanıyor (`takip_sinama.py`).
 - Gece sınaması: yeni kuralların (fs2, kademe/ayı, uzatma) güncel veriyle izlenmesi.
 
 ## Diğer kollara notlar
 - **Ürün/Tasarım:** `fs2` alanı; takip kaydında `uzatildi`, `bitis2`, `basabas`; `summary.sure_sonu.metin` (bağlandı, APPV 85).
-- **Portföy:** `summary.sure_sonu` hazır.
-- **BIST/Kripto:** `longterm.update(..., kademe_sart=)` parametresi; takip/swing_kural süreleri 3/10/40 işlem günü (ortak dosyalar).
+- **Ürün/Tasarım:** takip kaydında `tavsiye` (BEKLE/AL/TUT/KAPANDI), `yeni_tetik`; günlük pencerede de `takip.gunluk` var (app.js `tkOK=w!=='gunluk'` kaldırılmalı); bozuldu artık ABD'de oluşmaz, metindeki "teknik olarak bozulan" ifadesi çıkmalı.
+- **Portföy:** `summary.sure_sonu` hazır. Kırılım bildirimi için `summary.takip.tetiklenen` (w, t, side, giris, stop, t1, t2, tarih) — gün sonu analizinde dolar.
+- **BIST/Kripto:** `longterm.update(..., kademe_sart=)` parametresi; takip/swing_kural süreleri 3/10/40 işlem günü (ortak dosyalar). `takip.py` BIST/kripto defterinde eski kuralla çalışır (yalnız haftalık/aylık, bozulma çıkışı); kendi sınamanızdan sonra piyasa2.py'de `TAKIP_KURAL=tek` ile tek kurala geçebilirsiniz.
 - **Direktör:** `app_build.py`'ye dokunuşlar: abd_liste importu, temel2, kademe_sart, short_acik, sure_sonu satırları.
