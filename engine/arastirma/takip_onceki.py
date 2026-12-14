@@ -1,0 +1,135 @@
+"""İşlem takibi (tek kural, 14 Ara 2026): bir pencerede çıkan her kurulum ilk çıktığı günkü giriş, stop ve hedefleriyle kaydedilir
+ve süresi dolana kadar takipte kalır; ertesi gün listeden düşse de takip sürer, yeni kurulumlar eklenir. Pencereler ve süreler (tutma.py):
+günlük 3, haftalık 10, aylık 40 işlem günü. Her analizde (gün sonu) günlük mumlarla durum yeniden hesaplanır.
+Kayıt dosyası: takip.json (depoda kalıcı).
+
+Tavsiye: BEKLE (giriş gelmedi) → AL (giriş bugün tetiklendi; stop ve hedefler kayıttaki gibi) → TUT (pozisyon açık) → KAPANDI.
+Tetiklenen kayıt bir daha BEKLE'ye dönmez; fiyat geri düşse de stop görülene kadar TUT kalır.
+
+Değerlendirme kuralları:
+- Giriş: sinyal gününden sonraki bir günlük mum giriş seviyesine değerse (ya da boşlukla üzerinden geçerse açılış fiyatından) tetiklenmiş sayılır.
+- Giriş tetiklenmeden stop görülürse kurulum İPTAL olur (sonuca sayılmaz).
+- Aynı mumda hem stop hem hedef görülürse stop sayılır.
+- Sonuç R cinsindendir (R = giriş ile stop arası mesafe). 1. hedef görülmüşse pozisyonun yarısı orada kapatılmış varsayılır.
+- Süre dolduğunda kârdaki pozisyonun stopu girişe çekilir ve bir süre daha izlenir (UZAT); zarardaki pozisyon son kapanıştan kapatılır.
+- Teknik bozulma çıkışı YOK (ABD): sınamada (sinama_abd/takip_sinama.py) bozulmada çıkmak üç pencerede de sonucu kötüleştirdi
+  (aylık +0,26R → +0,21R). Stop tek çıkış kuralıdır. BIST/kripto defterleri (TAKIP_DOSYA ile çalışan piyasa2.py) kendi sınamaları
+  yapılana dek eski kuralla (haftalık/aylık, bozulma çıkışı) kalır; TAKIP_KURAL=tek ile yeni kurala geçer.
+- Sonuçlanan kayıt bir gün daha listede görünür, ertesi günkü analizde "listeden çıkanlar"a taşınır."""
+import json, os, datetime as dt
+HERE=os.path.dirname(os.path.abspath(__file__)); DOSYA=os.environ.get('TAKIP_DOSYA') or os.path.join(HERE,'takip.json')
+from tutma import TUTMA, bitis as _bitis
+TEK=(os.environ.get('TAKIP_KURAL')=='tek') or not os.environ.get('TAKIP_DOSYA')   # ABD: tek kural; BIST/kripto: sınanana dek eski kural
+SURE={w:TUTMA[w] for w in (('gunluk','haftalik','aylik') if TEK else ('haftalik','aylik'))}   # işlem günü
+BOZULMA=not TEK
+UZAT=True   # süre sonunda kârdaki pozisyon: stop girişe, bir süre daha (sinama_abd/uzatma_sinama.py, 13 Ara 2026)
+SURE_SONU_METIN='Süre doldu ama kârdaysan: stopu giriş fiyatına çek, 2. hedefe ya da bir süre daha bekle (sınamada kapatmaktan daha iyi: haftalık +0,10R / aylık +0,25R).'
+BITTI=('h2','stop','h1stop','iptal','sure','tetiklenmedi','bozuldu')
+OLUMSUZ=('ZAYIF / BEKLE','SWING SHORT'); OLUMLU=('TEKNİK OLUMLU','ALIM BÖLGESİNDE','SWING LONG')
+
+def _gun(s): return dt.date.fromisoformat(s)
+
+def _ust50(r,df,side):
+    """Kayıt açılırken fiyat 50 günlük ortalamanın doğru tarafında mı (LONG: üstünde)."""
+    try:
+        s50=float(df.Close.iloc[-50:].mean()); c=float(df.Close.iloc[-1]); return bool(c>=s50) if side=='LONG' else bool(c<=s50)
+    except Exception: return False
+
+def degerlendir(k, df, CUT):
+    """k kaydını df (günlük OHLC) ile baştan değerlendirir; kaydı yerinde günceller."""
+    L=k['side']=='LONG'; e,st,t1,t2=k['entry'],k['stop'],k['t1'],k['t2']; risk=abs(e-st) or 1e-9
+    yon=lambda x:(x-g)/risk if L else (g-x)/risk
+    b=df[(df.index>k['sinyal'])&(df.index<CUT)&(df.index<=k['bitis'])]
+    g=None; gt=None; h1=False; durum='bekliyor'; cikis=None; ct=None; onceki=k['ref']; son=k['ref']
+    for i,(o,h,l,c) in zip(b.index,zip(b.Open.values,b.High.values,b.Low.values,b.Close.values)):
+        d=str(i.date()); son=float(c); tetik=False
+        if g is None:
+            if (onceki<e<o) or (onceki>e>o): g=float(o); tetik=True                 # boşlukla geçti: açılıştan
+            elif l<=e<=h: g=float(e); tetik=True
+            elif (l<=st if L else h>=st): durum='iptal'; ct=d; break
+            if tetik: gt=d; durum='acik'
+        if g is not None:
+            stopta=(l<=st) if L else (h>=st)
+            if tetik: stopta=stopta and ((c<g) if L else (c>g))                      # giriş mumunda yalnızca mum girişin tersinde kapandıysa
+            if stopta: durum='h1stop' if h1 else 'stop'; cikis=float(st); ct=d; break
+            if (h>=t2) if L else (l<=t2): durum='h2'; cikis=float(t2); ct=d; h1=True; break
+            if (h>=t1) if L else (l<=t1): h1=True; durum='h1'
+        onceki=float(c)
+    suredoldu=CUT>k['bitis']
+    if durum in ('bekliyor',) and suredoldu: durum='tetiklenmedi'
+    if durum in ('acik','h1') and suredoldu:
+        kar=(son>g) if L else (son<g)
+        if kar and UZAT:
+            # süre sonunda kârda: stop girişe çekilir, 2. hedefe, stopa ya da ikinci bir süre bitene kadar tutulur
+            # (sinama_abd/uzatma_sinama.py: üç pencerede, iki dönemde 'kapat'tan iyi; haftalık +0,075 → +0,101R)
+            k.setdefault('bitis2',_bitis(k['bitis'],k['w'])); k['uzatildi']=True; k['stop2']=float(g)
+            b2=df[(df.index>k['bitis'])&(df.index<CUT)&(df.index<=k['bitis2'])]
+            for i,(h,l,c) in zip(b2.index,zip(b2.High.values,b2.Low.values,b2.Close.values)):
+                d=str(i.date()); son=float(c)
+                if (l<=g) if L else (h>=g): durum='h1stop' if h1 else 'stop'; cikis=float(g); ct=d; k['basabas']=True; break
+                if (h>=t2) if L else (l<=t2): durum='h2'; cikis=float(t2); ct=d; h1=True; break
+                if not h1 and ((h>=t1) if L else (l<=t1)): h1=True; durum='h1'
+            else:
+                if CUT>k['bitis2']: cikis=son; ct=k['bitis2']; durum='sure'
+        else: cikis=son; ct=k['bitis']; durum='sure'
+    R=None; anlik=None
+    if g is not None:
+        yarim=0.5*((t1-g)/risk if L else (g-t1)/risk) if h1 else 0.0
+        if cikis is not None: R=round((yarim+0.5*yon(cikis)) if h1 else yon(cikis),2)
+        else: anlik=round((yarim+0.5*yon(son)) if h1 else yon(son),2)
+    son_t=str(b.index[-1].date()) if len(b) else None
+    k.update(durum=durum,giris=g,giris_t=gt,h1=h1,cikis=cikis,cikis_t=ct,R=R,anlik=anlik,son=son,son_t=son_t)
+    return k
+
+def guncelle(TR, D, CUT, RES=None):
+    """Yeni kurulumları kaydeder, hepsini değerlendirir, süresi dolanı arşive alır. Uygulamaya gidecek özeti döner."""
+    try: K=json.load(open(DOSYA))
+    except Exception: K=dict(kayit=[])
+    RES=RES or {}
+    kay=K.get('kayit',[]); aktif={(k['w'],k['t'],k['side']) for k in kay if not k.get('arsiv')}
+    f=lambda v: None if v is None else round(float(v),4)
+    for w,gunler in SURE.items():
+        for grp in ('long','short','etf','risk'):
+            for s in (TR.get(w) or {}).get(grp,[]):
+                key=(w,s['t'],s['side'])
+                if key in aktif or s['t'] not in D or s.get('t1') is None or s.get('t2') is None: continue
+                df=D[s['t']]; df=df[df.index<CUT]
+                if not len(df): continue
+                kay.append(dict(w=w,grp=grp,t=s['t'],side=s['side'],name=s.get('name',''),sector=s.get('sector') or s.get('under',''),tip=s.get('type',''),
+                    entry=f(s['entry']),stop=f(s['stop']),t1=f(s['t1']),t2=f(s['t2']),rr=f(s.get('rr')),puan=int(round(min(100,s.get('score',0)))),
+                    sinyal=str(df.index[-1].date()),acildi=CUT,bitis=_bitis(CUT,w),ref=f(s.get('close') or df.Close.iloc[-1]),durum='bekliyor',
+                    neg0=bool((RES.get(s['t']) or {}).get('cls') in (OLUMSUZ if s['side']=='LONG' else OLUMLU)),ust50=_ust50(RES.get(s['t']),df,s['side'])))
+                aktif.add(key)
+    for k in kay:
+        if k.get('arsiv'): continue
+        if k['t'] in D and not k.get('kilit'):
+            try:
+                degerlendir(k,D[k['t']],CUT); r=RES.get(k['t'])
+                if BOZULMA and k['durum'] not in BITTI and r:
+                    L=k['side']=='LONG'; ned=None; s50=r.get('s50')
+                    if r.get('cls') in (OLUMSUZ if L else OLUMLU) and not k.get('neg0'): ned='teknik görünüm “%s” oldu'%str(r.get('cls')).lower()
+                    elif s50 and k.get('ust50') and ((k['son']<s50) if L else (k['son']>s50)): ned='fiyat 50 günlük ortalamanın %s' % ('altına indi' if L else 'üstüne çıktı')
+                    if ned:
+                        if k.get('giris') is not None:
+                            g=k['giris']; risk=abs(k['entry']-k['stop']) or 1e-9; yon=((k['son']-g) if L else (g-k['son']))/risk
+                            yarim=0.5*abs(k['t1']-g)/risk if k.get('h1') else 0.0
+                            k.update(cikis=k['son'],R=round(yarim+0.5*yon if k.get('h1') else yon,2),anlik=None)
+                        k.update(durum='bozuldu',neden=ned,cikis_t=CUT)
+            except Exception as e: print('takip hatası',type(e).__name__)
+        if k.get('durum') in BITTI and not k.get('kilit'): k['kilit']=True; k['bitti_t']=CUT
+        d_=k.get('durum'); k['yeni_tetik']=bool(k.get('giris_t') and k['giris_t']==k.get('son_t') and d_ not in BITTI)
+        k['tavsiye']='KAPANDI' if d_ in BITTI else 'BEKLE' if d_=='bekliyor' else 'AL' if k['yeni_tetik'] else 'TUT'
+        if CUT>(k.get('bitis2') or k['bitis']) or (k.get('bitti_t') and CUT>k['bitti_t']): k['arsiv']=True
+    kay=kay[-800:]; K['kayit']=kay
+    json.dump(K,open(DOSYA,'w'),separators=(',',':'))
+    cik={}
+    cik['tetiklenen']=[dict(w=k['w'],t=k['t'],side=k['side'],name=k.get('name',''),giris=k['giris'],stop=k['stop'],t1=k['t1'],t2=k['t2'],tarih=k['giris_t'])
+                       for k in kay if not k.get('arsiv') and k.get('yeni_tetik')]   # bildirim için: bugün kırılımı/girişi gerçekleşenler
+    for w in SURE:
+        acik=[k for k in kay if k['w']==w and not k.get('arsiv')]; arsiv=[k for k in kay if k['w']==w and k.get('arsiv')]
+        kapali=[k for k in kay if k['w']==w and k.get('R') is not None]
+        oz=dict(n=len(kapali),kazan=(sum(1 for k in kapali if k['R']>0)/len(kapali)) if kapali else None,R=(sum(k['R'] for k in kapali)/len(kapali)) if kapali else None,
+                iptal=sum(1 for k in kay if k['w']==w and k.get('R') is None and k.get('durum') in ('iptal','tetiklenmedi','bozuldu')),ilk=min((k['acildi'] for k in kay if k['w']==w),default=None))
+        acik.sort(key=lambda k:(k['acildi'],k['puan']),reverse=True)
+        cik[w]=dict(acik=acik,gecmis=arsiv[::-1][:40],ozet=oz,sure=SURE[w],birim='işlem günü')
+    return cik
