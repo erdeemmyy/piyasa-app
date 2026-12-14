@@ -15,3 +15,8 @@ u='https://news.google.com/rss/search?q='+urllib.parse.quote('bitcoin OR ethereu
 for x in NW._rss(u,80):
     s=(x.get('src') or '').lower(); g=any(k in s for k in KH.GUV_EN); kk=bool(KH.KARA_KAYNAK.search(s)); sc=KH.SCAM.search(x['title'])
     if not g or kk or sc: print('  ',('güvensiz' if not g else 'kara' if kk else 'scam:'+sc.group(0)),'|',x['src'],'|',x['title'][:110])
+print('\n== HABERSİZ COİNLER (ham)')
+for t in T:
+    if t in C: continue
+    nm=(AD.get(t) or pazar.ad(t)); u='https://news.google.com/rss/search?q='+urllib.parse.quote('"%s" crypto when:7d'%nm)+'&hl=en-US&gl=US&ceid=US:en'
+    R=NW._rss(u,25); print(' ',t,repr(nm),len(R),[x['src'] for x in R[:8]])
