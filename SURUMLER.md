@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 125 · Takip Metni (2026-12-14)
+- **Takip açıklaması:** BIST ve kriptoda da ABD ile aynı kural metni ("Ne zaman AL?" her piyasada; "teknik bozuldu" ifadesi kalktı). TR ve EN. Yalnız arayüz.
+
 ## 124 · Sabit Takip (2026-12-14)
 - **Takip (ABD):** AL anı: aylık pencerede kırılım günün kapanışında hemen AL; günlük/haftalıkta kırılımdan sonra fiyat giriş seviyesine dönünce AL (sınama: +0,227R → +0,251R). Stop açılışta boşlukla geçilirse çıkış açılış fiyatından sayılır.
 - **Takip (BIST, kripto):** ABD ile aynı tek kurala geçti; "teknik bozuldu" çıkışı kalktı, günlük pencere de takipte (sınama 120 varlık, 2017–2025: dört durumun dördünde önde, BIST aylık +0,31R → +0,37R).
