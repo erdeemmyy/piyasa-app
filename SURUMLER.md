@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 119 · Davetle Giriş (2026-12-14)
+- **Üyelik:** davet linkine dokununca yalnız "Ad soyad" yazıp "Gir"e basılır; e-posta, telefon ve onay kutusu kalktı. Eski e-postalı üyeler "Giriş yap" ile devam eder. iPhone Safari'de linkle açılınca "Ana Ekrana Ekle" yönergesi ve "Kodu kopyala" düğmesi çıkar. Davet linki yine tek kullanımlık ve 10 dakikalık. Yalnız arayüz.
+
 ## 118 · Opsiyon Fiyat Aralığı (2026-12-14)
 - **İşlemler → Opsiyon:** 1 kontrat fiyatı için "En az $" ve "En çok $" kutuları + Göster düğmesi; boş kutu sınırsız. Hazır aralık düğmeleri kutuları doldurur, Tümü temizler. Riskli ucuz bölüme de uygulanır; aralıkta öneri yoksa en yakın fiyatlar yazılır.
 - **Motor:** filtre için tüm geçerli adaylar listeye girer (en çok 48). Liste gece analizinden sonra dolar.
