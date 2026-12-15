@@ -108,6 +108,8 @@ function bsDurum(k,w){const kal=v=>{const p=price(k.t,k.son);return v!=null&&p?b
   return['ys',LN('Elinde tut','Hold'),LN(`Zarar kes ${bsF(k.stop)} · 1. hedef ${bsF(k.t1)} (${kal(k.t1)} kaldı).`,`Stop ${bsF(k.stop)} · target 1 ${bsF(k.t1)} (${kal(k.t1)} to go).`)]}
 // Portföy pozisyonu: aynı hissenin motor takip kaydı varsa onun durumu; yoksa portföy yönlendirmesi (pfGuide)
 function bsPfDurum(x,p){const g=pfGuide(x,p),N=SURE_IG[x.kind],gun=pfGun(x);
+  // Portföy kolu (kol/portfoy 5728678) pfGuide'ı oneri.md durumlarıyla döndürüyor: etiket + tek cümle (.why). Varsa onu kullan, Basit dilde "stop" → "zarar kes".
+  if(g&&g.why&&/·|Elinde tut/.test(g.a||'')){const zk=t=>String(t).replace(/\bstop\b/gi,m=>LN('zarar kes','stop'));const c=/^Sat · (stop|zarar)/.test(g.a)?'kr':/^Sat/.test(g.a)?(/2\. hedef/.test(g.a)?'ys':'gr'):/Yarısını/.test(g.a)?'tr':/yükseldi|alışa/.test(g.a)?'mv':'ys';return[c,zk(g.a),zk(g.why)]}
   if(g.a==='STOP')return['kr',LN('Sat · zarar kes geldi','Sell · stop hit'),LN(`Zarar kes ${bsF(x.stop)} görüldü: kalanın hepsini sat, sonra “Sattım”a bas.`,`Stop ${bsF(x.stop)} reached: sell all of the rest, then tap “Sold”.`)];
   if(g.a==='HEDEF 2')return['ys',LN('Sat · 2. hedef geldi','Sell · target 2 hit'),LN(`${bsF(x.t2)} görüldü: kalanı sat, sonra “Sattım”a bas.`,`${bsF(x.t2)} reached: sell the rest, then tap “Sold”.`)];
   if(g.a==='HEDEF 1')return['tr',LN('Yarısını sat · kalanı tut','Sell half · hold the rest'),LN(`1. hedef (${bsF(x.t1)}) geldi. Kalanı 2. hedefe ${bsF(x.t2)} kadar tut; zarar kes yerinde: ${bsF(x.stop)}.`,`Target 1 (${bsF(x.t1)}) hit. Hold the rest up to target 2 ${bsF(x.t2)}; stop stays at ${bsF(x.stop)}.`)];
