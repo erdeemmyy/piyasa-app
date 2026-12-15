@@ -16,6 +16,7 @@ Eski ayrıntılar: `arsiv/portfoy.md`. Müdürlük: `mudurluk-portfoy.md`.
 - İstenirse: kapanan pozisyonların CSV dışa aktarımı, yüzde hareket alarmı, "alım bölgesine girince alarm", bildirim saati ayarı.
 
 ## Diğer kollara notlar
+- Analist (kol/analist): Bildirimler → "Analist hedefleri" bölümü `summary.analist_hedef` okur: `{tarih:'YYYY-AA-GG', liste:[{t:'NVDA' | 'THYAO.IS', kurum:'Morgan Stanley', eski:210 (yoksa null = yeni hedef), yeni:240, tav:'Al'|'Tut'|'Sat' (kurumun tavsiyesi, kısa), tarih:'YYYY-AA-GG' (hedefin açıklandığı gün)}]}`. Son 14 gün gösterilir, okunmamış sayılır. Başka biçim gerekirse buraya yazın; ben uyarlarım.
 - Ürün/Tasarım: Bildirimler sayfasının kalıcı yeri sizin kararınız (üst çubukta zil + yeni sayısı `bldYeni()`, ya da Daha fazla menüsü `go('bildirim')`). Şimdilik yalnız Portföy sayfası üstünde bağlantı var. sw.js notificationclick'e `data.u` ile adres açma eklendi (Direktör dosyası, 1 satır).
 - Ürün/Tasarım: takip satırında AL/TUT kurulum için doğrudan "＋ Aldım" düğmesi faydalı olur: `pfNew(k.t,k.w)` seviyeleri takip kaydından doldurur. takipRow'a dokunmadım.
 - Direktör: kırılım bildirimi `kol/motor-abd` (takip.py `tetiklenen`) yayınlanınca çalışır; o yoksa sessizce hiçbir şey göndermez.

@@ -1039,31 +1039,50 @@ function bldKir(){const out=[],var_=new Set(),sin=Date.now()-BLD_GUN*864e5,T=(S&
   ['gunluk','haftalik','aylik'].forEach(w=>{const X=T[w]||{};[...(X.acik||[]),...(X.gecmis||[])].forEach(k=>{if(!k.giris_t||k.giris==null)return;const ts=new Date(k.giris_t+'T21:00:00Z').getTime();if(ts<sin)return;
     const key=w+k.t+k.side;if(var_.has(key))return;var_.add(key);out.push({tip:'kir',ts,gun:k.giris_t,w,t:k.t,side:k.side,name:k.name,giris:k.giris,stop:k.stop2??k.stop,t1:k.t1,t2:k.t2,durum:k.durum,tav:k.tavsiye})})});
   return out}
-function bldYeni(){const o=store.get('bldOkundu',0);return bldKir().filter(x=>x.ts>o).length+store.get('bldLog',[]).filter(x=>x.ts>o).length}
+// Okundu bilgisi bildirim başına (bldRead); eski sürümden kalan tek zaman damgası (bldOkundu) öncesi okunmuş sayılır.
+// Analist hedefleri: Analist kolunun verisi S.analist_hedef = {tarih, liste:[{t, kurum, eski, yeni, tav, tarih}]} (yoksa bölüm boş görünür).
+function bldAh(){const A=((S&&S.analist_hedef)||{}).liste||[],sin=Date.now()-BLD_GUN*864e5;
+  return A.filter(x=>x&&x.t&&x.yeni!=null).map(x=>({tip:'ah',ts:x.tarih?new Date(x.tarih+'T12:00:00Z').getTime():Date.now(),...x})).filter(x=>x.ts>=sin).sort((a,b)=>b.ts-a.ts)}
+const bldKey=x=>x.tip==='kir'?`k|${x.w}|${x.t}|${x.side}|${x.gun}`:x.tip==='ah'?`a|${x.t}|${x.kurum||''}|${x.tarih||''}|${x.yeni}`:`p|${x.ts}`;
+function bldOkunmus(x){return x.ts<=store.get('bldOkundu',0)||!!store.get('bldRead',{})[bldKey(x)]}
+function bldOku(L){const R=store.get('bldRead',{}),now=Date.now();L.forEach(x=>R[bldKey(x)]=now);Object.keys(R).forEach(k=>{if(now-R[k]>40*864e5)delete R[k]});store.set('bldRead',R);try{bellUp()}catch(e){}}
+const bldPf=()=>store.get('bldLog',[]).filter(x=>x.ts>Date.now()-30*864e5).map(x=>({tip:'pf',...x}));
+function bldYeni(sek){const B=[...bldKir(),...bldPf()],A=bldAh();return (sek==='ah'?0:B.filter(x=>!bldOkunmus(x)).length)+(sek==='bld'?0:A.filter(x=>!bldOkunmus(x)).length)}
 // Üst çubuktaki zil: her ekrandan Bildirimler; okunmamış sayısı rozet
 function bellUp(){const b=$('#belln');if(!b)return;let n=0;try{n=S?bldYeni():0}catch(e){}b.hidden=!n;b.textContent=n>99?'99+':n;$('#bell').classList.toggle('on',view==='bildirim')}
 const bEN=()=>typeof LANG!=='undefined'&&LANG==='en',bL=(tr_,en)=>bEN()?en:tr_;   // bildirimler sayfası metinleri (i18n sözlüğüne bırakılmaz: yarım çeviri olmasın)
-function bldLink(){const n=S?bldYeni():0;return `<button class="mrow" data-bld style="margin-bottom:10px"><i>🔔</i><span><b>${bL('Bildirimler','Notifications')}</b><small>${n?n+bL(' yeni · ',' new · '):''}${bL('kırılımlar ve portföy alarmları','breakouts and portfolio alerts')}</small></span><em>›</em></button>`}
+function bldLink(){const n=S?bldYeni():0;return `<button class="mrow" data-bld style="margin-bottom:10px"><i>🔔</i><span><b>${bL('Bildirimler','Notifications')}${n?` <span class="tag" style="background:var(--r);color:#fff">${n}</span>`:''}</b><small>${n?n+bL(' okunmamış · ',' unread · '):''}${bL('kırılımlar, portföy alarmları, analist hedefleri','breakouts, portfolio alerts, analyst targets')}</small></span><em>›</em></button>`}
 let bldF=store.get('bldF','tum'),bldAcik={};
-function bldHTML(){const K=bldKir(),P=store.get('bldLog',[]).filter(x=>x.ts>Date.now()-30*864e5),ok=store.get('bldOkundu',0),EN=(typeof LANG!=='undefined'&&LANG==='en');
-  setTimeout(()=>{store.set('bldOkundu',Date.now());bellUp()},1500);
+let bldSek=store.get('bldSek','bld');
+function bldHTML(){const K=bldKir(),P=bldPf(),A=bldAh(),nB=bldYeni('bld'),nA=bldYeni('ah');
   const gunAd=g=>{const d=new Date(g+'T12:00:00');return d.toLocaleDateString(LOC,{day:'2-digit',month:'2-digit',weekday:'long'})};
+  const nok=x=>bldOkunmus(x)?'':'<span style="color:var(--b);margin-right:4px" title="okunmamış">●</span>',sk=x=>esc(bldKey(x));
   const TAV={AL:['AL','var(--g)'],TUT:['TUT','var(--b)'],BEKLE:['BEKLE','var(--o)'],KAPANDI:['KAPANDI','var(--mute)'],DEVAM:[bL('HEDEFTE DEVAM','RUNNING'),'var(--g)']};
   const kRow=x=>{const p=price(x.t),L=x.side!=='SHORT',r=p&&x.giris?((L?p/x.giris-1:x.giris/p-1)*100):null,[ta,tc]=(x.durum==='devam'&&TAV.DEVAM)||TAV[x.tav]||(x.durum&&TKD[x.durum]?[TKD[x.durum][0],TKD[x.durum][1]]:['AL','var(--g)']);
-    return `<div class="row${x.ts>ok?' yeni':''}" data-bt="${esc(x.t)}" data-bw="${x.w}"><div class="tk"><b>${esc(pfAd(x.t))}</b>${pzTag(x.t)}${L?'':'<span class="side S">SHORT</span>'}<small>${x.gi?bL('gün içi','intraday')+(typeof x.gi==='string'?' '+esc(x.gi):''):bL('gün sonu','end of day')}</small></div>
+    return `<div class="row" data-bt="${esc(x.t)}" data-bw="${x.w}" data-bk="${sk(x)}"${bldOkunmus(x)?' style="opacity:.72"':''}><div class="tk"><b>${nok(x)}${esc(pfAd(x.t))}</b>${pzTag(x.t)}${L?'':'<span class="side S">SHORT</span>'}<small>${x.gi?bL('gün içi','intraday'):bL('gün sonu','end of day')}</small></div>
     <div class="mid"><div class="act" style="color:${tc}">${ta}</div><div class="why">${bL('giriş','entry')} ${fmt(x.giris)} · stop ${fmt(x.stop)} · H1 ${fmt(x.t1)}</div></div><div class="px"><b>${p?fmt(p):''}</b>${r!=null?`<small class="${r>=0?'up':'dn'}">${pct(r)}</small>`:''}</div></div>`};
-  const pRow=x=>`<div class="row${x.ts>ok?' yeni':''}" data-bt="${esc(x.t)}"><div class="tk"><b>${esc(pfAd(x.t))}</b>${pzTag(x.t)}<small>${new Date(x.ts).toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div><div class="mid"><div class="act">${esc(x.b)}</div><div class="why">${esc(x.m)}</div></div></div>`;
-  let h='';
-  if(bldF!=='pf'){const G={};K.forEach(x=>{(G[x.gun]=G[x.gun]||[]).push(x)});
-    Object.keys(G).sort().reverse().forEach(g=>{const A=G[g];h+=`<div class="sec">${gunAd(g)} <small>${A.length} ${bL('kırılım',A.length===1?'breakout':'breakouts')}</small></div>`;
-      ['gunluk','haftalik','aylik'].forEach(w=>{const B=A.filter(x=>x.w===w).sort((a,b)=>(a.tav==='KAPANDI')-(b.tav==='KAPANDI')||String(a.t).localeCompare(b.t));if(!B.length)return;
+  const pRow=x=>`<div class="row" data-bt="${esc(x.t)}" data-bk="${sk(x)}"${bldOkunmus(x)?' style="opacity:.72"':''}><div class="tk"><b>${nok(x)}${esc(pfAd(x.t))}</b>${pzTag(x.t)}<small>${new Date(x.ts).toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div><div class="mid"><div class="act">${esc(x.b)}</div><div class="why">${esc(x.m)}</div></div></div>`;
+  const aRow=x=>{const p=price(x.t),d=x.eski?(x.yeni/x.eski-1)*100:null,pot=p?(x.yeni/p-1)*100:null;
+    return `<div class="row" data-bt="${esc(x.t)}" data-bk="${sk(x)}"${bldOkunmus(x)?' style="opacity:.72"':''}><div class="tk"><b>${nok(x)}${esc(pfAd(x.t))}</b>${pzTag(x.t)}<small>${esc(x.kurum||'')}${x.tarih?' · '+tkG(x.tarih):''}</small></div>
+    <div class="mid"><div class="act" style="color:${d==null?'var(--b)':d>=0?'var(--g)':'var(--r)'}">${d==null?bL('YENİ HEDEF','NEW TARGET'):d>=0?bL('HEDEF YÜKSELDİ','TARGET RAISED'):bL('HEDEF DÜŞTÜ','TARGET CUT')}</div><div class="why">${x.eski!=null?fmt(x.eski)+' → ':''}${fmt(x.yeni)}${d!=null?` (${pct(d,1)})`:''}${x.tav?' · '+esc(x.tav):''}</div></div>
+    <div class="px"><b>${p?fmt(p):''}</b>${pot!=null?`<small class="${pot>=0?'up':'dn'}">${bL('hedefe','to target')} ${pct(pot,0)}</small>`:''}</div></div>`};
+  const say=n=>n?` <span class="tag" style="background:var(--r);color:#fff">${n}</span>`:'';
+  let h='',gorunen=[];
+  if(bldSek==='ah'){gorunen=A;
+    h=A.length?A.map(aRow).join(''):`<div class="empty">${bL('Son 14 günde güncellenen analist hedefi yok. Veri analist sayfası açıldığında burada görünecek.','No analyst target updates in the last 14 days. They will appear here once the analyst page is live.')}</div>`}
+  else{const Kf=bldF==='pf'?[]:K,Pf=bldF==='kir'?[]:P;gorunen=[...Kf,...Pf];
+    const G={};Kf.forEach(x=>{(G[x.gun]=G[x.gun]||[]).push(x)});
+    Object.keys(G).sort().reverse().forEach(g=>{const A_=G[g];h+=`<div class="sec">${gunAd(g)} <small>${A_.length} ${bL('kırılım',A_.length===1?'breakout':'breakouts')}</small></div>`;
+      ['gunluk','haftalik','aylik'].forEach(w=>{const B=A_.filter(x=>x.w===w).sort((a,b)=>bldOkunmus(a)-bldOkunmus(b)||(a.tav==='KAPANDI')-(b.tav==='KAPANDI')||String(a.t).localeCompare(b.t));if(!B.length)return;
         const key=g+w,acik=bldAcik[key]||B.length<=8;h+=`<div class="dsec">${WIN[w].t} · ${B.length}</div>${(acik?B:B.slice(0,6)).map(kRow).join('')}${acik?'':`<button class="btn sec" data-bmore="${key}" style="margin:0 0 10px">+${B.length-6} ${bL('daha göster','more')}</button>`}`})});
-    if(!K.length&&bldF==='kir')h+=`<div class="empty">${bL('Son 14 günde kırılım yok.','No breakouts in the last 14 days.')}</div>`}
-  if(bldF!=='kir'&&P.length)h+=`<div class="sec">${bL('Portföy ve fiyat alarmları','Portfolio and price alerts')} <small>${P.length}</small></div>${P.map(pRow).join('')}`;
-  if(!h)h=`<div class="empty">${bL('Henüz bildirim yok. Kırılımlar gün sonu analizinde ve seans içinde, portföy alarmları fiyat seviyeye gelince burada görünür.','No notifications yet. Breakouts appear here after the end-of-day analysis and during the session; portfolio alerts when price reaches a level.')}</div>`;
-  return `<button class="back" data-bback>‹ ${bL('Geri','Back')}</button><h2>${bL('Bildirimler','Notifications')} <small>${bL(`son ${BLD_GUN} gün · dokununca analiz açılır`,`last ${BLD_GUN} days · tap to open the analysis`)}</small></h2>
-  <div class="seg">${[['tum',bL('Tümü','All')],['kir',bL('Kırılımlar','Breakouts')],['pf',bL('Portföy','Portfolio')]].map(([k,l])=>`<button data-bf="${k}" class="${bldF===k?'on':''}">${l}</button>`).join('')}</div>${h}
-  <p class="note">${bL("Kırılım: takipteki kurulumun girişi gerçekleşti (BEKLE → AL). Bir kez AL olan kurulum BEKLE'ye dönmez; stop, hedef ya da süre sonunda KAPANDI olur. Yatırım tavsiyesi değildir.",'Breakout: the tracked setup’s entry was hit (WAIT → BUY). A setup that turned BUY never goes back to WAIT; it becomes CLOSED at the stop, a target or the end of its holding period. Not investment advice.')}</p>`}
+    if(Pf.length)h+=`<div class="sec">${bL('Portföy ve fiyat alarmları','Portfolio and price alerts')} <small>${Pf.length}</small></div>${Pf.map(pRow).join('')}`;
+    if(!h)h=`<div class="empty">${bL('Henüz bildirim yok. Kırılımlar gün sonu analizinde, portföy alarmları fiyat seviyeye gelince burada görünür.','No notifications yet. Breakouts appear here after the end-of-day analysis; portfolio alerts when price reaches a level.')}</div>`}
+  const nG=gorunen.filter(x=>!bldOkunmus(x)).length;
+  return `<button class="back" data-bback>‹ ${bL('Geri','Back')}</button><h2>${bL('Bildirimler','Notifications')} <small>${nB+nA?`${nB+nA} ${bL('okunmamış','unread')} · `:''}${bL(`son ${BLD_GUN} gün`,`last ${BLD_GUN} days`)}</small></h2>
+  <div class="seg">${[['bld',bL('Bildirimler','Notifications')+say(nB)],['ah',bL('Analist hedefleri','Analyst targets')+say(nA)]].map(([k,l])=>`<button data-bsek="${k}" class="${bldSek===k?'on':''}">${l}</button>`).join('')}</div>
+  ${bldSek==='bld'?`<div class="seg">${[['tum',bL('Tümü','All')],['kir',bL('Kırılımlar','Breakouts')],['pf',bL('Portföy','Portfolio')]].map(([k,l])=>`<button data-bf="${k}" class="${bldF===k?'on':''}">${l}</button>`).join('')}</div>`:''}
+  ${nG?`<button class="btn sec" data-bokuall style="margin:0 0 10px">${bL(`Tümünü okundu say (${nG})`,`Mark all as read (${nG})`)}</button>`:''}${h}
+  <p class="note">${bldSek==='ah'?bL('Analist hedefi: aracı kurumların hisse için açıkladığı 12 aylık fiyat hedefi; “hedefe” şimdiki fiyata göre kalan yüzdedir. Dokununca hissenin analizi açılır ve bildirim okunmuş sayılır. Yatırım tavsiyesi değildir.','Analyst target: the 12-month price target published by a brokerage; “to target” is the remaining % from today’s price. Tap to open the analysis; it is then marked as read. Not investment advice.'):bL("Kırılım: takipteki kurulumun girişi gerçekleşti (BEKLE → AL). Bir kez AL olan kurulum BEKLE'ye dönmez; stop, hedef ya da süre sonunda KAPANDI olur. Dokununca analiz açılır ve bildirim okunmuş sayılır (● okunmamış). Yatırım tavsiyesi değildir.",'Breakout: the tracked setup’s entry was hit (WAIT → BUY). A setup that turned BUY never goes back to WAIT; it becomes CLOSED at the stop, a target or the end of its holding period. Tap to open the analysis; it is then marked as read (● unread). Not investment advice.')}</p>`}
 function bldAc(t,w){const d=w&&S.trades[w],s=d?[...d.long,...d.short,...d.etf].find(x=>x.t===t):null;if(s)return openTrade(w,s);
   const m=S.longterm.members.find(x=>x.t===t);openStock(t,m)}
 function bldAdres(){const h=location.hash||'';if(!h||!S)return;const m=h.match(/^#t=([^&]+)(?:&w=(\w+))?/);
@@ -1071,7 +1090,9 @@ function bldAdres(){const h=location.hash||'';if(!h||!S)return;const m=h.match(/
   if(h.startsWith('#bildirim'))go('bildirim');else if(m)bldAc(decodeURIComponent(m[1]),m[2])}
 addEventListener('hashchange',bldAdres);
 function bindBld(){document.querySelectorAll('[data-bld]').forEach(b=>b.onclick=()=>{store.set('bldGeri',view);go('bildirim')});document.querySelectorAll('[data-bback]').forEach(b=>b.onclick=()=>go(store.get('bldGeri','port')));
-  document.querySelectorAll('[data-bt]').forEach(e=>e.onclick=()=>bldAc(e.dataset.bt,e.dataset.bw));
+  document.querySelectorAll('[data-bt]').forEach(e=>e.onclick=()=>{const k=e.dataset.bk;if(k){const R=store.get('bldRead',{});R[k]=Date.now();store.set('bldRead',R);try{bellUp()}catch(x){}}bldAc(e.dataset.bt,e.dataset.bw)});
+  document.querySelectorAll('[data-bsek]').forEach(b=>b.onclick=()=>{bldSek=b.dataset.bsek;store.set('bldSek',bldSek);render(true)});
+  document.querySelectorAll('[data-bokuall]').forEach(b=>b.onclick=()=>{bldOku(bldSek==='ah'?bldAh():[...(bldF==='pf'?[]:bldKir()),...(bldF==='kir'?[]:bldPf())]);render(true)});
   document.querySelectorAll('[data-bf]').forEach(b=>b.onclick=()=>{bldF=b.dataset.bf;store.set('bldF',bldF);render(true)});
   document.querySelectorAll('[data-bmore]').forEach(b=>b.onclick=()=>{bldAcik[b.dataset.bmore]=1;render(true)})}
 function pfStatus(x,p){const g=pfGuide(x,p);return[g.a,g.why,g.c]}
