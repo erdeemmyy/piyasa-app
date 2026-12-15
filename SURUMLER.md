@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 147 · Net Durum (2026-12-15)
+- **Portföy:** her pozisyonun durumu motorun takip kuralıyla aynı: 1. hedefte "Yarısını sat · kalanı tut" (stop yerinde); stop yalnız hedefte devam ya da süre sonunda kârdayken yükselir. Sınanmamış eski stop yükseltme kuralları kaldırıldı.
+- **Bildirim:** durum değişince bir kez (uygulamada, Bildirimler sayfasında ve arka plan bildiriminde aynı metin). TR ve EN.
+
 ## 146 · Sabit Çerçeve (2026-12-15)
 - **iPhone alt menü kalıcı çözüm:** uygulama gövdesi artık kaymıyor, yalnız içerik alanı kayıyor; alt menü ve üst çubuk yerinde kalır (eski geçici yama kalktı).
 - **BIST/kripto (erdem'in kararı "Evet, gizle"):** puan gizlendi, listeler hacim sırasıyla.
