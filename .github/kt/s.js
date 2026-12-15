@@ -10,6 +10,6 @@ for(const [mkt,lang] of [['abd','tr'],['genel','tr'],['bist','tr'],['abd','en']]
  console.log('==',mkt,lang,'\n',t.replace(/\n+/g,' | '));
  // click first mode card if present
  const k=await p.$('text=Dengeli')||await p.$('text=Balanced');
- if(k){await k.click();await p.waitForTimeout(800);console.log('-- after click:',(await p.evaluate(()=>document.getElementById('view').innerText.slice(0,600))).replace(/\n+/g,' | '));}
+ if(k){await k.click();await p.waitForTimeout(800);const inp=await p.$('#view input');if(inp){await inp.fill('100000');const hb=await p.$('text=Hesapla')||await p.$('text=Calculate');if(hb){await hb.click();await p.waitForTimeout(800)}}console.log('-- after click:',(await p.evaluate(()=>document.getElementById('view').innerText.slice(0,1500))).replace(/\n+/g,' | '));}
  console.log('errs',errs.filter(e=>!/null/.test(e)));await c.close();}
 await b.close();})();

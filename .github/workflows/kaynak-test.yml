@@ -25,3 +25,4 @@ jobs:
           (cd ../../docs && python -m http.server 8765 >/dev/null 2>&1 &) ; sleep 2
           node s.js | sed 's/^/A /'
 # r2
+# r3
