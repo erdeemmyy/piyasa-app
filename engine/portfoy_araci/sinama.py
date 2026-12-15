@@ -47,7 +47,6 @@ def karisim(R, w, reb='YE'):
 def main():
     S = {}
     hisse, tahvil, nakit_y = px('VFINX'), px('VFITX'), px('^IRX')
-    btah = px('VBMFX')
     nakit = (1 + (nakit_y / 100) / 252).reindex(hisse.index).ffill().cumprod()
     R = pd.DataFrame(dict(hisse=hisse.pct_change(), tahvil=tahvil.pct_change(), nakit=nakit.pct_change())).loc['1991-11-01':].dropna()
     # piyasa kuralı v1 (canlı): tepe -> hisse payı tahvile
