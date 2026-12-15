@@ -221,7 +221,7 @@ try:
 except Exception as e: print('takip yazılamadı',type(e).__name__,e); TAKIP={}
 summ=dict(swing=REJ,takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
 try:
-    import takip as _tk; summ['sure_sonu']=dict(metin=_tk.SURE_SONU_METIN,kural='stop_giris_uzat'); summ['gunluk_al']=bool(_tk.GUNLUK_AL)   # portföy kartı ve takip için süre sonu tavsiyesi (Motor-ABD)
+    import takip as _tk; summ['sure_sonu']=dict(metin=_tk.SURE_SONU_METIN,kural='stop_giris_uzat'); summ['gunluk_al']=bool(_tk.GUNLUK_AL); summ['puan_gizli']=True   # liste puanı sınamada sıralamadı; kullanıcı kararı 15 Ara: gizle, risk etiketi göster   # portföy kartı ve takip için süre sonu tavsiyesi (Motor-ABD)
 except Exception: pass
 json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
 print('yazıldı:',len(rows),'satır,',len(macro),'makro ·',{w:{k:len(v) for k,v in d.items()} for w,d in TR.items()},'· uzun vade',len(ltm))
