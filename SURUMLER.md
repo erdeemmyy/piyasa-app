@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 150 · Portföy İngilizce (2026-12-15)
+- **EN modu:** pozisyon kartındaki analiz satırı tam İngilizce; adet tekil/çoğul doğru ("1 share"). Yalnız arayüz.
+
 ## 149 · Portföy Aracı (2026-12-15)
 - **Yeni: Portföy oluşturma aracı (erdem'in onayı "Evet, taslaktaki gibi kur"):** alt menüde "Araç" sekmesi; kişiye özel portföy önerisi. Veri gece analizinden sonra dolar.
 - **Sekme düzeni A (erdem'in kararı):** alt menü Özet · İşlemler · Uzun vade · Portföy · Araç · Daha fazla (Analiz, Haberler, Analist, Ayarlar). Ayarlar'daki Sayfalar kalktı; Basit modda Daha fazla'da "Portföy oluştur".
