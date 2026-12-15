@@ -1,1 +1,1 @@
-kirilim_sinama.py
+tarihsel_sinama.py

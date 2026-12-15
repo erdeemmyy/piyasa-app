@@ -2,13 +2,14 @@
 Yahoo saatlik veriyi yalnız son 2 yıl verir; 1s/4s kurulumlar eskiye gidemez. Bu yüzden günlük mum kurulumları (tf_sinama'da 1s'den iyi çıkan)
 mümkün olan en eski tarihten (2000+) sınanır: TE.setup(günlük, yön haftalık, R/Ö 2), yalnız LONG, 'Tetik bekliyor' yok, orta/zayıf bant yok,
 oynaklık/beta filtresi; 3 işlem gününde bir tarama; 10 ve 40 işlem günü tutma (kapanışta AL, gerçekçi stop, yarı H1, %0,2 maliyet).
-Uyarı: evren bugünkü izleme+tarama listesi (hayatta kalma yanlılığı: batan şirketler yok; eski dönemlerde sonuçlar iyimser olabilir).
+Hedefte devam (V1, kirilim_sinama) ve hacim oranı da uzun dönemde sınanır. Uyarı: evren bugünkü izleme+tarama listesi (hayatta kalma yanlılığı: batan şirketler yok; eski dönemlerde sonuçlar iyimser olabilir).
 Dönemler: SPY 200 üstü/altı ve adlandırılmış zayıf/güçlü dönemler. Çıktı: sinama_abd/sonuc_tarihsel.json"""
 import os, sys, json, time, datetime as dt, concurrent.futures as cf
 import pandas as pd
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import kisa_sinama as K
 from takip2_sinama import izle
+from kirilim_sinama import oyna, ozellik
 TE=K.TE
 DONEM=[('2000-03 → 2002-10 dot-com çöküşü','zayıf','2000-03-24','2002-10-09'),('2003-03 → 2007-10 yükseliş','güçlü','2003-03-11','2007-10-09'),
        ('2007-10 → 2009-03 finans krizi','zayıf','2007-10-10','2009-03-09'),('2009-03 → 2011-04 toparlanma','güçlü','2009-03-10','2011-04-29'),
@@ -21,13 +22,13 @@ DONEM=[('2000-03 → 2002-10 dot-com çöküşü','zayıf','2000-03-24','2002-10
        ('2026-03 → 2026-12','karışık','2026-03-01','2026-12-31')]
 
 def veri():
-    fn=os.path.join(HERE,'gunluk_max.pkl')
+    fn=os.path.join(HERE,'gunluk_1989.pkl')
     if os.path.exists(fn): return pd.read_pickle(fn)
     import yfinance as yf
     from wl_list import WL, SCAN
     T=[t for t in dict.fromkeys(WL+SCAN+['SPY']) if t not in K.ETF]; D={}
     for i in range(0,len(T),50):
-        try: x=yf.download(T[i:i+50],start='1998-01-01',interval='1d',auto_adjust=True,group_by='ticker',progress=False,threads=True)
+        try: x=yf.download(T[i:i+50],start='1989-01-01',interval='1d',auto_adjust=True,group_by='ticker',progress=False,threads=True)
         except Exception as e: print('hata',e); continue
         for t in T[i:i+50]:
             try:
@@ -54,6 +55,8 @@ def hisse(args):
                        stopp=abs(s['entry']-s['stop'])/s['entry'],spy_alti=bool(sp.asof(g)<=sp200.asof(g)))
                 for w,n in (('haftalik',10),('aylik',40)):
                     v=izle(dict(k,w=w),d,'hemen'); k[f'R{n}']=None if v is None else v['R']
+                    kk=dict(k,stop=s['stop']); k[f'V1_{n}']=oyna(kk,dd,n,True,False)[0]; k[f'V0_{n}']=oyna(kk,dd,n,False,False)[0]   # hedefte devam (V1) / yayındaki (V0)
+                k.update(ozellik(dprev,s))
                 out.append(k)
     except Exception as ex: print('hata',t,type(ex).__name__,ex)
     return out
@@ -70,6 +73,10 @@ if __name__=='__main__':
     S=dict(tarih=str(dt.date.today()),n=int(len(X)),ilk=X.gun.min())
     S['spy']={ad:{c:oz(Y,c) for c in ('R10','R40')} for ad,Y in (('ustu',X[~X.spy_alti]),('alti',X[X.spy_alti]),('hepsi',X))}
     S['donem']=[dict(ad=a,tur=tr,**{c:oz(X[(X.gun>=b)&(X.gun<=e)],c) for c in ('R10','R40')}) for a,tr,b,e in DONEM]
+    for c in ('V0_10','V1_10','V0_40','V1_40'): S.setdefault('devam',{})[c]=oz(X,c)
+    S['devam_on_yil']={str(y)[:3]+'0lar':{c:oz(g,c).get('R') for c in ('V0_10','V1_10','V0_40','V1_40')} for y,g in X.groupby(X.gun.str[:3])}
+    S['hacim']={f:{c:oz(fn,c) for c in ('R10','R40')} for f,fn in (('hacim>=1,5',X[X.hacim>=1.5]),('hacim<1,5',X[X.hacim<1.5]),('hacim>=2',X[X.hacim>=2]))}
+    S['hacim_on_yil']={str(y)+'0lar':{f:oz(g[m(g)],'R10').get('R') for f,m in (('>=1,5',lambda g:g.hacim>=1.5),('<1,5',lambda g:g.hacim<1.5))} for y,g in X.groupby(X.gun.str[:3])}
     S['yil']={str(y):{c:oz(g,c).get('R') for c in ('R10','R40')} for y,g in X.groupby(X.gun.str[:4])}
     S['sure_sn']=round(time.time()-t0)
     json.dump(S,open(os.path.join(HERE,'sonuc_tarihsel.json'),'w'),ensure_ascii=False,indent=1,default=str); print(json.dumps(S,ensure_ascii=False,indent=1,default=str)[:6000])
