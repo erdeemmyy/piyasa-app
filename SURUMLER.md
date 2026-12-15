@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 154 · Hisse Bölme
+- Portföy aracı: hisse payı en az 3, en çok 10 hisseye bölünür (ABD ~300 $, BIST ~5.000 ₺ başına bir hisse). ABD'de tam adete yetmeyen tutarda kesirli adet ve not; BIST'te pahalı hisse atlanır, sıradaki alınır. Dağılım oranları aynı. Portföy aracı 8b7cdef.
+
 ## 153 · Mod Etiketleri
 - Portföy aracı: İngilizcede US ve 25% biçimi; hisse adı kodla aynıysa tekrar yazılmıyor; dağılım çubuğunda %20 ve üstü paylarda ad + yüzde. Portföy aracı 090665c.
 
