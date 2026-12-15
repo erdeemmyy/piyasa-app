@@ -96,7 +96,7 @@ def bars_json(df,intraday):
     return dict(bars=[[tf(i),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()],
                 ind={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','EMA50','RSI','MACD','SIG','HIST')},intraday=intraday)
 W={'gunluk':[],'haftalik':[],'aylik':[]}
-from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT, gunluk_isaretle, risk_etiketi   # ABD liste kuralları (Motor-ABD)
+from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT, gunluk_isaretle, risk_etiketi, hacim_kat, sira   # ABD liste kuralları (Motor-ABD)
 _spy=D['SPY'].Close.pct_change() if 'SPY' in D else None
 def _beta(t):
     try:
@@ -160,6 +160,7 @@ for t,r in R.items():
             rk=riskp(t,r)
             s_.update(t=t,src=r['src'],under=r.get('under',''),sector=r.get('sector',''),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=bool(rk),rk=rk)
             s_.update(risk_etiketi(s_,r['src'],rk,t))   # risk etiketi (abd_liste, Motor-ABD 15 Ara)
+            s_['hacim_kat']=hacim_kat(dd)                 # sıralama ölçüsü (abd_liste.sira, topn_sinama)
             if swing_kural and r['src'] in ('izleme','tarama') and s_['side']=='LONG':
                 try:
                     s_['kural']=swing_kural.degerlendir(s_,SK.get(t),REJ,win,None,CUT)
@@ -176,7 +177,7 @@ for t,r in R.items():
     except Exception as e: print('trade hatası',t,e)
 TR={}
 for win,L in W.items():
-    L.sort(key=lambda s:(-s['score'],-s['rr']))
+    L.sort(key=sira)                                   # hacim sırası (abd_liste.sira, Motor-ABD 15 Ara)
     stock=[s for s in L if s['src'] not in ('etf',) and not s['risk']]; rk=[s for s in L if s['risk']]
     TR[win]=dict(long=_cesitli([s for s in stock if s['side']=='LONG'],15),short=_cesitli([s for s in stock if s['side']=='SHORT'],12) if short_acik(REJ) else [],etf=[s for s in L if s['src']=='etf'][:10],
                  risk=_cesitli([s for s in rk if s['side']=='LONG'],12)+_cesitli([s for s in rk if s['side']=='SHORT'],6))

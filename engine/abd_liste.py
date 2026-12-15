@@ -43,6 +43,16 @@ def _beklenti(s_,df,dd,atrp,gunluk):
     b=next(x for x in BANT if e>=x[0])
     return e,b,ned
 SEKTOR_SINIR=3                                              # bir listede aynı sektörden en çok 3 hisse
+# Sıralama (topn_sinama 15 Ara 2026, 1990-2026, 27.365 kurulum, her tarama günü en iyi 3/5):
+# kırılım günü hacmi / 20 gün ortalaması yüksek olanlar 4 on yılın hepsinde, hem 10 hem 40 günde
+# günün ortalamasından iyi; eski puan 4 on yılın hepsinde kötü. Liste bu sırayla dizilir.
+def hacim_kat(df):
+    try:
+        v=float(df.Volume.iloc[-1]); m=float(df.VMA.iloc[-1])
+        return round(v/m,2) if m>0 else None
+    except Exception: return None
+def sira(s_): return (-(s_.get('hacim_kat') or 0),-s_.get('rr',0))
+
 def _cesitli(L,n,sinir=SEKTOR_SINIR):
     out=[]; say={}
     for s_ in L:
