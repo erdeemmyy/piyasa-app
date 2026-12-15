@@ -1,0 +1,26 @@
+# GEÇİCİ (Tasarım, 15 Ara): Analiz araması düzeltmesini gerçek WebKit ile sınar; sınama bitince silinecek.
+name: kt-webkit
+on:
+  push:
+    branches: [kol/tasarim]
+    paths: ['.github/workflows/kt-webkit.yml', '.github/kt/**']
+permissions: {contents: read}
+jobs:
+  sina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps webkit
+      - run: |
+          (cd docs && python3 -m http.server 8765 >/dev/null 2>&1 &)
+          mkdir -p /tmp/m && git --work-tree=/tmp/m checkout origin/main -- docs && git checkout HEAD -- docs
+          (cd /tmp/m/docs && python3 -m http.server 8766 >/dev/null 2>&1 &) && sleep 2
+      - name: WebKit kol/tasarim
+        run: BR=webkit LIVE=https://erdeemmyy.github.io/piyasa-app/ node .github/kt/dwq.js
+      - name: WebKit main (önce)
+        continue-on-error: true
+        run: BR=webkit URL=http://localhost:8766/ LIVE=https://erdeemmyy.github.io/piyasa-app/ node .github/kt/dwq.js
