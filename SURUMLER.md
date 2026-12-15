@@ -14,6 +14,18 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 134 · Bildirim Çevirisi (2026-12-15)
+- **EN modu:** Portföy'deki bildirim sayacı ve Bildirimler sayfası tamamen İngilizce (gün başlıkları, filtreler, not). Yalnız arayüz.
+
+## 133 · Bildirim Zili (2026-12-15)
+- **Üst çubuk:** ⚙ yanında 🔔 zil ve okunmamış bildirim sayısı; her ekrandan Bildirimler sayfası açılır. Portföy'deki bağlantı duruyor. Yalnız arayüz.
+
+## 132 · Risk Kutusu (2026-12-15)
+- **ABD listeleri:** puan kutusu yerine renkli risk kutusu (Düşük/Orta/Yüksek/Çok yüksek); satır altında "Risk: … · stop olursa kayıp % · kaldıraç". Özet, Takip ve hisse sayfasında da Puan yerine Risk. TR ve EN. BIST/kripto değişmedi. Risk verisi gece analizinden sonra dolar; o zamana kadar puan eskisi gibi görünür.
+
+## 131 · Risk Etiketi (2026-12-15)
+- **Motor (ABD), erdem'in kararı ("Gizle, risk etiketi göster"):** her kurulumda risk seviyesi (Düşük/Orta/Yüksek/Çok yüksek) ve nedeni (stop olursa kayıp %, kaldıraç ve erime, ters ETF, küçük şirket/zarar/oynaklık). Liste puanı sınamada sıralama yapmadığı için gizlenecek. Arayüz kısmı Tasarım'dan gelecek; veriler gece analizinden sonra dolar.
+
 ## 130 · Bildirimler (2026-12-15)
 - **Bildirimler sayfası:** son 14 günün kırılımları (güne ve pencereye göre gruplu, uzun gruplar katlanır) ve portföy/fiyat alarmları tek yerde; satıra dokununca hisse açılır. Portföy sayfasının üstünde "🔔 Bildirimler · N yeni" bağlantısı.
 - Telefon ve ntfy bildirimine dokununca ilgili hisse (birden çok kırılımda Bildirimler sayfası) açılır.
