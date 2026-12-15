@@ -1,15 +1,39 @@
 # Portföy aracı kolu (kol/portfoy-araci)
 
-İstek (erdem, 15 Ara 2026): yatırımcıdan para, süre, beklenti, risk ve alan bilgisi alıp portföy kuran, hangi hisseye ne kadar para yatırılacağını söyleyen araç; ayrı bir "tool" sekmesi.
+İstek (erdem, 15 Ara 2026): yatırımcıdan para, süre, beklenti, risk ve alan bilgisini alıp portföy kuran, hangi hisseye ne kadar para yatırılacağını söyleyen araç. Ayrı "Araç" sekmesinde duracak (erdem menü kararı A: alt menü Özet · İşlemler · Uzun vade · Portföy · Araç · Daha fazla).
+Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel proje dosyalarında: `portfoy-araci/oneri.md`, `taslak.png`.
 
-## Yapılanlar (1. adım: öneri)
-- `engine/portfoy_araci/sinama.py`: dağılım sınaması (hisse/tahvil/nakit 1991-2026 + ABD piyasa kuralı; sektör fonlarıyla eşit / oynaklığa ters / momentum; 2x erime; altın; BIST TL karışımları). Sonuç `engine/portfoy_araci/sonuc.json`.
-- Öneri ve görsel: proje dosyaları `portfoy-araci/oneri.md`, `taslak.png`. erdem onayı bekleniyor.
+## Yapılanlar
+- `engine/portfoy_araci/sinama.py`: dağılım sınaması, sonucu `sonuc.json`. Kapsam: hisse/tahvil/nakit 1991-2026 + ABD piyasa kuralı v1 (`buyume_trend.sinyaller`), sektör fonlarıyla eşit / oynaklığa ters / momentum karşılaştırması, 2x erime, altın, BIST TL karışımları (2005-2026). Elle çalışır, iş akışında çalışmaz.
+- `engine/portfoy_araci/veri.py`: `docs/data/portfoy_araci.json` dosyasını yazar. İçeriği: ABD ve BIST uzun vade listeleri (summary.json'dan; sektör Yahoo'dan alınıp `sektor.json` önbelleğinde tutulur), IEF/SGOV/SPY fiyatları, gram altın TL, ABD piyasa kuralı durumu (`buyume_trend.json`) ve sınama özetleri. Kullanıcının parası bu dosyada yok.
+- `docs/portfoy-araci.js`: `window.paHTML()` ve `window.paBind()`, görünüm adı `arac`. 5 soru, dağılım, geçmiş rakamlar, uyarılar ve "ne alacaksın" listesi (adet + tutar) var. Cevaplar ve para yalnız localStorage `pa` anahtarında tutulur.
+  - Kural: hisse payı = min(süre, düşüş). Süre <1/1-3/3-5/5-10/10+ yıl → %20/40/60/80/100. Düşüş %10/20/30/40+ → %20/60/80/100.
+  - ABD: kalanın %90'ı IEF, %10'u SGOV. Kural "Çık" derse hisse payı IEF'e gider.
+  - BIST: hisse payı %40/60/80, kalanı altın.
+  - Hisseler Uzun vade listesi sırasıyla, seçilen alanlarda, eşit tutarda, en çok 10 tane (ABD'de hisse başına en az 500 $, BIST'te 10.000 ₺). Artan para, tutarı en düşük hisseye birer adet eklenerek dağıtılır, kalanı nakde/altına gider.
+  - Uyarılar: geçmiş en büyük düşüş kullanıcının sınırını aşıyorsa uyarır, beklenti karşılanmıyorsa uyarır, Ocak'ta dengeleme hatırlatır, kaldıraçlı ETF eklenmez.
+  - "Hisseleri Portföyüme ekle": Portföy'e `kind:'uzun'` kaydı yazar (`suggest(t,'uzun')` seviyeleri, yoksa listedeki stop ve kademe). Portföy'de zaten olan hisseyi atlar, sonra `syncPF(true)` çağırır.
+- Sınama yerelde yapıldı: test kabuğunda ABD, BIST, Genel ve kripto görünümleri denendi, konsolda hata yok. Gerçek uygulamada (app.js kancasıyla) denenmedi; kanca Tasarım'da.
 
 ## Bekleyen
-- erdem onayından sonra: `docs/portfoy-araci.js` (hesap telefonda, para bilgisi localStorage'da kalır), Koordinatör'e teslim.
+- Tasarım: sekme ve kanca (aşağıda).
+- Koordinatör: run_all.sh satırı, bot commit listesi, sw.js SHELL listesi (aşağıda).
+- Bildirim: kural "Çık" olduğunda ve Ocak dengelemesinde bildirim gönderilmiyor; şimdilik yalnız sayfada gösteriliyor. İstenirse Portföy kolu yapar (aşağıdaki not).
+- BIST'te %40 hisse / %60 altın karışımı, %60 ve %80 hisseli karışımlardan daha çok getirdi (%26,4'e karşı %23,5 ve %19,8; en büyük düşüş −%28, −%25 ve −%41). Onaylanan kural risk cevabına göre %40/60/80 kullanıyor. Bu karar erdem'e soruldu.
+- Hisse sepetinin (uzun vade listesi, eşit ağırlık) kendi geçmiş getirisi ölçülmedi; ekranda gösterilen rakamlar S&P fonu + tahvil karışımına ait ve ekranda böyle yazıyor.
 
 ## Diğer kollara notlar
-- **Tasarım**: araç ayrı sekme/sayfa olacak; menüdeki yerini yeni menü düzeninizde siz belirleyin. Taslakta "Araçlar" diye bir yer gösterildi, yalnız örnek.
-- **Portföy**: "Hepsini Portföyüme ekle" düğmesi mevcut portföy kaydına adet + fiyatla yazacak; uygulamadan önce biçimi sizinle netleştireceğim.
-- **Motor ABD / Uzun vade**: araç uzun vade listesini (longterm.json üyeleri) okur, seçim kuralına dokunmaz. Sektör bilgisi için hisse verisindeki alanı kullanacağım.
+- **Tasarım** (app.js ve index.html sizin; ben dokunmadım):
+  - index.html'de analist.js satırının altına `portfoy-araci.js` script etiketi (defer) eklenecek.
+  - render'a `view==='arac'&&window.paHTML?window.paHTML():''` eklenecek.
+  - bind'e `if(view==='arac'&&window.paBind)window.paBind();` eklenecek.
+  - Alt menüde `data-v="arac"` düğmesi.
+  - Sayfanın geri düğmesi yok. Satırlardaki `data-t`'yi uygulamanın kendi bind'i openStock'a bağlıyor. Satır içi script ve yeni dış adres yok, CSP değişmez.
+- **Koordinatör**:
+  - `engine/run_all.sh`'de analist.py yaz satırından sonra `python portfoy_araci/veri.py ../docs/data || echo "portföy aracı verisi yazılamadı"` satırı eklenecek. Bu satır ABD ve BIST summary.json yazıldıktan sonra gelmeli.
+  - Bot commit listesine `portfoy_araci/sektor.json` eklenecek (sektör önbelleği; yoksa her çalışmada ~40 Yahoo çağrısı yapılır).
+  - `docs/sw.js` SHELL listesine `portfoy-araci.js` eklenecek.
+  - APPV ve sw.js sürümüne dokunmadım.
+- **Portföy**: Araç, Portföy'e `{t, side:'LONG', kind:'uzun', entry, qty, date, stop, t1, t2, zones, src:'Portföy aracı', note, hit:{}, srcStop, stop0, id}` kaydı ekliyor (pfsave ile aynı alanlar). Biçim değişirse haber verin. Kural "Çık" ve Ocak dengelemesi için bildirim isterseniz veri `data/portfoy_araci.json` → `kural.cik`'te.
+- **Motor ABD / Motor BIST / Uzun vade**: Araç `summary.json` → `longterm.members` (t, close, zones, stop) okuyor. Alan adları değişirse `engine/portfoy_araci/veri.py`'yi güncelleyin ya da bana yazın.
+- **Algoritma**: Piyasa kuralı v2'ye geçilirse araç bunu `buyume_trend.json` → `durum` üzerinden kendiliğinden alır. Sınamadaki geçmiş rakamlar v1 ile hesaplandı; v2'ye geçilirse `sinama.py` yeniden çalıştırılmalı.

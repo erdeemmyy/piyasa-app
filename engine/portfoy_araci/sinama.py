@@ -128,7 +128,7 @@ def bist():
     gt = (g * usd.reindex(g.index, method='ffill')).dropna()
     R = pd.DataFrame(dict(bist=x.pct_change(), altin=gt.pct_change(), dolar=usd.pct_change())).loc['2005-02-01':].dropna()
     out = dict(donem=f"{R.index[0].date()} - {R.index[-1].date()}")
-    for k, w in dict(b100=dict(bist=1, altin=0, dolar=0), b80_a20=dict(bist=.8, altin=.2, dolar=0), b60_a40=dict(bist=.6, altin=.4, dolar=0),
+    for k, w in dict(b100=dict(bist=1, altin=0, dolar=0), b80_a20=dict(bist=.8, altin=.2, dolar=0), b60_a40=dict(bist=.6, altin=.4, dolar=0), b40_a60=dict(bist=.4, altin=.6, dolar=0),
                      b60_a20_d20=dict(bist=.6, altin=.2, dolar=.2), b40_a30_d30=dict(bist=.4, altin=.3, dolar=.3), a100=dict(bist=0, altin=1, dolar=0),
                      d100=dict(bist=0, altin=0, dolar=1)).items():
         o = ozet(karisim(R, w)); out[k] = o

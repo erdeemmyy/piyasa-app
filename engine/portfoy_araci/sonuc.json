@@ -501,7 +501,7 @@
    "zarar_olasiligi_5y": 55.2
   },
   "b80_a20": {
-   "yillik": 19.85,
+   "yillik": 19.84,
    "en_buyuk_dusus": -40.7,
    "oynaklik": 21.0,
    "en_kotu_1y": -34.3,
@@ -547,6 +547,30 @@
    "zarar_olasiligi_1y": 39.8,
    "zarar_olasiligi_3y": 45.4,
    "zarar_olasiligi_5y": 45.8
+  },
+  "b40_a60": {
+   "yillik": 26.36,
+   "en_buyuk_dusus": -27.7,
+   "oynaklik": 17.9,
+   "en_kotu_1y": -14.0,
+   "en_kotu_3y_yillik": 0.2,
+   "en_kotu_5y_yillik": 5.4,
+   "en_kotu_10y_yillik": 13.1,
+   "zarar_olasiligi_1y": 6.8,
+   "zarar_olasiligi_3y": 0.0,
+   "zarar_olasiligi_5y": 0.0
+  },
+  "b40_a60_usd": {
+   "yillik": 6.85,
+   "en_buyuk_dusus": -48.7,
+   "oynaklik": 17.9,
+   "en_kotu_1y": -30.6,
+   "en_kotu_3y_yillik": -14.9,
+   "en_kotu_5y_yillik": -7.6,
+   "en_kotu_10y_yillik": -3.8,
+   "zarar_olasiligi_1y": 33.1,
+   "zarar_olasiligi_3y": 35.7,
+   "zarar_olasiligi_5y": 37.4
   },
   "b60_a20_d20": {
    "yillik": 21.28,
