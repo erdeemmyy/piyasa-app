@@ -5,7 +5,7 @@ Kayıt dosyası: takip.json (depoda kalıcı).
 
 Tavsiye: BEKLE (giriş gelmedi) → AL (giriş bugün tetiklendi; stop ve hedefler kayıttaki gibi) → TUT (pozisyon açık) → KAPANDI.
 AL anı (sinama_abd/takip2_sinama.py): aylıkta kırılım/geri çekilme sinyal mumunun kapanışında hemen AL (+0,23 → +0,25R, iki dönemde);
-'Tetik bekliyor' günlük kapanış girişi geçince. Günlükte de hemen AL (yalnız SPY<200, 10 gün: +0,29R). Haftalıkta hemen AL kötüleştirdi (haftalık +0,065 → +0,021R): AL, fiyat sonraki
+'Tetik bekliyor' günlük kapanış girişi geçince. Günlükte (kısa vade, 15 Ara'dan beri günlük mum, 10 gün) de hemen AL (tf_sinama +0,10R). Haftalıkta hemen AL kötüleştirdi (haftalık +0,065 → +0,021R): AL, fiyat sonraki
 günlerde giriş seviyesine dönünce (dokunuş) gelir. Gece haberi için açılış boşluğu çıkışı sınandı, üç pencerede kötüleştirdi; eklenmedi.
 Stop açılışta boşlukla geçilirse çıkış açılış fiyatından sayılır (gerçekçi).
 Tetiklenen kayıt bir daha BEKLE'ye dönmez; fiyat geri düşse de stop görülene kadar TUT kalır.
