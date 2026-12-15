@@ -29,5 +29,5 @@ L = ["| Endeks | Dönem | Al-tut yıllık / düşüş / Sharpe | v1 (etkin) | v2
 for r in S.itertuples():
     g = lambda k: f"%{f(getattr(r, k+'_yillik'))} / −%{f(-getattr(r, k+'_mdd'), 0)} / " + f(getattr(r, k+'_sharpe'), 2).replace('-', '−')
     L.append(f"| {r.endeks} | {r.donem} | {g("altut")} | {g('v1')} | {g('v2')} |")
-open(os.path.join(T2.SON, "bt2_tablo_1990.md"), "w").write("\n".join(L) + "\n")
+L = [x.replace("%-", "−%") for x in L]; open(os.path.join(T2.SON, "bt2_tablo_1990.md"), "w").write("\n".join(L) + "\n")
 print("\n".join(L))
