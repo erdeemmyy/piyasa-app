@@ -1,7 +1,7 @@
 const kp=(s,v)=>s.entry&&v!=null?(s.side==='SHORT'?(1-v/s.entry):(v/s.entry-1))*100:null,kpS=(s,v)=>{const x=kp(s,v);return x==null?'':` <small class="${x>=0?'up':'dn'}">${pct(x,1)}</small>`};
 const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 // Phantom Finance – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='146',APPN='Sabit Çerçeve';
+const APPV='147',APPN='Net Durum';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:'Haftalık trade',s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:'Aylık trade',s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
@@ -379,10 +379,12 @@ function moreHTML(){const it=[['news','≡','Haberler','Piyasa, hisse ve portfö
   return `<h2>Daha fazla</h2>`+it.map(([v,i,t,a])=>`<button class="mrow${v==='news'&&nwNew>0?' dot':''}" data-more="${v}"><i>${i}</i><span><b>${t}</b><small>${a}</small></span><em>›</em></button>`).join('')}
 // ---------- rozetler: bütün al/sat uyarıları 6 sabit rozete indirilir; ayrıntı rozetin altındaki cümlede kalır ----------
 function rzK(a){const A=String(a||'').toLocaleUpperCase('tr-TR');
-  if(/^STOPU (YUKARI|AŞAĞI) ÇEK/.test(A))return['tut','STOP ÇEK'];   // portföy takibi (kol/portfoy)
+  if(/^SÜRE DOLDU · STOP/.test(A))return['tut','SÜRE UZADI'];   // portföy durumları (kol/portfoy, takip.py kuralı)
   if(/^SÜRE DOLDU/.test(A))return['bekle','SÜRE DOLDU'];
   if(/^STOP UZAK/.test(A))return['bekle','STOP UZAK'];
-  if(/^DİKKAT$/.test(A))return['bekle','DİKKAT'];
+  if(/^YARISINI SAT/.test(A))return['kar','YARISINI SAT'];
+  if(/^ELİNDE TUT · STOP/.test(A))return['tut','STOP YÜKSELDİ'];
+  if(/^ELİNDE TUT/.test(A))return['tut','TUT'];
   if(/^STOP|TEKNİK BOZULDU/.test(A))return['sat','STOP'];
   if(/^SAT\b/.test(A))return['sat','SAT'];
   if(/KÂR AL|^HEDEF|^H[12]\b|KADEMELİ SAT/.test(A))return['kar','KÂR AL'];
@@ -989,31 +991,32 @@ function pfAnaliz(x){const r=ALL[x.t];if(!r)return{txt:'',zayif:false};const L=x
   const tr=r.wtrend==='↑'?'trend yukarı':r.wtrend==='↓'?'trend aşağı':'trend yatay',zayif=L?(SHORTC.includes(r.cls)||r.wtrend==='↓'):(LONGC.includes(r.cls)||r.wtrend==='↑');
   const ls=WIN[w]?(ins?(ins.side===x.side?'kurulum hâlâ listede, aynı yönde':'listede ters yönde kurulum var'):'kurulum bugün listede yok'):'';
   return{txt:[tr,ls,zayif?'analiz pozisyonun tersine döndü':(ls&&!ins?'analiz bozulmadı':'')].filter(Boolean).join(', '),zayif,ins}}
-function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,S0=x.stop0??x.stop,be=(lv,up)=>lv!=null&&(up?p>=lv:p<=lv),d=lv=>`%${Math.abs((lv/p-1)*100).toFixed(1).replace('.',',')}`,
-    R=E!=null&&S0!=null?Math.abs(E-S0):null,r=R?((L?p-E:E-p)/R):null,rs=r==null?'':`${r>=0?'+':'−'}${Math.abs(r).toFixed(1).replace('.',',')}R, `,pc=E?(v=>`${v<0?'−':''}%${Math.abs(v).toFixed(1).replace('.',',')}`)((L?p/E-1:E/p-1)*100):'',
-    N=SURE_IG[x.kind],g=pfGun(x),A=pfAnaliz(x),an=A.txt,ra=ALL[x.t],o=(a,why,c,ns)=>({a,why,c,ns,an,gun:N&&g!=null?`${Math.min(g,N)}/${N}. gün`:''});
-  const better=v=>v!=null&&x.stop!=null&&(L?v>x.stop*1.001&&v<p:v<x.stop*0.999&&v>p);
-  if(be(x.stop,!L))return o('STOP',`Stop ${fmt(x.stop)} ${L?'altında':'üstünde'}: pozisyonu kapat.`,R_);
-  if(be(x.t2,L))return o('HEDEF 2',`H2 ${fmt(x.t2)} görüldü: kalan pozisyonu kapat.`,G);
-  const h1=be(x.t1,L)||(x.hit&&x.hit.t1);
-  if(h1){const ns=E!=null&&better(E)?E:null;return o('HEDEF 1',`H1 ${fmt(x.t1)} görüldü: yarısını sat, stopu girişe çek${ns?` (${fmt(E)})`:' (stop zaten girişte ya da üstünde)'}. Kalan için hedef H2 ${fmt(x.t2)}.`,G,ns)}
-  if(pfDerinStop(x)&&E!=null&&x.stop!=null){const sg=suggest(x.t,x.kind),ns=sg&&sg.stop!=null&&better(sg.stop)?sg.stop:null;
-    return o('STOP UZAK',`Stop alış fiyatının ${pc&&`%${Math.abs((x.stop/E-1)*100).toFixed(1).replace('.',',')}`} ${L?'altında':'üstünde'}: bu, uzun vade kademeli alım planının stopu (en derin alım kademesinin altı). ${KIND[x.kind]} için ${ns?`önerilen stop ${fmt(ns)} (${esc(sg.src)}${sg.t1!=null?`, H1 ${fmt(sg.t1)}`:''}). Pozisyona dokun → “Analizden seviyeleri doldur”.`:'bu hisse için sınanmış trade seviyesi yok; kendi stopunu gir ya da amacı “Uzun vade” yap.'}`,'var(--o)',ns)}
+// Pozisyon durumu: YALNIZ motorun sınanmış takip kuralı (engine/takip.py, sade-mod/oneri.md tablosu). Kural değiştirmez:
+// 1. hedefte yarısı satılır, stop YERİNDE kalır; kalan 2. hedefte, stopta ya da süre sonunda kapanır.
+// Stop yalnız iki durumda yükselir: 2. hedefte ivme sürüyorsa (durum 'devam', stop2) ve süre sonunda kârdaysa (stop alışa, bitis2'ye kadar).
+// Takip kaydı (aynı pencere, hisse, yön, girişi olmuş) varsa onun durumu ve stop2/bitis2'si kullanılır; yoksa kullanıcının kendi seviyeleriyle aynı kural.
+const pfBitisEk=(d0,n)=>{const d=new Date(d0+'T12:00:00');let k=0;while(k<n){d.setDate(d.getDate()+1);if(d.getDay()%6)k++}return d.toISOString().slice(0,10)};
+function pfTakip(x){if(!WIN[x.kind])return null;return(((S&&S.takip||{})[x.kind]||{}).acik||[]).find(k=>k.t===x.t&&k.side===(x.side||'LONG')&&k.giris!=null)||null}
+function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,be=(lv,up)=>lv!=null&&(up?p>=lv:p<=lv),kal=lv=>lv==null||!p?'':` (${L?(lv>=p?'+':'−'):(lv<=p?'+':'−')}%${Math.abs((lv/p-1)*100).toFixed(1).replace('.',',')} kaldı)`,
+    N=SURE_IG[x.kind],g=pfGun(x),A=pfAnaliz(x),an=A.txt,tk=pfTakip(x),o=(a,why,c,ns)=>({a,why,c,ns,an,gun:N&&g!=null?bL(`${Math.min(g,N)}/${N}. gün`,`day ${Math.min(g,N)}/${N}`):'',g,N,tk});
+  const devam=tk&&tk.durum==='devam'&&tk.stop2!=null,uz=tk&&tk.uzatildi,kar=E!=null&&p&&(L?p>E:p<E);
+  const sureBitti=N&&g!=null&&g>=N,sureUz=sureBitti&&(uz||kar)&&!(tk&&!uz&&tk.durum==='sure');
+  const st=devam?tk.stop2:sureUz?(tk&&tk.stop2!=null?tk.stop2:E):x.stop;   // geçerli stop
+  const b2=tk&&tk.bitis2?tk.bitis2:(x.date&&N?pfBitisEk(x.date,2*N):null);
+  if(be(st,!L))return o('Sat · stop geldi',`Stop ${fmt(st)} görüldü: kalanın hepsini sat, sonra “Pozisyonu kapat”a bas.`,R_);
+  if(devam)return o('Elinde tut · stop yükseldi',`2. hedef (${fmt(x.t2??tk.t2)}) geçildi. Yeni stop ${fmt(tk.stop2)}: altına inerse kalanı sat.`,'var(--b)',better(x,p,tk.stop2)?tk.stop2:null);
+  if(be(x.t2,L)||(x.hit&&x.hit.t2))return o('Sat · 2. hedef geldi',`${fmt(x.t2)} görüldü: kalanı sat, sonra “Pozisyonu kapat”a bas.`,G);
+  if(pfDerinStop(x)&&E!=null&&x.stop!=null){const sg=suggest(x.t,x.kind),ns=sg&&sg.stop!=null&&better(x,p,sg.stop)?sg.stop:null;
+    return o('STOP UZAK',`Stop alış fiyatının %${Math.abs((x.stop/E-1)*100).toFixed(1).replace('.',',')} ${L?'altında':'üstünde'}: bu, uzun vade kademeli alım planının stopu (en derin alım kademesinin altı). ${KIND[x.kind]} için ${ns?`önerilen stop ${fmt(ns)} (${esc(sg.src)}${sg.t1!=null?`, H1 ${fmt(sg.t1)}`:''}). Pozisyona dokun → “Analizden seviyeleri doldur”.`:'bu hisse için sınanmış trade seviyesi yok; kendi stopunu gir ya da amacı “Uzun vade” yap.'}`,'var(--o)',ns)}
+  if(sureBitti){if(sureUz)return o('Süre doldu · stop alışa çekildi',`Stop ${fmt(st)}. En geç ${b2?tkG(b2):''} tarihinde sat.`,'var(--b)',st!==x.stop&&better(x,p,st)?st:null);
+    return o('Sat · süre doldu',`${N} iş günü doldu: kalanı sat.`,Gr)}
+  const h1=be(x.t1,L)||(x.hit&&x.hit.t1)||(tk&&(tk.h1||tk.durum==='h1'));
+  if(h1)return o('Yarısını sat · kalanı tut',`1. hedef (${fmt(x.t1)}) geldi. Kalanı 2. hedefe ${fmt(x.t2)}${kal(x.t2)} kadar tut; stop yerinde: ${fmt(x.stop)}.`,'var(--o)');
   const z=(x.zones||[]).filter(v=>v!=null);let k=-1;z.forEach((a,i)=>{if(L?p<=a*1.005:p>=a*0.995)k=i});
   if(k>=0)return o(`ALIM NOKTASI A${k+1}`,`A${k+1} ${fmt(z[k])} seviyesinde: kademe ekle.`,G);
-  if(N&&g!=null&&g>=N){const T=S&&S.sure_sonu,kar=r!=null&&r>0,uz=T&&T.kural==='stop_giris_uzat';   // Motor-ABD süre sonu sınaması (S.sure_sonu)
-    const ns=kar&&uz&&E!=null&&better(E)?E:null,h=`${N} işlem günü doldu${r!=null?` (${rs}${pc})`:''}.`;
-    if(!T||!T.metin)return o('SÜRE DOLDU',`${h} Sınamada bu noktada işlem kapatılıyor. Kârdayken “stopu girişe çekip tut” ve “yarısını sat” seçenekleri sınanıyor; sonuç gelince burada gösterilecek.`,'var(--o)');
-    if(kar)return o('SÜRE DOLDU',`${h} ${T.metin}${ns?` Yeni stop önerisi: ${fmt(E)} (giriş, eski ${fmt(x.stop)}).`:''}`,'var(--o)',ns);
-    return o('SÜRE DOLDU',`${h} Kârda değil: sınamada bu noktada işlem kapatılıyor; süreyi uzatmak yalnız kârdaki işlemler için sınandı.`,'var(--o)')}
-  if(r!=null&&r>=0.5){const sup=L&&ra&&ra.stop!=null?ra.stop:null,cand=r>=1?(L?Math.max(E,sup&&sup<p?sup:-Infinity):E):(sup&&sup<p?sup:null),ns=better(cand)?cand:null;
-    const h=x.t1!=null?` H1’e ${d(x.t1)} kaldı.`:'';
-    if(ns)return o('STOPU YUKARI ÇEK'.replace('YUKARI',L?'YUKARI':'AŞAĞI'),`Kârda (${rs}${pc}).${h} Yeni stop önerisi: ${fmt(ns)} (${ns===E?'giriş':'bugünkü destek'}, eski ${fmt(x.stop)}).`,G,ns);
-    return o('TUT',`Kârda (${rs}${pc}).${h} Stop ${fmt(x.stop)} yerinde kalsın.`,Gr)}
-  if(A.zayif&&r!=null&&r<0.5)return o('DİKKAT',`${r>=0?'Az kârda':'Zararda'} (${rs}${pc}) ve analiz döndü: stopu bekleme, küçültmeyi ya da kapatmayı düşün. Stop ${fmt(x.stop)} (${d(x.stop)}).`,'var(--o)');
-  if(r!=null&&r<0)return o('TUT',`${r>-0.5?'Hafif zararda':'Zararda, stopa yakın'} (${rs}${pc}). Stop ${fmt(x.stop)}’e ${d(x.stop)} kaldı. Stopu ${L?'aşağı':'yukarı'} çekme; plan geçerli.`,Gr);
-  const parts=[];if(z.length)parts.push(`A1 ${fmt(z[0])} (${d(z[0])})`);if(x.t1!=null)parts.push(`H1 ${fmt(x.t1)} (${d(x.t1)})`);if(x.stop!=null)parts.push(`stop ${fmt(x.stop)} (${d(x.stop)})`);
-  return o('TUT',(r!=null?`Az kârda (${rs}${pc}). `:'')+(parts.join(' · ')||'Seviye girilmemiş: düzenleyip stop/hedef ekle.'),Gr)}
+  if(x.stop==null&&x.t1==null)return o('Elinde tut','Seviye girilmemiş: düzenleyip stop ve hedef ekle.',Gr);
+  return o('Elinde tut',[x.stop!=null?`Stop ${fmt(x.stop)}`:'',x.t1!=null?`1. hedef ${fmt(x.t1)}${kal(x.t1)}`:'',z.length?`A1 ${fmt(z[0])}`:''].filter(Boolean).join(' · '),G)}
+const better=(x,p,v)=>v!=null&&x.stop!=null&&(x.side!=='SHORT'?v>x.stop*1.001&&v<p:v<x.stop*0.999&&v>p);
 // Seviyenin kullanıcının KENDİ alış fiyatına göre kâr/zarar oranı (SHORT'ta ters): " +%4,6"
 function pfKp(x,v){if(!x.entry||v==null)return'';const k=(x.side==='SHORT'?1-v/x.entry:v/x.entry-1)*100;return ` <small class="${k>=0?'up':'dn'}">${k>=0?'+':'−'}%${Math.abs(k).toFixed(1).replace('.',',')}</small>`}
 // Takip bildirimleri (gün sonu, Motor-ABD takip.py):
@@ -1107,11 +1110,16 @@ function bindBld(){document.querySelectorAll('[data-bld]').forEach(b=>b.onclick=
   document.querySelectorAll('[data-bmore]').forEach(b=>b.onclick=()=>{bldAcik[b.dataset.bmore]=1;render(true)})}
 function pfStatus(x,p){const g=pfGuide(x,p);return[g.a,g.why,g.c]}
 function pfCheck(t,p){if(!p)return;const L=PF();let ch=false;
+  // Seviye takibi: 1. ve 2. hedef bir kez görülünce kalıcıdır (yarısı satıldı); stop ve alım noktaları %1,5 uzaklaşınca yeniden kurulur.
   L.filter(x=>x.t===t).forEach(x=>{x.hit=x.hit||{};pfLevels(x).forEach(([k,lab,lv,up])=>{const reached=up?p>=lv:p<=lv;
-    if(reached&&!x.hit[k]){x.hit[k]=Date.now();ch=true;if(store.get('notif',true)){const pl=x.entry?((p/x.entry-1)*100*(x.side==='SHORT'?-1:1)):null;
-      notify(`${t} · ${lab}`,`${t} ${lab.toLowerCase()} ${fmt(lv)} seviyesine geldi (şimdi ${fmt(p)})${pl!=null?` · K/Z ${pl>0?'+':''}${pl.toFixed(1).replace('.',',')}%`:''} · ${KIND[x.kind]||''}`,x.id+k,`./#t=${encodeURIComponent(t)}`)}
-      bldEkle({t,b:lab,m:`${fmt(lv)} seviyesine geldi (şimdi ${fmt(p)}) · ${KIND[x.kind]||''}`})}
-    else if(!reached&&x.hit[k]&&Math.abs(p/lv-1)>0.015){delete x.hit[k];ch=true}})});  // seviyeden %1,5 uzaklaşınca yeniden kurulur
+    if(reached&&!x.hit[k]){x.hit[k]=Date.now();ch=true}
+    else if(!reached&&x.hit[k]&&k!=='t1'&&k!=='t2'&&Math.abs(p/lv-1)>0.015){delete x.hit[k];ch=true}});
+    // Bildirim = durum satırı (sade-mod/oneri.md): durum bir eylem durumuna değişince bir kez; ilk hesap sessiz.
+    const g=pfGuide(x,p);if(g.a!==x.durumA){const ilk=x.durumA===undefined;x.durumA=g.a;ch=true;
+      // aynı durum 24 saatte bir kez (fiyat stop çevresinde gidip gelirse tekrar tekrar bildirmesin); STOP UZAK yalnız ekranda
+      const dt=x.durumT=x.durumT||{},now=Date.now();
+      if(!ilk&&g.a!=='Elinde tut'&&g.a!=='STOP UZAK'&&!(dt[g.a]&&now-dt[g.a]<864e5)){dt[g.a]=now;
+        if(store.get('notif',true))notify(`${pfAd(t)} · ${g.a}`,g.why,x.id+'d',`./#t=${encodeURIComponent(t)}`);bldEkle({t,b:g.a,m:g.why})}}});
   if(ch)store.set('pf',L);
   const A=PFAL();let ca=false;A.filter(a=>a.t===t).forEach(a=>{const up=a.yon!=='alt',reached=up?p>=a.p:p<=a.p;
     if(reached&&!a.hit){a.hit=Date.now();ca=true;if(store.get('notif',true))notify(`${pfAd(t)} · Fiyat alarmı`,`${pfAd(t)} ${fmt(a.p)} ${up?'üstüne çıktı':'altına indi'} (şimdi ${fmt(p)})`,'al'+a.id,`./#t=${encodeURIComponent(t)}`);bldEkle({t,b:'Fiyat alarmı',m:`${fmt(a.p)} ${up?'üstüne çıktı':'altına indi'} (şimdi ${fmt(p)})`})}
@@ -1136,7 +1144,7 @@ function pfListHTML(){const A=PF(),L=A.filter(x=>MK==='genel'||pzT(x.t)===MK);if
   const T={};const rows=L.map(x=>{const cu=pfCur(x.t),K=T[cu]=T[cu]||{cost:0,val:0};const p=price(x.t,ALL[x.t]?.close??x.entry),sg=x.side==='SHORT'?-1:1,GD=pfGuide(x,p),[a,why,c]=[GD.a,GD.why,GD.c],plp=x.entry?(p/x.entry-1)*100*sg:null,pl=x.qty&&x.entry?(p-x.entry)*x.qty*sg:null;
     if(x.qty&&x.entry){K.cost+=x.entry*x.qty;K.val+=x.entry*x.qty+pl}
     return `<div class="row pf" data-pf="${esc(x.id)}"><div class="tk"><b>${esc(pfAd(x.t))}</b>${pzTag(x.t)}<span class="side ${x.side==='SHORT'?'S':'L'}">${x.side==='SHORT'?'SHORT':'LONG'}</span><small>${esc(KIND[x.kind]||'')}${GD.gun?' · '+GD.gun:''}</small><small>${x.qty?nv(x.qty)+' adet · ':''}@ ${fmt(x.entry)}</small></div>
-    <div class="mid"><div class="act">${rz(a)}</div></div>
+    <div class="mid"><div class="act" style="color:${c}">${esc(a)}</div></div>
     <div class="px"><b>${fmt(p)}</b><small>${pct(plp)}</small>${pl!=null?`<small class="${pl>=0?'up':'dn'}">${pl>=0?'+':''}${fmt(pl)} ${cu}</small>`:''}</div>
     <div class="why full" style="-webkit-line-clamp:8">${esc(why)}${GD.an?`<br><span class="mt">Analiz bugün: ${esc(GD.an)}</span>`:''}</div>
     <div class="lvls full"><span>Stop <b>${fmt(x.stop)}</b>${pfKp(x,x.stop)}</span><span>H1 <b>${fmt(x.t1)}</b>${pfKp(x,x.t1)}</span><span>H2 <b>${fmt(x.t2)}</b>${pfKp(x,x.t2)}</span>${(x.zones||[]).map((z,i)=>z==null?'':`<span>A${i+1} <b>${fmt(z)}</b></span>`).join('')}</div></div>`}).join('');

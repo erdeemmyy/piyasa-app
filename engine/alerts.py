@@ -144,8 +144,13 @@ def main():
             pl = ((last / e - 1) * 100 * (-1 if p.get('side') == 'SHORT' else 1)) if e else None
             ad = t.replace('.IS', '')
             yon = '' if p else (' (yukarı)' if up else ' (aşağı)')
-            msg = f"{ad} {lab[0].lower() + lab[1:]}{yon} {fmt(v)} seviyesine geldi · şimdi {fmt(last)}" + (f" · K/Z {pct(pl)}" if pl is not None else '')
-            if send(topic, f'{ad} · {lab}', msg, tags, prio, f'#t={t}'): sent += 1
+            kz = f" · K/Z {pct(pl)}" if pl is not None else ''
+            # metinler uygulamadaki durum satırıyla aynı (takip.py kuralı: 1. hedefte yarısı satılır, stop yerinde kalır)
+            if p and lab == 'Stop': bas, msg = 'Sat · stop geldi', f"Stop {fmt(v)} görüldü: kalanın hepsini sat. Şimdi {fmt(last)}{kz}"
+            elif p and lab == 'Hedef 1': bas, msg = 'Yarısını sat · kalanı tut', f"1. hedef ({fmt(v)}) geldi. Kalanı 2. hedefe" + (f" {fmt(float(p['t2']))}" if p.get('t2') is not None else '') + f" kadar tut; stop yerinde" + (f": {fmt(float(p['stop']))}" if p.get('stop') is not None else '') + f".{kz}"
+            elif p and lab == 'Hedef 2': bas, msg = 'Sat · 2. hedef geldi', f"{fmt(v)} görüldü: kalanı sat.{kz}"
+            else: bas, msg = lab, f"{ad} {lab[0].lower() + lab[1:]}{yon} {fmt(v)} seviyesine geldi · şimdi {fmt(last)}{kz}"
+            if send(topic, f'{ad} · {bas}', msg, tags, prio, f'#t={t}'): sent += 1
             else: fail += 1; new_arm = arm.get(key) or since.timestamp()   # gönderilemedi: kurulu kalsın, sonra tekrar
         arm[key] = new_arm
     for k in [k for k in arm if k not in seen]:      # silinen pozisyon/alarmların durumu
