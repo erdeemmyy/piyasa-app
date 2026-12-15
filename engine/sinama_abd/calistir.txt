@@ -1,0 +1,1 @@
+puan_sinama.py
