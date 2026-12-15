@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 142 · ETF Sayfaları (2026-12-15)
+- **Hata düzeltme (ABD):** listede ve takipte görünen bazı kaldıraçlı ETF'lerin (METU, CONI, SQQQ, QID vb. 11 sembol) sayfası "veri yok" diyordu; analiz sayfaları artık yazılıyor. Analizden sonra açılır.
+
 ## 141 · Gün Sonu (2026-12-15)
 - **Motor (BIST, kripto):** 1 ve 4 saatlik kurulumlar kalktı; Haftalık = kısa vade (günlük mum, kırılım kapanışında AL, en çok 10 iş günü), ABD ile aynı düzen. Sınama Ara 2023–Ara 2026: BIST 5.855 kurulum +0,19R (%39 kazanan), kripto 650 kurulum +0,17R. Açık eski takip kayıtları sürer.
 
