@@ -26,10 +26,10 @@ function yukle(){if(PJ||PP)return;PP=fetch('data/portfoy_araci.json?'+(S?S.built
 
 // --- hesap ---
 // Hisse payı = süre ve düşüş cevabının küçüğü. ABD: kalan %90 tahvil (IEF) + %10 nakit (SGOV); piyasa kuralı "Çık" iken hisse payı tahvile.
-// BIST: hisse %40/%60/%80 (ABD düzeyi 20-40 → 40, 60 → 60, 80-100 → 80), kalan altın.
+// BIST: herkese hisse %40, altın %60 (erdem kararı 15 Ara 2026); süre/düşüş cevabı BIST'te payı değiştirmez, düşüş sınırı uyarısı yine çalışır.
 function hesap(x,pz){
   const P=PJ||{},sv=(SURE.find(s=>s[0]===x.sure)||SURE[2])[2],dv=(DUS.find(s=>s[0]===x.dus)||DUS[1])[2];let h=Math.min(sv,dv);
-  if(pz==='bist')h=h<=40?40:h===60?60:80;
+  if(pz==='bist')h=40;   // erdem kararı 15 Ara 17:17 TR: BIST'te herkese %40 hisse / %60 altın (2005-2026 en çok kazandıran karışım)
   const m=+(x.para[pz]||0),cik=pz==='abd'&&P.kural&&P.kural.cik;
   const pay=pz==='abd'?{hisse:h,tahvil:(100-h)*0.9,nakit:(100-h)*0.1}:{hisse:h,altin:100-h};
   const pr=((P.profil||{})[pz]||{})[h]||null;
