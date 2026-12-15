@@ -42,7 +42,7 @@ try:
 except Exception as e: print('temel skor v2 hesaplanamadı',type(e).__name__,e)
 for t,r in R.items():
     if 'fd' not in r: continue
-    if r['src']=='etf' and r['cls'] not in LONGCATS: continue
+    yalniz_detay=r['src']=='etf' and r['cls'] not in LONGCATS   # listeye girmeyen ETF: satır yok ama analiz sayfası yazılır (takip/işlem listesinde görünebilir; Motor-ABD 15 Ara)
     tech=r['tscore']; fs=r['fs2'] if r.get('fs2') is not None else (r['fs'] if pd.notna(r['fs']) else tech); a=WS.general(r,r['price'])[0]; mt=r['ts']['mtf']['score']   # puanda temel skor v2 öncelikli (eski fscore sınamada getiriyi sıralamadı)
     if r['cls'] in SHORTCAT:
         aS=100 if a.startswith(('SHORT','SAT')) else 60 if a.startswith(('BEKLE','DİKKAT','ALMA')) else 40 if a.startswith('KÂR') else 0
@@ -60,8 +60,8 @@ for t,r in R.items():
              pattern=dict(name=q['name'],bull=q.get('bull'),trigger=q.get('trigger'),target=q.get('target'),stop=q.get('stop')) if q else None,
              swing=r['swing'],buys=r['buys'],sells=r['sells'],stop=r['stop'],poc=(r['ts']['vp'] or {}).get('poc'),
              mcap=d.get('mcap'),yoy=d.get('yoy'),name=MN.get(t,''),pt=((NEWS.get(t) or {}).get('an') or {}).get('mean'))
-    if t in MN: macro.append(row)
-    if r['src']!='makro': rows.append(row)
+    if t in MN and not yalniz_detay: macro.append(row)
+    if r['src']!='makro' and not yalniz_detay: rows.append(row)
     # hisse detayı
     try:
         _cap.clear(); wl_chart.chart(t,D[t],r,'x.png',cutoff=CUT,swing_levels=bool(r['swing']))
@@ -85,6 +85,7 @@ for t,r in R.items():
         det=dict(t=t,hb=((p2 or {}).get('texts') or [])+((hb or {}).get('texts') or []),p2=p2 and p2['pats'],hbi=hb and hb['info'],news=nw.get('news'),an=nw.get('an'),sector=r.get('sector',''),bars=bars,ind=indc,spec=spec,texts=ts_feat.texts(r['ts'],r['price']),
                  info=dict(s50=r['s50'],s200=r['s200'],d200=r['d200'],dhi=r['dhi'],atrp=r['atrp'],rs3=r['rs3'],macd_up=r.get('macd_up'),up=r['up'] and r['up']['now'],dn=r['dn'] and r['dn']['now'],pats=[dict(name=p['name'],bull=p.get('bull'),trigger=p.get('trigger'),target=p.get('target')) for p in r['pats'][:3]]),
                  fund=dict(src=f.get('src'),Y=f.get('Y') or [],Q=Q.to_dict('records') if isinstance(Q,pd.DataFrame) else [],fd=d,ext=EXT.get(t),fcf_ttm=f.get('fcf_ttm')))
+        if yalniz_detay: det['row']=row   # arayüz openStock: ALL'da yoksa curD.row kullanır
         json.dump(clean(det),open(f'{OUT}/t/{t}.json','w'),ensure_ascii=False,separators=(',',':'))
     except Exception as e: print('detay hatası',t,e)
 # ---------- kısa vadeli işlem pencereleri ----------
