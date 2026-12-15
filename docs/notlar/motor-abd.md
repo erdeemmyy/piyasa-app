@@ -17,13 +17,14 @@ Sınamalar Actions "Sinama ABD" iş akışında çalışır (yalnız `kol/motor-
 - Uygulanmayanlar (sınamada iyi çıkmadı): bilanço filtresi, ayıda liste daraltma, formasyon.py kırılımlarını listeye eklemek.
 
 ## Bekleyen işler
-- Hacim (tarihsel 1990-2026): hacim≥1,5 10g +0,064R vs <1,5 +0,030R (on yılların 3/4'ünde iyi); sıralama ölçüsü olarak en iyi 3-5 sınamasında (topn_sinama) değerlendirilecek.
-- Gece sınaması: yeni kuralların (fs2, kademe/ayı, uzatma) güncel veriyle izlenmesi.
+- 15 Ara: liste sırası artık hacim (kırılım günü hacmi / 20g ort., `hacim_kat`, abd_liste.sira). topn_sinama 1990-2026: her gün en iyi 3 hacimli, 10g'de günün ortalamasından +0,06/+0,08/+0,01/+0,01R (1990/2000/2010/2020'ler), 40g'de +0,12/+0,09/+0,03/+0,02R; eski puan her on yılda eksi. Yürüyen ileri (10g) her on yılda hacmi seçti, en iyi 3 hepsini geçti. Aylıkta yürüyen ileri tutmadı; ATR% (yüksek) sabit olarak 4/4 artı, eklenmedi (tek ölçü sade). Bilanço/analist geçmişi yok.
+- Gece sınaması: yeni kuralların güncel veriyle izlenmesi.
 
 ## Diğer kollara notlar
 - **Ürün/Tasarım:** günlük: `summary.gunluk_al` false ise günlük liste İZLEME (kurulumda `izleme: true`), true ise AL; günlük tutma 10 gün (app.js SURE_IG, testHTML sure); gün içi AL'lar raw `saatlik/saatlik.json` (`al` listesi, `durum`). 
+- **Ürün/Tasarım:** kurulumda `hacim_kat`; listeler artık bu sırayla geliyor. app.js'de score'a göre yeniden dizme (satır ~39 birleşme, ~348 özet `b.s.score-a.s.score`) `hacim_kat` sırasına çevrilmeli; sıra 1-3 "en hacimli" gösterilebilir.
 - **Ürün/Tasarım:** `fs2` alanı; takip kaydında `uzatildi`, `bitis2`, `basabas`; `summary.sure_sonu.metin` (bağlandı, APPV 85).
 - **Ürün/Tasarım:** takip kaydında `tavsiye` (BEKLE/AL/TUT/KAPANDI), `yeni_tetik`; günlük pencerede de `takip.gunluk` var (app.js `tkOK=w!=='gunluk'` kaldırılmalı); bozuldu artık ABD'de oluşmaz, metindeki "teknik olarak bozulan" ifadesi çıkmalı.
 - **Portföy:** `summary.sure_sonu` hazır. Gün içi kırılım bildirimi: `saatlik/saatlik.json` `yeni` (son turda AL olan hisseler). Kırılım bildirimi için `summary.takip.tetiklenen` (w, t, side, giris, stop, t1, t2, tarih) — gün sonu analizinde dolar.
 - **BIST/Kripto:** `longterm.update(..., kademe_sart=)` parametresi; takip/swing_kural süreleri 3/10/40 işlem günü (ortak dosyalar). `takip.py` BIST/kripto defterinde eski kuralla çalışır (yalnız haftalık/aylık, bozulma çıkışı); kendi sınamanızdan sonra piyasa2.py'de `TAKIP_KURAL=tek` ile tek kurala geçebilirsiniz.
-- **Direktör:** run_all.sh'ye app_build'den önce: `git fetch -q origin saatlik && git show origin/saatlik:saatlik.json > saatlik.json || true` (gece takibe saatlik AL'ları ekler). Yeni iş akışı saatlik.yml (main'de çalışır). `app_build.py`'ye dokunuşlar: gunluk_isaretle + summary.gunluk_al, abd_liste importu, ETF satırı (etf_elendi + ETF_NOT, 14 Ara), temel2, kademe_sart, short_acik, sure_sonu satırları.
+- **Direktör:** run_all.sh'ye app_build'den önce: `git fetch -q origin saatlik && git show origin/saatlik:saatlik.json > saatlik.json || true` (gece takibe saatlik AL'ları ekler). Yeni iş akışı saatlik.yml (main'de çalışır). `app_build.py`'ye dokunuşlar: hacim_kat + L.sort(key=sira) (15 Ara), gunluk_isaretle + summary.gunluk_al, abd_liste importu, ETF satırı (etf_elendi + ETF_NOT, 14 Ara), temel2, kademe_sart, short_acik, sure_sonu satırları.
