@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 146 · Sabit Çerçeve (2026-12-15)
+- **iPhone alt menü kalıcı çözüm:** uygulama gövdesi artık kaymıyor, yalnız içerik alanı kayıyor; alt menü ve üst çubuk yerinde kalır (eski geçici yama kalktı).
+- **BIST/kripto (erdem'in kararı "Evet, gizle"):** puan gizlendi, listeler hacim sırasıyla.
+
 ## 145 · Hacim Sırası BIST (2026-12-15)
 - **Motor (BIST, kripto):** listeler de kırılım günü hacminin 20 günlük ortalamaya oranına göre sıralanıyor; satırlarda "Hacim N×". Sınama 2017–2026 (21.500 kurulum): her gün ilk 3'te hacim sırası 8 karşılaştırmanın 8'inde eski puandan iyi (ör. BIST aylık işlem başı %+5,50 / %+4,69). Analizden sonra görünür.
 
