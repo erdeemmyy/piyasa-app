@@ -18,13 +18,24 @@ const DUS=[['d1','%10',20,10],['d2','%20',60,20],['d3','%30',80,30],['d4',L('%40
 const BEK=[[5,'%5'],[10,'%10'],[15,'%15'],[20,'%20+']];
 const SEK=[['teknoloji',L('Teknoloji','Technology')],['saglik',L('Sağlık','Health')],['enerji',L('Enerji','Energy')],['finans',L('Finans','Financials')],['sanayi',L('Sanayi','Industrials')],['tuketim',L('Tüketim','Consumer')],['iletisim',L('İletişim','Communication')],['hammadde',L('Hammadde','Materials')],['gayrimenkul',L('Gayrimenkul','Real estate')],['kamu',L('Kamu hizmeti','Utilities')]];
 const sekAd=k=>(SEK.find(x=>x[0]===k)||[0,L('Diğer','Other')])[1];
-const ST=()=>Object.assign({sure:'s3',dus:'d2',bek:10,hisse:true,fon:false,alan:[],para:{},goster:false},st.get('pa',{}));
+const ST=()=>Object.assign({sure:'s3',dus:'d2',bek:10,hisse:true,fon:false,alan:[],para:{},goster:false,mod:'',paraTL:0},st.get('pa',{}));
 const kaydet=x=>st.set('pa',x);
 const pzlar=()=>MK==='genel'?['abd','bist']:(MK==='abd'||MK==='bist')?[MK]:[];
 function pzSec(){const a=pzlar();let p=st.get('paPz','abd');if(!a.includes(p))p=a[0];return p}
 function yukle(){if(PJ||PP)return;PP=fetch('data/portfoy_araci.json?'+(S?S.built:'')).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{PJ=j||{yok:1};PP=null;if(view==='arac'&&!detail)render(true)})}
 
 // --- hesap ---
+// Uzun vade listesinden eşit tutarlı hisse seçimi: en çok 10 hisse (ABD hisse başına ≥500 $, BIST ≥10.000 ₺); aşağı yuvarla, artanla en düşük tutarlıya birer adet ekle.
+function hisseSec(pz,tekP,alan,not){const P=PJ||{},Lst=((P.liste||{})[pz]||[]).filter(s=>s.px);let C=alan&&alan.length?Lst.filter(s=>alan.includes(s.sek)):Lst;
+  if(alan&&alan.length&&!C.length){C=Lst;not.push(L('Seçtiğin alanlarda Uzun vade listesinde hisse yok; tüm liste kullanıldı.','No long-term list stocks in the chosen sectors; the whole list was used.'))}
+  else if(alan&&alan.length&&C.length<3)not.push(L(`Seçtiğin alanlarda listede ${C.length} hisse var; hisse payı bu kadar hisseye bölündü.`,`Only ${C.length} list stocks in the chosen sectors.`));
+  if(!C.length){not.push(pz==='abd'?L('ABD uzun vade listesi şu an boş; bu pay nakitte bekler.','The US long-term list is empty; this share stays in cash.'):L('BIST uzun vade listesi şu an boş; bu pay nakitte bekler.','The BIST long-term list is empty; this share stays in cash.'));return {K:[],art:tekP}}
+  const min=pz==='bist'?10000:500,N=Math.max(1,Math.min(10,C.length,Math.floor(tekP/min))),her=tekP/N;
+  const K=C.filter(s=>fy(s.t,s.px)<=her).slice(0,N).map(s=>{   // hisse fiyatı payından büyükse atlanır, sıradaki alınır
+const px=fy(s.t,s.px),n=Math.floor(her/px);return {g:'hisse',pz,t:s.t,ad:s.ad,sek:s.sek,px,n,tut:n*px,kademe:s.kademe,stop:s.stop}});
+  let art=tekP-K.reduce((a,k)=>a+k.tut,0);
+  for(let i=0;i<500;i++){const k=K.filter(k=>k.px<=art).sort((a,b)=>a.tut-b.tut)[0];if(!k)break;k.n++;k.tut+=k.px;art-=k.px}
+  return {K:K.filter(k=>k.n>0),art}}
 // Hisse payı = süre ve düşüş cevabının küçüğü. ABD: kalan %90 tahvil (IEF) + %10 nakit (SGOV); piyasa kuralı "Çık" iken hisse payı tahvile.
 // BIST: herkese hisse %40, altın %60 (erdem kararı 15 Ara 2026); süre/düşüş cevabı BIST'te payı değiştirmez, düşüş sınırı uyarısı yine çalışır.
 function hesap(x,pz){
@@ -39,16 +50,7 @@ function hesap(x,pz){
   const hisseP=cik?0:hp,fonP=x.fon&&x.hisse?hisseP/2:x.fon?hisseP:0,tekP=hisseP-fonP;
   if(fonP>0){if(pz==='abd'){const px=fy('SPY',(P.fon||{}).SPY),n=px?Math.floor(fonP/px):0;o.kalemler.push({g:'hisse',t:'SPY',ad:L('S&P 500 endeks fonu','S&P 500 index fund'),px,n,tut:n*px});kalan+=fonP-n*px}
     else o.kalemler.push({g:'hisse',t:'',ad:L('BIST 100 endeks fonu (borsa yatırım fonu)','BIST 100 index fund (ETF)'),tut:fonP})}
-  if(tekP>0){const Lst=((P.liste||{})[pz]||[]).filter(s=>s.px);let C=x.alan.length?Lst.filter(s=>x.alan.includes(s.sek)):Lst;
-    if(x.alan.length&&!C.length){C=Lst;o.not.push(L('Seçtiğin alanlarda Uzun vade listesinde hisse yok; tüm liste kullanıldı.','No long-term list stocks in the chosen sectors; the whole list was used.'))}
-    else if(x.alan.length&&C.length<3)o.not.push(L(`Seçtiğin alanlarda listede ${C.length} hisse var; hisse payı bu kadar hisseye bölündü.`,`Only ${C.length} list stocks in the chosen sectors.`));
-    const min=pz==='bist'?10000:500,N=Math.max(1,Math.min(10,C.length,Math.floor(tekP/min))),her=tekP/N;
-    // önce eşit tutara göre aşağı yuvarla, artanla en düşük tutarlı hisseye birer adet ekle (eşitliği korur, nakitte az para kalır)
-    const K=C.slice(0,N).map(s=>{const px=fy(s.t,s.px),n=Math.floor(her/px);return {g:'hisse',t:s.t,ad:s.ad,sek:s.sek,px,n,tut:n*px,kademe:s.kademe,stop:s.stop}});
-    let art=tekP-K.reduce((a,k)=>a+k.tut,0);
-    for(let i=0;i<500;i++){const k=K.filter(k=>k.px<=art).sort((a,b)=>a.tut-b.tut)[0];if(!k)break;k.n++;k.tut+=k.px;art-=k.px}
-    K.filter(k=>k.n>0).forEach(k=>o.kalemler.push(k));kalan+=art;
-    if(!C.length){kalan+=tekP;o.not.push(L('Uzun vade listesi şu an boş; hisse payı nakitte bekler.','The long-term list is empty; the stock share stays in cash.'))}}
+  if(tekP>0){const r=hisseSec(pz,tekP,x.alan,o.not);r.K.forEach(k=>o.kalemler.push(k));kalan+=r.art}
   if(pz==='abd'){const tp=m*pay.tahvil/100+(cik?hp:0),ipx=(P.fon||{}).IEF,n=ipx?Math.floor(tp/ipx):0;
     o.kalemler.push({g:'tahvil',t:'IEF',ad:L('ABD orta vade devlet tahvili fonu','US intermediate Treasury fund'),px:ipx,n,tut:n*ipx});kalan+=tp-n*ipx;
     o.kalemler.push({g:'nakit',t:'SGOV',ad:L('Kısa vade hazine bonosu fonu ya da nakit','Short-term T-bill fund or cash'),tut:m*pay.nakit/100+kalan})}
@@ -73,7 +75,7 @@ function soruHTML(x,pz){const pb=PB[pz];
   <div class="card"><b>5 · ${L('Hisse payını nasıl kuralım?','How should the stock share be built?')}</b> <small class="mt">${L('birden çok seçilebilir','multiple choice')}</small><div style="margin-top:8px">${wrap(chip(x.hisse,'data-pat="hisse"',L('Uzun vade listesinden hisseler','Stocks from the long-term list'))+chip(x.fon,'data-pat="fon"',pz==='abd'?L('Endeks fonu (SPY)','Index fund (SPY)'):L('BIST 100 endeks fonu','BIST 100 index fund')))}</div>
   ${x.hisse?`<div class="note" style="margin:4px 0 6px">${L('Alan (boş bırakırsan hepsi):','Sectors (empty = all):')}</div>${wrap(SEK.filter(([k])=>((PJ&&PJ.liste&&PJ.liste[pz])||[]).some(s=>s.sek===k)).map(([k,a])=>chip(x.alan.includes(k),`data-paa="${k}"`,a)).join(''))}`:''}</div>
   <button class="btn" id="pa_hes">${L('Portföyü hesapla','Build portfolio')}</button>`}
-function sonucHTML(x,pz){const o=hesap(x,pz),P=PJ,pb=PB[pz],sv=(SURE.find(s=>s[0]===x.sure)||[])[1],dv=(DUS.find(s=>s[0]===x.dus)||[])[1];
+function sonucHTML(x,pz){const o=hesap(x,pz);lastO=o;const P=PJ,pb=PB[pz],sv=(SURE.find(s=>s[0]===x.sure)||[])[1],dv=(DUS.find(s=>s[0]===x.dus)||[])[1];
   const RN={hisse:'var(--b,#2962FF)',tahvil:'#7A5AF8',nakit:'#6b7280',altin:'#C9A227'},AD={hisse:L('Hisse','Stocks'),tahvil:L('Tahvil','Bonds'),nakit:L('Nakit','Cash'),altin:L('Altın','Gold')};
   const pay=Object.entries(o.pay).filter(([,v])=>v>0);
   let h=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><small class="mt">${es(sv)} · ${L('en çok','max')} ${es(dv)} ${L('düşüş','drop')} · ${para(o.m,pz)}</small><button class="chip" id="pa_deg" style="margin:0">${L('Değiştir','Edit')}</button></div>
@@ -106,14 +108,70 @@ function sonucHTML(x,pz){const o=hesap(x,pz),P=PJ,pb=PB[pz],sv=(SURE.find(s=>s[0
   if(new Date().getMonth()===0)h+=`<div class="card" style="border-color:var(--o)"><span style="color:var(--o)">${L('Ocak: yıllık dengeleme zamanı.','January: time for the yearly rebalance.')}</span></div>`;
   if(o.kalemler.some(k=>k.g==='hisse'&&k.n))h+=`<button class="btn" id="pa_ekle">${L('Hisseleri Portföyüme ekle','Add stocks to my portfolio')}</button>`;
   return h+`<p class="note" style="text-align:center">${L('Bu bir hesaptır, yatırım tavsiyesi değildir.','This is a calculation, not investment advice.')}</p>`}
+
+// --- TL modları (erdem onayı 15 Ara 2026; engine/portfoy_araci/modlar.py, 2005-2026, çıta TL mevduat) ---
+// Genel ve ABD görünümünde. BIST görünümünde gösterilmez (BIST görünümünde ABD içeriği olmaz).
+const MODAD={saglam:[L('Sağlam','Steady'),'#22AB94'],dengeli:[L('Dengeli','Balanced'),'#5B8CFF'],agresif:[L('Agresif','Aggressive'),'#F59E0B'],doviz_altin:[L('Dolar + Altın','Dollar + Gold'),'#C9A227']};
+const VAD={mevduat:L('Mevduat','Deposit'),altin:L('Altın','Gold'),abd:'ABD',bist:'BIST'},VRN={mevduat:'#6b7280',altin:'#C9A227',abd:'#2962FF',bist:'#7A5AF8'};
+const modVar=()=>(MK==='genel'||MK==='abd')&&PJ&&PJ.modlar&&PJ.modlar.liste;
+const agr=w=>Object.entries(w).filter(([,v])=>v>0).map(([k,v])=>`${VAD[k]} %${nf(v*100,0)}`).join(' · ');
+const art1=x=>x==null?'—':(x>0?'+':'')+yz(x,0);
+const ayAd=a=>{if(!a)return'';const [y,m]=a.split('-');return (EN()?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'])[+m-1]+' '+y};
+function modSecHTML(){const M=PJ.modlar,F=M.faiz_bugun||{};
+  let h=`<div class="card"><b>${L('Çıta: TL mevduat','Benchmark: TL deposit')} ${yz(M.mevduat.yillik,1)} ${L('/ yıl','/ yr')}</b><div class="note" style="margin:2px 0 0">${L(`2005–2026 ortalaması (brüt). Bugün: politika faizi %${nf(F.politika,0)}, 1 ay vadeli mevduat %${nf(F.mevduat_1ay,1)} (${ayAd(F.mevduat_ay)}). Modlar TL ile hesaplanır.`,`2005–2026 average (gross). Today: policy rate ${nf(F.politika,0)}%, 1-month deposit ${nf(F.mevduat_1ay,1)}%. Modes are in TL.`)}</div></div><h2>${L('Mod seç','Pick a mode')}</h2>`;
+  Object.entries(M.liste).forEach(([k,o])=>{const [ad,c]=MODAD[k]||[k,'var(--line)'];
+    h+=`<div class="card" data-pamod="${k}" style="border-left:3px solid ${c};cursor:pointer"><div class="lv" style="border:0;padding-top:0"><span><b style="font-size:16px">${ad}</b></span><span><b style="color:var(--g)">${yz(o.yillik,1)} ${L('/ yıl','/ yr')}</b></span></div><div class="note" style="margin:0 0 4px">${agr(o.agirlik)}</div>
+    <div class="lv"><span>${L('En büyük düşüş','Max drawdown')}</span><span><b style="color:var(--r)">${yz(o.en_buyuk_dusus,0)}</b></span></div>
+    <div class="lv"><span>${L('En kötü 1 yıl','Worst 1 year')}</span><span><b>${art1(o.en_kotu_1y)}</b></span></div>
+    <div class="lv" style="border:0"><span>${L('Mevduatı geçtiği dönemler: 1 / 5 yıl','Beat deposits: 1 / 5-year periods')}</span><span><b>${yz(o.mevduati_gecti_1y,0)} / ${yz(o.mevduati_gecti_5y,0)}</b></span></div></div>`});
+  return h+`<button class="btn sec" data-pamod="kendim">${L('Kendim seçeyim (5 soru) →','Choose myself (5 questions) →')}</button>`}
+function modHesap(x){const P=PJ,o0=P.modlar.liste[x.mod],w=o0.agirlik,m=+(x.paraTL||0),u=(P.fon||{}).usdtry,g=(P.fon||{}).gram_altin_tl,cik=P.kural&&P.kural.cik;
+  const o={w,m,o0,kalemler:[],not:[],cik};if(!m)return o;let dep=m*w.mevduat;
+  if(w.abd>0){const abdTL=m*w.abd;
+    if(!u){dep+=abdTL;o.not.push(L('Dolar kuru alınamadı; ABD payı şimdilik mevduatta.','No USD rate; the US share stays in deposits for now.'))}
+    else if(cik){const usd=abdTL/u,ipx=(P.fon||{}).IEF,n=ipx?Math.floor(usd/ipx):0;o.kalemler.push({g:'abd',t:'IEF',ad:L('ABD orta vade devlet tahvili fonu (kural: Çık)','US intermediate Treasury fund (rule: exit)'),px:ipx,n,tut:n*ipx*u,usd:n*ipx});dep+=abdTL-n*ipx*u}
+    else{const r=hisseSec('abd',abdTL/u,[],o.not);r.K.forEach(k=>{k.g='abd';k.usd=k.tut;k.tut=k.tut*u;o.kalemler.push(k)});dep+=r.art*u}}
+  if(w.bist>0){const r=hisseSec('bist',m*w.bist,[],o.not);r.K.forEach(k=>{k.g='bist';o.kalemler.push(k)});dep+=r.art}
+  if(w.altin>0)o.kalemler.push({g:'altin',ad:L('Gram altın ya da altın fonu','Gram gold or gold fund'),tut:m*w.altin,gram:g?m*w.altin/g:null});
+  if(dep>0.5)o.kalemler.push({g:'mevduat',ad:L('TL mevduat (1 ay vadeli) ya da para piyasası fonu','TL deposit (1 month) or money market fund'),tut:dep});
+  return o}
+function modSonucHTML(x){const P=PJ,M=P.modlar,[ad]=MODAD[x.mod]||[x.mod];
+  let h=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">${ad}</b><button class="chip" id="pa_modgeri" style="margin:0">${L('Mod değiştir','Change mode')}</button></div>
+  <label class="note" style="display:block;margin:8px 0 0">${L('Yatıracağın tutar (₺) · yalnız bu telefonda kalır','Amount (₺) · stays on this phone')}</label><input id="pa_tl" inputmode="decimal" placeholder="500000" value="${x.paraTL?nf(x.paraTL,0):''}" style="margin:4px 0 6px"><button class="btn" id="pa_tlhes" style="margin-top:0">${L('Hesapla','Calculate')}</button></div>`;
+  const o=modHesap(x),w=o.w,os=o.o0,mv=M.mevduat;
+  h+=`<div style="display:flex;height:22px;border-radius:6px;overflow:hidden;margin:0 0 10px">${Object.entries(w).filter(([,v])=>v>0).map(([k,v])=>`<div style="flex:${v};background:${VRN[k]};color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;white-space:nowrap;overflow:hidden">${v>=0.25?VAD[k]+' %'+nf(v*100,0):'%'+nf(v*100,0)}</div>`).join('')}</div>`;
+  h+=`<div class="card"><b>${L('Faize karşı','Against deposits')} (${L('2005–2026, TL','2005–2026, TL')})</b>
+    <div class="lv"><span>${L('Bu mod','This mode')}</span><span><b style="color:var(--g)">${yz(os.yillik,1)} ${L('/ yıl','/ yr')}</b></span></div>
+    <div class="lv"><span>${L('TL mevduat (brüt)','TL deposit (gross)')}</span><span><b>${yz(mv.yillik,1)} ${L('/ yıl','/ yr')}</b></span></div>
+    <div class="lv"><span>${L('Mevduatı geçtiği dönemler','Beat deposits in')}</span><span><b>${L(`1 yılda ${yz(os.mevduati_gecti_1y,0)} · 3 yılda ${yz(os.mevduati_gecti_3y,0)} · 5 yılda ${yz(os.mevduati_gecti_5y,0)}`,`1y ${nf(os.mevduati_gecti_1y,0)}% · 3y ${nf(os.mevduati_gecti_3y,0)}% · 5y ${nf(os.mevduati_gecti_5y,0)}%`)}</b></span></div>
+    <div class="lv"><span>${L('En büyük düşüş','Max drawdown')}</span><span><b style="color:var(--r)">${yz(os.en_buyuk_dusus,0)}</b></span></div>
+    <div class="lv"><span>${L('En kötü 1 yıl','Worst 1 year')}</span><span><b>${art1(os.en_kotu_1y)}</b></span></div>
+    <div class="note" style="margin:6px 0 0">${L('Mevduat brüt faizle alındı (stopaj düşülmedi). ABD payı S&P 500 fonu ve kur artışıyla, ABD piyasa kuralı dahil; BIST payı BIST 100 (temettüsüz), altın gram altın TL ile sınandı. Bu dönemde TL hızlı değer kaybetti ve altın çok güçlüydü. Tek tek hisseler endeksten daha çok oynar.','Deposits at gross rates. US share tested with an S&P 500 fund in TL incl. the US market rule; BIST with BIST 100 (price index); gold in TL. The TL fell fast and gold was very strong in this period. Single stocks move more than the index.')}</div></div>`;
+  if(P.kural&&w.abd>0)h+=`<div class="card"><div class="lv" style="border:0"><span><b style="color:${o.cik?'var(--r)':'var(--g)'}">● ${L('ABD piyasa kuralı','US market rule')}: ${o.cik?L('Çık','Exit'):L('İçeride kal','Stay in')}</b></span><span class="mt">${es((P.kural.tarih||'').split('-').reverse().join('.'))}</span></div><div class="note" style="margin:0">${o.cik?L('ABD payı şimdilik ABD tahvil fonunda (IEF). Kural "İçeride kal"a dönünce ABD hisselerini yeniden al.','The US share sits in the bond fund (IEF) for now.'):L('Kural "Çık" derse ABD hisselerini satıp ABD tahvil fonuna (IEF) geç; bu sayfa o gün bunu gösterir.','If the rule says exit, sell US stocks and move to the bond fund (IEF); this page shows it that day.')}</div></div>`;
+  if(!o.m)return h;
+  lastO=o;const u=(P.fon||{}).usdtry;
+  h+=`<h2>${L('Ne alacaksın','What to buy')} <small>${L('bugünkü fiyatla','at today’s price')}${u?` · 1 $ = ${nf(u,2)} ₺`:''}</small></h2>`;
+  [['mevduat',L('Mevduat','Deposit')],['altin',L('Altın','Gold')],['abd',L('ABD hisse','US stocks')],['bist',L('BIST hisse','BIST stocks')]].forEach(([g,a])=>{const K=o.kalemler.filter(k=>k.g===g);if(!K.length)return;
+    const top=K.reduce((s,k)=>s+k.tut,0);
+    h+=`<div class="sec">${a} · ${nf(top,0)} ₺${g==='abd'?` (~${nf(top/(u||1),0)} $)`:''}${g==='mevduat'?' · '+L('adetten artan dahil','incl. leftovers'):''}</div><div class="card" style="padding:4px 14px">`;
+    K.forEach(k=>{const pb=k.pz==='abd'||k.t==='IEF'?'$':'₺';h+=`<div class="lv" ${k.sek?`data-t="${es(k.t)}" style="cursor:pointer"`:''}><span>${k.t?`<b>${es(kod(k.t))}</b> `:''}<small class="mt">${es(k.ad||'')}${k.sek?' · '+sekAd(k.sek):''}${k.px?' · '+nf(k.px,2)+' '+pb:''}</small></span><span style="text-align:right">${k.n!=null?`<b>${k.n} ${L('adet','sh')}</b><br>`:''}<small class="mt">${k.usd!=null?nf(k.usd,0)+' $ · ':''}${nf(k.tut,0)} ₺${k.gram?' · ~'+nf(k.gram,1)+' gr':''}</small></span></div>`});
+    h+=`</div>`});
+  o.not.forEach(n=>h+=`<div class="note" style="color:var(--o)">${es(n)}</div>`);
+  h+=`<div class="note">${L(`Yılda bir (Ocak) payları yeniden ${agr(w)} oranına getir. Hisseler Uzun vade listelerinden; biri listeden çıkarsa sat, yerine listedeki sıradakini al. Kaldıraçlı (2x/3x) ETF eklenmez.`,`Once a year (January) rebalance to ${agr(w)}. Stocks come from the long-term lists. No leveraged ETFs.`)}</div>`;
+  if(new Date().getMonth()===0)h+=`<div class="card" style="border-color:var(--o)"><span style="color:var(--o)">${L('Ocak: yıllık dengeleme zamanı.','January: time for the yearly rebalance.')}</span></div>`;
+  if(o.kalemler.some(k=>(k.g==='abd'||k.g==='bist')&&k.n&&k.t&&k.t!=='IEF'))h+=`<button class="btn" id="pa_ekle">${L('Hisseleri Portföyüme ekle','Add stocks to my portfolio')}</button>`;
+  return h+`<p class="note" style="text-align:center">${L('Bu bir hesaptır, yatırım tavsiyesi değildir.','This is a calculation, not investment advice.')}</p>`}
+let lastO=null;
 window.paHTML=function(){
   const a=pzlar();let h=`<h2>${L('Portföy oluştur','Build a portfolio')} <small>${L('hesap telefonda yapılır','calculated on this phone')}</small></h2>`;
   if(!a.length)return h+`<div class="empty">${L('Araç ABD ve BIST için. Kripto için portföy dağılımı sınanmadı.','The tool covers US and BIST. No tested allocation for crypto.')}</div>`;
   yukle();const pz=pzSec(),x=ST();
-  if(a.length>1)h+=`<div class="seg">${a.map(z=>`<button data-papz="${z}" class="${z===pz?'on':''}">${z==='abd'?'ABD':'BIST'}</button>`).join('')}</div>`;
   if(!PJ)return h+`<div class="empty">${L('Yükleniyor…','Loading…')}</div>`;
   if(PJ.yok||!PJ.profil)return h+`<div class="empty">${L('Araç verisi bir sonraki analizde gelecek.','Tool data arrives with the next analysis.')}</div>`;
-  return h+(x.goster&&x.para[pz]?sonucHTML(x,pz):soruHTML(x,pz))};
+  if(modVar()&&!x.mod)return h+modSecHTML();
+  if(modVar()&&x.mod&&x.mod!=='kendim'&&PJ.modlar.liste[x.mod])return h+modSonucHTML(x);
+  const gb=modVar()?`<button class="chip" id="pa_modlar" style="margin:0 0 10px">‹ ${L('Modlar','Modes')}</button>`:'';
+  return h+gb+(a.length>1?`<div class="seg">${a.map(z=>`<button data-papz="${z}" class="${z===pz?'on':''}">${z==='abd'?'ABD':'BIST'}</button>`).join('')}</div>`:'')+(x.goster&&x.para[pz]?sonucHTML(x,pz):soruHTML(x,pz))};
 window.paBind=function(){
   const x=ST(),up=f=>{f(x);kaydet(x);render(true)},$=s=>document.querySelector(s);
   const okuM=()=>{const e=$('#pa_m');if(!e)return;const v=parseFloat(String(e.value).replace(/[^\d,.]/g,'').replace(/\./g,'').replace(',','.'));const pz=pzSec();if(v>0)x.para[pz]=v;else delete x.para[pz];kaydet(x)};
@@ -126,8 +184,12 @@ window.paBind=function(){
   document.querySelectorAll('[data-paa]').forEach(e=>e.onclick=()=>{okuM();up(x=>{const k=e.dataset.paa;x.alan=x.alan.includes(k)?x.alan.filter(a=>a!==k):[...x.alan,k]})});
   const hb=$('#pa_hes');if(hb)hb.onclick=()=>{okuM();const y=ST();if(!y.para[pzSec()])return toast(L('Önce tutarı gir','Enter an amount first'));y.goster=true;kaydet(y);render()};
   const dg=$('#pa_deg');if(dg)dg.onclick=()=>up(x=>x.goster=false);
-  const ek=$('#pa_ekle');if(ek)ek.onclick=()=>{const pz=pzSec(),o=hesap(ST(),pz),L0=PF(),bugun=new Date().toISOString().slice(0,10);let n=0,var_=[];
-    o.kalemler.filter(k=>k.g==='hisse'&&k.n&&k.t).forEach(k=>{if(L0.some(p=>p.t===k.t)){var_.push(kod(k.t));return}
+  document.querySelectorAll('[data-pamod]').forEach(e=>e.onclick=()=>up(x=>x.mod=e.dataset.pamod));
+  const mg=$('#pa_modgeri')||$('#pa_modlar');if(mg)mg.onclick=()=>up(x=>x.mod='');
+  const okuTL=()=>{const e=$('#pa_tl');if(!e)return;const v=parseFloat(String(e.value).replace(/[^\d,.]/g,'').replace(/\./g,'').replace(',','.'));x.paraTL=v>0?v:0;kaydet(x)};
+  const tl=$('#pa_tl');if(tl)tl.onchange=okuTL;const th=$('#pa_tlhes');if(th)th.onclick=()=>{okuTL();if(!x.paraTL)return toast(L('Önce tutarı gir','Enter an amount first'));render(true)};
+  const ek=$('#pa_ekle');if(ek)ek.onclick=()=>{const o=lastO||{kalemler:[]},L0=PF(),bugun=new Date().toISOString().slice(0,10);let n=0,var_=[];
+    o.kalemler.filter(k=>(k.g==='hisse'||k.g==='abd'||k.g==='bist')&&k.n&&k.t&&k.t!=='IEF'&&k.t!=='SPY'||(k.g==='hisse'&&k.t==='SPY'&&k.n)).forEach(k=>{if(L0.some(p=>p.t===k.t)){var_.push(kod(k.t));return}
       let sg=null;try{sg=suggest(k.t,'uzun')}catch(e){}
       const d={t:k.t,side:'LONG',kind:'uzun',entry:+k.px.toFixed(4),qty:k.n,date:bugun,stop:sg?sg.stop:(k.stop??null),t1:sg?sg.t1:null,t2:sg?sg.t2:null,zones:sg?sg.zones:(k.kademe||[]),src:L('Portföy aracı','Portfolio tool'),note:L('Portföy aracı','Portfolio tool'),hit:{}};
       d.srcStop=d.stop;d.stop0=d.stop;d.id=(Date.now()+n).toString(36);L0.push(d);n++});

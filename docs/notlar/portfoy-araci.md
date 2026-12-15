@@ -15,9 +15,17 @@ Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel pro
   - "Hisseleri Portföyüme ekle": Portföy'e `kind:'uzun'` kaydı yazar (`suggest(t,'uzun')` seviyeleri, yoksa listedeki stop ve kademe). Portföy'de zaten olan hisseyi atlar, sonra `syncPF(true)` çağırır.
 - Sınama yerelde yapıldı: test kabuğunda ABD, BIST, Genel ve kripto görünümleri denendi, konsolda hata yok. Gerçek uygulamada (app.js kancasıyla) denenmedi; kanca Tasarım'da.
 
+## Modlar (erdem 15 Ara 18:49 TR onayı: "Evet, 4 modu ekle")
+- `engine/portfoy_araci/modlar.py` → `modlar.json`: TL ile, 2005-02 – 2026-12, çıta TL mevduat (1 aya kadar vadeli, TCMB EVDS yıllık ortalaması, ortakalan.io tablosu, brüt) yıllık %19,4.
+  Sağlam (mevduat 40 / altın 30 / ABD 15 / BIST 15) %26,4 / −%21 · Dengeli (20/30/25/25) %28,3 / −%24 · Agresif (altın 30 / ABD 50 / BIST 20) %31,5 / −%30 · Dolar + Altın (ABD 50 / altın 50) %32,4 / −%33. Dördü de her 5 yıllık dönemde mevduatı geçti.
+- Araçta: Genel ve ABD görünümünde sayfa "Mod seç" kartlarıyla açılır. "Kendim seçeyim" bugünkü 5 soruyu açar ("‹ Modlar" ile geri döner). BIST görünümünde modlar gösterilmez (BIST görünümünde ABD içeriği olmaz kuralı), orada 5 soru akışı kalır.
+- Mod hesabı TL: mevduat, altın (gram), ABD hisse (USD/TRY ile $'a çevrilir; ABD uzun vade listesi; kural "Çık" ise IEF), BIST hisse (BIST uzun vade listesi). Adetten artan mevduata gider. Hisse fiyatı payından büyükse o hisse atlanır.
+- `veri.py`: `fon.usdtry` ve `modlar` (ağırlık + sınama özetleri + `FAIZ_BUGUN`) eklendi. **FAIZ_BUGUN elle güncellenir** (politika faizi, 1 ay mevduat, ay). Faiz değişince güncelleyin.
+
 ## Bekleyen
 - Tasarım: sekme ve kanca (aşağıda).
 - Koordinatör: run_all.sh satırı, bot commit listesi, sw.js SHELL listesi (aşağıda).
+- Mevduat çıtasının yıllık serisi `modlar.py` içinde elle yazılı (MEVDUAT sözlüğü); her yıl başında bir önceki yılın ortalaması eklenmeli. Ortamda ortakalan.io ve finansmetre.com erişimi açık.
 - Bildirim: kural "Çık" olduğunda ve Ocak dengelemesinde bildirim gönderilmiyor; şimdilik yalnız sayfada gösteriliyor. İstenirse Portföy kolu yapar (aşağıdaki not).
 - Hisse sepetinin (uzun vade listesi, eşit ağırlık) kendi geçmiş getirisi ölçülmedi; ekranda gösterilen rakamlar S&P fonu + tahvil karışımına ait ve ekranda böyle yazıyor.
 

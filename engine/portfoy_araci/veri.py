@@ -11,6 +11,9 @@ SEK_TR = {'Technology': 'teknoloji', 'Communication Services': 'iletisim', 'Heal
 # geçmiş sınama karışımları (sinama.py): ABD hisse payı + piyasa kuralı; BIST hisse/altın (TL)
 ABD_K = {20: 'hisse_20_kural', 40: 'hisse_40_kural', 60: 'hisse_60_kural', 80: 'hisse_80_kural', 100: 'hisse_100_kural'}
 BIST_K = {40: 'b40_a60', 60: 'b60_a40', 80: 'b80_a20'}
+# TL modları (modlar.py, erdem onayı 15 Ara 2026). Bugünkü faiz elle güncellenir (TCMB PPK / EVDS).
+MODLAR = {'saglam': 'saglam', 'dengeli': 'dengeli', 'agresif': 'agresif_abd', 'doviz_altin': 'doviz_altin'}
+FAIZ_BUGUN = dict(politika=36.0, mevduat_1ay=41.8, mevduat_ay='2026-11')
 ALAN = ('yillik', 'en_buyuk_dusus', 'en_kotu_1y', 'zarar_olasiligi_3y', 'en_kotu_3y_yillik')
 
 def oku(p, d=None):
@@ -34,7 +37,7 @@ def fiyatlar():
         import yfinance as yf
         d = yf.download(['IEF', 'SGOV', 'SPY', 'GC=F', 'TRY=X'], period='10d', auto_adjust=False, progress=False)['Close'].ffill().iloc[-1]
         g = float(d['GC=F']) * float(d['TRY=X']) / 31.1035
-        return dict(IEF=round(float(d['IEF']), 2), SGOV=round(float(d['SGOV']), 2), SPY=round(float(d['SPY']), 2), gram_altin_tl=round(g, 2))
+        return dict(IEF=round(float(d['IEF']), 2), SGOV=round(float(d['SGOV']), 2), SPY=round(float(d['SPY']), 2), gram_altin_tl=round(g, 2), usdtry=round(float(d['TRY=X']), 4))
     except Exception as e:
         print('  fon fiyatları alınamadı:', type(e).__name__); return None
 
@@ -56,6 +59,11 @@ def main(out):
     o = dict(tarih=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), fon=F,
              kural=dict(durum=bt.get('durum'), tarih=bt.get('tarih'), cik=str(bt.get('durum') or '').upper().startswith('ÇIK')) if bt else None,
              liste=dict(abd=liste(LA, A), bist=liste(LB, B)), profil=prof)
+    MD = oku(os.path.join(BURA, 'modlar.json'), {}) or {}
+    if MD.get('modlar'):
+        K = ('yillik', 'en_buyuk_dusus', 'en_kotu_1y', 'mevduati_gecti_1y', 'mevduati_gecti_3y', 'mevduati_gecti_5y')
+        o['modlar'] = dict(donem=MD.get('donem'), faiz_bugun=FAIZ_BUGUN, mevduat={a: MD['mevduat'][a] for a in K},
+                           liste={k: dict(agirlik=MD['modlar'][v]['agirlik'], **{a: MD['modlar'][v][a] for a in K}) for k, v in MODLAR.items()})
     json.dump(o, open(os.path.join(out, 'portfoy_araci.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"portföy aracı: ABD {len(LA)} · BIST {len(LB)} hisse · kural {o['kural'] and o['kural']['durum']} · fon {'var' if F else 'yok'}")
 
