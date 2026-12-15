@@ -14,6 +14,11 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 144 · Analist Favorileri (2026-12-15)
+- **Yeni sayfa (Daha fazla menüsü):** "Analist ve fon favorileri" (ABD ve BIST): analistlerin en çok önerdiği hisseler, ortalama hedef ve güncellenen hedefler; ABD'de büyük fonların (13F) pozisyonları. Her hissenin üstünde motorun teknik durumu. Bilgi amaçlıdır, al sinyali değildir.
+- **Bildirimler:** ikinci bölüm "Analist hedefleri" son 14 günün hedef değişikliklerini gösterir.
+- Veri gece analizinden sonra dolar.
+
 ## 143 · Okundu (2026-12-15)
 - **Bildirimler:** her bildirim dokununca okundu sayılır, "Tümünü okundu say" düğmesi; okunanlar soluk, okunmamışlar ●. Okunmamış sayısı zilde, Portföy bağlantısında ve sayfada aynı. Sayfada ikinci bölüm "Analist hedefleri" (veri gelince dolar). Yalnız arayüz.
 
