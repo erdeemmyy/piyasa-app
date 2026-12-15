@@ -1,1 +1,0 @@
-tarihsel_sinama.py
