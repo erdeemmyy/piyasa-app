@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 133 · Bildirim Zili (2026-12-15)
+- **Üst çubuk:** ⚙ yanında 🔔 zil ve okunmamış bildirim sayısı; her ekrandan Bildirimler sayfası açılır. Portföy'deki bağlantı duruyor. Yalnız arayüz.
+
 ## 132 · Risk Kutusu (2026-12-15)
 - **ABD listeleri:** puan kutusu yerine renkli risk kutusu (Düşük/Orta/Yüksek/Çok yüksek); satır altında "Risk: … · stop olursa kayıp % · kaldıraç". Özet, Takip ve hisse sayfasında da Puan yerine Risk. TR ve EN. BIST/kripto değişmedi. Risk verisi gece analizinden sonra dolar; o zamana kadar puan eskisi gibi görünür.
 
