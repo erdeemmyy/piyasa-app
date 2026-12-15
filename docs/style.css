@@ -325,3 +325,7 @@ html,body{overscroll-behavior-x:none}
 .rsr0{color:var(--g)}.rsr1{color:#E3A008}.rsr2{color:var(--o)}.rsr3{color:var(--r)}
 .tag.rkt{display:inline}
 .rkn{font-size:12px;color:var(--mute);margin-top:4px}.rkn b{font-weight:700}.rkn.rs0 b{color:var(--g)}.rkn.rs1 b{color:#E3A008}.rkn.rs2 b{color:var(--o)}.rkn.rs3 b{color:var(--r)}
+/* Üst çubuk zili: Bildirimler her ekrandan; okunmamış sayısı */
+.gear.bell{position:relative;font-size:14px}.gear.bell.on{border-color:var(--gold)}
+#belln{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--r);color:#fff;font:700 10.5px/17px var(--ui);text-align:center}
+@media (max-width:370px){#livebadge{width:21px;max-width:21px;overflow:hidden;white-space:nowrap;padding:0 0 0 7px;text-indent:0}}
