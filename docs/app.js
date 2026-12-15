@@ -36,7 +36,7 @@ async function genelEk(N){   // Genel: ABD özeti temel alınır; BIST ve kripto
   N.pz=[{id:'abd',ad:'ABD',endeks_ad:'Nasdaq-100 (QQQ)',regime:N.regime,oz:{yon:N.yon,yon2:N.yon2,mkt:{id:'abd'}}}];
   for(const z of ['bist','kripto']){try{const r=await fetch(pzDir(z)+'summary.json?'+Date.now(),{cache:'no-store'});if(!r.ok)continue;const J=await r.json();
       N.pz.push({id:z,ad:J.mkt.ad,endeks_ad:J.mkt.endeks_ad,regime:J.regime,oz:{yon:J.yon,yon2:J.yon2,ktrend:J.ktrend,mkt:J.mkt}});N.rows=N.rows.concat(J.rows||[]);N.macro=N.macro.concat(J.macro||[]);
-      ['gunluk','haftalik','aylik'].forEach(w=>{const a=N.trades[w],b=(J.trades||{})[w];if(!b)return;a.long=a.long.concat(b.long||[]).sort((x,y)=>y.score-x.score);
+      ['gunluk','haftalik','aylik'].forEach(w=>{const a=N.trades[w],b=(J.trades||{})[w];if(!b)return;a.long=a.long.concat(b.long||[]).sort(srtK);
         const ta=(N.takip=N.takip||{})[w],tb=(J.takip||{})[w];if(tb){if(!ta)N.takip[w]=tb;else{ta.acik=ta.acik.concat(tb.acik||[]);ta.gecmis=ta.gecmis.concat(tb.gecmis||[]);
           const oa=ta.ozet||{},ob=tb.ozet||{},n=(oa.n||0)+(ob.n||0);ta.ozet={n,kazan:n?((oa.kazan||0)*(oa.n||0)+(ob.kazan||0)*(ob.n||0))/n:null,R:n?((oa.R||0)*(oa.n||0)+(ob.R||0)*(ob.n||0))/n:null,iptal:(oa.iptal||0)+(ob.iptal||0),ilk:[oa.ilk,ob.ilk].filter(Boolean).sort()[0]||null}}}})}catch(e){}}
   return N}
@@ -197,7 +197,7 @@ function tradeRow(s,w,rk,wt){const r=ALL[s.t]||s,p=price(s.t,s.close),tk=tkKay(s
 </div>
   <div class="px"><b>${fmt(p)}</b><small>${pct(ch)}</small></div>
   <div class="why full"><span class="kt">${esc(s.type)}</span> ${esc(why)}</div>
-  <div class="lvls full"><span>Giriş <b>${fmt(s.entry)}</b></span><span>Stop <b>${fmt(s.stop)}</b>${kpS(s,s.stop)}</span><span>H1 <b>${fmt(s.t1)}</b>${kpS(s,s.t1)}</span><span>H2 <b>${fmt(s.t2)}</b>${kpS(s,s.t2)}</span><span>R/R <b>${s.rr.toFixed(1).replace('.',',')}</b></span><span>Süre <b>≤${SURE_IG[w]} iş g.</b></span>${s.kural?`<span>Kural <b>${s.kural.uyan}/${s.kural.toplam}</b></span>`:''}</div>${rkVar(s)?rkSatir(s):''}${rk&&s.rk?`<div class="rkwhy">Yüksek risk: ${esc(s.rk)}</div>`:''}</div>`}
+  <div class="lvls full"><span>Giriş <b>${fmt(s.entry)}</b></span><span>Stop <b>${fmt(s.stop)}</b>${kpS(s,s.stop)}</span><span>H1 <b>${fmt(s.t1)}</b>${kpS(s,s.t1)}</span><span>H2 <b>${fmt(s.t2)}</b>${kpS(s,s.t2)}</span><span>R/R <b>${s.rr.toFixed(1).replace('.',',')}</b></span><span>Süre <b>≤${SURE_IG[w]} iş g.</b></span>${s.hacim_kat!=null?`<span title="${LN('Kırılım günü hacmi / 20 günlük ortalama hacim','Breakout-day volume / 20-day average volume')}">${LN('Hacim','Volume')} <b>${Number(s.hacim_kat).toLocaleString(LOC,{maximumFractionDigits:1})}×</b></span>`:''}${s.kural?`<span>Kural <b>${s.kural.uyan}/${s.kural.toplam}</b></span>`:''}</div>${rkVar(s)?rkSatir(s):''}${rk&&s.rk?`<div class="rkwhy">Yüksek risk: ${esc(s.rk)}</div>`:''}</div>`}
 function stockRow(t,opt={}){const r=ALL[t];if(!r)return'';const p=price(t),B=S?birincil(t,p):null,[a,why,c]=B?[B[0],B[3]+': '+B[1],B[2]]:general(r,p),ch=LIVE[t]?.pc?(p/LIVE[t].pc-1)*100:(p/r.close-1)*100;
   return `<div class="row ${rowCls(r)}" data-t="${esc(t)}"><div class="tk"><b>${esc(r.name?r.name.split(' (')[0]:t)}</b>${tags(r)}<small>${esc(opt.sub||clsT(r.cls))}</small><small>${arrows(r.mtf)}</small></div>
   <div class="mid"><div class="act">${rz(a)}</div></div><div class="px"><b>${fmt(p)}</b><small>${pct(ch)}</small></div><div class="why full nopad">${esc(why)}</div></div>`}
@@ -344,8 +344,10 @@ function katla(k,baslik,n,ic){return `<details class="katla" data-katla="${k}" $
 // Sayfa sonu açıklaması: tek satır, dokununca açılır
 function aciklama(t){return `<details class="acik"><summary>ⓘ Açıklama</summary><p class="note">${t} Yatırım tavsiyesi değildir.</p></details>`}
 // En iyi kurulumlar: üç pencerenin long listesi tek listede, hisse başına bir satır, puana göre
-function enIyiHTML(n){const B=new Map();['gunluk','haftalik','aylik'].forEach(w=>(S.trades[w].long||[]).forEach(s=>{const o=B.get(s.t);if(!o||s.score>o.s.score)B.set(s.t,{s,w})}));
-  const L=[...B.values()].sort((a,b)=>b.s.score-a.s.score||b.s.rr-a.s.rr).slice(0,n);const det=store.get('ozDet',false);return (L.length?`<div class="ozdet"><button data-ozdet="1">${det?'Kısa göster':'Ayrıntılı göster'}</button></div>`:'')+L.map(x=>det?tradeRow(x.s,x.w,false,true):tradeRowK(x.s,x.w)).join('')||kapiNot()||'<div class="empty">Bugün kurulum yok</div>'}
+// Sıralama: hacim_kat varsa (Motor-ABD 34f1354, 1990-2026 sınaması: hacimli kırılım ortalamadan iyi, puan değil) ona göre, yoksa puana göre
+function srtK(x,y){return (x.hacim_kat!=null||y.hacim_kat!=null)?(y.hacim_kat||0)-(x.hacim_kat||0):(y.score-x.score)}
+function enIyiHTML(n){const B=new Map();['gunluk','haftalik','aylik'].forEach(w=>(S.trades[w].long||[]).forEach(s=>{const o=B.get(s.t);if(!o||srtK(s,o.s)<0)B.set(s.t,{s,w})}));
+  const L=[...B.values()].sort((a,b)=>srtK(a.s,b.s)||b.s.rr-a.s.rr).slice(0,n);const det=store.get('ozDet',false);return (L.length?`<div class="ozdet"><button data-ozdet="1">${det?'Kısa göster':'Ayrıntılı göster'}</button></div>`:'')+L.map(x=>det?tradeRow(x.s,x.w,false,true):tradeRowK(x.s,x.w)).join('')||kapiNot()||'<div class="empty">Bugün kurulum yok</div>'}
 // Kripto: BTC 50 gün kuralı kartı (summary.ktrend, kol/kripto-algoritma)
 function ktrendHTML(){const K=S.ktrend;if(!K||!K.coin||!Object.keys(K.coin).length)return '';const n1=v=>(v>0?'+':'')+Number(v).toLocaleString(LOC,{maximumFractionDigits:1});
   const sat=Object.entries(K.coin).map(([ad,c])=>`<div class="lv kt50"><span><b>${esc(ad)}</b> <small class="mt">${K.gun} gün ort. %${n1(Math.abs(c.uzaklik)).replace('+','')} ${c.uzaklik>=0?'üstünde':'altında'}</small></span><span>${c.durum==='TUT'?'<span class="rz rz-tut">TUT</span>':'<span class="rz rz-alma">NAKİT</span>'}</span></div>`).join('');
