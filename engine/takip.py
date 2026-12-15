@@ -24,10 +24,10 @@ import json, os, datetime as dt
 HERE=os.path.dirname(os.path.abspath(__file__)); DOSYA=os.environ.get('TAKIP_DOSYA') or os.path.join(HERE,'takip.json')
 from tutma import TUTMA, bitis as _bitis
 TEK=(os.environ.get('TAKIP_KURAL')=='tek') or not os.environ.get('TAKIP_DOSYA')   # ABD: tek kural; BIST/kripto: sınanana dek eski kural
-SURE={w:TUTMA[w] for w in (('gunluk','haftalik','aylik') if TEK else ('haftalik','aylik'))}   # işlem günü
+SURE={w:TUTMA[w] for w in ('haftalik','aylik')}   # işlem günü. ABD 'gunluk' (kısa vade, günlük mum, 10 gün) 15 Ara'da 'haftalik' adına taşındı (kullanıcı: Günlük bölümü kapansın)
 BOZULMA=not TEK
-HEMEN=('gunluk','aylik') if TEK else ()   # AL anı: aylık ve günlükte kırılım kapanışında hemen; haftalıkta fiyat giriş seviyesine dönünce (sinama_abd/takip2_sinama.py, gunluk_sinama.py, 14 Ara 2026)
-HEMEN_T='2026-12-15'   # bu kural bu tarihten sonra açılan kayıtlara uygulanır (eski kayıtlar açıldıkları kuralla biter)
+HEMEN=('gunluk','haftalik','aylik') if TEK else ()   # AL anı: kırılım kapanışında hemen (haftalıkta yalnız 'kv' kayıtları; eski 4 saatlik haftalık kayıtlarda fiyat giriş seviyesine dönünce) (sinama_abd/takip2_sinama.py, gunluk_sinama.py, 14 Ara 2026)
+HEMEN_T='2026-12-15'   # haftalıkta (eski 4 saatlik kayıtlar 15 Ara'dan önce açıldı, eski kuralla biter) ve aylıkta; bu kural bu tarihten sonra açılan kayıtlara uygulanır (eski kayıtlar açıldıkları kuralla biter)
 SAATLIK=os.environ.get('SAATLIK_DOSYA') or os.path.join(HERE,'saatlik.json')   # gece çalışmasında 'saatlik' dalından alınır
 DEVAM=True; DEVAM_T='2026-12-16'   # hedefte ivme sürüyorsa devam (yalnız bu tarihten sonra açılan ABD kayıtları)
 GUNLUK_AL=True   # app_build ayarlar: günlük AL yalnız SPY 200 günlük ortalamanın altındayken (abd_liste.gunluk_al)
@@ -73,7 +73,7 @@ def degerlendir(k, df, CUT):
     yon=lambda x:(x-g)/risk if L else (g-x)/risk
     b=df[(df.index>k['sinyal'])&(df.index<CUT)&(df.index<=k['bitis'])]
     g=None; gt=None; h1=False; durum='bekliyor'; cikis=None; ct=None; onceki=k['ref']; son=k['ref']
-    hemen=k['w'] in HEMEN and k.get('acildi','')>=HEMEN_T; bekle=k.get('tip')=='Tetik bekliyor'
+    hemen=k['w'] in HEMEN and k.get('acildi','')>=HEMEN_T and (k['w']!='haftalik' or k.get('kv')); bekle=k.get('tip')=='Tetik bekliyor'
     if hemen and not bekle: g=float(e); gt=k['sinyal']; durum='acik'          # kırılım/geri çekilme: sinyal mumunun kapanışında AL
     for i,(o,h,l,c) in zip(b.index,zip(b.Open.values,b.High.values,b.Low.values,b.Close.values)):
         d=str(i.date()); son=float(c); tetik=False
@@ -130,7 +130,11 @@ def guncelle(TR, D, CUT, RES=None):
     try: K=json.load(open(DOSYA))
     except Exception: K=dict(kayit=[])
     RES=RES or {}
-    kay=K.get('kayit',[]); aktif={(k['w'],k['t'],k['side']) for k in kay if not k.get('arsiv')}
+    kay=K.get('kayit',[])
+    if TEK:   # 15 Ara: Günlük bölümü kapandı; açık ve kapanmış günlük kayıtlar Haftalık'ta sürer (aynı 10 gün, aynı kural)
+        for k in kay:
+            if k.get('w')=='gunluk': k['w']='haftalik'; k['w_eski']='gunluk'; k['kv']=True
+    aktif={(k['w'],k['t'],k['side']) for k in kay if not k.get('arsiv')}
     f=lambda v: None if v is None else round(float(v),4)
     try:      # seans içi saatlik taramanın AL kayıtları (saatlik.py): gün içinde açılmış sayılır, gece listesinde olmasa da takibe girer
         for k in (json.load(open(SAATLIK)).get('al') or []) if (TEK and GUNLUK_AL and os.path.exists(SAATLIK)) else []:
@@ -151,6 +155,7 @@ def guncelle(TR, D, CUT, RES=None):
                     entry=f(s['entry']),stop=f(s['stop']),t1=f(s['t1']),t2=f(s['t2']),rr=f(s.get('rr')),puan=int(round(min(100,s.get('score',0)))),
                     sinyal=str(df.index[-1].date()),acildi=CUT,bitis=_bitis(CUT,w),ref=f(s.get('close') or df.Close.iloc[-1]),durum='bekliyor',
                     neg0=bool((RES.get(s['t']) or {}).get('cls') in (OLUMSUZ if s['side']=='LONG' else OLUMLU)),ust50=_ust50(RES.get(s['t']),df,s['side'])))
+                if TEK and w=='haftalik': kay[-1]['kv']=True   # kısa vade kuralı (günlük mum); eski 4 saatlik haftalık kayıtlarda yok
                 aktif.add(key)
     for k in kay:
         if k.get('arsiv'): continue

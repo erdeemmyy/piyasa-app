@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 140 · Günlük Kapandı (2026-12-15)
+- **erdem'in isteği:** Günlük bölümü kapandı; ABD, BIST ve kriptoda yalnız Haftalık, Aylık, Riskli (ABD'de + Opsiyon). ABD Haftalık = kısa vade (günlük mum, kapanışta AL, en çok 10 gün); Aylık = 40 gün. Açık günlük takip kayıtları "eski Günlük kaydı" etiketiyle süresi dolana kadar sürer. BIST/kripto günlük kurulumları gizli (motor tarafı Motor BIST/Kripto'dan gelecek).
+
 ## 139 · Hacim Göstergesi (2026-12-15)
 - **ABD listeleri ve Özet:** kurulumlar hacim oranına göre sıralanır (veri yoksa eski puan); trade satırında "Hacim 2,1×" bilgisi. BIST/kripto değişmedi. Yalnız arayüz; gece analizinden sonra dolar.
 
