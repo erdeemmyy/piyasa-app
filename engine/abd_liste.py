@@ -10,7 +10,7 @@ def riskp(t,r):   # yüksek risk profili: oynaklık / küçük şirket / zarar
     ok=r['src'] in ('izleme','tarama') and (a>=4.5 or (a>=3 and (small or loss)))
     return (' · '.join(why) or 'yüksek oynaklık') if ok else None
 # --- işlem filtresi: en az hedef getirisi, hız (beta / oynaklık) ve sektör çeşitliliği
-MIN_HEDEF={'gunluk':0.05,'haftalik':0.10,'aylik':0.10}     # son hedefin (H2) girişe uzaklığı
+MIN_HEDEF={'gunluk':0.10,'haftalik':0.10,'aylik':0.10}   # günlük (kısa vade) 15 Ara'dan beri günlük mumda: tf_sinama ile aynı %10     # son hedefin (H2) girişe uzaklığı
 MIN_BETA=1.0; HIZLI_ATR=3.5; MIN_ATR=2.0                    # beta >= 1 ya da günlük oynaklık >= %3,5; her durumda oynaklık >= %2
 # --- kurulum puanı: uygulamanın kendi kurulumlarının geçmiş sınamasına dayanır (9 Ara 2026).
 # Sınama: 535 ABD hissesi, günlük grafik, Ara 2022 – Eki 2026, 38.095 kurulum; giriş sonrası 40 işlem günü izlendi, her işlemde %0,2 maliyet.
@@ -25,8 +25,8 @@ TRADE_TEST=dict(tarih='2026-12-09',n=38095,hisse=535,donem='Ara 2022 – Eki 202
 #   günlük: 1 saatlik mum, kapanışta AL, 10 işlem günü, yalnız SPY<200 (14 Ara 2026; önceki: 3 gün, her rejim, −0,002R).  haftalık: 4 saatlik mum, 10 işlem günü, 219 hisse.  aylık: günlük mum, 40 işlem günü, 535 hisse.
 # 13 Ara 2026 Motor-ABD yeniden sınaması (engine/sinama_abd/kisa_sinama.py), uygulamadaki filtrelerle: 'orta'/'zayıf' bant yok, günlük/haftalıkta 'Tetik bekliyor' yok.
 TRADE_TEST['pencere']=dict(
-    gunluk=dict(n=1856,hisse=449,donem='Mar 2025 – Kas 2026, yalnız SPY 200 günlük altındaki günler',R=0.288,kazan=0.527,h1=0.517,h2=0.292,stop=0.467,yil={'2025': 0.292, '2026': 0.275},sure='10 işlem günü',
-                kosul='SPY 200 günlük ortalamanın altında'),   # sinama_abd/gunluk_sinama.py (14 Ara 2026); SPY üstündeyken aynı kurulumlar −0,03R
+    gunluk=dict(n=10068,hisse=480,donem='Ara 2022 – Ara 2026',R=0.103,kazan=0.345,h1=None,h2=None,stop=None,yil={'2023': 0.08, '2024': 0.092, '2025': 0.171, '2026': 0.061},sure='10 işlem günü',
+                mum='günlük'),   # sinama_abd/tf_sinama.py (15 Ara 2026), günlük mum, kapanışta AL; 27 yılda (tarihsel_sinama) +0,044R
     haftalik=dict(n=16758,hisse=488,donem='Nis 2024 – Kas 2026',R=0.074,kazan=0.489,h1=0.286,h2=0.094,stop=0.342,yil={'2024': 0.033, '2025': 0.12, '2026': 0.048}),
     aylik=dict(n=4869,hisse=446,donem='Şub 2023 – Eki 2026',R=0.204,kazan=0.499,h1=0.422,h2=0.221,stop=0.455,yil={'2023': 0.178, '2024': 0.206, '2025': 0.29, '2026': 0.12}))
 MIN_STOP_GUNLUK=0.027     # 1 saatlik kurulumlarda stop %2,7'den yakınsa maliyet kazancı yiyor (sınamada üç yılda da ekside)
@@ -81,7 +81,8 @@ def etf_elendi(t,win):
 # (kapanışta AL + 10 işlem günü: +0,29R, 2025 ve 2026'da artı). Bu yüzden günlük AL yalnız SPY<200; diğer zamanlarda liste yalnız izleme.
 GUNLUK_IZLEME_NOT=' · İZLEME: SPY 200 günlük ortalamanın üstünde; sınamada günlük kurulumlar bu piyasada zarar etti, AL verilmez'
 def gunluk_al(rej):
-    return (rej or {}).get('spy200') is False
+    # 15 Ara 2026: kısa vade günlük muma geçti; 27 yıllık sınamada (tarihsel_sinama) SPY<200 daha kötü çıktı, rejim şartı kaldırıldı (kullanıcı kararı).
+    return True
 def gunluk_isaretle(TR,rej):
     """SPY 200 üstündeyse günlük listedeki kurulumlara izleme işareti koyar. Döner: AL açık mı."""
     al=gunluk_al(rej)
