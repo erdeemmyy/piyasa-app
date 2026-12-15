@@ -24,6 +24,7 @@ jobs:
         run: |
           git fetch -q origin main && mkdir -p /tmp/m && git --work-tree=/tmp/m checkout origin/main -- docs && git checkout HEAD -- docs
           (cd /tmp/m/docs && python3 -m http.server 8766 >/dev/null 2>&1 &) && sleep 2
-          BR=webkit URL=http://localhost:8766/ LIVE=https://erdeemmyy.github.io/piyasa-app/ node .github/kt/shell.js
+          BR=webkit URL=http://localhost:8766/ LIVE=https://erdeemmyy.github.io/piyasa-app/ node .github/kt/tv.js
+          BR=webkit URL=http://localhost:8765/ LIVE=https://erdeemmyy.github.io/piyasa-app/ node .github/kt/tv.js
       - name: Chromium
         run: BR=chromium LIVE=https://erdeemmyy.github.io/piyasa-app/ node .github/kt/shell.js
