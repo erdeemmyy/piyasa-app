@@ -318,3 +318,10 @@ html,body{overscroll-behavior-x:none}
 /* Takip tavsiyesi (BEKLE/AL/TUT) satırda ve liste kartında */
 .tag.tkv{display:inline;color:var(--mute)}.tag.tkv.al{color:var(--g)}.tag.tkv.tut{color:var(--b,#2962FF)}
 .tkyeni{display:block;font-size:10.5px;color:var(--g);margin-top:2px}.tkr .mid .act+.act{margin-top:3px}
+/* Risk etiketi (puan gizliyken): 0 düşük · 1 orta · 2 yüksek · 3 çok yüksek */
+.puan.rkb{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;line-height:1.1;text-align:center;padding:2px}
+.puan.rkb small{font-size:9px;font-weight:600;color:var(--mute);margin-bottom:1px}
+.rs0{color:var(--g)}.rs1{color:#E3A008}.rs2{color:var(--o)}.rs3{color:var(--r)}
+.rsr0{color:var(--g)}.rsr1{color:#E3A008}.rsr2{color:var(--o)}.rsr3{color:var(--r)}
+.tag.rkt{display:inline}
+.rkn{font-size:12px;color:var(--mute);margin-top:4px}.rkn b{font-weight:700}.rkn.rs0 b{color:var(--g)}.rkn.rs1 b{color:#E3A008}.rkn.rs2 b{color:var(--o)}.rkn.rs3 b{color:var(--r)}
