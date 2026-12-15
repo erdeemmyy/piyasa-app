@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 136 · Hedefte Devam Bildirimi (2026-12-15)
+- **Bildirim:** 2. hedefi aşıp devam eden pozisyonda stop yükseldiğinde bildirim ("hedefte devam — H2 aşıldı, stop … yükseldi"), uygulama içi ve ntfy, her yeni stop için bir kez. Bildirimler sayfasında HEDEFTE DEVAM. Kaldırılan saatlik taramanın okunması bildirimlerden çıkarıldı.
+
 ## 135 · Kısa Vade (2026-12-15)
 - **Motor (ABD), erdem'in kararı ("Evet, kısa vadeyi günlük muma çevir"):** günlük pencere artık günlük mum kurulumu; kapanışta AL, 10 iş günü, SPY şartı yok (sınama 2022–26: işlem başı +0,10R). 4 saatlik haftalık pencere boşaldı (açık takip kayıtları süresi dolana kadar sürer). Saatlik tarama kaldırıldı.
 - **Hedefte devam:** 2. hedef görüldüğünde kapanış 20 günlük üssel ortalamanın üstündeyse pozisyon kapanmaz; stop 1. hedefe, sonra izleyen stopa çekilir (sınama: 10 günlükte +0,044R → +0,050R, 40 günlükte +0,147R → +0,162R). 16 Ara ve sonrası açılan kayıtlarda geçerli.
