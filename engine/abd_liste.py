@@ -90,3 +90,21 @@ def gunluk_isaretle(TR,rej):
             s_['izleme']=not al
             if not al and GUNLUK_IZLEME_NOT not in s_.get('why',''): s_['why']=s_.get('why','')+GUNLUK_IZLEME_NOT
     return al
+# --- risk etiketi (kullanıcı, 15 Ara 2026: "2x ETF'ler risk göz önünde alınarak puanlansın") ---
+# Betimleyicidir, getiri tahmini değildir: stop olursa kayıp yüzdesi, kaldıraç ve şirket riski. Puan sınamada sıralamadığı için (sinama: takip2
+# işlemleri, yüksek puanlı üçte bir haftalık/aylıkta en kötü) kullanıcı seçimini bu etiket ve pencerenin sınanmış ortalamasıyla yapar.
+RISK_AD=('Düşük','Orta','Yüksek','Çok yüksek')
+def risk_etiketi(s_,src,rk,t):
+    stp=abs(s_['entry']-s_['stop'])/s_['entry']*100 if s_.get('entry') else 0
+    sev=0 if stp<5 else 1 if stp<10 else 2; ned=['stop olursa kayıp %'+('%.1f'%stp).replace('.',',')]
+    lev=None
+    if src=='etf':
+        try:
+            from etf_map import ETF_UNIV
+            lev=float((ETF_UNIV.get(t) or '').rsplit(' ',1)[-1].rstrip('x'))
+        except Exception: lev=None
+        if lev is not None and abs(lev)>=2:
+            sev+=1 if abs(lev)<3 else 2; ned.append('%gx kaldıraç: yatay piyasada erir'%abs(lev))
+        if lev is not None and lev<0: ned.append('ters ETF: dayanakta düşüşe oynar')
+    if rk: sev+=1; ned.append(str(rk))
+    return dict(risk_seviye=RISK_AD[min(sev,3)],risk_sev=min(sev,3),risk_neden=' · '.join(ned),stop_yuzde=round(stp,2))
