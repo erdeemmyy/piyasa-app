@@ -1,0 +1,15 @@
+name: kaynak-test
+on:
+  push:
+    branches: [kol/koordinator]
+    paths: [.github/workflows/kaynak-test.yml]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 200
+          B=https://erdeemmyy.github.io/piyasa-app
+          curl -s $B/app.js | head -4 | tail -1 | sed 's/^/U /'
+          curl -s $B/portfoy-araci.js | grep -c modVar | sed 's/^/U modVar /'
+          curl -s $B/sw.js | head -c 30 | sed 's/^/U /'
