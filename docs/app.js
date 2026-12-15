@@ -998,14 +998,14 @@ function pfAnaliz(x){const r=ALL[x.t];if(!r)return{txt:'',zayif:false};const L=x
 const pfBitisEk=(d0,n)=>{const d=new Date(d0+'T12:00:00');let k=0;while(k<n){d.setDate(d.getDate()+1);if(d.getDay()%6)k++}return d.toISOString().slice(0,10)};
 function pfTakip(x){if(!WIN[x.kind])return null;return(((S&&S.takip||{})[x.kind]||{}).acik||[]).find(k=>k.t===x.t&&k.side===(x.side||'LONG')&&k.giris!=null)||null}
 function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,be=(lv,up)=>lv!=null&&(up?p>=lv:p<=lv),kal=lv=>lv==null||!p?'':` (${L?(lv>=p?'+':'−'):(lv<=p?'+':'−')}%${Math.abs((lv/p-1)*100).toFixed(1).replace('.',',')} kaldı)`,
-    N=SURE_IG[x.kind],g=pfGun(x),A=pfAnaliz(x),an=A.txt,tk=pfTakip(x),o=(a,why,c,ns)=>({a,why,c,ns,an,gun:N&&g!=null?`${Math.min(g,N)}/${N}. gün`:'',g,N,tk});
+    N=SURE_IG[x.kind],g=pfGun(x),A=pfAnaliz(x),an=A.txt,tk=pfTakip(x),o=(a,why,c,ns)=>({a,why,c,ns,an,gun:N&&g!=null?bL(`${Math.min(g,N)}/${N}. gün`,`day ${Math.min(g,N)}/${N}`):'',g,N,tk});
   const devam=tk&&tk.durum==='devam'&&tk.stop2!=null,uz=tk&&tk.uzatildi,kar=E!=null&&p&&(L?p>E:p<E);
   const sureBitti=N&&g!=null&&g>=N,sureUz=sureBitti&&(uz||kar)&&!(tk&&!uz&&tk.durum==='sure');
   const st=devam?tk.stop2:sureUz?(tk&&tk.stop2!=null?tk.stop2:E):x.stop;   // geçerli stop
   const b2=tk&&tk.bitis2?tk.bitis2:(x.date&&N?pfBitisEk(x.date,2*N):null);
   if(be(st,!L))return o('Sat · stop geldi',`Stop ${fmt(st)} görüldü: kalanın hepsini sat, sonra “Pozisyonu kapat”a bas.`,R_);
   if(devam)return o('Elinde tut · stop yükseldi',`2. hedef (${fmt(x.t2??tk.t2)}) geçildi. Yeni stop ${fmt(tk.stop2)}: altına inerse kalanı sat.`,'var(--b)',better(x,p,tk.stop2)?tk.stop2:null);
-  if(be(x.t2,L))return o('Sat · 2. hedef geldi',`${fmt(x.t2)} görüldü: kalanı sat, sonra “Pozisyonu kapat”a bas.`,G);
+  if(be(x.t2,L)||(x.hit&&x.hit.t2))return o('Sat · 2. hedef geldi',`${fmt(x.t2)} görüldü: kalanı sat, sonra “Pozisyonu kapat”a bas.`,G);
   if(pfDerinStop(x)&&E!=null&&x.stop!=null){const sg=suggest(x.t,x.kind),ns=sg&&sg.stop!=null&&better(x,p,sg.stop)?sg.stop:null;
     return o('STOP UZAK',`Stop alış fiyatının %${Math.abs((x.stop/E-1)*100).toFixed(1).replace('.',',')} ${L?'altında':'üstünde'}: bu, uzun vade kademeli alım planının stopu (en derin alım kademesinin altı). ${KIND[x.kind]} için ${ns?`önerilen stop ${fmt(ns)} (${esc(sg.src)}${sg.t1!=null?`, H1 ${fmt(sg.t1)}`:''}). Pozisyona dokun → “Analizden seviyeleri doldur”.`:'bu hisse için sınanmış trade seviyesi yok; kendi stopunu gir ya da amacı “Uzun vade” yap.'}`,'var(--o)',ns)}
   if(sureBitti){if(sureUz)return o('Süre doldu · stop alışa çekildi',`Stop ${fmt(st)}. En geç ${b2?tkG(b2):''} tarihinde sat.`,'var(--b)',st!==x.stop&&better(x,p,st)?st:null);
@@ -1116,7 +1116,10 @@ function pfCheck(t,p){if(!p)return;const L=PF();let ch=false;
     else if(!reached&&x.hit[k]&&k!=='t1'&&k!=='t2'&&Math.abs(p/lv-1)>0.015){delete x.hit[k];ch=true}});
     // Bildirim = durum satırı (sade-mod/oneri.md): durum bir eylem durumuna değişince bir kez; ilk hesap sessiz.
     const g=pfGuide(x,p);if(g.a!==x.durumA){const ilk=x.durumA===undefined;x.durumA=g.a;ch=true;
-      if(!ilk&&g.a!=='Elinde tut'){if(store.get('notif',true))notify(`${pfAd(t)} · ${g.a}`,g.why,x.id+'d',`./#t=${encodeURIComponent(t)}`);bldEkle({t,b:g.a,m:g.why})}}});
+      // aynı durum 24 saatte bir kez (fiyat stop çevresinde gidip gelirse tekrar tekrar bildirmesin); STOP UZAK yalnız ekranda
+      const dt=x.durumT=x.durumT||{},now=Date.now();
+      if(!ilk&&g.a!=='Elinde tut'&&g.a!=='STOP UZAK'&&!(dt[g.a]&&now-dt[g.a]<864e5)){dt[g.a]=now;
+        if(store.get('notif',true))notify(`${pfAd(t)} · ${g.a}`,g.why,x.id+'d',`./#t=${encodeURIComponent(t)}`);bldEkle({t,b:g.a,m:g.why})}}});
   if(ch)store.set('pf',L);
   const A=PFAL();let ca=false;A.filter(a=>a.t===t).forEach(a=>{const up=a.yon!=='alt',reached=up?p>=a.p:p<=a.p;
     if(reached&&!a.hit){a.hit=Date.now();ca=true;if(store.get('notif',true))notify(`${pfAd(t)} · Fiyat alarmı`,`${pfAd(t)} ${fmt(a.p)} ${up?'üstüne çıktı':'altına indi'} (şimdi ${fmt(p)})`,'al'+a.id,`./#t=${encodeURIComponent(t)}`);bldEkle({t,b:'Fiyat alarmı',m:`${fmt(a.p)} ${up?'üstüne çıktı':'altına indi'} (şimdi ${fmt(p)})`})}
