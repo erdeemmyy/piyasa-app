@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 152 · Portföy Modları
+- Portföy aracı (Genel ve ABD görünümü): Sağlam / Dengeli / Agresif / Dolar + Altın mod kartları; hesap TL ile, çıta TL mevduat (2005–2026 sınaması, modlar.json). BIST görünümünde 5 soru akışı aynen. veri.py usdtry ve modları yazar. Portföy aracı 09a7849.
+
 ## 151 · Altın Payı
 - Portföy aracı (BIST): herkese %40 hisse / %60 altın dağılımı (erdem kararı). Portföy aracı ee9436a.
 
