@@ -9,4 +9,5 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==l
     e.respondWith(fetch(e.request,{cache:'no-store'}).catch(()=>caches.match(e.request)));return}
   // uygulama kabuğu: önbellekten hemen aç, arka planda yenile (yeni sürümü uygulamanın kendi sürüm denetimi yükler)
   e.respondWith(caches.open(C).then(c=>c.match(e.request,{ignoreSearch:e.request.mode==='navigate'}).then(h=>{const net=fetch(e.request,{cache:'no-cache'}).then(r=>put(C,e.request,r)).catch(()=>h);return h||net})))});
-self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus():clients.openWindow('./')))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=(e.notification.data&&e.notification.data.u)||'./';   // u: #t=HİSSE / #bildirim (portföy kolu)
+  e.waitUntil(clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus().then(c=>c&&c.navigate?c.navigate(u):c):clients.openWindow(u)))});
