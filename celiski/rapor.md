@@ -1,7 +1,4 @@
-# Çelişki taraması 2026-12-14
+# Çelişki taraması 2026-12-15
 
-Toplam 1 bulgu, 1 yeni, 0 düzelmiş.
-
-## Küçük
-- İngilizce modda Türkçe kalan uzun satırlar var: ABD/gunluk 1.
+Toplam 1 bulgu, 0 yeni, 0 düzelmiş.
 
