@@ -159,8 +159,10 @@ def evren(pz,here):
 
 PAZAR=dict(
     bist=dict(ad='BIST',evren=BIST,endeks=BIST_ENDEKS,endeks_ad='BIST 100',para='TL',min_fiyat=0.0,min_hacim=2e5,min_bar=120,
-        test=dict(aylik=dict(n=2630,hisse=179,varlik='BIST hissesi',donem='Ara 2023 – Ara 2026',sure='30 işlem günü',R=0.153,kazan=0.490,h1=0.450,h2=0.228,stop=0.396,yil={'2024':0.277,'2025':0.133,'2026':0.008},
+        test=dict(haftalik=dict(mum='günlük',n=5855,hisse=152,varlik='BIST hissesi',donem='Ara 2023 – Ara 2026',sure='10 işlem günü',R=0.191,kazan=0.392,h1=0.351,h2=0.153,stop=0.353,yil={'2024':0.23,'2025':0.19,'2026':0.148}),   # kısa vade: günlük mum, kapanışta AL (arastirma/bk_kv_kart.py, 15 Ara 2026)
+                  aylik=dict(n=2630,hisse=179,varlik='BIST hissesi',donem='Ara 2023 – Ara 2026',sure='30 işlem günü',R=0.153,kazan=0.490,h1=0.450,h2=0.228,stop=0.396,yil={'2024':0.277,'2025':0.133,'2026':0.008},
             ek='Son yıl başa baş. Sınama bugün işlem gören hisselerle yapıldı; listeden çıkanlar yok (sonuç olduğundan iyi görünebilir). Kurulum puanı sonucu öngörmedi.'))),
     kripto=dict(ad='Kripto',evren=KRIPTO,endeks=KRIPTO_ENDEKS,endeks_ad='Bitcoin',para='USD',min_fiyat=0.0,min_hacim=5e5,min_bar=120,cikar=('Geri çekilme',),
-        test=dict(aylik=dict(n=1484,hisse=195,varlik='kripto para',donem='2023 – Ara 2026',sure='30 gün',R=0.246,kazan=0.493,h1=0.443,h2=0.274,stop=0.393,yil={'2023':0.61,'2024':0.186,'2025':-0.004,'2026':-0.062},
+        test=dict(haftalik=dict(mum='günlük',n=650,hisse=46,varlik='kripto para',donem='Ara 2023 – Ara 2026',sure='10 gün',R=0.17,kazan=0.372,h1=0.352,h2=0.214,stop=0.371,yil={'2024':0.249,'2025':0.137,'2026':0.054}),   # kısa vade: günlük mum, kapanışta AL (arastirma/bk_kv_kart.py, 15 Ara 2026)
+                  aylik=dict(n=1484,hisse=195,varlik='kripto para',donem='2023 – Ara 2026',sure='30 gün',R=0.246,kazan=0.493,h1=0.443,h2=0.274,stop=0.393,yil={'2023':0.61,'2024':0.186,'2025':-0.004,'2026':-0.062},
             ek='Kazancın neredeyse tamamı 2023–2024 yükselişinden; son iki yılda başa baş ya da ekside. “Geri çekilme” kurulumları 2024–2026’da her yıl zarar ettirdiği için listeden çıkarıldı. Sınama bugün hâlâ işlem gören coinlerle yapıldı; batanlar yok (sonuç olduğundan iyi görünür).'))))

@@ -183,10 +183,10 @@ Not: uzun vade nedenleri artık ek almadan yazılıyor ("BIST içinde ilk %5"), 
   BIST aylık +0,377R → +0,411R (toplam +1662 → +1893R) · kripto aylık +0,322 → +0,326R · haftalık pencerelerde yalnız boşluk etkisi (BIST +0,229 → +0,220R; daha gerçekçi ölçüm, kural farkı değil). Ekler kalır, çelişki yok.
 
 ## 3l. Kısa vade: günlük mum, 1s ve 4s kaldırıldı (15 Ara 2026, erdem: "günlük kısmı kapansın haftalık ve aylık gelsin")
-- ABD ile aynı yapı (Motor ABD 135 · Kısa Vade): 'gunluk' anahtarı artık GÜNLÜK MUM kurulumu (yön haftalık, min R/R 2,0, hedef ≥ %10), 10 iş günü, kırılım kapanışında AL (takip.HEMEN). Arayüzde "Haftalık" adıyla.
-  'haftalik' (4 saatlik) boş gelir. Kriptoda "Geri çekilme" bu pencerede de çıkarılır (aylıktaki gibi). Açık eski takip kayıtları süreleri dolana kadar sürer.
+- ABD ile aynı anahtar düzeni (Motor ABD 81a3f9b, Tasarım 38c1f41): kısa vade 'haftalik' anahtarında, GÜNLÜK MUM (yön haftalık, min R/R 2,0, hedef ≥ %10), 10 iş günü, kırılım kapanışında AL (takip kv kaydı).
+  'gunluk' boş gelir; eski gunluk takip kayıtları takip.py'de haftalik'e taşınır (w_eski). pazar.py test.haftalik.mum='günlük' (arayüz KV bayrağı) + sınama kartı: BIST Ara 2023–Ara 2026 5.855 kurulum +0,19R, %39 kazanan; kripto 650 kurulum +0,17R. Kriptoda "Geri çekilme" bu pencerede de çıkarılır (aylıktaki gibi). Açık eski takip kayıtları süreleri dolana kadar sürer.
 - Sınama (engine/arastirma/bk_tf_sinama.py; son ~2 yıl, saatlik verinin olduğu dönem; takip.degerlendir; 12.436 kurulum):
   BIST: 1 saatlik (eski günlük) +0,15R / işlem başı %+0,49 · 4 saatlik (eski haftalık) +0,12R / %+0,49 · günlük mum kapanışta AL +0,14R / %+1,88 (6 yarıyılın 4'ünde 4s'ten önde; stop geniş olduğu için % getiri 4 kat).
   Kripto (yalnız 2025–26): 1 saatlik −0,05R · 4 saatlik −0,06R / %−0,47 · günlük mum +0,01R / %−0,46 → kısa vade kriptoda zayıf; günlük mum daha kötü değil, tek kural için geçildi.
 - Düzeltme: piyasa2.py SAATLIK_DOSYA pazar başına ayrı (ABD'nin saatlik AL kayıtları BIST/kripto takip defterine karışabiliyordu).
-- Tasarım'a: BIST/kripto'da da 'gunluk' = günlük mum, 10 gün (ABD ile aynı metinler: WACK 'gunluk' "1 saatlik grafikte" yazıyor, düzeltilmeli); 'haftalik' sekmesi boş, gizlenebilir.
+- Tasarım'a: değişiklik gerekmez (38c1f41 trade_test.pencere.haftalik.mum==='günlük' ile çalışıyor).
