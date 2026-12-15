@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 134 · Bildirim Çevirisi (2026-12-15)
+- **EN modu:** Portföy'deki bildirim sayacı ve Bildirimler sayfası tamamen İngilizce (gün başlıkları, filtreler, not). Yalnız arayüz.
+
 ## 133 · Bildirim Zili (2026-12-15)
 - **Üst çubuk:** ⚙ yanında 🔔 zil ve okunmamış bildirim sayısı; her ekrandan Bildirimler sayfası açılır. Portföy'deki bağlantı duruyor. Yalnız arayüz.
 
