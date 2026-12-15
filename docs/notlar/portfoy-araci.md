@@ -9,7 +9,7 @@ Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel pro
 - `docs/portfoy-araci.js`: `window.paHTML()` ve `window.paBind()`, görünüm adı `arac`. 5 soru, dağılım, geçmiş rakamlar, uyarılar ve "ne alacaksın" listesi (adet + tutar) var. Cevaplar ve para yalnız localStorage `pa` anahtarında tutulur.
   - Kural: hisse payı = min(süre, düşüş). Süre <1/1-3/3-5/5-10/10+ yıl → %20/40/60/80/100. Düşüş %10/20/30/40+ → %20/60/80/100.
   - ABD: kalanın %90'ı IEF, %10'u SGOV. Kural "Çık" derse hisse payı IEF'e gider.
-  - BIST: hisse payı %40/60/80, kalanı altın.
+  - BIST: herkese %40 hisse / %60 altın (erdem kararı 15 Ara 17:17 TR: 2005-2026'da en çok kazandıran karışım, yıllık %26,4, en büyük düşüş −%28).
   - Hisseler Uzun vade listesi sırasıyla, seçilen alanlarda, eşit tutarda, en çok 10 tane (ABD'de hisse başına en az 500 $, BIST'te 10.000 ₺). Artan para, tutarı en düşük hisseye birer adet eklenerek dağıtılır, kalanı nakde/altına gider.
   - Uyarılar: geçmiş en büyük düşüş kullanıcının sınırını aşıyorsa uyarır, beklenti karşılanmıyorsa uyarır, Ocak'ta dengeleme hatırlatır, kaldıraçlı ETF eklenmez.
   - "Hisseleri Portföyüme ekle": Portföy'e `kind:'uzun'` kaydı yazar (`suggest(t,'uzun')` seviyeleri, yoksa listedeki stop ve kademe). Portföy'de zaten olan hisseyi atlar, sonra `syncPF(true)` çağırır.
@@ -19,7 +19,6 @@ Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel pro
 - Tasarım: sekme ve kanca (aşağıda).
 - Koordinatör: run_all.sh satırı, bot commit listesi, sw.js SHELL listesi (aşağıda).
 - Bildirim: kural "Çık" olduğunda ve Ocak dengelemesinde bildirim gönderilmiyor; şimdilik yalnız sayfada gösteriliyor. İstenirse Portföy kolu yapar (aşağıdaki not).
-- BIST'te %40 hisse / %60 altın karışımı, %60 ve %80 hisseli karışımlardan daha çok getirdi (%26,4'e karşı %23,5 ve %19,8; en büyük düşüş −%28, −%25 ve −%41). Onaylanan kural risk cevabına göre %40/60/80 kullanıyor. Bu karar erdem'e soruldu.
 - Hisse sepetinin (uzun vade listesi, eşit ağırlık) kendi geçmiş getirisi ölçülmedi; ekranda gösterilen rakamlar S&P fonu + tahvil karışımına ait ve ekranda böyle yazıyor.
 
 ## Diğer kollara notlar
