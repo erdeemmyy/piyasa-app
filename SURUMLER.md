@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 131 · Risk Etiketi (2026-12-15)
+- **Motor (ABD), erdem'in kararı ("Gizle, risk etiketi göster"):** her kurulumda risk seviyesi (Düşük/Orta/Yüksek/Çok yüksek) ve nedeni (stop olursa kayıp %, kaldıraç ve erime, ters ETF, küçük şirket/zarar/oynaklık). Liste puanı sınamada sıralama yapmadığı için gizlenecek. Arayüz kısmı Tasarım'dan gelecek; veriler gece analizinden sonra dolar.
+
 ## 130 · Bildirimler (2026-12-15)
 - **Bildirimler sayfası:** son 14 günün kırılımları (güne ve pencereye göre gruplu, uzun gruplar katlanır) ve portföy/fiyat alarmları tek yerde; satıra dokununca hisse açılır. Portföy sayfasının üstünde "🔔 Bildirimler · N yeni" bağlantısı.
 - Telefon ve ntfy bildirimine dokununca ilgili hisse (birden çok kırılımda Bildirimler sayfası) açılır.
