@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 139 · Hacim Göstergesi (2026-12-15)
+- **ABD listeleri ve Özet:** kurulumlar hacim oranına göre sıralanır (veri yoksa eski puan); trade satırında "Hacim 2,1×" bilgisi. BIST/kripto değişmedi. Yalnız arayüz; gece analizinden sonra dolar.
+
 ## 138 · Hacim Sırası (2026-12-15)
 - **Motor (ABD):** listeler eski puana göre değil, kırılım günü hacminin 20 günlük ortalamaya oranına göre sıralanıyor. Sınama 1990–2026: her gün en hacimli 3 kurulum dört on yılın hepsinde ortalamayı geçti (10 gün +0,01…+0,08R, 40 gün +0,02…+0,12R); eski puan her on yılda eksi. Gece analizinden sonra görünür; arayüzdeki sıralama Tasarım'dan gelecek.
 
