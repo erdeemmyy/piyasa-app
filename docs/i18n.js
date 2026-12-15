@@ -76,7 +76,7 @@ const P=[['Kurulum günlük grafikte bulunur; kırılım günün kapanışında 
 ['mum kapanışı ile teyit bekle.','wait for a candle close to confirm.'],['Tetik bekliyor','Waiting for trigger'],['Tetik','Trigger'],['uzakta','away'],
 ['üstünde mum kapanışı gelirse al.','buy on a candle close above.'],['altında mum kapanışı gelirse short aç.','short on a candle close below.'],
 ['geçildi; mum kapanışı','crossed; valid if the candle closes'],['üstünde kalırsa geçerli.','above it.'],['altında kalırsa geçerli.','below it.'],
-['görüldü: yarısını kapat, stopu girişe','reached: close half, move stop to entry'],['çek.',''],['görüldü: kalan pozisyonu kapat.','reached: close the rest.'],
+['görüldü: yarısını sat; kalan için stop yerinde','reached: sell half; stop stays in place for the rest'],['hedef H2','target T2'],['çek.',''],['görüldü: kalan pozisyonu kapat.','reached: close the rest.'],
 ['altında: pozisyonu kapat.','below: close the position.'],['üstünde: pozisyonu kapat.','above: close the position.'],
 ['Geri çekilme','Pullback'],['Tepki satışı','Bounce short'],['Kırılım','Breakout'],
 ['TETİKLENDİ – AL','TRIGGERED – BUY'],['TETİKLENDİ – SHORT','TRIGGERED – SHORT'],['H1 – yarı kâr al','T1 – take half profit'],['H1 – yarı kâr','T1 – half profit'],['HEDEF 2','TARGET 2'],['HEDEF 1','TARGET 1'],

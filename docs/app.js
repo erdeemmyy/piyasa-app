@@ -52,7 +52,7 @@ function tradeStatus(s,p){const L=s.side==='LONG',E=s.entry,band=Math.max(0.35*s
   if(s.izleme)return['İZLEME',LN('SPY 200 günlük ortalamanın üstünde: sınamada günlük kurulumlar bu piyasada zarar etti, AL verilmez. Seviyeler yalnız bilgi için.','SPY is above its 200-day average: in testing, daily setups lost money in this market, so no BUY is given. Levels are for information only.'),'var(--mute)'];
   if(L?p<=s.stop:p>=s.stop)return['STOP',`Stop (${fmt(s.stop)}) ${L?'altında':'üstünde'}: pozisyonu kapat.`,R_];
   if(L?p>=s.t2:p<=s.t2)return['HEDEF 2',`H2 (${fmt(s.t2)}) görüldü: kalan pozisyonu kapat.`,G];
-  if(L?p>=s.t1:p<=s.t1)return['H1 – yarı kâr al',`H1 (${fmt(s.t1)}) görüldü: yarısını kapat, stopu girişe (${fmt(E)}) çek.`,G];
+  if(L?p>=s.t1:p<=s.t1)return['H1 – yarı kâr al',`H1 (${fmt(s.t1)}) görüldü: yarısını sat; kalan için stop yerinde (${fmt(s.stop)}), hedef H2 (${fmt(s.t2)}).`,G];
   if(s.pending){if(L?p>=E:p<=E)return[L?'TETİKLENDİ – AL':'TETİKLENDİ – SHORT',`Tetik ${fmt(E)} geçildi; mum kapanışı ${L?'üstünde':'altında'} kalırsa geçerli. Stop ${fmt(s.stop)}.`,L?G:R_];
     return['BEKLE',`Tetik ${fmt(E)} (${pr(E)} uzakta): ${L?'üstünde':'altında'} mum kapanışı gelirse ${L?'al':'short aç'}.`,O]}
   if(Math.abs(p-E)<=band)return[L?'AL':'SHORT AÇ',`Giriş bölgesinde (${fmt(E)}). Stop ${fmt(s.stop)}, H1 ${fmt(s.t1)}.`,L?G:R_];
@@ -996,7 +996,7 @@ function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,S0=x.stop0??x.stop,be=(
   if(be(x.stop,!L))return o('STOP',`Stop ${fmt(x.stop)} ${L?'altında':'üstünde'}: pozisyonu kapat.`,R_);
   if(be(x.t2,L))return o('HEDEF 2',`H2 ${fmt(x.t2)} görüldü: kalan pozisyonu kapat.`,G);
   const h1=be(x.t1,L)||(x.hit&&x.hit.t1);
-  if(h1){const ns=E!=null&&better(E)?E:null;return o('HEDEF 1',`H1 ${fmt(x.t1)} görüldü: yarısını sat, stopu girişe çek${ns?` (${fmt(E)})`:' (stop zaten girişte ya da üstünde)'}. Kalan için hedef H2 ${fmt(x.t2)}.`,G,ns)}
+  if(h1)return o('HEDEF 1',`H1 ${fmt(x.t1)} görüldü: yarısını sat; kalan için stop yerinde (${fmt(x.stop)}), hedef H2 ${fmt(x.t2)}.`,G);   /* Motor-ABD 15 Ara: H1'de stop girişe çekilmez (sınamada aylık +0,153 → +0,141R) */
   if(pfDerinStop(x)&&E!=null&&x.stop!=null){const sg=suggest(x.t,x.kind),ns=sg&&sg.stop!=null&&better(sg.stop)?sg.stop:null;
     return o('STOP UZAK',`Stop alış fiyatının ${pc&&`%${Math.abs((x.stop/E-1)*100).toFixed(1).replace('.',',')}`} ${L?'altında':'üstünde'}: bu, uzun vade kademeli alım planının stopu (en derin alım kademesinin altı). ${KIND[x.kind]} için ${ns?`önerilen stop ${fmt(ns)} (${esc(sg.src)}${sg.t1!=null?`, H1 ${fmt(sg.t1)}`:''}). Pozisyona dokun → “Analizden seviyeleri doldur”.`:'bu hisse için sınanmış trade seviyesi yok; kendi stopunu gir ya da amacı “Uzun vade” yap.'}`,'var(--o)',ns)}
   const z=(x.zones||[]).filter(v=>v!=null);let k=-1;z.forEach((a,i)=>{if(L?p<=a*1.005:p>=a*0.995)k=i});
