@@ -16,7 +16,7 @@
  },
  "modlar": {
   "saglam": {
-   "yillik": 26.4,
+   "yillik": 26.5,
    "en_buyuk_dusus": -21.2,
    "en_kotu_1y": 4.6,
    "mevduati_gecti_1y": 74.1,
@@ -62,7 +62,7 @@
    "mevduati_gecti_1y": 72.9,
    "mevduati_gecti_3y": 90.3,
    "mevduati_gecti_5y": 100.0,
-   "en_kotu_fark_5y": 3.9,
+   "en_kotu_fark_5y": 4.0,
    "agirlik": {
     "mevduat": 0,
     "altin": 0.3,
@@ -82,7 +82,7 @@
    "mevduati_gecti_1y": 79.3,
    "mevduati_gecti_3y": 90.7,
    "mevduati_gecti_5y": 100.0,
-   "en_kotu_fark_5y": 2.4,
+   "en_kotu_fark_5y": 2.5,
    "agirlik": {
     "mevduat": 0,
     "altin": 0.5,
@@ -92,7 +92,7 @@
    "alt": {
     "2005-2012": 19.2,
     "2013-2019": 26.9,
-    "2020-2026": 54.6
+    "2020-2026": 54.7
    }
   },
   "bist_altin": {
@@ -112,17 +112,17 @@
    "alt": {
     "2005-2012": 22.9,
     "2013-2019": 13.1,
-    "2020-2026": 50.3
+    "2020-2026": 50.4
    }
   },
   "agresif_abd": {
-   "yillik": 31.5,
+   "yillik": 31.6,
    "en_buyuk_dusus": -29.6,
    "en_kotu_1y": -4.7,
    "mevduati_gecti_1y": 79.3,
    "mevduati_gecti_3y": 88.5,
    "mevduati_gecti_5y": 100.0,
-   "en_kotu_fark_5y": 3.3,
+   "en_kotu_fark_5y": 3.4,
    "agirlik": {
     "mevduat": 0,
     "altin": 0.3,
@@ -132,11 +132,11 @@
    "alt": {
     "2005-2012": 19.4,
     "2013-2019": 24.9,
-    "2020-2026": 53.4
+    "2020-2026": 53.5
    }
   },
   "abd60_altin40": {
-   "yillik": 32.6,
+   "yillik": 32.7,
    "en_buyuk_dusus": -32.6,
    "en_kotu_1y": -8.2,
    "mevduati_gecti_1y": 79.3,
@@ -152,7 +152,47 @@
    "alt": {
     "2005-2012": 18.3,
     "2013-2019": 28.7,
-    "2020-2026": 54.5
+    "2020-2026": 54.6
+   }
+  },
+  "bist_saglam": {
+   "yillik": 24.6,
+   "en_buyuk_dusus": -16.4,
+   "en_kotu_1y": -5.9,
+   "mevduati_gecti_1y": 63.7,
+   "mevduati_gecti_3y": 79.3,
+   "mevduati_gecti_5y": 95.6,
+   "en_kotu_fark_5y": -1.3,
+   "agirlik": {
+    "mevduat": 0.4,
+    "altin": 0.3,
+    "abd": 0,
+    "bist": 0.3
+   },
+   "alt": {
+    "2005-2012": 18.9,
+    "2013-2019": 12.1,
+    "2020-2026": 45.2
+   }
+  },
+  "bist_dengeli": {
+   "yillik": 25.8,
+   "en_buyuk_dusus": -20.4,
+   "en_kotu_1y": -11.5,
+   "mevduati_gecti_1y": 63.3,
+   "mevduati_gecti_3y": 78.9,
+   "mevduati_gecti_5y": 95.1,
+   "en_kotu_fark_5y": -1.8,
+   "agirlik": {
+    "mevduat": 0.2,
+    "altin": 0.4,
+    "abd": 0,
+    "bist": 0.4
+   },
+   "alt": {
+    "2005-2012": 20.6,
+    "2013-2019": 12.1,
+    "2020-2026": 47.3
    }
   },
   "yalniz_bist": {
@@ -176,7 +216,7 @@
    }
   },
   "yalniz_altin": {
-   "yillik": 30.6,
+   "yillik": 30.7,
    "en_buyuk_dusus": -34.4,
    "en_kotu_1y": -19.9,
    "mevduati_gecti_1y": 72.1,
@@ -192,7 +232,7 @@
    "alt": {
     "2005-2012": 23.6,
     "2013-2019": 17.0,
-    "2020-2026": 54.4
+    "2020-2026": 54.6
    }
   },
   "yalniz_abd": {
