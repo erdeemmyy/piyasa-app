@@ -149,3 +149,18 @@ Eklenenler:
 ## 14 Ara 00:00 UTC · OI kaydı analizden ayrıldı
 - 13 Ara akşam iki Piyasa çalışmasında (49166054788, 49168086560) analiz sonundaki maxpain.py 106/106 hata verdi (Yahoo kısıtlaması; başta çalışan oneri.py sorunsuz: 12 öneri + 6 ucuz).
 - Çözüm: run_all.sh'tan maxpain satırı çıkarıldı; .github/workflows/opsiyon-oi.yml ayrı iş akışı (hafta içi 13:30 UTC = 16:30 TR, kendi eşzamanlılık grubu, bot olarak engine/opsiyon/veri/maxpain.csv.gz commit eder, 4 kez pull --rebase --autostash -X ours + push dener). maxpain.py artık oneri.opsiyonlar ile 429'da bekleyip yeniden deniyor ve ilk 3 hatayı yazdırıyor. Bulutta deneme: 224 satır, 0 hata.
+
+## 14 Ara 14:20 UTC · 117 · Opsiyon Fiyat Filtresi (erdem: 1 opsiyon fiyatı aralıkları 0-300 … 3000-5000, diğerleri)
+- "1 kontrat fiyatı" = alış (ask) × 100 hisse, $. Kartlarda "1 kontrat: X$" yazıyor.
+- oneri.py: adaylar tahmini kontrat fiyatına (0,4·S·σ·√T·100) göre aralıklara dağıtılıp sırayla denenir (en çok 48 geçerli, aralık başına 8); J['havuz'] her aralıktan en iyi 6 öneri, J['aralik'] sınırlar. Ana liste (Tümü) eskisi gibi en düşük riskli 12. Yahoo boş dönerse son havuz (T['son_havuz']). Ucuz grup 12'ye, bakılan 50'ye çıktı (Tümü'de ilk 6).
+- opsiyon.js: "1 kontrat fiyatı" düğmeleri (Tümü + 8 aralık, sayılarıyla; localStorage 'opsAr'), filtre bugünkü önerilere ve riskli ucuz bölüme uygulanır; boş aralıkta öneri olan aralıklar yazılır. TR/EN.
+- Not: ABD piyasası açılmadan (14:30 UTC öncesi) Yahoo'da bid 0 → kontrat_yok; gece analizinde sorun yok.
+
+## 14 Ara 20:25 UTC · 118 · Opsiyon Fiyat Aralığı (erdem: "min ve maks olarak gireyim")
+- Fiyat filtresi artık "En az $" / "En çok $" kutuları + Göster (Enter da çalışır); hazır aralık düğmeleri kaldı ve kutulara yazar. Boş kutu = sınırsız; min>max ise yer değiştirir. localStorage 'opsFiyat' {min,max} (eski 'opsAr' kullanılmıyor). Boş sonuçta en yakın alt/üst öneri fiyatı yazılır. Riskli ucuz bölüme de uygulanır.
+- oneri.py: havuz artık tüm geçerli adaylar (en çok 48; aday toplama aralık başına en çok 8), serbest aralıkta eksik kalmasın.
+
+## 14 Ara 21:30 UTC · Bilanço öncesi call + risk kategorileri + kısa metin (erdem: "bilançoda çok artabilecek hisseler de ekle, risklerine göre kategorize et puanla, çok açıklama yazma")
+- Sınama sina9_bilanco.py → veri/sonuc9.json (2.221 olay 2019-26; bilançodan önceki gün ~1 aylık call al, ertesi gün sat; BS + DoltHub IV, maliyet %10). Hiçbir seçim kârlı değil: hepsi −9,2/−5,0; geçmiş tepki ort>%2 −14/−10; ≥3 artı + 4 beat −13/−17; en iyisi ≥3 artı + teknik olumlu, %5 yukarı call: −0,9 / −4,2, kârla kapanan %42/%32. Hisse tepkisi seçimle öngörülemiyor.
+- erdem istediği için eklendi (en az kötü kural, sınama rakamı bölüm başında): oneri.py bilanco_grup(): teknik olumlu + son 4 bilanço tepkisinin ≥3'ü artı + bilanço 2-30 gün içinde; vadesi bilançodan ≥5 gün sonra, ~%5 yukarı call, aralık ≤%20; en çok 8; risk ≥8. Kâğıt takip tur 'bilanco', bilanço sonrası gün "sat" ve kapanır. J['bilanco'], J['bil_ist']. 14 Ara: bilanço sezonu dışında, 0 aday (bilançosu 30 gün içinde ve teknik olumlu tek hisse CCL).
+- opsiyon.js: risk kategorisi (puan 1-5 düşük, 6 orta, 7-8 yüksek, 9-10 çok yüksek; opsiyonlar arasında) kartta "Yüksek risk · 7/10" ve filtrede düğmeler (sayılarıyla, fiyat filtresiyle birlikte; localStorage 'opsFiyat' {min,max,risk}). Kartlar kısaldı (1 kontrat · başabaş · tek satır ek bilgi); uzun uyarı ve sınama metinleri "Açıklama" altında katlı (silinmedi). Yeni bölüm "Bilanço öncesi (kısa süreli)". APPV/sw değiştirilmedi (Koordinatör).

@@ -12,6 +12,7 @@ python news.py || echo "haber/analist alınamadı, önbellek kullanılıyor"
 python funds.py || echo "13F verisi alınamadı, önbellek kullanılıyor"
 pip install -q openpyxl scipy joblib 'scikit-learn==1.9.1' 2>/dev/null || pip install -q openpyxl scipy joblib scikit-learn 2>/dev/null || true   # dip/tepe modelleri scikit-learn 1.9.1 ile kaydedildi
 python yon.py $CUT || echo "piyasa yönü hesaplanamadı, önbellek kullanılıyor"
+(git fetch -q origin saatlik && git show origin/saatlik:saatlik.json > saatlik.tmp && mv saatlik.tmp saatlik.json) || { rm -f saatlik.tmp; echo "saatlik tarama sonucu alınamadı"; }   # gün içi AL'lar takibe (Motor-ABD saatlik.py)
 python app_build.py ../docs/data $CUT
 python mtf.py ../docs/data || echo "çoklu zaman dilimi verisi yazılamadı"
 python uzun_vade.py ../docs/data || echo "uzun vade (5-40 yıllık formasyon) verisi yazılamadı"

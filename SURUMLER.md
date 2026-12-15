@@ -12,6 +12,81 @@ Yatırım tavsiyesi değildir.
 
 
 
+
+
+## 133 · Bildirim Zili (2026-12-15)
+- **Üst çubuk:** ⚙ yanında 🔔 zil ve okunmamış bildirim sayısı; her ekrandan Bildirimler sayfası açılır. Portföy'deki bağlantı duruyor. Yalnız arayüz.
+
+## 132 · Risk Kutusu (2026-12-15)
+- **ABD listeleri:** puan kutusu yerine renkli risk kutusu (Düşük/Orta/Yüksek/Çok yüksek); satır altında "Risk: … · stop olursa kayıp % · kaldıraç". Özet, Takip ve hisse sayfasında da Puan yerine Risk. TR ve EN. BIST/kripto değişmedi. Risk verisi gece analizinden sonra dolar; o zamana kadar puan eskisi gibi görünür.
+
+## 131 · Risk Etiketi (2026-12-15)
+- **Motor (ABD), erdem'in kararı ("Gizle, risk etiketi göster"):** her kurulumda risk seviyesi (Düşük/Orta/Yüksek/Çok yüksek) ve nedeni (stop olursa kayıp %, kaldıraç ve erime, ters ETF, küçük şirket/zarar/oynaklık). Liste puanı sınamada sıralama yapmadığı için gizlenecek. Arayüz kısmı Tasarım'dan gelecek; veriler gece analizinden sonra dolar.
+
+## 130 · Bildirimler (2026-12-15)
+- **Bildirimler sayfası:** son 14 günün kırılımları (güne ve pencereye göre gruplu, uzun gruplar katlanır) ve portföy/fiyat alarmları tek yerde; satıra dokununca hisse açılır. Portföy sayfasının üstünde "🔔 Bildirimler · N yeni" bağlantısı.
+- Telefon ve ntfy bildirimine dokununca ilgili hisse (birden çok kırılımda Bildirimler sayfası) açılır.
+
+## 129 · İzleme Bandı (2026-12-14)
+- **Günlük pencere:** SPY 200 günlük ortalamanın üstündeyken günlük liste İZLEME rozeti ve açıklama bandıyla gösterilir (AL değil). Günlük tutma süresi 10 iş günü. "Bugün gün içi AL" bölümü saatlik taramanın sonuçlarını gösterir. Yalnız arayüz.
+
+## 128 · Gün İçi Bildirim (2026-12-14)
+- **Kırılım bildirimi:** saatlik taramada AL olan kurulumlar için de bildirim (uygulama açıkken 15 dakikada bir ve uygulamaya dönünce; kapalıyken ntfy). Aynı kurulum için gece ve gün içi 5 gün içinde tek bildirim. Liste boşken bildirim gitmez.
+
+## 127 · Günlük Kural (2026-12-14)
+- **Motor (ABD), erdem'in kararı:** günlük pencerede AL yalnız S&P 500 (SPY) 200 günlük ortalamanın altındayken; kapanışta hemen, 10 iş günü tutulur (sınama: SPY altında +0,29R, üstünde −0,03R). SPY üstündeyken günlük liste yalnız izleme, takibe girmez.
+- **Saatlik tarama:** ABD seansında saat başı günlük pencere taraması (yalnız SPY 200 altındayken AL üretir); gün içi AL'lar gece takibe eklenir.
+- Gece analizinden sonra görünür; arayüzdeki izleme görünümü Tasarım'dan gelecek.
+
+## 126 · Ters ETF Ayıklama (2026-12-14)
+- **Motor (ABD):** ters ETF'ler (−1x/−2x/−3x) aylık ETF listesinden çıktı (sınama 83 ETF, 2022–26: aylık ETF ortalaması +0,15R → +0,24R, iki dönemde de iyi). Kaldıraçlı ETF kurulumlarının gerekçesine "zamanla erime" notu eklendi. Gece analizinden sonra görünür.
+
+## 125 · Takip Metni (2026-12-14)
+- **Takip açıklaması:** BIST ve kriptoda da ABD ile aynı kural metni ("Ne zaman AL?" her piyasada; "teknik bozuldu" ifadesi kalktı). TR ve EN. Yalnız arayüz.
+
+## 124 · Sabit Takip (2026-12-14)
+- **Takip (ABD):** AL anı: aylık pencerede kırılım günün kapanışında hemen AL; günlük/haftalıkta kırılımdan sonra fiyat giriş seviyesine dönünce AL (sınama: +0,227R → +0,251R). Stop açılışta boşlukla geçilirse çıkış açılış fiyatından sayılır.
+- **Takip (BIST, kripto):** ABD ile aynı tek kurala geçti; "teknik bozuldu" çıkışı kalktı, günlük pencere de takipte (sınama 120 varlık, 2017–2025: dört durumun dördünde önde, BIST aylık +0,31R → +0,37R).
+- **Arayüz:** takip açıklamasında "Ne zaman AL?" kuralı. Gece analizinden sonra görünür.
+
+## 123 · Bilanço Opsiyonu (2026-12-14)
+- **Opsiyon:** yeni "Bilanço öncesi (kısa süreli)" bölümü: teknik olumlu, son 4 bilançonun en az 3'ünde yükselmiş ve bilançosu 30 gün içinde olan hisselerde ~%5 yukarı call; bilanço ertesi günü satılır. Sınamada avantaj kanıtlanmadı (2.221 bilanço: −%0,9 / −%4,2), bölüm başında bu yazar; erdem'in isteğiyle eklendi.
+- Her öneride risk kategorisi ve puanı (1–5 düşük, 6 orta, 7–8 yüksek, 9–10 çok yüksek) ve risk düğmeleri; kartlar kısaldı, uzun metin "Açıklama" altında.
+
+## 122 · Takip Rozeti (2026-12-14)
+- **İşlemler:** günlük pencerede de Takip sekmesi. Takip satırında BEKLE / AL / TUT rozeti, "giriş bugün" notu, tek cümlelik tavsiye; stop, H1, H2 yanında girişe göre %. Liste kartında "Takip: AL/TUT/BEKLE" etiketi.
+- ABD takip açıklaması yeni kurala göre güncellendi; EN modda takip ve giriş ekranı çevirileri düzeltildi. Yalnız arayüz; günlük takip verisi gece analizinden sonra gelir.
+
+## 121 · Kırılım Bildirimi (2026-12-14)
+- **Bildirim:** gün sonu analizinde girişi gerçekleşen (BEKLE → AL) takip kurulumları için pencere başına tek bildirim (uygulama içi; uygulama kapalıyken ntfy). Ayarlar'da "Kırılım bildirimi" ile kapatılabilir.
+- **Portföye ekle:** takipte girişi olmuş hissede giriş, stop ve hedefler takipteki seviyelerle dolar.
+- Alarm mesajlarında Türkçe sayı biçimi (1.234,56).
+
+## 120 · Takip Kuralı (2026-12-14)
+- **Motor (ABD):** işlem takibi tek kurala geçti. Günlük kurulumlar da takibe girer (3 iş günü; haftalık 10, aylık 40). Kurulum ertesi gün listeden düşse de süresi dolana kadar takipte kalır. Her kayıtta durum: BEKLE (giriş gelmedi), AL (giriş bugün geldi), TUT (pozisyon açık), KAPANDI. Giriş gelmiş kayıt BEKLE'ye dönmez.
+- "Teknik bozuldu" çıkışı ABD'de kaldırıldı; tek çıkış stop. Sınama: aylık işlem başına +0,20R → +0,26R, haftalık +0,07R → +0,10R. BIST/kripto eski kuralla devam eder.
+- Gece analizinden sonra görünür.
+
+## 119 · Davetle Giriş (2026-12-14)
+- **Üyelik:** davet linkine dokununca yalnız "Ad soyad" yazıp "Gir"e basılır; e-posta, telefon ve onay kutusu kalktı. Eski e-postalı üyeler "Giriş yap" ile devam eder. iPhone Safari'de linkle açılınca "Ana Ekrana Ekle" yönergesi ve "Kodu kopyala" düğmesi çıkar. Davet linki yine tek kullanımlık ve 10 dakikalık. Yalnız arayüz.
+
+## 118 · Opsiyon Fiyat Aralığı (2026-12-14)
+- **İşlemler → Opsiyon:** 1 kontrat fiyatı için "En az $" ve "En çok $" kutuları + Göster düğmesi; boş kutu sınırsız. Hazır aralık düğmeleri kutuları doldurur, Tümü temizler. Riskli ucuz bölüme de uygulanır; aralıkta öneri yoksa en yakın fiyatlar yazılır.
+- **Motor:** filtre için tüm geçerli adaylar listeye girer (en çok 48). Liste gece analizinden sonra dolar.
+
+## 117 · Opsiyon Fiyat Filtresi (2026-12-14)
+- **İşlemler → Opsiyon:** "1 kontrat fiyatı" düğmeleri (Tümü, 0–300, 300–500, 500–1.000, 1.000–1.500, 1.500–2.000, 2.000–3.000, 3.000–5.000, 5.000$ üstü); her düğmede öneri sayısı. Seçim bugünkü önerilere ve riskli ucuz bölüme uygulanır; kartta "1 kontrat: X$" yazar; boş aralıkta öneri olan aralıklar gösterilir.
+- **Motor:** öneri adayları fiyat aralıklarına dağıtılarak aranıyor (aralık başına en çok 6). Liste analizden sonra dolar.
+
+## 116 · Geniş Grafik (2026-12-14)
+- **Gelişmiş grafik:** çok gösterge açıkken alt bölmeler ana grafiği artık sıkıştırmıyor; fiyat grafiği yüksekliğin yarısından fazlasını (~%55) koruyor. 1–3 göstergede değişiklik yok. Yalnız arayüz.
+
+## 115 · Gösterge Rehberi (2026-12-14)
+- **Gelişmiş grafik:** 37 göstergenin hepsinde ⓘ ile açılan kısa kart: "Ne gösterir?" ve "Nasıl bakılır?" (TR/EN), altında "tek başına al-sat sinyali değildir" notu. Bölme değerleri ve sağ eksen kısaltılmış (50,45M gibi). AVP göstergesinin hep 0 çıkması düzeltildi. Yalnız arayüz.
+
+## 114 · Bölmeler (2026-12-14)
+- **Gelişmiş grafik:** Eklenen gösterge bölmeleri en altta; boyları gösterge sayısına göre ayarlanıyor ve toplamı ekranın en çok %45'i, ana grafik en az %55 kalıyor. Araç çubuğunda ⇕ "Bölmeler/İnce" düğmesi; bölme çizgisi sürüklenebiliyor. Hiçbir gösterge eksilmedi. İngilizcede mesai dışı etiketi düzeltildi. Yalnız arayüz.
+
 ## 113 · Temiz Haber (2026-12-14)
 - **Kripto haberleri:** Kriptoda artık süzülmüş haberler var: yalnız güvenilir yayıncılar (Google Haberler, TR + EN); dolandırıcılık, ön satış, fiyat tahmini ve sponsorlu içerik eleniyor. Haberler sayfasında kriptoda "Coinler" sekmesi; süzgeçsiz canlı haber eklenmiyor. Yeni analizle dolar.
 

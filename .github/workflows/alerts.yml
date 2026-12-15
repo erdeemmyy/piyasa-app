@@ -40,7 +40,12 @@ jobs:
         env:
           PORTFOLIO: ${{ secrets.PORTFOLIO }}
           STATE: .alarm_state.json
-        run: python engine/alerts.py
+        # kırılım bildirimi: gün sonu özeti (GitHub Pages) + seans içi saatlik tarama ('saatlik' dalı)
+        run: |
+          export APP_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
+          export SUMMARY_URL="${APP_URL}data/summary.json"
+          export SAATLIK_URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/saatlik/saatlik.json"
+          python engine/alerts.py
       - name: Alarm durumunu kaydet
         if: always() && hashFiles('.alarm_state.json') != ''
         uses: actions/cache/save@v4
