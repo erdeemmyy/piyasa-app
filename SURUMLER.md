@@ -14,6 +14,12 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 148 · Basit Mod (2026-12-15)
+- **Basit | Uzman görünümü (erdem'in onayı):** yeni kullanıcı Basit görünümle başlar (sade ana sayfa, Aldıklarım, arama), mevcut kullanıcılar Uzman'da kalır; üstteki düğmeyle geçilir.
+- **Hata düzeltme:** Analiz ekranında aramadan hisse seçince hisse değişmiyor, liste ve klavye açık kalıyordu; düzeldi.
+- **Metin:** 1. hedefte "yarısını sat, stop yerinde" (sınanmış kural); "stopu girişe çek" ifadesi her yerden kalktı.
+- BIST/kriptoda Opsiyon her yerden kalktı; Ayarlar'da boş başlık gizli.
+
 ## 147 · Net Durum (2026-12-15)
 - **Portföy:** her pozisyonun durumu motorun takip kuralıyla aynı: 1. hedefte "Yarısını sat · kalanı tut" (stop yerinde); stop yalnız hedefte devam ya da süre sonunda kârdayken yükselir. Sınanmamış eski stop yükseltme kuralları kaldırıldı.
 - **Bildirim:** durum değişince bir kez (uygulamada, Bildirimler sayfasında ve arka plan bildiriminde aynı metin). TR ve EN.
