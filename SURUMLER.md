@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 149 · Portföy Aracı (2026-12-15)
+- **Yeni: Portföy oluşturma aracı (erdem'in onayı "Evet, taslaktaki gibi kur"):** alt menüde "Araç" sekmesi; kişiye özel portföy önerisi. Veri gece analizinden sonra dolar.
+- **Sekme düzeni A (erdem'in kararı):** alt menü Özet · İşlemler · Uzun vade · Portföy · Araç · Daha fazla (Analiz, Haberler, Analist, Ayarlar). Ayarlar'daki Sayfalar kalktı; Basit modda Daha fazla'da "Portföy oluştur".
+
 ## 148 · Basit Mod (2026-12-15)
 - **Basit | Uzman görünümü (erdem'in onayı):** yeni kullanıcı Basit görünümle başlar (sade ana sayfa, Aldıklarım, arama), mevcut kullanıcılar Uzman'da kalır; üstteki düğmeyle geçilir.
 - **Hata düzeltme:** Analiz ekranında aramadan hisse seçince hisse değişmiyor, liste ve klavye açık kalıyordu; düzeldi.
