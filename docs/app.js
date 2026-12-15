@@ -953,8 +953,6 @@ function suggest(t,kind){const r=ALL[t],inWin=w=>{const d=S.trades[w];return [..
   if(kind==='uzun')return lt();
   const tk=w=>(((S.takip||{})[w]||{}).acik||[]).find(k=>k.t===t&&k.giris!=null&&!['h2','stop','h1stop','iptal','sure','tetiklenmedi','bozuldu'].includes(k.durum)),
     tko=(k,w)=>({side:k.side,stop:k.stop2??k.stop,t1:k.t1,t2:k.t2,zones:[],entry:k.giris,src:`${WIN[w].t} takibi: kırılım ${tkG(k.giris_t)}`});
-  const sa=((kirSaat&&kirSaat.j&&kirSaat.j.al)||[]).find(k=>k.t===t);   // seans içi AL (gece takibe girmeden önce)
-  if(sa&&(kind==='gunluk'||kind==='serbest'))return{side:sa.side||'LONG',stop:sa.stop,t1:sa.t1,t2:sa.t2,zones:[],entry:sa.entry,src:'Günlük trade: gün içi kırılım '+(sa.sinyal_saat||'')};
   if(WIN[kind]){const k=tk(kind);if(k)return tko(k,kind);const s=inWin(kind);if(s)return set(s,WIN[kind].t+' kurulumu')}
   if(kind==='serbest')for(const w of ['gunluk','haftalik','aylik']){const k=tk(w);if(k)return tko(k,w)}
   for(const w of ['gunluk','haftalik','aylik']){const s=inWin(w);if(s)return set(s,WIN[w].t+' kurulumu'+(WIN[kind]?` (${WIN[kind].t.toLocaleLowerCase('tr-TR')} listesinde yok)`:''))}
@@ -963,8 +961,7 @@ function suggest(t,kind){const r=ALL[t],inWin=w=>{const d=S.trades[w];return [..
 // Eski sürümde trade/serbest pozisyonlara uzun vade kademe stopu yazılıyordu: bunu tanı
 const pfDerinStop=x=>x.kind!=='uzun'&&/kademeli/i.test(x.src||'')&&(x.srcStop==null||x.stop===x.srcStop);   // elle değiştirilmiş stop işaretlenmez
 function guessKind(t){if(detail?.kind==='trade'&&detail.t===t)return detail.w;
-  for(const w of ['gunluk','haftalik','aylik'])if((((S.takip||{})[w]||{}).acik||[]).some(k=>k.t===t&&k.giris!=null))return w;
-  if(((kirSaat&&kirSaat.j&&kirSaat.j.al)||[]).some(k=>k.t===t))return'gunluk';   // takipte girişi olmuş kurulum
+  for(const w of ['gunluk','haftalik','aylik'])if((((S.takip||{})[w]||{}).acik||[]).some(k=>k.t===t&&k.giris!=null))return w;   // takipte girişi olmuş kurulum
   if(S.longterm.members.some(m=>m.t===t))return'uzun';
   for(const w of ['gunluk','haftalik','aylik']){const d=S.trades[w];if([...d.long,...d.short,...d.etf].some(x=>x.t===t))return w}return'serbest'}
 function pfNew(t,kind){t=(t||'').toUpperCase();kind=kind||(t?guessKind(t):'serbest');const sg=t?suggest(t,kind):null;
@@ -1009,20 +1006,24 @@ function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,S0=x.stop0??x.stop,be=(
   return o('TUT',(r!=null?`Az kârda (${rs}${pc}). `:'')+(parts.join(' · ')||'Seviye girilmemiş: düzenleyip stop/hedef ekle.'),Gr)}
 // Seviyenin kullanıcının KENDİ alış fiyatına göre kâr/zarar oranı (SHORT'ta ters): " +%4,6"
 function pfKp(x,v){if(!x.entry||v==null)return'';const k=(x.side==='SHORT'?1-v/x.entry:v/x.entry-1)*100;return ` <small class="${k>=0?'up':'dn'}">${k>=0?'+':'−'}%${Math.abs(k).toFixed(1).replace('.',',')}</small>`}
-// Kırılım bildirimi (BEKLE → AL): gün sonu (summary.takip.tetiklenen, Motor-ABD takip.py) + seans içi saatlik tarama ('saatlik' dalı, saatlik.json al).
-// Aynı hisse + pencere + yön için 5 gün içinde tek bildirim (gece ve gün içi aynı kurulum iki kez gelmez); liste boşsa bildirim yok.
-let kirSaat=null;
-async function kirilimKontrol(){try{if(!store.get('kirilim',true)||!S)return;
-  if(!kirSaat||Date.now()-kirSaat.ts>10*60e3){try{const r=await fetch(`https://raw.githubusercontent.com/${REPO}/saatlik/saatlik.json?`+Date.now(),{cache:'no-store'});kirSaat={ts:Date.now(),j:r.ok?await r.json():{}}}catch(e){kirSaat={ts:Date.now(),j:{}}}}
-  const SJ=kirSaat.j||{},T=[...(((S.takip||{}).tetiklenen)||[]).map(k=>({w:k.w,t:k.t,side:k.side,giris:k.giris,stop:k.stop,t1:k.t1,gi:false})),
-    ...((SJ.al)||[]).filter(k=>!SJ.gun||k.sinyal===SJ.gun).map(k=>({w:k.w||'gunluk',t:k.t,side:k.side||'LONG',giris:k.entry,stop:k.stop,t1:k.t1,gi:true}))].filter(k=>k.t&&k.giris!=null);
-  if(!T.length)return;const seen=store.get('kirSeen2',{}),now=Date.now();Object.keys(seen).forEach(k=>{if(now-seen[k]>5*864e5)delete seen[k]});
-  const yeni=[],ks=new Set();T.forEach(k=>{const key=k.w+'|'+k.t+'|'+k.side;if(seen[key]||ks.has(key))return;ks.add(key);yeni.push(k)});if(!yeni.length)return;
-  yeni.forEach(k=>seen[k.w+'|'+k.t+'|'+k.side]=now);store.set('kirSeen2',seen);
-  const sat=k=>`${pfAd(k.t)} ${k.side==='SHORT'?'SHORT':'AL'} · giriş ${fmt(k.giris)} · stop ${fmt(k.stop)} · H1 ${fmt(k.t1)}`;
-  ['gunluk','haftalik','aylik'].forEach(w=>{const L=yeni.filter(k=>k.w===w);if(!L.length)return;const gi=L.every(k=>k.gi)?' (gün içi)':'';
-    if(L.length===1)notify(`${pfAd(L[0].t)} · ${WIN[w].t}: kırılım${gi}`,sat(L[0]),'kir'+w+L[0].t,`./#t=${encodeURIComponent(L[0].t)}&w=${w}`);
-    else notify(`${WIN[w].t}: ${L.length} kırılım${gi}`,L.slice(0,6).map(sat).join('\n')+(L.length>6?`\n+${L.length-6} daha · Bildirimler`:''),'kir'+w,'./#bildirim')})}catch(e){}}
+// Takip bildirimleri (gün sonu, Motor-ABD takip.py):
+// - kırılım: summary.takip.tetiklenen (BEKLE → AL)
+// - hedefte devam: summary.takip.guncellenen (H2 aşıldı, ivme sürüyor: stop yükseltildi, takip uzadı; durum 'devam')
+// Her olay bir kez (aynı hisse + pencere + yön için 5 gün; devamda yeni stop seviyesi başına); liste boşsa bildirim yok.
+async function kirilimKontrol(){try{if(!store.get('kirilim',true)||!S)return;const TK=S.takip||{};
+  const T=(TK.tetiklenen||[]).map(k=>({w:k.w,t:k.t,side:k.side,giris:k.giris,stop:k.stop,t1:k.t1})).filter(k=>k.t&&k.giris!=null);
+  const D=(TK.guncellenen||[]).filter(k=>k.t&&k.stop!=null);if(!T.length&&!D.length)return;
+  const seen=store.get('kirSeen2',{}),now=Date.now();Object.keys(seen).forEach(k=>{if(now-seen[k]>5*864e5)delete seen[k]});
+  const yeni=[],ks=new Set();T.forEach(k=>{const key=k.w+'|'+k.t+'|'+k.side;if(seen[key]||ks.has(key))return;ks.add(key);yeni.push(k)});
+  const devam=D.filter(k=>{const key='d|'+k.w+'|'+k.t+'|'+k.stop;if(seen[key]||ks.has(key))return false;ks.add(key);return true});
+  ks.forEach(k=>seen[k]=now);store.set('kirSeen2',seen);
+  const sat=k=>`${pfAd(k.t)} ${k.side==='SHORT'?'SHORT':'AL'} · ${bL('giriş','entry')} ${fmt(k.giris)} · stop ${fmt(k.stop)} · H1 ${fmt(k.t1)}`,
+    dsat=k=>`${pfAd(k.t)} · ${bL('H2 aşıldı, stop','T2 passed, stop raised to')} ${fmt(k.stop)}${bL('’e yükseldi',' ')}${k.bitis?` · ${bL('takip','tracked until')} ${tkG(k.bitis)}${bL('’e uzadı','')}`:''}`;
+  ['gunluk','haftalik','aylik'].forEach(w=>{const L=yeni.filter(k=>k.w===w),M=devam.filter(k=>k.w===w);
+    if(L.length===1)notify(`${pfAd(L[0].t)} · ${WIN[w].t}: ${bL('kırılım','breakout')}`,sat(L[0]),'kir'+w+L[0].t,`./#t=${encodeURIComponent(L[0].t)}&w=${w}`);
+    else if(L.length)notify(`${WIN[w].t}: ${L.length} ${bL('kırılım','breakouts')}`,L.slice(0,6).map(sat).join('\n')+(L.length>6?`\n+${L.length-6} ${bL('daha · Bildirimler','more · Notifications')}`:''),'kir'+w,'./#bildirim');
+    if(M.length===1)notify(`${pfAd(M[0].t)} · ${WIN[w].t}: ${bL('hedefte devam','running past target')}`,dsat(M[0]),'dev'+w+M[0].t,`./#t=${encodeURIComponent(M[0].t)}&w=${w}`);
+    else if(M.length)notify(`${WIN[w].t}: ${M.length} ${bL('hedefte devam','running past target')}`,M.slice(0,6).map(dsat).join('\n'),'dev'+w,'./#bildirim')})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kirilimKontrol()});setInterval(()=>{if(!document.hidden)kirilimKontrol()},15*60e3);
 // ---------- bildirimler sayfası ----------
 // Kırılımlar veriden türetilir (takip kayıtları + seans içi saatlik AL), böylece uygulama açılmasa da liste eksiksizdir;
@@ -1032,8 +1033,6 @@ function bldEkle(o){const L=store.get('bldLog',[]);L.unshift({ts:Date.now(),...o
 function bldKir(){const out=[],var_=new Set(),sin=Date.now()-BLD_GUN*864e5,T=(S&&S.takip)||{};
   ['gunluk','haftalik','aylik'].forEach(w=>{const X=T[w]||{};[...(X.acik||[]),...(X.gecmis||[])].forEach(k=>{if(!k.giris_t||k.giris==null)return;const ts=new Date(k.giris_t+'T21:00:00Z').getTime();if(ts<sin)return;
     const key=w+k.t+k.side;if(var_.has(key))return;var_.add(key);out.push({tip:'kir',ts,gun:k.giris_t,w,t:k.t,side:k.side,name:k.name,giris:k.giris,stop:k.stop2??k.stop,t1:k.t1,t2:k.t2,durum:k.durum,tav:k.tavsiye})})});
-  const SJ=(typeof kirSaat!=='undefined'&&kirSaat&&kirSaat.j)||{};(SJ.al||[]).forEach(k=>{const w=k.w||'gunluk',key=w+k.t+(k.side||'LONG');if(var_.has(key))return;var_.add(key);
-    out.push({tip:'kir',ts:Date.now(),gun:k.sinyal||SJ.gun,w,t:k.t,side:k.side||'LONG',giris:k.entry,stop:k.stop,t1:k.t1,t2:k.t2,gi:k.sinyal_saat||true,tav:'AL'})});
   return out}
 function bldYeni(){const o=store.get('bldOkundu',0);return bldKir().filter(x=>x.ts>o).length+store.get('bldLog',[]).filter(x=>x.ts>o).length}
 // Üst çubuktaki zil: her ekrandan Bildirimler; okunmamış sayısı rozet
@@ -1044,8 +1043,8 @@ let bldF=store.get('bldF','tum'),bldAcik={};
 function bldHTML(){const K=bldKir(),P=store.get('bldLog',[]).filter(x=>x.ts>Date.now()-30*864e5),ok=store.get('bldOkundu',0),EN=(typeof LANG!=='undefined'&&LANG==='en');
   setTimeout(()=>{store.set('bldOkundu',Date.now());bellUp()},1500);
   const gunAd=g=>{const d=new Date(g+'T12:00:00');return d.toLocaleDateString(LOC,{day:'2-digit',month:'2-digit',weekday:'long'})};
-  const TAV={AL:['AL','var(--g)'],TUT:['TUT','var(--b)'],BEKLE:['BEKLE','var(--o)'],KAPANDI:['KAPANDI','var(--mute)']};
-  const kRow=x=>{const p=price(x.t),L=x.side!=='SHORT',r=p&&x.giris?((L?p/x.giris-1:x.giris/p-1)*100):null,[ta,tc]=TAV[x.tav]||(x.durum&&TKD[x.durum]?[TKD[x.durum][0],TKD[x.durum][1]]:['AL','var(--g)']);
+  const TAV={AL:['AL','var(--g)'],TUT:['TUT','var(--b)'],BEKLE:['BEKLE','var(--o)'],KAPANDI:['KAPANDI','var(--mute)'],DEVAM:[bL('HEDEFTE DEVAM','RUNNING'),'var(--g)']};
+  const kRow=x=>{const p=price(x.t),L=x.side!=='SHORT',r=p&&x.giris?((L?p/x.giris-1:x.giris/p-1)*100):null,[ta,tc]=(x.durum==='devam'&&TAV.DEVAM)||TAV[x.tav]||(x.durum&&TKD[x.durum]?[TKD[x.durum][0],TKD[x.durum][1]]:['AL','var(--g)']);
     return `<div class="row${x.ts>ok?' yeni':''}" data-bt="${esc(x.t)}" data-bw="${x.w}"><div class="tk"><b>${esc(pfAd(x.t))}</b>${pzTag(x.t)}${L?'':'<span class="side S">SHORT</span>'}<small>${x.gi?bL('gün içi','intraday')+(typeof x.gi==='string'?' '+esc(x.gi):''):bL('gün sonu','end of day')}</small></div>
     <div class="mid"><div class="act" style="color:${tc}">${ta}</div><div class="why">${bL('giriş','entry')} ${fmt(x.giris)} · stop ${fmt(x.stop)} · H1 ${fmt(x.t1)}</div></div><div class="px"><b>${p?fmt(p):''}</b>${r!=null?`<small class="${r>=0?'up':'dn'}">${pct(r)}</small>`:''}</div></div>`};
   const pRow=x=>`<div class="row${x.ts>ok?' yeni':''}" data-bt="${esc(x.t)}"><div class="tk"><b>${esc(pfAd(x.t))}</b>${pzTag(x.t)}<small>${new Date(x.ts).toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div><div class="mid"><div class="act">${esc(x.b)}</div><div class="why">${esc(x.m)}</div></div></div>`;

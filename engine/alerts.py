@@ -179,21 +179,18 @@ def _json(url):
 def kirilim(topic, cfg, st):
     """Kırılım bildirimi: BEKLE -> AL olan kurulumlar. İki kaynak:
     - gün sonu: yayımlanmış summary.json -> takip.tetiklenen (Motor-ABD takip.py)
-    - seans içi: 'saatlik' dalındaki saatlik.json -> al (o günün gün içi AL kayıtları, saatlik.py)
+    - hedefte devam: takip.guncellenen (H2 aşıldı, stop yükseltildi, takip uzadı)
     Aynı kurulum için tek bildirim (TEKRAR_GUN), pencere başına tek mesaj; liste boşsa hiçbir şey gitmez. Dönüş: bildirilen kurulum sayısı."""
     if not cfg.get('kirilim', True):
         return 0
-    K = []
+    K = []; D = []
     if os.environ.get('SUMMARY_URL'):
-        for k in ((_json(os.environ['SUMMARY_URL']).get('takip') or {}).get('tetiklenen') or []):
+        TK = _json(os.environ['SUMMARY_URL']).get('takip') or {}
+        D = [k for k in (TK.get('guncellenen') or []) if k.get('t') and k.get('stop') is not None]
+        for k in (TK.get('tetiklenen') or []):
             K.append(dict(w=k.get('w'), t=k.get('t'), side=k.get('side'), giris=k.get('giris'), stop=k.get('stop'), t1=k.get('t1'), kay='gece'))
-    if os.environ.get('SAATLIK_URL'):
-        J = _json(os.environ['SAATLIK_URL'])
-        for k in (J.get('al') or []):
-            if J.get('gun') and k.get('sinyal') != J.get('gun'): continue          # yalnız bugünün gün içi AL'ları
-            K.append(dict(w=k.get('w', 'gunluk'), t=k.get('t'), side=k.get('side', 'LONG'), giris=k.get('entry'), stop=k.get('stop'), t1=k.get('t1'), kay='gün içi'))
     K = [k for k in K if k['t'] and k['giris'] is not None and k['stop'] is not None and k['t1'] is not None]
-    if not K:
+    if not K and not D:
         return 0
     seen = st.setdefault('kir', {}); today = dt.date.today()
     for k in [k for k, v in seen.items() if (today - dt.date.fromisoformat(v)).days > TEKRAR_GUN]:
@@ -204,6 +201,14 @@ def kirilim(topic, cfg, st):
         if key(k) in seen or key(k) in ks: continue
         ks.add(key(k)); yeni.append(k)
     n = 0
+    for w, ad in WN.items():                          # hedefte devam (yeni stop seviyesi başına bir kez)
+        M = [k for k in D if k.get('w') == w and h(topic, 'dev', w, k['t'], k['stop']) not in seen]
+        if not M: continue
+        sat = lambda k: f"{str(k['t']).replace('.IS', '')} · H2 aşıldı, stop {fmt(k['stop'])}’e yükseldi" + (f" · takip {k['bitis'][8:10]}.{k['bitis'][5:7]}’e uzadı" if k.get('bitis') else '')
+        title = f"{str(M[0]['t']).replace('.IS', '')} · {ad}: hedefte devam" if len(M) == 1 else f'{ad}: {len(M)} hedefte devam'
+        if send(topic, title, '\n'.join(sat(k) for k in M[:8]), ['dart'], 3, f"#t={M[0]['t']}&w={w}" if len(M) == 1 else '#bildirim'):
+            n += len(M)
+            for k in M: seen[h(topic, 'dev', w, k['t'], k['stop'])] = today.isoformat()
     for w, ad in WN.items():
         L = [k for k in yeni if k['w'] == w]
         if not L: continue
