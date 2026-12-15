@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 153 · Mod Etiketleri
+- Portföy aracı: İngilizcede US ve 25% biçimi; hisse adı kodla aynıysa tekrar yazılmıyor; dağılım çubuğunda %20 ve üstü paylarda ad + yüzde. Portföy aracı 090665c.
+
 ## 152 · Portföy Modları
 - Portföy aracı (Genel ve ABD görünümü): Sağlam / Dengeli / Agresif / Dolar + Altın mod kartları; hesap TL ile, çıta TL mevduat (2005–2026 sınaması, modlar.json). BIST görünümünde 5 soru akışı aynen. veri.py usdtry ve modları yazar. Portföy aracı 09a7849.
 
