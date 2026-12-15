@@ -190,3 +190,12 @@ Not: uzun vade nedenleri artık ek almadan yazılıyor ("BIST içinde ilk %5"), 
   Kripto (yalnız 2025–26): 1 saatlik −0,05R · 4 saatlik −0,06R / %−0,47 · günlük mum +0,01R / %−0,46 → kısa vade kriptoda zayıf; günlük mum daha kötü değil, tek kural için geçildi.
 - Düzeltme: piyasa2.py SAATLIK_DOSYA pazar başına ayrı (ABD'nin saatlik AL kayıtları BIST/kripto takip defterine karışabiliyordu).
 - Tasarım'a: değişiklik gerekmez (38c1f41 trade_test.pencere.haftalik.mum==='günlük' ile çalışıyor).
+
+## 3m. Liste sırası ve 2. hedefte devam (15 Ara 2026; şema kolunun bulgusu, Koordinatör)
+- Sınama: engine/arastirma/bk_sira_sinama.py; 2017–2026, 21.500 kurulum, günlük mum, kapanışta AL, takip.degerlendir; her gün ilk 3 / ilk 5.
+- Sıralama (işlem başı % getiri, ilk 3): BIST kısa vade eski puan %+2,27 · hacim %+2,45 · sırasız %+2,99 | BIST aylık %+4,69 · %+5,50 · %+5,60 |
+  kripto kısa vade %+6,00 · %+7,41 · %+6,57 | kripto aylık %+9,35 · %+10,89 · %+9,34. Eski puanın sıralama gücü yok (üst-alt yarı farkı BIST aylık −0,03R).
+  Hacim sırası eski puandan 8/8 önde; BIST'te sırasız ortalamadan iyi değil (sıralama gücü zayıf). → piyasa2.py ABD ile aynı: hacim_kat sırası.
+- 2. hedefte devam (takip.DEVAM; kod pazar ayırmıyor, BIST/kriptoda da çalışıyordu): açık ↔ kapalı BIST kısa vade +0,267 ↔ +0,250R (15/20 yarıyıl) · BIST aylık +0,492 ↔ +0,391R (14/20)
+  · kripto kısa vade +0,349 ↔ +0,295R (11/20) · kripto aylık +0,446 ↔ +0,344R (15/20). Kural kalır. Motor ABD'ye: takip.py yorumundaki "yalnız ABD" ifadesi artık BIST/kripto için de sınandı.
+- Not (Tasarım/Koordinatör): BIST/kriptoda puan hâlâ satırda görünüyor (puan_gizli ABD'nin risk etiketine bağlı); puanın sıralama gücü yok.

@@ -181,6 +181,8 @@ if __name__=='__main__':
                     s['score']+=max(-5,min(5,hb['info']['score']/4))
                     if hb['info']['adx']>=25: s['why']+=f" · ADX {hb['info']['adx']:.0f} güçlü trend"
                 s.update(t=t,src='piyasa',under='',sector=r.get('sector',''),name=pazar.ad(t),cls=r.get('cls'),close=float(df.Close.iloc[-1]),mtf=r.get('mtf'),risk=False,rk='',tp=float(tp),pz=PZ)
+                try: s['hacim_kat']=round(float(df.Volume.iloc[-1])/float(df.VMA.iloc[-1]),2) if float(df.VMA.iloc[-1])>0 else None      # kırılım günü hacmi / 20g ort. (sıralama ölçüsü)
+                except Exception: s['hacim_kat']=None
                 W[win].append(s)
                 bj=bars_json(df,intra)
                 if hb:
@@ -235,7 +237,9 @@ if __name__=='__main__':
         return o
     TR={}
     for win,L in W.items():
-        L.sort(key=lambda s:(-s['score'],-s['rr']))
+        # sıralama: kırılım günü hacmi / 20 gün ort. (ABD 138 ile aynı). Sınama (arastirma/bk_sira_sinama.py, 2017–2026, her gün ilk 3/5, işlem başı % getiri):
+        # eski puanın sıralama gücü yok (BIST aylık ilk 3: %+4,69, sırasız %+5,60); hacim sırası 8 karşılaştırmanın 8'inde eski puandan önde (BIST aylık ilk 3 %+5,50, kripto aylık %+10,89 ↔ %+9,35).
+        L.sort(key=lambda s:(-(s.get('hacim_kat') or 0),-s['rr']))
         TR[win]=dict(long=cesitli([s for s in L if not s.get('risk')],15),short=[],etf=[],risk=cesitli([s for s in L if s.get('risk')],12))
     if REJ:      # bilanço tarihi: yalnızca listeye giren hisseler (az sayıda istek)
         try:
