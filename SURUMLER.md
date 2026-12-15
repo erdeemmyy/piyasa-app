@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 143 · Okundu (2026-12-15)
+- **Bildirimler:** her bildirim dokununca okundu sayılır, "Tümünü okundu say" düğmesi; okunanlar soluk, okunmamışlar ●. Okunmamış sayısı zilde, Portföy bağlantısında ve sayfada aynı. Sayfada ikinci bölüm "Analist hedefleri" (veri gelince dolar). Yalnız arayüz.
+
 ## 142 · ETF Sayfaları (2026-12-15)
 - **Hata düzeltme (ABD):** listede ve takipte görünen bazı kaldıraçlı ETF'lerin (METU, CONI, SQQQ, QID vb. 11 sembol) sayfası "veri yok" diyordu; analiz sayfaları artık yazılıyor. Analizden sonra açılır.
 
