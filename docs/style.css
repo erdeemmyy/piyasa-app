@@ -329,3 +329,14 @@ html,body{overscroll-behavior-x:none}
 .gear.bell{position:relative;font-size:14px}.gear.bell.on{border-color:var(--gold)}
 #belln{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--r);color:#fff;font:700 10.5px/17px var(--ui);text-align:center}
 @media (max-width:370px){#livebadge{width:21px;max-width:21px;overflow:hidden;white-space:nowrap;padding:0 0 0 7px;text-indent:0}}
+/* App-shell (kalıcı alt menü çözümü): gövde ve sayfa hiç kaymaz, yalnız içerik (#view) kayar; üst başlık ve alt menü kayan alanın dışında.
+   iOS'ta position:fixed menünün kaydırmada ekranın ortasında kalması bu düzende oluşamaz. */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:relative;display:flex;flex-direction:column;padding-bottom:0!important}
+header{position:relative;flex:none}
+main#view{flex:1 1 auto;min-height:0;width:100%;max-width:none;margin:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+  padding:0 max(12px,calc(50% - 368px)) calc(96px + env(safe-area-inset-bottom))}
+main#view::before{content:'';display:block;height:12px}
+nav{position:absolute}
+.subtabs{top:0}.dtb{top:0}
+@media (orientation:landscape) and (max-height:520px){main#view{padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
