@@ -14,6 +14,11 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 137 · Kısa Vade Ekranı (2026-12-15)
+- **İşlemler (ABD):** günlük pencere "Kısa vade (10 gün)" adıyla, günlük mumlar · kapanışta AL · en çok 10 iş günü. Haftalık sekmesi kurulum ve açık takip kaydı yokken gizli.
+- **Takip:** hedefi aşıp devam eden pozisyonda "HEDEF AŞILDI · İZLENİYOR" rozeti, yükseltilmiş stop ve yeni bitiş tarihi. Takipte AL/TUT olan kurulumun listede ve Özet'te ana rozeti o tavsiye.
+- Saatlik tarama bölümü kaldırıldı. TR ve EN. Yalnız arayüz.
+
 ## 136 · Hedefte Devam Bildirimi (2026-12-15)
 - **Bildirim:** 2. hedefi aşıp devam eden pozisyonda stop yükseldiğinde bildirim ("hedefte devam — H2 aşıldı, stop … yükseldi"), uygulama içi ve ntfy, her yeni stop için bir kez. Bildirimler sayfasında HEDEFTE DEVAM. Kaldırılan saatlik taramanın okunması bildirimlerden çıkarıldı.
 
