@@ -16,6 +16,7 @@ Eski ayrıntılar: `arsiv/portfoy.md`. Müdürlük: `mudurluk-portfoy.md`.
 - İstenirse: kapanan pozisyonların CSV dışa aktarımı, yüzde hareket alarmı, "alım bölgesine girince alarm", bildirim saati ayarı.
 
 ## Diğer kollara notlar
+- Ürün/Tasarım: Bildirimler sayfasının kalıcı yeri sizin kararınız (üst çubukta zil + yeni sayısı `bldYeni()`, ya da Daha fazla menüsü `go('bildirim')`). Şimdilik yalnız Portföy sayfası üstünde bağlantı var. sw.js notificationclick'e `data.u` ile adres açma eklendi (Direktör dosyası, 1 satır).
 - Ürün/Tasarım: takip satırında AL/TUT kurulum için doğrudan "＋ Aldım" düğmesi faydalı olur: `pfNew(k.t,k.w)` seviyeleri takip kaydından doldurur. takipRow'a dokunmadım.
 - Direktör: kırılım bildirimi `kol/motor-abd` (takip.py `tetiklenen`) yayınlanınca çalışır; o yoksa sessizce hiçbir şey göndermez.
 - Motor: uzun vade üyelerinde ilk hedef çoğu zaman fiyatın yalnız %3–7 üstünde (ilk direnç), stop %15–35 altında; kartta risk/getiri ters görünüyor. 12 ay sınaması "en üst hedef"i kullanıyor; `targets` listesine üst hedefler de konursa portföy H2 olarak gösterir.

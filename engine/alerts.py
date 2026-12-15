@@ -28,12 +28,14 @@ def save_state(st):
         json.dump(st, f)
 
 
-def send(topic, title, msg, tags, prio):
+def send(topic, title, msg, tags, prio, click=None):
     """ntfy'ye gönder; 3 deneme. Başarısızsa False (alarm kurulu kalır, sonraki çalışmada tekrar denenir)."""
     for i in range(3):
         try:
-            r = requests.post('https://ntfy.sh/', json={'topic': topic, 'title': title, 'message': msg, 'tags': tags,
-                                                        'priority': prio}, timeout=15)
+            body = {'topic': topic, 'title': title, 'message': msg, 'tags': tags, 'priority': prio}
+            if click and os.environ.get('APP_URL'):
+                body['click'] = os.environ['APP_URL'] + click      # bildirime dokununca uygulamada hisse / Bildirimler açılır
+            r = requests.post('https://ntfy.sh/', json=body, timeout=15)
             if r.ok:
                 return True
         except Exception:
@@ -143,7 +145,7 @@ def main():
             ad = t.replace('.IS', '')
             yon = '' if p else (' (yukarı)' if up else ' (aşağı)')
             msg = f"{ad} {lab[0].lower() + lab[1:]}{yon} {fmt(v)} seviyesine geldi · şimdi {fmt(last)}" + (f" · K/Z {pct(pl)}" if pl is not None else '')
-            if send(topic, f'{ad} · {lab}', msg, tags, prio): sent += 1
+            if send(topic, f'{ad} · {lab}', msg, tags, prio, f'#t={t}'): sent += 1
             else: fail += 1; new_arm = arm.get(key) or since.timestamp()   # gönderilemedi: kurulu kalsın, sonra tekrar
         arm[key] = new_arm
     for k in [k for k in arm if k not in seen]:      # silinen pozisyon/alarmların durumu
@@ -210,7 +212,7 @@ def kirilim(topic, cfg, st):
         gi = ' (gün içi)' if all(k['kay'] == 'gün içi' for k in L) else ''
         title = f"{str(L[0]['t']).replace('.IS', '')} · {ad}: kırılım{gi}" if len(L) == 1 else f'{ad}: {len(L)} kırılım{gi}'
         msg = '\n'.join(sat(k) for k in L[:8]) + (f'\n+{len(L) - 8} daha · uygulamada Takip' if len(L) > 8 else '')
-        if send(topic, title, msg, ['chart_with_upwards_trend'], 4):
+        if send(topic, title, msg, ['chart_with_upwards_trend'], 4, f"#t={L[0]['t']}&w={w}" if len(L) == 1 else '#bildirim'):
             n += len(L)
             for k in L: seen[key(k)] = today.isoformat()
     return n
