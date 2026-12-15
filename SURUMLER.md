@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 145 · Hacim Sırası BIST (2026-12-15)
+- **Motor (BIST, kripto):** listeler de kırılım günü hacminin 20 günlük ortalamaya oranına göre sıralanıyor; satırlarda "Hacim N×". Sınama 2017–2026 (21.500 kurulum): her gün ilk 3'te hacim sırası 8 karşılaştırmanın 8'inde eski puandan iyi (ör. BIST aylık işlem başı %+5,50 / %+4,69). Analizden sonra görünür.
+
 ## 144 · Analist Favorileri (2026-12-15)
 - **Yeni sayfa (Daha fazla menüsü):** "Analist ve fon favorileri" (ABD ve BIST): analistlerin en çok önerdiği hisseler, ortalama hedef ve güncellenen hedefler; ABD'de büyük fonların (13F) pozisyonları. Her hissenin üstünde motorun teknik durumu. Bilgi amaçlıdır, al sinyali değildir.
 - **Bildirimler:** ikinci bölüm "Analist hedefleri" son 14 günün hedef değişikliklerini gösterir.
