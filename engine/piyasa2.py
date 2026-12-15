@@ -13,6 +13,7 @@ OUT=os.path.join(os.path.abspath(KOK),PZ); T0=time.time(); SON=T0+60*DK
 HERE=os.path.dirname(os.path.abspath(__file__))
 os.environ['TAKIP_DOSYA']=os.path.join(HERE,f'takip_{PZ}.json')
 os.environ.setdefault('TAKIP_KURAL','tek')      # tek takip kuralı (ABD ile aynı): BIST/kripto sınaması arastirma/bk_takip_sinama.py, 14 Ara 2026 — bozulma çıkışı kalktı
+os.environ['SAATLIK_DOSYA']=os.path.join(HERE,f'saatlik_{PZ}.json')      # ABD'nin seans içi saatlik AL kayıtları (saatlik.json) BIST/kripto defterine karışmasın; bu pazarlarda saatlik tarama yok
 for d in ('t','mtf','tf'): os.makedirs(os.path.join(OUT,d),exist_ok=True)
 sys.argv=[sys.argv[0],OUT,CUT]
 import numpy as np, pandas as pd
@@ -150,7 +151,7 @@ if __name__=='__main__':
             if os.environ.get('TUM_HATA'): print('  satır hatası',t,type(ex).__name__,ex)
     RW={r['t']:r for r in rows}
     # ---- işlem pencereleri (aynı kurulum motoru; yalnızca LONG) ----
-    MIN_HEDEF={'gunluk':0.05,'haftalik':0.10,'aylik':0.10}; W={'gunluk':[],'haftalik':[],'aylik':[]}; ET={'gunluk':'1 saatlik','haftalik':'4 saatlik','aylik':'günlük'}
+    MIN_HEDEF={'gunluk':0.10,'haftalik':0.10,'aylik':0.10}; W={'gunluk':[],'haftalik':[],'aylik':[]}; ET={'gunluk':'günlük','haftalik':'4 saatlik','aylik':'günlük'}
     for t,r in RW.items():
         if t in ENDEKSLER and PZ=='bist': continue
         if HAC(D[t])<LIKIT: continue      # işlem önerileri yalnızca sınamanın yapıldığı likit evrenden; az işlem görenler listede ve analizde kalır
@@ -159,12 +160,15 @@ if __name__=='__main__':
             h1=TE.ind(H1[t]) if t in H1 else None; h4=TE.ind(H1[t].resample('4h').agg(AG).dropna(subset=['Close'])) if t in H1 else None
             if h4 is not None and len(h4)<80: h4=None
             tr_d,tr_w=TE.trend(dd),TE.trend(wk); tr_4=TE.trend(h4) if h4 is not None else 0; cand=[]
-            if h1 is not None: cand+=[('gunluk',s,h1,True) for s in TE.setup(h1,tr_4,1.5,'1 saatlik')]
-            if h4 is not None: cand+=[('haftalik',s,h4,True) for s in TE.setup(h4,tr_d,1.8,'4 saatlik')]
+            # 15 Ara 2026, erdem: "günlük kısmı kapansın haftalık ve aylık gelsin". ABD ile aynı yapı: 1 saatlik (eski günlük) ve 4 saatlik (eski haftalık) kaldırıldı;
+            # kısa vade = 'gunluk' anahtarı, GÜNLÜK MUM (yön haftalık), 10 iş günü, kırılım kapanışında AL (takip.HEMEN); arayüzde "Haftalık" adıyla.
+            # Sınama (arastirma/bk_tf_sinama.py, son 2 yıl, takip.degerlendir): BIST 4 saatlik +0,12R / işlem başı %+0,49 → günlük mum +0,14R / %+1,88;
+            # kripto 4 saatlik −0,06R → günlük mum +0,01R (ikisi de zayıf, günlük mum daha kötü değil). Açık eski takip kayıtları süreleri dolana kadar sürer.
+            cand+=[('gunluk',s,dd,False) for s in TE.setup(dd,tr_w,2.0,'günlük')]
             cand+=[('aylik',s,dd,False) for s in TE.setup(dd,tr_w,2.0,'günlük')]
             for win,s,df,intra in cand:
                 if s['side']!='LONG' or s.get('t1') is None or s.get('t2') is None: continue
-                if win=='aylik' and s.get('type') in P.get('cikar',()): continue      # sınamada her yıl zarar eden kurulum türü
+                if win in ('aylik','gunluk') and s.get('type') in P.get('cikar',()): continue      # sınamada her yıl zarar eden kurulum türü
                 if s['t2']<s['t1']: s['t1'],s['t2']=s['t2'],s['t1']
                 tp=abs(s['t2']/s['entry']-1)
                 if tp<MIN_HEDEF[win]: continue
