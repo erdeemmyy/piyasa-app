@@ -1016,7 +1016,7 @@ function pfKp(x,v){if(!x.entry||v==null)return'';const k=(x.side==='SHORT'?1-v/x
 // - hedefte devam: summary.takip.guncellenen (H2 aşıldı, ivme sürüyor: stop yükseltildi, takip uzadı; durum 'devam')
 // Her olay bir kez (aynı hisse + pencere + yön için 5 gün; devamda yeni stop seviyesi başına); liste boşsa bildirim yok.
 async function kirilimKontrol(){try{if(!store.get('kirilim',true)||!S)return;const TK=S.takip||{};
-  const T=(TK.tetiklenen||[]).map(k=>({w:k.w,t:k.t,side:k.side,giris:k.giris,stop:k.stop,t1:k.t1})).filter(k=>k.t&&k.giris!=null);
+  ahLoad();const T=(TK.tetiklenen||[]).map(k=>({w:k.w,t:k.t,side:k.side,giris:k.giris,stop:k.stop,t1:k.t1})).filter(k=>k.t&&k.giris!=null);
   const D=(TK.guncellenen||[]).filter(k=>k.t&&k.stop!=null);if(!T.length&&!D.length)return;
   const seen=store.get('kirSeen2',{}),now=Date.now();Object.keys(seen).forEach(k=>{if(now-seen[k]>5*864e5)delete seen[k]});
   const yeni=[],ks=new Set();T.forEach(k=>{const key=k.w+'|'+k.t+'|'+k.side;if(seen[key]||ks.has(key))return;ks.add(key);yeni.push(k)});
@@ -1041,7 +1041,12 @@ function bldKir(){const out=[],var_=new Set(),sin=Date.now()-BLD_GUN*864e5,T=(S&
   return out}
 // Okundu bilgisi bildirim başına (bldRead); eski sürümden kalan tek zaman damgası (bldOkundu) öncesi okunmuş sayılır.
 // Analist hedefleri: Analist kolunun verisi S.analist_hedef = {tarih, liste:[{t, kurum, eski, yeni, tav, tarih}]} (yoksa bölüm boş görünür).
-function bldAh(){const A=((S&&S.analist_hedef)||{}).liste||[],sin=Date.now()-BLD_GUN*864e5;
+// Analist kolu verisi: pzDir(pz)+'analist.json' → J.hedef = {tarih, gun, liste:[{t,kurum,eski,yeni,tav,tarih,...}]}; Genel'de ABD + BIST birleşir.
+let AHV=null,AHP=null;
+function ahLoad(){if(AHV||AHP||!S)return;const pz=MK==='genel'?['abd','bist']:MK==='kripto'?[]:[MK];
+  AHP=Promise.all(pz.map(z=>fetch(pzDir(z)+'analist.json?'+S.built).then(r=>r.ok?r.json():null).catch(()=>null))).then(J=>{const L=[];let g=0;
+    J.forEach(j=>{const h=j&&j.hedef;if(h){(h.liste||[]).forEach(x=>L.push(x));g=Math.max(g,h.gun||0)}});AHV={liste:L,gun:g||BLD_GUN};try{bellUp()}catch(e){}if(view==='bildirim')render(true)})}
+function bldAh(){ahLoad();const H=AHV||(S&&S.analist_hedef)||{},A=H.liste||[],sin=Date.now()-(H.gun||BLD_GUN)*864e5;
   return A.filter(x=>x&&x.t&&x.yeni!=null).map(x=>({tip:'ah',ts:x.tarih?new Date(x.tarih+'T12:00:00Z').getTime():Date.now(),...x})).filter(x=>x.ts>=sin).sort((a,b)=>b.ts-a.ts)}
 const bldKey=x=>x.tip==='kir'?`k|${x.w}|${x.t}|${x.side}|${x.gun}`:x.tip==='ah'?`a|${x.t}|${x.kurum||''}|${x.tarih||''}|${x.yeni}`:`p|${x.ts}`;
 function bldOkunmus(x){return x.ts<=store.get('bldOkundu',0)||!!store.get('bldRead',{})[bldKey(x)]}
@@ -1063,7 +1068,7 @@ function bldHTML(){const K=bldKir(),P=bldPf(),A=bldAh(),nB=bldYeni('bld'),nA=bld
     <div class="mid"><div class="act" style="color:${tc}">${ta}</div><div class="why">${bL('giriş','entry')} ${fmt(x.giris)} · stop ${fmt(x.stop)} · H1 ${fmt(x.t1)}</div></div><div class="px"><b>${p?fmt(p):''}</b>${r!=null?`<small class="${r>=0?'up':'dn'}">${pct(r)}</small>`:''}</div></div>`};
   const pRow=x=>`<div class="row" data-bt="${esc(x.t)}" data-bk="${sk(x)}"${bldOkunmus(x)?' style="opacity:.72"':''}><div class="tk"><b>${nok(x)}${esc(pfAd(x.t))}</b>${pzTag(x.t)}<small>${new Date(x.ts).toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div><div class="mid"><div class="act">${esc(x.b)}</div><div class="why">${esc(x.m)}</div></div></div>`;
   const aRow=x=>{const p=price(x.t),d=x.eski?(x.yeni/x.eski-1)*100:null,pot=p?(x.yeni/p-1)*100:null;
-    return `<div class="row" data-bt="${esc(x.t)}" data-bk="${sk(x)}"${bldOkunmus(x)?' style="opacity:.72"':''}><div class="tk"><b>${nok(x)}${esc(pfAd(x.t))}</b>${pzTag(x.t)}<small>${esc(x.kurum||'')}${x.tarih?' · '+tkG(x.tarih):''}</small></div>
+    return `<div class="row" data-bt="${esc(x.t)}" data-bk="${sk(x)}"${bldOkunmus(x)?' style="opacity:.72"':''}><div class="tk"><b>${nok(x)}${esc(pfAd(x.t))}</b>${pzTag(x.t)}<small>${esc(x.kurum||'')}${x.n?` (${x.n})`:''}${x.tarih?' · '+tkG(x.tarih):''}</small></div>
     <div class="mid"><div class="act" style="color:${d==null?'var(--b)':d>=0?'var(--g)':'var(--r)'}">${d==null?bL('YENİ HEDEF','NEW TARGET'):d>=0?bL('HEDEF YÜKSELDİ','TARGET RAISED'):bL('HEDEF DÜŞTÜ','TARGET CUT')}</div><div class="why">${x.eski!=null?fmt(x.eski)+' → ':''}${fmt(x.yeni)}${d!=null?` (${pct(d,1)})`:''}${x.tav?' · '+esc(x.tav):''}</div></div>
     <div class="px"><b>${p?fmt(p):''}</b>${pot!=null?`<small class="${pot>=0?'up':'dn'}">${bL('hedefe','to target')} ${pct(pot,0)}</small>`:''}</div></div>`};
   const say=n=>n?` <span class="tag" style="background:var(--r);color:#fff">${n}</span>`:'';
