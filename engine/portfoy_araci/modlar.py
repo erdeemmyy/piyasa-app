@@ -19,6 +19,8 @@ MODLAR = {
     'bist_altin': dict(mevduat=0, altin=.60, abd=0, bist=.40),   # bugünkü BIST kuralı (erdem kararı)
     'agresif_abd':  dict(mevduat=0, altin=.30, abd=.50, bist=.20),
     'abd60_altin40': dict(mevduat=0, altin=.40, abd=.60, bist=0),
+    'bist_saglam': dict(mevduat=.40, altin=.30, abd=0, bist=.30),
+    'bist_dengeli': dict(mevduat=.20, altin=.40, abd=0, bist=.40),
     'yalniz_bist': dict(mevduat=0, altin=0, abd=0, bist=1),
     'yalniz_altin': dict(mevduat=0, altin=1, abd=0, bist=0),
     'yalniz_abd': dict(mevduat=0, altin=0, abd=1, bist=0),

@@ -30,9 +30,16 @@ function hisseSec(pz,tekP,alan,not){const P=PJ||{},Lst=((P.liste||{})[pz]||[]).f
   if(alan&&alan.length&&!C.length){C=Lst;not.push(L('Seçtiğin alanlarda Uzun vade listesinde hisse yok; tüm liste kullanıldı.','No long-term list stocks in the chosen sectors; the whole list was used.'))}
   else if(alan&&alan.length&&C.length<3)not.push(L(`Seçtiğin alanlarda listede ${C.length} hisse var; hisse payı bu kadar hisseye bölündü.`,`Only ${C.length} list stocks in the chosen sectors.`));
   if(!C.length){not.push(pz==='abd'?L('ABD uzun vade listesi şu an boş; bu pay nakitte bekler.','The US long-term list is empty; this share stays in cash.'):L('BIST uzun vade listesi şu an boş; bu pay nakitte bekler.','The BIST long-term list is empty; this share stays in cash.'));return {K:[],art:tekP}}
-  const min=pz==='bist'?10000:500,N=Math.max(1,Math.min(10,C.length,Math.floor(tekP/min))),her=tekP/N;
-  const K=C.filter(s=>fy(s.t,s.px)<=her).slice(0,N).map(s=>{   // hisse fiyatı payından büyükse atlanır, sıradaki alınır
-const px=fy(s.t,s.px),n=Math.floor(her/px);return {g:'hisse',pz,t:s.t,ad:s.ad,sek:s.sek,px,n,tut:n*px,kademe:s.kademe,stop:s.stop}});
+  // en az 3, en çok 10 hisse; tutar büyüdükçe hisse sayısı artar (ABD ~300 $, BIST ~5.000 ₺ başına bir hisse)
+  const min=pz==='bist'?5000:300,N=Math.min(10,C.length,Math.max(3,Math.floor(tekP/min))),her=tekP/N;
+  // ABD: listenin ilk N hissesi; biri bile payından pahalıysa hepsi kesirli adet. BIST: pahalı hisse atlanır, sıradaki alınır (BIST'te kesirli adet yok).
+  const tam=pz==='abd'?C.slice(0,N):C.filter(s=>fy(s.t,s.px)<=her);
+  if(pz==='abd'&&tam.some(s=>fy(s.t,s.px)>her)){
+    not.push(L('Bu tutarla tam adet yetmiyor; adetler kesirli (ondalık). Kesirli ABD hissesi alınabilen aracı kurumlarda geçerli.','Amounts too small for whole shares; quantities are fractional (brokers that offer fractional US shares).'));
+    const K=C.slice(0,N).map(s=>{const px=fy(s.t,s.px),n=Math.floor(her/px*1000)/1000;return {g:'hisse',pz,t:s.t,ad:s.ad,sek:s.sek,px,n,kesir:true,tut:n*px,kademe:s.kademe,stop:s.stop}});
+    return {K:K.filter(k=>k.n>0),art:tekP-K.reduce((a,k)=>a+k.tut,0)}}
+  const K=tam.slice(0,N).map(s=>{const px=fy(s.t,s.px),n=Math.floor(her/px);return {g:'hisse',pz,t:s.t,ad:s.ad,sek:s.sek,px,n,tut:n*px,kademe:s.kademe,stop:s.stop}});
+  if(K.length<3)not.push(L(`Bu tutarla listeden ${K.length} hisseye tam adet alınabiliyor.`,`Only ${K.length} list stocks can be bought in whole shares with this amount.`));
   let art=tekP-K.reduce((a,k)=>a+k.tut,0);
   for(let i=0;i<500;i++){const k=K.filter(k=>k.px<=art).sort((a,b)=>a.tut-b.tut)[0];if(!k)break;k.n++;k.tut+=k.px;art-=k.px}
   return {K:K.filter(k=>k.n>0),art}}
@@ -99,7 +106,7 @@ function sonucHTML(x,pz){const o=hesap(x,pz);lastO=o;const P=PJ,pb=PB[pz],sv=(SU
   h+=`<h2>${L('Ne alacaksın','What to buy')} <small>${L('bugünkü fiyatla','at today’s price')}</small></h2>`;
   GR.forEach(([g,a])=>{const K=o.kalemler.filter(k=>k.g===g);if(!K.length)return;
     h+=`<div class="sec">${a} · %${nf(g==='hisse'?o.pay.hisse:o.pay[g]||0,0)}${g==='hisse'&&K.some(k=>k.sek)?' · '+L('eşit tutar','equal amounts'):''}${g==='nakit'?' · '+L('adetten artan dahil','incl. leftovers'):''}${g==='tahvil'&&o.cik?' · '+L('hisse payı dahil (kural: Çık)','incl. stock share (rule: exit)'):''}</div><div class="card" style="padding:4px 14px">`;
-    K.forEach(k=>{h+=`<div class="lv" ${k.sek?`data-t="${es(k.t)}" style="cursor:pointer"`:''}><span>${k.t?`<b>${es(kod(k.t))}</b> `:''}<small class="mt">${altSatir(k,pb)}</small></span><span style="text-align:right">${k.n!=null?`<b>${k.n} ${L('adet','sh')}</b><br>`:''}<small class="mt">${para(k.tut,pz)}${k.gram?' · ~'+nf(k.gram,1)+' gr':''}</small></span></div>`});
+    K.forEach(k=>{h+=`<div class="lv" ${k.sek?`data-t="${es(k.t)}" style="cursor:pointer"`:''}><span>${k.t?`<b>${es(kod(k.t))}</b> `:''}<small class="mt">${altSatir(k,pb)}</small></span><span style="text-align:right">${k.n!=null?`<b>${k.kesir?nf(k.n,3):k.n} ${L('adet','sh')}</b><br>`:''}<small class="mt">${para(k.tut,pz)}${k.gram?' · ~'+nf(k.gram,1)+' gr':''}</small></span></div>`});
     h+=`</div>`});
   const kd=o.kalemler.filter(k=>k.kademe&&k.kademe.length);
   if(kd.length)h+=`<div class="note">${L('Uzun vade listesi kademeli alım planı veriyor (A1 %40 · A2 %35 · A3 %25). Kademeli alacaksan adetleri bu oranlarla böl: ','The long-term list gives a tranche plan (A1 40% · A2 35% · A3 25%). If buying in tranches split the shares: ')}${kd.map(k=>`${es(kod(k.t))} A1 ${nf(k.kademe[0],2)}`).join(' · ')}.</div>`;
@@ -156,7 +163,7 @@ function modSonucHTML(x){const P=PJ,M=P.modlar,[ad]=MODAD[x.mod]||[x.mod];
   [['mevduat',L('Mevduat','Deposit')],['altin',L('Altın','Gold')],['abd',L('ABD hisse','US stocks')],['bist',L('BIST hisse','BIST stocks')]].forEach(([g,a])=>{const K=o.kalemler.filter(k=>k.g===g);if(!K.length)return;
     const top=K.reduce((s,k)=>s+k.tut,0);
     h+=`<div class="sec">${a} · ${nf(top,0)} ₺${g==='abd'?` (~${nf(top/(u||1),0)} $)`:''}${g==='mevduat'?' · '+L('adetten artan dahil','incl. leftovers'):''}</div><div class="card" style="padding:4px 14px">`;
-    K.forEach(k=>{const pb=k.pz==='abd'||k.t==='IEF'?'$':'₺';h+=`<div class="lv" ${k.sek?`data-t="${es(k.t)}" style="cursor:pointer"`:''}><span>${k.t?`<b>${es(kod(k.t))}</b> `:''}<small class="mt">${altSatir(k,pb)}</small></span><span style="text-align:right">${k.n!=null?`<b>${k.n} ${L('adet','sh')}</b><br>`:''}<small class="mt">${k.usd!=null?nf(k.usd,0)+' $ · ':''}${nf(k.tut,0)} ₺${k.gram?' · ~'+nf(k.gram,1)+' gr':''}</small></span></div>`});
+    K.forEach(k=>{const pb=k.pz==='abd'||k.t==='IEF'?'$':'₺';h+=`<div class="lv" ${k.sek?`data-t="${es(k.t)}" style="cursor:pointer"`:''}><span>${k.t?`<b>${es(kod(k.t))}</b> `:''}<small class="mt">${altSatir(k,pb)}</small></span><span style="text-align:right">${k.n!=null?`<b>${k.kesir?nf(k.n,3):k.n} ${L('adet','sh')}</b><br>`:''}<small class="mt">${k.usd!=null?nf(k.usd,0)+' $ · ':''}${nf(k.tut,0)} ₺${k.gram?' · ~'+nf(k.gram,1)+' gr':''}</small></span></div>`});
     h+=`</div>`});
   o.not.forEach(n=>h+=`<div class="note" style="color:var(--o)">${es(n)}</div>`);
   h+=`<div class="note">${L(`Yılda bir (Ocak) payları yeniden ${agr(w)} oranına getir. Hisseler Uzun vade listelerinden; biri listeden çıkarsa sat, yerine listedeki sıradakini al. Kaldıraçlı (2x/3x) ETF eklenmez.`,`Once a year (January) rebalance to ${agr(w)}. Stocks come from the long-term lists. No leveraged ETFs.`)}</div>`;
