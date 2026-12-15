@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 138 · Hacim Sırası (2026-12-15)
+- **Motor (ABD):** listeler eski puana göre değil, kırılım günü hacminin 20 günlük ortalamaya oranına göre sıralanıyor. Sınama 1990–2026: her gün en hacimli 3 kurulum dört on yılın hepsinde ortalamayı geçti (10 gün +0,01…+0,08R, 40 gün +0,02…+0,12R); eski puan her on yılda eksi. Gece analizinden sonra görünür; arayüzdeki sıralama Tasarım'dan gelecek.
+
 ## 137 · Kısa Vade Ekranı (2026-12-15)
 - **İşlemler (ABD):** günlük pencere "Kısa vade (10 gün)" adıyla, günlük mumlar · kapanışta AL · en çok 10 iş günü. Haftalık sekmesi kurulum ve açık takip kaydı yokken gizli.
 - **Takip:** hedefi aşıp devam eden pozisyonda "HEDEF AŞILDI · İZLENİYOR" rozeti, yükseltilmiş stop ve yeni bitiş tarihi. Takipte AL/TUT olan kurulumun listede ve Özet'te ana rozeti o tavsiye.
