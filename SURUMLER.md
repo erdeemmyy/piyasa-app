@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 130 · Bildirimler (2026-12-15)
+- **Bildirimler sayfası:** son 14 günün kırılımları (güne ve pencereye göre gruplu, uzun gruplar katlanır) ve portföy/fiyat alarmları tek yerde; satıra dokununca hisse açılır. Portföy sayfasının üstünde "🔔 Bildirimler · N yeni" bağlantısı.
+- Telefon ve ntfy bildirimine dokununca ilgili hisse (birden çok kırılımda Bildirimler sayfası) açılır.
+
 ## 129 · İzleme Bandı (2026-12-14)
 - **Günlük pencere:** SPY 200 günlük ortalamanın üstündeyken günlük liste İZLEME rozeti ve açıklama bandıyla gösterilir (AL değil). Günlük tutma süresi 10 iş günü. "Bugün gün içi AL" bölümü saatlik taramanın sonuçlarını gösterir. Yalnız arayüz.
 
