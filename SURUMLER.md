@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 151 · Altın Payı
+- Portföy aracı (BIST): herkese %40 hisse / %60 altın dağılımı (erdem kararı). Portföy aracı ee9436a.
+
 ## 150 · Portföy İngilizce (2026-12-15)
 - **EN modu:** pozisyon kartındaki analiz satırı tam İngilizce; adet tekil/çoğul doğru ("1 share"). Yalnız arayüz.
 
