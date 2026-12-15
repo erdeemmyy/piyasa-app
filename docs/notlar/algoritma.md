@@ -175,12 +175,38 @@ Karar koordinatörde/erdem'de; bu kol hiçbir şeyi bağlamadı.
 - **Karar: sınırda, motora bağlanmadı.** Ölçüt (iki yarıda da Sharpe yüksek, diğer endekslerde tutarlı) sağlanmıyor: ilk yarı eşit, Nasdaq'ta düşük, kazanç tek olaya dayalı.
   Düşüşü yaklaşık 10 puan azaltması dikkate değer; erdem "düşüş tarafını da söyle" dediği için öneri olarak duruyor (getiri ~0,1-0,4 puan/yıl düşük).
 
+## Gece 15 Ara 2026 — `tfan_karar.py` (hisse teknik kararı AL/BEKLE/ALMA sınaması)
+**İzleme (gece.py, veri 14 Ara 2026):** durum İÇERİDE KAL, kötüleşme yok. S&P 14 Ara'da düştü (7066 → 6985), son 3 yıl büyüme-trend %9,8 / −%15,6 / Sharpe 0,75
+(al-tut %14,1 / −%18,9 / 0,91; ikisi birlikte geriledi, kural farkı değişmedi). BIST bist_kod+anahtar 3y Sharpe −0,38 (al-tut −0,20), değişmedi.
+FRED bu ortamda yine kapalı (403): önbellek kullanıldı (piyasa_yonu/data/fred.csv).
+
+**Hipotez (bekleyen 1):** hisse sayfasındaki zaman dilimi kararı (tf_an.py: puan ≥ +15 AL, ≤ −15 ALMA, arası BEKLE) sonraki getiriyi ayrıştırıyor mu?
+Yöntem: her hisse için günlükte 10 işlem gününde bir, haftalıkta 2 haftada bir, yalnız o güne kadarki veriyle tf_an.analiz (motor kodu değişmeden).
+ABD 274 hisse 2003-2026 (271 bin kayıt), BIST 275 hisse 2011-2026 (167 bin kayıt). Getiri endekse (SPY / XU100) göre fazla getiri. Eşik ailesi ±5…±25.
+Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama batmamış hisseler kazançlı görünür, yani ALMA lehine bir yanlılık).
+
+| 20 iş günü fazla getiri (%) | AL | BEKLE | ALMA | AL−ALMA 1. yarı | AL−ALMA 2. yarı |
+|---|---|---|---|---|---|
+| BIST günlük | +1,62 | +0,71 | +0,03 | +1,05 | +1,92 |
+| ABD günlük | +0,48 | +0,53 | +0,89 | −0,56 | −0,30 |
+| BIST haftalık (13 hafta) | +4,84 | +2,83 | +1,40 | +2,26 | +3,69 |
+| ABD haftalık (13 hafta) | +1,42 | +2,01 | +3,41 | −2,52 | −1,54 |
+
+- **BIST: karar çalışıyor.** Puan dilimleri sıralı (en düşük dilim −0,39 → en yüksek +1,80), aynı gün içi karşılaştırmada AL−ALMA 16 yılın 13'ünde pozitif,
+  ±5…±25 eşiklerinin hepsinde ve iki yarıda da AL > ALMA. Hayatta kalma yanlılığı ALMA lehine olduğu hâlde AL kazanıyor: sonuç sağlam.
+  İstisna: haftalık kararda 52 haftalık ufukta ALMA ortalaması yüksek (birkaç büyük dönüşün etkisi; medyan bunu göstermiyor), uzun vade için karar anlamlı değil.
+- **ABD: kararın öngörü gücü yok.** AL, BEKLE ve ALMA'dan iyi değil; puanla sonraki getiri arasındaki sıra korelasyonu ≈0 (günlük −0,02, 24 yılın 7'sinde pozitif).
+  ALMA'nın üstün görünmesi büyük ölçüde hayatta kalma yanlılığı: yanlılığın az olduğu son yıllarda günlük AL−ALMA 2024 +1,2, 2025 0,0, 2026 +0,5 (karışık).
+- **Karar: motorda değişiklik yok** (yeni kural bağlanmadı; mevcut kural sınandı). Öneri: ABD'de bu AL/ALMA etiketi "al sinyali" gibi sunulmamalı
+  (tf_an.py belgesi zaten "sınanmış getiri beklentisi değildir" diyor; arayüzde de bu açık olmalı). BIST'te etiket korunabilir.
+  ABD için daha iyi bir hisse kararı ayrı bir hipotez olarak bekleyen işlere eklendi.
+
 ## Bekleyen işler
 - ABD öneri (onay bekliyor): piyasa dip/tepe uyarısına 200 günlük ortalama filtresi eklemek (tepe: kapanış SMA200'ün altında; dip: SMA200'ün %2-3 üstüne dönüş).
 - BIST: bist_kod sinyalleri + anahtar politikasını ileriye dönük kayıtla izlemek; TL faizli çerçeve; hisse düzeyi (sektör/XU030) testleri.
 - Hisse tepe bulgusu (RSI2>70 & SMA200 altı) S&P 500 geniş evreninde, hayatta kalma yanlılığı olmadan doğrulanmalı.
 - Gece görevi: her gece tek hipotez seç, test et, sonucu bu dosyaya ekle. Kurulumu veri yolu netleşince.
-- Sıradaki hipotezler: ((0) seçici kredi tetiği 14 Ara denendi: sınırda, öneri) (1) tf_an AL/BEKLE/ALMA eşiklerinin (±15) getiri ayrıştırması, (2) wl_analyze sınıflarının (SWING LONG, ALIM BÖLGESİNDE,
+- Sıradaki hipotezler: ((0) seçici kredi tetiği 14 Ara: sınırda; (1) tf_an kararı 15 Ara: BIST'te çalışıyor, ABD'de öngörü yok) (1b) ABD hisse kararı için alternatif (göreli güç / SMA200 tabanlı) puan, (2) wl_analyze sınıflarının (SWING LONG, ALIM BÖLGESİNDE,
   TEKNİK OLUMLU, İZLE, ZAYIF/BEKLE) sonraki 20/60 gün getirisi, (3) yeni formasyon.py'deki ikili dip ve TOBO (kol/koordinator dalında).
 
 ## Diğer kollara notlar
@@ -188,4 +214,6 @@ Karar koordinatörde/erdem'de; bu kol hiçbir şeyi bağlamadı.
   `engine/buyume_trend.py` eklendi. run_all.sh değişmedi (yon.py modülü kendisi çağırır). Gereken paketler: yfinance, pandas, numpy, requests (Actions'ta var).
   dt_durum.json'a yeni anahtar `^GSPC_onceki` eklenir. Birleştirirken yon.py'de çakışma olursa bu bloğu koruyun. APPV/sw.js değişmedi (arayüz dokunulmadı).
 - Koordinatör: `engine/algoritma/` yalnız araştırma kodudur, run_all.sh'e eklenmemeli. `engine/algoritma/veri/` ve `sonuclar/*_sentetik_*` .gitignore'da.
+- **Motor ABD / Tasarım (15 Ara):** ABD hisse sayfasındaki günlük/haftalık AL/BEKLE/ALMA kararı (tf_an.py) 2003-2026'da sonraki getiriyi ayrıştırmıyor
+  (AL, ALMA'dan iyi değil). BIST'te ayrıştırıyor (AL−ALMA iki yarıda da +1…+2 puan/20 gün). Motor değiştirilmedi; ABD'de etiketin "al sinyali" gibi sunulmaması önerilir. Ayrıntı: yukarıdaki 15 Ara bölümü.
 - Motor kolları: dt_poz.py, bist_kod/sonuclar/oos_*.csv ve wl_list.py okunuyor; bunların biçimi değişirse bu nota yazın.
