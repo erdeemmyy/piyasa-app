@@ -27,7 +27,8 @@ TRADE_TEST=dict(tarih='2026-12-09',n=38095,hisse=535,donem='Ara 2022 – Eki 202
 TRADE_TEST['pencere']=dict(
     gunluk=dict(n=10068,hisse=480,donem='Ara 2022 – Ara 2026',R=0.103,kazan=0.345,h1=None,h2=None,stop=None,yil={'2023': 0.08, '2024': 0.092, '2025': 0.171, '2026': 0.061},sure='10 işlem günü',
                 mum='günlük'),   # sinama_abd/tf_sinama.py (15 Ara 2026), günlük mum, kapanışta AL; 27 yılda (tarihsel_sinama) +0,044R
-    haftalik=dict(n=16758,hisse=488,donem='Nis 2024 – Kas 2026',R=0.074,kazan=0.489,h1=0.286,h2=0.094,stop=0.342,yil={'2024': 0.033, '2025': 0.12, '2026': 0.048}),
+    haftalik=dict(n=10068,hisse=480,donem='Ara 2022 – Ara 2026',R=0.103,kazan=0.345,h1=None,h2=None,stop=None,yil={'2023': 0.08, '2024': 0.092, '2025': 0.171, '2026': 0.061},sure='10 işlem günü',
+                mum='günlük'),   # 15 Ara: kısa vade artık 'Haftalık' adıyla (Günlük bölümü kapalı); sinama_abd/tf_sinama.py (15 Ara 2026), günlük mum, kapanışta AL; 27 yılda (tarihsel_sinama) +0,044R
     aylik=dict(n=4869,hisse=446,donem='Şub 2023 – Eki 2026',R=0.204,kazan=0.499,h1=0.422,h2=0.221,stop=0.455,yil={'2023': 0.178, '2024': 0.206, '2025': 0.29, '2026': 0.12}))
 MIN_STOP_GUNLUK=0.027     # 1 saatlik kurulumlarda stop %2,7'den yakınsa maliyet kazancı yiyor (sınamada üç yılda da ekside)
 def _beklenti(s_,df,dd,atrp,gunluk):
