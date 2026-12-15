@@ -213,7 +213,7 @@ function render(soft){if(!S)return;const y=soft?window.scrollY:0,v=$('#view');
   if(soft&&view==='home'&&$('#q')){$('#sres').innerHTML=sresHTML();$('#hbody').innerHTML=hbodyHTML();bind();return}
   if(soft&&view==='port'&&$('#pfl')){$('#pfl').innerHTML=pfListHTML();bind();return}
   v.innerHTML=view==='rapor'?rpHTML():view==='draw'?dwHTML():view==='gurus'?gurusHTML():view==='kirilim'?kirHTML():view==='cpf'?cpfHTML():view==='news'?newsViewHTML():view==='risk'?riskHTML():view==='port'?pfHTML():view==='bildirim'?bldHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():view==='more'?moreHTML():view==='opsiyon'&&window.opsHTML?(TRG.includes('opsiyon')&&S?subtabs():'')+window.opsHTML():'';
-  bind();if(view==='opsiyon'&&window.opsBind)window.opsBind();if(view==='draw')dwInit();if(view==='rapor')rpLoad();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(b.dataset.v==='trade'&&TRG.includes(view))||(b.dataset.v==='uzun'&&LTG.includes(view))))}
+  bind();bellUp();if(view==='opsiyon'&&window.opsBind)window.opsBind();if(view==='draw')dwInit();if(view==='rapor')rpLoad();window.scrollTo(0,soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(b.dataset.v==='trade'&&TRG.includes(view))||(b.dataset.v==='uzun'&&LTG.includes(view))))}
 function homeHTML(){const R=S.regime,q=price(BN(),R.qqq),reg=q>R.s200?(q>R.s50?['Olumlu','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['Temkinli','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['Olumsuz','var(--r)',(S.mkt?BNA()+' 200 günlük ortalamanın altında; long’larda temkinli ol.':'QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.')];
   return `<input id="q" type="search" placeholder="Hisse ara (ör. NVDA)" value="${esc(store.get('q',''))}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="sres">${sresHTML()}</div><div id="hbody">${hbodyHTML()}</div>`}
 function searchHits(qv){const Q=qv.trim().toUpperCase();if(!Q)return[];const k=Object.keys(ALL);return [...k.filter(t=>t.startsWith(Q)),...k.filter(t=>!t.startsWith(Q)&&(t.includes(Q)||(ALL[t].name||'').toUpperCase().includes(Q)))].slice(0,15)}
@@ -606,7 +606,7 @@ function bindRows(root){
   root.querySelectorAll('[data-pfadd]').forEach(e=>e.onclick=()=>pfNew(e.dataset.pfadd));}
 function gecis(c){const el=$('#view');if(!el)return;el.classList.remove('sl','sr','fi');void el.offsetWidth;el.classList.add(c)}
 function go(v,dir){{const vv=$('#view');if(vv)vv.classList.remove('grafiksiz')}if(v==='trade'){v=store.get('tradeWin','gunluk');if(!TRG.includes(v))v='gunluk'}if(v==='uzun'&&!dir&&!LTG.includes(view))v=store.get('ltWin','uzun');if(LTG.includes(v)&&S&&!ltVar(v))v='uzun';if(LTG.includes(v))store.set('ltWin',v);if(TRG.includes(v))store.set('tradeWin',v);view=v;if(v!=='settings'&&v!=='pfedit')store.set('view2',v);detail=null;store.set('det',null);if(chartObj){chartObj.remove();chartObj=null}render();gecis(dir?(dir>0?'sl':'sr'):'fi');resub()}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v)); $('#gear').onclick=()=>go('settings');if($('#pen'))$('#pen').onclick=()=>go('draw');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v)); $('#gear').onclick=()=>go('settings');if($('#bell'))$('#bell').onclick=()=>{if(view!=='bildirim')store.set('bldGeri',view);go('bildirim')};if($('#pen'))$('#pen').onclick=()=>go('draw');
 // ---------- detay sayfaları ----------
 let candle=null,lastBar=null,curD=null;
 function shell(){$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</button><div id="dh"></div><div id="dtbslot"></div><div id="tfb" class="tfb"></div><div id="tfv"></div><div id="chart"></div><div class="dbtn"><button class="btn" id="pfa">＋ Portföye ekle</button><span id="tvslot"></span><button class="ikb" id="godw" title="${(typeof LANG!=='undefined'&&LANG==='en')?'Draw on the chart (saved)':'Üstüne çiz (kaydedilir)'}">✎<small>${(typeof LANG!=='undefined'&&LANG==='en')?'Draw':'Çiz'}</small></button><button class="ikb" id="chdet"></button></div><div id="dbody" class="empty">yükleniyor…</div>`;gecis('fi');$('#bk2').onclick=()=>{const ly=store.get('ly',null);go(store.get('view2','home'));if(ly&&ly.v===view)requestAnimationFrame(()=>window.scrollTo(0,ly.y))};$('#godw').onclick=()=>{store.set(DWK,detail.t);if(detail.tf)store.set('dwTF',detail.tf);go('draw')};window.scrollTo(0,0)}
@@ -1036,10 +1036,12 @@ function bldKir(){const out=[],var_=new Set(),sin=Date.now()-BLD_GUN*864e5,T=(S&
     out.push({tip:'kir',ts:Date.now(),gun:k.sinyal||SJ.gun,w,t:k.t,side:k.side||'LONG',giris:k.entry,stop:k.stop,t1:k.t1,t2:k.t2,gi:k.sinyal_saat||true,tav:'AL'})});
   return out}
 function bldYeni(){const o=store.get('bldOkundu',0);return bldKir().filter(x=>x.ts>o).length+store.get('bldLog',[]).filter(x=>x.ts>o).length}
+// Üst çubuktaki zil: her ekrandan Bildirimler; okunmamış sayısı rozet
+function bellUp(){const b=$('#belln');if(!b)return;let n=0;try{n=S?bldYeni():0}catch(e){}b.hidden=!n;b.textContent=n>99?'99+':n;$('#bell').classList.toggle('on',view==='bildirim')}
 function bldLink(){const n=S?bldYeni():0;return `<button class="mrow" data-bld style="margin-bottom:10px"><i>🔔</i><span><b>Bildirimler</b><small>${n?n+' yeni · ':''}kırılımlar ve portföy alarmları</small></span><em>›</em></button>`}
 let bldF=store.get('bldF','tum'),bldAcik={};
 function bldHTML(){const K=bldKir(),P=store.get('bldLog',[]).filter(x=>x.ts>Date.now()-30*864e5),ok=store.get('bldOkundu',0),EN=(typeof LANG!=='undefined'&&LANG==='en');
-  setTimeout(()=>store.set('bldOkundu',Date.now()),1500);
+  setTimeout(()=>{store.set('bldOkundu',Date.now());bellUp()},1500);
   const gunAd=g=>{const d=new Date(g+'T12:00:00');return d.toLocaleDateString(LOC,{day:'2-digit',month:'2-digit',weekday:'long'})};
   const TAV={AL:['AL','var(--g)'],TUT:['TUT','var(--b)'],BEKLE:['BEKLE','var(--o)'],KAPANDI:['KAPANDI','var(--mute)']};
   const kRow=x=>{const p=price(x.t),L=x.side!=='SHORT',r=p&&x.giris?((L?p/x.giris-1:x.giris/p-1)*100):null,[ta,tc]=TAV[x.tav]||(x.durum&&TKD[x.durum]?[TKD[x.durum][0],TKD[x.durum][1]]:['AL','var(--g)']);
