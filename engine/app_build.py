@@ -117,7 +117,7 @@ for t,r in R.items():
         cand=[]
         # kısa vade (günlük penceresi): günlük mum, 10 işlem günü; haftalık (4s) penceresi kaldırıldı — kullanıcı kararı 15 Ara 2026,
         # sinama_abd/tf_sinama.py: 1s −0,16R, 4s −0,03R, günlük mum +0,10R (10 gün, 6 yarıyılın 5'inde artı). Motor-ABD.
-        cand+= [('gunluk',s_,dd,False) for s_ in TE.setup(dd,tr_w,2.0,'günlük')]
+        cand+= [('haftalik',s_,dd,False) for s_ in TE.setup(dd,tr_w,2.0,'günlük')]   # kısa vade (günlük mum, 10 gün) 15 Ara'dan beri 'Haftalık' adıyla; Günlük bölümü kapalı (kullanıcı kararı, Motor-ABD)
         for s_ in TE.setup(dd,tr_w,2.0,'günlük'):
             if (s_['side']=='LONG' and tr_4>0) or (s_['side']=='SHORT' and tr_4<0): s_['score']+=5; s_['why']+=' · 4 saatlik teyit'
             elif (s_['side']=='LONG' and tr_4<0) or (s_['side']=='SHORT' and tr_4>0): s_['why']+=' · 4 saatlik henüz ters (zamanlama bekle)'
@@ -127,7 +127,7 @@ for t,r in R.items():
             if win not in HB:
                 try: P2D[win]=patterns2.analyze(df.iloc[-160:],(lambda i:int(i.timestamp())) if intra else (lambda i:i.strftime('%Y-%m-%d')))
                 except Exception: P2D[win]=None
-                try: HB[win]=hb_ta.analyze(df.iloc[-160:],(lambda i:int(i.timestamp())) if intra else (lambda i:i.strftime('%Y-%m-%d')),{'gunluk':'1 saatlik','haftalik':'4 saatlik','aylik':'günlük'}[win])
+                try: HB[win]=hb_ta.analyze(df.iloc[-160:],(lambda i:int(i.timestamp())) if intra else (lambda i:i.strftime('%Y-%m-%d')),{'gunluk':'günlük','haftalik':'günlük','aylik':'günlük'}[win])
                 except Exception: HB[win]=None
             hbw=HB[win]
             if hbw:
@@ -144,7 +144,7 @@ for t,r in R.items():
             if s_.get('t1') is not None and s_.get('t2') is not None and ((s_['side']=='LONG' and s_['t2']<s_['t1']) or (s_['side']=='SHORT' and s_['t2']>s_['t1'])): s_['t1'],s_['t2']=s_['t2'],s_['t1']
             if r['src'] in ('izleme','tarama'):
                 if s_['side']=='SHORT': continue                      # sınamada açığa satış kurulumları her yıl zarar etti
-                e_,b_,ned_=_beklenti(s_,df,dd,r['atrp'],win in ('aylik','gunluk'))
+                e_,b_,ned_=_beklenti(s_,df,dd,r['atrp'],win in ('aylik','haftalik','gunluk'))
                 if elendi(s_,b_[1],win): continue                     # sınamaya dayalı eleme: abd_liste.elendi
                 s_['eski_puan']=s_['score']; s_['score']=float(round(50+150*(e_-BEKLENTI0)+min(s_['rr'],4)))
                 s_['expR']=float(e_); s_['bant']=b_[1]
