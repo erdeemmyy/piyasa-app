@@ -11,7 +11,7 @@ await p.goto(URL);await p.waitForTimeout(2500);await p.evaluate(()=>{const g=doc
 const menu=()=>p.evaluate(()=>{const r=document.querySelector('#tabs').getBoundingClientRect();return {alt:Math.round(innerHeight-r.bottom),ust:Math.round(r.top),h:innerHeight,winY:scrollY}});
 const m0=await menu();ok(cihaz+' açılış: menü altta',m0.alt>=0&&m0.alt<40,JSON.stringify(m0));
 for(const v of ['home','trade','uzun','port']){await p.evaluate(v=>go(v),v);await p.waitForTimeout(400);
-  await p.mouse.move(180,400);for(let i=0;i<6;i++){await p.mouse.wheel(0,500);await p.waitForTimeout(60)}await p.waitForTimeout(300);
+  for(let i=0;i<6;i++){await p.evaluate(()=>{const v=document.getElementById('view');v.scrollBy(0,500);window.scrollBy(0,500)});await p.waitForTimeout(80)}await p.waitForTimeout(300);
   const m=await menu(),sy=await p.evaluate(()=>scY());ok(`${cihaz} ${v}: kaydırınca menü altta, sayfa (body) kaymadı`,m.alt>=0&&m.alt<40&&m.winY===0,`içerik kaydı ${sy}px · ${JSON.stringify(m)}`);
   // sert kaydırma: pencere zorla kaydırılırsa sıfırlanıyor mu
   await p.evaluate(()=>window.scrollTo(0,300));await p.waitForTimeout(250);const m2=await menu();ok(`${cihaz} ${v}: pencere zorla kaydırılınca geri alındı`,m2.winY===0&&m2.alt<40,JSON.stringify(m2));
