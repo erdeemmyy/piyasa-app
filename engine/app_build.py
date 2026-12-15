@@ -96,7 +96,7 @@ def bars_json(df,intraday):
     return dict(bars=[[tf(i),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()],
                 ind={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','EMA50','RSI','MACD','SIG','HIST')},intraday=intraday)
 W={'gunluk':[],'haftalik':[],'aylik':[]}
-from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik   # ABD liste kuralları (Motor-ABD)
+from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT, gunluk_isaretle, risk_etiketi, hacim_kat, sira   # ABD liste kuralları (Motor-ABD)
 _spy=D['SPY'].Close.pct_change() if 'SPY' in D else None
 def _beta(t):
     try:
@@ -115,8 +115,9 @@ for t,r in R.items():
         h1=TE.ind(D1[t]) if t in D1 else None; h4=TE.ind(TE.to4h(D1[t])) if t in D1 else None
         tr_d,tr_w=TE.trend(dd),TE.trend(wk); tr_4=TE.trend(h4) if h4 is not None else 0
         cand=[]
-        if h1 is not None: cand+= [('gunluk',s_,h1,True) for s_ in TE.setup(h1,tr_4,1.5,'1 saatlik')]
-        if h4 is not None: cand+= [('haftalik',s_,h4,True) for s_ in TE.setup(h4,tr_d,1.8,'4 saatlik')]
+        # kısa vade (günlük penceresi): günlük mum, 10 işlem günü; haftalık (4s) penceresi kaldırıldı — kullanıcı kararı 15 Ara 2026,
+        # sinama_abd/tf_sinama.py: 1s −0,16R, 4s −0,03R, günlük mum +0,10R (10 gün, 6 yarıyılın 5'inde artı). Motor-ABD.
+        cand+= [('gunluk',s_,dd,False) for s_ in TE.setup(dd,tr_w,2.0,'günlük')]
         for s_ in TE.setup(dd,tr_w,2.0,'günlük'):
             if (s_['side']=='LONG' and tr_4>0) or (s_['side']=='SHORT' and tr_4<0): s_['score']+=5; s_['why']+=' · 4 saatlik teyit'
             elif (s_['side']=='LONG' and tr_4<0) or (s_['side']=='SHORT' and tr_4>0): s_['why']+=' · 4 saatlik henüz ters (zamanlama bekle)'
@@ -136,15 +137,17 @@ for t,r in R.items():
                 if cf_: s_['score']+=3; s_['why']+=f" · teyitli {cf_[-1]['name'].lower()}"
 
             if r['src']=='etf' and s_['side']!='LONG': continue
+            if r['src']=='etf':                                       # kaldıraçlı ETF kuralları: abd_liste.etf_elendi / ETF_NOT (Motor-ABD, etf_sinama 14 Ara 2026)
+                if etf_elendi(t,win): continue
+                if ETF_NOT not in s_['why']: s_['why']+=ETF_NOT
             if r['src']=='makro' and t not in ('QQQ','SPY','GLD','SLV','BTC-USD'): continue
             if s_.get('t1') is not None and s_.get('t2') is not None and ((s_['side']=='LONG' and s_['t2']<s_['t1']) or (s_['side']=='SHORT' and s_['t2']>s_['t1'])): s_['t1'],s_['t2']=s_['t2'],s_['t1']
             if r['src'] in ('izleme','tarama'):
                 if s_['side']=='SHORT': continue                      # sınamada açığa satış kurulumları her yıl zarar etti
-                e_,b_,ned_=_beklenti(s_,df,dd,r['atrp'],win=='aylik')
+                e_,b_,ned_=_beklenti(s_,df,dd,r['atrp'],win in ('aylik','gunluk'))
                 if elendi(s_,b_[1],win): continue                     # sınamaya dayalı eleme: abd_liste.elendi
                 s_['eski_puan']=s_['score']; s_['score']=float(round(50+150*(e_-BEKLENTI0)+min(s_['rr'],4)))
                 s_['expR']=float(e_); s_['bant']=b_[1]
-                if win=='gunluk' and abs(s_['entry']-s_['stop'])/s_['entry']<MIN_STOP_GUNLUK: continue
                 if win=='aylik': s_['why']+=(' · sınama bandı %s: benzer kurulumlar ortalama +%.2fR, %%%d kazanan'%(b_[1],b_[2],round(b_[3]*100))).replace('.',',')+((' ('+', '.join(ned_)+')') if ned_ else '')
                 else:
                     pw=TRADE_TEST['pencere'][win]; s_['why']+=(' · sınamada bu pencere: ortalama %+.2fR, %%%d kazanan'%(pw['R'],round(pw['kazan']*100))).replace('.',',')
@@ -156,6 +159,8 @@ for t,r in R.items():
             s_['tp']=float(tp); s_['beta']=bt
             rk=riskp(t,r)
             s_.update(t=t,src=r['src'],under=r.get('under',''),sector=r.get('sector',''),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=bool(rk),rk=rk)
+            s_.update(risk_etiketi(s_,r['src'],rk,t))   # risk etiketi (abd_liste, Motor-ABD 15 Ara)
+            s_['hacim_kat']=hacim_kat(dd)                 # sıralama ölçüsü (abd_liste.sira, topn_sinama)
             if swing_kural and r['src'] in ('izleme','tarama') and s_['side']=='LONG':
                 try:
                     s_['kural']=swing_kural.degerlendir(s_,SK.get(t),REJ,win,None,CUT)
@@ -172,7 +177,7 @@ for t,r in R.items():
     except Exception as e: print('trade hatası',t,e)
 TR={}
 for win,L in W.items():
-    L.sort(key=lambda s:(-s['score'],-s['rr']))
+    L.sort(key=sira)                                   # hacim sırası (abd_liste.sira, Motor-ABD 15 Ara)
     stock=[s for s in L if s['src'] not in ('etf',) and not s['risk']]; rk=[s for s in L if s['risk']]
     TR[win]=dict(long=_cesitli([s for s in stock if s['side']=='LONG'],15),short=_cesitli([s for s in stock if s['side']=='SHORT'],12) if short_acik(REJ) else [],etf=[s for s in L if s['src']=='etf'][:10],
                  risk=_cesitli([s for s in rk if s['side']=='LONG'],12)+_cesitli([s for s in rk if s['side']=='SHORT'],6))
@@ -213,11 +218,11 @@ import re as _re
 try: APPV=_re.search(r"const APPV='([^']+)'",open(os.path.join(os.path.dirname(os.path.abspath(OUT)),'app.js')).read()).group(1)
 except Exception: APPV=None
 try:
-    import takip; TAKIP=takip.guncelle(TR,D,CUT,R)
+    import takip; takip.GUNLUK_AL=gunluk_isaretle(TR,REJ); TAKIP=takip.guncelle(TR,D,CUT,R)   # günlük AL yalnız SPY<200 (abd_liste, Motor-ABD 14 Ara)
 except Exception as e: print('takip yazılamadı',type(e).__name__,e); TAKIP={}
 summ=dict(swing=REJ,takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
 try:
-    import takip as _tk; summ['sure_sonu']=dict(metin=_tk.SURE_SONU_METIN,kural='stop_giris_uzat')   # portföy kartı ve takip için süre sonu tavsiyesi (Motor-ABD)
+    import takip as _tk; summ['sure_sonu']=dict(metin=_tk.SURE_SONU_METIN,kural='stop_giris_uzat'); summ['gunluk_al']=bool(_tk.GUNLUK_AL); summ['puan_gizli']=True   # liste puanı sınamada sıralamadı; kullanıcı kararı 15 Ara: gizle, risk etiketi göster   # portföy kartı ve takip için süre sonu tavsiyesi (Motor-ABD)
 except Exception: pass
 json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
 print('yazıldı:',len(rows),'satır,',len(macro),'makro ·',{w:{k:len(v) for k,v in d.items()} for w,d in TR.items()},'· uzun vade',len(ltm))

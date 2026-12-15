@@ -5,7 +5,7 @@ Kayıt dosyası: takip.json (depoda kalıcı).
 
 Tavsiye: BEKLE (giriş gelmedi) → AL (giriş bugün tetiklendi; stop ve hedefler kayıttaki gibi) → TUT (pozisyon açık) → KAPANDI.
 AL anı (sinama_abd/takip2_sinama.py): aylıkta kırılım/geri çekilme sinyal mumunun kapanışında hemen AL (+0,23 → +0,25R, iki dönemde);
-'Tetik bekliyor' günlük kapanış girişi geçince. Günlük/haftalıkta hemen AL kötüleştirdi (haftalık +0,065 → +0,021R): AL, fiyat sonraki
+'Tetik bekliyor' günlük kapanış girişi geçince. Günlükte (kısa vade, 15 Ara'dan beri günlük mum, 10 gün) de hemen AL (tf_sinama +0,10R). Haftalıkta hemen AL kötüleştirdi (haftalık +0,065 → +0,021R): AL, fiyat sonraki
 günlerde giriş seviyesine dönünce (dokunuş) gelir. Gece haberi için açılış boşluğu çıkışı sınandı, üç pencerede kötüleştirdi; eklenmedi.
 Stop açılışta boşlukla geçilirse çıkış açılış fiyatından sayılır (gerçekçi).
 Tetiklenen kayıt bir daha BEKLE'ye dönmez; fiyat geri düşse de stop görülene kadar TUT kalır.
@@ -26,7 +26,11 @@ from tutma import TUTMA, bitis as _bitis
 TEK=(os.environ.get('TAKIP_KURAL')=='tek') or not os.environ.get('TAKIP_DOSYA')   # ABD: tek kural; BIST/kripto: sınanana dek eski kural
 SURE={w:TUTMA[w] for w in (('gunluk','haftalik','aylik') if TEK else ('haftalik','aylik'))}   # işlem günü
 BOZULMA=not TEK
-HEMEN=('aylik',) if TEK else ()   # AL anı: aylıkta kırılım kapanışında hemen; günlük/haftalıkta fiyat giriş seviyesine dönünce (sinama_abd/takip2_sinama.py, 14 Ara 2026)
+HEMEN=('gunluk','aylik') if TEK else ()   # AL anı: aylık ve günlükte kırılım kapanışında hemen; haftalıkta fiyat giriş seviyesine dönünce (sinama_abd/takip2_sinama.py, gunluk_sinama.py, 14 Ara 2026)
+HEMEN_T='2026-12-15'   # bu kural bu tarihten sonra açılan kayıtlara uygulanır (eski kayıtlar açıldıkları kuralla biter)
+SAATLIK=os.environ.get('SAATLIK_DOSYA') or os.path.join(HERE,'saatlik.json')   # gece çalışmasında 'saatlik' dalından alınır
+DEVAM=True; DEVAM_T='2026-12-16'   # hedefte ivme sürüyorsa devam (yalnız bu tarihten sonra açılan ABD kayıtları)
+GUNLUK_AL=True   # app_build ayarlar: günlük AL yalnız SPY 200 günlük ortalamanın altındayken (abd_liste.gunluk_al)
 UZAT=True   # süre sonunda kârdaki pozisyon: stop girişe, bir süre daha (sinama_abd/uzatma_sinama.py, 13 Ara 2026)
 SURE_SONU_METIN='Süre doldu ama kârdaysan: stopu giriş fiyatına çek, 2. hedefe ya da bir süre daha bekle (sınamada kapatmaktan daha iyi: haftalık +0,10R / aylık +0,25R).'
 BITTI=('h2','stop','h1stop','iptal','sure','tetiklenmedi','bozuldu')
@@ -40,13 +44,36 @@ def _ust50(r,df,side):
         s50=float(df.Close.iloc[-50:].mean()); c=float(df.Close.iloc[-1]); return bool(c>=s50) if side=='LONG' else bool(c<=s50)
     except Exception: return False
 
+def _devam(k,df,CUT,i,c,g,t1,st):
+    """2. hedef görüldü ve günün kapanışı 20 günlük üssel ortalamanın üstünde (ivme sürüyor): kapatılmaz. Stop 1. hedefe çekilir, sonra izleyen stop
+    (kapanış − 2 ATR); bir tutma süresi daha (tutma.py). sinama_abd/kirilim_sinama.py V1, 15 Ara 2026: kısa vade +0,101 → +0,114R, aylık +0,182 → +0,216R.
+    Döner: (durum, çıkış, çıkış günü, son kapanış) ya da None (ivme yok → H2'de kapat)."""
+    try:
+        import trade_engine as TE
+        x=TE.ind(df[df.index<CUT]); j=x.index.get_loc(i)
+        if not c>float(x.EMA20.iloc[j]): return None
+        stp=max(st,t1,c-2*float(x.ATR.iloc[j])); d0=str(i.date()); bit=_bitis(d0,k['w'])
+        k.update(devam=True,devam_t=d0,bitis3=bit)
+        son=c; ct=None
+        for o,h,l,cc,ii in zip(x.Open.values[j+1:],x.High.values[j+1:],x.Low.values[j+1:],x.Close.values[j+1:],x.index[j+1:]):
+            dd=str(ii.date())
+            if dd>bit: break
+            if o<=stp: k['stop2']=float(stp); return 'h2',float(o),dd,float(cc)
+            if l<=stp: k['stop2']=float(stp); return 'h2',float(stp),dd,float(cc)
+            son=float(cc); stp=max(stp,son-2*float(x.ATR.loc[ii]))
+        k['stop2']=float(stp)
+        if CUT>bit: return 'h2',son,bit,son
+        return 'devam',None,ct,son
+    except Exception as e:
+        print('devam hatası',type(e).__name__,e); return None
+
 def degerlendir(k, df, CUT):
     """k kaydını df (günlük OHLC) ile baştan değerlendirir; kaydı yerinde günceller."""
     L=k['side']=='LONG'; e,st,t1,t2=k['entry'],k['stop'],k['t1'],k['t2']; risk=abs(e-st) or 1e-9
     yon=lambda x:(x-g)/risk if L else (g-x)/risk
     b=df[(df.index>k['sinyal'])&(df.index<CUT)&(df.index<=k['bitis'])]
     g=None; gt=None; h1=False; durum='bekliyor'; cikis=None; ct=None; onceki=k['ref']; son=k['ref']
-    hemen=k['w'] in HEMEN; bekle=k.get('tip')=='Tetik bekliyor'
+    hemen=k['w'] in HEMEN and k.get('acildi','')>=HEMEN_T; bekle=k.get('tip')=='Tetik bekliyor'
     if hemen and not bekle: g=float(e); gt=k['sinyal']; durum='acik'          # kırılım/geri çekilme: sinyal mumunun kapanışında AL
     for i,(o,h,l,c) in zip(b.index,zip(b.Open.values,b.High.values,b.Low.values,b.Close.values)):
         d=str(i.date()); son=float(c); tetik=False
@@ -63,10 +90,14 @@ def degerlendir(k, df, CUT):
             stopta=(l<=st) if L else (h>=st)
             if tetik: stopta=stopta and ((c<g) if L else (c>g))                      # giriş mumunda yalnızca mum girişin tersinde kapandıysa
             if stopta: durum='h1stop' if h1 else 'stop'; cikis=float(min(o,st) if L else max(o,st)) if TEK else float(st); ct=d; break   # stop boşlukla geçildiyse açılıştan
-            if (h>=t2) if L else (l<=t2): durum='h2'; cikis=float(t2); ct=d; h1=True; break
+            if (h>=t2) if L else (l<=t2):
+                h1=True
+                dv=_devam(k,df,CUT,i,float(c),g,t1,st) if (DEVAM and L and TEK and k.get('acildi','')>=DEVAM_T) else None
+                if dv: durum,cikis,ct,son=dv; break
+                durum='h2'; cikis=float(t2); ct=d; break
             if (h>=t1) if L else (l<=t1): h1=True; durum='h1'
         onceki=float(c)
-    suredoldu=CUT>k['bitis']
+    suredoldu=CUT>k['bitis'] and durum not in ('devam',)
     if durum in ('bekliyor',) and suredoldu: durum='tetiklenmedi'
     if durum in ('acik','h1') and suredoldu:
         kar=(son>g) if L else (son<g)
@@ -89,6 +120,8 @@ def degerlendir(k, df, CUT):
         if cikis is not None: R=round((yarim+0.5*yon(cikis)) if h1 else yon(cikis),2)
         else: anlik=round((yarim+0.5*yon(son)) if h1 else yon(son),2)
     son_t=str(b.index[-1].date()) if len(b) else k['sinyal']
+    if durum=='devam' or k.get('devam'):
+        bb=df[df.index<CUT]; son_t=str(bb.index[-1].date()) if len(bb) else son_t
     k.update(durum=durum,giris=g,giris_t=gt,h1=h1,cikis=cikis,cikis_t=ct,R=R,anlik=anlik,son=son,son_t=son_t)
     return k
 
@@ -99,10 +132,18 @@ def guncelle(TR, D, CUT, RES=None):
     RES=RES or {}
     kay=K.get('kayit',[]); aktif={(k['w'],k['t'],k['side']) for k in kay if not k.get('arsiv')}
     f=lambda v: None if v is None else round(float(v),4)
+    try:      # seans içi saatlik taramanın AL kayıtları (saatlik.py): gün içinde açılmış sayılır, gece listesinde olmasa da takibe girer
+        for k in (json.load(open(SAATLIK)).get('al') or []) if (TEK and GUNLUK_AL and os.path.exists(SAATLIK)) else []:
+            key=(k['w'],k['t'],k['side'])
+            if key in aktif or any(x['t']==k['t'] and x['w']==k['w'] and x.get('sinyal_saat')==k.get('sinyal_saat') and x['acildi']==k['acildi'] for x in kay): continue
+            kay.append({**{x:k[x] for x in ('w','grp','t','side','tip','entry','stop','t1','t2','rr','puan','sinyal','sinyal_saat','acildi','bitis','ref')},'name':'','sector':'','durum':'bekliyor','saatlik':True})
+            aktif.add(key)
+    except Exception as e: print('saatlik kayıtları okunamadı',type(e).__name__,e)
     for w,gunler in SURE.items():
         for grp in ('long','short','etf','risk'):
             for s in (TR.get(w) or {}).get(grp,[]):
                 key=(w,s['t'],s['side'])
+                if w=='gunluk' and not GUNLUK_AL: continue   # izleme listesi: takibe alınmaz
                 if key in aktif or s['t'] not in D or s.get('t1') is None or s.get('t2') is None: continue
                 df=D[s['t']]; df=df[df.index<CUT]
                 if not len(df): continue
@@ -130,12 +171,14 @@ def guncelle(TR, D, CUT, RES=None):
         if k.get('durum') in BITTI and not k.get('kilit'): k['kilit']=True; k['bitti_t']=CUT
         d_=k.get('durum'); k['yeni_tetik']=bool(k.get('giris_t') and k['giris_t']==k.get('son_t') and d_ not in BITTI)
         k['tavsiye']='KAPANDI' if d_ in BITTI else 'BEKLE' if d_=='bekliyor' else 'AL' if k['yeni_tetik'] else 'TUT'
-        if CUT>(k.get('bitis2') or k['bitis']) or (k.get('bitti_t') and CUT>k['bitti_t']): k['arsiv']=True
+        k['guncellendi']=bool(k.get('devam_t') and k['devam_t']==k.get('son_t') and d_=='devam')   # bildirim: hedef aşıldı, stop yükseltildi
+        if CUT>(k.get('bitis3') or k.get('bitis2') or k['bitis']) or (k.get('bitti_t') and CUT>k['bitti_t']): k['arsiv']=True
     kay=kay[-800:]; K['kayit']=kay
     json.dump(K,open(DOSYA,'w'),separators=(',',':'))
     cik={}
     cik['tetiklenen']=[dict(w=k['w'],t=k['t'],side=k['side'],name=k.get('name',''),giris=k['giris'],stop=k['stop'],t1=k['t1'],t2=k['t2'],tarih=k['giris_t'])
                        for k in kay if not k.get('arsiv') and k.get('yeni_tetik')]   # bildirim için: bugün kırılımı/girişi gerçekleşenler
+    cik['guncellenen']=[dict(w=k['w'],t=k['t'],t2=k['t2'],stop=k.get('stop2'),bitis=k.get('bitis3')) for k in kay if not k.get('arsiv') and k.get('guncellendi')]   # bildirim: 2. hedef aşıldı, ivme sürüyor, stop yükseltildi
     for w in SURE:
         acik=[k for k in kay if k['w']==w and not k.get('arsiv')]; arsiv=[k for k in kay if k['w']==w and k.get('arsiv')]
         kapali=[k for k in kay if k['w']==w and k.get('R') is not None]

@@ -10,7 +10,7 @@ def riskp(t,r):   # yüksek risk profili: oynaklık / küçük şirket / zarar
     ok=r['src'] in ('izleme','tarama') and (a>=4.5 or (a>=3 and (small or loss)))
     return (' · '.join(why) or 'yüksek oynaklık') if ok else None
 # --- işlem filtresi: en az hedef getirisi, hız (beta / oynaklık) ve sektör çeşitliliği
-MIN_HEDEF={'gunluk':0.05,'haftalik':0.10,'aylik':0.10}     # son hedefin (H2) girişe uzaklığı
+MIN_HEDEF={'gunluk':0.10,'haftalik':0.10,'aylik':0.10}   # günlük (kısa vade) 15 Ara'dan beri günlük mumda: tf_sinama ile aynı %10     # son hedefin (H2) girişe uzaklığı
 MIN_BETA=1.0; HIZLI_ATR=3.5; MIN_ATR=2.0                    # beta >= 1 ya da günlük oynaklık >= %3,5; her durumda oynaklık >= %2
 # --- kurulum puanı: uygulamanın kendi kurulumlarının geçmiş sınamasına dayanır (9 Ara 2026).
 # Sınama: 535 ABD hissesi, günlük grafik, Ara 2022 – Eki 2026, 38.095 kurulum; giriş sonrası 40 işlem günü izlendi, her işlemde %0,2 maliyet.
@@ -22,10 +22,11 @@ BANT=[(0.28,'güçlü',0.28,0.47),(0.20,'iyi',0.27,0.455),(0.12,'orta',0.15,0.40
 TRADE_TEST=dict(tarih='2026-12-09',n=38095,hisse=535,donem='Ara 2022 – Eki 2026',long_R=0.185,long_kazan=0.417,short_R=-0.136,short_kazan=0.339,
     bant={b[1]:dict(R=b[2],kazan=b[3]) for b in BANT})
 # Pencere bazında sınama (uygulamadaki filtrelerle: en az hedef, zayıf bant yok; yalnızca alım). kazan = maliyet sonrası artıda kapanan işlem oranı.
-#   günlük: 1 saatlik mum, giriş sonrası 3 işlem günü, 219 hisse.  haftalık: 4 saatlik mum, 10 işlem günü, 219 hisse.  aylık: günlük mum, 40 işlem günü, 535 hisse.
+#   günlük: 1 saatlik mum, kapanışta AL, 10 işlem günü, yalnız SPY<200 (14 Ara 2026; önceki: 3 gün, her rejim, −0,002R).  haftalık: 4 saatlik mum, 10 işlem günü, 219 hisse.  aylık: günlük mum, 40 işlem günü, 535 hisse.
 # 13 Ara 2026 Motor-ABD yeniden sınaması (engine/sinama_abd/kisa_sinama.py), uygulamadaki filtrelerle: 'orta'/'zayıf' bant yok, günlük/haftalıkta 'Tetik bekliyor' yok.
 TRADE_TEST['pencere']=dict(
-    gunluk=dict(n=19866,hisse=495,donem='Şub 2024 – Ara 2026',R=-0.002,kazan=0.47,h1=0.219,h2=0.053,stop=0.282,yil={'2024': -0.029, '2025': 0.016, '2026': 0.0}),
+    gunluk=dict(n=10068,hisse=480,donem='Ara 2022 – Ara 2026',R=0.103,kazan=0.345,h1=None,h2=None,stop=None,yil={'2023': 0.08, '2024': 0.092, '2025': 0.171, '2026': 0.061},sure='10 işlem günü',
+                mum='günlük'),   # sinama_abd/tf_sinama.py (15 Ara 2026), günlük mum, kapanışta AL; 27 yılda (tarihsel_sinama) +0,044R
     haftalik=dict(n=16758,hisse=488,donem='Nis 2024 – Kas 2026',R=0.074,kazan=0.489,h1=0.286,h2=0.094,stop=0.342,yil={'2024': 0.033, '2025': 0.12, '2026': 0.048}),
     aylik=dict(n=4869,hisse=446,donem='Şub 2023 – Eki 2026',R=0.204,kazan=0.499,h1=0.422,h2=0.221,stop=0.455,yil={'2023': 0.178, '2024': 0.206, '2025': 0.29, '2026': 0.12}))
 MIN_STOP_GUNLUK=0.027     # 1 saatlik kurulumlarda stop %2,7'den yakınsa maliyet kazancı yiyor (sınamada üç yılda da ekside)
@@ -42,6 +43,16 @@ def _beklenti(s_,df,dd,atrp,gunluk):
     b=next(x for x in BANT if e>=x[0])
     return e,b,ned
 SEKTOR_SINIR=3                                              # bir listede aynı sektörden en çok 3 hisse
+# Sıralama (topn_sinama 15 Ara 2026, 1990-2026, 27.365 kurulum, her tarama günü en iyi 3/5):
+# kırılım günü hacmi / 20 gün ortalaması yüksek olanlar 4 on yılın hepsinde, hem 10 hem 40 günde
+# günün ortalamasından iyi; eski puan 4 on yılın hepsinde kötü. Liste bu sırayla dizilir.
+def hacim_kat(df):
+    try:
+        v=float(df.Volume.iloc[-1]); m=float(df.VMA.iloc[-1])
+        return round(v/m,2) if m>0 else None
+    except Exception: return None
+def sira(s_): return (-(s_.get('hacim_kat') or 0),-s_.get('rr',0))
+
 def _cesitli(L,n,sinir=SEKTOR_SINIR):
     out=[]; say={}
     for s_ in L:
@@ -61,3 +72,50 @@ def short_acik(rej):
     """Short listesi açık mı? Kullanıcının swing raporu: fırsat rejiminde (dip sonrası toparlanma) short yok.
     Hisse short'ları zaten her rejimde listede değil (sınamada her yıl zarar); bu kural kalan makro (SPY, QQQ, GLD, SLV, BTC) short'larını da kapatır."""
     return (rej or {}).get('mod')!='firsat'
+# --- kaldıraçlı ETF'ler (sinama_abd/etf_sinama.py, 14 Ara 2026; 83 ETF, Tem 2022 – Ara 2026, günlük mumlar) ---
+# Ters (-1x/-2x/-3x) ETF kurulumları aylık pencerede iki dönemde de zarar etti (−0,40R / −0,11R); çıkarınca aylık ETF ortalaması +0,15 → +0,24R.
+# Haftalıkta fark küçük ve karışık (+0,09 / −0,005R): haftalıkta kalır.
+# Erime: dayanak yatay/testereyken (verimlilik < 0,2) 2x ETF 40 günde kaldıraç × dayanak getirisinin medyan %3,1 gerisinde; trendde önde.
+# Aynı gün dayanakta da kurulum varsa dayanak hisse risk başına daha iyi: aylık +0,27R / ETF +0,22R, haftalık +0,11R / +0,08R (iki dönemde).
+ETF_NOT=' · kaldıraçlı ETF: yatay/testere piyasada günlük yeniden dengeleme yüzünden eriyor (2x, 40 günde medyan −%3,1); düşüşten sonra eski yere dönmek için dayanaktan çok daha fazla yükseliş gerekir. Dayanakta da kurulum varsa sınamada dayanak hisse risk başına daha iyi çıktı'
+def ters_etf(t):
+    try:
+        from etf_map import ETF_UNIV
+        return '-' in (ETF_UNIV.get(t) or '').rsplit(' ',1)[-1]
+    except Exception: return False
+def etf_elendi(t,win):
+    """True = ETF bu pencerede listeye girmez (ters ETF aylıkta)."""
+    return win=='aylik' and ters_etf(t)
+# --- günlük pencere (sinama_abd/gunluk_sinama.py, 14 Ara 2026; kullanıcı kararı "Evet, 10 gün tut") ---
+# 1 saatlik kurulumlar SPY 200 günlük ortalamanın üstündeyken 18 seçeneğin hepsinde zarar etti; altındayken hepsinde kâr
+# (kapanışta AL + 10 işlem günü: +0,29R, 2025 ve 2026'da artı). Bu yüzden günlük AL yalnız SPY<200; diğer zamanlarda liste yalnız izleme.
+GUNLUK_IZLEME_NOT=' · İZLEME: SPY 200 günlük ortalamanın üstünde; sınamada günlük kurulumlar bu piyasada zarar etti, AL verilmez'
+def gunluk_al(rej):
+    # 15 Ara 2026: kısa vade günlük muma geçti; 27 yıllık sınamada (tarihsel_sinama) SPY<200 daha kötü çıktı, rejim şartı kaldırıldı (kullanıcı kararı).
+    return True
+def gunluk_isaretle(TR,rej):
+    """SPY 200 üstündeyse günlük listedeki kurulumlara izleme işareti koyar. Döner: AL açık mı."""
+    al=gunluk_al(rej)
+    for k,L in (TR.get('gunluk') or {}).items():
+        for s_ in L:
+            s_['izleme']=not al
+            if not al and GUNLUK_IZLEME_NOT not in s_.get('why',''): s_['why']=s_.get('why','')+GUNLUK_IZLEME_NOT
+    return al
+# --- risk etiketi (kullanıcı, 15 Ara 2026: "2x ETF'ler risk göz önünde alınarak puanlansın") ---
+# Betimleyicidir, getiri tahmini değildir: stop olursa kayıp yüzdesi, kaldıraç ve şirket riski. Puan sınamada sıralamadığı için (sinama: takip2
+# işlemleri, yüksek puanlı üçte bir haftalık/aylıkta en kötü) kullanıcı seçimini bu etiket ve pencerenin sınanmış ortalamasıyla yapar.
+RISK_AD=('Düşük','Orta','Yüksek','Çok yüksek')
+def risk_etiketi(s_,src,rk,t):
+    stp=abs(s_['entry']-s_['stop'])/s_['entry']*100 if s_.get('entry') else 0
+    sev=0 if stp<5 else 1 if stp<10 else 2; ned=['stop olursa kayıp %'+('%.1f'%stp).replace('.',',')]
+    lev=None
+    if src=='etf':
+        try:
+            from etf_map import ETF_UNIV
+            lev=float((ETF_UNIV.get(t) or '').rsplit(' ',1)[-1].rstrip('x'))
+        except Exception: lev=None
+        if lev is not None and abs(lev)>=2:
+            sev+=1 if abs(lev)<3 else 2; ned.append('%gx kaldıraç: yatay piyasada erir'%abs(lev))
+        if lev is not None and lev<0: ned.append('ters ETF: dayanakta düşüşe oynar')
+    if rk: sev+=1; ned.append(str(rk))
+    return dict(risk_seviye=RISK_AD[min(sev,3)],risk_sev=min(sev,3),risk_neden=' · '.join(ned),stop_yuzde=round(stp,2))

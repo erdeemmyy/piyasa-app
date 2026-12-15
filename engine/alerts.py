@@ -28,12 +28,14 @@ def save_state(st):
         json.dump(st, f)
 
 
-def send(topic, title, msg, tags, prio):
+def send(topic, title, msg, tags, prio, click=None):
     """ntfy'ye gönder; 3 deneme. Başarısızsa False (alarm kurulu kalır, sonraki çalışmada tekrar denenir)."""
     for i in range(3):
         try:
-            r = requests.post('https://ntfy.sh/', json={'topic': topic, 'title': title, 'message': msg, 'tags': tags,
-                                                        'priority': prio}, timeout=15)
+            body = {'topic': topic, 'title': title, 'message': msg, 'tags': tags, 'priority': prio}
+            if click and os.environ.get('APP_URL'):
+                body['click'] = os.environ['APP_URL'] + click      # bildirime dokununca uygulamada hisse / Bildirimler açılır
+            r = requests.post('https://ntfy.sh/', json=body, timeout=15)
             if r.ok:
                 return True
         except Exception:
@@ -143,7 +145,7 @@ def main():
             ad = t.replace('.IS', '')
             yon = '' if p else (' (yukarı)' if up else ' (aşağı)')
             msg = f"{ad} {lab[0].lower() + lab[1:]}{yon} {fmt(v)} seviyesine geldi · şimdi {fmt(last)}" + (f" · K/Z {pct(pl)}" if pl is not None else '')
-            if send(topic, f'{ad} · {lab}', msg, tags, prio): sent += 1
+            if send(topic, f'{ad} · {lab}', msg, tags, prio, f'#t={t}'): sent += 1
             else: fail += 1; new_arm = arm.get(key) or since.timestamp()   # gönderilemedi: kurulu kalsın, sonra tekrar
         arm[key] = new_arm
     for k in [k for k in arm if k not in seen]:      # silinen pozisyon/alarmların durumu
@@ -164,31 +166,60 @@ def main():
 WN = {'gunluk': 'Günlük trade', 'haftalik': 'Haftalık trade', 'aylik': 'Aylık trade'}
 
 
-def kirilim(topic, cfg, st):
-    """Gün sonu analizinde BEKLE -> AL olan kurulumlar (Motor-ABD takip.py: summary.takip.tetiklenen), yayımlanmış
-    summary.json'dan okunur; her kurulum bir kez, pencere başına tek bildirim. Dönüş: gönderilen kurulum sayısı."""
-    url = os.environ.get('SUMMARY_URL')
-    if not url or not cfg.get('kirilim', True):
-        return 0
+TEKRAR_GUN = 5   # aynı hisse + pencere + yön için bu kadar gün içinde ikinci kırılım bildirimi gitmez (gece ve gün içi aynı kurulum)
+
+
+def _json(url):
     try:
-        T = ((requests.get(url, params={'t': int(time.time())}, timeout=30).json() or {}).get('takip') or {}).get('tetiklenen') or []
+        return requests.get(url, params={'t': int(time.time())}, timeout=30).json() or {}
     except Exception:
+        return {}
+
+
+def kirilim(topic, cfg, st):
+    """Kırılım bildirimi: BEKLE -> AL olan kurulumlar. İki kaynak:
+    - gün sonu: yayımlanmış summary.json -> takip.tetiklenen (Motor-ABD takip.py)
+    - hedefte devam: takip.guncellenen (H2 aşıldı, stop yükseltildi, takip uzadı)
+    Aynı kurulum için tek bildirim (TEKRAR_GUN), pencere başına tek mesaj; liste boşsa hiçbir şey gitmez. Dönüş: bildirilen kurulum sayısı."""
+    if not cfg.get('kirilim', True):
+        return 0
+    K = []; D = []
+    if os.environ.get('SUMMARY_URL'):
+        TK = _json(os.environ['SUMMARY_URL']).get('takip') or {}
+        D = [k for k in (TK.get('guncellenen') or []) if k.get('t') and k.get('stop') is not None]
+        for k in (TK.get('tetiklenen') or []):
+            K.append(dict(w=k.get('w'), t=k.get('t'), side=k.get('side'), giris=k.get('giris'), stop=k.get('stop'), t1=k.get('t1'), kay='gece'))
+    K = [k for k in K if k['t'] and k['giris'] is not None and k['stop'] is not None and k['t1'] is not None]
+    if not K and not D:
         return 0
     seen = st.setdefault('kir', {}); today = dt.date.today()
-    for k in [k for k, v in seen.items() if (today - dt.date.fromisoformat(v)).days > 20]:
+    for k in [k for k, v in seen.items() if (today - dt.date.fromisoformat(v)).days > TEKRAR_GUN]:
         del seen[k]
-    yeni = [k for k in T if h(topic, 'kir', k.get('w'), k.get('t'), k.get('side'), k.get('tarih')) not in seen]
+    key = lambda k: h(topic, 'kir', k['w'], k['t'], k['side'])
+    yeni = []; ks = set()
+    for k in K:
+        if key(k) in seen or key(k) in ks: continue
+        ks.add(key(k)); yeni.append(k)
     n = 0
+    for w, ad in WN.items():                          # hedefte devam (yeni stop seviyesi başına bir kez)
+        M = [k for k in D if k.get('w') == w and h(topic, 'dev', w, k['t'], k['stop']) not in seen]
+        if not M: continue
+        sat = lambda k: f"{str(k['t']).replace('.IS', '')} · H2 aşıldı, stop {fmt(k['stop'])}’e yükseldi" + (f" · takip {k['bitis'][8:10]}.{k['bitis'][5:7]}’e uzadı" if k.get('bitis') else '')
+        title = f"{str(M[0]['t']).replace('.IS', '')} · {ad}: hedefte devam" if len(M) == 1 else f'{ad}: {len(M)} hedefte devam'
+        if send(topic, title, '\n'.join(sat(k) for k in M[:8]), ['dart'], 3, f"#t={M[0]['t']}&w={w}" if len(M) == 1 else '#bildirim'):
+            n += len(M)
+            for k in M: seen[h(topic, 'dev', w, k['t'], k['stop'])] = today.isoformat()
     for w, ad in WN.items():
-        L = [k for k in yeni if k.get('w') == w]
+        L = [k for k in yeni if k['w'] == w]
         if not L: continue
-        sat = lambda k: (f"{str(k['t']).replace('.IS', '')} {'SHORT' if k.get('side') == 'SHORT' else 'AL'} · giriş {fmt(k['giris'])}"
+        sat = lambda k: (f"{str(k['t']).replace('.IS', '')} {'SHORT' if k['side'] == 'SHORT' else 'AL'} · giriş {fmt(k['giris'])}"
                          f" · stop {fmt(k['stop'])} · H1 {fmt(k['t1'])}")
-        title = f"{str(L[0]['t']).replace('.IS', '')} · {ad}: kırılım" if len(L) == 1 else f'{ad}: {len(L)} kırılım'
+        gi = ' (gün içi)' if all(k['kay'] == 'gün içi' for k in L) else ''
+        title = f"{str(L[0]['t']).replace('.IS', '')} · {ad}: kırılım{gi}" if len(L) == 1 else f'{ad}: {len(L)} kırılım{gi}'
         msg = '\n'.join(sat(k) for k in L[:8]) + (f'\n+{len(L) - 8} daha · uygulamada Takip' if len(L) > 8 else '')
-        if send(topic, title, msg, ['chart_with_upwards_trend'], 4):
+        if send(topic, title, msg, ['chart_with_upwards_trend'], 4, f"#t={L[0]['t']}&w={w}" if len(L) == 1 else '#bildirim'):
             n += len(L)
-            for k in L: seen[h(topic, 'kir', k.get('w'), k.get('t'), k.get('side'), k.get('tarih'))] = today.isoformat()
+            for k in L: seen[key(k)] = today.isoformat()
     return n
 
 

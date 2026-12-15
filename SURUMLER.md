@@ -14,6 +14,58 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 139 · Hacim Göstergesi (2026-12-15)
+- **ABD listeleri ve Özet:** kurulumlar hacim oranına göre sıralanır (veri yoksa eski puan); trade satırında "Hacim 2,1×" bilgisi. BIST/kripto değişmedi. Yalnız arayüz; gece analizinden sonra dolar.
+
+## 138 · Hacim Sırası (2026-12-15)
+- **Motor (ABD):** listeler eski puana göre değil, kırılım günü hacminin 20 günlük ortalamaya oranına göre sıralanıyor. Sınama 1990–2026: her gün en hacimli 3 kurulum dört on yılın hepsinde ortalamayı geçti (10 gün +0,01…+0,08R, 40 gün +0,02…+0,12R); eski puan her on yılda eksi. Gece analizinden sonra görünür; arayüzdeki sıralama Tasarım'dan gelecek.
+
+## 137 · Kısa Vade Ekranı (2026-12-15)
+- **İşlemler (ABD):** günlük pencere "Kısa vade (10 gün)" adıyla, günlük mumlar · kapanışta AL · en çok 10 iş günü. Haftalık sekmesi kurulum ve açık takip kaydı yokken gizli.
+- **Takip:** hedefi aşıp devam eden pozisyonda "HEDEF AŞILDI · İZLENİYOR" rozeti, yükseltilmiş stop ve yeni bitiş tarihi. Takipte AL/TUT olan kurulumun listede ve Özet'te ana rozeti o tavsiye.
+- Saatlik tarama bölümü kaldırıldı. TR ve EN. Yalnız arayüz.
+
+## 136 · Hedefte Devam Bildirimi (2026-12-15)
+- **Bildirim:** 2. hedefi aşıp devam eden pozisyonda stop yükseldiğinde bildirim ("hedefte devam — H2 aşıldı, stop … yükseldi"), uygulama içi ve ntfy, her yeni stop için bir kez. Bildirimler sayfasında HEDEFTE DEVAM. Kaldırılan saatlik taramanın okunması bildirimlerden çıkarıldı.
+
+## 135 · Kısa Vade (2026-12-15)
+- **Motor (ABD), erdem'in kararı ("Evet, kısa vadeyi günlük muma çevir"):** günlük pencere artık günlük mum kurulumu; kapanışta AL, 10 iş günü, SPY şartı yok (sınama 2022–26: işlem başı +0,10R). 4 saatlik haftalık pencere boşaldı (açık takip kayıtları süresi dolana kadar sürer). Saatlik tarama kaldırıldı.
+- **Hedefte devam:** 2. hedef görüldüğünde kapanış 20 günlük üssel ortalamanın üstündeyse pozisyon kapanmaz; stop 1. hedefe, sonra izleyen stopa çekilir (sınama: 10 günlükte +0,044R → +0,050R, 40 günlükte +0,147R → +0,162R). 16 Ara ve sonrası açılan kayıtlarda geçerli.
+- Gece analizinden sonra görünür; arayüz karşılığı Tasarım'dan gelecek.
+
+## 134 · Bildirim Çevirisi (2026-12-15)
+- **EN modu:** Portföy'deki bildirim sayacı ve Bildirimler sayfası tamamen İngilizce (gün başlıkları, filtreler, not). Yalnız arayüz.
+
+## 133 · Bildirim Zili (2026-12-15)
+- **Üst çubuk:** ⚙ yanında 🔔 zil ve okunmamış bildirim sayısı; her ekrandan Bildirimler sayfası açılır. Portföy'deki bağlantı duruyor. Yalnız arayüz.
+
+## 132 · Risk Kutusu (2026-12-15)
+- **ABD listeleri:** puan kutusu yerine renkli risk kutusu (Düşük/Orta/Yüksek/Çok yüksek); satır altında "Risk: … · stop olursa kayıp % · kaldıraç". Özet, Takip ve hisse sayfasında da Puan yerine Risk. TR ve EN. BIST/kripto değişmedi. Risk verisi gece analizinden sonra dolar; o zamana kadar puan eskisi gibi görünür.
+
+## 131 · Risk Etiketi (2026-12-15)
+- **Motor (ABD), erdem'in kararı ("Gizle, risk etiketi göster"):** her kurulumda risk seviyesi (Düşük/Orta/Yüksek/Çok yüksek) ve nedeni (stop olursa kayıp %, kaldıraç ve erime, ters ETF, küçük şirket/zarar/oynaklık). Liste puanı sınamada sıralama yapmadığı için gizlenecek. Arayüz kısmı Tasarım'dan gelecek; veriler gece analizinden sonra dolar.
+
+## 130 · Bildirimler (2026-12-15)
+- **Bildirimler sayfası:** son 14 günün kırılımları (güne ve pencereye göre gruplu, uzun gruplar katlanır) ve portföy/fiyat alarmları tek yerde; satıra dokununca hisse açılır. Portföy sayfasının üstünde "🔔 Bildirimler · N yeni" bağlantısı.
+- Telefon ve ntfy bildirimine dokununca ilgili hisse (birden çok kırılımda Bildirimler sayfası) açılır.
+
+## 129 · İzleme Bandı (2026-12-14)
+- **Günlük pencere:** SPY 200 günlük ortalamanın üstündeyken günlük liste İZLEME rozeti ve açıklama bandıyla gösterilir (AL değil). Günlük tutma süresi 10 iş günü. "Bugün gün içi AL" bölümü saatlik taramanın sonuçlarını gösterir. Yalnız arayüz.
+
+## 128 · Gün İçi Bildirim (2026-12-14)
+- **Kırılım bildirimi:** saatlik taramada AL olan kurulumlar için de bildirim (uygulama açıkken 15 dakikada bir ve uygulamaya dönünce; kapalıyken ntfy). Aynı kurulum için gece ve gün içi 5 gün içinde tek bildirim. Liste boşken bildirim gitmez.
+
+## 127 · Günlük Kural (2026-12-14)
+- **Motor (ABD), erdem'in kararı:** günlük pencerede AL yalnız S&P 500 (SPY) 200 günlük ortalamanın altındayken; kapanışta hemen, 10 iş günü tutulur (sınama: SPY altında +0,29R, üstünde −0,03R). SPY üstündeyken günlük liste yalnız izleme, takibe girmez.
+- **Saatlik tarama:** ABD seansında saat başı günlük pencere taraması (yalnız SPY 200 altındayken AL üretir); gün içi AL'lar gece takibe eklenir.
+- Gece analizinden sonra görünür; arayüzdeki izleme görünümü Tasarım'dan gelecek.
+
+## 126 · Ters ETF Ayıklama (2026-12-14)
+- **Motor (ABD):** ters ETF'ler (−1x/−2x/−3x) aylık ETF listesinden çıktı (sınama 83 ETF, 2022–26: aylık ETF ortalaması +0,15R → +0,24R, iki dönemde de iyi). Kaldıraçlı ETF kurulumlarının gerekçesine "zamanla erime" notu eklendi. Gece analizinden sonra görünür.
+
+## 125 · Takip Metni (2026-12-14)
+- **Takip açıklaması:** BIST ve kriptoda da ABD ile aynı kural metni ("Ne zaman AL?" her piyasada; "teknik bozuldu" ifadesi kalktı). TR ve EN. Yalnız arayüz.
+
 ## 124 · Sabit Takip (2026-12-14)
 - **Takip (ABD):** AL anı: aylık pencerede kırılım günün kapanışında hemen AL; günlük/haftalıkta kırılımdan sonra fiyat giriş seviyesine dönünce AL (sınama: +0,227R → +0,251R). Stop açılışta boşlukla geçilirse çıkış açılış fiyatından sayılır.
 - **Takip (BIST, kripto):** ABD ile aynı tek kurala geçti; "teknik bozuldu" çıkışı kalktı, günlük pencere de takipte (sınama 120 varlık, 2017–2025: dört durumun dördünde önde, BIST aylık +0,31R → +0,37R).

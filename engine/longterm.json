@@ -421,9 +421,317 @@
    "fs_add": 68,
    "score": 65.9,
    "why": "temel skor 68, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
+  },
+  "OKE": {
+   "added": "2026-12-15",
+   "price_add": 87.81999969482422,
+   "zones": [
+    [
+     86.58,
+     "Fib %38,2 + destek (2 temas)"
+    ],
+    [
+     82.9,
+     "önceki dip + yükselen TL (7 temas) + Fib %50 + destek (7 temas)"
+    ],
+    [
+     78.43,
+     "Fib %61,8 + destek (3 temas)"
+    ]
+   ],
+   "targets": [
+    93.76,
+    97.72,
+    109.92
+   ],
+   "stop": 76.06,
+   "fs_add": 85,
+   "fs2_add": 79.1,
+   "score": 68.3,
+   "why": "temel skor v2 79 (ucuz + büyüyen), sınıf İZLE, fiyat alım kademesinde"
+  },
+  "ET": {
+   "added": "2026-12-15",
+   "price_add": 18.729999542236328,
+   "zones": [
+    [
+     18.41,
+     "yükselen TL (4 temas) + destek (4 temas) + Fib %50"
+    ],
+    [
+     17.5,
+     "destek (2 temas) + Fib %61,8 + destek (2 temas)"
+    ],
+    [
+     15.95,
+     "önceki dip"
+    ]
+   ],
+   "targets": [
+    19.59,
+    19.95,
+    20.44
+   ],
+   "stop": 15.57,
+   "fs_add": 80,
+   "fs2_add": 90.2,
+   "score": 68.0,
+   "why": "temel skor v2 90 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
+  },
+  "MPC": {
+   "added": "2026-12-15",
+   "price_add": 344.20001220703125,
+   "zones": [
+    [
+     339.56,
+     "yükselen TL (3 temas) + destek (2 temas)"
+    ],
+    [
+     321.54,
+     "Fib %50 + önceki dip + SMA200"
+    ],
+    [
+     287.79,
+     "önceki dip + Fib %61,8"
+    ]
+   ],
+   "targets": [
+    361.74,
+    382.94,
+    413.8
+   ],
+   "stop": 273.46,
+   "fs_add": 90,
+   "fs2_add": 90.9,
+   "score": 67.4,
+   "why": "temel skor v2 91 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
+  },
+  "EPD": {
+   "added": "2026-12-15",
+   "price_add": 36.20000076293945,
+   "zones": [
+    [
+     35.57,
+     "destek (3 temas) + yükselen TL (4 temas) + Fib %38,2"
+    ],
+    [
+     34.63,
+     "destek (4 temas) + Fib %50"
+    ],
+    [
+     33.58,
+     "önceki dip + Fib %61,8"
+    ]
+   ],
+   "targets": [
+    37.8,
+    38.83,
+    43.38
+   ],
+   "stop": 32.9,
+   "fs_add": 85,
+   "fs2_add": 81.7,
+   "score": 64.8,
+   "why": "temel skor v2 82 (ucuz + büyüyen), sınıf İZLE, fiyat alım kademesinde"
+  },
+  "ELF": {
+   "added": "2026-12-15",
+   "price_add": 113.05999755859375,
+   "zones": [
+    [
+     111.21,
+     "destek (2 temas)"
+    ],
+    [
+     105.36,
+     "önceki dip"
+    ],
+    [
+     97.98,
+     "destek (3 temas) + Fib %38,2"
+    ]
+   ],
+   "targets": [
+    122.69,
+    128.31
+   ],
+   "stop": 92.07,
+   "fs_add": 80,
+   "fs2_add": 70.5,
+   "score": 64.3,
+   "why": "temel skor v2 70 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
+  },
+  "HPE": {
+   "added": "2026-12-15",
+   "price_add": 41.45000076293945,
+   "zones": [
+    [
+     40.24,
+     "destek (2 temas) + Fib %61,8"
+    ],
+    [
+     36.91,
+     "önceki dip"
+    ]
+   ],
+   "targets": [
+    47.2,
+    51.8,
+    66.3,
+    73.29
+   ],
+   "stop": 33.57,
+   "fs_add": 85,
+   "fs2_add": 83.3,
+   "score": 63.0,
+   "why": "temel skor v2 83 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
+  },
+  "VLO": {
+   "added": "2026-12-15",
+   "price_add": 331.0899963378906,
+   "zones": [
+    [
+     327.13,
+     "yükselen TL (3 temas) + önceki dip"
+    ],
+    [
+     309.35,
+     "önceki dip + Fib %50 + SMA200"
+    ],
+    [
+     272.68,
+     "Fib %61,8"
+    ]
+   ],
+   "targets": [
+    362.62,
+    379.58
+   ],
+   "stop": 259.48,
+   "fs_add": 90,
+   "fs2_add": 86.6,
+   "score": 62.7,
+   "why": "temel skor v2 87 (ucuz + büyüyen), sınıf İZLE, fiyat alım kademesinde"
+  },
+  "PSX": {
+   "added": "2026-12-15",
+   "price_add": 234.3300018310547,
+   "zones": [
+    [
+     232.0,
+     "yükselen TL (3 temas) + destek (2 temas) + Fib %38,2"
+    ],
+    [
+     211.49,
+     "SMA200 + Fib %50"
+    ],
+    [
+     188.51,
+     "Fib %61,8 + destek (2 temas)"
+    ]
+   ],
+   "targets": [
+    247.24,
+    262.12
+   ],
+   "stop": 180.49,
+   "fs_add": 75,
+   "fs2_add": 87.9,
+   "score": 62.6,
+   "why": "temel skor v2 88 (ucuz + büyüyen), sınıf İZLE, fiyat alım kademesinde"
+  },
+  "CVX": {
+   "added": "2026-12-15",
+   "price_add": 196.8800048828125,
+   "zones": [
+    [
+     195.72,
+     "yükselen TL (3 temas) + SMA200 + destek (5 temas)"
+    ],
+    [
+     188.71,
+     "destek (3 temas) + Fib %50"
+    ],
+    [
+     183.17,
+     "destek (2 temas)"
+    ]
+   ],
+   "targets": [
+    207.41,
+    216.12
+   ],
+   "stop": 178.56,
+   "fs_add": 69,
+   "fs2_add": 77.3,
+   "score": 60.7,
+   "why": "temel skor v2 77 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
   }
  },
  "log": [
+  {
+   "date": "2026-12-15",
+   "t": "CVX",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 77 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 196.8800048828125
+  },
+  {
+   "date": "2026-12-15",
+   "t": "PSX",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 88 (ucuz + büyüyen), sınıf İZLE, fiyat alım kademesinde",
+   "price": 234.3300018310547
+  },
+  {
+   "date": "2026-12-15",
+   "t": "VLO",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 87 (ucuz + büyüyen), sınıf İZLE, fiyat alım kademesinde",
+   "price": 331.0899963378906
+  },
+  {
+   "date": "2026-12-15",
+   "t": "HPE",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 83 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 41.45000076293945
+  },
+  {
+   "date": "2026-12-15",
+   "t": "ELF",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 70 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 113.05999755859375
+  },
+  {
+   "date": "2026-12-15",
+   "t": "EPD",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 82 (ucuz + büyüyen), sınıf İZLE, fiyat alım kademesinde",
+   "price": 36.20000076293945
+  },
+  {
+   "date": "2026-12-15",
+   "t": "MPC",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 91 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 344.20001220703125
+  },
+  {
+   "date": "2026-12-15",
+   "t": "ET",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 90 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 18.729999542236328
+  },
+  {
+   "date": "2026-12-15",
+   "t": "OKE",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 79 (ucuz + büyüyen), sınıf İZLE, fiyat alım kademesinde",
+   "price": 87.81999969482422
+  },
   {
    "date": "2026-12-13",
    "t": "VRTX",
@@ -663,5 +971,5 @@
    "price": 279.4700012207031
   }
  ],
- "last_eval": "2026-12-08"
+ "last_eval": "2026-12-15"
 }
