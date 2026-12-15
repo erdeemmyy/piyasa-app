@@ -1,11 +1,9 @@
 """Büyüme-trend piyasa tepe/dip uyarısı (ABD, S&P 500). Kaynak: algoritma kolu, docs/notlar/algoritma.md tur 4.
 Kural (parametre ayarı yok):
-  TEPE / ÇIK : S&P 500 kapanışı 200 günlük ortalamanın altında  VE  işsizlik oranı son 12 ayın en düşüğünden en az 0,5 puan yukarıda
-               (Sahm tipi resesyon eşiği; 15 Ara 2026'dan önce "12 aylık ortalamanın üstünde" idi, küçük kıpırdamalarda dipte sattırıyordu)
-  DİP / GİR  : kapanış 200 günlük ortalamanın üstüne döner      YA DA işsizlik koşulu ortadan kalkar
+  TEPE / ÇIK : S&P 500 kapanışı 200 günlük ortalamanın altında  VE  işsizlik oranı 12 aylık ortalamasının üstünde
+  DİP / GİR  : kapanış 200 günlük ortalamanın üstüne döner      YA DA işsizlik ortalamanın altına iner
 İşsizlik (FRED UNRATE) yayın gecikmesi için 45 gün kaydırılır. Pozisyon dt_poz.politika (PAR['piyasa']) ile kademelenir.
-Sınama (S&P 500, 2001-2026): %8,5 yıllık, en büyük düşüş -%34, Sharpe 0,60 (al-tut %6,6 / -%57 / 0,43). Alt dönemler al-tuta göre:
-1963-89 %6,7/%6,6 · 1990-2000 %11,3/%12,7 · 2001-13 %6,5/%2,6 · 2014-26 %10,7/%10,8 · son 3 yıl %14,6/%14,1 (bkz. algoritma/bt2*.py).
+Sınama (2001-2026, görülmemiş yıllar): %8,3 yıllık, en büyük düşüş -%34, Sharpe 0,61 (motorun önceki kuralı %7,6 / -%49 / 0,50).
 Çıktı: engine/buyume_trend.json (durum, son sinyaller, sınama, canlı izleme). Yatırım tavsiyesi değildir.
 
   python engine/buyume_trend.py"""
@@ -15,12 +13,14 @@ import numpy as np, pandas as pd
 BURA = os.path.dirname(os.path.abspath(__file__))
 CIKTI = os.path.join(BURA, "buyume_trend.json")
 FRED_ONBELLEK = os.path.join(BURA, "piyasa_yonu", "data", "fred.csv")
-SMA_N, ISS_M, GECIKME, SAHM = 200, 252, 45, 0.5
-SINAMA = dict(donem="2001-2026, S&P 500", kural=dict(getiri=8.5, dusus=-34, sharpe=0.60),
-              onceki_kural=dict(getiri=8.3, dusus=-34, sharpe=0.61), altut=dict(getiri=6.6, dusus=-57, sharpe=0.43),
-              yari1=dict(donem="2001-2013", kural=6.5, onceki=7.3), yari2=dict(donem="2014-2026", kural=10.7, onceki=9.2),
-              son3=dict(kural=14.6, altut=14.1, onceki=9.8), d1990_2000=dict(kural=11.3, altut=12.7),
-              notu="Yalnız gerçek resesyon işaretinde (işsizlik 12 ay dibinden 0,5 puan yukarıda) ve fiyat 200 günlük ortalamanın altındayken çıkar. 2014-2026'da al-tutla neredeyse eşit, son 3 yılda önde; 2008'de düşüşün çoğundan kaçar. 1990-2000'de ve ani çöküşlerde (2020) gecikmeli. Nasdaq, Dow, Russell 2000'de de sınandı.")
+SMA_N, ISS_M, GECIKME = 200, 252, 45
+# SURUM 1 = etkin kural (işsizlik 12 aylık ortalamanın üstünde). SURUM 2 = Sahm tipi (işsizlik 12 ay dibinden >= 0,5 puan yukarıda):
+# sınandı (algoritma/bt2*.py), erdem kararı bekliyor (15 Ara 2026: "1990'a kadar sınansın, sonra"). Onay gelmeden 2'ye çevirmeyin.
+SURUM, SAHM = 1, 0.5
+SINAMA = dict(donem="2001-2026, S&P 500, görülmemiş yıllar", kural=dict(getiri=8.3, dusus=-34, sharpe=0.61),
+              onceki_kural=dict(getiri=7.6, dusus=-49, sharpe=0.50), altut=dict(getiri=6.7, dusus=-57, sharpe=0.43),
+              yari1=dict(donem="2001-2013", kural=7.3, onceki=4.7), yari2=dict(donem="2014-2026", kural=9.3, onceki=10.3),
+              notu="Düşüşü belirgin azaltır; 2014-2026'da getiri önceki kuraldan ~1 puan düşük; ani çöküşlerde (2020) gecikmeli. Nasdaq, Dow, Russell 2000 ve 1950-2000'de de doğrulandı.")
 
 
 def unrate():
@@ -44,11 +44,12 @@ def spx():
     return c.dropna()
 
 
-def sinyaller(c, u):
+def sinyaller(c, u, surum=None):
+    surum = surum or SURUM
     u = u.copy(); u.index = u.index + pd.Timedelta(days=GECIKME)
     u = u.reindex(u.index.union(c.index)).ffill().reindex(c.index)
     sma = c.rolling(SMA_N, min_periods=SMA_N).mean(); um = u.rolling(ISS_M, min_periods=ISS_M // 2).mean()
-    alt = c < sma; kotu = (u - u.rolling(ISS_M, min_periods=ISS_M // 2).min()) >= SAHM
+    alt = c < sma; kotu = (u > um) if surum == 1 else ((u - u.rolling(ISS_M, min_periods=ISS_M // 2).min()) >= SAHM)
     tepe = (alt & kotu).fillna(False); dip = ((c > sma) | ~kotu).fillna(False) & ~tepe
     return tepe, dip, sma, u, um
 

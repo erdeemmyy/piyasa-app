@@ -124,8 +124,8 @@ def dip_tepe_hisse(eng,piyasa=None):
             PAR_['piyasa'].update(tepe='S&P 500 200 günlük ortalamanın altında ve işsizlik 12 aylık ortalamasının üstünde (büyüme-trend)',
                                   dip='fiyat 200 günlük ortalamanın üstüne döndü ya da işsizlik ortalamanın altında')
             q=BT['sinama']; SIN_['piyasa']=dict(donem=q['donem']+', büyüme-trend kuralı',kural=q['kural'],altut=q['altut'],
-                yari1=dict(donem=q["yari1"]["donem"],kural=q["yari1"]["kural"],altut=2.6),yari2=dict(donem=q["yari2"]["donem"],kural=q["yari2"]["kural"],altut=10.8),
-                notu=q['notu']+' Önceki kurallar: büyüme-trend (ortalama koşullu) %8,3 / -%34 / 0,61; dip/tepe modeli %7,6 / -%49 / 0,50.')
+                yari1=dict(donem=q['yari1']['donem'],kural=q['yari1']['kural'],altut=2.6),yari2=dict(donem=q['yari2']['donem'],kural=q['yari2']['kural'],altut=10.9),
+                notu=q['notu']+' Önceki kural (dip/tepe modeli): %7,6 / -%49 / Sharpe 0,50.')
     return dict(tarih=str(T.tarih.max()),n=len(H),n_ek=ek,piyasa_poz=PZ,piyasa_poz_onceki=PZ0,piyasa_bt=BT,par=PAR_,sinama=SIN_,hisse=H,ozet=dict(dip=int(T.dip_sinyal.sum()),tepe=int(T.tepe_sinyal.sum()),kural_a=na,**ons),
                 esik=dict(dip=round(m['hisse_dip']['esik'],3),tepe=round(m['hisse_tepe']['esik'],3),**{h:round(om['hisse_'+h]['esik'],3) for h in HED if 'hisse_'+h in om}))
 
