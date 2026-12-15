@@ -18,6 +18,7 @@ Sınamalar Actions "Sinama ABD" iş akışında çalışır (yalnız `kol/motor-
 
 ## Bekleyen işler
 - 15 Ara: liste sırası artık hacim (kırılım günü hacmi / 20g ort., `hacim_kat`, abd_liste.sira). topn_sinama 1990-2026: her gün en iyi 3 hacimli, 10g'de günün ortalamasından +0,06/+0,08/+0,01/+0,01R (1990/2000/2010/2020'ler), 40g'de +0,12/+0,09/+0,03/+0,02R; eski puan her on yılda eksi. Yürüyen ileri (10g) her on yılda hacmi seçti, en iyi 3 hepsini geçti. Aylıkta yürüyen ileri tutmadı; ATR% (yüksek) sabit olarak 4/4 artı, eklenmedi (tek ölçü sade). Bilanço/analist geçmişi yok.
+- 15 Ara stop_sinama (1990-2026, 27.501 kurulum): hedefe gelmeden stopu yukarı çekmek (1. hedefte/+1R'de başa baş, kademe, ATR 2/3, EMA20, 10 gün dibi) hiçbir seçenekte yayındaki kuraldan iyi değil. 40g: yayındaki +0,153R; h1bb +0,141, kademe +0,143, atr3r1 +0,117, ema20r1 +0,096 (kazanma oranı artıyor, kazanç düşüyor), atr2 +0,015. Bağlanmadı. Yayındaki: H2'de ivme varsa stop H1'e + 2 ATR izleyen; süre sonunda kârdaysa stop girişe.
 - Gece sınaması: yeni kuralların güncel veriyle izlenmesi.
 
 ## Diğer kollara notlar
