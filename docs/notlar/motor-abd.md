@@ -17,6 +17,7 @@ Sınamalar Actions "Sinama ABD" iş akışında çalışır (yalnız `kol/motor-
 - Uygulanmayanlar (sınamada iyi çıkmadı): bilanço filtresi, ayıda liste daraltma, formasyon.py kırılımlarını listeye eklemek.
 
 ## Bekleyen işler
+- Mum/dönem (tf_sinama, gunluk_neden, tarihsel_sinama, 15 Ara): 1s 10g −0,16R, günlük mum +0,10R (2 yıl); 27 yılda SPY<200 daha kötü (10g −0,03 vs +0,06R), dünkü SPY<200 kuralıyla çelişiyor. Kullanıcıya kart: kısa vadeyi günlük muma çevir (öneri) / yalnız aylık / olduğu gibi.
 - Gece sınaması: yeni kuralların (fs2, kademe/ayı, uzatma) güncel veriyle izlenmesi.
 
 ## Diğer kollara notlar

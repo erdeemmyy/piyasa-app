@@ -1,2 +1,0 @@
-gunluk_neden.py
-tarihsel_sinama.py
