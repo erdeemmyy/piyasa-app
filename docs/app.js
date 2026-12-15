@@ -1038,27 +1038,28 @@ function bldKir(){const out=[],var_=new Set(),sin=Date.now()-BLD_GUN*864e5,T=(S&
 function bldYeni(){const o=store.get('bldOkundu',0);return bldKir().filter(x=>x.ts>o).length+store.get('bldLog',[]).filter(x=>x.ts>o).length}
 // Üst çubuktaki zil: her ekrandan Bildirimler; okunmamış sayısı rozet
 function bellUp(){const b=$('#belln');if(!b)return;let n=0;try{n=S?bldYeni():0}catch(e){}b.hidden=!n;b.textContent=n>99?'99+':n;$('#bell').classList.toggle('on',view==='bildirim')}
-function bldLink(){const n=S?bldYeni():0;return `<button class="mrow" data-bld style="margin-bottom:10px"><i>🔔</i><span><b>Bildirimler</b><small>${n?n+' yeni · ':''}kırılımlar ve portföy alarmları</small></span><em>›</em></button>`}
+const bEN=()=>typeof LANG!=='undefined'&&LANG==='en',bL=(tr_,en)=>bEN()?en:tr_;   // bildirimler sayfası metinleri (i18n sözlüğüne bırakılmaz: yarım çeviri olmasın)
+function bldLink(){const n=S?bldYeni():0;return `<button class="mrow" data-bld style="margin-bottom:10px"><i>🔔</i><span><b>${bL('Bildirimler','Notifications')}</b><small>${n?n+bL(' yeni · ',' new · '):''}${bL('kırılımlar ve portföy alarmları','breakouts and portfolio alerts')}</small></span><em>›</em></button>`}
 let bldF=store.get('bldF','tum'),bldAcik={};
 function bldHTML(){const K=bldKir(),P=store.get('bldLog',[]).filter(x=>x.ts>Date.now()-30*864e5),ok=store.get('bldOkundu',0),EN=(typeof LANG!=='undefined'&&LANG==='en');
   setTimeout(()=>{store.set('bldOkundu',Date.now());bellUp()},1500);
   const gunAd=g=>{const d=new Date(g+'T12:00:00');return d.toLocaleDateString(LOC,{day:'2-digit',month:'2-digit',weekday:'long'})};
   const TAV={AL:['AL','var(--g)'],TUT:['TUT','var(--b)'],BEKLE:['BEKLE','var(--o)'],KAPANDI:['KAPANDI','var(--mute)']};
   const kRow=x=>{const p=price(x.t),L=x.side!=='SHORT',r=p&&x.giris?((L?p/x.giris-1:x.giris/p-1)*100):null,[ta,tc]=TAV[x.tav]||(x.durum&&TKD[x.durum]?[TKD[x.durum][0],TKD[x.durum][1]]:['AL','var(--g)']);
-    return `<div class="row${x.ts>ok?' yeni':''}" data-bt="${esc(x.t)}" data-bw="${x.w}"><div class="tk"><b>${esc(pfAd(x.t))}</b>${pzTag(x.t)}${L?'':'<span class="side S">SHORT</span>'}<small>${x.gi?'gün içi'+(typeof x.gi==='string'?' '+esc(x.gi):''):'gün sonu'}</small></div>
-    <div class="mid"><div class="act" style="color:${tc}">${ta}</div><div class="why">giriş ${fmt(x.giris)} · stop ${fmt(x.stop)} · H1 ${fmt(x.t1)}</div></div><div class="px"><b>${p?fmt(p):''}</b>${r!=null?`<small class="${r>=0?'up':'dn'}">${pct(r)}</small>`:''}</div></div>`};
+    return `<div class="row${x.ts>ok?' yeni':''}" data-bt="${esc(x.t)}" data-bw="${x.w}"><div class="tk"><b>${esc(pfAd(x.t))}</b>${pzTag(x.t)}${L?'':'<span class="side S">SHORT</span>'}<small>${x.gi?bL('gün içi','intraday')+(typeof x.gi==='string'?' '+esc(x.gi):''):bL('gün sonu','end of day')}</small></div>
+    <div class="mid"><div class="act" style="color:${tc}">${ta}</div><div class="why">${bL('giriş','entry')} ${fmt(x.giris)} · stop ${fmt(x.stop)} · H1 ${fmt(x.t1)}</div></div><div class="px"><b>${p?fmt(p):''}</b>${r!=null?`<small class="${r>=0?'up':'dn'}">${pct(r)}</small>`:''}</div></div>`};
   const pRow=x=>`<div class="row${x.ts>ok?' yeni':''}" data-bt="${esc(x.t)}"><div class="tk"><b>${esc(pfAd(x.t))}</b>${pzTag(x.t)}<small>${new Date(x.ts).toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div><div class="mid"><div class="act">${esc(x.b)}</div><div class="why">${esc(x.m)}</div></div></div>`;
   let h='';
   if(bldF!=='pf'){const G={};K.forEach(x=>{(G[x.gun]=G[x.gun]||[]).push(x)});
-    Object.keys(G).sort().reverse().forEach(g=>{const A=G[g];h+=`<div class="sec">${gunAd(g)} <small>${A.length} kırılım</small></div>`;
+    Object.keys(G).sort().reverse().forEach(g=>{const A=G[g];h+=`<div class="sec">${gunAd(g)} <small>${A.length} ${bL('kırılım',A.length===1?'breakout':'breakouts')}</small></div>`;
       ['gunluk','haftalik','aylik'].forEach(w=>{const B=A.filter(x=>x.w===w).sort((a,b)=>(a.tav==='KAPANDI')-(b.tav==='KAPANDI')||String(a.t).localeCompare(b.t));if(!B.length)return;
-        const key=g+w,acik=bldAcik[key]||B.length<=8;h+=`<div class="dsec">${WIN[w].t} · ${B.length}</div>${(acik?B:B.slice(0,6)).map(kRow).join('')}${acik?'':`<button class="btn sec" data-bmore="${key}" style="margin:0 0 10px">+${B.length-6} daha göster</button>`}`})});
-    if(!K.length&&bldF==='kir')h+='<div class="empty">Son 14 günde kırılım yok.</div>'}
-  if(bldF!=='kir'&&P.length)h+=`<div class="sec">Portföy ve fiyat alarmları <small>${P.length}</small></div>${P.map(pRow).join('')}`;
-  if(!h)h='<div class="empty">Henüz bildirim yok. Kırılımlar gün sonu analizinde ve seans içinde, portföy alarmları fiyat seviyeye gelince burada görünür.</div>';
-  return `<button class="back" data-bback>‹ Geri</button><h2>Bildirimler <small>son ${BLD_GUN} gün · dokununca analiz açılır</small></h2>
-  <div class="seg">${[['tum','Tümü'],['kir','Kırılımlar'],['pf','Portföy']].map(([k,l])=>`<button data-bf="${k}" class="${bldF===k?'on':''}">${l}</button>`).join('')}</div>${h}
-  <p class="note">Kırılım: takipteki kurulumun girişi gerçekleşti (BEKLE → AL). Bir kez AL olan kurulum BEKLE'ye dönmez; stop, hedef ya da süre sonunda KAPANDI olur. Yatırım tavsiyesi değildir.</p>`}
+        const key=g+w,acik=bldAcik[key]||B.length<=8;h+=`<div class="dsec">${WIN[w].t} · ${B.length}</div>${(acik?B:B.slice(0,6)).map(kRow).join('')}${acik?'':`<button class="btn sec" data-bmore="${key}" style="margin:0 0 10px">+${B.length-6} ${bL('daha göster','more')}</button>`}`})});
+    if(!K.length&&bldF==='kir')h+=`<div class="empty">${bL('Son 14 günde kırılım yok.','No breakouts in the last 14 days.')}</div>`}
+  if(bldF!=='kir'&&P.length)h+=`<div class="sec">${bL('Portföy ve fiyat alarmları','Portfolio and price alerts')} <small>${P.length}</small></div>${P.map(pRow).join('')}`;
+  if(!h)h=`<div class="empty">${bL('Henüz bildirim yok. Kırılımlar gün sonu analizinde ve seans içinde, portföy alarmları fiyat seviyeye gelince burada görünür.','No notifications yet. Breakouts appear here after the end-of-day analysis and during the session; portfolio alerts when price reaches a level.')}</div>`;
+  return `<button class="back" data-bback>‹ ${bL('Geri','Back')}</button><h2>${bL('Bildirimler','Notifications')} <small>${bL(`son ${BLD_GUN} gün · dokununca analiz açılır`,`last ${BLD_GUN} days · tap to open the analysis`)}</small></h2>
+  <div class="seg">${[['tum',bL('Tümü','All')],['kir',bL('Kırılımlar','Breakouts')],['pf',bL('Portföy','Portfolio')]].map(([k,l])=>`<button data-bf="${k}" class="${bldF===k?'on':''}">${l}</button>`).join('')}</div>${h}
+  <p class="note">${bL("Kırılım: takipteki kurulumun girişi gerçekleşti (BEKLE → AL). Bir kez AL olan kurulum BEKLE'ye dönmez; stop, hedef ya da süre sonunda KAPANDI olur. Yatırım tavsiyesi değildir.",'Breakout: the tracked setup’s entry was hit (WAIT → BUY). A setup that turned BUY never goes back to WAIT; it becomes CLOSED at the stop, a target or the end of its holding period. Not investment advice.')}</p>`}
 function bldAc(t,w){const d=w&&S.trades[w],s=d?[...d.long,...d.short,...d.etf].find(x=>x.t===t):null;if(s)return openTrade(w,s);
   const m=S.longterm.members.find(x=>x.t===t);openStock(t,m)}
 function bldAdres(){const h=location.hash||'';if(!h||!S)return;const m=h.match(/^#t=([^&]+)(?:&w=(\w+))?/);
