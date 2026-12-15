@@ -10,9 +10,9 @@ const bsF=v=>fmt(v)+bsCur();
 const bsP=(v,d=1)=>v==null||isNaN(v)?'—':(v>0?'+':v<0?'−':'')+'%'+Math.abs(v).toFixed(d).replace('.',LANG==='en'?'.':',');
 const bsSure=w=>w==='aylik'?LN('≤2 ay','≤2 mo'):LN('≤2 hf','≤2 wk');
 function bsNav(){const n=document.getElementById('tabs');if(!n)return;const b=BASIT(),k=b?'b':'u';if(n.dataset.mod===k)return;n.dataset.mod=k;
-  if(!n._uz)n._uz=n.innerHTML;
+  if(!n._uz)n._uz=n.innerHTML;if(!b&&!n._bs){document.documentElement.classList.remove('basit');return}n._bs=1;   // ilk açılış Uzman: menüye dokunma
   n.innerHTML=b?[['home','⌂',LN('Bugün','Today')],['aldik','✓',LN('Aldıklarım','My trades')],['ara','⌕',LN('Ara','Search')],['more','≡',LN('Daha fazla','More')]].map(([v,i,t])=>`<button data-v="${v}"><i>${i}</i>${t}</button>`).join(''):n._uz;
-  document.documentElement.classList.toggle('basit',b)}
+  n.querySelectorAll('button').forEach(x=>x.onclick=()=>go(x.dataset.v));document.documentElement.classList.toggle('basit',b)}
 function bsSwitch(){return `<div class="bssw" role="group" aria-label="${LN('Görünüm','View')}"><button data-mod="basit" class="${BASIT()?'on':''}">${LN('Basit','Simple')}</button><button data-mod="uzman" class="${BASIT()?'':'on'}">${LN('Uzman','Expert')}</button></div>`}
 function bsMod(m){store.set('mod',m);bsNav();if(m==='uzman'&&['aldik','ara'].includes(view))view='home';if(view==='more'&&m==='uzman')view='home';detail=null;render()}
 // Basit modda ele alınan görünümler; null → app.js kendi ekranını çizer
@@ -130,5 +130,5 @@ function bsAldik(){const pz=MK,P=PF().filter(x=>pz==='genel'||pzT(x.t)===pz),T=S
   <p class="bslink"><a data-bsgo="port">${LN('Portföy ayrıntısı','Portfolio details')} →</a></p>`}
 // ---------- Ara · Daha fazla ----------
 function bsAra(){return `<h2>${LN('Ara','Search')}</h2><input id="q" type="search" placeholder="${LN('Hisse ara (ör. NVDA)','Search a stock (e.g. NVDA)')}" value="${esc(store.get('q',''))}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div id="sres">${sresHTML()}</div>`}
-function bsMore(){const it=[['uzun','◆',LN('Uzun vade','Long term')],['trade','⇅',LN('İşlemler (tüm liste)','Trades (full list)')],['draw','✎',LN('Analiz','Analysis')],['news','≡',LN('Haberler','News')],['port','$',LN('Portföy ayrıntısı','Portfolio details')],['settings','⚙',LN('Ayarlar','Settings')]];
+function bsMore(){const it=[['arac','✚',LN('Portföy oluştur','Build a portfolio')],['uzun','◆',LN('Uzun vade','Long term')],['trade','⇅',LN('İşlemler (tüm liste)','Trades (full list)')],['draw','✎',LN('Analiz','Analysis')],['news','≡',LN('Haberler','News')],...(MK==='kripto'?[]:[['analist','★',LN('Analist ve fon favorileri','Analyst and fund favourites')]]),['port','$',LN('Portföy ayrıntısı','Portfolio details')],['settings','⚙',LN('Ayarlar','Settings')]];
   return `<div class="bstop">${bsSwitch()}</div><h2>${LN('Daha fazla','More')}</h2>`+it.map(([v,i,t])=>`<button class="mrow" data-bsgo="${v}"><i>${i}</i><span><b>${t}</b></span><em>›</em></button>`).join('')}
