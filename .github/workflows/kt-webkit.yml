@@ -12,11 +12,18 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps webkit chromium
       - run: (cd docs && python3 -m http.server 8765 >/dev/null 2>&1 &) && sleep 2
       - name: WebKit
         run: BR=webkit LIVE=https://erdeemmyy.github.io/piyasa-app/ node .github/kt/shell.js
+      - name: WebKit main (karşılaştırma)
+        continue-on-error: true
+        run: |
+          git fetch -q origin main && mkdir -p /tmp/m && git --work-tree=/tmp/m checkout origin/main -- docs && git checkout HEAD -- docs
+          (cd /tmp/m/docs && python3 -m http.server 8766 >/dev/null 2>&1 &) && sleep 2
+          BR=webkit URL=http://localhost:8766/ LIVE=https://erdeemmyy.github.io/piyasa-app/ node .github/kt/shell.js
       - name: Chromium
         run: BR=chromium LIVE=https://erdeemmyy.github.io/piyasa-app/ node .github/kt/shell.js
