@@ -4,7 +4,7 @@ const sonuc=[];const ok=(ad,k,ek)=>{sonuc.push(`${k?'GEÇTİ':'KALDI'} · ${ad}$
 (async()=>{const b=await pw[BR].launch();
 for(const cihaz of ['iPhone 13','iPhone SE']){
 const c=await b.newContext({...pw.devices[cihaz]});
-if(process.env.LIVE)await c.route(/\/data\//,async r=>{const u=new URL(r.request().url());try{const res=await r.fetch({url:process.env.LIVE+u.pathname.replace(/^\//,'')});await r.fulfill({response:res})}catch(e){await r.abort()}});
+if(process.env.LIVE)await c.route(/\/data\//,async r=>{const u=new (require('url').URL)(r.request().url());try{const res=await r.fetch({url:process.env.LIVE+u.pathname.replace(/^\//,'')});await r.fulfill({response:res})}catch(e){await r.abort()}});
 await c.addInitScript(()=>{localStorage.setItem('mkt','"abd"');localStorage.setItem('member','{"email":"id:test","ad":"T"}')});
 const p=await c.newPage();const hatalar=[];p.on('pageerror',e=>hatalar.push(e.message));
 await p.goto(URL);await p.waitForTimeout(2500);await p.evaluate(()=>{const g=document.querySelector('#gate');if(g)g.hidden=true});
