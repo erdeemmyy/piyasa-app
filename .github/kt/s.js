@@ -1,0 +1,10 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();
+const c=await b.newContext({...devices['iPhone 13']});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push('PE '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/404/.test(m.text()))errs.push('CE '+m.text())});
+await p.addInitScript(()=>{localStorage.setItem('mkt',JSON.stringify('abd'));localStorage.setItem('lang',JSON.stringify('en'))});
+await p.goto('https://erdeemmyy.github.io/piyasa-app/?x='+Date.now(),{waitUntil:'networkidle'});await p.waitForTimeout(4000);
+console.log('U APPV',await p.evaluate(()=>APPV));
+await p.evaluate(()=>{const g=document.querySelector('#gate');if(g)g.hidden=true;go('port')});await p.waitForTimeout(1200);
+const a=await p.evaluate(()=>document.body.innerText);const i=a.search(/new ·|yeni/);console.log('U PORT',JSON.stringify(a.slice(Math.max(0,i-20),i+60)));
+await p.click('#bell');await p.waitForTimeout(1500);const t=await p.evaluate(()=>document.body.innerText);
+console.log('U BILD',JSON.stringify(t.slice(0,500)));console.log('U TR kalinti',JSON.stringify((t.match(/[^\n]*(ı|ş|ğ|İ|Ş|Ğ|gün sonu|kırılım|Tümü|Kırılımlar|Pazartesi|Salı)[^\n]*/g)||[]).slice(0,8)));
+console.log('U errs',JSON.stringify(errs.slice(0,5)));await b.close()})();
