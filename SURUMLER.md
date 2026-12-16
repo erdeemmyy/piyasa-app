@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 156 · Uzun Vade 20
+- Uzun vade listesi 20 hisse (erdem kartı: hibrit): mevcut kuralın en iyileri (sektör başına en çok 3) + 4 Sağlam + 4 Ucuz yenilikçi + 4 Çığır açıcı (araştırma seçimi, kanıtlanmış üstünlüğü yok). Her hissede grup etiketi, Ne yapıyor / Neden seçildi / Son düşüş. Fazlalık en zayıftan çıkar. engine/uzun_secim.py, longterm.py, app_build.py, run_all.sh (uzun_aciklama.json). Uzun vade b106956.
+
 ## 155 · Rejim Çevirisi
 - İngilizce: piyasa yönü rejim adları (AYI→Bear, FIRSAT→Opportunity, NORMAL) ve Swing kuralları kartı tam çeviri. Tasarım 77f2d2a.
 
