@@ -123,4 +123,9 @@ def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None
         try:
             import uzun_secim as US; US.zenginlestir(M,R,F,D)    # grup, ne yapıyor, neden, düşüş notu (her çalışmada)
         except Exception as ex: print('uzun vade açıklama hatası',type(ex).__name__,ex)
-    L['log']=L['log'][:80]; save(L); return L
+    L['log']=L['log'][:80]; save(L)
+    if F is not None:
+        try:
+            import uzun_secim as US; L['agresif']=US.agresif(R,F)    # ayrı bölüm (listeye girmez), longterm.json'a yazılmaz
+        except Exception as ex: print('agresif liste hatası',type(ex).__name__,ex)
+    return L

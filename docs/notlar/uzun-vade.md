@@ -19,6 +19,9 @@
 - 16 Ara 5. istek ("izlemene gerek yok, başarılarını ve getirilerini tahmin edip seç"): G2 = `uzun_secim.TAHMIN` (her araştırma hissesi için kritik iş,
   başarı olasılığı, başarıda/başarısızlıkta 3-5 yıllık kat) → beklenen kata göre ilk 4, temadan en çok 2: RKLB 2,25 · ASTS 2,1 · RVMD 2,1 · OUST 2,0
   (sonra LEU 1,9, MDGL 1,9). Tahmindir, sınanmadı; araştırma tezi güncellenince TAHMIN de güncellenmeli.
+- 16 Ara 6. istek ("başka hisseler bul, sektörel ayır, agresif, değerlemesi düşük çığır açıcı"): `uzun_secim.AGRESIF` 15 hisse, 5 sektör
+  (biyotek IONS HALO BMRN · robotik MBLY PRCT NOVT · uzay LUNR BKSY RDW · yapay zekâ APLD SMCI SITM · enerji/savunma ONDS RCAT TLN), her birine
+  tahmin; Uzun vade sekmesinde ayrı "Agresif" alt sekmesi (listeye girmez). Tahmindir, sınanmadı.
 - Eski ayrıntılar: `arsiv/uzun-vade.md`.
 
 ## Bekleyen işler
@@ -31,7 +34,7 @@
 ## Diğer kollara notlar
 - **Direktör (ortak dosyalar)**: `engine/app_build.py` → `longterm.update(..., F=F, D=D)` ve ltm'ye `grup, aciklama, neden, dusus`;
   `engine/run_all.sh` → bot commit'e `uzun_aciklama.json`; `docs/app.js` → `LTG_AD/ltGrup/ltBilgi`, ltRow'da grup satırı, detayda "Uzun vade planı" kartına
-  ltBilgi, liste açıklama notu (TR/EN). Önceki turlardan: Uzun zaman dilimi (`uvDraw`), Büyük kırılım alt sekmesi (`kirHTML`). APPV/sw.js artırılmadı.
+  ltBilgi, liste açıklama notu (TR/EN); 16 Ara: app_build summary.longterm.agresif, app.js agHTML + LTG 'agresif' alt sekmesi. Önceki turlardan: Uzun zaman dilimi (`uvDraw`), Büyük kırılım alt sekmesi (`kirHTML`). APPV/sw.js artırılmadı.
 - **Motor-ABD (lider)**: `engine/longterm.py`'ye `SECENEK`, update'e `F, D` parametreleri, G1 yeri bloğu ve `uzun_secim.zenginlestir` çağrısı eklendi (16 Ara: G2 yeri de aynı blokta);
   ekleme/çıkarma kuralların aynen duruyor. BIST çağrıları F/D vermediği için etkilenmez.
 - **Ürün/Tasarım**: grup etiketi `.tag` sınıfıyla altın renkte; açıklamalar `.note`. Görünümü değiştirebilirsiniz.
