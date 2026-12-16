@@ -35,6 +35,8 @@
   şu an ARM, ISRG). Agresif robotik 8 hisse (+CGNX SERV HSAI). Tahmindir, sınanmadı.
 - Haber doğrulandı (anthropic.com/news/model-hardware-standard-arm, 16 Ara 2026; ortaklar Arm, Universal Robots=TER, Infineon, NXP, AWS, Oracle;
   araştırma önizlemesi). TER tahmini yükseldi (2,2 kat) → robotik yeri TER + ARM. Agresif'e AGLT (Agility, insansı robot, Nasdaq Kasım 2026) eklendi.
+- Agresif'e 6. sektör "Sıradaki dalga (öngörü)": AMKR ONTO FORM POET GLW HUBS (paketleme, test, optik, cam alt taban, yazılım). Günlük öngörü taraması
+  (zamanlanmış görev trig_016PRwjotwjG7npPcw3ky94z, hafta içi) AGRESIF/TAHMIN'e ekleme yapar.
 
 ## Bekleyen işler
 - Sektör sınırı (3) sınanmadı (panelde sektör yok).
