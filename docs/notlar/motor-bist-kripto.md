@@ -179,3 +179,23 @@ Not: uzun vade nedenleri artık ek almadan yazılıyor ("BIST içinde ilk %5"), 
   BIST aylık +0,368R (eski +0,307R) · BIST haftalık +0,220R (+0,209R) · kripto aylık +0,308R (+0,292R) · kripto haftalık +0,263R (+0,255R).
   Tek istisna: kripto aylık 2022–25 +0,151R (eski +0,178R). Haftalık pencere günlük kurulumlarla yaklaşık (4 saatlik geçmiş veri yok).
 - Açık eski kayıtlar yeni kuralla devam eder (bozulma çıkışı artık uygulanmaz); kapanmış kayıtlar değişmez.
+- Motor ABD ekleri (e591295: aylıkta kırılım kapanışında hemen AL, stop boşlukla geçilince açılıştan çıkış) BIST/kriptoda da sınandı (arastirma/bk_takip2_sinama.py, 12.538 kurulum):
+  BIST aylık +0,377R → +0,411R (toplam +1662 → +1893R) · kripto aylık +0,322 → +0,326R · haftalık pencerelerde yalnız boşluk etkisi (BIST +0,229 → +0,220R; daha gerçekçi ölçüm, kural farkı değil). Ekler kalır, çelişki yok.
+
+## 3l. Kısa vade: günlük mum, 1s ve 4s kaldırıldı (15 Ara 2026, erdem: "günlük kısmı kapansın haftalık ve aylık gelsin")
+- ABD ile aynı anahtar düzeni (Motor ABD 81a3f9b, Tasarım 38c1f41): kısa vade 'haftalik' anahtarında, GÜNLÜK MUM (yön haftalık, min R/R 2,0, hedef ≥ %10), 10 iş günü, kırılım kapanışında AL (takip kv kaydı).
+  'gunluk' boş gelir; eski gunluk takip kayıtları takip.py'de haftalik'e taşınır (w_eski). pazar.py test.haftalik.mum='günlük' (arayüz KV bayrağı) + sınama kartı: BIST Ara 2023–Ara 2026 5.855 kurulum +0,19R, %39 kazanan; kripto 650 kurulum +0,17R. Kriptoda "Geri çekilme" bu pencerede de çıkarılır (aylıktaki gibi). Açık eski takip kayıtları süreleri dolana kadar sürer.
+- Sınama (engine/arastirma/bk_tf_sinama.py; son ~2 yıl, saatlik verinin olduğu dönem; takip.degerlendir; 12.436 kurulum):
+  BIST: 1 saatlik (eski günlük) +0,15R / işlem başı %+0,49 · 4 saatlik (eski haftalık) +0,12R / %+0,49 · günlük mum kapanışta AL +0,14R / %+1,88 (6 yarıyılın 4'ünde 4s'ten önde; stop geniş olduğu için % getiri 4 kat).
+  Kripto (yalnız 2025–26): 1 saatlik −0,05R · 4 saatlik −0,06R / %−0,47 · günlük mum +0,01R / %−0,46 → kısa vade kriptoda zayıf; günlük mum daha kötü değil, tek kural için geçildi.
+- Düzeltme: piyasa2.py SAATLIK_DOSYA pazar başına ayrı (ABD'nin saatlik AL kayıtları BIST/kripto takip defterine karışabiliyordu).
+- Tasarım'a: değişiklik gerekmez (38c1f41 trade_test.pencere.haftalik.mum==='günlük' ile çalışıyor).
+
+## 3m. Liste sırası ve 2. hedefte devam (15 Ara 2026; şema kolunun bulgusu, Koordinatör)
+- Sınama: engine/arastirma/bk_sira_sinama.py; 2017–2026, 21.500 kurulum, günlük mum, kapanışta AL, takip.degerlendir; her gün ilk 3 / ilk 5.
+- Sıralama (işlem başı % getiri, ilk 3): BIST kısa vade eski puan %+2,27 · hacim %+2,45 · sırasız %+2,99 | BIST aylık %+4,69 · %+5,50 · %+5,60 |
+  kripto kısa vade %+6,00 · %+7,41 · %+6,57 | kripto aylık %+9,35 · %+10,89 · %+9,34. Eski puanın sıralama gücü yok (üst-alt yarı farkı BIST aylık −0,03R).
+  Hacim sırası eski puandan 8/8 önde; BIST'te sırasız ortalamadan iyi değil (sıralama gücü zayıf). → piyasa2.py ABD ile aynı: hacim_kat sırası.
+- 2. hedefte devam (takip.DEVAM; kod pazar ayırmıyor, BIST/kriptoda da çalışıyordu): açık ↔ kapalı BIST kısa vade +0,267 ↔ +0,250R (15/20 yarıyıl) · BIST aylık +0,492 ↔ +0,391R (14/20)
+  · kripto kısa vade +0,349 ↔ +0,295R (11/20) · kripto aylık +0,446 ↔ +0,344R (15/20). Kural kalır. Motor ABD'ye: takip.py yorumundaki "yalnız ABD" ifadesi artık BIST/kripto için de sınandı.
+- Not (Tasarım/Koordinatör): BIST/kriptoda puan hâlâ satırda görünüyor (puan_gizli ABD'nin risk etiketine bağlı); puanın sıralama gücü yok.

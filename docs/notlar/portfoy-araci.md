@@ -1,0 +1,46 @@
+# Portföy aracı kolu (kol/portfoy-araci)
+
+İstek (erdem, 15 Ara 2026): yatırımcıdan para, süre, beklenti, risk ve alan bilgisini alıp portföy kuran, hangi hisseye ne kadar para yatırılacağını söyleyen araç. Ayrı "Araç" sekmesinde duracak (erdem menü kararı A: alt menü Özet · İşlemler · Uzun vade · Portföy · Araç · Daha fazla).
+Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel proje dosyalarında: `portfoy-araci/oneri.md`, `taslak.png`.
+
+## Yapılanlar
+- `engine/portfoy_araci/sinama.py`: dağılım sınaması, sonucu `sonuc.json`. Kapsam: hisse/tahvil/nakit 1991-2026 + ABD piyasa kuralı v1 (`buyume_trend.sinyaller`), sektör fonlarıyla eşit / oynaklığa ters / momentum karşılaştırması, 2x erime, altın, BIST TL karışımları (2005-2026). Elle çalışır, iş akışında çalışmaz.
+- `engine/portfoy_araci/veri.py`: `docs/data/portfoy_araci.json` dosyasını yazar. İçeriği: ABD ve BIST uzun vade listeleri (summary.json'dan; sektör Yahoo'dan alınıp `sektor.json` önbelleğinde tutulur), IEF/SGOV/SPY fiyatları, gram altın TL, ABD piyasa kuralı durumu (`buyume_trend.json`) ve sınama özetleri. Kullanıcının parası bu dosyada yok.
+- `docs/portfoy-araci.js`: `window.paHTML()` ve `window.paBind()`, görünüm adı `arac`. 5 soru, dağılım, geçmiş rakamlar, uyarılar ve "ne alacaksın" listesi (adet + tutar) var. Cevaplar ve para yalnız localStorage `pa` anahtarında tutulur.
+  - Kural: hisse payı = min(süre, düşüş). Süre <1/1-3/3-5/5-10/10+ yıl → %20/40/60/80/100. Düşüş %10/20/30/40+ → %20/60/80/100.
+  - ABD: kalanın %90'ı IEF, %10'u SGOV. Kural "Çık" derse hisse payı IEF'e gider.
+  - BIST: herkese %40 hisse / %60 altın (erdem kararı 15 Ara 17:17 TR: 2005-2026'da en çok kazandıran karışım, yıllık %26,4, en büyük düşüş −%28).
+  - Hisseler Uzun vade listesi sırasıyla, seçilen alanlarda, eşit tutarda, en çok 10 tane (ABD'de hisse başına en az 500 $, BIST'te 10.000 ₺). Artan para, tutarı en düşük hisseye birer adet eklenerek dağıtılır, kalanı nakde/altına gider.
+  - Uyarılar: geçmiş en büyük düşüş kullanıcının sınırını aşıyorsa uyarır, beklenti karşılanmıyorsa uyarır, Ocak'ta dengeleme hatırlatır, kaldıraçlı ETF eklenmez.
+  - "Hisseleri Portföyüme ekle": Portföy'e `kind:'uzun'` kaydı yazar (`suggest(t,'uzun')` seviyeleri, yoksa listedeki stop ve kademe). Portföy'de zaten olan hisseyi atlar, sonra `syncPF(true)` çağırır.
+- Sınama yerelde yapıldı: test kabuğunda ABD, BIST, Genel ve kripto görünümleri denendi, konsolda hata yok. Gerçek uygulamada (app.js kancasıyla) denenmedi; kanca Tasarım'da.
+
+## Modlar (erdem 15 Ara 18:49 TR onayı: "Evet, 4 modu ekle")
+- `engine/portfoy_araci/modlar.py` → `modlar.json`: TL ile, 2005-02 – 2026-12, çıta TL mevduat (1 aya kadar vadeli, TCMB EVDS yıllık ortalaması, ortakalan.io tablosu, brüt) yıllık %19,4.
+  Sağlam (mevduat 40 / altın 30 / ABD 15 / BIST 15) %26,4 / −%21 · Dengeli (20/30/25/25) %28,3 / −%24 · Agresif (altın 30 / ABD 50 / BIST 20) %31,5 / −%30 · Dolar + Altın (ABD 50 / altın 50) %32,4 / −%33. Dördü de her 5 yıllık dönemde mevduatı geçti.
+- Araçta: Genel ve ABD görünümünde sayfa "Mod seç" kartlarıyla açılır. "Kendim seçeyim" bugünkü 5 soruyu açar ("‹ Modlar" ile geri döner). BIST görünümünde modlar gösterilmez (BIST görünümünde ABD içeriği olmaz kuralı), orada 5 soru akışı kalır.
+- Mod hesabı TL: mevduat, altın (gram), ABD hisse (USD/TRY ile $'a çevrilir; ABD uzun vade listesi; kural "Çık" ise IEF), BIST hisse (BIST uzun vade listesi). Adetten artan mevduata gider. Hisse fiyatı payından büyükse o hisse atlanır.
+- `veri.py`: `fon.usdtry` ve `modlar` (ağırlık + sınama özetleri + `FAIZ_BUGUN`) eklendi. **FAIZ_BUGUN elle güncellenir** (politika faizi, 1 ay mevduat, ay). Faiz değişince güncelleyin.
+
+## Bekleyen
+- Tasarım: sekme ve kanca (aşağıda).
+- Koordinatör: run_all.sh satırı, bot commit listesi, sw.js SHELL listesi (aşağıda).
+- Mevduat çıtasının yıllık serisi `modlar.py` içinde elle yazılı (MEVDUAT sözlüğü); her yıl başında bir önceki yılın ortalaması eklenmeli. Ortamda ortakalan.io ve finansmetre.com erişimi açık.
+- Bildirim: kural "Çık" olduğunda ve Ocak dengelemesinde bildirim gönderilmiyor; şimdilik yalnız sayfada gösteriliyor. İstenirse Portföy kolu yapar (aşağıdaki not).
+- Hisse sepetinin (uzun vade listesi, eşit ağırlık) kendi geçmiş getirisi ölçülmedi; ekranda gösterilen rakamlar S&P fonu + tahvil karışımına ait ve ekranda böyle yazıyor.
+
+## Diğer kollara notlar
+- **Tasarım** (app.js ve index.html sizin; ben dokunmadım):
+  - index.html'de analist.js satırının altına `portfoy-araci.js` script etiketi (defer) eklenecek.
+  - render'a `view==='arac'&&window.paHTML?window.paHTML():''` eklenecek.
+  - bind'e `if(view==='arac'&&window.paBind)window.paBind();` eklenecek.
+  - Alt menüde `data-v="arac"` düğmesi.
+  - Sayfanın geri düğmesi yok. Satırlardaki `data-t`'yi uygulamanın kendi bind'i openStock'a bağlıyor. Satır içi script ve yeni dış adres yok, CSP değişmez.
+- **Koordinatör**:
+  - `engine/run_all.sh`'de analist.py yaz satırından sonra `python portfoy_araci/veri.py ../docs/data || echo "portföy aracı verisi yazılamadı"` satırı eklenecek. Bu satır ABD ve BIST summary.json yazıldıktan sonra gelmeli.
+  - Bot commit listesine `portfoy_araci/sektor.json` eklenecek (sektör önbelleği; yoksa her çalışmada ~40 Yahoo çağrısı yapılır).
+  - `docs/sw.js` SHELL listesine `portfoy-araci.js` eklenecek.
+  - APPV ve sw.js sürümüne dokunmadım.
+- **Portföy**: Araç, Portföy'e `{t, side:'LONG', kind:'uzun', entry, qty, date, stop, t1, t2, zones, src:'Portföy aracı', note, hit:{}, srcStop, stop0, id}` kaydı ekliyor (pfsave ile aynı alanlar). Biçim değişirse haber verin. Kural "Çık" ve Ocak dengelemesi için bildirim isterseniz veri `data/portfoy_araci.json` → `kural.cik`'te.
+- **Motor ABD / Motor BIST / Uzun vade**: Araç `summary.json` → `longterm.members` (t, close, zones, stop) okuyor. Alan adları değişirse `engine/portfoy_araci/veri.py`'yi güncelleyin ya da bana yazın.
+- **Algoritma**: Piyasa kuralı v2'ye geçilirse araç bunu `buyume_trend.json` → `durum` üzerinden kendiliğinden alır. Sınamadaki geçmiş rakamlar v1 ile hesaplandı; v2'ye geçilirse `sinama.py` yeniden çalıştırılmalı.

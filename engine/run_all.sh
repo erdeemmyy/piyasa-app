@@ -10,9 +10,9 @@ python wl_data_intraday.py
 python wl_fund.py || echo "temel veri güncellenemedi, önbellek kullanılıyor"
 python news.py || echo "haber/analist alınamadı, önbellek kullanılıyor"
 python funds.py || echo "13F verisi alınamadı, önbellek kullanılıyor"
+python analist.py cek || echo "analist verisi alınamadı, önbellek kullanılıyor"   # kol/analist: Yahoo analist dağılımı/hedef (ağır taramalardan önce)
 pip install -q openpyxl scipy joblib 'scikit-learn==1.9.1' 2>/dev/null || pip install -q openpyxl scipy joblib scikit-learn 2>/dev/null || true   # dip/tepe modelleri scikit-learn 1.9.1 ile kaydedildi
 python yon.py $CUT || echo "piyasa yönü hesaplanamadı, önbellek kullanılıyor"
-(git fetch -q origin saatlik && git show origin/saatlik:saatlik.json > saatlik.tmp && mv saatlik.tmp saatlik.json) || { rm -f saatlik.tmp; echo "saatlik tarama sonucu alınamadı"; }   # gün içi AL'lar takibe (Motor-ABD saatlik.py)
 python app_build.py ../docs/data $CUT
 python mtf.py ../docs/data || echo "çoklu zaman dilimi verisi yazılamadı"
 python uzun_vade.py ../docs/data || echo "uzun vade (5-40 yıllık formasyon) verisi yazılamadı"
@@ -21,7 +21,9 @@ python piyasa2.py bist ../docs/data $CUT 22 || echo "BIST paketi yazılamadı"
 python piyasa2.py kripto ../docs/data $CUT 16 || echo "kripto paketi yazılamadı"
 python all_stocks.py ../docs/data $CUT || echo "tüm piyasa taraması yapılamadı"
 python profil.py ../docs/data 3 || echo "şirket profilleri yazılamadı"
+python analist.py yaz ../docs/data || echo "analist/fon favorileri yazılamadı"   # kol/analist: teknik durum için tüm taramalardan sonra
+python portfoy_araci/veri.py ../docs/data || echo "portföy aracı verisi yazılamadı"   # kol/portfoy-araci: ABD ve BIST summary sonrası
 if [ -n "$GITHUB_ACTIONS" ]; then   # uzun vade listesi ve temel veri önbelleği kalıcı olsun
   git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
-  git add $(ls -d opsiyon/takip.json opsiyon/veri/maxpain.csv.gz uzun_tarama.json profil.json bist_abd_durum.json longterm.json wl_fund.pkl ext_mult.json news.json news_tr.json funds.json cik_all.json claude_pf.json claude_pf2.json key_pf.json yon.json dt_durum.json bilanco.json takip.json takip_bist.json takip_kripto.json bist_syms.json kripto_syms.json bist_evren.json kripto_evren.json longterm_bist.json gyo_isy.json fundcache_bist putcall.json all_syms.json fundcache 2>/dev/null) && git commit -qm "Uzun vade listesi / temel veri güncellendi" && (git pull -q --rebase --autostash -X ours || true) && git push -q || true
+  git add $(ls -d opsiyon/takip.json opsiyon/veri/maxpain.csv.gz uzun_tarama.json profil.json bist_abd_durum.json longterm.json wl_fund.pkl ext_mult.json news.json news_tr.json funds.json cik_all.json claude_pf.json claude_pf2.json key_pf.json yon.json dt_durum.json bilanco.json takip.json takip_bist.json takip_kripto.json portfoy_araci/sektor.json bist_syms.json kripto_syms.json bist_evren.json kripto_evren.json longterm_bist.json gyo_isy.json fundcache_bist putcall.json all_syms.json analist_cache.json fundcache 2>/dev/null) && git commit -qm "Uzun vade listesi / temel veri güncellendi" && (git pull -q --rebase --autostash -X ours || true) && git push -q || true
 fi

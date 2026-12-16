@@ -14,6 +14,84 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 155 · Rejim Çevirisi
+- İngilizce: piyasa yönü rejim adları (AYI→Bear, FIRSAT→Opportunity, NORMAL) ve Swing kuralları kartı tam çeviri. Tasarım 77f2d2a.
+
+## 154 · Hisse Bölme
+- Portföy aracı: hisse payı en az 3, en çok 10 hisseye bölünür (ABD ~300 $, BIST ~5.000 ₺ başına bir hisse). ABD'de tam adete yetmeyen tutarda kesirli adet ve not; BIST'te pahalı hisse atlanır, sıradaki alınır. Dağılım oranları aynı. Portföy aracı 8b7cdef.
+
+## 153 · Mod Etiketleri
+- Portföy aracı: İngilizcede US ve 25% biçimi; hisse adı kodla aynıysa tekrar yazılmıyor; dağılım çubuğunda %20 ve üstü paylarda ad + yüzde. Portföy aracı 090665c.
+
+## 152 · Portföy Modları
+- Portföy aracı (Genel ve ABD görünümü): Sağlam / Dengeli / Agresif / Dolar + Altın mod kartları; hesap TL ile, çıta TL mevduat (2005–2026 sınaması, modlar.json). BIST görünümünde 5 soru akışı aynen. veri.py usdtry ve modları yazar. Portföy aracı 09a7849.
+
+## 151 · Altın Payı
+- Portföy aracı (BIST): herkese %40 hisse / %60 altın dağılımı (erdem kararı). Portföy aracı ee9436a.
+
+## 150 · Portföy İngilizce (2026-12-15)
+- **EN modu:** pozisyon kartındaki analiz satırı tam İngilizce; adet tekil/çoğul doğru ("1 share"). Yalnız arayüz.
+
+## 149 · Portföy Aracı (2026-12-15)
+- **Yeni: Portföy oluşturma aracı (erdem'in onayı "Evet, taslaktaki gibi kur"):** alt menüde "Araç" sekmesi; kişiye özel portföy önerisi. Veri gece analizinden sonra dolar.
+- **Sekme düzeni A (erdem'in kararı):** alt menü Özet · İşlemler · Uzun vade · Portföy · Araç · Daha fazla (Analiz, Haberler, Analist, Ayarlar). Ayarlar'daki Sayfalar kalktı; Basit modda Daha fazla'da "Portföy oluştur".
+
+## 148 · Basit Mod (2026-12-15)
+- **Basit | Uzman görünümü (erdem'in onayı):** yeni kullanıcı Basit görünümle başlar (sade ana sayfa, Aldıklarım, arama), mevcut kullanıcılar Uzman'da kalır; üstteki düğmeyle geçilir.
+- **Hata düzeltme:** Analiz ekranında aramadan hisse seçince hisse değişmiyor, liste ve klavye açık kalıyordu; düzeldi.
+- **Metin:** 1. hedefte "yarısını sat, stop yerinde" (sınanmış kural); "stopu girişe çek" ifadesi her yerden kalktı.
+- BIST/kriptoda Opsiyon her yerden kalktı; Ayarlar'da boş başlık gizli.
+
+## 147 · Net Durum (2026-12-15)
+- **Portföy:** her pozisyonun durumu motorun takip kuralıyla aynı: 1. hedefte "Yarısını sat · kalanı tut" (stop yerinde); stop yalnız hedefte devam ya da süre sonunda kârdayken yükselir. Sınanmamış eski stop yükseltme kuralları kaldırıldı.
+- **Bildirim:** durum değişince bir kez (uygulamada, Bildirimler sayfasında ve arka plan bildiriminde aynı metin). TR ve EN.
+
+## 146 · Sabit Çerçeve (2026-12-15)
+- **iPhone alt menü kalıcı çözüm:** uygulama gövdesi artık kaymıyor, yalnız içerik alanı kayıyor; alt menü ve üst çubuk yerinde kalır (eski geçici yama kalktı).
+- **BIST/kripto (erdem'in kararı "Evet, gizle"):** puan gizlendi, listeler hacim sırasıyla.
+
+## 145 · Hacim Sırası BIST (2026-12-15)
+- **Motor (BIST, kripto):** listeler de kırılım günü hacminin 20 günlük ortalamaya oranına göre sıralanıyor; satırlarda "Hacim N×". Sınama 2017–2026 (21.500 kurulum): her gün ilk 3'te hacim sırası 8 karşılaştırmanın 8'inde eski puandan iyi (ör. BIST aylık işlem başı %+5,50 / %+4,69). Analizden sonra görünür.
+
+## 144 · Analist Favorileri (2026-12-15)
+- **Yeni sayfa (Daha fazla menüsü):** "Analist ve fon favorileri" (ABD ve BIST): analistlerin en çok önerdiği hisseler, ortalama hedef ve güncellenen hedefler; ABD'de büyük fonların (13F) pozisyonları. Her hissenin üstünde motorun teknik durumu. Bilgi amaçlıdır, al sinyali değildir.
+- **Bildirimler:** ikinci bölüm "Analist hedefleri" son 14 günün hedef değişikliklerini gösterir.
+- Veri gece analizinden sonra dolar.
+
+## 143 · Okundu (2026-12-15)
+- **Bildirimler:** her bildirim dokununca okundu sayılır, "Tümünü okundu say" düğmesi; okunanlar soluk, okunmamışlar ●. Okunmamış sayısı zilde, Portföy bağlantısında ve sayfada aynı. Sayfada ikinci bölüm "Analist hedefleri" (veri gelince dolar). Yalnız arayüz.
+
+## 142 · ETF Sayfaları (2026-12-15)
+- **Hata düzeltme (ABD):** listede ve takipte görünen bazı kaldıraçlı ETF'lerin (METU, CONI, SQQQ, QID vb. 11 sembol) sayfası "veri yok" diyordu; analiz sayfaları artık yazılıyor. Analizden sonra açılır.
+
+## 141 · Gün Sonu (2026-12-15)
+- **Motor (BIST, kripto):** 1 ve 4 saatlik kurulumlar kalktı; Haftalık = kısa vade (günlük mum, kırılım kapanışında AL, en çok 10 iş günü), ABD ile aynı düzen. Sınama Ara 2023–Ara 2026: BIST 5.855 kurulum +0,19R (%39 kazanan), kripto 650 kurulum +0,17R. Açık eski takip kayıtları sürer.
+
+## 140 · Günlük Kapandı (2026-12-15)
+- **erdem'in isteği:** Günlük bölümü kapandı; ABD, BIST ve kriptoda yalnız Haftalık, Aylık, Riskli (ABD'de + Opsiyon). ABD Haftalık = kısa vade (günlük mum, kapanışta AL, en çok 10 gün); Aylık = 40 gün. Açık günlük takip kayıtları "eski Günlük kaydı" etiketiyle süresi dolana kadar sürer. BIST/kripto günlük kurulumları gizli (motor tarafı Motor BIST/Kripto'dan gelecek).
+
+## 139 · Hacim Göstergesi (2026-12-15)
+- **ABD listeleri ve Özet:** kurulumlar hacim oranına göre sıralanır (veri yoksa eski puan); trade satırında "Hacim 2,1×" bilgisi. BIST/kripto değişmedi. Yalnız arayüz; gece analizinden sonra dolar.
+
+## 138 · Hacim Sırası (2026-12-15)
+- **Motor (ABD):** listeler eski puana göre değil, kırılım günü hacminin 20 günlük ortalamaya oranına göre sıralanıyor. Sınama 1990–2026: her gün en hacimli 3 kurulum dört on yılın hepsinde ortalamayı geçti (10 gün +0,01…+0,08R, 40 gün +0,02…+0,12R); eski puan her on yılda eksi. Gece analizinden sonra görünür; arayüzdeki sıralama Tasarım'dan gelecek.
+
+## 137 · Kısa Vade Ekranı (2026-12-15)
+- **İşlemler (ABD):** günlük pencere "Kısa vade (10 gün)" adıyla, günlük mumlar · kapanışta AL · en çok 10 iş günü. Haftalık sekmesi kurulum ve açık takip kaydı yokken gizli.
+- **Takip:** hedefi aşıp devam eden pozisyonda "HEDEF AŞILDI · İZLENİYOR" rozeti, yükseltilmiş stop ve yeni bitiş tarihi. Takipte AL/TUT olan kurulumun listede ve Özet'te ana rozeti o tavsiye.
+- Saatlik tarama bölümü kaldırıldı. TR ve EN. Yalnız arayüz.
+
+## 136 · Hedefte Devam Bildirimi (2026-12-15)
+- **Bildirim:** 2. hedefi aşıp devam eden pozisyonda stop yükseldiğinde bildirim ("hedefte devam — H2 aşıldı, stop … yükseldi"), uygulama içi ve ntfy, her yeni stop için bir kez. Bildirimler sayfasında HEDEFTE DEVAM. Kaldırılan saatlik taramanın okunması bildirimlerden çıkarıldı.
+
+## 135 · Kısa Vade (2026-12-15)
+- **Motor (ABD), erdem'in kararı ("Evet, kısa vadeyi günlük muma çevir"):** günlük pencere artık günlük mum kurulumu; kapanışta AL, 10 iş günü, SPY şartı yok (sınama 2022–26: işlem başı +0,10R). 4 saatlik haftalık pencere boşaldı (açık takip kayıtları süresi dolana kadar sürer). Saatlik tarama kaldırıldı.
+- **Hedefte devam:** 2. hedef görüldüğünde kapanış 20 günlük üssel ortalamanın üstündeyse pozisyon kapanmaz; stop 1. hedefe, sonra izleyen stopa çekilir (sınama: 10 günlükte +0,044R → +0,050R, 40 günlükte +0,147R → +0,162R). 16 Ara ve sonrası açılan kayıtlarda geçerli.
+- Gece analizinden sonra görünür; arayüz karşılığı Tasarım'dan gelecek.
+
+## 134 · Bildirim Çevirisi (2026-12-15)
+- **EN modu:** Portföy'deki bildirim sayacı ve Bildirimler sayfası tamamen İngilizce (gün başlıkları, filtreler, not). Yalnız arayüz.
+
 ## 133 · Bildirim Zili (2026-12-15)
 - **Üst çubuk:** ⚙ yanında 🔔 zil ve okunmamış bildirim sayısı; her ekrandan Bildirimler sayfası açılır. Portföy'deki bağlantı duruyor. Yalnız arayüz.
 
