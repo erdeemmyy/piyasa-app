@@ -103,8 +103,16 @@ TEMA_AZAMI = 2                        # araştırma seçiminde bir temadan en ç
 # KEY araştırması dışındaki yenilik evreninden, fiyat/satışı düşük ya da büyümesine göre ucuz ve başarırsa birkaç kat getirebilecek hisseler.
 # Seçim ve tahmin Claude'un (16 Ara 2026, Kasım 2026 SEC verisi: F/S, gelir büyümesi). Uzun vade listesine girmez, ayrı bölümde gösterilir.
 #   t: (sektör, ne yapıyor, kritik iş, başarı olasılığı, başarıda 3-5 yıllık kat, başarısızlıkta kat)
-AGR_SEKTOR = [('biyotek', 'Biyoteknoloji'), ('robot', 'Robotik ve otonom'), ('uzay', 'Uzay'), ('ai', 'Yapay zekâ altyapısı'), ('enerji', 'Enerji ve savunma')]
+AGR_SEKTOR = [('biyotek', 'Biyoteknoloji'), ('robot', 'Robotik ve otonom'), ('uzay', 'Uzay'), ('ai', 'Yapay zekâ altyapısı'), ('enerji', 'Enerji ve savunma'), ('dalga', 'Sıradaki dalga (öngörü)')]
 AGRESIF = {
+ # Sıradaki dalga (erdem 16 Ara 19:13: "dünya nereye gidiyor, SNDK/MU/NBIS/MRVL/AAOI gibi sıradakini bul"): bellekten sonra darboğaz paketleme,
+ # alt taban (substrat), optik bağlantı ve test olarak görülüyor (IDC, Deloitte 2027, Morgan Stanley 2027 görünümü); yazılım "yapay zekâyı kullananlar" aşaması.
+ 'AMKR': ('dalga', 'Amkor: çip paketleme ve test; yapay zekâ çiplerinin gelişmiş paketlemesinde ABD\'nin en büyük şirketi.', 'gelişmiş paketleme (ara katman) kapasitesinin NVIDIA siparişleriyle katlanması; paketleme darboğazının 2027-28\'de sürmesi', 0.60, 2.5, 0.6),
+ 'ONTO': ('dalga', 'Onto Innovation: gelişmiş paketleme ve panel düzeyi paketleme için ölçüm/denetim cihazları.', 'panel düzeyi paketlemenin seri üretime geçmesi (yönetim bu geliri 2026\'da iki katından fazla bekliyor)', 0.55, 2.3, 0.6),
+ 'FORM': ('dalga', 'FormFactor: çip ve yüksek bant genişlikli bellek (HBM) testinde kullanılan prob kartları.', 'HBM ve yapay zekâ çipi test hacminin bellek kıtlığıyla birlikte büyümesi', 0.55, 2.3, 0.6),
+ 'POET': ('dalga', 'POET Technologies: lazer, dedektör ve modülatörü tek yonga üstünde birleştiren optik ara katman (çipe gömülü optik).', 'çipe gömülü optiğin (CPO) yaygınlaşıp şirketin seri üretim siparişi alması; geliri çok küçük, ikili sonuç', 0.25, 6.0, 0.15),
+ 'GLW': ('dalga', 'Corning: veri merkezi optik fiberi ve yeni nesil çip altlığı için cam alt taban.', 'yapay zekâ veri merkezlerinde fiber talebinin ve cam alt tabanın büyümesi', 0.60, 1.8, 0.75),
+ 'HUBS': ('dalga', 'HubSpot: küçük ve orta işletmeler için pazarlama/satış yazılımı; yapay zekâ ajanları ekliyor. Hisse son 1 yılda yarı yarıya düştü.', 'piyasanın "yapay zekâ yazılımı öldürür" korkusunun yanlış çıkması, ajanlarla gelirin hızlanması (Morgan Stanley 2027: sıradaki aşama yapay zekâyı kullananlar)', 0.45, 2.5, 0.5),
  'IONS': ('biyotek', 'Ionis: RNA hedefleyen (antisens) ilaç platformu; kendi ilaçlarını satmaya başladı.', 'kendi ilaçlarının (olezarsen, donidalorsen) satışının büyüyüp şirketi kâra geçirmesi', 0.55, 3.0, 0.45),
  'HALO': ('biyotek', 'Halozyme: damar yolu ilaçlarını deri altı enjeksiyona çeviren ENHANZE teknolojisini büyük ilaç şirketlerine lisanslar.', 'yeni lisanslarla telif gelirinin 2030\'a kadar büyümeye devam etmesi', 0.65, 2.3, 0.6),
  'BMRN': ('biyotek', 'BioMarin: nadir genetik hastalıklar için enzim ve gen tedavileri; cücelik ilacı Voxzogo.', 'Voxzogo\'nun yeni endikasyonlara yayılması ve büyümenin hızlanması', 0.60, 2.2, 0.7),
@@ -136,8 +144,14 @@ AGRESIF = {
  'ATRO': ('enerji', 'Astronics: uçak içi güç, aydınlatma ve test sistemleri; savunma ve sivil havacılık.', 'havacılık üretim artışı ve savunma test programları', 0.55, 2.3, 0.6),
 }
 
-AGR_SEKTOR_EN = dict(biyotek='Biotechnology', robot='Robotics and autonomy', uzay='Space', ai='AI infrastructure', enerji='Energy and defense')
+AGR_SEKTOR_EN = dict(biyotek='Biotechnology', robot='Robotics and autonomy', uzay='Space', ai='AI infrastructure', enerji='Energy and defense', dalga='Next wave (forecast)')
 AGRESIF_EN = {   # t: (what it does, key milestone)
+ 'AMKR': ('Amkor: chip packaging and test; the largest US company in advanced packaging of AI chips.', 'advanced packaging (interposer) capacity multiplying on NVIDIA orders; the packaging bottleneck lasting through 2027-28'),
+ 'ONTO': ('Onto Innovation: metrology/inspection tools for advanced and panel-level packaging.', 'panel-level packaging entering volume production (management expects that revenue to more than double in 2026)'),
+ 'FORM': ('FormFactor: probe cards used in testing chips and high-bandwidth memory (HBM).', 'HBM and AI chip test volumes growing with the memory shortage'),
+ 'POET': ('POET Technologies: optical interposer integrating lasers, detectors and modulators on one chip (co-packaged optics).', 'co-packaged optics going mainstream and the company winning volume orders; revenue is tiny, binary outcome'),
+ 'GLW': ('Corning: data center optical fiber and glass substrates for next-gen chip packaging.', 'fiber demand in AI data centers and glass substrates growing'),
+ 'HUBS': ('HubSpot: marketing/sales software for small and mid-sized businesses, adding AI agents. The stock halved over the past year.', 'the market\'s "AI will kill software" fear proving wrong and agents accelerating revenue (Morgan Stanley 2027: next phase is AI adopters)'),
  'IONS': ('Ionis: RNA-targeting (antisense) drug platform, now selling its own drugs.', 'sales of its own drugs (olezarsen, donidalorsen) growing and the company turning profitable'),
  'HALO': ('Halozyme: licenses ENHANZE, which turns IV drugs into under-the-skin injections, to big pharma.', 'royalty income keeps growing to 2030 with new licenses'),
  'BMRN': ('BioMarin: enzyme and gene therapies for rare genetic diseases; dwarfism drug Voxzogo.', 'Voxzogo expanding into new indications and growth accelerating'),
