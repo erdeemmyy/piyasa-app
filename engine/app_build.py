@@ -200,7 +200,7 @@ for t,m in LT['members'].items():
     r=R.get(t); 
     if not r: continue
     d=r.get('fd') or {}; e=EXT.get(t) or {}; f=F.get(t) or {}
-    ltm.append(dict(t=t,src=r['src'],cls=r['cls'],close=r['price'],added=m['added'],price_add=m['price_add'],zones=m['zones'],targets=m['targets'],stop=m['stop'],why=m['why'],
+    ltm.append(dict(t=t,src=r['src'],sector=r.get('sector',''),cls=r['cls'],close=r['price'],added=m['added'],price_add=m['price_add'],zones=m['zones'],targets=m['targets'],stop=m['stop'],why=m['why'],
                     fs=r.get('fs'),fs2=r.get('fs2'),tscore=r['tscore'],mtf=r['ts']['mtf'],yoy=d.get('yoy'),om=d.get('om'),gm=d.get('gm'),pe=d.get('pe'),ps=d.get('ps'),pfcf=d.get('pfcf'),mcap=d.get('mcap'),
                     fpe=e.get('fpe'),pt=e.get('pt'),cons=e.get('cons'),n=e.get('n'),fsrc=f.get('src'),grup=m.get('grup'),aciklama=m.get('aciklama'),neden=m.get('neden'),dusus=m.get('dusus'),aciklama_en=m.get('aciklama_en'),neden_en=m.get('neden_en'),dusus_en=m.get('dusus_en')))
 ltm.sort(key=lambda x:-(x['fs2'] if x.get('fs2') is not None else (x['fs'] or 0)))
