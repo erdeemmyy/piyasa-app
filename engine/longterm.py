@@ -24,7 +24,11 @@ def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None
         r=R.get(t); m=M[t]
         if not r: continue
         p=r['price']; why=None
-        if p<m['stop']: why=f"stop ({m['stop']:.2f}) altında kapanış – kurgu bozuldu"
+        try:
+            import uzun_secim as US; yz=hib and US.yazilim(t)
+        except Exception: yz=False
+        if yz: why='yazılım şirketi: uzun vadede yalnız siber güvenlik yazılımı değerlendiriliyor (erdem kararı, 16 Ara 2026)'
+        elif p<m['stop']: why=f"stop ({m['stop']:.2f}) altında kapanış – kurgu bozuldu"
         elif m['targets'] and p>=max(m['targets']): why=f"en üst hedefe ({max(m['targets']):.2f}) ulaştı – kâr al"
         elif _fs2(r) is not None:
             if _fs2(r)<40: why='temel skor v2 (makul fiyatlı büyüme) 40 altına düştü'
@@ -37,6 +41,11 @@ def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None
         cands=[]
         for t,r in R.items():
             if r['src'] not in ('izleme','tarama') or t in M: continue
+            if hib:
+                try:
+                    import uzun_secim as US
+                    if US.yazilim(t): continue   # erdem 16 Ara: yazılım değerlendirilmez, siber güvenlik hariç
+                except Exception: pass
             fs=r.get('fs'); fs=None if fs is None or (isinstance(fs,float) and np.isnan(fs)) else fs
             y=(r.get('fd') or {}).get('yoy')
             f2=_fs2(r)
