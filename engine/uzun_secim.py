@@ -107,12 +107,12 @@ AGR_SEKTOR = [('biyotek', 'Biyoteknoloji'), ('robot', 'Robotik ve otonom'), ('uz
 AGRESIF = {
  # Sıradaki dalga (erdem 16 Ara 19:13: "dünya nereye gidiyor, SNDK/MU/NBIS/MRVL/AAOI gibi sıradakini bul"): bellekten sonra darboğaz paketleme,
  # alt taban (substrat), optik bağlantı ve test olarak görülüyor (IDC, Deloitte 2027, Morgan Stanley 2027 görünümü); yazılım "yapay zekâyı kullananlar" aşaması.
+ 'S': ('dalga', 'SentinelOne: yapay zekâ tabanlı siber güvenlik (uç nokta, bulut, kimlik); yapay zekâ ajanlarının güvenliğine yöneliyor.', 'şirketlerde yapay zekâ ajanları yayıldıkça güvenlik harcamasının artması ve kârlılığa geçiş; F/S ~10 (CrowdStrike ~42), hacim 2,3 kat, en büyük 10 kurumun 8\'i ekledi; içeriden alım yok', 0.50, 2.5, 0.55),
  'AMKR': ('dalga', 'Amkor: çip paketleme ve test; yapay zekâ çiplerinin gelişmiş paketlemesinde ABD\'nin en büyük şirketi.', 'gelişmiş paketleme (ara katman) kapasitesinin NVIDIA siparişleriyle katlanması; paketleme darboğazının 2027-28\'de sürmesi', 0.60, 2.5, 0.6),
  'ONTO': ('dalga', 'Onto Innovation: gelişmiş paketleme ve panel düzeyi paketleme için ölçüm/denetim cihazları.', 'panel düzeyi paketlemenin seri üretime geçmesi (yönetim bu geliri 2026\'da iki katından fazla bekliyor)', 0.55, 2.3, 0.6),
  'FORM': ('dalga', 'FormFactor: çip ve yüksek bant genişlikli bellek (HBM) testinde kullanılan prob kartları.', 'HBM ve yapay zekâ çipi test hacminin bellek kıtlığıyla birlikte büyümesi', 0.55, 2.3, 0.6),
  'POET': ('dalga', 'POET Technologies: lazer, dedektör ve modülatörü tek yonga üstünde birleştiren optik ara katman (çipe gömülü optik).', 'çipe gömülü optiğin (CPO) yaygınlaşıp şirketin seri üretim siparişi alması; geliri çok küçük, ikili sonuç', 0.25, 6.0, 0.15),
  'GLW': ('dalga', 'Corning: veri merkezi optik fiberi ve yeni nesil çip altlığı için cam alt taban.', 'yapay zekâ veri merkezlerinde fiber talebinin ve cam alt tabanın büyümesi', 0.60, 1.8, 0.75),
- 'HUBS': ('dalga', 'HubSpot: küçük ve orta işletmeler için pazarlama/satış yazılımı; yapay zekâ ajanları ekliyor. Hisse son 1 yılda yarı yarıya düştü.', 'piyasanın "yapay zekâ yazılımı öldürür" korkusunun yanlış çıkması, ajanlarla gelirin hızlanması (Morgan Stanley 2027: sıradaki aşama yapay zekâyı kullananlar)', 0.45, 2.5, 0.5),
  'IONS': ('biyotek', 'Ionis: RNA hedefleyen (antisens) ilaç platformu; kendi ilaçlarını satmaya başladı.', 'kendi ilaçlarının (olezarsen, donidalorsen) satışının büyüyüp şirketi kâra geçirmesi', 0.55, 3.0, 0.45),
  'HALO': ('biyotek', 'Halozyme: damar yolu ilaçlarını deri altı enjeksiyona çeviren ENHANZE teknolojisini büyük ilaç şirketlerine lisanslar.', 'yeni lisanslarla telif gelirinin 2030\'a kadar büyümeye devam etmesi', 0.65, 2.3, 0.6),
  'BMRN': ('biyotek', 'BioMarin: nadir genetik hastalıklar için enzim ve gen tedavileri; cücelik ilacı Voxzogo.', 'Voxzogo\'nun yeni endikasyonlara yayılması ve büyümenin hızlanması', 0.60, 2.2, 0.7),
@@ -146,10 +146,10 @@ AGRESIF = {
  # hikâyesi güzel olsun, para akmaya başlamış mı, fonlar/şirket sahipleri alım yapmış mı bak"). Tarama: ABD, piyasa değeri 0,3-8 milyar $,
  # son çeyrek gelir büyümesi >%20, yıllık gelir >50 M$ → 575 aday; uzun_akis ile içeriden alım (Form 4 Purchase, 6 ay), en büyük 10 kurumun
  # payını artırması ve hacim akışı; ≥2 işaretli 131 hisseden hikâyesi ve değerlemesi iyi olanlar, bir alandan en çok 2. Tahminler Claude'un, sınanmadı.
+ 'ATEN': ('kucuk', 'A10 Networks: veri merkezi ve yapay zekâ altyapısı için ağ güvenliği ve saldırı (DDoS) koruması.', 'yapay zekâ veri merkezlerinde güvenlik ve trafik yönetimi talebi; büyüme %23, hacim 1,4 kat ve yükselen günlerde, en büyük 10 kurumun 6\'sı ekledi; içeriden alım yok', 0.55, 2.2, 0.6),
  'TTMI': ('kucuk', 'TTM Technologies: yapay zekâ sunucuları için baskılı devre kartı ve alt taban, savunma için radar/RF parçaları.', 'yapay zekâ devre kartı ve savunma siparişlerinin sürmesi; CEO dahil yöneticiler son 6 ayda 7 kez, ~4 milyon $ hisse aldı, ileriye dönük F/K ~8', 0.60, 2.4, 0.6),
  'FPS': ('kucuk', 'Forgent Power Solutions: veri merkezleri ve şebeke için elektrik dağıtım ekipmanı (trafo, pano).', 'veri merkezi elektrik darboğazının sürmesi; CEO ve yönetici aldı, en büyük 10 kurumun 10\'u payını artırdı, ileriye dönük F/K ~11', 0.60, 2.3, 0.55),
  'SEI': ('kucuk', 'Solaris Energy Infrastructure: veri merkezlerine sahada elektrik üreten modüler santral kiralama (eskiden petrol sahası ekipmanı).', 'veri merkezi güç sözleşmelerinin büyümesi (gelir yıllık ~2 katı); 6 ayda 10 içeriden alım', 0.55, 2.2, 0.5),
- 'VIA': ('kucuk', 'Via Transportation: şehirler ve okullar için toplu taşıma planlama ve talebe göre servis yazılımı.', 'belediye sözleşmelerinin yayılıp kâra geçmesi; hacim 2 kat, yönetici alımı, kurumlar ekliyor', 0.50, 2.5, 0.5),
  'SENS': ('kucuk', 'Senseonics: deri altına takılan, 1 yıl dayanan sürekli şeker ölçüm cihazı (Eversense 365).', 'yeni nesil (Gemini) cihazın onayı ve satışın hızlanması; küçük ve zarar eden şirket, ikili sonuç', 0.35, 4.0, 0.3),
  'LEGN': ('kucuk', 'Legend Biotech: miyelom için CAR-T hücre tedavisi Carvykti (J&J ortaklığı).', 'Carvykti satışının erken tedavi basamaklarına yayılması ve kârlılık; CEO hisse aldı', 0.55, 2.4, 0.6),
  'UUUU': ('kucuk', 'Energy Fuels: ABD\'nin önde gelen uranyum ve nadir toprak elementi işleyicisi.', 'nükleer talebi ve ABD\'nin Çin dışı nadir toprak tedarik zinciri; CEO ~1 milyon $ hisse aldı', 0.45, 3.0, 0.45),
@@ -160,12 +160,12 @@ AGRESIF = {
 
 AGR_SEKTOR_EN = dict(biyotek='Biotechnology', robot='Robotics and autonomy', uzay='Space', ai='AI infrastructure', enerji='Energy and defense', dalga='Next wave (forecast)', kucuk='Small caps (money flowing in)')
 AGRESIF_EN = {   # t: (what it does, key milestone)
+ 'S': ('SentinelOne: AI-based cybersecurity (endpoint, cloud, identity); moving into securing AI agents.', 'security spending rising as companies deploy AI agents, and reaching profitability; P/S ~10 (CrowdStrike ~42), volume 2.3x, 8 of top 10 institutions added; no insider buying'),
  'AMKR': ('Amkor: chip packaging and test; the largest US company in advanced packaging of AI chips.', 'advanced packaging (interposer) capacity multiplying on NVIDIA orders; the packaging bottleneck lasting through 2027-28'),
  'ONTO': ('Onto Innovation: metrology/inspection tools for advanced and panel-level packaging.', 'panel-level packaging entering volume production (management expects that revenue to more than double in 2026)'),
  'FORM': ('FormFactor: probe cards used in testing chips and high-bandwidth memory (HBM).', 'HBM and AI chip test volumes growing with the memory shortage'),
  'POET': ('POET Technologies: optical interposer integrating lasers, detectors and modulators on one chip (co-packaged optics).', 'co-packaged optics going mainstream and the company winning volume orders; revenue is tiny, binary outcome'),
  'GLW': ('Corning: data center optical fiber and glass substrates for next-gen chip packaging.', 'fiber demand in AI data centers and glass substrates growing'),
- 'HUBS': ('HubSpot: marketing/sales software for small and mid-sized businesses, adding AI agents. The stock halved over the past year.', 'the market\'s "AI will kill software" fear proving wrong and agents accelerating revenue (Morgan Stanley 2027: next phase is AI adopters)'),
  'IONS': ('Ionis: RNA-targeting (antisense) drug platform, now selling its own drugs.', 'sales of its own drugs (olezarsen, donidalorsen) growing and the company turning profitable'),
  'HALO': ('Halozyme: licenses ENHANZE, which turns IV drugs into under-the-skin injections, to big pharma.', 'royalty income keeps growing to 2030 with new licenses'),
  'BMRN': ('BioMarin: enzyme and gene therapies for rare genetic diseases; dwarfism drug Voxzogo.', 'Voxzogo expanding into new indications and growth accelerating'),
@@ -195,10 +195,10 @@ AGRESIF_EN = {   # t: (what it does, key milestone)
  'RCAT': ('Red Cat: reconnaissance drones for the US Army (Black Widow).', 'serial deliveries in the Army short-range reconnaissance drone program'),
  'VST': ('Vistra: nuclear and gas plants; sells power to data centers.', 'long-term power contracts with data centers'),
  'ATRO': ('Astronics: aircraft power, lighting and test systems for defense and civil aviation.', 'rising aircraft production and defense test programs'),
+ 'ATEN': ('A10 Networks: network security and DDoS protection for data centers and AI infrastructure.', 'security and traffic-management demand in AI data centers; revenue +23%, volume 1.4x mostly on up days, 6 of top 10 institutions added; no insider buying'),
  'TTMI': ('TTM Technologies: printed circuit boards and substrates for AI servers, radar/RF parts for defense.', 'AI board and defense orders continuing; insiders incl. the CEO bought 7 times (~$4M) in 6 months, forward P/E ~8'),
  'FPS': ('Forgent Power Solutions: electrical distribution equipment (transformers, switchgear) for data centers and the grid.', 'the data-center power bottleneck lasting; CEO and a director bought, all top 10 institutions added, forward P/E ~11'),
  'SEI': ('Solaris Energy Infrastructure: rents modular on-site power plants to data centers (formerly oilfield equipment).', 'data-center power contracts growing (revenue ~2x a year); 10 insider buys in 6 months'),
- 'VIA': ('Via Transportation: transit planning and on-demand service software for cities and schools.', 'city contracts spreading and turning profitable; volume 2x, director buys, institutions adding'),
  'SENS': ('Senseonics: implanted continuous glucose monitor that lasts a year (Eversense 365).', 'approval of the next-gen (Gemini) device and faster sales; small, loss-making, binary outcome'),
  'LEGN': ('Legend Biotech: CAR-T cell therapy Carvykti for myeloma (with J&J).', 'Carvykti moving into earlier lines and profitability; CEO bought shares'),
  'UUUU': ('Energy Fuels: a leading US uranium and rare-earth processor.', 'nuclear demand and the US non-China rare-earth supply chain; CEO bought ~$1M of stock'),
@@ -247,12 +247,31 @@ def _pe(v, k=0):
     if v is None or v != v: return '—'
     return f'{v:.{k}f}%'
 
+# erdem 16 Ara 19:30 UTC: "Yazılım şirketlerini değerlendirme, sadece siber güvenlik şirketlerini dahil et o kategoride."
+# Uzun vade listesi, gruplar, Agresif ve günlük taramada yazılım (Yahoo sektör alt dalı "Software - ...") hisseleri alınmaz; siber güvenlik alınır.
+SIBER = {'CRWD', 'PANW', 'FTNT', 'ZS', 'S', 'NET', 'OKTA', 'CYBR', 'CHKP', 'QLYS', 'TENB', 'RPD', 'VRNS', 'RBRK', 'SAIL', 'ATEN', 'OSPN', 'GEN', 'CVLT', 'NTCT', 'FFIV', 'AKAM', 'BB', 'RDWR'}
+_PROFIL = None
+
+def yazilim(t, profil=None):
+    """True: siber güvenlik dışı yazılım şirketi (değerlendirilmez)."""
+    global _PROFIL
+    if t in SIBER: return False
+    if profil is None:
+        if _PROFIL is None:
+            try: _PROFIL = json.load(open('profil.json')) if os.path.exists('profil.json') else {}
+            except Exception: _PROFIL = {}
+        profil = _PROFIL
+    p = profil.get(t) or {}
+    if not str(p.get('alt') or '').startswith('Software'): return False
+    oz = (p.get('oz') or '').lower()
+    return not any(k in oz[:400] for k in ('cybersecurity', 'cyber security', 'identity security', 'network security'))
+
 def agresif(R, F=None):
     """Agresif çığır açıcılar: sektöre göre gruplu, beklenen kata göre sıralı liste (uygulamada ayrı bölüm)."""
     out = []
     for t, (sk, ne, is_, p, up, dn) in AGRESIF.items():
         r = R.get(t)
-        if not r: continue
+        if not r or yazilim(t): continue
         d = r.get('fd') or {}; f = (F or {}).get(t) or {}; Q = f.get('Q'); qyoy = None
         if isinstance(Q, pd.DataFrame) and len(Q): qyoy = _n(Q.iloc[0].get('yoy'))
         bek = p * up + (1 - p) * dn
@@ -282,7 +301,7 @@ def beklenen(t):
 def g2_adaylar(R):
     """İleriye dönük seçim: araştırma hisseleri beklenen kata göre (TAHMIN), bir temadan en çok TEMA_AZAMI, G2_YER kadar."""
     RS = arastirma(); out, say = [], {}
-    for t in sorted([t for t in RS if t in R and t in TAHMIN], key=lambda t: -beklenen(t)):
+    for t in sorted([t for t in RS if t in R and t in TAHMIN and not yazilim(t)], key=lambda t: -beklenen(t)):
         th = RS[t][0]
         if say.get(th, 0) >= TEMA_AZAMI: continue
         out.append(t); say[th] = say.get(th, 0) + 1
@@ -294,7 +313,7 @@ _ROBOT_NOT = None   # robot filosu: çip mimarisi (Arm), robot kolu (Teradyne/UR
 
 def robot_adaylar(R, haric=()):
     """Robotik yeri: ROBOT_EVREN'den beklenen kata göre, araştırma seçimine girmemiş olanlar."""
-    return [t for t in sorted([t for t in ROBOT_EVREN if t in R and t in TAHMIN], key=lambda t: -beklenen(t)) if t not in haric][:ROBOT_YER]
+    return [t for t in sorted([t for t in ROBOT_EVREN if t in R and t in TAHMIN and not yazilim(t)], key=lambda t: -beklenen(t)) if t not in haric][:ROBOT_YER]
 
 def _kat(x):
     return (f'{x:.1f}'.rstrip('0').rstrip('.') + ' kat').replace('.', ',') if x >= 1 else f"%{round((1 - x) * 100)} düşüş"
@@ -349,6 +368,8 @@ def ozellik(R, F, D):
     X['G2'] = X.arastirma.astype(bool)     # ileriye dönük tez (araştırma); geçmiş filtresi yok
     X['ivme'] = X.qyoy - b
     X['G4'] = X.tema.astype(bool) & (X.ps_pct >= 0.5) & (X.qyoy >= 10)   # ucuz yenilikçi (SanDisk tipi)
+    yz = X.index.map(yazilim).astype(bool)   # erdem 16 Ara: yazılım (siber güvenlik hariç) hiçbir gruba girmez
+    for g in ('G1', 'G2', 'G3', 'G4', 'G5'): X[g] = X[g].astype(bool) & ~yz
     return {t: {k: (None if (isinstance(v, float) and not np.isfinite(v)) else (bool(v) if isinstance(v, (bool, np.bool_)) else (float(v) if isinstance(v, (int, float, np.floating)) else v)))
                 for k, v in row.items()} for t, row in X.iterrows()}
 
