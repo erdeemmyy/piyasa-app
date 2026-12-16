@@ -97,6 +97,49 @@ TAHMIN = {
 }
 TEMA_AZAMI = 2                        # çığır açıcılarda bir temadan en çok 2 hisse
 
+# Agresif çığır açıcılar (erdem 16 Ara 2026: "başka hisseler de bul, sektörel ayır, agresif olsun, değerlemesi düşük çığır açacak hisseler").
+# KEY araştırması dışındaki yenilik evreninden, fiyat/satışı düşük ya da büyümesine göre ucuz ve başarırsa birkaç kat getirebilecek hisseler.
+# Seçim ve tahmin Claude'un (16 Ara 2026, Kasım 2026 SEC verisi: F/S, gelir büyümesi). Uzun vade listesine girmez, ayrı bölümde gösterilir.
+#   t: (sektör, ne yapıyor, kritik iş, başarı olasılığı, başarıda 3-5 yıllık kat, başarısızlıkta kat)
+AGR_SEKTOR = [('biyotek', 'Biyoteknoloji'), ('robot', 'Robotik ve otonom'), ('uzay', 'Uzay'), ('ai', 'Yapay zekâ altyapısı'), ('enerji', 'Enerji ve savunma')]
+AGRESIF = {
+ 'IONS': ('biyotek', 'Ionis: RNA hedefleyen (antisens) ilaç platformu; kendi ilaçlarını satmaya başladı.', 'kendi ilaçlarının (olezarsen, donidalorsen) satışının büyüyüp şirketi kâra geçirmesi', 0.55, 3.0, 0.45),
+ 'HALO': ('biyotek', 'Halozyme: damar yolu ilaçlarını deri altı enjeksiyona çeviren ENHANZE teknolojisini büyük ilaç şirketlerine lisanslar.', 'yeni lisanslarla telif gelirinin 2030\'a kadar büyümeye devam etmesi', 0.65, 2.3, 0.6),
+ 'BMRN': ('biyotek', 'BioMarin: nadir genetik hastalıklar için enzim ve gen tedavileri; cücelik ilacı Voxzogo.', 'Voxzogo\'nun yeni endikasyonlara yayılması ve büyümenin hızlanması', 0.60, 2.2, 0.7),
+ 'MBLY': ('robot', 'Mobileye: sürücü destek ve sürücüsüz araç çipleri ve yazılımı.', 'sürücüsüz sistemlerinin otomotiv üreticilerinde seri üretime girmesi', 0.40, 4.0, 0.4),
+ 'PRCT': ('robot', 'PROCEPT BioRobotics: prostat büyümesi tedavisinde su jetiyle çalışan cerrahi robot (Aquablation).', 'robotun ürolojide standart tedavi olup kâra geçmesi', 0.55, 3.0, 0.4),
+ 'NOVT': ('robot', 'Novanta: robotlar ve tıbbi cihazlar için hassas hareket, lazer ve görüntüleme bileşenleri.', 'insansı ve cerrahi robot talebiyle büyümenin hızlanması', 0.60, 2.0, 0.7),
+ 'LUNR': ('uzay', 'Intuitive Machines: Ay iniş araçları, Ay çevresi veri iletişimi ve uzay altyapısı (NASA sözleşmeleri).', 'NASA Ay ağı sözleşmesinin sürmesi ve tekrar eden veri gelirine geçmesi', 0.50, 4.0, 0.3),
+ 'BKSY': ('uzay', 'BlackSky: gerçek zamanlı uydu görüntüleme ve yapay zekâ ile analiz; ana müşteri savunma.', 'yeni nesil (Gen-3) uyduların savunma ve ihracat siparişlerini büyütmesi', 0.50, 3.5, 0.35),
+ 'RDW': ('uzay', 'Redwire: uzay altyapısı (güneş panelleri, robot kollar, uzayda üretim) ve savunma dronları.', 'uzay istasyonu ve savunma programlarıyla kâra geçmesi', 0.45, 3.5, 0.3),
+ 'SMCI': ('ai', 'Super Micro: yapay zekâ veri merkezleri için sunucu ve sıvı soğutmalı raf sistemleri.', 'çok ucuz değerlemeden marjların toparlanması ve büyümenin sürmesi', 0.50, 3.0, 0.4),
+ 'APLD': ('ai', 'Applied Digital: yapay zekâ için yüksek yoğunluklu veri merkezi kurup kiralar.', 'uzun vadeli kira sözleşmeleriyle kâra geçmesi', 0.50, 3.5, 0.3),
+ 'SITM': ('ai', 'SiTime: elektronik cihazlar ve veri merkezleri için MEMS tabanlı zamanlama çipleri.', 'yapay zekâ sunucularında zamanlama çiplerinin standart olması', 0.60, 2.5, 0.5),
+ 'TLN': ('enerji', 'Talen Energy: nükleer ve gaz santralleri; veri merkezlerine doğrudan elektrik satışı (Amazon anlaşması).', 'veri merkezlerine uzun vadeli elektrik sözleşmelerinin artması', 0.60, 2.5, 0.5),
+ 'ONDS': ('enerji', 'Ondas: otonom dron ve karşı-dron sistemleri, demiryolu haberleşme ağları.', 'savunma dron siparişlerinin büyüyüp kalıcı hale gelmesi', 0.40, 4.0, 0.3),
+ 'RCAT': ('enerji', 'Red Cat: ABD ordusu için keşif dronları (Black Widow).', 'ordunun kısa menzilli keşif dronu programında seri teslimat', 0.40, 4.0, 0.25),
+}
+
+def agresif(R, F=None):
+    """Agresif çığır açıcılar: sektöre göre gruplu, beklenen kata göre sıralı liste (uygulamada ayrı bölüm)."""
+    out = []
+    for t, (sk, ne, is_, p, up, dn) in AGRESIF.items():
+        r = R.get(t)
+        if not r: continue
+        d = r.get('fd') or {}; f = (F or {}).get(t) or {}; Q = f.get('Q'); qyoy = None
+        if isinstance(Q, pd.DataFrame) and len(Q): qyoy = _n(Q.iloc[0].get('yoy'))
+        bek = p * up + (1 - p) * dn
+        out.append(dict(t=t, sektor=sk, ne=ne, isi=is_, p=round(p * 100), up=up, dn=dn, bek=round(bek, 2), close=r.get('price'),
+                        ps=_n(d.get('ps')), yoy=_n(d.get('yoy')), qyoy=qyoy, ust200=bool(r.get('s200') and r.get('price') and r['price'] >= r['s200']),
+                        mtf=(r.get('ts') or {}).get('mtf'),
+                        metin=f"Tahmin: {is_} olasılığı %{round(p * 100)}. Olursa 3–5 yılda fiyat ~{_kat(up)}, olmazsa ~{_kat(dn)}; beklenen ~{_kat(bek)}."))
+    sira = [k for k, _ in AGR_SEKTOR]
+    out.sort(key=lambda x: (sira.index(x['sektor']), -x['bek']))
+    for x in out:
+        for k in ('ps', 'yoy', 'qyoy'):
+            if x[k] is not None and x[k] != x[k]: x[k] = None
+    return dict(sektorler=[dict(k=k, ad=a) for k, a in AGR_SEKTOR], liste=out)
+
 def beklenen(t):
     v = TAHMIN.get(t)
     return None if not v else v[1] * v[2] + (1 - v[1]) * v[3]
