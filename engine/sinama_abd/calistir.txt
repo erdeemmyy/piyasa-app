@@ -1,1 +1,0 @@
-formul_sinama.py
