@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 169 · Haftalık Öneriler
+- "Seçilmiş" sekmesi "Haftalık öneriler" (EN "Weekly picks") oldu: her hissede AL / KADEMELİ AL / İZLE önerisi (200/50 günlük ortalama ve RSI kuralı, sınanmadı, ekranda yazıyor; erdem isteği) ve teknik satır (50/200 gün, RSI, 52 hafta zirvesine uzaklık, 1 ay/12 ay getiri). Liste haftada bir sabitlenir; teknik/akış/temel her analizde güncel. Sayfa sonunda standart "Yatırım tavsiyesi değildir" notu. Uzun vade 5854ef4.
+
 ## 168 · Seçilmiş 60
 - Seçilmiş sekmesi 60 hisse; puan = hikâye 35 + para akışı 30 + temel 35 (gelir büyümesi, ileri F/K ya da F/S, analist hedefi, 200 gün trendi, net nakit, açığa satış). Tahmin, sınanmadı. Uzun vade ea528f2.
 
