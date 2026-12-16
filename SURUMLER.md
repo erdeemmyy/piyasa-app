@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 164 · Sıradaki Dalga
+- Agresif'e 6. bölüm "Sıradaki dalga (öngörü)": AMKR, POET, ONTO, FORM, HUBS, GLW (yapay zekâ donanımı sonrası yönelim tahmini); Agresif toplam 35. Tahmin, sınanmadı. Uzun vade 654defa.
+
 ## 163 · Robotik Doğrulama
 - Haber doğrulandı: uzun vade robotik yerleri TER + ARM (ISRG çıktı), Agresif'e AGLT eklendi. Tahmin, sınanmadı. Uzun vade 12c0976.
 
