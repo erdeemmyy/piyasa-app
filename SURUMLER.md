@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 170 · Bir Sonraki Aşama
+- Haftalık öneriler altında "Henüz yükselmemişler · bir sonraki aşama" bölümü: 25 hisse (52 hafta zirvesinin en az %25 altında, 12 ayda %25'ten az yükselmiş; biyoteknoloji, yapay zekâ, robotik, sensör vb.), aynı puan, öneri etiketi ve teknik satır. Sınanmadı. Uzun vade 1661541.
+
 ## 169 · Haftalık Öneriler
 - "Seçilmiş" sekmesi "Haftalık öneriler" (EN "Weekly picks") oldu: her hissede AL / KADEMELİ AL / İZLE önerisi (200/50 günlük ortalama ve RSI kuralı, sınanmadı, ekranda yazıyor; erdem isteği) ve teknik satır (50/200 gün, RSI, 52 hafta zirvesine uzaklık, 1 ay/12 ay getiri). Liste haftada bir sabitlenir; teknik/akış/temel her analizde güncel. Sayfa sonunda standart "Yatırım tavsiyesi değildir" notu. Uzun vade 5854ef4.
 
