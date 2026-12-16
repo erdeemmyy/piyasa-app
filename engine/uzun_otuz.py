@@ -4,14 +4,15 @@ sunumla paylaş, her hafta yap. 30 hisse seç, para akımına da bak hikâyeye d
 "30'dan fazla olması gerekirse olabilir." "Biyoteknolojide özellikle yapay zekâ kullananları göz önünde bulundur."
 Kurallar: yazılım alınmaz, siber güvenlik alınır (KARARLAR #13).
 
-Puan (100) = hikâye (Claude'un 0-10 değerlendirmesi × 5, en çok 50) + para akışı (uzun_akis.puan, en çok 50; her analizde yenilenir).
+Puan (100) = hikâye 35 (Claude'un 0-10 değerlendirmesi × 3,5) + para akışı 30 (uzun_akis.puan × 0,6) + temel 35 (uzun_akis.temel_puan:
+büyüme 8, değerleme 8, analist hedefi 7, 200 gün trendi 6, bilanço 6, açığa satış >%20 −2). İlk sürüm (16 Ara 19:45): hikâye 50 + akış 50, 30 hisse.
 Hikâye puanı ölçütleri: talebin/kıtlığın gücü ve süresi, şirketin o talepteki payı, değerlemenin hikâyeye göre makullüğü,
 yapay zekâ ile bağlantı (biyoteknolojide yapay zekâyla ilaç keşfi artı puan), başarısızlık riskinin büyüklüğü.
 Aday evreni her hafta yeniden taranır (16 Ara 2026: 10 sektörde 713 hisse, piyasa değeri 0,4-60 milyar $ + bellek/veri merkezi devleri).
 Tahmindir, sınanmadı.
 """
 
-OTUZ_N = 30   # gösterilen sıra; erdem: gerekirse 30'dan fazla olabilir
+OTUZ_N = 60   # erdem 16 Ara 19:55 UTC: "başka parametreleri de işin içine kat ve 60 hisse falan olsun"
 
 SEKTOR = [('biyotek', 'Biyoteknoloji (yapay zekâ öncelikli)', 'Biotech (AI-driven first)'),
           ('cip', 'Çip ve bellek', 'Chips and memory'),
@@ -77,6 +78,33 @@ HIKAYE = {
  'S': ('siber', 7, 'SentinelOne: yapay zekâ tabanlı siber güvenlik; yapay zekâ ajanlarının güvenliği.', 'F/S ~10 (rakiplerin yarısından az), para girişi ve kurum alımı. Risk: kârlılık.', 'SentinelOne: AI-based security; securing AI agents.', 'P/S ~10 (under half of peers), money flowing in and institutions adding. Risk: profitability.'),
  'CRWD': ('siber', 8, 'CrowdStrike: uç nokta ve bulut güvenliğinde lider.', 'En büyük 10 kurumun 10\'u ekledi. Risk: F/S ~42, çok pahalı.', 'CrowdStrike: leader in endpoint and cloud security.', 'All top 10 institutions added. Risk: P/S ~42, very expensive.'),
  'ATEN': ('siber', 6, 'A10 Networks: veri merkezi ağ güvenliği ve DDoS koruması.', 'Para girişi ve kurum alımı; büyüme %23. Risk: küçük ölçek.', 'A10 Networks: data-center network security and DDoS protection.', 'Money flowing in and institutions adding; growth 23%. Risk: small scale.'),
+ # 16 Ara 19:55 UTC genişletme (60 hisse)
+ 'NAMS': ('biyotek', 7, 'NewAmsterdam Pharma: kalp-damar için ağızdan alınan kolesterol ilacı obicetrapib.', 'Geç aşama, büyük pazar; kurumlar ve yöneticiler alıyor, analist hedefi ~2 kat. Risk: kalp olayları çalışmasının sonucu.', 'NewAmsterdam Pharma: oral cholesterol drug obicetrapib for heart disease.', 'Late stage, huge market; institutions and insiders buying, analyst target ~2x. Risk: cardiovascular outcomes trial.'),
+ 'DYN': ('biyotek', 7, 'Dyne Therapeutics: kas hastalıkları (DMD, DM1) için hedefli oligonükleotit ilaçları.', 'Hızlandırılmış onay başvurusu yolunda; kurumlar ve yöneticiler alıyor. Risk: onay ve güvenlik verisi.', 'Dyne Therapeutics: targeted oligonucleotide drugs for muscle diseases (DMD, DM1).', 'On the path to accelerated approval filings; institutions and insiders buying. Risk: approval and safety data.'),
+ 'IMTX': ('biyotek', 6, 'Immatics: katı tümörlere karşı T hücresi tedavileri (PRAME hedefli).', 'Melanomda faz 3; hisse ~%31 düştü, analist hedefi ~2,5 kat. Risk: faz 3 sonucu, nakit.', 'Immatics: T-cell therapies against solid tumors (PRAME-targeted).', 'Phase 3 in melanoma; stock down ~31%, analyst target ~2.5x. Risk: phase 3 outcome, cash.'),
+ 'INSM': ('biyotek', 7, 'Insmed: akciğer hastalıkları; bronşektazi ilacı brensocatib onaylı ve satışta.', 'Yeni onaylı ilaçla gelir ~3,7 katına çıktı; para girişi var. Risk: pahalı, beklenti yüksek.', 'Insmed: lung diseases; bronchiectasis drug brensocatib approved and selling.', 'Revenue up ~3.7x on the new drug; money flowing in. Risk: expensive, high expectations.'),
+ 'KYMR': ('biyotek', 7, 'Kymera: hastalık yapan proteinleri parçalayan ağızdan ilaçlar (iltihap, alerji).', 'Ağızdan iğne etkisinde ilaç hedefi; büyük stratejik alım (6 ayda ~625 milyon $). Risk: faz 2 sonuçları, pahalı.', 'Kymera: oral drugs that degrade disease-causing proteins (inflammation, allergy).', 'Aiming for injectable-level effect in a pill; large strategic buying (~$625M in 6 months). Risk: phase 2 data, expensive.'),
+ 'QGEN': ('medikal', 6, 'Qiagen: moleküler test örnek hazırlama ve tanı sistemleri.', 'Kârlı, istikrarlı; para girişi ve kurum alımı. Risk: yavaş büyüme (%3).', 'Qiagen: sample prep and molecular diagnostics systems.', 'Profitable and steady; money flowing in and institutions adding. Risk: slow growth (3%).'),
+ 'VCYT': ('medikal', 6, 'Veracyte: kanser tanısında genomik testler (tiroid, prostat, akciğer).', 'Kârlı, net nakit, para girişi ve kurum alımı. Risk: geri ödeme.', 'Veracyte: genomic tests for cancer diagnosis (thyroid, prostate, lung).', 'Profitable, net cash, money flowing in and institutions adding. Risk: reimbursement.'),
+ 'GRAL': ('medikal', 7, 'GRAIL: tek kan testiyle 50\'den fazla kanser türünü erken tarama (Galleri).', 'FDA onayı gelirse tarama pazarı açılır; para girişi var. Risk: onay, geri ödeme, açığa satış %14.', 'GRAIL: single blood test screening for 50+ cancers (Galleri).', 'FDA approval would open the screening market; money flowing in. Risk: approval, reimbursement, short interest 14%.'),
+ 'SGHT': ('medikal', 5, 'Sight Sciences: glokom ve kuru göz için cerrahi cihazlar.', 'Para girişi güçlü, hisse 200 gün ortalamasının 2 katı. Risk: zarar ediyor, analist hedefi fiyatın altında.', 'Sight Sciences: surgical devices for glaucoma and dry eye.', 'Strong money flow, stock 2x its 200-day average. Risk: loss-making, analyst target below price.'),
+ 'WDC': ('cip', 8, 'Western Digital: veri merkezi sabit diskleri (yapay zekâ verisi depolama).', 'Disk kıtlığı ve fiyat artışı; ileriye dönük F/K ~9, analist hedefi +%66. Risk: döngü.', 'Western Digital: data-center hard drives (storing AI data).', 'Drive shortage and price increases; forward P/E ~9, analyst target +66%. Risk: cycle.'),
+ 'STX': ('cip', 8, 'Seagate: yüksek kapasiteli sabit diskler (HAMR teknolojisi).', 'Yapay zekâ verisi depolama talebi; ileriye dönük F/K ~9, Druckenmiller aldı. Risk: döngü, içeriden satış.', 'Seagate: high-capacity hard drives (HAMR technology).', 'AI data storage demand; forward P/E ~9, Druckenmiller bought. Risk: cycle, insider selling.'),
+ 'TSEM': ('cip', 7, 'Tower Semiconductor: dökümhane; veri merkezi optiği için silisyum fotonik üretimi.', 'Silisyum fotonik kapasitesi büyüyor; hisse ~%34 düştü, analist hedefi ~2 kat. Risk: İsrail riski.', 'Tower Semiconductor: foundry making silicon photonics for data-center optics.', 'Silicon photonics capacity growing; stock down ~34%, analyst target ~2x. Risk: Israel exposure.'),
+ 'NVMI': ('cip', 6, 'Nova: çip üretiminde ölçüm ve süreç kontrol cihazları.', 'Gelişmiş paketleme ve 2 nm ölçümü; kurumlar ekliyor. Risk: çip yatırım döngüsü.', 'Nova: metrology and process-control tools for chipmaking.', 'Advanced packaging and 2nm metrology; institutions adding. Risk: chip capex cycle.'),
+ 'LITE': ('donanim', 8, 'Lumentum: veri merkezi lazerleri ve optik bileşenler (Marvell ile birleşiyor).', 'Optik darboğaz; gelir ~2,4 kat, ileriye dönük F/K ~16. Risk: birleşme entegrasyonu.', 'Lumentum: data-center lasers and optical components (merging with Marvell).', 'Optics bottleneck; revenue ~2.4x, forward P/E ~16. Risk: merger integration.'),
+ 'CIEN': ('donanim', 7, 'Ciena: veri merkezleri arası optik ağ ekipmanı.', 'Yapay zekâ veri merkezlerini birbirine bağlama talebi; ileriye dönük F/K ~15. Risk: işaret yok, içeriden satış.', 'Ciena: optical networking between data centers.', 'Demand to link AI data centers; forward P/E ~15. Risk: no signals, insider selling.'),
+ 'IREN': ('veri', 6, 'IREN: Kanada ve Avustralya\'da kendi enerjili yapay zekâ bulutu ve veri merkezleri.', 'Microsoft sözleşmesi, 20 milyar $ sipariş defteri; hisse ~%69 düştü, analist hedefi ~4 kat. Risk: borç 10 milyar $, açığa satış %32.', 'IREN: AI cloud and data centers with own power in Canada and Australia.', 'Microsoft contract, $20B backlog; stock down ~69%, analyst target ~4x. Risk: $10B debt, short interest 32%.'),
+ 'NVT': ('enerji', 7, 'nVent: veri merkezi sıvı soğutma ve elektrik bağlantı ürünleri.', 'Kurumlar ve yöneticiler alıyor; büyüme %44, ileriye dönük F/K ~16. Risk: döngü.', 'nVent: data-center liquid cooling and electrical connection products.', 'Institutions and insiders buying; growth 44%, forward P/E ~16. Risk: cycle.'),
+ 'VST': ('enerji', 8, 'Vistra: nükleer ve gaz santralleri, veri merkezlerine elektrik.', 'Yönetici alımı, ileriye dönük F/K ~14, analist hedefi +%52. Risk: borç.', 'Vistra: nuclear and gas plants, power for data centers.', 'Insider buying, forward P/E ~14, analyst target +52%. Risk: debt.'),
+ 'TLN': ('enerji', 7, 'Talen Energy: Amazon veri merkezine bağlı nükleer santral sahibi.', 'Gelir ~2 kat, ileriye dönük F/K ~12. Risk: borç, düzenleme.', 'Talen Energy: owns the nuclear plant feeding an Amazon data center.', 'Revenue ~2x, forward P/E ~12. Risk: debt, regulation.'),
+ 'BE': ('enerji', 7, 'Bloom Energy: veri merkezlerine sahada elektrik üreten yakıt hücreleri.', 'Gelir ~2,4 kat; şebeke beklemeden elektrik. Risk: pahalı (F/S ~15), para akışı zayıf.', 'Bloom Energy: fuel cells generating on-site power for data centers.', 'Revenue ~2.4x; power without waiting for the grid. Risk: expensive (P/S ~15), weak money flow.'),
+ 'ASTS': ('uzay', 8, 'AST SpaceMobile: telefonlara doğrudan uzaydan geniş bant (BlueBird uyduları).', 'Hisse ~%66 düştü, analist hedefi ~2,4 kat; yöneticiler alıyor. Risk: uydu fırlatma takvimi, açığa satış %25.', 'AST SpaceMobile: space-based broadband straight to phones (BlueBird satellites).', 'Stock down ~66%, analyst target ~2.4x; insiders buying. Risk: launch schedule, short interest 25%.'),
+ 'LUNR': ('uzay', 6, 'Intuitive Machines: Ay iniş ve uzay altyapısı hizmetleri (NASA).', 'Gelir ~5 kat, F/S ~2; hisse ~%54 düştü. Risk: görev başarısızlığı, açığa satış %24.', 'Intuitive Machines: lunar landing and space infrastructure services (NASA).', 'Revenue ~5x, P/S ~2; stock down ~54%. Risk: mission failure, short interest 24%.'),
+ 'LEU': ('maden', 7, 'Centrus: ABD\'nin tek yerli uranyum zenginleştirme şirketi (HALEU yakıtı).', 'Rusya yasağı ve yeni reaktörler; hisse ~%57 düştü, analist hedefi ~2 kat. Risk: devlet sözleşmeleri, açığa satış %31.', 'Centrus: the only US-owned uranium enrichment company (HALEU fuel).', 'Russian ban and new reactors; stock down ~57%, analyst target ~2x. Risk: government contracts, short interest 31%.'),
+ 'ZS': ('siber', 7, 'Zscaler: sıfır güven bulut güvenliği; yapay zekâ ajanlarının erişim güvenliği.', 'Para girişi var; net nakit. Risk: pahalı (ileri F/K ~46), analist hedefi fiyatta.', 'Zscaler: zero-trust cloud security; securing AI agents\' access.', 'Money flowing in; net cash. Risk: expensive (forward P/E ~46), analyst target at price.'),
+ 'OSPN': ('siber', 5, 'OneSpan: dijital kimlik doğrulama ve e-imza güvenliği (bankalar).', 'Küçük, kârlı, ucuz (F/S ~3,6); para girişi ve kurum alımı. Risk: yavaş büyüme.', 'OneSpan: digital authentication and e-signature security (banks).', 'Small, profitable, cheap (P/S ~3.6); money flowing in and institutions adding. Risk: slow growth.'),
+ 'OKTA': ('siber', 6, 'Okta: kimlik güvenliği (çalışan ve yapay zekâ ajanı girişleri).', 'Para girişi; net nakit. Risk: kurumlar azaltıyor, büyüme yavaşladı.', 'Okta: identity security (logins for staff and AI agents).', 'Money flowing in; net cash. Risk: institutions trimming, growth slowed.'),
 }
 
 TARAMA = dict(tarih='2026-12-16', sektor_say=dict(biyotek=196, cip=55, donanim=66, veri=45, robot=44, enerji=35, uzay=45, maden=46, medikal=100, siber=81), toplam=713)
@@ -93,13 +121,16 @@ def liste(R, AK, metin):
     for t, (sk, h, ne, tez, ne_en, tez_en) in HIKAYE.items():
         r = R.get(t) or {}
         if US and US.yazilim(t): continue
-        d = AK.get(t); ap = UA.puan(d)
+        d = AK.get(t); ap = UA.puan(d); tp, tpar = UA.temel_puan(d) if d else (0, {})
+        tm = (d or {}).get('temel') or {}
         fd = r.get('fd') or {}
         def _f(x):
             try: x = float(x); return x if x == x else None
             except Exception: return None
-        out.append(dict(t=t, sektor=sk, hikaye=h, ne=ne, tez=tez, ne_en=ne_en, tez_en=tez_en, akis_puan=ap, puan=round(h * 5 + ap),
+        out.append(dict(t=t, sektor=sk, hikaye=h, ne=ne, tez=tez, ne_en=ne_en, tez_en=tez_en, akis_puan=ap, temel_puan=tp, temel_par=tpar, puan=round(h * 3.5 + ap * 0.6 + tp),
+                        buyume=tm.get('buyume'), fpe=tm.get('fpe'), hedef=tm.get('hedef'), trend=tm.get('trend'), aciga=tm.get('aciga'),
+                        net_nakit=None if tm.get('nakit') is None else (tm.get('nakit') or 0) - (tm.get('borc') or 0),
                         akis=(d or {}).get('isaret') or [], akis_tr=metin(d) if d else '', akis_en=metin(d, en=True) if d else '',
-                        close=r.get('price'), ps=_f(fd.get('ps')), yoy=_f(fd.get('yoy')), mcap=(d or {}).get('mcap'), mtf=(r.get('ts') or {}).get('mtf')))
+                        close=r.get('price'), ps=_f(fd.get('ps')) if fd.get('ps') is not None else tm.get('ps'), yoy=_f(fd.get('yoy')), mcap=(d or {}).get('mcap'), mtf=(r.get('ts') or {}).get('mtf')))
     out.sort(key=lambda x: (-x['puan'], -x['hikaye']))
     return dict(tarih=TARAMA['tarih'], tarama=TARAMA, sektorler=[dict(k=k, ad=a, en=e) for k, a, e in SEKTOR], liste=out[:OTUZ_N], yedek=[x['t'] for x in out[OTUZ_N:]])
