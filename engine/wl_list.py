@@ -29,7 +29,8 @@ KEYPF="RKLB SPCX ASTS KRMN KTOS NTRA RVMD MDGL TEM NTLA SYM TER ISRG OUST MU CRD
 # Uzun vade Agresif bölümü hisseleri de likidite filtresinden muaf (kol/uzun-vade, 16 Ara 2026: 25 hissenin 4'ü filtreye takılıyordu)
 try:
     import uzun_secim as _US
-    KEYPF += [_t for _t in _US.AGRESIF if _t not in KEYPF]
+    import uzun_otuz as _UO
+    KEYPF += [_t for _t in list(_US.AGRESIF) + list(_UO.HIKAYE) if _t not in KEYPF]   # Agresif + Seçilmiş hisseler (likidite muafiyeti, taramaya girer)
 except Exception: pass
 for _t in KEYPF:
     if _t not in WL and _t not in SCAN_SECTOR: SCAN_SECTOR[_t]=SECTOR.get(_t,'')

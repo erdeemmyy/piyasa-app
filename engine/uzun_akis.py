@@ -13,7 +13,7 @@ Bu bir BİLGİ katmanıdır, sınanmış bir alım kuralı değildir (geçmiş i
 import time, json, os
 
 QS = 'https://query2.finance.yahoo.com/v10/finance/quoteSummary/'
-MODS = 'insiderTransactions,institutionOwnership,fundOwnership,majorHoldersBreakdown'
+MODS = 'insiderTransactions,institutionOwnership,fundOwnership,majorHoldersBreakdown,price'
 GUN6 = 183 * 86400
 
 
@@ -109,9 +109,19 @@ def cek(tickers, funds_fn='funds.json'):
         if ic['al_n'] >= 1: isaret.append('ic')
         out[t] = dict(akis=a, spy_g3=spy and spy['g3'], ic=ic, kurum=ku, fon=fo, unlu=un,
                       kurum_pay=_r(mh.get('institutionsPercentHeld')), ic_pay=_r(mh.get('insidersPercentHeld')),
-                      isaret=isaret, n=len(isaret))
+                      mcap=_r((q.get('price') or {}).get('marketCap')), isaret=isaret, n=len(isaret))
         time.sleep(0.3)
     return out
+
+
+def puan(d):
+    """Para akışı puanı (0-50): işaretler (para girişi 12, fonlar 10, içeriden alım 12, büyük alım +3) + hacim artışı (≤7) + yükselen gün hacim payı (≤6)."""
+    if not d: return 0.0
+    a = d.get('akis') or {}; ic = d.get('ic') or {}; i = d.get('isaret') or []
+    s = 12 * ('akis' in i) + 10 * ('fon' in i) + 12 * ('ic' in i) + (3 if (ic.get('al_usd') or 0) >= 1e6 else 0)
+    s += max(0.0, min(7.0, 7 * ((a.get('hacim_kat') or 0) - 1)))
+    s += max(0.0, min(6.0, 6 * ((a.get('yukari_pay') or 0) - 0.45) / 0.15))
+    return round(min(50.0, s), 1)
 
 
 def metin(d, en=False):

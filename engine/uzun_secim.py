@@ -280,8 +280,8 @@ def agresif(R, F=None):
                         mtf=(r.get('ts') or {}).get('mtf'),
                         ne_en=(AGRESIF_EN.get(t) or (None, None))[0], isi_en=(AGRESIF_EN.get(t) or (None, None))[1]))
     try:   # para akışı / fon / içeriden alım (bilgi; sınanmadı) — uzun_akis.py
-        import uzun_akis as UA
-        AK = UA.cek([x['t'] for x in out])
+        import uzun_akis as UA, uzun_otuz as UO
+        AK = UA.cek(list(dict.fromkeys([x['t'] for x in out] + list(UO.HIKAYE))))
     except Exception as e:
         print('uzun_akis alınamadı:', e); AK = {}
     for x in out:
@@ -292,7 +292,12 @@ def agresif(R, F=None):
     for x in out:
         for k in ('ps', 'yoy', 'qyoy'):
             if x[k] is not None and x[k] != x[k]: x[k] = None
-    return dict(sektorler=[dict(k=k, ad=a, en=AGR_SEKTOR_EN.get(k)) for k, a in AGR_SEKTOR], liste=out)
+    try:   # Seçilmiş hisseler sekmesi (uzun_otuz.py): hikâye + para akışı puanı
+        import uzun_otuz as UO, uzun_akis as UA
+        otuz = UO.liste(R, AK, UA.metin)
+    except Exception as e:
+        print('seçilmiş hisseler hesaplanamadı:', e); otuz = None
+    return dict(sektorler=[dict(k=k, ad=a, en=AGR_SEKTOR_EN.get(k)) for k, a in AGR_SEKTOR], liste=out, otuz=otuz)
 
 def beklenen(t):
     v = TAHMIN.get(t)
