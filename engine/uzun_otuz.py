@@ -107,6 +107,17 @@ HIKAYE = {
  'OKTA': ('siber', 6, 'Okta: kimlik güvenliği (çalışan ve yapay zekâ ajanı girişleri).', 'Para girişi; net nakit. Risk: kurumlar azaltıyor, büyüme yavaşladı.', 'Okta: identity security (logins for staff and AI agents).', 'Money flowing in; net cash. Risk: institutions trimming, growth slowed.'),
 }
 
+# Haftalık öneri listesi (erdem 16 Ara 2026 20:36 UTC: "bunları yatırım tavsiyesi olarak ver, haftada bir güncelle,
+# yanlarına teknik ve açıklama yaz, uzun vadede uygun bir isimle göster"). Üyelik ve sıra haftada bir (haftalık görev) yenilenir;
+# teknik durum, para akışı ve temel her analizde güncellenir. Boşsa liste her analizde puana göre kurulur.
+SECIM = dict(tarih='2026-12-16', liste=[
+    'SENS', 'NTSK', 'MU', 'CBIO', 'NTRA', 'SNDK', 'CRDO', 'WDC', 'FPS', 'LITE',
+    'BETA', 'LSCC', 'SMMT', 'CEG', 'SYM', 'NAMS', 'RKLB', 'ABCL', 'S', 'STX',
+    'GMAB', 'INSM', 'IMTX', 'VST', 'GKOS', 'DYN', 'QGEN', 'ALAB', 'COHR', 'NBIS',
+    'AAOI', 'TTMI', 'GRAL', 'NVT', 'KOD', 'UUUU', 'ATEN', 'OSPN', 'TSEM', 'AXGN',
+    'VCYT', 'VRT', 'CRWD', 'KTOS', 'SGHT', 'MP', 'BEP', 'ASTS', 'IONQ', 'KYMR',
+    'TLN', 'TER', 'USAR', 'OKTA', 'ZS', 'BE', 'LUNR', 'NVMI', 'LEU', 'RXRX'])
+
 TARAMA = dict(tarih='2026-12-16', sektor_say=dict(biyotek=196, cip=55, donanim=66, veri=45, robot=44, enerji=35, uzay=45, maden=46, medikal=100, siber=81), toplam=713)
 
 
@@ -123,6 +134,7 @@ def liste(R, AK, metin):
         if US and US.yazilim(t): continue
         d = AK.get(t); ap = UA.puan(d); tp, tpar = UA.temel_puan(d) if d else (0, {})
         tm = (d or {}).get('temel') or {}
+        tk = (d or {}).get('teknik')
         fd = r.get('fd') or {}
         def _f(x):
             try: x = float(x); return x if x == x else None
@@ -131,6 +143,14 @@ def liste(R, AK, metin):
                         buyume=tm.get('buyume'), fpe=tm.get('fpe'), hedef=tm.get('hedef'), trend=tm.get('trend'), aciga=tm.get('aciga'),
                         net_nakit=None if tm.get('nakit') is None else (tm.get('nakit') or 0) - (tm.get('borc') or 0),
                         akis=(d or {}).get('isaret') or [], akis_tr=metin(d) if d else '', akis_en=metin(d, en=True) if d else '',
-                        close=r.get('price'), ps=_f(fd.get('ps')) if fd.get('ps') is not None else tm.get('ps'), yoy=_f(fd.get('yoy')), mcap=(d or {}).get('mcap'), mtf=(r.get('ts') or {}).get('mtf')))
-    out.sort(key=lambda x: (-x['puan'], -x['hikaye']))
-    return dict(tarih=TARAMA['tarih'], tarama=TARAMA, sektorler=[dict(k=k, ad=a, en=e) for k, a, e in SEKTOR], liste=out[:OTUZ_N], yedek=[x['t'] for x in out[OTUZ_N:]])
+                        close=r.get('price'), ps=_f(fd.get('ps')) if fd.get('ps') is not None else tm.get('ps'), yoy=_f(fd.get('yoy')), mcap=(d or {}).get('mcap'), mtf=(r.get('ts') or {}).get('mtf'),
+                        _tk=tk, teknik=tk, teknik_tr=UA.teknik_metin(tk), teknik_en=UA.teknik_metin(tk, en=True)))
+    sira = {t: i for i, t in enumerate(SECIM.get('liste') or [])}
+    if sira:
+        out.sort(key=lambda x: (x['t'] not in sira, sira.get(x['t'], 0), -x['puan'], -x['hikaye']))
+        n = min(OTUZ_N, sum(1 for x in out if x['t'] in sira))
+    else:
+        out.sort(key=lambda x: (-x['puan'], -x['hikaye'])); n = OTUZ_N
+    for x in out:
+        x['oneri'] = UA.oneri(x.pop('_tk', None))
+    return dict(tarih=SECIM.get('tarih') if sira else TARAMA['tarih'], haftalik=bool(sira), tarama=TARAMA, sektorler=[dict(k=k, ad=a, en=e) for k, a, e in SEKTOR], liste=out[:n], yedek=[x['t'] for x in out[n:]])

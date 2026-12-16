@@ -81,6 +81,46 @@ def _akis(df):
         return None
 
 
+def _teknik(df):
+    """Günlük kapanıştan teknik durum: 50/200 gün ortalaması, 52 hafta zirvesine uzaklık, RSI14, 1 ay ve 12 ay getiri."""
+    try:
+        c = df['Close'].dropna()
+        if len(c) < 200: return None
+        px = float(c.iloc[-1]); s50 = float(c.iloc[-50:].mean()); s200 = float(c.iloc[-200:].mean()); z = float(c.iloc[-252:].max())
+        d = c.diff().iloc[-15:]; up = d.clip(lower=0).mean(); dn = (-d.clip(upper=0)).mean()
+        rsi = 100.0 if dn == 0 else 100 - 100 / (1 + up / dn)
+        g1 = px / float(c.iloc[-22]) - 1; g12 = px / float(c.iloc[-min(len(c), 253)]) - 1
+        return dict(px=round(px, 2), s50=round(s50, 2), s200=round(s200, 2), zirve=round(px / z - 1, 3), rsi=round(float(rsi)), g1=round(g1, 3), g12=round(g12, 3))
+    except Exception:
+        return None
+
+
+def oneri(tk):
+    """Haftalık öneri etiketi (erdem 16 Ara 2026 20:36 UTC isteği; kural Claude'un, geçmişte sınanmadı).
+    AL: fiyat 200 gün ortalamasının üstünde ve RSI < 75. KADEMELİ AL: 200 gün üstünde ama aşırı alımda (RSI ≥ 75),
+    ya da 200 gün altında ama 50 gün üstünde (dipten toparlanma). İZLE: 50 ve 200 gün ortalamasının altında (düşen trend)."""
+    if not tk: return None
+    p, s50, s200, r = tk['px'], tk['s50'], tk['s200'], tk['rsi']
+    if p >= s200: return 'AL' if r < 75 else 'KADEMELİ AL'
+    if p >= s50: return 'KADEMELİ AL'
+    return 'İZLE'
+
+
+def teknik_metin(tk, en=False):
+    if not tk: return ''
+    p, s50, s200, r = tk['px'], tk['s50'], tk['s200'], tk['rsi']
+    if p >= s50 >= s200 or (p >= s200 and p >= s50): d = 'rising trend: above 50- and 200-day averages' if en else 'yükselen trend: 50 ve 200 günlük ortalamanın üstünde'
+    elif p >= s200: d = 'pullback in an uptrend: below 50-day, above 200-day' if en else 'yükselen trendde düzeltme: 50 günlüğün altında, 200 günlüğün üstünde'
+    elif p >= s50: d = 'recovering from a low: above 50-day, below 200-day' if en else 'dipten toparlanma: 50 günlüğün üstünde, 200 günlüğün altında'
+    else: d = 'falling trend: below 50- and 200-day averages' if en else 'düşen trend: 50 ve 200 günlük ortalamanın altında'
+    f = (lambda x: f"{x * 100:+.0f}%") if en else (lambda x: f"%{x * 100:+.0f}".replace('%+', '+%').replace('%-', '−%'))
+    if en:
+        ek = f"RSI {r}{' (overbought)' if r >= 75 else ' (oversold)' if r <= 30 else ''} · {f(tk['zirve'])} from 52-week high · 1 month {f(tk['g1'])}, 12 months {f(tk['g12'])} · 50-day {tk['s50']}, 200-day {tk['s200']}"
+    else:
+        ek = f"RSI {r}{' (aşırı alım)' if r >= 75 else ' (aşırı satım)' if r <= 30 else ''} · 52 hafta zirvesine {f(tk['zirve'])} · 1 ay {f(tk['g1'])}, 12 ay {f(tk['g12'])} · 50 gün {str(tk['s50']).replace('.', ',')}, 200 gün {str(tk['s200']).replace('.', ',')}"
+    return (d[0].upper() + d[1:]) + ' · ' + ek
+
+
 def cek(tickers, funds_fn='funds.json'):
     """{t: dict(akis, ic, kurum, fon, unlu, isaret=[...], n)}; hata olursa boş sözlük (uygulama bölümü gizler)."""
     try:
@@ -101,6 +141,7 @@ def cek(tickers, funds_fn='funds.json'):
         q = _ozet(Y, t)
         if q is None: continue
         a = _akis(H[t]) if H is not None and t in H.columns.get_level_values(0) else None
+        tk = _teknik(H[t]) if H is not None and t in H.columns.get_level_values(0) else None
         ic = _icerden(q, simdi); ku = _kurum(q, 'institutionOwnership'); fo = _kurum(q, 'fundOwnership'); un = _unlu(t, funds)
         mh = q.get('majorHoldersBreakdown') or {}
         isaret = []
@@ -109,7 +150,7 @@ def cek(tickers, funds_fn='funds.json'):
         if ic['al_n'] >= 1: isaret.append('ic')
         out[t] = dict(akis=a, spy_g3=spy and spy['g3'], ic=ic, kurum=ku, fon=fo, unlu=un,
                       kurum_pay=_r(mh.get('institutionsPercentHeld')), ic_pay=_r(mh.get('insidersPercentHeld')),
-                      mcap=_r((q.get('price') or {}).get('marketCap')), temel=_temel(q), isaret=isaret, n=len(isaret))
+                      mcap=_r((q.get('price') or {}).get('marketCap')), temel=_temel(q), teknik=tk, isaret=isaret, n=len(isaret))
         time.sleep(0.3)
     return out
 

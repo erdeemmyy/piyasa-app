@@ -17,3 +17,4 @@ Bir satır = bir soru. Karar verilince satır silinir ve ilgili müdürlük dosy
 | 11 | Uzun vade: ucuz yenilikçi (SanDisk tipi) grubu (erdem 16 Ara, kendi isteği) | Uzun vade | 5 yer; sınamada getiri aynı, düşüş −24 → −21 |
 | 12 | Uzun vade listesi 20 hisse, sektörler korunur, G1/G4/G2 4'er (erdem 16 Ara "biraz azalt"; #9 kartı bununla kapandı: hibrit) | Uzun vade | 20 (sınama %33,5 / −23,7) |
 | 13 | Uzun vade/Agresif/günlük tarama: yazılım şirketleri değerlendirilmez, siber güvenlik hariç (erdem 16 Ara 19:30 UTC) | Uzun vade | ZETA, HUBS, VIA çıktı; S, ATEN girdi |
+| 14 | Uzun vade "Haftalık öneriler" (eski Seçilmiş): 60 hisse yatırım önerisi olarak, haftada bir liste, yanında teknik + açıklama; AL / KADEMELİ AL / İZLE kuralı (200g, 50g, RSI 75) Claude'un, sınanmadı (erdem 16 Ara 20:36 UTC) | Uzun vade | uzun_otuz.SECIM haftalık görevle yenilenir |
