@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 155 · Rejim Çevirisi
+- İngilizce: piyasa yönü rejim adları (AYI→Bear, FIRSAT→Opportunity, NORMAL) ve Swing kuralları kartı tam çeviri. Tasarım 77f2d2a.
+
 ## 154 · Hisse Bölme
 - Portföy aracı: hisse payı en az 3, en çok 10 hisseye bölünür (ABD ~300 $, BIST ~5.000 ₺ başına bir hisse). ABD'de tam adete yetmeyen tutarda kesirli adet ve not; BIST'te pahalı hisse atlanır, sıradaki alınır. Dağılım oranları aynı. Portföy aracı 8b7cdef.
 
