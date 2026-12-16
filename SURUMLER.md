@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 163 · Robotik Doğrulama
+- Haber doğrulandı: uzun vade robotik yerleri TER + ARM (ISRG çıktı), Agresif'e AGLT eklendi. Tahmin, sınanmadı. Uzun vade 12c0976.
+
 ## 162 · Robotik
 - erdem isteği: "çığır açıcı" kelimesi kalktı (etiket "Araştırma seçimi", Agresif başlığı "Agresif hisseler"). Uzun vade listesine 2 Robotik yeri (ARM, ISRG; tahmin, sınanmadı; liste 20 kalır). Agresif'e robotik +CGNX, SERV, HSAI (robotik 8). Uzun vade a6d794b.
 
