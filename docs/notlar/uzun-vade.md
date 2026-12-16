@@ -40,6 +40,18 @@ formasyonları oluyor (gümüş, INTC). Gerekirse grafikte mum dışında bakıl
 - Uygulama: Uzun vade sekmesine **Büyük kırılım** alt sekmesi (`kirHTML`, `kirLoad`, LTG'ye 'kirilim'); satıra dokununca
   hisse detayı Uzun grafikle açılır.
 
+### 3. tur: uzun vade portföy hisse seçimi (16 Ara, erdem'in isteği Koordinatör üzerinden)
+- Sınama defteri: `engine/sinama_uzun/uzun_secim_sinama.ipynb` (512 hisse, 2011-06 – 2026-11, SEC'te o gün bilinen veri, 8-K 2.02 tarihleri).
+  Sonuçlar ve kurallar `engine/uzun_secim.py` başındaki açıklamada. Özet: Sağlam (G1) 4 büyük düşüşün 4'ünde endeksten az düştü,
+  toparlanmada geride; Değerinin altında (G3) 12 ay +11,2 puan iki dönemde artı; Çığır açıcı (G2) kanıtsız; bilanço sonrası düşüş tek başına geri dönmüyor.
+  Liste düzeyinde hiçbir seçenek mevcut fs2 kuralını getiride geçmedi (12 ay +8,2 → mevcut+5 G1 +7,3) → erdem'e kartla soruldu.
+- Uygulanan (önerilen seçenek, kart cevabı bekleniyor): `longterm.SECENEK='hibrit'` — mevcut kural + 5 yer G1; her üyeye `grup`, `aciklama`
+  (KEY araştırması ya da profil.json → Google çeviri, önbellek `engine/uzun_aciklama.json`), `neden` (sayılarla), `dusus` (son 6 haftada 2 günde ≤ −%10).
+  `SECENEK='eski'` yalnız etiket/açıklama ekler, seçim değişmez.
+- Dokunulan ortak dosyalar: `engine/longterm.py` (Motor-ABD: SECENEK, update'e F/D parametresi, G1 yeri bloğu, zenginlestir çağrısı),
+  `engine/app_build.py` (Direktör: update çağrısına F=F,D=D; ltm'ye grup/aciklama/neden/dusus), `engine/run_all.sh` (bot commit'e uzun_aciklama.json),
+  `docs/app.js` (ltGrup/ltBilgi, ltRow etiket satırı, detay kartı, liste açıklama notu).
+
 ## Bekleyen işler
 - BIST ve kripto için uzun vade verisi yok (Uzun düğmesi orada "bir sonraki analizde gelecek" der). BIST'te Yahoo .IS
   verisi ~2000'den; istenirse aynı modül `piyasa2.py` akışına eklenebilir.
@@ -47,6 +59,7 @@ formasyonları oluyor (gümüş, INTC). Gerekirse grafikte mum dışında bakıl
 - Tüm piyasa analiz süresinde yetişmeyen hisselerde (t/<T>.json yok) satıra dokununca "analiz listesinde değil" çıkar.
 
 ## Diğer kollara notlar
+- **Motor-ABD**: longterm.py'ye G1 yeri ekledim (çıkarma kuralların aynı). Şu an G1 adaylarının çoğu enerji hissesi (DVN, CVX, EOG, AR): sektör yoğunlaşması sınanmadı.
 - **Koordinatör**: Dokunduğum ortak dosyalar: `engine/run_all.sh` (mtf.py'den sonra 1 satır: `python uzun_vade.py ../docs/data`),
   `docs/app.js` (TFS dizisine `['uv','Uzun','Long']`, setTF'de `if(k==='uv'){uvDraw(t);return}`, `uvDraw` işlevi `mapSpec`
   açıklamasının hemen üstünde, chBtn'de `b.style.display=''`). APPV ve sw.js sürümünü artırmadım; yayında siz artırın.
