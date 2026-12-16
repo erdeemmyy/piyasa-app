@@ -217,3 +217,17 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - **Motor ABD / Tasarım (15 Ara):** ABD hisse sayfasındaki günlük/haftalık AL/BEKLE/ALMA kararı (tf_an.py) 2003-2026'da sonraki getiriyi ayrıştırmıyor
   (AL, ALMA'dan iyi değil). BIST'te ayrıştırıyor (AL−ALMA iki yarıda da +1…+2 puan/20 gün). Motor değiştirilmedi; ABD'de etiketin "al sinyali" gibi sunulmaması önerilir. Ayrıntı: yukarıdaki 15 Ara bölümü.
 - Motor kolları: dt_poz.py, bist_kod/sonuclar/oos_*.csv ve wl_list.py okunuyor; bunların biçimi değişirse bu nota yazın.
+## Gece 16 Ara (15 Ara gecesi): dönüş hızlandırma — REDDEDİLDİ, motora girmedi (`algoritma/donus.py`, `sonuclar/donus_*.csv`)
+- İzleme: KÖTÜLEŞME yok (veri 15 Ara, işsizlik FRED kapalı → önbellek). ABD durum İÇERİDE KAL. 3y Sharpe kural 0,72 / al-tut 0,88 (eşik 0,20, fark 0,16).
+  BIST 3y Sharpe bist_kod+anahtar −0,35 / al-tut −0,20 (fark 0,16, eşiğe yakın; izlenecek).
+- Hipotez: çıkış döneminde fiyat SMA k üstüne çıkıp dönem dibinden ≥x yükselince erken yeniden gir (1990-92 / 2020 geç dönüş). 2 taban (v1, v2) × k{20,50,100,150} × x{0..20%}.
+  1963-2000 ile seçilen: iki tabanda da k=150 x=10. Aile topluluğu da raporlandı.
+| S&P 500 (yıllık / düşüş / Sharpe) | 1990-2000 | 2001-13 | 2014-26 | 2001-26 |
+|---|---|---|---|---|
+| v1 etkin | %11,4 / −19 / 0,83 | %7,3 / −21 / 0,61 | %9,1 / −34 / 0,60 | %8,2 / −34 / 0,60 |
+| v1 + dönüş k150 x10 | %11,5 / −19 / 0,84 | %7,3 / −22 / 0,60 | %9,1 / −34 / 0,60 | %8,2 / −34 / 0,60 |
+| v1 + topluluk | %11,4 | %7,1 / −27 / 0,57 | %9,2 / 0,61 | %8,2 / −34 / 0,59 |
+| v2 + dönüş k150 x10 | %11,4 / 0,81 | %6,7 / −29 / 0,52 (v2 0,51) | %10,5 / 0,67 (aynı) | %8,6 / −34 / 0,60 |
+- S&P'de 2001-13 Sharpe düşük, düşüş büyük → "açıkça geçer" şartı yok. Nasdaq/Russell'da +0,3-0,8 puan, Dow'da ~aynı. Hızlı k (20/50) 2001-13'te
+  düşüşü −40'a çıkarıyor (2008 ayı piyasası rallilerinde yeniden giriş). 1990-92 geç dönüşü bu yolla düzelmiyor (+0,1 puan). Fikir kapandı.
+
