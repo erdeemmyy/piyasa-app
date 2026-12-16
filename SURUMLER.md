@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 158 · Kurulum Formülü
+- Portföy: kurulumu olmayan trade pozisyonu eklenince ya da "Analizden seviyeleri doldur"a basılınca stop/hedefler motorun kurulum formülüyle alış fiyatına göre hesaplanır (erdem kartı). Kartta "Seviyeler: kurulum formülü · sınanmadı". Hisse sonradan kurulum/takip alırsa "Seviye hazır" bildirimi. Eksik pencereye dayanıklı öneri. Portföy e44eedb.
+
 ## 157 · Agresif Sekmesi
 - Uzun vade altında ayrı "Agresif" alt sekmesi: değerlemesi düşük, işleri tutarsa birkaç kat getirebilecek 25 yenilikçi hisse; açıklama ve tez metinleri TR/EN; olasılık ve beklenen kat tahmindir, sınamaya dayanmaz, uzun vade listesine dahil değil. Uzun vade listesi sektöre göre gruplu; sektör çipine basınca o bölüme gider (Uzun vade, Agresif, KEY). Uzun vade b8e14fa.
 
