@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 160 · Portföy Çevirisi
+- Portföy İngilizce: fiyat alarmı ve pozisyon formunda kalan Türkçe etiketler (Stock, Price, Why did you buy?). Portföy 0f5ecd9.
+
 ## 159 · Formül Sınaması
 - Portföy: kurulum formülü etiketi sınama sonucuyla (Motor ABD, 1990-2026 kurulumsuz giriş: 10 günde +%0,5, 40 günde +%1,0, her on yılda artı, kazanma %34-36; seviyesiz tutmak ortalamada daha çok getirdi ama kaybı sınırlamadı). "sınanmadı" etiketi kalktı. Portföy 3d869d3.
 
