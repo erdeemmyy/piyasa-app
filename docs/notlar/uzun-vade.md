@@ -30,6 +30,10 @@
   ACAD'ın Yahoo profili boş → `uzun_secim.ELLE` + ad fallback. Alt sekme adları EN (ltsub).
 - Eski ayrıntılar: `arsiv/uzun-vade.md`.
 
+- 16 Ara 19:00 (erdem, Anthropic–Arm robot filosu haberi; haber X gönderisi, doğrulanmadı): "çığır açıcı" kelimesi kalktı → G2 "Araştırma seçimi"/
+  "Research pick", Agresif başlığı "Agresif hisseler". Uzun vade listesine G5 Robotik 2 yer (`ROBOT_EVREN` ARM TER ISRG SYM OUST, TAHMIN'e ARM eklendi;
+  şu an ARM, ISRG). Agresif robotik 8 hisse (+CGNX SERV HSAI). Tahmindir, sınanmadı.
+
 ## Bekleyen işler
 - Sektör sınırı (3) sınanmadı (panelde sektör yok).
 - KEY araştırması (key_pf.RESEARCH) değişince `TAHMIN` tablosu güncellenmeli (yeni hisse tahminsiz seçilmez).
