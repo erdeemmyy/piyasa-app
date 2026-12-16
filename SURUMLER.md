@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 166 · Yazılım Hariç
+- erdem kararı: yazılım şirketleri uzun vade listesine, gruplarına ve Agresif'e girmez; siber güvenlik hariç. ZETA uzun vadeden bu gece çıkar; Agresif'ten HUBS ve VIA çıktı, S ve ATEN girdi. longterm.py (çıkarma + ekleme kontrolü), uzun_secim.py. Uzun vade 40f6b2b.
+
 ## 165 · Para Akışı
 - Agresif hisselerde para akışı satırı: fon/kurum sahipliği ve içeriden alım (Form 4, 6 ay), TR/EN (engine/uzun_akis.py, ~45 Yahoo isteği; bilgi, sınanmadı). Agresif'e 7. bölüm "Küçük şirketler (para girişi)": TTMI, FPS, SEI, VIA, SENS, LEGN, UUUU, INOD, KGS, HHH; toplam 45. Uzun vade 1415e70.
 
