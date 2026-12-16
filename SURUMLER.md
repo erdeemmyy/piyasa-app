@@ -15,7 +15,7 @@ Yatırım tavsiyesi değildir.
 
 
 ## 157 · Agresif Sekmesi
-- Uzun vade altında ayrı "Agresif" alt sekmesi: değerlemesi düşük, işleri tutarsa birkaç kat getirebilecek 15 yenilikçi hisse, 5 sektör; olasılık ve beklenen kat tahmindir, sınamaya dayanmaz, uzun vade listesine dahil değil. Uzun vade 8537308.
+- Uzun vade altında ayrı "Agresif" alt sekmesi: değerlemesi düşük, işleri tutarsa birkaç kat getirebilecek 25 yenilikçi hisse; açıklama ve tez metinleri TR/EN; olasılık ve beklenen kat tahmindir, sınamaya dayanmaz, uzun vade listesine dahil değil. Uzun vade fc23fbd.
 
 ## 156 · Uzun Vade 20
 - Uzun vade listesi 20 hisse (erdem kartı: hibrit): mevcut kuralın en iyileri (sektör başına en çok 3) + 4 Sağlam + 4 Ucuz yenilikçi + 4 Çığır açıcı (araştırma seçimi, kanıtlanmış üstünlüğü yok). Her hissede grup etiketi, Ne yapıyor / Neden seçildi / Son düşüş. Fazlalık en zayıftan çıkar. engine/uzun_secim.py, longterm.py, app_build.py, run_all.sh (uzun_aciklama.json). Çığır açıcılar başarı/getiri tahminine göre seçilir (temadan en çok 2). Uzun vade 9157584.

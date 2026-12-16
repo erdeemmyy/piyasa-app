@@ -22,6 +22,8 @@
 - 16 Ara 6. istek ("başka hisseler bul, sektörel ayır, agresif, değerlemesi düşük çığır açıcı"): `uzun_secim.AGRESIF` 15 hisse, 5 sektör
   (biyotek IONS HALO BMRN · robotik MBLY PRCT NOVT · uzay LUNR BKSY RDW · yapay zekâ APLD SMCI SITM · enerji/savunma ONDS RCAT TLN), her birine
   tahmin; Uzun vade sekmesinde ayrı "Agresif" alt sekmesi (listeye girmez). Tahmindir, sınanmadı.
+  Aynı gün 25'e çıktı (+AXSM SRPT AUR GXO PL VSAT CLS FN VST ATRO). Tüm tez/açıklama metinleri TR/EN (AGRESIF_EN, TAHMIN_EN, neden_en,
+  aciklama_en, dusus_en; KEY tez/risk gtx ile TR→EN önbellekli); app.js ltBilgi/agHTML/LTG_AD dil seçimine göre.
 - Eski ayrıntılar: `arsiv/uzun-vade.md`.
 
 ## Bekleyen işler
