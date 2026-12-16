@@ -13,7 +13,7 @@ Bu bir BİLGİ katmanıdır, sınanmış bir alım kuralı değildir (geçmiş i
 import time, json, os
 
 QS = 'https://query2.finance.yahoo.com/v10/finance/quoteSummary/'
-MODS = 'insiderTransactions,institutionOwnership,fundOwnership,majorHoldersBreakdown,price'
+MODS = 'insiderTransactions,institutionOwnership,fundOwnership,majorHoldersBreakdown,price,financialData,defaultKeyStatistics,summaryDetail'
 GUN6 = 183 * 86400
 
 
@@ -109,9 +109,39 @@ def cek(tickers, funds_fn='funds.json'):
         if ic['al_n'] >= 1: isaret.append('ic')
         out[t] = dict(akis=a, spy_g3=spy and spy['g3'], ic=ic, kurum=ku, fon=fo, unlu=un,
                       kurum_pay=_r(mh.get('institutionsPercentHeld')), ic_pay=_r(mh.get('insidersPercentHeld')),
-                      mcap=_r((q.get('price') or {}).get('marketCap')), isaret=isaret, n=len(isaret))
+                      mcap=_r((q.get('price') or {}).get('marketCap')), temel=_temel(q), isaret=isaret, n=len(isaret))
         time.sleep(0.3)
     return out
+
+
+def _temel(q):
+    """Temel ve piyasa ölçüleri (Yahoo): gelir büyümesi, ileriye dönük F/K, F/S, analist ortalama hedefi, 200 gün ortalamasına uzaklık, nakit/borç, açığa satış."""
+    fd = q.get('financialData') or {}; ks = q.get('defaultKeyStatistics') or {}; sd = q.get('summaryDetail') or {}
+    px = _r(fd.get('currentPrice')); tm = _r(fd.get('targetMeanPrice')); m200 = _r(sd.get('twoHundredDayAverage'))
+    fpe = _r(sd.get('forwardPE')) or _r(ks.get('forwardPE'))
+    return dict(buyume=_r(fd.get('revenueGrowth')), fpe=fpe, ps=_r(sd.get('priceToSalesTrailing12Months')),
+                hedef=round(tm / px - 1, 3) if tm and px else None, analist=_r(fd.get('numberOfAnalystOpinions')),
+                trend=round(px / m200 - 1, 3) if px and m200 else None, nakit=_r(fd.get('totalCash')), borc=_r(fd.get('totalDebt')),
+                aciga=_r(ks.get('shortPercentOfFloat')), brut=_r(fd.get('grossMargins')))
+
+
+def temel_puan(d):
+    """Temel puanı (0-35) ve parçaları. Büyüme 8, değerleme 8, analist hedefi 7, trend 6, bilanço 6; açığa satış >%20 ise −2.
+    Eşikler Claude'un seçimi (16 Ara 2026), geçmişte sınanmadı."""
+    t = (d or {}).get('temel') or {}
+    b = t.get('buyume'); fpe = t.get('fpe'); ps = t.get('ps'); h = t.get('hedef'); tr = t.get('trend')
+    nk = t.get('nakit') or 0; br = t.get('borc') or 0; ac = t.get('aciga')
+    p = {}
+    p['buyume'] = 2 if b is None else 8 if b >= 0.5 else 6 if b >= 0.25 else 4 if b >= 0.10 else 2 if b >= 0 else 0
+    if fpe is not None and fpe > 0:
+        p['deger'] = 8 if fpe <= 12 else 6 if fpe <= 20 else 4 if fpe <= 35 else 1
+    else:
+        p['deger'] = 0 if ps is None else 6 if ps <= 3 else 4 if ps <= 8 else 2 if ps <= 20 else 0
+    p['hedef'] = 0 if h is None else 7 if h >= 0.6 else 5 if h >= 0.3 else 3 if h >= 0.1 else 1 if h >= 0 else 0
+    p['trend'] = 2 if tr is None else 6 if 0 <= tr <= 0.3 else 4 if tr > 0.3 else 3 if tr >= -0.15 else 1
+    p['bilanco'] = 6 if nk >= br else 3 if br <= 2 * nk else 0
+    p['aciga'] = -2 if (ac or 0) > 0.2 else 0
+    return max(0, sum(p.values())), p
 
 
 def puan(d):
