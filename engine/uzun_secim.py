@@ -118,7 +118,84 @@ AGRESIF = {
  'TLN': ('enerji', 'Talen Energy: nükleer ve gaz santralleri; veri merkezlerine doğrudan elektrik satışı (Amazon anlaşması).', 'veri merkezlerine uzun vadeli elektrik sözleşmelerinin artması', 0.60, 2.5, 0.5),
  'ONDS': ('enerji', 'Ondas: otonom dron ve karşı-dron sistemleri, demiryolu haberleşme ağları.', 'savunma dron siparişlerinin büyüyüp kalıcı hale gelmesi', 0.40, 4.0, 0.3),
  'RCAT': ('enerji', 'Red Cat: ABD ordusu için keşif dronları (Black Widow).', 'ordunun kısa menzilli keşif dronu programında seri teslimat', 0.40, 4.0, 0.25),
+ 'AXSM': ('biyotek', 'Axsome: depresyon, Alzheimer ajitasyonu ve uyku bozuklukları için beyin ilaçları.', 'Alzheimer ajitasyonu onayı ve yeni ilaçların satışının hızlanması', 0.55, 2.8, 0.45),
+ 'SRPT': ('biyotek', 'Sarepta: kas distrofisi (DMD) için gen tedavisi ve RNA ilaçları; güvenlik sorunlarından sonra çok düştü.', 'gen tedavisinde güvenlik sorununun aşılıp satışların toparlanması', 0.35, 3.5, 0.4),
+ 'AUR': ('robot', 'Aurora Innovation: sürücüsüz kamyon yazılımı ve donanımı; Teksas\'ta ticari sürücüsüz taşımacılık.', 'sürücüsüz kamyon ağının ölçeklenip gelire dönmesi', 0.40, 4.0, 0.25),
+ 'GXO': ('robot', 'GXO Logistics: depo işletmeciliği; robot ve otomasyonu en çok kullanan lojistik şirketi.', 'depo robotlarıyla marjların yükselmesi', 0.55, 2.2, 0.6),
+ 'PL': ('uzay', 'Planet Labs: her gün tüm Dünya\'yı görüntüleyen uydu filosu ve veri aboneliği.', 'savunma ve yapay zekâ veri sözleşmeleriyle kâra geçmesi', 0.55, 3.0, 0.4),
+ 'VSAT': ('uzay', 'Viasat: uydu internet, uçak içi bağlantı ve savunma haberleşmesi.', 'borç azaltma ve savunma biriminin değerinin ortaya çıkması', 0.50, 2.5, 0.5),
+ 'CLS': ('ai', 'Celestica: büyük bulut şirketleri için yapay zekâ sunucu ve ağ anahtarı üretimi.', 'özel yapay zekâ donanım siparişlerinin sürmesi', 0.60, 2.5, 0.5),
+ 'FN': ('ai', 'Fabrinet: yapay zekâ veri merkezleri için optik bağlantı modülü üretimi.', 'yüksek hızlı optik modül talebinin sürmesi', 0.60, 2.3, 0.55),
+ 'VST': ('enerji', 'Vistra: nükleer ve gaz santralleri; veri merkezlerine elektrik satışı.', 'veri merkezlerine uzun vadeli elektrik sözleşmeleri', 0.60, 2.2, 0.6),
+ 'ATRO': ('enerji', 'Astronics: uçak içi güç, aydınlatma ve test sistemleri; savunma ve sivil havacılık.', 'havacılık üretim artışı ve savunma test programları', 0.55, 2.3, 0.6),
 }
+
+AGR_SEKTOR_EN = dict(biyotek='Biotechnology', robot='Robotics and autonomy', uzay='Space', ai='AI infrastructure', enerji='Energy and defense')
+AGRESIF_EN = {   # t: (what it does, key milestone)
+ 'IONS': ('Ionis: RNA-targeting (antisense) drug platform, now selling its own drugs.', 'sales of its own drugs (olezarsen, donidalorsen) growing and the company turning profitable'),
+ 'HALO': ('Halozyme: licenses ENHANZE, which turns IV drugs into under-the-skin injections, to big pharma.', 'royalty income keeps growing to 2030 with new licenses'),
+ 'BMRN': ('BioMarin: enzyme and gene therapies for rare genetic diseases; dwarfism drug Voxzogo.', 'Voxzogo expanding into new indications and growth accelerating'),
+ 'AXSM': ('Axsome: brain drugs for depression, Alzheimer agitation and sleep disorders.', 'approval in Alzheimer agitation and faster sales of new drugs'),
+ 'SRPT': ('Sarepta: gene therapy and RNA drugs for muscular dystrophy (DMD); fell sharply after safety problems.', 'gene therapy safety issues resolved and sales recovering'),
+ 'MBLY': ('Mobileye: driver-assist and self-driving chips and software.', 'its self-driving systems going into series production at carmakers'),
+ 'PRCT': ('PROCEPT BioRobotics: water-jet surgical robot for enlarged prostate (Aquablation).', 'the robot becoming standard care in urology and turning profitable'),
+ 'NOVT': ('Novanta: precision motion, laser and imaging components for robots and medical devices.', 'growth accelerating with humanoid and surgical robot demand'),
+ 'AUR': ('Aurora Innovation: self-driving truck software and hardware; commercial driverless freight in Texas.', 'the driverless truck network scaling into revenue'),
+ 'GXO': ('GXO Logistics: warehouse operator; the logistics company using the most robots and automation.', 'margins rising with warehouse robots'),
+ 'LUNR': ('Intuitive Machines: Moon landers, lunar data relay and space infrastructure (NASA contracts).', 'NASA lunar network contract continuing and recurring data revenue'),
+ 'BKSY': ('BlackSky: real-time satellite imagery with AI analytics; main customer is defense.', 'next-gen (Gen-3) satellites growing defense and export orders'),
+ 'RDW': ('Redwire: space infrastructure (solar arrays, robotic arms, in-space manufacturing) and defense drones.', 'turning profitable on space station and defense programs'),
+ 'PL': ('Planet Labs: satellite fleet imaging the whole Earth daily, sold as data subscriptions.', 'turning profitable on defense and AI data contracts'),
+ 'VSAT': ('Viasat: satellite internet, in-flight connectivity and defense communications.', 'debt reduction and the value of its defense unit being recognized'),
+ 'SMCI': ('Super Micro: servers and liquid-cooled racks for AI data centers.', 'margins recovering from a very cheap valuation while growth continues'),
+ 'APLD': ('Applied Digital: builds and leases high-density data centers for AI.', 'turning profitable on long-term leases'),
+ 'SITM': ('SiTime: MEMS timing chips for electronics and data centers.', 'its timing chips becoming standard in AI servers'),
+ 'CLS': ('Celestica: builds AI servers and network switches for large cloud companies.', 'custom AI hardware orders continuing'),
+ 'FN': ('Fabrinet: manufactures optical interconnect modules for AI data centers.', 'demand for high-speed optical modules continuing'),
+ 'TLN': ('Talen Energy: nuclear and gas plants; sells power directly to data centers (Amazon deal).', 'more long-term power contracts with data centers'),
+ 'ONDS': ('Ondas: autonomous drones and counter-drone systems, rail communication networks.', 'defense drone orders growing and becoming recurring'),
+ 'RCAT': ('Red Cat: reconnaissance drones for the US Army (Black Widow).', 'serial deliveries in the Army short-range reconnaissance drone program'),
+ 'VST': ('Vistra: nuclear and gas plants; sells power to data centers.', 'long-term power contracts with data centers'),
+ 'ATRO': ('Astronics: aircraft power, lighting and test systems for defense and civil aviation.', 'rising aircraft production and defense test programs'),
+}
+TAHMIN_EN = {
+ 'RKLB': 'the Neutron rocket flying and entering the medium-lift launch market', 'ASTS': 'its direct-to-phone satellite network being built and turning into carrier revenue',
+ 'RVMD': 'its RAS drug expanding into first-line pancreatic and lung cancer', 'OUST': 'becoming the standard sensor in robotics and automation and turning profitable',
+ 'LEU': 'scaling as the only US producer of next-gen reactor fuel (HALEU)', 'MDGL': 'the cirrhosis trial succeeding and the patient pool growing',
+ 'NTRA': 'blood-based cancer monitoring becoming standard and reimbursement rising', 'NTLA': 'in-body gene editing getting approved and succeeding commercially',
+ 'ALAB': 'growth in AI connectivity chips continuing with new customers and products', 'TEM': 'cancer data licensing growing and the company turning profitable',
+ 'MP': 'becoming the US alternative to China in the magnet supply chain', 'KRMN': 'subsystem supply for missile defense programs growing',
+ 'IONQ': 'quantum computers delivering commercial value', 'BWXT': 'new US reactor orders starting', 'CRDO': 'a billion-dollar business in optical connectivity products',
+ 'KTOS': 'unmanned combat aircraft orders being finalized', 'MU': 'the memory shortage lasting through 2027-28', 'TER': 'AI chip testing and robotics growth continuing',
+ 'ISRG': 'growth reviving with cardiac surgery and the new robot generation', 'SYM': 'warehouse robots spreading to customers beyond Walmart',
+ 'VRT': 'data center power and cooling orders continuing', 'GEV': 'the gas turbine and grid backlog reaching $250 billion', 'CEG': 'long-term sales of nuclear power to data centers',
+ 'SPCX': 'Starlink growth justifying a very high valuation',
+}
+GRUP_AD_EN = dict(G1='Resilient, falls less in sell-offs', G3='Undervalued, solid fundamentals', G2='Breakthrough (research pick)', G4='Cheap innovator', FS='Growth at a reasonable price')
+GRUP_KANIT_EN = dict(
+    G1='Historically, stocks in this group fell less than the index in all four sell-offs (2018, 2020, 2022, 2025); they may lag in the recovery.',
+    G3='Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.',
+    G2='Based on a forward-looking thesis, not a backtest. If the thesis works the return can be very high; if not, the stock can fall by more than half.',
+    G4='An innovative-sector stock (biotech, robotics, space, AI, energy) that is cheap relative to sales and growing fast in the latest quarter. Historically (2011–2026) these beat the universe median by 5.7 points on average over 12 months (62% of months); not every one will rise like SanDisk.',
+    FS='Cheap (EV/Sales) and growing; fundamental score v2 ranked returns in both periods historically.')
+
+def _ceviri(metin, sl, tl):
+    """Google gtx çevirisi (news._gtx ile aynı uç); hata olursa None."""
+    try:
+        import requests
+        r = requests.get('https://translate.googleapis.com/translate_a/single', params={'client': 'gtx', 'sl': sl, 'tl': tl, 'dt': 't', 'q': metin},
+                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
+        if r.status_code != 200: return None
+        return ''.join(seg[0] for seg in r.json()[0] if seg and seg[0])
+    except Exception:
+        return None
+
+def _kat_en(x):
+    return (f'{x:.1f}'.rstrip('0').rstrip('.') + 'x') if x >= 1 else f"{round((1 - x) * 100)}% drop"
+
+def _pe(v, k=0):
+    if v is None or v != v: return '—'
+    return f'{v:.{k}f}%'
 
 def agresif(R, F=None):
     """Agresif çığır açıcılar: sektöre göre gruplu, beklenen kata göre sıralı liste (uygulamada ayrı bölüm)."""
@@ -132,13 +209,13 @@ def agresif(R, F=None):
         out.append(dict(t=t, sektor=sk, ne=ne, isi=is_, p=round(p * 100), up=up, dn=dn, bek=round(bek, 2), close=r.get('price'),
                         ps=_n(d.get('ps')), yoy=_n(d.get('yoy')), qyoy=qyoy, ust200=bool(r.get('s200') and r.get('price') and r['price'] >= r['s200']),
                         mtf=(r.get('ts') or {}).get('mtf'),
-                        metin=f"Tahmin: {is_} olasılığı %{round(p * 100)}. Olursa 3–5 yılda fiyat ~{_kat(up)}, olmazsa ~{_kat(dn)}; beklenen ~{_kat(bek)}."))
+                        ne_en=(AGRESIF_EN.get(t) or (None, None))[0], isi_en=(AGRESIF_EN.get(t) or (None, None))[1]))
     sira = [k for k, _ in AGR_SEKTOR]
     out.sort(key=lambda x: (sira.index(x['sektor']), -x['bek']))
     for x in out:
         for k in ('ps', 'yoy', 'qyoy'):
             if x[k] is not None and x[k] != x[k]: x[k] = None
-    return dict(sektorler=[dict(k=k, ad=a) for k, a in AGR_SEKTOR], liste=out)
+    return dict(sektorler=[dict(k=k, ad=a, en=AGR_SEKTOR_EN.get(k)) for k, a in AGR_SEKTOR], liste=out)
 
 def beklenen(t):
     v = TAHMIN.get(t)
@@ -157,9 +234,12 @@ def g2_adaylar(R):
 def _kat(x):
     return (f'{x:.1f}'.rstrip('0').rstrip('.') + ' kat').replace('.', ',') if x >= 1 else f"%{round((1 - x) * 100)} düşüş"
 
-def tahmin_metni(t):
+def tahmin_metni(t, en=False):
     v = TAHMIN.get(t)
     if not v: return ''
+    if en:
+        return (f"Estimate: probability of {TAHMIN_EN.get(t, v[0])}: {round(v[1] * 100)}%. If it happens, price ~{_kat_en(v[2])} in 3–5 years; "
+                f"if not, ~{_kat_en(v[3])}; expected ~{_kat_en(beklenen(t))}.")
     is_, p, up, dn = v
     return (f"Tahmin: {is_} olasılığı %{round(p * 100)}. Olursa 3–5 yılda fiyat ~{_kat(up)}, olmazsa ~{_kat(dn)}; "
             f"beklenen ~{_kat(beklenen(t))}.")
@@ -238,10 +318,33 @@ def neden(t, o, r):
     bas = ' · '.join(GRUP_AD[x] for x in g) or 'Makul fiyatlı büyüme'
     return f"{bas}: " + ', '.join(s) + '. ' + ' '.join(GRUP_KANIT[x] for x in (g or ['FS']))
 
+def neden_en(t, o, cache):
+    """Reason in English (same content as neden)."""
+    g = gruplar(o); s = []
+    if g == ['G2']:
+        v = arastirma().get(t)
+        if v:
+            tez = ' '.join(re.split(r'(?<=[.!?])\s+', v[3])[:2]); risk = (v[5] or [''])[0]
+            c = cache.setdefault(t, {})
+            if c.get('tez_tr') != tez or not c.get('tez_en'): c['tez_tr'] = tez; c['tez_en'] = _ceviri(tez, 'tr', 'en')
+            if c.get('risk_tr') != risk or not c.get('risk_en'): c['risk_tr'] = risk; c['risk_en'] = _ceviri(risk, 'tr', 'en')
+            return (f"{GRUP_AD_EN['G2']}: {c.get('tez_en') or ''} {tahmin_metni(t, True)} Main risk: {c.get('risk_en') or '—'}. {GRUP_KANIT_EN['G2']}").replace('  ', ' ')
+    if o.get('yoy') is not None: s.append(f"revenue growth {_pe(o['yoy'])}")
+    if 'G4' in g and o.get('qyoy') is not None: s.append(f"latest-quarter growth {_pe(o['qyoy'])}")
+    if o.get('nm') is not None: s.append(f"net margin {_pe(o['nm'])}")
+    if o.get('fcfm') is not None: s.append(f"free cash flow margin {_pe(o['fcfm'])}")
+    if o.get('netcash') is not None: s.append('net cash' if o['netcash'] >= 0 else 'net debt')
+    if o.get('ps_pct') is not None:
+        s.append(f"price/sales in the cheapest {_pe(max(1, 100 - o['ps_pct'] * 100))} of the universe" if o['ps_pct'] >= 0.5 else 'price/sales in the expensive half of the universe')
+    if o.get('dc') is not None: s.append(f"in the last 2 years fell {_pe(o['dc'] * 100)} as much as the index on down days")
+    if o.get('fs2') is not None: s.append(f"fundamental score v2 {o['fs2']:.0f}")
+    bas = ' · '.join(GRUP_AD_EN[x] for x in g) or GRUP_AD_EN['FS']
+    return f"{bas}: " + ', '.join(s) + '. ' + ' '.join(GRUP_KANIT_EN[x] for x in (g or ['FS']))
+
 def gruplar(o):
     return [x for x in ('G1', 'G3', 'G4', 'G2') if o.get(x)]
 
-def dusus_notu(t, D, F, gun=30):
+def dusus_notu(t, D, F, gun=30, en=False):
     """Son ~6 haftada 2 günlük ≤ −%10 düşüş varsa not; son çeyrek dönemine yakınsa "bilanço sonrası" der. Alım nedeni değildir."""
     d = D.get(t)
     if d is None or len(d) < gun + 3: return None
@@ -255,6 +358,10 @@ def dusus_notu(t, D, F, gun=30):
     q = ''
     if isinstance(Q, pd.DataFrame) and len(Q) and _n(Q.iloc[0].get('yoy')) == _n(Q.iloc[0].get('yoy')):
         q = f" Son çeyrek gelir büyümesi {_p(_n(Q.iloc[0].get('yoy')))}."
+    if en:
+        q = q and f" Latest-quarter revenue growth {_pe(_n(Q.iloc[0].get('yoy')))}."
+        return (f"Fell {_pe(-r2.min() * 100)} in 2 days around {gun_.strftime('%d %b')}" + (' (earnings season)' if bil else '') + '.' + q +
+                ' Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months).')
     return (f"{gun_.strftime('%d.%m')} civarında 2 günde {_p(r2.min() * 100)} düştü" + (' (bilanço dönemi)' if bil else '') + '.' + q +
             ' Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).')
 
@@ -281,6 +388,20 @@ def aciklama(t, cache, profil):
     cache[t] = dict(tr=tr or None, en=iki)
     return tr or iki
 
+def aciklama_en(t, cache, profil):
+    """What it does, in English: first two sentences of the company profile; else KEY's Turkish text translated (cached)."""
+    c = cache.get(t) or {}
+    if c.get('en'): return c['en']
+    p = (profil or {}).get(t) or {}; oz = p.get('oz')
+    if oz:
+        iki = ' '.join(re.split(r'(?<=[.!?])\s+', oz.strip())[:2])[:500]; cache.setdefault(t, {})['en'] = iki; return iki
+    v = arastirma().get(t)
+    if v:
+        e = _ceviri(v[2], 'tr', 'en')
+        if e: cache.setdefault(t, {})['en'] = e
+        return e
+    return None
+
 def zenginlestir(M, R, F, D):
     """longterm üyelerine grup, ne yapıyor, neden ve düşüş notu ekler (her çalışmada güncellenir)."""
     O = ozellik(R, F, D)
@@ -289,10 +410,12 @@ def zenginlestir(M, R, F, D):
     for t, m in M.items():
         o = O.get(t)
         if not o: continue
-        m['grup'] = gruplar(o); m['neden'] = neden(t, o, R.get(t))
+        m['grup'] = gruplar(o); m['neden'] = neden(t, o, R.get(t)); m['neden_en'] = neden_en(t, o, cache)
         a = aciklama(t, cache, profil)
         if a: m['aciklama'] = a
-        m['dusus'] = dusus_notu(t, D, F)
+        a = aciklama_en(t, cache, profil)
+        if a: m['aciklama_en'] = a
+        m['dusus'] = dusus_notu(t, D, F); m['dusus_en'] = dusus_notu(t, D, F, en=True)
     try: json.dump(cache, open(TEMA_FN, 'w'), ensure_ascii=False, indent=0)
     except Exception: pass
     return O
