@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 159 · Formül Sınaması
+- Portföy: kurulum formülü etiketi sınama sonucuyla (Motor ABD, 1990-2026 kurulumsuz giriş: 10 günde +%0,5, 40 günde +%1,0, her on yılda artı, kazanma %34-36; seviyesiz tutmak ortalamada daha çok getirdi ama kaybı sınırlamadı). "sınanmadı" etiketi kalktı. Portföy 3d869d3.
+
 ## 158 · Kurulum Formülü
 - Portföy: kurulumu olmayan trade pozisyonu eklenince ya da "Analizden seviyeleri doldur"a basılınca stop/hedefler motorun kurulum formülüyle alış fiyatına göre hesaplanır (erdem kartı). Kartta "Seviyeler: kurulum formülü · sınanmadı". Hisse sonradan kurulum/takip alırsa "Seviye hazır" bildirimi. Eksik pencereye dayanıklı öneri. Portföy e44eedb.
 
