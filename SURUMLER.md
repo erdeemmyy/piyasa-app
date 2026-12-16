@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 167 · Seçilmiş 30
+- Uzun vade altında "Seçilmiş" sekmesi: 10 sektör (biyoteknoloji, donanım, robotik, bellek, veri merkezi vb.) taraması, hikâye + para akışı puanıyla sıralı 30 hisse, sektörleriyle (engine/uzun_otuz.py). Tahmin, sınanmadı. Mevcut bölümler duruyor. Uzun vade 1e4dce6.
+
 ## 166 · Yazılım Hariç
 - erdem kararı: yazılım şirketleri uzun vade listesine, gruplarına ve Agresif'e girmez; siber güvenlik hariç. ZETA uzun vadeden bu gece çıkar; Agresif'ten HUBS ve VIA çıktı, S ve ATEN girdi. longterm.py (çıkarma + ekleme kontrolü), uzun_secim.py. Uzun vade 40f6b2b.
 

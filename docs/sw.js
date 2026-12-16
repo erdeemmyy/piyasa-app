@@ -1,4 +1,4 @@
-const C='pf-v166',DC='pf-data',SHELL=['./','index.html','style.css','app.js','basit.js','bist-canli.js','opsiyon.js','analist.js','portfoy-araci.js','status.js','seal.js','i18n.js','lw.js','manifest.webmanifest','icon-192.png','mark-dark.png','mark-light.png'];
+const C='pf-v167',DC='pf-data',SHELL=['./','index.html','style.css','app.js','basit.js','bist-canli.js','opsiyon.js','analist.js','portfoy-araci.js','status.js','seal.js','i18n.js','lw.js','manifest.webmanifest','icon-192.png','mark-dark.png','mark-light.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==DC).map(x=>caches.delete(x)))));self.clients.claim()});
 const put=(name,req,res)=>{if(res&&res.ok){const cp=res.clone();caches.open(name).then(c=>c.put(req,cp)).catch(()=>{})}return res};
