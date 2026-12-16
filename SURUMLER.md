@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 162 · Robotik
+- erdem isteği: "çığır açıcı" kelimesi kalktı (etiket "Araştırma seçimi", Agresif başlığı "Agresif hisseler"). Uzun vade listesine 2 Robotik yeri (ARM, ISRG; tahmin, sınanmadı; liste 20 kalır). Agresif'e robotik +CGNX, SERV, HSAI (robotik 8). Uzun vade a6d794b.
+
 ## 161 · Agresif 25
 - Agresif hisseleri likidite filtresinden muaf (21→25, sonraki tam analizde), açıklaması olmayan hisseye yedek açıklama, uzun vade alt sekme adları İngilizce. Uzun vade 5df5ad8.
 

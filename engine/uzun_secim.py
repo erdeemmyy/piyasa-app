@@ -42,7 +42,8 @@ import json, os, re, numpy as np, pandas as pd
 
 TEMA_FN = 'uzun_aciklama.json'        # Türkçe şirket açıklaması önbelleği {t: {'tr': ..., 'kaynak': ...}}
 G1_YER = 4                            # mevcut + 5 sağlam seçeneğinde G1'e ayrılan yer
-G2_YER = 4                            # çığır açıcı (araştırma seçimi) yeri: TAHMIN'deki beklenen kata göre
+G2_YER = 4                            # araştırma seçimi yeri: TAHMIN'deki beklenen kata göre
+ROBOT_YER = 2                         # robotik yeri (erdem 16 Ara 19:00, Anthropic–Arm robot filosu haberi): TAHMIN'de robot temalı en yüksek beklenen
 G4_YER = 4                            # ucuz yenilikçi (SanDisk tipi) yeri: yenilikçi sektör + F/S ucuz yarıda + son çeyrek büyümesi ≥ %10
 
 def _n(v):
@@ -94,8 +95,9 @@ TAHMIN = {
  'GEV':  ('gaz türbini ve şebeke sipariş defterinin 250 milyar $\'a çıkması', 0.75, 1.7, 0.6),
  'CEG':  ('nükleer elektriğin veri merkezlerine uzun vadeli satışı', 0.75, 1.6, 0.7),
  'SPCX': ('Starlink büyümesinin çok yüksek değerlemeyi taşıması', 0.80, 1.6, 0.5),
+ 'ARM':  ('robot ve yapay zekâ ajanı cihazlarında standart çip mimarisi olması (Anthropic ile robot filosu iş birliği)', 0.60, 2.2, 0.55),
 }
-TEMA_AZAMI = 2                        # çığır açıcılarda bir temadan en çok 2 hisse
+TEMA_AZAMI = 2                        # araştırma seçiminde bir temadan en çok 2 hisse
 
 # Agresif çığır açıcılar (erdem 16 Ara 2026: "başka hisseler de bul, sektörel ayır, agresif olsun, değerlemesi düşük çığır açacak hisseler").
 # KEY araştırması dışındaki yenilik evreninden, fiyat/satışı düşük ya da büyümesine göre ucuz ve başarırsa birkaç kat getirebilecek hisseler.
@@ -121,6 +123,9 @@ AGRESIF = {
  'AXSM': ('biyotek', 'Axsome: depresyon, Alzheimer ajitasyonu ve uyku bozuklukları için beyin ilaçları.', 'Alzheimer ajitasyonu onayı ve yeni ilaçların satışının hızlanması', 0.55, 2.8, 0.45),
  'SRPT': ('biyotek', 'Sarepta: kas distrofisi (DMD) için gen tedavisi ve RNA ilaçları; güvenlik sorunlarından sonra çok düştü.', 'gen tedavisinde güvenlik sorununun aşılıp satışların toparlanması', 0.35, 3.5, 0.4),
  'AUR': ('robot', 'Aurora Innovation: sürücüsüz kamyon yazılımı ve donanımı; Teksas\'ta ticari sürücüsüz taşımacılık.', 'sürücüsüz kamyon ağının ölçeklenip gelire dönmesi', 0.40, 4.0, 0.25),
+ 'CGNX': ('robot', 'Cognex: fabrika ve depolarda makine görüşü (endüstriyel kamera ve yapay zekâ yazılımı).', 'yapay zekâ ajanlı robot filolarında görme sistemi tedarikçisi olması', 0.55, 2.5, 0.6),
+ 'SERV': ('robot', 'Serve Robotics: kaldırımda çalışan otonom teslimat robotları (Uber Eats ortaklığı).', 'robot filosunun binlerce araca ölçeklenip gelire dönmesi', 0.35, 5.0, 0.2),
+ 'HSAI': ('robot', 'Hesai: robotlar ve otomobiller için lidar sensörleri; dünyanın en büyük lidar üreticilerinden.', 'robotik lidar satışlarının otomotivi geçmesi ve kârın büyümesi', 0.50, 3.0, 0.45),
  'GXO': ('robot', 'GXO Logistics: depo işletmeciliği; robot ve otomasyonu en çok kullanan lojistik şirketi.', 'depo robotlarıyla marjların yükselmesi', 0.55, 2.2, 0.6),
  'PL': ('uzay', 'Planet Labs: her gün tüm Dünya\'yı görüntüleyen uydu filosu ve veri aboneliği.', 'savunma ve yapay zekâ veri sözleşmeleriyle kâra geçmesi', 0.55, 3.0, 0.4),
  'VSAT': ('uzay', 'Viasat: uydu internet, uçak içi bağlantı ve savunma haberleşmesi.', 'borç azaltma ve savunma biriminin değerinin ortaya çıkması', 0.50, 2.5, 0.5),
@@ -141,6 +146,9 @@ AGRESIF_EN = {   # t: (what it does, key milestone)
  'PRCT': ('PROCEPT BioRobotics: water-jet surgical robot for enlarged prostate (Aquablation).', 'the robot becoming standard care in urology and turning profitable'),
  'NOVT': ('Novanta: precision motion, laser and imaging components for robots and medical devices.', 'growth accelerating with humanoid and surgical robot demand'),
  'AUR': ('Aurora Innovation: self-driving truck software and hardware; commercial driverless freight in Texas.', 'the driverless truck network scaling into revenue'),
+ 'CGNX': ('Cognex: machine vision for factories and warehouses (industrial cameras and AI software).', 'becoming the vision supplier for AI-agent-run robot fleets'),
+ 'SERV': ('Serve Robotics: autonomous sidewalk delivery robots (Uber Eats partnership).', 'its robot fleet scaling to thousands of units and turning into revenue'),
+ 'HSAI': ('Hesai: lidar sensors for robots and cars; one of the largest lidar makers in the world.', 'robotics lidar sales overtaking automotive and profit growing'),
  'GXO': ('GXO Logistics: warehouse operator; the logistics company using the most robots and automation.', 'margins rising with warehouse robots'),
  'LUNR': ('Intuitive Machines: Moon landers, lunar data relay and space infrastructure (NASA contracts).', 'NASA lunar network contract continuing and recurring data revenue'),
  'BKSY': ('BlackSky: real-time satellite imagery with AI analytics; main customer is defense.', 'next-gen (Gen-3) satellites growing defense and export orders'),
@@ -170,13 +178,15 @@ TAHMIN_EN = {
  'ISRG': 'growth reviving with cardiac surgery and the new robot generation', 'SYM': 'warehouse robots spreading to customers beyond Walmart',
  'VRT': 'data center power and cooling orders continuing', 'GEV': 'the gas turbine and grid backlog reaching $250 billion', 'CEG': 'long-term sales of nuclear power to data centers',
  'SPCX': 'Starlink growth justifying a very high valuation',
+ 'ARM': 'becoming the standard chip architecture in robots and AI-agent devices (robot fleet partnership with Anthropic)',
 }
-GRUP_AD_EN = dict(G1='Resilient, falls less in sell-offs', G3='Undervalued, solid fundamentals', G2='Breakthrough (research pick)', G4='Cheap innovator', FS='Growth at a reasonable price')
+GRUP_AD_EN = dict(G1='Resilient, falls less in sell-offs', G3='Undervalued, solid fundamentals', G2='Research pick', G4='Cheap innovator', G5='Robotics', FS='Growth at a reasonable price')
 GRUP_KANIT_EN = dict(
     G1='Historically, stocks in this group fell less than the index in all four sell-offs (2018, 2020, 2022, 2025); they may lag in the recovery.',
     G3='Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.',
     G2='Based on a forward-looking thesis, not a backtest. If the thesis works the return can be very high; if not, the stock can fall by more than half.',
     G4='An innovative-sector stock (biotech, robotics, space, AI, energy) that is cheap relative to sales and growing fast in the latest quarter. Historically (2011–2026) these beat the universe median by 5.7 points on average over 12 months (62% of months); not every one will rise like SanDisk.',
+    G5='Robotics slot: AI agents starting to run robot fleets (e.g. the December 2026 Anthropic–Arm news) could lift demand for robot, sensor and chip suppliers. Picked by forward-looking estimate, not backtested.',
     FS='Cheap (EV/Sales) and growing; fundamental score v2 ranked returns in both periods historically.')
 
 def _ceviri(metin, sl, tl):
@@ -231,6 +241,12 @@ def g2_adaylar(R):
         if len(out) >= G2_YER: break
     return out
 
+ROBOT_EVREN = ['ARM', 'TER', 'ISRG', 'SYM', 'OUST']   # robot filosu: çip mimarisi (Arm), robot kolu (Teradyne/UR), cerrahi robot, depo robotu, sensör
+
+def robot_adaylar(R, haric=()):
+    """Robotik yeri: ROBOT_EVREN'den beklenen kata göre, araştırma seçimine girmemiş olanlar."""
+    return [t for t in sorted([t for t in ROBOT_EVREN if t in R and t in TAHMIN], key=lambda t: -beklenen(t)) if t not in haric][:ROBOT_YER]
+
 def _kat(x):
     return (f'{x:.1f}'.rstrip('0').rstrip('.') + ' kat').replace('.', ',') if x >= 1 else f"%{round((1 - x) * 100)} düşüş"
 
@@ -258,8 +274,8 @@ def dusus_yakalama(D, gun=504):
 def ozellik(R, F, D):
     """Her ABD hissesi için grup koşulları ve sayılar. {t: dict}"""
     tema = tema_evreni()
-    T = [t for t, r in R.items() if (r.get('src') in ('izleme', 'tarama') or t in tema) and isinstance(r.get('fd'), dict)]
-    dc = dusus_yakalama(D); rows = {}; secili = set(g2_adaylar(R))
+    T = [t for t, r in R.items() if (r.get('src') in ('izleme', 'tarama') or t in tema or t in ROBOT_EVREN) and isinstance(r.get('fd'), dict)]
+    dc = dusus_yakalama(D); rows = {}; secili = set(g2_adaylar(R)); robot = set(robot_adaylar(R, secili))
     for t in T:
         r = R[t]; d = r['fd']; f = F.get(t) or {}; Q = f.get('Q')
         rev = _n(f.get('rev_ttm')); fcfm = _n(f.get('fcf_ttm')) / rev * 100 if rev and rev > 0 else np.nan
@@ -271,7 +287,7 @@ def ozellik(R, F, D):
         eq = _n(f.get('equity')); debt = _n(f.get('debt'))
         rows[t] = dict(fs2=_n(r.get('fs2')), yoy=_n(d.get('yoy')), yoy_y=yoy_y, qyoy=qyoy, nm=_n(d.get('nm')), fcfm=fcfm, gm=gm, gm0=gm0,
                        netcash=_n(d.get('netcash')), de=debt / eq if eq and eq > 0 and debt == debt else np.nan, ps=_n(d.get('ps')), dc=dc.get(t, np.nan),
-                       tema=t in tema, arastirma=t in secili)
+                       tema=t in tema, arastirma=t in secili, robot=t in robot)
     X = pd.DataFrame(rows).T.apply(pd.to_numeric, errors='coerce') if rows else pd.DataFrame()
     if X.empty: return {}
     X['ps_pct'] = X.ps.rank(pct=True, ascending=False); X['dc_pct'] = X.dc.rank(pct=True)
@@ -280,18 +296,20 @@ def ozellik(R, F, D):
     X['temel_saglam'] = (b >= 0) & (X.qyoy.fillna(b) >= 0) & ((X.gm - X.gm0).fillna(0) >= -3) & ((X.nm >= 0) | (X.fcfm >= 0))
     X['G1'] = (X.fs2 >= 70) & X.kalite & (X.dc_pct <= 0.5)
     X['G3'] = (X.ps_pct >= 0.7) & X.temel_saglam & (b >= 10)
+    X['G5'] = X.robot.astype(bool)         # robotik yeri (tahmin)
     X['G2'] = X.arastirma.astype(bool)     # ileriye dönük tez (araştırma); geçmiş filtresi yok
     X['ivme'] = X.qyoy - b
     X['G4'] = X.tema.astype(bool) & (X.ps_pct >= 0.5) & (X.qyoy >= 10)   # ucuz yenilikçi (SanDisk tipi)
     return {t: {k: (None if (isinstance(v, float) and not np.isfinite(v)) else (bool(v) if isinstance(v, (bool, np.bool_)) else (float(v) if isinstance(v, (int, float, np.floating)) else v)))
                 for k, v in row.items()} for t, row in X.iterrows()}
 
-GRUP_AD = dict(G1='Sağlam, düşüşte az düşen', G3='Değerinin altında, temeli sağlam', G2='Çığır açıcı (araştırma seçimi)', G4='Ucuz yenilikçi', FS='Makul fiyatlı büyüme')
+GRUP_AD = dict(G1='Sağlam, düşüşte az düşen', G3='Değerinin altında, temeli sağlam', G2='Araştırma seçimi', G4='Ucuz yenilikçi', G5='Robotik', FS='Makul fiyatlı büyüme')
 GRUP_KANIT = dict(
     G1='Geçmişte bu gruptaki hisseler 2018, 2020, 2022 ve 2025 düşüşlerinin dördünde de endeksten az düştü; sonraki toparlanmada geride kalabilir.',
     G3='Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70\'inde artıdaydı.',
     G2='Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.',
     G4='Yenilikçi sektörde (biyoteknoloji, robotik, uzay, yapay zekâ, enerji) fiyatı satışlarına göre ucuz ve son çeyrekte hızlı büyüyen hisse. Geçmişte (2011–2026) bu hisseler sonraki 12 ayda evren medyanını ortalama 5,7 puan geçti (ayların %62\'si); her yükselen hisse SanDisk gibi olmaz.',
+    G5='Robotik yeri: yapay zekâ ajanlarının robot filolarını yönetmeye başlaması (ör. Aralık 2026 Anthropic–Arm haberi) robot, sensör ve çip tedarikçilerine talep getirebilir. Seçim geleceğe dönük tahmine dayanır, geçmişte sınanmadı.',
     FS='Ucuz (EV/Satış) ve büyüyen hisse; temel skor v2 geçmişte getiriyi iki dönemde de sıraladı.')
 
 def _p(v, k=0):
@@ -301,6 +319,8 @@ def _p(v, k=0):
 def neden(t, o, r):
     """Seçilme nedeni: grup + sayılar + kanıt cümlesi."""
     g = gruplar(o); s = []
+    if g == ['G5']:
+        return f"{GRUP_AD['G5']}: {tahmin_metni(t)} {GRUP_KANIT['G5']}"
     if g == ['G2']:
         v = arastirma().get(t)
         if v:
@@ -321,6 +341,8 @@ def neden(t, o, r):
 def neden_en(t, o, cache):
     """Reason in English (same content as neden)."""
     g = gruplar(o); s = []
+    if g == ['G5']:
+        return f"{GRUP_AD_EN['G5']}: {tahmin_metni(t, True)} {GRUP_KANIT_EN['G5']}"
     if g == ['G2']:
         v = arastirma().get(t)
         if v:
@@ -342,7 +364,7 @@ def neden_en(t, o, cache):
     return f"{bas}: " + ', '.join(s) + '. ' + ' '.join(GRUP_KANIT_EN[x] for x in (g or ['FS']))
 
 def gruplar(o):
-    return [x for x in ('G1', 'G3', 'G4', 'G2') if o.get(x)]
+    return [x for x in ('G1', 'G3', 'G4', 'G2', 'G5') if o.get(x)]
 
 def dusus_notu(t, D, F, gun=30, en=False):
     """Son ~6 haftada 2 günlük ≤ −%10 düşüş varsa not; son çeyrek dönemine yakınsa "bilanço sonrası" der. Alım nedeni değildir."""

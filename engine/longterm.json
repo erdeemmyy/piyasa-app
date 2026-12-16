@@ -583,11 +583,11 @@
    "fs_add": 40,
    "fs2_add": 46.9,
    "score": null,
-   "why": "çığır açıcı (araştırma seçimi): geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "why": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
    "grup": [
     "G2"
    ],
-   "neden": "Çığır açıcı (araştırma seçimi): SpaceX’ten sonraki ikinci ciddi fırlatma şirketi. Q2 2026 geliri %62 arttı, sipariş defteri %137 artışla 2,36 milyar $ (rekor), kasada ~2,1 milyar $. Tahmin: Neutron roketinin uçması ve orta sınıf fırlatma pazarına girmesi olasılığı %70. Olursa 3–5 yılda fiyat ~3 kat, olmazsa ~%50 düşüş; beklenen ~2,2 kat. Başlıca risk: Neutron defalarca ertelendi (2026 1. çeyrek → 2027); ilk uçuş başarısız olabilir. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
+   "neden": "Araştırma seçimi: SpaceX’ten sonraki ikinci ciddi fırlatma şirketi. Q2 2026 geliri %62 arttı, sipariş defteri %137 artışla 2,36 milyar $ (rekor), kasada ~2,1 milyar $. Tahmin: Neutron roketinin uçması ve orta sınıf fırlatma pazarına girmesi olasılığı %70. Olursa 3–5 yılda fiyat ~3 kat, olmazsa ~%50 düşüş; beklenen ~2,2 kat. Başlıca risk: Neutron defalarca ertelendi (2026 1. çeyrek → 2027); ilk uçuş başarısız olabilir. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
    "neden_en": "Breakthrough (research pick): It is the second serious launch company after SpaceX. Q2 2026 revenue up 62%, order book up 137% to $2.36B (record), ~$2.1B in cash. Estimate: probability of the Neutron rocket flying and entering the medium-lift launch market: 70%. If it happens, price ~3x in 3–5 years; if not, ~50% drop; expected ~2.2x. Main risk: Neutron has been repeatedly delayed (Q1 2026 → 2027); first flight may fail. Based on a forward-looking thesis, not a backtest. If the thesis works the return can be very high; if not, the stock can fall by more than half.",
    "aciklama": "Rocket Lab: küçük uydu fırlatma (Electron) ve uydu/bileşen üretimi; orta sınıf Neutron roketini geliştiriyor.",
    "aciklama_en": "Rocket Lab Corporation, a space company, provides launch services and space systems solutions in the United States, Canada, Japan, and internationally. The company operates through launch services and space systems segments.",
@@ -612,11 +612,11 @@
    "fs_add": 40,
    "fs2_add": 49.8,
    "score": null,
-   "why": "çığır açıcı (araştırma seçimi): geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "why": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
    "grup": [
     "G2"
    ],
-   "neden": "Çığır açıcı (araştırma seçimi): Kapsama alanı olmayan yerde telefonu uyduya bağlayan ağ. Q3 2026 geliri 42,3 M$, 2026 hedefi 150–200 M$; kasada 3,2 milyar $+. Tahmin: uydudan doğrudan telefona ağın kurulup operatör gelirine dönmesi olasılığı %50. Olursa 3–5 yılda fiyat ~4 kat, olmazsa ~%75 düşüş; beklenen ~2,1 kat. Başlıca risk: Fırlatma takvimi SpaceX ve Blue Origin’e bağlı; daha önce defalarca kaydı. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
+   "neden": "Araştırma seçimi: Kapsama alanı olmayan yerde telefonu uyduya bağlayan ağ. Q3 2026 geliri 42,3 M$, 2026 hedefi 150–200 M$; kasada 3,2 milyar $+. Tahmin: uydudan doğrudan telefona ağın kurulup operatör gelirine dönmesi olasılığı %50. Olursa 3–5 yılda fiyat ~4 kat, olmazsa ~%75 düşüş; beklenen ~2,1 kat. Başlıca risk: Fırlatma takvimi SpaceX ve Blue Origin’e bağlı; daha önce defalarca kaydı. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
    "neden_en": "Breakthrough (research pick): The network that connects the phone to the satellite in places where there is no coverage. Q3 2026 revenue $42.3M, 2026 target $150–200M; $3.2 billion+ in the coffers. Estimate: probability of its direct-to-phone satellite network being built and turning into carrier revenue: 50%. If it happens, price ~4x in 3–5 years; if not, ~75% drop; expected ~2.1x. Main risk: The launch schedule depends on SpaceX and Blue Origin; recorded many times before. Based on a forward-looking thesis, not a backtest. If the thesis works the return can be very high; if not, the stock can fall by more than half.",
    "aciklama": "AST SpaceMobile: sıradan cep telefonlarına doğrudan uydudan geniş bant bağlantı (AT&T, Rakuten vb. operatör ortaklarıyla).",
    "aciklama_en": "AST SpaceMobile, Inc., together with its subsidiaries, designs and develops the constellation of BlueBird satellites in the United States. The company provides a cellular broadband network in space to be accessible directly by smartphones for commercial use and other applications, as well as for government use.",
@@ -649,11 +649,11 @@
    "fs_add": 10,
    "fs2_add": null,
    "score": null,
-   "why": "çığır açıcı (araştırma seçimi): geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "why": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
    "grup": [
     "G2"
    ],
-   "neden": "Çığır açıcı (araştırma seçimi): Onay geldi: FDA 26 Ağustos 2026’da daraxonrasib’i (Rasonque) pankreas kanserinde ilk RAS hedefli ilaç olarak onayladı. Faz 3’te medyan sağkalım 13,2 aya karşı 6,7 ay. Tahmin: RAS ilacının birinci basamak pankreas ve akciğer kanserine genişlemesi olasılığı %60. Olursa 3–5 yılda fiyat ~3 kat, olmazsa ~%30 düşüş; beklenen ~2,1 kat. Başlıca risk: Mevcut onay dar bir hasta grubunu kapsıyor; genişleme henüz sonuçlanmamış çalışmalara bağlı. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
+   "neden": "Araştırma seçimi: Onay geldi: FDA 26 Ağustos 2026’da daraxonrasib’i (Rasonque) pankreas kanserinde ilk RAS hedefli ilaç olarak onayladı. Faz 3’te medyan sağkalım 13,2 aya karşı 6,7 ay. Tahmin: RAS ilacının birinci basamak pankreas ve akciğer kanserine genişlemesi olasılığı %60. Olursa 3–5 yılda fiyat ~3 kat, olmazsa ~%30 düşüş; beklenen ~2,1 kat. Başlıca risk: Mevcut onay dar bir hasta grubunu kapsıyor; genişleme henüz sonuçlanmamış çalışmalara bağlı. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
    "neden_en": "Breakthrough (research pick): Approval is here: FDA approved daraxonrasib (Rasonque) as the first RAS-targeted drug in pancreatic cancer on August 26, 2026. Median survival in Phase 3 was 6.7 months versus 13.2 months. Estimate: probability of its RAS drug expanding into first-line pancreatic and lung cancer: 60%. If it happens, price ~3x in 3–5 years; if not, ~30% drop; expected ~2.1x. Main risk: The current approval covers a narrow group of patients; expansion is due to studies that have not yet been completed. Based on a forward-looking thesis, not a backtest. If the thesis works the return can be very high; if not, the stock can fall by more than half.",
    "aciklama": "Revolution Medicines: kanserlerin yaklaşık üçte birini tetikleyen RAS mutasyonlarını hedefleyen ilaçlar.",
    "aciklama_en": "Revolution Medicines, Inc., a clinical-stage precision oncology company, develops novel targeted therapies for RAS-addicted cancers. The company's research and development pipeline consist of RAS(ON) inhibitors that binds RAS variants to be used as monotherapy in combination with other RAS(ON) inhibitors and/or in combination with RAS companion inhibitors or other therapeutic agents, and RAS companion inhibitors to suppress cooperating targets and pathways that sustain RAS-addicted cancers.",
@@ -686,11 +686,11 @@
    "fs_add": 50,
    "fs2_add": 58.6,
    "score": null,
-   "why": "çığır açıcı (araştırma seçimi): geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "why": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
    "grup": [
     "G2"
    ],
-   "neden": "Çığır açıcı (araştırma seçimi): Fiziksel yapay zekânın “gözleri”: robot hangi markadan olursa olsun sensöre ihtiyaç duyuyor. Q3 2026 geliri 59,3 M$ (+%50), rekor 27 binden fazla sensör sevkiyatı (Stereolabs kamera alımıyla), düzeltilmiş FAVÖK zararı 8,4 M$’dan 3,4 M$’a indi, kasada 421 M$ (borç yükü yok). Tahmin: robot ve otomasyonda sensör standardı olup kâra geçmesi olasılığı %45. Olursa 3–5 yılda fiyat ~4 kat, olmazsa ~%70 düşüş; beklenen ~2 kat. Başlıca risk: Henüz zararda; 9 ayda 49 M$ nakit kullandı. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
+   "neden": "Araştırma seçimi: Fiziksel yapay zekânın “gözleri”: robot hangi markadan olursa olsun sensöre ihtiyaç duyuyor. Q3 2026 geliri 59,3 M$ (+%50), rekor 27 binden fazla sensör sevkiyatı (Stereolabs kamera alımıyla), düzeltilmiş FAVÖK zararı 8,4 M$’dan 3,4 M$’a indi, kasada 421 M$ (borç yükü yok). Tahmin: robot ve otomasyonda sensör standardı olup kâra geçmesi olasılığı %45. Olursa 3–5 yılda fiyat ~4 kat, olmazsa ~%70 düşüş; beklenen ~2 kat. Başlıca risk: Henüz zararda; 9 ayda 49 M$ nakit kullandı. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
    "neden_en": "Breakthrough (research pick): The “eyes” of physical artificial intelligence: the robot needs sensors, no matter what brand it is. Q3 2026 revenue $59.3M (+50%), record 27k+ sensor shipments (with Stereolabs camera acquisition), adjusted EBITDA loss narrowed from $8.4M to $3.4M, $421M in cash (no debt burden). Estimate: probability of becoming the standard sensor in robotics and automation and turning profitable: 45%. If it happens, price ~4x in 3–5 years; if not, ~70% drop; expected ~2x. Main risk: It is still at a loss; Used $49 M in cash in 9 months. Based on a forward-looking thesis, not a backtest. If the thesis works the return can be very high; if not, the stock can fall by more than half.",
    "aciklama": "Ouster: robotlar, depo otomasyonu, akıllı altyapı ve savunma için lidar sensörleri, kameralar ve algılama yazılımı.",
    "aciklama_en": "Ouster, Inc. engages in the production and sale of lidar sensor kits for the automotive, industrial, robotics, and smart infrastructure industries in the Americas, the Asia-Pacific, Europe, the Middle East, and Africa.",
@@ -731,56 +731,56 @@
    "date": "2026-12-16",
    "t": "OUST",
    "action": "EKLENDİ",
-   "reason": "çığır açıcı (araştırma seçimi): geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "reason": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
    "price": 25.729999542236328
   },
   {
    "date": "2026-12-16",
    "t": "LSCC",
    "action": "ÇIKARILDI",
-   "reason": "çığır açıcı yeri: OUST eklendi",
+   "reason": "araştırma seçimi yeri: OUST eklendi",
    "price": 153.72000122070312
   },
   {
    "date": "2026-12-16",
    "t": "RVMD",
    "action": "EKLENDİ",
-   "reason": "çığır açıcı (araştırma seçimi): geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "reason": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
    "price": 177.52999877929688
   },
   {
    "date": "2026-12-16",
    "t": "PLTR",
    "action": "ÇIKARILDI",
-   "reason": "çığır açıcı yeri: RVMD eklendi",
+   "reason": "araştırma seçimi yeri: RVMD eklendi",
    "price": 175.88999938964844
   },
   {
    "date": "2026-12-16",
    "t": "ASTS",
    "action": "EKLENDİ",
-   "reason": "çığır açıcı (araştırma seçimi): geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "reason": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
    "price": 23.43000030517578
   },
   {
    "date": "2026-12-16",
    "t": "FAST",
    "action": "ÇIKARILDI",
-   "reason": "çığır açıcı yeri: ASTS eklendi",
+   "reason": "araştırma seçimi yeri: ASTS eklendi",
    "price": 51.83000183105469
   },
   {
    "date": "2026-12-16",
    "t": "RKLB",
    "action": "EKLENDİ",
-   "reason": "çığır açıcı (araştırma seçimi): geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "reason": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
    "price": 56.91999816894531
   },
   {
    "date": "2026-12-16",
    "t": "APH",
    "action": "ÇIKARILDI",
-   "reason": "çığır açıcı yeri: RKLB eklendi",
+   "reason": "araştırma seçimi yeri: RKLB eklendi",
    "price": 72.75
   },
   {
@@ -1190,5 +1190,5 @@
    "price": 279.4700012207031
   }
  ],
- "last_eval": "2026-12-16"
+ "last_eval": "2026-12-08"
 }

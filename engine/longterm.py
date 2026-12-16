@@ -75,7 +75,7 @@ def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None
             M[t]=dict(added=today,price_add=r['price'],zones=[[round(x,2),lab] for x,lab in r['buys']],targets=tg[:4],stop=round(r['stop'],2),fs_add=r['fs'],fs2_add=_fs2(r),score=round(sc,1),
                       why=(f"temel skor v2 {_fs2(r):.0f} (ucuz + büyüyen)" if _fs2(r) is not None else f"temel skor {r['fs']:.0f}")+f", sınıf {r['cls']}"+(", fiyat alım kademesinde" if kademe_sart else ", trend sağlam; A1–A3 kademeli alım seviyeleri"))
             L['log'].insert(0,dict(date=today,t=t,action='EKLENDİ',reason=M[t]['why'],price=r['price']))
-        # sağlam hisse + ucuz yenilikçi + çığır açıcı yerleri (uzun_secim.py, sınama ve gerekçe orada): G1 (en yüksek fs2'li sağlam adaylar) G1_YER'e,
+        # sağlam hisse + ucuz yenilikçi + araştırma seçimi + robotik yerleri (uzun_secim.py, sınama ve gerekçe orada): G1 (en yüksek fs2'li sağlam adaylar) G1_YER'e,
         # G2 (KEY araştırmasının ileriye dönük tezleri, her temadan biri) G2_YER'e kadar eklenir; liste doluysa bu iki grupta olmayan en zayıf üye çıkar.
         # Trend/kademe şartı aranmaz; teyitli ayı formasyonu yine engeller.
         if hib:
@@ -85,19 +85,21 @@ def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None
                 ayi=lambda t:any(q.get('bull') is False and ('TAMAMLANDI' in q['name'] or 'KIRILDI' in q['name']) for q in R[t]['pats'])
                 ad1=sorted([t for t,o in O.items() if o.get('G1') and not ayi(t)],key=lambda t:-(O[t]['fs2'] or 0))
                 ad2=[t for t in US.g2_adaylar(R) if t in O and not ayi(t)]
+                ad5=[t for t in O if O[t].get('G5') and not ayi(t)]
                 ad4=sorted([t for t,o in O.items() if o.get('G4') and not ayi(t)],key=lambda t:-(O[t].get('ivme') or 0))
                 why={'G1':'sağlam hisse: kârlı, büyüyen, makul fiyatlı ve son 2 yılda piyasa düşerken az düştü',
-                     'G2':'çığır açıcı (araştırma seçimi): geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor',
-                     'G4':'ucuz yenilikçi: yenilikçi sektörde, satışlarına göre ucuz ve son çeyrekte hızlı büyüyor'}
-                for g,yer,ad in (('G1',US.G1_YER,ad1),('G4',US.G4_YER,ad4),('G2',US.G2_YER,ad2)):
+                     'G2':'araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor',
+                     'G4':'ucuz yenilikçi: yenilikçi sektörde, satışlarına göre ucuz ve son çeyrekte hızlı büyüyor',
+                     'G5':'robotik: yapay zekâ ajanlarının robot filolarını yönetmesinden fayda görmesi beklenen hisse (tahmin, sınanmadı)'}
+                for g,yer,ad in (('G1',US.G1_YER,ad1),('G4',US.G4_YER,ad4),('G2',US.G2_YER,ad2),('G5',US.ROBOT_YER,ad5)):
                   var=[t for t in M if (O.get(t) or {}).get(g)]
                   for t in [x for x in ad if x not in M][:max(0,yer-len(var))]:
                     if len(M)>=maxn:
                         def _sc(u):
                             f2=_fs2(R[u]) if u in R else None; return 0.6*(f2 if f2 is not None else (R[u].get('fs') or 0))+0.4*R[u]['tscore'] if u in R else -1
-                        zay=sorted([u for u in M if not any((O.get(u) or {}).get(x) for x in ('G1','G2','G4'))],key=_sc)
+                        zay=sorted([u for u in M if not any((O.get(u) or {}).get(x) for x in ('G1','G2','G4','G5'))],key=_sc)
                         if not zay: break
-                        u=zay[0]; L['log'].insert(0,dict(date=today,t=u,action='ÇIKARILDI',reason=f"{dict(G1='sağlam hisse',G2='çığır açıcı',G4='ucuz yenilikçi')[g]} yeri: {t} eklendi",price=R[u]['price'] if u in R else None)); del M[u]
+                        u=zay[0]; L['log'].insert(0,dict(date=today,t=u,action='ÇIKARILDI',reason=f"{dict(G1='sağlam hisse',G2='araştırma seçimi',G4='ucuz yenilikçi',G5='robotik')[g]} yeri: {t} eklendi",price=R[u]['price'] if u in R else None)); del M[u]
                     r=R[t]; e=EXT.get(t) or {}
                     tg=sorted(set([round(x,2) for x,_ in r['sells']]+([round(e['pt'],2)] if e.get('pt') else []))); tg=[x for x in tg if x>r['price']*1.03]
                     M[t]=dict(added=today,price_add=r['price'],zones=[[round(x,2),lab] for x,lab in r['buys']],targets=tg[:4],stop=round(r['stop'],2),fs_add=r.get('fs'),fs2_add=_fs2(r),score=None,why=why[g])
@@ -112,7 +114,7 @@ def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None
                     if u not in R: return -1
                     f2=_fs2(R[u]); return 0.6*(f2 if f2 is not None else (R[u].get('fs') or 0))+0.4*R[u]['tscore']
                 while len(M)>maxn:
-                    ad=[u for u in M if not any((O.get(u) or {}).get(x) for x in ('G1','G2','G4'))]
+                    ad=[u for u in M if not any((O.get(u) or {}).get(x) for x in ('G1','G2','G4','G5'))]
                     if not ad: break
                     say={s:sum(1 for v in M if sk(v)==s) for s in map(sk,ad)}
                     u=min(ad,key=lambda u:(-say[sk(u)],_sc2(u)))
