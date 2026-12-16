@@ -16,4 +16,4 @@ Bir satır = bir soru. Karar verilince satır silinir ve ilgili müdürlük dosy
 | 10 | Uzun vade çığır açıcı: geçmiş sınama yerine ileriye dönük tez (erdem 16 Ara, kendi isteği) | Uzun vade | KEY tezlerinden her temadan 1, 5 yer, risk cümlesiyle |
 | 11 | Uzun vade: ucuz yenilikçi (SanDisk tipi) grubu (erdem 16 Ara, kendi isteği) | Uzun vade | 5 yer; sınamada getiri aynı, düşüş −24 → −21 |
 | 12 | Uzun vade listesi 20 hisse, sektörler korunur, G1/G4/G2 4'er (erdem 16 Ara "biraz azalt"; #9 kartı bununla kapandı: hibrit) | Uzun vade | 20 (sınama %33,5 / −23,7) |
-- #13 (16 Ara 2026 19:30 UTC, erdem): "Yazılım şirketlerini değerlendirme, sadece siber güvenlik şirketlerini dahil et o kategoride." → uzun vade listesi, gruplar, Agresif ve günlük taramada yazılım (Yahoo 'Software - …') alınmaz, siber güvenlik alınır (uzun_secim.yazilim, SIBER). Çıkan: ZETA (uzun liste), HUBS, VIA (Agresif); giren: S (SentinelOne), ATEN (A10 Networks).
+| 13 | Uzun vade/Agresif/günlük tarama: yazılım şirketleri değerlendirilmez, siber güvenlik hariç (erdem 16 Ara 19:30 UTC) | Uzun vade | ZETA, HUBS, VIA çıktı; S, ATEN girdi |
