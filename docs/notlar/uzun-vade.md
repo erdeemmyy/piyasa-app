@@ -1,59 +1,34 @@
-# Uzun vade kolu (kol/uzun-vade)
+# Uzun vade kolu (kol/uzun-vade) · Motor Müdürlüğü
 
-İstek (erdem, 13 Ara 2026): teknik analizde 20–40 yıllık grafiklere de bakılsın; oralarda büyük çanak / fincan–kulp
-formasyonları oluyor (gümüş, INTC). Gerekirse grafikte mum dışında bakılan aralık gösterilsin.
-
-## Yapılanlar
-
-- **engine/uzun_vade.py** (yeni): Yahoo'dan haftalık mumlar en eski tarihten (`period=max`, ABD hisselerinde 1980'lere kadar),
-  aylığa çevrilir, log fiyatla 5–40 yıllık çanak ve fincan–kulp aranır. Kurallar dosyanın başında yazılı
-  (sol kenar ±24 ayın tepesi, sağ kenar ≥5 yıl sonra kenarın %12 yakınına dönüş, derinlik %35–92, U şekli r2 ≥ 0,30,
-  kulp log derinliğin ≤%80'i ve ≤36 ay / fincanın yarısı, kırılım aylık kapanış > kenar × 1,02, hedef = kenar + yükseklik).
-  `engine/formasyon.py` ve `canak.py` değiştirilmedi.
-- Çıktı: `docs/data/uzun/<T>.json` (aylık kapanış serisi + formasyonlar ve Türkçe açıklama) ve `docs/data/uzun/_liste.json`
-  (şu an güncel olanlar: oluşuyor ya da son 3 yılda kırılmış).
-- **Uygulama**: hisse detayındaki zaman dilimi çubuğuna **Uzun** düğmesi. Tüm geçmiş aylık kapanış çizgisi, log ölçek;
-  formasyonun incelendiği aralık mavi çizilir, kenar kesikli çizgi, hedef yeşil kesikli, dip / kırılım işaretli.
-  Üstte formasyonun açıklaması ve "bilgi amaçlıdır, AL sinyali değildir" notu. EN çevirisi var.
-
-### Sınama (614 sembol: izleme + tarama listesi + endeks, emtia)
-- Kullanıcının örnekleri: **INTC** 2000-08 → 2020-01 fincan, kulp dibi 2025-04, kırılım 2026-04, hedef 139,6 2026-06'da görüldü
-  (sonra kenarın altına döndü). **Gümüş (SLV ve SI=F)** 2011-04 → 2025-10 çanak, kırılım 2025-11, hedef 2026-01'de görüldü.
-  Gümüşün 1980 tepesi görülemiyor: Yahoo'da gümüş vadeli 2000'den, SLV 2006'dan başlıyor. Uygulamada gümüş = SLV.
-- Gözle kontrol: MSFT 1999–2017, NDX 2000–2016, CSCO 2000–2026, GLD 2011–2024, GE 2000–2025 doğru yakalanıyor.
-- 144 formasyon, 128 sembol. **Kırılım sonrası getiri aynı hisselerin herhangi bir ayından iyi değil**:
-  12 ay medyan %12,7 (taban %11,4), 24 ay %18,6 (taban %21,9), 36 ay %29,0 (taban %34,5). İlk kırılımların yarısı
-  hedefe ulaşmadan başarısız oldu (69 başarısız / 65 hedef). Bu yüzden **AL sinyali ya da puana katkı yok**, yalnızca bilgi.
-
-### 2. tur: tüm piyasada büyük kırılım taraması (erdem: "çok büyük kırılımlar için tarama da yap")
-- `uzun_vade.buyuk()`: tüm geçmişin en yüksek aylık tepesi en az 5 yıl önceyse ve aradaki düşüş ≥ %30 ise
-  **yeni kırılım** (son 12 ayda aylık kapanış zirve × 1,02 üstü ve fiyat hâlâ üstünde) ya da **kırılıma yakın** (zirvenin %10 altı içinde).
-- Evren: `all_syms.json` içindeki ETF olmayan tüm ABD hisseleri (~5.600) + SI=F, GC=F, HG=F, PL=F, CL=F, ^GSPC, ^NDX, ^DJI, ^RUT.
-  Elek: fiyat ≥ 2 $, son 13 haftada haftalık işlem ≥ 5 M$. Tüm piyasa ~5 dk (sınır `UV_DK`=8 dk; yetmezse en eski taranan önce, sırayla).
-  `engine/uzun_tarama.json` yalnızca tarih + bulgu işareti tutar (~130 KB); bulgusu olanlar her çalışmada yeniden indirilir.
-- Liste `docs/data/uzun/_liste.json`: gruplar yeni / yakın / son 3 yılda kırılıp tutan. Çanak/fincan için ilk kırılımı 3 yıldan eski
-  olanlar artık "güncel" sayılmıyor (2016'da kırılıp 2024'te yeniden kırılan bankalar listeyi dolduruyordu).
-- 13 Ara yerel deneme: 5.039 + 514 sembol tarandı, 77 sembol listede (43 yeni, 18 yakın, 16 son 3 yıl). Örnek: CSCO, EXEL, NTAP,
-  JCI 25–26 yıllık zirveyi aştı; GE 25 yıllık çanak; RDWR 27 yıllık zirveye %7, SPG 10 yıllık zirveye %1.
-- Sınama (614 sembol, 1985–2026, 271 kırılım): 12 ay medyan %12,8 (taban %11,5), 24 ay %20,4 (%22,2), 36 ay %29,6 (%35,1).
-  Üstünlük yok, yine **yalnızca bilgi**.
-- Uygulama: Uzun vade sekmesine **Büyük kırılım** alt sekmesi (`kirHTML`, `kirLoad`, LTG'ye 'kirilim'); satıra dokununca
-  hisse detayı Uzun grafikle açılır.
+## Durum (16 Ara 2026)
+- Uzun grafik (5–40 yıllık çanak/fincan-kulp, `engine/uzun_vade.py`) ve Büyük kırılım taraması main'de. Sınamada üstünlük yok → yalnız bilgi.
+- Yeni: uzun vade listesinde hisse grupları (`engine/uzun_secim.py`): Sağlam (G1), Değerinin altında (G3), Çığır açıcı (G2, araştırma seçimi),
+  her üyeye ne yapıyor / neden seçildi / son düşüş notu. `longterm.SECENEK='hibrit'`: mevcut fs2 kuralı + G1/G4/G2 4'er yer, toplam 20. Kullanıcı kararı bekliyor (KARARLAR #9).
+- Sınama: `engine/sinama_uzun/uzun_secim_sinama.ipynb` (512 hisse, 2011–2026, SEC'te o gün bilinen veri). Özet `uzun_secim.py` başında.
+  Liste düzeyinde hiçbir seçenek mevcut kuralı getiride geçmedi (12 ay evrene göre +8,2 → hibrit +7,3 puan); hibrit 2020'de −36 % (mevcut −39 %).
+- 16 Ara 2. istek (erdem): çığır açıcı geçmişle değil ileriye dönük tezle seçilsin. G2 = KEY araştırması (`key_pf.RESEARCH`) tezleri,
+  her temadan en yüksek ağırlıklı biri, `G2_YER=5` (şu an MU, RKLB, NTRA, GEV, KRMN); neden metninde tez + başlıca risk, "araştırma seçimi" etiketi.
+- %50 yıllık hedef sınaması (2011–2026, şişik evren): 25 hisse %31,4 (−24), 10 hisse %35,2 (−34), 5 hisse %38,8 (−39), momentum ilk 5 %39,5 (−55).
+  Hiçbir düzen %50'ye ulaşmadı; yoğunlaşma düşüşü hızla büyütüyor → liste 25'te kaldı.
+- 16 Ara 3. istek (erdem, "SanDisk gibi ucuz, çok yükselebilecek; biyotek, robotik"): G4 Ucuz yenilikçi = yenilikçi evren (KEY + claude_pf inov kovaları)
+  + F/S ucuz yarı + son çeyrek büyümesi ≥ %10, çeyrek ivmesine göre, `G4_YER=5`. Sınama: 12 ay +5,7 puan (+0,5 · +20,7); liste mevcut 15 + G1 5 + G4 5
+  %31,3/yıl, düşüş −21,2 (mevcut −24,2). Panelde Kasım 2026 adayları: LUNR, BMRN, NOVT, KTOS, ZBRA. app.js LTG_AD'a G4 eklendi.
+- 16 Ara 4. istek ("sayıyı biraz azalt, iyiler ve sektörler kalsın, tipleri ekle"): hibritte liste 20 (`longterm.LISTE_N`), G1/G4/G2 4'er yer,
+  ana kural bir sektörden en çok 3 ekler; fazlalık gruplarda olmayan en zayıftan (kalabalık sektör önce) çıkar. Sınama: 20 (12+4+4) %33,5/−23,7,
+  25 ana %31,4/−24,2; 12'ye inince en kötü yıl −17. Kart (KARARLAR #9) bu mesajla cevaplandı sayıldı: hibrit.
+- Eski ayrıntılar: `arsiv/uzun-vade.md`.
 
 ## Bekleyen işler
-- BIST ve kripto için uzun vade verisi yok (Uzun düğmesi orada "bir sonraki analizde gelecek" der). BIST'te Yahoo .IS
-  verisi ~2000'den; istenirse aynı modül `piyasa2.py` akışına eklenebilir.
-- Gümüşün 1980'den bugüne serisi için Yahoo dışı bir kaynak gerekir (LBMA / FRED artık vermiyor).
-- Tüm piyasa analiz süresinde yetişmeyen hisselerde (t/<T>.json yok) satıra dokununca "analiz listesinde değil" çıkar.
+- Sektör sınırı (3) sınanmadı (panelde sektör yok); canlıda ilk haftayı izle.
+- G1 adaylarının çoğu şu an enerji (DVN, CVX, EOG, AR): sektör yoğunlaşması sınanmadı.
+- BIST/kripto için uzun vade verisi ve grup yok.
+- Gümüşün 1980'den serisi için Yahoo dışı kaynak gerekir.
 
 ## Diğer kollara notlar
-- **Koordinatör**: Dokunduğum ortak dosyalar: `engine/run_all.sh` (mtf.py'den sonra 1 satır: `python uzun_vade.py ../docs/data`),
-  `docs/app.js` (TFS dizisine `['uv','Uzun','Long']`, setTF'de `if(k==='uv'){uvDraw(t);return}`, `uvDraw` işlevi `mapSpec`
-  açıklamasının hemen üstünde, chBtn'de `b.style.display=''`). APPV ve sw.js sürümünü artırmadım; yayında siz artırın.
-  Dal kol/koordinator (e31c423, APPV 67) üstüne kuruldu. Çalışma süresi: ~650 sembol haftalık indirme, 1–2 dk.
-- **Koordinatör (2. tur)**: `docs/app.js`: LTG dizisi, ltsub (ilk satırda `kirLoad()` + yeni alt sekme), render'da `view==='kirilim'`,
-  bind'de `[data-kr]`, `kirHTML/kirLoad` ltsub'ın üstünde. `engine/run_all.sh`: bot commit satırına `uzun_tarama.json`.
-  Piyasa iş akışına ~5–8 dk ekler. APPV/sw.js artırılmadı.
-- **Tasarım**: Uzun düğmesi ve açıklama kutusu mevcut `.tfb` / `.tfg` sınıflarını kullanıyor; görünümü istediğiniz gibi değiştirin.
-- **Algoritma**: Uzun vade kırılımı tek başına üstünlük vermedi (yukarıdaki sınama). Başka bir filtreyle (ör. SMA200, büyüme-trend)
-  birleşimi gece hipotezi olarak denenebilir; betik `/tmp`'deydi, `engine/uzun_vade.py` içindeki `tara()` yeterli.
+- **Direktör (ortak dosyalar)**: `engine/app_build.py` → `longterm.update(..., F=F, D=D)` ve ltm'ye `grup, aciklama, neden, dusus`;
+  `engine/run_all.sh` → bot commit'e `uzun_aciklama.json`; `docs/app.js` → `LTG_AD/ltGrup/ltBilgi`, ltRow'da grup satırı, detayda "Uzun vade planı" kartına
+  ltBilgi, liste açıklama notu (TR/EN). Önceki turlardan: Uzun zaman dilimi (`uvDraw`), Büyük kırılım alt sekmesi (`kirHTML`). APPV/sw.js artırılmadı.
+- **Motor-ABD (lider)**: `engine/longterm.py`'ye `SECENEK`, update'e `F, D` parametreleri, G1 yeri bloğu ve `uzun_secim.zenginlestir` çağrısı eklendi (16 Ara: G2 yeri de aynı blokta);
+  ekleme/çıkarma kuralların aynen duruyor. BIST çağrıları F/D vermediği için etkilenmez.
+- **Ürün/Tasarım**: grup etiketi `.tag` sınıfıyla altın renkte; açıklamalar `.note`. Görünümü değiştirebilirsiniz.
+- **Ar-Ge**: bilanço sonrası sert düşüş (temel sağlam) 12 ayda geri dönmüyor (714 olay, medyan −3,2 puan); ucuzsa +3,0. Gece hipotezi olarak izlenebilir.

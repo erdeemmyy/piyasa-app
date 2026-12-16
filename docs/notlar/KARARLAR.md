@@ -12,3 +12,7 @@ Bir satır = bir soru. Karar verilince satır silinir ve ilgili müdürlük dosy
 | 6 | Üyelik yolu: var olanı aç / onaylı / Cloudflare | Üyelik | Dal "onaylı" yolu uyguluyor |
 | 7 | `docs/market.js` silinsin mi (yüklenmiyor) | Tasarım | Sil |
 | 8 | Algoritma için zamanlanmış araştırma görevi kurulsun mu (haftada 1–2) | Direktör | Kur |
+| 9 | Uzun vade listesi hisse seçimi: mevcut + 5 sağlam / tamamen 3 grup / yalnız açıklama | Uzun vade | Mevcut + 5 sağlam (getiri ≈ aynı, 2020'de daha az düşüş) |
+| 10 | Uzun vade çığır açıcı: geçmiş sınama yerine ileriye dönük tez (erdem 16 Ara, kendi isteği) | Uzun vade | KEY tezlerinden her temadan 1, 5 yer, risk cümlesiyle |
+| 11 | Uzun vade: ucuz yenilikçi (SanDisk tipi) grubu (erdem 16 Ara, kendi isteği) | Uzun vade | 5 yer; sınamada getiri aynı, düşüş −24 → −21 |
+| 12 | Uzun vade listesi 20 hisse, sektörler korunur, G1/G4/G2 4'er (erdem 16 Ara "biraz azalt"; #9 kartı bununla kapandı: hibrit) | Uzun vade | 20 (sınama %33,5 / −23,7) |
