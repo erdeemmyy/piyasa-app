@@ -1,0 +1,144 @@
+"""Uzun vade / Agresif: para akışı, fon ve içeriden (yönetici/ortak) alım verisi — erdem 16 Ara 2026:
+"hikâyesi güzel olsun, paralar oraya doğru akmaya başlamış mı, fonlar ya da büyük şirket sahipleri alım yapmış mı bak".
+
+Kaynak: Yahoo quoteSummary (insiderTransactions = SEC Form 4 özetleri, institutionOwnership / fundOwnership = 13F ve fon
+bildirimleri, majorHoldersBreakdown) + günlük fiyat/hacim (yfinance) + funds.json (10 ünlü fonun 13F alımları).
+Bu bir BİLGİ katmanıdır, sınanmış bir alım kuralı değildir (geçmiş içeriden alım verisi tarih tarih elimizde yok).
+
+Ölçütler (her biri evet/hayır):
+  akış    : son 3 ayın günlük ortalama işlem hacmi ($) önceki 9 ayın ≥1,3 katı VE son 3 ayda hacmin ≥%55'i yükselen günlerde
+  fon     : en büyük 10 kurumsal sahipten en az 6'sı son bildirimde payını artırmış, ya da 10 ünlü fondan biri son 13F'te almış
+  içeriden: son 6 ayda en az bir yönetici/ortak borsadan kendi parasıyla almış (Form 4 "Purchase"; hediye, opsiyon, prim sayılmaz)
+"""
+import time, json, os
+
+QS = 'https://query2.finance.yahoo.com/v10/finance/quoteSummary/'
+MODS = 'insiderTransactions,institutionOwnership,fundOwnership,majorHoldersBreakdown'
+GUN6 = 183 * 86400
+
+
+def _r(x):
+    if isinstance(x, dict): x = x.get('raw')
+    try:
+        x = float(x); return x if x == x else None
+    except Exception: return None
+
+
+def _ozet(Y, t):
+    for dene in range(3):
+        try:
+            j = Y.get_raw_json(QS + t, params={'modules': MODS, 'formatted': 'false'})
+            res = ((j or {}).get('quoteSummary') or {}).get('result')
+            return res[0] if res else {}
+        except Exception as e:
+            if '404' in str(e): return {}
+            time.sleep(2 + 3 * dene)
+    return None
+
+
+def _icerden(q, simdi):
+    al, sat = [], []
+    for x in ((q.get('insiderTransactions') or {}).get('transactions') or []):
+        e = _r(x.get('startDate')) or 0
+        if e < simdi - GUN6: continue
+        tx = (x.get('transactionText') or '').lower()
+        v = _r(x.get('value')) or 0; ad = (x.get('filerName') or '').title(); unv = x.get('filerRelation') or ''
+        if tx.startswith('purchase'): al.append((v, ad, unv))
+        elif tx.startswith('sale'): sat.append(v)
+    al.sort(reverse=True)
+    return dict(al_n=len(al), al_usd=round(sum(a[0] for a in al)), al_kim=[dict(ad=a[1], rol=a[2], usd=round(a[0])) for a in al[:2]],
+                sat_n=len(sat), sat_usd=round(sum(sat)))
+
+
+def _kurum(q, mod):
+    L = ((q.get(mod) or {}).get('ownershipList') or [])[:10]
+    ch = [_r(x.get('pctChange')) for x in L]; ch = [c for c in ch if c is not None]
+    return dict(n=len(ch), art=sum(1 for c in ch if c > 0.02), azal=sum(1 for c in ch if c < -0.02),
+                ilk=[dict(ad=x.get('organization'), deg=round(100 * (_r(x.get('pctChange')) or 0))) for x in L[:3]])
+
+
+def _unlu(t, funds):
+    out = []
+    for k, v in (funds or {}).items():
+        if not isinstance(v, dict): continue
+        for b in v.get('buys') or []:
+            if b.get('t') == t: out.append(dict(fon=k, tur=b.get('kind'), usd=round(b.get('usd') or 0), donem=v.get('period')))
+    return out
+
+
+def _akis(df):
+    """df: tek hissenin günlük Close/Volume serisi (en az ~1 yıl)."""
+    try:
+        df = df.dropna()
+        if len(df) < 200: return None
+        dv = df['Close'] * df['Volume']; son = dv.iloc[-63:]; once = dv.iloc[-252:-63]
+        kat = float(son.mean() / once.mean()) if once.mean() > 0 else None
+        up = df['Close'].diff().iloc[-63:] > 0
+        pay = float(df['Volume'].iloc[-63:][up].sum() / df['Volume'].iloc[-63:].sum())
+        g3 = float(df['Close'].iloc[-1] / df['Close'].iloc[-64] - 1)
+        return dict(hacim_kat=round(kat, 2) if kat else None, yukari_pay=round(pay, 2), g3=round(100 * g3, 1))
+    except Exception:
+        return None
+
+
+def cek(tickers, funds_fn='funds.json'):
+    """{t: dict(akis, ic, kurum, fon, unlu, isaret=[...], n)}; hata olursa boş sözlük (uygulama bölümü gizler)."""
+    try:
+        import yfinance as yf
+        from yfinance.data import YfData
+    except Exception:
+        return {}
+    simdi = time.time(); Y = YfData()
+    try: funds = json.load(open(funds_fn)) if os.path.exists(funds_fn) else {}
+    except Exception: funds = {}
+    try:
+        H = yf.download(list(tickers) + ['SPY'], period='13mo', interval='1d', group_by='ticker', auto_adjust=True, progress=False, threads=True)
+    except Exception:
+        H = None
+    spy = _akis(H['SPY']) if H is not None and 'SPY' in H.columns.get_level_values(0) else None
+    out = {}
+    for t in tickers:
+        q = _ozet(Y, t)
+        if q is None: continue
+        a = _akis(H[t]) if H is not None and t in H.columns.get_level_values(0) else None
+        ic = _icerden(q, simdi); ku = _kurum(q, 'institutionOwnership'); fo = _kurum(q, 'fundOwnership'); un = _unlu(t, funds)
+        mh = q.get('majorHoldersBreakdown') or {}
+        isaret = []
+        if a and (a['hacim_kat'] or 0) >= 1.3 and a['yukari_pay'] >= 0.55: isaret.append('akis')
+        if (ku['n'] >= 6 and ku['art'] >= 6) or any(u['tur'] in ('yeni', 'arttırdı', 'artırdı') for u in un): isaret.append('fon')
+        if ic['al_n'] >= 1: isaret.append('ic')
+        out[t] = dict(akis=a, spy_g3=spy and spy['g3'], ic=ic, kurum=ku, fon=fo, unlu=un,
+                      kurum_pay=_r(mh.get('institutionsPercentHeld')), ic_pay=_r(mh.get('insidersPercentHeld')),
+                      isaret=isaret, n=len(isaret))
+        time.sleep(0.3)
+    return out
+
+
+def metin(d, en=False):
+    """Kısa tek satır: uygulamada hisse notunun altında."""
+    if not d: return ''
+    p = []
+    a = d.get('akis')
+    if a and a.get('hacim_kat'):
+        k = f"{a['hacim_kat']:.1f}".replace('.', ',') if not en else f"{a['hacim_kat']:.1f}"
+        p.append((f"volume {k}x (3m vs prior 9m), {round(a['yukari_pay'] * 100)}% on up days" if en else
+                  f"hacim {k} kat (3 ay / önceki 9 ay), yükselen günlerin hacim payı %{round(a['yukari_pay'] * 100)}"))
+    ku = d.get('kurum') or {}
+    if ku.get('n'):
+        p.append(f"top {ku['n']} institutions: {ku['art']} added, {ku['azal']} cut" if en else f"en büyük {ku['n']} kurum: {ku['art']} artırdı, {ku['azal']} azalttı")
+    for u in (d.get('unlu') or [])[:2]:
+        p.append(f"{u['fon']} {('bought' if en else u['tur'])} (13F)")
+    ic = d.get('ic') or {}
+    if ic.get('al_n'):
+        usd = ic['al_usd']; s = f"{usd / 1e6:.1f}M$" if usd >= 1e6 else f"{round(usd / 1e3)}K$"
+        p.append(f"insider buys 6m: {ic['al_n']} ({s})" if en else f"içeriden alım 6 ay: {ic['al_n']} ({s.replace('.', ',')})")
+    elif ic.get('sat_n'):
+        p.append(f"insiders: no buys, {ic['sat_n']} sales in 6m" if en else f"içeriden: alım yok, 6 ayda {ic['sat_n']} satış")
+    return ' · '.join(p)
+
+
+if __name__ == '__main__':
+    import sys
+    T = sys.argv[1:] or ['AMKR', 'ONTO']
+    R = cek(T)
+    for t, d in R.items(): print(t, d['isaret'], '|', metin(d))

@@ -103,7 +103,7 @@ TEMA_AZAMI = 2                        # araştırma seçiminde bir temadan en ç
 # KEY araştırması dışındaki yenilik evreninden, fiyat/satışı düşük ya da büyümesine göre ucuz ve başarırsa birkaç kat getirebilecek hisseler.
 # Seçim ve tahmin Claude'un (16 Ara 2026, Kasım 2026 SEC verisi: F/S, gelir büyümesi). Uzun vade listesine girmez, ayrı bölümde gösterilir.
 #   t: (sektör, ne yapıyor, kritik iş, başarı olasılığı, başarıda 3-5 yıllık kat, başarısızlıkta kat)
-AGR_SEKTOR = [('biyotek', 'Biyoteknoloji'), ('robot', 'Robotik ve otonom'), ('uzay', 'Uzay'), ('ai', 'Yapay zekâ altyapısı'), ('enerji', 'Enerji ve savunma'), ('dalga', 'Sıradaki dalga (öngörü)')]
+AGR_SEKTOR = [('biyotek', 'Biyoteknoloji'), ('robot', 'Robotik ve otonom'), ('uzay', 'Uzay'), ('ai', 'Yapay zekâ altyapısı'), ('enerji', 'Enerji ve savunma'), ('dalga', 'Sıradaki dalga (öngörü)'), ('kucuk', 'Küçük şirketler (para girişi)')]
 AGRESIF = {
  # Sıradaki dalga (erdem 16 Ara 19:13: "dünya nereye gidiyor, SNDK/MU/NBIS/MRVL/AAOI gibi sıradakini bul"): bellekten sonra darboğaz paketleme,
  # alt taban (substrat), optik bağlantı ve test olarak görülüyor (IDC, Deloitte 2027, Morgan Stanley 2027 görünümü); yazılım "yapay zekâyı kullananlar" aşaması.
@@ -142,9 +142,23 @@ AGRESIF = {
  'FN': ('ai', 'Fabrinet: yapay zekâ veri merkezleri için optik bağlantı modülü üretimi.', 'yüksek hızlı optik modül talebinin sürmesi', 0.60, 2.3, 0.55),
  'VST': ('enerji', 'Vistra: nükleer ve gaz santralleri; veri merkezlerine elektrik satışı.', 'veri merkezlerine uzun vadeli elektrik sözleşmeleri', 0.60, 2.2, 0.6),
  'ATRO': ('enerji', 'Astronics: uçak içi güç, aydınlatma ve test sistemleri; savunma ve sivil havacılık.', 'havacılık üretim artışı ve savunma test programları', 0.55, 2.3, 0.6),
+ # Küçük şirketler (erdem 16 Ara 19:16-19:17: "gerçek bir fon yönetiyormuşsun gibi, tek alana yönelme, küçük şirketlere de yatır;
+ # hikâyesi güzel olsun, para akmaya başlamış mı, fonlar/şirket sahipleri alım yapmış mı bak"). Tarama: ABD, piyasa değeri 0,3-8 milyar $,
+ # son çeyrek gelir büyümesi >%20, yıllık gelir >50 M$ → 575 aday; uzun_akis ile içeriden alım (Form 4 Purchase, 6 ay), en büyük 10 kurumun
+ # payını artırması ve hacim akışı; ≥2 işaretli 131 hisseden hikâyesi ve değerlemesi iyi olanlar, bir alandan en çok 2. Tahminler Claude'un, sınanmadı.
+ 'TTMI': ('kucuk', 'TTM Technologies: yapay zekâ sunucuları için baskılı devre kartı ve alt taban, savunma için radar/RF parçaları.', 'yapay zekâ devre kartı ve savunma siparişlerinin sürmesi; CEO dahil yöneticiler son 6 ayda 7 kez, ~4 milyon $ hisse aldı, ileriye dönük F/K ~8', 0.60, 2.4, 0.6),
+ 'FPS': ('kucuk', 'Forgent Power Solutions: veri merkezleri ve şebeke için elektrik dağıtım ekipmanı (trafo, pano).', 'veri merkezi elektrik darboğazının sürmesi; CEO ve yönetici aldı, en büyük 10 kurumun 10\'u payını artırdı, ileriye dönük F/K ~11', 0.60, 2.3, 0.55),
+ 'SEI': ('kucuk', 'Solaris Energy Infrastructure: veri merkezlerine sahada elektrik üreten modüler santral kiralama (eskiden petrol sahası ekipmanı).', 'veri merkezi güç sözleşmelerinin büyümesi (gelir yıllık ~2 katı); 6 ayda 10 içeriden alım', 0.55, 2.2, 0.5),
+ 'VIA': ('kucuk', 'Via Transportation: şehirler ve okullar için toplu taşıma planlama ve talebe göre servis yazılımı.', 'belediye sözleşmelerinin yayılıp kâra geçmesi; hacim 2 kat, yönetici alımı, kurumlar ekliyor', 0.50, 2.5, 0.5),
+ 'SENS': ('kucuk', 'Senseonics: deri altına takılan, 1 yıl dayanan sürekli şeker ölçüm cihazı (Eversense 365).', 'yeni nesil (Gemini) cihazın onayı ve satışın hızlanması; küçük ve zarar eden şirket, ikili sonuç', 0.35, 4.0, 0.3),
+ 'LEGN': ('kucuk', 'Legend Biotech: miyelom için CAR-T hücre tedavisi Carvykti (J&J ortaklığı).', 'Carvykti satışının erken tedavi basamaklarına yayılması ve kârlılık; CEO hisse aldı', 0.55, 2.4, 0.6),
+ 'UUUU': ('kucuk', 'Energy Fuels: ABD\'nin önde gelen uranyum ve nadir toprak elementi işleyicisi.', 'nükleer talebi ve ABD\'nin Çin dışı nadir toprak tedarik zinciri; CEO ~1 milyon $ hisse aldı', 0.45, 3.0, 0.45),
+ 'INOD': ('kucuk', 'Innodata: büyük yapay zekâ şirketleri için eğitim verisi ve model değerlendirme hizmeti.', 'büyük müşterilerin harcamasının sürmesi ve yeni müşteriler; hisse 3 ayda yarıya düştü, yönetici aldı', 0.45, 3.0, 0.45),
+ 'KGS': ('kucuk', 'Kodiak Gas Services: doğalgaz boru hatları için sıkıştırma (kompresör) altyapısı ve sahada elektrik üretimi.', 'doğalgazla elektrik talebinin (veri merkezleri) artması; yöneticiler aldı, en büyük 10 kurumun 8\'i ekledi', 0.60, 1.8, 0.7),
+ 'HHH': ('kucuk', 'Howard Hughes Holdings: Bill Ackman kontrolünde; planlı şehir arazileri, sigorta şirketi alımıyla "küçük Berkshire" dönüşümü.', 'Ackman\'ın holding modelinin değer yaratması; üst yönetici 1,6 milyon $ hisse aldı, hacim 1,8 kat', 0.60, 1.8, 0.75),
 }
 
-AGR_SEKTOR_EN = dict(biyotek='Biotechnology', robot='Robotics and autonomy', uzay='Space', ai='AI infrastructure', enerji='Energy and defense', dalga='Next wave (forecast)')
+AGR_SEKTOR_EN = dict(biyotek='Biotechnology', robot='Robotics and autonomy', uzay='Space', ai='AI infrastructure', enerji='Energy and defense', dalga='Next wave (forecast)', kucuk='Small caps (money flowing in)')
 AGRESIF_EN = {   # t: (what it does, key milestone)
  'AMKR': ('Amkor: chip packaging and test; the largest US company in advanced packaging of AI chips.', 'advanced packaging (interposer) capacity multiplying on NVIDIA orders; the packaging bottleneck lasting through 2027-28'),
  'ONTO': ('Onto Innovation: metrology/inspection tools for advanced and panel-level packaging.', 'panel-level packaging entering volume production (management expects that revenue to more than double in 2026)'),
@@ -181,6 +195,16 @@ AGRESIF_EN = {   # t: (what it does, key milestone)
  'RCAT': ('Red Cat: reconnaissance drones for the US Army (Black Widow).', 'serial deliveries in the Army short-range reconnaissance drone program'),
  'VST': ('Vistra: nuclear and gas plants; sells power to data centers.', 'long-term power contracts with data centers'),
  'ATRO': ('Astronics: aircraft power, lighting and test systems for defense and civil aviation.', 'rising aircraft production and defense test programs'),
+ 'TTMI': ('TTM Technologies: printed circuit boards and substrates for AI servers, radar/RF parts for defense.', 'AI board and defense orders continuing; insiders incl. the CEO bought 7 times (~$4M) in 6 months, forward P/E ~8'),
+ 'FPS': ('Forgent Power Solutions: electrical distribution equipment (transformers, switchgear) for data centers and the grid.', 'the data-center power bottleneck lasting; CEO and a director bought, all top 10 institutions added, forward P/E ~11'),
+ 'SEI': ('Solaris Energy Infrastructure: rents modular on-site power plants to data centers (formerly oilfield equipment).', 'data-center power contracts growing (revenue ~2x a year); 10 insider buys in 6 months'),
+ 'VIA': ('Via Transportation: transit planning and on-demand service software for cities and schools.', 'city contracts spreading and turning profitable; volume 2x, director buys, institutions adding'),
+ 'SENS': ('Senseonics: implanted continuous glucose monitor that lasts a year (Eversense 365).', 'approval of the next-gen (Gemini) device and faster sales; small, loss-making, binary outcome'),
+ 'LEGN': ('Legend Biotech: CAR-T cell therapy Carvykti for myeloma (with J&J).', 'Carvykti moving into earlier lines and profitability; CEO bought shares'),
+ 'UUUU': ('Energy Fuels: a leading US uranium and rare-earth processor.', 'nuclear demand and the US non-China rare-earth supply chain; CEO bought ~$1M of stock'),
+ 'INOD': ('Innodata: training data and model evaluation for large AI companies.', 'big customers keep spending and new ones join; stock halved in 3 months, a director bought'),
+ 'KGS': ('Kodiak Gas Services: gas compression infrastructure for pipelines and on-site power.', 'gas-fired power demand (data centers) rising; directors bought, 8 of top 10 institutions added'),
+ 'HHH': ('Howard Hughes Holdings: controlled by Bill Ackman; master-planned land, becoming a "mini Berkshire" via an insurance acquisition.', 'Ackman\'s holding-company model creating value; a top officer bought $1.6M, volume 1.8x'),
 }
 TAHMIN_EN = {
  'RKLB': 'the Neutron rocket flying and entering the medium-lift launch market', 'ASTS': 'its direct-to-phone satellite network being built and turning into carrier revenue',
@@ -236,6 +260,14 @@ def agresif(R, F=None):
                         ps=_n(d.get('ps')), yoy=_n(d.get('yoy')), qyoy=qyoy, ust200=bool(r.get('s200') and r.get('price') and r['price'] >= r['s200']),
                         mtf=(r.get('ts') or {}).get('mtf'),
                         ne_en=(AGRESIF_EN.get(t) or (None, None))[0], isi_en=(AGRESIF_EN.get(t) or (None, None))[1]))
+    try:   # para akışı / fon / içeriden alım (bilgi; sınanmadı) — uzun_akis.py
+        import uzun_akis as UA
+        AK = UA.cek([x['t'] for x in out])
+    except Exception as e:
+        print('uzun_akis alınamadı:', e); AK = {}
+    for x in out:
+        d = AK.get(x['t'])
+        if d: x.update(akis=d['isaret'], akis_tr=UA.metin(d), akis_en=UA.metin(d, en=True))
     sira = [k for k, _ in AGR_SEKTOR]
     out.sort(key=lambda x: (sira.index(x['sektor']), -x['bek']))
     for x in out:
