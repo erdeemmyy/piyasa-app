@@ -24,6 +24,8 @@
   tahmin; Uzun vade sekmesinde ayrı "Agresif" alt sekmesi (listeye girmez). Tahmindir, sınanmadı.
   Aynı gün 25'e çıktı (+AXSM SRPT AUR GXO PL VSAT CLS FN VST ATRO). Tüm tez/açıklama metinleri TR/EN (AGRESIF_EN, TAHMIN_EN, neden_en,
   aciklama_en, dusus_en; KEY tez/risk gtx ile TR→EN önbellekli); app.js ltBilgi/agHTML/LTG_AD dil seçimine göre.
+- 16 Ara 7. istek: sektöre basınca o bölüme git: Uzun vade listesi sektöre göre gruplu (ltSektor, ltm'ye sector), Agresif ve KEY portföyünde
+  sektör/tema çipleri; `data-jump` → scrollIntoView.
 - Eski ayrıntılar: `arsiv/uzun-vade.md`.
 
 ## Bekleyen işler
