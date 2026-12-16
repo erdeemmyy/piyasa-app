@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 161 · Agresif 25
+- Agresif hisseleri likidite filtresinden muaf (21→25, sonraki tam analizde), açıklaması olmayan hisseye yedek açıklama, uzun vade alt sekme adları İngilizce. Uzun vade 5df5ad8.
+
 ## 160 · Portföy Çevirisi
 - Portföy İngilizce: fiyat alarmı ve pozisyon formunda kalan Türkçe etiketler (Stock, Price, Why did you buy?). Portföy 0f5ecd9.
 
