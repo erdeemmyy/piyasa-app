@@ -133,13 +133,6 @@
   "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
  },
  {
-  "id": "PIP_SABIT_DEGIL:.github/workflows/saatlik.yml",
-  "kod": "PIP_SABIT_DEGIL",
-  "onem": "DÜŞÜK",
-  "yer": ".github/workflows/saatlik.yml",
-  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
- },
- {
   "id": "PIP_SABIT_DEGIL:.github/workflows/sinama-abd.yml",
   "kod": "PIP_SABIT_DEGIL",
   "onem": "DÜŞÜK",
