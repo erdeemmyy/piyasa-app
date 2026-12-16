@@ -373,6 +373,16 @@ def _cevir(metin):
     except Exception:
         return None
 
+# Veri kaynağında şirket tanımı olmayan hisseler için elle yazılmış açıklama (TR, EN)
+ELLE = {
+ 'ACAD': ('Acadia Pharmaceuticals: beyin ve sinir sistemi hastalıkları için ilaçlar; Parkinson psikozu ilacı Nuplazid ve Rett sendromu ilacı Daybue.',
+          'Acadia Pharmaceuticals: drugs for brain and nervous system disorders; Nuplazid for Parkinson\'s psychosis and Daybue for Rett syndrome.'),
+}
+
+def _ad(t, profil):
+    p = (profil or {}).get(t) or {}
+    return p.get('ad') or t
+
 def aciklama(t, cache, profil):
     """Ne yapıyor: KEY araştırmasındaki Türkçe tanım; yoksa şirket profilinin ilk iki cümlesi Türkçeye çevrilir (önbellekli)."""
     try:
@@ -381,8 +391,10 @@ def aciklama(t, cache, profil):
     except Exception: pass
     c = cache.get(t)
     if c and c.get('tr'): return c['tr']
+    if t in ELLE: return ELLE[t][0]
+    if t in AGRESIF: return AGRESIF[t][1]
     p = (profil or {}).get(t) or {}; oz = p.get('oz')
-    if not oz: return None
+    if not oz: return f"{_ad(t, profil)}: şirket tanımı veri kaynağında yok."
     iki = ' '.join(re.split(r'(?<=[.!?])\s+', oz.strip())[:2])[:500]
     tr = _cevir(iki)
     cache[t] = dict(tr=tr or None, en=iki)
@@ -390,8 +402,10 @@ def aciklama(t, cache, profil):
 
 def aciklama_en(t, cache, profil):
     """What it does, in English: first two sentences of the company profile; else KEY's Turkish text translated (cached)."""
+    if t in ELLE: return ELLE[t][1]
     c = cache.get(t) or {}
     if c.get('en'): return c['en']
+    if t in AGRESIF_EN: return AGRESIF_EN[t][0]
     p = (profil or {}).get(t) or {}; oz = p.get('oz')
     if oz:
         iki = ' '.join(re.split(r'(?<=[.!?])\s+', oz.strip())[:2])[:500]; cache.setdefault(t, {})['en'] = iki; return iki
@@ -400,7 +414,8 @@ def aciklama_en(t, cache, profil):
         e = _ceviri(v[2], 'tr', 'en')
         if e: cache.setdefault(t, {})['en'] = e
         return e
-    return None
+    return f"{_ad(t, profil)}: no company description in the data source."
+
 
 def zenginlestir(M, R, F, D):
     """longterm üyelerine grup, ne yapıyor, neden ve düşüş notu ekler (her çalışmada güncellenir)."""

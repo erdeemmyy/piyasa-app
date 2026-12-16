@@ -26,6 +26,8 @@
   aciklama_en, dusus_en; KEY tez/risk gtx ile TR→EN önbellekli); app.js ltBilgi/agHTML/LTG_AD dil seçimine göre.
 - 16 Ara 7. istek: sektöre basınca o bölüme git: Uzun vade listesi sektöre göre gruplu (ltSektor, ltm'ye sector), Agresif ve KEY portföyünde
   sektör/tema çipleri; `data-jump` → scrollIntoView.
+- Canlı düzeltme (156/157 sonrası): Agresif 21/25 → likidite filtresi (run_an: 20M$/gün) 4 hisseyi eliyordu; `wl_list.KEYPF`'e AGRESIF eklendi (muaf).
+  ACAD'ın Yahoo profili boş → `uzun_secim.ELLE` + ad fallback. Alt sekme adları EN (ltsub).
 - Eski ayrıntılar: `arsiv/uzun-vade.md`.
 
 ## Bekleyen işler
@@ -36,7 +38,7 @@
 - Gümüşün 1980'den serisi için Yahoo dışı kaynak gerekir.
 
 ## Diğer kollara notlar
-- **Direktör (ortak dosyalar)**: `engine/app_build.py` → `longterm.update(..., F=F, D=D)` ve ltm'ye `grup, aciklama, neden, dusus`;
+- **Direktör (ortak dosyalar)**: 16 Ara `engine/wl_list.py` KEYPF'e uzun_secim.AGRESIF (likidite muafiyeti). `engine/app_build.py` → `longterm.update(..., F=F, D=D)` ve ltm'ye `grup, aciklama, neden, dusus`;
   `engine/run_all.sh` → bot commit'e `uzun_aciklama.json`; `docs/app.js` → `LTG_AD/ltGrup/ltBilgi`, ltRow'da grup satırı, detayda "Uzun vade planı" kartına
   ltBilgi, liste açıklama notu (TR/EN); 16 Ara: app_build summary.longterm.agresif, app.js agHTML + LTG 'agresif' alt sekmesi. Önceki turlardan: Uzun zaman dilimi (`uvDraw`), Büyük kırılım alt sekmesi (`kirHTML`). APPV/sw.js artırılmadı.
 - **Motor-ABD (lider)**: `engine/longterm.py`'ye `SECENEK`, update'e `F, D` parametreleri, G1 yeri bloğu ve `uzun_secim.zenginlestir` çağrısı eklendi (16 Ara: G2 yeri de aynı blokta);
