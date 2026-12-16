@@ -216,12 +216,12 @@ function stockRow(t,opt={}){const r=ALL[t];if(!r)return'';const p=price(t),B=S?b
   return `<div class="row ${rowCls(r)}" data-t="${esc(t)}"><div class="tk"><b>${esc(r.name?r.name.split(' (')[0]:t)}</b>${tags(r)}<small>${esc(opt.sub||clsT(r.cls))}</small><small>${arrows(r.mtf)}</small></div>
   <div class="mid"><div class="act">${rz(a)}</div></div><div class="px"><b>${fmt(p)}</b><small>${pct(ch)}</small></div><div class="why full nopad">${esc(why)}</div></div>`}
 // uzun vade: grup, ne yapıyor, neden seçildi, düşüş notu (kol/uzun-vade, engine/uzun_secim.py)
-const LTG_AD={G1:'Sağlam',G3:'Değerinin altında',G2:'Çığır açıcı'};
+const LTG_AD={G1:'Sağlam',G3:'Değerinin altında',G2:'Çığır açıcı',G4:'Ucuz yenilikçi'};
 function ltGrup(m){return (m.grup||[]).map(g=>`<span class="tag" style="color:var(--gold);border-color:var(--gold)">${LTG_AD[g]||g}</span>`).join('')}
 function ltBilgi(m){return `${(m.grup||[]).length?`<div style="margin:6px 0">${ltGrup(m)}</div>`:''}${m.aciklama?`<div class="note"><b>Ne yapıyor:</b> ${esc(m.aciklama)}</div>`:''}${m.neden?`<div class="note"><b>Neden seçildi:</b> ${esc(m.neden)}</div>`:''}${m.dusus?`<div class="note" style="color:var(--o)"><b>Son düşüş:</b> ${esc(m.dusus)}</div>`:''}`}
 function ltRow(m){const p=price(m.t,m.close),[a,why,c]=ltStatus(m,p),up=m.targets.length?(m.targets.at(-1)/p-1)*100:null;
   return `<div class="row ${rowCls(m)}" data-lt="${esc(m.t)}"><div class="puan" style="color:var(--gold)" title="Temel skor (makul fiyatlı büyüme, 0–100)">${(m.fs2??m.fs)==null?'—':Math.round(m.fs2??m.fs)}</div>
-  <div class="tk"><b>${esc(m.t)}</b>${tags(m)}<small>eklendi ${m.added.split('-').reverse().slice(0,2).join('.')}</small>${(m.grup||[]).length?`<small style="color:var(--gold)">${(m.grup||[]).map(g=>LTG_AD[g]).join(' · ')}</small>`:''}<small>${arrows(m.mtf)}</small></div>
+  <div class="tk"><b>${esc(m.t)}</b>${tags(m)}<small>eklendi ${m.added.split('-').reverse().slice(0,2).join('.')}</small>${(m.grup||[]).length?`<small style="color:var(--gold)">${(m.grup||[]).map(g=>LTG_AD[g]||g).join(' · ')}</small>`:''}<small>${arrows(m.mtf)}</small></div>
   <div class="mid"><div class="act">${rz(a)}</div>
 </div>
   <div class="px"><b>${fmt(p)}</b><small>${pct((p/m.close-1)*100)}</small></div>

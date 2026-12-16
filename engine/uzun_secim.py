@@ -26,12 +26,19 @@ izleme+tarama listesi → hayatta kalma yanlılığı, mutlak getiriler şişik)
      mevcut 25 hisse %31,4/yıl (en büyük düşüş −24) · 15 hisse %32,7 (−31) · 10 hisse %35,2 (−34) · 5 hisse %38,8 (−39);
      fs2 içinde momentum ilk 5 %39,5 (−55); 25 içinde 8 çığır açıcı %29,2 (−30); yalnız çığır açıcı 10 %27,5 (−53).
      Hiçbir düzen %50'ye ulaşmadı; yoğunlaştıkça getiri birkaç puan artıyor, düşüş hızla büyüyor. 2026'da yoğun listeler eksi (5 hisse −%20).
+16 Ara 2026 (3. istek, erdem): "Değerlemesi düşük, ilerde çok yüksek getiri sağlayabilecek, SanDisk gibi; biyoteknoloji, robotik…"
+  G4 UCUZ YENİLİKÇİ: yenilikçi sektör evreni (tema_evreni) + F/S evrenin ucuz yarısında + son çeyrek gelir büyümesi ≥ %10, çeyrek ivmesine göre sıralı.
+     12 ay medyan fark +5,7 puan (2011-18 +0,5 · 2019-26 +20,7), ayların %62'si artıda, ayda ~4 hisse. Yalnız ilk 10: %38,7/yıl, düşüş −41.
+     Liste: mevcut 15 + 5 G1 + 5 G4 → %31,3/yıl, en büyük düşüş −21,2 (mevcut 25: %31,4 / −24,2; mevcut + 5 G1: %31,1 / −23,3).
+     Denenen diğer "SanDisk profili" (ucuz + çeyrek ivmesi + brüt marj artışı) dönemler arasında tutarsız (2011-18 −8, 2019-26 +33) → alınmadı.
+     Uyarı: yenilikçi evren bugünün bilgisiyle seçildi (geriye bakış yanlılığı), fark iyimser olabilir.
 Bu modül seçim kuralını değiştirmez; longterm.update hangi seçeneğin uygulanacağını SECENEK ile alır (kullanıcı kararı)."""
 import json, os, re, numpy as np, pandas as pd
 
 TEMA_FN = 'uzun_aciklama.json'        # Türkçe şirket açıklaması önbelleği {t: {'tr': ..., 'kaynak': ...}}
 G1_YER = 5                            # mevcut + 5 sağlam seçeneğinde G1'e ayrılan yer
 G2_YER = 5                            # çığır açıcı (araştırma seçimi) yeri: KEY tezlerinden her temadan biri
+G4_YER = 5                            # ucuz yenilikçi (SanDisk tipi) yeri: yenilikçi sektör + F/S ucuz yarıda + son çeyrek büyümesi ≥ %10
 
 def _n(v):
     try: v = float(v)
@@ -42,6 +49,16 @@ def arastirma():
     try:
         import key_pf; return key_pf.RESEARCH
     except Exception: return {}
+
+def tema_evreni():
+    """Yenilikçi sektör evreni: KEY araştırması + Claude portföyünün yenilik (uzay, biyotek, robotik, yapay zekâ, enerji) kovaları."""
+    T = set(arastirma())
+    try:
+        import claude_pf
+        for k, ad, n, tur, ev in claude_pf.BUCKETS:
+            if tur == 'inov': T |= set(ev.split())
+    except Exception: pass
+    return T
 
 def g2_adaylar(R):
     """İleriye dönük tez seçimi: KEY araştırmasından ağırlık sırasıyla, her temadan bir hisse (çeşitlilik), G2_YER kadar."""
@@ -66,8 +83,9 @@ def dusus_yakalama(D, gun=504):
 def ozellik(R, F, D):
     """Her ABD hissesi için grup koşulları ve sayılar. {t: dict}"""
     RS = arastirma()
-    T = [t for t, r in R.items() if (r.get('src') in ('izleme', 'tarama') or t in RS) and isinstance(r.get('fd'), dict)]
-    dc = dusus_yakalama(D); tema = set(RS); rows = {}
+    tema = tema_evreni()
+    T = [t for t, r in R.items() if (r.get('src') in ('izleme', 'tarama') or t in tema) and isinstance(r.get('fd'), dict)]
+    dc = dusus_yakalama(D); rows = {}
     for t in T:
         r = R[t]; d = r['fd']; f = F.get(t) or {}; Q = f.get('Q')
         rev = _n(f.get('rev_ttm')); fcfm = _n(f.get('fcf_ttm')) / rev * 100 if rev and rev > 0 else np.nan
@@ -79,7 +97,7 @@ def ozellik(R, F, D):
         eq = _n(f.get('equity')); debt = _n(f.get('debt'))
         rows[t] = dict(fs2=_n(r.get('fs2')), yoy=_n(d.get('yoy')), yoy_y=yoy_y, qyoy=qyoy, nm=_n(d.get('nm')), fcfm=fcfm, gm=gm, gm0=gm0,
                        netcash=_n(d.get('netcash')), de=debt / eq if eq and eq > 0 and debt == debt else np.nan, ps=_n(d.get('ps')), dc=dc.get(t, np.nan),
-                       tema=t in tema)
+                       tema=t in tema, arastirma=t in RS)
     X = pd.DataFrame(rows).T.apply(pd.to_numeric, errors='coerce') if rows else pd.DataFrame()
     if X.empty: return {}
     X['ps_pct'] = X.ps.rank(pct=True, ascending=False); X['dc_pct'] = X.dc.rank(pct=True)
@@ -88,15 +106,18 @@ def ozellik(R, F, D):
     X['temel_saglam'] = (b >= 0) & (X.qyoy.fillna(b) >= 0) & ((X.gm - X.gm0).fillna(0) >= -3) & ((X.nm >= 0) | (X.fcfm >= 0))
     X['G1'] = (X.fs2 >= 70) & X.kalite & (X.dc_pct <= 0.5)
     X['G3'] = (X.ps_pct >= 0.7) & X.temel_saglam & (b >= 10)
-    X['G2'] = X.tema.astype(bool)          # ileriye dönük tez (araştırma); geçmiş filtresi yok
+    X['G2'] = X.arastirma.astype(bool)     # ileriye dönük tez (araştırma); geçmiş filtresi yok
+    X['ivme'] = X.qyoy - b
+    X['G4'] = X.tema.astype(bool) & (X.ps_pct >= 0.5) & (X.qyoy >= 10)   # ucuz yenilikçi (SanDisk tipi)
     return {t: {k: (None if (isinstance(v, float) and not np.isfinite(v)) else (bool(v) if isinstance(v, (bool, np.bool_)) else (float(v) if isinstance(v, (int, float, np.floating)) else v)))
                 for k, v in row.items()} for t, row in X.iterrows()}
 
-GRUP_AD = dict(G1='Sağlam, düşüşte az düşen', G3='Değerinin altında, temeli sağlam', G2='Çığır açıcı (araştırma seçimi)', FS='Makul fiyatlı büyüme')
+GRUP_AD = dict(G1='Sağlam, düşüşte az düşen', G3='Değerinin altında, temeli sağlam', G2='Çığır açıcı (araştırma seçimi)', G4='Ucuz yenilikçi', FS='Makul fiyatlı büyüme')
 GRUP_KANIT = dict(
     G1='Geçmişte bu gruptaki hisseler 2018, 2020, 2022 ve 2025 düşüşlerinin dördünde de endeksten az düştü; sonraki toparlanmada geride kalabilir.',
     G3='Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70\'inde artıdaydı.',
     G2='Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.',
+    G4='Yenilikçi sektörde (biyoteknoloji, robotik, uzay, yapay zekâ, enerji) fiyatı satışlarına göre ucuz ve son çeyrekte hızlı büyüyen hisse. Geçmişte (2011–2026) bu hisseler sonraki 12 ayda evren medyanını ortalama 5,7 puan geçti (ayların %62\'si); her yükselen hisse SanDisk gibi olmaz.',
     FS='Ucuz (EV/Satış) ve büyüyen hisse; temel skor v2 geçmişte getiriyi iki dönemde de sıraladı.')
 
 def _p(v, k=0):
@@ -112,6 +133,7 @@ def neden(t, o, r):
             tez = ' '.join(re.split(r'(?<=[.!?])\s+', v[3])[:2]); risk = (v[5] or [''])[0]
             return f"{GRUP_AD['G2']}: {tez} Başlıca risk: {risk}. {GRUP_KANIT['G2']}"
     if o.get('yoy') is not None: s.append(f"gelir büyümesi {_p(o['yoy'])}")
+    if 'G4' in g and o.get('qyoy') is not None: s.append(f"son çeyrek büyümesi {_p(o['qyoy'])}")
     if o.get('nm') is not None: s.append(f"net marj {_p(o['nm'])}")
     if o.get('fcfm') is not None: s.append(f"serbest nakit marjı {_p(o['fcfm'])}")
     if o.get('netcash') is not None: s.append('net nakit' if o['netcash'] >= 0 else 'net borç')
@@ -123,7 +145,7 @@ def neden(t, o, r):
     return f"{bas}: " + ', '.join(s) + '. ' + ' '.join(GRUP_KANIT[x] for x in (g or ['FS']))
 
 def gruplar(o):
-    return [x for x in ('G1', 'G3', 'G2') if o.get(x)]
+    return [x for x in ('G1', 'G3', 'G4', 'G2') if o.get(x)]
 
 def dusus_notu(t, D, F, gun=30):
     """Son ~6 haftada 2 günlük ≤ −%10 düşüş varsa not; son çeyrek dönemine yakınsa "bilanço sonrası" der. Alım nedeni değildir."""
