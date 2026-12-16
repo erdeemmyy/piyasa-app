@@ -36,12 +36,13 @@ izleme+tarama listesi → hayatta kalma yanlılığı, mutlak getiriler şişik)
   G1 4 + G4 4 + G2 4 yer, kalan ana kural (fs2), ana kural bir sektörden en çok 3 ekler. Sınama (G2 hariç, ileriye dönük olduğu için sınanamaz):
      ana 25: %31,4/yıl, düşüş −24,2, en kötü yıl −8,9 · ana 12 + G1 4 + G4 4 (20): %33,5, −23,7 · ana 10 + 5 + 5 (20): %33,7, −21,3
      · ana 8 + 4 + 4 (16): %35,4, −22,7 · ana 6 + 3 + 3 (12): %37,9, −24,2, en kötü yıl −17. 20 hissede iki dönemde de ana kuraldan iyi.
+16 Ara 2026 (5. istek): çığır açıcılar her temadan en ağırlıklı yerine Claude'un başarı/getiri tahminine (TAHMIN, beklenen kat) göre seçilir.
 Bu modül seçim kuralını değiştirmez; longterm.update hangi seçeneğin uygulanacağını SECENEK ile alır (kullanıcı kararı)."""
 import json, os, re, numpy as np, pandas as pd
 
 TEMA_FN = 'uzun_aciklama.json'        # Türkçe şirket açıklaması önbelleği {t: {'tr': ..., 'kaynak': ...}}
 G1_YER = 4                            # mevcut + 5 sağlam seçeneğinde G1'e ayrılan yer
-G2_YER = 4                            # çığır açıcı (araştırma seçimi) yeri: KEY tezlerinden her temadan biri
+G2_YER = 4                            # çığır açıcı (araştırma seçimi) yeri: TAHMIN'deki beklenen kata göre
 G4_YER = 4                            # ucuz yenilikçi (SanDisk tipi) yeri: yenilikçi sektör + F/S ucuz yarıda + son çeyrek büyümesi ≥ %10
 
 def _n(v):
@@ -64,14 +65,61 @@ def tema_evreni():
     except Exception: pass
     return T
 
+# Çığır açıcı seçimi (erdem 16 Ara 2026: "yaptıkları çalışmalarda ne kadar başarılı olacaklarını, hayata geçtiğinde büyük getiri sağlayıp
+# sağlamayacağını tahmin et, ona göre seç"). Her hisse için Claude'un tahmini (KEY araştırması 9 Ara 2026 verisiyle, 16 Ara 2026):
+#   t: (kritik iş, başarı olasılığı, başarıda 3-5 yılda fiyat katı, başarısızlıkta fiyat katı)
+# Beklenen kat = p × başarı katı + (1 − p) × başarısızlık katı. Sınanmış değil, tahmindir; araştırma tezi değişince güncellenmeli.
+TAHMIN = {
+ 'RKLB': ('Neutron roketinin uçması ve orta sınıf fırlatma pazarına girmesi', 0.70, 3.0, 0.5),
+ 'ASTS': ('uydudan doğrudan telefona ağın kurulup operatör gelirine dönmesi', 0.50, 4.0, 0.25),
+ 'RVMD': ('RAS ilacının birinci basamak pankreas ve akciğer kanserine genişlemesi', 0.60, 3.0, 0.7),
+ 'OUST': ('robot ve otomasyonda sensör standardı olup kâra geçmesi', 0.45, 4.0, 0.3),
+ 'LEU':  ('yeni nesil reaktör yakıtında (HALEU) tek ABD üreticisi olarak ölçeklenmesi', 0.50, 3.5, 0.35),
+ 'MDGL': ('siroz çalışmasının başarılı olup hasta havuzunun büyümesi', 0.65, 2.5, 0.7),
+ 'NTRA': ('kan testiyle kanser takibinin standart olması ve geri ödemenin artması', 0.75, 2.2, 0.6),
+ 'NTLA': ('vücut içi gen düzenlemenin onay alıp ticari başarıya ulaşması', 0.50, 3.0, 0.4),
+ 'ALAB': ('yeni müşteriler ve ürünlerle yapay zekâ bağlantı çiplerinde büyümenin sürmesi', 0.60, 2.5, 0.45),
+ 'TEM':  ('kanser verisi lisanslarının büyüyüp şirketin kâra geçmesi', 0.60, 2.5, 0.4),
+ 'MP':   ('ABD mıknatıs tedarik zincirinde Çin\'e alternatif olması', 0.60, 2.5, 0.4),
+ 'KRMN': ('füze savunma programlarında alt sistem tedarikinin büyümesi', 0.75, 2.0, 0.6),
+ 'IONQ': ('kuantum bilgisayarın ticari fayda sağlaması', 0.30, 5.0, 0.2),
+ 'BWXT': ('ABD\'de yeni reaktör siparişlerinin başlaması', 0.60, 2.2, 0.75),
+ 'CRDO': ('optik bağlantı ürünlerinde milyar dolarlık iş', 0.65, 2.2, 0.45),
+ 'KTOS': ('insansız savaş uçağı siparişlerinin kesinleşmesi', 0.50, 2.5, 0.5),
+ 'MU':   ('bellek kıtlığının 2027-28 boyunca sürmesi', 0.65, 2.0, 0.5),
+ 'TER':  ('yapay zekâ çip testi ve robotik büyümesinin sürmesi', 0.70, 1.8, 0.6),
+ 'ISRG': ('kalp cerrahisi ve yeni robot nesliyle büyümenin canlanması', 0.80, 1.6, 0.8),
+ 'SYM':  ('Walmart dışı müşterilerle depo robotlarının yayılması', 0.60, 2.0, 0.5),
+ 'VRT':  ('veri merkezi güç ve soğutma siparişlerinin sürmesi', 0.70, 1.8, 0.55),
+ 'GEV':  ('gaz türbini ve şebeke sipariş defterinin 250 milyar $\'a çıkması', 0.75, 1.7, 0.6),
+ 'CEG':  ('nükleer elektriğin veri merkezlerine uzun vadeli satışı', 0.75, 1.6, 0.7),
+ 'SPCX': ('Starlink büyümesinin çok yüksek değerlemeyi taşıması', 0.80, 1.6, 0.5),
+}
+TEMA_AZAMI = 2                        # çığır açıcılarda bir temadan en çok 2 hisse
+
+def beklenen(t):
+    v = TAHMIN.get(t)
+    return None if not v else v[1] * v[2] + (1 - v[1]) * v[3]
+
 def g2_adaylar(R):
-    """İleriye dönük tez seçimi: KEY araştırmasından ağırlık sırasıyla, her temadan bir hisse (çeşitlilik), G2_YER kadar."""
-    out, tema = [], set()
-    for t, v in sorted(arastirma().items(), key=lambda kv: -kv[1][1]):
-        if t not in R or v[0] in tema: continue
-        out.append(t); tema.add(v[0])
+    """İleriye dönük seçim: araştırma hisseleri beklenen kata göre (TAHMIN), bir temadan en çok TEMA_AZAMI, G2_YER kadar."""
+    RS = arastirma(); out, say = [], {}
+    for t in sorted([t for t in RS if t in R and t in TAHMIN], key=lambda t: -beklenen(t)):
+        th = RS[t][0]
+        if say.get(th, 0) >= TEMA_AZAMI: continue
+        out.append(t); say[th] = say.get(th, 0) + 1
         if len(out) >= G2_YER: break
     return out
+
+def _kat(x):
+    return (f'{x:.1f}'.rstrip('0').rstrip('.') + ' kat').replace('.', ',') if x >= 1 else f"%{round((1 - x) * 100)} düşüş"
+
+def tahmin_metni(t):
+    v = TAHMIN.get(t)
+    if not v: return ''
+    is_, p, up, dn = v
+    return (f"Tahmin: {is_} olasılığı %{round(p * 100)}. Olursa 3–5 yılda fiyat ~{_kat(up)}, olmazsa ~{_kat(dn)}; "
+            f"beklenen ~{_kat(beklenen(t))}.")
 
 def dusus_yakalama(D, gun=504):
     """Son 2 yıl: SPY'nin düştüğü günlerde hisse getirisi toplamı / SPY getirisi toplamı (1'den küçük = endeksten az düşüyor). {t: oran}"""
@@ -86,10 +134,9 @@ def dusus_yakalama(D, gun=504):
 
 def ozellik(R, F, D):
     """Her ABD hissesi için grup koşulları ve sayılar. {t: dict}"""
-    RS = arastirma()
     tema = tema_evreni()
     T = [t for t, r in R.items() if (r.get('src') in ('izleme', 'tarama') or t in tema) and isinstance(r.get('fd'), dict)]
-    dc = dusus_yakalama(D); rows = {}
+    dc = dusus_yakalama(D); rows = {}; secili = set(g2_adaylar(R))
     for t in T:
         r = R[t]; d = r['fd']; f = F.get(t) or {}; Q = f.get('Q')
         rev = _n(f.get('rev_ttm')); fcfm = _n(f.get('fcf_ttm')) / rev * 100 if rev and rev > 0 else np.nan
@@ -101,7 +148,7 @@ def ozellik(R, F, D):
         eq = _n(f.get('equity')); debt = _n(f.get('debt'))
         rows[t] = dict(fs2=_n(r.get('fs2')), yoy=_n(d.get('yoy')), yoy_y=yoy_y, qyoy=qyoy, nm=_n(d.get('nm')), fcfm=fcfm, gm=gm, gm0=gm0,
                        netcash=_n(d.get('netcash')), de=debt / eq if eq and eq > 0 and debt == debt else np.nan, ps=_n(d.get('ps')), dc=dc.get(t, np.nan),
-                       tema=t in tema, arastirma=t in RS)
+                       tema=t in tema, arastirma=t in secili)
     X = pd.DataFrame(rows).T.apply(pd.to_numeric, errors='coerce') if rows else pd.DataFrame()
     if X.empty: return {}
     X['ps_pct'] = X.ps.rank(pct=True, ascending=False); X['dc_pct'] = X.dc.rank(pct=True)
@@ -135,7 +182,7 @@ def neden(t, o, r):
         v = arastirma().get(t)
         if v:
             tez = ' '.join(re.split(r'(?<=[.!?])\s+', v[3])[:2]); risk = (v[5] or [''])[0]
-            return f"{GRUP_AD['G2']}: {tez} Başlıca risk: {risk}. {GRUP_KANIT['G2']}"
+            return f"{GRUP_AD['G2']}: {tez} {tahmin_metni(t)} Başlıca risk: {risk}. {GRUP_KANIT['G2']}"
     if o.get('yoy') is not None: s.append(f"gelir büyümesi {_p(o['yoy'])}")
     if 'G4' in g and o.get('qyoy') is not None: s.append(f"son çeyrek büyümesi {_p(o['qyoy'])}")
     if o.get('nm') is not None: s.append(f"net marj {_p(o['nm'])}")

@@ -16,10 +16,14 @@
 - 16 Ara 4. istek ("sayıyı biraz azalt, iyiler ve sektörler kalsın, tipleri ekle"): hibritte liste 20 (`longterm.LISTE_N`), G1/G4/G2 4'er yer,
   ana kural bir sektörden en çok 3 ekler; fazlalık gruplarda olmayan en zayıftan (kalabalık sektör önce) çıkar. Sınama: 20 (12+4+4) %33,5/−23,7,
   25 ana %31,4/−24,2; 12'ye inince en kötü yıl −17. Kart (KARARLAR #9) bu mesajla cevaplandı sayıldı: hibrit.
+- 16 Ara 5. istek ("izlemene gerek yok, başarılarını ve getirilerini tahmin edip seç"): G2 = `uzun_secim.TAHMIN` (her araştırma hissesi için kritik iş,
+  başarı olasılığı, başarıda/başarısızlıkta 3-5 yıllık kat) → beklenen kata göre ilk 4, temadan en çok 2: RKLB 2,25 · ASTS 2,1 · RVMD 2,1 · OUST 2,0
+  (sonra LEU 1,9, MDGL 1,9). Tahmindir, sınanmadı; araştırma tezi güncellenince TAHMIN de güncellenmeli.
 - Eski ayrıntılar: `arsiv/uzun-vade.md`.
 
 ## Bekleyen işler
-- Sektör sınırı (3) sınanmadı (panelde sektör yok); canlıda ilk haftayı izle.
+- Sektör sınırı (3) sınanmadı (panelde sektör yok).
+- KEY araştırması (key_pf.RESEARCH) değişince `TAHMIN` tablosu güncellenmeli (yeni hisse tahminsiz seçilmez).
 - G1 adaylarının çoğu şu an enerji (DVN, CVX, EOG, AR): sektör yoğunlaşması sınanmadı.
 - BIST/kripto için uzun vade verisi ve grup yok.
 - Gümüşün 1980'den serisi için Yahoo dışı kaynak gerekir.
