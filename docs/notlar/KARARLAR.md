@@ -12,3 +12,4 @@ Bir satır = bir soru. Karar verilince satır silinir ve ilgili müdürlük dosy
 | 6 | Üyelik yolu: var olanı aç / onaylı / Cloudflare | Üyelik | Dal "onaylı" yolu uyguluyor |
 | 7 | `docs/market.js` silinsin mi (yüklenmiyor) | Tasarım | Sil |
 | 8 | Algoritma için zamanlanmış araştırma görevi kurulsun mu (haftada 1–2) | Direktör | Kur |
+| 9 | Uzun vade listesi hisse seçimi: mevcut + 5 sağlam / tamamen 3 grup / yalnız açıklama | Uzun vade | Mevcut + 5 sağlam (getiri ≈ aynı, 2020'de daha az düşüş) |
