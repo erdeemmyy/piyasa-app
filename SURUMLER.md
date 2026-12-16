@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 165 · Para Akışı
+- Agresif hisselerde para akışı satırı: fon/kurum sahipliği ve içeriden alım (Form 4, 6 ay), TR/EN (engine/uzun_akis.py, ~45 Yahoo isteği; bilgi, sınanmadı). Agresif'e 7. bölüm "Küçük şirketler (para girişi)": TTMI, FPS, SEI, VIA, SENS, LEGN, UUUU, INOD, KGS, HHH; toplam 45. Uzun vade 1415e70.
+
 ## 164 · Sıradaki Dalga
 - Agresif'e 6. bölüm "Sıradaki dalga (öngörü)": AMKR, POET, ONTO, FORM, HUBS, GLW (yapay zekâ donanımı sonrası yönelim tahmini); Agresif toplam 35. Tahmin, sınanmadı. Uzun vade 654defa.
 
