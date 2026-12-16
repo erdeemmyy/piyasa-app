@@ -32,13 +32,17 @@ izleme+tarama listesi → hayatta kalma yanlılığı, mutlak getiriler şişik)
      Liste: mevcut 15 + 5 G1 + 5 G4 → %31,3/yıl, en büyük düşüş −21,2 (mevcut 25: %31,4 / −24,2; mevcut + 5 G1: %31,1 / −23,3).
      Denenen diğer "SanDisk profili" (ucuz + çeyrek ivmesi + brüt marj artışı) dönemler arasında tutarsız (2011-18 −8, 2019-26 +33) → alınmadı.
      Uyarı: yenilikçi evren bugünün bilgisiyle seçildi (geriye bakış yanlılığı), fark iyimser olabilir.
+16 Ara 2026 (4. istek, erdem): "hisse sayısını biraz azalt, iyiler ve sektörler kalsın, istediğim tipleri ekle" → liste 20 (longterm.LISTE_N):
+  G1 4 + G4 4 + G2 4 yer, kalan ana kural (fs2), ana kural bir sektörden en çok 3 ekler. Sınama (G2 hariç, ileriye dönük olduğu için sınanamaz):
+     ana 25: %31,4/yıl, düşüş −24,2, en kötü yıl −8,9 · ana 12 + G1 4 + G4 4 (20): %33,5, −23,7 · ana 10 + 5 + 5 (20): %33,7, −21,3
+     · ana 8 + 4 + 4 (16): %35,4, −22,7 · ana 6 + 3 + 3 (12): %37,9, −24,2, en kötü yıl −17. 20 hissede iki dönemde de ana kuraldan iyi.
 Bu modül seçim kuralını değiştirmez; longterm.update hangi seçeneğin uygulanacağını SECENEK ile alır (kullanıcı kararı)."""
 import json, os, re, numpy as np, pandas as pd
 
 TEMA_FN = 'uzun_aciklama.json'        # Türkçe şirket açıklaması önbelleği {t: {'tr': ..., 'kaynak': ...}}
-G1_YER = 5                            # mevcut + 5 sağlam seçeneğinde G1'e ayrılan yer
-G2_YER = 5                            # çığır açıcı (araştırma seçimi) yeri: KEY tezlerinden her temadan biri
-G4_YER = 5                            # ucuz yenilikçi (SanDisk tipi) yeri: yenilikçi sektör + F/S ucuz yarıda + son çeyrek büyümesi ≥ %10
+G1_YER = 4                            # mevcut + 5 sağlam seçeneğinde G1'e ayrılan yer
+G2_YER = 4                            # çığır açıcı (araştırma seçimi) yeri: KEY tezlerinden her temadan biri
+G4_YER = 4                            # ucuz yenilikçi (SanDisk tipi) yeri: yenilikçi sektör + F/S ucuz yarıda + son çeyrek büyümesi ≥ %10
 
 def _n(v):
     try: v = float(v)

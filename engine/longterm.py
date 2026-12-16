@@ -11,11 +11,14 @@ def load():
 def save(L): json.dump(L,open(P,'w'),ensure_ascii=False,indent=1)
 def _num(v): return None if v is None or (isinstance(v,float) and np.isnan(v)) else float(v)
 def _fs2(r): return _num(r.get('fs2')) if r.get('fs2') is not None else None
-SECENEK='hibrit'   # kol/uzun-vade (16 Ara 2026): 'hibrit' = mevcut kural + G1 (sağlam, düşüşte az düşen) için G1_YER yer; 'eski' = yalnız mevcut kural
-def update(R,EXT,today=None,force=False,maxn=25,kademe_sart=True,F=None,D=None):
+SECENEK='hibrit'   # kol/uzun-vade (16 Ara 2026): 'hibrit' = mevcut kural + G1/G4/G2 yerleri (uzun_secim.py); 'eski' = yalnız mevcut kural, 25 hisse
+LISTE_N=20; SEKTOR_AZAMI=3   # erdem 16 Ara: "hisse sayısını biraz azalt, iyiler ve sektörler kalsın" → hibritte 20 hisse; ana kural bir sektörden en çok 3 ekler
+def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None):
     """kademe_sart=False: fiyatın alım kademesinde olması aranmaz (A1–A3 yine kaydedilir ve kademeli alım seviyesi olarak gösterilir).
     ABD (app_build.py) SPY 200 günlük ortalamanın üstündeyken False, altındayken True geçer (sinama_abd/kademe_sinama.py + rejim_kademe_sinama.py; kullanıcı onayı 13 Ara 2026)."""
     L=load(); today=today or dt.date.today().isoformat(); M=L['members']
+    hib=SECENEK=='hibrit' and F is not None and D is not None
+    if maxn is None: maxn=LISTE_N if hib else 25
     # 1) çıkarma kontrolü (her çalışma)
     for t in list(M):
         r=R.get(t); m=M[t]
@@ -59,7 +62,13 @@ def update(R,EXT,today=None,force=False,maxn=25,kademe_sart=True,F=None,D=None):
                 if k>=ROT_AZAMI or not zayif or sc<zayif[0][0]+ROT_FARK: break
                 v,u=zayif.pop(0); p_=R[u]['price']
                 L['log'].insert(0,dict(date=today,t=u,action='ÇIKARILDI',reason=f'rotasyon: {t} daha güçlü aday (puan {sc:.0f} > {v:.0f})',price=p_)); del M[u]; k+=1
-        for sc,t in cands[:max(0,maxn-len(M))]:
+        sek=lambda t:(R.get(t) or {}).get('sector') or ''
+        sec=[]
+        for sc,t in cands:
+            if len(M)+len(sec)>=maxn: break
+            if hib and sek(t) and sum(1 for u in list(M)+[x for _,x in sec] if sek(u)==sek(t))>=SEKTOR_AZAMI: continue
+            sec.append((sc,t))
+        for sc,t in sec:
             r=R[t]; e=EXT.get(t) or {}
             tg=sorted(set([round(x,2) for x,_ in r['sells']]+([round(r['pattern']['target'],2)] if r['pattern'] and r['pattern'].get('bull') and r['pattern'].get('target') else [])+([round(e['pt'],2)] if e.get('pt') else [])))
             tg=[x for x in tg if x>r['price']*1.03]
@@ -69,7 +78,7 @@ def update(R,EXT,today=None,force=False,maxn=25,kademe_sart=True,F=None,D=None):
         # sağlam hisse + ucuz yenilikçi + çığır açıcı yerleri (uzun_secim.py, sınama ve gerekçe orada): G1 (en yüksek fs2'li sağlam adaylar) G1_YER'e,
         # G2 (KEY araştırmasının ileriye dönük tezleri, her temadan biri) G2_YER'e kadar eklenir; liste doluysa bu iki grupta olmayan en zayıf üye çıkar.
         # Trend/kademe şartı aranmaz; teyitli ayı formasyonu yine engeller.
-        if SECENEK=='hibrit' and F is not None and D is not None:
+        if hib:
             try:
                 import uzun_secim as US
                 O=US.ozellik(R,F,D)
@@ -94,6 +103,21 @@ def update(R,EXT,today=None,force=False,maxn=25,kademe_sart=True,F=None,D=None):
                     M[t]=dict(added=today,price_add=r['price'],zones=[[round(x,2),lab] for x,lab in r['buys']],targets=tg[:4],stop=round(r['stop'],2),fs_add=r.get('fs'),fs2_add=_fs2(r),score=None,why=why[g])
                     L['log'].insert(0,dict(date=today,t=t,action='EKLENDİ',reason=M[t]['why'],price=r['price']))
             except Exception as ex: print('sağlam hisse yeri hatası',type(ex).__name__,ex)
+        # liste LISTE_N'e iner: fazlalık, gruplarda olmayan en zayıf üyelerden çıkar (aynı sektörde fazla olan önce)
+        if hib and len(M)>maxn:
+            try:
+                import uzun_secim as US; O=US.ozellik(R,F,D)
+                sk=lambda u:(R.get(u) or {}).get('sector') or ''
+                def _sc2(u):
+                    if u not in R: return -1
+                    f2=_fs2(R[u]); return 0.6*(f2 if f2 is not None else (R[u].get('fs') or 0))+0.4*R[u]['tscore']
+                while len(M)>maxn:
+                    ad=[u for u in M if not any((O.get(u) or {}).get(x) for x in ('G1','G2','G4'))]
+                    if not ad: break
+                    say={s:sum(1 for v in M if sk(v)==s) for s in map(sk,ad)}
+                    u=min(ad,key=lambda u:(-say[sk(u)],_sc2(u)))
+                    L['log'].insert(0,dict(date=today,t=u,action='ÇIKARILDI',reason=f'liste {maxn} hisseye indi (en zayıf)',price=R[u]['price'] if u in R else None)); del M[u]
+            except Exception as ex: print('liste küçültme hatası',type(ex).__name__,ex)
         L['last_eval']=today
     if F is not None and D is not None:
         try:

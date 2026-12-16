@@ -3,7 +3,7 @@
 ## Durum (16 Ara 2026)
 - Uzun grafik (5–40 yıllık çanak/fincan-kulp, `engine/uzun_vade.py`) ve Büyük kırılım taraması main'de. Sınamada üstünlük yok → yalnız bilgi.
 - Yeni: uzun vade listesinde hisse grupları (`engine/uzun_secim.py`): Sağlam (G1), Değerinin altında (G3), Çığır açıcı (G2, araştırma seçimi),
-  her üyeye ne yapıyor / neden seçildi / son düşüş notu. `longterm.SECENEK='hibrit'`: mevcut fs2 kuralı + 5 yer G1 + 5 yer G4 (ucuz yenilikçi) + 5 yer G2 (araştırma). Kullanıcı kararı bekliyor (KARARLAR #9).
+  her üyeye ne yapıyor / neden seçildi / son düşüş notu. `longterm.SECENEK='hibrit'`: mevcut fs2 kuralı + G1/G4/G2 4'er yer, toplam 20. Kullanıcı kararı bekliyor (KARARLAR #9).
 - Sınama: `engine/sinama_uzun/uzun_secim_sinama.ipynb` (512 hisse, 2011–2026, SEC'te o gün bilinen veri). Özet `uzun_secim.py` başında.
   Liste düzeyinde hiçbir seçenek mevcut kuralı getiride geçmedi (12 ay evrene göre +8,2 → hibrit +7,3 puan); hibrit 2020'de −36 % (mevcut −39 %).
 - 16 Ara 2. istek (erdem): çığır açıcı geçmişle değil ileriye dönük tezle seçilsin. G2 = KEY araştırması (`key_pf.RESEARCH`) tezleri,
@@ -13,10 +13,13 @@
 - 16 Ara 3. istek (erdem, "SanDisk gibi ucuz, çok yükselebilecek; biyotek, robotik"): G4 Ucuz yenilikçi = yenilikçi evren (KEY + claude_pf inov kovaları)
   + F/S ucuz yarı + son çeyrek büyümesi ≥ %10, çeyrek ivmesine göre, `G4_YER=5`. Sınama: 12 ay +5,7 puan (+0,5 · +20,7); liste mevcut 15 + G1 5 + G4 5
   %31,3/yıl, düşüş −21,2 (mevcut −24,2). Panelde Kasım 2026 adayları: LUNR, BMRN, NOVT, KTOS, ZBRA. app.js LTG_AD'a G4 eklendi.
+- 16 Ara 4. istek ("sayıyı biraz azalt, iyiler ve sektörler kalsın, tipleri ekle"): hibritte liste 20 (`longterm.LISTE_N`), G1/G4/G2 4'er yer,
+  ana kural bir sektörden en çok 3 ekler; fazlalık gruplarda olmayan en zayıftan (kalabalık sektör önce) çıkar. Sınama: 20 (12+4+4) %33,5/−23,7,
+  25 ana %31,4/−24,2; 12'ye inince en kötü yıl −17. Kart (KARARLAR #9) bu mesajla cevaplandı sayıldı: hibrit.
 - Eski ayrıntılar: `arsiv/uzun-vade.md`.
 
 ## Bekleyen işler
-- Kart cevabı: hibrit (öneri) / tamamen 3 grup / yalnız açıklama. Cevaba göre `longterm.SECENEK` ('hibrit' ya da 'eski'); 3 grup seçilirse kota kodu yazılacak.
+- Sektör sınırı (3) sınanmadı (panelde sektör yok); canlıda ilk haftayı izle.
 - G1 adaylarının çoğu şu an enerji (DVN, CVX, EOG, AR): sektör yoğunlaşması sınanmadı.
 - BIST/kripto için uzun vade verisi ve grup yok.
 - Gümüşün 1980'den serisi için Yahoo dışı kaynak gerekir.
