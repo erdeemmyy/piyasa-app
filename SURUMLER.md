@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 168 · Seçilmiş 60
+- Seçilmiş sekmesi 60 hisse; puan = hikâye 35 + para akışı 30 + temel 35 (gelir büyümesi, ileri F/K ya da F/S, analist hedefi, 200 gün trendi, net nakit, açığa satış). Tahmin, sınanmadı. Uzun vade ea528f2.
+
 ## 167 · Seçilmiş 30
 - Uzun vade altında "Seçilmiş" sekmesi: 10 sektör (biyoteknoloji, donanım, robotik, bellek, veri merkezi vb.) taraması, hikâye + para akışı puanıyla sıralı 30 hisse, sektörleriyle (engine/uzun_otuz.py). Tahmin, sınanmadı. Mevcut bölümler duruyor. Uzun vade 1e4dce6.
 
