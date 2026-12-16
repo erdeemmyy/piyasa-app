@@ -66,24 +66,30 @@ def update(R,EXT,today=None,force=False,maxn=25,kademe_sart=True,F=None,D=None):
             M[t]=dict(added=today,price_add=r['price'],zones=[[round(x,2),lab] for x,lab in r['buys']],targets=tg[:4],stop=round(r['stop'],2),fs_add=r['fs'],fs2_add=_fs2(r),score=round(sc,1),
                       why=(f"temel skor v2 {_fs2(r):.0f} (ucuz + büyüyen)" if _fs2(r) is not None else f"temel skor {r['fs']:.0f}")+f", sınıf {r['cls']}"+(", fiyat alım kademesinde" if kademe_sart else ", trend sağlam; A1–A3 kademeli alım seviyeleri"))
             L['log'].insert(0,dict(date=today,t=t,action='EKLENDİ',reason=M[t]['why'],price=r['price']))
-        # sağlam hisse yeri (uzun_secim.py, sınama orada): listede G1 sayısı G1_YER'den azsa en yüksek fs2'li G1 adayları eklenir;
-        # liste doluysa G1 olmayan en zayıf üye çıkar. Trend/kademe şartı aranmaz (sınama şartsızdı); teyitli ayı formasyonu yine engeller.
+        # sağlam hisse yeri + çığır açıcı yeri (uzun_secim.py, sınama ve gerekçe orada): G1 (en yüksek fs2'li sağlam adaylar) G1_YER'e,
+        # G2 (KEY araştırmasının ileriye dönük tezleri, her temadan biri) G2_YER'e kadar eklenir; liste doluysa bu iki grupta olmayan en zayıf üye çıkar.
+        # Trend/kademe şartı aranmaz; teyitli ayı formasyonu yine engeller.
         if SECENEK=='hibrit' and F is not None and D is not None:
             try:
                 import uzun_secim as US
-                O=US.ozellik(R,F,D); g1=[t for t in M if (O.get(t) or {}).get('G1')]
-                ad=sorted([t for t,o in O.items() if o.get('G1') and t not in M and not any(q.get('bull') is False and ('TAMAMLANDI' in q['name'] or 'KIRILDI' in q['name']) for q in R[t]['pats'])],key=lambda t:-(O[t]['fs2'] or 0))
-                for t in ad[:max(0,US.G1_YER-len(g1))]:
+                O=US.ozellik(R,F,D)
+                ayi=lambda t:any(q.get('bull') is False and ('TAMAMLANDI' in q['name'] or 'KIRILDI' in q['name']) for q in R[t]['pats'])
+                ad1=sorted([t for t,o in O.items() if o.get('G1') and not ayi(t)],key=lambda t:-(O[t]['fs2'] or 0))
+                ad2=[t for t in US.g2_adaylar(R) if t in O and not ayi(t)]
+                why={'G1':'sağlam hisse: kârlı, büyüyen, makul fiyatlı ve son 2 yılda piyasa düşerken az düştü',
+                     'G2':'çığır açıcı (araştırma seçimi): geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor'}
+                for g,yer,ad in (('G1',US.G1_YER,ad1),('G2',US.G2_YER,ad2)):
+                  var=[t for t in M if (O.get(t) or {}).get(g)]
+                  for t in [x for x in ad if x not in M][:max(0,yer-len(var))]:
                     if len(M)>=maxn:
                         def _sc(u):
                             f2=_fs2(R[u]) if u in R else None; return 0.6*(f2 if f2 is not None else (R[u].get('fs') or 0))+0.4*R[u]['tscore'] if u in R else -1
-                        zay=sorted([u for u in M if not (O.get(u) or {}).get('G1')],key=_sc)
+                        zay=sorted([u for u in M if not ((O.get(u) or {}).get('G1') or (O.get(u) or {}).get('G2'))],key=_sc)
                         if not zay: break
-                        u=zay[0]; L['log'].insert(0,dict(date=today,t=u,action='ÇIKARILDI',reason=f'sağlam hisse yeri: {t} eklendi',price=R[u]['price'] if u in R else None)); del M[u]
+                        u=zay[0]; L['log'].insert(0,dict(date=today,t=u,action='ÇIKARILDI',reason=f"{'sağlam hisse' if g=='G1' else 'çığır açıcı'} yeri: {t} eklendi",price=R[u]['price'] if u in R else None)); del M[u]
                     r=R[t]; e=EXT.get(t) or {}
                     tg=sorted(set([round(x,2) for x,_ in r['sells']]+([round(e['pt'],2)] if e.get('pt') else []))); tg=[x for x in tg if x>r['price']*1.03]
-                    M[t]=dict(added=today,price_add=r['price'],zones=[[round(x,2),lab] for x,lab in r['buys']],targets=tg[:4],stop=round(r['stop'],2),fs_add=r['fs'],fs2_add=_fs2(r),score=None,
-                              why='sağlam hisse: kârlı, büyüyen, makul fiyatlı ve son 2 yılda piyasa düşerken az düştü')
+                    M[t]=dict(added=today,price_add=r['price'],zones=[[round(x,2),lab] for x,lab in r['buys']],targets=tg[:4],stop=round(r['stop'],2),fs_add=r.get('fs'),fs2_add=_fs2(r),score=None,why=why[g])
                     L['log'].insert(0,dict(date=today,t=t,action='EKLENDİ',reason=M[t]['why'],price=r['price']))
             except Exception as ex: print('sağlam hisse yeri hatası',type(ex).__name__,ex)
         L['last_eval']=today
