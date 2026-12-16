@@ -88,7 +88,7 @@ TAHMIN = {
  'CRDO': ('optik bağlantı ürünlerinde milyar dolarlık iş', 0.65, 2.2, 0.45),
  'KTOS': ('insansız savaş uçağı siparişlerinin kesinleşmesi', 0.50, 2.5, 0.5),
  'MU':   ('bellek kıtlığının 2027-28 boyunca sürmesi', 0.65, 2.0, 0.5),
- 'TER':  ('yapay zekâ çip testi ve robotik büyümesinin sürmesi', 0.70, 1.8, 0.6),
+ 'TER':  ('Universal Robots kollarının yapay zekâ ajanlarıyla yönetilmesi (Anthropic Model Hardware Standard ortağı, 16 Ara 2026) ve çip testi büyümesinin sürmesi', 0.70, 2.2, 0.6),
  'ISRG': ('kalp cerrahisi ve yeni robot nesliyle büyümenin canlanması', 0.80, 1.6, 0.8),
  'SYM':  ('Walmart dışı müşterilerle depo robotlarının yayılması', 0.60, 2.0, 0.5),
  'VRT':  ('veri merkezi güç ve soğutma siparişlerinin sürmesi', 0.70, 1.8, 0.55),
@@ -123,6 +123,7 @@ AGRESIF = {
  'AXSM': ('biyotek', 'Axsome: depresyon, Alzheimer ajitasyonu ve uyku bozuklukları için beyin ilaçları.', 'Alzheimer ajitasyonu onayı ve yeni ilaçların satışının hızlanması', 0.55, 2.8, 0.45),
  'SRPT': ('biyotek', 'Sarepta: kas distrofisi (DMD) için gen tedavisi ve RNA ilaçları; güvenlik sorunlarından sonra çok düştü.', 'gen tedavisinde güvenlik sorununun aşılıp satışların toparlanması', 0.35, 3.5, 0.4),
  'AUR': ('robot', 'Aurora Innovation: sürücüsüz kamyon yazılımı ve donanımı; Teksas\'ta ticari sürücüsüz taşımacılık.', 'sürücüsüz kamyon ağının ölçeklenip gelire dönmesi', 0.40, 4.0, 0.25),
+ 'AGLT': ('robot', 'Agility Robotics: depo ve fabrikalar için insansı robot Digit; Kasım 2026\'da Nasdaq\'ta işlem görmeye başladı (SPAC).', 'Digit 5 siparişlerinin (300 M$+, 1.000 robot) teslimata ve gelire dönmesi; siparişlerin bir kısmı ilişkili taraftan', 0.30, 5.0, 0.2),
  'CGNX': ('robot', 'Cognex: fabrika ve depolarda makine görüşü (endüstriyel kamera ve yapay zekâ yazılımı).', 'yapay zekâ ajanlı robot filolarında görme sistemi tedarikçisi olması', 0.55, 2.5, 0.6),
  'SERV': ('robot', 'Serve Robotics: kaldırımda çalışan otonom teslimat robotları (Uber Eats ortaklığı).', 'robot filosunun binlerce araca ölçeklenip gelire dönmesi', 0.35, 5.0, 0.2),
  'HSAI': ('robot', 'Hesai: robotlar ve otomobiller için lidar sensörleri; dünyanın en büyük lidar üreticilerinden.', 'robotik lidar satışlarının otomotivi geçmesi ve kârın büyümesi', 0.50, 3.0, 0.45),
@@ -146,6 +147,7 @@ AGRESIF_EN = {   # t: (what it does, key milestone)
  'PRCT': ('PROCEPT BioRobotics: water-jet surgical robot for enlarged prostate (Aquablation).', 'the robot becoming standard care in urology and turning profitable'),
  'NOVT': ('Novanta: precision motion, laser and imaging components for robots and medical devices.', 'growth accelerating with humanoid and surgical robot demand'),
  'AUR': ('Aurora Innovation: self-driving truck software and hardware; commercial driverless freight in Texas.', 'the driverless truck network scaling into revenue'),
+ 'AGLT': ('Agility Robotics: Digit humanoid robot for warehouses and factories; began trading on Nasdaq in November 2026 (SPAC).', 'Digit 5 orders ($300M+, 1,000 robots) turning into deliveries and revenue; part of the orders are from a related party'),
  'CGNX': ('Cognex: machine vision for factories and warehouses (industrial cameras and AI software).', 'becoming the vision supplier for AI-agent-run robot fleets'),
  'SERV': ('Serve Robotics: autonomous sidewalk delivery robots (Uber Eats partnership).', 'its robot fleet scaling to thousands of units and turning into revenue'),
  'HSAI': ('Hesai: lidar sensors for robots and cars; one of the largest lidar makers in the world.', 'robotics lidar sales overtaking automotive and profit growing'),
@@ -174,7 +176,7 @@ TAHMIN_EN = {
  'ALAB': 'growth in AI connectivity chips continuing with new customers and products', 'TEM': 'cancer data licensing growing and the company turning profitable',
  'MP': 'becoming the US alternative to China in the magnet supply chain', 'KRMN': 'subsystem supply for missile defense programs growing',
  'IONQ': 'quantum computers delivering commercial value', 'BWXT': 'new US reactor orders starting', 'CRDO': 'a billion-dollar business in optical connectivity products',
- 'KTOS': 'unmanned combat aircraft orders being finalized', 'MU': 'the memory shortage lasting through 2027-28', 'TER': 'AI chip testing and robotics growth continuing',
+ 'KTOS': 'unmanned combat aircraft orders being finalized', 'MU': 'the memory shortage lasting through 2027-28', 'TER': 'Universal Robots arms being run by AI agents (Anthropic Model Hardware Standard partner, Dec 16 2026) and chip-test growth continuing',
  'ISRG': 'growth reviving with cardiac surgery and the new robot generation', 'SYM': 'warehouse robots spreading to customers beyond Walmart',
  'VRT': 'data center power and cooling orders continuing', 'GEV': 'the gas turbine and grid backlog reaching $250 billion', 'CEG': 'long-term sales of nuclear power to data centers',
  'SPCX': 'Starlink growth justifying a very high valuation',
@@ -241,7 +243,8 @@ def g2_adaylar(R):
         if len(out) >= G2_YER: break
     return out
 
-ROBOT_EVREN = ['ARM', 'TER', 'ISRG', 'SYM', 'OUST']   # robot filosu: çip mimarisi (Arm), robot kolu (Teradyne/UR), cerrahi robot, depo robotu, sensör
+ROBOT_EVREN = ['ARM', 'TER', 'ISRG', 'SYM', 'OUST']   # TER = Universal Robots (Anthropic MHS ortağı, anthropic.com/news/model-hardware-standard-arm)
+_ROBOT_NOT = None   # robot filosu: çip mimarisi (Arm), robot kolu (Teradyne/UR), cerrahi robot, depo robotu, sensör
 
 def robot_adaylar(R, haric=()):
     """Robotik yeri: ROBOT_EVREN'den beklenen kata göre, araştırma seçimine girmemiş olanlar."""

@@ -33,6 +33,8 @@
 - 16 Ara 19:00 (erdem, Anthropic–Arm robot filosu haberi; haber X gönderisi, doğrulanmadı): "çığır açıcı" kelimesi kalktı → G2 "Araştırma seçimi"/
   "Research pick", Agresif başlığı "Agresif hisseler". Uzun vade listesine G5 Robotik 2 yer (`ROBOT_EVREN` ARM TER ISRG SYM OUST, TAHMIN'e ARM eklendi;
   şu an ARM, ISRG). Agresif robotik 8 hisse (+CGNX SERV HSAI). Tahmindir, sınanmadı.
+- Haber doğrulandı (anthropic.com/news/model-hardware-standard-arm, 16 Ara 2026; ortaklar Arm, Universal Robots=TER, Infineon, NXP, AWS, Oracle;
+  araştırma önizlemesi). TER tahmini yükseldi (2,2 kat) → robotik yeri TER + ARM. Agresif'e AGLT (Agility, insansı robot, Nasdaq Kasım 2026) eklendi.
 
 ## Bekleyen işler
 - Sektör sınırı (3) sınanmadı (panelde sektör yok).
