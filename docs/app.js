@@ -188,9 +188,13 @@ function alerts(t,a,b){if(!store.get('notifAll',false)||!S)return;const day=new 
 function notify(title,msg,tag,u){title=tr(title);msg=tr(msg);toast(msg);if('Notification'in window&&Notification.permission==='granted'){try{navigator.serviceWorker?.getRegistration().then(g=>g?g.showNotification(title,{body:msg,icon:'icon-192.png',tag,data:{u:u||'./#bildirim'}}):new Notification(title,{body:msg}))}catch(e){}}}   // u: dokununca açılacak adres (#t=HİSSE&w=pencere | #bildirim)
 // ---------- satırlar ----------
 // Özet için kısa satır (erdem 13.12: Özet kısalsın): hisse, pencere, karar, fiyat ve hedeflerin girişe göre yüzdesi; dokununca kurulum açılır
-function tradeRowK(s,w){const r=ALL[s.t]||s,p=price(s.t,s.close),[a]=trSt(s,w,p),h=(k,v)=>{const x=kp(s,v);return x==null?'':`<span>${k} <b class="${x>=0?'up':'dn'}">${pct(x,1).replace(/<[^>]+>/g,'')}</b></span>`};
+// En iyi kurulumlar satırı: hissenin her vadedeki durumu (2 hafta / 2 ay / uzun vade), listede yoksa "—"
+function vadeCip(t,p){const g=gorunumler(t,p).filter(x=>WIN[x[2]]||x[2]==='uzun');if(!g.length)return'';
+  const ad=k=>WIN[k]?(TRL[k]||WIN[k].t):LN('Uzun vade','Long term');
+  return `<div class="kvd full">${g.map(x=>{const k=x[1]?rzK(x[1]):null;return `<span class="${x[1]?'var':'yok'}">${ad(x[2])}: <b${k?` style="color:${RZC[k[0]]}"`:''}>${x[1]?esc(k[1]||x[1]):LN('listede yok','not listed')}</b></span>`}).join('')}</div>`}
+function tradeRowK(s,w,vd){const r=ALL[s.t]||s,p=price(s.t,s.close),[a]=trSt(s,w,p),h=(k,v)=>{const x=kp(s,v);return x==null?'':`<span>${k} <b class="${x>=0?'up':'dn'}">${pct(x,1).replace(/<[^>]+>/g,'')}</b></span>`};
   return `<div class="row kisa ${rowCls(s)}" data-tr="${w}|${esc(s.t)}|${s.side}"><div class="tk"><b>${esc(r.name?r.name.split(' (')[0]:s.t)}</b>${pzTag(s.t)}<span class="wtag ${w}">${(TRL[w]||WIN[w].t).toUpperCase()}</span>${rkVar(s)?`<span class="tag rkt rs${s.risk_sev??1}" title="${esc(s.risk_neden||'')}">${LN('Risk','Risk')}: ${esc(rkAd(s))}</span>`:''}</div>
-  <div class="mid"><div class="act">${rz(a)}</div></div><div class="px"><b>${fmt(p)}</b></div><div class="khd full">${h('H1',s.t1)}${h('H2',s.t2)}${h('Stop',s.stop)}</div></div>`}
+  <div class="mid"><div class="act">${rz(a)}</div></div><div class="px"><b>${fmt(p)}</b></div><div class="khd full">${h('H1',s.t1)}${h('H2',s.t2)}${h('Stop',s.stop)}</div>${vd?vadeCip(s.t,p):''}</div>`}
 // Puan gizliyse (summary.puan_gizli, Motor-ABD; erdem: "Gizle, risk etiketi göster") puan yerine risk etiketi: risk_seviye, risk_sev 0-3, risk_neden
 const RSK_EN={'Düşük':'Low','Orta':'Medium','Yüksek':'High','Çok yüksek':'Very high'};
 // Eski puan gizli: ABD'de summary.puan_gizli; BIST/kripto (ve Genel) her zaman (erdem 15 Ara "Evet, gizle": sıralama gücü çıkmadı, listeler hacim sırasında)
@@ -380,7 +384,7 @@ function aciklama(t){return `<details class="acik"><summary>ⓘ Açıklama</summ
 // Sıralama: hacim_kat varsa (Motor-ABD 34f1354, 1990-2026 sınaması: hacimli kırılım ortalamadan iyi, puan değil) ona göre, yoksa puana göre
 function srtK(x,y){return (x.hacim_kat!=null||y.hacim_kat!=null)?(y.hacim_kat||0)-(x.hacim_kat||0):(y.score-x.score)}
 function enIyiHTML(n){const B=new Map();['gunluk','haftalik','aylik'].forEach(w=>(S.trades[w].long||[]).forEach(s=>{const o=B.get(s.t);if(!o||srtK(s,o.s)<0)B.set(s.t,{s,w})}));
-  const L=[...B.values()].sort((a,b)=>srtK(a.s,b.s)||b.s.rr-a.s.rr).slice(0,n);const det=store.get('ozDet',false);return (L.length?`<div class="ozdet"><button data-ozdet="1">${det?'Kısa göster':'Ayrıntılı göster'}</button></div>`:'')+L.map(x=>det?tradeRow(x.s,x.w,false,true):tradeRowK(x.s,x.w)).join('')||kapiNot()||'<div class="empty">Bugün kurulum yok</div>'}
+  const L=[...B.values()].sort((a,b)=>srtK(a.s,b.s)||b.s.rr-a.s.rr).slice(0,n);const det=store.get('ozDet',false);return (L.length?`<div class="ozdet"><button data-ozdet="1">${det?'Kısa göster':'Ayrıntılı göster'}</button></div>`:'')+L.map(x=>det?tradeRow(x.s,x.w,false,true):tradeRowK(x.s,x.w,1)).join('')||kapiNot()||'<div class="empty">Bugün kurulum yok</div>'}
 // Kripto: BTC 50 gün kuralı kartı (summary.ktrend, kol/kripto-algoritma)
 function ktrendHTML(){const K=S.ktrend;if(!K||!K.coin||!Object.keys(K.coin).length)return '';const n1=v=>(v>0?'+':'')+Number(v).toLocaleString(LOC,{maximumFractionDigits:1});
   const sat=Object.entries(K.coin).map(([ad,c])=>`<div class="lv kt50"><span><b>${esc(ad)}</b> <small class="mt">${K.gun} gün ort. %${n1(Math.abs(c.uzaklik)).replace('+','')} ${c.uzaklik>=0?'üstünde':'altında'}</small></span><span>${c.durum==='TUT'?'<span class="rz rz-tut">TUT</span>':'<span class="rz rz-alma">NAKİT</span>'}</span></div>`).join('');
