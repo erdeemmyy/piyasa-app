@@ -275,7 +275,7 @@ def update(R,F,EXT,NEWS,today):
     st=json.load(open(FN)) if os.path.exists(FN) else dict(created=None,members={},bench={},log=[])
     mem=st['members']
     for t in RESEARCH:
-        if t in R and t not in mem: mem[t]=dict(added=today,price_add=R[t]['price']); st['log'].insert(0,dict(date=today,t=t,action='EKLENDİ',price=R[t]['price'],reason='KEY portföyü kuruluşu' if not st.get('created') else 'portföye eklendi'))
+        if t in R and t not in mem: mem[t]=dict(added=today,price_add=R[t]['price']); st['log'].insert(0,dict(date=today,t=t,action='EKLENDİ',price=R[t]['price'],reason='Tema portföyü kuruluşu' if not st.get('created') else 'portföye eklendi'))
     for t in list(mem):
         if t not in RESEARCH: st['log'].insert(0,dict(date=today,t=t,action='ÇIKARILDI',price=(R.get(t) or {}).get('price'),reason='tez güncellendi')); mem.pop(t)
     if not st.get('created'): st['created']=today; st['bench']={b:R[b]['price'] for b in ('SPY','QQQ') if b in R}
@@ -294,5 +294,5 @@ def update(R,F,EXT,NEWS,today):
     out.sort(key=lambda x:(order.index(x['theme']),-x['weight']))
     ret=sum(x['weight']/100*(x['close']/x['price_add']-1) for x in out)*100 if out else 0
     bench={b:((R[b]['price']/v-1)*100 if b in R and v else None) for b,v in (st.get('bench') or {}).items()}
-    return dict(name='KEY portföyü',asof=ASOF,created=st.get('created'),members=out,log=st['log'][:30],ret=ret,bench=bench,
+    return dict(name='Tema portföyü',asof=ASOF,created=st.get('created'),members=out,log=st['log'][:30],ret=ret,bench=bench,
                 themes=[dict(key=k,name=n,why=w) for k,n,w in THEMES],calendar=[dict(date=d,t=t,what=w,inpf=bool(i)) for d,t,w,i in CALENDAR if d>=today],missing=[t for t in RESEARCH if t not in R])
