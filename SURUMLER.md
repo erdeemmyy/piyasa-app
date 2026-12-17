@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 171 · Gerekçe Çevirisi
+- İngilizce modda uzun vade ve KEY portföyü "Son değişiklikler" gerekçeleri çevriliyor (Çelişki bulgusu). Uzun vade 4908f45.
+
 ## 170 · Bir Sonraki Aşama
 - Haftalık öneriler altında "Henüz yükselmemişler · bir sonraki aşama" bölümü: 25 hisse (52 hafta zirvesinin en az %25 altında, 12 ayda %25'ten az yükselmiş; biyoteknoloji, yapay zekâ, robotik, sensör vb.), aynı puan, öneri etiketi ve teknik satır. Sınanmadı. Uzun vade 1661541.
 
