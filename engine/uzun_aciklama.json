@@ -83,5 +83,12 @@
 "risk_tr": "Henüz zararda; 9 ayda 49 M$ nakit kullandı",
 "risk_en": "It is still at a loss; Used $49 M in cash in 9 months",
 "en": "Ouster, Inc. engages in the production and sale of lidar sensor kits for the automotive, industrial, robotics, and smart infrastructure industries in the Americas, the Asia-Pacific, Europe, the Middle East, and Africa."
+},
+"ARM": {
+"tr": "Arm Holdings plc, merkezi işlem birimi (CPU), fikri mülkiyet (IP), grafik işlem birimi IP'si, sistem IP'si, bilgi işlem alt sistemleri (CSS) ve ilgili yazılım, araç ve ilgili hizmetleri araştırır, geliştirir, lisanslar ve pazarlar. Şirket, CPU IP, GPU ve sinirsel işlem birimi (NPU) hızlandırıcıları, ara bağlantılar gibi sistem IP'si, önceden entegre edilmiş CSS'ler dahil bilgi işlem platformu ürünleri ve geliştirme araçları ve yazılımlarını içeren bir ürün portföyü sağlar.",
+"en": "Arm Holdings plc researches, develops, licenses, and markets central processing unit (CPU) intellectual property (IP), graphics processing unit IP, systems IP, compute subsystems (CSS), and associated software, tools and related services. The company provides a product portfolio, including CPU IP, GPU and neural processing unit (NPU) accelerators, system IP such as interconnects, compute platform products including pre-integrated CSSs, and development tools and software."
+},
+"TER": {
+"en": "Teradyne, Inc. engages in the design, development, manufacture, and sale of automated test systems and robotics products in the United States, Asia Pacific, Europe, the Middle East, and Africa."
 }
 }
