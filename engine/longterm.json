@@ -205,8 +205,8 @@
     "G1",
     "G3"
    ],
-   "neden": "Sağlam, düşüşte az düşen · Değerinin altında, temeli sağlam: gelir büyümesi %46, net marj %28, serbest nakit marjı %47, net borç, Fiyat/Satış oranı evrenin en ucuz %26 diliminde, son 2 yılda piyasa düşerken endeksin −%18'i kadar düştü, temel skor v2 75. Geçmişte bu gruptaki hisseler 2018, 2020, 2022 ve 2025 düşüşlerinin dördünde de endeksten az düştü; sonraki toparlanmada geride kalabilir. Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70'inde artıdaydı.",
-   "neden_en": "Resilient, falls less in sell-offs · Undervalued, solid fundamentals: revenue growth 46%, net margin 28%, free cash flow margin 47%, net debt, price/sales in the cheapest 26% of the universe, in the last 2 years fell -18% as much as the index on down days, fundamental score v2 75. Historically, stocks in this group fell less than the index in all four sell-offs (2018, 2020, 2022, 2025); they may lag in the recovery. Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.",
+   "neden": "Sağlam, düşüşte az düşen · Değerinin altında, temeli sağlam: gelir büyümesi %46, net marj %28, serbest nakit marjı %47, net borç, Fiyat/Satış oranı evrenin en ucuz %26 diliminde, son 2 yılda piyasa düşerken endeksin −%18'i kadar düştü, temel skor v2 76. Geçmişte bu gruptaki hisseler 2018, 2020, 2022 ve 2025 düşüşlerinin dördünde de endeksten az düştü; sonraki toparlanmada geride kalabilir. Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70'inde artıdaydı.",
+   "neden_en": "Resilient, falls less in sell-offs · Undervalued, solid fundamentals: revenue growth 46%, net margin 28%, free cash flow margin 47%, net debt, price/sales in the cheapest 26% of the universe, in the last 2 years fell -18% as much as the index on down days, fundamental score v2 76. Historically, stocks in this group fell less than the index in all four sell-offs (2018, 2020, 2022, 2025); they may lag in the recovery. Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.",
    "aciklama": "EOG Resources, Inc., bağlı ortaklıklarıyla birlikte, Amerika Birleşik Devletleri, Trinidad ve Tobago Cumhuriyeti'ndeki ve uluslararası üretim havzalarında ham petrol, doğal gaz sıvıları ve doğal gaz araştırır, geliştirir, üretir ve pazarlar. Şirket ayrıca ham petrol ve kondensat ile toplama, işleme ve pazarlama hizmetleri de sunmaktadır.",
    "aciklama_en": "EOG Resources, Inc., together with its subsidiaries, explores for, develops, produces, and markets crude oil, natural gas liquids, and natural gas in producing basins in the United States, the Republic of Trinidad and Tobago, and internationally. The company also offers crude oil and condensate, and gathering, processing and marketing.",
    "dusus": null,
@@ -595,80 +595,6 @@
    "dusus": null,
    "dusus_en": null
   },
-  "RVMD": {
-   "added": "2026-12-17",
-   "price_add": 175.5,
-   "zones": [
-    [
-     166.94,
-     "SMA200 + Fib %38,2 + önceki dip"
-    ],
-    [
-     157.02,
-     "destek (2 temas)"
-    ],
-    [
-     148.65,
-     "Fib %50"
-    ]
-   ],
-   "targets": [
-    187.2,
-    199.44,
-    224.31
-   ],
-   "stop": 141.38,
-   "fs_add": 10,
-   "fs2_add": null,
-   "score": null,
-   "why": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
-   "grup": [
-    "G2"
-   ],
-   "neden": "Araştırma seçimi: Onay geldi: FDA 26 Ağustos 2026’da daraxonrasib’i (Rasonque) pankreas kanserinde ilk RAS hedefli ilaç olarak onayladı. Faz 3’te medyan sağkalım 13,2 aya karşı 6,7 ay. Tahmin: RAS ilacının birinci basamak pankreas ve akciğer kanserine genişlemesi olasılığı %60. Olursa 3–5 yılda fiyat ~3 kat, olmazsa ~%30 düşüş; beklenen ~2,1 kat. Başlıca risk: Mevcut onay dar bir hasta grubunu kapsıyor; genişleme henüz sonuçlanmamış çalışmalara bağlı. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
-   "neden_en": "Research pick: Approval is here: FDA approved daraxonrasib (Rasonque) as the first RAS-targeted drug in pancreatic cancer on August 26, 2026. Median survival in Phase 3 was 6.7 months versus 13.2 months. Estimate: probability of its RAS drug expanding into first-line pancreatic and lung cancer: 60%. If it happens, price ~3x in 3–5 years; if not, ~30% drop; expected ~2.1x. Main risk: The current approval covers a narrow group of patients; expansion is due to studies that have not yet been completed. Based on a forward-looking thesis, not a backtest. If the thesis works the return can be very high; if not, the stock can fall by more than half.",
-   "aciklama": "Revolution Medicines: kanserlerin yaklaşık üçte birini tetikleyen RAS mutasyonlarını hedefleyen ilaçlar.",
-   "aciklama_en": "Revolution Medicines, Inc., a clinical-stage precision oncology company, develops novel targeted therapies for RAS-addicted cancers. The company's research and development pipeline consist of RAS(ON) inhibitors that binds RAS variants to be used as monotherapy in combination with other RAS(ON) inhibitors and/or in combination with RAS companion inhibitors or other therapeutic agents, and RAS companion inhibitors to suppress cooperating targets and pathways that sustain RAS-addicted cancers.",
-   "dusus": null,
-   "dusus_en": null
-  },
-  "ARM": {
-   "added": "2026-12-17",
-   "price_add": 170.7899932861328,
-   "zones": [
-    [
-     164.91,
-     "destek (2 temas)"
-    ],
-    [
-     145.27,
-     "destek (3 temas) + destek (2 temas)"
-    ],
-    [
-     123.5,
-     "önceki dip"
-    ]
-   ],
-   "targets": [
-    192.85,
-    207.44,
-    222.47
-   ],
-   "stop": 109.77,
-   "fs_add": 69,
-   "fs2_add": 36.3,
-   "score": null,
-   "why": "robotik: yapay zekâ ajanlarının robot filolarını yönetmesinden fayda görmesi beklenen hisse (tahmin, sınanmadı)",
-   "grup": [
-    "G5"
-   ],
-   "neden": "Robotik: Tahmin: robot ve yapay zekâ ajanı cihazlarında standart çip mimarisi olması (Anthropic ile robot filosu iş birliği) olasılığı %60. Olursa 3–5 yılda fiyat ~2,2 kat, olmazsa ~%45 düşüş; beklenen ~1,5 kat. Robotik yeri: yapay zekâ ajanlarının robot filolarını yönetmeye başlaması (ör. Aralık 2026 Anthropic–Arm haberi) robot, sensör ve çip tedarikçilerine talep getirebilir. Seçim geleceğe dönük tahmine dayanır, geçmişte sınanmadı.",
-   "neden_en": "Robotics: Estimate: probability of becoming the standard chip architecture in robots and AI-agent devices (robot fleet partnership with Anthropic): 60%. If it happens, price ~2.2x in 3–5 years; if not, ~45% drop; expected ~1.5x. Robotics slot: AI agents starting to run robot fleets (e.g. the December 2026 Anthropic–Arm news) could lift demand for robot, sensor and chip suppliers. Picked by forward-looking estimate, not backtested.",
-   "aciklama": "Arm Holdings plc, merkezi işlem birimi (CPU), fikri mülkiyet (IP), grafik işlem birimi IP'si, sistem IP'si, bilgi işlem alt sistemleri (CSS) ve ilgili yazılım, araç ve ilgili hizmetleri araştırır, geliştirir, lisanslar ve pazarlar. Şirket, CPU IP, GPU ve sinirsel işlem birimi (NPU) hızlandırıcıları, ara bağlantılar gibi sistem IP'si, önceden entegre edilmiş CSS'ler dahil bilgi işlem platformu ürünleri ve geliştirme araçları ve yazılımlarını içeren bir ürün portföyü sağlar.",
-   "aciklama_en": "Arm Holdings plc researches, develops, licenses, and markets central processing unit (CPU) intellectual property (IP), graphics processing unit IP, systems IP, compute subsystems (CSS), and associated software, tools and related services. The company provides a product portfolio, including CPU IP, GPU and neural processing unit (NPU) accelerators, system IP such as interconnects, compute platform products including pre-integrated CSSs, and development tools and software.",
-   "dusus": "05.11 civarında 2 günde −%18 düştü (bilanço dönemi). Son çeyrek gelir büyümesi %27. Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).",
-   "dusus_en": "Fell 18% in 2 days around 05 Nov (earnings season). Latest-quarter revenue growth 27%. Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months)."
-  },
   "TER": {
    "added": "2026-12-17",
    "price_add": 237.69000244140625,
@@ -703,6 +629,20 @@
   }
  },
  "log": [
+  {
+   "date": "2026-12-17",
+   "t": "ARM",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 170.7899932861328
+  },
+  {
+   "date": "2026-12-17",
+   "t": "RVMD",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor 40 altına düştü",
+   "price": 175.5
+  },
   {
    "date": "2026-12-17",
    "t": "TER",
@@ -1248,20 +1188,6 @@
    "action": "EKLENDİ",
    "reason": "temel skor 90, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
    "price": 76.1500015258789
-  },
-  {
-   "date": "2026-12-08",
-   "t": "ABNB",
-   "action": "EKLENDİ",
-   "reason": "temel skor 76, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
-   "price": 184.17999267578125
-  },
-  {
-   "date": "2026-12-08",
-   "t": "ASND",
-   "action": "EKLENDİ",
-   "reason": "temel skor 90, sınıf SWING LONG, fiyat alım kademesinde",
-   "price": 279.4700012207031
   }
  ],
  "last_eval": "2026-12-17"
