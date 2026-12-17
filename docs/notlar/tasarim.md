@@ -109,3 +109,5 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
 - Yeni görseller: logo.svg, mark-light/dark.png (240², lacivert / açık mavi), full-light/dark.png (900×360, "Key · PİYASA", IBM Plex Sans), icon-192/512, apple-icon (mavi zemin, beyaz kare anahtar deliği). Üretici betik geçici (/home/claude/marka/gen.js).
 - DİĞER KOLLARA: engine/members.py ntfy başlığı 'Phantom Finance' → 'Key' (Üyelik kolu). Ana ekrana eklenmiş eski simge ve ad, telefonda uygulama silinip yeniden eklenmeden değişmez (iOS).
 - "Phantom Direction" algoritma paketi adı (engine/piyasa_yonu/phantom_direction) iç addır, ekranda görünmez; değiştirilmedi.
+
+- 17 Ara (IRDM tutarsızlığı): trSt(s,w,p) eklendi. Kurulum takipteyse (AL/TUT) liste satırı, kısa satır, hisse sayfası (birincil/head), 'Başka zaman ufkunda' (gorunumler) kararı takipten alır; canlı fiyat bilgi satırıdır (giriş/stop/H1/H2 uzaklığı). Takip seviyeleri canlı fiyatla geçilirse STOP / H1 / H2 yazar, BEKLE'ye dönmez. Basit mod (bsAlCumle) ve Pozisyonun kutusu (pfTakip) zaten takibi okuyordu. Mumdaki 'satış fırsatı' = Motor ABD hb_ta.py (8bd56bf, Koordinatör'de).
