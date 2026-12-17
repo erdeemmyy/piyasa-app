@@ -22,9 +22,6 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - Nasdaq / Dow / Russell 2014-26 ve son 3 yılda v2 v1'den iyi (Nasdaq son 3y %17,7 vs al-tut %16,6); 2001-13'te v1 daha iyi (Nasdaq düşüş −48 vs −36).
 - Nakit faizi (bono) eklenince bütün kurallar ~0,3-0,5 puan iyileşir; motor sınaması nakdi 0 sayıyor.
 
-## Gece 16 Ara (15 Ara gecesi): fiyat tabanlı dönüş hızlandırma — REDDEDİLDİ (`donus.py`, `sonuclar/donus_*.csv`)
-- Çıkışta fiyat SMA k üstü + dipten ≥x yükselişte erken giriş. Seçilen k150 x10: S&P 2001-13 Sharpe/düşüş kötüleşti, 1990-92'yi düzeltmedi. Ayrıntı arşivde/CSV'de.
-
 ## Gece 17 Ara (16 Ara gecesi): işsizlik dönüşüyle erken yeniden giriş — SINIRDA, motora girmedi (`issdonus.py`, `sonuclar/issdonus_*.csv`)
 - İzleme (veri 16 Ara, işsizlik FRED kapalı → önbellek, son değer Kas 2026): KÖTÜLEŞME yok, ABD İÇERİDE KAL. 3y Sharpe kural 0,75 / al-tut 0,91 (fark 0,16);
   BIST bist_kod+anahtar −0,35 / al-tut −0,23 (fark 0,12, dünkü 0,16'dan iyi).
@@ -42,10 +39,24 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
   AMA fark neredeyse tamamen tek olaydan (2002, 43 gün); d=0,3'te etki sıfır (parametreye kırılgan); 1990-92'de yalnız 11 gün erken. Sınırda: motora girmez.
   v2 için erdem karar verirse bu ek ayrıca sorulmaz, v2 tek başına sunulur. 1990-92 geç dönüşü işsizlikle de düzelmiyor; bu iki yol kapandı.
 
+## Gece 18 Ara (17 Ara gecesi): seçici kredi tetiği v1 ve v2 tabanında — SINIRDA/RED, motora girmedi (`kredi_v2.py`, `sonuclar/kredi_v2_ozet.csv`)
+- İzleme (veri 17 Ara; işsizlik FRED 403 → önbellek, son değer Kas 2026; BAA10Y önbellekte 10 Ara'ya kadar): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+  3y Sharpe kural 0,82 / al-tut 0,97 (fark 0,15); BIST −0,40 / al-tut −0,25 (fark 0,15, eşik 0,20; dün 0,12 → biraz kötüleşti, izleniyor). 1y: kural %3,7 vs al-tut %5,8.
+- Hipotez: BAA10Y 20 günde ≥%30 sıçrar + fiyat SMA200'ün %5 altı → ani çıkış (14 Ara merkez değerleri, ayar yok; 27 adaylık aile topluluğu şans ölçüsü).
+| S&P 500 (yıllık / düşüş / Sharpe) | 1990-2000 | 2001-13 | 2014-26 | 2001-26 |
+|---|---|---|---|---|
+| v1 etkin | %11,4 / −19 / 0,83 | %7,3 / −21 / 0,61 | %9,5 / −34 / 0,62 | %8,4 / −34 / 0,61 |
+| v1 + kredi | %10,9 / −19 / 0,80 | aynı | %9,2 / −25 / 0,66 | %8,3 / −25 / 0,63 |
+| v2 (kapalı) | %11,3 / −19 / 0,81 | %6,5 / −28 / 0,51 | %10,9 / −34 / 0,69 | %8,7 / −34 / 0,61 |
+| v2 + kredi | %10,8 / −19 / 0,78 | aynı | %10,6 / −25 / 0,72 | %8,5 / −28 / 0,62 |
+- Tetik 2001-13'te hiç fark yaratmıyor (2008'i işsizlik zaten yakalıyor); 2014-26 kazancının tamamı tek olay (2020: düşüş −34 → −22, ama 2020 getirisi %11,5 → %7,9).
+  1990-2000'de Sharpe −0,03 (yanlış çıkışlar). Nasdaq'ta 2001-26 Sharpe düşüyor (0,63 → 0,61), Dow/Russell'da düşüş azalıyor. Topluluk merkezden kötü.
+  → "her yarıda Sharpe yüksek" şartı yok. 14 Ara sonucu v2'de de aynı. 2020 tipi çöküş maddesi kapandı (tek olaya dayalı, getiri bedeli var).
+
 ## Bekleyen işler
-- 2020 tipi ani çöküş: seçici kredi tetiği (14 Ara, sınırda: düşüş ~10 puan az, getiri 0,1-0,4 puan düşük) v2 ile yeniden.
+- 2020 tipi ani çöküş: kredi tetiği v1 (14 Ara) ve v2 (18 Ara) tabanında sınırda; kapandı.
 - 1990-92 geç dönüş: fiyat (16 Ara) ve işsizlik dönüşü (17 Ara) denendi, ikisi de düzeltmedi. Kapandı; yeni fikir gelirse açılır.
-- ABD hisse kararı (tf_an) öngörüsüz: göreli güç / SMA200 tabanlı alternatif puan. wl_analyze sınıflarının getirisi. Formasyon (ikili dip, TOBO).
+- SIRADAKİ: ABD hisse kararı (tf_an) öngörüsüz: göreli güç / SMA200 tabanlı alternatif puan. wl_analyze sınıflarının getirisi. Formasyon (ikili dip, TOBO).
 - BIST: bist_kod ileriye dönük kayıt, TL faizli çerçeve, sektör/XU030.
 
 ## Diğer kollara notlar

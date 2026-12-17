@@ -231,3 +231,6 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - S&P'de 2001-13 Sharpe düşük, düşüş büyük → "açıkça geçer" şartı yok. Nasdaq/Russell'da +0,3-0,8 puan, Dow'da ~aynı. Hızlı k (20/50) 2001-13'te
   düşüşü −40'a çıkarıyor (2008 ayı piyasası rallilerinde yeniden giriş). 1990-92 geç dönüşü bu yolla düzelmiyor (+0,1 puan). Fikir kapandı.
 
+
+## Gece 16 Ara (15 Ara gecesi): fiyat tabanlı dönüş hızlandırma — REDDEDİLDİ (`donus.py`, `sonuclar/donus_*.csv`)
+- Çıkışta fiyat SMA k üstü + dipten ≥x yükselişte erken giriş. Seçilen k150 x10: S&P 2001-13 Sharpe/düşüş kötüleşti, 1990-92'yi düzeltmedi. Ayrıntı arşivde/CSV'de.
