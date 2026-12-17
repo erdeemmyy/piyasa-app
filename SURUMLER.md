@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 182 · Tam Yedek
+- Portföy yedeği genişledi (key-yedek-TARİH.json): portföy, kapananlar, fiyat alarmları, bildirim ayarları, Bildirimler geçmişi, Basit/Uzman, dil, tema, Para planı, çizimler ve grafik tercihleri. GitHub/yönetici/Finnhub anahtarları, üyelik/cihaz kimliği ve davet kodları yedeğe girmez, yüklemede de alınmaz. Eski yedekler yüklenebilir. iPhone'da paylaşım sayfası (Dosyalar'a kaydet). Portföy 5e5b144.
+
 ## 181 · Key+
 - Key adı üyelikte: yeni üye bildirimi başlığı (ntfy), davet metni, paylaşım başlığı, CSV adı (Üyelik 636f8de); iPhone kurulum yönergesinde "P&F" → "Key".
 
