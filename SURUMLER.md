@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 185 · Vadeler
+- Hisse sayfasında ana karar vadesiyle yazılır ("2 haftalık işlem · en çok 10 iş günü"); "Diğer vadelerde bu hisse": 2 haftalık, 2 aylık, Uzun vade, Tema portföyü, Günlük grafik (genel görünüm, sınanmış öneri değil); listede olmayan vadede "Listede yok". Özet > En iyi kurulumlar satırında "2 hafta: AL · 2 ay: BEKLE · Uzun vade: listede yok". Tasarım b70468c.
+
 ## 184 · Takip Kararı
 - Liste satırı, kısa satır, hisse sayfası ve "Başka zaman ufkunda" kararı takip kaydından gelir: AL/TUT olan BEKLE'ye dönmez (IRDM/ATRO tutarsızlığı). Canlı fiyat satırında giriş, girişe uzaklık, stop, H1/H2; seviye canlı fiyatla geçilirse STOP / H1 / H2 yazar. Tasarım 51640f4.
 
