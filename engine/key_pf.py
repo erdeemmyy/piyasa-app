@@ -3,6 +3,7 @@ Hisseler ve tezler elle seçilir (RESEARCH); fiyat, temel/teknik göstergeler ve
 Araştırma tarihi: 9 Aralık 2026. Kaynaklar her hissenin altında. 13F verisi: Q3 2026 (30.09.2026). Yatırım tavsiyesi değildir."""
 import json, os, datetime as dt
 import claude_pf as CP
+from key_pf_en import RESEARCH_EN, CALENDAR_EN   # İngilizce kart metinleri (Uzun vade kolu, 17 Ara)
 FN='key_pf.json'; ASOF='2026-12-09'
 THEMES=[
  ('uzay','Uzay ekonomisi','Fırlatma maliyeti düşüyor, uydu interneti ve doğrudan telefona bağlantı ticarileşiyor. Morgan Stanley uzay sektörünü 2040’ta 1 trilyon $ görüyor; Q3 2026’nın en çok alınan yeni hissesi SpaceX oldu.'),
@@ -295,9 +296,11 @@ def update(R,F,EXT,NEWS,today):
         r=R.get(t)
         if not r: continue
         th,w,what,tez,cats,risks,buyers,src=RESEARCH[t]
+        we,te,ce,re,be=RESEARCH_EN.get(t) or (what,tez,cats,risks,buyers)
+        if len(ce)!=len(cats): ce=cats
         m=CP.metrics(t,r,F.get(t) or {},EXT.get(t)) if r.get('fd') else {}
         an=((NEWS.get(t) or {}).get('an') or {}); ext=EXT.get(t) or {}
-        out.append(dict(t=t,theme=th,weight=round(w/tw*100,1),what=what,thesis=tez,catalysts=[dict(when=a,what=b) for a,b in cats],risks=risks,buyers=buyers,sources=[dict(title=a,url=b) for a,b in src],
+        out.append(dict(t=t,theme=th,weight=round(w/tw*100,1),what=what,thesis=tez,catalysts=[dict(when=a,what=b,when_en=c,what_en=d) for (a,b),(c,d) in zip(cats,ce)],risks=risks,buyers=buyers,what_en=we,thesis_en=te,risks_en=re,buyers_en=be,sources=[dict(title=a,url=b) for a,b in src],
                         sector=r.get('sector',''),cls=r['cls'],close=r['price'],added=info['added'],price_add=info['price_add'],stop_review=round(info['price_add']*0.75,2),
                         metrics={k:(round(v,2) if isinstance(v,float) else v) for k,v in m.items()},pt=an.get('mean') or ext.get('pt'),pt_hi=an.get('high'),pt_lo=an.get('low'),
                         buys=r.get('buys'),sells=r.get('sells'),above200=bool(r.get('s200') and r['price']>r['s200']),rsi=r.get('rsi'),mtf=(r.get('ts') or {}).get('mtf')))
@@ -305,4 +308,4 @@ def update(R,F,EXT,NEWS,today):
     ret=sum(x['weight']/100*(x['close']/x['price_add']-1) for x in out)*100 if out else 0
     bench={b:((R[b]['price']/v-1)*100 if b in R and v else None) for b,v in (st.get('bench') or {}).items()}
     return dict(name='Tema portföyü',asof=ASOF,created=st.get('created'),members=out,log=st['log'][:30],ret=ret,bench=bench,
-                themes=[dict(key=k,name=n,why=w,name_en=(THEMES_EN.get(k) or (n,w))[0],why_en=(THEMES_EN.get(k) or (n,w))[1]) for k,n,w in THEMES],calendar=[dict(date=d,t=t,what=w,inpf=bool(i)) for d,t,w,i in CALENDAR if d>=today],missing=[t for t in RESEARCH if t not in R])
+                themes=[dict(key=k,name=n,why=w,name_en=(THEMES_EN.get(k) or (n,w))[0],why_en=(THEMES_EN.get(k) or (n,w))[1]) for k,n,w in THEMES],calendar=[dict(date=d,t=t,what=w,what_en=CALENDAR_EN.get((d,t),w),inpf=bool(i)) for d,t,w,i in CALENDAR if d>=today],missing=[t for t in RESEARCH if t not in R])
