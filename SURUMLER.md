@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 176 · Tema Çevirisi
+- İngilizce: Tema portföyü başlığı, alt satırı, notları, hisse sayfasındaki tez bölümü, durum cümleleri ve 10 büyük fon notu. Tasarım e73aa11.
+
 ## 175 · Toparlama+
 - Toparlamanın kalanı: motor metinlerinde yeni adlar (Geleceğe dönük seçim, Tema portföyü), eski günlük kayıtları ekranda yeni adla (uzun vade 1e13dd8); Para planı sayfa başlığı (TR/EN Money plan; portföy aracı e4be164).
 
