@@ -22,6 +22,7 @@ Sınamalar Actions "Sinama ABD" iş akışında çalışır (yalnız `kol/motor-
 - 15 Ara stop_sinama (1990-2026, 27.501 kurulum): hedefe gelmeden stopu yukarı çekmek (1. hedefte/+1R'de başa baş, kademe, ATR 2/3, EMA20, 10 gün dibi) hiçbir seçenekte yayındaki kuraldan iyi değil. 40g: yayındaki +0,153R; h1bb +0,141, kademe +0,143, atr3r1 +0,117, ema20r1 +0,096 (kazanma oranı artıyor, kazanç düşüyor), atr2 +0,015. Bağlanmadı. Yayındaki: H2'de ivme varsa stop H1'e + 2 ATR izleyen; süre sonunda kârdaysa stop girişe.
 - 15 Ara short_sinama (1990-2026, 48.476 aşağı kurulum, günlük mum, long kuralının aynası): her koşulda, her on yılda zarar. 10g −0,13R / 40g −0,25R; SPY<200 daha kötü (40g −0,30R), hacimli kırılım + SPY<200 −0,36R; 2000'ler ayısında bile eksi. Bağlanmadı; hisse short'u kapalı kalır.
 - 16 Ara formul_sinama (Portföy kurulum formülü, 1990-2026): kurulumsuz rastgele 125.356 giriş: formül 10g +0,081R (%+0,52), 40g +0,135R (%+0,97), her on yılda artı, %34-36 kazanan; aynı girişlerde seviyesiz tut %+1,04 / %+4,49 (bugünkü evrenle, hayatta kalan yanlılığı tutmayı iyi gösterir). Kurulumlu 27.508: formül 40g +0,153R (%+2,05), tut %+4,26.
+- 17 Ara IRDM çelişkisi: motor kapanışta tutarlı (takip AL = tradeStatus AL). Hisse sayfası birincil()/head() canlı fiyatla tradeStatus çağırıyor → fiyat girişin altına inince BEKLE (liste takipten AL). Tasarım: takip kaydı varsa sayfada da tk.tavsiye. hb_ta.py: alçalan çizginin ÜSTÜNDEKİ fiyata 'açığa satış fırsatı' yazıyordu → düzeltildi.
 - Gece sınaması: yeni kuralların güncel veriyle izlenmesi.
 
 ## Diğer kollara notlar
