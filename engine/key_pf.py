@@ -3,6 +3,7 @@ Hisseler ve tezler elle seçilir (RESEARCH); fiyat, temel/teknik göstergeler ve
 Araştırma tarihi: 9 Aralık 2026. Kaynaklar her hissenin altında. 13F verisi: Q3 2026 (30.09.2026). Yatırım tavsiyesi değildir."""
 import json, os, datetime as dt
 import claude_pf as CP
+from key_pf_en import RESEARCH_EN, CALENDAR_EN   # İngilizce kart metinleri (Uzun vade kolu, 17 Ara)
 FN='key_pf.json'; ASOF='2026-12-09'
 THEMES=[
  ('uzay','Uzay ekonomisi','Fırlatma maliyeti düşüyor, uydu interneti ve doğrudan telefona bağlantı ticarileşiyor. Morgan Stanley uzay sektörünü 2040’ta 1 trilyon $ görüyor; Q3 2026’nın en çok alınan yeni hissesi SpaceX oldu.'),
@@ -14,6 +15,16 @@ THEMES=[
  ('sinir','Sınır teknolojileri: kritik mineraller, kuantum, hava taksi','Çin’e bağımlı nadir toprak tedariki, kuantum bilgisayarların ticarileşmesi ve elektrikli hava taksilerin sertifikasyonu: yüksek risk, onay/başarı gelirse yüksek getiri.'),
  ('yazilim','Yazılım','Tek pozisyon: yapay zekâyı doğrudan gelire çeviren, nakit üreten platform.'),
 ]
+THEMES_EN={   # İngilizce mod için tema adı ve gerekçesi (17 Ara 2026)
+ 'uzay':('Space economy','Launch costs are falling, satellite internet and direct-to-phone links are going commercial. Morgan Stanley sees the space sector at $1 trillion by 2040; SpaceX was the most-bought new stock of Q3 2026.'),
+ 'savunma':('Defense: unmanned systems and missile shield','Defense spending is shifting from expensive platforms to cheap, mass-producible unmanned systems and a space-based shield (Golden Dome SHIELD contract capped at $151B; the Drone Dominance program runs to 2027).'),
+ 'saglik':('Genomics, gene editing and next-gen drugs','The population is ageing and chronic disease is rising. The first in-vivo gene-editing approval is close, the FDA issued draft guidance on personalized gene editing in October 2026, and the obesity drug market is expected to reach $200B by 2030.'),
+ 'robot':('Physical AI: robots, sensors and automation','AI is moving off the screen into the physical world: robotaxis make hundreds of thousands of paid rides a week and humanoid robots are heading for mass production. Labor shortages and cost pressure make automation necessary: ~620k industrial robots are installed a year; Morgan Stanley sees a $780B revenue opportunity in humanoid components by 2040.'),
+ 'ai':('AI infrastructure: memory, chips, connectivity','Big Tech capex is expected at ~$668B in 2026 and ~$795B in 2027. The bottleneck is now memory and connectivity: Micron says the shortage will tighten until 2028. Funds are rotating from platforms to suppliers.'),
+ 'enerji':('Energy: power shortage, nuclear and grid equipment','AI\'s next bottleneck is electricity: Goldman expects data-center power demand in 2030 to be 220% above 2023. Gas turbines are sold out until 2032; new reactor frameworks are being set up for nuclear.'),
+ 'sinir':('Frontier tech: critical minerals, quantum, air taxis','Rare-earth supply dependent on China, the commercialization of quantum computers and certification of electric air taxis: high risk, high return if approval or success comes.'),
+ 'yazilim':('Software','Single position: a cash-generating platform that turns AI directly into revenue.'),
+}
 # t: (tema, ağırlık %, ne yapar, tez, [(tarih, katalizör)], [riskler], alıcılar, [(kaynak başlığı, url)])
 RESEARCH={
 'SPCX':('uzay',5,'SpaceX: yeniden kullanılabilir roketlerle dünyanın en büyük fırlatma şirketi ve Starlink uydu interneti.',
@@ -285,9 +296,11 @@ def update(R,F,EXT,NEWS,today):
         r=R.get(t)
         if not r: continue
         th,w,what,tez,cats,risks,buyers,src=RESEARCH[t]
+        we,te,ce,re,be=RESEARCH_EN.get(t) or (what,tez,cats,risks,buyers)
+        if len(ce)!=len(cats): ce=cats
         m=CP.metrics(t,r,F.get(t) or {},EXT.get(t)) if r.get('fd') else {}
         an=((NEWS.get(t) or {}).get('an') or {}); ext=EXT.get(t) or {}
-        out.append(dict(t=t,theme=th,weight=round(w/tw*100,1),what=what,thesis=tez,catalysts=[dict(when=a,what=b) for a,b in cats],risks=risks,buyers=buyers,sources=[dict(title=a,url=b) for a,b in src],
+        out.append(dict(t=t,theme=th,weight=round(w/tw*100,1),what=what,thesis=tez,catalysts=[dict(when=a,what=b,when_en=c,what_en=d) for (a,b),(c,d) in zip(cats,ce)],risks=risks,buyers=buyers,what_en=we,thesis_en=te,risks_en=re,buyers_en=be,sources=[dict(title=a,url=b) for a,b in src],
                         sector=r.get('sector',''),cls=r['cls'],close=r['price'],added=info['added'],price_add=info['price_add'],stop_review=round(info['price_add']*0.75,2),
                         metrics={k:(round(v,2) if isinstance(v,float) else v) for k,v in m.items()},pt=an.get('mean') or ext.get('pt'),pt_hi=an.get('high'),pt_lo=an.get('low'),
                         buys=r.get('buys'),sells=r.get('sells'),above200=bool(r.get('s200') and r['price']>r['s200']),rsi=r.get('rsi'),mtf=(r.get('ts') or {}).get('mtf')))
@@ -295,4 +308,4 @@ def update(R,F,EXT,NEWS,today):
     ret=sum(x['weight']/100*(x['close']/x['price_add']-1) for x in out)*100 if out else 0
     bench={b:((R[b]['price']/v-1)*100 if b in R and v else None) for b,v in (st.get('bench') or {}).items()}
     return dict(name='Tema portföyü',asof=ASOF,created=st.get('created'),members=out,log=st['log'][:30],ret=ret,bench=bench,
-                themes=[dict(key=k,name=n,why=w) for k,n,w in THEMES],calendar=[dict(date=d,t=t,what=w,inpf=bool(i)) for d,t,w,i in CALENDAR if d>=today],missing=[t for t in RESEARCH if t not in R])
+                themes=[dict(key=k,name=n,why=w,name_en=(THEMES_EN.get(k) or (n,w))[0],why_en=(THEMES_EN.get(k) or (n,w))[1]) for k,n,w in THEMES],calendar=[dict(date=d,t=t,what=w,what_en=CALENDAR_EN.get((d,t),w),inpf=bool(i)) for d,t,w,i in CALENDAR if d>=today],missing=[t for t in RESEARCH if t not in R])
