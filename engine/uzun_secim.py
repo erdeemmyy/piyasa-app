@@ -225,7 +225,7 @@ TAHMIN_EN = {
  'SPCX': 'Starlink growth justifying a very high valuation',
  'ARM': 'becoming the standard chip architecture in robots and AI-agent devices (robot fleet partnership with Anthropic)',
 }
-GRUP_AD_EN = dict(G1='Resilient, falls less in sell-offs', G3='Undervalued, solid fundamentals', G2='Research pick', G4='Cheap innovator', G5='Robotics', FS='Growth at a reasonable price')
+GRUP_AD_EN = dict(G1='Resilient, falls less in sell-offs', G3='Undervalued, solid fundamentals', G2='Forward-looking pick', G4='Cheap innovator', G5='Robotics', FS='Growth at a reasonable price')
 GRUP_KANIT_EN = dict(
     G1='Historically, stocks in this group fell less than the index in all four sell-offs (2018, 2020, 2022, 2025); they may lag in the recovery.',
     G3='Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.',
@@ -383,7 +383,7 @@ def ozellik(R, F, D):
     return {t: {k: (None if (isinstance(v, float) and not np.isfinite(v)) else (bool(v) if isinstance(v, (bool, np.bool_)) else (float(v) if isinstance(v, (int, float, np.floating)) else v)))
                 for k, v in row.items()} for t, row in X.iterrows()}
 
-GRUP_AD = dict(G1='Sağlam, düşüşte az düşen', G3='Değerinin altında, temeli sağlam', G2='Araştırma seçimi', G4='Ucuz yenilikçi', G5='Robotik', FS='Makul fiyatlı büyüme')
+GRUP_AD = dict(G1='Sağlam, düşüşte az düşen', G3='Değerinin altında, temeli sağlam', G2='Geleceğe dönük seçim', G4='Ucuz yenilikçi', G5='Robotik', FS='Makul fiyatlı büyüme')
 GRUP_KANIT = dict(
     G1='Geçmişte bu gruptaki hisseler 2018, 2020, 2022 ve 2025 düşüşlerinin dördünde de endeksten az düştü; sonraki toparlanmada geride kalabilir.',
     G3='Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70\'inde artıdaydı.',

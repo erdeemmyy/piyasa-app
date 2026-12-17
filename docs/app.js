@@ -527,23 +527,24 @@ function agHTML(){const A=(S.longterm||{}).agresif||{},L=A.liste||[],E=ltEN(),ka
   (A.sektorler||[]).map(g=>{const r=L.filter(x=>x.sektor===g.k);return r.length?`<h3 id="ag-${g.k}" style="scroll-margin-top:64px">${esc(agAd(g,E))}</h3>`+r.map(row).join(''):''}).join('')}
 // Uzun vade / KEY "Son değişiklikler" gerekçeleri motordan Türkçe gelir; İngilizce modda burada çevrilir (longterm.py, key_pf.py metinleri)
 const LT_SINIF={'ALIM BÖLGESİNDE':'IN BUY ZONE','TEKNİK OLUMLU':'TECHNICALS POSITIVE','SWING LONG':'SWING LONG','İZLE':'WATCH','ZAYIF / BEKLE':'WEAK / WAIT'};
-const LT_GRUP={'sağlam hisse':'solid stock','araştırma seçimi':'research pick','ucuz yenilikçi':'cheap innovator','robotik':'robotics'};
-function ltRsn(r){if(!r||!ltEN())return r;const n=x=>String(x).replace(',','.');let m;
+const LT_GRUP={'sağlam hisse':'solid stock','araştırma seçimi':'forward-looking pick','geleceğe dönük seçim':'forward-looking pick','ucuz yenilikçi':'cheap innovator','robotik':'robotics'};
+const LT_YENI=r=>String(r).replace(/araştırma seçimi/g,'geleceğe dönük seçim').replace(/^Araştırma seçimi/,'Geleceğe dönük seçim').replace(/KEY portföyü/g,'Tema portföyü');   // eski günlük kayıtları yeni adlarla (Tasarım 1b88060)
+function ltRsn(r){if(!r)return r;if(!ltEN())return LT_YENI(r);const n=x=>String(x).replace(',','.');let m;
   const R=[[/^stop \(([\d.,]+)\) altında kapanış – kurgu bozuldu$/,m=>`close below stop (${n(m[1])}) – setup broken`],
    [/^en üst hedefe \(([\d.,]+)\) ulaştı – kâr al$/,m=>`reached top target (${n(m[1])}) – take profit`],
    [/^temel skor v2 \(makul fiyatlı büyüme\) 40 altına düştü$/,()=>'fundamental score v2 (growth at a reasonable price) fell below 40'],
    [/^temel skor 40 altına düştü$/,()=>'fundamental score fell below 40'],
    [/^temel skor (v2 )?([\d.,]+)( \(ucuz \+ büyüyen\))?, sınıf (.+?), (fiyat alım kademesinde|trend sağlam; A1–A3 kademeli alım seviyeleri)$/,m=>`fundamental score ${m[1]||''}${n(m[2])}${m[3]?' (cheap + growing)':''}, class ${LT_SINIF[m[4]]||m[4]}, ${m[5].startsWith('fiyat')?'price in buy zone':'trend intact; A1–A3 staged buy levels'}`],
-   [/^(sağlam hisse|araştırma seçimi|ucuz yenilikçi|robotik) yeri: (\S+) eklendi$/,m=>`${LT_GRUP[m[1]]} slot: ${m[2]} added`],
+   [/^(sağlam hisse|araştırma seçimi|geleceğe dönük seçim|ucuz yenilikçi|robotik) yeri: (\S+) eklendi$/,m=>`${LT_GRUP[m[1]]} slot: ${m[2]} added`],
    [/^rotasyon: (\S+) daha güçlü aday \(puan ([\d.,]+) > ([\d.,]+)\)$/,m=>`rotation: ${m[1]} is a stronger candidate (score ${m[2]} > ${m[3]})`],
    [/^liste (\d+) hisseye indi \(en zayıf\)$/,m=>`list cut to ${m[1]} stocks (weakest)`],
    [/^sağlam hisse:/,()=>'solid stock: profitable, growing, reasonably priced and fell little while the market fell in the last 2 years'],
-   [/^araştırma seçimi:/,()=>'research pick: chosen on a forward-looking thesis, not on backtests'],
+   [/^(araştırma seçimi|geleceğe dönük seçim):/,()=>'forward-looking pick: chosen on a forward-looking thesis, not on backtests'],
    [/^ucuz yenilikçi:/,()=>'cheap innovator: in an innovative sector, cheap relative to sales and growing fast last quarter'],
    [/^robotik:/,()=>'robotics: expected to benefit from AI agents running robot fleets (estimate, not backtested)'],
    [/^yazılım şirketi:/,()=>'software company: only cybersecurity software is considered for the long term (erdem\'s decision, 16 Dec 2026)'],
    [/^birleşik skor ([\d.,]+)$/,m=>`combined score ${n(m[1])}`],
-   [/^KEY portföyü kuruluşu$/,()=>'KEY portfolio created'],[/^portföye eklendi$/,()=>'added to portfolio'],[/^tez güncellendi$/,()=>'thesis updated']];
+   [/^(KEY|Tema) portföyü kuruluşu$/,()=>'Theme portfolio created'],[/^portföye eklendi$/,()=>'added to portfolio'],[/^tez güncellendi$/,()=>'thesis updated']];
   for(const[re,f]of R)if((m=r.match(re)))return f(m);return r}
 function otHTML(){const O=((S.longterm||{}).agresif||{}).otuz||{},L=O.liste||[],E=ltEN(),SK={};(O.sektorler||[]).forEach(g=>SK[g.k]=E?(g.en||g.ad):g.ad);
   const f1=x=>x==null?'—':String(x).replace('.',E?'.':',');
@@ -766,7 +767,7 @@ function sections(D,r,lt,plan,ff){let h='';const ST=detail?detail.t:DW.t,p=price
     <b style="font-size:13px">Kim alıyor</b><p style="margin:4px 0 8px;font-size:13.5px;line-height:1.5">${esc(cm.buyers||'—')}</p>
     <b style="font-size:13px">Makaleler ve kaynaklar</b>${(cm.sources||[]).map(x=>`<a class="news" href="${esc(safeU(x.url))}" target="_blank" rel="noopener"><b translate="no">${esc(x.title)}</b><small>${esc((x.url.split('/')[2]||'').replace('www.',''))}</small></a>`).join('')}</div>`;
   if(plan){h+='<div class="dsec">Plan</div>';
-    if(lt)h+=`<div class="card"><b style="color:var(--gold)">Uzun vade planı</b>${ltBilgi(lt)}<div class="note">${esc(lt.why)} · eklendi ${lt.added.split('-').reverse().join('.')} (${fmt(lt.price_add)})</div>${lt.zones.map((z,i)=>`<div class="lv"><span><b>A${i+1}</b> ${esc((z[1]||'').slice(0,34))}</span><span>${fmt(z[0])}${d(z[0])}</span></div>`).join('')}${lt.targets.map((x,i)=>`<div class="lv"><span><b>Hedef ${i+1}</b></span><span>${fmt(x)}${d(x)}</span></div>`).join('')}<div class="lv"><span><b style="color:var(--r)">Stop</b></span><span>${fmt(lt.stop)}${d(lt.stop)}</span></div></div>`;
+    if(lt)h+=`<div class="card"><b style="color:var(--gold)">Uzun vade planı</b>${ltBilgi(lt)}<div class="note">${esc(ltRsn(lt.why))} · eklendi ${lt.added.split('-').reverse().join('.')} (${fmt(lt.price_add)})</div>${lt.zones.map((z,i)=>`<div class="lv"><span><b>A${i+1}</b> ${esc((z[1]||'').slice(0,34))}</span><span>${fmt(z[0])}${d(z[0])}</span></div>`).join('')}${lt.targets.map((x,i)=>`<div class="lv"><span><b>Hedef ${i+1}</b></span><span>${fmt(x)}${d(x)}</span></div>`).join('')}<div class="lv"><span><b style="color:var(--r)">Stop</b></span><span>${fmt(lt.stop)}${d(lt.stop)}</span></div></div>`;
     if(r.swing){const s=r.swing;h+=`<div class="card"><b>Günlük swing ${s.side}</b> <span class="mt">· ${esc(s.why)}</span>${[['Giriş',s.entry],['Stop',s.stop],['H1',s.t1],['H2',s.t2]].map(([l,v])=>`<div class="lv"><span>${l}</span><span>${fmt(v)}${d(v)}</span></div>`).join('')}</div>`}
     if(r.buys)h+=`<div class="card"><b style="color:var(--b)">Kademeli alım</b>${(r.buys||[]).map((x,i)=>`<div class="lv"><span><b>A${i+1}</b> ${esc((x[1]||'').slice(0,34))}</span><span>${fmt(x[0])}${d(x[0])}</span></div>`).join('')}<b style="color:var(--g);display:block;margin-top:8px">Kademeli satış</b>${(r.sells||[]).map((x,i)=>`<div class="lv"><span><b>S${i+1}</b> ${esc((x[1]||'').slice(0,34))}</span><span>${fmt(x[0])}${d(x[0])}</span></div>`).join('')}<div class="lv"><span><b style="color:var(--r)">Stop</b></span><span>${fmt(r.stop)}${d(r.stop)}</span></div></div>`;
     if(r.pattern)h+=`<div class="card"><b>${r.pattern.bull?'▲':'▼'} ${esc(r.pattern.name)}</b><div class="lv"><span>Kırılım</span><span>${fmt(r.pattern.trigger)}</span></div><div class="lv"><span>Hedef</span><span>${fmt(r.pattern.target)}</span></div></div>`}
