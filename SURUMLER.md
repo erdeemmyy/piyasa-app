@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 172 · Agresif 47
+- Uzun vade günlük taraması (17 Ara): Agresif'e AXTI (Sıradaki dalga, InP darboğazı) ve DCTH (Küçük şirketler, karaciğer kemoterapisi); 45→47. Tahmin, sınanmadı. Uzun vade 3b48594.
+
 ## 171 · Gerekçe Çevirisi
 - İngilizce modda uzun vade ve KEY portföyü "Son değişiklikler" gerekçeleri çevriliyor (Çelişki bulgusu). Uzun vade 4908f45.
 
