@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 180 · Key
+- Uygulamanın adı Key, logosu kare anahtar deliği (erdem seçimi, 3. taslak): sayfa başlığı, manifest adı, üst başlık, giriş ekranı logosu, simgeler, bildirim başlığı, davet metni, üye CSV adı. Tasarım ac8cd0d.
+
 ## 179 · Pozisyon Kutusu
 - Portföy: satıra basınca hisse sayfası açılır (kurulum varsa o kurulum). Hisse sayfasında "Pozisyonun" kutusu: durum, senin seviyelerin, analiz seviyeleri (kaynağıyla), "Analiz seviyelerini pozisyonuma yaz" (kurulum yoksa formülle doldur), "Pozisyonu düzenle". Basit modda da görünür. Portföy f882cac.
 
