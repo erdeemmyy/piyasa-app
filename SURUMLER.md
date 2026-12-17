@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 173 · Sektör Süzgeci
+- Haftalık öneriler: sektör çipine ya da satırdaki sektör adına basınca yalnız o sektörün hisseleri kalır, "Tümü" ile geri dönülür. Uzun vade a403e08.
+
 ## 172 · Agresif 47
 - Uzun vade günlük taraması (17 Ara): Agresif'e AXTI (Sıradaki dalga, InP darboğazı) ve DCTH (Küçük şirketler, karaciğer kemoterapisi); 45→47. Tahmin, sınanmadı. Uzun vade 3b48594.
 
