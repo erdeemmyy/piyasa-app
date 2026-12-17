@@ -188,9 +188,13 @@ function alerts(t,a,b){if(!store.get('notifAll',false)||!S)return;const day=new 
 function notify(title,msg,tag,u){title=tr(title);msg=tr(msg);toast(msg);if('Notification'in window&&Notification.permission==='granted'){try{navigator.serviceWorker?.getRegistration().then(g=>g?g.showNotification(title,{body:msg,icon:'icon-192.png',tag,data:{u:u||'./#bildirim'}}):new Notification(title,{body:msg}))}catch(e){}}}   // u: dokununca açılacak adres (#t=HİSSE&w=pencere | #bildirim)
 // ---------- satırlar ----------
 // Özet için kısa satır (erdem 13.12: Özet kısalsın): hisse, pencere, karar, fiyat ve hedeflerin girişe göre yüzdesi; dokununca kurulum açılır
-function tradeRowK(s,w){const r=ALL[s.t]||s,p=price(s.t,s.close),[a]=trSt(s,w,p),h=(k,v)=>{const x=kp(s,v);return x==null?'':`<span>${k} <b class="${x>=0?'up':'dn'}">${pct(x,1).replace(/<[^>]+>/g,'')}</b></span>`};
+// En iyi kurulumlar satırı: hissenin her vadedeki durumu (2 hafta / 2 ay / uzun vade), listede yoksa "—"
+function vadeCip(t,p){const g=gorunumler(t,p).filter(x=>WIN[x[2]]||x[2]==='uzun');if(!g.length)return'';
+  const ad=k=>WIN[k]?(TRL[k]||WIN[k].t):LN('Uzun vade','Long term');
+  return `<div class="kvd full">${g.map(x=>{const k=x[1]?rzK(x[1]):null;return `<span class="${x[1]?'var':'yok'}">${ad(x[2])}: <b${k?` style="color:${RZC[k[0]]}"`:''}>${x[1]?esc(k[1]||x[1]):LN('listede yok','not listed')}</b></span>`}).join('')}</div>`}
+function tradeRowK(s,w,vd){const r=ALL[s.t]||s,p=price(s.t,s.close),[a]=trSt(s,w,p),h=(k,v)=>{const x=kp(s,v);return x==null?'':`<span>${k} <b class="${x>=0?'up':'dn'}">${pct(x,1).replace(/<[^>]+>/g,'')}</b></span>`};
   return `<div class="row kisa ${rowCls(s)}" data-tr="${w}|${esc(s.t)}|${s.side}"><div class="tk"><b>${esc(r.name?r.name.split(' (')[0]:s.t)}</b>${pzTag(s.t)}<span class="wtag ${w}">${(TRL[w]||WIN[w].t).toUpperCase()}</span>${rkVar(s)?`<span class="tag rkt rs${s.risk_sev??1}" title="${esc(s.risk_neden||'')}">${LN('Risk','Risk')}: ${esc(rkAd(s))}</span>`:''}</div>
-  <div class="mid"><div class="act">${rz(a)}</div></div><div class="px"><b>${fmt(p)}</b></div><div class="khd full">${h('H1',s.t1)}${h('H2',s.t2)}${h('Stop',s.stop)}</div></div>`}
+  <div class="mid"><div class="act">${rz(a)}</div></div><div class="px"><b>${fmt(p)}</b></div><div class="khd full">${h('H1',s.t1)}${h('H2',s.t2)}${h('Stop',s.stop)}</div>${vd?vadeCip(s.t,p):''}</div>`}
 // Puan gizliyse (summary.puan_gizli, Motor-ABD; erdem: "Gizle, risk etiketi göster") puan yerine risk etiketi: risk_seviye, risk_sev 0-3, risk_neden
 const RSK_EN={'Düşük':'Low','Orta':'Medium','Yüksek':'High','Çok yüksek':'Very high'};
 // Eski puan gizli: ABD'de summary.puan_gizli; BIST/kripto (ve Genel) her zaman (erdem 15 Ara "Evet, gizle": sıralama gücü çıkmadı, listeler hacim sırasında)
@@ -380,7 +384,7 @@ function aciklama(t){return `<details class="acik"><summary>ⓘ Açıklama</summ
 // Sıralama: hacim_kat varsa (Motor-ABD 34f1354, 1990-2026 sınaması: hacimli kırılım ortalamadan iyi, puan değil) ona göre, yoksa puana göre
 function srtK(x,y){return (x.hacim_kat!=null||y.hacim_kat!=null)?(y.hacim_kat||0)-(x.hacim_kat||0):(y.score-x.score)}
 function enIyiHTML(n){const B=new Map();['gunluk','haftalik','aylik'].forEach(w=>(S.trades[w].long||[]).forEach(s=>{const o=B.get(s.t);if(!o||srtK(s,o.s)<0)B.set(s.t,{s,w})}));
-  const L=[...B.values()].sort((a,b)=>srtK(a.s,b.s)||b.s.rr-a.s.rr).slice(0,n);const det=store.get('ozDet',false);return (L.length?`<div class="ozdet"><button data-ozdet="1">${det?'Kısa göster':'Ayrıntılı göster'}</button></div>`:'')+L.map(x=>det?tradeRow(x.s,x.w,false,true):tradeRowK(x.s,x.w)).join('')||kapiNot()||'<div class="empty">Bugün kurulum yok</div>'}
+  const L=[...B.values()].sort((a,b)=>srtK(a.s,b.s)||b.s.rr-a.s.rr).slice(0,n);const det=store.get('ozDet',false);return (L.length?`<div class="ozdet"><button data-ozdet="1">${det?'Kısa göster':'Ayrıntılı göster'}</button></div>`:'')+L.map(x=>det?tradeRow(x.s,x.w,false,true):tradeRowK(x.s,x.w,1)).join('')||kapiNot()||'<div class="empty">Bugün kurulum yok</div>'}
 // Kripto: BTC 50 gün kuralı kartı (summary.ktrend, kol/kripto-algoritma)
 function ktrendHTML(){const K=S.ktrend;if(!K||!K.coin||!Object.keys(K.coin).length)return '';const n1=v=>(v>0?'+':'')+Number(v).toLocaleString(LOC,{maximumFractionDigits:1});
   const sat=Object.entries(K.coin).map(([ad,c])=>`<div class="lv kt50"><span><b>${esc(ad)}</b> <small class="mt">${K.gun} gün ort. %${n1(Math.abs(c.uzaklik)).replace('+','')} ${c.uzaklik>=0?'üstünde':'altında'}</small></span><span>${c.durum==='TUT'?'<span class="rz rz-tut">TUT</span>':'<span class="rz rz-alma">NAKİT</span>'}</span></div>`).join('');
@@ -435,11 +439,18 @@ function birincil(t,p){const C=[];const tw=w=>{const d=S.trades[w]||{};const x=[
   const m=(S.longterm&&S.longterm.members||[]).find(x=>x.t===t);if(m){const q=ltStatus(m,p);C.push({k:'uzun',v:[q[0],q[1],q[2],'Uzun vade listesi']})}
   const k=((S.claude_pf||{}).members||[]).find(x=>x.t===t);if(k)try{const q=keyAct(k);C.push({k:'cpf',v:[q[0],q[1],q[2],'Tema portföyü']})}catch(e){}
   if(!C.length)return null;const pref=view==='risk'?null:C.find(c=>c.k===view);return (pref||C[0]).v}
-function gorunumler(t,p){const o=[];['gunluk','haftalik','aylik'].forEach(w=>{const d=S.trades[w]||{};[...(d.long||[]),...(d.short||[]),...(d.etf||[]),...(d.risk||[])].filter(x=>x.t===t).forEach(x=>o.push([WIN[w].t+' kurulum',trSt(x,w,p)[0]]))});
-  const m=(S.longterm&&S.longterm.members||[]).find(x=>x.t===t);if(m)o.push(['Uzun vade listesi',ltStatus(m,p)[0]]);
-  const k=((S.claude_pf||{}).members||[]).find(x=>x.t===t);if(k)try{o.push(['Tema portföyü',keyAct(k)[0]])}catch(e){}
-  if(ALL[t]&&ALL[t].cls)o.push(['Genel teknik görünüm (günlük)',general(ALL[t],p)[0]]);
+function gorunumler(t,p){const o=[];['gunluk','haftalik','aylik'].forEach(w=>{const d=S.trades[w]||{};const L=[...(d.long||[]),...(d.short||[]),...(d.etf||[]),...(d.risk||[])].filter(x=>x.t===t);
+    L.forEach(x=>o.push([WIN[w].t+' kurulum',trSt(x,w,p)[0],w]));if(!L.length&&trgV().includes(w))o.push([WIN[w].t+' kurulum','',w])});
+  const m=(S.longterm&&S.longterm.members||[]).find(x=>x.t===t);if(m)o.push(['Uzun vade listesi',ltStatus(m,p)[0],'uzun']);else if(S.longterm)o.push(['Uzun vade listesi','','uzun']);
+  const k=((S.claude_pf||{}).members||[]).find(x=>x.t===t);if(k)try{o.push(['Tema portföyü',keyAct(k)[0],'cpf'])}catch(e){}
+  if(ALL[t]&&ALL[t].cls)o.push(['Genel teknik görünüm (günlük)',general(ALL[t],p)[0],'genel']);
   const seen=new Set();return o.filter(g=>{if(seen.has(g[0]))return false;seen.add(g[0]);return true})}
+// Kararın hangi vadeye ait olduğu (hisse sayfası): düz "AL" kalmasın
+function vadeAd(lbl,k){if(WIN[k])return `${WIN[k].t} ${LN('işlem','trade')} <small>${LN(`en çok ${SURE_IG[k]} iş günü`,`up to ${SURE_IG[k]} trading days`)}</small>`;
+  if(k==='uzun')return `${LN('Uzun vade','Long term')} <small>${LN('aylar–yıllar, ana liste','months–years, main list')}</small>`;
+  if(k==='cpf')return `${LN('Tema portföyü','Theme portfolio')} <small>${LN('uzun vade','long term')}</small>`;
+  if(k==='genel')return `${LN('Günlük grafik','Daily chart')} <small>${LN('genel teknik görünüm; sınanmış öneri değil','general technical view; not a tested call')}</small>`;
+  if(k==='pf')return LN('Portföyündeki pozisyon','Your position');return esc(lbl)}
 let KV=false;
 // Haftalık pencere boşsa (ABD'de 15 Ara'dan beri) sekme gizlenir; eski takip kayıtları bitene kadar görünür
 const trgV=()=>TRG.filter(k=>k!=='haftalik'||!S||!S.trades||!S.trades.haftalik||(S.trades.haftalik.long.length+S.trades.haftalik.short.length+(S.trades.haftalik.etf||[]).length+(S.trades.haftalik.risk||[]).length)>0||(((S.takip||{}).haftalik||{}).acik||[]).length>0);
@@ -723,10 +734,10 @@ async function openStock(t,lt,rs){if(!detail)store.set('ly',{v:view,y:scY()});de
   detail.base={D:{bars:curD.bars,ind:{...curD.ind,EMA50:null},intraday:false},spec:curD.spec||{}};draw(detail.base.D,detail.base.spec);tfBar();body();if(rs&&rs.tf&&rs.tf!=='d')setTF(rs.tf)}
 function head(){if(!detail||!$('#dh'))return;const t=detail.t,r=ALL[t]||{},p=price(t,detail.s?.close);
   const px=PF().find(x=>x.t===t),B=detail.kind==='stock'&&!detail.lt&&S?birincil(t,p):null;const [a,why,c]=detail.kind==='trade'?trSt(detail.s,detail.w,p):detail.lt?ltStatus(detail.lt,p):B?B:ALL[t]?general(r,p):px?pfStatus(px,p):['—','Analiz verisi yok',Gr];
-  const kaynak=detail.kind==='trade'?WIN[detail.w].t+' kurulumu':detail.lt?'Uzun vade listesi':B?B[3]:ALL[t]?'Genel teknik görünüm (günlük)':px?'Portföyündeki pozisyon':'',diger=gorunumler(t,p).filter(g=>g[0]!==kaynak&&rzK(g[1])[0]!==rzK(a)[0]);
+  const kaynak=detail.kind==='trade'?WIN[detail.w].t+' kurulum':detail.lt?'Uzun vade listesi':B?B[3]:ALL[t]?'Genel teknik görünüm (günlük)':px?'Portföyündeki pozisyon':'',GR=gorunumler(t,p),kk=(GR.find(g=>g[0]===kaynak)||[])[2]||(detail.kind==='trade'?detail.w:detail.lt?'uzun':px&&!ALL[t]?'pf':'genel'),diger=GR.filter(g=>g[0]!==kaynak);
   const hm=x=>new Date(x).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}),X=xOf(t),acik=mktPhase(t)==='acik',lv=LIVE[t]?(acik?`canlı ${hm(LIVE[t].ts)}`:'kapanış'):'son kapanış';const xh=X?`<div class="sub xph" style="text-align:right">${xLab(X.xts)} <b>${fmt(X.xp)}</b> ${pct((X.xp/p-1)*100)} · ${hm(X.xts)}</div>`:'';
   $('#dh').innerHTML=`<div class="detail-h"><div><h1>${esc(r.name||t)}</h1><div class="sub">${esc(r.sector||detail.s?.sector||'')}${r.sector||detail.s?.sector?' · ':''}${esc(clsT(r.cls))}${r.under?' · '+esc(r.under):''} · ZD ${arrows(r.mtf||detail.s?.mtf)}</div></div><div><div class="big">${fmt(p)}</div><div class="sub" style="text-align:right">${LIVE[t]?.pc?pct((p/LIVE[t].pc-1)*100):''} · ${lv}</div>${xh}</div></div>
-  ${a==='—'?`<div class="now karar" style="border-color:var(--line)"><p>${esc(why)}</p></div>`:(()=>{const k=rzK(a)[0],cc=RZC[k];return `<div class="now karar" style="border-color:${cc};background:color-mix(in srgb,${cc} 9%,transparent)"><div class="kkay">${rz(a)}<small>${esc(kaynak)}</small></div><p>${esc(why)}</p>${diger.length?`<div class="kdiger"><small>Başka zaman ufkunda farklı görünüm:</small>${diger.map(g=>`<span>${rz(g[1])} <small>${esc(g[0])}</small></span>`).join('')}</div>`:''}</div>`})()}`}
+  ${a==='—'?`<div class="now karar" style="border-color:var(--line)"><p>${esc(why)}</p></div>`:(()=>{const k=rzK(a)[0],cc=RZC[k];return `<div class="now karar" style="border-color:${cc};background:color-mix(in srgb,${cc} 9%,transparent)"><div class="kkay"><span class="kvade">${vadeAd(kaynak,kk)}</span>${rz(a)}</div><p>${esc(why)}</p>${diger.length?`<div class="kdiger"><small>${LN('Diğer vadelerde bu hisse:','This stock in other time frames:')}</small>${diger.map(g=>`<div class="kvs"><span class="kvade">${vadeAd(g[0],g[2])}</span>${g[1]?rz(g[1]):`<span class="kyok">${LN('Listede yok: bu vadede öneri yok','Not on the list: no call for this time frame')}</span>`}</div>`).join('')}</div>`:''}</div>`})()}`}
 // ---------- şirket tanıtımı (Yahoo Finance şirket profili) ----------
 const PRC={};
 function profHTML(D){const p=D&&D.prof;if(!p||!(p.oz||p.sek))return '';const EN=LANG==='en',oz=p.oz?((!EN&&PRC[p.oz])||p.oz):'';
