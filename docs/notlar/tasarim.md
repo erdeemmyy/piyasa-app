@@ -103,3 +103,9 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
 ## 17 Ara · Yeni stil (erdem: E · Renkli bloklar, zemin beyaz, turuncu yok, "soft ama belirgin")
 - style.css sonunda "Stil E" bloğu: Bricolage Grotesque değişken yazı tipi docs/fonts (OFL lisansı yanında), vurgu #3A78C9 (koyu temada #8DB4F0), 2px çerçeve + gölgeli kartlar, koyu temada pastel satırlar, SVG çizgi menü simgeleri (CSS mask, data: URI; CSP img-src data: izinli). sw.js SHELL'e iki woff2 eklendi.
 - Ad/logo kartı açık (Eşik/Kademe/Mizan/Ufuk); seçilmeden ad değişmez.
+
+## 17 Ara · Yeni ad: Key (erdem), logo 3 · Kare anahtar deliği
+- index.html başlık/apple title/logo alt/üst başlık "Key"; manifest name+short_name "Key"; app.js bildirim başlığı, davet metni, test bildirimi, CSV adı.
+- Yeni görseller: logo.svg, mark-light/dark.png (240², lacivert / açık mavi), full-light/dark.png (900×360, "Key · PİYASA", IBM Plex Sans), icon-192/512, apple-icon (mavi zemin, beyaz kare anahtar deliği). Üretici betik geçici (/home/claude/marka/gen.js).
+- DİĞER KOLLARA: engine/members.py ntfy başlığı 'Phantom Finance' → 'Key' (Üyelik kolu). Ana ekrana eklenmiş eski simge ve ad, telefonda uygulama silinip yeniden eklenmeden değişmez (iOS).
+- "Phantom Direction" algoritma paketi adı (engine/piyasa_yonu/phantom_direction) iç addır, ekranda görünmez; değiştirilmedi.

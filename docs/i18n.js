@@ -1,4 +1,4 @@
-// Phantom Finance – dil desteği (TR / EN). Arayüz ve analiz metinleri, ekrana basıldıktan sonra parça parça çevrilir.
+// Key – dil desteği (TR / EN). Arayüz ve analiz metinleri, ekrana basıldıktan sonra parça parça çevrilir.
 (function(){
 const LANG=(()=>{try{return JSON.parse(localStorage.getItem('lang')||'"tr"')}catch(e){return 'tr'}})();
 window.LANG=LANG; window.LOC=LANG==='en'?'en-US':'tr-TR'; document.documentElement.lang=LANG;
