@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 181 · Key+
+- Key adı üyelikte: yeni üye bildirimi başlığı (ntfy), davet metni, paylaşım başlığı, CSV adı (Üyelik 636f8de); iPhone kurulum yönergesinde "P&F" → "Key".
+
 ## 180 · Key
 - Uygulamanın adı Key, logosu kare anahtar deliği (erdem seçimi, 3. taslak): sayfa başlığı, manifest adı, üst başlık, giriş ekranı logosu, simgeler, bildirim başlığı, davet metni, üye CSV adı. Tasarım ac8cd0d.
 
