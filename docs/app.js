@@ -1100,7 +1100,7 @@ function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,be=(lv,up)=>lv!=null&&(
   if(devam)return o('Elinde tut · stop yükseldi',`2. hedef (${fmt(x.t2??tk.t2)}) geçildi. Yeni stop ${fmt(tk.stop2)}: altına inerse kalanı sat.`,'var(--b)',better(x,p,tk.stop2)?tk.stop2:null);
   if(be(x.t2,L)||(x.hit&&x.hit.t2))return o('Sat · 2. hedef geldi',`${fmt(x.t2)} görüldü: kalanı sat, sonra “Pozisyonu kapat”a bas.`,G);
   if(pfDerinStop(x)&&E!=null&&x.stop!=null){const sg=suggest(x.t,x.kind),ns=sg&&sg.stop!=null&&better(x,p,sg.stop)?sg.stop:null;
-    return o('STOP UZAK',`Stop alış fiyatının %${Math.abs((x.stop/E-1)*100).toFixed(1).replace('.',',')} ${L?'altında':'üstünde'}: bu, uzun vade kademeli alım planının stopu (en derin alım kademesinin altı). ${KIND[x.kind]} için ${ns?`önerilen stop ${fmt(ns)} (${esc(sg.src)}${sg.t1!=null?`, H1 ${fmt(sg.t1)}`:''}). Pozisyona dokun → “Analizden seviyeleri doldur”.`:'bu hisse için sınanmış trade seviyesi yok; kendi stopunu gir ya da amacı “Uzun vade” yap.'}`,'var(--o)',ns)}
+    return o('STOP UZAK',`Stop alış fiyatının %${Math.abs((x.stop/E-1)*100).toFixed(1).replace('.',',')} ${L?'altında':'üstünde'}: bu, uzun vade kademeli alım planının stopu (en derin alım kademesinin altı). ${KIND[x.kind]} için ${ns?`önerilen stop ${fmt(ns)} (${esc(sg.src)}${sg.t1!=null?`, H1 ${fmt(sg.t1)}`:''}). Hisseye dokun → “Analiz seviyelerini pozisyonuma yaz”.`:'bu hisse için sınanmış trade seviyesi yok; kendi stopunu gir ya da amacı “Uzun vade” yap.'}`,'var(--o)',ns)}
   if(sureBitti){if(sureUz)return o('Süre doldu · stop alışa çekildi',`Stop ${fmt(st)}. En geç ${b2?tkG(b2):''} tarihinde sat.`,'var(--b)',st!==x.stop&&better(x,p,st)?st:null);
     return o('Sat · süre doldu',`${N} iş günü doldu: kalanı sat.`,Gr)}
   const h1=be(x.t1,L)||(x.hit&&x.hit.t1)||(tk&&(tk.h1||tk.durum==='h1'));
@@ -1109,8 +1109,8 @@ function pfGuide(x,p){const L=x.side!=='SHORT',E=x.entry,be=(lv,up)=>lv!=null&&(
   if(k>=0)return o(`ALIM NOKTASI A${k+1}`,`A${k+1} ${fmt(z[k])} seviyesinde: kademe ekle.`,G);
   // Seviyesiz pozisyon: sınanmış seviye yoksa uydurulmaz (erdem 16 Ara kartı); analizde seviye çıkınca 'Seviye hazır' (bildirim gider)
   if(x.stop==null&&x.t1==null){const sg=x.kind!=='uzun'&&S&&S.trades?suggest(x.t,x.kind):null;
-    return sg&&sg.stop!=null?o('Seviye hazır',`Analizde artık seviye var (${sg.src}): stop ${fmt(sg.stop)}${sg.t1!=null?`, 1. hedef ${fmt(sg.t1)}`:''}. Pozisyona dokun → “Analizden seviyeleri doldur”.`,'var(--b)')
-      :o('Seviye gir','Bu hisse için bugün kurulum yok. Pozisyona dokun → “Analizden seviyeleri doldur”: seviyeler kurulum formülüyle hesaplanır. Ya da stopu kendin gir.',Gr)}
+    return sg&&sg.stop!=null?o('Seviye hazır',`Analizde artık seviye var (${sg.src}): stop ${fmt(sg.stop)}${sg.t1!=null?`, 1. hedef ${fmt(sg.t1)}`:''}. Hisseye dokun → “Analiz seviyelerini pozisyonuma yaz”.`,'var(--b)')
+      :o('Seviye gir','Bu hisse için bugün kurulum yok. Hisseye dokun → “Analiz seviyelerini doldur”: seviyeler kurulum formülüyle hesaplanır. Ya da stopu kendin gir.',Gr)}
   return o('Elinde tut',[x.stop!=null?`Stop ${fmt(x.stop)}`:'',x.t1!=null?`1. hedef ${fmt(x.t1)}${kal(x.t1)}`:'',z.length?`A1 ${fmt(z[0])}`:''].filter(Boolean).join(' · '),G)}
 const better=(x,p,v)=>v!=null&&x.stop!=null&&(x.side!=='SHORT'?v>x.stop*1.001&&v<p:v<x.stop*0.999&&v>p);
 // Seviyenin kullanıcının KENDİ alış fiyatına göre kâr/zarar oranı (SHORT'ta ters): " +%4,6"
@@ -1277,7 +1277,7 @@ async function syncPF(quiet){const tok=store.get('ghtok',''),topic=store.get('nt
   finally{syncBusy=false}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPF(true)});addEventListener('online',()=>syncPF(true));setTimeout(()=>syncPF(true),4000);  // veri yüklenemese de gönder
 function bindPF(){bindBld();const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
-  document.querySelectorAll('[data-pf]').forEach(e=>e.onclick=()=>pfOpen(e.dataset.pf));
+  document.querySelectorAll('[data-pf]').forEach(e=>e.onclick=()=>pfSayfa(e.dataset.pf));   // erdem 17 Ara: hisseye basınca hisse sayfası; düzenleme orada
   on('pfnew',()=>pfNew(''));on('pfback',()=>go('port'));
   const fk=$('#f_kind');if(fk)fk.onchange=async()=>{const d=pfRead();if(!d.t)return;let sg=suggest(d.t,d.kind);if(!sg&&d.kind!=='uzun')sg=await pfFormul(d.t,d.entry??price(d.t),d.side);if(!sg){pfEdit={...d,src:''};render(true);return}
     pfEdit={...d,side:sg.side||d.side,stop:sg.stop,t1:sg.t1,t2:sg.t2,zones:sg.zones||[],src:sg.src,srcStop:sg.stop,entry:d.entry??price(d.t)};render(true);toast('Seviyeler amaca göre dolduruldu')};
@@ -1307,7 +1307,31 @@ function bindPF(){bindBld();const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f
     const mg=(a,b)=>{const ids=new Set(a.map(x=>x.id));return[...a,...(b||[]).filter(x=>x&&x.id&&!ids.has(x.id))]};
     store.set('pf',mg(PF(),j.pf));store.set('pfk',mg(PFK(),j.pfk));store.set('pfal',mg(PFAL(),j.pfal));toast('Yedek yüklendi (var olanlar korunarak birleştirildi)');render(true);syncPF(true)}catch(e){toast('Yedek dosyası okunamadı')}};}
 function pfButton(){const t=detail.t,x=PF().find(p=>p.t===t),b=$('#pfa');if(!b)return;b.textContent=x?'✓ Portföyde – düzenle':'＋ Portföye ekle';
-  b.onclick=()=>x?pfOpen(x.id):pfNew(t,detail.kind==='trade'?detail.w:detail.lt?'uzun':null)}
+  b.onclick=()=>x?pfOpen(x.id):pfNew(t,detail.kind==='trade'?detail.w:detail.lt?'uzun':null);pfKutu()}
+// Portföy satırına basınca: pozisyonun penceresinde kurulum varsa o kurulumun sayfası, yoksa hisse sayfası
+function pfSayfa(id){const x=PF().find(p=>p.id===id);if(!x)return;const d=WIN[x.kind]&&S&&S.trades&&S.trades[x.kind],
+    s=d?[...(d.long||[]),...(d.short||[]),...(d.etf||[])].find(k=>k.t===x.t&&k.side===(x.side||'LONG')):null;
+  if(s)return openTrade(x.kind,s);openStock(x.t,x.kind==='uzun')}
+// Hisse sayfasında "Pozisyonun" kutusu: durum satırı, kendi seviyelerin, analizin seviyeleri ve tek dokunuşla alma
+function pfAnalizSv(x){let sg=suggest(x.t,x.kind);return sg&&sg.stop!=null?sg:null}
+function pfKutu(){const t=detail&&detail.t,x=t&&PF().find(p=>p.t===t),db=$('#dbody');let k=$('#pfkutu');
+  if(!x||!db){if(k)k.remove();return}
+  if(!k){k=document.createElement('div');k.id='pfkutu';db.parentNode.insertBefore(k,db);k.style.setProperty('display','block','important')}   // Basit modun sade hisse sayfasında da görünür (#view.bsdet kuralı)
+  const p=price(x.t,ALL[x.t]?.close??x.entry),g=pfGuide(x,p),sg=pfAnalizSv(x),ay=sg&&['stop','t1','t2'].every(f=>(sg[f]??null)===(x[f]??null)),
+    lv=o=>`<span>Stop <b>${fmt(o.stop)}</b>${pfKp(x,o.stop)}</span><span>H1 <b>${fmt(o.t1)}</b>${pfKp(x,o.t1)}</span><span>H2 <b>${fmt(o.t2)}</b>${pfKp(x,o.t2)}</span>`;
+  k.innerHTML=`<div class="card"><div class="lv" style="border:0"><span><b>${bL('Pozisyonun','Your position')}</b> <small class="mt">${esc(KIND[x.kind]||'')} · @ ${fmt(x.entry)}${g.gun?' · '+g.gun:''}</small></span><b style="color:${g.c}">${esc(g.a)}</b></div>
+    <div class="note" style="margin:2px 0 6px">${esc(g.why)}</div>
+    <div class="note" style="margin:0"><b>${bL('Senin seviyelerin','Your levels')}</b></div><div class="lvls">${lv(x)}</div>
+    ${sg?`<div class="note" style="margin:8px 0 0"><b>${bL('Analiz seviyeleri','Analysis levels')}</b> <small class="mt">${esc(sg.src)}</small></div><div class="lvls">${lv(sg)}</div>
+      ${ay?`<div class="note" style="margin:4px 0 0">${bL('Seviyelerin analizle aynı.','Your levels match the analysis.')}</div>`:`<button class="btn sec" id="pfsvAl" style="margin-top:8px">${bL('Analiz seviyelerini pozisyonuma yaz','Copy analysis levels to my position')}</button>`}`
+      :pfFormulMu(x)?`<div class="note" style="margin:8px 0 0">${bL('Seviyelerin kurulum formülüyle hesaplandı (bugün kurulum yok).','Your levels were calculated with the setup formula (no setup today).')}</div>`:x.kind!=='uzun'?`<button class="btn sec" id="pfsvF" style="margin-top:8px">${bL('Analiz seviyelerini doldur','Fill analysis levels')} <small class="mt">${bL('kurulum formülü','setup formula')}</small></button>`:`<div class="note" style="margin:6px 0 0">${bL('Bu hisse için analizde seviye yok.','The analysis has no levels for this stock.')}</div>`}
+    <button class="btn sec" id="pfduz" style="margin-top:6px">${bL('Pozisyonu düzenle','Edit position')}</button></div>`;
+  const yaz=sv=>{const L=PF(),i=L.findIndex(p=>p.id===x.id);if(i<0)return;const o=L[i];
+    L[i]={...o,stop:sv.stop,t1:sv.t1,t2:sv.t2,zones:sv.zones&&sv.zones.length?sv.zones:(o.zones||[]),src:sv.src,srcStop:sv.stop,hit:o.hit&&o.hit.t1&&sv.t1===o.t1?{t1:o.hit.t1}:{},durumA:undefined};
+    store.set('pf',L);syncPF(true);toast(bL('Seviyeler pozisyonuna yazıldı','Levels saved to your position'));pfKutu()};
+  const a=$('#pfsvAl');if(a)a.onclick=()=>yaz(sg);
+  const f=$('#pfsvF');if(f)f.onclick=async()=>{const r=await pfFormul(x.t,x.entry,x.side);if(!r)return toast(bL('Seviye hesaplanamadı (mum verisi yok)','Levels could not be calculated (no candle data)'));yaz(r)};
+  $('#pfduz').onclick=()=>pfOpen(x.id)}
 // ---------- haberler sekmesi ----------
 let LIVEMKT=null,PFN={};
 function nrow(x){return `<div class="nrow">${x.t?`<button class="ntk" data-t="${esc(x.t)}">${esc(x.t)}</button>`:''}<a class="news" href="${esc(safeU(x.url))}" target="_blank" rel="noopener"><b translate="no">${esc(NT(x))}</b><small>${esc(x.src||'')}${x.src&&x.ts?' · ':''}${ago(x.ts)}</small></a></div>`}
