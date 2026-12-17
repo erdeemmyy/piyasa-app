@@ -38,7 +38,7 @@ def ozet(v, dep):
                 en_kotu_1y=round(100 * (m / m.shift(12) - 1).min(), 1),
                 mevduati_gecti_1y=gecme(1), mevduati_gecti_3y=gecme(3), mevduati_gecti_5y=gecme(5), en_kotu_fark_5y=fark(5))
 
-def main():
+def veri():
     usd = px('TRY=X'); g = px('GC=F'); x = px('XU100.IS'); sp = px('VFINX'); it = px('VFITX'); spx = px('^GSPC')
     idx = x.loc['2005-01-03':].index
     u = usd.reindex(idx, method='ffill')
@@ -54,6 +54,10 @@ def main():
     dep = (1 + gun * dt_ / 365).cumprod()
     R = pd.DataFrame(dict(bist=x.pct_change(), altin=altin.pct_change(), abd=abd_tl.pct_change(), mevduat=dep.pct_change())).loc['2005-02-01':].dropna()
     dep = dep.loc[R.index[0]:]
+    return R, dep
+
+def main():
+    R, dep = veri()
     out = dict(donem=f"{R.index[0].date()} - {R.index[-1].date()}", mevduat=ozet(dep, dep), modlar={})
     for k, w in MODLAR.items():
         v = karisim(R, w); o = ozet(v, dep); o['agirlik'] = w
