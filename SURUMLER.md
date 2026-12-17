@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 178 · Grafik Kısayolu
+- Grafik ve çizim görünürde: her sayfada başlıkta zilin yanında grafik simgesi, Özet'te arama kutusunun altında "Grafik ve çizim" satırı; ikisi de çizim sayfasını açar. Tasarım c2d5ff2.
+
 ## 177 · Yeni Stil
 - erdem'in seçtiği stil (E · Renkli bloklar): Bricolage Grotesque yazı tipi (docs/fonts, OFL, dış adres yok), beyaz temada beyaz zemin, turuncu yok, vurgu yumuşak mavi #3A78C9, kalın çerçeveli kartlar, çizgi menü simgeleri; Ayarlar'da Beyaz tema düğmesi düzeltildi. Tasarım 41f24e0.
 - Tema portföyü tema adları, gerekçeleri, hisse kartları ve takvimi İngilizce (key_pf_en.py; veri sonraki analizde). Uzun vade 0a0622b.
