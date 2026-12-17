@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 179 · Pozisyon Kutusu
+- Portföy: satıra basınca hisse sayfası açılır (kurulum varsa o kurulum). Hisse sayfasında "Pozisyonun" kutusu: durum, senin seviyelerin, analiz seviyeleri (kaynağıyla), "Analiz seviyelerini pozisyonuma yaz" (kurulum yoksa formülle doldur), "Pozisyonu düzenle". Basit modda da görünür. Portföy f882cac.
+
 ## 178 · Grafik Kısayolu
 - Grafik ve çizim görünürde: her sayfada başlıkta zilin yanında grafik simgesi, Özet'te arama kutusunun altında "Grafik ve çizim" satırı; ikisi de çizim sayfasını açar. Tasarım c2d5ff2.
 
