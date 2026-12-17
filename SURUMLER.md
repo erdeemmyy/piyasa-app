@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 177 · Yeni Stil
+- erdem'in seçtiği stil (E · Renkli bloklar): Bricolage Grotesque yazı tipi (docs/fonts, OFL, dış adres yok), beyaz temada beyaz zemin, turuncu yok, vurgu yumuşak mavi #3A78C9, kalın çerçeveli kartlar, çizgi menü simgeleri; Ayarlar'da Beyaz tema düğmesi düzeltildi. Tasarım 41f24e0.
+- Tema portföyü tema adları, gerekçeleri, hisse kartları ve takvimi İngilizce (key_pf_en.py; veri sonraki analizde). Uzun vade 0a0622b.
+
 ## 176 · Tema Çevirisi
 - İngilizce: Tema portföyü başlığı, alt satırı, notları, hisse sayfasındaki tez bölümü, durum cümleleri ve 10 büyük fon notu. Tasarım e73aa11.
 
