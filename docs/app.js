@@ -1222,7 +1222,7 @@ function pfCheck(t,p){if(!p)return;const L=PF();let ch=false;
     else if(!reached&&a.hit&&Math.abs(p/a.p-1)>0.015){delete a.hit;ca=true}});
   if(ca)store.set('pfal',A)}
 function pfHTML(){return `${bldLink()}<h2>Portföy <small>giriş fiyatın · canlı K/Z · bildirim</small></h2><div id="pfl">${pfListHTML()}</div><button class="btn" id="pfnew">＋ Pozisyon ekle</button>${pfAlHTML()}${pfClosedHTML()}
-  <h2>Yedek</h2><div class="card"><div class="note">Pozisyonlar, kapananlar ve alarmlar yalnız bu telefonda saklanır. Telefon değiştirmeden ya da tarayıcı verisini silmeden önce yedeği indir.</div><div class="grid2"><button class="btn sec" id="pfexp">Yedeği indir</button><button class="btn sec" id="pfimp">Yedeği yükle</button></div><input type="file" id="pfimpf" accept="application/json,.json" style="display:none"></div>
+  <h2>Yedek</h2><div class="card"><div class="note">${bL('Portföy, alarmlar, bildirim ayarları ve geçmişi, Basit/Uzman tercihi, dil, Para planı ve grafik çizimleri yalnız bu telefonda saklanır. Telefon değiştirmeden, uygulama simgesini silmeden ya da tarayıcı verisini silmeden önce yedeği indir. GitHub anahtarı ve giriş bilgisi yedeğe girmez.','Portfolio, alerts, notification settings and history, Simple/Expert choice, language, money plan and chart drawings are stored only on this phone. Download a backup before changing phones, deleting the app icon or clearing browser data. The GitHub token and sign-in are not included.')}</div><div class="grid2"><button class="btn sec" id="pfexp">Yedeği indir</button><button class="btn sec" id="pfimp">Yedeği yükle</button></div><input type="file" id="pfimpf" accept="application/json,.json" style="display:none"></div>
   <p class="note">Bildirim gelir: stop, Hedef 1, Hedef 2, (uzun vade) A1–A3 alım noktaları ve fiyat alarmlarına gelindiğinde. Uygulama kapalıyken de bildirim ve gün sonu özeti için Ayarlar → “Uygulama kapalıyken bildirim”. Yatırım tavsiyesi değildir.</p>`}
 function pfAlHTML(){const A=PFAL().filter(a=>MK==='genel'||pzT(a.t)===MK);
   return `<h2>Fiyat alarmları <small>pozisyondan bağımsız</small></h2><div class="card">${A.map(a=>{const p=price(a.t);return `<div class="lv"><span><b>${esc(pfAd(a.t))}</b>${pzTag(a.t)} ${a.yon==='alt'?'↓ altına inerse':'↑ üstüne çıkarsa'} <b>${fmt(a.p)}</b>${p?` <small class="mt">şimdi ${fmt(p)} · ${pct((a.p/p-1)*100,1)}</small>`:''}${a.hit?' <small class="mt">· tetiklendi</small>':''}</span><span><button class="btn sec" data-aldel="${esc(a.id)}" style="width:auto;margin:0;padding:2px 10px;color:var(--r)">✕</button></span></div>`}).join('')||'<div class="note">Alarm yok.</div>'}
@@ -1302,12 +1302,34 @@ function bindPF(){bindBld();const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f
   document.querySelectorAll('[data-aldel]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();store.set('pfal',PFAL().filter(a=>a.id!==e.dataset.aldel));toast('Alarm silindi');render(true);syncPF(true)});
   on('aladd',()=>{const t=pfSym($('#al_t').value||''),v=num($('#al_p').value);if(!t||v==null)return toast('Hisse ve fiyat gir');const p=price(t);
     store.set('pfal',[...PFAL(),{id:Date.now().toString(36),t,p:v,yon:p!=null&&v<p?'alt':'ust'}]);toast(p==null?'Alarm eklendi (şimdiki fiyat bilinmiyor: üstüne çıkarsa)':'Alarm eklendi');render(true);try{resub()}catch(e){}syncPF(true)});
-  on('pfexp',()=>{const b=new Blob([JSON.stringify({v:1,tarih:new Date().toISOString(),pf:PF(),pfk:PFK(),pfal:PFAL()},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`portfoy-yedek-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)});
-  on('pfimp',()=>$('#pfimpf')?.click());const fi=$('#pfimpf');if(fi)fi.onchange=async()=>{try{const j=JSON.parse(await fi.files[0].text());if(!Array.isArray(j.pf))throw 0;
-    const mg=(a,b)=>{const ids=new Set(a.map(x=>x.id));return[...a,...(b||[]).filter(x=>x&&x.id&&!ids.has(x.id))]};
-    store.set('pf',mg(PF(),j.pf));store.set('pfk',mg(PFK(),j.pfk));store.set('pfal',mg(PFAL(),j.pfal));toast('Yedek yüklendi (var olanlar korunarak birleştirildi)');render(true);syncPF(true)}catch(e){toast('Yedek dosyası okunamadı')}};}
+  on('pfexp',pfYedekIndir);
+  on('pfimp',()=>$('#pfimpf')?.click());const fi=$('#pfimpf');if(fi)fi.onchange=async()=>{const f=fi.files&&fi.files[0];fi.value='';if(f)pfYedekYukle(await f.text())};}
 function pfButton(){const t=detail.t,x=PF().find(p=>p.t===t),b=$('#pfa');if(!b)return;b.textContent=x?'✓ Portföyde – düzenle':'＋ Portföye ekle';
   b.onclick=()=>x?pfOpen(x.id):pfNew(t,detail.kind==='trade'?detail.w:detail.lt?'uzun':null);pfKutu()}
+// ---- Yedek (v2, 17 Ara): portföy + ayarlar. Gizli bilgi GİRMEZ (GitHub anahtarı, yönetici anahtarları, Finnhub anahtarı, üyelik/cihaz kimliği).
+// Başka kolların anahtarları yalnız okunur/yazılır: pa, paPz (Portföy aracı), dw_*, klCiz_*, dwTF, klBol, klMag, chartDet (Tasarım çizim/grafik), mod (Basit/Uzman), anBol/anFlt/anPz (Analist), opf/opsFiyat (Opsiyon).
+const YEDEK_K=['ntfy','notif','notifAll','kirilim','ozet','bldLog','bldRead','bldF','bldSek','kirSeen2','mod','lang','theme','mkt','pa','paPz','dwTF','klBol','klMag','chartDet','anBol','anFlt','anPz','opf','opsFiyat','bsW','bsYol'],
+  YEDEK_ON=['dw_','klCiz_'],YEDEK_GIZLI=/^(ghtok|owner|fhkey|member|did$|kodlarim|k_davetler|davetKod|sync)/;
+function pfYedekVeri(){const ayar={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||YEDEK_GIZLI.test(k))continue;
+    if(YEDEK_K.includes(k)||YEDEK_ON.some(o=>k.startsWith(o)))ayar[k]=localStorage.getItem(k)}
+  return{v:2,tarih:new Date().toISOString(),pf:PF(),pfk:PFK(),pfal:PFAL(),ayar}}
+async function pfYedekIndir(){const ad=`key-yedek-${new Date().toISOString().slice(0,10)}.json`,b=new Blob([JSON.stringify(pfYedekVeri(),null,1)],{type:'application/json'});
+  // iPhone/iPad: ana ekran uygulamasında indirme yerine paylaşım sayfası (Dosyalar'a kaydet)
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios&&navigator.canShare){try{const f=new File([b],ad,{type:'application/json'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=ad;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+function pfYedekYukle(txt){let j;try{j=JSON.parse(txt);if(!j||!Array.isArray(j.pf))throw 0}catch(e){return toast(bL('Yedek dosyası okunamadı','Could not read the backup file'))}
+  const mg=(a,b)=>{const ids=new Set(a.map(x=>x.id));return[...a,...(b||[]).filter(x=>x&&x.id&&!ids.has(x.id))]};
+  store.set('pf',mg(PF(),j.pf));store.set('pfk',mg(PFK(),j.pfk));store.set('pfal',mg(PFAL(),j.pfal));
+  let n=0,yenile=false;const A=j.ayar&&typeof j.ayar==='object'?j.ayar:{};
+  for(const[k,v]of Object.entries(A)){if(typeof v!=='string'||YEDEK_GIZLI.test(k)||!(YEDEK_K.includes(k)||YEDEK_ON.some(o=>k.startsWith(o))))continue;
+    try{JSON.parse(v)}catch(e){continue}
+    if(k==='bldLog'){const a=store.get('bldLog',[]),b=JSON.parse(v),key=x=>JSON.stringify(x);const S_=new Set(a.map(key));store.set('bldLog',[...a,...(Array.isArray(b)?b:[]).filter(x=>!S_.has(key(x)))]);n++;continue}
+    if(k==='bldRead'||k==='kirSeen2'){const b=JSON.parse(v);if(b&&typeof b==='object')store.set(k,{...b,...store.get(k,{})});n++;continue}
+    if((k==='lang'||k==='mod'||k==='theme')&&localStorage.getItem(k)!==v)yenile=true;
+    localStorage.setItem(k,v);n++}
+  store.set('syncHash','');toast(j.v>=2?bL(`Yedek yüklendi: portföy birleştirildi, ${n} ayar geri geldi`,`Backup restored: portfolio merged, ${n} settings restored`):bL('Yedek yüklendi (var olanlar korunarak birleştirildi)','Backup restored (merged with existing data)'));
+  syncPF(true);if(yenile)setTimeout(()=>location.reload(),1200);else render(true)}
 // Portföy satırına basınca: pozisyonun penceresinde kurulum varsa o kurulumun sayfası, yoksa hisse sayfası
 function pfSayfa(id){const x=PF().find(p=>p.id===id);if(!x)return;const d=WIN[x.kind]&&S&&S.trades&&S.trades[x.kind],
     s=d?[...(d.long||[]),...(d.short||[]),...(d.etf||[])].find(k=>k.t===x.t&&k.side===(x.side||'LONG')):null;
