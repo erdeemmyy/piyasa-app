@@ -1,0 +1,533 @@
+"""Uzun vade listesi: hisse grupları, "ne yapıyor / neden seçildi" açıklaması ve haftalık düşüş notu (kol/uzun-vade, 16 Ara 2026).
+
+İstek (erdem): uzun vade portföyüne (1) temeli sağlam, düşüşlerde az düşen ve sonra yükselebilecek, (2) çığır açabilecek çalışmalar yapan,
+(3) değerinin altında ama temeli bozulmamış hisseler; her hisseye neden seçildiği ve ne yaptığı; haftalık tarama (açıklama / bilanço sonrası
+gereksiz düşenler). Yapı bozulmayacak, yalnız seçim yeniden ele alınacak.
+
+Sınama (Claude Science defteri, 16 Ara 2026; 512 ABD hissesi, 2011-06 – 2026-11 ay sonları, SEC'te o gün dosyalanmış veriyle; evren bugünün
+izleme+tarama listesi → hayatta kalma yanlılığı, mutlak getiriler şişik). "Fark" = grup medyanı − evren medyanı, SPY'ye göre 12 ay fazla getiri.
+  G1 SAĞLAM: fs2 ≥ 70 + kalite (gelir büyümesi ≥ %10, net marj ≥ %10, serbest nakit marjı ≥ %5, net nakit ya da borç/özkaynak < 1)
+     + son 2 yılda düşüş yakalama oranı evrenin alt yarısında. 12 ay +14,1 puan (2011-18 +8,3 · 2019-26 +20,4), ayda ortalama 4,9 hisse.
+     SPY'nin %15+ düştüğü 4 dönemde (2018, 2020, 2022, 2025) ortalama düşüş evrenden az: −21/−31/−14/−16 % (evren −23/−35/−24/−25).
+     Toparlanmada evrenin gerisinde kaldı; "az düşer" kanıtlı, "sonra çok yükselir" kanıtlı değil.
+  G3 DEĞERİNİN ALTINDA: Fiyat/Satış evrenin en ucuz %30'unda + temel sağlam (yıllık ve son çeyrek gelir büyümesi ≥ 0, brüt marj bir yılda
+     3 puandan fazla düşmemiş, net kâr ya da serbest nakit artıda) + gelir büyümesi ≥ %10. 12 ay +11,2 puan (+6,6 · +16,3), ayların %70'inde
+     artıda; 24 ay +14,7 (+15,8 · +13,2). Kendi 5 yıllık F/S ortalamasının altında olmak tek başına işe yaramadı (−1,5).
+  G2 ÇIĞIR AÇICI: tema evreni (KEY portföyü araştırması + Claude portföyünün uzay/biyotek/robotik kovaları) + gelir büyümesi ≥ %30.
+     12 ay +3,3 (+0,5 · +6,3) ama ayların yalnız %46'sında artıda: KANITLANMIŞ ÜSTÜNLÜK YOK, araştırma seçimi olarak etiketlenir.
+  Bilanço sonrası sert düşüş (8-K 2.02 günü ve ertesi ≤ −%10, temel sağlam): 714 olay, sonraki 12 ay medyan −3,2 puan (geri dönmüyor);
+     ucuz yarıdaysa 243 olay +3,0 (iki dönemde de artı). Bu yüzden düşüş tek başına alım nedeni değil; yalnız nota yazılır.
+  Liste düzeyinde (ilk 25, eşit ağırlık): mevcut fs2 kuralı 12 ay +8,2 / 24 ay +11,8 puan; mevcut + 5 G1 yeri +7,3 / +10,7;
+     tamamen 3 grup +7,6 / +9,2. 2020 çöküşünde mevcut −39,2 %, mevcut + 5 G1 −36,4 %.
+16 Ara 2026 (2. istek, erdem): "Çığır açıcı hisseleri geçmişle düşünme, işleri olursa çok büyük getiri getirebilecek hisselerden seç."
+  → G2 artık geriye dönük filtre değil: KEY portföyünün elle yazılmış ileriye dönük tezinden (key_pf.RESEARCH; tez + katalizör + riskler)
+     her temadan en yüksek ağırlıklı hisse, G2_YER kadar. Geçmiş sınamaya dayanmaz; "araştırma seçimi" etiketi ve risk cümlesiyle gösterilir.
+  Yıllık %50 hedefi sınaması (aynı veri, aylık yenilenen eşit ağırlık, 2011-06 – 2026-10; hayatta kalma yanlılığı ~9 puan şişirir):
+     mevcut 25 hisse %31,4/yıl (en büyük düşüş −24) · 15 hisse %32,7 (−31) · 10 hisse %35,2 (−34) · 5 hisse %38,8 (−39);
+     fs2 içinde momentum ilk 5 %39,5 (−55); 25 içinde 8 çığır açıcı %29,2 (−30); yalnız çığır açıcı 10 %27,5 (−53).
+     Hiçbir düzen %50'ye ulaşmadı; yoğunlaştıkça getiri birkaç puan artıyor, düşüş hızla büyüyor. 2026'da yoğun listeler eksi (5 hisse −%20).
+16 Ara 2026 (3. istek, erdem): "Değerlemesi düşük, ilerde çok yüksek getiri sağlayabilecek, SanDisk gibi; biyoteknoloji, robotik…"
+  G4 UCUZ YENİLİKÇİ: yenilikçi sektör evreni (tema_evreni) + F/S evrenin ucuz yarısında + son çeyrek gelir büyümesi ≥ %10, çeyrek ivmesine göre sıralı.
+     12 ay medyan fark +5,7 puan (2011-18 +0,5 · 2019-26 +20,7), ayların %62'si artıda, ayda ~4 hisse. Yalnız ilk 10: %38,7/yıl, düşüş −41.
+     Liste: mevcut 15 + 5 G1 + 5 G4 → %31,3/yıl, en büyük düşüş −21,2 (mevcut 25: %31,4 / −24,2; mevcut + 5 G1: %31,1 / −23,3).
+     Denenen diğer "SanDisk profili" (ucuz + çeyrek ivmesi + brüt marj artışı) dönemler arasında tutarsız (2011-18 −8, 2019-26 +33) → alınmadı.
+     Uyarı: yenilikçi evren bugünün bilgisiyle seçildi (geriye bakış yanlılığı), fark iyimser olabilir.
+16 Ara 2026 (4. istek, erdem): "hisse sayısını biraz azalt, iyiler ve sektörler kalsın, istediğim tipleri ekle" → liste 20 (longterm.LISTE_N):
+  G1 4 + G4 4 + G2 4 yer, kalan ana kural (fs2), ana kural bir sektörden en çok 3 ekler. Sınama (G2 hariç, ileriye dönük olduğu için sınanamaz):
+     ana 25: %31,4/yıl, düşüş −24,2, en kötü yıl −8,9 · ana 12 + G1 4 + G4 4 (20): %33,5, −23,7 · ana 10 + 5 + 5 (20): %33,7, −21,3
+     · ana 8 + 4 + 4 (16): %35,4, −22,7 · ana 6 + 3 + 3 (12): %37,9, −24,2, en kötü yıl −17. 20 hissede iki dönemde de ana kuraldan iyi.
+16 Ara 2026 (5. istek): çığır açıcılar her temadan en ağırlıklı yerine Claude'un başarı/getiri tahminine (TAHMIN, beklenen kat) göre seçilir.
+Bu modül seçim kuralını değiştirmez; longterm.update hangi seçeneğin uygulanacağını SECENEK ile alır (kullanıcı kararı)."""
+import json, os, re, numpy as np, pandas as pd
+
+TEMA_FN = 'uzun_aciklama.json'        # Türkçe şirket açıklaması önbelleği {t: {'tr': ..., 'kaynak': ...}}
+G1_YER = 4                            # mevcut + 5 sağlam seçeneğinde G1'e ayrılan yer
+G2_YER = 4                            # araştırma seçimi yeri: TAHMIN'deki beklenen kata göre
+ROBOT_YER = 2                         # robotik yeri (erdem 16 Ara 19:00, Anthropic–Arm robot filosu haberi): TAHMIN'de robot temalı en yüksek beklenen
+G4_YER = 4                            # ucuz yenilikçi (SanDisk tipi) yeri: yenilikçi sektör + F/S ucuz yarıda + son çeyrek büyümesi ≥ %10
+
+def _n(v):
+    try: v = float(v)
+    except Exception: return np.nan
+    return v if np.isfinite(v) else np.nan
+
+def arastirma():
+    try:
+        import key_pf; return key_pf.RESEARCH
+    except Exception: return {}
+
+def tema_evreni():
+    """Yenilikçi sektör evreni: KEY araştırması + Claude portföyünün yenilik (uzay, biyotek, robotik, yapay zekâ, enerji) kovaları."""
+    T = set(arastirma())
+    try:
+        import claude_pf
+        for k, ad, n, tur, ev in claude_pf.BUCKETS:
+            if tur == 'inov': T |= set(ev.split())
+    except Exception: pass
+    return T
+
+# Çığır açıcı seçimi (erdem 16 Ara 2026: "yaptıkları çalışmalarda ne kadar başarılı olacaklarını, hayata geçtiğinde büyük getiri sağlayıp
+# sağlamayacağını tahmin et, ona göre seç"). Her hisse için Claude'un tahmini (KEY araştırması 9 Ara 2026 verisiyle, 16 Ara 2026):
+#   t: (kritik iş, başarı olasılığı, başarıda 3-5 yılda fiyat katı, başarısızlıkta fiyat katı)
+# Beklenen kat = p × başarı katı + (1 − p) × başarısızlık katı. Sınanmış değil, tahmindir; araştırma tezi değişince güncellenmeli.
+TAHMIN = {
+ 'RKLB': ('Neutron roketinin uçması ve orta sınıf fırlatma pazarına girmesi', 0.70, 3.0, 0.5),
+ 'ASTS': ('uydudan doğrudan telefona ağın kurulup operatör gelirine dönmesi', 0.50, 4.0, 0.25),
+ 'RVMD': ('RAS ilacının birinci basamak pankreas ve akciğer kanserine genişlemesi', 0.60, 3.0, 0.7),
+ 'OUST': ('robot ve otomasyonda sensör standardı olup kâra geçmesi', 0.45, 4.0, 0.3),
+ 'LEU':  ('yeni nesil reaktör yakıtında (HALEU) tek ABD üreticisi olarak ölçeklenmesi', 0.50, 3.5, 0.35),
+ 'MDGL': ('siroz çalışmasının başarılı olup hasta havuzunun büyümesi', 0.65, 2.5, 0.7),
+ 'NTRA': ('kan testiyle kanser takibinin standart olması ve geri ödemenin artması', 0.75, 2.2, 0.6),
+ 'NTLA': ('vücut içi gen düzenlemenin onay alıp ticari başarıya ulaşması', 0.50, 3.0, 0.4),
+ 'ALAB': ('yeni müşteriler ve ürünlerle yapay zekâ bağlantı çiplerinde büyümenin sürmesi', 0.60, 2.5, 0.45),
+ 'TEM':  ('kanser verisi lisanslarının büyüyüp şirketin kâra geçmesi', 0.60, 2.5, 0.4),
+ 'MP':   ('ABD mıknatıs tedarik zincirinde Çin\'e alternatif olması', 0.60, 2.5, 0.4),
+ 'KRMN': ('füze savunma programlarında alt sistem tedarikinin büyümesi', 0.75, 2.0, 0.6),
+ 'IONQ': ('kuantum bilgisayarın ticari fayda sağlaması', 0.30, 5.0, 0.2),
+ 'BWXT': ('ABD\'de yeni reaktör siparişlerinin başlaması', 0.60, 2.2, 0.75),
+ 'CRDO': ('optik bağlantı ürünlerinde milyar dolarlık iş', 0.65, 2.2, 0.45),
+ 'KTOS': ('insansız savaş uçağı siparişlerinin kesinleşmesi', 0.50, 2.5, 0.5),
+ 'MU':   ('bellek kıtlığının 2027-28 boyunca sürmesi', 0.65, 2.0, 0.5),
+ 'TER':  ('Universal Robots kollarının yapay zekâ ajanlarıyla yönetilmesi (Anthropic Model Hardware Standard ortağı, 16 Ara 2026) ve çip testi büyümesinin sürmesi', 0.70, 2.2, 0.6),
+ 'ISRG': ('kalp cerrahisi ve yeni robot nesliyle büyümenin canlanması', 0.80, 1.6, 0.8),
+ 'SYM':  ('Walmart dışı müşterilerle depo robotlarının yayılması', 0.60, 2.0, 0.5),
+ 'VRT':  ('veri merkezi güç ve soğutma siparişlerinin sürmesi', 0.70, 1.8, 0.55),
+ 'GEV':  ('gaz türbini ve şebeke sipariş defterinin 250 milyar $\'a çıkması', 0.75, 1.7, 0.6),
+ 'CEG':  ('nükleer elektriğin veri merkezlerine uzun vadeli satışı', 0.75, 1.6, 0.7),
+ 'SPCX': ('Starlink büyümesinin çok yüksek değerlemeyi taşıması', 0.80, 1.6, 0.5),
+ 'ARM':  ('robot ve yapay zekâ ajanı cihazlarında standart çip mimarisi olması (Anthropic ile robot filosu iş birliği)', 0.60, 2.2, 0.55),
+}
+TEMA_AZAMI = 2                        # araştırma seçiminde bir temadan en çok 2 hisse
+
+# Agresif çığır açıcılar (erdem 16 Ara 2026: "başka hisseler de bul, sektörel ayır, agresif olsun, değerlemesi düşük çığır açacak hisseler").
+# KEY araştırması dışındaki yenilik evreninden, fiyat/satışı düşük ya da büyümesine göre ucuz ve başarırsa birkaç kat getirebilecek hisseler.
+# Seçim ve tahmin Claude'un (16 Ara 2026, Kasım 2026 SEC verisi: F/S, gelir büyümesi). Uzun vade listesine girmez, ayrı bölümde gösterilir.
+#   t: (sektör, ne yapıyor, kritik iş, başarı olasılığı, başarıda 3-5 yıllık kat, başarısızlıkta kat)
+AGR_SEKTOR = [('biyotek', 'Biyoteknoloji'), ('robot', 'Robotik ve otonom'), ('uzay', 'Uzay'), ('ai', 'Yapay zekâ altyapısı'), ('enerji', 'Enerji ve savunma'), ('dalga', 'Sıradaki dalga (öngörü)'), ('kucuk', 'Küçük şirketler (para girişi)')]
+AGRESIF = {
+ # Sıradaki dalga (erdem 16 Ara 19:13: "dünya nereye gidiyor, SNDK/MU/NBIS/MRVL/AAOI gibi sıradakini bul"): bellekten sonra darboğaz paketleme,
+ # alt taban (substrat), optik bağlantı ve test olarak görülüyor (IDC, Deloitte 2027, Morgan Stanley 2027 görünümü); yazılım "yapay zekâyı kullananlar" aşaması.
+ 'S': ('dalga', 'SentinelOne: yapay zekâ tabanlı siber güvenlik (uç nokta, bulut, kimlik); yapay zekâ ajanlarının güvenliğine yöneliyor.', 'şirketlerde yapay zekâ ajanları yayıldıkça güvenlik harcamasının artması ve kârlılığa geçiş; F/S ~10 (CrowdStrike ~42), hacim 2,3 kat, en büyük 10 kurumun 8\'i ekledi; içeriden alım yok', 0.50, 2.5, 0.55),
+ 'AMKR': ('dalga', 'Amkor: çip paketleme ve test; yapay zekâ çiplerinin gelişmiş paketlemesinde ABD\'nin en büyük şirketi.', 'gelişmiş paketleme (ara katman) kapasitesinin NVIDIA siparişleriyle katlanması; paketleme darboğazının 2027-28\'de sürmesi', 0.60, 2.5, 0.6),
+ 'ONTO': ('dalga', 'Onto Innovation: gelişmiş paketleme ve panel düzeyi paketleme için ölçüm/denetim cihazları.', 'panel düzeyi paketlemenin seri üretime geçmesi (yönetim bu geliri 2026\'da iki katından fazla bekliyor)', 0.55, 2.3, 0.6),
+ 'FORM': ('dalga', 'FormFactor: çip ve yüksek bant genişlikli bellek (HBM) testinde kullanılan prob kartları.', 'HBM ve yapay zekâ çipi test hacminin bellek kıtlığıyla birlikte büyümesi', 0.55, 2.3, 0.6),
+ 'POET': ('dalga', 'POET Technologies: lazer, dedektör ve modülatörü tek yonga üstünde birleştiren optik ara katman (çipe gömülü optik).', 'çipe gömülü optiğin (CPO) yaygınlaşıp şirketin seri üretim siparişi alması; geliri çok küçük, ikili sonuç', 0.25, 6.0, 0.15),
+ 'GLW': ('dalga', 'Corning: veri merkezi optik fiberi ve yeni nesil çip altlığı için cam alt taban.', 'yapay zekâ veri merkezlerinde fiber talebinin ve cam alt tabanın büyümesi', 0.60, 1.8, 0.75),
+ 'IONS': ('biyotek', 'Ionis: RNA hedefleyen (antisens) ilaç platformu; kendi ilaçlarını satmaya başladı.', 'kendi ilaçlarının (olezarsen, donidalorsen) satışının büyüyüp şirketi kâra geçirmesi', 0.55, 3.0, 0.45),
+ 'HALO': ('biyotek', 'Halozyme: damar yolu ilaçlarını deri altı enjeksiyona çeviren ENHANZE teknolojisini büyük ilaç şirketlerine lisanslar.', 'yeni lisanslarla telif gelirinin 2030\'a kadar büyümeye devam etmesi', 0.65, 2.3, 0.6),
+ 'BMRN': ('biyotek', 'BioMarin: nadir genetik hastalıklar için enzim ve gen tedavileri; cücelik ilacı Voxzogo.', 'Voxzogo\'nun yeni endikasyonlara yayılması ve büyümenin hızlanması', 0.60, 2.2, 0.7),
+ 'MBLY': ('robot', 'Mobileye: sürücü destek ve sürücüsüz araç çipleri ve yazılımı.', 'sürücüsüz sistemlerinin otomotiv üreticilerinde seri üretime girmesi', 0.40, 4.0, 0.4),
+ 'PRCT': ('robot', 'PROCEPT BioRobotics: prostat büyümesi tedavisinde su jetiyle çalışan cerrahi robot (Aquablation).', 'robotun ürolojide standart tedavi olup kâra geçmesi', 0.55, 3.0, 0.4),
+ 'NOVT': ('robot', 'Novanta: robotlar ve tıbbi cihazlar için hassas hareket, lazer ve görüntüleme bileşenleri.', 'insansı ve cerrahi robot talebiyle büyümenin hızlanması', 0.60, 2.0, 0.7),
+ 'LUNR': ('uzay', 'Intuitive Machines: Ay iniş araçları, Ay çevresi veri iletişimi ve uzay altyapısı (NASA sözleşmeleri).', 'NASA Ay ağı sözleşmesinin sürmesi ve tekrar eden veri gelirine geçmesi', 0.50, 4.0, 0.3),
+ 'BKSY': ('uzay', 'BlackSky: gerçek zamanlı uydu görüntüleme ve yapay zekâ ile analiz; ana müşteri savunma.', 'yeni nesil (Gen-3) uyduların savunma ve ihracat siparişlerini büyütmesi', 0.50, 3.5, 0.35),
+ 'RDW': ('uzay', 'Redwire: uzay altyapısı (güneş panelleri, robot kollar, uzayda üretim) ve savunma dronları.', 'uzay istasyonu ve savunma programlarıyla kâra geçmesi', 0.45, 3.5, 0.3),
+ 'SMCI': ('ai', 'Super Micro: yapay zekâ veri merkezleri için sunucu ve sıvı soğutmalı raf sistemleri.', 'çok ucuz değerlemeden marjların toparlanması ve büyümenin sürmesi', 0.50, 3.0, 0.4),
+ 'APLD': ('ai', 'Applied Digital: yapay zekâ için yüksek yoğunluklu veri merkezi kurup kiralar.', 'uzun vadeli kira sözleşmeleriyle kâra geçmesi', 0.50, 3.5, 0.3),
+ 'SITM': ('ai', 'SiTime: elektronik cihazlar ve veri merkezleri için MEMS tabanlı zamanlama çipleri.', 'yapay zekâ sunucularında zamanlama çiplerinin standart olması', 0.60, 2.5, 0.5),
+ 'TLN': ('enerji', 'Talen Energy: nükleer ve gaz santralleri; veri merkezlerine doğrudan elektrik satışı (Amazon anlaşması).', 'veri merkezlerine uzun vadeli elektrik sözleşmelerinin artması', 0.60, 2.5, 0.5),
+ 'ONDS': ('enerji', 'Ondas: otonom dron ve karşı-dron sistemleri, demiryolu haberleşme ağları.', 'savunma dron siparişlerinin büyüyüp kalıcı hale gelmesi', 0.40, 4.0, 0.3),
+ 'RCAT': ('enerji', 'Red Cat: ABD ordusu için keşif dronları (Black Widow).', 'ordunun kısa menzilli keşif dronu programında seri teslimat', 0.40, 4.0, 0.25),
+ 'AXSM': ('biyotek', 'Axsome: depresyon, Alzheimer ajitasyonu ve uyku bozuklukları için beyin ilaçları.', 'Alzheimer ajitasyonu onayı ve yeni ilaçların satışının hızlanması', 0.55, 2.8, 0.45),
+ 'SRPT': ('biyotek', 'Sarepta: kas distrofisi (DMD) için gen tedavisi ve RNA ilaçları; güvenlik sorunlarından sonra çok düştü.', 'gen tedavisinde güvenlik sorununun aşılıp satışların toparlanması', 0.35, 3.5, 0.4),
+ 'AUR': ('robot', 'Aurora Innovation: sürücüsüz kamyon yazılımı ve donanımı; Teksas\'ta ticari sürücüsüz taşımacılık.', 'sürücüsüz kamyon ağının ölçeklenip gelire dönmesi', 0.40, 4.0, 0.25),
+ 'AGLT': ('robot', 'Agility Robotics: depo ve fabrikalar için insansı robot Digit; Kasım 2026\'da Nasdaq\'ta işlem görmeye başladı (SPAC).', 'Digit 5 siparişlerinin (300 M$+, 1.000 robot) teslimata ve gelire dönmesi; siparişlerin bir kısmı ilişkili taraftan', 0.30, 5.0, 0.2),
+ 'CGNX': ('robot', 'Cognex: fabrika ve depolarda makine görüşü (endüstriyel kamera ve yapay zekâ yazılımı).', 'yapay zekâ ajanlı robot filolarında görme sistemi tedarikçisi olması', 0.55, 2.5, 0.6),
+ 'SERV': ('robot', 'Serve Robotics: kaldırımda çalışan otonom teslimat robotları (Uber Eats ortaklığı).', 'robot filosunun binlerce araca ölçeklenip gelire dönmesi', 0.35, 5.0, 0.2),
+ 'HSAI': ('robot', 'Hesai: robotlar ve otomobiller için lidar sensörleri; dünyanın en büyük lidar üreticilerinden.', 'robotik lidar satışlarının otomotivi geçmesi ve kârın büyümesi', 0.50, 3.0, 0.45),
+ 'GXO': ('robot', 'GXO Logistics: depo işletmeciliği; robot ve otomasyonu en çok kullanan lojistik şirketi.', 'depo robotlarıyla marjların yükselmesi', 0.55, 2.2, 0.6),
+ 'PL': ('uzay', 'Planet Labs: her gün tüm Dünya\'yı görüntüleyen uydu filosu ve veri aboneliği.', 'savunma ve yapay zekâ veri sözleşmeleriyle kâra geçmesi', 0.55, 3.0, 0.4),
+ 'VSAT': ('uzay', 'Viasat: uydu internet, uçak içi bağlantı ve savunma haberleşmesi.', 'borç azaltma ve savunma biriminin değerinin ortaya çıkması', 0.50, 2.5, 0.5),
+ 'CLS': ('ai', 'Celestica: büyük bulut şirketleri için yapay zekâ sunucu ve ağ anahtarı üretimi.', 'özel yapay zekâ donanım siparişlerinin sürmesi', 0.60, 2.5, 0.5),
+ 'FN': ('ai', 'Fabrinet: yapay zekâ veri merkezleri için optik bağlantı modülü üretimi.', 'yüksek hızlı optik modül talebinin sürmesi', 0.60, 2.3, 0.55),
+ 'VST': ('enerji', 'Vistra: nükleer ve gaz santralleri; veri merkezlerine elektrik satışı.', 'veri merkezlerine uzun vadeli elektrik sözleşmeleri', 0.60, 2.2, 0.6),
+ 'ATRO': ('enerji', 'Astronics: uçak içi güç, aydınlatma ve test sistemleri; savunma ve sivil havacılık.', 'havacılık üretim artışı ve savunma test programları', 0.55, 2.3, 0.6),
+ # Küçük şirketler (erdem 16 Ara 19:16-19:17: "gerçek bir fon yönetiyormuşsun gibi, tek alana yönelme, küçük şirketlere de yatır;
+ # hikâyesi güzel olsun, para akmaya başlamış mı, fonlar/şirket sahipleri alım yapmış mı bak"). Tarama: ABD, piyasa değeri 0,3-8 milyar $,
+ # son çeyrek gelir büyümesi >%20, yıllık gelir >50 M$ → 575 aday; uzun_akis ile içeriden alım (Form 4 Purchase, 6 ay), en büyük 10 kurumun
+ # payını artırması ve hacim akışı; ≥2 işaretli 131 hisseden hikâyesi ve değerlemesi iyi olanlar, bir alandan en çok 2. Tahminler Claude'un, sınanmadı.
+ 'ATEN': ('kucuk', 'A10 Networks: veri merkezi ve yapay zekâ altyapısı için ağ güvenliği ve saldırı (DDoS) koruması.', 'yapay zekâ veri merkezlerinde güvenlik ve trafik yönetimi talebi; büyüme %23, hacim 1,4 kat ve yükselen günlerde, en büyük 10 kurumun 6\'sı ekledi; içeriden alım yok', 0.55, 2.2, 0.6),
+ 'TTMI': ('kucuk', 'TTM Technologies: yapay zekâ sunucuları için baskılı devre kartı ve alt taban, savunma için radar/RF parçaları.', 'yapay zekâ devre kartı ve savunma siparişlerinin sürmesi; CEO dahil yöneticiler son 6 ayda 7 kez, ~4 milyon $ hisse aldı, ileriye dönük F/K ~8', 0.60, 2.4, 0.6),
+ 'FPS': ('kucuk', 'Forgent Power Solutions: veri merkezleri ve şebeke için elektrik dağıtım ekipmanı (trafo, pano).', 'veri merkezi elektrik darboğazının sürmesi; CEO ve yönetici aldı, en büyük 10 kurumun 10\'u payını artırdı, ileriye dönük F/K ~11', 0.60, 2.3, 0.55),
+ 'SEI': ('kucuk', 'Solaris Energy Infrastructure: veri merkezlerine sahada elektrik üreten modüler santral kiralama (eskiden petrol sahası ekipmanı).', 'veri merkezi güç sözleşmelerinin büyümesi (gelir yıllık ~2 katı); 6 ayda 10 içeriden alım', 0.55, 2.2, 0.5),
+ 'SENS': ('kucuk', 'Senseonics: deri altına takılan, 1 yıl dayanan sürekli şeker ölçüm cihazı (Eversense 365).', 'yeni nesil (Gemini) cihazın onayı ve satışın hızlanması; küçük ve zarar eden şirket, ikili sonuç', 0.35, 4.0, 0.3),
+ 'LEGN': ('kucuk', 'Legend Biotech: miyelom için CAR-T hücre tedavisi Carvykti (J&J ortaklığı).', 'Carvykti satışının erken tedavi basamaklarına yayılması ve kârlılık; CEO hisse aldı', 0.55, 2.4, 0.6),
+ 'UUUU': ('kucuk', 'Energy Fuels: ABD\'nin önde gelen uranyum ve nadir toprak elementi işleyicisi.', 'nükleer talebi ve ABD\'nin Çin dışı nadir toprak tedarik zinciri; CEO ~1 milyon $ hisse aldı', 0.45, 3.0, 0.45),
+ 'INOD': ('kucuk', 'Innodata: büyük yapay zekâ şirketleri için eğitim verisi ve model değerlendirme hizmeti.', 'büyük müşterilerin harcamasının sürmesi ve yeni müşteriler; hisse 3 ayda yarıya düştü, yönetici aldı', 0.45, 3.0, 0.45),
+ 'KGS': ('kucuk', 'Kodiak Gas Services: doğalgaz boru hatları için sıkıştırma (kompresör) altyapısı ve sahada elektrik üretimi.', 'doğalgazla elektrik talebinin (veri merkezleri) artması; yöneticiler aldı, en büyük 10 kurumun 8\'i ekledi', 0.60, 1.8, 0.7),
+ 'HHH': ('kucuk', 'Howard Hughes Holdings: Bill Ackman kontrolünde; planlı şehir arazileri, sigorta şirketi alımıyla "küçük Berkshire" dönüşümü.', 'Ackman\'ın holding modelinin değer yaratması; üst yönetici 1,6 milyon $ hisse aldı, hacim 1,8 kat', 0.60, 1.8, 0.75),
+}
+
+AGR_SEKTOR_EN = dict(biyotek='Biotechnology', robot='Robotics and autonomy', uzay='Space', ai='AI infrastructure', enerji='Energy and defense', dalga='Next wave (forecast)', kucuk='Small caps (money flowing in)')
+AGRESIF_EN = {   # t: (what it does, key milestone)
+ 'S': ('SentinelOne: AI-based cybersecurity (endpoint, cloud, identity); moving into securing AI agents.', 'security spending rising as companies deploy AI agents, and reaching profitability; P/S ~10 (CrowdStrike ~42), volume 2.3x, 8 of top 10 institutions added; no insider buying'),
+ 'AMKR': ('Amkor: chip packaging and test; the largest US company in advanced packaging of AI chips.', 'advanced packaging (interposer) capacity multiplying on NVIDIA orders; the packaging bottleneck lasting through 2027-28'),
+ 'ONTO': ('Onto Innovation: metrology/inspection tools for advanced and panel-level packaging.', 'panel-level packaging entering volume production (management expects that revenue to more than double in 2026)'),
+ 'FORM': ('FormFactor: probe cards used in testing chips and high-bandwidth memory (HBM).', 'HBM and AI chip test volumes growing with the memory shortage'),
+ 'POET': ('POET Technologies: optical interposer integrating lasers, detectors and modulators on one chip (co-packaged optics).', 'co-packaged optics going mainstream and the company winning volume orders; revenue is tiny, binary outcome'),
+ 'GLW': ('Corning: data center optical fiber and glass substrates for next-gen chip packaging.', 'fiber demand in AI data centers and glass substrates growing'),
+ 'IONS': ('Ionis: RNA-targeting (antisense) drug platform, now selling its own drugs.', 'sales of its own drugs (olezarsen, donidalorsen) growing and the company turning profitable'),
+ 'HALO': ('Halozyme: licenses ENHANZE, which turns IV drugs into under-the-skin injections, to big pharma.', 'royalty income keeps growing to 2030 with new licenses'),
+ 'BMRN': ('BioMarin: enzyme and gene therapies for rare genetic diseases; dwarfism drug Voxzogo.', 'Voxzogo expanding into new indications and growth accelerating'),
+ 'AXSM': ('Axsome: brain drugs for depression, Alzheimer agitation and sleep disorders.', 'approval in Alzheimer agitation and faster sales of new drugs'),
+ 'SRPT': ('Sarepta: gene therapy and RNA drugs for muscular dystrophy (DMD); fell sharply after safety problems.', 'gene therapy safety issues resolved and sales recovering'),
+ 'MBLY': ('Mobileye: driver-assist and self-driving chips and software.', 'its self-driving systems going into series production at carmakers'),
+ 'PRCT': ('PROCEPT BioRobotics: water-jet surgical robot for enlarged prostate (Aquablation).', 'the robot becoming standard care in urology and turning profitable'),
+ 'NOVT': ('Novanta: precision motion, laser and imaging components for robots and medical devices.', 'growth accelerating with humanoid and surgical robot demand'),
+ 'AUR': ('Aurora Innovation: self-driving truck software and hardware; commercial driverless freight in Texas.', 'the driverless truck network scaling into revenue'),
+ 'AGLT': ('Agility Robotics: Digit humanoid robot for warehouses and factories; began trading on Nasdaq in November 2026 (SPAC).', 'Digit 5 orders ($300M+, 1,000 robots) turning into deliveries and revenue; part of the orders are from a related party'),
+ 'CGNX': ('Cognex: machine vision for factories and warehouses (industrial cameras and AI software).', 'becoming the vision supplier for AI-agent-run robot fleets'),
+ 'SERV': ('Serve Robotics: autonomous sidewalk delivery robots (Uber Eats partnership).', 'its robot fleet scaling to thousands of units and turning into revenue'),
+ 'HSAI': ('Hesai: lidar sensors for robots and cars; one of the largest lidar makers in the world.', 'robotics lidar sales overtaking automotive and profit growing'),
+ 'GXO': ('GXO Logistics: warehouse operator; the logistics company using the most robots and automation.', 'margins rising with warehouse robots'),
+ 'LUNR': ('Intuitive Machines: Moon landers, lunar data relay and space infrastructure (NASA contracts).', 'NASA lunar network contract continuing and recurring data revenue'),
+ 'BKSY': ('BlackSky: real-time satellite imagery with AI analytics; main customer is defense.', 'next-gen (Gen-3) satellites growing defense and export orders'),
+ 'RDW': ('Redwire: space infrastructure (solar arrays, robotic arms, in-space manufacturing) and defense drones.', 'turning profitable on space station and defense programs'),
+ 'PL': ('Planet Labs: satellite fleet imaging the whole Earth daily, sold as data subscriptions.', 'turning profitable on defense and AI data contracts'),
+ 'VSAT': ('Viasat: satellite internet, in-flight connectivity and defense communications.', 'debt reduction and the value of its defense unit being recognized'),
+ 'SMCI': ('Super Micro: servers and liquid-cooled racks for AI data centers.', 'margins recovering from a very cheap valuation while growth continues'),
+ 'APLD': ('Applied Digital: builds and leases high-density data centers for AI.', 'turning profitable on long-term leases'),
+ 'SITM': ('SiTime: MEMS timing chips for electronics and data centers.', 'its timing chips becoming standard in AI servers'),
+ 'CLS': ('Celestica: builds AI servers and network switches for large cloud companies.', 'custom AI hardware orders continuing'),
+ 'FN': ('Fabrinet: manufactures optical interconnect modules for AI data centers.', 'demand for high-speed optical modules continuing'),
+ 'TLN': ('Talen Energy: nuclear and gas plants; sells power directly to data centers (Amazon deal).', 'more long-term power contracts with data centers'),
+ 'ONDS': ('Ondas: autonomous drones and counter-drone systems, rail communication networks.', 'defense drone orders growing and becoming recurring'),
+ 'RCAT': ('Red Cat: reconnaissance drones for the US Army (Black Widow).', 'serial deliveries in the Army short-range reconnaissance drone program'),
+ 'VST': ('Vistra: nuclear and gas plants; sells power to data centers.', 'long-term power contracts with data centers'),
+ 'ATRO': ('Astronics: aircraft power, lighting and test systems for defense and civil aviation.', 'rising aircraft production and defense test programs'),
+ 'ATEN': ('A10 Networks: network security and DDoS protection for data centers and AI infrastructure.', 'security and traffic-management demand in AI data centers; revenue +23%, volume 1.4x mostly on up days, 6 of top 10 institutions added; no insider buying'),
+ 'TTMI': ('TTM Technologies: printed circuit boards and substrates for AI servers, radar/RF parts for defense.', 'AI board and defense orders continuing; insiders incl. the CEO bought 7 times (~$4M) in 6 months, forward P/E ~8'),
+ 'FPS': ('Forgent Power Solutions: electrical distribution equipment (transformers, switchgear) for data centers and the grid.', 'the data-center power bottleneck lasting; CEO and a director bought, all top 10 institutions added, forward P/E ~11'),
+ 'SEI': ('Solaris Energy Infrastructure: rents modular on-site power plants to data centers (formerly oilfield equipment).', 'data-center power contracts growing (revenue ~2x a year); 10 insider buys in 6 months'),
+ 'SENS': ('Senseonics: implanted continuous glucose monitor that lasts a year (Eversense 365).', 'approval of the next-gen (Gemini) device and faster sales; small, loss-making, binary outcome'),
+ 'LEGN': ('Legend Biotech: CAR-T cell therapy Carvykti for myeloma (with J&J).', 'Carvykti moving into earlier lines and profitability; CEO bought shares'),
+ 'UUUU': ('Energy Fuels: a leading US uranium and rare-earth processor.', 'nuclear demand and the US non-China rare-earth supply chain; CEO bought ~$1M of stock'),
+ 'INOD': ('Innodata: training data and model evaluation for large AI companies.', 'big customers keep spending and new ones join; stock halved in 3 months, a director bought'),
+ 'KGS': ('Kodiak Gas Services: gas compression infrastructure for pipelines and on-site power.', 'gas-fired power demand (data centers) rising; directors bought, 8 of top 10 institutions added'),
+ 'HHH': ('Howard Hughes Holdings: controlled by Bill Ackman; master-planned land, becoming a "mini Berkshire" via an insurance acquisition.', 'Ackman\'s holding-company model creating value; a top officer bought $1.6M, volume 1.8x'),
+}
+TAHMIN_EN = {
+ 'RKLB': 'the Neutron rocket flying and entering the medium-lift launch market', 'ASTS': 'its direct-to-phone satellite network being built and turning into carrier revenue',
+ 'RVMD': 'its RAS drug expanding into first-line pancreatic and lung cancer', 'OUST': 'becoming the standard sensor in robotics and automation and turning profitable',
+ 'LEU': 'scaling as the only US producer of next-gen reactor fuel (HALEU)', 'MDGL': 'the cirrhosis trial succeeding and the patient pool growing',
+ 'NTRA': 'blood-based cancer monitoring becoming standard and reimbursement rising', 'NTLA': 'in-body gene editing getting approved and succeeding commercially',
+ 'ALAB': 'growth in AI connectivity chips continuing with new customers and products', 'TEM': 'cancer data licensing growing and the company turning profitable',
+ 'MP': 'becoming the US alternative to China in the magnet supply chain', 'KRMN': 'subsystem supply for missile defense programs growing',
+ 'IONQ': 'quantum computers delivering commercial value', 'BWXT': 'new US reactor orders starting', 'CRDO': 'a billion-dollar business in optical connectivity products',
+ 'KTOS': 'unmanned combat aircraft orders being finalized', 'MU': 'the memory shortage lasting through 2027-28', 'TER': 'Universal Robots arms being run by AI agents (Anthropic Model Hardware Standard partner, Dec 16 2026) and chip-test growth continuing',
+ 'ISRG': 'growth reviving with cardiac surgery and the new robot generation', 'SYM': 'warehouse robots spreading to customers beyond Walmart',
+ 'VRT': 'data center power and cooling orders continuing', 'GEV': 'the gas turbine and grid backlog reaching $250 billion', 'CEG': 'long-term sales of nuclear power to data centers',
+ 'SPCX': 'Starlink growth justifying a very high valuation',
+ 'ARM': 'becoming the standard chip architecture in robots and AI-agent devices (robot fleet partnership with Anthropic)',
+}
+GRUP_AD_EN = dict(G1='Resilient, falls less in sell-offs', G3='Undervalued, solid fundamentals', G2='Research pick', G4='Cheap innovator', G5='Robotics', FS='Growth at a reasonable price')
+GRUP_KANIT_EN = dict(
+    G1='Historically, stocks in this group fell less than the index in all four sell-offs (2018, 2020, 2022, 2025); they may lag in the recovery.',
+    G3='Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.',
+    G2='Based on a forward-looking thesis, not a backtest. If the thesis works the return can be very high; if not, the stock can fall by more than half.',
+    G4='An innovative-sector stock (biotech, robotics, space, AI, energy) that is cheap relative to sales and growing fast in the latest quarter. Historically (2011–2026) these beat the universe median by 5.7 points on average over 12 months (62% of months); not every one will rise like SanDisk.',
+    G5='Robotics slot: AI agents starting to run robot fleets (e.g. the December 2026 Anthropic–Arm news) could lift demand for robot, sensor and chip suppliers. Picked by forward-looking estimate, not backtested.',
+    FS='Cheap (EV/Sales) and growing; fundamental score v2 ranked returns in both periods historically.')
+
+def _ceviri(metin, sl, tl):
+    """Google gtx çevirisi (news._gtx ile aynı uç); hata olursa None."""
+    try:
+        import requests
+        r = requests.get('https://translate.googleapis.com/translate_a/single', params={'client': 'gtx', 'sl': sl, 'tl': tl, 'dt': 't', 'q': metin},
+                         headers={'User-Agent': 'Mozilla/5.0'}, timeout=20)
+        if r.status_code != 200: return None
+        return ''.join(seg[0] for seg in r.json()[0] if seg and seg[0])
+    except Exception:
+        return None
+
+def _kat_en(x):
+    return (f'{x:.1f}'.rstrip('0').rstrip('.') + 'x') if x >= 1 else f"{round((1 - x) * 100)}% drop"
+
+def _pe(v, k=0):
+    if v is None or v != v: return '—'
+    return f'{v:.{k}f}%'
+
+# erdem 16 Ara 19:30 UTC: "Yazılım şirketlerini değerlendirme, sadece siber güvenlik şirketlerini dahil et o kategoride."
+# Uzun vade listesi, gruplar, Agresif ve günlük taramada yazılım (Yahoo sektör alt dalı "Software - ...") hisseleri alınmaz; siber güvenlik alınır.
+SIBER = {'CRWD', 'PANW', 'FTNT', 'ZS', 'S', 'NET', 'OKTA', 'CYBR', 'CHKP', 'QLYS', 'TENB', 'RPD', 'VRNS', 'RBRK', 'SAIL', 'ATEN', 'OSPN', 'GEN', 'CVLT', 'NTCT', 'FFIV', 'AKAM', 'BB', 'RDWR'}
+_PROFIL = None
+
+def yazilim(t, profil=None):
+    """True: siber güvenlik dışı yazılım şirketi (değerlendirilmez)."""
+    global _PROFIL
+    if t in SIBER: return False
+    if profil is None:
+        if _PROFIL is None:
+            try: _PROFIL = json.load(open('profil.json')) if os.path.exists('profil.json') else {}
+            except Exception: _PROFIL = {}
+        profil = _PROFIL
+    p = profil.get(t) or {}
+    if not str(p.get('alt') or '').startswith('Software'): return False
+    oz = (p.get('oz') or '').lower()
+    return not any(k in oz[:400] for k in ('cybersecurity', 'cyber security', 'identity security', 'network security'))
+
+def agresif(R, F=None):
+    """Agresif çığır açıcılar: sektöre göre gruplu, beklenen kata göre sıralı liste (uygulamada ayrı bölüm)."""
+    out = []
+    for t, (sk, ne, is_, p, up, dn) in AGRESIF.items():
+        r = R.get(t)
+        if not r or yazilim(t): continue
+        d = r.get('fd') or {}; f = (F or {}).get(t) or {}; Q = f.get('Q'); qyoy = None
+        if isinstance(Q, pd.DataFrame) and len(Q): qyoy = _n(Q.iloc[0].get('yoy'))
+        bek = p * up + (1 - p) * dn
+        out.append(dict(t=t, sektor=sk, ne=ne, isi=is_, p=round(p * 100), up=up, dn=dn, bek=round(bek, 2), close=r.get('price'),
+                        ps=_n(d.get('ps')), yoy=_n(d.get('yoy')), qyoy=qyoy, ust200=bool(r.get('s200') and r.get('price') and r['price'] >= r['s200']),
+                        mtf=(r.get('ts') or {}).get('mtf'),
+                        ne_en=(AGRESIF_EN.get(t) or (None, None))[0], isi_en=(AGRESIF_EN.get(t) or (None, None))[1]))
+    try:   # para akışı / fon / içeriden alım (bilgi; sınanmadı) — uzun_akis.py
+        import uzun_akis as UA, uzun_otuz as UO
+        AK = UA.cek(list(dict.fromkeys([x['t'] for x in out] + list(UO.HIKAYE))))
+    except Exception as e:
+        print('uzun_akis alınamadı:', e); AK = {}
+    for x in out:
+        d = AK.get(x['t'])
+        if d: x.update(akis=d['isaret'], akis_tr=UA.metin(d), akis_en=UA.metin(d, en=True))
+    sira = [k for k, _ in AGR_SEKTOR]
+    out.sort(key=lambda x: (sira.index(x['sektor']), -x['bek']))
+    for x in out:
+        for k in ('ps', 'yoy', 'qyoy'):
+            if x[k] is not None and x[k] != x[k]: x[k] = None
+    try:   # Seçilmiş hisseler sekmesi (uzun_otuz.py): hikâye + para akışı puanı
+        import uzun_otuz as UO, uzun_akis as UA
+        otuz = UO.liste(R, AK, UA.metin)
+    except Exception as e:
+        print('seçilmiş hisseler hesaplanamadı:', e); otuz = None
+    return dict(sektorler=[dict(k=k, ad=a, en=AGR_SEKTOR_EN.get(k)) for k, a in AGR_SEKTOR], liste=out, otuz=otuz)
+
+def beklenen(t):
+    v = TAHMIN.get(t)
+    return None if not v else v[1] * v[2] + (1 - v[1]) * v[3]
+
+def g2_adaylar(R):
+    """İleriye dönük seçim: araştırma hisseleri beklenen kata göre (TAHMIN), bir temadan en çok TEMA_AZAMI, G2_YER kadar."""
+    RS = arastirma(); out, say = [], {}
+    for t in sorted([t for t in RS if t in R and t in TAHMIN and not yazilim(t)], key=lambda t: -beklenen(t)):
+        th = RS[t][0]
+        if say.get(th, 0) >= TEMA_AZAMI: continue
+        out.append(t); say[th] = say.get(th, 0) + 1
+        if len(out) >= G2_YER: break
+    return out
+
+ROBOT_EVREN = ['ARM', 'TER', 'ISRG', 'SYM', 'OUST']   # TER = Universal Robots (Anthropic MHS ortağı, anthropic.com/news/model-hardware-standard-arm)
+_ROBOT_NOT = None   # robot filosu: çip mimarisi (Arm), robot kolu (Teradyne/UR), cerrahi robot, depo robotu, sensör
+
+def robot_adaylar(R, haric=()):
+    """Robotik yeri: ROBOT_EVREN'den beklenen kata göre, araştırma seçimine girmemiş olanlar."""
+    return [t for t in sorted([t for t in ROBOT_EVREN if t in R and t in TAHMIN and not yazilim(t)], key=lambda t: -beklenen(t)) if t not in haric][:ROBOT_YER]
+
+def _kat(x):
+    return (f'{x:.1f}'.rstrip('0').rstrip('.') + ' kat').replace('.', ',') if x >= 1 else f"%{round((1 - x) * 100)} düşüş"
+
+def tahmin_metni(t, en=False):
+    v = TAHMIN.get(t)
+    if not v: return ''
+    if en:
+        return (f"Estimate: probability of {TAHMIN_EN.get(t, v[0])}: {round(v[1] * 100)}%. If it happens, price ~{_kat_en(v[2])} in 3–5 years; "
+                f"if not, ~{_kat_en(v[3])}; expected ~{_kat_en(beklenen(t))}.")
+    is_, p, up, dn = v
+    return (f"Tahmin: {is_} olasılığı %{round(p * 100)}. Olursa 3–5 yılda fiyat ~{_kat(up)}, olmazsa ~{_kat(dn)}; "
+            f"beklenen ~{_kat(beklenen(t))}.")
+
+def dusus_yakalama(D, gun=504):
+    """Son 2 yıl: SPY'nin düştüğü günlerde hisse getirisi toplamı / SPY getirisi toplamı (1'den küçük = endeksten az düşüyor). {t: oran}"""
+    if 'SPY' not in D: return {}
+    s = D['SPY']['Close'].pct_change().iloc[-gun:]; dn = s < 0; tot = s[dn].sum(); out = {}
+    for t, d in D.items():
+        if t == 'SPY': continue
+        r = d['Close'].pct_change().reindex(s.index)
+        if r.notna().sum() < 0.8 * len(s) or not tot: continue
+        out[t] = float(r[dn].fillna(0).sum() / tot)
+    return out
+
+def ozellik(R, F, D):
+    """Her ABD hissesi için grup koşulları ve sayılar. {t: dict}"""
+    tema = tema_evreni()
+    T = [t for t, r in R.items() if (r.get('src') in ('izleme', 'tarama') or t in tema or t in ROBOT_EVREN) and isinstance(r.get('fd'), dict)]
+    dc = dusus_yakalama(D); rows = {}; secili = set(g2_adaylar(R)); robot = set(robot_adaylar(R, secili))
+    for t in T:
+        r = R[t]; d = r['fd']; f = F.get(t) or {}; Q = f.get('Q')
+        rev = _n(f.get('rev_ttm')); fcfm = _n(f.get('fcf_ttm')) / rev * 100 if rev and rev > 0 else np.nan
+        qyoy = gm = gm0 = np.nan
+        if isinstance(Q, pd.DataFrame) and len(Q):
+            qyoy = _n(Q.iloc[0].get('yoy')); gm = _n(Q.iloc[0].get('gm'))
+            if len(Q) >= 5: gm0 = _n(Q.iloc[4].get('gm'))
+        Y = f.get('Y') or []; yoy_y = _n(Y[0].get('yoy')) if Y else np.nan
+        eq = _n(f.get('equity')); debt = _n(f.get('debt'))
+        rows[t] = dict(fs2=_n(r.get('fs2')), yoy=_n(d.get('yoy')), yoy_y=yoy_y, qyoy=qyoy, nm=_n(d.get('nm')), fcfm=fcfm, gm=gm, gm0=gm0,
+                       netcash=_n(d.get('netcash')), de=debt / eq if eq and eq > 0 and debt == debt else np.nan, ps=_n(d.get('ps')), dc=dc.get(t, np.nan),
+                       tema=t in tema, arastirma=t in secili, robot=t in robot)
+    X = pd.DataFrame(rows).T.apply(pd.to_numeric, errors='coerce') if rows else pd.DataFrame()
+    if X.empty: return {}
+    X['ps_pct'] = X.ps.rank(pct=True, ascending=False); X['dc_pct'] = X.dc.rank(pct=True)
+    b = X.yoy
+    X['kalite'] = (b >= 10) & (X.nm >= 10) & (X.fcfm >= 5) & ((X.netcash >= 0) | (X.de < 1))
+    X['temel_saglam'] = (b >= 0) & (X.qyoy.fillna(b) >= 0) & ((X.gm - X.gm0).fillna(0) >= -3) & ((X.nm >= 0) | (X.fcfm >= 0))
+    X['G1'] = (X.fs2 >= 70) & X.kalite & (X.dc_pct <= 0.5)
+    X['G3'] = (X.ps_pct >= 0.7) & X.temel_saglam & (b >= 10)
+    X['G5'] = X.robot.astype(bool)         # robotik yeri (tahmin)
+    X['G2'] = X.arastirma.astype(bool)     # ileriye dönük tez (araştırma); geçmiş filtresi yok
+    X['ivme'] = X.qyoy - b
+    X['G4'] = X.tema.astype(bool) & (X.ps_pct >= 0.5) & (X.qyoy >= 10)   # ucuz yenilikçi (SanDisk tipi)
+    yz = X.index.map(yazilim).astype(bool)   # erdem 16 Ara: yazılım (siber güvenlik hariç) hiçbir gruba girmez
+    for g in ('G1', 'G2', 'G3', 'G4', 'G5'): X[g] = X[g].astype(bool) & ~yz
+    return {t: {k: (None if (isinstance(v, float) and not np.isfinite(v)) else (bool(v) if isinstance(v, (bool, np.bool_)) else (float(v) if isinstance(v, (int, float, np.floating)) else v)))
+                for k, v in row.items()} for t, row in X.iterrows()}
+
+GRUP_AD = dict(G1='Sağlam, düşüşte az düşen', G3='Değerinin altında, temeli sağlam', G2='Araştırma seçimi', G4='Ucuz yenilikçi', G5='Robotik', FS='Makul fiyatlı büyüme')
+GRUP_KANIT = dict(
+    G1='Geçmişte bu gruptaki hisseler 2018, 2020, 2022 ve 2025 düşüşlerinin dördünde de endeksten az düştü; sonraki toparlanmada geride kalabilir.',
+    G3='Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70\'inde artıdaydı.',
+    G2='Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.',
+    G4='Yenilikçi sektörde (biyoteknoloji, robotik, uzay, yapay zekâ, enerji) fiyatı satışlarına göre ucuz ve son çeyrekte hızlı büyüyen hisse. Geçmişte (2011–2026) bu hisseler sonraki 12 ayda evren medyanını ortalama 5,7 puan geçti (ayların %62\'si); her yükselen hisse SanDisk gibi olmaz.',
+    G5='Robotik yeri: yapay zekâ ajanlarının robot filolarını yönetmeye başlaması (ör. Aralık 2026 Anthropic–Arm haberi) robot, sensör ve çip tedarikçilerine talep getirebilir. Seçim geleceğe dönük tahmine dayanır, geçmişte sınanmadı.',
+    FS='Ucuz (EV/Satış) ve büyüyen hisse; temel skor v2 geçmişte getiriyi iki dönemde de sıraladı.')
+
+def _p(v, k=0):
+    if v is None or v != v: return '—'
+    x = round(abs(v), k); return ('−' if v < 0 and x > 0 else '') + ('%' + f'{x:.{k}f}').replace('.', ',')
+
+def neden(t, o, r):
+    """Seçilme nedeni: grup + sayılar + kanıt cümlesi."""
+    g = gruplar(o); s = []
+    if g == ['G5']:
+        return f"{GRUP_AD['G5']}: {tahmin_metni(t)} {GRUP_KANIT['G5']}"
+    if g == ['G2']:
+        v = arastirma().get(t)
+        if v:
+            tez = ' '.join(re.split(r'(?<=[.!?])\s+', v[3])[:2]); risk = (v[5] or [''])[0]
+            return f"{GRUP_AD['G2']}: {tez} {tahmin_metni(t)} Başlıca risk: {risk}. {GRUP_KANIT['G2']}"
+    if o.get('yoy') is not None: s.append(f"gelir büyümesi {_p(o['yoy'])}")
+    if 'G4' in g and o.get('qyoy') is not None: s.append(f"son çeyrek büyümesi {_p(o['qyoy'])}")
+    if o.get('nm') is not None: s.append(f"net marj {_p(o['nm'])}")
+    if o.get('fcfm') is not None: s.append(f"serbest nakit marjı {_p(o['fcfm'])}")
+    if o.get('netcash') is not None: s.append('net nakit' if o['netcash'] >= 0 else 'net borç')
+    if o.get('ps_pct') is not None:
+        s.append(f"Fiyat/Satış oranı evrenin en ucuz {_p(max(1, 100 - o['ps_pct'] * 100))} diliminde" if o['ps_pct'] >= 0.5 else 'Fiyat/Satış oranı evrenin pahalı yarısında')
+    if o.get('dc') is not None: s.append(f"son 2 yılda piyasa düşerken endeksin {_p(o['dc'] * 100)}'i kadar düştü")
+    if o.get('fs2') is not None: s.append(f"temel skor v2 {o['fs2']:.0f}")
+    bas = ' · '.join(GRUP_AD[x] for x in g) or 'Makul fiyatlı büyüme'
+    return f"{bas}: " + ', '.join(s) + '. ' + ' '.join(GRUP_KANIT[x] for x in (g or ['FS']))
+
+def neden_en(t, o, cache):
+    """Reason in English (same content as neden)."""
+    g = gruplar(o); s = []
+    if g == ['G5']:
+        return f"{GRUP_AD_EN['G5']}: {tahmin_metni(t, True)} {GRUP_KANIT_EN['G5']}"
+    if g == ['G2']:
+        v = arastirma().get(t)
+        if v:
+            tez = ' '.join(re.split(r'(?<=[.!?])\s+', v[3])[:2]); risk = (v[5] or [''])[0]
+            c = cache.setdefault(t, {})
+            if c.get('tez_tr') != tez or not c.get('tez_en'): c['tez_tr'] = tez; c['tez_en'] = _ceviri(tez, 'tr', 'en')
+            if c.get('risk_tr') != risk or not c.get('risk_en'): c['risk_tr'] = risk; c['risk_en'] = _ceviri(risk, 'tr', 'en')
+            return (f"{GRUP_AD_EN['G2']}: {c.get('tez_en') or ''} {tahmin_metni(t, True)} Main risk: {c.get('risk_en') or '—'}. {GRUP_KANIT_EN['G2']}").replace('  ', ' ')
+    if o.get('yoy') is not None: s.append(f"revenue growth {_pe(o['yoy'])}")
+    if 'G4' in g and o.get('qyoy') is not None: s.append(f"latest-quarter growth {_pe(o['qyoy'])}")
+    if o.get('nm') is not None: s.append(f"net margin {_pe(o['nm'])}")
+    if o.get('fcfm') is not None: s.append(f"free cash flow margin {_pe(o['fcfm'])}")
+    if o.get('netcash') is not None: s.append('net cash' if o['netcash'] >= 0 else 'net debt')
+    if o.get('ps_pct') is not None:
+        s.append(f"price/sales in the cheapest {_pe(max(1, 100 - o['ps_pct'] * 100))} of the universe" if o['ps_pct'] >= 0.5 else 'price/sales in the expensive half of the universe')
+    if o.get('dc') is not None: s.append(f"in the last 2 years fell {_pe(o['dc'] * 100)} as much as the index on down days")
+    if o.get('fs2') is not None: s.append(f"fundamental score v2 {o['fs2']:.0f}")
+    bas = ' · '.join(GRUP_AD_EN[x] for x in g) or GRUP_AD_EN['FS']
+    return f"{bas}: " + ', '.join(s) + '. ' + ' '.join(GRUP_KANIT_EN[x] for x in (g or ['FS']))
+
+def gruplar(o):
+    return [x for x in ('G1', 'G3', 'G4', 'G2', 'G5') if o.get(x)]
+
+def dusus_notu(t, D, F, gun=30, en=False):
+    """Son ~6 haftada 2 günlük ≤ −%10 düşüş varsa not; son çeyrek dönemine yakınsa "bilanço sonrası" der. Alım nedeni değildir."""
+    d = D.get(t)
+    if d is None or len(d) < gun + 3: return None
+    c = d['Close']; r2 = (c / c.shift(2) - 1).iloc[-gun:]
+    if r2.min() > -0.10: return None
+    gun_ = r2.idxmin(); f = F.get(t) or {}; Q = f.get('Q'); son = f.get('last')
+    bil = False
+    try:
+        if son: bil = 20 <= (gun_ - pd.Timestamp(son)).days <= 75   # çeyrek sonundan 3-10 hafta sonra = sonuç açıklama dönemi
+    except Exception: pass
+    q = ''
+    if isinstance(Q, pd.DataFrame) and len(Q) and _n(Q.iloc[0].get('yoy')) == _n(Q.iloc[0].get('yoy')):
+        q = f" Son çeyrek gelir büyümesi {_p(_n(Q.iloc[0].get('yoy')))}."
+    if en:
+        q = q and f" Latest-quarter revenue growth {_pe(_n(Q.iloc[0].get('yoy')))}."
+        return (f"Fell {_pe(-r2.min() * 100)} in 2 days around {gun_.strftime('%d %b')}" + (' (earnings season)' if bil else '') + '.' + q +
+                ' Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months).')
+    return (f"{gun_.strftime('%d.%m')} civarında 2 günde {_p(r2.min() * 100)} düştü" + (' (bilanço dönemi)' if bil else '') + '.' + q +
+            ' Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).')
+
+# ---------- şirket açıklaması (Türkçe) ----------
+def _cevir(metin):
+    try:
+        from news import _gtx
+        return _gtx(metin)
+    except Exception:
+        return None
+
+# Veri kaynağında şirket tanımı olmayan hisseler için elle yazılmış açıklama (TR, EN)
+ELLE = {
+ 'ACAD': ('Acadia Pharmaceuticals: beyin ve sinir sistemi hastalıkları için ilaçlar; Parkinson psikozu ilacı Nuplazid ve Rett sendromu ilacı Daybue.',
+          'Acadia Pharmaceuticals: drugs for brain and nervous system disorders; Nuplazid for Parkinson\'s psychosis and Daybue for Rett syndrome.'),
+}
+
+def _ad(t, profil):
+    p = (profil or {}).get(t) or {}
+    return p.get('ad') or t
+
+def aciklama(t, cache, profil):
+    """Ne yapıyor: KEY araştırmasındaki Türkçe tanım; yoksa şirket profilinin ilk iki cümlesi Türkçeye çevrilir (önbellekli)."""
+    try:
+        import key_pf
+        if t in key_pf.RESEARCH: return key_pf.RESEARCH[t][2]
+    except Exception: pass
+    c = cache.get(t)
+    if c and c.get('tr'): return c['tr']
+    if t in ELLE: return ELLE[t][0]
+    if t in AGRESIF: return AGRESIF[t][1]
+    p = (profil or {}).get(t) or {}; oz = p.get('oz')
+    if not oz: return f"{_ad(t, profil)}: şirket tanımı veri kaynağında yok."
+    iki = ' '.join(re.split(r'(?<=[.!?])\s+', oz.strip())[:2])[:500]
+    tr = _cevir(iki)
+    cache[t] = dict(tr=tr or None, en=iki)
+    return tr or iki
+
+def aciklama_en(t, cache, profil):
+    """What it does, in English: first two sentences of the company profile; else KEY's Turkish text translated (cached)."""
+    if t in ELLE: return ELLE[t][1]
+    c = cache.get(t) or {}
+    if c.get('en'): return c['en']
+    if t in AGRESIF_EN: return AGRESIF_EN[t][0]
+    p = (profil or {}).get(t) or {}; oz = p.get('oz')
+    if oz:
+        iki = ' '.join(re.split(r'(?<=[.!?])\s+', oz.strip())[:2])[:500]; cache.setdefault(t, {})['en'] = iki; return iki
+    v = arastirma().get(t)
+    if v:
+        e = _ceviri(v[2], 'tr', 'en')
+        if e: cache.setdefault(t, {})['en'] = e
+        return e
+    return f"{_ad(t, profil)}: no company description in the data source."
+
+
+def zenginlestir(M, R, F, D):
+    """longterm üyelerine grup, ne yapıyor, neden ve düşüş notu ekler (her çalışmada güncellenir)."""
+    O = ozellik(R, F, D)
+    cache = json.load(open(TEMA_FN)) if os.path.exists(TEMA_FN) else {}
+    profil = json.load(open('profil.json')) if os.path.exists('profil.json') else {}
+    for t, m in M.items():
+        o = O.get(t)
+        if not o: continue
+        m['grup'] = gruplar(o); m['neden'] = neden(t, o, R.get(t)); m['neden_en'] = neden_en(t, o, cache)
+        a = aciklama(t, cache, profil)
+        if a: m['aciklama'] = a
+        a = aciklama_en(t, cache, profil)
+        if a: m['aciklama_en'] = a
+        m['dusus'] = dusus_notu(t, D, F); m['dusus_en'] = dusus_notu(t, D, F, en=True)
+    try: json.dump(cache, open(TEMA_FN, 'w'), ensure_ascii=False, indent=0)
+    except Exception: pass
+    return O

@@ -14,6 +14,51 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 170 · Bir Sonraki Aşama
+- Haftalık öneriler altında "Henüz yükselmemişler · bir sonraki aşama" bölümü: 25 hisse (52 hafta zirvesinin en az %25 altında, 12 ayda %25'ten az yükselmiş; biyoteknoloji, yapay zekâ, robotik, sensör vb.), aynı puan, öneri etiketi ve teknik satır. Sınanmadı. Uzun vade 1661541.
+
+## 169 · Haftalık Öneriler
+- "Seçilmiş" sekmesi "Haftalık öneriler" (EN "Weekly picks") oldu: her hissede AL / KADEMELİ AL / İZLE önerisi (200/50 günlük ortalama ve RSI kuralı, sınanmadı, ekranda yazıyor; erdem isteği) ve teknik satır (50/200 gün, RSI, 52 hafta zirvesine uzaklık, 1 ay/12 ay getiri). Liste haftada bir sabitlenir; teknik/akış/temel her analizde güncel. Sayfa sonunda standart "Yatırım tavsiyesi değildir" notu. Uzun vade 5854ef4.
+
+## 168 · Seçilmiş 60
+- Seçilmiş sekmesi 60 hisse; puan = hikâye 35 + para akışı 30 + temel 35 (gelir büyümesi, ileri F/K ya da F/S, analist hedefi, 200 gün trendi, net nakit, açığa satış). Tahmin, sınanmadı. Uzun vade ea528f2.
+
+## 167 · Seçilmiş 30
+- Uzun vade altında "Seçilmiş" sekmesi: 10 sektör (biyoteknoloji, donanım, robotik, bellek, veri merkezi vb.) taraması, hikâye + para akışı puanıyla sıralı 30 hisse, sektörleriyle (engine/uzun_otuz.py). Tahmin, sınanmadı. Mevcut bölümler duruyor. Uzun vade 1e4dce6.
+
+## 166 · Yazılım Hariç
+- erdem kararı: yazılım şirketleri uzun vade listesine, gruplarına ve Agresif'e girmez; siber güvenlik hariç. ZETA uzun vadeden bu gece çıkar; Agresif'ten HUBS ve VIA çıktı, S ve ATEN girdi. longterm.py (çıkarma + ekleme kontrolü), uzun_secim.py. Uzun vade 40f6b2b.
+
+## 165 · Para Akışı
+- Agresif hisselerde para akışı satırı: fon/kurum sahipliği ve içeriden alım (Form 4, 6 ay), TR/EN (engine/uzun_akis.py, ~45 Yahoo isteği; bilgi, sınanmadı). Agresif'e 7. bölüm "Küçük şirketler (para girişi)": TTMI, FPS, SEI, VIA, SENS, LEGN, UUUU, INOD, KGS, HHH; toplam 45. Uzun vade 1415e70.
+
+## 164 · Sıradaki Dalga
+- Agresif'e 6. bölüm "Sıradaki dalga (öngörü)": AMKR, POET, ONTO, FORM, HUBS, GLW (yapay zekâ donanımı sonrası yönelim tahmini); Agresif toplam 35. Tahmin, sınanmadı. Uzun vade 654defa.
+
+## 163 · Robotik Doğrulama
+- Haber doğrulandı: uzun vade robotik yerleri TER + ARM (ISRG çıktı), Agresif'e AGLT eklendi. Tahmin, sınanmadı. Uzun vade 12c0976.
+
+## 162 · Robotik
+- erdem isteği: "çığır açıcı" kelimesi kalktı (etiket "Araştırma seçimi", Agresif başlığı "Agresif hisseler"). Uzun vade listesine 2 Robotik yeri (ARM, ISRG; tahmin, sınanmadı; liste 20 kalır). Agresif'e robotik +CGNX, SERV, HSAI (robotik 8). Uzun vade a6d794b.
+
+## 161 · Agresif 25
+- Agresif hisseleri likidite filtresinden muaf (21→25, sonraki tam analizde), açıklaması olmayan hisseye yedek açıklama, uzun vade alt sekme adları İngilizce. Uzun vade 5df5ad8.
+
+## 160 · Portföy Çevirisi
+- Portföy İngilizce: fiyat alarmı ve pozisyon formunda kalan Türkçe etiketler (Stock, Price, Why did you buy?). Portföy 0f5ecd9.
+
+## 159 · Formül Sınaması
+- Portföy: kurulum formülü etiketi sınama sonucuyla (Motor ABD, 1990-2026 kurulumsuz giriş: 10 günde +%0,5, 40 günde +%1,0, her on yılda artı, kazanma %34-36; seviyesiz tutmak ortalamada daha çok getirdi ama kaybı sınırlamadı). "sınanmadı" etiketi kalktı. Portföy 3d869d3.
+
+## 158 · Kurulum Formülü
+- Portföy: kurulumu olmayan trade pozisyonu eklenince ya da "Analizden seviyeleri doldur"a basılınca stop/hedefler motorun kurulum formülüyle alış fiyatına göre hesaplanır (erdem kartı). Kartta "Seviyeler: kurulum formülü · sınanmadı". Hisse sonradan kurulum/takip alırsa "Seviye hazır" bildirimi. Eksik pencereye dayanıklı öneri. Portföy e44eedb.
+
+## 157 · Agresif Sekmesi
+- Uzun vade altında ayrı "Agresif" alt sekmesi: değerlemesi düşük, işleri tutarsa birkaç kat getirebilecek 25 yenilikçi hisse; açıklama ve tez metinleri TR/EN; olasılık ve beklenen kat tahmindir, sınamaya dayanmaz, uzun vade listesine dahil değil. Uzun vade listesi sektöre göre gruplu; sektör çipine basınca o bölüme gider (Uzun vade, Agresif, KEY). Uzun vade b8e14fa.
+
+## 156 · Uzun Vade 20
+- Uzun vade listesi 20 hisse (erdem kartı: hibrit): mevcut kuralın en iyileri (sektör başına en çok 3) + 4 Sağlam + 4 Ucuz yenilikçi + 4 Çığır açıcı (araştırma seçimi, kanıtlanmış üstünlüğü yok). Her hissede grup etiketi, Ne yapıyor / Neden seçildi / Son düşüş. Fazlalık en zayıftan çıkar. engine/uzun_secim.py, longterm.py, app_build.py, run_all.sh (uzun_aciklama.json). Çığır açıcılar başarı/getiri tahminine göre seçilir (temadan en çok 2). Uzun vade 9157584.
+
 ## 155 · Rejim Çevirisi
 - İngilizce: piyasa yönü rejim adları (AYI→Bear, FIRSAT→Opportunity, NORMAL) ve Swing kuralları kartı tam çeviri. Tasarım 77f2d2a.
 

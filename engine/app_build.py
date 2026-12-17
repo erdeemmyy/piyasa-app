@@ -194,15 +194,15 @@ keep={f"{w}_{s['t']}.json" for w,d in TR.items() for k in d for s in d[k]}
 for fn in os.listdir(OUT+'/tf'):
     if fn not in keep: os.remove(f"{OUT}/tf/{fn}")
 # ---------- uzun vade alım listesi ----------
-LT=longterm.update(R,EXT,today=CUT,force=os.environ.get('LT_FORCE')=='1',kademe_sart=(REJ.get('spy200') is False))   # ABD: kademe şartı yalnız SPY 200 günlük ortalamanın altındayken (sinama_abd/rejim_kademe_sinama.py, 13 Ara 2026)
+LT=longterm.update(R,EXT,today=CUT,force=os.environ.get('LT_FORCE')=='1',kademe_sart=(REJ.get('spy200') is False),F=F,D=D)   # ABD: kademe şartı yalnız SPY 200 günlük ortalamanın altındayken (sinama_abd/rejim_kademe_sinama.py, 13 Ara 2026)
 ltm=[]
 for t,m in LT['members'].items():
     r=R.get(t); 
     if not r: continue
     d=r.get('fd') or {}; e=EXT.get(t) or {}; f=F.get(t) or {}
-    ltm.append(dict(t=t,src=r['src'],cls=r['cls'],close=r['price'],added=m['added'],price_add=m['price_add'],zones=m['zones'],targets=m['targets'],stop=m['stop'],why=m['why'],
+    ltm.append(dict(t=t,src=r['src'],sector=r.get('sector',''),cls=r['cls'],close=r['price'],added=m['added'],price_add=m['price_add'],zones=m['zones'],targets=m['targets'],stop=m['stop'],why=m['why'],
                     fs=r.get('fs'),fs2=r.get('fs2'),tscore=r['tscore'],mtf=r['ts']['mtf'],yoy=d.get('yoy'),om=d.get('om'),gm=d.get('gm'),pe=d.get('pe'),ps=d.get('ps'),pfcf=d.get('pfcf'),mcap=d.get('mcap'),
-                    fpe=e.get('fpe'),pt=e.get('pt'),cons=e.get('cons'),n=e.get('n'),fsrc=f.get('src')))
+                    fpe=e.get('fpe'),pt=e.get('pt'),cons=e.get('cons'),n=e.get('n'),fsrc=f.get('src'),grup=m.get('grup'),aciklama=m.get('aciklama'),neden=m.get('neden'),dusus=m.get('dusus'),aciklama_en=m.get('aciklama_en'),neden_en=m.get('neden_en'),dusus_en=m.get('dusus_en')))
 ltm.sort(key=lambda x:-(x['fs2'] if x.get('fs2') is not None else (x['fs'] or 0)))
 riskl=[x for x in rows if x.get('risk')]
 qq=D['QQQ'].dropna(); qq=qq[qq.index<CUT]
@@ -221,7 +221,7 @@ except Exception: APPV=None
 try:
     import takip; takip.GUNLUK_AL=gunluk_isaretle(TR,REJ); TAKIP=takip.guncelle(TR,D,CUT,R)   # günlük AL yalnız SPY<200 (abd_liste, Motor-ABD 14 Ara)
 except Exception as e: print('takip yazılamadı',type(e).__name__,e); TAKIP={}
-summ=dict(swing=REJ,takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval']),risk=riskl)
+summ=dict(swing=REJ,takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval'],agresif=LT.get('agresif')),risk=riskl)
 try:
     import takip as _tk; summ['sure_sonu']=dict(metin=_tk.SURE_SONU_METIN,kural='stop_giris_uzat'); summ['gunluk_al']=bool(_tk.GUNLUK_AL); summ['puan_gizli']=True   # liste puanı sınamada sıralamadı; kullanıcı kararı 15 Ara: gizle, risk etiketi göster   # portföy kartı ve takip için süre sonu tavsiyesi (Motor-ABD)
 except Exception: pass
