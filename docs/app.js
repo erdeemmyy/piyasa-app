@@ -188,7 +188,7 @@ function alerts(t,a,b){if(!store.get('notifAll',false)||!S)return;const day=new 
 function notify(title,msg,tag,u){title=tr(title);msg=tr(msg);toast(msg);if('Notification'in window&&Notification.permission==='granted'){try{navigator.serviceWorker?.getRegistration().then(g=>g?g.showNotification(title,{body:msg,icon:'icon-192.png',tag,data:{u:u||'./#bildirim'}}):new Notification(title,{body:msg}))}catch(e){}}}   // u: dokununca açılacak adres (#t=HİSSE&w=pencere | #bildirim)
 // ---------- satırlar ----------
 // Özet için kısa satır (erdem 13.12: Özet kısalsın): hisse, pencere, karar, fiyat ve hedeflerin girişe göre yüzdesi; dokununca kurulum açılır
-function tradeRowK(s,w){const r=ALL[s.t]||s,p=price(s.t,s.close),tk=tkKay(s.t,w),[a]=tk&&!s.izleme?[tk.tavsiye]:tradeStatus(s,p),h=(k,v)=>{const x=kp(s,v);return x==null?'':`<span>${k} <b class="${x>=0?'up':'dn'}">${pct(x,1).replace(/<[^>]+>/g,'')}</b></span>`};
+function tradeRowK(s,w){const r=ALL[s.t]||s,p=price(s.t,s.close),[a]=trSt(s,w,p),h=(k,v)=>{const x=kp(s,v);return x==null?'':`<span>${k} <b class="${x>=0?'up':'dn'}">${pct(x,1).replace(/<[^>]+>/g,'')}</b></span>`};
   return `<div class="row kisa ${rowCls(s)}" data-tr="${w}|${esc(s.t)}|${s.side}"><div class="tk"><b>${esc(r.name?r.name.split(' (')[0]:s.t)}</b>${pzTag(s.t)}<span class="wtag ${w}">${(TRL[w]||WIN[w].t).toUpperCase()}</span>${rkVar(s)?`<span class="tag rkt rs${s.risk_sev??1}" title="${esc(s.risk_neden||'')}">${LN('Risk','Risk')}: ${esc(rkAd(s))}</span>`:''}</div>
   <div class="mid"><div class="act">${rz(a)}</div></div><div class="px"><b>${fmt(p)}</b></div><div class="khd full">${h('H1',s.t1)}${h('H2',s.t2)}${h('Stop',s.stop)}</div></div>`}
 // Puan gizliyse (summary.puan_gizli, Motor-ABD; erdem: "Gizle, risk etiketi göster") puan yerine risk etiketi: risk_seviye, risk_sev 0-3, risk_neden
@@ -204,7 +204,21 @@ function rkSatir(s){return s.risk_neden?`<div class="rkn full rs${s.risk_sev??1}
 // Kurulum takipteyse güncel tavsiyesi (BEKLE → AL → TUT; BEKLE'ye dönmez, Motor-ABD takip.py)
 function tkKay(t,w){return ((S.takip||{})[w]?.acik||[]).find(x=>x.t===t&&(x.tavsiye==='AL'||x.tavsiye==='TUT'))}
 function tkTav(t,w){const k=((S.takip||{})[w]?.acik||[]).find(x=>x.t===t&&x.tavsiye&&x.tavsiye!=='KAPANDI');return k?`<span class="tag tkv ${k.tavsiye.toLowerCase()}">${LN('Takip','Tracking')}: ${k.tavsiye}</span>`:''}
-function tradeRow(s,w,rk,wt){const r=ALL[s.t]||s,p=price(s.t,s.close),tk=tkKay(s.t,w),[a,why,c]=tk&&!s.izleme?[tk.tavsiye,LN(tk.tavsiye==='AL'?'Takipte AL: giriş tetiklendi; stop ve hedefler aşağıda.':'Takipte TUT: pozisyon açık; stop ya da hedef gelene ya da süre dolana kadar. Bir kez AL olan kurulum BEKLE/ALMA’ya dönmez.',tk.tavsiye==='AL'?'BUY in tracking: entry triggered; stop and targets below.':'HOLD in tracking: position open until stop, target or time runs out. Once BUY, a setup never goes back to WAIT/DON’T BUY.'),'var(--g)']:tradeStatus(s,p),ch=LIVE[s.t]?.pc?(p/LIVE[s.t].pc-1)*100:(p/s.close-1)*100;
+// Liste, hisse sayfası, Diğer görünümler aynı kararı göstersin: kurulum takipteyse (AL/TUT) karar takipten gelir, canlı fiyat yalnız bilgi satırıdır.
+// Takip seviyeleri (giriş, stop2/stop, H1, H2) canlı fiyatla geçildiyse STOP / H1 / H2 yazılır; BEKLE'ye asla dönmez.
+function trSt(s,w,p){const tk=tkKay(s.t,w);if(!tk||s.izleme)return tradeStatus(s,p);
+  const L=(tk.side||s.side)==='LONG',E=tk.giris??s.entry,st=tk.stop2??tk.stop??s.stop,t1=tk.t1??s.t1,t2=tk.t2??s.t2,u=x=>{const v=Math.abs((p/x-1)*100).toFixed(1);return LN('%'+v.replace('.',','),v+'%')},
+    ab=x=>p>=x?LN('üstünde','above'):LN('altında','below'),tv=tk.tavsiye,
+    bil=LN(`Giriş ${fmt(E)}${tk.giris_t?' ('+tkG(tk.giris_t)+')':''}. Şimdi ${fmt(p)}: girişin ${u(E)} ${ab(E)}. Stop ${fmt(st)} (${u(st)} uzakta)${tk.h1?'':`, H1 ${fmt(t1)}`}, H2 ${fmt(t2)}.`,
+      `Entry ${fmt(E)}${tk.giris_t?' ('+tkG(tk.giris_t)+')':''}. Now ${fmt(p)}: ${u(E)} ${ab(E)} entry. Stop ${fmt(st)} (${u(st)} away)${tk.h1?'':`, T1 ${fmt(t1)}`}, T2 ${fmt(t2)}.`);
+  if(st!=null&&(L?p<=st:p>=st))return['STOP',LN(`Takipteki pozisyon: fiyat (${fmt(p)}) stopun (${fmt(st)}) ${L?'altında':'üstünde'}: pozisyonu kapat.`,`Tracked position: price (${fmt(p)}) is ${L?'below':'above'} the stop (${fmt(st)}): close the position.`),R_];
+  if(t2!=null&&(L?p>=t2:p<=t2))return['HEDEF 2',LN(`H2 (${fmt(t2)}) görüldü: kalan pozisyonu kapat.`,`T2 (${fmt(t2)}) reached: close the rest.`),G];
+  if(!tk.h1&&t1!=null&&(L?p>=t1:p<=t1))return['H1 – yarı kâr al',LN(`H1 (${fmt(t1)}) görüldü: yarısını sat; kalan için stop yerinde (${fmt(st)}), hedef H2 (${fmt(t2)}).`,`T1 (${fmt(t1)}) reached: sell half; stop stays (${fmt(st)}) for the rest, target T2 (${fmt(t2)}).`),G];
+  const ana=tv==='AL'?LN('Takipte AL: giriş bugün tetiklendi.','BUY in tracking: entry triggered today.')
+    :tk.h1?LN('Takipte TUT: H1 görüldü, yarısı satıldı; kalan H2 ya da stop gelene ya da süre dolana kadar tutulur.','HOLD in tracking: T1 reached, half sold; the rest is held until T2, the stop or time runs out.')
+    :LN('Takipte TUT: pozisyon açık; stop ya da hedef gelene ya da süre dolana kadar. Bir kez AL olan kurulum BEKLE/ALMA’ya dönmez.','HOLD in tracking: position open until stop, target or time runs out. Once BUY, a setup never goes back to WAIT/DON’T BUY.');
+  return[tv,ana+' '+bil,'var(--g)']}
+function tradeRow(s,w,rk,wt){const r=ALL[s.t]||s,p=price(s.t,s.close),[a,why,c]=trSt(s,w,p),ch=LIVE[s.t]?.pc?(p/LIVE[s.t].pc-1)*100:(p/s.close-1)*100;
   return `<div class="row ${rk?'rk-'+w:rowCls(s)}" data-tr="${w}|${esc(s.t)}|${s.side}">${rkVar(s)?rkKutu(s):pGiz()?hkKutu(s):`<div class="puan" style="color:${s.side==='LONG'?'var(--g)':'var(--r)'}">${Math.min(100,Math.round(s.score))}</div>`}
   <div class="tk"><b>${esc(r.name?r.name.split(' (')[0]:s.t)}</b>${tags(s)}${pzTag(s.t)}<span class="side ${s.side[0]}">${s.side}</span>${tkTav(s.t,w)}${rk||wt?`<span class="wtag ${w}">${(TRL[w]||WIN[w].t).toUpperCase()}</span>`:''}<small>${esc(s.under||s.sector||s.type)}</small><small>${arrows(s.mtf)}</small></div>
   <div class="mid"><div class="act">${rz(a)}</div>
@@ -416,12 +430,12 @@ function modelKarar(X,salt){X=X||S;const Y2=X.yon2,pz=(X.mkt&&X.mkt.id)||(Y2&&Y2
 // Bir hissenin uygulamadaki bütün kararları (kaynak adı, aksiyon): kurulumlar, uzun vade, KEY, genel görünüm
 // Hisse sayfası tek karar: hisse bir listedeyse o listenin kararı esas (aramadan açınca da aynı). Öncelik: açık olan sekme,
 // sonra Günlük/Haftalık/Aylık kurulum (normal liste, sonra Riskli), Uzun vade, KEY portföyü; hiçbiri yoksa genel teknik görünüm.
-function birincil(t,p){const C=[];const tw=w=>{const d=S.trades[w]||{};const x=[...(d.long||[]),...(d.short||[]),...(d.etf||[])].find(x=>x.t===t)||(d.risk||[]).find(x=>x.t===t);if(x){const q=tradeStatus(x,p);C.push({k:w,v:[q[0],q[1],q[2],WIN[w].t+' kurulum']})}};
+function birincil(t,p){const C=[];const tw=w=>{const d=S.trades[w]||{};const x=[...(d.long||[]),...(d.short||[]),...(d.etf||[])].find(x=>x.t===t)||(d.risk||[]).find(x=>x.t===t);if(x){const q=trSt(x,w,p);C.push({k:w,v:[q[0],q[1],q[2],WIN[w].t+' kurulum']})}};
   ['gunluk','haftalik','aylik'].forEach(tw);
   const m=(S.longterm&&S.longterm.members||[]).find(x=>x.t===t);if(m){const q=ltStatus(m,p);C.push({k:'uzun',v:[q[0],q[1],q[2],'Uzun vade listesi']})}
   const k=((S.claude_pf||{}).members||[]).find(x=>x.t===t);if(k)try{const q=keyAct(k);C.push({k:'cpf',v:[q[0],q[1],q[2],'Tema portföyü']})}catch(e){}
   if(!C.length)return null;const pref=view==='risk'?null:C.find(c=>c.k===view);return (pref||C[0]).v}
-function gorunumler(t,p){const o=[];['gunluk','haftalik','aylik'].forEach(w=>{const d=S.trades[w]||{};[...(d.long||[]),...(d.short||[]),...(d.etf||[]),...(d.risk||[])].filter(x=>x.t===t).forEach(x=>o.push([WIN[w].t+' kurulum',tradeStatus(x,p)[0]]))});
+function gorunumler(t,p){const o=[];['gunluk','haftalik','aylik'].forEach(w=>{const d=S.trades[w]||{};[...(d.long||[]),...(d.short||[]),...(d.etf||[]),...(d.risk||[])].filter(x=>x.t===t).forEach(x=>o.push([WIN[w].t+' kurulum',trSt(x,w,p)[0]]))});
   const m=(S.longterm&&S.longterm.members||[]).find(x=>x.t===t);if(m)o.push(['Uzun vade listesi',ltStatus(m,p)[0]]);
   const k=((S.claude_pf||{}).members||[]).find(x=>x.t===t);if(k)try{o.push(['Tema portföyü',keyAct(k)[0]])}catch(e){}
   if(ALL[t]&&ALL[t].cls)o.push(['Genel teknik görünüm (günlük)',general(ALL[t],p)[0]]);
@@ -708,7 +722,7 @@ async function openStock(t,lt,rs){if(!detail)store.set('ly',{v:view,y:scY()});de
   if(curD.row&&!ALL[t]){ALL[t]=curD.row;head()}
   detail.base={D:{bars:curD.bars,ind:{...curD.ind,EMA50:null},intraday:false},spec:curD.spec||{}};draw(detail.base.D,detail.base.spec);tfBar();body();if(rs&&rs.tf&&rs.tf!=='d')setTF(rs.tf)}
 function head(){if(!detail||!$('#dh'))return;const t=detail.t,r=ALL[t]||{},p=price(t,detail.s?.close);
-  const px=PF().find(x=>x.t===t),B=detail.kind==='stock'&&!detail.lt&&S?birincil(t,p):null;const [a,why,c]=detail.kind==='trade'?tradeStatus(detail.s,p):detail.lt?ltStatus(detail.lt,p):B?B:ALL[t]?general(r,p):px?pfStatus(px,p):['—','Analiz verisi yok',Gr];
+  const px=PF().find(x=>x.t===t),B=detail.kind==='stock'&&!detail.lt&&S?birincil(t,p):null;const [a,why,c]=detail.kind==='trade'?trSt(detail.s,detail.w,p):detail.lt?ltStatus(detail.lt,p):B?B:ALL[t]?general(r,p):px?pfStatus(px,p):['—','Analiz verisi yok',Gr];
   const kaynak=detail.kind==='trade'?WIN[detail.w].t+' kurulumu':detail.lt?'Uzun vade listesi':B?B[3]:ALL[t]?'Genel teknik görünüm (günlük)':px?'Portföyündeki pozisyon':'',diger=gorunumler(t,p).filter(g=>g[0]!==kaynak&&rzK(g[1])[0]!==rzK(a)[0]);
   const hm=x=>new Date(x).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}),X=xOf(t),acik=mktPhase(t)==='acik',lv=LIVE[t]?(acik?`canlı ${hm(LIVE[t].ts)}`:'kapanış'):'son kapanış';const xh=X?`<div class="sub xph" style="text-align:right">${xLab(X.xts)} <b>${fmt(X.xp)}</b> ${pct((X.xp/p-1)*100)} · ${hm(X.xts)}</div>`:'';
   $('#dh').innerHTML=`<div class="detail-h"><div><h1>${esc(r.name||t)}</h1><div class="sub">${esc(r.sector||detail.s?.sector||'')}${r.sector||detail.s?.sector?' · ':''}${esc(clsT(r.cls))}${r.under?' · '+esc(r.under):''} · ZD ${arrows(r.mtf||detail.s?.mtf)}</div></div><div><div class="big">${fmt(p)}</div><div class="sub" style="text-align:right">${LIVE[t]?.pc?pct((p/LIVE[t].pc-1)*100):''} · ${lv}</div>${xh}</div></div>
