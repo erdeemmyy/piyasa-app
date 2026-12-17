@@ -99,3 +99,7 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
 - Araştırma seçimi → Geleceğe dönük seçim; Henüz yükselmemişler kısaldı; Agresif bölüm adlarındaki parantez görünümde atılır (agAd).
 - Alt menü Araç → Para planı; Daha fazla › Analiz → Grafik ve çizim.
 - DİĞER KOLLARA: Portföy aracı kolu: portfoy-araci.js başlığı "Portföy oluştur" → "Para planı" (alt başlık "paranı nasıl bölersin") olmalı. Uzun vade kolu: motorun ürettiği metinlerde "KEY portföyü", "Araştırma seçimi", "Agresif" adları (GRUP_AD, AGR_SEKTOR parantezleri, Son değişiklikler gerekçeleri) yeni adlara geçirilsin.
+
+## 17 Ara · Yeni stil (erdem: E · Renkli bloklar, zemin beyaz, turuncu yok, "soft ama belirgin")
+- style.css sonunda "Stil E" bloğu: Bricolage Grotesque değişken yazı tipi docs/fonts (OFL lisansı yanında), vurgu #3A78C9 (koyu temada #8DB4F0), 2px çerçeve + gölgeli kartlar, koyu temada pastel satırlar, SVG çizgi menü simgeleri (CSS mask, data: URI; CSP img-src data: izinli). sw.js SHELL'e iki woff2 eklendi.
+- Ad/logo kartı açık (Eşik/Kademe/Mizan/Ufuk); seçilmeden ad değişmez.
