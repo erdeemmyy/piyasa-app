@@ -172,7 +172,7 @@ function modSonucHTML(x){const P=PJ,M=P.modlar,[ad]=MODAD[x.mod]||[x.mod];
   return h+`<p class="note" style="text-align:center">${L('Bu bir hesaptır, yatırım tavsiyesi değildir.','This is a calculation, not investment advice.')}</p>`}
 let lastO=null;
 window.paHTML=function(){
-  const a=pzlar();let h=`<h2>${L('Portföy oluştur','Build a portfolio')} <small>${L('hesap telefonda yapılır','calculated on this phone')}</small></h2>`;
+  const a=pzlar();let h=`<h2>${L('Para planı','Money plan')} <small>${L('hesap telefonda yapılır','calculated on this phone')}</small></h2>`;
   if(!a.length)return h+`<div class="empty">${L('Araç ABD ve BIST için. Kripto için portföy dağılımı sınanmadı.','The tool covers US and BIST. No tested allocation for crypto.')}</div>`;
   yukle();const pz=pzSec(),x=ST();
   if(!PJ)return h+`<div class="empty">${L('Yükleniyor…','Loading…')}</div>`;
