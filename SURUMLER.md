@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 174 · Toparlama
+- İsimler sadeleşti (erdem onayı): İşlemler sekmeleri 2 hafta / 2 ay; Uzun vade alt sekmeleri Ana liste · Haftalık öneriler · Yüksek potansiyel · Tema portföyü · Kırılımlar (boşken gizli) · Fonlar ve analistler; alt menü Araç → Para planı; Daha fazla > Analiz → Grafik ve çizim; Araştırma seçimi → Geleceğe dönük seçim. Tasarım 1b88060.
+- Haftalık öneriler 60 yenilendi (X gönderileri araştırması): giren LEGN, PEPG, ALNY, CLS, GFS, FRNM, LPTH, IPGP, OUST; çıkan TER, USAR, OKTA, ZS, BE, LUNR, NVMI, LEU, RXRX. Uzun vade a17b16f.
+
 ## 173 · Sektör Süzgeci
 - Haftalık öneriler: sektör çipine ya da satırdaki sektör adına basınca yalnız o sektörün hisseleri kalır, "Tümü" ile geri dönülür. Uzun vade a403e08.
 
