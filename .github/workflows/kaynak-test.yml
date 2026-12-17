@@ -1,0 +1,15 @@
+name: kaynak-test
+on:
+  push:
+    branches: [kol/koordinator]
+    paths: [.github/workflows/kaynak-test.yml]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sleep 180
+          for f in data/summary.json data/bist/summary.json data/opsiyon.json data/analist.json data/portfoy_araci.json; do curl -s https://erdeemmyy.github.io/piyasa-app/$f | grep -o -i '.\{30\}\(phantom\|P&F\).\{30\}' | head -3 | sed "s|^|U $f: |"; done
+          cd .github/kt && npm i -s playwright@1 >/dev/null && npx playwright install --with-deps webkit >/dev/null 2>&1
+          node s.js | sed 's/^/A /'
