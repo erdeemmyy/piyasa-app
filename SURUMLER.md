@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 183 · Trend Çizgisi
+- Hisse analizindeki trend çizgisi metni düzeltildi: fiyat çizginin kırılan tarafındayken "alım/satış fırsatı" yerine "çizgi yukarı/aşağı kırılıyor" yazar (IRDM çelişkisi). Motor ABD 8bd56bf (+ kurulum formülü sınama dosyaları).
+
 ## 182 · Tam Yedek
 - Portföy yedeği genişledi (key-yedek-TARİH.json): portföy, kapananlar, fiyat alarmları, bildirim ayarları, Bildirimler geçmişi, Basit/Uzman, dil, tema, Para planı, çizimler ve grafik tercihleri. GitHub/yönetici/Finnhub anahtarları, üyelik/cihaz kimliği ve davet kodları yedeğe girmez, yüklemede de alınmaz. Eski yedekler yüklenebilir. iPhone'da paylaşım sayfası (Dosyalar'a kaydet). Portföy 5e5b144.
 
