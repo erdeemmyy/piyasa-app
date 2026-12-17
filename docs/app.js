@@ -1,7 +1,7 @@
 const kp=(s,v)=>s.entry&&v!=null?(s.side==='SHORT'?(1-v/s.entry):(v/s.entry-1))*100:null,kpS=(s,v)=>{const x=kp(s,v);return x==null?'':` <small class="${x>=0?'up':'dn'}">${pct(x,1)}</small>`};
 const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 // Key – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='183',APPN='Trend Çizgisi';
+const APPV='184',APPN='Takip Kararı';
 async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:LN('2 haftalık','2-week'),s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:LN('2 aylık','2-month'),s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};

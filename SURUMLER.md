@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 184 · Takip Kararı
+- Liste satırı, kısa satır, hisse sayfası ve "Başka zaman ufkunda" kararı takip kaydından gelir: AL/TUT olan BEKLE'ye dönmez (IRDM/ATRO tutarsızlığı). Canlı fiyat satırında giriş, girişe uzaklık, stop, H1/H2; seviye canlı fiyatla geçilirse STOP / H1 / H2 yazar. Tasarım 51640f4.
+
 ## 183 · Trend Çizgisi
 - Hisse analizindeki trend çizgisi metni düzeltildi: fiyat çizginin kırılan tarafındayken "alım/satış fırsatı" yerine "çizgi yukarı/aşağı kırılıyor" yazar (IRDM çelişkisi). Motor ABD 8bd56bf (+ kurulum formülü sınama dosyaları).
 
