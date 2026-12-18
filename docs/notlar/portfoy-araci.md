@@ -64,3 +64,9 @@ Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel pro
 - Kayıp kartı: en kötü dönem, en kötü 1 yıl, süre kadar tutunca en kötü sonuç ve zararla biten dönem oranı ($, tutar olarak; kur yoksa TL).
 - Hisse: süre <3 yıl ya da ABD payı <900 $ → SPY (kesirli); BIST <3 yıl ya da <15.000 ₺ → BIST 100 fonu. Tutar oranı değiştirmez.
 - izgara.py: 1/3/5/10 yıllık tutma alanları (aylık, dolar). veri.py izgara'yı portfoy_araci.json'a yazar (~25 KB). izgara.py veri değişince elle çalıştırılır (run_all.sh'de yok).
+
+## 18 Ara gece · kendi yazdığı beklenti + gerçekleşme ihtimali (erdem 23:53 TR)
+- Beklenti artık serbest yüzde (x.bekP, yüzdenin yüzde biri, 0 < ≤ %100; boş/negatif/çok büyük uyarı).
+- İhtimal = 2005–2026'da seçilen süre (1/3/5/10 yıl) kadar tutulan, her ay başında başlayan dönemlerin yüzde kaçında karışımın yıllık getirisi ($) ≥ beklenti. izgara.json 'olas' (0..%40, tam yüzde; ara değer doğrusal).
+- "Çok riskli": ihtimal < %50 ya da en kötü dönem ($) ≤ −%30.
+- Seçim kuralı SECKURAL='B' (ihtimali en yükseğe 5 puan yakın olanlardan düşüşü en az). 'A' = 18 Ara onaylı eski kural. B/A seçimi erdem'e soruldu; cevap A ise tek satır.
