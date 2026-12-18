@@ -192,18 +192,29 @@ def bayrak(df):
 # ---------------------------------------------------------------- fincan–kulp / çanak
 def _fincan_yayi(L, at, x_l, x_r, kenar, dip_x=None):
     """Sol kenardan sağ kenara fiyatın ALTINDAN geçen tek, simetrik, yuvarlak yay (TrendSpider tarzı parabol).
-    Yayın iki ucu kenar seviyesinde, kenarlardan biraz dışarıda; ortası iki kenarın ortası (fiyat dibine göre değil);
-    derinlik hiçbir dip yayın altında kalmayacak kadar."""
-    e = max(2.0, 0.1 * (x_r - x_l)); a_, b_ = x_l - e, x_r + e
+    İki ucu kenar seviyesinde ve kenarların biraz dışında (sağ uç son mumdan sonraya, boş alana taşabilir: mum sırası > son mum).
+    Derinlik: yayın orta %90'ında hiçbir dip yayın altında kalmaz; uçlarda yay ancak mumların altında kaldığı yerden başlar."""
+    n = len(L); e = max(3.0, 0.12 * (x_r - x_l)); a_, b_ = x_l - e, x_r + e
     xc = (a_ + b_) / 2.0; w = (b_ - a_) / 2.0
-    xs = np.arange(x_l, x_r + 1); u2 = ((xs - xc) / w) ** 2
-    lo = float(L[xs].min()); der = max(kenar - lo, 1e-9)
-    y0 = min(lo - max(0.06 * der, 0.3 * at), float(np.min((L[xs] - 0.05 * at - kenar * u2) / (1 - u2))))
-    xs = np.arange(max(0, int(np.ceil(a_))), min(len(L) - 1, int(np.floor(b_))) + 1)
-    y = y0 + (kenar - y0) * ((xs - xc) / w) ** 2
-    adim = max(1, len(xs) // 60)
-    pts = [(int(x), float(v)) for x, v in zip(xs[::adim], y[::adim])]
-    if pts[-1][0] != int(xs[-1]): pts.append((int(xs[-1]), float(y[-1])))
+    xs = np.arange(max(0, int(np.ceil(a_))), n); u2 = ((xs - xc) / w) ** 2; ic = u2 <= 0.8
+    lo = float(L[x_l:x_r + 1].min()); der = max(kenar - lo, 1e-9)
+    y0 = lo - max(0.06 * der, 0.3 * at)
+    if ic.any(): y0 = min(y0, float(np.min((L[xs[ic]] - 0.05 * at - kenar * u2[ic]) / (1 - u2[ic]))))
+    f = lambda x: y0 + (kenar - y0) * ((x - xc) / w) ** 2
+    # sol uç: yayın mumların altında kesintisiz kaldığı ilk mumdan başlar
+    sol = [x for x in xs if x <= xc]
+    bas = int(np.ceil(a_)) if a_ >= 0 else 0
+    for x in reversed(sol):
+        if f(x) > L[x] - 0.05 * at: bas = x + 1; break
+    # sağ uç: veride yay mumların altında kalır; son mumdan sonra kenar seviyesine kadar boş alanda sürer
+    son = int(np.floor(b_))
+    for x in [x for x in xs if x > xc]:
+        if f(x) > L[x] - 0.05 * at: son = x - 1; break
+    X = np.arange(bas, son + 1)
+    if len(X) < 3: X = np.arange(max(0, x_l), x_r + 1)
+    adim = max(1, len(X) // 60)
+    pts = [(int(x), float(f(x))) for x in X[::adim]]
+    if pts[-1][0] != int(X[-1]): pts.append((int(X[-1]), float(f(X[-1]))))
     return pts
 
 
@@ -358,7 +369,11 @@ def tara(df, A=None, cizimli=True):
 
 def tarihle(R, df, fmt=lambda i: i.strftime('%Y-%m-%d')):
     """Mum sıralarını tarihe çevirir (uygulamaya yazılacak biçim)."""
-    ix = df.index; n = len(ix); d = lambda i: fmt(ix[max(0, min(n - 1, int(i)))])
+    ix = df.index; n = len(ix)
+    def d(i):                                            # son mumdan sonrası (fincan yayının sağ ucu): iş günü olarak ileri
+        i = int(i)
+        if i <= n - 1: return fmt(ix[max(0, i)])
+        return fmt(ix[-1] + pd.offsets.BDay(i - (n - 1)))
     out = []
     for r in R:
         z = dict(r); z['gun'] = d(r['gun']); z['bas'] = d(r['bas'])
