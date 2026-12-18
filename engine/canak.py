@@ -10,6 +10,33 @@ TFK=dict(w=dict(cup=dict(cup_min=8,cup_max=60,handle_min=2,handle_max=10,prior_l
          mo=dict(cup=dict(cup_min=5,cup_max=30,handle_min=1,handle_max=5,prior_lookback=24),rb=dict(min_len=6,max_len=48)))
 IZ=dict(d=40,w=26,mo=18)
 
+def _alt_zarf(P):
+    """Noktaların alt dışbükey zarfı (x'e göre sıralı). Fincan/kulp çizgisi gerçek diplere oturur ve hiçbir mumun dibinin üstünden geçmez
+    (18 Ara: erdem "çizgiler daha düzgün olsun"; önceki uydurma U eğrisi yer yer fiyatın altında boşlukta, yer yer mumların içinden geçiyordu)."""
+    H=[]
+    for x,y in sorted(P):
+        while len(H)>=2 and (H[-1][0]-H[-2][0])*(y-H[-2][1])-(H[-1][1]-H[-2][1])*(x-H[-2][0])<=0: H.pop()
+        H.append((x,y))
+    return [(int(x),float(y)) for x,y in H]
+def _yumusat(P,df,tur=3):
+    """Köşeleri yuvarlar (Chaikin), sonra her mumda çizgiyi gövdenin dibine kırpar: eğri yumuşak olur, hiçbir mum gövdesini kesmez."""
+    import numpy as np
+    for _ in range(tur):
+        Q=[P[0]]
+        for (x0,y0),(x1,y1) in zip(P[:-1],P[1:]): Q+=[(0.75*x0+0.25*x1,0.75*y0+0.25*y1),(0.25*x0+0.75*x1,0.25*y0+0.75*y1)]
+        P=Q+[P[-1]]
+    xs=np.array([p[0] for p in P]); ys=np.array([p[1] for p in P]); a,b=int(round(xs[0])),int(round(xs[-1]))
+    gd=np.minimum(df['Open'].values,df['Close'].values); out=[]
+    for i in range(a,b+1):
+        y=float(np.interp(i,xs,ys))
+        if a<i<b: y=min(y,float(gd[i]))
+        out.append((i,y))
+    return out
+def _egri(df,i,j,yl,yr):
+    """Fincan: sol kenar tepesi → mum dipleri boyunca alt zarf (yumuşatılmış) → sağ kenar tepesi."""
+    lo=df['Low'].values
+    return _yumusat(_alt_zarf([(i,float(yl))]+[(x,float(lo[x])) for x in range(i+1,j)]+[(j,float(yr))]),df)
+
 def ham(df,tf=None):
     """formasyon.py çıktısı (değiştirilmemiş kayıtlar)."""
     k=TFK.get(tf)
@@ -65,17 +92,13 @@ def bul(df,tf=None):
                 ic=ic+1 if C[k]<kenar else 0
                 if ic>=2: st='başarısız'; break
         else: st='oluşuyor'
-        xs,ys=F.curve_points(df,p,n=28); eg=[]
-        for x,y in zip(xs,ys):
-            i=int(round(float(x)))
-            if not eg or i>eg[-1][0]: eg.append((i,float(y)))
+        (i0,yl),_,(j0,yr)=p['noktalar']; eg=_egri(df,int(i0),int(j0),yl,yr)
         kulp=None
         if fk:
             x2=brk if brk is not None else p['kulp_bitis']; y2=kenar if brk is not None else float(C[p['kulp_bitis']])
-            cx,cy=F._smooth_handle(p['sag'],kenar,p['kulp_dip_idx'],float(p['kulp_dip']),x2,y2,n=8); kulp=[]
-            for x,y in zip(cx,cy):
-                i=int(round(float(x)))
-                if not kulp or i>kulp[-1][0]: kulp.append((i,float(y)))
+            j0=int(p['sag']); x2=int(x2)
+            gd=np.minimum(df['Open'].values,df['Close'].values)   # kulp: fiyatın kendi yolunu izler (gövde dipleri, 3 mum ortalaması), kenardan kırılıma
+            kulp=[(j0,kenar)]+[(x,float(np.mean(gd[max(j0+1,x-1):x+2]))) for x in range(j0+1,x2)]+[(x2,float(y2))]
         u=p['u']
         out.append(dict(type='cup' if fk else 'rbot',name=('Geniş fincan–kulp' if p.get('gevsek') else 'Fincan–kulp') if fk else 'Çanak',gevsek=bool(p.get('gevsek')),bull=True,state=st,vol=bool(p.get('hacim_teyidi')),start=int(p['sol']),end=int(p.get('kulp_bitis') or p['sag']),brk=brk,
                         bp=kenar,t_lo=float(kenar+0.5*h),t_hi=float(p['hedef']),inval=float(p['kulp_dip']) if fk else float(kenar-0.3*h),egri=eg,kulp=kulp,

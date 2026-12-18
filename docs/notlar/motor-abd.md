@@ -24,6 +24,7 @@ Sınamalar Actions "Sinama ABD" iş akışında çalışır (yalnız `kol/motor-
 - 15 Ara short_sinama (1990-2026, 48.476 aşağı kurulum, günlük mum, long kuralının aynası): her koşulda, her on yılda zarar. 10g −0,13R / 40g −0,25R; SPY<200 daha kötü (40g −0,30R), hacimli kırılım + SPY<200 −0,36R; 2000'ler ayısında bile eksi. Bağlanmadı; hisse short'u kapalı kalır.
 - 16 Ara formul_sinama (Portföy kurulum formülü, 1990-2026): kurulumsuz rastgele 125.356 giriş: formül 10g +0,081R (%+0,52), 40g +0,135R (%+0,97), her on yılda artı, %34-36 kazanan; aynı girişlerde seviyesiz tut %+1,04 / %+4,49 (bugünkü evrenle, hayatta kalan yanlılığı tutmayı iyi gösterir). Kurulumlu 27.508: formül 40g +0,153R (%+2,05), tut %+4,26.
 - 17 Ara IRDM çelişkisi: motor kapanışta tutarlı (takip AL = tradeStatus AL). Hisse sayfası birincil()/head() canlı fiyatla tradeStatus çağırıyor → fiyat girişin altına inince BEKLE (liste takipten AL). Tasarım: takip kaydı varsa sayfada da tk.tavsiye. hb_ta.py: alçalan çizginin ÜSTÜNDEKİ fiyata 'açığa satış fırsatı' yazıyordu → düzeltildi.
+- 18 Ara çizimler (erdem "çizgiler daha düzgün olsun"): canak.py fincan = mum diplerinin alt dışbükey zarfı, Chaikin yumuşatma, gövde dibine kırpılır; kulp = gövde diplerinin 3 mum ortalaması. hb_ta.trendline2: iki çapa arasında kapanış çizginin öbür yanında olamaz (>0,1 ATR). 12 hissede eğimli çizgilerin kestiği gövde 97→55. formasyon.py'ye dokunulmadı.
 - Gece sınaması: yeni kuralların güncel veriyle izlenmesi.
 
 ## Diğer kollara notlar
