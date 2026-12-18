@@ -1,1 +1,1 @@
-ts_sinama.py
+ts_islem_sinama.py

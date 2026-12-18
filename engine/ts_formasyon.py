@@ -157,7 +157,7 @@ def _kama_ucgen(A, W):
     if brk is not None:
         mk.append(dict(i=brk, position='aboveBar' if by > 0 else 'belowBar', shape='circle', color=YUK if by > 0 else ASA, size=1.6, halka=True))
     return [dict(tur='kama' if 'kama' in ad else 'ucgen', ad=ad, yon=yon_s, durum=durum, gun=int(gun),
-                 seviye=float(fu(gun) if yon_s >= 0 else fl(gun)), bas=int(min(xa, xp)), cizim=dict(lines=lines, markers=mk, kutular=[]))]
+                 seviye=float(fu(gun) if yon_s >= 0 else fl(gun)), bas=int(min(xa, xp)), alt=float(fl(gun)), yuk=float(g0), cizim=dict(lines=lines, markers=mk, kutular=[]))]
 
 
 # ---------------------------------------------------------------- bayrak (günlük)
@@ -324,7 +324,7 @@ def bosluk(A, geri=60):
         elif L[i - 1] - H[i] >= 0.5 * a and (i == n - 1 or H[i + 1:].max() < L[i - 1]):
             alt, ust, yon, ad = float(max(H[i:].max(), H[i])), float(L[i - 1]), -1, 'Doldurulmamış aşağı boşluk'
         else: continue
-        out.append(dict(tur='bosluk', ad=ad, yon=yon, durum='açık', gun=int(i), seviye=alt if yon > 0 else ust, bas=int(i - 1),
+        out.append(dict(tur='bosluk', ad=ad, yon=yon, durum='açık', gun=int(i), seviye=alt if yon > 0 else ust, bas=int(i - 1), alt=alt, yuk=None,
                         cizim=dict(lines=[], markers=[], kutular=[dict(i1=i - 1, i2=n - 1, alt=alt, ust=ust, color=KUTU, text='Doldurulmamış boşluk')])))
         if len(out) >= 2: break
     return out
