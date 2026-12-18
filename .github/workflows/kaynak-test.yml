@@ -2,7 +2,7 @@ name: Kaynak test (gecici)
 on:
   push:
     branches: ['kol/motor-abd']
-    paths: ['.github/kt/ts_ciz.py','.github/workflows/kaynak-test.yml']
+    paths: ['.github/kt/ts_ciz.py','.github/workflows/kaynak-test.yml','engine/ts_formasyon.py']
 permissions:
   contents: write
 jobs:

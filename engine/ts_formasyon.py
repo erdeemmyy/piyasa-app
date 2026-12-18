@@ -29,8 +29,7 @@ def diziler(df):
     atr = pd.Series(tr).ewm(alpha=1 / 14, adjust=False).mean().to_numpy()
     c = pd.Series(C, index=df.index)
     wk = c.resample('W-FRI').last().dropna()
-    wema = wk.ewm(span=100, adjust=False).mean()
-    wema[wk.index[:100] if len(wk) >= 100 else wk.index] = np.nan          # 100 haftadan kısa geçmişte yok
+    wema = wk.ewm(span=100, adjust=True, min_periods=60).mean()            # uygulamada 2 yıllık veri var: en az 60 hafta, ağırlıklar normalize
     wema = wema.shift(1).reindex(c.index, method="ffill").to_numpy().copy()        # yalnız biten haftalar (ileriye bakma yok)
     sma200 = c.rolling(200).mean().to_numpy().copy()
     ema50 = c.ewm(span=50, adjust=False).mean().to_numpy().copy(); ema50[:50] = np.nan
@@ -62,6 +61,23 @@ def _zarf(idx, y, ust):
     return Z
 
 
+def _chaikin(P, tur):
+    """Köşeleri yuvarlar (uçlar sabit); fincan yayının sol kenardaki kırığını yumuşatır."""
+    P = [(float(x), float(y)) for x, y in P]
+    for _ in range(tur):
+        if len(P) < 3: break
+        Q = [P[0]]
+        for (x1, y1), (x2, y2) in zip(P[:-1], P[1:]):
+            Q += [(0.75 * x1 + 0.25 * x2, 0.75 * y1 + 0.25 * y2), (0.25 * x1 + 0.75 * x2, 0.25 * y1 + 0.75 * y2)]
+        P = Q + [P[-1]]
+    out = []
+    for x, y in P:                                     # mum sırasına yuvarla, aynı mumda tek nokta
+        xi = int(round(x))
+        if out and out[-1][0] == xi: continue
+        out.append((xi, y))
+    return out
+
+
 def _yay(i, w, y0, h, adim=8):
     """i merkezli, ±w genişliğinde, dibi y0'da, kolları y0+h'ye çıkan küçük yay (TOBO omuzları/baş)."""
     return [(int(round(i + w * t)), float(y0 + h * t * t)) for t in np.linspace(-1, 1, adim + 1)]
@@ -85,7 +101,7 @@ def _ust_cizgi(H, C, ph, a, n, at):
 
 def kama_ucgen(A):
     """Birkaç geriye bakış (200/130/80/50 mum) denenir; geçerli formasyonların en uzunu döner."""
-    for W in (200, 130, 80, 50):
+    for W in (250, 200, 130, 80, 50):
         try: R = _kama_ucgen(A, W)
         except Exception: R = []
         if R: return R
@@ -129,11 +145,14 @@ def _kama_ucgen(A, W):
     elif mu < 0 and duz(ml): ad, yon = 'Alçalan üçgen', -1
     elif mu < 0 < ml: ad, yon = 'Daralan üçgen', 0
     else: return []
-    brk = None; by = 0
-    for j in range(max(xb, xq) + 1, n):
-        if C[j] > fu(j) + 0.1 * at: brk, by = j, 1; break
-        if C[j] < fl(j) - 0.1 * at: brk, by = j, -1; break
-    if brk is not None and brk < n - SON: return []                     # eski kırılım: güncel değil
+    brk = None; by = 0; eski = False
+    for j in range(max(xb, xq) + 1, n):                                # son 5 mumdaki en yeni kırılım (yalancı aşağı kırılımdan sonra yukarı kırılım olabilir)
+        u_ = C[j] > fu(j) + 0.1 * at and C[j - 1] <= fu(j - 1) + 0.1 * at
+        d_ = C[j] < fl(j) - 0.1 * at and C[j - 1] >= fl(j - 1) - 0.1 * at
+        if not (u_ or d_): continue
+        if j < n - SON: eski = True
+        else: brk, by = j, (1 if u_ else -1)
+    if brk is None and (eski or not (fl(n - 1) - 0.1 * at <= C[-1] <= fu(n - 1) + 0.1 * at)): return []    # eski kırılım: güncel değil
     if brk is None: durum, gun = 'oluşuyor', son
     else: durum, gun = 'kırılım', brk
     yon_s = by if brk is not None else yon
@@ -186,7 +205,7 @@ def fincan(df):
         brk = p['brk']
         if brk is not None and brk < n - SON: continue
         if brk is None and p['end'] < n - 15: continue
-        eg = p['egri']; kenar = float(p['bp'])
+        eg = _chaikin(p['egri'], 3); kenar = float(p['bp'])
         dip = min(y for _, y in eg); ku = p.get('kulp') or []
         if ku and kenar - min(y for _, y in ku) > 0.5 * (kenar - dip): continue      # kulp fincan derinliğinin yarısından derin: fincan sayılmaz
         lines = [dict(p1=(x1 + kay, y1), p2=(x2 + kay, y2), color=CIZ, width=2.2) for (x1, y1), (x2, y2) in zip(eg[:-1], eg[1:])]
@@ -299,3 +318,44 @@ def tarihle(R, df, fmt=lambda i: i.strftime('%Y-%m-%d')):
                               kutular=[dict(k, i1=d(k['i1']), i2=d(k['i2'])) for k in c['kutular']])
         out.append(z)
     return out
+
+
+# ---------------------------------------------------------------- uygulama (gece taraması)
+def _anahtar(ad, yon):
+    return ad + (' (yukarı)' if yon > 0 else ' (aşağı)' if yon < 0 else '')
+
+
+def uygulama(t, df):
+    """Bir hisse için (detay sayfası çizimi, liste satırları). Liste: son 5 mumda kırılım / temas / yeni boşluk ve oluşmakta olan formasyonlar."""
+    df = df.dropna(subset=['Close'])
+    R = tara(df)
+    if not R: return None, []
+    n = len(df); c = float(df.Close.iloc[-1]); V = df['Volume'].to_numpy(float) if 'Volume' in df else None; sat = []
+    for r in R:
+        g = r['gun']
+        if r['tur'] in ('bosluk', 'ortalama') and g < n - SON: continue          # eski boşluk yalnız grafikte kalır
+        hk = None
+        if V is not None and g >= 20:
+            o = float(np.mean(V[g - 20:g]))
+            hk = round(float(V[g] / o), 2) if o > 0 else None
+        sat.append(dict(t=t, ad=r['ad'], tur=r['tur'], yon=int(r['yon']), durum=r['durum'], gun=df.index[g].strftime('%Y-%m-%d'),
+                        seviye=round(float(r['seviye']), 4), fiyat=round(c, 4), uzak=round((c / r['seviye'] - 1) * 100, 1) if r['seviye'] > 0 else None,
+                        hacim_kat=hk, anahtar=_anahtar(r['ad'], r['yon'])))
+    return {'not': NOT, 'liste': tarihle(R, df)}, sat
+
+
+def ozet(L, tarih=None):
+    """summary.json için: liste + her formasyonun geçmiş sonucu (sinama_abd/sonuc_ts.json, 1990-2026)."""
+    import os, json
+    S = {}
+    try: S = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sinama_abd', 'sonuc_ts.json')))
+    except Exception: pass
+    A = S.get('ad', {})
+    for x in L:
+        z = A.get(x['anahtar'])
+        x['gecmis'] = None if not z or z.get('n', 0) < 30 else dict(n=z['n'], r20=z.get('r20'), fark20=z.get('fark20'), kazan20=z.get('kazan20'), tutarli=z.get('tutarli'))
+    sira = {'kırılım': 0, 'temas': 1, 'açık': 2, 'oluşuyor': 3}
+    L = sorted(L, key=lambda x: (sira.get(x['durum'], 9), -int(x['gun'].replace('-', '')), -(x['hacim_kat'] or 0)))
+    return {'not': NOT, 'tarih': tarih, 'sayi': len(L), 'liste': L[:400], 'sinama': dict(tarih=S.get('tarih'), temel=S.get('temel'),
+                aciklama='Geçmiş: 1990-2026, olaydan 20 işlem günü sonraki ortalama getiri (%), aynı hisselerin rastgele günlerine göre fark ve kazanma oranı. '
+                          'tutarli: dört on yılın her birinde fark aynı yönde. Evren bugünkü liste (hayatta kalma yanlılığı).')}
