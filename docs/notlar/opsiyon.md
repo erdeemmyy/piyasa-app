@@ -178,3 +178,8 @@ Eklenenler:
 - oneri.hedefli(): motorun AÇIK AL verdiği ABD hisseleri (engine/takip.json, LONG, durum acik). Vade ≥ işlem bitişi + 14 gün. Hisse işlem bitişinde 1. hedefteyse (BS, bugünkü IV) en az +%70 kazandıran kullanım fiyatlarından EN DÜŞÜĞÜ (tutma ihtimali en yüksek). Kaldıraçlı/ETF hariç (history_metadata instrumentType). Alanlar: hedef_kazanc, t2_kazanc, stop_kayip, kayip_olasiligi (vadede başabaş altı; zincir, BS'den 15 puan sapıyorsa BS), risk 9. Satış: +%70, hisse stopu, işlem bitişi. Kâğıt kaydında kapanır (hedef_sat). SINANMAMIŞ etiketiyle; opsiyon katmanı sınanmadı.
 - 18 Ara canlı deneme: 10 öneri, 33$-8.450$; hedef kazanç +%70…+%470, stopta −%78…−%99, zarar ihtimali %61-76.
 - "%60-70" işlem başına kazanç hedefi diye okundu (başarı oranı değil); erdem'e taslakla soruldu.
+
+## 18 Ara · OCC put/call sınaması (sina10_occ.py → veri/sonuc10_occ.json)
+- Veri: marketdata.theocc.com volume-query, günlük TÜM hisseler raporu (symbolType=ALL), hesap türü C müşteri / F kurum / M piyasa yapıcı, call/put. Açılış/kapanış ve alıcı/satıcı ayrımı YOK. 2024-12-18 … 2026-12-17, 501 işlem günü, en hacimli 600 hisse (ETF'ler all_syms.json ile çıkarıldı).
+- Sinyal D kapanışı sonrası → giriş D+1 açılış; piyasadan arındırılmış; düşük−yüksek put payı beşlisi; put payı ve anormal put payı (kendi 20g ortalamasından fark).
+- Sonuç: hiçbiri anlamlı değil, yıllar arasında işaret dönüyor. Müşteri put payı 1g −2,1 bp (t −0,5; 2025 +1,5 / 2026 −6,0), 5g −3,9 bp (t −0,1), 20g −8,8 bp (t −0,05). Müşteri anormal 1g +1,5 (t 0,6), 5g +5,2 (t 0,2). Kurum ve piyasa yapıcı da |t|<1,8. → Entegre edilmedi, Motor ABD'ye iletilecek bir şey yok. Makaledeki etki gizli açılış-alım verisine bağlı; halka açık veriyle bugün kenar yok.
