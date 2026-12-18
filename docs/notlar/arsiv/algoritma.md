@@ -234,3 +234,21 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 
 ## Gece 16 Ara (15 Ara gecesi): fiyat tabanlı dönüş hızlandırma — REDDEDİLDİ (`donus.py`, `sonuclar/donus_*.csv`)
 - Çıkışta fiyat SMA k üstü + dipten ≥x yükselişte erken giriş. Seçilen k150 x10: S&P 2001-13 Sharpe/düşüş kötüleşti, 1990-92'yi düzeltmedi. Ayrıntı arşivde/CSV'de.
+
+## Gece 17 Ara (16 Ara gecesi): işsizlik dönüşüyle erken yeniden giriş — SINIRDA, motora girmedi (`issdonus.py`, `sonuclar/issdonus_*.csv`)
+- İzleme (veri 16 Ara, işsizlik FRED kapalı → önbellek, son değer Kas 2026): KÖTÜLEŞME yok, ABD İÇERİDE KAL. 3y Sharpe kural 0,75 / al-tut 0,91 (fark 0,16);
+  BIST bist_kod+anahtar −0,35 / al-tut −0,23 (fark 0,12, dünkü 0,16'dan iyi).
+- Hipotez: işsizlik tepe yapıp düşmeye başlayınca "kötü" koşulu biter (ortalamanın altına inmeyi beklemez). 2 taban × 12 aday
+  (son 6/12 ay tepesinden d{0,2 0,3 0,5} aşağı; 3/6 ay öncesinden d{0 0,2 0,3} aşağı). Seçim 1963-2000 ile; aile topluluğu raporlandı.
+| S&P 500 (yıllık / düşüş / Sharpe) | 1990-2000 | 2001-13 | 2014-26 | son 3y | 2001-26 |
+|---|---|---|---|---|---|
+| v1 etkin | %11,4 / 0,83 | %7,3 / −21 / 0,61 | %9,2 / 0,61 | %9,7 / 0,75 | %8,3 / −34 / 0,61 |
+| v1 + seçilen (3 ay öncesinden düşük) | %11,7 / 0,85 | %6,7 / −30 / 0,54 | %10,0 / 0,64 | %13,0 / 0,87 | %8,3 / −34 / 0,59 |
+| v1 + topluluk | %11,5 / 0,84 | %7,5 / −21 / 0,62 | %9,4 / 0,61 | %10,2 / 0,77 | %8,4 / −34 / 0,61 |
+| v2 (kapalı) | %11,3 / 0,81 | %6,5 / −28 / 0,51 | %10,6 / 0,67 | %14,5 / 0,95 | %8,5 / −34 / 0,60 |
+| v2 + seçilen (12 ay tepesinden 0,2 aşağı) | %11,5 / 0,82 | %6,9 / −27 / 0,53 | %10,7 / 0,67 | %14,5 / 0,95 | %8,8 / −34 / 0,61 |
+- v1'de seçilen aday 2001-13'te açıkça kötü (2008 öncesi/sırasında erken giriş, düşüş −21 → −30) → red. Etkin kural değişmedi.
+- v2'de seçilen aday her dönemde eşit ya da biraz iyi, Dow/Russell/Nasdaq'ta da Sharpe +0,01-0,04 (Nasdaq 2001-13 düşüş 1 puan kötü).
+  AMA fark neredeyse tamamen tek olaydan (2002, 43 gün); d=0,3'te etki sıfır (parametreye kırılgan); 1990-92'de yalnız 11 gün erken. Sınırda: motora girmez.
+  v2 için erdem karar verirse bu ek ayrıca sorulmaz, v2 tek başına sunulur. 1990-92 geç dönüşü işsizlikle de düzelmiyor; bu iki yol kapandı.
+
