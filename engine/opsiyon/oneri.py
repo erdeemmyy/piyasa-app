@@ -97,9 +97,10 @@ def zincir_olas(c,X):
         d=c[(c.bid>0)&(c.ask>0)].sort_values('strike'); K=d.strike.values.astype(float); m=((d.bid+d.ask)/2).values.astype(float)
         if len(K)<4 or X<=K[0] or X>=K[-1]: return None
         m=np.minimum.accumulate(m)                      # arbitrajsızlık: azalan
-        i=int(np.searchsorted(K,X))-1; i=max(0,min(i,len(K)-2))
-        j=min(len(K)-1,i+1); lo=max(0,i-1); hi=min(len(K)-1,j+1)   # komşu aralıklar: gürültü azalır
-        e=-(m[hi]-m[lo])/(K[hi]-K[lo])
+        # her aralığın eğimi kendi orta noktasına aittir; X'teki değer komşu orta noktalardan doğrusal ara değerleme
+        orta=(K[1:]+K[:-1])/2; eg=-np.diff(m)/np.diff(K)
+        if X<=orta[0] or X>=orta[-1]: return None
+        e=float(np.interp(X,orta,eg))
         return float(min(1.0,max(0.0,e)))
     except Exception: return None
 
