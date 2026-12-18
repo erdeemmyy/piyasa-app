@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 194 · Eski Kural Etiketi
+191 çelişkisi: takip kaydı olan satırda (liste, Özet, kurulum sayfası/Plan) giriş, stop, H1, H2, R/R ve süre takip kaydından gelir. Odaklı kuraldan önce açılmış 2 aylık kayıtlarda "eski kural · 40 gün" etiketi, Plan'da "H1 – yarı kâr" ve "Süre ≤40". "Odaklı kural" kutusu önceden açılmış takiplerin kendi seviyeleriyle sürdüğünü yazar. Tasarım 5b6f533.
+
 ## 193 · Kuruş Hesabı
 Para planı tutarları tamsayı kuruş/cent ile hesaplanıyor: paylar toplamı girilen tutara kuruşu kuruşuna eşit (bankacı yuvarlaması, artan kuruş en büyük paya; kur çevirisi ve adet aşağı yuvarlanır, artan mevduata). Geçersiz/negatif/çok büyük tutar, kur ya da fiyat yoksa ayrı uyarı. veri.py Decimal ile yazıyor. Portföy aracı edb6659.
 
