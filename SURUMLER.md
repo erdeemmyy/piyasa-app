@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 208 · Anahtar Uyarısı
+GitHub anahtarı geçersizse uygulama nedeni ve ne yapılacağını yazıyor: üyelikte 401 → "anahtarın süresi dolmuş ya da silinmiş; yenisini Ayarlar > Gelişmiş > Analizi şimdi çalıştır kutusuna yapıştır"; anahtar yoksa aynı yol; "Analizi başlat"ta 401/403/404/422 için ayrı açıklama. Anahtarın kendisi hiçbir mesajda görünmez. Üyelik f3d2f95.
+
 ## 207 · Formasyon Önerisi
 erdem: "formasyonları uygunsa trade'e at öneri olarak". Düşen kama, alçalan ve daralan üçgen yukarı kırılımları 2 haftalık listeye işlem önerisi olarak girer; satırda ve hisse sayfasında "Formasyon: … · kırılım …" gerekçesi. Sınama 1990-2026, taramada ilk 3: işlem başı +0,052R → +0,088R, dört on yılın hepsinde iyileşme. Aynı hissede mevcut kurulum kalır. Analizden sonra görünür. Motor ABD 2418df5.
 
