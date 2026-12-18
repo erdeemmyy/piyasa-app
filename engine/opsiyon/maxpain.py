@@ -8,7 +8,8 @@ from dolt_cek import EVREN
 from oneri import opsiyonlar   # 429'da bekleyip yeniden dener
 V=os.path.join(os.path.dirname(__file__),'veri');P=os.path.join(V,'maxpain.csv.gz')
 def mp(ch,S):
-    c,p=ch.calls[['strike','openInterest','impliedVolatility']].fillna(0),ch.puts[['strike','openInterest','impliedVolatility']].fillna(0)
+    sut=['strike','openInterest','impliedVolatility','volume']
+    c,p=ch.calls.reindex(columns=sut).fillna(0),ch.puts.reindex(columns=sut).fillna(0)
     K=np.union1d(c.strike,p.strike)
     if len(K)<5 or c.openInterest.sum()+p.openInterest.sum()<500:return None
     pain=[(np.maximum(x-c.strike,0)*c.openInterest).sum()+(np.maximum(p.strike-x,0)*p.openInterest).sum() for x in K]
@@ -19,7 +20,9 @@ def mp(ch,S):
     kmax=w.groupby('strike').openInterest.sum().idxmax() if len(w) else np.nan
     return dict(maxpain=m,coi=int(c.openInterest.sum()),poi=int(p.openInterest.sum()),
         coi_yakin=int(c[(c.strike>S*.9)&(c.strike<S*1.1)].openInterest.sum()),poi_yakin=int(p[(p.strike>S*.9)&(p.strike<S*1.1)].openInterest.sum()),
-        k_oi=ko,k_enbuyuk=kmax)
+        k_oi=ko,k_enbuyuk=kmax,
+        # Pan-Poteshman (NBER w10925) karşılığı: put/call HACİM oranı. 13:30 UTC'de Yahoo bir önceki seansın hacmini verir.
+        cvol=int(c.volume.sum()),pvol=int(p.volume.sum()))
 def topla():
     bug=dt.date.today();rows=[];say=dict(ok=0,bos=0,hata=0)
     for t in EVREN:
@@ -60,5 +63,23 @@ def degerlendir(C=None):
             ort_getiri_mp_ustte=round(x[x.hedef>0].getiri.mean()*100,2),ort_getiri_mp_altta=round(x[x.hedef<0].getiri.mean()*100,2),
             put_agir_getiri=round(x[x.pcr>1.5].getiri.mean()*100,2),call_agir_getiri=round(x[x.pcr<0.67].getiri.mean()*100,2))
     print(sonuc);return sonuc
+def hacim_deg(C=None,ufuk=5):
+    """Pan-Poteshman sınaması (halka açık toplam hacimle): her gün hisseleri put payına (pvol/(cvol+pvol)) göre
+    beşe böl, sonraki `ufuk` işlem günü getirisi: en düşük put payı − en yüksek. Makalede sinyal açılış hacmiyle güçlü, toplam hacimle zayıf."""
+    df=pd.read_csv(P,parse_dates=['tarih'])
+    if 'pvol' not in df:print('hacim verisi yok');return None
+    g=df.dropna(subset=['pvol']).groupby(['tarih','t'])[['cvol','pvol']].sum().reset_index()
+    g=g[g.cvol+g.pvol>=100];g['pp']=g.pvol/(g.cvol+g.pvol)
+    if C is None:C=yf.download(sorted(g.t.unique()),start=str(g.tarih.min().date()),auto_adjust=True,progress=False)['Close']
+    C.index=pd.to_datetime(C.index).tz_localize(None);R=C.shift(-ufuk)/C-1
+    g['r']=[R[t].asof(d) if t in R else np.nan for t,d in zip(g.t,g.tarih)]
+    g['r']=g.r-g.groupby('tarih').r.transform('mean');g=g.dropna(subset=['r'])
+    fark=[]
+    for d,x in g.groupby('tarih'):
+        if len(x)<30:continue
+        q=pd.qcut(x.pp.rank(method='first'),5,labels=False);fark.append(x.r[q==0].mean()-x.r[q==4].mean())
+    if len(fark)<20:print('gün az',len(fark));return None
+    f=np.array(fark);t=f.mean()/f.std(ddof=1)*np.sqrt(len(f)/ufuk)   # örtüşen pencere için kaba düzeltme
+    s=dict(gun=len(f),fark_yuzde=round(f.mean()*100,3),t=round(t,2),artı_gun=round((f>0).mean()*100,1));print('hacim',s);return s
 if __name__=='__main__':
-    degerlendir() if 'deg' in sys.argv else topla()
+    degerlendir() if 'deg' in sys.argv else hacim_deg() if 'hacim' in sys.argv else topla()
