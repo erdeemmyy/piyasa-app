@@ -1,0 +1,18 @@
+# Algoritma sınama kolu (18 Ara 2026)
+
+## Yapılan
+- erdem: "ilk 4'ünü dene, model analizi yap, paper trading yaptır".
+- Sınama (rapor: proje dosyaları algoritma-sinama/rapor.md): yürüyen ileri, Monte Carlo (400 geçmiş), ayar duyarlılığı, dönem ayrımı, model analizi. Kurulumlar islemler_topn.csv.gz, canlı kullanım = taramada hacim sırasına göre ilk 3.
+  - Gerçekçi portföy (1% risk, nakit sınırı) 1993-2026: 2 haftalık yıllık %7,4 / düşüş −%64; 2 aylık %11,9 / −%53; SPY %10,5-10,7 / −%55.
+  - SPY<200'de yeni işlem yok: 2 haftalık %10,6 / −%27, 2 aylık %13,8 / −%26 (2010-2026'da getiri 1,4-1,5 puan düşük, düşüş az).
+  - Hacim sırası ezber değil (yürüyen ileri seçimle aynı). Eski puan (beklenti) ters çalışıyor. Listedeki 3. hisse zayıf.
+- Kâğıt üzerinde işlem: engine/paper.py (+ run_all.sh satırı, paper.json git add listesinde). İki sanal hesap 100.000 $, günde ilk 3 AL, %1 risk, takip.json sonucuyla.
+
+## Bekleyen
+- Koordinatör: dalı main'e birleştir (paper.py + run_all.sh).
+- Tasarım: docs/data/paper.json'u gösteren bölüm (hesap değeri, açık pozisyonlar, son kapananlar, SPY karşılaştırması).
+- Motor ABD: "kazananı daha uzun tut" ayarları (2 haftalıkta 20 gün tutma, yarı satış yok, %50 uzak hedef) iki yarıda da daha iyi; portföy düzeyinde sınanmadan bağlanmasın.
+- erdem kararı: SPY<200 filtresi (açık A/B sorusuyla aynı konu).
+
+## Diğer kollara
+- run_all.sh'ye tek satır eklendi (portfoy_araci satırından sonra); başka satıra dokunulmadı.
