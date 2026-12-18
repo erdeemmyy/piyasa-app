@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 200 · Put Call Hacmi
+Opsiyon veri toplama: maxpain.py (opsiyon-oi iş akışı, hafta içi) her hissenin put ve call hacmini de kaydediyor; Pan-Poteshman ileri sınaması için. Arayüze ve kurallara dokunmaz. Opsiyon f4b4190 (d300a39 kâr ihtimali değişikliği bekletildi).
+
 ## 199 · Kullanım Kılavuzu
 Yeni sayfa "Kullanım kılavuzu": 9 bölüm, numaralı ekran görüntüleri (TR/EN). Girişler: Özet'in en üstünde satır (Basit ana ekranda da), üst çubukta ? düğmesi, Daha fazla listesi. Kılavuzdaki süre/H1 metinleri canlı kuraldan okunur. Basit'teki sabit "40 iş günü" artık kuraldan (odaklı kuralla 60). Tasarım a47fb0a.
 
