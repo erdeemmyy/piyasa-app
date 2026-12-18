@@ -1,0 +1,273 @@
+"""Formasyon taraması (TrendSpider tarzı, sade çizim). SINANMAMIŞ BİLGİ: AL önerisi değildir, al-sat kurallarına girmez.
+
+Bulunanlar (günlük mum):
+  kama/üçgen  Düşen kama, yükselen kama, daralan (simetrik) üçgen, yükselen üçgen, alçalan üçgen.
+              Üst çizgi pencerenin en yüksek tepesinden başlar ve sonraki tepelerin üst zarfıdır (hiçbir tepe çizginin üstünde kalmaz);
+              alt çizgi diplerin alt zarfının en uzun kenarıdır. İki çizgi daralıyor olmalı. Kırılım: kapanışın çizgiyi 0,1 ATR aşması (son 5 mum).
+  bayrak      Sert yükselişten (direk ≥ %15, ≤ 30 mum) sonra hafif aşağı eğimli dar kanal (patterns2.bayrak, günlük ayar).
+  fincan      Fincan–kulp / çanak (canak.bul, kullanıcının formasyon.py kuralları).
+  tobo        Ters omuz–baş–omuz (patterns2.detect).
+  bosluk      Doldurulmamış fiyat boşluğu (son 60 mum, en az 0,5 ATR).
+  ortalama    Yükselen uzun ortalamaya (50 g üssel, 200 g basit, 100 hafta üssel) yukarıdan gelip temas, kapanış ortalamanın üstünde.
+
+Çizim: lines / markers / kutular (kutu = iki yatay sınır + etiket). Renkler tek: çizgi gri-mavi, kırılım dairesi yeşil (aşağı kırılım kırmızı).
+"""
+import numpy as np, pandas as pd
+
+CIZ = '#94A3B8'; YUK = '#16A34A'; ASA = '#DC2626'; KUTU = '#3A78C9'
+SON = 5          # kırılım / temas son kaç mumda aranır
+NOT = 'Sınanmamış formasyon taraması: bilgi amaçlıdır, AL önerisi değildir.'
+
+
+# ---------------------------------------------------------------- yardımcılar
+def diziler(df):
+    """Bir kez hesaplanan diziler (sınamada tüm geçmiş için bir kez, pencereler dilimlenir)."""
+    O, H, L, C = (df[k].to_numpy(float) for k in ('Open', 'High', 'Low', 'Close'))
+    V = df['Volume'].to_numpy(float) if 'Volume' in df else np.zeros(len(C))
+    pc = np.r_[C[0], C[:-1]]
+    tr = np.maximum(H - L, np.maximum(np.abs(H - pc), np.abs(L - pc)))
+    atr = pd.Series(tr).ewm(alpha=1 / 14, adjust=False).mean().to_numpy()
+    c = pd.Series(C, index=df.index)
+    wk = c.resample('W-FRI').last().dropna()
+    wema = wk.ewm(span=100, adjust=False).mean()
+    wema[wk.index[:100] if len(wk) >= 100 else wk.index] = np.nan          # 100 haftadan kısa geçmişte yok
+    wema = wema.shift(1).reindex(c.index, method="ffill").to_numpy().copy()        # yalnız biten haftalar (ileriye bakma yok)
+    sma200 = c.rolling(200).mean().to_numpy().copy()
+    ema50 = c.ewm(span=50, adjust=False).mean().to_numpy().copy(); ema50[:50] = np.nan
+    return dict(O=O, H=H, L=L, C=C, V=V, ATR=atr, MA={'50 g üssel ortalama': ema50, '200 g ortalama': sma200, '100 hafta üssel ortalama': wema})
+
+
+def dilim(A, a, b):
+    return {k: (v[a:b] if k != 'MA' else {m: x[a:b] for m, x in v.items()}) for k, v in A.items()}
+
+
+def _piv(x, N, tepe):
+    n = len(x)
+    if n < 2 * N + 1: return np.zeros(0, int)
+    w = np.lib.stride_tricks.sliding_window_view(x, 2 * N + 1)
+    m = (w.max(1) if tepe else w.min(1))
+    return np.nonzero(x[N:n - N] == m)[0] + N
+
+
+def _zarf(idx, y, ust):
+    """Noktaların üst (ust=True) ya da alt dış bükey zarfı; idx artan."""
+    Z = []
+    for i, v in zip(idx, y):
+        while len(Z) >= 2:
+            (x1, y1), (x2, y2) = Z[-2], Z[-1]
+            cr = (x2 - x1) * (v - y1) - (y2 - y1) * (i - x1)
+            if (ust and cr >= 0) or (not ust and cr <= 0): Z.pop()
+            else: break
+        Z.append((int(i), float(v)))
+    return Z
+
+
+def _yay(i, w, y0, h, adim=8):
+    """i merkezli, ±w genişliğinde, dibi y0'da, kolları y0+h'ye çıkan küçük yay (TOBO omuzları/baş)."""
+    return [(int(round(i + w * t)), float(y0 + h * t * t)) for t in np.linspace(-1, 1, adim + 1)]
+
+
+# ---------------------------------------------------------------- kama / üçgen
+def kama_ucgen(A, W=200):
+    H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C); s = max(0, n - W)
+    if n - s < 60: return []
+    at = float(atr[-1])
+    if not at > 0: return []
+    a = s + int(np.argmax(H[s:n - 15]))
+    ph = _piv(H, 3, True); ph = ph[(ph > a + 4) & (ph <= n - 4)]
+    if len(ph) < 1: return []
+    zu = _zarf(np.r_[a, ph], np.r_[H[a], H[ph]], True)
+    if len(zu) < 2: return []
+    (xa, ya), (xb, yb) = zu[0], zu[1]; mu = (yb - ya) / (xb - xa)
+    if xb - xa < 15: return []
+    fu = lambda x: ya + mu * (x - xa)
+    pl = _piv(L, 3, False); pl = pl[(pl >= a) & (pl <= n - 4)]
+    if len(pl) < 2: return []
+    zl = _zarf(pl, L[pl], False)
+    if len(zl) < 2: return []
+    k = max(range(len(zl) - 1), key=lambda q: zl[q + 1][0] - zl[q][0])
+    (xp, yp), (xq, yq) = zl[k], zl[k + 1]; ml = (yq - yp) / (xq - xp)
+    if xq - xp < 15: return []
+    fl = lambda x: yp + ml * (x - xp)
+    i0 = max(xa, xp); son = n - 1
+    if min(xb, xq) - i0 < 10: return []                               # iki çizgi aynı dönemi kapsamalı
+    g0 = fu(i0) - fl(i0); g1 = fu(son) - fl(son)
+    if not (g0 > 2 * at and g1 > 0 and g1 < 0.75 * g0): return []     # daralıyor, tepe noktası henüz geçilmemiş
+    tu = int(np.sum(np.abs(H[ph] - fu(ph)) <= 0.35 * at)) + 1
+    tl = int(np.sum(np.abs(L[pl] - fl(pl)) <= 0.35 * at))
+    if tu < 2 or tl < 2: return []
+    Lb = son - i0; duz = lambda m: abs(m * Lb) < 0.15 * g0
+    if mu < 0 and ml < 0 and not duz(ml): ad, yon = 'Düşen kama', 1
+    elif mu > 0 and ml > 0 and not duz(mu): ad, yon = 'Yükselen kama', -1
+    elif duz(mu) and ml > 0: ad, yon = 'Yükselen üçgen', 1
+    elif mu < 0 and duz(ml): ad, yon = 'Alçalan üçgen', -1
+    elif mu < 0 < ml: ad, yon = 'Daralan üçgen', 0
+    else: return []
+    brk = None; by = 0
+    for j in range(max(max(xb, xq) + 1, n - SON), n):
+        if C[j] > fu(j) + 0.1 * at and C[j - 1] <= fu(j - 1) + 0.1 * at: brk, by = j, 1; break
+        if C[j] < fl(j) - 0.1 * at and C[j - 1] >= fl(j - 1) - 0.1 * at: brk, by = j, -1; break
+    if brk is None:
+        if not (fl(son) - 0.1 * at <= C[-1] <= fu(son) + 0.1 * at): return []    # eskiden kırılmış: güncel değil
+        durum, gun = 'oluşuyor', son
+    else: durum, gun = 'kırılım', brk
+    yon_s = by if brk is not None else yon
+    uc = min(son, (brk if brk is not None else son) + 3)
+    lines = [dict(p1=(xa, ya), p2=(uc, fu(uc)), color=CIZ, width=1.8), dict(p1=(xp, yp), p2=(uc, fl(uc)), color=CIZ, width=1.8)]
+    mk = []
+    if brk is not None:
+        mk.append(dict(i=brk, position='aboveBar' if by > 0 else 'belowBar', shape='circle', color=YUK if by > 0 else ASA, size=1.6, halka=True))
+    return [dict(tur='kama' if 'kama' in ad else 'ucgen', ad=ad, yon=yon_s, durum=durum, gun=int(gun),
+                 seviye=float(fu(gun) if yon_s >= 0 else fl(gun)), bas=int(min(xa, xp)), cizim=dict(lines=lines, markers=mk, kutular=[]))]
+
+
+# ---------------------------------------------------------------- bayrak (günlük)
+def bayrak(df):
+    import patterns2 as P2
+    eski = P2.P.get('bayrak')
+    P2.P['bayrak'] = dict(geri=30, direk=0.15, min_mum=4)
+    try: R = P2.bayrak(df.iloc[-70:])
+    finally:
+        if eski is None: P2.P.pop('bayrak', None)
+        else: P2.P['bayrak'] = eski
+    n = len(df); kay = n - min(n, 70); out = []
+    for p in R:
+        if p['type'] not in ('bflag', 'sflag'): continue
+        if p['state'] == 'başarısız': continue
+        brk = p['brk']
+        if brk is not None and brk < min(n, 70) - SON: continue
+        bull = p['type'] == 'bflag'
+        (a, ya), (b, yb) = p['hl']; (c, yc), (d, yd) = p['ll']
+        uc = min(n - 1 - kay, (brk if brk is not None else n - 1 - kay) + 2)
+        mu = (yb - ya) / max(1, b - a); ml = (yd - yc) / max(1, d - c)
+        lines = [dict(p1=(a + kay, ya), p2=(uc + kay, ya + mu * (uc - a)), color=CIZ, width=1.8),
+                 dict(p1=(c + kay, yc), p2=(uc + kay, yc + ml * (uc - c)), color=CIZ, width=1.8)]
+        mk = []
+        if brk is not None:
+            mk.append(dict(i=brk + kay, position='aboveBar' if bull else 'belowBar', shape='circle', color=YUK if bull else ASA, size=1.6, halka=True))
+        out.append(dict(tur='bayrak', ad=p['name'], yon=1 if bull else -1, durum='kırılım' if brk is not None else 'oluşuyor',
+                        gun=int((brk if brk is not None else n - 1 - kay) + kay), seviye=float(p['bp']), bas=int(a + kay), cizim=dict(lines=lines, markers=mk, kutular=[])))
+    return out
+
+
+# ---------------------------------------------------------------- fincan–kulp / çanak
+def fincan(df):
+    import canak
+    g = df.iloc[-430:]; kay = len(df) - len(g); n = len(g); out = []
+    try: R = canak.bul(g, None)
+    except Exception: return []
+    for p in R:
+        if p['state'] in ('başarısız', 'arşiv'): continue
+        brk = p['brk']
+        if brk is not None and brk < n - SON: continue
+        if brk is None and p['end'] < n - 15: continue
+        eg = p['egri']; kenar = float(p['bp'])
+        lines = [dict(p1=(x1 + kay, y1), p2=(x2 + kay, y2), color=CIZ, width=2.2) for (x1, y1), (x2, y2) in zip(eg[:-1], eg[1:])]
+        ku = p.get('kulp') or []
+        if len(ku) >= 3:                                      # kulp: iki kısa düz çizgi (kenar → kulp dibi → son nokta)
+            dk = min(ku[1:-1] or ku, key=lambda q: q[1])
+            for (x1, y1), (x2, y2) in ((ku[0], dk), (dk, ku[-1])):
+                lines.append(dict(p1=(x1 + kay, y1), p2=(x2 + kay, y2), color=CIZ, width=1.8))
+        uc = min(n - 1, (brk if brk is not None else n - 1) + 3)
+        lines.append(dict(p1=(int(p['start']) + kay, kenar), p2=(uc + kay, kenar), color=CIZ, width=1.2, dashed=True))
+        mk = []
+        if brk is not None: mk.append(dict(i=brk + kay, position='aboveBar', shape='circle', color=YUK, size=1.6, halka=True))
+        out.append(dict(tur='fincan', ad=p['name'], yon=1, durum='kırılım' if brk is not None else 'oluşuyor', gun=int((brk if brk is not None else n - 1) + kay),
+                        seviye=kenar, bas=int(p['start']) + kay, cizim=dict(lines=lines, markers=mk, kutular=[])))
+    return out[:1]
+
+
+# ---------------------------------------------------------------- ters OBO
+def tobo(df, A):
+    import patterns2 as P2
+    g = df.iloc[-200:]; kay = len(df) - len(g); n = len(g); at = float(A['ATR'][-1]); out = []
+    for N in (5, 3):
+        try: R = [p for p in P2.detect(g, N) if p['type'] == 'ihs']
+        except Exception: continue
+        for p in R:
+            brk = p['brk']
+            if p['state'] in ('başarısız', 'arşiv'): continue
+            if brk is not None and brk < n - SON: continue
+            if brk is None and p['end'] < n - 20: continue
+            (s1, y1), (n1, yn1), (hd, yh), (n2, yn2), (s2, y2) = p['pts']
+            lines = []
+            for i, y, w in ((s1, y1, (n1 - s1) * 0.6), (hd, yh, min(hd - n1, n2 - hd) * 0.6), (s2, y2, (s2 - n2) * 0.6)):
+                w = max(2.0, w); h = max(at * 1.2, 0.35 * (min(yn1, yn2) - y))
+                yay = _yay(i, w, y - 0.25 * at, h)
+                lines += [dict(p1=(x1 + kay, a1), p2=(x2 + kay, a2), color=CIZ, width=2.0) for (x1, a1), (x2, a2) in zip(yay[:-1], yay[1:]) if x2 > x1]
+            (a, ya), (b, yb) = p['neck']; m = (yb - ya) / max(1, b - a); uc = min(n - 1, (brk if brk is not None else n - 1) + 3)
+            lines.append(dict(p1=(a + kay, ya), p2=(uc + kay, ya + m * (uc - a)), color=CIZ, width=1.2, dashed=True))
+            mk = [dict(i=brk + kay, position='aboveBar', shape='circle', color=YUK, size=1.6, halka=True)] if brk is not None else []
+            out.append(dict(tur='tobo', ad='Ters omuz–baş–omuz', yon=1, durum='kırılım' if brk is not None else 'oluşuyor', gun=int((brk if brk is not None else n - 1) + kay),
+                            seviye=float(p['bp']), bas=int(s1 + kay), cizim=dict(lines=lines, markers=mk, kutular=[])))
+            return out
+    return out
+
+
+# ---------------------------------------------------------------- doldurulmamış boşluk
+def bosluk(A, geri=60):
+    H, L, C, at = A['H'], A['L'], A['C'], A['ATR']; n = len(C); out = []
+    if n < geri + 2: return out
+    for i in range(n - 1, n - geri - 1, -1):
+        a = float(at[i - 1])
+        if L[i] - H[i - 1] >= 0.5 * a and (i == n - 1 or L[i + 1:].min() > H[i - 1]):
+            alt, ust, yon, ad = float(H[i - 1]), float(min(L[i:].min(), L[i])), 1, 'Doldurulmamış yukarı boşluk'
+        elif L[i - 1] - H[i] >= 0.5 * a and (i == n - 1 or H[i + 1:].max() < L[i - 1]):
+            alt, ust, yon, ad = float(max(H[i:].max(), H[i])), float(L[i - 1]), -1, 'Doldurulmamış aşağı boşluk'
+        else: continue
+        out.append(dict(tur='bosluk', ad=ad, yon=yon, durum='açık', gun=int(i), seviye=alt if yon > 0 else ust, bas=int(i - 1),
+                        cizim=dict(lines=[], markers=[], kutular=[dict(i1=i - 1, i2=n - 1, alt=alt, ust=ust, color=KUTU, text='Doldurulmamış boşluk')])))
+        if len(out) >= 2: break
+    return out
+
+
+# ---------------------------------------------------------------- uzun ortalamaya temas
+def ortalama(A, geri=250):
+    L, C = A["L"], A["C"]; n = len(C); out = []
+    for ad, M in A['MA'].items():
+        if n < 60 or not np.isfinite(M[-1]): continue
+        def temas(k):
+            m = M[k]
+            return (np.isfinite(m) and np.isfinite(M[k - 20]) and m > M[k - 20] and L[k] <= m * 1.01 and C[k] >= m * 0.995
+                    and np.nanmax(C[max(0, k - 30):k] / M[max(0, k - 30):k]) >= 1.08)
+        son = [k for k in range(n - SON, n) if temas(k)]
+        if not son: continue
+        k = son[-1]
+        gecmis = [j for j in range(max(21, n - geri), n) if temas(j)]
+        sec = []
+        for j in gecmis:                                   # aynı temas bölgesinde tek daire
+            if not sec or j - sec[-1] > 10: sec.append(j)
+        mk = [dict(i=j, position='belowBar', shape='circle', color=YUK if j == sec[-1] else CIZ, size=1.4, halka=True) for j in sec]
+        lines = [dict(p1=(j, float(M[j])), p2=(j + 1, float(M[j + 1])), color=KUTU, width=1.6) for j in range(max(0, n - geri), n - 1) if np.isfinite(M[j]) and np.isfinite(M[j + 1])]
+        out.append(dict(tur='ortalama', ad=ad + ' teması', yon=1, durum='temas', gun=int(k), seviye=float(M[k]), bas=int(max(0, n - geri)),
+                        cizim=dict(lines=lines, markers=mk, kutular=[]), ma=ad))
+    return out
+
+
+# ---------------------------------------------------------------- tümü
+def tara(df, A=None, cizimli=True):
+    """df: günlük OHLCV (DatetimeIndex). Dönen kayıtlarda gun/bas mum sırasıdır (df içinde)."""
+    df = df.dropna(subset=['Close'])
+    if len(df) < 120: return []
+    A = A if A is not None else diziler(df); R = []
+    for f in (lambda: kama_ucgen(A), lambda: bayrak(df), lambda: fincan(df), lambda: tobo(df, A), lambda: bosluk(A), lambda: ortalama(A)):
+        try: R += f()
+        except Exception: pass
+    if not cizimli:
+        for r in R: r.pop('cizim', None)
+    return R
+
+
+def tarihle(R, df, fmt=lambda i: i.strftime('%Y-%m-%d')):
+    """Mum sıralarını tarihe çevirir (uygulamaya yazılacak biçim)."""
+    ix = df.index; n = len(ix); d = lambda i: fmt(ix[max(0, min(n - 1, int(i)))])
+    out = []
+    for r in R:
+        z = dict(r); z['gun'] = d(r['gun']); z['bas'] = d(r['bas'])
+        c = r.get('cizim')
+        if c:
+            z['cizim'] = dict(lines=[dict(l, p1=(d(l['p1'][0]), round(float(l['p1'][1]), 4)), p2=(d(l['p2'][0]), round(float(l['p2'][1]), 4))) for l in c['lines']],
+                              markers=[dict({k: v for k, v in m.items() if k != 'i'}, time=d(m['i'])) for m in c['markers']],
+                              kutular=[dict(k, i1=d(k['i1']), i2=d(k['i2'])) for k in c['kutular']])
+        out.append(z)
+    return out
