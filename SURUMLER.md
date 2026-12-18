@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 186 · Sanal İşlem
+Kâğıt üzerinde işlem (paper trading, erdem 18 Ara): engine/paper.py her analizden sonra iki sanal hesap (2 haftalık, 2 aylık; 100.000 $) işletir. Her gün AL'ı gelenlerden liste sırasına göre ilk 3, işlem başına hesabın %1'i risk, %0,1 maliyet, sonuç takip kaydıyla (stop, 1. hedefte yarı satış, süre sonu). Kayıt engine/paper.json, uygulamaya docs/data/paper.json. Ekranda gösterim Tasarım'da. Gerçek para yok. Algoritma sınama ee62492.
+
 ## 185 · Vadeler
 - Hisse sayfasında ana karar vadesiyle yazılır ("2 haftalık işlem · en çok 10 iş günü"); "Diğer vadelerde bu hisse": 2 haftalık, 2 aylık, Uzun vade, Tema portföyü, Günlük grafik (genel görünüm, sınanmış öneri değil); listede olmayan vadede "Listede yok". Özet > En iyi kurulumlar satırında "2 hafta: AL · 2 ay: BEKLE · Uzun vade: listede yok". Tasarım b70468c.
 
