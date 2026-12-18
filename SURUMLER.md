@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 209 · Geniş Piyasa Seçici
+erdem'in isteği: ABD · Kripto · BIST · Genel satırı tam genişlikte, düğmeler eşit ve büyük (40 px, 14 px yazı). Yalnız style.css. Tasarım 92dc9ee.
+
 ## 208 · Anahtar Uyarısı
 GitHub anahtarı geçersizse uygulama nedeni ve ne yapılacağını yazıyor: üyelikte 401 → "anahtarın süresi dolmuş ya da silinmiş; yenisini Ayarlar > Gelişmiş > Analizi şimdi çalıştır kutusuna yapıştır"; anahtar yoksa aynı yol; "Analizi başlat"ta 401/403/404/422 için ayrı açıklama. Anahtarın kendisi hiçbir mesajda görünmez. Üyelik f3d2f95.
 
