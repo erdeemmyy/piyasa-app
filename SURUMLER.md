@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 198 · Formasyon Çizimleri
+erdem onayı ("Heh böyle çiz ya", "Hemen sürüme geçelim"): TrendSpider tarzı formasyon taraması ve çizimleri. Kama (düşen/yükselen), üçgen (daralan/yükselen/alçalan), günlük boğa bayrağı, fincan ve yuvarlak dip (tek yay), ters OBO (üç yay), doldurulmamış boşluk kutusu, uzun ortalamaya temas. Hisse grafiğinde çizimler (kırılım halkası, sağda boş alan), altında "sınanmamış · bilgi" ve "Çizimleri gizle". İşlemler > Formasyonlar alt sekmesi (yalnız ABD/Genel): liste, durum süzgeci, 1990-2026 geçmiş sonuç satırı. Bilgi listesi, AL değil; al-sat kuralları değişmedi. Analizden sonra görünür. Motor ABD 8f73dea, Tasarım c4c879b.
+
 ## 197 · Düzgün Çizgiler
 erdem: "çizgiler daha düzgün olsun". Fincan eğrisi mum diplerine oturuyor ve gövdeyi kesmiyor, kulp fiyatın kendi yolunu izliyor; trend çizgisi iki temas arasında kapanışı kesmiyor. Fincan bulma kuralları, oklar ve al-sat kuralları değişmedi. Analizden sonra görünür. Motor ABD 9938031.
 
