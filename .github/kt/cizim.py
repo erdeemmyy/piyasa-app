@@ -28,3 +28,4 @@ for t in T:
         a.set_title(f'{t} {ad} · eğimli çizgilerin içinden geçtiği mum gövdesi: {kes}'); istat[(t,ad)]=kes
     fig.tight_layout(); fig.savefig(f'{OUT}/{t}.png',dpi=90); plt.close(fig)
 print(istat); print('toplam ÖNCE',sum(v for (t,a),v in istat.items() if a=='ÖNCE'),'SONRA',sum(v for (t,a),v in istat.items() if a=='SONRA'))
+# r2
