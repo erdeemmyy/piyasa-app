@@ -1736,7 +1736,7 @@ function davetMetni(k){return `Key davetin hazır.
 3) Canlı fiyat için kendi ücretsiz Finnhub anahtarını al (2 dakika):
 • finnhub.io adresine gir, “Get free API key” ile e-postanla ücretsiz kaydol.
 • Açılan panelde “API Key” yazan anahtarı kopyala.
-• Key'de Ayarlar > Canlı fiyat > “Finnhub API anahtarı” kutusuna yapıştır.
+• Key'de sağ üstteki ⚙ (Ayarlar) > Canlı fiyat > “Finnhub API anahtarı” kutusuna yapıştır.
 Anahtar olmadan da uygulama çalışır, yalnız fiyatlar son kapanıştan gelir.
 
 Davet kodun: ${k}`}
