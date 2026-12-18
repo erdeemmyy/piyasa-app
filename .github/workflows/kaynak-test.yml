@@ -1,0 +1,18 @@
+name: Kaynak test (gecici)
+on:
+  push:
+    branches: ['kol/motor-abd']
+    paths: ['.github/kt/cizim.py','.github/workflows/kaynak-test.yml']
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q yfinance pandas numpy matplotlib
+          git fetch -q origin main && mkdir -p /tmp/eski && git --work-tree=/tmp/eski checkout origin/main -- engine && git reset -q
+          python .github/kt/cizim.py AAPL,RKLB,NFLX,TLT,MSFT,PLTR,DIS,WMT,COST,SHOP,NVDA,IRDM
+          git config user.name piyasa-bot; git config user.email piyasa-bot@users.noreply.github.com
+          git add engine/sinama_abd/cizim && git commit -qm "Çizim önce/sonra" && git push -q

@@ -10,6 +10,19 @@ TFK=dict(w=dict(cup=dict(cup_min=8,cup_max=60,handle_min=2,handle_max=10,prior_l
          mo=dict(cup=dict(cup_min=5,cup_max=30,handle_min=1,handle_max=5,prior_lookback=24),rb=dict(min_len=6,max_len=48)))
 IZ=dict(d=40,w=26,mo=18)
 
+def _alt_zarf(P):
+    """Noktaların alt dışbükey zarfı (x'e göre sıralı). Fincan/kulp çizgisi gerçek diplere oturur ve hiçbir mumun dibinin üstünden geçmez
+    (18 Ara: erdem "çizgiler daha düzgün olsun"; önceki uydurma U eğrisi yer yer fiyatın altında boşlukta, yer yer mumların içinden geçiyordu)."""
+    H=[]
+    for x,y in sorted(P):
+        while len(H)>=2 and (H[-1][0]-H[-2][0])*(y-H[-2][1])-(H[-1][1]-H[-2][1])*(x-H[-2][0])<=0: H.pop()
+        H.append((x,y))
+    return [(int(x),float(y)) for x,y in H]
+def _egri(df,i,j,yl,yr):
+    """Fincan: sol kenar tepesi → mum dipleri boyunca alt zarf → sağ kenar tepesi."""
+    lo=df['Low'].values
+    return _alt_zarf([(i,float(yl))]+[(x,float(lo[x])) for x in range(i+1,j)]+[(j,float(yr))])
+
 def ham(df,tf=None):
     """formasyon.py çıktısı (değiştirilmemiş kayıtlar)."""
     k=TFK.get(tf)
@@ -65,17 +78,12 @@ def bul(df,tf=None):
                 ic=ic+1 if C[k]<kenar else 0
                 if ic>=2: st='başarısız'; break
         else: st='oluşuyor'
-        xs,ys=F.curve_points(df,p,n=28); eg=[]
-        for x,y in zip(xs,ys):
-            i=int(round(float(x)))
-            if not eg or i>eg[-1][0]: eg.append((i,float(y)))
+        (i0,yl),_,(j0,yr)=p['noktalar']; eg=_egri(df,int(i0),int(j0),yl,yr)
         kulp=None
         if fk:
             x2=brk if brk is not None else p['kulp_bitis']; y2=kenar if brk is not None else float(C[p['kulp_bitis']])
-            cx,cy=F._smooth_handle(p['sag'],kenar,p['kulp_dip_idx'],float(p['kulp_dip']),x2,y2,n=8); kulp=[]
-            for x,y in zip(cx,cy):
-                i=int(round(float(x)))
-                if not kulp or i>kulp[-1][0]: kulp.append((i,float(y)))
+            lo=df['Low'].values; j0=int(p['sag']); x2=int(x2)
+            kulp=_alt_zarf([(j0,kenar)]+[(x,float(lo[x])) for x in range(j0+1,x2)]+[(x2,float(y2))]) if x2>j0+1 else [(j0,kenar),(x2,float(y2))]
         u=p['u']
         out.append(dict(type='cup' if fk else 'rbot',name=('Geniş fincan–kulp' if p.get('gevsek') else 'Fincan–kulp') if fk else 'Çanak',gevsek=bool(p.get('gevsek')),bull=True,state=st,vol=bool(p.get('hacim_teyidi')),start=int(p['sol']),end=int(p.get('kulp_bitis') or p['sag']),brk=brk,
                         bp=kenar,t_lo=float(kenar+0.5*h),t_hi=float(p['hedef']),inval=float(p['kulp_dip']) if fk else float(kenar-0.3*h),egri=eg,kulp=kulp,

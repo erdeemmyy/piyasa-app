@@ -139,6 +139,8 @@ def trendline2(df,kind,atr,look=None,ks=(5,10)):
             if (kind=='up' and m<=0) or (kind=='dn' and m>=0): continue
             ln=Y[a]+m*(xs_all[a:]-a); seg=C[a:]; viol=(seg<ln-0.5*atr) if kind=='up' else (seg>ln+0.5*atr)
             if viol[:max(0,len(viol)-8)].sum()>2: continue
+            ic=(C[a+1:b]<ln[1:b-a]-0.1*atr) if kind=='up' else (C[a+1:b]>ln[1:b-a]+0.1*atr)   # iki çapa arasında hiçbir kapanış çizginin öbür yanında olmasın (çizgi mumları kesmesin; 18 Ara)
+            if ic.any(): continue
             now=float(ln[-1])
             if abs(now-C[-1])>6*atr: continue
             tch=[]
