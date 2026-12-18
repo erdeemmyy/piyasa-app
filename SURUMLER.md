@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 196 · Ok Tutarlılığı
+Grafik trend çizgisi okları metinle tutarlı: "Alım fırsatı" oku ve "Stop (çizgi altı)" yalnız fiyat yükselen çizginin üstündeyken, "Satış fırsatı" oku yalnız fiyat alçalan çizginin altındayken (RKLB, NFLX, AAPL, TLT çelişkisi). Analizden sonra görünür. Motor ABD ae3c7ec.
+
 ## 195 · Grafik Aralığı
 Hisse sayfası ve Grafik ve çizim ekranında "Aralık" sırası: 1 gün (15 dk mum), 1 hafta, 1 ay (1 saat), 3 ay, 6 ay, 1 yıl (günlük), 2 yıl, 5 yıl (haftalık), 10 yıl (aylık), Tümü. Mum düğmeleri duruyor; muma basınca aralık seçimi kalkar. Gelişmiş grafikte yok. Tasarım ea80bc1.
 
