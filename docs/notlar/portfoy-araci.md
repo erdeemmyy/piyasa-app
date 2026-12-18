@@ -50,3 +50,11 @@ Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel pro
 - **Portföy**: Araç, Portföy'e `{t, side:'LONG', kind:'uzun', entry, qty, date, stop, t1, t2, zones, src:'Portföy aracı', note, hit:{}, srcStop, stop0, id}` kaydı ekliyor (pfsave ile aynı alanlar). Biçim değişirse haber verin. Kural "Çık" ve Ocak dengelemesi için bildirim isterseniz veri `data/portfoy_araci.json` → `kural.cik`'te.
 - **Motor ABD / Motor BIST / Uzun vade**: Araç `summary.json` → `longterm.members` (t, close, zones, stop) okuyor. Alan adları değişirse `engine/portfoy_araci/veri.py`'yi güncelleyin ya da bana yazın.
 - **Algoritma**: Piyasa kuralı v2'ye geçilirse araç bunu `buyume_trend.json` → `durum` üzerinden kendiliğinden alır. Sınamadaki geçmiş rakamlar v1 ile hesaplandı; v2'ye geçilirse `sinama.py` yeniden çalıştırılmalı.
+
+## 18 Ara · para kuralı (Decimal / tamsayı kuruş)
+- docs/portfoy-araci.js: tüm tutarlar tamsayı alt birimde (kuruş, cent); çarpma/bölme BigInt. Kayan nokta yalnız ekranda gösterirken (nf).
+- Yuvarlama: oranla bölüştürme ROUND_HALF_EVEN (banker's rounding), artan kuruş en büyük paya → paylar toplamı girilen tutara tam eşit. Kur çevirisi ve adet hesabı aşağı yuvarlanır, artan kuruş mevduat/nakit kalemine. Fiyat 2 hane, kur 4 hane.
+- Sınırlar: boş/negatif/geçersiz giriş = 0 ("Önce tutarı gir"); 1 trilyondan büyük reddedilir; kur yok/0/NaN → ABD payı mevduatta + not, $ giriş kabul edilmez; fiyat yok → o kalem alınmaz; veri dosyası gelmezse "bir sonraki analizde".
+- Kayıt: localStorage 'pa' artık paraA{pz} ve tutarA (alt birim). Eski para{pz}/tutar bir kez çevrilir.
+- engine/portfoy_araci/veri.py: fon fiyatı, gram altın, usdtry Decimal + ROUND_HALF_EVEN; geçersiz değer None. modlar.py/izgara.py/sinama.py para değil getiri istatistiği (oran) hesaplar, float kalır.
+- Denetim: /tmp betiği 5000 rastgele bölüştürme + 4 mod × ₺/$ × 8 tutar + kendim akışı: kalemler toplamı = girilen tutar (kuruş), hepsi tamsayı.

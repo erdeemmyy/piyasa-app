@@ -32,14 +32,33 @@ def sektorler(T):
         except Exception as e: print('  sektör alınamadı:', type(e).__name__)
     return S
 
+# Para kuralı (erdem 18 Ara 2026): fiyat ve kur hesabı Decimal ile, yuvarlama ROUND_HALF_EVEN (banker's rounding).
+# Fiyatlar 2 hane (cent/kuruş), kur 4 hane. Geçersiz değer (yok, NaN, sıfır, negatif) yazılmaz: None döner, uygulama o kalemi atlar.
+from decimal import Decimal, ROUND_HALF_EVEN, InvalidOperation
+ONS_GRAM = Decimal('31.1034768')   # 1 troy ons = 31,1034768 gram
+
+def dec(v):
+    try:
+        d = Decimal(str(v))
+        return d if d.is_finite() and d > 0 else None
+    except (InvalidOperation, TypeError, ValueError):
+        return None
+
+def yuv(d, hane):
+    return None if d is None else float(d.quantize(Decimal(1).scaleb(-hane), rounding=ROUND_HALF_EVEN))
+
 def fiyatlar():
     try:
         import yfinance as yf
         d = yf.download(['IEF', 'SGOV', 'SPY', 'GC=F', 'TRY=X'], period='10d', auto_adjust=False, progress=False)['Close'].ffill().iloc[-1]
-        g = float(d['GC=F']) * float(d['TRY=X']) / 31.1035
-        return dict(IEF=round(float(d['IEF']), 2), SGOV=round(float(d['SGOV']), 2), SPY=round(float(d['SPY']), 2), gram_altin_tl=round(g, 2), usdtry=round(float(d['TRY=X']), 4))
     except Exception as e:
         print('  fon fiyatları alınamadı:', type(e).__name__); return None
+    kur, ons = dec(d.get('TRY=X')), dec(d.get('GC=F'))
+    gram = ons * kur / ONS_GRAM if kur and ons else None
+    o = dict(IEF=yuv(dec(d.get('IEF')), 2), SGOV=yuv(dec(d.get('SGOV')), 2), SPY=yuv(dec(d.get('SPY')), 2), gram_altin_tl=yuv(gram, 2), usdtry=yuv(kur, 4))
+    eksik = [k for k, v in o.items() if v is None]
+    if eksik: print('  fiyat yok ya da geçersiz:', ','.join(eksik))
+    return o if any(v is not None for v in o.values()) else None
 
 def main(out):
     A = oku(os.path.join(out, 'summary.json'), {}) or {}; B = oku(os.path.join(out, 'bist', 'summary.json'), {}) or {}
