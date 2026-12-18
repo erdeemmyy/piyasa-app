@@ -3,7 +3,7 @@
 (function(){
 let OJ=null,OLOAD=null;
 const BK=()=>(typeof TRG!=='undefined'&&TRG.includes('opsiyon'))?'':'<button class="back" id="opsbk">‹ Geri</button>';
-window.opsSay=()=>{load();return OJ&&OJ.oneriler?OJ.oneriler.length+(OJ.ucuz||[]).length:''};
+window.opsSay=()=>{load();return OJ&&OJ.oneriler?OJ.oneriler.length+(OJ.ucuz||[]).length+(OJ.hedefli||[]).length:''};
 const st={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const es=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const EN=window.LANG==='en',L=(a,b)=>EN?b:a,LC=EN?'en-US':'tr-TR';
@@ -12,7 +12,7 @@ const nm=x=>x==null?'–':Number(x).toLocaleString(LC,{maximumFractionDigits:1})
 const pc=x=>x==null?'–':(x>0?'+':'')+nm(x)+'%';
 const yz=x=>EN?nm(x)+'%':'%'+nm(x);   // yüzde, Türkçe ek almadan
 const gunKal=v=>Math.round((new Date(v+'T21:00:00Z')-Date.now())/864e5);
-const TUR={trend:L('Trend call','Trend call'),dip:L('Dip dönüşü call','Bottom-reversal call'),ucuz:L('Riskli ucuz (uzun vade)','Risky cheap (long-dated)'),bilanco:L('Bilanço öncesi call','Pre-earnings call')};
+const TUR={trend:L('Trend call','Trend call'),dip:L('Dip dönüşü call','Bottom-reversal call'),ucuz:L('Riskli ucuz (uzun vade)','Risky cheap (long-dated)'),bilanco:L('Bilanço öncesi call','Pre-earnings call'),hedefli:L('Hedefli ucuz call','Target-based cheap call')};
 const TURA={trend:L('Hisse teknik olarak olumlu (fiyat 50 ve 200 günlük ortalamanın üstünde, 3 aylık getiri artıda). Yaklaşık 3 ay vadeli, bugünkü fiyata en yakın kullanım fiyatlı alım opsiyonu.','Stock is technically positive (price above its 50- and 200-day averages, 3-month return positive). About 3-month call with the strike closest to today’s price.'),
             dip:L('Piyasa dip dönüşü: S&P 500 son 20 günde zirveden en az %10 düştü ve VIX 30’u aştı, ardından endeks 20 günlük ortalamasının üstüne döndü. Sinyalden sonraki 10 işlem günü boyunca yaklaşık 3 ay vadeli alım opsiyonu.','Market bottom reversal: the S&P 500 fell at least 10% from its peak within 20 days and VIX rose above 30, then the index closed back above its 20-day average. For 10 trading days after the signal, an about 3-month call.')};
 const AR0=[0,300,500,1000,1500,2000,3000,5000];
@@ -25,6 +25,7 @@ function riskRenk(r){return RKR[rk(r)]}
 function riskPuani(prem,iv,gun,bil,spread,r){let p=3+Math.min(4,prem/2.5)+(iv>0.6)+(gun<45)+(gun<21)+(bil?1:0)+(spread>0.08);if(r!=null&&r<=-0.3)p+=1;return Math.max(1,Math.min(10,Math.round(p)))}
 function tavsiye(r,gun,ad,K,tur,bil){if(gun<=0)return['vade',L('Vade doldu','Expired')];
   if(tur==='bilanco')return bil&&new Date().toISOString().slice(0,10)>bil?['bsat',L('Bilanço açıklandı: sat','Earnings are out: sell')]:['tut',L('Bilançoya kadar tut, ertesi gün sat','Hold through earnings, sell the next day')];
+  if(tur==='hedefli')return r>=((OJ||{}).hedef_kazanc||0.7)?['hsat',L('Hedef kazanç (+%70) geldi: sat','Target gain (+70%) reached: sell')]:bil&&new Date().toISOString().slice(0,10)>bil?['hsat',L('Hisse işleminin süresi bitti: sat','The stock trade period ended: sell')]:['tut',L('Tut · hisse stopa inerse sat','Hold · sell if the stock hits its stop')];
   if(tur==='ucuz'){const s1=((OJ||{}).kural_ucuz||{sat1:2}).sat1;return !ad.sat1&&r>=s1?['sat1',L('Kademeli sat: yarısını sat (+%200 kâr), kalanı vadeye tut','Scale out: sell half (+200% profit), hold the rest to expiry')]:['tut',L('Tut','Hold')]}
   if(!ad.sat1&&r>=K.sat1)return['sat1',L('Kademeli sat: yarısını sat (+%50 kâr)','Scale out: sell half (+50% profit)')];
   if(ad.sat1&&!ad.sat2&&r>=K.sat2)return['sat2',L('Kademeli sat: kalanın yarısını sat (+%100 kâr)','Scale out: sell half of the rest (+100% profit)')];
@@ -47,6 +48,12 @@ function oneriKart(o,K,var_){const g=o.gecmis||{};
   return kart(o,var_,`${L('Geçmişte kârla kapanan','Closed in profit in the past')} ${yz(g.isabet)}${o.bilanco_vadede?` · <span style="color:var(--o,#e09a2b)">${L('vadeden önce bilanço','earnings before expiry')} ${es(o.bilanco)}</span>`:''}`)}
 function ucuzKart(o,var_){return kart(o,var_,`${L('Son 4 bilanço beklenti üstü','Beat estimates in last 4 reports')} · ${L('+%200’de yarısını sat','sell half at +200%')}`)}
 function bilKart(o,var_){return kart(o,var_,`${L('Bilanço','Earnings')}: <b>${es(o.bilanco)}</b> · ${L('son 4 tepki','last 4 reactions')}: ${(o.tepkiler||[]).map(pc).join(' / ')} · ${L('ertesi gün sat','sell next day')}`)}
+function hedefKart(o,var_){return kart(o,var_,`${L('Hisse 1. hedefe','If the stock reaches target 1')} (${f2(o.hisse_t1)}$) ${L('gelirse','')} <b style="color:var(--g,#2a9d5c)">${pc(o.hedef_kazanc)}</b> · ${L('stopta','at stop')} (${f2(o.hisse_stop)}$) <b style="color:var(--r,#d9534f)">${pc(o.stop_kayip)}</b> · ${L('zarar ihtimali','chance of loss')} <b>${yz(o.kayip_olasiligi)}</b> · ${L('sınanmamış','untested')}`)}
+function hedefBolum(J,var_,f){const H=(J.hedefli||[]).filter(o=>gor(o,f));
+  return `<div class="dsec">${L('Ucuz, yüksek risk, hedefli','Cheap, high risk, target-based')}</div>
+  <div class="note">${L('Uygulamanın AL verdiği hisselerde; hisse 1. hedefe gelirse en az +%70 kazandıran, en ucuz uygun call. Sınanmamış.','On stocks the app says BUY; the cheapest suitable call that gains at least +70% if the stock reaches target 1. Untested.')}</div>
+  <details class="note"><summary>${L('Açıklama','Details')}</summary>${L('Hisse tarafı sınanmış AL kuralından gelir (giriş, stop, 1. hedef, işlem süresi). Opsiyon: vadesi işlem bitişinden en az 14 gün sonra; hisse işlem bitişinde 1. hedefteyse en az +%70 kazandıran kullanım fiyatlarından en düşüğü (tutma ihtimali en yüksek). Kazanç ve stop kaybı bugünkü örtük oynaklıkla hesaplanır. Zarar ihtimali: vadede başabaşın altında kalma olasılığı, opsiyon fiyatlarından. Satış: +%70 gelince, hisse stopa inince ya da işlem süresi bitince. Kaldıraçlı ETF’ler (erime) alınmaz. Opsiyon katmanı geçmişte sınanmadı.','The stock side comes from the tested BUY rule (entry, stop, target 1, trade period). Option: expiry at least 14 days after the trade ends; the lowest strike that gains at least +70% if the stock is at target 1 when the trade ends (highest chance of paying off). Gain and stop loss use today’s implied volatility. Chance of loss: probability of ending below breakeven at expiry, from option prices. Sell at +70%, when the stock hits its stop or when the trade period ends. Leveraged ETFs (decay) are excluded. The option layer has not been backtested.')}</details>
+  ${H.length?H.map(o=>hedefKart(o,var_.has(o.sym))).join(''):`<div class="empty">${L('Bugün koşula uyan hedefli opsiyon yok.','No target-based option meets the rules today.')}</div>`}`}
 function bilBolum(J,var_,f){const B=(J.bilanco||[]).filter(o=>gor(o,f)),I=J.bil_ist||{},a=I['2019-22'],b=I['2023-26'];
   return `<div class="dsec">${L('Bilanço öncesi (kısa süreli)','Before earnings (short-term)')}</div>
   <div class="note">${a&&b?L(`Sınama: ortalama ${pc(a.ort)} / ${pc(b.ort)}, kârla kapanan ${yz(a.karda)} / ${yz(b.karda)} (2019–22 / 2023–26). Avantaj kanıtlanmadı.`,`Backtest: average ${pc(a.ort)} / ${pc(b.ort)}, closed in profit ${yz(a.karda)} / ${yz(b.karda)} (2019–22 / 2023–26). No proven edge.`):''}</div>
@@ -66,7 +73,7 @@ const fAktif=f=>!!f&&(f.min!=null||f.max!=null);
 const uyar=(o,f)=>{const k=kUSD(o);return(f.min==null||k>=f.min)&&(f.max==null||k<=f.max)};
 const gor=(o,f)=>(!fAktif(f)||uyar(o,f))&&(!f||f.risk==null||rk(o.risk)===f.risk);
 function filtre(J,f){const A=J.aralik||AR0,H=[],g=new Set();(J.havuz||[]).concat(J.oneriler||[]).forEach(o=>{if(!g.has(o.sym)){g.add(o.sym);H.push(o)}});
-  const tum=H.concat(J.ucuz||[],J.bilanco||[]),ak=fAktif(f),rf=f&&f.risk!=null?f.risk:null;
+  const tum=H.concat(J.ucuz||[],J.bilanco||[],J.hedefli||[]),ak=fAktif(f),rf=f&&f.risk!=null?f.risk:null;
   const rb=(i,t,n)=>`<button data-opsrisk="${i}" style="padding:6px 9px;border-radius:14px;border:1px solid ${i<0?'var(--line,#333)':RKR[i]};background:${rf===(i<0?null:i)?(i<0?'var(--acc,#3b82f6)':RKR[i]):'var(--card2,transparent)'};color:${rf===(i<0?null:i)?'#fff':'var(--txt,inherit)'};font-size:13px;white-space:nowrap">${t}${n!=null?` <small style="opacity:.75">${n}</small>`:''}</button>`;
   const say=A.map((_,i)=>tum.filter(o=>arIdx(kUSD(o),A)===i).length);
   const on=i=>ak&&f.min===A[i]&&f.max===(i<A.length-1?A[i+1]:null);
@@ -106,6 +113,7 @@ window.opsHTML=function(){load();const J=OJ;
   <div class="note">${durum} ${L('Veri','Data')}: ${es((J.tarih||'').replace('T',' ').slice(0,16))} UTC, Yahoo (${L('yaklaşık 15 dk gecikmeli','about 15 min delayed')}).</div></details>
   <div class="dsec">${L('Opsiyon portföyüm','My options')}</div>${P.length?P.map(p=>pozKart(p,J,K)).join(''):`<div class="empty">${L('Henüz opsiyon eklemedin. Aşağıdaki önerilerden “Portföye ekle” ile ekleyebilirsin; giriş fiyatı o anki satış (ask) fiyatı alınır.','You have not added any options yet. Use “Add to portfolio” on a suggestion below; the entry price is the current ask.')}</div>`}
   <div class="dsec">${J.eski?L('Son öneriler','Latest suggestions')+' ('+es(J.oneri_tarihi)+')':L('Bugünün önerileri','Today’s suggestions')}</div>${J.eski?`<div class="note">${L('Veri kaynağı bugün opsiyon zincirlerini vermedi; son geçerli öneriler gösteriliyor, fiyatlar o günün.','The data source did not return option chains today; the latest valid suggestions are shown with that day’s prices.')}</div>`:''}${F.bar}${F.liste.length?F.liste.map(o=>oneriKart(o,K,var_.has(o.sym))).join(''):`<div class="empty">${F.bos}</div>`}
+  ${hedefBolum(J,var_,ar)}
   ${bilBolum(J,var_,ar)}
   ${ucuzBolum(J,var_,ar)}
   <div class="dsec">${L('Kurallar ve geçmiş sınama','Rules and backtest')}</div>${istKutu(J.istatistik)}
@@ -121,8 +129,8 @@ window.opsBind=function(){
   ['#opsmin','#opsmax'].forEach(id=>{const e=document.querySelector(id);if(e)e.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();uygula()}}});
   document.querySelectorAll('[data-opsar]').forEach(b=>b.onclick=()=>{const i=+b.dataset.opsar;fs(i<0?{min:null,max:null}:{min:A[i],max:i<A.length-1?A[i+1]:null});window.opsRender()});
   const ob=document.querySelector('#opsbk');if(ob)ob.onclick=()=>{if(typeof go==='function')go('home')};
-  document.querySelectorAll('[data-opsekle]').forEach(b=>b.onclick=()=>{const s=b.dataset.opsekle,o=(OJ.oneriler||[]).concat(OJ.havuz||[],OJ.ucuz||[],OJ.bilanco||[]).find(x=>x.sym===s);if(!o)return;const P=st.get('opf',[]);if(P.some(p=>p.sym===s))return;
-    P.push({sym:s,t:o.t,tur:o.tur,K:o.K,vade:o.vade,giris:o.ask,maliyet:o.ask,adet:1,adim:{},...(o.tur==='bilanco'?{bil:o.bilanco}:{}),tarih:new Date().toISOString().slice(0,10)});st.set('opf',P);window.opsRender()});
+  document.querySelectorAll('[data-opsekle]').forEach(b=>b.onclick=()=>{const s=b.dataset.opsekle,o=(OJ.oneriler||[]).concat(OJ.havuz||[],OJ.ucuz||[],OJ.bilanco||[],OJ.hedefli||[]).find(x=>x.sym===s);if(!o)return;const P=st.get('opf',[]);if(P.some(p=>p.sym===s))return;
+    P.push({sym:s,t:o.t,tur:o.tur,K:o.K,vade:o.vade,giris:o.ask,maliyet:o.ask,adet:1,adim:{},...(o.tur==='bilanco'?{bil:o.bilanco}:{}),...(o.tur==='hedefli'?{bil:o.islem_bitis}:{}),tarih:new Date().toISOString().slice(0,10)});st.set('opf',P);window.opsRender()});
   document.querySelectorAll('[data-opssil]').forEach(b=>b.onclick=()=>{st.set('opf',st.get('opf',[]).filter(p=>p.sym!==b.dataset.opssil));window.opsRender()});
   document.querySelectorAll('[data-opsadim]').forEach(b=>b.onclick=()=>{const[s,k]=b.dataset.opsadim.split('|'),P=st.get('opf',[]),p=P.find(x=>x.sym===s),q=(OJ.fiyatlar||{})[s];if(!p||!q)return;p.adim=p.adim||{};
     if(k==='sat1'||k==='sat2'){p.adet=p.adet/2;p.adim[k]=1}else if(k==='al'){p.maliyet+=0.5*p.adet*q.ask;p.adet*=1.5;p.adim.al=1}
