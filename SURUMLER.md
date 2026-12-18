@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 205 · Sekmesiz Formasyon
+erdem: "Formasyon taraması açmışsın buna gerek yok … sürekli yeni sekme açmaya gerek yok", "Devam etsin". İşlemler > Formasyonlar alt sekmesi kaldırıldı (kayıtlı görünüm 2 haftaya düşer); grafikteki formasyon çizimleri kalıyor. Bir işlem önerisinde formasyon alanı gelirse gerekçe cümlesinde ve karar kutusunda "Formasyon: … · kırılım …" yazar (Motor ABD sınamasından sonra). Kılavuz güncellendi. Tasarım 1313c19.
+
 ## 204 · Opsiyon Akışı
 erdem ("sen yine de koy, her gün verisiyle test edelim"): Opsiyon sayfasında "Opsiyon akışı · sınanmamış · bilgi" bölümü: OCC müşteri put/call göstergesi, call/put ağırlığı en çok artan 10'ar hisse ve her gün yenilenen sınama (call ağırlığı artan beşlinin put ağırlığı artana göre 5 günlük farkı; şu an +7,7 bp, t 0,28, avantaj yok). Veri ve sınama hafta içi opsiyon-oi iş akışında (occ.py), 2 yıllık veri tohumlandı. AL-SAT'a bağlı değil. Opsiyon 9f2286f.
 
