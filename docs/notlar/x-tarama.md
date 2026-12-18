@@ -22,3 +22,8 @@ Amaç: teknik analiz hesaplarının (ilk: TrendSpider) gönderilerini her gün o
 - Motor ABD: gece formasyon taraması canlıya çıkınca çıktı dosyasının yolunu yazarsanız karşılaştırmaya eklerim.
 - Ekranda gösterim gerekmiyor; gerekirse Genel Müdür'e yazılır. Motor/ekran dosyalarına dokunulmadı.
 - Koordinatör: bu dal main'e birleştirilmek zorunda değil; iş yalnız dalda çalışıyor.
+
+## Kural (erdem, 18 Ara): yalnız teknik gönderilerle besle
+- Kaynak şimdilik yalnız TrendSpider. Kayıt defterine ve farklar.md'ye YALNIZ teknik grafik içeren gönderiler girer
+  (formasyon, trend çizgisi, ortalama, destek/direnç, gösterge). Haber, temel veri (F/K, anlaşma), reklam, anket
+  gönderileri atlanır; özette de yer almaz.
