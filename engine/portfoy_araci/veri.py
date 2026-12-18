@@ -50,12 +50,13 @@ def yuv(d, hane):
 def fiyatlar():
     try:
         import yfinance as yf
-        d = yf.download(['IEF', 'SGOV', 'SPY', 'GC=F', 'TRY=X'], period='10d', auto_adjust=False, progress=False)['Close'].ffill().iloc[-1]
+        d = yf.download(['IEF', 'SGOV', 'SPY', 'GC=F', 'SI=F', 'TRY=X'], period='10d', auto_adjust=False, progress=False)['Close'].ffill().iloc[-1]
     except Exception as e:
         print('  fon fiyatları alınamadı:', type(e).__name__); return None
     kur, ons = dec(d.get('TRY=X')), dec(d.get('GC=F'))
     gram = ons * kur / ONS_GRAM if kur and ons else None
-    o = dict(IEF=yuv(dec(d.get('IEF')), 2), SGOV=yuv(dec(d.get('SGOV')), 2), SPY=yuv(dec(d.get('SPY')), 2), gram_altin_tl=yuv(gram, 2), usdtry=yuv(kur, 4))
+    gum = dec(d.get('SI=F')); gram_g = gum * kur / ONS_GRAM if kur and gum else None   # gümüş (erdem 18 Ara)
+    o = dict(IEF=yuv(dec(d.get('IEF')), 2), SGOV=yuv(dec(d.get('SGOV')), 2), SPY=yuv(dec(d.get('SPY')), 2), gram_altin_tl=yuv(gram, 2), gram_gumus_tl=yuv(gram_g, 2), usdtry=yuv(kur, 4))
     eksik = [k for k, v in o.items() if v is None]
     if eksik: print('  fiyat yok ya da geçersiz:', ','.join(eksik))
     return o if any(v is not None for v in o.values()) else None

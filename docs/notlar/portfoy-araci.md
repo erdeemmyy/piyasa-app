@@ -70,3 +70,10 @@ Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel pro
 - İhtimal = 2005–2026'da seçilen süre (1/3/5/10 yıl) kadar tutulan, her ay başında başlayan dönemlerin yüzde kaçında karışımın yıllık getirisi ($) ≥ beklenti. izgara.json 'olas' (0..%40, tam yüzde; ara değer doğrusal).
 - "Çok riskli": ihtimal < %50 ya da en kötü dönem ($) ≤ −%30.
 - Seçim kuralı SECKURAL='B' (ihtimali en yükseğe 5 puan yakın olanlardan düşüşü en az). 'A' = 18 Ara onaylı eski kural. B/A seçimi erdem'e soruldu; cevap A ise tek satır.
+
+## 19 Ara gece · hedefe ulaştıran karışım (erdem 23:57–23:59 TR)
+- Hisse tavanı kalktı ("elinden geleni yap, sonra riskli de"); KURAL B: en yüksek kazanma ihtimaline 5 puan yakın olanlardan düşüşü en az. BIST'e öncelik yok, tek varlık seçilebilir.
+- Gümüş eklendi (SI=F × USD/TRY): ızgara 5 varlık, 1001 karışım; dosyaya yalnız seçilebilen 105 karışım yazılır (izgara.py secilenler, JS secK ile aynı kural; JS kuralı değişirse izgara.py da değişmeli). veri.py gram_gumus_tl.
+- Para birimi: tutar $ → hedef/ihtimal/kayıp $; ₺ → ₺ (olas_tl, tl_* alanları). Kur yoksa ₺.
+- Bugünkü faiz: ₺ hedef, süre < 3 yıl ve hedef ≤ FAIZ_BUGUN.mevduat_1ay → TL mevduat %100, riskli karışım önerilmez; dolar geçmişi yazılır.
+- Kaybetme ihtimali = süre sonunda başlangıçtan az biten dönem oranı. "Riskli" = kazanma < %50 ya da en kötü dönem ≤ −%30 (hedef biriminde).
