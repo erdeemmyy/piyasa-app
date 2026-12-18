@@ -1,0 +1,10 @@
+const pw=require('playwright');
+(async()=>{const b=await pw.webkit.launch();const c=await b.newContext({...pw.devices['iPhone 13'],serviceWorkers:'block'});
+await c.addInitScript(()=>{localStorage.setItem('mkt','"abd"');localStorage.setItem('lang','"tr"');});
+const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('https://erdeemmyy.github.io/piyasa-app/?v='+Date.now());await p.waitForTimeout(7000);
+console.log(' A',await p.evaluate(()=>APPV),JSON.stringify(await p.evaluate(()=>document.querySelector('header')?.innerText.slice(0,60))));
+const r=await p.evaluate(()=>{const L=(S.trades.haftalik.long||[]);return {n:L.length,form:L.filter(x=>x.formasyon).map(x=>x.t)}});console.log(' A 2h',JSON.stringify(r));
+await p.evaluate(()=>go('opsiyon'));await p.waitForTimeout(3500);const o=await p.evaluate(()=>document.getElementById('view').innerText);console.log(' A ops len',o.length,'hedefli',/hedefli/i.test(o),'akis',/Opsiyon akışı/.test(o),'kar',/kâr ihtimali/i.test(o));
+await p.evaluate(()=>go('arac'));await p.waitForTimeout(2500);const a=await p.evaluate(()=>document.getElementById('view').innerText);console.log(' A arac borsa',/Hangi borsadan/.test(a),/beklenti|hedef/i.test(a),JSON.stringify(a.slice(0,200)));
+await p.evaluate(()=>go('paper'));await p.waitForTimeout(2500);console.log(' A paper',JSON.stringify(await p.evaluate(()=>{const t=document.getElementById('view').innerText;const i=t.indexOf('2 haftalık işlemler');return t.slice(i,i+120)})));
+console.log(' A errs',JSON.stringify(errs.slice(0,5)));await b.close();})();
