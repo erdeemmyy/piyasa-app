@@ -102,7 +102,7 @@ def bars_json(df,intraday):
     return dict(bars=[[tf(i),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()],
                 ind={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','EMA50','RSI','MACD','SIG','HIST')},intraday=intraday)
 W={'gunluk':[],'haftalik':[],'aylik':[]}
-from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT, gunluk_isaretle, risk_etiketi, hacim_kat, sira, odak_isaretle, odak_gunu, ODAK_TEST   # ABD liste kuralları (Motor-ABD)
+from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT, gunluk_isaretle, risk_etiketi, hacim_kat, sira, odak_isaretle, odak_gunu, ODAK_TEST, formasyon_kurulumu   # ABD liste kuralları (Motor-ABD)
 _spy=D['SPY'].Close.pct_change() if 'SPY' in D else None
 def _beta(t):
     try:
@@ -123,7 +123,8 @@ for t,r in R.items():
         cand=[]
         # kısa vade (günlük penceresi): günlük mum, 10 işlem günü; haftalık (4s) penceresi kaldırıldı — kullanıcı kararı 15 Ara 2026,
         # sinama_abd/tf_sinama.py: 1s −0,16R, 4s −0,03R, günlük mum +0,10R (10 gün, 6 yarıyılın 5'inde artı). Motor-ABD.
-        cand+= [('haftalik',s_,dd,False) for s_ in TE.setup(dd,tr_w,2.0,'günlük')]   # kısa vade (günlük mum, 10 gün) 15 Ara'dan beri 'Haftalık' adıyla; Günlük bölümü kapalı (kullanıcı kararı, Motor-ABD)
+        cand+= [('haftalik',s_,dd,False) for s_ in TE.setup(dd,tr_w,2.0,'günlük')]
+        if r.get('src') in ('izleme','tarama'): cand+=[('haftalik',s_,dd,False) for s_ in formasyon_kurulumu(dd)]   # formasyon kırılımı (abd_liste, ts_islem_sinama 18 Ara; yalnız 2 hafta). Kısa vade (günlük mum, 10 gün) 15 Ara'dan beri 'Haftalık' adıyla; Günlük bölümü kapalı (kullanıcı kararı, Motor-ABD)
         for s_ in TE.setup(dd,tr_w,2.0,'günlük'):
             if (s_['side']=='LONG' and tr_4>0) or (s_['side']=='SHORT' and tr_4<0): s_['score']+=5; s_['why']+=' · 4 saatlik teyit'
             elif (s_['side']=='LONG' and tr_4<0) or (s_['side']=='SHORT' and tr_4>0): s_['why']+=' · 4 saatlik henüz ters (zamanlama bekle)'
@@ -148,7 +149,9 @@ for t,r in R.items():
                 if ETF_NOT not in s_['why']: s_['why']+=ETF_NOT
             if r['src']=='makro' and t not in ('QQQ','SPY','GLD','SLV','BTC-USD'): continue
             if s_.get('t1') is not None and s_.get('t2') is not None and ((s_['side']=='LONG' and s_['t2']<s_['t1']) or (s_['side']=='SHORT' and s_['t2']>s_['t1'])): s_['t1'],s_['t2']=s_['t2'],s_['t1']
-            if r['src'] in ('izleme','tarama'):
+            if s_.get('formasyon'):                                     # formasyon kurulumu sınamada beklenti bandı/elemesi olmadan ölçüldü
+                pw=TRADE_TEST['pencere'][win]; s_['bant']='formasyon'; s_['expR']=None
+            elif r['src'] in ('izleme','tarama'):
                 if s_['side']=='SHORT': continue                      # sınamada açığa satış kurulumları her yıl zarar etti
                 e_,b_,ned_=_beklenti(s_,df,dd,r['atrp'],win in ('aylik','haftalik','gunluk'))
                 if elendi(s_,b_[1],win): continue                     # sınamaya dayalı eleme: abd_liste.elendi
@@ -158,7 +161,7 @@ for t,r in R.items():
                 else:
                     pw=TRADE_TEST['pencere'][win]; s_['why']+=(' · sınamada bu pencere: ortalama %+.2fR, %%%d kazanan'%(pw['R'],round(pw['kazan']*100))).replace('.',',')
             tp=abs(s_['t2']/s_['entry']-1)
-            if tp<MIN_HEDEF[win]: continue
+            if tp<MIN_HEDEF[win] and not s_.get('formasyon'): continue
             bt=_beta(t) if r['src']!='etf' else None
             if r['src'] in ('izleme','tarama'):
                 if r['atrp']<MIN_ATR or not ((bt is not None and bt>=MIN_BETA) or r['atrp']>=HIZLI_ATR): continue
@@ -172,6 +175,7 @@ for t,r in R.items():
                     s_['kural']=swing_kural.degerlendir(s_,SK.get(t),REJ,win,None,CUT)
                     if s_['kural']['piyango'] and not s_['risk']: s_['risk']=True; s_['rk']='piyango profili: '+s_['kural']['neden']     # rapordaki eleme: normal listeden çıkar, Riskli'ye taşı
                 except Exception: pass
+            if s_.get('formasyon') and any(x['t']==t for x in W[win]): continue   # aynı hisse için mevcut kurulum varsa o kalır (sınamadaki gibi)
             W[win].append(s_)
             fn=f"{OUT}/tf/{win}_{t}.json"
             if not os.path.exists(fn):

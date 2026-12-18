@@ -159,3 +159,31 @@ def odak_isaretle(TR,rej,cut=None):
                                'odaklı kural günün yalnız en hacimli 1. kırılımını alır'+('' if s_ in aday else ' (ETF, tetik bekleyen ve açığa satış kurulumları dışarıda)'))
     return sec['t'] if sec else None
 def sira_anahtar(s_): return ((s_.get('hacim_kat') or 0),s_.get('rr',0))
+
+# ---- Formasyon kırılımı kurulumu (2 hafta listesi) ----
+# erdem 18 Ara: "formasyonları uygunsa trade'e at öneri olarak". sinama_abd/ts_islem_sinama.py (1990-2026, 3 işlem gününde bir tarama, hacim sırasıyla ilk 3,
+# 10 gün, yayındaki çıkış kuralı, %0,2 maliyet): düşen kama / alçalan üçgen / daralan üçgen yukarı kırılımları mevcut kurulumlara eklenince
+# ilk 3'ün ortalaması +0,052R → +0,088R; 1990'lar .081→.109, 2000'ler .010→.067, 2010'lar .068→.099, 2020'ler .057→.082.
+# Doldurulmamış yukarı boşluk eklenince daha az iyi (+0,077R) → alınmadı. 2 aylık odaklı kuralda (ilk 1, 60 gün) hiçbir formasyon iyileştirmedi → yalnız 2 hafta.
+FORMASYON_KAYNAK=('Düşen kama','Alçalan üçgen','Daralan üçgen')
+FORMASYON_TEST=dict(kaynak='sinama_abd/ts_islem_sinama.py',donem='1990-2026',once=0.052,sonra=0.088,on={'1990lar':(0.081,0.109),'2000lar':(0.010,0.067),'2010lar':(0.068,0.099),'2020lar':(0.057,0.082)})
+def formasyon_kurulumu(dd):
+    """dd: günlük mum (TE.ind). Son 3 mumda yukarı kırılan düşen kama / alçalan / daralan üçgen için LONG kurulum (kapanışta AL).
+    Sınamadaki gibi: giriş = son kapanış; stop = alt çizgi − 0,1 ATR (risk 1-3,5 ATR); H2 = giriş + max(formasyon yüksekliği, 2R); H1 = yarı yol."""
+    try:
+        import ts_formasyon as F
+        g=dd.iloc[-430:]; A=F.diziler(g); R=F.kama_ucgen(A); n=len(g)
+    except Exception: return []
+    out=[]
+    for r in R:
+        if r['ad'] not in FORMASYON_KAYNAK or r['durum']!='kırılım' or r['yon']<=0 or r['gun']<n-3: continue
+        e=float(g.Close.iloc[-1]); at=float(A['ATR'][-1])
+        if not at>0: continue
+        risk=min(max(e-(float(r['alt'])-0.1*at),1.0*at),3.5*at); st=e-risk
+        t2=e+max(float(r['yuk'] or 0),2*risk); t1=e+0.5*(t2-e)
+        gun=g.index[r['gun']]
+        out.append(dict(side='LONG',type='Formasyon kırılımı',entry=e,stop=float(st),t1=float(t1),t2=float(t2),rr=float((t2-e)/risk),score=50.0,
+                        why=f"{r['ad']} yukarı kırılımı ({gun.strftime('%d.%m')}) · sınamada (1990-2026) 2 haftalık listeye eklenmesi ilk 3'ü +0,05R'den +0,09R'ye çıkardı",
+                        pending=False,atr=at,label='günlük',formasyon=dict(ad=r['ad'],durum='kırılım',gun=gun.strftime('%Y-%m-%d'),seviye=round(float(r['seviye']),4))))
+        break
+    return out
