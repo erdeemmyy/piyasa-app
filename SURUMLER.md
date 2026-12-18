@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 190 · Agresif 50
+Yüksek potansiyel listesine günlük taramadan 3 küçük şirket: XENE, HAWK, CARL (47 → 50, "Küçük şirketler" bölümü). Tahminler sınanmadı. Analizden sonra görünür. Uzun vade c0ec786.
+
 ## 189 · Odaklı Kart
 Sanal hesap sekmesinde üçüncü kart "Odaklı kural · sınama önerisi" ve kural özeti (TR/EN). Sıra: 2 haftalık, 2 aylık, Odaklı. Tasarım 05c6b86.
 
