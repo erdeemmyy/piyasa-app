@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 207 · Formasyon Önerisi
+erdem: "formasyonları uygunsa trade'e at öneri olarak". Düşen kama, alçalan ve daralan üçgen yukarı kırılımları 2 haftalık listeye işlem önerisi olarak girer; satırda ve hisse sayfasında "Formasyon: … · kırılım …" gerekçesi. Sınama 1990-2026, taramada ilk 3: işlem başı +0,052R → +0,088R, dört on yılın hepsinde iyileşme. Aynı hissede mevcut kurulum kalır. Analizden sonra görünür. Motor ABD 2418df5.
+
 ## 206 · Davet Rehberi
 erdem onayı ("Olur", 18 Ara): Üyeler'deki "Paylaş" ile giden davet metni artık kurulum anlatımını içeriyor: linke dokun/adını yaz/Gir, ana ekrana ekleme (Android, iPhone), herkesin kendi ücretsiz Finnhub anahtarını alıp Ayarlar > Canlı fiyat'a eklemesi, davet kodu. Kimsenin anahtarı metne girmez. Üyelik beb9cd3.
 
