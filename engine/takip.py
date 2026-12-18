@@ -110,7 +110,11 @@ def degerlendir(k, df, CUT):
             for i,(o,h,l,c) in zip(b2.index,zip(b2.Open.values,b2.High.values,b2.Low.values,b2.Close.values)):
                 d=str(i.date()); son=float(c)
                 if (l<=g) if L else (h>=g): durum='h1stop' if h1 else 'stop'; cikis=float(min(o,g) if L else max(o,g)) if TEK else float(g); ct=d; k['basabas']=True; break
-                if (h>=t2) if L else (l<=t2): durum='h2'; cikis=float(t2); ct=d; h1=True; break
+                if (h>=t2) if L else (l<=t2):
+                    h1=True
+                    dv=_devam(k,df,CUT,i,float(c),g,t1,g) if (DEVAM and L and TEK and k.get('acildi','')>=DEVAM_T) else None   # uzatmada da hedefte ivme sürüyorsa devam (sınamayla aynı)
+                    if dv: durum,cikis,ct,son=dv; break
+                    durum='h2'; cikis=float(t2); ct=d; break
                 if not h1 and ((h>=t1) if L else (l<=t1)): h1=True; durum='h1'
             else:
                 if CUT>k['bitis2']: cikis=son; ct=k['bitis2']; durum='sure'
