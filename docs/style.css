@@ -434,7 +434,6 @@ header>.brand{min-width:0;flex:1 1 auto;overflow:hidden}header>.brand>div{min-wi
 .tsleg{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12.5px;margin:-4px 2px 10px}.tsleg small{color:var(--mute)}.tsleg button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mute);border-radius:7px;padding:3px 8px;font:500 12px var(--ui)}
 .tsn{font-size:12.5px;color:var(--txt);margin:6px 0 0}span.tsn{margin:0}.tsn b{font-weight:600}
 /* Kullanım kılavuzu */
-.gear.kilb{font-weight:700;font-size:15px;color:var(--gold)}
 .mrow.kilgo i{font-style:normal;font-weight:700;color:var(--gold)}
 .mrow.kilgo.yeni{border-color:var(--gold)}
 .kyeni{font-style:normal;font-size:10.5px;font-weight:600;color:#fff;background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
@@ -449,3 +448,8 @@ header>.brand{min-width:0;flex:1 1 auto;overflow:hidden}header>.brand>div{min-wi
 .knot{color:var(--mute);font-size:12.5px;line-height:1.45;margin:6px 4px 10px}
 .kkural{font-size:13px;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .krz{display:grid;gap:8px}.krr{display:flex;gap:10px;align-items:center;font-size:13.5px;line-height:1.4}.krr .rz{flex:0 0 auto;min-width:64px;text-align:center}
+.gear.kilb{font-weight:700;font-size:15px;color:var(--gold)}
+.kicind{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 12px}.kicind button{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:16px;padding:6px 10px;font:500 12px var(--ui)}
+.kbol{scroll-margin-top:8px}
+/* piyasa seçici tam genişlik (erdem 18 Ara: "kocaman alan küçük küçük koymuşsun") */
+#mkbar{width:100%;box-sizing:border-box;align-self:stretch;gap:8px}#mkbar button{padding:10px 4px;font-size:14px;border-radius:12px;min-height:40px}
