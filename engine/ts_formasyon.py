@@ -61,23 +61,6 @@ def _zarf(idx, y, ust):
     return Z
 
 
-def _chaikin(P, tur):
-    """Köşeleri yuvarlar (uçlar sabit); fincan yayının sol kenardaki kırığını yumuşatır."""
-    P = [(float(x), float(y)) for x, y in P]
-    for _ in range(tur):
-        if len(P) < 3: break
-        Q = [P[0]]
-        for (x1, y1), (x2, y2) in zip(P[:-1], P[1:]):
-            Q += [(0.75 * x1 + 0.25 * x2, 0.75 * y1 + 0.25 * y2), (0.25 * x1 + 0.75 * x2, 0.25 * y1 + 0.75 * y2)]
-        P = Q + [P[-1]]
-    out = []
-    for x, y in P:                                     # mum sırasına yuvarla, aynı mumda tek nokta
-        xi = int(round(x))
-        if out and out[-1][0] == xi: continue
-        out.append((xi, y))
-    return out
-
-
 def _yay(i, w, y0, h, adim=8):
     """i merkezli, ±w genişliğinde, dibi y0'da, kolları y0+h'ye çıkan küçük yay (TOBO omuzları/baş)."""
     return [(int(round(i + w * t)), float(y0 + h * t * t)) for t in np.linspace(-1, 1, adim + 1)]
@@ -207,30 +190,89 @@ def bayrak(df):
 
 
 # ---------------------------------------------------------------- fincan–kulp / çanak
-def fincan(df):
+def _fincan_yayi(L, at, x_l, x_r, kenar, dip_x=None):
+    """Sol kenardan sağ kenara fiyatın ALTINDAN geçen tek, simetrik, yuvarlak yay (TrendSpider tarzı).
+    Merkez dip bölgesinin ortası; yay mumlara yapışmaz, en düşük dibin biraz altından geçer; hiçbir dip yayın altında kalmaz."""
+    seg = L[x_l:x_r + 1]; lo = float(seg.min()); der = max(kenar - lo, 1e-9)
+    alt = np.nonzero(seg <= lo + 0.25 * der)[0] + x_l
+    xc = float(dip_x if dip_x is not None else (alt.min() + alt.max()) / 2.0)
+    w = max(xc - x_l, x_r - xc, 1.0)
+    y0 = lo - max(0.10 * der, 0.5 * at); xs = np.arange(x_l, x_r + 1)
+    # parabol (üs 2): genişlik, hiçbir dip yayın altında kalmayacak en küçük değer; yay sol kenarın soluna taşabilir (TrendSpider gibi)
+    oran = (kenar - y0) / np.maximum(L[xs] - y0, 1e-9)
+    w = max(float(np.max(np.abs(xs - xc) * np.sqrt(np.maximum(oran, 0)))), xc - x_l, 1.0)
+    xs = np.arange(max(0, int(np.floor(xc - w))), min(len(L) - 1, int(np.ceil(xc + w))) + 1)
+    xs = xs[xs <= x_r + max(2, int(0.08 * (x_r - x_l)))]; xs = xs[xs <= len(L) - 1]
+    y = y0 + (kenar - y0) * ((xs - xc) / w) ** 2
+    adim = max(1, len(xs) // 60)
+    pts = [(int(x), float(v)) for x, v in zip(xs[::adim], y[::adim])]
+    if pts[-1][0] != int(xs[-1]): pts.append((int(xs[-1]), float(y[-1])))
+    return pts
+
+
+def _fincan_ciz(L, at, x_l, x_r, kenar, brk, kulp, n, kay=0):
+    yay = _fincan_yayi(L, at, x_l, x_r, kenar)
+    lines = [dict(p1=(x1 + kay, y1), p2=(x2 + kay, y2), color=CIZ, width=2.2) for (x1, y1), (x2, y2) in zip(yay[:-1], yay[1:])]
+    if kulp:
+        for (x1, y1), (x2, y2) in zip(kulp[:-1], kulp[1:]):
+            lines.append(dict(p1=(x1 + kay, y1), p2=(x2 + kay, y2), color=CIZ, width=1.8))
+    uc = min(n - 1, (brk if brk is not None else n - 1) + 2)
+    kut = [dict(i1=x_l + kay, i2=uc + kay, alt=float(kenar - 0.4 * at), ust=float(kenar + 0.1 * at), color=KUTU, text='')]   # kenar seviyesi ince bant
+    mk = [dict(i=brk + kay, position='aboveBar', shape='circle', color=YUK, size=1.6, halka=True)] if brk is not None else []
+    return dict(lines=lines, markers=mk, kutular=kut)
+
+
+def yuvarlak_dip(A, W=260):
+    """Fincan / yuvarlak dip (canak.bul'un kaçırdığı geniş fincanlar için, APP örneği): sağdaki direnç = dipten sonraki en yüksek tepe;
+    sol kenar = dipten önce bu seviyeye son ulaşılan mum. Derinlik %12-60, dip ortada (%20-80), kapanışların ≥%30'u fincanın alt yarısında (V değil)."""
+    H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C); s = max(0, n - W); at = float(atr[-1])
+    if n - s < 60 or not at > 0: return []
+    b = s + int(np.argmin(L[s:n - 8]))
+    if n - 1 - b < 10: return []
+    R = float(H[b:n - 1].max()) if b < n - 1 else 0
+    sol = np.nonzero(H[s:b] >= R)[0]
+    if not len(sol): return []
+    x_l = s + int(sol[-1]); span = n - 1 - x_l
+    if b - x_l < 15 or span < 35: return []
+    der = (R - L[b]) / R
+    if not (0.12 <= der <= 0.6): return []
+    if not (0.2 <= (b - x_l) / span <= 0.8): return []
+    orta = (R + L[b]) / 2
+    if np.mean(C[x_l:n] < orta) < 0.3: return []
+    brk = None
+    for j in range(max(b + 1, n - SON), n):
+        if C[j] > R + 0.1 * at and C[j - 1] <= R + 0.1 * at: brk = j; break
+    if brk is None:
+        if C[-1] > R + 0.1 * at or C[-1] < R - 0.2 * (R - L[b]): return []      # eskiden kırılmış ya da kenardan uzak
+    x_r = brk if brk is not None else n - 1
+    return [dict(tur='fincan', ad='Fincan (yuvarlak dip)', yon=1, durum='kırılım' if brk is not None else 'oluşuyor', gun=int(x_r), seviye=R, bas=int(x_l),
+                 cizim=_fincan_ciz(L, at, x_l, x_r, R, brk, None, n))]
+
+
+def fincan(df, A=None):
     import canak
+    A = A if A is not None else diziler(df)
     g = df.iloc[-430:]; kay = len(df) - len(g); n = len(g); out = []
+    Lg = A['L'][kay:]; at = float(A['ATR'][-1])
     try: R = canak.bul(g, None)
-    except Exception: return []
+    except Exception: R = []
     for p in R:
         if p['state'] in ('başarısız', 'arşiv'): continue
         brk = p['brk']
         if brk is not None and brk < n - SON: continue
         if brk is None and p['end'] < n - 15: continue
-        eg = _chaikin(p['egri'], 3); kenar = float(p['bp'])
+        eg = p['egri']; kenar = float(p['bp'])
         dip = min(y for _, y in eg); ku = p.get('kulp') or []
         if ku and kenar - min(y for _, y in ku) > 0.5 * (kenar - dip): continue      # kulp fincan derinliğinin yarısından derin: fincan sayılmaz
-        lines = [dict(p1=(x1 + kay, y1), p2=(x2 + kay, y2), color=CIZ, width=2.2) for (x1, y1), (x2, y2) in zip(eg[:-1], eg[1:])]
+        x_l, x_r = int(eg[0][0]), int(eg[-1][0])
+        kulp = None
         if len(ku) >= 3:                                      # kulp: iki kısa düz çizgi (kenar → kulp dibi → son nokta)
-            dk = min(ku[1:-1] or ku, key=lambda q: q[1])
-            for (x1, y1), (x2, y2) in ((ku[0], dk), (dk, ku[-1])):
-                lines.append(dict(p1=(x1 + kay, y1), p2=(x2 + kay, y2), color=CIZ, width=1.8))
-        uc = min(n - 1, (brk if brk is not None else n - 1) + 3)
-        lines.append(dict(p1=(int(p['start']) + kay, kenar), p2=(uc + kay, kenar), color=CIZ, width=1.2, dashed=True))
-        mk = []
-        if brk is not None: mk.append(dict(i=brk + kay, position='aboveBar', shape='circle', color=YUK, size=1.6, halka=True))
+            dk = min(ku[1:-1] or ku, key=lambda q: q[1]); kulp = [ku[0], dk, ku[-1]]
         out.append(dict(tur='fincan', ad=p['name'], yon=1, durum='kırılım' if brk is not None else 'oluşuyor', gun=int((brk if brk is not None else n - 1) + kay),
-                        seviye=kenar, bas=int(p['start']) + kay, cizim=dict(lines=lines, markers=mk, kutular=[])))
+                        seviye=kenar, bas=int(p['start']) + kay, cizim=_fincan_ciz(Lg, at, x_l, x_r, kenar, brk, kulp, n, kay)))
+    if not out:
+        try: out = yuvarlak_dip(A)
+        except Exception: out = []
     return out[:1]
 
 
@@ -309,7 +351,7 @@ def tara(df, A=None, cizimli=True):
     df = df.dropna(subset=['Close'])
     if len(df) < 120: return []
     A = A if A is not None else diziler(df); R = []
-    for f in (lambda: kama_ucgen(A), lambda: bayrak(df), lambda: fincan(df), lambda: tobo(df, A), lambda: bosluk(A), lambda: ortalama(A)):
+    for f in (lambda: kama_ucgen(A), lambda: bayrak(df), lambda: fincan(df, A), lambda: tobo(df, A), lambda: bosluk(A), lambda: ortalama(A)):
         try: R += f()
         except Exception: pass
     if not cizimli:
