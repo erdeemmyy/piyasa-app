@@ -22,6 +22,12 @@ Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel pro
 - Mod hesabı TL: mevduat, altın (gram), ABD hisse (USD/TRY ile $'a çevrilir; ABD uzun vade listesi; kural "Çık" ise IEF), BIST hisse (BIST uzun vade listesi). Adetten artan mevduata gider. Hisse fiyatı payından büyükse o hisse atlanır.
 - `veri.py`: `fon.usdtry` ve `modlar` (ağırlık + sınama özetleri + `FAIZ_BUGUN`) eklendi. **FAIZ_BUGUN elle güncellenir** (politika faizi, 1 ay mevduat, ay). Faiz değişince güncelleyin.
 
+## 18 Ara: tutar TL ya da $, getiriler dolar cinsinden (erdem 13:16 TR)
+- Tutar kutusu artık mod seçiminin üstünde. ₺ / $ seçilebiliyor; para birimi değişince tutar o günkü kurla çevriliyor. İçeride TL'ye çevrilip kuruşa yuvarlanıyor (`tutarTL`). Kur `fon.usdtry`'den (veri.py, Yahoo TRY=X) geliyor.
+- Mod kartlarında tutar girilince her payın parası seçili birimde yazıyor ("Altın 3.000 $").
+- Getiriler önce $, sonra ₺. `modlar.py` her mod için `usd` (portföyün günlük TL değeri o günün kuruyla $'a çevrildi) ve `mevduat_usd` yazıyor. 2005–2026 dolar cinsinden: TL mevduat %1,0/yıl (−%77), Sağlam %6,9 (−%35), Dengeli %8,5 (−%26), Agresif %11,3 (−%25), Dolar+Altın %12,0 (−%20). `izgara.json` da dolar sütunlarını içeriyor.
+- ABD hisse seçimi: payından pahalı hisseler kesirli, diğerleri tam adet.
+
 ## Bekleyen
 - Tasarım: sekme ve kanca (aşağıda).
 - Koordinatör: run_all.sh satırı, bot commit listesi, sw.js SHELL listesi (aşağıda).
