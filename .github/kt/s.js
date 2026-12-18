@@ -1,0 +1,10 @@
+const pw=require('playwright');
+(async()=>{const b=await pw.webkit.launch();const c=await b.newContext({...pw.devices['iPhone 13'],serviceWorkers:'block'});
+await c.addInitScript(()=>{localStorage.setItem('mkt','"abd"');localStorage.setItem('lang','"tr"');});
+const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('https://erdeemmyy.github.io/piyasa-app/?v='+Date.now());await p.waitForTimeout(7000);
+const r=await p.evaluate(()=>{const a=S.longterm&&S.longterm.agresif;const l=(a&&a.liste)||[];const ts=l.map(x=>x.t||x.ticker||x[0]);return {APPV,gen:S.generated||S.tarih||'',n:l.length,axti:ts.includes('AXTI'),dcth:ts.includes('DCTH'),uzun:(S.longterm.liste||S.longterm.items||[]).length,otuz:((a&&a.otuz&&(a.otuz.liste||a.otuz))||[]).length}});
+console.log(' A',JSON.stringify(r));
+await p.evaluate(()=>go('agresif'));await p.waitForTimeout(3000);
+const tx=await p.evaluate(()=>document.getElementById('view').textContent);console.log(' A agresif sayfa AXTI',tx.includes('AXTI'),'DCTH',tx.includes('DCTH'),'len',tx.length);
+console.log(' A errs',JSON.stringify(errs.slice(0,5)));await b.close();})();
