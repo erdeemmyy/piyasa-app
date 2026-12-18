@@ -40,22 +40,22 @@ def hazirla(x):
     x['pp20']=x.groupby('t').pp.transform(lambda s:s.rolling(20,min_periods=10).mean().shift(1)); x['ppa']=x.pp-x.pp20
     return x
 def sina(x,P=None):
-    top=x.assign(v=x.c+x.p).groupby('t').v.mean().nlargest(600).index; x=x[x.t.isin(top)]
+    top=x.assign(v=x.c+x.p).groupby('t').v.mean().nlargest(600).index; x=x[x.t.isin(top)]; kucuk=set(top[200:])   # sina11: yalnız küçük grupta 1g'de t 1,9 (izleniyor)
     if P is None: P=yf.download(sorted(top),start=str((x.tarih.min()-pd.Timedelta(days=10)).date()),auto_adjust=True,progress=False,threads=True)
     O,C=P['Open'],P['Close']; O.index=pd.to_datetime(O.index).tz_localize(None); C.index=O.index; g=C.index; son=x.tarih.max(); out={}
     for u in (1,5,20):
         R=pd.DataFrame({g[i]:C.iloc[i+u]/O.iloc[i+1]-1 for i in range(len(g)-u)}).T; R=R.sub(R.mean(1),axis=0)
         st=R.stack().rename('r').reset_index(); st.columns=['tarih','t','r']; m=x.merge(st,on=['tarih','t'])
-        for s in ('pp','ppa'):
-            f={}
-            for d,y in m.dropna(subset=[s,'r']).groupby('tarih'):
-                if len(y)<50: continue
+        for s,ad in (('pp','pp'),('ppa','ppa'))+((('ppa','kucuk_ppa'),) if u==1 else ()):
+            f={}; mm=m[m.t.isin(kucuk)] if ad.startswith('kucuk') else m
+            for d,y in mm.dropna(subset=[s,'r']).groupby('tarih'):
+                if len(y)<40: continue
                 q=pd.qcut(y[s].rank(method='first'),5,labels=False); f[d]=y.r[q==0].mean()-y.r[q==4].mean()
             f=pd.Series(f)
             def oz(z):
                 if len(z)<20: return None
                 return dict(gun=len(z),fark_bp=round(float(z.mean())*1e4,1),t=round(float(z.mean()/z.std(ddof=1)*np.sqrt(len(z)/u)),2),arti=round(float((z>0).mean())*100))
-            out[f'{s}_{u}g']=dict(tum=oz(f),son12ay=oz(f[f.index>son-pd.Timedelta(days=365)]),son3ay=oz(f[f.index>son-pd.Timedelta(days=91)]),
+            out[f'{ad}_{u}g']=dict(tum=oz(f),son12ay=oz(f[f.index>son-pd.Timedelta(days=365)]),son3ay=oz(f[f.index>son-pd.Timedelta(days=91)]),
                                   bas=str(f.index.min().date()) if len(f) else None,bit=str(f.index.max().date()) if len(f) else None)
     return out
 def ozet(x,S):
