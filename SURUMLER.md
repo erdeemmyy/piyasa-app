@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 199 · Kullanım Kılavuzu
+Yeni sayfa "Kullanım kılavuzu": 9 bölüm, numaralı ekran görüntüleri (TR/EN). Girişler: Özet'in en üstünde satır (Basit ana ekranda da), üst çubukta ? düğmesi, Daha fazla listesi. Kılavuzdaki süre/H1 metinleri canlı kuraldan okunur. Basit'teki sabit "40 iş günü" artık kuraldan (odaklı kuralla 60). Tasarım a47fb0a.
+
 ## 198 · Formasyon Çizimleri
 erdem onayı ("Heh böyle çiz ya", "Hemen sürüme geçelim"): TrendSpider tarzı formasyon taraması ve çizimleri. Kama (düşen/yükselen), üçgen (daralan/yükselen/alçalan), günlük boğa bayrağı, fincan ve yuvarlak dip (tek yay), ters OBO (üç yay), doldurulmamış boşluk kutusu, uzun ortalamaya temas. Hisse grafiğinde çizimler (kırılım halkası, sağda boş alan), altında "sınanmamış · bilgi" ve "Çizimleri gizle". İşlemler > Formasyonlar alt sekmesi (yalnız ABD/Genel): liste, durum süzgeci, 1990-2026 geçmiş sonuç satırı. Bilgi listesi, AL değil; al-sat kuralları değişmedi. Analizden sonra görünür. Motor ABD 8f73dea, Tasarım c4c879b.
 
