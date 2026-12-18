@@ -225,10 +225,10 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
             elif U: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgiye geri çekilme alım fırsatı; stop çizginin biraz altı. Fiyat çizginin %{dist:.1f} üstünde.")
             elif dist>0: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Fiyat çizginin %{dist:.1f} üstünde kapandı: çizgi yukarı kırılıyor (teyit için kapanışların üstünde kalması gerekir).")   # Motor-ABD 17 Ara: fiyat çizginin üstündeyken "açığa satış fırsatı" demesin (IRDM çelişkisi)
             else: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgiye tepki yükselişi açığa satış fırsatı; stop çizginin biraz üstü. Fiyat çizginin %{abs(dist):.1f} altında.")
-            if U and abs(c-tl['now'])<=0.8*atr:
+            if U and c>=tl['now'] and abs(c-tl['now'])<=0.8*atr:   # ok metinle aynı tarafta (17/18 Ara çelişki düzeltmesi)
                 mk.append(dict(time=d(n-1),position='belowBar',shape='arrowUp',color=col,text='Alım fırsatı'))
                 levels.append(dict(price=float(tl['now']-0.5*atr),color=RESC,title='Stop (çizgi altı)'))
-            if not U and abs(c-tl['now'])<=0.8*atr:
+            if not U and c<=tl['now'] and abs(c-tl['now'])<=0.8*atr:
                 mk.append(dict(time=d(n-1),position='aboveBar',shape='arrowDown',color=col,text='Satış fırsatı'))
         ch=channel(df,tl,atr) if tl is main else None
         if ch and not tl['broken']:
