@@ -1,0 +1,11 @@
+name: Kaynak test (gecici)
+on:
+  push:
+    branches: ['kol/motor-abd']
+    paths: ['.github/kt/bek.py','.github/workflows/kaynak-test.yml']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python .github/kt/bek.py
