@@ -37,7 +37,7 @@ function fonRow(x){
   ${tekHTML(x.tek,x.t)}
   <div class="why full" style="color:var(--mute);-webkit-line-clamp:4">${al?`${L('Alan','Bought')}: ${al}`:''}${al&&by?'<br>':''}${by?`${L('En büyük 15 pozisyonda','In top-15 holdings')}: ${by}`:''}${x.an?`<br>${L('Analist','Analysts')}: ${x.an.oran}% ${L('al','buy')} (${x.an.n})${x.an.hedef?` · ${L('ort. hedef','avg. target')} ${px(x.an.hedef)} (${yz((x.an.hedef/fy({t:x.t,px:x.an.px})-1)*100)})`:''}`:''}</div></div>`}
 window.anHTML=function(){
-  const a=pzlar(),bk=`<button class="back" id="anbk">‹ ${L('Geri','Back')}</button>`;
+  const a=pzlar(),bk=(typeof LTG!=='undefined'&&LTG.includes('analist'))?'':`<button class="back" id="anbk">‹ ${L('Geri','Back')}</button>`;   // Uzun vade sekmesindeyken Geri yok (erdem 18 Ara "Düzelt")
   if(!a.length)return bk+`<h2>${L('Analist ve fon favorileri','Analyst & fund favorites')}</h2><div class="empty">${L('Bu sayfa ABD ve BIST için. Kripto için analist verisi yok.','This page covers US and BIST stocks. No analyst data for crypto.')}</div>`;
   const pz=pzSec();a.forEach(yukle);const J=AJ[pz];
   let bol=st.get('anBol','an');if(pz!=='abd')bol='an';const flt=st.get('anFlt','hepsi');
