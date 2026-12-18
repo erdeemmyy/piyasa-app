@@ -289,6 +289,11 @@ def hedefli(en_cok=10):
     out.sort(key=lambda x:x['kontrat'])
     return out
 
+def son_fiyat(C,t):
+    """Son geçerli kapanış; sütun yoksa ya da tamamen boşsa (ör. borsadan çıkmış hisse) None."""
+    if t not in C: return None
+    s=C[t].dropna(); return float(s.iloc[-1]) if len(s) else None
+
 def main():
     os.makedirs(OUT,exist_ok=True)
     C=yf.download(HISSE+['SPY','^VIX'],period='15mo',auto_adjust=True,progress=False,threads=True)['Close']
@@ -358,25 +363,27 @@ def main():
             T['acik'][o['sym']]=dict(t=o['t'],tur=o['tur'],K=o['K'],vade=o['vade'],tarih=bugun,giris=o['orta'],S0=o['fiyat'],adim={},nakit=0.0,adet=1.0,maliyet=o['orta'],**({'bil':o['bilanco']} if o['tur']=='bilanco' else {}),**({'bitis':o['islem_bitis']} if o['tur']=='hedefli' else {}))
     fiyatlar={}
     for sym,k in list(T['acik'].items()):
-        gun=(dt.date.fromisoformat(k['vade'])-dt.date.today()).days
-        try: q=kontrat_fiyat(sym)
-        except Exception: q=None
-        if q and q['bid']>=0 and q['ask']>0:
-            m=(q['bid']+q['ask'])/2; S=float(C[k['t']].dropna().iloc[-1]) if k['t'] in C else None
-            r=m/k['giris']-1; kod,metin=tavsiye(r,gun,k['adim'],k.get('tur'),k.get('bil') or k.get('bitis'))
-            if kod=='kademeli_sat': k['nakit']+=0.5*k['adet']*m; k['adet']*=0.5; k['adim']['sat1']=bugun
-            elif kod=='kademeli_sat2': k['nakit']+=0.5*k['adet']*m; k['adet']*=0.5; k['adim']['sat2']=bugun
-            sp=(q['ask']-q['bid'])/m if m>0 else 1
-            k['son']=dict(tarih=bugun,orta=round(m,2),bid=q['bid'],ask=q['ask'],iv=round(q['iv'],3),S=S,r=round(r*100,1),gun=gun,
-                          risk=risk_puani(m/S*100 if S else 5,q['iv'],gun,False,sp,r),tavsiye=kod,metin=metin)
-            fiyatlar[sym]=dict(t=k['t'],K=k['K'],vade=k['vade'],orta=round(m,2),bid=q['bid'],ask=q['ask'],iv=round(q['iv'],3),S=S,gun=gun)
-        if q and q['ask']>0 and k.get('son',{}).get('tavsiye') in ('bilanco_sat','hedef_sat'):   # bilanço grubu: açıklamadan sonraki gün kâğıtta kapat
-            deger=k['nakit']+k['adet']*k['son']['orta']
-            T['kapanan'].append(dict(sym=sym,t=k['t'],tur=k['tur'],tarih=k['tarih'],vade=k['vade'],getiri=round((deger/k['maliyet']-1)*100,1))); del T['acik'][sym]; continue
-        if gun<-3:
-            son=k.get('son',{}); deger=k['nakit']+k['adet']*max((son.get('S') or 0)-k['K'],0)
-            T['kapanan'].append(dict(sym=sym,t=k['t'],tur=k['tur'],tarih=k['tarih'],vade=k['vade'],getiri=round((deger/k['maliyet']-1)*100,1)))
-            del T['acik'][sym]
+      try:
+          gun=(dt.date.fromisoformat(k['vade'])-dt.date.today()).days
+          try: q=kontrat_fiyat(sym)
+          except Exception: q=None
+          if q and q['bid']>=0 and q['ask']>0:
+              m=(q['bid']+q['ask'])/2; S=son_fiyat(C,k['t'])
+              r=m/k['giris']-1; kod,metin=tavsiye(r,gun,k['adim'],k.get('tur'),k.get('bil') or k.get('bitis'))
+              if kod=='kademeli_sat': k['nakit']+=0.5*k['adet']*m; k['adet']*=0.5; k['adim']['sat1']=bugun
+              elif kod=='kademeli_sat2': k['nakit']+=0.5*k['adet']*m; k['adet']*=0.5; k['adim']['sat2']=bugun
+              sp=(q['ask']-q['bid'])/m if m>0 else 1
+              k['son']=dict(tarih=bugun,orta=round(m,2),bid=q['bid'],ask=q['ask'],iv=round(q['iv'],3),S=S,r=round(r*100,1),gun=gun,
+                            risk=risk_puani(m/S*100 if S else 5,q['iv'],gun,False,sp,r),tavsiye=kod,metin=metin)
+              fiyatlar[sym]=dict(t=k['t'],K=k['K'],vade=k['vade'],orta=round(m,2),bid=q['bid'],ask=q['ask'],iv=round(q['iv'],3),S=S,gun=gun)
+          if q and q['ask']>0 and k.get('son',{}).get('tavsiye') in ('bilanco_sat','hedef_sat'):   # bilanço grubu: açıklamadan sonraki gün kâğıtta kapat
+              deger=k['nakit']+k['adet']*k['son']['orta']
+              T['kapanan'].append(dict(sym=sym,t=k['t'],tur=k['tur'],tarih=k['tarih'],vade=k['vade'],getiri=round((deger/k['maliyet']-1)*100,1))); del T['acik'][sym]; continue
+          if gun<-3:
+              son=k.get('son',{}); deger=k['nakit']+k['adet']*max((son.get('S') or 0)-k['K'],0)
+              T['kapanan'].append(dict(sym=sym,t=k['t'],tur=k['tur'],tarih=k['tarih'],vade=k['vade'],getiri=round((deger/k['maliyet']-1)*100,1)))
+              del T['acik'][sym]
+      except Exception as e: SAY['hata']+=1; print('takip',sym,repr(e)[:120])   # tek kayıt bütün dosyayı düşürmesin
     json.dump(T,open(TAKIP,'w'),ensure_ascii=False,indent=0)
     kap=T['kapanan']
     kayit=dict(acik=len(T['acik']),kapanan=len(kap),ort=round(float(np.mean([x['getiri'] for x in kap])),1) if kap else None,
