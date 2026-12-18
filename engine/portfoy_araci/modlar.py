@@ -2,7 +2,7 @@
 Her şey TL cinsinden, 2005-02 – 2026-12. Çıta: TL mevduat (1 aya kadar vadeli, yeni işlemler, TCMB EVDS yıllık ortalaması,
 ortakalan.io tablosu, brüt; stopaj düşülmedi → çıta gerçek net mevduattan yüksek). Varlıklar: BIST 100 (fiyat endeksi),
 gram altın TL, ABD hisse (S&P 500 fonu VFINX × USD/TRY; ABD piyasa kuralı v1 "çık"ta ABD tahvil fonuna geçer), ABD tahvil (VFITX × USD/TRY), TL mevduat.
-Yıllık dengeleme. Çalıştır: cd engine && python portfoy_araci/modlar.py -> portfoy_araci/modlar.json"""
+Yıllık dengeleme. o["usd"]: aynı portföyün dolar cinsinden sonucu (erdem 18 Ara: getiriler dolar cinsinden). Çalıştır: cd engine && python portfoy_araci/modlar.py -> portfoy_araci/modlar.json"""
 import json, os, sys, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sinama import px, karisim, ENG
@@ -54,14 +54,16 @@ def veri():
     dep = (1 + gun * dt_ / 365).cumprod()
     R = pd.DataFrame(dict(bist=x.pct_change(), altin=altin.pct_change(), abd=abd_tl.pct_change(), mevduat=dep.pct_change())).loc['2005-02-01':].dropna()
     dep = dep.loc[R.index[0]:]
-    return R, dep
+    return R, dep, u.loc[R.index[0]:]
 
 def main():
-    R, dep = veri()
-    out = dict(donem=f"{R.index[0].date()} - {R.index[-1].date()}", mevduat=ozet(dep, dep), modlar={})
+    R, dep, u = veri()
+    du = dep / u  # TL mevduatın dolar karşılığı
+    out = dict(donem=f"{R.index[0].date()} - {R.index[-1].date()}", mevduat=ozet(dep, dep), mevduat_usd=ozet(du, du), modlar={})
     for k, w in MODLAR.items():
         v = karisim(R, w); o = ozet(v, dep); o['agirlik'] = w
         o['alt'] = {f'{a}-{b}': round(100 * ((v.loc[f'{b}'].iloc[-1] / v.loc[f'{a}'].iloc[0]) ** (1 / (b - a + 1)) - 1), 1) for a, b in ((2005, 2012), (2013, 2019), (2020, 2026))}
+        uo = ozet(v / u, du); o['usd'] = {a: uo[a] for a in ('yillik', 'en_buyuk_dusus', 'en_kotu_1y', 'mevduati_gecti_1y', 'mevduati_gecti_5y')}
         out['modlar'][k] = o
     out['mevduat']['alt'] = {f'{a}-{b}': round(100 * ((dep.loc[f'{b}'].iloc[-1] / dep.loc[f'{a}'].iloc[0]) ** (1 / (b - a + 1)) - 1), 1) for a, b in ((2005, 2012), (2013, 2019), (2020, 2026))}
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, indent=1)

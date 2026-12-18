@@ -63,7 +63,8 @@ def main(out):
     if MD.get('modlar'):
         K = ('yillik', 'en_buyuk_dusus', 'en_kotu_1y', 'mevduati_gecti_1y', 'mevduati_gecti_3y', 'mevduati_gecti_5y')
         o['modlar'] = dict(donem=MD.get('donem'), faiz_bugun=FAIZ_BUGUN, mevduat={a: MD['mevduat'][a] for a in K},
-                           liste={k: dict(agirlik=MD['modlar'][v]['agirlik'], **{a: MD['modlar'][v][a] for a in K}) for k, v in MODLAR.items()})
+                           mevduat_usd={a: MD['mevduat_usd'][a] for a in K} if MD.get('mevduat_usd') else None,
+                           liste={k: dict(agirlik=MD['modlar'][v]['agirlik'], usd=MD['modlar'][v].get('usd'), **{a: MD['modlar'][v][a] for a in K}) for k, v in MODLAR.items()})
     json.dump(o, open(os.path.join(out, 'portfoy_araci.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"portföy aracı: ABD {len(LA)} · BIST {len(LB)} hisse · kural {o['kural'] and o['kural']['durum']} · fon {'var' if F else 'yok'}")
 
