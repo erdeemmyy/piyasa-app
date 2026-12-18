@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 201 · Zincir İhtimali
+erdem (iki makaleyle "opsiyon kısmını düzenle"): opsiyon önerilerinde "kâr ihtimali" artık doğrudan opsiyon zincirinden (Breeden-Litzenberger; fiyatlar önce arbitrajsız yapılır, Bertsimas-Popescu), zincir yetmezse Black-Scholes. Tanım metni güncellendi. Sentetik zincirde Black-Scholes'tan sapma en çok 0,5 puan. Bir sonraki opsiyon analizinden sonra görünür. Opsiyon d300a39 + 13b7ea7.
+
 ## 200 · Put Call Hacmi
 Opsiyon veri toplama: maxpain.py (opsiyon-oi iş akışı, hafta içi) her hissenin put ve call hacmini de kaydediyor; Pan-Poteshman ileri sınaması için. Arayüze ve kurallara dokunmaz. Opsiyon f4b4190 (d300a39 kâr ihtimali değişikliği bekletildi).
 
