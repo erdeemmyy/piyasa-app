@@ -420,68 +420,141 @@ function moreHTML(){const it=[['draw','✎',LN('Grafik ve çizim','Chart & drawi
 // ---------- Kullanım kılavuzu (erdem 18 Ara: "direk girişte olsun", "uygulamayı açan girip baksın", "görsellerle anlat") ----------
 // Görseller docs/kilavuz/<dil>-<ad>.webp; içindeki numaralar metindeki numaralarla aynıdır. Süre/H1 kuralı summary'den okunur.
 function kilRow(){const y=!store.get('kilGor',false);return `<button class="mrow kilgo${y?' yeni':''}" data-kilgo><i>?</i><span><b>${LN('Kullanım kılavuzu','User guide')}${y?` <em class="kyeni">${LN('yeni','new')}</em>`:''}</b><small>${LN('Uygulama görsellerle, adım adım','The app step by step, with pictures')}</small></span><em>›</em></button>`}
-function kilHTML(){const kn=n=>`<b class="kn">${n}</b>`,L1=(n,a,b)=>`<li>${kn(n)}<span>${LN(a,b)}</span></li>`,im=(ad,alt)=>`<img class="kimg" loading="lazy" decoding="async" src="kilavuz/${LN('tr','en')}-${ad}.webp" alt="${esc(alt)}">`;
-  const h2g=SURE_IG.haftalik,a2g=SURE_IG.aylik,odak=!!(S&&S.odak&&S.odak.acik),bist=MK==='bist'||MK==='kripto';
+function kilHTML(){const kn=n=>`<b class="kn">${n}</b>`,L1=(n,a,b)=>`<li>${kn(n)}<span>${LN(a,b)}</span></li>`,ol=(...x)=>`<ol class="kol">${x.join('')}</ol>`,im=(ad,alt)=>`<img class="kimg" loading="lazy" decoding="async" src="kilavuz/${LN('tr','en')}-${ad}.webp" alt="${esc(alt)}">`,P=(a,b)=>`<p class="knot">${LN(a,b)}</p>`;
+  const h2g=SURE_IG.haftalik,a2g=SURE_IG.aylik,odak=!!(S&&S.odak&&S.odak.acik),abd=MK==='abd'||MK==='genel',lt=LTG&&LTG.length;
   const B=[
-   ['ozet',LN('Açılış ekranı (Özet)','Home screen (Summary)'),im('ozet',LN('Özet ekranı','Summary screen'))+`<ol class="kol">
-    ${L1(1,'Piyasa seçimi: ABD, Kripto, BIST, Genel. Her piyasanın listeleri ayrıdır.','Market: US, Crypto, BIST, All. Each market has its own lists.')}
-    ${L1(2,'Basit / Uzman. Basit: yeni başlayan için kısa ekran (bugünün ilk 3 hissesi, ne kadar alınır). Uzman: bütün ayrıntılar.','Simple / Expert. Simple: short screen for beginners (today\'s top 3, how much to buy). Expert: every detail.')}
-    ${L1(3,'Hisse ara: kodu ya da adı yaz, hisse sayfası açılır.','Search: type a ticker or name to open the stock page.')}
-    ${L1(4,'Piyasa yönü: Olumlu, Temkinli ya da Olumsuz. Olumsuzken yeni alım önerisi azalır.','Market direction: Positive, Cautious or Negative. When negative, fewer new buy ideas appear.')}
-    ${L1(5,'En iyi kurulumlar: bugünün en güçlü fırsatları. Her satırda hangi vadede (2 hafta, 2 ay, Uzun vade) ne dendiği yazar.','Best setups: today\'s strongest ideas. Each row says what each horizon (2 weeks, 2 months, Long term) says.')}
-    ${L1(6,'Alt menü: Özet, İşlemler, Uzun vade, Portföy, Para planı, Daha fazla.','Bottom menu: Summary, Trades, Long term, Portfolio, Money plan, More.')}</ol>`],
-   ['ust',LN('Üst çubuk','Top bar'),im('ust',LN('Üst çubuk','Top bar'))+`<ol class="kol">
-    ${L1(1,'Canlı fiyat durumu. Ayarlar > Canlı fiyat bölümüne ücretsiz Finnhub anahtarı girilince açılır; kapalıyken son kapanış fiyatı görünür.','Live price status. Turns on after you enter a free Finnhub key in Settings > Live price; when off, the last close is shown.')}
-    ${L1(2,'Grafik ve çizim: hisse seç, grafiğe trend, kanal, Fibonacci çiz.','Chart & drawing: pick a stock, draw trend, channel, Fibonacci.')}
-    ${L1(3,'Bildirimler: kırılımlar, portföy alarmları. Sayı okunmamış bildirimdir.','Notifications: breakouts, portfolio alerts. The number is unread items.')}
-    ${L1(4,'Kullanım kılavuzu: bu sayfa.','User guide: this page.')}
-    ${L1(5,'Ayarlar: tema, dil, canlı fiyat, bildirimler.','Settings: theme, language, live price, notifications.')}</ol>`],
+   ['hizli',LN('İlk işlem: 6 adım','First trade: 6 steps'),`<ol class="kol kadim">
+    ${L1(1,'Üstte piyasayı seç (ABD, Kripto, BIST, Genel).','Pick the market at the top (US, Crypto, BIST, All).')}
+    ${L1(2,'Alt menüde <b>İşlemler</b>e dokun, <b>2 hafta</b> ya da <b>2 ay</b> seç.','Tap <b>Trades</b> in the bottom menu, pick <b>2 weeks</b> or <b>2 months</b>.')}
+    ${L1(3,'Rozeti <b>AL</b> olan bir satıra dokun. Hisse sayfası açılır.','Tap a row whose badge is <b>BUY</b>. The stock page opens.')}
+    ${L1(4,'<b>Plan</b> sekmesinde giriş, stop, 1. ve 2. hedef ile süre yazar. Fiyat girişe yakınsa kendi aracı kurumundan al.','The <b>Plan</b> tab shows entry, stop, targets 1 and 2 and the time limit. If the price is near the entry, buy at your own broker.')}
+    ${L1(5,'Aynı sayfada <b>＋ Portföye ekle</b>ye bas; adet ve alış fiyatını yaz.','On the same page press <b>＋ Add to portfolio</b>; enter quantity and buy price.')}
+    ${L1(6,'Her gün <b>Portföy</b>e bak: her pozisyonda bugün ne yapılacağı yazar (tut, yarısını sat, sat). Bildirim açıksa telefona da gelir.','Check <b>Portfolio</b> daily: each position says what to do today (hold, sell half, sell). With notifications on, it also reaches your phone.')}</ol>
+    ${P('Bu uygulama emir vermez; alım-satımı sen kendi aracı kurumunda yaparsın.','This app places no orders; you buy and sell at your own broker.')}`],
+   ['ozet',LN('Açılış ekranı (Özet)','Home screen (Summary)'),im('ozet',LN('Özet ekranı','Summary screen'))+ol(
+    L1(1,'Basit / Uzman. Basit: yeni başlayan için kısa ekran. Uzman: bütün ayrıntılar.','Simple / Expert. Simple: a short screen for beginners. Expert: every detail.'),
+    L1(2,'Kullanım kılavuzu: bu sayfa.','User guide: this page.'),
+    L1(3,'Hisse ara: kodu ya da adı yaz, hisse sayfası açılır.','Search: type a ticker or name to open the stock page.'),
+    L1(4,'Piyasa yönü: Olumlu, Temkinli ya da Olumsuz. Olumsuzken yeni alım önerisi azalır.','Market direction: Positive, Cautious or Negative. When negative, fewer new buy ideas appear.'),
+    L1(5,'En iyi kurulumlar: bugünün en güçlü fırsatları. Her satırda 2 hafta, 2 ay ve Uzun vadede ne dendiği yazar. "Tümü" bütün listeyi, "Ayrıntılı göster" seviyeleri açar.','Best setups: today\'s strongest ideas. Each row says what 2 weeks, 2 months and Long term say. "All" opens the full list, "Show details" opens the levels.'),
+    L1(6,'Alt menü: Özet, İşlemler, Uzun vade, Portföy, Para planı, Daha fazla.','Bottom menu: Summary, Trades, Long term, Portfolio, Money plan, More.'))],
+   ['ust',LN('Üst çubuk','Top bar'),im('ust',LN('Üst çubuk','Top bar'))+ol(
+    L1(1,'Canlı fiyat durumu. Ayarlar > Canlı fiyat bölümüne ücretsiz Finnhub anahtarı girilince açılır; kapalıyken son kapanış fiyatı görünür.','Live price status. Turns on after you enter a free Finnhub key in Settings > Live price; when off, the last close is shown.'),
+    L1(2,'Grafik ve çizim: hisse seç, grafiğe trend, kanal, Fibonacci çiz.','Chart & drawing: pick a stock, draw trend, channel, Fibonacci.'),
+    L1(3,'Bildirimler: kırılımlar, portföy alarmları. Sayı okunmamış bildirimdir.','Notifications: breakouts, portfolio alerts. The number is unread items.'),
+    L1(4,'Kullanım kılavuzu: her ekrandan bu sayfaya döner.','User guide: returns to this page from any screen.'),
+    L1(5,'Ayarlar: tema, dil, canlı fiyat, bildirimler.','Settings: theme, language, live price, notifications.'),
+    L1(6,'Piyasa: ABD, Kripto, BIST, Genel (hepsi bir arada). Her piyasanın listeleri ayrıdır.','Market: US, Crypto, BIST, All (everything together). Each market has its own lists.'))],
    ['rozet',LN('Rozetler ne demek','What the badges mean'),`<div class="krz">${[
     ['AL','Alım şartı oluştu. Plan\'daki giriş fiyatına yakınsa alınır.','The buy condition is met. Buy if the price is near the entry in the Plan.'],
     ['BEKLE','Şart henüz oluşmadı ya da fiyat girişten uzaklaştı. Alma, izle.','The condition is not met yet, or the price ran away from the entry. Don\'t buy, watch.'],
+    ['İZLEME','Liste var ama bugün yeni alım yok (ör. piyasa kuralı). Nedeni satırda yazar.','The list exists but there is no new buy today (e.g. market rule). The reason is on the row.'],
     ['ALMA','Uzak dur.','Stay away.'],
     ['TUT','Aldıysan elinde tut. Stop ve hedefler Plan\'da yazar.','If you bought, hold. Stop and targets are in the Plan.'],
     ['KÂR AL','Hedefe geldi. Ne kadar satılacağı satırın altındaki cümlede yazar.','A target was reached. How much to sell is written in the line below.'],
     ['STOP','Fiyat stopun altına indi. Pozisyonu kapat.','Price fell below the stop. Close the position.'],
     ['SHORT','Düşüş yönlü işlem.','A trade that profits from a fall.']].map(([r,a,b])=>`<div class="krr">${rz(r)}<span>${LN(a,b)}</span></div>`).join('')}</div>
-    <p class="knot">${LN('Bir hisseye AL verildiğinde Takip listesine girer ve süresi bitene ya da stop/hedef gelene kadar orada kalır; AL sonradan BEKLE\'ye dönmez.','When a stock gets BUY it enters the Tracking list and stays there until its time ends or a stop/target is hit; BUY never turns back into WAIT.')}</p>`],
-   ['islem',LN('İşlemler','Trades'),im('islem',LN('İşlemler listesi','Trades list'))+`<ol class="kol">
-    ${L1(1,'Vadeler: 2 hafta, 2 ay, Riskli, Opsiyon, Sanal hesap. Sağa-sola kaydırarak da geçilir.','Horizons: 2 weeks, 2 months, Risky, Options, Paper account. You can also swipe left-right.')}
-    ${L1(2,'Bu liste nasıl çalışır: kural ve geçmiş sınama sonucu.','How this list works: the rule and its past test result.')}
-    ${L1(3,'Long, Short, ETF, Takip. Takip: öneri verilmiş, süren işlemler.','Long, Short, ETF, Tracking. Tracking: ideas already given that are still running.')}
-    ${L1(4,'Puan, hisse, rozet, fiyat ve günlük değişim.','Score, stock, badge, price and daily change.')}
-    ${L1(5,'Seviyeler: Giriş, Stop, H1 (1. hedef), H2 (2. hedef); yüzdeler girişe göredir. R/R: kazanç/risk oranı. Süre: en çok kaç işlem günü tutulur.','Levels: Entry, Stop, T1 (target 1), T2 (target 2); percentages are from the entry. R/R: reward/risk. Time: maximum trading days to hold.')}</ol>
-    <div class="kkural"><b>${LN('2 haftalık','2-week')}</b> ${LN(`en çok ${h2g} işlem günü. H1 gelince yarısını sat, stop yerinde kalır.`,`up to ${h2g} trading days. At T1 sell half, the stop stays where it is.`)}<br>
-    <b>${LN('2 aylık','2-month')}</b> ${odak?LN(`en çok ${a2g} işlem günü. H1'de satış yok, tut; çıkış H2, stop ya da süre sonu.`,`up to ${a2g} trading days. No sale at T1, hold; exit at T2, stop or end of time.`):LN(`en çok ${a2g} işlem günü. H1 gelince yarısını sat, stop yerinde kalır.`,`up to ${a2g} trading days. At T1 sell half, the stop stays where it is.`)}<br>
-    ${LN('Süre dolunca pozisyon kapatılır. Ne yapılacağı her satırda ve hisse sayfasındaki Plan\'da yazar.','When the time is up, the position is closed. What to do is written on each row and in the Plan on the stock page.')}</div>`],
-   ['hisse',LN('Hisse sayfası','Stock page'),im('hisse',LN('Hisse sayfası','Stock page'))+`<ol class="kol">
-    ${L1(1,'Vade ve karar: bu sayfanın hangi vade için olduğu ve rozeti.','Horizon and decision: which horizon this page is for, and its badge.')}
-    ${L1(2,'Diğer vadelerde bu hisse: aynı hisse 2 hafta, 2 ay ve Uzun vadede ne durumda.','This stock in other horizons: its status in 2 weeks, 2 months and Long term.')}
-    ${L1(3,'Mum süresi: her mumun kaç dakika/gün olduğu (15dk, 1s, 4s, G, H, A).','Candle size: how long each candle is (15m, 1h, 4h, D, W, M).')}
-    ${L1(4,'Aralık: grafiğin ne kadar geriye baktığı (1 gün … 10 yıl, Tümü).','Range: how far back the chart shows (1D … 10Y, All).')}
-    ${L1(5,'Grafik: giriş, stop ve hedef çizgileri; formasyon çizimleri. Öneri bir formasyondan geldiyse kararın altında "Formasyon:" satırı yazar.','Chart: entry, stop and target lines; pattern drawings. If the idea comes from a pattern, a "Pattern:" line appears under the decision.')}
-    ${L1(6,'Portföye ekle: aldığın hisseyi kaydet, her gün ne yapacağını Portföy\'de gör.','Add to portfolio: save what you bought and see what to do each day in Portfolio.')}</ol>
-    <p class="knot">${LN('Grafiğin üstündeki sekmeler: Şirket, Plan (giriş, stop, hedefler, süre), Temel, Teknik, Analist.','Tabs above the chart: Company, Plan (entry, stop, targets, time), Fundamentals, Technical, Analyst.')}</p>`],
-   ...(bist?[]:[['uzun',LN('Uzun vade','Long term'),im('uzun',LN('Uzun vade','Long term'))+`<ol class="kol">
-    ${L1(1,'Alt sekmeler: Ana liste, Haftalık öneriler, Yüksek potansiyel, Tema portföyü, Kırılımlar, Fonlar ve analistler.','Sub-tabs: Main list, Weekly ideas, High potential, Theme portfolio, Breakouts, Funds and analysts.')}
-    ${L1(2,'Ana liste haftada bir değerlendirilir. "sınanmış" etiketi geçmiş sınamadan geçtiğini gösterir.','The main list is reviewed weekly. The "tested" tag means it passed a historical test.')}
-    ${L1(3,'Satır: A1, A2, A3 kademeli alım fiyatları; Stop; Hedef ve potansiyel; şirket verileri.','Row: A1, A2, A3 staged buy prices; Stop; Target and upside; company data.')}</ol>`]]),
-   ['port',LN('Portföy ve bildirimler','Portfolio and notifications'),im('port',LN('Portföy','Portfolio'))+`<ol class="kol">
-    ${L1(1,'Bildirimler: kırılımlar, portföy alarmları, analist hedefleri.','Notifications: breakouts, portfolio alerts, analyst targets.')}
-    ${L1(2,'Pozisyon ekle: hisse, adet ve alış fiyatını gir. Her pozisyonda bugün ne yapacağın yazar (tut, yarısını sat, sat).','Add position: enter stock, quantity and buy price. Each position says what to do today (hold, sell half, sell).')}
-    ${L1(3,'Fiyat alarmları: bir fiyatın üstüne çıkınca ya da altına inince bildirim.','Price alerts: a notification when a price is crossed up or down.')}
-    ${L1(4,'Yedek: portföyü dosyaya indir, yeni telefona yükle.','Backup: download the portfolio to a file, load it on a new phone.')}</ol>
-    <p class="knot">${LN('Telefona bildirim için Ayarlar > Bildirimler bölümündeki adımları izle (ntfy uygulaması).','For phone notifications follow the steps in Settings > Notifications (ntfy app).')}</p>`],
-   ['para',LN('Para planı','Money plan'),`<p class="knot">${LN('Ne kadar paran olduğunu ve soruların cevaplarını gir; uygulama paranın hisse, altın ve diğer varlıklara nasıl bölüneceğini ve hangi hisselerin alınacağını gösterir. Hesap telefonda yapılır, hiçbir yere gönderilmez.','Enter how much money you have and answer the questions; the app shows how to split it between stocks, gold and other assets, and which stocks to buy. The calculation runs on your phone and is sent nowhere.')}</p>`],
-   ['basit',LN('Basit görünüm','Simple view'),im('basit',LN('Basit görünüm','Simple view'))+`<ol class="kol">
-    ${L1(1,'Basit / Uzman anahtarı. Her an değiştirilebilir.','Simple / Expert switch. Change it any time.')}
-    ${L1(2,'Ne kadar süre tutacaksın: ~2 hafta ya da ~2 ay seç.','How long will you hold: pick ~2 weeks or ~2 months.')}
-    ${L1(3,'Bugünün ilk 3 hissesi: 1. hedef, zarar kes ve süre. "Nasıl alırım?" adım adım anlatır.','Today\'s top 3: target 1, stop loss and time. "How do I buy?" explains step by step.')}</ol>`]];
-  const ac=store.get('kilAc','ozet');
-  return `<h2>${LN('Kullanım kılavuzu','User guide')}</h2><p class="knot">${LN('Görsellerdeki numaralar alttaki maddelerle aynıdır. Örnek ekranlar gerçek veri değildir.','Numbers in the pictures match the items below. Sample screens are not live data.')}</p>`+
-   B.map(([k,t,h])=>`<details class="kbol" data-kb="${k}"${k===ac?' open':''}><summary>${t}</summary><div class="kic">${h}</div></details>`).join('')+
-   `<p class="knot">${LN('Uygulamadaki öneriler yatırım tavsiyesi değildir; sınanmamış kısımlar "sınanmamış" etiketiyle gösterilir.','Ideas in the app are not investment advice; untested parts carry an "untested" tag.')}</p>`}
-function kilBind(){store.set('kilGor',true);document.querySelectorAll('.kbol').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){store.set('kilAc',d.dataset.kb);document.querySelectorAll('.kbol').forEach(o=>{if(o!==d)o.open=false})}}))}
+    ${P('Bir hisseye AL verildiğinde Takip listesine girer ve süresi bitene ya da stop/hedef gelene kadar orada kalır; AL sonradan BEKLE\'ye dönmez.','When a stock gets BUY it enters the Tracking list and stays there until its time ends or a stop/target is hit; BUY never turns back into WAIT.')}
+    ${P('Satırın sol kenarındaki sayı puandır (0-100, yüksek daha güçlü). Oklar (↑→↓) günlük, haftalık ve aylık trend yönüdür.','The number on the left is the score (0-100, higher is stronger). The arrows (↑→↓) are the daily, weekly and monthly trend directions.')}`],
+   ['islem',LN('İşlemler: 2 haftalık liste','Trades: 2-week list'),im('islem',LN('İşlemler listesi','Trades list'))+ol(
+    L1(1,'Vadeler: 2 hafta, 2 ay, Riskli'+(abd?', Opsiyon, Sanal hesap':'')+'. Sağa-sola kaydırarak da geçilir.','Horizons: 2 weeks, 2 months, Risky'+(abd?', Options, Paper account':'')+'. You can also swipe left-right.'),
+    L1(2,'Bu liste nasıl çalışır: kural ve geçmiş sınama sonucu.','How this list works: the rule and its past test result.'),
+    L1(3,'Long (yükseliş), Short (düşüş), ETF, Takip. Takip: öneri verilmiş, süren işlemler.','Long (rise), Short (fall), ETF, Tracking. Tracking: ideas already given that are still running.'),
+    L1(4,'Puan, hisse, rozet, fiyat ve günlük değişim. Altındaki cümle nedenini söyler; öneri bir formasyondan geldiyse "Formasyon:" yazar.','Score, stock, badge, price and daily change. The sentence below gives the reason; if the idea comes from a pattern it says "Pattern:".'),
+    L1(5,'Seviyeler: Giriş, Stop, H1 (1. hedef), H2 (2. hedef); yüzdeler girişe göredir. R/R: kazanç/risk oranı. Süre: en çok kaç işlem günü tutulur.','Levels: Entry, Stop, T1 (target 1), T2 (target 2); percentages are from the entry. R/R: reward/risk. Time: maximum trading days to hold.'))+
+    `<div class="kkural"><b>${LN('2 haftalık','2-week')}</b> ${LN(`en çok ${h2g} işlem günü. H1 gelince yarısını sat, stop yerinde kalır. Süre dolunca kalanı sat.`,`up to ${h2g} trading days. At T1 sell half, the stop stays where it is. When the time is up, sell the rest.`)}</div>`],
+   ['takip',LN('Takip: aldıklarının durumu','Tracking: status of what you bought'),im('takip',LN('Takip listesi','Tracking list'))+ol(
+    L1(1,'Takip sekmesi: daha önce AL verilmiş ve hâlâ süren işlemler.','Tracking tab: ideas that got BUY earlier and are still running.'),
+    L1(2,'Her satırda giriş günü, kaçıncı gün olduğu ve bugünkü karar (TUT, YARISINI SAT, STOP, SÜRE DOLDU) yazar.','Each row shows the entry day, how many days have passed and today\'s decision (HOLD, SELL HALF, STOP, TIME UP).'))+
+    P('Takip satırının seviyeleri AL verildiği günkü seviyelerdir; sonradan değişmez. "eski kural · 40 gün" etiketi kural değişmeden önce açılmış kaydı gösterir.','Tracking levels are those of the BUY day and do not change later. The "old rule · 40 days" tag marks a record opened before a rule change.')],
+   ['aylik',LN('İşlemler: 2 aylık liste','Trades: 2-month list'),im('aylik',LN('2 aylık liste','2-month list'))+ol(
+    L1(1,'Kural kutusu: bugün alınacak hisse, sıradaki seçim günü, piyasa şartı.','Rule box: today\'s pick, next pick day, market condition.'),
+    L1(2,'Liste: rozet AL olan hisse bugünün seçimidir; diğerleri sıradadır.','List: the stock with the BUY badge is today\'s pick; the others are waiting.'))+
+    `<div class="kkural"><b>${LN('2 aylık','2-month')}</b> ${odak?LN(`en çok ${a2g} işlem günü. H1'de satış yok, tut; çıkış H2, stop ya da süre sonu. S&P 500 200 günlük ortalamanın altındayken yeni alım yok.`,`up to ${a2g} trading days. No sale at T1, hold; exit at T2, stop or end of time. No new buys while the S&P 500 is below its 200-day average.`):LN(`en çok ${a2g} işlem günü. H1 gelince yarısını sat, stop yerinde kalır.`,`up to ${a2g} trading days. At T1 sell half, the stop stays where it is.`)}</div>`],
+   ['risk',LN('Riskli','Risky'),im('risk',LN('Riskli liste','Risky list'))+ol(
+    L1(1,'Oynak, küçük ya da zarar eden şirketlerin kurulumları; 2 haftalık ve 2 aylık ayrı süzülür.','Setups in volatile, small or loss-making companies; filter 2-week and 2-month separately.'),
+    L1(2,'Satırın altındaki "Yüksek risk" nedenini yazar (oynaklık, piyasa değeri). Daha küçük tutarla işlem yapılır.','The "High risk" line gives the reason (volatility, market value). Trade with a smaller amount.'))],
+   ...(abd?[['opsiyon',LN('Opsiyon','Options'),im('opsiyon',LN('Opsiyon','Options'))+ol(
+    L1(1,'Fiyat aralığı: 1 kontrat fiyatına göre süz (en az / en çok $).','Price range: filter by the price of 1 contract (min / max $).'),
+    L1(2,'Öneri kartı: hisse, vade, kullanım fiyatı, kâr ihtimali, geçmiş sınama ve ne zaman satılacağı.','Idea card: stock, expiry, strike, chance of profit, past test and when to sell.'),
+    L1(3,'Bölümler: dip dönüşü call, bilanço öncesi, ucuz-yüksek riskli-hedefli, riskli ucuz (uzun vade), opsiyon akışı (bilgi).','Sections: dip-reversal call, before earnings, cheap high-risk targeted, risky cheap (long term), option flow (info).'))+
+    P('Opsiyonda ödenen primin tamamı kaybedilebilir. "sınanmamış" etiketli bölümler geçmiş sınamadan geçmemiştir.','The whole premium paid for an option can be lost. Sections tagged "untested" have not passed a historical test.')],
+   ['paper',LN('Sanal hesap','Paper account'),im('paper',LN('Sanal hesap','Paper account'))+ol(
+    L1(1,'Her kart bir kural: 2 haftalık, 2 aylık, odaklı. Hepsi 100.000 $ sanal parayla başladı; gerçek para yok.','Each card is one rule: 2-week, 2-month, focused. All started with $100,000 of virtual money; no real money.'),
+    L1(2,'Değer, getiri, aynı dönemde S&P 500 ve en büyük düşüş.','Value, return, S&P 500 over the same period and the largest drawdown.'),
+    L1(3,'Açık pozisyonlar ve son kapananlar; hisseye dokununca sayfası açılır.','Open positions and recent closes; tap a stock to open its page.'))+
+    P('Amaç: kuralların geçmiş sınamadaki sonucunun bugünden sonra tutup tutmadığını görmek.','Purpose: to see whether the rules\' historical test results hold from today on.')]]:[]),
+   ['hisse',LN('Hisse sayfası','Stock page'),im('hisse',LN('Hisse sayfası','Stock page'))+ol(
+    L1(1,'Vade ve karar: bu sayfanın hangi vade için olduğu ve rozeti. Öneri bir formasyondan geldiyse altında "Formasyon:" satırı yazar.','Horizon and decision: which horizon this page is for, and its badge. If the idea comes from a pattern, a "Pattern:" line appears under it.'),
+    L1(2,'Diğer vadelerde bu hisse: aynı hisse 2 hafta, 2 ay ve Uzun vadede ne durumda.','This stock in other horizons: its status in 2 weeks, 2 months and Long term.'),
+    L1(3,'Mum süresi: her mumun süresi (15dk, 1s, 4s, G, H, A, Uzun).','Candle size: how long each candle is (15m, 1h, 4h, D, W, M, Long).'),
+    L1(4,'Aralık: grafiğin ne kadar geriye baktığı (1 gün … 10 yıl, Tümü).','Range: how far back the chart shows (1D … 10Y, All).'),
+    L1(5,'Grafik: giriş, stop ve hedef çizgileri; formasyon çizimleri. Alttaki "Çizimleri gizle" çizimleri kapatır.','Chart: entry, stop and target lines; pattern drawings. "Hide drawings" below turns them off.'),
+    L1(6,'Portföye ekle · Gelişmiş (37 gösterge, çizim araçları) · Çiz · Detaylı (grafiğe göstergeleri ekler).','Add to portfolio · Advanced (37 indicators, drawing tools) · Draw · Detailed (adds indicators to the chart).'))],
+   ['plan',LN('Plan sekmesi','Plan tab'),im('plan',LN('Plan sekmesi','Plan tab'))+ol(
+    L1(1,'Plan, grafiğin üstündeki sekmelerden açılır (Şirket, Plan, Temel, Teknik, Analist, Haberler).','The Plan opens from the tabs above the chart (Company, Plan, Fundamentals, Technical, Analyst, News).'),
+    L1(2,'Giriş, Stop, H1, H2: fiyat ve girişe göre yüzde. "fiyata" yüzdesi bugünkü fiyattan uzaklıktır.','Entry, Stop, T1, T2: price and percent from entry. The "to price" percent is the distance from today\'s price.'),
+    L1(3,'Ne zaman ne yapılır: H1, H2, stop ve süre sonunda yapılacak iş tek tek yazar.','What to do when: the action at T1, T2, stop and end of time, one by one.'))],
+   ['cizim',LN('Grafik ve çizim','Chart & drawing'),im('cizim',LN('Grafik ve çizim','Chart & drawing'))+ol(
+    L1(1,'Hisse seç: listedeki herhangi bir hisse.','Pick a stock: any stock in the lists.'),
+    L1(2,'Teknik analiz yap: algoritmanın trend, kanal ve formasyon çizimlerini grafiğe koyar.','Run technical analysis: puts the algorithm\'s trend, channel and pattern drawings on the chart.'),
+    L1(3,'Mum süresi ve aralık.','Candle size and range.'),
+    L1(4,'Çizim araçları: trend çizgisi, yatay çizgi, kanal, çanak-kulp, Fibonacci, bölge. Aracı seç, grafikte noktalara dokun. Çizimler bu telefonda saklanır.','Drawing tools: trend line, horizontal line, channel, cup-handle, Fibonacci, zone. Pick a tool, tap points on the chart. Drawings are kept on this phone.'))],
+   ...(lt?[['uzun',LN('Uzun vade','Long term'),im('uzun',LN('Uzun vade','Long term'))+ol(
+    L1(1,'Alt sekmeler: Ana liste, Haftalık öneriler, Yüksek potansiyel, Tema portföyü, Kırılımlar, Fonlar ve analistler (piyasaya göre bazıları yoktur).','Sub-tabs: Main list, Weekly ideas, High potential, Theme portfolio, Breakouts, Funds and analysts (some are missing in some markets).'),
+    L1(2,'Ana liste haftada bir değerlendirilir. "sınanmış" etiketi geçmiş sınamadan geçtiğini gösterir.','The main list is reviewed weekly. The "tested" tag means it passed a historical test.'),
+    L1(3,'Satır: A1, A2, A3 kademeli alım fiyatları (paranı üçe böl, her kademede bir parça al); Stop; Hedef ve potansiyel; şirket verileri.','Row: A1, A2, A3 staged buy prices (split your money in three, buy one part at each level); Stop; Target and upside; company data.'))],
+   ['otuz',LN('Haftalık öneriler ve Yüksek potansiyel','Weekly ideas and High potential'),im('otuz',LN('Haftalık öneriler','Weekly ideas'))+ol(
+    L1(1,'Haftalık öneriler: haftada bir seçilen uzun vade alımları; AL, KADEMELİ AL ya da İZLE.','Weekly ideas: long-term buys chosen weekly; BUY, STAGED BUY or WATCH.'),
+    L1(2,'Satırda hikâye, para akışı ve temel puanları; tez metni.','The row shows story, money-flow and fundamental scores; the thesis text.'))+
+    P('Yüksek potansiyel: işleri tutarsa birkaç kat getirebilecek küçük şirketler. Tahmindir, sınanmamıştır; hisse yarıdan fazla düşebilir.','High potential: small companies that could multiply if things work out. These are estimates, untested; the stock can fall more than half.')],
+   ['gurus',LN('Fonlar ve analistler','Funds and analysts'),im('gurus',LN('Fonlar ve analistler','Funds and analysts'))+ol(
+    L1(1,'10 büyük fon: fonların SEC\'e verdiği 13F bildirimlerinden portföy, alım ve satımlar (çeyrek sonundan ~45 gün sonra).','10 big funds: holdings, buys and sells from the funds\' SEC 13F filings (~45 days after quarter end).'),
+    L1(2,'Analist ve fon favorileri: analistlerin ve fonların en çok önerdiği hisseler.','Analyst and fund favourites: the stocks most recommended by analysts and funds.'))]]:[]),
+   ['port',LN('Portföy','Portfolio'),im('port',LN('Portföy','Portfolio'))+ol(
+    L1(1,'Bildirimler: kırılımlar, portföy alarmları, analist hedefleri.','Notifications: breakouts, portfolio alerts, analyst targets.'),
+    L1(2,'Pozisyon ekle. Her pozisyonda bugün ne yapacağın yazar (tut, yarısını sat, sat).','Add position. Each position says what to do today (hold, sell half, sell).'),
+    L1(3,'Fiyat alarmları: bir fiyatın üstüne çıkınca ya da altına inince bildirim.','Price alerts: a notification when a price is crossed up or down.'),
+    L1(4,'Yedek: portföyü dosyaya indir, yeni telefona yükle.','Backup: download the portfolio to a file, load it on a new phone.'))],
+   ['pfedit',LN('Pozisyon ekleme','Adding a position'),im('pfedit',LN('Pozisyon ekleme','Adding a position'))+ol(
+    L1(1,'Hisse ve yön (Long alış, Short açığa satış).','Stock and side (Long buy, Short sell).'),
+    L1(2,'Ne için aldın: 2 haftalık, 2 aylık ya da uzun vade. Takip kuralı buna göre seçilir.','What for: 2-week, 2-month or long term. The tracking rule is chosen from this.'),
+    L1(3,'Adet, alış fiyatı ve tarih.','Quantity, buy price and date.'),
+    L1(4,'Bildirim seviyeleri: stop ve hedefler. Boş bırakılan seviye için bildirim gelmez.','Alert levels: stop and targets. No alert for a level left empty.'))],
+   ['bildirim',LN('Bildirimler','Notifications'),im('bildirim',LN('Bildirimler','Notifications'))+ol(
+    L1(1,'Bildirimler ve Analist hedefleri.','Notifications and Analyst targets.'),
+    L1(2,'Süz: Tümü, Kırılımlar, Portföy.','Filter: All, Breakouts, Portfolio.'))+
+    P('Kırılım: takipteki kurulumun girişi gerçekleşti (BEKLE → AL). Dokununca analiz açılır ve bildirim okunmuş sayılır. Telefona bildirim için Ayarlar > Bildirimler.','Breakout: a tracked setup\'s entry happened (WAIT → BUY). Tapping opens the analysis and marks it read. For phone notifications see Settings > Notifications.')],
+   ['arac',LN('Para planı','Money plan'),im('arac',LN('Para planı','Money plan'))+ol(
+    L1(1,'Tutarı ve para birimini (₺/$) gir.','Enter the amount and currency (₺/$).'),
+    L1(2,'Mod seç; ne kadar süre yatırım yapacağını ve yıllık beklentini yaz.','Pick a mode; enter how long you will invest and your yearly expectation.'),
+    L1(3,'Sonuç: paranın hisse, altın ve diğer varlıklara dağılımı, alınacak hisseler ve adetleri, geçmişte en kötü dönemde ne kadar kaybettirdiği.','Result: how the money is split between stocks, gold and other assets, which stocks and how many, and how much it lost in the worst past period.'))+
+    P('Hesap telefonda yapılır, hiçbir yere gönderilmez.','The calculation runs on your phone and is sent nowhere.')],
+   ['news',LN('Haberler','News'),im('news',LN('Haberler','News'))+ol(
+    L1(1,'Piyasa, Hisseler (listedeki hisseler), Portföyüm (yalnız senin hisselerin).','Market, Stocks (stocks in the lists), My portfolio (only your stocks).'),
+    L1(2,'Habere dokununca kaynağı açılır.','Tap a story to open its source.'))],
+   ['ayar',LN('Ayarlar','Settings'),im('ayar',LN('Ayarlar','Settings'))+ol(
+    L1(1,'Görünüm: Siyah, Beyaz ya da telefonun ayarı.','Appearance: Black, White or the phone\'s setting.'),
+    L1(2,'Dil: Türkçe / English.','Language: Türkçe / English.'),
+    L1(3,'Canlı fiyat: finnhub.io\'da ücretsiz hesap aç, API anahtarını buraya yapıştır. Anahtar yalnız bu telefonda saklanır.','Live price: open a free account at finnhub.io and paste the API key here. The key stays on this phone only.'),
+    L1(4,'Bildirimler: izin ver. Uygulama kapalıyken bildirim için Gelişmiş bölümündeki ntfy adımlarını izle.','Notifications: allow them. For alerts while the app is closed follow the ntfy steps under Advanced.'))],
+   ['basit',LN('Basit görünüm','Simple view'),im('basit',LN('Basit görünüm','Simple view'))+ol(
+    L1(1,'Basit / Uzman anahtarı. Her an değiştirilebilir.','Simple / Expert switch. Change it any time.'),
+    L1(2,'Ne kadar süre tutacaksın: ~2 hafta ya da ~2 ay seç.','How long will you hold: pick ~2 weeks or ~2 months.'),
+    L1(3,'Bugünün ilk 3 hissesi: 1. hedef, zarar kes ve süre. "Nasıl alırım?" adım adım anlatır.','Today\'s top 3: target 1, stop loss and time. "How do I buy?" explains step by step.'),
+    L1(4,'Alt menü: Bugün, Aldıklarım (her pozisyon için tek cümle durum), Ara, Daha fazla.','Bottom menu: Today, My buys (one-line status per position), Search, More.'))],
+   ['kur',LN('Telefona kurulum','Installing on your phone'),ol(
+    L1(1,'iPhone: Safari\'de aç → Paylaş (kare ve ok) → Ana Ekrana Ekle.','iPhone: open in Safari → Share (square with arrow) → Add to Home Screen.'),
+    L1(2,'Android: Chrome\'da aç → ⋮ menü → Ana ekrana ekle / Uygulamayı yükle.','Android: open in Chrome → ⋮ menu → Add to Home screen / Install app.'),
+    L1(3,'Yeni sürüm gelince üstte "Yeni sürüm hazır · Güncelle" çıkar; dokun.','When a new version arrives, "New version ready · Update" appears at the top; tap it.'),
+    L1(4,'Telefon değiştirirken önce Portföy > Yedek > Yedeği indir, yeni telefonda Yedeği yükle.','Before changing phones: Portfolio > Backup > Download backup, then Load backup on the new phone.'))]];
+  const ac=store.get('kilAc','hizli');
+  return `<h2>${LN('Kullanım kılavuzu','User guide')}</h2><p class="knot">${LN('Bölüme dokun, açılsın. Görsellerdeki numaralar alttaki maddelerle aynıdır.','Tap a section to open it. Numbers in the pictures match the items below.')}</p>
+   <div class="kicind">${B.map(([k,t])=>`<button data-kgit="${k}">${t}</button>`).join('')}</div>`+
+   B.map(([k,t,h])=>`<details class="kbol" id="kb-${k}" data-kb="${k}"${k===ac?' open':''}><summary>${t}</summary><div class="kic">${h}</div></details>`).join('')+
+   `<p class="knot">${LN('Örnek ekranlar gösterim içindir; rakamlar güncel değildir. Uygulamadaki öneriler yatırım tavsiyesi değildir; sınanmamış kısımlar "sınanmamış" etiketiyle gösterilir.','Sample screens are for illustration; numbers are not current. Ideas in the app are not investment advice; untested parts carry an "untested" tag.')}</p>`}
+function kilBind(){store.set('kilGor',true);const ds=[...document.querySelectorAll('.kbol')];ds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open){store.set('kilAc',d.dataset.kb);ds.forEach(o=>{if(o!==d)o.open=false})}}));
+  document.querySelectorAll('[data-kgit]').forEach(b=>b.onclick=()=>{const d=document.getElementById('kb-'+b.dataset.kgit);if(!d)return;d.open=true;setTimeout(()=>{const v=$('#view'),r=d.getBoundingClientRect(),vr=v.getBoundingClientRect();scTo(scY()+r.top-vr.top-8)},30)})}
 // ---------- rozetler: bütün al/sat uyarıları 6 sabit rozete indirilir; ayrıntı rozetin altındaki cümlede kalır ----------
 function rzK(a){const A=String(a||'').toLocaleUpperCase('tr-TR');
   if(/^SÜRE DOLDU · STOP/.test(A))return['tut','SÜRE UZADI'];   // portföy durumları (kol/portfoy, takip.py kuralı)
