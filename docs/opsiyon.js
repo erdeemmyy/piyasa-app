@@ -124,10 +124,7 @@ window.opsHTML=function(){load();const J=OJ;
   ${bilBolum(J,var_,ar)}
   ${ucuzBolum(J,var_,ar)}
   ${occBolum(J)}
-  <div class="dsec">${L('Kurallar ve geçmiş sınama','Rules and backtest')}</div>${istKutu(J.istatistik)}
-  <div class="card"><b>${L('Takip kuralları','Follow-up rules')}</b><div class="note">${L('• Kâr +%50 olunca yarısını sat; +%100 olunca kalanın yarısını sat; kalanı vadeye kadar tut.<br>• Zarar −%30 olup vadeye en az 45 gün varsa yarım pozisyon eklemek isteğe bağlıdır (geçmişte ortalamayı artırdı, ama riski ve maliyeti büyütür).<br>• Risk puanı (1–10): primin hisse fiyatına oranı, örtük oynaklık, vadeye kalan gün, vade içinde bilanço, alış-satış farkı ve mevcut zarar ile her gün yeniden hesaplanır.',
-   '• At +50% profit sell half; at +100% sell half of the rest; hold the remainder to expiry.<br>• If the loss reaches −30% and at least 45 days remain, adding half a position is optional (it raised the average in the past, but increases risk and cost).<br>• Risk score (1–10): recalculated daily from premium / stock price, implied volatility, days to expiry, earnings before expiry, bid-ask spread and current loss.')}</div></div>
-  <div class="card"><b>${L('Önerilerin canlı kaydı','Live record of suggestions')}</b><div class="note">${L('Uygulamanın verdiği her öneri kâğıt üzerinde takip edilir.','Every suggestion the app makes is tracked on paper.')} ${L('Açık','Open')}: ${kay.acik??0}, ${L('kapanan','closed')}: ${kay.kapanan??0}${kay.kapanan?`, ${L('ortalama','average')} ${pc(kay.ort)}, ${L('kârla kapanan','closed in profit')} ${yz(kay.isabet)}`:''}.</div></div></div>`};
+  </div>`};
 window.opsBind=function(){
   const fs=d=>{const f=Object.assign({min:null,max:null,risk:null},st.get('opsFiyat',null)||{},d);st.set('opsFiyat',f.min==null&&f.max==null&&f.risk==null?null:f)};
   const A=(OJ&&OJ.aralik)||AR0,sayi=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)&&x>=0?x:null};

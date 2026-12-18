@@ -1,0 +1,272 @@
+{
+ "otm|tum": {
+  "n": 31606,
+  "ort": 13.8,
+  "karda": 46
+ },
+ "otm|E1": {
+  "n": 1996,
+  "ort": 11.6,
+  "fark": -2.2,
+  "medyan": -39.1,
+  "karda": 45,
+  "ilk_yari_fark": -5.4,
+  "son_yari_fark": 0.8,
+  "yil_arti": "3/8"
+ },
+ "otm|E2": {
+  "n": 26050,
+  "ort": 16.1,
+  "fark": 2.2,
+  "medyan": -27.0,
+  "karda": 47,
+  "ilk_yari_fark": 4.6,
+  "son_yari_fark": -0.2,
+  "yil_arti": "1/8"
+ },
+ "otm|E3": {
+  "n": 14686,
+  "ort": 18.7,
+  "fark": 4.8,
+  "medyan": -12.9,
+  "karda": 48,
+  "ilk_yari_fark": -1.0,
+  "son_yari_fark": 9.9,
+  "yil_arti": "7/8"
+ },
+ "otm|E4": {
+  "n": 17577,
+  "ort": 10.9,
+  "fark": -2.9,
+  "medyan": -37.2,
+  "karda": 45,
+  "ilk_yari_fark": -3.2,
+  "son_yari_fark": -3.5,
+  "yil_arti": "2/8"
+ },
+ "otm|K1": {
+  "n": 10600,
+  "ort": 29.8,
+  "fark": 16.0,
+  "medyan": 42.4,
+  "karda": 53,
+  "ilk_yari_fark": 17.6,
+  "son_yari_fark": 14.4,
+  "yil_arti": "7/8"
+ },
+ "otm|K2": {
+  "n": 630,
+  "ort": 17.1,
+  "fark": 3.2,
+  "medyan": -10.6,
+  "karda": 49,
+  "ilk_yari_fark": -2.6,
+  "son_yari_fark": 5.6,
+  "yil_arti": "4/7"
+ },
+ "otm|K3": {
+  "n": 6525,
+  "ort": 11.3,
+  "fark": -2.5,
+  "medyan": -35.9,
+  "karda": 45,
+  "ilk_yari_fark": -8.9,
+  "son_yari_fark": 3.1,
+  "yil_arti": "2/8"
+ },
+ "otm|K4": {
+  "n": 3156,
+  "ort": 8.6,
+  "fark": -5.2,
+  "medyan": -41.2,
+  "karda": 43,
+  "ilk_yari_fark": -1.6,
+  "son_yari_fark": -8.7,
+  "yil_arti": "2/8"
+ },
+ "otm|K5": {
+  "n": 4220,
+  "ort": 20.1,
+  "fark": 6.2,
+  "medyan": -17.6,
+  "karda": 48,
+  "ilk_yari_fark": 8.5,
+  "son_yari_fark": 4.5,
+  "yil_arti": "5/8"
+ },
+ "otm|K6": {
+  "n": 2266,
+  "ort": -9.0,
+  "fark": -22.9,
+  "medyan": -58.0,
+  "karda": 36,
+  "ilk_yari_fark": -16.7,
+  "son_yari_fark": -36.2,
+  "yil_arti": "1/3"
+ },
+ "otm|K7": {
+  "n": 3060,
+  "ort": 14.7,
+  "fark": 0.9,
+  "medyan": -23.2,
+  "karda": 47,
+  "ilk_yari_fark": -11.2,
+  "son_yari_fark": 12.0,
+  "yil_arti": "4/8"
+ },
+ "otm|K8": {
+  "n": 10185,
+  "ort": 30.6,
+  "fark": 16.7,
+  "medyan": 47.2,
+  "karda": 54,
+  "ilk_yari_fark": 19.3,
+  "son_yari_fark": 14.2,
+  "yil_arti": "7/8"
+ },
+ "otm|K9": {
+  "n": 266,
+  "ort": 25.7,
+  "fark": 11.9,
+  "medyan": 27.0,
+  "karda": 53,
+  "ilk_yari_fark": 36.3,
+  "son_yari_fark": -0.2,
+  "yil_arti": "5/7"
+ },
+ "atm|tum": {
+  "n": 31606,
+  "ort": 11.6,
+  "karda": 47
+ },
+ "atm|E1": {
+  "n": 1996,
+  "ort": 6.8,
+  "fark": -4.7,
+  "medyan": -25.9,
+  "karda": 45,
+  "ilk_yari_fark": -5.9,
+  "son_yari_fark": -3.7,
+  "yil_arti": "3/8"
+ },
+ "atm|E2": {
+  "n": 26050,
+  "ort": 11.8,
+  "fark": 0.2,
+  "medyan": -13.4,
+  "karda": 47,
+  "ilk_yari_fark": 1.3,
+  "son_yari_fark": -1.0,
+  "yil_arti": "0/8"
+ },
+ "atm|E3": {
+  "n": 14686,
+  "ort": 14.3,
+  "fark": 2.7,
+  "medyan": -6.6,
+  "karda": 48,
+  "ilk_yari_fark": -1.6,
+  "son_yari_fark": 6.6,
+  "yil_arti": "6/8"
+ },
+ "atm|E4": {
+  "n": 17577,
+  "ort": 9.4,
+  "fark": -2.2,
+  "medyan": -17.8,
+  "karda": 46,
+  "ilk_yari_fark": -1.0,
+  "son_yari_fark": -3.5,
+  "yil_arti": "2/8"
+ },
+ "atm|K1": {
+  "n": 10600,
+  "ort": 21.0,
+  "fark": 9.4,
+  "medyan": 8.4,
+  "karda": 52,
+  "ilk_yari_fark": 12.9,
+  "son_yari_fark": 6.2,
+  "yil_arti": "6/8"
+ },
+ "atm|K2": {
+  "n": 630,
+  "ort": 13.1,
+  "fark": 1.5,
+  "medyan": -8.4,
+  "karda": 49,
+  "ilk_yari_fark": -2.7,
+  "son_yari_fark": 3.5,
+  "yil_arti": "5/7"
+ },
+ "atm|K3": {
+  "n": 6525,
+  "ort": 9.6,
+  "fark": -2.0,
+  "medyan": -19.2,
+  "karda": 45,
+  "ilk_yari_fark": -7.3,
+  "son_yari_fark": 2.8,
+  "yil_arti": "2/8"
+ },
+ "atm|K4": {
+  "n": 3156,
+  "ort": 9.9,
+  "fark": -1.7,
+  "medyan": -14.4,
+  "karda": 46,
+  "ilk_yari_fark": 1.1,
+  "son_yari_fark": -4.1,
+  "yil_arti": "3/8"
+ },
+ "atm|K5": {
+  "n": 4220,
+  "ort": 13.7,
+  "fark": 2.1,
+  "medyan": -9.5,
+  "karda": 48,
+  "ilk_yari_fark": 4.5,
+  "son_yari_fark": -0.5,
+  "yil_arti": "4/8"
+ },
+ "atm|K6": {
+  "n": 2266,
+  "ort": -2.0,
+  "fark": -13.6,
+  "medyan": -32.8,
+  "karda": 40,
+  "ilk_yari_fark": -8.3,
+  "son_yari_fark": -28.1,
+  "yil_arti": "1/3"
+ },
+ "atm|K7": {
+  "n": 3060,
+  "ort": 11.9,
+  "fark": 0.3,
+  "medyan": -13.2,
+  "karda": 46,
+  "ilk_yari_fark": -10.0,
+  "son_yari_fark": 9.8,
+  "yil_arti": "4/8"
+ },
+ "atm|K8": {
+  "n": 10185,
+  "ort": 21.6,
+  "fark": 10.1,
+  "medyan": 9.3,
+  "karda": 52,
+  "ilk_yari_fark": 14.4,
+  "son_yari_fark": 6.0,
+  "yil_arti": "6/8"
+ },
+ "atm|K9": {
+  "n": 266,
+  "ort": 18.7,
+  "fark": 7.1,
+  "medyan": 10.8,
+  "karda": 52,
+  "ilk_yari_fark": 30.3,
+  "son_yari_fark": -3.6,
+  "yil_arti": "3/7"
+ }
+}
