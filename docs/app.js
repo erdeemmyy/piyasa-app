@@ -1700,7 +1700,7 @@ function bindOwner(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};const
   const od=$('#odavet');if(od)od.onchange=async()=>{const v=od.checked;try{await ownerSave(o=>{o.davet=v;return o},'Davet kodu '+(v?'açık':'kapalı'));toast(v?'Kayıt için davet kodu gerekli':'Davet kodu kapatıldı');render(true)}catch(e){od.checked=!v;toast(e.message)}};
   on('okod',async()=>{const A='ABCDEFGHJKLMNPRSTUVYZ23456789';let raw='';while(raw.length<16){const a=new Uint8Array(32);crypto.getRandomValues(a);for(const x of a)if(x<232&&raw.length<16)raw+=A[x%29]}const k=raw.match(/.{4}/g).join('-');
     try{const kh=await mHash('kod:'+raw),kk=await mHash('kk:'+await mHash('kanit:'+raw));await ownerSave(o=>{const sn=new Date(Date.now()-3600e3).toISOString();o.kodKanit={...(o.kodKanit||{}),[kh]:kk};o.kodlar=[...new Set([...(o.kodlar||[]).filter(x=>(o.kullanilan||{})[x]||!(o.kodSon||{})[x]||o.kodSon[x]>sn),kh])];o.kodSon={...(o.kodSon||{}),[kh]:new Date(Date.now()+10*60e3).toISOString()};return o},'Davet kodu');store.set('kodlarim',[...store.get('kodlarim',[]),{k,h:kh,ts:new Date().toISOString(),son:new Date(Date.now()+10*60e3).toISOString()}]);store.set('k_davetler',true);render(true);toast('Davet linki hazır · 10 dakika geçerli · “Paylaş”a dokun')}catch(e){toast(e.message)}});
-  document.querySelectorAll('[data-kshare]').forEach(b=>b.onclick=async()=>{const k=b.dataset.kshare,u=davetLink(k),t=`Key davetin hazır. Linke dokun, adını yaz ve gir (kodun: ${k}).`;try{if(navigator.share)await navigator.share({title:'Key daveti',text:t,url:u});else if(navigator.clipboard){await navigator.clipboard.writeText(t+'\n'+u);toast('Davet linki kopyalandı')}else{await navigator.clipboard.writeText(t);toast('Kopyalandı')}}catch(e){}});
+  document.querySelectorAll('[data-kshare]').forEach(b=>b.onclick=async()=>{const k=b.dataset.kshare,u=davetLink(k),t=davetMetni(k);try{if(navigator.share)await navigator.share({title:'Key daveti',text:t,url:u});else if(navigator.clipboard){await navigator.clipboard.writeText(t+'\n'+u);toast('Davet linki kopyalandı')}else{await navigator.clipboard.writeText(t);toast('Kopyalandı')}}catch(e){}});
   const ot=$('#otek');if(ot)ot.onchange=async()=>{const v=ot.checked;try{await ownerSave(o=>{o.tekCihaz=v;if(v){o.onay=true;const b=new Set(o.ban||[]);o.ok=[...new Set([...(o.ok||[]),...(MEMBERS||[]).map(m=>m.h).filter(h=>h&&!b.has(h))])];o.cihaz=o.cihaz||{};(MEMBERS||[]).forEach(m=>{if(m.h&&m.dh&&!o.cihaz[m.h])o.cihaz[m.h]=m.dh})}return o},'Tek telefon '+(v?'açık':'kapalı'));toast(v?'Üyelikler telefona bağlandı':'Tek telefon kapatıldı');render(true)}catch(e){ot.checked=!v;toast(e.message)}};
   document.querySelectorAll('[data-mact]').forEach(b=>b.onclick=async()=>{const h=b.dataset.mh,a=b.dataset.mact,dh=b.dataset.md;if(!h)return;b.disabled=true;
     try{await ownerSave(o=>{const add=k=>o[k]=[...new Set([...(o[k]||[]),h])],rm=k=>o[k]=(o[k]||[]).filter(x=>x!==h);if(a==='ban'){add('ban');rm('ok')}else{rm('ban');add('ok');if(dh&&(a==='tasi'||o.tekCihaz)){o.cihaz=o.cihaz||{};o.cihaz[h]=dh}}return o},'Üyelik listesi');toast(a==='ban'?'Erişim kaldırıldı':a==='tasi'?'Üyelik yeni telefona taşındı':'Onaylandı');render(true)}catch(e){b.disabled=false;toast(e.message)}});on('orestore',ownerRestore);on('mref',()=>{MEMBERS=null;render(true);loadMembers()});
@@ -1725,6 +1725,21 @@ if(window.bsNav)bsNav();if(view==='settings'||view==='detail'||view==='more')vie
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S){lastREST={};live();stampUp();quotePoll();if(key()){liveMarket();pfNewsPoll()}const age=Date.now()-new Date(S.built.replace('Z',':00Z'));if(age>2*3600e3)load()}});
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(store.get('theme','dark')==='auto')applyTheme('auto')});
 const setHH=()=>document.documentElement.style.setProperty('--hh',$('#top').offsetHeight+'px');setHH();addEventListener('resize',setHH);addEventListener('load',setHH);
+function davetMetni(k){return `Key davetin hazır.
+
+1) Linke dokun, adını yaz, “Gir”e bas. Link 10 dakika geçerli ve tek kişilik.
+
+2) Ana ekrana ekle:
+• Android (Chrome): sağ üstteki ⋮ menüsü > “Ana ekrana ekle” ya da “Uygulamayı yükle”.
+• iPhone (Safari): alttaki Paylaş düğmesi > “Ana Ekrana Ekle”. Sonra ana ekrandaki Key'i aç; senden kod ister. Linki açtığında çıkan ekrandaki “Kodu kopyala” ile kopyaladığını yapıştır.
+
+3) Canlı fiyat için kendi ücretsiz Finnhub anahtarını al (2 dakika):
+• finnhub.io/register adresinden e-postanla ücretsiz kaydol (e-postana doğrulama bağlantısı gelebilir).
+• Giriş yapınca açılan panelde görünen API anahtarını kopyala.
+• Key'de sağ üstteki ⚙ (Ayarlar) > Canlı fiyat > “Finnhub API anahtarı” kutusuna yapıştır.
+Anahtar olmadan da uygulama çalışır, yalnız fiyatlar son kapanıştan gelir.
+
+Davet kodun: ${k}`}
 function davetLink(k){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('davet',k.replace(/[^A-Za-z0-9]/g,'').toUpperCase());return u.toString()}
 (()=>{try{const u=new URL(location.href),k=(u.searchParams.get('davet')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!k)return;
   store.set('davetKod',k.match(/.{1,4}/g).join('-'));if(!store.get('member',null)){gate.mode='kayit'}u.searchParams.delete('davet');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}})();
