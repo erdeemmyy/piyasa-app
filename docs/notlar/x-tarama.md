@@ -27,3 +27,5 @@ Amaç: teknik analiz hesaplarının (ilk: TrendSpider) gönderilerini her gün o
 - Kaynak şimdilik yalnız TrendSpider. Kayıt defterine ve farklar.md'ye YALNIZ teknik grafik içeren gönderiler girer
   (formasyon, trend çizgisi, ortalama, destek/direnç, gösterge). Haber, temel veri (F/K, anlaşma), reklam, anket
   gönderileri atlanır; özette de yer almaz.
+- farklar.md biçimi (Genel Müdür, 18 Ara): her gönderi ayrı başlık; formasyon türü, çizginin geçtiği tepe/dip tarihleri ve
+  seviyeleri, kırılım günü ve seviyesi, kullanılan gösterge, bizdeki durum, fark. Hesabın yön görüşü Motor ABD için girdi değil.
