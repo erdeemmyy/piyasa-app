@@ -1,12 +1,11 @@
 const pw=require('playwright');
 (async()=>{const b=await pw.webkit.launch();const c=await b.newContext({...pw.devices['iPhone 13'],serviceWorkers:'block'});
 await c.addInitScript(()=>{localStorage.setItem('mkt','"abd"');localStorage.setItem('lang','"tr"');});
-const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto('https://erdeemmyy.github.io/piyasa-app/?v='+Date.now());await p.waitForTimeout(7000);
-console.log(' A APPV',await p.evaluate(()=>APPV),'odak',await p.evaluate(()=>JSON.stringify(S.odak||null).slice(0,400)));
+const p=await c.newPage();await p.goto('https://erdeemmyy.github.io/piyasa-app/?v='+Date.now());await p.waitForTimeout(7000);
+const r=await p.evaluate(()=>(S.trades.aylik.long||[]).map(x=>{const tk=(S.takip&&S.takip.aylik||[]);return [x.t,x.izleme,x.izleme_neden&&String(x.izleme_neden).slice(0,60),x.h1sat,x.sure_gun,(x.takip||{}).tavsiye,(x.takip||{}).tarih||(x.takip||{}).giris_t]}));
+console.log(' A rows',JSON.stringify(r));
+const k=await p.evaluate(()=>Object.keys(S.takip||{}));console.log(' A takipkeys',JSON.stringify(k));
 await p.evaluate(()=>go('trade'));await p.waitForTimeout(1500);
 await p.evaluate(()=>{const e=[...document.querySelectorAll('#view button,#view [data-tw],#view a,#view div')].find(x=>/^2 ay\s*\d*$/.test(x.textContent.trim()));if(e)e.click();});await p.waitForTimeout(2000);
-const t=await p.evaluate(()=>document.getElementById('view').innerText);const i=t.indexOf('Odaklı');console.log(' A aylik',JSON.stringify(t.slice(Math.max(0,i-50),i+500)));
-await p.evaluate(()=>go('paper'));await p.waitForTimeout(3500);
-const q=await p.evaluate(()=>document.getElementById('view').innerText);console.log(' A paper',JSON.stringify(q.slice(250,1300)));
-console.log(' A errs',JSON.stringify(errs.slice(0,5)));await b.close();})();
+const t=await p.evaluate(()=>document.getElementById('view').innerText);const i=t.indexOf('Risk\nYüksek');console.log(' A list',JSON.stringify(t.slice(i,i+1500)));
+await b.close();})();
