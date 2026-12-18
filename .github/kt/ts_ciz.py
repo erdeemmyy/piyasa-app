@@ -1,5 +1,5 @@
 """Geçici: TrendSpider görsellerindeki hisselerde ts_formasyon taraması + koyu temada örnek çizim."""
-import sys, os, json, numpy as np, pandas as pd, yfinance as yf, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+import sys, os, json, numpy as np, yfinance as yf, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 sys.path.insert(0,'engine'); import ts_formasyon as T
 S=sys.argv[1].split(','); OUT='engine/sinama_abd/ts_cizim'; os.makedirs(OUT,exist_ok=True)
@@ -18,7 +18,6 @@ def ciz(t,df,R,fn):
         for m in c['markers']:
             i=m['i']-s
             if i<0: continue
-            y=v.High.values[i]*1.0 if m['position']!='belowBar' else v.Low.values[i]
             yc=(v.High.values[i]+v.Low.values[i])/2
             ax.scatter([i],[yc],s=520 if r['tur']!='ortalama' else 260,facecolors=(0.09,0.64,0.29,0.18) if m['color']==T.YUK else (0.86,0.15,0.15,0.18) if m['color']==T.ASA else 'none',edgecolors=m['color'] if m['color']!=T.CIZ else '#E5E7EB',linewidths=1.6)
         for k in c['kutular']:
@@ -37,15 +36,16 @@ def ciz(t,df,R,fn):
 for t in S:
     try: df=X[t][['Open','High','Low','Close','Volume']].dropna(subset=['Close'])
     except Exception: print(t,'veri yok'); sonuc[t]='veri yok'; continue
-    if len(df)<150: print(t,'kısa',len(df)); sonuc[t]=f'kısa {len(df)}'; continue
+    if len(df)<100: print(t,'kısa',len(df)); sonuc[t]=f'kısa {len(df)}'; continue
     A=T.diziler(df); bul={}
     for k in range(0,11):                     # son 10 işlem günündeki her gün için o günkü veriyle tara
         e=len(df)-k; R=T.tara(df.iloc[:e],T.dilim(A,0,e))
         for r in R:
-            if r['ad'] not in bul: r['asof']=str(df.index[e-1].date()); bul[r['ad']]=r
+            r['asof']=str(df.index[e-1].date()); o=bul.get(r['ad'])
+            if o is None or (r['durum']=='kırılım' and o['durum']!='kırılım'): bul[r['ad']]=r      # en yeni; kırılım varsa o
     R=list(bul.values()); sonuc[t]=[dict(ad=r['ad'],durum=r['durum'],gun=str(df.index[r['gun']].date()),asof=r['asof'],seviye=round(r['seviye'],2)) for r in R]
     print(t,sonuc[t])
-    sec=[r for r in R if r['tur'] not in ('ortalama',)] or R
-    cizilen=[r for r in R if r['tur'] in ('ortalama','bosluk')]+[r for r in sec if r['tur'] not in ('ortalama','bosluk')][:1]
+    sec=sorted([r for r in R if r['tur'] not in ('ortalama','bosluk')],key=lambda r:(r['durum']!='kırılım',-r['gun']))
+    cizilen=[r for r in R if r['tur']=='ortalama'][:1]+[r for r in R if r['tur']=='bosluk'][:1]+sec[:1]
     if cizilen: ciz(t,df,cizilen,f'{OUT}/{t}.png')
 json.dump(sonuc,open(f'{OUT}/karsilastir.json','w'),ensure_ascii=False,indent=1)

@@ -2,7 +2,7 @@
 Zamanında bilinen veri: her 5 işlem gününde son 430 mumla ts_formasyon.tara(); olay = son 5 mumda kırılım / temas / yeni boşluk.
 Ölçü: olay günü kapanışından 10/20/40 işlem günü sonraki getiri; aynı hisselerin her 5. gününden alınan temel oranla fark.
 Dönemler: 1990-99, 2000-09, 2010-19, 2020-26 ve SPY 200 üstü/altı. Evren bugünkü izleme+tarama listesi (hayatta kalma yanlılığı; fark ölçüsü bunu kısmen dengeler).
-Çıktı: sinama_abd/sonuc_ts.json, ts_olay.csv.gz"""
+Çıktı: sinama_abd/sonuc_ts.json, ts_olay.csv.gz (sürüm 2: kama/üçgen aday çizgi seçimi, ortalama teması yükselen trendde)"""
 import os, sys, json, time, datetime as dt, concurrent.futures as cf, warnings; warnings.filterwarnings('ignore')
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); ENG = os.path.dirname(HERE); sys.path.insert(0, ENG); sys.path.insert(0, HERE); os.chdir(ENG)

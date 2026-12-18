@@ -68,32 +68,58 @@ def _yay(i, w, y0, h, adim=8):
 
 
 # ---------------------------------------------------------------- kama / üçgen
-def kama_ucgen(A, W=200):
+def _ust_cizgi(H, C, ph, a, n, at):
+    """a çapasından çıkan üst çizgi: b tepesine giden, arada hiçbir tepe ve kapanış çizginin üstünde kalmayan çizgilerden
+    en çok tepeye değeni (eşitlikte en yenisi). Kırılımdan sonraki tepeler çizgiyi dikleştirmesin diye zarf yerine aday tek tek denenir."""
+    en = None
+    for b in ph:
+        if b < a + 15: continue
+        mu = (H[b] - H[a]) / (b - a); ara = ph[(ph > a) & (ph < b)]
+        if len(ara) and np.max(H[ara] - (H[a] + mu * (ara - a))) > 0.1 * at: continue
+        xs = np.arange(a + 1, b)
+        if len(xs) and np.any(C[xs] > H[a] + mu * (xs - a) + 0.1 * at): continue
+        tk = int(np.sum(np.abs(H[ph[ph <= b]] - (H[a] + mu * (ph[ph <= b] - a))) <= 0.35 * at)) + 1
+        if en is None or tk >= en[2]: en = (b, mu, tk)
+    return en
+
+
+def kama_ucgen(A):
+    """Birkaç geriye bakış (200/130/80/50 mum) denenir; geçerli formasyonların en uzunu döner."""
+    for W in (200, 130, 80, 50):
+        try: R = _kama_ucgen(A, W)
+        except Exception: R = []
+        if R: return R
+    return []
+
+
+def _kama_ucgen(A, W):
     H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C); s = max(0, n - W)
-    if n - s < 60: return []
+    if n - s < 45: return []
     at = float(atr[-1])
     if not at > 0: return []
-    a = s + int(np.argmax(H[s:n - 15]))
+    a = s + int(np.argmax(H[s:n - 12]))
     ph = _piv(H, 3, True); ph = ph[(ph > a + 4) & (ph <= n - 4)]
     if len(ph) < 1: return []
-    zu = _zarf(np.r_[a, ph], np.r_[H[a], H[ph]], True)
-    if len(zu) < 2: return []
-    (xa, ya), (xb, yb) = zu[0], zu[1]; mu = (yb - ya) / (xb - xa)
-    if xb - xa < 15: return []
+    u = _ust_cizgi(H, C, ph, a, n, at)
+    if u is None: return []
+    xb, mu, tu = u; xa, ya = a, float(H[a])
     fu = lambda x: ya + mu * (x - xa)
-    pl = _piv(L, 3, False); pl = pl[(pl >= a) & (pl <= n - 4)]
+    sonb = xb + 1                                   # alt çizgi üst çizginin bittiği yere kadar olan diplerden (kırılım sonrası dipler karışmasın)
+    for j in range(xb + 1, n):
+        if C[j] > fu(j) + 0.1 * at: break
+        sonb = j
+    pl = _piv(L, 3, False); pl = pl[(pl >= a) & (pl <= min(n - 4, sonb))]
     if len(pl) < 2: return []
     zl = _zarf(pl, L[pl], False)
     if len(zl) < 2: return []
     k = max(range(len(zl) - 1), key=lambda q: zl[q + 1][0] - zl[q][0])
     (xp, yp), (xq, yq) = zl[k], zl[k + 1]; ml = (yq - yp) / (xq - xp)
-    if xq - xp < 15: return []
+    if xq - xp < 12: return []
     fl = lambda x: yp + ml * (x - xp)
     i0 = max(xa, xp); son = n - 1
     if min(xb, xq) - i0 < 10: return []                               # iki çizgi aynı dönemi kapsamalı
     g0 = fu(i0) - fl(i0); g1 = fu(son) - fl(son)
-    if not (g0 > 2 * at and g1 > 0 and g1 < 0.75 * g0): return []     # daralıyor, tepe noktası henüz geçilmemiş
-    tu = int(np.sum(np.abs(H[ph] - fu(ph)) <= 0.35 * at)) + 1
+    if not (g0 > 2 * at and g1 > 0 and g1 < 0.85 * g0): return []     # daralıyor, tepe noktası henüz geçilmemiş
     tl = int(np.sum(np.abs(L[pl] - fl(pl)) <= 0.35 * at))
     if tu < 2 or tl < 2: return []
     Lb = son - i0; duz = lambda m: abs(m * Lb) < 0.15 * g0
@@ -104,12 +130,11 @@ def kama_ucgen(A, W=200):
     elif mu < 0 < ml: ad, yon = 'Daralan üçgen', 0
     else: return []
     brk = None; by = 0
-    for j in range(max(max(xb, xq) + 1, n - SON), n):
-        if C[j] > fu(j) + 0.1 * at and C[j - 1] <= fu(j - 1) + 0.1 * at: brk, by = j, 1; break
-        if C[j] < fl(j) - 0.1 * at and C[j - 1] >= fl(j - 1) - 0.1 * at: brk, by = j, -1; break
-    if brk is None:
-        if not (fl(son) - 0.1 * at <= C[-1] <= fu(son) + 0.1 * at): return []    # eskiden kırılmış: güncel değil
-        durum, gun = 'oluşuyor', son
+    for j in range(max(xb, xq) + 1, n):
+        if C[j] > fu(j) + 0.1 * at: brk, by = j, 1; break
+        if C[j] < fl(j) - 0.1 * at: brk, by = j, -1; break
+    if brk is not None and brk < n - SON: return []                     # eski kırılım: güncel değil
+    if brk is None: durum, gun = 'oluşuyor', son
     else: durum, gun = 'kırılım', brk
     yon_s = by if brk is not None else yon
     uc = min(son, (brk if brk is not None else son) + 3)
@@ -162,8 +187,9 @@ def fincan(df):
         if brk is not None and brk < n - SON: continue
         if brk is None and p['end'] < n - 15: continue
         eg = p['egri']; kenar = float(p['bp'])
+        dip = min(y for _, y in eg); ku = p.get('kulp') or []
+        if ku and kenar - min(y for _, y in ku) > 0.5 * (kenar - dip): continue      # kulp fincan derinliğinin yarısından derin: fincan sayılmaz
         lines = [dict(p1=(x1 + kay, y1), p2=(x2 + kay, y2), color=CIZ, width=2.2) for (x1, y1), (x2, y2) in zip(eg[:-1], eg[1:])]
-        ku = p.get('kulp') or []
         if len(ku) >= 3:                                      # kulp: iki kısa düz çizgi (kenar → kulp dibi → son nokta)
             dk = min(ku[1:-1] or ku, key=lambda q: q[1])
             for (x1, y1), (x2, y2) in ((ku[0], dk), (dk, ku[-1])):
@@ -228,8 +254,10 @@ def ortalama(A, geri=250):
         if n < 60 or not np.isfinite(M[-1]): continue
         def temas(k):
             m = M[k]
-            return (np.isfinite(m) and np.isfinite(M[k - 20]) and m > M[k - 20] and L[k] <= m * 1.01 and C[k] >= m * 0.995
-                    and np.nanmax(C[max(0, k - 30):k] / M[max(0, k - 30):k]) >= 1.08)
+            if k < 60 or not (np.isfinite(m) and np.isfinite(M[k - 50])): return False
+            ust = C[k - 60:k] > M[k - 60:k]                 # yükselen trendde geri çekilme: son 60 mumun %80'i ortalamanın üstünde
+            return (m > M[k - 20] > M[k - 50] and L[k] <= m * 1.01 and C[k] >= m * 0.995 and ust.mean() >= 0.8
+                    and np.nanmax(C[k - 30:k] / M[k - 30:k]) >= 1.08)
         son = [k for k in range(n - SON, n) if temas(k)]
         if not son: continue
         k = son[-1]
