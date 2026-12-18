@@ -205,11 +205,11 @@ def _fincan_yayi(L, at, x_l, x_r, kenar, dip_x=None):
     sol = [x for x in xs if x <= xc]
     bas = int(np.ceil(a_)) if a_ >= 0 else 0
     for x in reversed(sol):
-        if f(x) > L[x] - 0.05 * at: bas = x + 1; break
+        if f(x) > L[x] + 0.1 * at: bas = x + 1; break
     # sağ uç: veride yay mumların altında kalır; son mumdan sonra kenar seviyesine kadar boş alanda sürer
     son = int(np.floor(b_))
     for x in [x for x in xs if x > xc]:
-        if f(x) > L[x] - 0.05 * at: son = x - 1; break
+        if f(x) > L[x] + 0.1 * at: son = x - 1; break
     X = np.arange(bas, son + 1)
     if len(X) < 3: X = np.arange(max(0, x_l), x_r + 1)
     adim = max(1, len(X) // 60)
