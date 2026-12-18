@@ -93,6 +93,7 @@ def main():
     X = pd.DataFrame(O); X.to_csv(os.path.join(HERE, 'islemler_ts.csv.gz'), index=False)
     Mdf = pd.DataFrame(M) if M else pd.DataFrame(columns=['t', 'gun', 'O60', 'spy200'])
     Mv = MEV.merge(Mdf, on=['t', 'gun'], how='left'); Mv['kaynak'] = 'mevcut'
+    Mv[['t', 'gun', 'hacim', 'O60', 'spy200']].to_csv(os.path.join(HERE, 'islemler_ts_mev.csv.gz'), index=False)
     X = X[X.gun.isin(gun_mev)] if len(X) else X                                   # aynı tarama günleri
     H = pd.concat([Mv[['t', 'gun', 'hacim', 'V1_10', 'V1_40', 'O60', 'spy200', 'kaynak']], X[['t', 'gun', 'hacim', 'V1_10', 'V1_40', 'O60', 'spy200', 'kaynak']]], ignore_index=True)
     H = H.drop_duplicates(['t', 'gun'], keep='first')                             # aynı hisse aynı gün: mevcut kurulum önce
@@ -105,6 +106,11 @@ def main():
     f200 = lambda Y: Y.spy200 == True
     res['iki_ay_odak_ilk1'] = dict(mevcut=ozet(sec(Mo, 'O60', 1, f200), 'O60'), birlikte=ozet(sec(H, 'O60', 1, f200), 'O60'),
                                    formasyon_payi=round(float((sec(H, 'O60', 1, f200).kaynak != 'mevcut').mean()), 3))
+    K3 = ['Düşen kama', 'Alçalan üçgen', 'Daralan üçgen']                       # boşluksuz (2 haftada en iyi seçenek)
+    H3 = H[(H.kaynak == 'mevcut') | H.kaynak.isin(K3)]
+    res['iki_hafta_ilk3_bosluksuz'] = ozet(sec(H3, 'V1_10', 3), 'V1_10')
+    res['iki_ay_odak_ilk1_bosluksuz'] = ozet(sec(H3, 'O60', 1, f200), 'O60')
+    for kn in K3: res['iki_ay_odak_ilk1_' + kn] = ozet(sec(H[(H.kaynak == 'mevcut') | (H.kaynak == kn)], 'O60', 1, f200), 'O60')
     res['iki_ay_40g_ilk3'] = dict(mevcut=ozet(sec(Mo, 'V1_40', 3), 'V1_40'), birlikte=ozet(sec(H, 'V1_40', 3), 'V1_40'))
     json.dump(res, open(os.path.join(HERE, 'sonuc_ts_islem.json'), 'w'), ensure_ascii=False, indent=1)
     print(json.dumps({k: v for k, v in res.items() if k != 'formasyon_hepsi'}, ensure_ascii=False))
