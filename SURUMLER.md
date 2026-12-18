@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 203 · Hedefli Ucuz Opsiyon
+erdem onayı ("Olur yayına koy", 18 Ara): Opsiyon sayfasında ayrı bölüm "ucuz, yüksek riskli, hedefli": yalnız uygulamanın AL verdiği hisselerde, hisse 1. hedefe gelirse en az %70 kazandıran en ucuz call; kaldıraçlı ETF yok, fiyat tavanı yok. Sınanmamış etiketli. Ayrıca maxpain OTM hacmi + Pan-Poteshman'a göre hacim değişkeni (veri toplama). Analizden sonra dolar. Opsiyon bd6eb57.
+
 ## 202 · Süreye Göre Plan
 erdem onayı ("Olur yayınla", 18 Ara 21:55): Para planı mod sonucunda süre ve yıllık beklenti ($) soruluyor, karışım ızgaradan seçiliyor, kayıp kartı gösteriliyor; 3 yıldan kısa sürede ve küçük paylarda endeks fonu. Yeni veri alanı analizden sonra gelir; o zamana kadar eski akış. Portföy aracı e622a3e.
 
