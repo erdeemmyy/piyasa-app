@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 213 · Opsiyon Onarımı
+Elle analizde opsiyon motoru takipteki bir kaydın hissesinde fiyat verisi boş gelince çöktü ve opsiyon sayfası boş kaldı. Düzeltme: boş fiyat serisinde fiyat yok sayılır, takip döngüsünde her kayıt ayrı denenir (hatalı kayıt atlanıp sayılır). Analizden sonra sayfa dolar. Opsiyon 477917b.
+
 ## 212 · Karışık Borsa
 Para planı (erdem 19 Ara 00:18): her piyasa görünümünde (Genel, ABD, BIST, kripto) aynı sayfa; ABD ve BIST hisselerini karışık önerebilir; yeni seçenek "Hangi borsadan hisse? Karışık / Yalnız ABD / Yalnız BIST". BIST görünümünde ABD içeriği yok kuralına Para planı için istisnayı erdem verdi. Portföy aracı 9cc31e9.
 
