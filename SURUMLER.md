@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 206 · Davet Rehberi
+erdem onayı ("Olur", 18 Ara): Üyeler'deki "Paylaş" ile giden davet metni artık kurulum anlatımını içeriyor: linke dokun/adını yaz/Gir, ana ekrana ekleme (Android, iPhone), herkesin kendi ücretsiz Finnhub anahtarını alıp Ayarlar > Canlı fiyat'a eklemesi, davet kodu. Kimsenin anahtarı metne girmez. Üyelik beb9cd3.
+
 ## 205 · Sekmesiz Formasyon
 erdem: "Formasyon taraması açmışsın buna gerek yok … sürekli yeni sekme açmaya gerek yok", "Devam etsin". İşlemler > Formasyonlar alt sekmesi kaldırıldı (kayıtlı görünüm 2 haftaya düşer); grafikteki formasyon çizimleri kalıyor. Bir işlem önerisinde formasyon alanı gelirse gerekçe cümlesinde ve karar kutusunda "Formasyon: … · kırılım …" yazar (Motor ABD sınamasından sonra). Kılavuz güncellendi. Tasarım 1313c19.
 
