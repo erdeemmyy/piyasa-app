@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 212 · Karışık Borsa
+Para planı (erdem 19 Ara 00:18): her piyasa görünümünde (Genel, ABD, BIST, kripto) aynı sayfa; ABD ve BIST hisselerini karışık önerebilir; yeni seçenek "Hangi borsadan hisse? Karışık / Yalnız ABD / Yalnız BIST". BIST görünümünde ABD içeriği yok kuralına Para planı için istisnayı erdem verdi. Portföy aracı 9cc31e9.
+
 ## 211 · Sade Opsiyon
 erdem: "Sil kurallar ve geçmiş sınamayı". Opsiyon sayfasındaki "Kurallar ve geçmiş sınama" bölümü kaldırıldı; uyarı etiketleri yerinde, motor verisi aynen üretiliyor. Takip kuralları kaybolmasın diye kılavuzun Opsiyon bölümünde "Aldıktan sonra" kutusu: +%50'de yarısını sat, +%100'de kalanın yarısını sat, −%30'da isteğe bağlı ek alım, risk puanının anlamı. Opsiyon d8914c8, Tasarım 2778f5d.
 
