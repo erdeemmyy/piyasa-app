@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 202 · Süreye Göre Plan
+erdem onayı ("Olur yayınla", 18 Ara 21:55): Para planı mod sonucunda süre ve yıllık beklenti ($) soruluyor, karışım ızgaradan seçiliyor, kayıp kartı gösteriliyor; 3 yıldan kısa sürede ve küçük paylarda endeks fonu. Yeni veri alanı analizden sonra gelir; o zamana kadar eski akış. Portföy aracı e622a3e.
+
 ## 201 · Zincir İhtimali
 erdem (iki makaleyle "opsiyon kısmını düzenle"): opsiyon önerilerinde "kâr ihtimali" artık doğrudan opsiyon zincirinden (Breeden-Litzenberger; fiyatlar önce arbitrajsız yapılır, Bertsimas-Popescu), zincir yetmezse Black-Scholes. Tanım metni güncellendi. Sentetik zincirde Black-Scholes'tan sapma en çok 0,5 puan. Bir sonraki opsiyon analizinden sonra görünür. Opsiyon d300a39 + 13b7ea7.
 
