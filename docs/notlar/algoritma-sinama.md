@@ -18,3 +18,9 @@
 
 ## Diğer kollara
 - run_all.sh'ye tek satır eklendi (portfoy_araci satırından sonra); başka satıra dokunulmadı.
+
+## 18 Ara: sanal odaklı hesap canlı kurala eşitlendi
+- paper.py 'odakli' hesabı artık kendi yeniden oynatmasını yapmıyor: summary.odak.secilen (abd_liste.odak_isaretle, kol/motor-abd 4894a51) ve o hissenin 2 aylık takip kaydı (odak: 60 gün, hedef x1,5, h1sat:false) ile alır/kapatır; %2 risk, tek işlem en çok %50.
+- summary.odak.acik iken 2 aylık hesap yeni alım yapmaz (seçilmeyenler izleme, takibe girmez); açıkları kapanana kadar izlenir. summary'de odak yoksa eski davranış.
+- Tasarım'a not: "Sanal hesap" sekmesinde 2 aylık hesap bundan sonra alım yapmayabilir; atlanan nedeni "2 aylıkta odaklı kural geçerli: alım odaklı hesapta". Üçüncü hesabın adı aynı ('Odaklı kural (sınama önerisi)').
+- Motor ABD tanımıyla sınama farkı (değiştirilmedi): takipte süre sonu uzatmasında 2. hedef görülünce devam (EMA20) bakılmadan hedefte çıkılıyor; sınamada (oyna4) devam kuralı uzatmada da işliyordu. Etkisi küçük.

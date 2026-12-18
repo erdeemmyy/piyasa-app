@@ -16,10 +16,11 @@ Kurallar (sınamalarla aynı):
 Para hesapları Decimal ile, kuruş (0,01 $) hassasiyetinde, bankacı yuvarlaması (ROUND_HALF_EVEN) ile yapılır.
 Aynı gün iki kez çalışırsa aynı işlem ikinci kez açılmaz (anahtar w|t|sinyal), günlük satır üzerine yazılır.
 
-Üçüncü hesap 'odakli' (18 Ara, sınama önerisi, kullanıcı kararını beklerken yalnız sanal): SPY 200 günlük ortalamanın altındayken
-alım yok; her gün 2 haftalık listeden (günlük mum kurulumları, sınamayla aynı) yalnız 1. AL; işlem başına %2 risk, tek işlem en çok %50;
-çıkış kendi kuralıyla fiyattan yeniden oynatılır: 60 işlem günü, hedefler girişten %50 daha uzak, 1. hedefte yarı satış yok,
-2. hedefte kapanış EMA20 üstündeyse stop 1. hedefe + 2 ATR izleyen stop, süre sonunda kârdaysa stop girişe ve 60 gün uzatma.
+Üçüncü hesap 'odakli' (18 Ara, erdem kartta "Hemen uygulamaya al"): canlıdaki 2 aylık odaklı kuralın birebir aynısı.
+Seçim motorda (abd_liste.odak_isaretle): SPY 200 günlük ortalamanın altındayken alım yok; 3 işlem gününde bir (ankor 15 Ara)
+2 aylık listeden hacim sırasında 1. kurulum; summary.odak.secilen. Hesap o hissenin takip kaydı AL verdiği gün alır.
+Çıkış takip kaydından: 60 işlem günü, hedefler x1,5, 1. hedefte yarı satış yok. İşlem başına %2 risk, tek işlem en çok %50.
+Odaklı kural yayındayken 2 aylık hesap yeni alım yapmaz (seçilmeyen kurulumlar izlemedir, takibe girmez); açıkları kapanana kadar izlenir.
 
 Çalıştırma: python paper.py ../docs/data YYYY-AA-GG   (app_build.py'den sonra; takip.json ve summary.json güncel olmalı)
 Kayıt: engine/paper.json (depoda kalıcı). Uygulamaya: docs/data/paper.json (özet)."""
@@ -31,7 +32,7 @@ DOSYA = os.environ.get('PAPER_DOSYA') or os.path.join(HERE, 'paper.json')
 TAKIP = os.path.join(HERE, 'takip.json')
 PENCERE = ('haftalik', 'aylik')
 AD = {'haftalik': '2 haftalık', 'aylik': '2 aylık', 'odakli': 'Odaklı kural (sınama önerisi)'}
-OD = dict(kaynak='haftalik', n=1, gun=60, hedef_kat=Decimal('1.5'), risk=Decimal('0.02'), maks_pay=Decimal('0.50'))
+OD = dict(kaynak='aylik', n=1, risk=Decimal('0.02'), maks_pay=Decimal('0.50'))   # 60 gün, hedef x1,5, yarı satış yok: takip kaydında (abd_liste.odak_isaretle)
 SERMAYE0 = Decimal('100000.00')
 RISK = Decimal('0.01')          # işlem başına hesap değerinin %1'i
 MAKS_PAY = Decimal('0.25')      # tek işlem en çok hesabın %25'i
@@ -115,107 +116,82 @@ def hesap_degeri(H):
     return v
 
 
-def oynat(dd, giris_t, g, st, t1, t2):
-    """Odaklı kuralın çıkışı, sinyal kapanışında alımdan sonra gelen günlük mumlarla (sinama: oyna4 n=60, hedef x1,5, yarı satış yok).
-    Döner: (kapandi, cikis_fiyati, cikis_tarihi, son_kapanis). Fiyatlar float (yalnız karşılaştırma); para hesabı çağıranda Decimal."""
-    b = dd[dd.index > giris_t]
-    if not len(b):
-        return False, None, None, None
-    O, H, L, C = b.Open.values, b.High.values, b.Low.values, b.Close.values; E20 = b.EMA20.values; A = b.ATR.values
-    n = OD['gun']; son = n; iz = False; uz = False; i = 0
-    while i < min(son, len(C)):
-        o, h, l, c = O[i], H[i], L[i], C[i]
-        if o <= st: return True, float(o), str(b.index[i].date()), float(c)
-        if l <= st: return True, float(st), str(b.index[i].date()), float(c)
-        if not iz and h >= t2:
-            if c > E20[i]: iz = True; st = max(st, t1); son = max(son, i + 1 + n)
-            else: return True, float(t2), str(b.index[i].date()), float(c)
-        if iz: st = max(st, c - 2 * A[i])
-        i += 1
-        if i == son and i < len(C):
-            cb = C[i - 1]
-            if iz: return True, float(cb), str(b.index[i - 1].date()), float(cb)
-            if cb > g and not uz: uz = True; st = max(st, g); son = i + n; continue
-            return True, float(cb), str(b.index[i - 1].date()), float(cb)
-    return False, None, None, float(C[-1])
-
-
-def guncelle_odakli(P, kay, TR, D, CUT):
-    if D is None:
-        return
-    try:
-        import pandas as pd
-        import trade_engine as TE
-    except Exception as e:
-        print('odaklı hesap atlandı', type(e).__name__); return
+def guncelle_odakli(P, kay, odak, CUT, spy=None):
+    """Odaklı kural hesabı: canlıdaki kuralın birebir aynısı (abd_liste.odak_isaretle, kol/motor-abd 4894a51).
+    Kaynak 2 aylık liste; seçilen hisse summary.odak.secilen (SPY 200 üstünde, 3 işlem gününde bir seçim günü, hacim sırasında 1.).
+    Sonuç takip.json'daki aynı kayıttan (odak kaydı: 60 gün, hedef x1,5, yarı satış yok). Boyut %2 risk, tek işlem en çok %50."""
     H = P['hesap'].setdefault('odakli', bos_hesap())
-    ind = {}
-    def dd_(t):
-        if t not in ind:
-            x = D.get(t)
-            ind[t] = TE.ind(x[x.index < CUT]) if x is not None and len(x) > 60 else None
-        return ind[t]
-    kalan = []
-    for p in H['pozisyon']:
-        dd = dd_(p['t'])
-        if dd is None:
-            kalan.append(p); continue
-        kap, cik, ct, son = oynat(dd, pd.Timestamp(p['giris_t']), float(p['giris']), float(p['stop']), float(p['t1']), float(p['t2']))
-        q = Decimal(p['adet']); g = Decimal(p['giris'])
-        if kap:
-            cikd = dec(round(cik, 4)); brut = q * (cikd - g); mal = para(q * cikd * MALIYET)
-            H['nakit'] = str(para(Decimal(H['nakit']) + q * g + brut - mal))
-            risk1 = g - Decimal(p['stop'])
-            H['kapanan'].append(dict(id=p['id'], t=p['t'], alim_t=p.get('alim_t'), giris_t=p['giris_t'], cikis_t=ct, giris=p['giris'], cikis=str(cikd), adet=p['adet'],
-                                     risk=p['risk'], net=str(para(brut - mal - Decimal(p['giris_maliyet']))), R=(float(round((cikd - g) / risk1, 2)) if risk1 > 0 else None), durum='kapandi'))
-            continue
-        if son is not None:
-            sd = dec(round(son, 4)); p['son'] = str(sd); p['deger'] = str(para(q * sd))
-            risk1 = g - Decimal(p['stop']); p['anlik_R'] = float(round((sd - g) / risk1, 2)) if risk1 > 0 else None
-        kalan.append(p)
-    H['pozisyon'] = kalan
-    # piyasa filtresi: SPY 200 günlük ortalamanın üstünde mi (son tamamlanmış gün)
-    spy_ok = False
-    try:
-        s = D['SPY'].Close.dropna(); s = s[s.index < CUT]; spy_ok = bool(s.iloc[-1] > s.iloc[-200:].mean()) if len(s) >= 200 else False
-    except Exception:
-        spy_ok = False
-    alinan = sum(1 for p in H['pozisyon'] if p.get('alim_t') == CUT) + sum(1 for c in H['kapanan'] if c.get('alim_t') == CUT)
-    if spy_ok and alinan < OD['n']:
+    takip_guncelle(H, kay)
+    sec = (odak or {}).get('secilen')
+    if not (odak or {}).get('acik'):
+        H['atlanan'].append(dict(id='-', t=CUT, neden='odaklı kural henüz yayında değil')); sec = None
+    elif not sec:
+        neden = ('SPY 200 günlük ortalamanın altında' if odak.get('spy200') is False else
+                 'seçim günü değil (sıradaki: %s)' % odak.get('sonraki_secim') if not odak.get('secim_gunu') else 'uygun kurulum yok')
+        H['atlanan'].append(dict(id='-', t=CUT, neden=neden))
+    if sec:
         acik_id = {p['id'] for p in H['pozisyon']} | {c['id'] for c in H['kapanan']}
-        w = OD['kaynak']; sira = {x['t']: i for i, x in enumerate((TR.get(w) or {}).get('long', []))}
-        aday = [k for k in kay if k['w'] == w and k.get('side') == 'LONG' and not k.get('arsiv') and k.get('yeni_tetik')
-                and k.get('giris_t') == k.get('son_t') and k.get('R') is None and ('odakli|' + anahtar(k)) not in acik_id and k['t'] in sira]
-        aday.sort(key=lambda k: sira[k['t']])
-        for k in aday[:1]:
-            g = dec(k.get('giris')); st = dec(k.get('stop')); t1 = dec(k.get('t1')); t2 = dec(k.get('t2'))
-            if None in (g, st, t1, t2) or g <= 0 or st >= g:
-                H['atlanan'].append(dict(id=anahtar(k), t=CUT, neden='giriş/stop geçersiz')); continue
-            t1 = g + OD['hedef_kat'] * (t1 - g); t2 = g + OD['hedef_kat'] * (t2 - g)
-            deger = hesap_degeri(H)
-            adet = min((para(deger * OD['risk']) / (g - st)).to_integral_value(rounding=ROUND_FLOOR), ((deger * OD['maks_pay']) / g).to_integral_value(rounding=ROUND_FLOOR))
-            tutar = para(adet * g); mal = para(tutar * MALIYET)
-            if adet < 1 or tutar + mal > Decimal(H['nakit']):
-                H['atlanan'].append(dict(id=anahtar(k), t=CUT, neden='nakit yetmedi' if adet >= 1 else 'adet < 1')); continue
-            H['nakit'] = str(para(Decimal(H['nakit']) - tutar - mal))
-            H['pozisyon'].append(dict(id='odakli|' + anahtar(k), t=k['t'], alim_t=CUT, giris_t=k.get('giris_t'), giris=str(g), stop=str(st), t1=str(para(t1)), t2=str(para(t2)),
-                                      adet=int(adet), risk=str(para(adet * (g - st))), giris_maliyet=str(mal), deger=str(tutar), son=str(g), durum='acik'))
-    elif not spy_ok:
-        H['atlanan'].append(dict(id='-', t=CUT, neden='SPY 200 günlük ortalamanın altında: yeni alım yok'))
+        aday = [k for k in kay if k['w'] == OD['kaynak'] and k['t'] == sec and k.get('odak') and k.get('side') == 'LONG' and not k.get('arsiv')
+                and k.get('yeni_tetik') and k.get('R') is None and anahtar(k) not in acik_id]
+        if not aday and not any(i.split('|')[:2] == [OD['kaynak'], sec] for i in acik_id):
+            H['atlanan'].append(dict(id=sec, t=CUT, neden='seçilen hissenin takip kaydı bugün AL vermedi'))
+        for k in aday[:OD['n']]:
+            al(H, k, CUT, OD['risk'], OD['maks_pay'])
     H['atlanan'] = H['atlanan'][-200:]
     deger = para(hesap_degeri(H))
-    H['gunluk'] = [g_ for g_ in H['gunluk'] if g_['t'] != CUT] + [dict(t=CUT, deger=str(deger), acik=len(H['pozisyon']), spy=P['hesap']['haftalik']['gunluk'][-1].get('spy') if P['hesap']['haftalik']['gunluk'] else None)]
+    H['gunluk'] = [g_ for g_ in H['gunluk'] if g_['t'] != CUT] + [dict(t=CUT, deger=str(deger), acik=len(H['pozisyon']), spy=spy)]
 
 
-def guncelle(OUT, CUT, spy=None, D=None):
+def takip_guncelle(H, kay):
+    """Açık pozisyonları takip.json kaydına göre değerle / kapat (1. hedefte yarı satış yalnız kayıt h1sat ise)."""
+    T = {anahtar(k): k for k in kay}
+    kalan = []
+    for p in H['pozisyon']:
+        k = T.get(p['id'])
+        if k is None:
+            kalan.append(p); continue
+        son = dec(k.get('son')); cik = dec(k.get('cikis')); t1 = dec(k.get('t1')); h1 = bool(k.get('h1')) and k.get('h1sat', True)
+        q = Decimal(p['adet'])
+        if k.get('R') is not None and cik is not None:
+            brut = pnl(p, cik, h1, t1); mal = para(q * cik * MALIYET)
+            H['nakit'] = str(para(Decimal(H['nakit']) + q * Decimal(p['giris']) + brut - mal))
+            H['kapanan'].append(dict(id=p['id'], t=p['t'], alim_t=p.get('alim_t'), giris_t=p['giris_t'], cikis_t=k.get('cikis_t'), giris=p['giris'], cikis=str(cik),
+                                     adet=p['adet'], risk=p['risk'], net=str(para(brut - mal - Decimal(p['giris_maliyet']))), R=k.get('R'), durum=k.get('durum')))
+            continue
+        if son is not None:
+            p['son'] = str(son); p['deger'] = str(para(q * Decimal(p['giris']) + pnl(p, son, h1, t1))); p['anlik_R'] = k.get('anlik')
+        p['durum'] = k.get('durum'); kalan.append(p)
+    H['pozisyon'] = kalan
+
+
+def al(H, k, CUT, risk_oran, maks_pay):
+    g = dec(k.get('giris')); st = dec(k.get('stop'))
+    if g is None or st is None or g <= 0 or st >= g:
+        H['atlanan'].append(dict(id=anahtar(k), t=CUT, neden='giriş/stop geçersiz')); return False
+    deger = hesap_degeri(H)
+    if deger <= 0:
+        H['atlanan'].append(dict(id=anahtar(k), t=CUT, neden='hesap değeri sıfır')); return False
+    adet = min((para(deger * risk_oran) / (g - st)).to_integral_value(rounding=ROUND_FLOOR), ((deger * maks_pay) / g).to_integral_value(rounding=ROUND_FLOOR))
+    tutar = para(adet * g); mal = para(tutar * MALIYET)
+    if adet < 1 or tutar + mal > Decimal(H['nakit']):
+        H['atlanan'].append(dict(id=anahtar(k), t=CUT, neden='nakit yetmedi' if adet >= 1 else 'adet < 1')); return False
+    H['nakit'] = str(para(Decimal(H['nakit']) - tutar - mal))
+    son = dec(k.get('son')) or g
+    H['pozisyon'].append(dict(id=anahtar(k), t=k['t'], alim_t=CUT, giris_t=k.get('giris_t'), giris=str(g), stop=str(st), t1=k.get('t1'), t2=k.get('t2'),
+                              adet=int(adet), risk=str(para(adet * (g - st))), giris_maliyet=str(mal), deger=str(para(adet * son)), son=str(son), durum=k.get('durum')))
+    return True
+
+
+def guncelle(OUT, CUT, spy=None):
     with open(TAKIP) as f:
         kay = json.load(f).get('kayit', [])
-    T = {anahtar(k): k for k in kay}
     try:
         with open(os.path.join(OUT, 'summary.json')) as f:
-            TR = json.load(f).get('trades', {})
+            S = json.load(f)
     except (OSError, json.JSONDecodeError):
-        TR = {}
+        S = {}
+    TR = S.get('trades', {}) or {}
+    odak = S.get('odak') if isinstance(S.get('odak'), dict) else None
     if os.path.abspath(os.path.join(OUT, 'paper.json')) == os.path.abspath(DOSYA):
         raise SystemExit('defter dosyası ile uygulama özeti aynı yolda olamaz')
     P = yukle() or yeni_hesap(CUT)
@@ -224,66 +200,33 @@ def guncelle(OUT, CUT, spy=None, D=None):
 
     for w in PENCERE:
         H = P['hesap'][w]
-        # 1) açık pozisyonları takip kaydına göre güncelle / kapat
-        kalan = []
-        for p in H['pozisyon']:
-            k = T.get(p['id'])
-            if k is None:                       # takip.json son 800 kaydı tutar; kayıt düştüyse son değerlemeyle kalır
-                kalan.append(p); continue
-            son = dec(k.get('son')); cik = dec(k.get('cikis')); t1 = dec(k.get('t1')); h1 = bool(k.get('h1'))
-            if k.get('R') is not None and cik is not None:
-                brut = pnl(p, cik, h1, t1)
-                q = Decimal(p['adet'])
-                mal = para(q * cik * MALIYET)
-                H['nakit'] = str(para(Decimal(H['nakit']) + q * Decimal(p['giris']) + brut - mal))
-                net = para(brut - mal - Decimal(p['giris_maliyet']))
-                H['kapanan'].append(dict(id=p['id'], t=p['t'], alim_t=p.get('alim_t'), giris_t=p['giris_t'], cikis_t=k.get('cikis_t'), giris=p['giris'], cikis=str(cik),
-                                         adet=p['adet'], risk=p['risk'], net=str(net), R=k.get('R'), durum=k.get('durum')))
-                continue
-            if son is not None:
-                p['son'] = str(son)
-                p['deger'] = str(para(Decimal(p['adet']) * Decimal(p['giris']) + pnl(p, son, h1, t1)))
-                p['anlik_R'] = k.get('anlik')
-            p['durum'] = k.get('durum')
-            kalan.append(p)
-        H['pozisyon'] = kalan
-
-        # 2) bugünün AL'ları: liste sırasıyla ilk GUNLUK_N
-        acik_id = {p['id'] for p in H['pozisyon']} | {c['id'] for c in H['kapanan']}
-        sira = {s['t']: i for i, s in enumerate((TR.get(w) or {}).get('long', []))}
-        aday = [k for k in kay if k['w'] == w and k.get('side') == 'LONG' and not k.get('arsiv') and k.get('yeni_tetik')
-                and k.get('giris_t') == k.get('son_t') and k.get('R') is None and anahtar(k) not in acik_id and k['t'] in sira]
-        aday.sort(key=lambda k: sira[k['t']])
-        alinan_bugun = sum(1 for p in H['pozisyon'] if p.get('alim_t') == CUT) + sum(1 for c in H['kapanan'] if c.get('alim_t') == CUT)
-        for k in aday:
-            if alinan_bugun >= GUNLUK_N:
-                break
-            g = dec(k.get('giris')); st = dec(k.get('stop'))
-            if g is None or st is None or g <= 0 or st >= g:
-                H['atlanan'].append(dict(id=anahtar(k), t=CUT, neden='giriş/stop geçersiz')); continue
-            deger = hesap_degeri(H)
-            if deger <= 0:
-                H['atlanan'].append(dict(id=anahtar(k), t=CUT, neden='hesap değeri sıfır')); break
-            risk = para(deger * RISK)
-            adet = (risk / (g - st)).to_integral_value(rounding=ROUND_FLOOR)
-            ust = ((deger * MAKS_PAY) / g).to_integral_value(rounding=ROUND_FLOOR)
-            adet = min(adet, ust)
-            tutar = para(adet * g); mal = para(tutar * MALIYET)
-            if adet < 1 or tutar + mal > Decimal(H['nakit']):
-                H['atlanan'].append(dict(id=anahtar(k), t=CUT, neden='nakit yetmedi' if adet >= 1 else 'adet < 1')); continue
-            H['nakit'] = str(para(Decimal(H['nakit']) - tutar - mal))
-            # değer: alış tutarı nakitten düşüldü; pozisyon son kapanışla değerlenir (giriş bugünkü kapanışsa ikisi aynı)
-            H['pozisyon'].append(dict(id=anahtar(k), t=k['t'], alim_t=CUT, giris_t=k.get('giris_t'), giris=str(g), stop=str(st), t1=k.get('t1'), t2=k.get('t2'),
-                                      adet=int(adet), risk=str(para(adet * (g - st))), giris_maliyet=str(mal), deger=str(para(adet * (dec(k.get('son')) or g))), son=str(dec(k.get('son')) or g), durum=k.get('durum')))
-            alinan_bugun += 1
+        takip_guncelle(H, kay)                  # 1) açık pozisyonlar takip kaydına göre değerlenir / kapanır
+        # 2) bugünün AL'ları: liste sırasıyla ilk GUNLUK_N. 2 aylık listede odaklı kural yayındaysa seçilmeyenler 'izleme'dir,
+        #    takibe alınmaz; tek AL odaklı hesabın işidir, bu hesap yeni alım yapmaz (açıkları kapanana kadar izlenir).
+        if w == 'aylik' and odak and odak.get('acik'):
+            if not any(a_.get('t') == CUT for a_ in H['atlanan']):
+                H['atlanan'].append(dict(id='-', t=CUT, neden='2 aylıkta odaklı kural geçerli: alım odaklı hesapta'))
+        else:
+            acik_id = {p['id'] for p in H['pozisyon']} | {c['id'] for c in H['kapanan']}
+            sira = {s_['t']: i for i, s_ in enumerate((TR.get(w) or {}).get('long', []))}
+            aday = [k for k in kay if k['w'] == w and k.get('side') == 'LONG' and not k.get('arsiv') and k.get('yeni_tetik') and not k.get('odak')
+                    and k.get('giris_t') == k.get('son_t') and k.get('R') is None and anahtar(k) not in acik_id and k['t'] in sira]
+            aday.sort(key=lambda k: sira[k['t']])
+            alinan_bugun = sum(1 for p in H['pozisyon'] if p.get('alim_t') == CUT) + sum(1 for c in H['kapanan'] if c.get('alim_t') == CUT)
+            for k in aday:
+                if alinan_bugun >= GUNLUK_N:
+                    break
+                if al(H, k, CUT, RISK, MAKS_PAY):
+                    alinan_bugun += 1
+                elif H['atlanan'] and H['atlanan'][-1].get('neden') == 'hesap değeri sıfır':
+                    break
         H['atlanan'] = H['atlanan'][-200:]
-
         # 3) günlük satır (aynı gün tekrar çalışırsa üzerine yazılır)
         deger = para(hesap_degeri(H))
         H['gunluk'] = [g_ for g_ in H['gunluk'] if g_['t'] != CUT] + [dict(t=CUT, deger=str(deger), acik=len(H['pozisyon']), spy=spy)]
     try:
-        guncelle_odakli(P, kay, TR, D, CUT)
-    except Exception as e:   # odaklı hesap sanal deneme; hatası ana defterleri durdurmasın
+        guncelle_odakli(P, kay, odak, CUT, spy)
+    except Exception as e:   # odaklı hesabın hatası ana defterleri durdurmasın
         print('odaklı hesap güncellenemedi', type(e).__name__, e)
     yaz_atomik(DOSYA, P)
     return P
@@ -311,7 +254,7 @@ def ozet(P):
 if __name__ == '__main__':
     OUT = sys.argv[1] if len(sys.argv) > 1 else '../docs/data'
     CUT = sys.argv[2] if len(sys.argv) > 2 else str(dt.date.today())
-    spy = None; D = None
+    spy = None
     try:
         import pandas as pd
         D = pd.read_pickle(os.path.join(HERE, 'wl_daily.pkl'))
@@ -319,7 +262,7 @@ if __name__ == '__main__':
         spy = round(float(s.iloc[-1]), 4) if len(s) else None
     except Exception as e:
         print('SPY okunamadı', type(e).__name__)
-    P = guncelle(OUT, CUT, spy, D)
+    P = guncelle(OUT, CUT, spy)
     yaz_atomik(os.path.join(OUT, 'paper.json'), ozet(P))
     for w, o in ozet(P)['pencere'].items():
         print(w, 'değer', o['deger'], 'getiri %', o['getiri_yuzde'], 'açık', len(o['acik']), 'kapanan', o['kapanan'])
