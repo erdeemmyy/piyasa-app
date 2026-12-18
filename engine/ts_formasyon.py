@@ -191,18 +191,15 @@ def bayrak(df):
 
 # ---------------------------------------------------------------- fincan–kulp / çanak
 def _fincan_yayi(L, at, x_l, x_r, kenar, dip_x=None):
-    """Sol kenardan sağ kenara fiyatın ALTINDAN geçen tek, simetrik, yuvarlak yay (TrendSpider tarzı).
-    Merkez dip bölgesinin ortası; yay mumlara yapışmaz, en düşük dibin biraz altından geçer; hiçbir dip yayın altında kalmaz."""
-    seg = L[x_l:x_r + 1]; lo = float(seg.min()); der = max(kenar - lo, 1e-9)
-    alt = np.nonzero(seg <= lo + 0.25 * der)[0] + x_l
-    xc = float(dip_x if dip_x is not None else (alt.min() + alt.max()) / 2.0)
-    w = max(xc - x_l, x_r - xc, 1.0)
-    y0 = lo - max(0.10 * der, 0.5 * at); xs = np.arange(x_l, x_r + 1)
-    # parabol (üs 2): genişlik, hiçbir dip yayın altında kalmayacak en küçük değer; yay sol kenarın soluna taşabilir (TrendSpider gibi)
-    oran = (kenar - y0) / np.maximum(L[xs] - y0, 1e-9)
-    w = max(float(np.max(np.abs(xs - xc) * np.sqrt(np.maximum(oran, 0)))), xc - x_l, 1.0)
-    xs = np.arange(max(0, int(np.floor(xc - w))), min(len(L) - 1, int(np.ceil(xc + w))) + 1)
-    xs = xs[xs <= x_r + max(2, int(0.08 * (x_r - x_l)))]; xs = xs[xs <= len(L) - 1]
+    """Sol kenardan sağ kenara fiyatın ALTINDAN geçen tek, simetrik, yuvarlak yay (TrendSpider tarzı parabol).
+    Yayın iki ucu kenar seviyesinde, kenarlardan biraz dışarıda; ortası iki kenarın ortası (fiyat dibine göre değil);
+    derinlik hiçbir dip yayın altında kalmayacak kadar."""
+    e = max(2.0, 0.1 * (x_r - x_l)); a_, b_ = x_l - e, x_r + e
+    xc = (a_ + b_) / 2.0; w = (b_ - a_) / 2.0
+    xs = np.arange(x_l, x_r + 1); u2 = ((xs - xc) / w) ** 2
+    lo = float(L[xs].min()); der = max(kenar - lo, 1e-9)
+    y0 = min(lo - max(0.06 * der, 0.3 * at), float(np.min((L[xs] - 0.05 * at - kenar * u2) / (1 - u2))))
+    xs = np.arange(max(0, int(np.ceil(a_))), min(len(L) - 1, int(np.floor(b_))) + 1)
     y = y0 + (kenar - y0) * ((xs - xc) / w) ** 2
     adim = max(1, len(xs) // 60)
     pts = [(int(x), float(v)) for x, v in zip(xs[::adim], y[::adim])]
