@@ -8,6 +8,8 @@
   - Hacim sırası ezber değil (yürüyen ileri seçimle aynı). Eski puan (beklenti) ters çalışıyor. Listedeki 3. hisse zayıf.
 - Kâğıt üzerinde işlem: engine/paper.py (+ run_all.sh satırı, paper.json git add listesinde). İki sanal hesap 100.000 $, günde ilk 3 AL, %1 risk, takip.json sonucuyla.
 
+- 18 Ara ikinci tur (erdem: "yıllık %50'ye çıkar, değiştirmeden haber ver"): 192 kural birleşimi, 1993-2009'da seç / 2010-2026'da dene. En iyisi "odaklı kural" (SPY<200'de alım yok, her taramada yalnız 1. hisse, 60 gün, hedef x1,5, yarı satış yok, %2 risk): yıllık %27,7 / düşüş −%32 (görmediği dönemde %26,6). %50 bulunamadı; risk artırma, endeks shortu, hisse shortu, kaldıraçlı endeks kötüleştirdi. Rapor eki: algoritma-sinama/rapor.md. Uygulamaya ALINMADI; paper.py'de üçüncü sanal hesap 'odakli' olarak izleniyor (SPY 200 altında olduğu sürece alım yapmaz).
+
 ## Bekleyen
 - Koordinatör: dalı main'e birleştir (paper.py + run_all.sh).
 - Tasarım: docs/data/paper.json'u gösteren bölüm (hesap değeri, açık pozisyonlar, son kapananlar, SPY karşılaştırması).
