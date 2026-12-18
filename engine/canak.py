@@ -96,7 +96,7 @@ def bul(df,tf=None):
         kulp=None
         if fk:
             x2=brk if brk is not None else p['kulp_bitis']; y2=kenar if brk is not None else float(C[p['kulp_bitis']])
-            lo=df['Low'].values; j0=int(p['sag']); x2=int(x2)
+            j0=int(p['sag']); x2=int(x2)
             gd=np.minimum(df['Open'].values,df['Close'].values)   # kulp: fiyatın kendi yolunu izler (gövde dipleri, 3 mum ortalaması), kenardan kırılıma
             kulp=[(j0,kenar)]+[(x,float(np.mean(gd[max(j0+1,x-1):x+2]))) for x in range(j0+1,x2)]+[(x2,float(y2))]
         u=p['u']
