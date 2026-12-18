@@ -120,3 +120,42 @@ def risk_etiketi(s_,src,rk,t):
         if lev is not None and lev<0: ned.append('ters ETF: dayanakta düşüşe oynar')
     if rk: sev+=1; ned.append(str(rk))
     return dict(risk_seviye=RISK_AD[min(sev,3)],risk_sev=min(sev,3),risk_neden=' · '.join(ned),stop_yuzde=round(stp,2))
+
+# --- 2 aylık odaklı kural (Algoritma sınama kolu, /mnt/project-files/algoritma-sinama/rapor.md "Ek"; erdem kartı "Hemen uygulamaya al", 18 Ara 2026) ---
+# 1993-2026, günlük mum kurulumları: SPY 200 günlük ortalamanın altında yeni AL yok; günün hacim sırasında yalnız 1. kurulum; 60 işlem günü,
+# hedefler girişten 1,5 kat uzak, 1. hedefte yarı satış yok (hedefte devam, süre sonu uzatma aynı); işlem başına %2 risk, tek işlem en çok %50.
+# Portföy sınaması: yıllık %27,7 / en büyük düşüş −%32 (1993-2009 %28,9, görmediği 2010-2026 %26,6); 300 alternatif geçmişin ortası %20,6 / −%45.
+# Batan şirketler veride yok: gerçek getiri büyük olasılıkla ~%20 dolayı. Liste yine görünür; AL yalnız seçilen tek kurulumda, diğerleri İZLEME.
+ODAK=True; ODAK_N=60; ODAK_TK=1.5; ODAK_RISK=0.02; ODAK_MAXPAY=0.5
+ODAK_TEST=dict(yillik=27.7,dusus=-32,y1993_2009=28.9,y2010_2026=26.6,mc_orta=20.6,mc_dusus=-45,secim='3 işlem gününde bir',kaynak='1993-2026, 564 hisse, portföy: işlem başına %2 risk, tek işlem en çok %50')
+ODAK_NOT=' · 2 aylık odaklı kural: günün en hacimli kırılımı, 60 işlem günü, hedefler 1,5 kat uzak, 1. hedefte satış yok; işlem başına hesabın %2’si risk, tek işlem en çok %50'
+ODAK_ANKOR='2026-12-15'   # seçim günleri: bu günden itibaren 3 işlem gününde bir (sınamayla aynı sıklık)
+def odak_gunu(cut):
+    """cut (analiz günü) seçim günü mü; değilse sıradaki seçim günü. Sınama (odak_sinama.py, 18 Ara): her gün seçmek aynı getiride
+    en büyük düşüşü −%30'dan −%55'e çıkarıyor (nakit hep son sinyallere bağlanıyor); 3 günde bir seçim sınanan kural."""
+    import numpy as np
+    k=int(np.busday_count(ODAK_ANKOR,cut))%3
+    return k==0, str(np.busday_offset(np.datetime64(cut,'D'),(3-k)%3,roll='forward'))
+def odak_isaretle(TR,rej,cut=None):
+    """2 aylık listede AL yalnız günün hacim sırasındaki 1. hisse kurulumuna (SPY 200 üstündeyken); hedefleri 1,5 kat uzatır, diğerlerini İZLEME yapar.
+    Döner: seçilen sembol ya da None."""
+    d=TR.get('aylik') or {}
+    if not ODAK or not d: return None
+    ust=(rej or {}).get('spy200') is not False
+    hepsi=[s_ for k in ('long','risk','etf','short') for s_ in (d.get(k) or [])]
+    aday=[s_ for k in ('long','risk') for s_ in (d.get(k) or []) if s_.get('side')=='LONG' and s_.get('src') in ('izleme','tarama')
+          and not s_.get('pending') and s_.get('type')!='Tetik bekliyor']
+    gun,sonraki=odak_gunu(cut) if cut else (True,None)
+    sec=max(aday,key=sira_anahtar) if (aday and ust and gun) else None
+    for s_ in hepsi:
+        if s_.get('t1') is not None and s_.get('t2') is not None and 't1_0' not in s_:
+            g=s_['entry']; s_['t1_0'],s_['t2_0']=s_['t1'],s_['t2']; s_['t1']=float(g+ODAK_TK*(s_['t1']-g)); s_['t2']=float(g+ODAK_TK*(s_['t2']-g))
+            s_['tp']=abs(s_['t2']/g-1)
+        s_['odak']=s_ is sec; s_['izleme']=s_ is not sec; s_['h1sat']=False; s_['sure_gun']=ODAK_N
+        if s_ is sec: s_['why']=s_.get('why','')+ODAK_NOT
+        else:
+            s_['izleme_neden']=('SPY 200 günlük ortalamanın altında: odaklı kuralda yeni AL yok' if not ust else
+                               'odaklı kural 3 işlem gününde bir seçer; sıradaki seçim '+str(sonraki)+' kapanışında' if not gun else
+                               'odaklı kural günün yalnız en hacimli 1. kırılımını alır'+('' if s_ in aday else ' (ETF, tetik bekleyen ve açığa satış kurulumları dışarıda)'))
+    return sec['t'] if sec else None
+def sira_anahtar(s_): return ((s_.get('hacim_kat') or 0),s_.get('rr',0))

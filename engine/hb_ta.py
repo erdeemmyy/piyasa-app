@@ -221,7 +221,9 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
         else:
             dist=(c/tl['now']-1)*100
             v='doğrulanmış' if nt>=3 else 'doğrulama için 3. temas bekleniyor'
-            if U: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgiye geri çekilme alım fırsatı; stop çizginin biraz altı. Fiyat çizginin %{dist:.1f} üstünde.")
+            if U and dist<0: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Fiyat çizginin %{abs(dist):.1f} altında kapandı: çizgi aşağı kırılıyor (teyit için kapanışların altında kalması gerekir).")
+            elif U: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgiye geri çekilme alım fırsatı; stop çizginin biraz altı. Fiyat çizginin %{dist:.1f} üstünde.")
+            elif dist>0: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Fiyat çizginin %{dist:.1f} üstünde kapandı: çizgi yukarı kırılıyor (teyit için kapanışların üstünde kalması gerekir).")   # Motor-ABD 17 Ara: fiyat çizginin üstündeyken "açığa satış fırsatı" demesin (IRDM çelişkisi)
             else: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgiye tepki yükselişi açığa satış fırsatı; stop çizginin biraz üstü. Fiyat çizginin %{abs(dist):.1f} altında.")
             if U and abs(c-tl['now'])<=0.8*atr:
                 mk.append(dict(time=d(n-1),position='belowBar',shape='arrowUp',color=col,text='Alım fırsatı'))

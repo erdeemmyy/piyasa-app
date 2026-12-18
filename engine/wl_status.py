@@ -1,4 +1,5 @@
-"""Anlık fiyata göre net aksiyon: (AKSİYON, açıklama, renk)"""
+"""Anlık fiyata göre net aksiyon: (AKSİYON, açıklama, renk)
+H1'de yarı satış, stop yerinde kalır (sinama_abd/stop_sinama.py 15 Ara 2026: H1'de stopu girişe çekmek 1990-2026'da aylık +0,153 → +0,141R, kısa vadede fark yok)."""
 import pandas as pd, numpy as np
 G='#15803D'; R_='#B91C1C'; O='#B45309'; B='#1D4ED8'; Gr='#546E7A'
 f2=lambda v: f'{v:,.2f}'.replace(',','X').replace('.',',').replace('X','.')
@@ -8,7 +9,7 @@ def swing(sw,p):
     if sw['side']=='LONG':
         if p<=S: return 'STOP','Fiyat stopun altında: long pozisyonu kapat, kurgu bozuldu.',R_
         if p>=T2: return 'KÂR AL','H2 hedefi görüldü: pozisyonu kapat.',G
-        if p>=T1: return 'KÂR AL (yarı)','H1 görüldü: yarısını sat, stopu girişe ('+f2(E)+') çek.',G
+        if p>=T1: return 'KÂR AL (yarı)','H1 görüldü: yarısını sat; kalan için stop yerinde ('+f2(S)+'), hedef H2 '+f2(T2)+'.',G
         d=pc(p,E)
         if abs(d)<=1.5: return 'AL','Fiyat giriş bölgesinde ('+f2(E)+'). Stop '+f2(S)+'.',G
         if d>1.5: return 'BEKLE','Girişin %'+f'{d:.1f}'.replace('.',',')+' üstünde: kovalama, '+f2(E)+' civarına geri çekilmede al.',O
@@ -16,7 +17,7 @@ def swing(sw,p):
     else:
         if p>=S: return 'STOP','Fiyat stopun üstünde: short pozisyonu kapat.',R_
         if p<=T2: return 'KÂR AL','H2 hedefi görüldü: short pozisyonu kapat.',G
-        if p<=T1: return 'KÂR AL (yarı)','H1 görüldü: yarısını kapat, stopu girişe ('+f2(E)+') çek.',G
+        if p<=T1: return 'KÂR AL (yarı)','H1 görüldü: yarısını kapat; kalan için stop yerinde ('+f2(S)+'), hedef H2 '+f2(T2)+'.',G
         d=pc(p,E)
         if abs(d)<=1.5: return 'SHORT AÇ','Fiyat short giriş bölgesinde ('+f2(E)+'). Stop '+f2(S)+'.',R_
         if d<-1.5: return 'BEKLE','Girişin %'+f'{-d:.1f}'.replace('.',',')+' altında: kovalama, '+f2(E)+' civarına tepkide short.',O

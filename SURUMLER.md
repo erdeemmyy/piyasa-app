@@ -14,6 +14,144 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 191 · Odaklı Kural
+erdem'in kartı "Hemen uygulamaya al" (18 Ara): ABD 2 aylık listede odaklı kural. SPY 200 günlük ortalamanın altındayken AL yok; 3 işlem gününde bir günün en hacimli 1. kurulumu seçilir; işlem başına %2 risk (tek işlem en çok %50); 60 iş günü; hedefler %50 daha uzak; 1. hedefte yarı satış yok (TUT); süre sonu uzatmasında hedefte ivme sürüyorsa devam. Ekranda 2 aylık listenin üstünde "Odaklı kural" kutusu (bugünün seçimi / SPY altında AL yok / seçim günü değil), İZLEME nedeni, liste açıklamasında kural ve sınaması. Eski 2 aylık takip kayıtları 40 gün ve yarı satışla kalır. Sanal hesap: odaklı hesap canlı kuralla aynı, 2 aylık sanal hesap yeni alım yapmaz. Motor ABD 8b0cf0b, Tasarım 711e293, Algoritma sınama add85b4.
+
+## 190 · Agresif 50
+Yüksek potansiyel listesine günlük taramadan 3 küçük şirket: XENE, HAWK, CARL (47 → 50, "Küçük şirketler" bölümü). Tahminler sınanmadı. Analizden sonra görünür. Uzun vade c0ec786.
+
+## 189 · Odaklı Kart
+Sanal hesap sekmesinde üçüncü kart "Odaklı kural · sınama önerisi" ve kural özeti (TR/EN). Sıra: 2 haftalık, 2 aylık, Odaklı. Tasarım 05c6b86.
+
+## 188 · Odaklı Hesap
+Sanal işlemlere üçüncü hesap 'odakli' (yalnız izleme, karşılaştırma için): SPY 200 günlük ortalamanın altındayken alım yok; her gün 2 haftalık listeden yalnız 1. AL; işlem başına %2 risk; 60 işlem günü, hedefler %50 daha uzak, 1. hedefte yarı satış yok, 2. hedeften sonra izleyen stop. Sınanmış önerinin canlı karşılaştırması; gerçek para yok. Algoritma sınama ab4509b.
+
+## 187 · Sanal Hesap
+İşlemler'de "Sanal hesap" alt sekmesi (yalnız ABD/Genel): 2 haftalık ve 2 aylık sanal hesabın değeri, getirisi, aynı dönem SPY, en büyük düşüş, kapanan/kazanan/ortalama R, değer eğrisi, açık pozisyonlar ve son kapananlar. Veri ilk gece analizinden sonra gelir. Tasarım fa96b36.
+
+## 186 · Sanal İşlem
+Kâğıt üzerinde işlem (paper trading, erdem 18 Ara): engine/paper.py her analizden sonra iki sanal hesap (2 haftalık, 2 aylık; 100.000 $) işletir. Her gün AL'ı gelenlerden liste sırasına göre ilk 3, işlem başına hesabın %1'i risk, %0,1 maliyet, sonuç takip kaydıyla (stop, 1. hedefte yarı satış, süre sonu). Kayıt engine/paper.json, uygulamaya docs/data/paper.json. Ekranda gösterim Tasarım'da. Gerçek para yok. Algoritma sınama ee62492.
+
+## 185 · Vadeler
+- Hisse sayfasında ana karar vadesiyle yazılır ("2 haftalık işlem · en çok 10 iş günü"); "Diğer vadelerde bu hisse": 2 haftalık, 2 aylık, Uzun vade, Tema portföyü, Günlük grafik (genel görünüm, sınanmış öneri değil); listede olmayan vadede "Listede yok". Özet > En iyi kurulumlar satırında "2 hafta: AL · 2 ay: BEKLE · Uzun vade: listede yok". Tasarım b70468c.
+
+## 184 · Takip Kararı
+- Liste satırı, kısa satır, hisse sayfası ve "Başka zaman ufkunda" kararı takip kaydından gelir: AL/TUT olan BEKLE'ye dönmez (IRDM/ATRO tutarsızlığı). Canlı fiyat satırında giriş, girişe uzaklık, stop, H1/H2; seviye canlı fiyatla geçilirse STOP / H1 / H2 yazar. Tasarım 51640f4.
+
+## 183 · Trend Çizgisi
+- Hisse analizindeki trend çizgisi metni düzeltildi: fiyat çizginin kırılan tarafındayken "alım/satış fırsatı" yerine "çizgi yukarı/aşağı kırılıyor" yazar (IRDM çelişkisi). Motor ABD 8bd56bf (+ kurulum formülü sınama dosyaları).
+
+## 182 · Tam Yedek
+- Portföy yedeği genişledi (key-yedek-TARİH.json): portföy, kapananlar, fiyat alarmları, bildirim ayarları, Bildirimler geçmişi, Basit/Uzman, dil, tema, Para planı, çizimler ve grafik tercihleri. GitHub/yönetici/Finnhub anahtarları, üyelik/cihaz kimliği ve davet kodları yedeğe girmez, yüklemede de alınmaz. Eski yedekler yüklenebilir. iPhone'da paylaşım sayfası (Dosyalar'a kaydet). Portföy 5e5b144.
+
+## 181 · Key+
+- Key adı üyelikte: yeni üye bildirimi başlığı (ntfy), davet metni, paylaşım başlığı, CSV adı (Üyelik 636f8de); iPhone kurulum yönergesinde "P&F" → "Key".
+
+## 180 · Key
+- Uygulamanın adı Key, logosu kare anahtar deliği (erdem seçimi, 3. taslak): sayfa başlığı, manifest adı, üst başlık, giriş ekranı logosu, simgeler, bildirim başlığı, davet metni, üye CSV adı. Tasarım ac8cd0d.
+
+## 179 · Pozisyon Kutusu
+- Portföy: satıra basınca hisse sayfası açılır (kurulum varsa o kurulum). Hisse sayfasında "Pozisyonun" kutusu: durum, senin seviyelerin, analiz seviyeleri (kaynağıyla), "Analiz seviyelerini pozisyonuma yaz" (kurulum yoksa formülle doldur), "Pozisyonu düzenle". Basit modda da görünür. Portföy f882cac.
+
+## 178 · Grafik Kısayolu
+- Grafik ve çizim görünürde: her sayfada başlıkta zilin yanında grafik simgesi, Özet'te arama kutusunun altında "Grafik ve çizim" satırı; ikisi de çizim sayfasını açar. Tasarım c2d5ff2.
+
+## 177 · Yeni Stil
+- erdem'in seçtiği stil (E · Renkli bloklar): Bricolage Grotesque yazı tipi (docs/fonts, OFL, dış adres yok), beyaz temada beyaz zemin, turuncu yok, vurgu yumuşak mavi #3A78C9, kalın çerçeveli kartlar, çizgi menü simgeleri; Ayarlar'da Beyaz tema düğmesi düzeltildi. Tasarım 41f24e0.
+- Tema portföyü tema adları, gerekçeleri, hisse kartları ve takvimi İngilizce (key_pf_en.py; veri sonraki analizde). Uzun vade 0a0622b.
+
+## 176 · Tema Çevirisi
+- İngilizce: Tema portföyü başlığı, alt satırı, notları, hisse sayfasındaki tez bölümü, durum cümleleri ve 10 büyük fon notu. Tasarım e73aa11.
+
+## 175 · Toparlama+
+- Toparlamanın kalanı: motor metinlerinde yeni adlar (Geleceğe dönük seçim, Tema portföyü), eski günlük kayıtları ekranda yeni adla (uzun vade 1e13dd8); Para planı sayfa başlığı (TR/EN Money plan; portföy aracı e4be164).
+
+## 174 · Toparlama
+- İsimler sadeleşti (erdem onayı): İşlemler sekmeleri 2 hafta / 2 ay; Uzun vade alt sekmeleri Ana liste · Haftalık öneriler · Yüksek potansiyel · Tema portföyü · Kırılımlar (boşken gizli) · Fonlar ve analistler; alt menü Araç → Para planı; Daha fazla > Analiz → Grafik ve çizim; Araştırma seçimi → Geleceğe dönük seçim. Tasarım 1b88060.
+- Haftalık öneriler 60 yenilendi (X gönderileri araştırması): giren LEGN, PEPG, ALNY, CLS, GFS, FRNM, LPTH, IPGP, OUST; çıkan TER, USAR, OKTA, ZS, BE, LUNR, NVMI, LEU, RXRX. Uzun vade a17b16f.
+
+## 173 · Sektör Süzgeci
+- Haftalık öneriler: sektör çipine ya da satırdaki sektör adına basınca yalnız o sektörün hisseleri kalır, "Tümü" ile geri dönülür. Uzun vade a403e08.
+
+## 172 · Agresif 47
+- Uzun vade günlük taraması (17 Ara): Agresif'e AXTI (Sıradaki dalga, InP darboğazı) ve DCTH (Küçük şirketler, karaciğer kemoterapisi); 45→47. Tahmin, sınanmadı. Uzun vade 3b48594.
+
+## 171 · Gerekçe Çevirisi
+- İngilizce modda uzun vade ve KEY portföyü "Son değişiklikler" gerekçeleri çevriliyor (Çelişki bulgusu). Uzun vade 4908f45.
+
+## 170 · Bir Sonraki Aşama
+- Haftalık öneriler altında "Henüz yükselmemişler · bir sonraki aşama" bölümü: 25 hisse (52 hafta zirvesinin en az %25 altında, 12 ayda %25'ten az yükselmiş; biyoteknoloji, yapay zekâ, robotik, sensör vb.), aynı puan, öneri etiketi ve teknik satır. Sınanmadı. Uzun vade 1661541.
+
+## 169 · Haftalık Öneriler
+- "Seçilmiş" sekmesi "Haftalık öneriler" (EN "Weekly picks") oldu: her hissede AL / KADEMELİ AL / İZLE önerisi (200/50 günlük ortalama ve RSI kuralı, sınanmadı, ekranda yazıyor; erdem isteği) ve teknik satır (50/200 gün, RSI, 52 hafta zirvesine uzaklık, 1 ay/12 ay getiri). Liste haftada bir sabitlenir; teknik/akış/temel her analizde güncel. Sayfa sonunda standart "Yatırım tavsiyesi değildir" notu. Uzun vade 5854ef4.
+
+## 168 · Seçilmiş 60
+- Seçilmiş sekmesi 60 hisse; puan = hikâye 35 + para akışı 30 + temel 35 (gelir büyümesi, ileri F/K ya da F/S, analist hedefi, 200 gün trendi, net nakit, açığa satış). Tahmin, sınanmadı. Uzun vade ea528f2.
+
+## 167 · Seçilmiş 30
+- Uzun vade altında "Seçilmiş" sekmesi: 10 sektör (biyoteknoloji, donanım, robotik, bellek, veri merkezi vb.) taraması, hikâye + para akışı puanıyla sıralı 30 hisse, sektörleriyle (engine/uzun_otuz.py). Tahmin, sınanmadı. Mevcut bölümler duruyor. Uzun vade 1e4dce6.
+
+## 166 · Yazılım Hariç
+- erdem kararı: yazılım şirketleri uzun vade listesine, gruplarına ve Agresif'e girmez; siber güvenlik hariç. ZETA uzun vadeden bu gece çıkar; Agresif'ten HUBS ve VIA çıktı, S ve ATEN girdi. longterm.py (çıkarma + ekleme kontrolü), uzun_secim.py. Uzun vade 40f6b2b.
+
+## 165 · Para Akışı
+- Agresif hisselerde para akışı satırı: fon/kurum sahipliği ve içeriden alım (Form 4, 6 ay), TR/EN (engine/uzun_akis.py, ~45 Yahoo isteği; bilgi, sınanmadı). Agresif'e 7. bölüm "Küçük şirketler (para girişi)": TTMI, FPS, SEI, VIA, SENS, LEGN, UUUU, INOD, KGS, HHH; toplam 45. Uzun vade 1415e70.
+
+## 164 · Sıradaki Dalga
+- Agresif'e 6. bölüm "Sıradaki dalga (öngörü)": AMKR, POET, ONTO, FORM, HUBS, GLW (yapay zekâ donanımı sonrası yönelim tahmini); Agresif toplam 35. Tahmin, sınanmadı. Uzun vade 654defa.
+
+## 163 · Robotik Doğrulama
+- Haber doğrulandı: uzun vade robotik yerleri TER + ARM (ISRG çıktı), Agresif'e AGLT eklendi. Tahmin, sınanmadı. Uzun vade 12c0976.
+
+## 162 · Robotik
+- erdem isteği: "çığır açıcı" kelimesi kalktı (etiket "Araştırma seçimi", Agresif başlığı "Agresif hisseler"). Uzun vade listesine 2 Robotik yeri (ARM, ISRG; tahmin, sınanmadı; liste 20 kalır). Agresif'e robotik +CGNX, SERV, HSAI (robotik 8). Uzun vade a6d794b.
+
+## 161 · Agresif 25
+- Agresif hisseleri likidite filtresinden muaf (21→25, sonraki tam analizde), açıklaması olmayan hisseye yedek açıklama, uzun vade alt sekme adları İngilizce. Uzun vade 5df5ad8.
+
+## 160 · Portföy Çevirisi
+- Portföy İngilizce: fiyat alarmı ve pozisyon formunda kalan Türkçe etiketler (Stock, Price, Why did you buy?). Portföy 0f5ecd9.
+
+## 159 · Formül Sınaması
+- Portföy: kurulum formülü etiketi sınama sonucuyla (Motor ABD, 1990-2026 kurulumsuz giriş: 10 günde +%0,5, 40 günde +%1,0, her on yılda artı, kazanma %34-36; seviyesiz tutmak ortalamada daha çok getirdi ama kaybı sınırlamadı). "sınanmadı" etiketi kalktı. Portföy 3d869d3.
+
+## 158 · Kurulum Formülü
+- Portföy: kurulumu olmayan trade pozisyonu eklenince ya da "Analizden seviyeleri doldur"a basılınca stop/hedefler motorun kurulum formülüyle alış fiyatına göre hesaplanır (erdem kartı). Kartta "Seviyeler: kurulum formülü · sınanmadı". Hisse sonradan kurulum/takip alırsa "Seviye hazır" bildirimi. Eksik pencereye dayanıklı öneri. Portföy e44eedb.
+
+## 157 · Agresif Sekmesi
+- Uzun vade altında ayrı "Agresif" alt sekmesi: değerlemesi düşük, işleri tutarsa birkaç kat getirebilecek 25 yenilikçi hisse; açıklama ve tez metinleri TR/EN; olasılık ve beklenen kat tahmindir, sınamaya dayanmaz, uzun vade listesine dahil değil. Uzun vade listesi sektöre göre gruplu; sektör çipine basınca o bölüme gider (Uzun vade, Agresif, KEY). Uzun vade b8e14fa.
+
+## 156 · Uzun Vade 20
+- Uzun vade listesi 20 hisse (erdem kartı: hibrit): mevcut kuralın en iyileri (sektör başına en çok 3) + 4 Sağlam + 4 Ucuz yenilikçi + 4 Çığır açıcı (araştırma seçimi, kanıtlanmış üstünlüğü yok). Her hissede grup etiketi, Ne yapıyor / Neden seçildi / Son düşüş. Fazlalık en zayıftan çıkar. engine/uzun_secim.py, longterm.py, app_build.py, run_all.sh (uzun_aciklama.json). Çığır açıcılar başarı/getiri tahminine göre seçilir (temadan en çok 2). Uzun vade 9157584.
+
+## 155 · Rejim Çevirisi
+- İngilizce: piyasa yönü rejim adları (AYI→Bear, FIRSAT→Opportunity, NORMAL) ve Swing kuralları kartı tam çeviri. Tasarım 77f2d2a.
+
+## 154 · Hisse Bölme
+- Portföy aracı: hisse payı en az 3, en çok 10 hisseye bölünür (ABD ~300 $, BIST ~5.000 ₺ başına bir hisse). ABD'de tam adete yetmeyen tutarda kesirli adet ve not; BIST'te pahalı hisse atlanır, sıradaki alınır. Dağılım oranları aynı. Portföy aracı 8b7cdef.
+
+## 153 · Mod Etiketleri
+- Portföy aracı: İngilizcede US ve 25% biçimi; hisse adı kodla aynıysa tekrar yazılmıyor; dağılım çubuğunda %20 ve üstü paylarda ad + yüzde. Portföy aracı 090665c.
+
+## 152 · Portföy Modları
+- Portföy aracı (Genel ve ABD görünümü): Sağlam / Dengeli / Agresif / Dolar + Altın mod kartları; hesap TL ile, çıta TL mevduat (2005–2026 sınaması, modlar.json). BIST görünümünde 5 soru akışı aynen. veri.py usdtry ve modları yazar. Portföy aracı 09a7849.
+
+## 151 · Altın Payı
+- Portföy aracı (BIST): herkese %40 hisse / %60 altın dağılımı (erdem kararı). Portföy aracı ee9436a.
+
+## 150 · Portföy İngilizce (2026-12-15)
+- **EN modu:** pozisyon kartındaki analiz satırı tam İngilizce; adet tekil/çoğul doğru ("1 share"). Yalnız arayüz.
+
+## 149 · Portföy Aracı (2026-12-15)
+- **Yeni: Portföy oluşturma aracı (erdem'in onayı "Evet, taslaktaki gibi kur"):** alt menüde "Araç" sekmesi; kişiye özel portföy önerisi. Veri gece analizinden sonra dolar.
+- **Sekme düzeni A (erdem'in kararı):** alt menü Özet · İşlemler · Uzun vade · Portföy · Araç · Daha fazla (Analiz, Haberler, Analist, Ayarlar). Ayarlar'daki Sayfalar kalktı; Basit modda Daha fazla'da "Portföy oluştur".
+
+## 148 · Basit Mod (2026-12-15)
+- **Basit | Uzman görünümü (erdem'in onayı):** yeni kullanıcı Basit görünümle başlar (sade ana sayfa, Aldıklarım, arama), mevcut kullanıcılar Uzman'da kalır; üstteki düğmeyle geçilir.
+- **Hata düzeltme:** Analiz ekranında aramadan hisse seçince hisse değişmiyor, liste ve klavye açık kalıyordu; düzeldi.
+- **Metin:** 1. hedefte "yarısını sat, stop yerinde" (sınanmış kural); "stopu girişe çek" ifadesi her yerden kalktı.
+- BIST/kriptoda Opsiyon her yerden kalktı; Ayarlar'da boş başlık gizli.
+
 ## 147 · Net Durum (2026-12-15)
 - **Portföy:** her pozisyonun durumu motorun takip kuralıyla aynı: 1. hedefte "Yarısını sat · kalanı tut" (stop yerinde); stop yalnız hedefte devam ya da süre sonunda kârdayken yükselir. Sınanmamış eski stop yükseltme kuralları kaldırıldı.
 - **Bildirim:** durum değişince bir kez (uygulamada, Bildirimler sayfasında ve arka plan bildiriminde aynı metin). TR ve EN.
