@@ -89,6 +89,21 @@ def opsiyonlar(tk,deneme=(0,15,45)):
         tk=yf.Ticker(tk.ticker)
     return ()
 
+def zincir_olas(c,X):
+    """Modelden bağımsız, piyasanın ima ettiği P(S_T > X): call fiyatının kullanım fiyatına göre eğimi (−dC/dK; Breeden-Litzenberger).
+    Bertsimas-Popescu (1999): opsiyon fiyatları yalnız arbitrajsızlıkla dağılım hakkında en iyi sınırları verir; burada fiyatlar
+    önce arbitrajsız hale getirilir (K arttıkça call fiyatı azalan). X aralık dışındaysa None (Black-Scholes'a düşülür)."""
+    try:
+        d=c[(c.bid>0)&(c.ask>0)].sort_values('strike'); K=d.strike.values.astype(float); m=((d.bid+d.ask)/2).values.astype(float)
+        if len(K)<4 or X<=K[0] or X>=K[-1]: return None
+        m=np.minimum.accumulate(m)                      # arbitrajsızlık: azalan
+        # her aralığın eğimi kendi orta noktasına aittir; X'teki değer komşu orta noktalardan doğrusal ara değerleme
+        orta=(K[1:]+K[:-1])/2; eg=-np.diff(m)/np.diff(K)
+        if X<=orta[0] or X>=orta[-1]: return None
+        e=float(np.interp(X,orta,eg))
+        return float(min(1.0,max(0.0,e)))
+    except Exception: return None
+
 def zincir_sec(tk,S,hedef=91,en_az=60):
     bugun=dt.date.today(); o=opsiyonlar(tk)
     if not o: SAY['zincir_bos']+=1; return None
@@ -100,7 +115,8 @@ def zincir_sec(tk,S,hedef=91,en_az=60):
     if c.empty: SAY['kontrat_yok']+=1; return None
     r=c.loc[(c.strike-S).abs().idxmin()]
     return dict(sym=r.contractSymbol,vade=e,gun=g,K=float(r.strike),bid=float(r.bid),ask=float(r.ask),iv=float(r.impliedVolatility),
-                oi=int(0 if r.openInterest!=r.openInterest else r.openInterest),hacim=int(0 if r.volume!=r.volume else r.volume))
+                oi=int(0 if r.openInterest!=r.openInterest else r.openInterest),hacim=int(0 if r.volume!=r.volume else r.volume),
+                pz=zincir_olas(c,float(r.strike)+(float(r.bid)+float(r.ask))/2))
 
 def kontrat_fiyat(sym):
     """Takipteki kontratın güncel alış/satış fiyatı (zincirden)."""
@@ -160,7 +176,7 @@ def bilanco_grup(C,tek):
                 oi=int(0 if r.openInterest!=r.openInterest else r.openInterest),hacim=int(0 if r.volume!=r.volume else r.volume),
                 orta=round(orta,2),prim_pct=round(pp,1),spread=round(sp*100,1),bilanco=str(eb.date()),bilanco_vadede=True,
                 tepkiler=[round(v*100,1) for v in tep],risk=max(8,risk_puani(pp,iv,g,True,sp)),
-                kar_olasiligi=round(kar_olasiligi(S,float(r.strike),orta,iv,g)*100),basabas=round(float(r.strike)+orta,2),kontrat=round(float(r.ask)*100)))
+                kar_olasiligi=round((lambda pz:pz if pz is not None else kar_olasiligi(S,float(r.strike),orta,iv,g))(zincir_olas(ch,float(r.strike)+orta))*100),kar_bs=round(kar_olasiligi(S,float(r.strike),orta,iv,g)*100),basabas=round(float(r.strike)+orta,2),kontrat=round(float(r.ask)*100)))
         except Exception as x: print('bilanco',t,repr(x)[:100])
     out.sort(key=lambda x:x['bilanco']); print('bilanço opsiyon',len(out),'bakılan',bak); return out
 
@@ -186,7 +202,8 @@ def ucuz_sec(tk,S,hedef=365,otm=0.20):
     r=c.loc[(c.strike-S*(1+otm)).abs().idxmin()]
     if r.strike<S*1.1: return None
     return dict(sym=r.contractSymbol,vade=e,gun=g,K=float(r.strike),bid=float(r.bid),ask=float(r.ask),iv=float(r.impliedVolatility),
-                oi=int(0 if r.openInterest!=r.openInterest else r.openInterest),hacim=int(0 if r.volume!=r.volume else r.volume))
+                oi=int(0 if r.openInterest!=r.openInterest else r.openInterest),hacim=int(0 if r.volume!=r.volume else r.volume),
+                pz=zincir_olas(c,float(r.strike)+(float(r.bid)+float(r.ask))/2))
 
 def ucuz(C,tek,vol):
     """Riskli ucuz uzun vade: ~1 yıl, ~%20 yukarıda kullanım fiyatlı call; son 4 bilançoda beklentiyi aşmış hisse; teknik olumlu olanlar önde.
@@ -205,7 +222,7 @@ def ucuz(C,tek,vol):
             if sp>0.25 or pp>8 or z['iv']<0.05: continue
             out.append(dict(t=t,tur='ucuz',fiyat=round(S,2),**z,orta=round(orta,2),prim_pct=round(pp,1),spread=round(sp*100,1),
                 bilanco=bil,bilanco_vadede=bool(bil and bil<=z['vade']),beat=beat,surpriz=sur,teknik=bool(tek.get(t,False)),
-                risk=max(9,risk_puani(pp,z['iv'],z['gun'],False,sp)),kar_olasiligi=round(kar_olasiligi(S,z['K'],orta,z['iv'],z['gun'])*100),
+                risk=max(9,risk_puani(pp,z['iv'],z['gun'],False,sp)),kar_olasiligi=round((z['pz'] if z.get('pz') is not None else kar_olasiligi(S,z['K'],orta,z['iv'],z['gun']))*100),kar_bs=round(kar_olasiligi(S,z['K'],orta,z['iv'],z['gun'])*100),
                 basabas=round(z['K']+orta,2),kontrat=round(z['ask']*100),yukselis=round((z['K']+orta)/S*100-100,1),kat3=round(z['K']+3*orta,2)))
         except Exception as e: print('ucuz',t,repr(e)[:100])
     out.sort(key=lambda x:(not x['teknik'],x['prim_pct']))
@@ -247,7 +264,7 @@ def main():
             pp=orta/S*100; st=ist.get(tur,{})
             oneriler.append(dict(t=t,tur=tur,fiyat=round(S,2),**z,orta=round(orta,2),prim_pct=round(pp,1),spread=round(spread*100,1),
                 bilanco=bil,bilanco_vadede=bil_ic,risk=risk_puani(pp,z['iv'],z['gun'],bil_ic,spread),
-                kar_olasiligi=round(kar_olasiligi(S,z['K'],orta,z['iv'],z['gun'])*100),
+                kar_olasiligi=round((z['pz'] if z.get('pz') is not None else kar_olasiligi(S,z['K'],orta,z['iv'],z['gun']))*100),kar_bs=round(kar_olasiligi(S,z['K'],orta,z['iv'],z['gun'])*100),
                 basabas=round(z['K']+orta,2),kontrat=round(z['ask']*100),gecmis=dict(isabet=(st.get('kademeli') or {}).get('isabet'),ort=(st.get('kademeli') or {}).get('ort'),medyan=(st.get('kademeli') or {}).get('medyan'))))
         except Exception as e: SAY['hata']+=1; print('oneri',t,repr(e)[:100])
     U=ucuz(C,tek,vol)
