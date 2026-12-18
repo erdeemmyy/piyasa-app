@@ -84,6 +84,9 @@ def main(out):
         o['modlar'] = dict(donem=MD.get('donem'), faiz_bugun=FAIZ_BUGUN, mevduat={a: MD['mevduat'][a] for a in K},
                            mevduat_usd={a: MD['mevduat_usd'][a] for a in K} if MD.get('mevduat_usd') else None,
                            liste={k: dict(agirlik=MD['modlar'][v]['agirlik'], usd=MD['modlar'][v].get('usd'), **{a: MD['modlar'][v][a] for a in K}) for k, v in MODLAR.items()})
+    # süre + beklenti seçimi için ızgara (izgara.py, 286 karışım; erdem onayı 18 Ara 2026)
+    IZ = oku(os.path.join(BURA, 'izgara.json'), {}) or {}
+    if IZ.get('ızgara'): o['izgara'] = dict(alanlar=IZ['alanlar'], donem=IZ.get('donem'), k=IZ['ızgara'])
     json.dump(o, open(os.path.join(out, 'portfoy_araci.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"portföy aracı: ABD {len(LA)} · BIST {len(LB)} hisse · kural {o['kural'] and o['kural']['durum']} · fon {'var' if F else 'yok'}")
 

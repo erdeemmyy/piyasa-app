@@ -58,3 +58,9 @@ Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel pro
 - Kayıt: localStorage 'pa' artık paraA{pz} ve tutarA (alt birim). Eski para{pz}/tutar bir kez çevrilir.
 - engine/portfoy_araci/veri.py: fon fiyatı, gram altın, usdtry Decimal + ROUND_HALF_EVEN; geçersiz değer None. modlar.py/izgara.py/sinama.py para değil getiri istatistiği (oran) hesaplar, float kalır.
 - Denetim: /tmp betiği 5000 rastgele bölüştürme + 4 mod × ₺/$ × 8 tutar + kendim akışı: kalemler toplamı = girilen tutar (kuruş), hepsi tamsayı.
+
+## 18 Ara akşam · süre + beklenti (erdem onayı 21:55 TR "Olur yayınla")
+- Mod sonucu artık sabit mod oranı değil: süre (5 seçenek) hisse tavanı 20/40/60/80/100; beklenti ($ yıllık %8-12, %15+) tavan içinde getirisi yeten, en büyük düşüşü (dolar ve TL'nin kötüsü) en az karışım (izgara, 286). Ulaşılamazsa açık uyarı + gereken süre. Modlar = varsayılan beklenti (Sağlam 8, Dengeli 9, Agresif 11, Dolar+Altın 12; Dolar+Altın yalnız ABD+altın).
+- Kayıp kartı: en kötü dönem, en kötü 1 yıl, süre kadar tutunca en kötü sonuç ve zararla biten dönem oranı ($, tutar olarak; kur yoksa TL).
+- Hisse: süre <3 yıl ya da ABD payı <900 $ → SPY (kesirli); BIST <3 yıl ya da <15.000 ₺ → BIST 100 fonu. Tutar oranı değiştirmez.
+- izgara.py: 1/3/5/10 yıllık tutma alanları (aylık, dolar). veri.py izgara'yı portfoy_araci.json'a yazar (~25 KB). izgara.py veri değişince elle çalıştırılır (run_all.sh'de yok).
