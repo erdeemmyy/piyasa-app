@@ -1,0 +1,62 @@
+name: X tarama
+# x-tarama kolu: günlük Claude oturumu akıştan çıkan görsel adreslerini x-tarama/istek.json'a yazıp iter.
+# Bu iş görselleri indirir (Instagram CDN adresleri oturum ağından kapalı) ve uygulamanın son
+# özet verisini x-tarama/uygulama/ altına koyar. Yalnız kol/x-tarama dalında çalışır.
+on:
+  push:
+    branches: ['kol/x-tarama']
+    paths: ['x-tarama/istek.json', '.github/workflows/x-tarama.yml']
+permissions:
+  contents: write
+concurrency:
+  group: x-tarama
+  cancel-in-progress: false
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Görselleri ve uygulama verisini indir
+        run: |
+          python3 -I - <<'PY'
+          import json, re, urllib.request, pathlib, time
+          kok = pathlib.Path('x-tarama'); g = kok / 'gorseller'; g.mkdir(parents=True, exist_ok=True)
+          def al(url, sinir):
+              if not url.startswith('https://'): raise ValueError('https degil')
+              r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30)
+              v = r.read(sinir + 1)
+              if len(v) > sinir: raise ValueError('cok buyuk')
+              return r.headers.get('Content-Type', ''), v
+          try:
+              istek = json.loads((kok / 'istek.json').read_text())
+          except Exception:
+              istek = {'gorseller': []}
+          tamam = hata = 0
+          for o in istek.get('gorseller', [])[:60]:
+              ad = re.sub(r'[^A-Za-z0-9_-]', '', str(o.get('ad', '')))[:40]
+              if not ad or (g / f'{ad}.jpg').exists(): continue
+              try:
+                  tur, v = al(str(o.get('url', '')), 8_000_000)
+                  if not tur.startswith('image/'): raise ValueError('gorsel degil')
+                  (g / f'{ad}.jpg').write_bytes(v); tamam += 1
+              except Exception as e:
+                  hata += 1; print('hata', ad, type(e).__name__)
+          # 30 günden eski görselleri sil (repo büyümesin)
+          for f in g.glob('*.jpg'):
+              if time.time() - f.stat().st_mtime > 30 * 86400: f.unlink()
+          u = kok / 'uygulama'; u.mkdir(exist_ok=True)
+          for yol in ['data/summary.json']:
+              try:
+                  _, v = al('https://erdeemmyy.github.io/piyasa-app/' + yol, 40_000_000)
+                  json.loads(v); (u / pathlib.Path(yol).name).write_bytes(v)
+              except Exception as e:
+                  print('uygulama verisi alinamadi', yol, type(e).__name__)
+          print(f'{tamam} gorsel indi, {hata} hata')
+          PY
+      - name: Dala yaz
+        run: |
+          git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+          git add x-tarama/gorseller x-tarama/uygulama 2>/dev/null || true
+          git add -u x-tarama/gorseller 2>/dev/null || true
+          git commit -qm "X tarama: görseller" && (git pull -q --rebase || true) && git push -q || echo "yeni dosya yok"

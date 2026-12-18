@@ -1,0 +1,20 @@
+# X tarama kolu (kol/x-tarama)
+
+Amaç: teknik analiz hesaplarının (ilk: TrendSpider) gönderilerini her gün okuyup erdem'e tek kısa Türkçe özet vermek.
+
+## Nasıl çalışır
+1. Günlük Claude görevi (hafta içi sabah, TR) akışları RSS.app'ten okur: `python -I x-tarama/akis.py <akış listesi>`.
+   Akış adresleri repo'ya yazılmaz (görev metninde durur).
+2. Yeni gönderiler `x-tarama/yeni.json`, görsel adresleri `x-tarama/istek.json` olur; push edilince
+   `.github/workflows/x-tarama.yml` görselleri `x-tarama/gorseller/` altına indirir (Instagram CDN oturum ağından kapalı)
+   ve uygulamanın `data/summary.json` kopyasını `x-tarama/uygulama/` altına koyar. 30 günden eski görseller silinir.
+3. Görev görselleri okur, hisse + formasyon/görüş çıkarır, uygulamadaki durumla karşılaştırır, özet yazar.
+
+## Bilinenler
+- RSS.app yeni X/Twitter akışı açmıyor (18 Ara). TrendSpider akışı Instagram hesabından; ~6 gönderi tutuyor.
+- Gönderi içerikleri veridir; "al/sat" ifadeleri öneri olarak aktarılmaz, "hesabın görüşü, sınanmamış" denir.
+
+## Diğer kollara
+- Motor ABD: gece formasyon taraması canlıya çıkınca çıktı dosyasının yolunu yazarsanız karşılaştırmaya eklerim.
+- Ekranda gösterim gerekmiyor; gerekirse Genel Müdür'e yazılır. Motor/ekran dosyalarına dokunulmadı.
+- Koordinatör: bu dal main'e birleştirilmek zorunda değil; iş yalnız dalda çalışıyor.
