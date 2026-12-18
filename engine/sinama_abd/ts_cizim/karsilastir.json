@@ -26,21 +26,28 @@
  ],
  "AVAV": [
   {
+   "ad": "Düşen kama",
+   "durum": "kırılım",
+   "gun": "2026-12-08",
+   "asof": "2026-12-09",
+   "seviye": 101.1
+  },
+  {
    "ad": "Doldurulmamış yukarı boşluk",
    "durum": "açık",
    "gun": "2026-12-09",
    "asof": "2026-12-18",
    "seviye": 105.65
-  },
-  {
-   "ad": "Düşen kama",
-   "durum": "kırılım",
-   "gun": "2026-12-08",
-   "asof": "2026-12-14",
-   "seviye": 101.1
   }
  ],
  "UAL": [
+  {
+   "ad": "Alçalan üçgen",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 94.97
+  },
   {
    "ad": "100 hafta üssel ortalama teması",
    "durum": "temas",
@@ -51,11 +58,11 @@
  ],
  "CIFR": [
   {
-   "ad": "Alçalan üçgen",
-   "durum": "kırılım",
-   "gun": "2026-12-17",
+   "ad": "Düşen kama",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
    "asof": "2026-12-18",
-   "seviye": 7.03
+   "seviye": 11.24
   },
   {
    "ad": "Ayı bayrağı",
@@ -76,9 +83,9 @@
   {
    "ad": "Düşen kama",
    "durum": "kırılım",
-   "gun": "2026-12-04",
-   "asof": "2026-12-09",
-   "seviye": 98.27
+   "gun": "2026-12-17",
+   "asof": "2026-12-18",
+   "seviye": 114.23
   },
   {
    "ad": "Ayı bayrağı",
@@ -90,7 +97,7 @@
  ],
  "AVGO": [
   {
-   "ad": "Düşen kama",
+   "ad": "Alçalan üçgen",
    "durum": "kırılım",
    "gun": "2026-12-16",
    "asof": "2026-12-18",
@@ -98,6 +105,13 @@
   }
  ],
  "INTC": [
+  {
+   "ad": "Alçalan üçgen",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 49.44
+  },
   {
    "ad": "Ters omuz–baş–omuz",
    "durum": "oluşuyor",
@@ -111,16 +125,16 @@
    "gun": "2026-10-30",
    "asof": "2026-12-18",
    "seviye": 90.84
-  },
-  {
-   "ad": "Alçalan üçgen",
-   "durum": "kırılım",
-   "gun": "2026-12-16",
-   "asof": "2026-12-16",
-   "seviye": 52.36
   }
  ],
  "APP": [
+  {
+   "ad": "Düşen kama",
+   "durum": "kırılım",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 473.0
+  },
   {
    "ad": "Doldurulmamış yukarı boşluk",
    "durum": "açık",
@@ -131,18 +145,18 @@
  ],
  "GOOG": [
   {
+   "ad": "Alçalan üçgen",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 259.65
+  },
+  {
    "ad": "Doldurulmamış aşağı boşluk",
    "durum": "açık",
    "gun": "2026-10-29",
    "asof": "2026-12-18",
    "seviye": 319.68
-  },
-  {
-   "ad": "Düşen kama",
-   "durum": "kırılım",
-   "gun": "2026-11-30",
-   "asof": "2026-12-04",
-   "seviye": 277.66
   }
  ],
  "PANW": [
@@ -159,6 +173,13 @@
    "gun": "2026-12-15",
    "asof": "2026-12-15",
    "seviye": 448.12
+  },
+  {
+   "ad": "Alçalan üçgen",
+   "durum": "kırılım",
+   "gun": "2026-11-30",
+   "asof": "2026-12-04",
+   "seviye": 371.89
   }
  ],
  "SHOP": [
@@ -171,6 +192,13 @@
   }
  ],
  "ASML": [
+  {
+   "ad": "Alçalan üçgen",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 1233.85
+  },
   {
    "ad": "Doldurulmamış yukarı boşluk",
    "durum": "açık",
@@ -202,7 +230,7 @@
  ],
  "IONQ": [
   {
-   "ad": "Düşen kama",
+   "ad": "Alçalan üçgen",
    "durum": "kırılım",
    "gun": "2026-12-18",
    "asof": "2026-12-18",
@@ -245,17 +273,17 @@
    "durum": "oluşuyor",
    "gun": "2026-12-18",
    "asof": "2026-12-18",
-   "seviye": 20.55
-  },
-  {
-   "ad": "Düşen kama",
-   "durum": "kırılım",
-   "gun": "2026-12-01",
-   "asof": "2026-12-07",
-   "seviye": 23.43
+   "seviye": 20.82
   }
  ],
  "STX": [
+  {
+   "ad": "Alçalan üçgen",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 436.06
+  },
   {
    "ad": "Doldurulmamış yukarı boşluk",
    "durum": "açık",
@@ -272,6 +300,13 @@
   }
  ],
  "CAT": [
+  {
+   "ad": "Alçalan üçgen",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 500.64
+  },
   {
    "ad": "Ters omuz–baş–omuz",
    "durum": "oluşuyor",
@@ -335,11 +370,11 @@
  ],
  "AMAT": [
   {
-   "ad": "Düşen kama",
+   "ad": "Alçalan üçgen",
    "durum": "oluşuyor",
    "gun": "2026-12-18",
    "asof": "2026-12-18",
-   "seviye": 389.82
+   "seviye": 289.63
   },
   {
    "ad": "Doldurulmamış aşağı boşluk",
@@ -351,7 +386,7 @@
  ],
  "FICO": [
   {
-   "ad": "Alçalan üçgen",
+   "ad": "Düşen kama",
    "durum": "kırılım",
    "gun": "2026-12-16",
    "asof": "2026-12-18",
@@ -363,14 +398,6 @@
    "gun": "2026-09-29",
    "asof": "2026-12-18",
    "seviye": 832.0
-  },
-  {
-   "ad": "Daralan üçgen",
-   "durum": "kırılım",
-   "gun": "2026-12-03",
-   "asof": "2026-12-08",
-   "seviye": 671.16
   }
- ],
- "ANT": "kısa 21"
+ ]
 }
