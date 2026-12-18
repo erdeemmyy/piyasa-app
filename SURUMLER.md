@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 193 · Kuruş Hesabı
+Para planı tutarları tamsayı kuruş/cent ile hesaplanıyor: paylar toplamı girilen tutara kuruşu kuruşuna eşit (bankacı yuvarlaması, artan kuruş en büyük paya; kur çevirisi ve adet aşağı yuvarlanır, artan mevduata). Geçersiz/negatif/çok büyük tutar, kur ya da fiyat yoksa ayrı uyarı. veri.py Decimal ile yazıyor. Portföy aracı edb6659.
+
 ## 192 · Dolar Planı
 Para planı (erdem 18 Ara 13:16): tutar kutusu sayfanın başında, ₺ ya da $ seçilebilir (kur veri dosyasındaki usdtry); tutar girilince mod kartlarında her payın parası yazar; getiriler önce $, sonra ₺. Mod kartlarındaki $ rakamları bir sonraki analizden sonra dolar. Portföy aracı 06e1cc6.
 
