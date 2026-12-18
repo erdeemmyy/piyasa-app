@@ -161,32 +161,34 @@ def _kama_ucgen(A, W):
 
 
 # ---------------------------------------------------------------- bayrak (günlük)
-def bayrak(df):
-    import patterns2 as P2
-    eski = P2.P.get('bayrak')
-    P2.P['bayrak'] = dict(geri=30, direk=0.15, min_mum=4)
-    try: R = P2.bayrak(df.iloc[-70:])
-    finally:
-        if eski is None: P2.P.pop('bayrak', None)
-        else: P2.P['bayrak'] = eski
-    n = len(df); kay = n - min(n, 70); out = []
-    for p in R:
-        if p['type'] not in ('bflag', 'sflag'): continue
-        if p['state'] == 'başarısız': continue
-        brk = p['brk']
-        if brk is not None and brk < min(n, 70) - SON: continue
-        bull = p['type'] == 'bflag'
-        (a, ya), (b, yb) = p['hl']; (c, yc), (d, yd) = p['ll']
-        uc = min(n - 1 - kay, (brk if brk is not None else n - 1 - kay) + 2)
-        mu = (yb - ya) / max(1, b - a); ml = (yd - yc) / max(1, d - c)
-        lines = [dict(p1=(a + kay, ya), p2=(uc + kay, ya + mu * (uc - a)), color=CIZ, width=1.8),
-                 dict(p1=(c + kay, yc), p2=(uc + kay, yc + ml * (uc - c)), color=CIZ, width=1.8)]
-        mk = []
-        if brk is not None:
-            mk.append(dict(i=brk + kay, position='aboveBar' if bull else 'belowBar', shape='circle', color=YUK if bull else ASA, size=1.6, halka=True))
-        out.append(dict(tur='bayrak', ad=p['name'], yon=1 if bull else -1, durum='kırılım' if brk is not None else 'oluşuyor',
-                        gun=int((brk if brk is not None else n - 1 - kay) + kay), seviye=float(p['bp']), bas=int(a + kay), cizim=dict(lines=lines, markers=mk, kutular=[])))
-    return out
+def bayrak(A):
+    """Boğa bayrağı (günlük): ≤25 mumda en az %15 yükselen direğin tepesinden sonra 4-20 mumluk, aşağı eğimli ya da yatay dar kanal;
+    geri çekilme direğin yarısını aşmaz. Üst çizgi tepeden çıkar, bayrak mumlarının tepelerinin üstünde kalır; alt çizgi ona paralel, diplerin altında.
+    Kırılım: kapanışın üst çizgiyi 0,1 ATR aşması (son 5 mum). (patterns2.bayrak kırılım mumunu yeni tepe sayıp kırılımı göremiyordu.)"""
+    H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C); at = float(atr[-1])
+    if n < 60 or not at > 0: return []
+    s0 = n - 30; ip = s0 + int(np.argmax(H[s0:n - 4]))
+    g = max(0, ip - 25); ib = g + int(np.argmin(L[g:ip + 1])); direk = H[ip] - L[ib]
+    if ip - ib < 3 or direk / L[ib] < 0.15: return []
+    mu = -np.inf; brk = None; son = n - 1
+    for j in range(ip + 1, n):
+        if j - ip >= 4 and mu > -np.inf and C[j] > H[ip] + mu * (j - ip) + 0.1 * at: brk = j; son = j - 1; break
+        mu = max(mu, (H[j] - H[ip]) / (j - ip))
+    m = son - ip
+    if m < 4 or m > 20 or mu > 0.05 * at: return []
+    if brk is not None and brk < n - SON: return []
+    k = np.arange(ip + 1, son + 1); fu = lambda x: H[ip] + mu * (x - ip)
+    alt0 = float(np.min(L[k] - mu * (k - ip)))                      # paralel alt çizgi
+    fl = lambda x: alt0 + mu * (x - ip)
+    if (H[ip] - L[k].min()) / direk > 0.5: return []               # geri çekilme direğin yarısını aşmamalı
+    if fu(son) - fl(son) > 0.5 * direk: return []                  # kanal dar olmalı
+    if brk is None and not (fl(son) - 0.1 * at <= C[-1] <= fu(son) + 0.1 * at): return []
+    uc = min(n - 1, (brk if brk is not None else n - 1) + 2)
+    lines = [dict(p1=(ip, float(H[ip])), p2=(uc, float(fu(uc))), color=CIZ, width=1.8),
+             dict(p1=(ip, float(fl(ip))), p2=(uc, float(fl(uc))), color=CIZ, width=1.8)]
+    mk = [dict(i=brk, position='aboveBar', shape='circle', color=YUK, size=1.6, halka=True)] if brk is not None else []
+    return [dict(tur='bayrak', ad='Boğa bayrağı', yon=1, durum='kırılım' if brk is not None else 'oluşuyor', gun=int(brk if brk is not None else n - 1),
+                 seviye=float(fu(brk if brk is not None else n - 1)), bas=int(ib), cizim=dict(lines=lines, markers=mk, kutular=[]))]
 
 
 # ---------------------------------------------------------------- fincan–kulp / çanak
@@ -359,7 +361,7 @@ def tara(df, A=None, cizimli=True):
     df = df.dropna(subset=['Close'])
     if len(df) < 120: return []
     A = A if A is not None else diziler(df); R = []
-    for f in (lambda: kama_ucgen(A), lambda: bayrak(df), lambda: fincan(df, A), lambda: tobo(df, A), lambda: bosluk(A), lambda: ortalama(A)):
+    for f in (lambda: kama_ucgen(A), lambda: bayrak(A), lambda: fincan(df, A), lambda: tobo(df, A), lambda: bosluk(A), lambda: ortalama(A)):
         try: R += f()
         except Exception: pass
     if not cizimli:
