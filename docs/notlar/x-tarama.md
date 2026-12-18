@@ -8,7 +8,11 @@ Amaç: teknik analiz hesaplarının (ilk: TrendSpider) gönderilerini her gün o
 2. Yeni gönderiler `x-tarama/yeni.json`, görsel adresleri `x-tarama/istek.json` olur; push edilince
    `.github/workflows/x-tarama.yml` görselleri `x-tarama/gorseller/` altına indirir (Instagram CDN oturum ağından kapalı)
    ve uygulamanın `data/summary.json` kopyasını `x-tarama/uygulama/` altına koyar. 30 günden eski görseller silinir.
-3. Görev görselleri okur, hisse + formasyon/görüş çıkarır, uygulamadaki durumla karşılaştırır, özet yazar.
+3. Görev görselleri okur, hisse + formasyon/görüş çıkarır, `durum.py` ile uygulamadaki durumla karşılaştırır.
+4. Her gönderi `kayit.py ekle` ile `x-tarama/kayit.jsonl`'a yazılır; `kayit.py olc` 10/20 gün sonraki getiriyle
+   hesabın ve uygulamanın yön isabetini ölçer (erdem: "hesap ile kendini birleştir, ortakla algoritmayı iyileştir").
+5. Farklı/görülmeyen formasyonlar /mnt/project-files/x-tarama/farklar.md'ye eklenir; Motor ABD okuyup tespiti iyileştirir.
+6. erdem'e hafta içi 08:17 TR tek özet (zamanlanmış görev, her gün yeni konu).
 
 ## Bilinenler
 - RSS.app yeni X/Twitter akışı açmıyor (18 Ara). TrendSpider akışı Instagram hesabından; ~6 gönderi tutuyor.
