@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 215 · Günlük Mum
+- 2 haftalık her piyasada (ABD, BIST, kripto) günlük mum olarak yazılıyor: liste başlığı, "nasıl çalışır" metni, hisse sayfasında "Grafik analizi · günlük mumlar", Riskli renk notu "2 haftalık/2 aylık"; 2 haftalık işlem grafiği günlükle açılır.
+- İngilizcede hisse analizindeki 74 motor cümlesi çevrildi (ör. "SMA20 crossed above SMA50"); Türkçe kalan madde yok. Kılavuz görselleri yenilendi. Tasarım 6bf9b5c.
+
 ## 214 · Canlı Kılavuz
 Kullanım kılavuzunun 42 görseli (TR/EN, 21 ekran) canlı veriyle yeniden çekildi; hisse, Plan ve Opsiyon maddeleri görsellerle eşlendi. Tasarım 82a8cf1.
 
