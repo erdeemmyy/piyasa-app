@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 189 · Odaklı Kart
+Sanal hesap sekmesinde üçüncü kart "Odaklı kural · sınama önerisi" ve kural özeti (TR/EN). Sıra: 2 haftalık, 2 aylık, Odaklı. Tasarım 05c6b86.
+
 ## 188 · Odaklı Hesap
 Sanal işlemlere üçüncü hesap 'odakli' (yalnız izleme, karşılaştırma için): SPY 200 günlük ortalamanın altındayken alım yok; her gün 2 haftalık listeden yalnız 1. AL; işlem başına %2 risk; 60 işlem günü, hedefler %50 daha uzak, 1. hedefte yarı satış yok, 2. hedeften sonra izleyen stop. Sınanmış önerinin canlı karşılaştırması; gerçek para yok. Algoritma sınama ab4509b.
 
