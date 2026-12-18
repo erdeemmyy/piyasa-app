@@ -750,7 +750,7 @@ function go(v,dir){odakBirak();if(v==='paper'&&!TRG.includes('paper'))v='haftali
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v)); $('#gear').onclick=()=>go('settings');if($('#drwb'))$('#drwb').onclick=()=>go('draw');if($('#bell'))$('#bell').onclick=()=>{if(view!=='bildirim')store.set('bldGeri',view);go('bildirim')};if($('#pen'))$('#pen').onclick=()=>go('draw');
 // ---------- detay sayfaları ----------
 let candle=null,lastBar=null,curD=null;
-function shell(){odakBirak();$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</button><div id="dh"></div><div id="dtbslot"></div><div id="tfb" class="tfb"></div><div id="tfv"></div><div id="chart"></div><div class="dbtn"><button class="btn" id="pfa">＋ Portföye ekle</button><span id="tvslot"></span><button class="ikb" id="godw" title="${(typeof LANG!=='undefined'&&LANG==='en')?'Draw on the chart (saved)':'Üstüne çiz (kaydedilir)'}">✎<small>${(typeof LANG!=='undefined'&&LANG==='en')?'Draw':'Çiz'}</small></button><button class="ikb" id="chdet"></button></div><div id="dbody" class="empty">yükleniyor…</div>`;gecis('fi');$('#bk2').onclick=()=>{const ly=store.get('ly',null);go(store.get('view2','home'));if(ly&&ly.v===view)requestAnimationFrame(()=>scTo(ly.y))};$('#godw').onclick=()=>{store.set(DWK,detail.t);if(detail.tf)store.set('dwTF',detail.tf);go('draw')};scTo(0)}
+function shell(){odakBirak();$('#view').innerHTML=`<button class="back" id="bk2">‹ Geri</button><div id="dh"></div><div id="dtbslot"></div><div id="tfb" class="tfb"></div><div id="rgb" class="tfb rgb"></div><div id="tfv"></div><div id="chart"></div><div class="dbtn"><button class="btn" id="pfa">＋ Portföye ekle</button><span id="tvslot"></span><button class="ikb" id="godw" title="${(typeof LANG!=='undefined'&&LANG==='en')?'Draw on the chart (saved)':'Üstüne çiz (kaydedilir)'}">✎<small>${(typeof LANG!=='undefined'&&LANG==='en')?'Draw':'Çiz'}</small></button><button class="ikb" id="chdet"></button></div><div id="dbody" class="empty">yükleniyor…</div>`;gecis('fi');$('#bk2').onclick=()=>{const ly=store.get('ly',null);go(store.get('view2','home'));if(ly&&ly.v===view)requestAnimationFrame(()=>scTo(ly.y))};$('#godw').onclick=()=>{store.set(DWK,detail.t);if(detail.tf)store.set('dwTF',detail.tf);go('draw')};scTo(0)}
 async function openTrade(w,s,rs){s=tkSv(s,w);if(!detail)store.set('ly',{v:view,y:scY()});detail={kind:'trade',t:s.t,w,s,def:{gunluk:'h1',haftalik:'h4',aylik:'d'}[w]};store.set('det',{kind:'trade',t:s.t,w,side:s.side});shell();pfButton();head();resub();if(window.bsDet)bsDet(w,s);
   try{curD=await (await fetch(`${DBT(s.t)}tf/${w}_${encodeURIComponent(s.t)}.json?`+S.built)).json()}catch(e){$('#dbody').textContent='Grafik verisi yok';return}
   detail.base={D:curD,spec:{lines:curD.spec?.lines||[],markers:curD.spec?.markers||[],levels:[...(curD.spec?.levels||[]),{price:s.entry,color:'#3B82F6',title:s.pending?'Tetik':'Giriş'},{price:s.stop,color:'#EF4444',title:'Stop'},{price:s.t1,color:'#22C55E',title:'H1'},{price:s.t2,color:'#22C55E',title:'H2',dashed:false}]}};draw(detail.base.D,detail.base.spec);tfBar();if(rs&&rs.tf&&rs.tf!==detail.def)setTF(rs.tf);
@@ -873,6 +873,15 @@ let syT=0;SCR().addEventListener('scroll',()=>{clearTimeout(syT);syT=setTimeout(
 // ---------- çoklu zaman dilimi ----------
 const TFS=[['m15','15dk','15m'],['h1','1s','1h'],['h4','4s','4h'],['d','G','D'],['w','H','W'],['mo','A','M'],['uv','Uzun','Long']],MTF={};
 const tfLab=x=>(typeof LANG!=='undefined'&&LANG==='en')?x[2]:x[1];
+// Görünen aralık (erdem 18 Ara: "mum değil aralık"): her aralık eldeki veriye uygun mumla açılır, grafik o süreye yaklaşır.
+// Veri (engine/mtf.py): 15dk 10 gün · 1s 60 gün · günlük 2 yıl · haftalık 10 yıl · aylık 20 yıl · uzun (uzun/<T>.json) tüm geçmiş aylık kapanış
+const RGS=[['1g','1 gün','1D','m15',1],['1h','1 hafta','1W','h1',7],['1a','1 ay','1M','h1',31],['3a','3 ay','3M','d',92],['6a','6 ay','6M','d',183],['1y','1 yıl','1Y','d',366],['2y','2 yıl','2Y','w',731],['5y','5 yıl','5Y','w',1827],['10y','10 yıl','10Y','mo',3653],['tum','Tümü','All','uv',0]];
+function rgFrom(B,g){if(!B||!B.length)return null;const son=B[B.length-1][0];if(g===1){const d=new Date(son*1000),k=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/1000;const f=B.find(b=>b[0]>=k);return f?f[0]:son}return son-g*86400}
+function rgApply(ch,B,g){try{if(!ch||!B||!B.length||!g)return;const fr=rgFrom(B,g),to=B[B.length-1][0];if(fr>B[0][0])ch.timeScale().setVisibleRange({from:fr,to});else ch.timeScale().fitContent()}catch(e){}}
+function rgHTML(id,cur){return `<div class="tfb rgb" id="${id}"><small>${LN('Aralık','Range')}</small>${RGS.map(x=>`<button data-rg="${x[0]}" class="${x[0]===cur?'on':''}">${tfLab(x)}</button>`).join('')}</div>`}
+function rgBar(){const el=$('#rgb');if(!el||!detail)return;el.outerHTML=rgHTML('rgb',detail.rg);$('#rgb').querySelectorAll('button').forEach(b=>b.onclick=()=>setRG(b.dataset.rg))}
+async function setRG(r){if(!detail)return;const R=RGS.find(x=>x[0]===r);if(!R)return;await setTF(R[3],true);if(!detail||detail.tf!==R[3])return;detail.rg=r;rgBar();
+  if(R[3]==='uv'||!R[4])return;const M=MTF[detail.t],B=M&&M[R[3]];rgApply(chartObj,B,R[4])}
 // günlük mumlardan haftalık / aylık türetir (yalnızca günlük verisi olan hisseler için)
 function aggBars(B,mo){const o=[];let k0=null;B.forEach(b=>{const d=new Date(b[0]*1000),k=mo?d.getUTCFullYear()*12+d.getUTCMonth():Math.floor((b[0]/86400+3)/7);if(k!==k0){o.push([b[0],b[1],b[2],b[3],b[4],b[5]||0]);k0=k}else{const x=o[o.length-1];x[2]=Math.max(x[2],b[2]);x[3]=Math.min(x[3],b[3]);x[4]=b[4];x[5]+=b[5]||0}});return o}
 async function mtfLoad(t){if(MTF[t])return MTF[t];const r=await fetch(`${DBT(t)}mtf/${encodeURIComponent(t)}.json?`+S.built);if(!r.ok)throw 0;const M=await r.json();if(M.d&&!M.w)M.w=aggBars(M.d,false);if(M.d&&!M.mo)M.mo=aggBars(M.d,true);return MTF[t]=M}
@@ -888,9 +897,9 @@ const KC={AL:'var(--g)',ALMA:'var(--r)',BEKLE:'var(--o)'},TFA={m15:['15 dakikal�
 function karHTML(an,k){if(!an||!an.karar)return '';const EN=(typeof LANG!=='undefined'&&LANG==='en'),c=KC[an.karar.k]||'var(--mute)',g={AL:['olumlu','positive'],ALMA:['olumsuz','negative'],BEKLE:['belirsiz','unclear']}[an.karar.k]||['belirsiz','unclear'];
   return `<div class="tfg"><i style="background:${c}"></i><span><b>${EN?TFA[k][1]+' chart: '+g[1]:TFA[k][0]+' grafik: görünüm '+g[0]}</b><small>${esc(tr(an.karar.neden))}</small></span></div>`}
 function tfVerdict(an,k){const el=$('#tfv');if(el)el.innerHTML=karHTML(an,k)}
-function tfBar(){const el=$('#tfb');if(!el||!detail)return;const cur=detail.tf||detail.def;el.innerHTML=TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===cur?'on':''}">${tfLab(x)}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>setTF(b.dataset.tf))}
-async function setTF(k){if(!detail||!detail.base)return;const t=detail.t,EN=(typeof LANG!=='undefined'&&LANG==='en');detail.tf=k;const dd=store.get('det',null);if(dd&&dd.t===t)store.set('det',{...dd,tf:k});tfBar();
-  if(k===detail.def){draw(detail.base.D,detail.base.spec);tfVerdict(null,k);return}
+function tfBar(){const el=$('#tfb');if(!el||!detail)return;const cur=detail.tf||detail.def;el.innerHTML=TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===cur?'on':''}">${tfLab(x)}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{detail.rg=null;setTF(b.dataset.tf)});rgBar()}
+async function setTF(k,force){if(!detail||!detail.base)return;const t=detail.t,EN=(typeof LANG!=='undefined'&&LANG==='en');detail.tf=k;const dd=store.get('det',null);if(dd&&dd.t===t)store.set('det',{...dd,tf:k});tfBar();
+  if(k===detail.def&&!force){draw(detail.base.D,detail.base.spec);tfVerdict(null,k);return}
   if(k==='uv'){uvDraw(t);return}
   try{const M=await mtfLoad(t);if(!detail||detail.t!==t||detail.tf!==k)return;const B=M[k];if(!B||B.length<5){toast(EN?'No data for this timeframe':'Bu zaman dilimi için veri yok');return}
     const an=M.an&&M.an[k],kl=(detail.base.spec.levels||[]).filter(v=>/^(Giriş|Tetik|Stop$|H1|H2)/.test(v.title||''));
@@ -946,7 +955,7 @@ function dwHTML(){const t=store.get(DWK,MK==='bist'?'THYAO.IS':MK==='kripto'?'BT
   <div id="dwpanel" class="dwpanel" hidden></div>
   <button id="dwrun" class="btn${algo?' sec':''}" style="margin:0 0 10px">${algo?L('Algoritma analizini gizle','Hide the algorithm analysis'):L('⚡ Teknik analiz yap','⚡ Run technical analysis')}</button>
   <div id="dwnow"></div>
-  ${tvBtnHTML('dwtv')}<div class="tfb" id="dwtf">${TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===tf?'on':''}">${tfLab(x)}</button>`).join('')}</div>
+  ${tvBtnHTML('dwtv')}<div class="tfb" id="dwtf">${TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===tf?'on':''}">${tfLab(x)}</button>`).join('')}</div>${rgHTML('dwrg',store.get('dwRG',null))}
   <div class="dwtools" id="dwtools">${DWT.map(x=>`<button data-tool="${x[0]}">${L(x[1],x[2])}</button>`).join('')}</div>
   <div id="dwhint" class="dwhint"></div>
   <div id="dwwrap"><div id="dwchart"></div><svg id="dwsvg"></svg></div>
@@ -1032,7 +1041,7 @@ async function dwOpen(){const EN=dwEN(),t=(store.get(DWK,MK==='bist'?'THYAO.IS':
   const I=indJS(B),ln=(k,c,w)=>{const s=ch.addSeries(Lw.LineSeries,{color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>null});s.setData(I[k].map((v,i)=>v==null?null:{time:B[i][0],value:v}).filter(Boolean))};ln('SMA50','#F59E0B',1);ln('SMA200','#94A3B8',1.4);
   DW.an=(M.an&&M.an[tf])||null;DW.tf=tf;
   if(algo){try{if(tf==='d'&&D&&D.spec)dwSpec(ch,DW.cs,mapSpec(D.spec,B));else if(DW.an)dwSpec(ch,DW.cs,mapSpec(DW.an,B));else if(D&&D.spec)dwSpec(ch,DW.cs,mapSpec(D.spec,B))}catch(e){}}
-  const n=B.length;ch.timeScale().setVisibleLogicalRange({from:Math.max(0,n-140),to:n+12});DW.sig='';dwHint();dwInfo();requestAnimationFrame(dwLoop)}
+  const n=B.length,RG=RGS.find(x=>x[0]===store.get('dwRG',null));if(RG&&(RG[3]===tf||(RG[3]==='uv'&&tf==='mo')))RG[4]?rgApply(ch,B,RG[4]):ch.timeScale().fitContent();else ch.timeScale().setVisibleLogicalRange({from:Math.max(0,n-140),to:n+12});DW.sig='';dwHint();dwInfo();requestAnimationFrame(dwLoop)}
 function dwPanel(){const pn=$('#dwpanel');if(!pn)return;const EN=dwEN(),L=(a,b)=>EN?b:a;let fs=store.get('dwSec',''),all=[];
   const base=()=>Object.values(ALL).filter(r=>r&&r.t).map(r=>[r.t,r.name&&r.name!==r.t?r.name.split(' (')[0]:'',r.close,r.chg1,r.cls,r.sector||'',2]);
   const build=()=>{const m=new Map();base().forEach(x=>m.set(x[0],x));(ALLX||[]).forEach(x=>{const o=m.get(x[0]);if(!o)m.set(x[0],x);else if(!o[1]&&x[1])o[1]=x[1]});all=[...m.values()].sort((a,b)=>a[0]<b[0]?-1:1)};build();
@@ -1049,7 +1058,8 @@ function dwPanel(){const pn=$('#dwpanel');if(!pn)return;const EN=dwEN(),L=(a,b)=
 function dwInit(){{const b=$('#dwtv');if(b)b.onclick=()=>tvAc(store.get(DWK,MK==='bist'?'THYAO.IS':MK==='kripto'?'BTC-USD':'QQQ'),store.get('dwTF','d'))}
   $('#dwpick').onclick=()=>{const pn=$('#dwpanel');pn.hidden=!pn.hidden;if(!pn.hidden){dwPanel();pn.scrollIntoView({block:'nearest'})}};
   $('#dwrun').onclick=()=>{const on=!store.get('dwAlgo',false),EN=dwEN(),b=$('#dwrun');store.set('dwAlgo',on);b.classList.toggle('sec',on);b.textContent=on?(EN?'Hide the algorithm analysis':'Algoritma analizini gizle'):(EN?'⚡ Run technical analysis':'⚡ Teknik analiz yap');dwOpen().then(()=>{if(on&&$('#dwnow'))$('#dwnow').scrollIntoView({block:'nearest',behavior:'smooth'})})};
-  document.querySelectorAll('#dwtf button').forEach(b=>b.onclick=()=>{store.set('dwTF',b.dataset.tf);document.querySelectorAll('#dwtf button').forEach(x=>x.classList.toggle('on',x===b));DW.pts=[];dwOpen()});
+  document.querySelectorAll('#dwrg button').forEach(b=>b.onclick=()=>{const R=RGS.find(x=>x[0]===b.dataset.rg);store.set('dwRG',R[0]);store.set('dwTF',R[3]==='uv'?'mo':R[3]);document.querySelectorAll('#dwrg button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#dwtf button').forEach(x=>x.classList.toggle('on',x.dataset.tf===store.get('dwTF')));DW.pts=[];dwOpen()});
+  document.querySelectorAll('#dwtf button').forEach(b=>b.onclick=()=>{store.set('dwTF',b.dataset.tf);store.set('dwRG',null);document.querySelectorAll('#dwrg button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('#dwtf button').forEach(x=>x.classList.toggle('on',x===b));DW.pts=[];dwOpen()});
   document.querySelectorAll('#dwtools button').forEach(b=>b.onclick=()=>{DW.tool=DW.tool===b.dataset.tool?null:b.dataset.tool;DW.pts=[];DW.hover=null;DW.sel=-1;dwBar();dwHint();dwDraw(true)});
   const svg=$('#dwsvg'),wrap=$('#dwwrap'),pos=e=>{const r=svg.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
   svg.addEventListener('pointerdown',e=>{if(!DW.cs)return;const [x,y]=pos(e);
