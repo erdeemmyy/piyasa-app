@@ -40,6 +40,7 @@ for t,r in R.items():
 try:
     import temel2; temel2.hesapla(R)      # temel skor v2 (makul fiyatlı büyüme); uzun vade listesi bunu kullanır — Motor-ABD sınaması 13 Ara 2026
 except Exception as e: print('temel skor v2 hesaplanamadı',type(e).__name__,e)
+TSL=[]   # formasyon taraması (ts_formasyon, sınanmamış bilgi; Motor-ABD 18 Ara)
 for t,r in R.items():
     if 'fd' not in r: continue
     yalniz_detay=r['src']=='etf' and r['cls'] not in LONGCATS   # listeye girmeyen ETF: satır yok ama analiz sayfası yazılır (takip/işlem listesinde görünebilir; Motor-ABD 15 Ara)
@@ -85,6 +86,10 @@ for t,r in R.items():
         det=dict(t=t,hb=((p2 or {}).get('texts') or [])+((hb or {}).get('texts') or []),p2=p2 and p2['pats'],hbi=hb and hb['info'],news=nw.get('news'),an=nw.get('an'),sector=r.get('sector',''),bars=bars,ind=indc,spec=spec,texts=ts_feat.texts(r['ts'],r['price']),
                  info=dict(s50=r['s50'],s200=r['s200'],d200=r['d200'],dhi=r['dhi'],atrp=r['atrp'],rs3=r['rs3'],macd_up=r.get('macd_up'),up=r['up'] and r['up']['now'],dn=r['dn'] and r['dn']['now'],pats=[dict(name=p['name'],bull=p.get('bull'),trigger=p.get('trigger'),target=p.get('target')) for p in r['pats'][:3]]),
                  fund=dict(src=f.get('src'),Y=f.get('Y') or [],Q=Q.to_dict('records') if isinstance(Q,pd.DataFrame) else [],fd=d,ext=EXT.get(t),fcf_ttm=f.get('fcf_ttm')))
+        if r['src'] not in ('etf','makro') and t not in ETF:
+            try:
+                import ts_formasyon; det['ts'],_s=ts_formasyon.uygulama(t,D[t][D[t].index<=v.index[-1]]); TSL.extend(_s)
+            except Exception as e: print('formasyon taraması hatası',t,type(e).__name__,e)
         if yalniz_detay: det['row']=row   # arayüz openStock: ALL'da yoksa curD.row kullanır
         json.dump(clean(det),open(f'{OUT}/t/{t}.json','w'),ensure_ascii=False,separators=(',',':'))
     except Exception as e: print('detay hatası',t,e)
@@ -226,5 +231,8 @@ summ=dict(swing=REJ,takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export
 try:
     import takip as _tk; summ['sure_sonu']=dict(metin=_tk.SURE_SONU_METIN,kural='stop_giris_uzat'); summ['gunluk_al']=bool(_tk.GUNLUK_AL); summ['puan_gizli']=True; summ['odak']=dict(acik=True,secilen=ODAK_SEC,secim_gunu=odak_gunu(CUT)[0],sonraki_secim=odak_gunu(CUT)[1],spy200=REJ.get('spy200'),test=ODAK_TEST,risk=0.02,maxpay=0.5,sure=60)   # liste puanı sınamada sıralamadı; kullanıcı kararı 15 Ara: gizle, risk etiketi göster   # portföy kartı ve takip için süre sonu tavsiyesi (Motor-ABD)
 except Exception: pass
+try:
+    import ts_formasyon; summ['formasyon_tarama']=ts_formasyon.ozet(TSL,str(qq.index[-1].date()))   # ayrı liste, AL önerisi değil (Motor-ABD 18 Ara)
+except Exception as e: print('formasyon taraması özeti yazılamadı',type(e).__name__,e)
 json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
 print('yazıldı:',len(rows),'satır,',len(macro),'makro ·',{w:{k:len(v) for k,v in d.items()} for w,d in TR.items()},'· uzun vade',len(ltm))
