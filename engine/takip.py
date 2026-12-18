@@ -22,7 +22,8 @@ Değerlendirme kuralları:
 - Sonuçlanan kayıt bir gün daha listede görünür, ertesi günkü analizde "listeden çıkanlar"a taşınır."""
 import json, os, datetime as dt
 HERE=os.path.dirname(os.path.abspath(__file__)); DOSYA=os.environ.get('TAKIP_DOSYA') or os.path.join(HERE,'takip.json')
-from tutma import TUTMA, bitis as _bitis
+from tutma import TUTMA, bitis as _bitis0, bitis_n
+def _bitis(d,w,n=None): return bitis_n(d,n) if n else _bitis0(d,w)   # kayda özel süre (k['n'], 2 aylık odaklı kural 60)
 TEK=(os.environ.get('TAKIP_KURAL')=='tek') or not os.environ.get('TAKIP_DOSYA')   # ABD: tek kural; BIST/kripto: sınanana dek eski kural
 SURE={w:TUTMA[w] for w in ('haftalik','aylik')}   # işlem günü. ABD 'gunluk' (kısa vade, günlük mum, 10 gün) 15 Ara'da 'haftalik' adına taşındı (kullanıcı: Günlük bölümü kapansın)
 BOZULMA=not TEK
@@ -52,7 +53,7 @@ def _devam(k,df,CUT,i,c,g,t1,st):
         import trade_engine as TE
         x=TE.ind(df[df.index<CUT]); j=x.index.get_loc(i)
         if not c>float(x.EMA20.iloc[j]): return None
-        stp=max(st,t1,c-2*float(x.ATR.iloc[j])); d0=str(i.date()); bit=_bitis(d0,k['w'])
+        stp=max(st,t1,c-2*float(x.ATR.iloc[j])); d0=str(i.date()); bit=_bitis(d0,k['w'],k.get('n'))
         k.update(devam=True,devam_t=d0,bitis3=bit)
         son=c; ct=None
         for o,h,l,cc,ii in zip(x.Open.values[j+1:],x.High.values[j+1:],x.Low.values[j+1:],x.Close.values[j+1:],x.index[j+1:]):
@@ -104,7 +105,7 @@ def degerlendir(k, df, CUT):
         if kar and UZAT:
             # süre sonunda kârda: stop girişe çekilir, 2. hedefe, stopa ya da ikinci bir süre bitene kadar tutulur
             # (sinama_abd/uzatma_sinama.py: üç pencerede, iki dönemde 'kapat'tan iyi; haftalık +0,075 → +0,101R)
-            k.setdefault('bitis2',_bitis(k['bitis'],k['w'])); k['uzatildi']=True; k['stop2']=float(g)
+            k.setdefault('bitis2',_bitis(k['bitis'],k['w'],k.get('n'))); k['uzatildi']=True; k['stop2']=float(g)
             b2=df[(df.index>k['bitis'])&(df.index<CUT)&(df.index<=k['bitis2'])]
             for i,(o,h,l,c) in zip(b2.index,zip(b2.Open.values,b2.High.values,b2.Low.values,b2.Close.values)):
                 d=str(i.date()); son=float(c)
@@ -116,9 +117,10 @@ def degerlendir(k, df, CUT):
         else: cikis=son; ct=k['bitis']; durum='sure'
     R=None; anlik=None
     if g is not None:
-        yarim=0.5*((t1-g)/risk if L else (g-t1)/risk) if h1 else 0.0
-        if cikis is not None: R=round((yarim+0.5*yon(cikis)) if h1 else yon(cikis),2)
-        else: anlik=round((yarim+0.5*yon(son)) if h1 else yon(son),2)
+        ys=h1 and k.get('h1sat',True)   # odaklı kural: 1. hedefte yarı satış yok
+        yarim=0.5*((t1-g)/risk if L else (g-t1)/risk) if ys else 0.0
+        if cikis is not None: R=round((yarim+0.5*yon(cikis)) if ys else yon(cikis),2)
+        else: anlik=round((yarim+0.5*yon(son)) if ys else yon(son),2)
     son_t=str(b.index[-1].date()) if len(b) else k['sinyal']
     if durum=='devam' or k.get('devam'):
         bb=df[df.index<CUT]; son_t=str(bb.index[-1].date()) if len(bb) else son_t
@@ -147,7 +149,7 @@ def guncelle(TR, D, CUT, RES=None):
         for grp in ('long','short','etf','risk'):
             for s in (TR.get(w) or {}).get(grp,[]):
                 key=(w,s['t'],s['side'])
-                if w=='gunluk' and not GUNLUK_AL: continue   # izleme listesi: takibe alınmaz
+                if (w=='gunluk' and not GUNLUK_AL) or s.get('izleme'): continue   # izleme: takibe alınmaz (günlük SPY kuralı; 2 aylık odaklı kuralda seçilmeyenler)
                 if key in aktif or s['t'] not in D or s.get('t1') is None or s.get('t2') is None: continue
                 df=D[s['t']]; df=df[df.index<CUT]
                 if not len(df): continue
@@ -155,6 +157,7 @@ def guncelle(TR, D, CUT, RES=None):
                     entry=f(s['entry']),stop=f(s['stop']),t1=f(s['t1']),t2=f(s['t2']),rr=f(s.get('rr')),puan=int(round(min(100,s.get('score',0)))),
                     sinyal=str(df.index[-1].date()),acildi=CUT,bitis=_bitis(CUT,w),ref=f(s.get('close') or df.Close.iloc[-1]),durum='bekliyor',
                     neg0=bool((RES.get(s['t']) or {}).get('cls') in (OLUMSUZ if s['side']=='LONG' else OLUMLU)),ust50=_ust50(RES.get(s['t']),df,s['side'])))
+                if s.get('odak'): kay[-1].update(n=int(s.get('sure_gun') or 60),h1sat=False,odak=True,bitis=_bitis(CUT,w,int(s.get('sure_gun') or 60)))   # 2 aylık odaklı kural
                 if TEK and w=='haftalik': kay[-1]['kv']=True   # kısa vade kuralı (günlük mum); eski 4 saatlik haftalık kayıtlarda yok
                 aktif.add(key)
     for k in kay:
