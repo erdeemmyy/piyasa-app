@@ -37,9 +37,9 @@ function bsHome(){const w=BSW(),L=bsListe(w),ilk=L.slice(0,3),nR=(((S.trades||{}
   const kart=(s,i)=>{const r=ALL[s.t]||s,p=price(s.t,s.close);return `<div class="bskart" data-tr="${w}|${esc(s.t)}|${s.side}"><div class="bsk1"><span class="bsno">${i+1}</span><div class="bsad"><b>${esc(s.t)}</b><small>${esc(r.name?r.name.split(' (')[0]:'')}${r.name?' · ':''}${bsF(p)}</small></div>${bsNok(s)}</div>
     <div class="bs3"><div><small>${LN('1. hedef','Target 1')}</small><b class="up">${bsP(kp(s,s.t1))}</b></div><div><small>${LN('Zarar kes','Stop loss')}</small><b class="dn">${bsP(kp(s,s.stop))}</b></div><div><small>${LN('Süre','Time')}</small><b>${bsSure(w)}</b></div></div>
     ${i===0?`<button class="btn bsbtn">${LN('Nasıl alırım?','How do I buy?')}</button>`:''}</div>`};
-  return `<div class="bstop">${bsSwitch()}</div>${bsPiyasa()}
+  return `<div class="bstop">${bsSwitch()}</div>${window.kilRow?kilRow():''}${bsPiyasa()}
   <p class="bsq">${LN('Ne kadar süre tutacaksın?','How long will you hold?')}</p>
-  <div class="bsseg">${[['haftalik',LN('~2 hafta','~2 weeks'),LN('10 iş günü','10 trading days')],['aylik',LN('~2 ay','~2 months'),LN('40 iş günü','40 trading days')]].map(([k,a,b])=>`<button data-bsw="${k}" class="${k===w?'on':''}"><b>${a}</b><small>${b}</small></button>`).join('')}</div>
+  <div class="bsseg">${[['haftalik',LN('~2 hafta','~2 weeks'),LN(SURE_IG.haftalik+' iş günü',SURE_IG.haftalik+' trading days')],['aylik',LN('~2 ay','~2 months'),LN(SURE_IG.aylik+' iş günü',SURE_IG.aylik+' trading days')]].map(([k,a,b])=>`<button data-bsw="${k}" class="${k===w?'on':''}"><b>${a}</b><small>${b}</small></button>`).join('')}</div>
   <h2>${LN('Bugünün ilk 3’ü','Today’s top 3')}</h2>
   ${ilk.length?ilk.map(kart).join(''):`<div class="card bsyok">${LN('Bugün AL yok. Yeni AL gelince bildirim gelir.','No BUY today. You get a notification when a new BUY comes.')}</div>`}
   ${ilk.length?`<p class="note bsnot">${LN('Sıra: kırılım günü hacmi (sınandı). Sınamada her taramada ilk 3-5 hisse alındı.','Order: breakout-day volume (tested). In testing, the top 3-5 were bought at each scan.')}</p>`:''}

@@ -433,3 +433,19 @@ header>.brand{min-width:0;flex:1 1 auto;overflow:hidden}header>.brand>div{min-wi
 .tsov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}.tstx{font:600 11px var(--ui);fill:var(--txt);paint-order:stroke;stroke:var(--chartbg);stroke-width:3px}
 .tsleg{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12.5px;margin:-4px 2px 10px}.tsleg small{color:var(--mute)}.tsleg button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mute);border-radius:7px;padding:3px 8px;font:500 12px var(--ui)}
 .tsrow .mid{flex:1}.tsrow .full small{color:var(--mute);font-size:12px}.tag.tsd{border-color:var(--line);color:var(--mute)}.tag.tsd.k{border-color:var(--g);color:var(--g)}
+/* Kullanım kılavuzu */
+.gear.kilb{font-weight:700;font-size:15px;color:var(--gold)}
+.mrow.kilgo i{font-style:normal;font-weight:700;color:var(--gold)}
+.mrow.kilgo.yeni{border-color:var(--gold)}
+.kyeni{font-style:normal;font-size:10.5px;font-weight:600;color:#fff;background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.kbol{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.kbol>summary{padding:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.kbol>summary::-webkit-details-marker{display:none}
+.kbol>summary:after{content:"›";color:var(--mute);transition:transform .2s}.kbol[open]>summary:after{transform:rotate(90deg)}
+.kic{padding:0 14px 14px}
+.kimg{display:block;width:100%;max-width:300px;margin:0 auto 12px;border-radius:10px;border:1px solid var(--line)}
+.kol{list-style:none;margin:0;padding:0}.kol li{display:flex;gap:10px;align-items:flex-start;margin:0 0 9px;font-size:13.5px;line-height:1.45}
+.kn{flex:0 0 22px;height:22px;border-radius:50%;background:#E5484D;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.knot{color:var(--mute);font-size:12.5px;line-height:1.45;margin:6px 4px 10px}
+.kkural{font-size:13px;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.krz{display:grid;gap:8px}.krr{display:flex;gap:10px;align-items:center;font-size:13.5px;line-height:1.4}.krr .rz{flex:0 0 auto;min-width:64px;text-align:center}
