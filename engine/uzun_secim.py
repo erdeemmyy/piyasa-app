@@ -113,6 +113,8 @@ AGRESIF = {
  'FORM': ('dalga', 'FormFactor: çip ve yüksek bant genişlikli bellek (HBM) testinde kullanılan prob kartları.', 'HBM ve yapay zekâ çipi test hacminin bellek kıtlığıyla birlikte büyümesi', 0.55, 2.3, 0.6),
  'POET': ('dalga', 'POET Technologies: lazer, dedektör ve modülatörü tek yonga üstünde birleştiren optik ara katman (çipe gömülü optik).', 'çipe gömülü optiğin (CPO) yaygınlaşıp şirketin seri üretim siparişi alması; geliri çok küçük, ikili sonuç', 0.25, 6.0, 0.15),
  'GLW': ('dalga', 'Corning: veri merkezi optik fiberi ve yeni nesil çip altlığı için cam alt taban.', 'yapay zekâ veri merkezlerinde fiber talebinin ve cam alt tabanın büyümesi', 0.60, 1.8, 0.75),
+ # Günlük tarama 17 Ara 2026: indiyum fosfit (InP) alt taban darboğazı (Lumentum CEO: "bellekten daha kötü kıtlık"; TrendForce: 2027 sonrasına sürer).
+ 'AXTI': ('dalga', 'AXT: optik lazerlerin yapıldığı indiyum fosfit (InP) alt tabanının en büyük üreticilerinden; tüm müşteriler kotada, Lumentum ile 2031\'e kadar tedarik anlaşması.', 'InP kapasitesinin 2027 sonunda çeyreklik ~130 M$\'a çıkması (3. çeyrek gelir 73,4 M$, +%162; 4. çeyrek hedef ~90 M$, sipariş ~500 M$); üretimin tamamı Çin\'de, her ihracat Pekin iznine bağlı; en büyük 10 kurumun 7\'si ekledi, hacim akışı ve içeriden alım yok, hisse zirveden %65 aşağıda', 0.50, 3.0, 0.35),
  'IONS': ('biyotek', 'Ionis: RNA hedefleyen (antisens) ilaç platformu; kendi ilaçlarını satmaya başladı.', 'kendi ilaçlarının (olezarsen, donidalorsen) satışının büyüyüp şirketi kâra geçirmesi', 0.55, 3.0, 0.45),
  'HALO': ('biyotek', 'Halozyme: damar yolu ilaçlarını deri altı enjeksiyona çeviren ENHANZE teknolojisini büyük ilaç şirketlerine lisanslar.', 'yeni lisanslarla telif gelirinin 2030\'a kadar büyümeye devam etmesi', 0.65, 2.3, 0.6),
  'BMRN': ('biyotek', 'BioMarin: nadir genetik hastalıklar için enzim ve gen tedavileri; cücelik ilacı Voxzogo.', 'Voxzogo\'nun yeni endikasyonlara yayılması ve büyümenin hızlanması', 0.60, 2.2, 0.7),
@@ -156,6 +158,7 @@ AGRESIF = {
  'INOD': ('kucuk', 'Innodata: büyük yapay zekâ şirketleri için eğitim verisi ve model değerlendirme hizmeti.', 'büyük müşterilerin harcamasının sürmesi ve yeni müşteriler; hisse 3 ayda yarıya düştü, yönetici aldı', 0.45, 3.0, 0.45),
  'KGS': ('kucuk', 'Kodiak Gas Services: doğalgaz boru hatları için sıkıştırma (kompresör) altyapısı ve sahada elektrik üretimi.', 'doğalgazla elektrik talebinin (veri merkezleri) artması; yöneticiler aldı, en büyük 10 kurumun 8\'i ekledi', 0.60, 1.8, 0.7),
  'HHH': ('kucuk', 'Howard Hughes Holdings: Bill Ackman kontrolünde; planlı şehir arazileri, sigorta şirketi alımıyla "küçük Berkshire" dönüşümü.', 'Ackman\'ın holding modelinin değer yaratması; üst yönetici 1,6 milyon $ hisse aldı, hacim 1,8 kat', 0.60, 1.8, 0.75),
+ 'DCTH': ('kucuk', 'Delcath Systems: karaciğere yalnız oraya giden yüksek doz kemoterapi veren sistem (HEPZATO KIT); göz melanomunun karaciğer yayılımında onaylı.', 'kalın bağırsak ve meme kanserinin karaciğer yayılımı çalışmalarının (2. faz, ara sonuç 2027 sonu) başarıyla hasta havuzunun katlanması; 3. çeyrek gelir 35,1 M$ (+%71), brüt marj %89, kârda, borçsuz; hacim 1,8 kat ve yükselen günlerde, en büyük 10 kurumun 7\'si ekledi; içeriden alım yok', 0.45, 3.0, 0.5),
 }
 
 AGR_SEKTOR_EN = dict(biyotek='Biotechnology', robot='Robotics and autonomy', uzay='Space', ai='AI infrastructure', enerji='Energy and defense', dalga='Next wave (forecast)', kucuk='Small caps (money flowing in)')
@@ -197,6 +200,8 @@ AGRESIF_EN = {   # t: (what it does, key milestone)
  'ATRO': ('Astronics: aircraft power, lighting and test systems for defense and civil aviation.', 'rising aircraft production and defense test programs'),
  'ATEN': ('A10 Networks: network security and DDoS protection for data centers and AI infrastructure.', 'security and traffic-management demand in AI data centers; revenue +23%, volume 1.4x mostly on up days, 6 of top 10 institutions added; no insider buying'),
  'TTMI': ('TTM Technologies: printed circuit boards and substrates for AI servers, radar/RF parts for defense.', 'AI board and defense orders continuing; insiders incl. the CEO bought 7 times (~$4M) in 6 months, forward P/E ~8'),
+ 'AXTI': ('AXT: one of the largest makers of indium phosphide (InP) substrates used in optical lasers; all customers on allocation, supply deal with Lumentum through 2031.', 'InP capacity reaching ~$130M per quarter by end-2027 (Q3 revenue $73.4M, +162%; Q4 guide ~$90M, backlog ~$500M); all production in China, every export needs a Beijing permit; 7 of top 10 institutions added, no volume inflow or insider buying, stock ~65% below its peak'),
+ 'DCTH': ('Delcath Systems: delivers high-dose chemotherapy only to the liver (HEPZATO KIT); approved for uveal melanoma that has spread to the liver.', 'colorectal and breast cancer liver-metastasis trials (phase 2, interim data end-2027) succeeding and multiplying the patient pool; Q3 revenue $35.1M (+71%), 89% gross margin, profitable, no debt; volume 1.8x on up days, 7 of top 10 institutions added; no insider buying'),
  'FPS': ('Forgent Power Solutions: electrical distribution equipment (transformers, switchgear) for data centers and the grid.', 'the data-center power bottleneck lasting; CEO and a director bought, all top 10 institutions added, forward P/E ~11'),
  'SEI': ('Solaris Energy Infrastructure: rents modular on-site power plants to data centers (formerly oilfield equipment).', 'data-center power contracts growing (revenue ~2x a year); 10 insider buys in 6 months'),
  'SENS': ('Senseonics: implanted continuous glucose monitor that lasts a year (Eversense 365).', 'approval of the next-gen (Gemini) device and faster sales; small, loss-making, binary outcome'),
@@ -220,7 +225,7 @@ TAHMIN_EN = {
  'SPCX': 'Starlink growth justifying a very high valuation',
  'ARM': 'becoming the standard chip architecture in robots and AI-agent devices (robot fleet partnership with Anthropic)',
 }
-GRUP_AD_EN = dict(G1='Resilient, falls less in sell-offs', G3='Undervalued, solid fundamentals', G2='Research pick', G4='Cheap innovator', G5='Robotics', FS='Growth at a reasonable price')
+GRUP_AD_EN = dict(G1='Resilient, falls less in sell-offs', G3='Undervalued, solid fundamentals', G2='Forward-looking pick', G4='Cheap innovator', G5='Robotics', FS='Growth at a reasonable price')
 GRUP_KANIT_EN = dict(
     G1='Historically, stocks in this group fell less than the index in all four sell-offs (2018, 2020, 2022, 2025); they may lag in the recovery.',
     G3='Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.',
@@ -378,7 +383,7 @@ def ozellik(R, F, D):
     return {t: {k: (None if (isinstance(v, float) and not np.isfinite(v)) else (bool(v) if isinstance(v, (bool, np.bool_)) else (float(v) if isinstance(v, (int, float, np.floating)) else v)))
                 for k, v in row.items()} for t, row in X.iterrows()}
 
-GRUP_AD = dict(G1='Sağlam, düşüşte az düşen', G3='Değerinin altında, temeli sağlam', G2='Araştırma seçimi', G4='Ucuz yenilikçi', G5='Robotik', FS='Makul fiyatlı büyüme')
+GRUP_AD = dict(G1='Sağlam, düşüşte az düşen', G3='Değerinin altında, temeli sağlam', G2='Geleceğe dönük seçim', G4='Ucuz yenilikçi', G5='Robotik', FS='Makul fiyatlı büyüme')
 GRUP_KANIT = dict(
     G1='Geçmişte bu gruptaki hisseler 2018, 2020, 2022 ve 2025 düşüşlerinin dördünde de endeksten az düştü; sonraki toparlanmada geride kalabilir.',
     G3='Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70\'inde artıdaydı.',

@@ -14,6 +14,53 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 185 · Vadeler
+- Hisse sayfasında ana karar vadesiyle yazılır ("2 haftalık işlem · en çok 10 iş günü"); "Diğer vadelerde bu hisse": 2 haftalık, 2 aylık, Uzun vade, Tema portföyü, Günlük grafik (genel görünüm, sınanmış öneri değil); listede olmayan vadede "Listede yok". Özet > En iyi kurulumlar satırında "2 hafta: AL · 2 ay: BEKLE · Uzun vade: listede yok". Tasarım b70468c.
+
+## 184 · Takip Kararı
+- Liste satırı, kısa satır, hisse sayfası ve "Başka zaman ufkunda" kararı takip kaydından gelir: AL/TUT olan BEKLE'ye dönmez (IRDM/ATRO tutarsızlığı). Canlı fiyat satırında giriş, girişe uzaklık, stop, H1/H2; seviye canlı fiyatla geçilirse STOP / H1 / H2 yazar. Tasarım 51640f4.
+
+## 183 · Trend Çizgisi
+- Hisse analizindeki trend çizgisi metni düzeltildi: fiyat çizginin kırılan tarafındayken "alım/satış fırsatı" yerine "çizgi yukarı/aşağı kırılıyor" yazar (IRDM çelişkisi). Motor ABD 8bd56bf (+ kurulum formülü sınama dosyaları).
+
+## 182 · Tam Yedek
+- Portföy yedeği genişledi (key-yedek-TARİH.json): portföy, kapananlar, fiyat alarmları, bildirim ayarları, Bildirimler geçmişi, Basit/Uzman, dil, tema, Para planı, çizimler ve grafik tercihleri. GitHub/yönetici/Finnhub anahtarları, üyelik/cihaz kimliği ve davet kodları yedeğe girmez, yüklemede de alınmaz. Eski yedekler yüklenebilir. iPhone'da paylaşım sayfası (Dosyalar'a kaydet). Portföy 5e5b144.
+
+## 181 · Key+
+- Key adı üyelikte: yeni üye bildirimi başlığı (ntfy), davet metni, paylaşım başlığı, CSV adı (Üyelik 636f8de); iPhone kurulum yönergesinde "P&F" → "Key".
+
+## 180 · Key
+- Uygulamanın adı Key, logosu kare anahtar deliği (erdem seçimi, 3. taslak): sayfa başlığı, manifest adı, üst başlık, giriş ekranı logosu, simgeler, bildirim başlığı, davet metni, üye CSV adı. Tasarım ac8cd0d.
+
+## 179 · Pozisyon Kutusu
+- Portföy: satıra basınca hisse sayfası açılır (kurulum varsa o kurulum). Hisse sayfasında "Pozisyonun" kutusu: durum, senin seviyelerin, analiz seviyeleri (kaynağıyla), "Analiz seviyelerini pozisyonuma yaz" (kurulum yoksa formülle doldur), "Pozisyonu düzenle". Basit modda da görünür. Portföy f882cac.
+
+## 178 · Grafik Kısayolu
+- Grafik ve çizim görünürde: her sayfada başlıkta zilin yanında grafik simgesi, Özet'te arama kutusunun altında "Grafik ve çizim" satırı; ikisi de çizim sayfasını açar. Tasarım c2d5ff2.
+
+## 177 · Yeni Stil
+- erdem'in seçtiği stil (E · Renkli bloklar): Bricolage Grotesque yazı tipi (docs/fonts, OFL, dış adres yok), beyaz temada beyaz zemin, turuncu yok, vurgu yumuşak mavi #3A78C9, kalın çerçeveli kartlar, çizgi menü simgeleri; Ayarlar'da Beyaz tema düğmesi düzeltildi. Tasarım 41f24e0.
+- Tema portföyü tema adları, gerekçeleri, hisse kartları ve takvimi İngilizce (key_pf_en.py; veri sonraki analizde). Uzun vade 0a0622b.
+
+## 176 · Tema Çevirisi
+- İngilizce: Tema portföyü başlığı, alt satırı, notları, hisse sayfasındaki tez bölümü, durum cümleleri ve 10 büyük fon notu. Tasarım e73aa11.
+
+## 175 · Toparlama+
+- Toparlamanın kalanı: motor metinlerinde yeni adlar (Geleceğe dönük seçim, Tema portföyü), eski günlük kayıtları ekranda yeni adla (uzun vade 1e13dd8); Para planı sayfa başlığı (TR/EN Money plan; portföy aracı e4be164).
+
+## 174 · Toparlama
+- İsimler sadeleşti (erdem onayı): İşlemler sekmeleri 2 hafta / 2 ay; Uzun vade alt sekmeleri Ana liste · Haftalık öneriler · Yüksek potansiyel · Tema portföyü · Kırılımlar (boşken gizli) · Fonlar ve analistler; alt menü Araç → Para planı; Daha fazla > Analiz → Grafik ve çizim; Araştırma seçimi → Geleceğe dönük seçim. Tasarım 1b88060.
+- Haftalık öneriler 60 yenilendi (X gönderileri araştırması): giren LEGN, PEPG, ALNY, CLS, GFS, FRNM, LPTH, IPGP, OUST; çıkan TER, USAR, OKTA, ZS, BE, LUNR, NVMI, LEU, RXRX. Uzun vade a17b16f.
+
+## 173 · Sektör Süzgeci
+- Haftalık öneriler: sektör çipine ya da satırdaki sektör adına basınca yalnız o sektörün hisseleri kalır, "Tümü" ile geri dönülür. Uzun vade a403e08.
+
+## 172 · Agresif 47
+- Uzun vade günlük taraması (17 Ara): Agresif'e AXTI (Sıradaki dalga, InP darboğazı) ve DCTH (Küçük şirketler, karaciğer kemoterapisi); 45→47. Tahmin, sınanmadı. Uzun vade 3b48594.
+
+## 171 · Gerekçe Çevirisi
+- İngilizce modda uzun vade ve KEY portföyü "Son değişiklikler" gerekçeleri çevriliyor (Çelişki bulgusu). Uzun vade 4908f45.
+
 ## 170 · Bir Sonraki Aşama
 - Haftalık öneriler altında "Henüz yükselmemişler · bir sonraki aşama" bölümü: 25 hisse (52 hafta zirvesinin en az %25 altında, 12 ayda %25'ten az yükselmiş; biyoteknoloji, yapay zekâ, robotik, sensör vb.), aynı puan, öneri etiketi ve teknik satır. Sınanmadı. Uzun vade 1661541.
 

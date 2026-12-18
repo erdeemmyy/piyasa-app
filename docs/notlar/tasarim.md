@@ -92,3 +92,24 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
 - 15 Ara · Analiz araması hatası (erdem): seçimde render(true) çizim ekranında erken dönüyordu → hisse değişmiyor, liste açık, klavye açık kalıyordu (WebKit'te main'de yeniden üretildi). Düzeltme ea96d22: q.blur()+render(); Enter ilk sonucu seçer; go()/shell() odakBirak(). Özet araması Enter → klavye iner.
 - 15 Ara · Sekme düzeni A (erdem kartı): alt menü Özet · İşlemler · Uzun vade · Portföy · Araç(view 'arac', window.paHTML/paBind; docs/portfoy-araci.js Portföy aracı kolundan, script etiketi app.js'den önce) · Daha fazla (Analiz, Haberler, Analist favorileri [kripto hariç], Ayarlar). MOREV görünümlerinde 'Daha fazla' vurgulu. Ayarlar'daki Sayfalar (Opsiyon) kalktı; Opsiyon yalnız İşlemler alt sekmesi (ABD/Genel). Basit 'Daha fazla' en üstte Portföy oluştur.
 - 16 Ara: EN rejim adları: İşlemler 'Market direction model' NORMAL/AYI/FIRSAT → Normal/Bear/Opportunity; Swing kuralları kartı (motor Türkçe metni) EN'de kuEN() ile çevriliyor (AYI→BEAR, FIRSAT→OPPORTUNITY, ZAYIF AL→WEAK BUY).
+
+## 17 Ara · Toparlama (erdem onayı: "Dağılım dışında okey")
+- İşlemler sekmeleri: Haftalık/Aylık → 2 hafta / 2 ay (TRL), başlık "2 haftalık işlemler", rozet "2 HAFTA" (TRL'den), portföy türü "2 haftalık işlem".
+- Uzun vade alt sekmeleri: Ana liste (+ "sınanmış" etiketi) · Haftalık öneriler · Yüksek potansiyel (eski Agresif) · Tema portföyü (eski KEY portföyü, "TEMA" etiketi) · Kırılımlar (eski Büyük kırılım, boşken gizli) · Fonlar ve analistler (10 büyük fon + Analist ve fon favorileri; iki bölümlü seçici). Analist sayfası Daha fazla'dan Uzun vade'ye taşındı (LTG'de, MOREV'den çıktı; kripto'da yok).
+- Araştırma seçimi → Geleceğe dönük seçim; Henüz yükselmemişler kısaldı; Agresif bölüm adlarındaki parantez görünümde atılır (agAd).
+- Alt menü Araç → Para planı; Daha fazla › Analiz → Grafik ve çizim.
+- DİĞER KOLLARA: Portföy aracı kolu: portfoy-araci.js başlığı "Portföy oluştur" → "Para planı" (alt başlık "paranı nasıl bölersin") olmalı. Uzun vade kolu: motorun ürettiği metinlerde "KEY portföyü", "Araştırma seçimi", "Agresif" adları (GRUP_AD, AGR_SEKTOR parantezleri, Son değişiklikler gerekçeleri) yeni adlara geçirilsin.
+
+## 17 Ara · Yeni stil (erdem: E · Renkli bloklar, zemin beyaz, turuncu yok, "soft ama belirgin")
+- style.css sonunda "Stil E" bloğu: Bricolage Grotesque değişken yazı tipi docs/fonts (OFL lisansı yanında), vurgu #3A78C9 (koyu temada #8DB4F0), 2px çerçeve + gölgeli kartlar, koyu temada pastel satırlar, SVG çizgi menü simgeleri (CSS mask, data: URI; CSP img-src data: izinli). sw.js SHELL'e iki woff2 eklendi.
+- Ad/logo kartı açık (Eşik/Kademe/Mizan/Ufuk); seçilmeden ad değişmez.
+
+## 17 Ara · Yeni ad: Key (erdem), logo 3 · Kare anahtar deliği
+- index.html başlık/apple title/logo alt/üst başlık "Key"; manifest name+short_name "Key"; app.js bildirim başlığı, davet metni, test bildirimi, CSV adı.
+- Yeni görseller: logo.svg, mark-light/dark.png (240², lacivert / açık mavi), full-light/dark.png (900×360, "Key · PİYASA", IBM Plex Sans), icon-192/512, apple-icon (mavi zemin, beyaz kare anahtar deliği). Üretici betik geçici (/home/claude/marka/gen.js).
+- DİĞER KOLLARA: engine/members.py ntfy başlığı 'Phantom Finance' → 'Key' (Üyelik kolu). Ana ekrana eklenmiş eski simge ve ad, telefonda uygulama silinip yeniden eklenmeden değişmez (iOS).
+- "Phantom Direction" algoritma paketi adı (engine/piyasa_yonu/phantom_direction) iç addır, ekranda görünmez; değiştirilmedi.
+
+- 17 Ara (IRDM tutarsızlığı): trSt(s,w,p) eklendi. Kurulum takipteyse (AL/TUT) liste satırı, kısa satır, hisse sayfası (birincil/head), 'Başka zaman ufkunda' (gorunumler) kararı takipten alır; canlı fiyat bilgi satırıdır (giriş/stop/H1/H2 uzaklığı). Takip seviyeleri canlı fiyatla geçilirse STOP / H1 / H2 yazar, BEKLE'ye dönmez. Basit mod (bsAlCumle) ve Pozisyonun kutusu (pfTakip) zaten takibi okuyordu. Mumdaki 'satış fırsatı' = Motor ABD hb_ta.py (8bd56bf, Koordinatör'de).
+- 17 Ara: hisse sayfasında her karar vadesiyle (vadeAd): ana karar '2 haftalık işlem · en çok 10 iş günü [TUT]'; 'Başka zaman ufku' yerine 'Diğer vadelerde bu hisse' listesi, görünen her vade (listede yoksa 'Listede yok: bu vadede öneri yok'), Günlük grafik = genel teknik görünüm, sınanmış öneri değil.
+- 17 Ara: En iyi kurulumlar (Özet, kısa satır) her satırda vadeCip(): '2 hafta: AL · 2 ay: BEKLE · Uzun vade: listede yok' (gorunumler'den; yıllık = Uzun vade).
