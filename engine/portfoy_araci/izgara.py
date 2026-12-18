@@ -41,7 +41,9 @@ def secilenler(out, olas, olt):
     """secK (KURAL B) ile seçilebilen her anahtar + en yüksek ihtimalli + en yüksek getirili, dolar ve TL için (JS'teki seçimle aynı sonucu korur)."""
     K = list(out); idd, itl = ALAN.index('usd_en_buyuk_dusus'), ALAN.index('en_buyuk_dusus')
     ri = np.array([min(out[k][idd], out[k][itl]) for k in K])
-    da = np.array([k.split('-')[0] == '0' and k.split('-')[3] == '0' and k.split('-')[4] == '0' for k in K])
+    pp = [list(map(int, k.split('-'))) for k in K]
+    da = np.array([q[0] == 0 and q[3] == 0 and q[4] == 0 for q in pp])   # Dolar + Altın modu
+    ya = np.array([q[3] == 0 for q in pp]); yb = np.array([q[2] == 0 for q in pp])   # piyasa seçeneği: yalnız ABD / yalnız BIST
     Bs = np.round(np.arange(1, 100 * ESIK + 1) / 100, 2)   # %0,01 … %61 (giriş yüzdenin yüzde biri; %60 üstü sabit)
     S = {'10-0-0-0-0'}   # TL mevduat tek başına (bugünkü faiz hedefi karşılıyorsa)
     for O, iy in ((olas, ALAN.index('usd_yillik')), (olt, ALAN.index('yillik'))):
@@ -52,7 +54,7 @@ def secilenler(out, olas, olt):
                 if B >= ESIK - 1: P = A[:, ESIK - 1]
                 else:
                     t = int(np.floor(B)); f = B - t; P = A[:, t] + (A[:, t + 1] - A[:, t]) * f
-                for msk in (np.ones(len(K), bool), da):
+                for msk in (np.ones(len(K), bool), da, ya, yb):
                     idx = np.where(msk)[0]; S.add(K[idx[np.argmax(yu[idx])]])
                     if not (yu[idx] >= B).any(): continue
                     Pi = P[idx]; mx = Pi.max(); S.add(K[idx[np.argmax(Pi)]])
@@ -72,5 +74,13 @@ def main():
     print(len(out), 'karışım,', len(keep), 'seçilebilir')
     for k in keep[:40]: print(k, out[k][5], out[k][6])
 
+def sadece_secim():
+    """Ham sonuçtan (/tmp/izgara_ham.json, main yazar) yalnız seçimi yeniden yap: seçim kuralı değişince sınamayı tekrar koşmadan."""
+    H = json.load(open('/tmp/izgara_ham.json')); out, olas, olt = H['out'], H['olas'], H['olt']
+    S = secilenler(out, olas, olt); keep = [k for k in out if k in S]
+    json.dump(dict(alanlar=ALAN, donem=H['donem'], ızgara={k: out[k] for k in keep}, olas={k: olas[k] for k in keep}, olas_tl={k: olt[k] for k in keep}, toplam=len(out)),
+              open(os.path.join(M.ENG, 'portfoy_araci', 'izgara.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    print(len(out), 'karışım,', len(keep), 'seçilebilir')
+
 if __name__ == '__main__':
-    main()
+    sadece_secim() if '--secim' in sys.argv else main()

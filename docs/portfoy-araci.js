@@ -50,7 +50,7 @@ const kaydet=x=>st.set('pa',x);
 // kendim akışı tutarı: x.paraA[pz] alt birim (kuruş/cent). Eski kayıt x.para[pz] (ana birim) bir kez çevrilir.
 const paraAlt=(x,pz)=>{const a=(x.paraA||{})[pz];if(Number.isSafeInteger(a)&&a>0)return a;const e=(x.para||{})[pz];return sayiAlt(+e,2)||0};
 const paraA=(v,pz)=>para(altG(v),pz);
-const pzlar=()=>MK==='genel'?['abd','bist']:(MK==='abd'||MK==='bist')?[MK]:[];
+const pzlar=()=>(MK==='abd'||MK==='bist')?[MK]:['abd','bist'];   // kendim (5 soru) akışı; modlar her piyasada tek sayfa
 function pzSec(){const a=pzlar();let p=st.get('paPz','abd');if(!a.includes(p))p=a[0];return p}
 function yukle(){if(PJ||PP)return;PP=fetch('data/portfoy_araci.json?'+(S?S.built:'')).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{PJ=j||{yok:1};PP=null;if(view==='arac'&&!detail)render(true)})}
 
@@ -155,7 +155,8 @@ function sonucHTML(x,pz){const o=hesap(x,pz);lastO=o;const P=PJ,pb=PB[pz],sv=(SU
 // Genel ve ABD görünümünde. BIST görünümünde gösterilmez (BIST görünümünde ABD içeriği olmaz).
 const MODAD={saglam:[L('Sağlam','Steady'),'#22AB94'],dengeli:[L('Dengeli','Balanced'),'#5B8CFF'],agresif:[L('Agresif','Aggressive'),'#F59E0B'],doviz_altin:[L('Dolar + Altın','Dollar + Gold'),'#C9A227']};
 const VAD={mevduat:L('Mevduat','Deposit'),altin:L('Altın','Gold'),abd:L('ABD','US'),bist:'BIST',gumus:L('Gümüş','Silver')},VRN={mevduat:'#6b7280',altin:'#C9A227',abd:'#2962FF',bist:'#7A5AF8',gumus:'#9AA4B2'};
-const modVar=()=>(MK==='genel'||MK==='abd')&&PJ&&PJ.modlar&&PJ.modlar.liste&&IZ();
+// erdem 19 Ara 00:18 TR: Para planı her piyasa görünümünde tek ve aynı sayfa; ABD + BIST karışık önerebilir ("BIST görünümünde ABD içeriği yok" kuralına erdem'in istisnası).
+const modVar=()=>PJ&&PJ.modlar&&PJ.modlar.liste&&IZ();
 const pc=n=>EN()?nf(n,0)+'%':'%'+nf(n,0),pcB=n=>{const d=Math.round(n*100)%100?(Math.round(n*100)%10?2:1):0;return EN()?nf(n,d)+'%':'%'+nf(n,d)};
 const agr=w=>Object.entries(w).filter(([,v])=>v>0).map(([k,v])=>`${VAD[k]} ${pc(v*100)}`).join(' · ');
 const art1=x=>x==null?'—':(x>0?'+':'')+yz(x,0);
@@ -198,13 +199,15 @@ function olas(k,n,B,c){const O=IZ()&&(c==='tl'?IZ().olas_tl:IZ().olas),a=O&&O[k]
 const SECKURAL='B';
 // Anahtar m-a-u-b-g (onluk: mevduat, altın, ABD, BIST, gümüş). Dolar + Altın modu yalnız ABD ve altın karışımları.
 const kp=k=>{const a=k.split('-').map(Number);return [a[0]||0,a[1]||0,a[2]||0,a[3]||0,a[4]||0]};
-const modUy=(k,mod)=>{const [m,,,b,g]=kp(k);return mod!=='doviz_altin'||(m===0&&b===0&&g===0)};
+// Piyasa seçeneği x.pzf: 'kar' (karışık, veri seçer; varsayılan) · 'abd' (yalnız ABD hissesi) · 'bist' (yalnız BIST hissesi). Dolar + Altın modunda uygulanmaz.
+const PZF=x=>['kar','abd','bist'].includes(x.pzf)?x.pzf:'kar';
+const modUy=(k,mod,pzf)=>{const [m,,u,b,g]=kp(k);if(mod==='doviz_altin')return m===0&&b===0&&g===0;return pzf==='abd'?b===0:pzf==='bist'?u===0:true};
 // Bugünkü faiz (erdem 18 Ara "sadece faize koysa %35-40 kazanıyor"): ₺ hedef ve süre 3 yıldan kısa iken hedef ≤ bugünkü 1 ay vadeli mevduat faizi (FAIZ_BUGUN) ise
 // riskli karışım önerilmez, TL mevduat %100 seçilir (geçmiş ihtimal değil, bugünkü faizle). 3 yıl ve üstünde faizin sürmesi varsayılmaz, geçmiş veri kullanılır.
 const faizB=()=>{const F=(PJ&&PJ.modlar&&PJ.modlar.faiz_bugun)||{};return +F.mevduat_1ay>0?+F.mevduat_1ay:null};
-function secK(sure,B,mod,cur){cur=cur||'usd';const Z=IZ();if(!Z)return null;
+function secK(sure,B,mod,cur,pzf){cur=cur||'usd';pzf=pzf||'kar';const Z=IZ();if(!Z)return null;
   if(cur==='tl'&&mod!=='doviz_altin'&&SV[sure][1]<3&&faizB()&&B<=faizB()&&Z.k['10-0-0-0-0'])return {k:'10-0-0-0-0',r:Z.k['10-0-0-0-0'],ulasti:true,faiz:true,cur,yil:SV[sure][1],w:{mevduat:1,altin:0,abd:0,bist:0,gumus:0},wB:{mevduat:1000}};
-  const c=Object.keys(Z.k).filter(k=>modUy(k,mod));if(!c.length)return null;
+  const c=Object.keys(Z.k).filter(k=>modUy(k,mod,pzf));if(!c.length)return null;
   const R=k=>Z.k[k],yu=k=>IA(R(k),fYil(cur)),ri=k=>Math.min(IA(R(k),'usd_en_buyuk_dusus'),IA(R(k),'en_buyuk_dusus'));
   const ok=c.filter(k=>yu(k)>=B),n=SV[sure][1];let k;
   if(!ok.length)k=c.reduce((a,b)=>yu(b)>yu(a)?b:a);
@@ -212,11 +215,11 @@ function secK(sure,B,mod,cur){cur=cur||'usd';const Z=IZ();if(!Z)return null;
   else k=ok.reduce((a,b)=>ri(b)>ri(a)||(ri(b)===ri(a)&&yu(b)>yu(a))?b:a);
   const [m,a,u,b,g]=kp(k);return {k,r:R(k),ulasti:ok.length>0,cur,yil:SV[sure][1],w:{mevduat:m/10,altin:a/10,abd:u/10,bist:b/10,gumus:g/10},wB:{mevduat:m*100,altin:a*100,abd:u*100,bist:b*100,gumus:g*100}}}
 const SUREAD=s=>(SURE.find(z=>z[0]===s)||[])[1];
-function sbHTML(x,bek){return `<div class="card"><b>${L('Ne kadar süre yatıracaksın?','How long will you invest?')}</b><div style="margin-top:8px">${wrap(SURE.map(s=>chip(sureU(x)===s[0],`data-pasu="${s[0]}"`,s[1])).join(''))}</div>`+
+function sbHTML(x,bek){return `<div class="card"><b>${L('Hangi borsadan hisse?','Which stock market?')}</b><div style="margin-top:8px">${wrap([['kar',L('Karışık (veri seçer)','Mixed (data picks)')],['abd',L('Yalnız ABD','US only')],['bist',L('Yalnız BIST','BIST only')]].map(([k,t])=>chip(PZF(x)===k,`data-papf="${k}"`,t)).join(''))}</div><b>${L('Ne kadar süre yatıracaksın?','How long will you invest?')}</b><div style="margin-top:8px">${wrap(SURE.map(s=>chip(sureU(x)===s[0],`data-pasu="${s[0]}"`,s[1])).join(''))}</div>`+
   (bek?`<b>${L('Yıllık ne kadar bekliyorsun?','What yearly return do you expect?')}</b> <small class="mt">${CUR(x)==='usd'?L('dolar cinsinden, yüzde','in dollars, percent'):L('TL cinsinden, yüzde','in TL, percent')}</small><div style="display:flex;gap:6px;align-items:center;margin-top:8px"><span style="font-size:17px">%</span><input id="pa_bek" inputmode="decimal" value="${nf(bekU(x),bekP(x)%100?2:0)}" style="margin:0;flex:1"><button class="btn" id="pa_bekhes" style="margin:0;flex:0 0 110px">${L('Hesapla','Calculate')}</button></div><div class="note" style="margin:4px 0 0">${L(`${(MODAD[x.mod]||[''])[0]} modunda varsayılan ${CS(CUR(x))} ${pc((CUR(x)==='usd'?MODBEK:MODBEKT)[x.mod]||10)}. Tutarı $ girersen hedef ve ihtimal dolar, ₺ girersen TL cinsinden hesaplanır.`,`Default for ${(MODAD[x.mod]||[''])[0]}: ${CS(CUR(x))} ${pc((CUR(x)==='usd'?MODBEK:MODBEKT)[x.mod]||10)}. Enter $ for dollar targets, ₺ for TL.`)}</div>`:'')+`</div>`}
 function modSecHTML(x){const M=PJ.modlar,F=M.faiz_bugun||{},mu=M.mevduat_usd,m=tutarTL(x),s=sureU(x);
   let h=tutarHTML(x)+`<div class="card"><b>${L('Çıta: TL mevduat','Benchmark: TL deposit')} ${mu?`${yz(mu.yillik,1)} ${L('/ yıl, dolar cinsinden','/ yr in dollars')} · `:''}${yz(M.mevduat.yillik,1)} ${L('/ yıl TL','/ yr in TL')}</b><div class="note" style="margin:2px 0 0">${L(`2005–2026 ortalaması (brüt). Bugün: politika faizi %${nf(F.politika,0)}, 1 ay vadeli mevduat %${nf(F.mevduat_1ay,1)} (${ayAd(F.mevduat_ay)}). Getiriler önce dolar, sonra TL cinsinden.`,`2005–2026 average (gross). Today: policy rate ${nf(F.politika,0)}%, 1-month deposit ${nf(F.mevduat_1ay,1)}%. Returns in dollars first, then TL.`)}</div></div>`+sbHTML(x,false)+`<h2>${L('Mod seç','Pick a mode')} <small>${es(SUREAD(s))}</small></h2>`;
-  Object.keys(M.liste).forEach(k=>{const [ad,c]=MODAD[k]||[k,'var(--line)'],B=bekU(x,k),z=secK(s,B,k,CUR(x));if(!z)return;const r=z.r;
+  Object.keys(M.liste).forEach(k=>{const [ad,c]=MODAD[k]||[k,'var(--line)'],B=bekU(x,k),z=secK(s,B,k,CUR(x),PZF(x));if(!z)return;const r=z.r;
     h+=`<div class="card" data-pamod="${k}" style="border-left:3px solid ${c};cursor:pointer"><div class="lv" style="border:0;padding-top:0"><span><b style="font-size:16px">${ad}</b><br><small class="mt">${L('beklenti','target')} ${CS(CUR(x))} ${pcB(B)}</small></span><span style="text-align:right"><b style="color:var(--g)">$ ${yz(IA(r,'usd_yillik'),1)} ${L('/ yıl','/ yr')}</b><br><small class="mt">₺ ${yz(IA(r,'yillik'),1)} ${L('/ yıl','/ yr')}</small></span></div>
     <div class="note" style="margin:0 0 4px">${m?Object.entries(z.w).filter(([,v])=>v>0).map(([q])=>`${VAD[q]} ${gp(x,bolustur(m,z.wB)[q]||0)}`).join(' · '):agr(z.w)}</div>
     ${z.ulasti?'':`<div class="note" style="margin:0 0 4px;color:var(--o)">${L(`Hiçbir karışımın ortalaması ${pcB(B)} beklentiye ulaşmadı.`,`No mix averaged ${pcB(B)}.`)}</div>`}
@@ -224,7 +227,7 @@ function modSecHTML(x){const M=PJ.modlar,F=M.faiz_bugun||{},mu=M.mevduat_usd,m=t
     <div class="lv" style="border:0"><span>${L('En kötü 1 yıl','Worst 1 year')} (${CS(CUR(x))})</span><span><b>${art1(IA(r,fK1(CUR(x))))}</b></span></div></div>`});
   return h+`<button class="btn sec" data-pamod="kendim">${L('Kendim seçeyim (5 soru) →','Choose myself (5 questions) →')}</button>`}
 function agB(w){const o={};let t=0;Object.entries(w).forEach(([k,v])=>{const b=Math.round((+v||0)*1000);if(b>0){o[k]=b;t+=b}});if(t&&t!==1000){const en=Object.keys(o).reduce((m,k)=>o[k]>o[m]?k:m);o[en]+=1000-t}return o}
-function modHesap(x){const P=PJ,z=secK(sureU(x),bekU(x),x.mod,CUR(x)),m=tutarTL(x),u=KUR(),g=sayiAlt((P.fon||{}).gram_altin_tl,2),cik=P.kural&&P.kural.cik,kisa=SV[sureU(x)][1]<3;
+function modHesap(x){const P=PJ,z=secK(sureU(x),bekU(x),x.mod,CUR(x),PZF(x)),m=tutarTL(x),u=KUR(),g=sayiAlt((P.fon||{}).gram_altin_tl,2),cik=P.kural&&P.kural.cik,kisa=SV[sureU(x)][1]<3;
   const o={z,w:z?z.w:{},m,kalemler:[],not:[],cik};if(!m||!z)return o;
   const B=bolustur(m,z.wB);let dep=B.mevduat||0;   // paylar toplamı = m (kuruş)
   if(B.abd>0){const abdTL=B.abd,usd=u?tl2usd(abdTL):null;
@@ -317,6 +320,7 @@ window.paBind=function(){
   const hb=$('#pa_hes');if(hb)hb.onclick=()=>{okuM();const y=ST();if(!paraAlt(y,pzSec()))return toast(L('Önce tutarı gir','Enter an amount first'));y.goster=true;kaydet(y);render()};
   const dg=$('#pa_deg');if(dg)dg.onclick=()=>up(x=>x.goster=false);
   document.querySelectorAll('[data-pamod]').forEach(e=>e.onclick=()=>up(x=>{x.mod=e.dataset.pamod;if(MODBEK[x.mod]){x.bekP=MODBEK[x.mod]*100;x.bekPT=MODBEKT[x.mod]*100;delete x.bekU}}));
+  document.querySelectorAll('[data-papf]').forEach(e=>e.onclick=()=>{okuTL();up(x=>x.pzf=e.dataset.papf)});
   document.querySelectorAll('[data-pasu]').forEach(e=>e.onclick=()=>{okuTL();up(x=>x.sureU=e.dataset.pasu)});
   const okuBek=()=>{const e=$('#pa_bek');if(!e)return true;const v=girisAlt(e.value);if(v<=0){toast(L('Yıllık beklentiyi yüzde olarak gir (ör. 12)','Enter the yearly target in percent (e.g. 12)'));return false}if(v>10000){toast(L('Beklenti en çok %100 olabilir','Target can be at most 100%'));return false}if(CUR(x)==='usd')x.bekP=v;else x.bekPT=v;delete x.bekU;kaydet(x);return true};
   const bk=$('#pa_bek');if(bk)bk.onchange=()=>{if(okuBek())render(true)};const bh=$('#pa_bekhes');if(bh)bh.onclick=()=>{okuTL();if(okuBek())render(true)};

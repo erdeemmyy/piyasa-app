@@ -77,3 +77,8 @@ Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel pro
 - Para birimi: tutar $ → hedef/ihtimal/kayıp $; ₺ → ₺ (olas_tl, tl_* alanları). Kur yoksa ₺.
 - Bugünkü faiz: ₺ hedef, süre < 3 yıl ve hedef ≤ FAIZ_BUGUN.mevduat_1ay → TL mevduat %100, riskli karışım önerilmez; dolar geçmişi yazılır.
 - Kaybetme ihtimali = süre sonunda başlangıçtan az biten dönem oranı. "Riskli" = kazanma < %50 ya da en kötü dönem ≤ −%30 (hedef biriminde).
+
+## 19 Ara 00:18 TR · tek sayfa, karışık piyasa
+- Para planı modları her piyasa görünümünde (Genel, ABD, BIST, kripto) aynı sayfa; ABD + BIST karışık önerebilir (erdem istisnası). Sayfa içi seçenek "Hangi borsadan hisse?": Karışık (veri seçer, varsayılan) · Yalnız ABD · Yalnız BIST (x.pzf). Dolar + Altın modunda uygulanmaz.
+- izgara.py secilenler bu filtreleri de kapsar (196 seçilebilir karışım, ~300 KB). Seçim kuralı değişince: python portfoy_araci/izgara.py --secim (ham sonuç /tmp'de varsa) ya da tam koşu.
+- Açık BIST modları kartı (…1eFNR9ByYBVZG9GV5GCk7K) bununla gereksiz: Yalnız BIST seçeneği aynı işi görür.
