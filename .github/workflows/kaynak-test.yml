@@ -1,0 +1,17 @@
+name: Kaynak test (gecici)
+on:
+  push:
+    branches: ['kol/motor-abd']
+    paths: ['.github/kt/ts_ciz.py','engine/ts_formasyon.py']
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q yfinance pandas numpy matplotlib
+          python .github/kt/ts_ciz.py MCD,APP,SHOP,CIFR,INTC,ORCL,AVGO,DELL,GOOG,FLEX
+          git config user.name piyasa-bot; git config user.email piyasa-bot@users.noreply.github.com
+          git add engine/sinama_abd/ts_cizim && git commit -qm "TS çizim örnekleri" && git pull -q --rebase && git push -q
