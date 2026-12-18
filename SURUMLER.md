@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 211 · Sade Opsiyon
+erdem: "Sil kurallar ve geçmiş sınamayı". Opsiyon sayfasındaki "Kurallar ve geçmiş sınama" bölümü kaldırıldı; uyarı etiketleri yerinde, motor verisi aynen üretiliyor. Takip kuralları kaybolmasın diye kılavuzun Opsiyon bölümünde "Aldıktan sonra" kutusu: +%50'de yarısını sat, +%100'de kalanın yarısını sat, −%30'da isteğe bağlı ek alım, risk puanının anlamı. Opsiyon d8914c8, Tasarım 2778f5d.
+
 ## 210 · Hedef Getiri
 Para planı (erdem 18 Ara 23:53-23:59): beklenen yıllık getiriyi kullanıcı yüzde olarak yazar; karışım o hedefe en yüksek ihtimalle ulaştıranlardan seçilir (hisse tavanı yok, gümüş eklendi); kazanma/kaybetme ihtimali ve "Riskli" etiketi; ₺ girilirse hedef ₺, $ girilirse $; ₺ hedef 3 yıldan kısada bugünkü mevduatın altındaysa TL mevduat önerilir. Yeni alanlar analizden sonra gelir. Portföy aracı 9188048. Ayrıca toparlamalar (erdem "Düzelt"): Ayarlar başlığı "Tema", EN "Language"; Pozisyon ekle'de kapanmış Günlük trade yok, varsayılan Serbest; "sağa-sola kaydır" ipucu ilk 3 açılıştan sonra gizli; Fonlar ve analistler'de Geri yok. Ayrıntılı kullanım kılavuzu: 24 bölüm, "İlk işlem" 6 adım (görseller örnek ekran, canlı veriyle yenilenecek). Tasarım 4a033aa.
 
