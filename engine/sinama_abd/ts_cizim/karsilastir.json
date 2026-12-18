@@ -1,0 +1,190 @@
+{
+ "MCD": [
+  {
+   "ad": "Geniş fincan–kulp",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 288.88
+  },
+  {
+   "ad": "Doldurulmamış yukarı boşluk",
+   "durum": "açık",
+   "gun": "2026-11-04",
+   "asof": "2026-12-18",
+   "seviye": 264.0
+  },
+  {
+   "ad": "Fincan (yuvarlak dip)",
+   "durum": "oluşuyor",
+   "gun": "2026-12-14",
+   "asof": "2026-12-14",
+   "seviye": 288.72
+  }
+ ],
+ "APP": [
+  {
+   "ad": "Düşen kama",
+   "durum": "kırılım",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 473.0
+  },
+  {
+   "ad": "Fincan (yuvarlak dip)",
+   "durum": "kırılım",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 463.0
+  },
+  {
+   "ad": "Doldurulmamış yukarı boşluk",
+   "durum": "açık",
+   "gun": "2026-11-05",
+   "asof": "2026-12-18",
+   "seviye": 275.48
+  }
+ ],
+ "SHOP": [
+  {
+   "ad": "Ayı bayrağı",
+   "durum": "oluşuyor",
+   "gun": "2026-12-04",
+   "asof": "2026-12-04",
+   "seviye": 125.56
+  }
+ ],
+ "CIFR": [
+  {
+   "ad": "Alçalan üçgen",
+   "durum": "kırılım",
+   "gun": "2026-12-17",
+   "asof": "2026-12-18",
+   "seviye": 7.03
+  },
+  {
+   "ad": "Ayı bayrağı",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 6.02
+  },
+  {
+   "ad": "Doldurulmamış aşağı boşluk",
+   "durum": "açık",
+   "gun": "2026-10-13",
+   "asof": "2026-12-18",
+   "seviye": 12.95
+  }
+ ],
+ "INTC": [
+  {
+   "ad": "Ters omuz–baş–omuz",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 63.82
+  },
+  {
+   "ad": "Doldurulmamış aşağı boşluk",
+   "durum": "açık",
+   "gun": "2026-10-30",
+   "asof": "2026-12-18",
+   "seviye": 90.84
+  },
+  {
+   "ad": "Alçalan üçgen",
+   "durum": "kırılım",
+   "gun": "2026-12-16",
+   "asof": "2026-12-16",
+   "seviye": 52.36
+  }
+ ],
+ "ORCL": [
+  {
+   "ad": "Düşen kama",
+   "durum": "kırılım",
+   "gun": "2026-12-17",
+   "asof": "2026-12-18",
+   "seviye": 114.23
+  },
+  {
+   "ad": "Ayı bayrağı",
+   "durum": "oluşuyor",
+   "gun": "2026-12-14",
+   "asof": "2026-12-14",
+   "seviye": 96.12
+  }
+ ],
+ "AVGO": [
+  {
+   "ad": "Düşen kama",
+   "durum": "kırılım",
+   "gun": "2026-12-16",
+   "asof": "2026-12-18",
+   "seviye": 350.08
+  }
+ ],
+ "DELL": [
+  {
+   "ad": "Düşen kama",
+   "durum": "kırılım",
+   "gun": "2026-12-17",
+   "asof": "2026-12-18",
+   "seviye": 333.42
+  },
+  {
+   "ad": "Ters omuz–baş–omuz",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 400.78
+  },
+  {
+   "ad": "Doldurulmamış aşağı boşluk",
+   "durum": "açık",
+   "gun": "2026-10-30",
+   "asof": "2026-12-18",
+   "seviye": 472.17
+  }
+ ],
+ "GOOG": [
+  {
+   "ad": "Düşen kama",
+   "durum": "kırılım",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 275.66
+  },
+  {
+   "ad": "Doldurulmamış aşağı boşluk",
+   "durum": "açık",
+   "gun": "2026-10-29",
+   "asof": "2026-12-18",
+   "seviye": 319.68
+  }
+ ],
+ "FLEX": [
+  {
+   "ad": "Düşen kama",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 93.24
+  },
+  {
+   "ad": "Ayı bayrağı",
+   "durum": "oluşuyor",
+   "gun": "2026-12-18",
+   "asof": "2026-12-18",
+   "seviye": 69.78
+  },
+  {
+   "ad": "Ters omuz–baş–omuz",
+   "durum": "kırılım",
+   "gun": "2026-12-17",
+   "asof": "2026-12-18",
+   "seviye": 84.22
+  }
+ ]
+}
