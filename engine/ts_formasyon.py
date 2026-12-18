@@ -94,6 +94,8 @@ def _ust_cizgi(H, C, ph, a, n, at):
         if len(ara) and np.max(H[ara] - (H[a] + mu * (ara - a))) > 0.1 * at: continue
         xs = np.arange(a + 1, b)
         if len(xs) and np.any(C[xs] > H[a] + mu * (xs - a) + 0.1 * at): continue
+        xs = np.arange(b + 1, n - SON)
+        if len(xs) and np.any(C[xs] > H[a] + mu * (xs - a) + 0.1 * at): continue      # son 5 mumdan önce kırılmış çizgi güncel değil
         tk = int(np.sum(np.abs(H[ph[ph <= b]] - (H[a] + mu * (ph[ph <= b] - a))) <= 0.35 * at)) + 1
         if en is None or tk >= en[2]: en = (b, mu, tk)
     return en
@@ -108,43 +110,53 @@ def kama_ucgen(A):
     return []
 
 
+_NEDEN = [0]
+
+
+def _ret(k):
+    _NEDEN[0] = k
+    return []
+
+
 def _kama_ucgen(A, W):
     H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C); s = max(0, n - W)
-    if n - s < 45: return []
+    if n - s < 45: return _ret(1)
     at = float(atr[-1])
-    if not at > 0: return []
+    if not at > 0: return _ret(2)
     a = s + int(np.argmax(H[s:n - 12]))
     ph = _piv(H, 3, True); ph = ph[(ph > a + 4) & (ph <= n - 4)]
-    if len(ph) < 1: return []
+    if len(ph) < 1: return _ret(3)
     u = _ust_cizgi(H, C, ph, a, n, at)
-    if u is None: return []
+    if u is None: return _ret(4)
     xb, mu, tu = u; xa, ya = a, float(H[a])
     fu = lambda x: ya + mu * (x - xa)
     sonb = xb + 1                                   # alt çizgi üst çizginin bittiği yere kadar olan diplerden (kırılım sonrası dipler karışmasın)
     for j in range(xb + 1, n):
         if C[j] > fu(j) + 0.1 * at: break
         sonb = j
-    pl = _piv(L, 3, False); pl = pl[(pl >= a) & (pl <= min(n - 4, sonb))]
-    if len(pl) < 2: return []
+    pl = _piv(L, 3, False); lo_ = float(L[a:max(a + 1, n - 3)].min())
+    pl = pl[(pl >= a - (n - a)) & (pl >= s) & (pl <= min(n - 4, sonb))]      # alt çizgi çapadan biraz önce başlayabilir (üçgen), ama çapa öncesi çok derin dipler alınmaz
+    pl = pl[(pl >= a) | (L[pl] >= lo_ - at)]
+    if len(pl) < 2: return _ret(5)
     zl = _zarf(pl, L[pl], False)
-    if len(zl) < 2: return []
+    if len(zl) < 2: return _ret(6)
     k = max(range(len(zl) - 1), key=lambda q: zl[q + 1][0] - zl[q][0])
     (xp, yp), (xq, yq) = zl[k], zl[k + 1]; ml = (yq - yp) / (xq - xp)
-    if xq - xp < 12: return []
+    if xq - xp < 12: return _ret(7)
     fl = lambda x: yp + ml * (x - xp)
     i0 = max(xa, xp); son = n - 1
-    if min(xb, xq) - i0 < 10: return []                               # iki çizgi aynı dönemi kapsamalı
+    if min(xb, xq) - max(xa, xp) < 10: return _ret(8)                               # iki çizgi aynı dönemi kapsamalı
     g0 = fu(i0) - fl(i0); g1 = fu(son) - fl(son)
-    if not (g0 > 2 * at and g1 > 0 and g1 < 0.85 * g0): return []     # daralıyor, tepe noktası henüz geçilmemiş
+    if not (g0 > 2 * at and g1 > 0 and g1 < 0.85 * g0): return _ret(9)     # daralıyor, tepe noktası henüz geçilmemiş
     tl = int(np.sum(np.abs(L[pl] - fl(pl)) <= 0.35 * at))
-    if tu < 2 or tl < 2: return []
+    if tu < 2 or tl < 2: return _ret(10)
     Lb = son - i0; duz = lambda m: abs(m * Lb) < 0.15 * g0
     if mu < 0 and ml < 0 and not duz(ml): ad, yon = 'Düşen kama', 1
     elif mu > 0 and ml > 0 and not duz(mu): ad, yon = 'Yükselen kama', -1
     elif duz(mu) and ml > 0: ad, yon = 'Yükselen üçgen', 1
     elif mu < 0 and duz(ml): ad, yon = 'Alçalan üçgen', -1
     elif mu < 0 < ml: ad, yon = 'Daralan üçgen', 0
-    else: return []
+    else: return _ret(11)
     brk = None; by = 0; eski = False
     for j in range(max(xb, xq) + 1, n):                                # son 5 mumdaki en yeni kırılım (yalancı aşağı kırılımdan sonra yukarı kırılım olabilir)
         u_ = C[j] > fu(j) + 0.1 * at and C[j - 1] <= fu(j - 1) + 0.1 * at
@@ -152,7 +164,7 @@ def _kama_ucgen(A, W):
         if not (u_ or d_): continue
         if j < n - SON: eski = True
         else: brk, by = j, (1 if u_ else -1)
-    if brk is None and (eski or not (fl(n - 1) - 0.1 * at <= C[-1] <= fu(n - 1) + 0.1 * at)): return []    # eski kırılım: güncel değil
+    if brk is None and (eski or not (fl(n - 1) - 0.1 * at <= C[-1] <= fu(n - 1) + 0.1 * at)): return _ret(12)    # eski kırılım: güncel değil
     if brk is None: durum, gun = 'oluşuyor', son
     else: durum, gun = 'kırılım', brk
     yon_s = by if brk is not None else yon
