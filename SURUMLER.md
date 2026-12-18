@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 195 · Grafik Aralığı
+Hisse sayfası ve Grafik ve çizim ekranında "Aralık" sırası: 1 gün (15 dk mum), 1 hafta, 1 ay (1 saat), 3 ay, 6 ay, 1 yıl (günlük), 2 yıl, 5 yıl (haftalık), 10 yıl (aylık), Tümü. Mum düğmeleri duruyor; muma basınca aralık seçimi kalkar. Gelişmiş grafikte yok. Tasarım ea80bc1.
+
 ## 194 · Eski Kural Etiketi
 191 çelişkisi: takip kaydı olan satırda (liste, Özet, kurulum sayfası/Plan) giriş, stop, H1, H2, R/R ve süre takip kaydından gelir. Odaklı kuraldan önce açılmış 2 aylık kayıtlarda "eski kural · 40 gün" etiketi, Plan'da "H1 – yarı kâr" ve "Süre ≤40". "Odaklı kural" kutusu önceden açılmış takiplerin kendi seviyeleriyle sürdüğünü yazar. Tasarım 5b6f533.
 
