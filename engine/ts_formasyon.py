@@ -134,9 +134,7 @@ def _kama_ucgen(A, W):
     for j in range(xb + 1, n):
         if C[j] > fu(j) + 0.1 * at: break
         sonb = j
-    pl = _piv(L, 3, False); lo_ = float(L[a:max(a + 1, n - 3)].min())
-    pl = pl[(pl >= a - (n - a)) & (pl >= s) & (pl <= min(n - 4, sonb))]      # alt çizgi çapadan biraz önce başlayabilir (üçgen), ama çapa öncesi çok derin dipler alınmaz
-    pl = pl[(pl >= a) | (L[pl] >= lo_ - at)]
+    pl = _piv(L, 3, False); pl = pl[(pl >= a) & (pl <= min(n - 4, sonb))]
     if len(pl) < 2: return _ret(5)
     zl = _zarf(pl, L[pl], False)
     if len(zl) < 2: return _ret(6)
@@ -165,7 +163,9 @@ def _kama_ucgen(A, W):
         if j < n - SON: eski = True
         else: brk, by = j, (1 if u_ else -1)
     if brk is None and (eski or not (fl(n - 1) - 0.1 * at <= C[-1] <= fu(n - 1) + 0.1 * at)): return _ret(12)    # eski kırılım: güncel değil
-    if brk is None: durum, gun = 'oluşuyor', son
+    if brk is None:
+        if not (g1 <= 0.45 * g0 or fu(son) - C[-1] <= 0.35 * g1 or C[-1] - fl(son) <= 0.35 * g1): return _ret(13)   # oluşan formasyon: fiyat çizgilerden birine yakın ya da tepe noktasına yakın
+        durum, gun = 'oluşuyor', son
     else: durum, gun = 'kırılım', brk
     yon_s = by if brk is not None else yon
     uc = min(son, (brk if brk is not None else son) + 3)
