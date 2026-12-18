@@ -8,7 +8,7 @@ from dolt_cek import EVREN
 from oneri import opsiyonlar   # 429'da bekleyip yeniden dener
 V=os.path.join(os.path.dirname(__file__),'veri');P=os.path.join(V,'maxpain.csv.gz')
 def mp(ch,S):
-    sut=['strike','openInterest','impliedVolatility','volume']
+    sut=['strike','openInterest','impliedVolatility','volume','bid','ask']
     c,p=ch.calls.reindex(columns=sut).fillna(0),ch.puts.reindex(columns=sut).fillna(0)
     K=np.union1d(c.strike,p.strike)
     if len(K)<5 or c.openInterest.sum()+p.openInterest.sum()<500:return None
@@ -24,7 +24,9 @@ def mp(ch,S):
         # Pan-Poteshman (NBER w10925) karşılığı: put/call HACİM oranı. 13:30 UTC'de Yahoo bir önceki seansın hacmini verir.
         cvol=int(c.volume.sum()),pvol=int(p.volume.sum()),
         # makalede en güçlü sinyal kaldıraçlı (OTM) sözleşmelerden geliyor
-        cvol_otm=int(c[c.strike>S].volume.sum()),pvol_otm=int(p[p.strike<S].volume.sum()))
+        cvol_otm=int(c[c.strike>S].volume.sum()),pvol_otm=int(p[p.strike<S].volume.sum()),
+        # 18 Ara: ATM call gerçek alış/satış (OCC akışı → opsiyon getirisi ileri sınaması için, sina12)
+        **(lambda a:dict(atm_k=float(a.strike),atm_bid=float(a.bid),atm_ask=float(a.ask),atm_iv=round(float(a.impliedVolatility),4)))(c.loc[(c.strike-S).abs().idxmin()]))
 def topla():
     bug=dt.date.today();rows=[];say=dict(ok=0,bos=0,hata=0)
     for t in EVREN:
