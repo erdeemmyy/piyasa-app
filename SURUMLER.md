@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 192 · Dolar Planı
+Para planı (erdem 18 Ara 13:16): tutar kutusu sayfanın başında, ₺ ya da $ seçilebilir (kur veri dosyasındaki usdtry); tutar girilince mod kartlarında her payın parası yazar; getiriler önce $, sonra ₺. Mod kartlarındaki $ rakamları bir sonraki analizden sonra dolar. Portföy aracı 06e1cc6.
+
 ## 191 · Odaklı Kural
 erdem'in kartı "Hemen uygulamaya al" (18 Ara): ABD 2 aylık listede odaklı kural. SPY 200 günlük ortalamanın altındayken AL yok; 3 işlem gününde bir günün en hacimli 1. kurulumu seçilir; işlem başına %2 risk (tek işlem en çok %50); 60 iş günü; hedefler %50 daha uzak; 1. hedefte yarı satış yok (TUT); süre sonu uzatmasında hedefte ivme sürüyorsa devam. Ekranda 2 aylık listenin üstünde "Odaklı kural" kutusu (bugünün seçimi / SPY altında AL yok / seçim günü değil), İZLEME nedeni, liste açıklamasında kural ve sınaması. Eski 2 aylık takip kayıtları 40 gün ve yarı satışla kalır. Sanal hesap: odaklı hesap canlı kuralla aynı, 2 aylık sanal hesap yeni alım yapmaz. Motor ABD 8b0cf0b, Tasarım 711e293, Algoritma sınama add85b4.
 
