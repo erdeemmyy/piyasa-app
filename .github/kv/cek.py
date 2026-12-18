@@ -14,6 +14,7 @@ try:
     L=U if isinstance(U,list) else (U.get('liste') or U.get('items') or [])
     T+=[(x['t'] if isinstance(x,dict) else x) for x in L[:8]]
 except Exception as e: print('uzun liste',e)
+T+=[x['t'] for x in S.get('longterm',{}).get('members',[])[:8]]
 T+=['SPY','QQQ']; T=list(dict.fromkeys(T)); print('hisseler',T)
 for t in T:
     for d in ('t','mtf','uzun'): get(f'data/{d}/{t}.json')
