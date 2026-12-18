@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 214 · Canlı Kılavuz
+Kullanım kılavuzunun 42 görseli (TR/EN, 21 ekran) canlı veriyle yeniden çekildi; hisse, Plan ve Opsiyon maddeleri görsellerle eşlendi. Tasarım 82a8cf1.
+
 ## 213 · Opsiyon Onarımı
 Elle analizde opsiyon motoru takipteki bir kaydın hissesinde fiyat verisi boş gelince çöktü ve opsiyon sayfası boş kaldı. Düzeltme: boş fiyat serisinde fiyat yok sayılır, takip döngüsünde her kayıt ayrı denenir (hatalı kayıt atlanıp sayılır). Analizden sonra sayfa dolar. Opsiyon 477917b.
 
