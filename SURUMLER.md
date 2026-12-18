@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 197 · Düzgün Çizgiler
+erdem: "çizgiler daha düzgün olsun". Fincan eğrisi mum diplerine oturuyor ve gövdeyi kesmiyor, kulp fiyatın kendi yolunu izliyor; trend çizgisi iki temas arasında kapanışı kesmiyor. Fincan bulma kuralları, oklar ve al-sat kuralları değişmedi. Analizden sonra görünür. Motor ABD 9938031.
+
 ## 196 · Ok Tutarlılığı
 Grafik trend çizgisi okları metinle tutarlı: "Alım fırsatı" oku ve "Stop (çizgi altı)" yalnız fiyat yükselen çizginin üstündeyken, "Satış fırsatı" oku yalnız fiyat alçalan çizginin altındayken (RKLB, NFLX, AAPL, TLT çelişkisi). Analizden sonra görünür. Motor ABD ae3c7ec.
 
