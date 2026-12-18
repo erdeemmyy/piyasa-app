@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 204 · Opsiyon Akışı
+erdem ("sen yine de koy, her gün verisiyle test edelim"): Opsiyon sayfasında "Opsiyon akışı · sınanmamış · bilgi" bölümü: OCC müşteri put/call göstergesi, call/put ağırlığı en çok artan 10'ar hisse ve her gün yenilenen sınama (call ağırlığı artan beşlinin put ağırlığı artana göre 5 günlük farkı; şu an +7,7 bp, t 0,28, avantaj yok). Veri ve sınama hafta içi opsiyon-oi iş akışında (occ.py), 2 yıllık veri tohumlandı. AL-SAT'a bağlı değil. Opsiyon 9f2286f.
+
 ## 203 · Hedefli Ucuz Opsiyon
 erdem onayı ("Olur yayına koy", 18 Ara): Opsiyon sayfasında ayrı bölüm "ucuz, yüksek riskli, hedefli": yalnız uygulamanın AL verdiği hisselerde, hisse 1. hedefe gelirse en az %70 kazandıran en ucuz call; kaldıraçlı ETF yok, fiyat tavanı yok. Sınanmamış etiketli. Ayrıca maxpain OTM hacmi + Pan-Poteshman'a göre hacim değişkeni (veri toplama). Analizden sonra dolar. Opsiyon bd6eb57.
 
