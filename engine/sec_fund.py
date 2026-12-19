@@ -157,7 +157,7 @@ def get(t):
         o=near(oi,e); dd=near(da,e); oc=near(ocf,e); cp=near(cap,e)
         rows.append(dict(q=e[:7],rev=r,yoy=(r/prev-1)*100 if prev and pd.notna(prev) and prev>0 else np.nan,
                          gm=near(gp,e)/r*100 if r else np.nan,om=o/r*100 if r and pd.notna(o) else np.nan,ni=near(ni,e),eps=near(eps,e),
-                         fcf=oc-cp if pd.notna(oc) and pd.notna(cp) else np.nan,capy=pd.isna(cp),ebitda=o+dd if pd.notna(o) and pd.notna(dd) else np.nan))
+                         fcf=oc-cp if pd.notna(oc) and pd.notna(cp) else np.nan,capy=pd.isna(cp),fcf0=oc-(cp if pd.notna(cp) else 0) if pd.notna(oc) else np.nan,ebitda=o+dd if pd.notna(o) and pd.notna(dd) else np.nan))
     Q=pd.DataFrame(rows)
     shf=[f for f in _facts(dei,['EntityCommonStockSharesOutstanding'],'shares') if 'start' not in f]
     sh=np.nan
@@ -174,8 +174,8 @@ def get(t):
     s4=lambda col: Q[col].iloc[:4].sum() if len(Q)>=4 and Q[col].iloc[:4].notna().all() else np.nan
     try: Y=yearly(g)
     except Exception: Y=[]
-    cap_eksik=bool(len(Q)<4 or Q.capy.iloc[:4].any()); Q=Q.drop(columns='capy')
-    return t,dict(t=t,src='SEC',capv=CAPV,cap_eksik=cap_eksik,sic=sub.get('sicDescription') or '',ad=sub.get('name') or '',Y=Y,Q=Q,shares=sh,cash=cash,debt=debt,equity=eq,rev_ttm=s4('rev'),ni_ttm=s4('ni'),fcf_ttm=s4('fcf'),ebitda_ttm=s4('ebitda'),eps_ttm=s4('eps'),last=ends[0])
+    cap_eksik=bool(len(Q)<4 or Q.capy.iloc[:4].any()); fcf0=s4('fcf0'); Q=Q.drop(columns=['capy','fcf0'])   # fcf0 = eski yöntem (yatırım harcaması okunamazsa 0 sayılır)
+    return t,dict(t=t,src='SEC',capv=CAPV,cap_eksik=cap_eksik,fcf_ttm_isl=fcf0,sic=sub.get('sicDescription') or '',ad=sub.get('name') or '',Y=Y,Q=Q,shares=sh,cash=cash,debt=debt,equity=eq,rev_ttm=s4('rev'),ni_ttm=s4('ni'),fcf_ttm=s4('fcf'),ebitda_ttm=s4('ebitda'),eps_ttm=s4('eps'),last=ends[0])
 def refresh(T,old,maxage=100,force=False):
     """yalnız eski (son çeyrek sonu > maxage gün) veya SEC dışı kayıtları yeniler"""
     today=date.today(); todo=[]

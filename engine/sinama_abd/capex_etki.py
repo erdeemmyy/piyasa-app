@@ -38,8 +38,9 @@ if __name__=='__main__':
         if not (ok(e) and ok(y)): continue
         fy_sec=y.get('fcf_ttm'); kay='SEC'
         if y.get('cap_eksik'):
-            v=YF.get(t); kay='Yahoo' if ok(v) and pd.notna(v.get('fcf_ttm')) else 'yok'
-            if kay=='Yahoo': y['fcf_ttm']=v['fcf_ttm']
+            v=YF.get(t); rv0=y.get('rev_ttm'); yfc=v.get('fcf_ttm') if ok(v) else np.nan
+            if pd.notna(yfc) and rv0 and pd.notna(rv0) and abs(yfc)<=1.5*abs(rv0): y['fcf_ttm']=yfc; kay='Yahoo'
+            else: kay='yok'; y['fcf_ttm']=y.get('fcf_ttm_isl',np.nan)
         p=px.get(t,np.nan); rv=y.get('rev_ttm')
         fe=wl_fund.fscore(e,p)[0] if pd.notna(p) else np.nan; fn=wl_fund.fscore(y,p)[0] if pd.notna(p) else np.nan
         m=lambda f: f/rv*100 if rv and pd.notna(f) else np.nan
