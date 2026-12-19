@@ -424,7 +424,7 @@ def _ts_yay(L, at, a, r, lo, Ka, K, son, log=False):
     return pts, hw
 
 
-def ts_fincan(A, W=260, en_az=40, en_cok=0.65, log=False, oran=150.0, N=5):
+def ts_fincan(A, W=260, en_az=40, en_cok=0.65, log=False, oran=150.0, N=5, son_k=SON):
     """TrendSpider kuralıyla fincan (19 Ara, erdem: "TrendSpider'a göre kural güncelle", "Attıklarıma bak"). Gönderdiği APP, NVDA, MSFT, SOFI
     fincanlarından çıkan kural:
     - Sol kenar bir tepe (a); dip ondan sonraki en düşük mum; derinlik %18-65 (NVDA %20 en sığı), genişlik günlükte ≥40 mum (aylık logaritmik grafikte %85'e kadar, SOFI 2021-2023).
@@ -466,13 +466,13 @@ def ts_fincan(A, W=260, en_az=40, en_cok=0.65, log=False, oran=150.0, N=5):
         z = (lambda v: float(np.log(max(v, 1e-9)))) if log else float   # aylık logaritmik grafikte oranlar log fiyatla (SOFI)
         if (z(C[-1]) - z(lo)) < 0.7 * (z(Ka) - z(lo)): continue    # fiyat fincanın üst %30'unda (NVDA %82, MSFT, APP kenarda)
         if n - 1 - r > max(10, 0.35 * (r - a)): continue          # sağ kenardan bu yana fincan süresinin %35'inden uzun (TrendSpider kulpları %23-26): eski fincan
-        sag = H[r:max(r + 1, n - SON)]
+        sag = H[r:max(r + 1, n - son_k)]
         K = max(Ka, float(np.max(sag)))
         if (z(C[-1]) - z(lo)) < 0.6 * (z(K) - z(lo)): continue      # kenara göre de fincanın üst kısmında (RRC gibi kenarı aşıp geri düşen değil)
         if r < n - SON and z(K) - z(float(np.min(L[r:n]))) > 0.65 * (z(K) - z(lo)): continue    # kulp derinliğin %65'inden derin: fincan bozulmuş (NVDA kulpu %62)
-        if r < n - SON - 1 and float(np.max(C[r:n - SON])) > K + 0.1 * at: continue  # kenar çoktan geçilmiş: eski fincan
+        if r < n - son_k - 1 and float(np.max(C[r:n - son_k])) > K + 0.1 * at: continue  # kenar çoktan geçilmiş: eski fincan
         brk = None
-        for j in range(max(r, n - SON), n):
+        for j in range(max(r, n - son_k), n):                      # kırılım penceresi: günlük 5 mum; aylıkta 12 ay (TrendSpider XLE 12 yıllık fincan)
             if C[j] > K + 0.1 * at and C[j - 1] <= K + 0.1 * at: brk = j; break
         if brk is None and C[-1] > K + 0.1 * at: continue
         son = brk if brk is not None else n - 1
@@ -702,19 +702,24 @@ def ortalama(A, geri=250):
             m = M[k]
             if k < 60 or not (np.isfinite(m) and np.isfinite(M[k - 50])): return False
             ust = C[k - 60:k] > M[k - 60:k]                 # yükselen trendde geri çekilme: son 60 mumun %80'i ortalamanın üstünde
-            return (m > M[k - 20] > M[k - 50] and L[k] <= m * 1.01 and C[k] >= m * 0.995 and ust.mean() >= 0.8
-                    and np.nanmax(C[k - 30:k] / M[k - 30:k]) >= 1.08)
+            return (m > M[k - 20] > M[k - 50] and L[k] <= m * 1.01 and C[k] >= m * 0.97 and ust.mean() >= 0.8     # 19 Ara: kapanış %3'e kadar altında
+                    and np.nanmax(C[k - 30:k] / M[k - 30:k]) >= 1.08)                                                   # (TrendSpider MU/SNDK 50 g sarkmaları)
         son = [k for k in range(n - SON, n) if temas(k)]
-        if not son: continue
-        k = son[-1]
-        gecmis = [j for j in range(max(21, n - geri), n) if temas(j)]
+        gecmis = [j for j in range(max(60, n - geri), n) if temas(j)]
         sec = []
         for j in gecmis:                                   # aynı temas bölgesinde tek daire
             if not sec or j - sec[-1] > 10: sec.append(j)
-        mk = [dict(i=j, position='belowBar', shape='circle', color=YUK if j == sec[-1] else CIZ, size=1.4, halka=True) for j in sec]
+        destek = not son and '200' in ad and len(sec) >= 3 and C[-1] >= M[-1] and M[-1] > M[-21]   # TrendSpider AVGO/GOOG 200 g: güncel temas yok, geçmişte ≥3 temas,
+        if not son and not destek: continue                                              # fiyat yükselen ortalamanın üstünde → 'destek'
+        k = son[-1] if son else n - 1
+        mk = [dict(i=j, position='belowBar', shape='circle', color=YUK if (son and j == sec[-1]) else CIZ, size=1.4, halka=True) for j in sec]
         lines = [dict(p1=(j, float(M[j])), p2=(j + 1, float(M[j + 1])), color=KUTU, width=1.6) for j in range(max(0, n - geri), n - 1) if np.isfinite(M[j]) and np.isfinite(M[j + 1])]
-        out.append(dict(tur='ortalama', ad=ad + ' teması', yon=1, durum='temas', gun=int(k), seviye=float(M[k]), bas=int(max(0, n - geri)),
+        out.append(dict(tur='ortalama', ad=ad + ' teması', yon=1, durum='temas' if son else 'destek', gun=int(k), seviye=float(M[k]), bas=int(max(0, n - geri)),
                         cizim=dict(lines=lines, markers=mk, kutular=[]), ma=ad))
+    d = [r for r in out if r['durum'] == 'destek']
+    if len(d) > 1:                                            # birden çok ortalama destek: en çok temas edilen kalır (ortalama_h gibi)
+        en = max(d, key=lambda r: len(r['cizim']['markers'])); out = [r for r in out if r['durum'] != 'destek' or r is en]
+    if any(r['durum'] == 'temas' for r in out): out = [r for r in out if r['durum'] == 'temas']
     return out
 
 
@@ -910,7 +915,7 @@ def avwap_bosluk(A, geri=150):
 def evre_h(A):
     """Weinstein evreleri (PLTR "Back to Stage 2"; haftalık, 30 hafta ortalama). Ortalamanın 10 haftalık eğimi ±%2 içinde ise yatay:
     yatay + önceden düşüş = Evre 1 (taban), yükselen + fiyat üstünde = Evre 2 (yükseliş), yatay + önceden yükseliş = Evre 3 (tepe),
-    düşen + fiyat altında = Evre 4 (düşüş). Son 3 haftadır süren evre geçerli; son 5 haftada Evre 2'ye geçildiyse 'kırılım', yoksa 'sürüyor'.
+    düşen + fiyat altında = Evre 4 (düşüş). Son mumdaki evre geçerli (yeni geçiş dahil); son 5 haftada Evre 2'ye geçildiyse 'kırılım', yoksa 'sürüyor'.
     Çizim: 30 hafta ortalaması evre rengiyle (2 yeşil, 3 turuncu, 4 kırmızı, 1 gri) ve evre başlangıçlarında küçük etiket."""
     C, M = A['C'], A['S30']; n = len(C)
     if n < 60 or not np.isfinite(M[-11]): return []
@@ -928,7 +933,7 @@ def evre_h(A):
     if ev == 0: return []
     b = n - 1
     while b > 0 and E[b - 1] == ev: b -= 1
-    if n - b < 3: return []
+    if n - b < 1: return []                                 # 19 Ara: yeni geçiş de gösterilir (TrendSpider PLTR "Back to Stage 2", CAT Evre 4, TSLA)
     RENK = {1: CIZ, 2: YUK, 3: '#F59E0B', 4: ASA}
     x0 = max(0, n - 260); lines = []
     for k in range(max(x0, 41), n - 1):
@@ -1236,7 +1241,7 @@ def tara_a(df):
     df = df.dropna(subset=['Close'])
     if len(df) < 60: return []
     A = diziler_h(df); R = []
-    for f in (lambda: ts_fincan(A, W=200, en_az=8, en_cok=0.85, log=True, oran=0, N=2) or fincan_h(df, A, 'mo') or u_fincan(A, W=200, en_az=8) or zirve_fincani(A), lambda: kama_ucgen(A)):
+    for f in (lambda: ts_fincan(A, W=300, en_az=8, en_cok=0.85, log=True, oran=0, N=2, son_k=12) or fincan_h(df, A, 'mo') or u_fincan(A, W=200, en_az=8) or zirve_fincani(A), lambda: kama_ucgen(A)):
         try: R += f()
         except Exception: pass
     if not any(r['tur'] in ('kama', 'ucgen') for r in R):
