@@ -1,11 +1,11 @@
 import json, urllib.request
 B='https://erdeemmyy.github.io/piyasa-app/data/'
-S=json.load(urllib.request.urlopen(B+'summary.json',timeout=60)); print('built',S.get('built'))
-print('KK',json.dumps(S.get('kirilim_kurali'),ensure_ascii=False)[:400]); print('ODAK',json.dumps({k:v for k,v in (S.get('odak') or {}).items() if k!='liste'},ensure_ascii=False)[:400])
-for w,d in (S.get('trades') or {}).items():
-    if isinstance(d,dict):
-        for grp,L in d.items():
-            L=L or []
-            for i,s in enumerate(L):
-                if isinstance(s,dict) and s.get('t')=='ALB': print('TRADE',w,grp,'sira',i,'/',len(L),{k:s.get(k) for k in ('izleme','izleme_neden','risk','rk','risk_orani','yarim_risk','pending','hacim_kat','kirilim')})
-            if L and isinstance(L[0],dict): print('LIST',w,grp,len(L),'AL',sum(1 for s in L if not s.get('izleme')),[s['t'] for s in L[:6]])
+S=json.load(urllib.request.urlopen(B+'summary.json',timeout=60))
+for w in ('haftalik','aylik'):
+    for s in S['trades'][w]['long']:
+        if not s.get('izleme'): print('AL',w,s['t'],s.get('type'),s.get('src'),s.get('etf'),s.get('under'))
+T=S['takip']
+for w in ('haftalik','aylik'):
+    A=T[w]['acik']; print('TAKIP',w,'acik',len(A),'tavsiye',{k:sum(1 for x in A if x.get('tavsiye')==k) for k in set(x.get('tavsiye') for x in A)})
+    print('  son AL kayıtları',[(x['t'],x.get('acildi'),x.get('tavsiye')) for x in A if (x.get('acildi') or '')>='2026-12-17'])
+    G=T[w]['gecmis']; print('  gecmis son',[(x['t'],x.get('cikis_t'),x.get('durum')) for x in G if (x.get('cikis_t') or '')>='2026-12-17'])
