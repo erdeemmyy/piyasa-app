@@ -51,3 +51,4 @@ Almadıklarımız: içeriden alım işaretleri (GME/SOFI/BABA: veri uzun_akis'te
   (uzun yatay bant: haftalık ≥52 hafta ve %35 aralık, aylık ≥36 ay ve %50; MSFT 2013 kırılımı bulundu). 715 hissede: trend 39+10, dip VWAP 73+17, kesişim 14+20.
   Zaten vardı: fincanlar (ANT), RSI uyumsuzluğu kamada (GOOG), sıkışma, 200 hafta/100 hafta/200 g EMA, evreler (CAT, TSLA), tepe/IPO/bilanço VWAP, ters OBO (ADBE), yükselen kamalar.
   Almadıklarım: kapitülasyon göstergesi (SPY/NKE), düşüş ölçüm kutuları (BTC −%40, IREN), F/K ve gelir panelleri, opsiyon akışı notları, içeriden alımlar, art arda kırmızı haftalar.
+- erdem "Buradaki gri çizgi ne" (CCL H, 5 yıl): gri eğri fincan değil, 200 mumluk ortalama (haftalıkta 200 hafta; 2020 düşüşünden önceki fiyatlardan geldiği için 45'ten başlıyor). Adı yoktu → draw() grafiğin sol üstüne .malg etiketi (200 günlük/haftalık/aylık ortalama; Detaylı'da 20/50 de). Canlı mtf_CCL.json'da ts_w yok (o sürüm henüz canlıda değil).

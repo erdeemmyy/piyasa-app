@@ -467,3 +467,5 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(10px +
 /* yarım risk rozeti (SPY 200 altında motor riski yarıya indirir) */
 .tag.yarim{background:color-mix(in srgb,var(--o) 18%,transparent);color:var(--o);border:1px solid color-mix(in srgb,var(--o) 45%,transparent)}
 .bsyar{font-size:13px;color:var(--o);margin:2px 0 4px}
+/* 19 Ara: grafikteki ortalama çizgilerinin adı (sol üst) */
+.malg{position:absolute;left:6px;top:4px;z-index:4;pointer-events:none;font:600 10.5px var(--ui);color:var(--muted,#8a94a6);background:color-mix(in srgb,var(--chartbg) 80%,transparent);padding:1px 5px;border-radius:4px}.malg i{display:inline-block;width:12px;height:2px;margin:0 4px 3px 0;vertical-align:middle;border-radius:1px}
