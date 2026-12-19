@@ -1,0 +1,8 @@
+name: kaynak-test
+on: {push: {branches: [kol/motor-abd], paths: ['.github/kt/oku.py','.github/workflows/kaynak-test.yml']}}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/kt/oku.py
