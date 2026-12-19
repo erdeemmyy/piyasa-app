@@ -14,6 +14,13 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 221 · Her Grafikte Çizim
+- Formasyon çizimleri artık tüm piyasalarda: BIST, kripto ve ABD 2. kademe hisselerinde günlük/haftalık/aylık; ABD ETF ve makro grafiklerinde günlük; 15 dk / 1 saat / 4 saat grafiklerinde de (ABD 2. kademe gün içi hariç). Grafik ve çizim ekranında "Algoritma çizimleri" açıkken de görünür.
+- Yeni çizimler (TrendSpider örnekleri): MACD ve RSI uyumsuzluğu, Bollinger alt bandı teması, sıkışma, 52 hafta zirvesi, boşluktan/dipten sabitlenmiş VWAP, 200 günlük üssel ortalama teması, 50/30 haftalık ortalama, Weinstein evreleri, yükselen trend çizgisi desteği, altın/ölüm kesişimi, uzun yatay bant, yükselen kama, aylık grafikte fincan.
+- Fincan kuralı TrendSpider örneklerine göre yenilendi (erdem "Çizimler iyi"): yay dibe oturur, mumları kesmez, sol uç kenar seviyesinden başlar, sağ uç geleceğe uzanmaz.
+- Grafiğin sol üstünde gri çizginin adı ("200 günlük / haftalık / aylık ortalama"). "Object is disposed" sayfa hatası giderildi.
+- Yalnız çizim; AL-SAT kuralı değişmedi, yeni sekme yok. Teknik analiz 07bdba8 … 07fa068.
+
 ## 220 · Dipteki Fincan
 - Fincan yayı en düşük mumun hemen altına oturur; sol ve sağ yarısı ayrı genişlikte (dip ortada değilse yay mumların altına inmiyor; 715 hissede en büyük sapma derinliğin %6'sı, önce %30). Yakın fiyat etiketleri "Stop · A1" gibi tek etikette birleşir, seviye etiketi son fiyata çok yakınsa son fiyat etiketi gizlenir. RSI uyumsuzluğu, sabitlenmiş VWAP, haftalık formasyon taraması, kulp %50; "Satış fırsatı" oku kaldırıldı (erdem "kalksın"). AL-SAT kuralı değişmedi. Teknik analiz 0d5bf24 + ba69440 + ac9f9ac.
 - Kademeli alım/satış tablosunda uzun etiketler kesilmiyor. Tasarım 9b63c1e.
