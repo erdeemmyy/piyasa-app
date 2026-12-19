@@ -8,5 +8,5 @@ await p.evaluate(t=>openStock(t),t);await p.waitForTimeout(5000);if(tf){await p.
 await p.evaluate(()=>{const c=document.getElementById('chart'),v=document.getElementById('view');const r=c.getBoundingClientRect(),vr=v.getBoundingClientRect();v.scrollTop+=r.top-vr.top-90});await p.waitForTimeout(1000);
 console.log(' A ts',isim,JSON.stringify(await p.evaluate(()=>{const T=detail&&detail.ts;return {leg:(document.getElementById('tsleg')||{}).textContent,malg:(document.querySelector('#chart .malg')||{}).textContent,n:T&&T.liste?T.liste.length:0}})));
 await p.screenshot({path:`../kv/ss/221_${isim}.jpg`,type:'jpeg',quality:72});console.log(' A errs',isim,JSON.stringify(errs.slice(0,3)));await c.close()}
-(async()=>{const b=await pw.webkit.launch();
-await tur(b,'abd','1_ccl_gunluk','CCL',null);await tur(b,'abd','2_ccl_haftalik','CCL','w');await tur(b,'bist','3_bist',null,null);await tur(b,'kripto','4_kripto',null,null);await b.close()})();
+(async()=>{const b=await pw.webkit.launch();try{
+await tur(b,'abd','1_ccl_gunluk','CCL',null);await tur(b,'abd','2_ccl_haftalik','CCL','w');await tur(b,'bist','3_bist',null,null);await tur(b,'kripto','4_kripto','BTC-USD',null);}catch(e){console.log(' A HATA',String(e).slice(0,200))}await b.close()})();
