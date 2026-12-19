@@ -1,6 +1,4 @@
-# Çelişki taraması 2026-12-18
+# Çelişki taraması 2026-12-19
 
-Toplam 1 bulgu, 0 yeni, 1 düzelmiş.
+Toplam 1 bulgu, 0 yeni, 0 düzelmiş.
 
-## Düzelmiş
-- en-turkce-kalan
