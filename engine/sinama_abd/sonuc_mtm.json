@@ -1,15 +1,29 @@
 {
  "tarih": "2026-12-19",
- "surum": 2,
+ "surum": 3,
  "havuz": 49104,
- "aciklama": "Motor-ABD sınaması 33 (ChatGPT denetimi issue #2, 19 Ara): portföy ölçümünün düzeltilmesi.",
+ "fazlar": [
+  0,
+  1,
+  2
+ ],
+ "aciklama": "Motor-ABD sınaması 33 (ChatGPT denetimi issue #2, 19 Ara): portföy ölçümünün düzeltilmesi. Sürüm 3 (yorum 7873205067): dönem sonunda açık işlemler",
  "2a canlı · kapanış · bono yok · maliyet %0,2": {
   "liste": "2a",
-  "islem": 1033,
-  "atlanan": 1295,
+  "islem": 1031,
+  "atlanan": 1303,
   "secilen": 2334,
+  "sayim": {
+   "secilen": 2334,
+   "giris_yok": {},
+   "olayli": 2334,
+   "kapanan": 1029,
+   "donem_sonu_acik": 2,
+   "nakit_reddi": 1303,
+   "aciklanamayan": 0
+  },
   "tum": [
-   28.0,
+   28.6,
    -41.1
   ],
   "A_1993_2009": [
@@ -17,38 +31,33 @@
    -37.5
   ],
   "B_2010_2026": [
-   31.8,
+   33.1,
    -41.1
   ],
   "on_yil": [
    24.7,
    20.3,
    33.5,
-   29.2
+   32.3
   ],
-  "nw_t_spy_karsi": 3.87,
-  "eski_olcum_yalniz_kapanis": {
-   "tum": [
-    28.1,
-    -33.0
-   ],
-   "A_1993_2009": [
-    23.3,
-    -32.5
-   ],
-   "B_2010_2026": [
-    33.3,
-    -33.0
-   ]
-  }
+  "nw_t_spy_karsi": 4.01
  },
  "2a canlı · kapanış · bono yok · maliyet %0,5": {
   "liste": "2a",
-  "islem": 1037,
-  "atlanan": 1291,
+  "islem": 1035,
+  "atlanan": 1299,
   "secilen": 2334,
+  "sayim": {
+   "secilen": 2334,
+   "giris_yok": {},
+   "olayli": 2334,
+   "kapanan": 1033,
+   "donem_sonu_acik": 2,
+   "nakit_reddi": 1299,
+   "aciklanamayan": 0
+  },
   "tum": [
-   25.3,
+   26.0,
    -42.4
   ],
   "A_1993_2009": [
@@ -56,24 +65,33 @@
    -42.4
   ],
   "B_2010_2026": [
-   30.9,
+   32.2,
    -34.7
   ],
   "on_yil": [
    19.0,
    17.5,
    31.7,
-   29.8
+   32.9
   ],
-  "nw_t_spy_karsi": 3.39
+  "nw_t_spy_karsi": 3.52
  },
  "2a canlı · kapanış · bono var · maliyet %0,2": {
   "liste": "2a",
-  "islem": 1033,
-  "atlanan": 1295,
+  "islem": 1031,
+  "atlanan": 1303,
   "secilen": 2334,
+  "sayim": {
+   "secilen": 2334,
+   "giris_yok": {},
+   "olayli": 2334,
+   "kapanan": 1029,
+   "donem_sonu_acik": 2,
+   "nakit_reddi": 1303,
+   "aciklanamayan": 0
+  },
   "tum": [
-   28.7,
+   29.3,
    -41.1
   ],
   "A_1993_2009": [
@@ -81,24 +99,33 @@
    -36.4
   ],
   "B_2010_2026": [
-   32.1,
+   33.4,
    -41.1
   ],
   "on_yil": [
    26.0,
    21.3,
    33.6,
-   29.9
+   32.9
   ],
-  "nw_t_spy_karsi": 3.99
+  "nw_t_spy_karsi": 4.13
  },
  "2a canlı · kapanış · bono var · maliyet %0,5": {
   "liste": "2a",
-  "islem": 1040,
-  "atlanan": 1288,
+  "islem": 1038,
+  "atlanan": 1296,
   "secilen": 2334,
+  "sayim": {
+   "secilen": 2334,
+   "giris_yok": {},
+   "olayli": 2334,
+   "kapanan": 1036,
+   "donem_sonu_acik": 2,
+   "nakit_reddi": 1296,
+   "aciklanamayan": 0
+  },
   "tum": [
-   26.6,
+   27.2,
    -45.3
   ],
   "A_1993_2009": [
@@ -106,24 +133,36 @@
    -45.3
   ],
   "B_2010_2026": [
-   31.3,
+   32.5,
    -34.7
   ],
   "on_yil": [
    21.4,
    19.2,
    31.8,
-   30.4
+   33.5
   ],
-  "nw_t_spy_karsi": 3.61
+  "nw_t_spy_karsi": 3.74
  },
  "2a canlı · açılış · bono yok · maliyet %0,2": {
   "liste": "2a",
-  "islem": 1038,
-  "atlanan": 1278,
+  "islem": 1039,
+  "atlanan": 1283,
   "secilen": 2334,
+  "sayim": {
+   "secilen": 2334,
+   "giris_yok": {
+    "açılış stopun altında": 9,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2322,
+   "kapanan": 1036,
+   "donem_sonu_acik": 3,
+   "nakit_reddi": 1283,
+   "aciklanamayan": 0
+  },
   "tum": [
-   24.7,
+   25.1,
    -45.4
   ],
   "A_1993_2009": [
@@ -131,38 +170,36 @@
    -45.4
   ],
   "B_2010_2026": [
-   26.7,
+   27.5,
    -31.6
   ],
   "on_yil": [
    26.0,
    14.8,
    25.5,
-   28.5
+   30.5
   ],
-  "nw_t_spy_karsi": 3.52,
-  "eski_olcum_yalniz_kapanis": {
-   "tum": [
-    24.7,
-    -41.3
-   ],
-   "A_1993_2009": [
-    22.0,
-    -41.3
-   ],
-   "B_2010_2026": [
-    27.1,
-    -33.2
-   ]
-  }
+  "nw_t_spy_karsi": 3.61
  },
  "2a canlı · açılış · bono yok · maliyet %0,5": {
   "liste": "2a",
-  "islem": 1038,
-  "atlanan": 1278,
+  "islem": 1036,
+  "atlanan": 1286,
   "secilen": 2334,
+  "sayim": {
+   "secilen": 2334,
+   "giris_yok": {
+    "açılış stopun altında": 9,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2322,
+   "kapanan": 1033,
+   "donem_sonu_acik": 3,
+   "nakit_reddi": 1286,
+   "aciklanamayan": 0
+  },
   "tum": [
-   22.6,
+   23.3,
    -40.6
   ],
   "A_1993_2009": [
@@ -170,24 +207,36 @@
    -40.6
   ],
   "B_2010_2026": [
-   23.5,
+   24.9,
    -32.1
   ],
   "on_yil": [
-   22.8,
+   22.7,
    15.9,
    23.0,
-   24.0
+   27.5
   ],
-  "nw_t_spy_karsi": 3.09
+  "nw_t_spy_karsi": 3.22
  },
  "2a canlı · açılış · bono var · maliyet %0,2": {
   "liste": "2a",
-  "islem": 1036,
-  "atlanan": 1280,
+  "islem": 1037,
+  "atlanan": 1285,
   "secilen": 2334,
+  "sayim": {
+   "secilen": 2334,
+   "giris_yok": {
+    "açılış stopun altında": 9,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2322,
+   "kapanan": 1034,
+   "donem_sonu_acik": 3,
+   "nakit_reddi": 1285,
+   "aciklanamayan": 0
+  },
   "tum": [
-   26.1,
+   26.5,
    -41.7
   ],
   "A_1993_2009": [
@@ -195,24 +244,36 @@
    -41.7
   ],
   "B_2010_2026": [
-   27.1,
+   27.9,
    -31.6
   ],
   "on_yil": [
    29.0,
    16.6,
    25.6,
-   29.2
+   31.1
   ],
-  "nw_t_spy_karsi": 3.77
+  "nw_t_spy_karsi": 3.86
  },
  "2a canlı · açılış · bono var · maliyet %0,5": {
   "liste": "2a",
-  "islem": 1032,
-  "atlanan": 1284,
+  "islem": 1030,
+  "atlanan": 1292,
   "secilen": 2334,
+  "sayim": {
+   "secilen": 2334,
+   "giris_yok": {
+    "açılış stopun altında": 9,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2322,
+   "kapanan": 1027,
+   "donem_sonu_acik": 3,
+   "nakit_reddi": 1292,
+   "aciklanamayan": 0
+  },
   "tum": [
-   23.8,
+   24.5,
    -39.9
   ],
   "A_1993_2009": [
@@ -220,24 +281,146 @@
    -39.9
   ],
   "B_2010_2026": [
-   25.1,
+   26.5,
    -32.1
   ],
   "on_yil": [
    24.0,
    16.9,
    24.4,
-   25.9
+   29.4
   ],
-  "nw_t_spy_karsi": 3.39
+  "nw_t_spy_karsi": 3.54
+ },
+ "2a canlı · açılış · bono var · maliyet %0,2 · kısmi alım": {
+  "liste": "2a",
+  "islem": 1307,
+  "atlanan": 1015,
+  "secilen": 2334,
+  "sayim": {
+   "secilen": 2334,
+   "giris_yok": {
+    "açılış stopun altında": 9,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2322,
+   "kapanan": 1304,
+   "donem_sonu_acik": 3,
+   "nakit_reddi": 1015,
+   "kismi": 579,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   25.8,
+   -42.2
+  ],
+  "A_1993_2009": [
+   22.6,
+   -42.2
+  ],
+  "B_2010_2026": [
+   28.8,
+   -37.1
+  ],
+  "on_yil": [
+   28.6,
+   15.9,
+   30.7,
+   26.3
+  ],
+  "nw_t_spy_karsi": 3.68
+ },
+ "2a canlı · açılış · bono var · maliyet %0,5 · kısmi alım": {
+  "liste": "2a",
+  "islem": 1305,
+  "atlanan": 1017,
+  "secilen": 2334,
+  "sayim": {
+   "secilen": 2334,
+   "giris_yok": {
+    "açılış stopun altında": 9,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2322,
+   "kapanan": 1302,
+   "donem_sonu_acik": 3,
+   "nakit_reddi": 1017,
+   "kismi": 577,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   24.4,
+   -44.0
+  ],
+  "A_1993_2009": [
+   21.2,
+   -44.0
+  ],
+  "B_2010_2026": [
+   27.4,
+   -37.5
+  ],
+  "on_yil": [
+   27.1,
+   14.6,
+   29.2,
+   24.9
+  ],
+  "nw_t_spy_karsi": 3.41
+ },
+ "2a canlı · açılış · bono var · maliyet %0,2 · ^IRX aynı gün": {
+  "liste": "2a",
+  "islem": 1037,
+  "atlanan": 1285,
+  "secilen": 2334,
+  "sayim": {
+   "secilen": 2334,
+   "giris_yok": {
+    "açılış stopun altında": 9,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2322,
+   "kapanan": 1034,
+   "donem_sonu_acik": 3,
+   "nakit_reddi": 1285,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   26.5,
+   -41.7
+  ],
+  "A_1993_2009": [
+   24.9,
+   -41.7
+  ],
+  "B_2010_2026": [
+   27.9,
+   -31.6
+  ],
+  "on_yil": [
+   29.0,
+   16.6,
+   25.6,
+   31.1
+  ],
+  "nw_t_spy_karsi": 3.86
  },
  "2a aday · kapanış · bono yok · maliyet %0,2": {
   "liste": "2a",
-  "islem": 1023,
-  "atlanan": 1293,
+  "islem": 1024,
+  "atlanan": 1298,
   "secilen": 2322,
+  "sayim": {
+   "secilen": 2322,
+   "giris_yok": {},
+   "olayli": 2322,
+   "kapanan": 1020,
+   "donem_sonu_acik": 4,
+   "nakit_reddi": 1298,
+   "aciklanamayan": 0
+  },
   "tum": [
-   27.5,
+   28.1,
    -38.1
   ],
   "A_1993_2009": [
@@ -245,39 +428,34 @@
    -38.1
   ],
   "B_2010_2026": [
-   30.2,
-   -35.7
+   31.4,
+   -32.3
   ],
   "on_yil": [
    23.6,
    23.2,
    33.1,
-   26.0
+   29.0
   ],
-  "nw_t_spy_karsi": 3.82,
-  "nw_t_canliya_karsi_ayni_kosul": -0.28,
-  "eski_olcum_yalniz_kapanis": {
-   "tum": [
-    27.6,
-    -33.2
-   ],
-   "A_1993_2009": [
-    23.9,
-    -33.2
-   ],
-   "B_2010_2026": [
-    31.8,
-    -28.0
-   ]
-  }
+  "nw_t_spy_karsi": 3.95,
+  "nw_t_canliya_karsi_ayni_kosul": -0.29
  },
  "2a aday · kapanış · bono yok · maliyet %0,5": {
   "liste": "2a",
-  "islem": 1016,
-  "atlanan": 1300,
+  "islem": 1017,
+  "atlanan": 1305,
   "secilen": 2322,
+  "sayim": {
+   "secilen": 2322,
+   "giris_yok": {},
+   "olayli": 2322,
+   "kapanan": 1013,
+   "donem_sonu_acik": 4,
+   "nakit_reddi": 1305,
+   "aciklanamayan": 0
+  },
   "tum": [
-   25.5,
+   26.1,
    -39.5
   ],
   "A_1993_2009": [
@@ -285,25 +463,34 @@
    -39.5
   ],
   "B_2010_2026": [
-   28.0,
-   -36.1
+   29.3,
+   -32.5
   ],
   "on_yil": [
    22.7,
    21.0,
    30.3,
-   24.8
+   27.7
   ],
-  "nw_t_spy_karsi": 3.46,
-  "nw_t_canliya_karsi_ayni_kosul": 0.11
+  "nw_t_spy_karsi": 3.59,
+  "nw_t_canliya_karsi_ayni_kosul": 0.1
  },
  "2a aday · kapanış · bono var · maliyet %0,2": {
   "liste": "2a",
   "islem": 1017,
-  "atlanan": 1299,
+  "atlanan": 1305,
   "secilen": 2322,
+  "sayim": {
+   "secilen": 2322,
+   "giris_yok": {},
+   "olayli": 2322,
+   "kapanan": 1013,
+   "donem_sonu_acik": 4,
+   "nakit_reddi": 1305,
+   "aciklanamayan": 0
+  },
   "tum": [
-   27.8,
+   28.4,
    -36.9
   ],
   "A_1993_2009": [
@@ -311,25 +498,34 @@
    -36.9
   ],
   "B_2010_2026": [
-   30.6,
-   -35.3
+   31.9,
+   -32.1
   ],
   "on_yil": [
    23.4,
    23.2,
    33.2,
-   26.8
+   30.0
   ],
-  "nw_t_spy_karsi": 3.85,
-  "nw_t_canliya_karsi_ayni_kosul": -0.49
+  "nw_t_spy_karsi": 3.99,
+  "nw_t_canliya_karsi_ayni_kosul": -0.47
  },
  "2a aday · kapanış · bono var · maliyet %0,5": {
   "liste": "2a",
-  "islem": 1016,
-  "atlanan": 1300,
+  "islem": 1017,
+  "atlanan": 1305,
   "secilen": 2322,
+  "sayim": {
+   "secilen": 2322,
+   "giris_yok": {},
+   "olayli": 2322,
+   "kapanan": 1013,
+   "donem_sonu_acik": 4,
+   "nakit_reddi": 1305,
+   "aciklanamayan": 0
+  },
   "tum": [
-   26.2,
+   26.8,
    -38.9
   ],
   "A_1993_2009": [
@@ -337,147 +533,306 @@
    -38.9
   ],
   "B_2010_2026": [
-   28.4,
-   -35.7
+   29.6,
+   -32.4
   ],
   "on_yil": [
    23.9,
    21.9,
    30.5,
-   25.4
+   28.3
   ],
-  "nw_t_spy_karsi": 3.58,
-  "nw_t_canliya_karsi_ayni_kosul": -0.12
+  "nw_t_spy_karsi": 3.71,
+  "nw_t_canliya_karsi_ayni_kosul": -0.13
  },
  "2a aday · açılış · bono yok · maliyet %0,2": {
   "liste": "2a",
-  "islem": 1033,
-  "atlanan": 1272,
+  "islem": 1031,
+  "atlanan": 1280,
   "secilen": 2322,
+  "sayim": {
+   "secilen": 2322,
+   "giris_yok": {
+    "açılış stopun altında": 8,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2311,
+   "kapanan": 1027,
+   "donem_sonu_acik": 4,
+   "nakit_reddi": 1280,
+   "aciklanamayan": 0
+  },
   "tum": [
-   29.5,
+   30.4,
    -40.7
   ],
   "A_1993_2009": [
-   24.6,
+   24.3,
    -40.7
   ],
   "B_2010_2026": [
-   34.2,
-   -37.7
+   36.3,
+   -32.1
   ],
   "on_yil": [
-   26.2,
-   20.6,
+   25.8,
+   20.2,
    36.1,
-   31.2
+   36.3
   ],
-  "nw_t_spy_karsi": 4.16,
-  "nw_t_canliya_karsi_ayni_kosul": 1.73,
-  "eski_olcum_yalniz_kapanis": {
-   "tum": [
-    29.5,
-    -36.1
-   ],
-   "A_1993_2009": [
-    23.4,
-    -36.1
-   ],
-   "B_2010_2026": [
-    35.1,
-    -30.3
-   ]
-  }
+  "nw_t_spy_karsi": 4.42,
+  "nw_t_canliya_karsi_ayni_kosul": 1.91
  },
  "2a aday · açılış · bono yok · maliyet %0,5": {
   "liste": "2a",
-  "islem": 1033,
-  "atlanan": 1272,
+  "islem": 1032,
+  "atlanan": 1279,
   "secilen": 2322,
+  "sayim": {
+   "secilen": 2322,
+   "giris_yok": {
+    "açılış stopun altında": 8,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2311,
+   "kapanan": 1028,
+   "donem_sonu_acik": 4,
+   "nakit_reddi": 1279,
+   "aciklanamayan": 0
+  },
   "tum": [
-   27.6,
+   28.3,
    -41.5
   ],
   "A_1993_2009": [
-   23.4,
+   23.2,
    -41.5
   ],
   "B_2010_2026": [
-   31.5,
-   -38.3
+   33.3,
+   -31.9
   ],
   "on_yil": [
-   25.1,
-   19.5,
+   24.7,
+   19.1,
    35.6,
-   25.6
+   29.8
   ],
-  "nw_t_spy_karsi": 3.82,
-  "nw_t_canliya_karsi_ayni_kosul": 1.82
+  "nw_t_spy_karsi": 4.03,
+  "nw_t_canliya_karsi_ayni_kosul": 1.84
  },
  "2a aday · açılış · bono var · maliyet %0,2": {
   "liste": "2a",
-  "islem": 1033,
-  "atlanan": 1272,
+  "islem": 1031,
+  "atlanan": 1280,
   "secilen": 2322,
+  "sayim": {
+   "secilen": 2322,
+   "giris_yok": {
+    "açılış stopun altında": 8,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2311,
+   "kapanan": 1027,
+   "donem_sonu_acik": 4,
+   "nakit_reddi": 1280,
+   "aciklanamayan": 0
+  },
   "tum": [
-   30.1,
-   -37.4
+   31.1,
+   -36.6
   ],
   "A_1993_2009": [
    25.8,
    -36.6
   ],
   "B_2010_2026": [
-   34.2,
-   -37.4
+   36.3,
+   -32.0
   ],
   "on_yil": [
    27.2,
    22.1,
    36.2,
-   31.1
+   36.0
   ],
-  "nw_t_spy_karsi": 4.35,
-  "nw_t_canliya_karsi_ayni_kosul": 1.49
+  "nw_t_spy_karsi": 4.58,
+  "nw_t_canliya_karsi_ayni_kosul": 1.71
  },
  "2a aday · açılış · bono var · maliyet %0,5": {
   "liste": "2a",
-  "islem": 1033,
-  "atlanan": 1272,
+  "islem": 1032,
+  "atlanan": 1279,
   "secilen": 2322,
+  "sayim": {
+   "secilen": 2322,
+   "giris_yok": {
+    "açılış stopun altında": 8,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2311,
+   "kapanan": 1028,
+   "donem_sonu_acik": 4,
+   "nakit_reddi": 1279,
+   "aciklanamayan": 0
+  },
   "tum": [
-   28.5,
+   29.2,
    -40.8
   ],
   "A_1993_2009": [
-   24.4,
+   24.2,
    -40.8
   ],
   "B_2010_2026": [
-   32.3,
-   -38.0
+   34.1,
+   -31.8
   ],
   "on_yil": [
-   26.3,
-   20.5,
+   26.0,
+   20.1,
    35.8,
-   27.3
+   31.4
   ],
-  "nw_t_spy_karsi": 4.0,
-  "nw_t_canliya_karsi_ayni_kosul": 1.8
+  "nw_t_spy_karsi": 4.22,
+  "nw_t_canliya_karsi_ayni_kosul": 1.81
+ },
+ "2a aday · açılış · bono var · maliyet %0,2 · kısmi alım": {
+  "liste": "2a",
+  "islem": 1303,
+  "atlanan": 1008,
+  "secilen": 2322,
+  "sayim": {
+   "secilen": 2322,
+   "giris_yok": {
+    "açılış stopun altında": 8,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2311,
+   "kapanan": 1300,
+   "donem_sonu_acik": 3,
+   "nakit_reddi": 1008,
+   "kismi": 577,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   29.8,
+   -36.6
+  ],
+  "A_1993_2009": [
+   28.4,
+   -36.6
+  ],
+  "B_2010_2026": [
+   31.0,
+   -30.7
+  ],
+  "on_yil": [
+   35.9,
+   18.7,
+   31.6,
+   30.1
+  ],
+  "nw_t_spy_karsi": 4.51,
+  "nw_t_canliya_karsi_ayni_kosul": 2.5
+ },
+ "2a aday · açılış · bono var · maliyet %0,5 · kısmi alım": {
+  "liste": "2a",
+  "islem": 1302,
+  "atlanan": 1009,
+  "secilen": 2322,
+  "sayim": {
+   "secilen": 2322,
+   "giris_yok": {
+    "açılış stopun altında": 8,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2311,
+   "kapanan": 1299,
+   "donem_sonu_acik": 3,
+   "nakit_reddi": 1009,
+   "kismi": 578,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   28.4,
+   -38.2
+  ],
+  "A_1993_2009": [
+   27.1,
+   -38.2
+  ],
+  "B_2010_2026": [
+   29.4,
+   -31.4
+  ],
+  "on_yil": [
+   34.6,
+   17.7,
+   30.1,
+   28.5
+  ],
+  "nw_t_spy_karsi": 4.24,
+  "nw_t_canliya_karsi_ayni_kosul": 2.52
+ },
+ "2a aday · açılış · bono var · maliyet %0,2 · ^IRX aynı gün": {
+  "liste": "2a",
+  "islem": 1031,
+  "atlanan": 1280,
+  "secilen": 2322,
+  "sayim": {
+   "secilen": 2322,
+   "giris_yok": {
+    "açılış stopun altında": 8,
+    "açılış 1. hedefin üstünde": 3
+   },
+   "olayli": 2311,
+   "kapanan": 1027,
+   "donem_sonu_acik": 4,
+   "nakit_reddi": 1280,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   31.1,
+   -36.6
+  ],
+  "A_1993_2009": [
+   25.8,
+   -36.6
+  ],
+  "B_2010_2026": [
+   36.3,
+   -32.0
+  ],
+  "on_yil": [
+   27.2,
+   22.0,
+   36.2,
+   36.0
+  ],
+  "nw_t_spy_karsi": 4.58,
+  "nw_t_canliya_karsi_ayni_kosul": 1.71
  },
  "2h canlı · kapanış · bono yok · maliyet %0,2": {
   "liste": "2h",
-  "islem": 5991,
-  "atlanan": 825,
+  "islem": 5990,
+  "atlanan": 826,
   "secilen": 6816,
+  "sayim": {
+   "secilen": 6816,
+   "giris_yok": {},
+   "olayli": 6816,
+   "kapanan": 5990,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 826,
+   "aciklanamayan": 0
+  },
   "tum": [
-   15.5,
+   15.7,
    -31.5
   ],
   "A_1993_2009": [
-   15.2,
+   15.6,
    -31.5
   ],
   "B_2010_2026": [
@@ -485,38 +840,33 @@
    -27.7
   ],
   "on_yil": [
-   12.9,
-   12.0,
-   16.2,
+   13.3,
+   12.2,
+   16.3,
    14.9
   ],
-  "nw_t_spy_karsi": 1.73,
-  "eski_olcum_yalniz_kapanis": {
-   "tum": [
-    15.6,
-    -28.0
-   ],
-   "A_1993_2009": [
-    14.8,
-    -28.0
-   ],
-   "B_2010_2026": [
-    16.5,
-    -25.2
-   ]
-  }
+  "nw_t_spy_karsi": 1.79
  },
  "2h canlı · kapanış · bono yok · maliyet %0,5": {
   "liste": "2h",
   "islem": 5985,
   "atlanan": 831,
   "secilen": 6816,
+  "sayim": {
+   "secilen": 6816,
+   "giris_yok": {},
+   "olayli": 6816,
+   "kapanan": 5985,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 831,
+   "aciklanamayan": 0
+  },
   "tum": [
-   11.0,
+   11.2,
    -33.5
   ],
   "A_1993_2009": [
-   10.7,
+   11.0,
    -33.5
   ],
   "B_2010_2026": [
@@ -524,49 +874,67 @@
    -31.4
   ],
   "on_yil": [
-   8.7,
-   8.1,
-   11.4,
+   8.9,
+   8.2,
+   11.5,
    10.9
   ],
-  "nw_t_spy_karsi": 0.33
+  "nw_t_spy_karsi": 0.37
  },
  "2h canlı · kapanış · bono var · maliyet %0,2": {
   "liste": "2h",
-  "islem": 5991,
-  "atlanan": 825,
+  "islem": 5990,
+  "atlanan": 826,
   "secilen": 6816,
+  "sayim": {
+   "secilen": 6816,
+   "giris_yok": {},
+   "olayli": 6816,
+   "kapanan": 5990,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 826,
+   "aciklanamayan": 0
+  },
   "tum": [
-   16.6,
+   16.8,
    -27.6
   ],
   "A_1993_2009": [
-   16.7,
+   17.1,
    -27.6
   ],
   "B_2010_2026": [
-   16.3,
+   16.4,
    -27.3
   ],
   "on_yil": [
-   14.9,
-   13.4,
-   16.4,
+   15.3,
+   13.5,
+   16.5,
    16.2
   ],
-  "nw_t_spy_karsi": 2.06
+  "nw_t_spy_karsi": 2.11
  },
  "2h canlı · kapanış · bono var · maliyet %0,5": {
   "liste": "2h",
   "islem": 5985,
   "atlanan": 831,
   "secilen": 6816,
+  "sayim": {
+   "secilen": 6816,
+   "giris_yok": {},
+   "olayli": 6816,
+   "kapanan": 5985,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 831,
+   "aciklanamayan": 0
+  },
   "tum": [
-   12.0,
+   12.2,
    -31.4
   ],
   "A_1993_2009": [
-   12.1,
+   12.4,
    -29.8
   ],
   "B_2010_2026": [
@@ -574,20 +942,32 @@
    -31.4
   ],
   "on_yil": [
-   10.5,
-   9.4,
-   11.6,
+   10.7,
+   9.5,
+   11.7,
    12.2
   ],
-  "nw_t_spy_karsi": 0.65
+  "nw_t_spy_karsi": 0.69
  },
  "2h canlı · açılış · bono yok · maliyet %0,2": {
   "liste": "2h",
-  "islem": 5948,
-  "atlanan": 828,
+  "islem": 5947,
+  "atlanan": 829,
   "secilen": 6816,
+  "sayim": {
+   "secilen": 6816,
+   "giris_yok": {
+    "açılış stopun altında": 25,
+    "açılış 1. hedefin üstünde": 15
+   },
+   "olayli": 6776,
+   "kapanan": 5947,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 829,
+   "aciklanamayan": 0
+  },
   "tum": [
-   13.4,
+   13.2,
    -30.8
   ],
   "A_1993_2009": [
@@ -595,63 +975,73 @@
    -30.8
   ],
   "B_2010_2026": [
-   14.0,
+   13.6,
    -26.7
   ],
   "on_yil": [
-   12.2,
+   12.1,
    9.3,
-   15.6,
+   14.9,
    11.7
   ],
-  "nw_t_spy_karsi": 1.06,
-  "eski_olcum_yalniz_kapanis": {
-   "tum": [
-    13.5,
-    -27.4
-   ],
-   "A_1993_2009": [
-    12.3,
-    -27.4
-   ],
-   "B_2010_2026": [
-    14.7,
-    -23.3
-   ]
-  }
+  "nw_t_spy_karsi": 1.0
  },
  "2h canlı · açılış · bono yok · maliyet %0,5": {
   "liste": "2h",
-  "islem": 5942,
-  "atlanan": 834,
+  "islem": 5941,
+  "atlanan": 835,
   "secilen": 6816,
+  "sayim": {
+   "secilen": 6816,
+   "giris_yok": {
+    "açılış stopun altında": 25,
+    "açılış 1. hedefin üstünde": 15
+   },
+   "olayli": 6776,
+   "kapanan": 5941,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 835,
+   "aciklanamayan": 0
+  },
   "tum": [
-   9.1,
+   8.9,
    -32.8
   ],
   "A_1993_2009": [
-   8.8,
+   8.7,
    -32.8
   ],
   "B_2010_2026": [
-   9.4,
+   8.9,
    -30.7
   ],
   "on_yil": [
    8.2,
    5.9,
-   10.8,
+   9.9,
    7.4
   ],
-  "nw_t_spy_karsi": -0.34
+  "nw_t_spy_karsi": -0.43
  },
  "2h canlı · açılış · bono var · maliyet %0,2": {
   "liste": "2h",
-  "islem": 5947,
-  "atlanan": 829,
+  "islem": 5945,
+  "atlanan": 831,
   "secilen": 6816,
+  "sayim": {
+   "secilen": 6816,
+   "giris_yok": {
+    "açılış stopun altında": 25,
+    "açılış 1. hedefin üstünde": 15
+   },
+   "olayli": 6776,
+   "kapanan": 5945,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 831,
+   "aciklanamayan": 0
+  },
   "tum": [
-   14.7,
+   14.5,
    -26.8
   ],
   "A_1993_2009": [
@@ -659,24 +1049,36 @@
    -26.8
   ],
   "B_2010_2026": [
-   14.8,
+   14.4,
    -26.6
   ],
   "on_yil": [
-   14.4,
-   10.8,
-   15.8,
+   14.3,
+   11.0,
+   15.2,
    13.1
   ],
-  "nw_t_spy_karsi": 1.46
+  "nw_t_spy_karsi": 1.41
  },
  "2h canlı · açılış · bono var · maliyet %0,5": {
   "liste": "2h",
-  "islem": 5942,
-  "atlanan": 834,
+  "islem": 5941,
+  "atlanan": 835,
   "secilen": 6816,
+  "sayim": {
+   "secilen": 6816,
+   "giris_yok": {
+    "açılış stopun altında": 25,
+    "açılış 1. hedefin üstünde": 15
+   },
+   "olayli": 6776,
+   "kapanan": 5941,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 835,
+   "aciklanamayan": 0
+  },
   "tum": [
-   10.3,
+   10.0,
    -30.4
   ],
   "A_1993_2009": [
@@ -684,69 +1086,186 @@
    -29.0
   ],
   "B_2010_2026": [
-   10.1,
+   9.6,
    -30.4
   ],
   "on_yil": [
-   10.4,
-   7.2,
-   11.0,
+   10.3,
+   7.3,
+   10.1,
    8.8
   ],
-  "nw_t_spy_karsi": 0.04
+  "nw_t_spy_karsi": -0.05
+ },
+ "2h canlı · açılış · bono var · maliyet %0,2 · kısmi alım": {
+  "liste": "2h",
+  "islem": 6242,
+  "atlanan": 534,
+  "secilen": 6816,
+  "sayim": {
+   "secilen": 6816,
+   "giris_yok": {
+    "açılış stopun altında": 25,
+    "açılış 1. hedefin üstünde": 15
+   },
+   "olayli": 6776,
+   "kapanan": 6242,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 534,
+   "kismi": 664,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   14.7,
+   -29.6
+  ],
+  "A_1993_2009": [
+   15.3,
+   -27.7
+  ],
+  "B_2010_2026": [
+   14.2,
+   -29.6
+  ],
+  "on_yil": [
+   14.4,
+   11.7,
+   15.2,
+   12.6
+  ],
+  "nw_t_spy_karsi": 1.47
+ },
+ "2h canlı · açılış · bono var · maliyet %0,5 · kısmi alım": {
+  "liste": "2h",
+  "islem": 6238,
+  "atlanan": 538,
+  "secilen": 6816,
+  "sayim": {
+   "secilen": 6816,
+   "giris_yok": {
+    "açılış stopun altında": 25,
+    "açılış 1. hedefin üstünde": 15
+   },
+   "olayli": 6776,
+   "kapanan": 6238,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 538,
+   "kismi": 664,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   10.0,
+   -33.6
+  ],
+  "A_1993_2009": [
+   10.8,
+   -30.0
+  ],
+  "B_2010_2026": [
+   9.2,
+   -33.6
+  ],
+  "on_yil": [
+   10.1,
+   7.8,
+   9.8,
+   8.1
+  ],
+  "nw_t_spy_karsi": -0.02
+ },
+ "2h canlı · açılış · bono var · maliyet %0,2 · ^IRX aynı gün": {
+  "liste": "2h",
+  "islem": 5945,
+  "atlanan": 831,
+  "secilen": 6816,
+  "sayim": {
+   "secilen": 6816,
+   "giris_yok": {
+    "açılış stopun altında": 25,
+    "açılış 1. hedefin üstünde": 15
+   },
+   "olayli": 6776,
+   "kapanan": 5945,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 831,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   14.5,
+   -26.8
+  ],
+  "A_1993_2009": [
+   14.5,
+   -26.8
+  ],
+  "B_2010_2026": [
+   14.4,
+   -26.6
+  ],
+  "on_yil": [
+   14.3,
+   11.0,
+   15.2,
+   13.1
+  ],
+  "nw_t_spy_karsi": 1.41
  },
  "2h aday · kapanış · bono yok · maliyet %0,2": {
   "liste": "2h",
-  "islem": 3906,
-  "atlanan": 2827,
+  "islem": 3901,
+  "atlanan": 2832,
   "secilen": 6733,
+  "sayim": {
+   "secilen": 6733,
+   "giris_yok": {},
+   "olayli": 6733,
+   "kapanan": 3901,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2832,
+   "aciklanamayan": 0
+  },
   "tum": [
-   21.1,
+   21.0,
    -38.1
   ],
   "A_1993_2009": [
-   20.3,
+   20.0,
    -38.1
   ],
   "B_2010_2026": [
-   21.7,
+   21.6,
    -30.2
   ],
   "on_yil": [
    22.8,
-   12.3,
-   17.7,
+   11.9,
+   17.6,
    27.5
   ],
-  "nw_t_spy_karsi": 3.12,
-  "nw_t_canliya_karsi_ayni_kosul": 2.6,
-  "eski_olcum_yalniz_kapanis": {
-   "tum": [
-    21.2,
-    -35.5
-   ],
-   "A_1993_2009": [
-    19.4,
-    -35.5
-   ],
-   "B_2010_2026": [
-    22.9,
-    -28.5
-   ]
-  }
+  "nw_t_spy_karsi": 3.09,
+  "nw_t_canliya_karsi_ayni_kosul": 2.44
  },
  "2h aday · kapanış · bono yok · maliyet %0,5": {
   "liste": "2h",
-  "islem": 3880,
-  "atlanan": 2853,
+  "islem": 3883,
+  "atlanan": 2850,
   "secilen": 6733,
+  "sayim": {
+   "secilen": 6733,
+   "giris_yok": {},
+   "olayli": 6733,
+   "kapanan": 3883,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2850,
+   "aciklanamayan": 0
+  },
   "tum": [
    19.2,
-   -40.1
+   -39.7
   ],
   "A_1993_2009": [
-   17.6,
-   -40.1
+   17.7,
+   -39.7
   ],
   "B_2010_2026": [
    20.5,
@@ -754,51 +1273,69 @@
   ],
   "on_yil": [
    19.0,
-   11.2,
+   11.3,
    16.1,
    27.0
   ],
-  "nw_t_spy_karsi": 2.64,
-  "nw_t_canliya_karsi_ayni_kosul": 3.62
+  "nw_t_spy_karsi": 2.66,
+  "nw_t_canliya_karsi_ayni_kosul": 3.55
  },
  "2h aday · kapanış · bono var · maliyet %0,2": {
   "liste": "2h",
-  "islem": 3907,
-  "atlanan": 2826,
+  "islem": 3906,
+  "atlanan": 2827,
   "secilen": 6733,
+  "sayim": {
+   "secilen": 6733,
+   "giris_yok": {},
+   "olayli": 6733,
+   "kapanan": 3906,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2827,
+   "aciklanamayan": 0
+  },
   "tum": [
-   21.8,
+   21.6,
    -35.8
   ],
   "A_1993_2009": [
-   21.3,
+   21.2,
    -35.8
   ],
   "B_2010_2026": [
-   22.0,
+   21.7,
    -30.2
   ],
   "on_yil": [
    24.0,
-   13.3,
-   17.8,
+   13.2,
+   17.4,
    28.1
   ],
-  "nw_t_spy_karsi": 3.3,
-  "nw_t_canliya_karsi_ayni_kosul": 2.39
+  "nw_t_spy_karsi": 3.25,
+  "nw_t_canliya_karsi_ayni_kosul": 2.23
  },
  "2h aday · kapanış · bono var · maliyet %0,5": {
   "liste": "2h",
-  "islem": 3880,
-  "atlanan": 2853,
+  "islem": 3883,
+  "atlanan": 2850,
   "secilen": 6733,
+  "sayim": {
+   "secilen": 6733,
+   "giris_yok": {},
+   "olayli": 6733,
+   "kapanan": 3883,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2850,
+   "aciklanamayan": 0
+  },
   "tum": [
    20.0,
-   -39.3
+   -36.5
   ],
   "A_1993_2009": [
    18.6,
-   -39.3
+   -36.5
   ],
   "B_2010_2026": [
    21.1,
@@ -810,334 +1347,876 @@
    16.2,
    28.3
   ],
-  "nw_t_spy_karsi": 2.82,
-  "nw_t_canliya_karsi_ayni_kosul": 3.5
+  "nw_t_spy_karsi": 2.83,
+  "nw_t_canliya_karsi_ayni_kosul": 3.4
  },
  "2h aday · açılış · bono yok · maliyet %0,2": {
   "liste": "2h",
   "islem": 3914,
   "atlanan": 2793,
   "secilen": 6733,
+  "sayim": {
+   "secilen": 6733,
+   "giris_yok": {
+    "açılış stopun altında": 24,
+    "açılış 1. hedefin üstünde": 2
+   },
+   "olayli": 6707,
+   "kapanan": 3914,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2793,
+   "aciklanamayan": 0
+  },
   "tum": [
-   21.3,
+   19.9,
    -35.3
   ],
   "A_1993_2009": [
-   20.9,
+   20.6,
    -35.3
   ],
   "B_2010_2026": [
-   21.5,
+   18.9,
    -32.3
   ],
   "on_yil": [
    23.1,
-   13.6,
-   17.0,
-   28.1
+   13.2,
+   15.3,
+   24.1
   ],
-  "nw_t_spy_karsi": 3.19,
-  "nw_t_canliya_karsi_ayni_kosul": 3.39,
-  "eski_olcum_yalniz_kapanis": {
-   "tum": [
-    21.4,
-    -32.2
-   ],
-   "A_1993_2009": [
-    19.4,
-    -32.2
-   ],
-   "B_2010_2026": [
-    23.3,
-    -28.7
-   ]
-  }
+  "nw_t_spy_karsi": 2.89,
+  "nw_t_canliya_karsi_ayni_kosul": 3.06
  },
  "2h aday · açılış · bono yok · maliyet %0,5": {
   "liste": "2h",
-  "islem": 3892,
-  "atlanan": 2815,
+  "islem": 3917,
+  "atlanan": 2790,
   "secilen": 6733,
+  "sayim": {
+   "secilen": 6733,
+   "giris_yok": {
+    "açılış stopun altında": 24,
+    "açılış 1. hedefin üstünde": 2
+   },
+   "olayli": 6707,
+   "kapanan": 3917,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2790,
+   "aciklanamayan": 0
+  },
   "tum": [
-   17.7,
-   -39.5
+   16.1,
+   -38.3
   ],
   "A_1993_2009": [
-   16.5,
-   -39.5
+   16.7,
+   -38.3
   ],
   "B_2010_2026": [
-   18.6,
+   15.3,
    -33.4
   ],
   "on_yil": [
    18.7,
-   10.3,
-   15.6,
-   22.8
+   10.6,
+   11.9,
+   20.1
   ],
-  "nw_t_spy_karsi": 2.29,
-  "nw_t_canliya_karsi_ayni_kosul": 3.77
+  "nw_t_spy_karsi": 1.93,
+  "nw_t_canliya_karsi_ayni_kosul": 3.43
  },
  "2h aday · açılış · bono var · maliyet %0,2": {
   "liste": "2h",
-  "islem": 3923,
-  "atlanan": 2784,
+  "islem": 3924,
+  "atlanan": 2783,
   "secilen": 6733,
+  "sayim": {
+   "secilen": 6733,
+   "giris_yok": {
+    "açılış stopun altında": 24,
+    "açılış 1. hedefin üstünde": 2
+   },
+   "olayli": 6707,
+   "kapanan": 3924,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2783,
+   "aciklanamayan": 0
+  },
   "tum": [
-   22.6,
+   21.1,
    -34.4
   ],
   "A_1993_2009": [
-   23.2,
+   22.8,
    -34.4
   ],
   "B_2010_2026": [
-   21.8,
+   19.2,
    -32.3
   ],
   "on_yil": [
-   26.6,
-   15.1,
-   17.9,
-   27.3
+   26.4,
+   14.7,
+   16.2,
+   23.4
   ],
-  "nw_t_spy_karsi": 3.49,
-  "nw_t_canliya_karsi_ayni_kosul": 3.35
+  "nw_t_spy_karsi": 3.18,
+  "nw_t_canliya_karsi_ayni_kosul": 2.98
  },
  "2h aday · açılış · bono var · maliyet %0,5": {
   "liste": "2h",
-  "islem": 3896,
-  "atlanan": 2811,
+  "islem": 3917,
+  "atlanan": 2790,
   "secilen": 6733,
+  "sayim": {
+   "secilen": 6733,
+   "giris_yok": {
+    "açılış stopun altında": 24,
+    "açılış 1. hedefin üstünde": 2
+   },
+   "olayli": 6707,
+   "kapanan": 3917,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2790,
+   "aciklanamayan": 0
+  },
   "tum": [
-   18.8,
+   17.0,
    -36.1
   ],
   "A_1993_2009": [
-   18.4,
+   18.2,
    -36.1
   ],
   "B_2010_2026": [
-   18.9,
+   15.6,
    -33.4
   ],
   "on_yil": [
    20.2,
-   12.4,
-   15.8,
-   23.4
+   12.2,
+   12.1,
+   20.7
   ],
-  "nw_t_spy_karsi": 2.54,
-  "nw_t_canliya_karsi_ayni_kosul": 3.64
+  "nw_t_spy_karsi": 2.16,
+  "nw_t_canliya_karsi_ayni_kosul": 3.26
  },
- "2a canlı + göreli güç sırası · açılış · bono yok · maliyet %0,2": {
-  "liste": "2a",
-  "islem": 1113,
-  "atlanan": 1206,
-  "secilen": 2334,
+ "2h aday · açılış · bono var · maliyet %0,2 · kısmi alım": {
+  "liste": "2h",
+  "islem": 4376,
+  "atlanan": 2331,
+  "secilen": 6733,
+  "sayim": {
+   "secilen": 6733,
+   "giris_yok": {
+    "açılış stopun altında": 24,
+    "açılış 1. hedefin üstünde": 2
+   },
+   "olayli": 6707,
+   "kapanan": 4376,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2331,
+   "kismi": 1240,
+   "aciklanamayan": 0
+  },
   "tum": [
-   17.1,
-   -77.3
+   21.3,
+   -34.4
   ],
   "A_1993_2009": [
-   31.9,
+   22.1,
    -34.4
   ],
   "B_2010_2026": [
-   4.0,
-   -77.3
-  ],
-  "on_yil": [
-   36.5,
-   18.9,
-   7.6,
-   -0.9
-  ],
-  "nw_t_spy_karsi": 1.85,
-  "nw_t_canliya_karsi_ayni_kosul": -1.18
- },
- "2a canlı + göreli güç > SPY · açılış · bono yok · maliyet %0,2": {
-  "liste": "2a",
-  "islem": 985,
-  "atlanan": 1245,
-  "secilen": 2241,
-  "tum": [
-   27.6,
-   -34.9
-  ],
-  "A_1993_2009": [
-   33.4,
-   -33.6
-  ],
-  "B_2010_2026": [
-   21.9,
-   -34.9
-  ],
-  "on_yil": [
-   42.4,
    20.3,
-   21.0,
-   23.0
-  ],
-  "nw_t_spy_karsi": 4.13,
-  "nw_t_canliya_karsi_ayni_kosul": 0.69
- },
- "2a canlı + sektör momentumu üst yarı · açılış · bono yok · maliyet %0,2": {
-  "liste": "2a",
-  "islem": 971,
-  "atlanan": 1287,
-  "secilen": 2273,
-  "tum": [
-   28.3,
-   -37.0
-  ],
-  "A_1993_2009": [
-   29.6,
-   -27.4
-  ],
-  "B_2010_2026": [
-   26.8,
-   -37.0
+   -27.3
   ],
   "on_yil": [
-   30.4,
-   25.8,
-   32.4,
-   18.9
+   24.3,
+   14.7,
+   16.1,
+   26.4
   ],
-  "nw_t_spy_karsi": 3.97,
-  "nw_t_canliya_karsi_ayni_kosul": 0.66
+  "nw_t_spy_karsi": 3.32,
+  "nw_t_canliya_karsi_ayni_kosul": 2.87
  },
- "2a canlı + sektör momentumu sırası · açılış · bono yok · maliyet %0,2": {
-  "liste": "2a",
-  "islem": 963,
-  "atlanan": 1363,
-  "secilen": 2334,
+ "2h aday · açılış · bono var · maliyet %0,5 · kısmi alım": {
+  "liste": "2h",
+  "islem": 4374,
+  "atlanan": 2333,
+  "secilen": 6733,
+  "sayim": {
+   "secilen": 6733,
+   "giris_yok": {
+    "açılış stopun altında": 24,
+    "açılış 1. hedefin üstünde": 2
+   },
+   "olayli": 6707,
+   "kapanan": 4374,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2333,
+   "kismi": 1246,
+   "aciklanamayan": 0
+  },
   "tum": [
-   29.6,
-   -44.6
+   18.2,
+   -36.3
   ],
   "A_1993_2009": [
-   35.5,
-   -35.8
+   19.2,
+   -36.3
+  ],
+  "B_2010_2026": [
+   17.1,
+   -28.7
+  ],
+  "on_yil": [
+   21.5,
+   12.0,
+   13.0,
+   23.1
+  ],
+  "nw_t_spy_karsi": 2.51,
+  "nw_t_canliya_karsi_ayni_kosul": 3.58
+ },
+ "2h aday · açılış · bono var · maliyet %0,2 · ^IRX aynı gün": {
+  "liste": "2h",
+  "islem": 3924,
+  "atlanan": 2783,
+  "secilen": 6733,
+  "sayim": {
+   "secilen": 6733,
+   "giris_yok": {
+    "açılış stopun altında": 24,
+    "açılış 1. hedefin üstünde": 2
+   },
+   "olayli": 6707,
+   "kapanan": 3924,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2783,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   21.1,
+   -34.4
+  ],
+  "A_1993_2009": [
+   22.8,
+   -34.4
+  ],
+  "B_2010_2026": [
+   19.2,
+   -32.3
+  ],
+  "on_yil": [
+   26.4,
+   14.7,
+   16.2,
+   23.4
+  ],
+  "nw_t_spy_karsi": 3.18,
+  "nw_t_canliya_karsi_ayni_kosul": 2.98
+ },
+ "2a canlı · açılış · bono var · maliyet %0,2 · faz 1": {
+  "liste": "2a",
+  "islem": 1051,
+  "atlanan": 1254,
+  "secilen": 2323,
+  "sayim": {
+   "secilen": 2323,
+   "giris_yok": {
+    "açılış stopun altında": 12,
+    "açılış 1. hedefin üstünde": 6
+   },
+   "olayli": 2305,
+   "kapanan": 1050,
+   "donem_sonu_acik": 1,
+   "nakit_reddi": 1254,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   27.4,
+   -43.4
+  ],
+  "A_1993_2009": [
+   28.2,
+   -43.4
+  ],
+  "B_2010_2026": [
+   26.5,
+   -41.5
+  ],
+  "on_yil": [
+   22.9,
+   25.3,
+   29.1,
+   23.9
+  ],
+  "nw_t_spy_karsi": 3.67
+ },
+ "2a canlı · açılış · bono var · maliyet %0,5 · faz 1": {
+  "liste": "2a",
+  "islem": 1044,
+  "atlanan": 1261,
+  "secilen": 2323,
+  "sayim": {
+   "secilen": 2323,
+   "giris_yok": {
+    "açılış stopun altında": 12,
+    "açılış 1. hedefin üstünde": 6
+   },
+   "olayli": 2305,
+   "kapanan": 1043,
+   "donem_sonu_acik": 1,
+   "nakit_reddi": 1261,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   26.2,
+   -43.4
+  ],
+  "A_1993_2009": [
+   27.1,
+   -43.4
+  ],
+  "B_2010_2026": [
+   25.2,
+   -41.0
+  ],
+  "on_yil": [
+   22.0,
+   24.5,
+   25.8,
+   25.2
+  ],
+  "nw_t_spy_karsi": 3.53
+ },
+ "2a aday · açılış · bono var · maliyet %0,2 · faz 1": {
+  "liste": "2a",
+  "islem": 1044,
+  "atlanan": 1254,
+  "secilen": 2316,
+  "sayim": {
+   "secilen": 2316,
+   "giris_yok": {
+    "açılış stopun altında": 12,
+    "açılış 1. hedefin üstünde": 6
+   },
+   "olayli": 2298,
+   "kapanan": 1043,
+   "donem_sonu_acik": 1,
+   "nakit_reddi": 1254,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   26.0,
+   -51.4
+  ],
+  "A_1993_2009": [
+   26.9,
+   -51.4
+  ],
+  "B_2010_2026": [
+   25.1,
+   -42.3
+  ],
+  "on_yil": [
+   22.8,
+   21.7,
+   28.0,
+   22.0
+  ],
+  "nw_t_spy_karsi": 3.52,
+  "nw_t_canliya_karsi_ayni_kosul": -0.6
+ },
+ "2a aday · açılış · bono var · maliyet %0,5 · faz 1": {
+  "liste": "2a",
+  "islem": 1042,
+  "atlanan": 1256,
+  "secilen": 2316,
+  "sayim": {
+   "secilen": 2316,
+   "giris_yok": {
+    "açılış stopun altında": 12,
+    "açılış 1. hedefin üstünde": 6
+   },
+   "olayli": 2298,
+   "kapanan": 1041,
+   "donem_sonu_acik": 1,
+   "nakit_reddi": 1256,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   25.9,
+   -50.2
+  ],
+  "A_1993_2009": [
+   27.6,
+   -50.2
   ],
   "B_2010_2026": [
    24.0,
-   -44.6
+   -40.4
   ],
   "on_yil": [
-   32.0,
-   28.5,
-   21.9,
-   26.9
+   23.0,
+   23.6,
+   26.8,
+   21.2
   ],
-  "nw_t_spy_karsi": 3.6,
-  "nw_t_canliya_karsi_ayni_kosul": 1.08
+  "nw_t_spy_karsi": 3.41,
+  "nw_t_canliya_karsi_ayni_kosul": -0.12
  },
- "2h canlı + göreli güç sırası · açılış · bono yok · maliyet %0,2": {
+ "2h canlı · açılış · bono var · maliyet %0,2 · faz 1": {
   "liste": "2h",
-  "islem": 5964,
-  "atlanan": 823,
-  "secilen": 6816,
+  "islem": 5952,
+  "atlanan": 812,
+  "secilen": 6817,
+  "sayim": {
+   "secilen": 6817,
+   "giris_yok": {
+    "açılış 1. hedefin üstünde": 29,
+    "açılış stopun altında": 24
+   },
+   "olayli": 6764,
+   "kapanan": 5952,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 812,
+   "aciklanamayan": 0
+  },
   "tum": [
-   10.6,
-   -36.9
+   10.9,
+   -38.9
   ],
   "A_1993_2009": [
-   11.4,
-   -36.9
+   10.5,
+   -34.6
   ],
   "B_2010_2026": [
-   9.6,
-   -33.1
-  ],
-  "on_yil": [
-   8.8,
-   11.1,
-   4.8,
-   16.9
-  ],
-  "nw_t_spy_karsi": 0.18,
-  "nw_t_canliya_karsi_ayni_kosul": -0.97
- },
- "2h canlı + göreli güç > SPY · açılış · bono yok · maliyet %0,2": {
-  "liste": "2h",
-  "islem": 5431,
-  "atlanan": 717,
-  "secilen": 6175,
-  "tum": [
-   13.3,
-   -44.8
-  ],
-  "A_1993_2009": [
-   13.6,
-   -44.8
-  ],
-  "B_2010_2026": [
-   12.8,
-   -25.3
-  ],
-  "on_yil": [
-   17.6,
-   7.6,
    11.2,
-   15.0
-  ],
-  "nw_t_spy_karsi": 0.93,
-  "nw_t_canliya_karsi_ayni_kosul": 0.03
- },
- "2h canlı + sektör momentumu üst yarı · açılış · bono yok · maliyet %0,2": {
-  "liste": "2h",
-  "islem": 5558,
-  "atlanan": 751,
-  "secilen": 6344,
-  "tum": [
-   11.3,
-   -30.9
-  ],
-  "A_1993_2009": [
-   12.0,
-   -30.9
-  ],
-  "B_2010_2026": [
-   10.6,
-   -27.4
+   -38.9
   ],
   "on_yil": [
+   11.5,
+   8.2,
+   10.9,
+   11.5
+  ],
+  "nw_t_spy_karsi": 0.18
+ },
+ "2h canlı · açılış · bono var · maliyet %0,5 · faz 1": {
+  "liste": "2h",
+  "islem": 5957,
+  "atlanan": 807,
+  "secilen": 6817,
+  "sayim": {
+   "secilen": 6817,
+   "giris_yok": {
+    "açılış 1. hedefin üstünde": 29,
+    "açılış stopun altında": 24
+   },
+   "olayli": 6764,
+   "kapanan": 5957,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 807,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   6.1,
+   -47.1
+  ],
+  "A_1993_2009": [
+   6.2,
+   -39.9
+  ],
+  "B_2010_2026": [
+   6.1,
+   -43.6
+  ],
+  "on_yil": [
+   6.9,
+   4.7,
+   4.8,
+   7.6
+  ],
+  "nw_t_spy_karsi": -1.5
+ },
+ "2h aday · açılış · bono var · maliyet %0,2 · faz 1": {
+  "liste": "2h",
+  "islem": 3956,
+  "atlanan": 2748,
+  "secilen": 6738,
+  "sayim": {
+   "secilen": 6738,
+   "giris_yok": {
+    "açılış stopun altında": 23,
+    "açılış 1. hedefin üstünde": 11
+   },
+   "olayli": 6704,
+   "kapanan": 3956,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2748,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   18.6,
+   -44.9
+  ],
+  "A_1993_2009": [
+   21.4,
+   -31.8
+  ],
+  "B_2010_2026": [
+   15.9,
+   -44.9
+  ],
+  "on_yil": [
+   22.2,
+   17.1,
+   14.6,
+   17.6
+  ],
+  "nw_t_spy_karsi": 2.35,
+  "nw_t_canliya_karsi_ayni_kosul": 3.05
+ },
+ "2h aday · açılış · bono var · maliyet %0,5 · faz 1": {
+  "liste": "2h",
+  "islem": 3944,
+  "atlanan": 2760,
+  "secilen": 6738,
+  "sayim": {
+   "secilen": 6738,
+   "giris_yok": {
+    "açılış stopun altında": 23,
+    "açılış 1. hedefin üstünde": 11
+   },
+   "olayli": 6704,
+   "kapanan": 3944,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2760,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   15.6,
+   -54.4
+  ],
+  "A_1993_2009": [
+   19.0,
+   -33.3
+  ],
+  "B_2010_2026": [
+   12.3,
+   -54.4
+  ],
+  "on_yil": [
+   19.4,
    15.2,
-   8.4,
-   9.4,
-   12.1
+   9.5,
+   16.2
   ],
-  "nw_t_spy_karsi": 0.37,
-  "nw_t_canliya_karsi_ayni_kosul": -1.1
+  "nw_t_spy_karsi": 1.61,
+  "nw_t_canliya_karsi_ayni_kosul": 3.78
  },
- "2h canlı + sektör momentumu sırası · açılış · bono yok · maliyet %0,2": {
-  "liste": "2h",
-  "islem": 5742,
-  "atlanan": 1037,
-  "secilen": 6816,
+ "2a canlı · açılış · bono var · maliyet %0,2 · faz 2": {
+  "liste": "2a",
+  "islem": 1073,
+  "atlanan": 1249,
+  "secilen": 2331,
+  "sayim": {
+   "secilen": 2331,
+   "giris_yok": {
+    "açılış stopun altında": 5,
+    "açılış 1. hedefin üstünde": 4
+   },
+   "olayli": 2322,
+   "kapanan": 1071,
+   "donem_sonu_acik": 2,
+   "nakit_reddi": 1249,
+   "aciklanamayan": 0
+  },
   "tum": [
-   12.9,
+   21.9,
+   -44.1
+  ],
+  "A_1993_2009": [
+   23.0,
+   -30.1
+  ],
+  "B_2010_2026": [
+   20.8,
+   -44.1
+  ],
+  "on_yil": [
+   22.8,
+   19.7,
+   15.3,
+   28.9
+  ],
+  "nw_t_spy_karsi": 2.68
+ },
+ "2a canlı · açılış · bono var · maliyet %0,5 · faz 2": {
+  "liste": "2a",
+  "islem": 1066,
+  "atlanan": 1256,
+  "secilen": 2331,
+  "sayim": {
+   "secilen": 2331,
+   "giris_yok": {
+    "açılış stopun altında": 5,
+    "açılış 1. hedefin üstünde": 4
+   },
+   "olayli": 2322,
+   "kapanan": 1064,
+   "donem_sonu_acik": 2,
+   "nakit_reddi": 1256,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   19.8,
+   -45.5
+  ],
+  "A_1993_2009": [
+   21.6,
+   -30.7
+  ],
+  "B_2010_2026": [
+   18.0,
+   -45.5
+  ],
+  "on_yil": [
+   21.0,
+   18.0,
+   11.8,
+   27.3
+  ],
+  "nw_t_spy_karsi": 2.4
+ },
+ "2a aday · açılış · bono var · maliyet %0,2 · faz 2": {
+  "liste": "2a",
+  "islem": 1056,
+  "atlanan": 1257,
+  "secilen": 2323,
+  "sayim": {
+   "secilen": 2323,
+   "giris_yok": {
+    "açılış stopun altında": 6,
+    "açılış 1. hedefin üstünde": 4
+   },
+   "olayli": 2313,
+   "kapanan": 1054,
+   "donem_sonu_acik": 2,
+   "nakit_reddi": 1257,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   20.7,
    -45.3
   ],
   "A_1993_2009": [
-   13.9,
-   -45.3
+   25.5,
+   -28.4
   ],
   "B_2010_2026": [
-   11.9,
-   -39.8
+   16.1,
+   -45.3
   ],
   "on_yil": [
-   17.6,
-   9.9,
-   5.0,
-   22.1
+   25.7,
+   19.6,
+   12.5,
+   21.3
   ],
-  "nw_t_spy_karsi": 0.88,
-  "nw_t_canliya_karsi_ayni_kosul": -0.03
+  "nw_t_spy_karsi": 2.46,
+  "nw_t_canliya_karsi_ayni_kosul": -0.64
+ },
+ "2a aday · açılış · bono var · maliyet %0,5 · faz 2": {
+  "liste": "2a",
+  "islem": 1056,
+  "atlanan": 1257,
+  "secilen": 2323,
+  "sayim": {
+   "secilen": 2323,
+   "giris_yok": {
+    "açılış stopun altında": 6,
+    "açılış 1. hedefin üstünde": 4
+   },
+   "olayli": 2313,
+   "kapanan": 1054,
+   "donem_sonu_acik": 2,
+   "nakit_reddi": 1257,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   20.1,
+   -47.9
+  ],
+  "A_1993_2009": [
+   23.4,
+   -30.2
+  ],
+  "B_2010_2026": [
+   16.8,
+   -47.9
+  ],
+  "on_yil": [
+   24.8,
+   18.0,
+   13.2,
+   21.9
+  ],
+  "nw_t_spy_karsi": 2.33,
+  "nw_t_canliya_karsi_ayni_kosul": 0.18
+ },
+ "2h canlı · açılış · bono var · maliyet %0,2 · faz 2": {
+  "liste": "2h",
+  "islem": 5967,
+  "atlanan": 813,
+  "secilen": 6820,
+  "sayim": {
+   "secilen": 6820,
+   "giris_yok": {
+    "açılış 1. hedefin üstünde": 21,
+    "açılış stopun altında": 19
+   },
+   "olayli": 6780,
+   "kapanan": 5967,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 813,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   7.3,
+   -38.7
+  ],
+  "A_1993_2009": [
+   8.5,
+   -33.6
+  ],
+  "B_2010_2026": [
+   6.0,
+   -38.7
+  ],
+  "on_yil": [
+   12.0,
+   4.6,
+   6.2,
+   5.7
+  ],
+  "nw_t_spy_karsi": -1.12
+ },
+ "2h canlı · açılış · bono var · maliyet %0,5 · faz 2": {
+  "liste": "2h",
+  "islem": 5963,
+  "atlanan": 817,
+  "secilen": 6820,
+  "sayim": {
+   "secilen": 6820,
+   "giris_yok": {
+    "açılış 1. hedefin üstünde": 21,
+    "açılış stopun altında": 19
+   },
+   "olayli": 6780,
+   "kapanan": 5963,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 817,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   3.2,
+   -49.1
+  ],
+  "A_1993_2009": [
+   5.0,
+   -37.6
+  ],
+  "B_2010_2026": [
+   1.4,
+   -45.5
+  ],
+  "on_yil": [
+   8.0,
+   1.9,
+   1.3,
+   1.5
+  ],
+  "nw_t_spy_karsi": -2.66
+ },
+ "2h aday · açılış · bono var · maliyet %0,2 · faz 2": {
+  "liste": "2h",
+  "islem": 3986,
+  "atlanan": 2742,
+  "secilen": 6752,
+  "sayim": {
+   "secilen": 6752,
+   "giris_yok": {
+    "açılış stopun altında": 20,
+    "açılış 1. hedefin üstünde": 4
+   },
+   "olayli": 6728,
+   "kapanan": 3986,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2742,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   14.2,
+   -35.9
+  ],
+  "A_1993_2009": [
+   11.2,
+   -33.7
+  ],
+  "B_2010_2026": [
+   17.0,
+   -35.9
+  ],
+  "on_yil": [
+   11.8,
+   7.0,
+   8.8,
+   29.8
+  ],
+  "nw_t_spy_karsi": 1.35,
+  "nw_t_canliya_karsi_ayni_kosul": 2.8
+ },
+ "2h aday · açılış · bono var · maliyet %0,5 · faz 2": {
+  "liste": "2h",
+  "islem": 3988,
+  "atlanan": 2740,
+  "secilen": 6752,
+  "sayim": {
+   "secilen": 6752,
+   "giris_yok": {
+    "açılış stopun altında": 20,
+    "açılış 1. hedefin üstünde": 4
+   },
+   "olayli": 6728,
+   "kapanan": 3988,
+   "donem_sonu_acik": 0,
+   "nakit_reddi": 2740,
+   "aciklanamayan": 0
+  },
+  "tum": [
+   12.2,
+   -35.0
+  ],
+  "A_1993_2009": [
+   10.5,
+   -35.0
+  ],
+  "B_2010_2026": [
+   13.8,
+   -33.9
+  ],
+  "on_yil": [
+   12.5,
+   5.4,
+   6.4,
+   25.3
+  ],
+  "nw_t_spy_karsi": 0.82,
+  "nw_t_canliya_karsi_ayni_kosul": 3.6
  },
  "SPY toplam getiri (temettü dahil)": {
   "tum": [
@@ -1159,5 +2238,5 @@
    13.9
   ]
  },
- "sure_sn": 205
+ "sure_sn": 193
 }
