@@ -276,10 +276,12 @@ def kirilim_mi(s_):
     """AL verilebilen kurulum: hacimli kırılım / hacimli tepe kırılımı / formasyon kırılımı (kama-üçgen, 18 Ara)."""
     if s_.get('formasyon') or s_.get('type')=='Formasyon kırılımı': return True
     return s_.get('type') in KIRILIM_TIP and 'hacimli' in (s_.get('why') or '') and not s_.get('pending')
+SON_DURUM=None
 def kirilim_isaretle(TR,rej):
     """2 hafta ve 2 ay listelerinde (yalnız hisse kaynakları) kırılım olmayan LONG kurulumları İZLEME yapar; risk oranını yazar.
     SPY 200 altında: SPY 50 günlüğün altındaysa hisse AL'ları İZLEME (SPY50_IZLEME_NOT); üstündeyse 2 aylıkta yarım risk. odak_isaretle'den ÖNCE çağrılır."""
-    d=spy_alti_durum(rej)
+    global SON_DURUM
+    d=spy_alti_durum(rej); SON_DURUM=d                     # takip.py okur: 'kapali'da bekleyen hisse kaydı tetiklenirse AL verilmez
     for w in ('haftalik','aylik'):
         for k,L in ((TR.get(w) or {}).items()):
             for s_ in L:
