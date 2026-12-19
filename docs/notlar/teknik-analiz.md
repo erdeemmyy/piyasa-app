@@ -54,3 +54,4 @@ Almadıklarımız: içeriden alım işaretleri (GME/SOFI/BABA: veri uzun_akis'te
 
 ## Diğer kollara notlar
 - Motor ABD: işlem listesindeki "formasyon" gerekçesi ve 2 haftalık AL yalnız kama_ucgen'den gelir (abd_liste.formasyon_kurulumu, değişmedi). Çizimdeki `tanim='cizim'` kayıtları (kama_ciz → _kama_serbest) AL'a girmez; AL'a alınması ayrı sınama konusu.
+- 19 Ara 7. tur (erdem "bazıları yarım kalmış", "öylesine çizme, fincan-kulp varsa düzgün çiz"; 07fa068 geri alındı): _ts_yay iki yarı ayrı U (y = dip + (kenar − dip)·|u|^p, p 2-3,5), sol uç sol kenarda, sağ uç kenara döndüyse sağ kenarda yoksa son mumda; alt yarı mumları kesmez (en çok %8 fitil). Çizilmez: yay dibi en düşük mumun derinliğin %18'inden fazla altında, mumlar yaya uymuyor (uyum > 0,4), sağ kenar sol kenarın derinliğin %25'inden fazla üstünde, günlükte fiyat fincanın alt %80'inde. Günlükte yalnız ts_fincan (eski canak/u_fincan yedekleri kapalı). 717'de 73 → 47.
