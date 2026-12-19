@@ -39,7 +39,7 @@ def rejim(D,CUT):
     """SPY 200 gün durumu + piyasa yönü algoritmasının SPY için durumu (NORMAL / AYI / FIRSAT …)."""
     R=dict(spy200=None,durum=None)
     try:
-        c=D['SPY'].Close; c=c[c.index<CUT].dropna(); R['spy200']=bool(c.iloc[-1]>c.iloc[-200:].mean())
+        c=D['SPY'].Close; c=c[c.index<CUT].dropna(); R['spy200']=bool(c.iloc[-1]>c.iloc[-200:].mean()); R['spy50']=bool(c.iloc[-1]>c.iloc[-50:].mean())   # spy50: abd_liste.spy_alti_durum (19 Ara)
     except Exception: pass
     try:
         y=json.load(open(os.path.join(HERE,'yon.json'))); v=next((x for x in (y.get('varliklar') or []) if x.get('sembol')=='SPY'),None)
@@ -94,7 +94,7 @@ def degerlendir(s,m,R,win,bil=None,today=None):
     K=[]; f=lambda v,d=1:('%.*f'%(d,v)).replace('.',',')
     def ek(ad,ok,txt): K.append([ad,None if ok is None else int(bool(ok)),txt])
     if R.get('spy200') is not None:
-        ek('Piyasa rejimi',R['mod']!='ayi',R.get('ad','SPY')+' 200 günlük ortalamanın '+('üstünde' if R['spy200'] else 'altında')+(' · piyasa yönü: '+R['durum'] if R.get('durum') else '')+({'ayi':(' → yarı boyut' if R.get('ad') else (' → yarım riskle AL (2 aylıkta stop girişin en çok 1 ATR altı)' if _spy_alti_al() else ' → 2 aylıkta yeni AL yok')),'firsat':' → dip sonrası toparlanma: küçük pozisyon','normal':''}[R['mod']]))   # 19 Ara erdem "Şimdiki ile devam": 2 haftalık kural aynı, metin listelerle çelişmesin (Motor-ABD)
+        ek('Piyasa rejimi',R['mod']!='ayi',R.get('ad','SPY')+' 200 günlük ortalamanın '+('üstünde' if R['spy200'] else 'altında')+(' · piyasa yönü: '+R['durum'] if R.get('durum') else '')+({'ayi':(' → yarı boyut' if R.get('ad') else ((' → SPY 50 günlüğün üstünde: AL var, 2 aylıkta yarım risk' if R.get('spy50') else ' → SPY 50 günlüğün altında: AL bekliyor') if _spy_alti_al() else ' → 2 aylıkta yeni AL yok')),'firsat':' → dip sonrası toparlanma: küçük pozisyon','normal':''}[R['mod']]))   # 19 Ara erdem "Şimdiki ile devam": 2 haftalık kural aynı, metin listelerle çelişmesin (Motor-ABD)
     if m:
         ek('Hisse trendi',m.get('ust200'),'kapanış 200 günlük ortalamanın '+('üstünde' if m.get('ust200') else 'altında') if m.get('ust200') is not None else 'veri yetersiz')
         if win=='gunluk' and R.get('ad'): ek('Kısa vadeli sinyal',None,'BIST’te sayılmaz: sınamada kısa vadeli dönüş (RSI2) zarar ettirdi')

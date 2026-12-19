@@ -1,1 +1,1 @@
-spy_oynaklik.py
+hedge_veri.py
