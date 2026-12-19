@@ -10,7 +10,7 @@ SINGLE={
  'ASTS':('ASTX 2x',None),'SOFI':('SOFA 2x',None),'INTC':('LINT 2x',None),'MRVL':('MRVU 2x',None),'QCOM':('QCMU 2x','QCMD -1x'),
  'UBER':('UBRL 2x',None),'CRCL':('CRCG 2x',None),'BE':('BEX 2x',None),'COST':('COSW 2x',None),'DELL':('DLLL 2x',None),
  'ASML':('ASMU 2x',None),'SPCX':('LOFF 2x','SNK -2x'),'CSCO':('CSCL 2x','CSCS -1x'),'PANW':('PALU 2x','PALD -1x'),
- 'LLY':('ELIL 2x',None),'SHOP':('SHPU 2x',None),'PYPL':('PYPU 2x',None),'ADBE':('ADBU 2x',None),'TXN':('TXNU 2x',None),
+ 'LLY':('ELIL 2x',None),'WDC':('WDCC 2x',None),'SHOP':('SHPU 2x',None),'PYPL':('PYPU 2x',None),'ADBE':('ADBU 2x',None),'TXN':('TXNU 2x',None),
 }
 SEMI=set('MU NVDA AMD SNDK SKHY AXTI ARM QCOM KLAC ALAB AMKR INTC TSM AVGO CRDO MRVL LITE AMAT ASML TER COHR NVTS MCHP MXL AAOI AEHR SIMO VICR DRAM GLW APH CIEN ANET SMCI DELL HPE'.split())
 BIO=set('NTLA TWST MRNA SDGR ILMN TEM ARKG LLY'.split())
