@@ -84,12 +84,17 @@ def bilanco(T,azami=40):
 
 from tutma import TUTMA as SURE                 # elde tutma süresi (işlem günü) — bilanço kontrolü için; tek tanım tutma.py (3/10/40)
 
+def _spy_alti_al():
+    try:
+        import abd_liste; return bool(abd_liste.SPY_ALTI_AL)
+    except Exception: return False
+
 def degerlendir(s,m,R,win,bil=None,today=None):
     """Bir long kurulum için kural uyumu. Döner: dict(k=[[ad, durum(1 uygun / 0 uymuyor / None bilinmiyor), açıklama]…], uyan, toplam, piyango, neden, boyut)."""
     K=[]; f=lambda v,d=1:('%.*f'%(d,v)).replace('.',',')
     def ek(ad,ok,txt): K.append([ad,None if ok is None else int(bool(ok)),txt])
     if R.get('spy200') is not None:
-        ek('Piyasa rejimi',R['mod']!='ayi',R.get('ad','SPY')+' 200 günlük ortalamanın '+('üstünde' if R['spy200'] else 'altında')+(' · piyasa yönü: '+R['durum'] if R.get('durum') else '')+({'ayi':(' → yarı boyut' if R.get('ad') else ' → yarım riskle AL (2 aylıkta stop girişin en çok 1 ATR altı)'),'firsat':' → dip sonrası toparlanma: küçük pozisyon','normal':''}[R['mod']]))   # 19 Ara erdem "Şimdiki ile devam": 2 haftalık kural aynı, metin listelerle çelişmesin (Motor-ABD)
+        ek('Piyasa rejimi',R['mod']!='ayi',R.get('ad','SPY')+' 200 günlük ortalamanın '+('üstünde' if R['spy200'] else 'altında')+(' · piyasa yönü: '+R['durum'] if R.get('durum') else '')+({'ayi':(' → yarı boyut' if R.get('ad') else (' → yarım riskle AL (2 aylıkta stop girişin en çok 1 ATR altı)' if _spy_alti_al() else ' → 2 aylıkta yeni AL yok')),'firsat':' → dip sonrası toparlanma: küçük pozisyon','normal':''}[R['mod']]))   # 19 Ara erdem "Şimdiki ile devam": 2 haftalık kural aynı, metin listelerle çelişmesin (Motor-ABD)
     if m:
         ek('Hisse trendi',m.get('ust200'),'kapanış 200 günlük ortalamanın '+('üstünde' if m.get('ust200') else 'altında') if m.get('ust200') is not None else 'veri yetersiz')
         if win=='gunluk' and R.get('ad'): ek('Kısa vadeli sinyal',None,'BIST’te sayılmaz: sınamada kısa vadeli dönüş (RSI2) zarar ettirdi')
