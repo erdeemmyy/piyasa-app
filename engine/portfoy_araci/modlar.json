@@ -1,5 +1,5 @@
 {
- "donem": "2005-02-01 - 2026-12-15",
+ "donem": "2005-02-01 - 2026-12-18",
  "mevduat": {
   "yillik": 19.4,
   "en_buyuk_dusus": 0.0,
@@ -11,8 +11,17 @@
   "alt": {
    "2005-2012": 13.0,
    "2013-2019": 11.6,
-   "2020-2026": 35.6
+   "2020-2026": 35.7
   }
+ },
+ "mevduat_usd": {
+  "yillik": 1.0,
+  "en_buyuk_dusus": -77.0,
+  "en_kotu_1y": -46.0,
+  "mevduati_gecti_1y": 0.0,
+  "mevduati_gecti_3y": 0.0,
+  "mevduati_gecti_5y": 0.0,
+  "en_kotu_fark_5y": 0.0
  },
  "modlar": {
   "saglam": {
@@ -32,7 +41,14 @@
    "alt": {
     "2005-2012": 18.2,
     "2013-2019": 16.5,
-    "2020-2026": 47.3
+    "2020-2026": 47.4
+   },
+   "usd": {
+    "yillik": 6.9,
+    "en_buyuk_dusus": -35.4,
+    "en_kotu_1y": -25.6,
+    "mevduati_gecti_1y": 74.1,
+    "mevduati_gecti_5y": 100.0
    }
   },
   "dengeli": {
@@ -52,17 +68,24 @@
    "alt": {
     "2005-2012": 19.3,
     "2013-2019": 18.5,
-    "2020-2026": 49.8
+    "2020-2026": 50.0
+   },
+   "usd": {
+    "yillik": 8.5,
+    "en_buyuk_dusus": -26.1,
+    "en_kotu_1y": -21.5,
+    "mevduati_gecti_1y": 75.7,
+    "mevduati_gecti_5y": 100.0
    }
   },
   "agresif": {
-   "yillik": 29.9,
+   "yillik": 30.0,
    "en_buyuk_dusus": -27.0,
    "en_kotu_1y": -3.8,
    "mevduati_gecti_1y": 72.9,
    "mevduati_gecti_3y": 90.3,
    "mevduati_gecti_5y": 100.0,
-   "en_kotu_fark_5y": 4.0,
+   "en_kotu_fark_5y": 4.2,
    "agirlik": {
     "mevduat": 0,
     "altin": 0.3,
@@ -72,17 +95,24 @@
    "alt": {
     "2005-2012": 20.3,
     "2013-2019": 20.5,
-    "2020-2026": 51.7
+    "2020-2026": 52.0
+   },
+   "usd": {
+    "yillik": 9.9,
+    "en_buyuk_dusus": -27.5,
+    "en_kotu_1y": -25.5,
+    "mevduati_gecti_1y": 72.9,
+    "mevduati_gecti_5y": 100.0
    }
   },
   "doviz_altin": {
-   "yillik": 32.4,
+   "yillik": 32.5,
    "en_buyuk_dusus": -32.9,
    "en_kotu_1y": -7.2,
    "mevduati_gecti_1y": 79.3,
    "mevduati_gecti_3y": 90.7,
    "mevduati_gecti_5y": 100.0,
-   "en_kotu_fark_5y": 2.5,
+   "en_kotu_fark_5y": 2.7,
    "agirlik": {
     "mevduat": 0,
     "altin": 0.5,
@@ -92,7 +122,14 @@
    "alt": {
     "2005-2012": 19.2,
     "2013-2019": 26.9,
-    "2020-2026": 54.7
+    "2020-2026": 55.0
+   },
+   "usd": {
+    "yillik": 12.0,
+    "en_buyuk_dusus": -20.1,
+    "en_kotu_1y": -11.6,
+    "mevduati_gecti_1y": 79.3,
+    "mevduati_gecti_5y": 100.0
    }
   },
   "bist_altin": {
@@ -112,7 +149,14 @@
    "alt": {
     "2005-2012": 22.9,
     "2013-2019": 13.1,
-    "2020-2026": 50.4
+    "2020-2026": 50.3
+   },
+   "usd": {
+    "yillik": 8.1,
+    "en_buyuk_dusus": -47.5,
+    "en_kotu_1y": -32.4,
+    "mevduati_gecti_1y": 66.1,
+    "mevduati_gecti_5y": 95.1
    }
   },
   "agresif_abd": {
@@ -122,7 +166,7 @@
    "mevduati_gecti_1y": 79.3,
    "mevduati_gecti_3y": 88.5,
    "mevduati_gecti_5y": 100.0,
-   "en_kotu_fark_5y": 3.4,
+   "en_kotu_fark_5y": 3.5,
    "agirlik": {
     "mevduat": 0,
     "altin": 0.3,
@@ -132,7 +176,14 @@
    "alt": {
     "2005-2012": 19.4,
     "2013-2019": 24.9,
-    "2020-2026": 53.5
+    "2020-2026": 53.8
+   },
+   "usd": {
+    "yillik": 11.3,
+    "en_buyuk_dusus": -24.8,
+    "en_kotu_1y": -15.8,
+    "mevduati_gecti_1y": 79.3,
+    "mevduati_gecti_5y": 100.0
    }
   },
   "abd60_altin40": {
@@ -152,7 +203,14 @@
    "alt": {
     "2005-2012": 18.3,
     "2013-2019": 28.7,
-    "2020-2026": 54.6
+    "2020-2026": 54.9
+   },
+   "usd": {
+    "yillik": 12.2,
+    "en_buyuk_dusus": -22.2,
+    "en_kotu_1y": -12.2,
+    "mevduati_gecti_1y": 79.3,
+    "mevduati_gecti_5y": 100.0
    }
   },
   "bist_saglam": {
@@ -173,6 +231,13 @@
     "2005-2012": 18.9,
     "2013-2019": 12.1,
     "2020-2026": 45.2
+   },
+   "usd": {
+    "yillik": 5.3,
+    "en_buyuk_dusus": -54.5,
+    "en_kotu_1y": -36.3,
+    "mevduati_gecti_1y": 63.7,
+    "mevduati_gecti_5y": 95.6
    }
   },
   "bist_dengeli": {
@@ -192,7 +257,14 @@
    "alt": {
     "2005-2012": 20.6,
     "2013-2019": 12.1,
-    "2020-2026": 47.3
+    "2020-2026": 47.2
+   },
+   "usd": {
+    "yillik": 6.4,
+    "en_buyuk_dusus": -52.5,
+    "en_kotu_1y": -34.8,
+    "mevduati_gecti_1y": 63.3,
+    "mevduati_gecti_5y": 95.1
    }
   },
   "yalniz_bist": {
@@ -212,11 +284,18 @@
    "alt": {
     "2005-2012": 13.8,
     "2013-2019": 5.3,
-    "2020-2026": 37.7
+    "2020-2026": 37.9
+   },
+   "usd": {
+    "yillik": 0.0,
+    "en_buyuk_dusus": -75.6,
+    "en_kotu_1y": -64.5,
+    "mevduati_gecti_1y": 49.0,
+    "mevduati_gecti_5y": 50.2
    }
   },
   "yalniz_altin": {
-   "yillik": 30.7,
+   "yillik": 30.6,
    "en_buyuk_dusus": -34.4,
    "en_kotu_1y": -19.9,
    "mevduati_gecti_1y": 72.1,
@@ -232,11 +311,18 @@
    "alt": {
     "2005-2012": 23.6,
     "2013-2019": 17.0,
-    "2020-2026": 54.6
+    "2020-2026": 54.3
+   },
+   "usd": {
+    "yillik": 10.4,
+    "en_buyuk_dusus": -44.4,
+    "en_kotu_1y": -28.2,
+    "mevduati_gecti_1y": 72.1,
+    "mevduati_gecti_5y": 93.1
    }
   },
   "yalniz_abd": {
-   "yillik": 33.1,
+   "yillik": 33.2,
    "en_buyuk_dusus": -36.3,
    "en_kotu_1y": -13.7,
    "mevduati_gecti_1y": 75.3,
@@ -252,7 +338,14 @@
    "alt": {
     "2005-2012": 14.5,
     "2013-2019": 35.6,
-    "2020-2026": 53.6
+    "2020-2026": 54.3
+   },
+   "usd": {
+    "yillik": 12.7,
+    "en_buyuk_dusus": -33.8,
+    "en_kotu_1y": -18.2,
+    "mevduati_gecti_1y": 75.3,
+    "mevduati_gecti_5y": 92.6
    }
   }
  }

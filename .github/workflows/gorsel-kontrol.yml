@@ -1,0 +1,53 @@
+name: Görsel kontrol
+# Koordinatör: yayından önce (kol/koordinator'a docs itilince, yerel docs + canlı veri)
+# ve yayından sonra (Arayüz dağıtımı bitince, canlı site) iPhone boyutunda tüm ekranları gezer.
+on:
+  push:
+    branches: [kol/koordinator]
+    paths: ['docs/**', '.github/gk/**', '.github/workflows/gorsel-kontrol.yml']
+  workflow_run:
+    workflows: ['Arayüz']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      hedef:
+        description: 'canli ya da yerel'
+        default: 'canli'
+concurrency:
+  group: gorsel-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  kontrol:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hedef
+        id: h
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          H="${{ github.event.inputs.hedef }}"
+          if [ "${{ github.event_name }}" = "push" ]; then H=yerel; fi
+          if [ "${{ github.event_name }}" = "push" ] && printf "%s" "$MSG" | grep -q "\[canli\]"; then H=canli; fi
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then H=canli; sleep 240; fi
+          echo "hedef=${H:-canli}" >> "$GITHUB_OUTPUT"
+      - name: Yerel sunucu
+        if: steps.h.outputs.hedef == 'yerel'
+        run: cd docs && (python3 -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1 &) && sleep 2
+      - name: Playwright
+        run: cd .github/gk && npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps webkit chromium >/dev/null 2>&1
+      - name: Kontrol
+        env:
+          HEDEF: ${{ steps.h.outputs.hedef }}
+          OUT: ${{ github.workspace }}/gk-cikti
+        run: cd .github/gk && node kontrol.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gorsel-kontrol-${{ steps.h.outputs.hedef }}
+          path: gk-cikti
+          retention-days: 7

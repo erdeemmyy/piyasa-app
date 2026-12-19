@@ -52,7 +52,7 @@ def hacim_kat(df):
         v=float(df.Volume.iloc[-1]); m=float(df.VMA.iloc[-1])
         return round(v/m,2) if m>0 else None
     except Exception: return None
-def sira(s_): return (-(s_.get('hacim_kat') or 0),-s_.get('rr',0))
+def sira(s_): return (0 if (s_.get('src') not in ('izleme','tarama') or s_.get('side')!='LONG' or kirilim_mi(s_)) else 1,-(s_.get('hacim_kat') or 0),-s_.get('rr',0))   # 19 Ara: kırılım olmayan (İZLEME) kurulumlar sonda
 
 def _cesitli(L,n,sinir=SEKTOR_SINIR):
     out=[]; say={}
@@ -120,3 +120,166 @@ def risk_etiketi(s_,src,rk,t):
         if lev is not None and lev<0: ned.append('ters ETF: dayanakta düşüşe oynar')
     if rk: sev+=1; ned.append(str(rk))
     return dict(risk_seviye=RISK_AD[min(sev,3)],risk_sev=min(sev,3),risk_neden=' · '.join(ned),stop_yuzde=round(stp,2))
+
+# --- 2 aylık odaklı kural (Algoritma sınama kolu, /mnt/project-files/algoritma-sinama/rapor.md "Ek"; erdem kartı "Hemen uygulamaya al", 18 Ara 2026) ---
+# 1993-2026, günlük mum kurulumları: SPY 200 günlük ortalamanın altında yeni AL yok; günün hacim sırasında yalnız 1. kurulum; 60 işlem günü,
+# hedefler girişten 1,5 kat uzak, 1. hedefte yarı satış yok (hedefte devam, süre sonu uzatma aynı); işlem başına %2 risk, tek işlem en çok %50.
+# Portföy sınaması: yıllık %27,7 / en büyük düşüş −%32 (1993-2009 %28,9, görmediği 2010-2026 %26,6); 300 alternatif geçmişin ortası %20,6 / −%45.
+# Batan şirketler veride yok: gerçek getiri büyük olasılıkla ~%20 dolayı. Liste yine görünür; AL yalnız seçilen tek kurulumda, diğerleri İZLEME.
+ODAK=True; ODAK_N=60; ODAK_TK=1.5; ODAK_RISK=0.02; ODAK_MAXPAY=0.5
+ODAK_TEST=dict(yillik=27.7,dusus=-32,y1993_2009=28.9,y2010_2026=26.6,mc_orta=20.6,mc_dusus=-45,secim='3 işlem gününde bir',kaynak='1993-2026, 564 hisse, portföy: işlem başına %2 risk, tek işlem en çok %50')
+ODAK_NOT=' · 2 aylık odaklı kural: günün en hacimli kırılımı, 60 işlem günü, hedefler 1,5 kat uzak, 1. hedefte satış yok; işlem başına hesabın %2’si risk, tek işlem en çok %50'
+ODAK_ALT_NOT=' · SPY 200 altında: yarım risk (hesabın %1’i), stop girişin en çok 1 ATR altı'
+ODAK_ANKOR='2026-12-15'   # seçim günleri: bu günden itibaren 3 işlem gününde bir (sınamayla aynı sıklık)
+def odak_gunu(cut):
+    """cut (analiz günü) seçim günü mü; değilse sıradaki seçim günü. Sınama (odak_sinama.py, 18 Ara): her gün seçmek aynı getiride
+    en büyük düşüşü −%30'dan −%55'e çıkarıyor (nakit hep son sinyallere bağlanıyor); 3 günde bir seçim sınanan kural."""
+    import numpy as np
+    k=int(np.busday_count(ODAK_ANKOR,cut))%3
+    return k==0, str(np.busday_offset(np.datetime64(cut,'D'),(3-k)%3,roll='forward'))
+def odak_isaretle(TR,rej,cut=None):
+    """2 aylık listede AL yalnız günün hacim sırasındaki 1. kırılım kurulumuna; hedefleri 1,5 kat uzatır, diğerlerini İZLEME yapar.
+    19 Ara (erdem "Yani ilki olsun"): SPY 200 altında da AL var, yarım riskle (kirilim_isaretle stopu 1 ATR'ye yaklaştırır).
+    Döner: seçilen sembol ya da None."""
+    d=TR.get('aylik') or {}
+    if not ODAK or not d: return None
+    ust=(rej or {}).get('spy200') is not False
+    hepsi=[s_ for k in ('long','risk','etf','short') for s_ in (d.get(k) or [])]
+    aday=[s_ for k in ('long','risk') for s_ in (d.get(k) or []) if s_.get('side')=='LONG' and s_.get('src') in ('izleme','tarama')
+          and not s_.get('pending') and s_.get('type')!='Tetik bekliyor' and kirilim_mi(s_)]
+    gun,sonraki=odak_gunu(cut) if cut else (True,None)
+    sec=max(aday,key=sira_anahtar) if (aday and gun and (ust or SPY_ALTI_AL)) else None
+    for s_ in hepsi:
+        if s_.get('t1') is not None and s_.get('t2') is not None and 't1_0' not in s_:
+            g=s_['entry']; s_['t1_0'],s_['t2_0']=s_['t1'],s_['t2']; s_['t1']=float(g+ODAK_TK*(s_['t1']-g)); s_['t2']=float(g+ODAK_TK*(s_['t2']-g))
+            s_['tp']=abs(s_['t2']/g-1)
+        s_['odak']=s_ is sec; s_['izleme']=s_ is not sec; s_['h1sat']=False; s_['sure_gun']=ODAK_N
+        if s_ is sec: s_['why']=s_.get('why','')+ODAK_NOT+('' if ust else ODAK_ALT_NOT)
+        else:
+            s_['izleme_neden']=(izleme_nedeni(s_) if (s_.get('side')=='LONG' and s_.get('src') in ('izleme','tarama') and not kirilim_mi(s_)) else
+                               'SPY 200 günlük ortalamanın altında: odaklı kuralda yeni AL yok' if (not ust and not SPY_ALTI_AL) else
+                               'odaklı kural 3 işlem gününde bir seçer; sıradaki seçim '+str(sonraki)+' kapanışında' if not gun else
+                               'odaklı kural günün yalnız en hacimli 1. kırılımını alır'+('' if s_ in aday else ' (ETF, tetik bekleyen ve açığa satış kurulumları dışarıda)'))
+    return sec['t'] if sec else None
+def sira_anahtar(s_): return ((s_.get('hacim_kat') or 0),s_.get('rr',0))
+
+# ---- Formasyon kırılımı kurulumu (2 hafta listesi) ----
+# erdem 18 Ara: "formasyonları uygunsa trade'e at öneri olarak". sinama_abd/ts_islem_sinama.py (1990-2026, 3 işlem gününde bir tarama, hacim sırasıyla ilk 3,
+# 10 gün, yayındaki çıkış kuralı, %0,2 maliyet): düşen kama / alçalan üçgen / daralan üçgen yukarı kırılımları mevcut kurulumlara eklenince
+# ilk 3'ün ortalaması +0,052R → +0,088R; 1990'lar .081→.109, 2000'ler .010→.067, 2010'lar .068→.099, 2020'ler .057→.082.
+# Doldurulmamış yukarı boşluk eklenince daha az iyi (+0,077R) → alınmadı. 2 aylık odaklı kuralda (ilk 1, 60 gün) hiçbir formasyon iyileştirmedi → yalnız 2 hafta.
+FORMASYON_KAYNAK=('Düşen kama','Alçalan üçgen','Daralan üçgen')
+FORMASYON_TEST=dict(kaynak='sinama_abd/ts_islem_sinama.py',donem='1990-2026',once=0.052,sonra=0.088,on={'1990lar':(0.081,0.109),'2000lar':(0.010,0.067),'2010lar':(0.068,0.099),'2020lar':(0.057,0.082)})
+def formasyon_kurulumu(dd):
+    """dd: günlük mum (TE.ind). Son 3 mumda yukarı kırılan düşen kama / alçalan / daralan üçgen için LONG kurulum (kapanışta AL).
+    Sınamadaki gibi: giriş = son kapanış; stop = alt çizgi − 0,1 ATR (risk 1-3,5 ATR); H2 = giriş + max(formasyon yüksekliği, 2R); H1 = yarı yol."""
+    try:
+        import ts_formasyon as F
+        g=dd.iloc[-430:]; A=F.diziler(g); R=F.kama_ucgen(A); n=len(g)
+    except Exception: return []
+    out=[]
+    for r in R:
+        if r['ad'] not in FORMASYON_KAYNAK or r['durum']!='kırılım' or r['yon']<=0 or r['gun']<n-3: continue
+        e=float(g.Close.iloc[-1]); at=float(A['ATR'][-1])
+        if not at>0: continue
+        risk=min(max(e-(float(r['alt'])-0.1*at),1.0*at),3.5*at); st=e-risk
+        t2=e+max(float(r['yuk'] or 0),2*risk); t1=e+0.5*(t2-e)
+        gun=g.index[r['gun']]
+        out.append(dict(side='LONG',type='Formasyon kırılımı',entry=e,stop=float(st),t1=float(t1),t2=float(t2),rr=float((t2-e)/risk),score=50.0,
+                        why=f"{r['ad']} yukarı kırılımı ({gun.strftime('%d.%m')}) · sınamada (1990-2026) 2 haftalık listeye eklenmesi ilk 3'ü +0,05R'den +0,09R'ye çıkardı",
+                        pending=False,atr=at,label='günlük',formasyon=dict(ad=r['ad'],durum='kırılım',gun=gun.strftime('%Y-%m-%d'),seviye=round(float(r['seviye']),4))))
+        break
+    return out
+
+# ---- Yalnız kırılımda AL + SPY 200 altında yarım risk (erdem 19 Ara) ----
+# erdem: "Geri çekilimden sonra kırılım yaparsa orda aldır işte · Yine kırılım" → sinama_abd/ger_kirilim_sinama.py (1990-2026, 3 günde bir tarama):
+# seçilen tetik = hacimli 20 günlük zirve kırılımı YA DA hacimli geri çekilme tepesi kırılımı (hacim > 1,3 × 20 g ort.); geri çekilme / tetik bekleyen
+# kurulumlar İZLEME. 2 hafta ilk 3: +0,083R → +0,077R, portföy %15,7/−45 → %15,4/−45 (aynı); 2 aylık odaklı: %30,5/−30 → %26,5/−28,5
+# (1993-2009 %34,7/−20 → %24,9/−26; 2010-2026 %26,6/−30 → %27,6/−28,5). Denenen diğerleri: yalnız 20g kırılım (2 ay %25,4/−35), boşluk doldurma
+# sonrası (2 ay %7,6), geri çekilme tepesi tek başına (%18,5/−41), önce geri çekilme + 20g kırılım (2 hafta en iyi +0,086R ama 2 ay %24,3/−39,5).
+# erdem 19 Ara "Yani ilki olsun" (sinama_abd/yakin_stop_sinama.py): SPY 200 altında iki listede de AL var, risk yarıya iner; 2 aylıkta stop girişin
+# en çok 1 ATR altı. 2 ay: SPY<200'de AL yok %29,1/−30 → AL + 1 ATR + yarım risk %31,8/−37; 2 hafta: tam riskle AL %8,9/−65 → yarım risk %10,4/−42.
+KIRILIM_TIP=('Kırılım','Tepe kırılımı')
+KIRILIM_TEST=dict(kaynak='sinama_abd/ger_kirilim_sinama.py + yakin_stop_sinama.py',donem='1993-2026',
+                  hafta=dict(once=(15.7,-45),sonra=(15.4,-45),R=(0.083,0.077)),ay=dict(once=(30.5,-30.0),sonra=(26.5,-28.5)),
+                  spy_alti=dict(ay=((29.1,-30),(31.8,-37)),hafta=((8.9,-65),(10.4,-42))))
+SPY_ALTI_AL=False   # 19 Ara: erdem'e birleşik rakamla yeniden soruluyor (yalnız kırılım + SPY<200 yarım riskli AL: 2 aylık %27,7/−46, AL yok %26,5/−28,5).
+                    # False: 2 aylıkta SPY<200 AL yok, 2 haftalıkta tam riskle AL (eski davranış). True: iki listede yarım risk + 2 aylıkta 1 ATR stop.
+RISK_ORANI={'haftalik':'0.01','aylik':'0.02'}   # işlem başına hesabın payı; ondalık metin (uygulama Decimal ile okur, float değil)
+RISK_YARIM={'haftalik':'0.005','aylik':'0.01'}
+KIRILIM_IZLEME_NOT='kırılım değil (geri çekilme): AL fiyat kırılım yapınca verilir'
+HACIM_IZLEME_NOT='kırılım hacimsiz (hacim 20 günlük ortalamanın 1,3 katından az): AL hacimli kırılımda verilir'
+TETIK_IZLEME_NOT='henüz kırılmadı: AL kırılım kapanışında verilir'
+def izleme_nedeni(s_):
+    if s_.get('type') in KIRILIM_TIP and not s_.get('pending'): return HACIM_IZLEME_NOT
+    if s_.get('pending') or s_.get('type')=='Tetik bekliyor': return TETIK_IZLEME_NOT
+    return KIRILIM_IZLEME_NOT
+_TUM=None
+def _tum_kurulumlar():
+    """trade_engine.setup ile aynı mantık, ama her tür kurulumu döndürür (setup yalnız en yüksek puanlıyı verir; geri çekilme puanı yüksekse
+    aynı gündeki kırılım kayboluyordu). Kaynak koddan türetilir, böylece setup değişirse bu da değişir."""
+    global _TUM
+    if _TUM is None:
+        import inspect, trade_engine as TE
+        src=inspect.getsource(TE.setup).replace('def setup(','def _hepsi(').replace('    best={}\n','    return out\n    best={}\n')
+        if 'return out\n    best={}' not in src: raise RuntimeError('trade_engine.setup yapısı değişmiş')
+        ns=dict(TE.__dict__); exec(src,ns); _TUM=ns['_hepsi']
+    return _TUM
+def _hacimli(df):
+    try: return float(df.Volume.iloc[-1])>1.3*float(df.VMA.iloc[-1])
+    except Exception: return False
+def tepe_kirilimi(df):
+    """Geri çekilme tepesi kırılımı: son 10 mumda yükselen trendde EMA20/50'ye değen geri çekilme; tepe = geri çekilme dibinden önceki 10 mumun
+    en yükseği; bugün kapanış tepenin üstüne ilk kez çıktı. Stop geri çekilme dibinin 0,2 ATR altı (en az 0,6 ATR); hedefler trade_engine ile aynı."""
+    import trade_engine as TE
+    try:
+        L,H,C=df.Low.values,df.High.values,df.Close.values; E20,E50=df.EMA20.values,df.EMA50.values; n=len(df)
+        if n<80 or not (E50[-1]>E50[-11] and TE.trend(df.iloc[:-1])>0): return None
+        dok=[j for j in range(n-10,n-1) if L[j]<=max(E20[j],E50[j])*1.004]
+        if not dok: return None
+        p=min(dok,key=lambda j:L[j])
+        if p<1: return None
+        h=float(H[max(0,p-10):p].max())
+        if not (C[-1]>h and C[-2]<=h): return None
+        a=float(df.ATR.iloc[-1]); e=float(C[-1]); st=float(L[p])-0.2*a
+        if e-st<0.6*a: st=e-0.6*a
+        R=e-st; piv=TE._pivots(df); res=sorted([y for i,k,y in piv if k=='H' and y>e*1.003])
+        t1=next((y for y in res if y>e+0.8*R),e+1.5*R); t2=max(e+2.5*R,next((y for y in res if y>t1*1.002),e+2.5*R))
+        rr=(t2-e)/R
+        if rr<2.0: return None
+        hv=_hacimli(df)
+        return dict(side='LONG',type='Tepe kırılımı',entry=e,stop=float(st),t1=float(t1),t2=float(t2),rr=float(rr),score=50.0,
+                    why=f'geri çekilmeden sonra kısa vadeli tepe ({h:,.2f}) kırıldı'+(' · hacimli' if hv else ''),pending=False,atr=a,label='günlük')
+    except Exception: return None
+def kurulum_sec(df,htf,min_rr,label):
+    """Liste kurulumu: LONG tarafta önce hacimli kırılım (20 günlük zirve), sonra hacimli geri çekilme tepesi kırılımı; ikisi de yoksa
+    trade_engine'in en iyi LONG kurulumu (geri çekilme vb.) gelir ve kirilim_mi() yanlış olduğu için İZLEME işaretlenir. SHORT aynen."""
+    import trade_engine as TE
+    best=TE.setup(df,htf,min_rr,label); sh=[s for s in best if s['side']=='SHORT']; lg=[s for s in best if s['side']=='LONG']
+    try: tum=[s for s in _tum_kurulumlar()(df,htf,min_rr,label) if s['side']=='LONG']
+    except Exception: tum=lg
+    k=[s for s in tum if s['type']=='Kırılım' and 'hacimli' in s['why']]
+    if not k:
+        tp=tepe_kirilimi(df)
+        if tp and 'hacimli' in tp['why']: k=[tp]
+    return (k[:1] or lg[:1])+sh
+def kirilim_mi(s_):
+    """AL verilebilen kurulum: hacimli kırılım / hacimli tepe kırılımı / formasyon kırılımı (kama-üçgen, 18 Ara)."""
+    if s_.get('formasyon') or s_.get('type')=='Formasyon kırılımı': return True
+    return s_.get('type') in KIRILIM_TIP and 'hacimli' in (s_.get('why') or '') and not s_.get('pending')
+def kirilim_isaretle(TR,rej):
+    """2 hafta ve 2 ay listelerinde (yalnız hisse kaynakları) kırılım olmayan LONG kurulumları İZLEME yapar; risk oranını yazar
+    (SPY 200 altında yarım); SPY 200 altında 2 aylıkta stopu en çok 1 ATR'ye yaklaştırır. odak_isaretle'den ÖNCE çağrılır."""
+    alt=SPY_ALTI_AL and (rej or {}).get('spy200') is False
+    for w in ('haftalik','aylik'):
+        for k,L in ((TR.get(w) or {}).items()):
+            for s_ in L:
+                if s_.get('side')!='LONG': continue
+                s_['risk_orani']=(RISK_YARIM if alt else RISK_ORANI)[w]; s_['yarim_risk']=bool(alt)
+                if alt and w=='aylik' and s_.get('atr') and 'stop_0' not in s_:
+                    st=max(float(s_['stop']),float(s_['entry'])-float(s_['atr']))
+                    if st<float(s_['entry']):
+                        s_['stop_0']=s_['stop']; s_['stop']=st
+                        if s_.get('t2') is not None: s_['rr']=float((s_['t2']-st)/(s_['entry']-st))
+                if s_.get('src') in ('izleme','tarama') and not kirilim_mi(s_):
+                    s_['izleme']=True; s_['izleme_neden']=izleme_nedeni(s_)

@@ -14,6 +14,113 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 218 · Rejim Metni
+- SPY 200 günlüğün altındayken rejim kartı: "2 aylık listede yeni AL yok; 2 haftalık AL'lar SPY'a bakmaz" (216'daki "2 haftalıkta yarı boyut" metni 217 kuralıyla çelişiyordu). Yarım risk metinleri ve rozeti yalnız motor anahtarı açılınca görünür; 2 aylık odak kutusundaki "Bugün AL yok" uyarısı da buna bağlandı. Tasarım 1551f15.
+
+## 217 · Yarım Risk Kapalı
+- 216'daki "SPY 200 günlüğün altında yarım riskle AL" kısmı erdem yeniden karar verene kadar kapatıldı (abd_liste.SPY_ALTI_AL=False): 2 aylıkta SPY<200 iken AL yok (eski hali), 2 haftalıkta AL tam riskle, 1 ATR stop yok. Hacimli kırılım şartı açık kalıyor. Motor ABD b135093.
+- Rejim kartı, 2 aylık odak kutusu ve kılavuz "yarım risk" metnini yalnız bu anahtar açıkken gösterir; kapalıyken "SPY 200 altında yeni alım yok" yazar. (Koordinatör, Tasarım 924ea96 metinlerine koşul.)
+- 216 motor kısmı hiç çalışmadı (elle analiz yazmadan iptal edildi); ilk etki pazartesi gece analizinde.
+
+## 216 · Hacimli Kırılım
+- Kural (erdem kararı "Yine kırılım", "Yani ilki olsun"): AL yalnız hacimli kırılımda (20 günlük zirve, geri çekilme tepesi, kama/üçgen; hacim 20 günlük ortalamanın 1,3 katından fazla). Geri çekilme, tetik bekleyen ve hacimsiz kırılım İZLEME. SPY 200 günlüğün altındayken iki listede de AL var ama yarım riskle (2 hafta %0,5, 2 ay %1); 2 aylıkta stop girişin en çok 1 ATR altı, eski stop "Eski stop" olarak görünür. Etki bir sonraki analizden sonra. Motor ABD 51859cb + 3c436f1.
+- Ekran: takip kaydı her pencerede önce gösterilir (verilmiş AL İZLEME'ye dönmez), "Risk %0,5" ve "yarım risk" rozeti, rejim kartı ve kılavuz yeni kuralı anlatır; "Ne kadar alayım" tamsayı hesap. Tasarım 366a3eb + 924ea96.
+- Formasyon çizimi (TrendSpider karşılaştırması): fincan yayı dibe oturur, grafikte tek formasyon çizilir, diğerleri listeden seçilir; yeni çizimler düşen trend çizgisi, eski direnç yeni destek bandı, ters OBO; el kitabı çizgileri Detaylı modda; alt menü altındaki şerit dolduruldu. AL-SAT kuralını değiştirmez. Teknik analiz 121380e.
+- Grafik: muma dokununca tarih/açılış/en yüksek/en düşük/kapanış kutusu; Aralık düzeltmesi (gizli çizilen grafik, gün içi verisi olmayan hisse, kısa veri notu). Tasarım 4b748dc.
+- Haftalık öneriler: kayan alan düğmesine basınca satır başa dönmüyor, seçili düğme ortada kalıyor. Tasarım 7ba31c6.
+- Yayın öncesi yeni görsel kontrolden geçti (169 ekran, iPhone 13/SE, dokunmatik kaydırma).
+
+## 215 · Günlük Mum
+- 2 haftalık her piyasada (ABD, BIST, kripto) günlük mum olarak yazılıyor: liste başlığı, "nasıl çalışır" metni, hisse sayfasında "Grafik analizi · günlük mumlar", Riskli renk notu "2 haftalık/2 aylık"; 2 haftalık işlem grafiği günlükle açılır.
+- İngilizcede hisse analizindeki 74 motor cümlesi çevrildi (ör. "SMA20 crossed above SMA50"); Türkçe kalan madde yok. Kılavuz görselleri yenilendi. Tasarım 6bf9b5c.
+
+## 214 · Canlı Kılavuz
+Kullanım kılavuzunun 42 görseli (TR/EN, 21 ekran) canlı veriyle yeniden çekildi; hisse, Plan ve Opsiyon maddeleri görsellerle eşlendi. Tasarım 82a8cf1.
+
+## 213 · Opsiyon Onarımı
+Elle analizde opsiyon motoru takipteki bir kaydın hissesinde fiyat verisi boş gelince çöktü ve opsiyon sayfası boş kaldı. Düzeltme: boş fiyat serisinde fiyat yok sayılır, takip döngüsünde her kayıt ayrı denenir (hatalı kayıt atlanıp sayılır). Analizden sonra sayfa dolar. Opsiyon 477917b.
+
+## 212 · Karışık Borsa
+Para planı (erdem 19 Ara 00:18): her piyasa görünümünde (Genel, ABD, BIST, kripto) aynı sayfa; ABD ve BIST hisselerini karışık önerebilir; yeni seçenek "Hangi borsadan hisse? Karışık / Yalnız ABD / Yalnız BIST". BIST görünümünde ABD içeriği yok kuralına Para planı için istisnayı erdem verdi. Portföy aracı 9cc31e9.
+
+## 211 · Sade Opsiyon
+erdem: "Sil kurallar ve geçmiş sınamayı". Opsiyon sayfasındaki "Kurallar ve geçmiş sınama" bölümü kaldırıldı; uyarı etiketleri yerinde, motor verisi aynen üretiliyor. Takip kuralları kaybolmasın diye kılavuzun Opsiyon bölümünde "Aldıktan sonra" kutusu: +%50'de yarısını sat, +%100'de kalanın yarısını sat, −%30'da isteğe bağlı ek alım, risk puanının anlamı. Opsiyon d8914c8, Tasarım 2778f5d.
+
+## 210 · Hedef Getiri
+Para planı (erdem 18 Ara 23:53-23:59): beklenen yıllık getiriyi kullanıcı yüzde olarak yazar; karışım o hedefe en yüksek ihtimalle ulaştıranlardan seçilir (hisse tavanı yok, gümüş eklendi); kazanma/kaybetme ihtimali ve "Riskli" etiketi; ₺ girilirse hedef ₺, $ girilirse $; ₺ hedef 3 yıldan kısada bugünkü mevduatın altındaysa TL mevduat önerilir. Yeni alanlar analizden sonra gelir. Portföy aracı 9188048. Ayrıca toparlamalar (erdem "Düzelt"): Ayarlar başlığı "Tema", EN "Language"; Pozisyon ekle'de kapanmış Günlük trade yok, varsayılan Serbest; "sağa-sola kaydır" ipucu ilk 3 açılıştan sonra gizli; Fonlar ve analistler'de Geri yok. Ayrıntılı kullanım kılavuzu: 24 bölüm, "İlk işlem" 6 adım (görseller örnek ekran, canlı veriyle yenilenecek). Tasarım 4a033aa.
+
+## 209 · Geniş Piyasa Seçici
+erdem'in isteği: ABD · Kripto · BIST · Genel satırı tam genişlikte, düğmeler eşit ve büyük (40 px, 14 px yazı). Yalnız style.css. Tasarım 92dc9ee.
+
+## 208 · Anahtar Uyarısı
+GitHub anahtarı geçersizse uygulama nedeni ve ne yapılacağını yazıyor: üyelikte 401 → "anahtarın süresi dolmuş ya da silinmiş; yenisini Ayarlar > Gelişmiş > Analizi şimdi çalıştır kutusuna yapıştır"; anahtar yoksa aynı yol; "Analizi başlat"ta 401/403/404/422 için ayrı açıklama. Anahtarın kendisi hiçbir mesajda görünmez. Üyelik f3d2f95.
+
+## 207 · Formasyon Önerisi
+erdem: "formasyonları uygunsa trade'e at öneri olarak". Düşen kama, alçalan ve daralan üçgen yukarı kırılımları 2 haftalık listeye işlem önerisi olarak girer; satırda ve hisse sayfasında "Formasyon: … · kırılım …" gerekçesi. Sınama 1990-2026, taramada ilk 3: işlem başı +0,052R → +0,088R, dört on yılın hepsinde iyileşme. Aynı hissede mevcut kurulum kalır. Analizden sonra görünür. Motor ABD 2418df5.
+
+## 206 · Davet Rehberi
+erdem onayı ("Olur", 18 Ara): Üyeler'deki "Paylaş" ile giden davet metni artık kurulum anlatımını içeriyor: linke dokun/adını yaz/Gir, ana ekrana ekleme (Android, iPhone), herkesin kendi ücretsiz Finnhub anahtarını alıp Ayarlar > Canlı fiyat'a eklemesi, davet kodu. Kimsenin anahtarı metne girmez. Üyelik beb9cd3.
+
+## 205 · Sekmesiz Formasyon
+erdem: "Formasyon taraması açmışsın buna gerek yok … sürekli yeni sekme açmaya gerek yok", "Devam etsin". İşlemler > Formasyonlar alt sekmesi kaldırıldı (kayıtlı görünüm 2 haftaya düşer); grafikteki formasyon çizimleri kalıyor. Bir işlem önerisinde formasyon alanı gelirse gerekçe cümlesinde ve karar kutusunda "Formasyon: … · kırılım …" yazar (Motor ABD sınamasından sonra). Kılavuz güncellendi. Tasarım 1313c19.
+
+## 204 · Opsiyon Akışı
+erdem ("sen yine de koy, her gün verisiyle test edelim"): Opsiyon sayfasında "Opsiyon akışı · sınanmamış · bilgi" bölümü: OCC müşteri put/call göstergesi, call/put ağırlığı en çok artan 10'ar hisse ve her gün yenilenen sınama (call ağırlığı artan beşlinin put ağırlığı artana göre 5 günlük farkı; şu an +7,7 bp, t 0,28, avantaj yok). Veri ve sınama hafta içi opsiyon-oi iş akışında (occ.py), 2 yıllık veri tohumlandı. AL-SAT'a bağlı değil. Opsiyon 9f2286f.
+
+## 203 · Hedefli Ucuz Opsiyon
+erdem onayı ("Olur yayına koy", 18 Ara): Opsiyon sayfasında ayrı bölüm "ucuz, yüksek riskli, hedefli": yalnız uygulamanın AL verdiği hisselerde, hisse 1. hedefe gelirse en az %70 kazandıran en ucuz call; kaldıraçlı ETF yok, fiyat tavanı yok. Sınanmamış etiketli. Ayrıca maxpain OTM hacmi + Pan-Poteshman'a göre hacim değişkeni (veri toplama). Analizden sonra dolar. Opsiyon bd6eb57.
+
+## 202 · Süreye Göre Plan
+erdem onayı ("Olur yayınla", 18 Ara 21:55): Para planı mod sonucunda süre ve yıllık beklenti ($) soruluyor, karışım ızgaradan seçiliyor, kayıp kartı gösteriliyor; 3 yıldan kısa sürede ve küçük paylarda endeks fonu. Yeni veri alanı analizden sonra gelir; o zamana kadar eski akış. Portföy aracı e622a3e.
+
+## 201 · Zincir İhtimali
+erdem (iki makaleyle "opsiyon kısmını düzenle"): opsiyon önerilerinde "kâr ihtimali" artık doğrudan opsiyon zincirinden (Breeden-Litzenberger; fiyatlar önce arbitrajsız yapılır, Bertsimas-Popescu), zincir yetmezse Black-Scholes. Tanım metni güncellendi. Sentetik zincirde Black-Scholes'tan sapma en çok 0,5 puan. Bir sonraki opsiyon analizinden sonra görünür. Opsiyon d300a39 + 13b7ea7.
+
+## 200 · Put Call Hacmi
+Opsiyon veri toplama: maxpain.py (opsiyon-oi iş akışı, hafta içi) her hissenin put ve call hacmini de kaydediyor; Pan-Poteshman ileri sınaması için. Arayüze ve kurallara dokunmaz. Opsiyon f4b4190 (d300a39 kâr ihtimali değişikliği bekletildi).
+
+## 199 · Kullanım Kılavuzu
+Yeni sayfa "Kullanım kılavuzu": 9 bölüm, numaralı ekran görüntüleri (TR/EN). Girişler: Özet'in en üstünde satır (Basit ana ekranda da), üst çubukta ? düğmesi, Daha fazla listesi. Kılavuzdaki süre/H1 metinleri canlı kuraldan okunur. Basit'teki sabit "40 iş günü" artık kuraldan (odaklı kuralla 60). Tasarım a47fb0a.
+
+## 198 · Formasyon Çizimleri
+erdem onayı ("Heh böyle çiz ya", "Hemen sürüme geçelim"): TrendSpider tarzı formasyon taraması ve çizimleri. Kama (düşen/yükselen), üçgen (daralan/yükselen/alçalan), günlük boğa bayrağı, fincan ve yuvarlak dip (tek yay), ters OBO (üç yay), doldurulmamış boşluk kutusu, uzun ortalamaya temas. Hisse grafiğinde çizimler (kırılım halkası, sağda boş alan), altında "sınanmamış · bilgi" ve "Çizimleri gizle". İşlemler > Formasyonlar alt sekmesi (yalnız ABD/Genel): liste, durum süzgeci, 1990-2026 geçmiş sonuç satırı. Bilgi listesi, AL değil; al-sat kuralları değişmedi. Analizden sonra görünür. Motor ABD 8f73dea, Tasarım c4c879b.
+
+## 197 · Düzgün Çizgiler
+erdem: "çizgiler daha düzgün olsun". Fincan eğrisi mum diplerine oturuyor ve gövdeyi kesmiyor, kulp fiyatın kendi yolunu izliyor; trend çizgisi iki temas arasında kapanışı kesmiyor. Fincan bulma kuralları, oklar ve al-sat kuralları değişmedi. Analizden sonra görünür. Motor ABD 9938031.
+
+## 196 · Ok Tutarlılığı
+Grafik trend çizgisi okları metinle tutarlı: "Alım fırsatı" oku ve "Stop (çizgi altı)" yalnız fiyat yükselen çizginin üstündeyken, "Satış fırsatı" oku yalnız fiyat alçalan çizginin altındayken (RKLB, NFLX, AAPL, TLT çelişkisi). Analizden sonra görünür. Motor ABD ae3c7ec.
+
+## 195 · Grafik Aralığı
+Hisse sayfası ve Grafik ve çizim ekranında "Aralık" sırası: 1 gün (15 dk mum), 1 hafta, 1 ay (1 saat), 3 ay, 6 ay, 1 yıl (günlük), 2 yıl, 5 yıl (haftalık), 10 yıl (aylık), Tümü. Mum düğmeleri duruyor; muma basınca aralık seçimi kalkar. Gelişmiş grafikte yok. Tasarım ea80bc1.
+
+## 194 · Eski Kural Etiketi
+191 çelişkisi: takip kaydı olan satırda (liste, Özet, kurulum sayfası/Plan) giriş, stop, H1, H2, R/R ve süre takip kaydından gelir. Odaklı kuraldan önce açılmış 2 aylık kayıtlarda "eski kural · 40 gün" etiketi, Plan'da "H1 – yarı kâr" ve "Süre ≤40". "Odaklı kural" kutusu önceden açılmış takiplerin kendi seviyeleriyle sürdüğünü yazar. Tasarım 5b6f533.
+
+## 193 · Kuruş Hesabı
+Para planı tutarları tamsayı kuruş/cent ile hesaplanıyor: paylar toplamı girilen tutara kuruşu kuruşuna eşit (bankacı yuvarlaması, artan kuruş en büyük paya; kur çevirisi ve adet aşağı yuvarlanır, artan mevduata). Geçersiz/negatif/çok büyük tutar, kur ya da fiyat yoksa ayrı uyarı. veri.py Decimal ile yazıyor. Portföy aracı edb6659.
+
+## 192 · Dolar Planı
+Para planı (erdem 18 Ara 13:16): tutar kutusu sayfanın başında, ₺ ya da $ seçilebilir (kur veri dosyasındaki usdtry); tutar girilince mod kartlarında her payın parası yazar; getiriler önce $, sonra ₺. Mod kartlarındaki $ rakamları bir sonraki analizden sonra dolar. Portföy aracı 06e1cc6.
+
+## 191 · Odaklı Kural
+erdem'in kartı "Hemen uygulamaya al" (18 Ara): ABD 2 aylık listede odaklı kural. SPY 200 günlük ortalamanın altındayken AL yok; 3 işlem gününde bir günün en hacimli 1. kurulumu seçilir; işlem başına %2 risk (tek işlem en çok %50); 60 iş günü; hedefler %50 daha uzak; 1. hedefte yarı satış yok (TUT); süre sonu uzatmasında hedefte ivme sürüyorsa devam. Ekranda 2 aylık listenin üstünde "Odaklı kural" kutusu (bugünün seçimi / SPY altında AL yok / seçim günü değil), İZLEME nedeni, liste açıklamasında kural ve sınaması. Eski 2 aylık takip kayıtları 40 gün ve yarı satışla kalır. Sanal hesap: odaklı hesap canlı kuralla aynı, 2 aylık sanal hesap yeni alım yapmaz. Motor ABD 8b0cf0b, Tasarım 711e293, Algoritma sınama add85b4.
+
+## 190 · Agresif 50
+Yüksek potansiyel listesine günlük taramadan 3 küçük şirket: XENE, HAWK, CARL (47 → 50, "Küçük şirketler" bölümü). Tahminler sınanmadı. Analizden sonra görünür. Uzun vade c0ec786.
+
+## 189 · Odaklı Kart
+Sanal hesap sekmesinde üçüncü kart "Odaklı kural · sınama önerisi" ve kural özeti (TR/EN). Sıra: 2 haftalık, 2 aylık, Odaklı. Tasarım 05c6b86.
+
+## 188 · Odaklı Hesap
+Sanal işlemlere üçüncü hesap 'odakli' (yalnız izleme, karşılaştırma için): SPY 200 günlük ortalamanın altındayken alım yok; her gün 2 haftalık listeden yalnız 1. AL; işlem başına %2 risk; 60 işlem günü, hedefler %50 daha uzak, 1. hedefte yarı satış yok, 2. hedeften sonra izleyen stop. Sınanmış önerinin canlı karşılaştırması; gerçek para yok. Algoritma sınama ab4509b.
+
+## 187 · Sanal Hesap
+İşlemler'de "Sanal hesap" alt sekmesi (yalnız ABD/Genel): 2 haftalık ve 2 aylık sanal hesabın değeri, getirisi, aynı dönem SPY, en büyük düşüş, kapanan/kazanan/ortalama R, değer eğrisi, açık pozisyonlar ve son kapananlar. Veri ilk gece analizinden sonra gelir. Tasarım fa96b36.
+
+## 186 · Sanal İşlem
+Kâğıt üzerinde işlem (paper trading, erdem 18 Ara): engine/paper.py her analizden sonra iki sanal hesap (2 haftalık, 2 aylık; 100.000 $) işletir. Her gün AL'ı gelenlerden liste sırasına göre ilk 3, işlem başına hesabın %1'i risk, %0,1 maliyet, sonuç takip kaydıyla (stop, 1. hedefte yarı satış, süre sonu). Kayıt engine/paper.json, uygulamaya docs/data/paper.json. Ekranda gösterim Tasarım'da. Gerçek para yok. Algoritma sınama ee62492.
+
 ## 185 · Vadeler
 - Hisse sayfasında ana karar vadesiyle yazılır ("2 haftalık işlem · en çok 10 iş günü"); "Diğer vadelerde bu hisse": 2 haftalık, 2 aylık, Uzun vade, Tema portföyü, Günlük grafik (genel görünüm, sınanmış öneri değil); listede olmayan vadede "Listede yok". Özet > En iyi kurulumlar satırında "2 hafta: AL · 2 ay: BEKLE · Uzun vade: listede yok". Tasarım b70468c.
 

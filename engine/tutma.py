@@ -5,3 +5,7 @@ TUTMA={'gunluk':10,'haftalik':10,'aylik':40}   # günlük 3 → 10 (14 Ara 2026,
 def bitis(cut,w):
     """cut (YYYY-AA-GG) gününden itibaren TUTMA[w] işlem günü sonrası (hafta sonu atlanır; resmi tatiller sayılmaz)."""
     return str(np.busday_offset(np.datetime64(cut,'D'),TUTMA[w],roll='forward'))
+
+def bitis_n(cut,n):
+    """cut gününden n işlem günü sonrası (kayda özel süre: ABD 2 aylık odaklı kural 60 gün)."""
+    return str(np.busday_offset(np.datetime64(cut,'D'),int(n),roll='forward'))
