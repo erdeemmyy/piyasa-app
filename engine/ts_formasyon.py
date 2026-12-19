@@ -15,6 +15,28 @@ Bulunanlar (günlük mum):
 import numpy as np, pandas as pd
 
 CIZ = '#94A3B8'; YUK = '#16A34A'; ASA = '#DC2626'; KUTU = '#3A78C9'
+# 19 Ara (erdem: "Otomatik çizilen şeyler hepsi farklı renk olsun", "Trend ve 200 günlük"): her çizim türünün kendi rengi var; uygulamanın kendi
+# ortalamaları 200 g mor #A78BFA, 50 g amber #F59E0B, 20 g mavi #3B82F6 (docs/app.js, Tasarım). Ortalama çizimleri aynı ortalamanın rengini alır.
+# Kırılım/temas halkaları (yeşil/kırmızı işaret) sinyaldir, olduğu gibi kalır.
+TUR_RENK = {'trend': '#06B6D4', 'kama': '#EC4899', 'ucgen': '#84CC16', 'fincan': '#94A3B8', 'bayrak': '#F97316', 'tobo': '#B45309',
+            'bosluk': '#FDE047', 'bant': '#3A78C9', 'kutu': '#3A78C9', 'zirve': '#3A78C9', 'avwap': '#FACC15', 'evre': '#7DD3FC',
+            'bb': '#BEF264', 'sikisma': '#BEF264'}
+MA_RENK = {'200': '#A78BFA', '50': '#F59E0B', '20': '#3B82F6', '30': '#7DD3FC'}
+
+
+def _renk(r, c):
+    """Çizimi türünün rengine boyar (her tür ayrı renk). Ortalama/kesişim çizgileri ortalamanın kendi rengini alır."""
+    tur = r.get('tur'); ad = r.get('ad', '')
+    if tur in ('ortalama', 'kesisim'):
+        def ma(l):
+            if tur == 'kesisim': return MA_RENK['50'] if l.get('color') == '#F59E0B' else MA_RENK['200']
+            for k in ('200', '50', '30', '20'):
+                if k in ad: return MA_RENK[k]
+            return MA_RENK['200']
+        return dict(c, lines=[dict(l, color=ma(l)) for l in c['lines']], kutular=[dict(k, color=ma(k)) for k in c['kutular']])
+    col = TUR_RENK.get(tur)
+    if col is None: return c
+    return dict(c, lines=[dict(l, color=col) for l in c['lines']], kutular=[dict(k, color=col) for k in c['kutular']])
 SON = 5          # kırılım / temas son kaç mumda aranır
 NOT = 'Sınanmamış formasyon taraması: bilgi amaçlıdır, AL önerisi değildir.'
 
@@ -1221,6 +1243,7 @@ def tarihle(R, df, fmt=lambda i: i.strftime('%Y-%m-%d'), haftalik=False, aylik=F
         z = dict(r); z['gun'] = d(r['gun']); z['bas'] = d(r['bas'])
         c = r.get('cizim')
         if c:
+            c = _renk(r, c)                                  # her tür kendi renginde (erdem 19 Ara)
             z['cizim'] = dict(lines=[dict(l, p1=(d(l['p1'][0]), round(float(l['p1'][1]), 4)), p2=(d(l['p2'][0]), round(float(l['p2'][1]), 4))) for l in c['lines']],
                               markers=[dict({k: v for k, v in m.items() if k != 'i'}, time=d(m['i'])) for m in c['markers']],
                               kutular=[dict(k, i1=d(k['i1']), i2=d(k['i2'])) for k in c['kutular']])
