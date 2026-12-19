@@ -40,7 +40,7 @@ const DENETLE=()=>{const R=[],vw=innerWidth,vh=innerHeight;const sel=e=>{let s=e
     R.push({tur:a.svg||b.svg?'grafikte üst üste binen etiket':'üst üste binen yazı',ayrinti:`"${a.t}" [${sel(a.e)}] ↔ "${b.t}" [${sel(b.e)}] (${Math.round(w)}×${Math.round(h)}px, y≈${Math.round(a.y1)})`});say++;break}
   // 3) grafik: fiyat çizgisi etiketleri birbirine çok yakın, çizimler görünen alanın dışında
   if(document.getElementById('chart')&&!window.__CH)R.push({tur:'_grafik',ayrinti:'grafik nesnesi yakalanamadı'});
-  if(window.__CH&&document.getElementById('chart')&&document.getElementById('chart').offsetHeight){try{const ch=window.__CH;const PL=(window.__PL||[]).map(x=>({...x,o:(x.l&&x.l.options)?x.l.options():x.o})).filter(x=>x.o.axisLabelVisible!==false&&(x.o.title||'').trim()!=='');const pane=ch.panes?ch.panes()[0]:null;const H=pane&&pane.getHeight?pane.getHeight():document.getElementById('chart').offsetHeight;
+  if(window.__CH&&document.getElementById('chart')&&document.getElementById('chart').offsetHeight){try{const ch=window.__CH;const PL=(window.__PL||[]).map(x=>({...x,o:(x.l&&x.l.options)?x.l.options():x.o})).filter(x=>x.o.axisLabelVisible!==false);const pane=ch.panes?ch.panes()[0]:null;const H=pane&&pane.getHeight?pane.getHeight():document.getElementById('chart').offsetHeight;
     const ys=PL.map(x=>({y:x.s.priceToCoordinate(x.o.price),t:x.o.title||String(x.o.price)})).filter(x=>x.y!=null&&x.y>=0&&x.y<=H).sort((a,b)=>a.y-b.y);
     for(let i=1;i<ys.length;i++)if(ys[i].y-ys[i-1].y<13)R.push({tur:'grafikte üst üste binen etiket',ayrinti:`fiyat etiketleri "${ys[i-1].t}" ve "${ys[i].t}" ${Math.round(ys[i].y-ys[i-1].y)}px arayla`});
     R.push({tur:'_grafik',ayrinti:`fiyat etiketi ${PL.length}, görünen ${ys.length}`});
