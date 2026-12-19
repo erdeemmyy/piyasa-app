@@ -14,6 +14,8 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 226 · Evre Etiketi
+- Haftalık Weinstein evre yazısı şimdiki evrenin başlangıcına konur; çizim adı ile grafikteki yazı çelişmez (223 canlı kontrolünde CCL'de "Evre 2" adı, "Evre 1" yazısı). Üssel ortalama temaları kendi döneminin renginde kesik çizgi (200 üssel mor kesik, 50 üssel amber kesik), 100 hafta üssel koyu pembe kesik; basit 200 düz mor. Yalnız çizim, bir sonraki analizden sonra. (Teknik analiz 36f185a)
 ## 225 · Denetim
 ChatGPT denetimi (GitHub issue #1) düzeltmeleri. Yalnız motor; arayüz değişmedi.
 - D05: engine/requirements.txt ile bütün paket sürümleri sabit (scikit-learn 1.9.1 dahil); piyasa.yml bunu kurar, kurulamazsa analiz başlamaz. Sınandı: 12 dip/tepe modeli yüklendi. (Yayın Direktörü)
