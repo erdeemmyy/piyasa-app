@@ -141,6 +141,10 @@ if __name__=='__main__':
                     a=tf_an.analiz(df,tf)
                     if a: m.setdefault('an',{})[tf]=clean(a)
                 except Exception: pass
+                try:                           # 19 Ara (erdem: "hepsine uygula"): gün içi grafikte formasyon çizimleri (sınanmamış bilgi)
+                    import ts_formasyon; x=ts_formasyon.uygulama_i(t,df.dropna(subset=['Close']).iloc[-n:])
+                    if x: m['ts_'+tf]=clean(x)
+                except Exception: pass
             if t in M15: ek('m15',M15[t],400)
             if t in H1:
                 ek('h1',H1[t],500)

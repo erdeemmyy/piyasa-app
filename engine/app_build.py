@@ -86,10 +86,10 @@ for t,r in R.items():
         det=dict(t=t,hb=((p2 or {}).get('texts') or [])+((hb or {}).get('texts') or []),p2=p2 and p2['pats'],hbi=hb and hb['info'],news=nw.get('news'),an=nw.get('an'),sector=r.get('sector',''),bars=bars,ind=indc,spec=spec,texts=ts_feat.texts(r['ts'],r['price']),
                  info=dict(s50=r['s50'],s200=r['s200'],d200=r['d200'],dhi=r['dhi'],atrp=r['atrp'],rs3=r['rs3'],macd_up=r.get('macd_up'),up=r['up'] and r['up']['now'],dn=r['dn'] and r['dn']['now'],pats=[dict(name=p['name'],bull=p.get('bull'),trigger=p.get('trigger'),target=p.get('target')) for p in r['pats'][:3]]),
                  fund=dict(src=f.get('src'),Y=f.get('Y') or [],Q=Q.to_dict('records') if isinstance(Q,pd.DataFrame) else [],fd=d,ext=EXT.get(t),fcf_ttm=f.get('fcf_ttm')))
-        if r['src'] not in ('etf','makro') and t not in ETF:
-            try:
-                import ts_formasyon; det['ts'],_s=ts_formasyon.uygulama(t,D[t][D[t].index<=v.index[-1]]); TSL.extend(_s)
-            except Exception as e: print('formasyon taraması hatası',t,type(e).__name__,e)
+        try:                                   # 19 Ara (erdem: "hepsine uygula"): ETF ve makro grafiklerinde de çizim; Formasyon listesine (TSL) yalnız hisseler girer
+            import ts_formasyon; det['ts'],_s=ts_formasyon.uygulama(t,D[t][D[t].index<=v.index[-1]])
+            if r['src'] not in ('etf','makro') and t not in ETF: TSL.extend(_s)
+        except Exception as e: print('formasyon taraması hatası',t,type(e).__name__,e)
         if yalniz_detay: det['row']=row   # arayüz openStock: ALL'da yoksa curD.row kullanır
         json.dump(clean(det),open(f'{OUT}/t/{t}.json','w'),ensure_ascii=False,separators=(',',':'))
     except Exception as e: print('detay hatası',t,e)
