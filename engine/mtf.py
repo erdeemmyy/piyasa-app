@@ -56,6 +56,12 @@ for t in T:
             except Exception: pass
         if t in D: o['d']=rows(D[t],False,520); _an(o,'d',D[t])
         if t in W: o['w']=rows(W[t],False,530); _an(o,'w',W[t])
+        if t in W:                                         # 19 Ara: haftalık grafikte formasyon çizimleri (sınanmamış bilgi; al-sat kuralı değil)
+            try:
+                import ts_formasyon
+                tw=ts_formasyon.uygulama_h(t,W[t].iloc[-530:])
+                if tw: o['ts_w']=_cl(tw)
+            except Exception as e: print('  haftalık formasyon hatası',t,type(e).__name__)
         if t in MO: o['mo']=rows(MO[t],False,250); _an(o,'mo',MO[t])
         if o: json.dump(o,open(os.path.join(OUT,t+'.json'),'w'),separators=(',',':')); n+=1
     except Exception as e: print('  mtf hatası',t,type(e).__name__)

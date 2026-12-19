@@ -50,7 +50,7 @@ def genis(df,tf=None):
     """Geniş fincan (gevşek): dosyadaki katı kurallar hiçbir şey bulamadığında bakılır; kayıt 'gevsek' diye işaretlenir.
     Aynı ölçüler (formasyon.zigzag / _local_max / u_shape), daha geniş sınırlar: fincan günlükte 40–320 mum (haftalıkta 10–70, aylıkta 5–30),
     iki kenar %6 içinde, derinlik %12–55, U uyumu r2 >= 0.5 ve dipte geçen süre >= %15, dip ortada. Kulp derin olabilir: sağ kenardan sonraki
-    geri çekilme fincan yüksekliğinin %75'ini geçmemeli ve fiyat şu an yüksekliğin en az yarısını geri almış olmalı. Kırılım: kapanış > sağ kenar × 1,005."""
+    geri çekilme fincan yüksekliğinin %50'sini geçmemeli ve fiyat şu an yüksekliğin en az yarısını geri almış olmalı. Kırılım: kapanış > sağ kenar × 1,005."""
     mn,mx,w=GV.get(tf,GV['d']); hi,lo,cl=df['High'].values,df['Low'].values,df['Close'].values; n=len(df); out=[]
     for (i,left,t) in F.zigzag(df,k=2.5):
         if t!='H': continue
@@ -65,7 +65,7 @@ def genis(df,tf=None):
             lvl=right*1.005; brk=next((k for k in range(j+1,n) if cl[k]>lvl),None); end=brk if brk is not None else n
             if end-j-1<1 or n-1-j>max(mn,(j-i)//2)+(0 if brk is None else 10**6): continue
             hl=lo[j+1:end].min(); hli=j+1+int(lo[j+1:end].argmin())
-            if (right-hl)/h>0.75: continue
+            if (right-hl)/h>0.5: continue   # 19 Ara: kulp geri çekilmesi en çok %50
             if brk is None and cl[-1]<bottom+0.5*h: continue
             out.append(dict(tip='Fincan-kulp',gevsek=True,sol=i,sag=j,dip=b,kulp_bitis=end-1,kenar=right,dip_fiyat=bottom,kulp_dip=hl,kulp_dip_idx=hli,egri=u['coef'],u=u,
                             hedef=right+h,durum='teyit' if brk is not None else 'oluşuyor',kirilim_idx=brk,hacim_teyidi=F._vol_ok(df,brk) if brk is not None else None,

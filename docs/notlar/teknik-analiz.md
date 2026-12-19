@@ -19,3 +19,15 @@ Yapılanlar (yalnız çizim / sınanmamış bilgi listesi; al-sat kurallarına d
 Bekleyen / kapsam dışı: haftalık mumda tarama (INTC fincanı, NVDA 200 hafta ortalaması; uygulamada 2 yıllık günlük veri var), RSI uyumsuzluğu (ASML),
 simetrik üçgen (UAL) hâlâ bulunmuyor, SHOP kulp %50 sınırıyla bilinçli olarak eleniyor. Yeni türlerin geçmiş sınaması yok (sinama_abd/sonuc_ts.json'da satır yok).
 Diğer kollara: Motor ABD ts_formasyon.py dosyasına dokunuldu (Genel Müdür isteğiyle); Tasarım app.js tsCiz/tsLeg ve style.css sonuna iki satır.
+
+## 19 Ara 2026 · 2. tur (erdem: "1 eklensin 2 kalksın 3 bilemedim 4 tema seçilebilir olsun 5 eklensin")
+Yalnız çizim/bilgi; al-sat kuralları, kama_ucgen ve abd_liste aynı.
+- Yeni türler (engine/ts_formasyon.py): `rsi_uyumsuzluk` (fiyat yeni dip, RSI daha yüksek dip / tersi; çizgi RSI panelinde, yalnız "Detaylı"da),
+  `avwap` (son tepeden sabitlenmiş VWAP; kırılım/temas). 715 hissede RSI 94, aVWAP 122.
+- Haftalık tarama: `tara_h/uygulama_h` (200 hafta ortalama, 100 hafta üssel ortalama teması, haftalık fincan, kama/üçgen, RSI, trend, bant).
+  engine/mtf.py haftalık dosyaya `ts_w` yazar; app.js H grafiğinde `detail.tsW` çizer, uzun ortalama teması önce seçilir. NVDA 200h, AVGO 100h eşleşti.
+- "Satış fırsatı" oku kaldırıldı (engine/hb_ta.py); açığa satış metinleri "alım yok" diliyle değişti (i18n.js 3 çift).
+- engine/canak.py genis(): kulp geri çekilmesi en çok %50 (önce %75).
+- app.js plBirles/plSira: sağ eksende 14 px'ten yakın fiyat etiketleri tek etikette birleşir ("Stop · A1"), çizgiler kalır (Koordinatör görsel kontrol, NFLX).
+- GOOG "boş" görünmesi: evrende GOOG yok, GOOGL'de düşen kama 18.12 var; hata değil.
+Diğer kollara: Motor ABD hb_ta.py, canak.py, ts_formasyon.py, mtf.py; Tasarım app.js (tsSec/tsCiz/tsLeg/setTF/plBirles), i18n.js. APPV/sw.js değişmedi.

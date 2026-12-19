@@ -226,12 +226,11 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
             if U and dist<0: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Fiyat çizginin %{abs(dist):.1f} altında kapandı: çizgi aşağı kırılıyor (teyit için kapanışların altında kalması gerekir).")
             elif U: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgiye geri çekilme alım fırsatı; stop çizginin biraz altı. Fiyat çizginin %{dist:.1f} üstünde.")
             elif dist>0: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Fiyat çizginin %{dist:.1f} üstünde kapandı: çizgi yukarı kırılıyor (teyit için kapanışların üstünde kalması gerekir).")   # Motor-ABD 17 Ara: fiyat çizginin üstündeyken "açığa satış fırsatı" demesin (IRDM çelişkisi)
-            else: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgiye tepki yükselişi açığa satış fırsatı; stop çizginin biraz üstü. Fiyat çizginin %{abs(dist):.1f} altında.")
+            else: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgi direnç; fiyat altında kaldıkça alım yok. Fiyat çizginin %{abs(dist):.1f} altında.")
             if U and c>=tl['now'] and abs(c-tl['now'])<=0.8*atr:   # ok metinle aynı tarafta (17/18 Ara çelişki düzeltmesi)
                 mk.append(dict(time=d(n-1),position='belowBar',shape='arrowUp',color=col,text='Alım fırsatı'))
                 levels.append(dict(price=float(tl['now']-0.5*atr),color=RESC,title='Stop (çizgi altı)'))
-            if not U and c<=tl['now'] and abs(c-tl['now'])<=0.8*atr:
-                mk.append(dict(time=d(n-1),position='aboveBar',shape='arrowDown',color=col,text='Satış fırsatı'))
+            # 19 Ara (erdem): 'Satış fırsatı' oku kaldırıldı (sınamada avantaj yok, açığa satış yok)
         ch=channel(df,tl,atr) if tl is main else None
         if ch and not tl['broken']:
             lines.append(dict(p1=(d(a),float(tl['y0']+ch['off'])),p2=(d(n-1),float(tl['now']+ch['off'])),color=col,width=1.6,dashed=True))
@@ -267,10 +266,10 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
         mk.append(dict(time=d(i),position='belowBar' if b else 'aboveBar',shape='arrowUp' if b else 'arrowDown' if b is False else 'circle',color=CNDC if b is None else (SUPC if b else RESC),text=x_['name']+('' if b is None else ' ✓' if x_['status']=='teyitli' else ' ?')))
         if b is None: T.append(f"{x_['name']} ({str(df.index[i])[:10]}): kararsızlık, trend sonuna yaklaşıyor olabilir — dikkat.")
         elif b: T.append(f"{x_['name']} ({str(df.index[i])[:10]}) {x_['status']}: giriş {x_['hi']:.2f} üstü, stop {x_['lo']:.2f} altı.")
-        else: T.append(f"{x_['name']} ({str(df.index[i])[:10]}) {x_['status']}: açığa satış {x_['lo']:.2f} altı, stop {x_['hi']:.2f} üstü.")
+        else: T.append(f"{x_['name']} ({str(df.index[i])[:10]}) {x_['status']}: {x_['lo']:.2f} altına inerse düşüş sürebilir; alım yok.")
     r_=R.iloc[-6:]
     if (r_.shift(1)<30).any() and r_.iloc[-1]>30 and any(x_['bull'] for x_ in cd): T.append('RSI 30’u aşağıdan yukarı kesti + boğa formasyonu → stoplu alım fırsatı.')
-    if (r_.shift(1)>70).any() and r_.iloc[-1]<70 and any(x_['bull'] is False for x_ in cd): T.append('RSI 70’i yukarıdan aşağı kesti + ayı formasyonu → stoplu açığa satış fırsatı.')
+    if (r_.shift(1)>70).any() and r_.iloc[-1]<70 and any(x_['bull'] is False for x_ in cd): T.append('RSI 70’i yukarıdan aşağı kesti + ayı formasyonu → alım için uygun değil.')
     score=(10 if st=='up' else -10 if st=='dn' else 0)+(5 if up and not up['broken'] else 0)-(5 if dn and not dn['broken'] else 0)+(5 if a_>=25 and p_>m_ else -5 if a_>=25 and m_>p_ else 0)
     info=dict(adx=round(a_,1),pdi=round(p_,1),mdi=round(m_,1),struct=st,
               tl_up=dict(now=up['now'],touch=len(up['touch']),broken=up['broken']) if up else None,
