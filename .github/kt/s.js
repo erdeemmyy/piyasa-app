@@ -15,11 +15,12 @@ async function dene(apiTaze,ad){const c=await b.newContext({...pw.devices['iPhon
   await p.goto('https://erdeemmyy.github.io/piyasa-app/?davet='+KOD+'&v='+Date.now());await p.waitForTimeout(7000);
   const apv=await p.evaluate(()=>APPV);
   const alan=await p.evaluate(()=>({g:!!document.getElementById('gate')&&!document.getElementById('gate').hidden,n:!!document.getElementById('g_n'),k:(document.getElementById('g_k')||{}).value?'dolu':'bos'}));
+  console.log(' A',ad,'gate',JSON.stringify(await p.evaluate(()=>{const g=document.getElementById('gate');return g?{hidden:g.hidden,txt:g.innerText.slice(0,500),ids:[...g.querySelectorAll('[id],button')].map(e=>e.id||e.textContent.trim().slice(0,30))}:null})));
   if(alan.n)await p.fill('#g_n','Deneme Kullanici');
   await p.screenshot({path:`../kv/ss/227_${ad}_once.jpg`,type:'jpeg',quality:72});
-  await p.click('#g_go');await p.waitForTimeout(4000);
+  if(await p.$('#g_go'))await p.click('#g_go');else console.log(' A',ad,'g_go yok');await p.waitForTimeout(4000);
   const son=await p.evaluate(()=>({err:(document.getElementById('g_err')||{}).textContent||'',gate:!document.getElementById('gate')||document.getElementById('gate').hidden,member:!!localStorage.getItem('member')}));
   await p.screenshot({path:`../kv/ss/227_${ad}_sonra.jpg`,type:'jpeg',quality:72});
   console.log(' A',ad,'APPV',apv,'alan',JSON.stringify(alan),'sonuc',JSON.stringify(son),'api',api,'ntfy(yakalandı)',ntfy,'csp',JSON.stringify(csp),'js',JSON.stringify(js),'fail',JSON.stringify(fail.filter(x=>!/ntfy|google|finnhub|binance|tradingview/.test(x)).slice(0,4)));
   await c.close()}
-await dene(false,'eski_onbellek');await dene(true,'taze_api');await b.close()})();
+for(const [x,y] of [[false,'eski_onbellek'],[true,'taze_api']]){try{await dene(x,y)}catch(e){console.log(' A',y,'HATA',String(e).slice(0,200))}}await b.close()})();
