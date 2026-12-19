@@ -3,7 +3,7 @@
 const pw=require('playwright');const fs=require('fs');const crypto=require('crypto');fs.mkdirSync('../kv/ss',{recursive:true});
 const KOD='TESTKOD'+crypto.randomBytes(5).toString('hex').toUpperCase();
 (async()=>{const b=await pw.webkit.launch();
-async function dene(apiTaze,ad){const c=await b.newContext({...pw.devices['iPhone 13'],deviceScaleFactor:2});
+async function dene(apiTaze,ad){const c=await b.newContext({...pw.devices['iPhone 13'],deviceScaleFactor:2,serviceWorkers:'block'});
   const real=await (await c.request.get('https://raw.githubusercontent.com/erdeemmyy/piyasa-app/main/docs/owner.json?x='+Date.now())).json();
   const h=crypto.createHash('sha256').update(real.topic+':'+('kod:'+KOD).toLowerCase()).digest().subarray(0,8).toString('hex');
   const taze=JSON.parse(JSON.stringify(real));taze.kodlar=[...(taze.kodlar||[]),h];taze.kodSon={...(taze.kodSon||{}),[h]:new Date(Date.now()+864e5).toISOString()};
