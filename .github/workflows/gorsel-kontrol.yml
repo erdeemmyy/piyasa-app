@@ -27,9 +27,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Hedef
         id: h
+        env:
+          MSG: ${{ github.event.head_commit.message }}
         run: |
           H="${{ github.event.inputs.hedef }}"
           if [ "${{ github.event_name }}" = "push" ]; then H=yerel; fi
+          if [ "${{ github.event_name }}" = "push" ] && printf "%s" "$MSG" | grep -q "\[canli\]"; then H=canli; fi
           if [ "${{ github.event_name }}" = "workflow_run" ]; then H=canli; sleep 240; fi
           echo "hedef=${H:-canli}" >> "$GITHUB_OUTPUT"
       - name: Yerel sunucu
