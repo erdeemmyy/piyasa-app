@@ -14,6 +14,14 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 225 · Denetim
+ChatGPT denetimi (GitHub issue #1) düzeltmeleri. Yalnız motor; arayüz değişmedi.
+- D05: engine/requirements.txt ile bütün paket sürümleri sabit (scikit-learn 1.9.1 dahil); piyasa.yml bunu kurar, kurulamazsa analiz başlamaz. Sınandı: 12 dip/tepe modeli yüklendi. (Yayın Direktörü)
+- D08: engine/saglik.py. ABD günlük veride beklenen/gelen sembol sayısı yazılır, %90 altında analiz durur (19 Ara: 719/740). Sonda ABD/BIST/kripto summary satırları alt sınırın (500/450/550) altındaysa ya da dosya yoksa analiz durur: yayın yapılmaz, site önceki veriyle kalır. run_all.sh'de adımlar ikiye ayrıldı: durduranlar (veri, analiz, app_build, BIST/kripto paketi) ve yok sayılabilenler (önbellekle süren ya da yalnız kendi bölümü boş kalan); yok sayılan hatalar Actions uyarısı ve docs/data/saglik.json'a yazılır. (Yayın Direktörü)
+- D01: sınama iş akışı betik çökünce kırmızı biter, özet satırı yazar, push hatasını gizlemez. (Motor ABD d41bcc3)
+- D04: temel sınamaya Newey-West t değeri. (Motor ABD 27a145c)
+- D02: sanal hesapta 1. hedefteki yarı satış o gece nakde geçer, komisyon satış başına; 9 birim testi (engine/test_paper.py). (Algoritma sınama e345482)
+- D07: izleme raporunda canlı R'den sınamayla aynı %0,2 maliyet düşülür, maliyetsiz değer yanında. (Algoritma sınama 1f06e8e)
 ## 224 · Takipten Karar
 - Hissenin herhangi bir pencerede açık takip kaydı (AL/TUT) varsa liste satırı, hisse sayfası başı, Grafik ve çizim ALGORİTMA kutusu ve "Diğer vadelerde" satırı kararı takipten alır; genel görünüm "Genel görünüm (bilgi)" olarak altında kalır. Motor ABD'nin bulduğu ALB tutarsızlığı kapandı. Arama satırı ve Özet "En iyi kurulumlar" da takip kaydını öne alır. Basit modda İZLEME hissesinde "Bugün kapanışta al" yerine "Bekle · Bugün alma" yazar. (Tasarım cdb05f0, f5250d6)
 - SPY hem 200 hem 50 günlüğün altındayken bekleyen hisse kaydı tetiklenirse AL ve bildirim verilmez, kayıt nedeniyle kapanır (İZLEME kuralıyla tutarlı; kaldıraçlı ETF/makro ve açık TUT kayıtları etkilenmez). Bir sonraki analizden itibaren. (Motor ABD d830717)
