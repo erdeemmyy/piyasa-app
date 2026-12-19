@@ -16,7 +16,9 @@ async function dene(apiTaze,ad){const c=await b.newContext({...pw.devices['iPhon
   const apv=await p.evaluate(()=>APPV);
   const alan=await p.evaluate(()=>({g:!!document.getElementById('gate')&&!document.getElementById('gate').hidden,n:!!document.getElementById('g_n'),k:(document.getElementById('g_k')||{}).value?'dolu':'bos'}));
   console.log(' A',ad,'gate',JSON.stringify(await p.evaluate(()=>{const g=document.getElementById('gate');return g?{hidden:g.hidden,txt:g.innerText.slice(0,500),ids:[...g.querySelectorAll('[id],button')].map(e=>e.id||e.textContent.trim().slice(0,30))}:null})));
-  if(alan.n)await p.fill('#g_n','Deneme Kullanici');
+  if(await p.$('#g_burada')){await p.click('#g_burada');await p.waitForTimeout(2500)}
+  const alan2=await p.evaluate(()=>({n:!!document.getElementById('g_n'),k:(document.getElementById('g_k')||{}).value?'dolu':'bos',ids:[...document.querySelectorAll('#gate [id]')].map(e=>e.id)}));console.log(' A',ad,'form',JSON.stringify(alan2));
+  if(alan2.n)await p.fill('#g_n','Deneme Kullanici');
   await p.screenshot({path:`../kv/ss/227_${ad}_once.jpg`,type:'jpeg',quality:72});
   if(await p.$('#g_go'))await p.click('#g_go');else console.log(' A',ad,'g_go yok');await p.waitForTimeout(4000);
   const son=await p.evaluate(()=>({err:(document.getElementById('g_err')||{}).textContent||'',gate:!document.getElementById('gate')||document.getElementById('gate').hidden,member:!!localStorage.getItem('member')}));
