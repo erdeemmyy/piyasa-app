@@ -487,6 +487,21 @@ def _fincan_ciz(L, at, x_l, x_r, kenar, brk, kulp, n, kay=0, H=None, en_dar=40):
     return dict(lines=lines, markers=mk, kutular=kut)
 
 
+def _kulp_iki(L, H, at, x0, x1, y_bas):
+    """Kulp yayı (19 Ara, ChatGPT denetimi #3: tek ortak yarı genişlik kısa kolu ana yaydan ve son fiyattan koparıyordu; 360 yapay örnekte 155
+    kopukluk, 185 uzak bitiş). İki yarı ayrı genişlikte: sol uç ana yayın bittiği noktada (x0, y_bas) başlar, dip kulpun en düşük mumunun hemen
+    altında, sağ uç son mumun tepesinde (x1, H[x1]) biter. Her yarı y = dip + (uç − dip)·u², dipte yatay teğet."""
+    x0 = int(x0); x1 = int(x1)
+    if x1 - x0 < 2: return []
+    xd = x0 + 1 + int(np.argmin(L[x0 + 1:x1 + 1])); y0 = float(L[xd]) - 0.15 * at
+    ust_s = float(y_bas); ust_r = float(H[x1])
+    def f(x):
+        if x <= xd: hw, ust = max(1, xd - x0), ust_s
+        else: hw, ust = max(1, x1 - xd), ust_r
+        return y0 + (ust - y0) * (abs(x - xd) / hw) ** 2
+    return [(x, float(f(x))) for x in range(x0, x1 + 1)]
+
+
 _UYUM = [9.0, 9.0, 9.0]
 _CIFT = [False]   # çift dip süzgeci: TrendSpider NVDA ve MSFT fincanlarını da eliyor (ikisinde de ortada tepe olan iki dip), kapalı
 _YAY_ADIM = [0.0, 0.03, 0.06, 0.1, 0.15, 0.2, 0.25]     # dip en çok derinliğin %25'si kadar aşağı alınabilir; olmazsa fincan gösterilmez (erdem: "öylesine çizme, düzgün çiz")
@@ -561,12 +576,13 @@ def _benzerlik(yay, H, L, log=False):
     sap   yumuşatılmış orta fiyatın yaydan sapmasının (ortanca fark çıkarılmış) %90'lık değeri, derinlik payı (yatay bant, dağınık sağ taraf).
     tepe  yayın alt %40'ında yumuşatılmış tepelerin yayın en çok ne kadar üstüne çıktığı, derinlik payı (W: ortada kenara yakın tepe).
     dip   en düşük mumun derinliğin %15'i içindeki mum sayısı (1-2: tek mumluk iğne dip).
+    v     U uyum hatası / V uyum hatası (orta fiyat; >2: V biçimi).
     uc    yayın son noktasının o mumun tepesinden ne kadar yukarıda bittiği, derinlik payı (sağ kol fiyatın üstünde bitiyor).
     Yarıda 4'ten az mum ya da düz seri varsa o yarının korelasyonu 1 sayılır."""
     tr = (lambda v: np.log(np.maximum(np.asarray(v, float), 1e-9))) if log else (lambda v: np.asarray(v, float))
     xs = np.array([q[0] for q in yay], float); ys = tr([q[1] for q in yay])
     X = np.arange(int(xs[0]), int(xs[-1]) + 1)
-    if len(X) < 8: return dict(ben=1.0, sap=0.0, tepe=0.0, dip=99, uc=0.0)
+    if len(X) < 8: return dict(v=0.0, ben=1.0, sap=0.0, tepe=0.0, dip=99, uc=0.0)
     Y = np.interp(X, xs, ys); Hx = tr(H[X]); Lx = tr(L[X]); M = (Hx + Lx) / 2.0; ib = int(np.argmin(Y))
     lo = float(np.min(Lx)); der = max(float(np.max(ys)) - lo, 1e-9)
     def k(a, b):
@@ -578,7 +594,11 @@ def _benzerlik(yay, H, L, log=False):
     fark = Ms - Y; sap = float(np.percentile(np.abs(fark - np.median(fark)), 90)) / der
     orta = Y < lo + 0.4 * der
     tepe = float(np.max((Hs - Y)[orta])) / der if orta.any() else 0.0
-    return dict(ben=min(k(M[:ib + 1], Y[:ib + 1]), k(M[ib:], Y[ib:])), sap=sap, tepe=tepe,
+    c = int(X[ib]); hl = max(c - X[0], 1); hr = max(X[-1] - c, 1); u = np.where(X <= c, (X - c) / hl, (X - c) / hr)
+    def sse(f_):
+        A_ = np.c_[np.ones(len(X)), f_]; b_ = np.linalg.lstsq(A_, M, rcond=None)[0]; return float(np.sum((M - A_ @ b_) ** 2))
+    v = sse(u ** 2) / max(sse(np.abs(u)), 1e-12)               # V ölçüsü: orta fiyata U (u²) uyumu hatası / V (|u|) uyumu hatası; V'de büyük
+    return dict(v=v, ben=min(k(M[:ib + 1], Y[:ib + 1]), k(M[ib:], Y[ib:])), sap=sap, tepe=tepe,
                 dip=int(np.sum(Lx <= lo + 0.15 * der)), uc=float(Y[-1] - Hx[-1]) / der)
 
 
@@ -646,19 +666,26 @@ def ts_fincan(A, W=260, en_az=40, en_cok=0.65, log=False, oran=150.0, N=5, son_k
             if C[j] > K + 0.1 * at and C[j - 1] <= K + 0.1 * at: brk = j; break
         if brk is None and C[-1] > K + 0.1 * at: continue
         son = brk if brk is not None else n - 1
-        y = _ts_yay(L, at, a, r, lo, K, K, son, log, tam=bool(len(tam)))   # yayın iki ucu kırılım bandında (K; SOFI sol uç bandın altında kalıyordu)
+        kulp = False                                              # kulp: sağ kenardan (r) sonra en az 4 mum, derinliğin %10'undan fazla geri çekilme, en düşük mum
+        if son - r >= 4:                                          # son mum değil ve fiyat kulp düşüşünün en az yarısını geri almış (gerçek küçük U; ChatGPT #3)
+            xk = r + 1 + int(np.argmin(L[r + 1:son + 1])); dk_ = float(H[r]) - float(L[xk])
+            kulp = float(L[xk]) < K - 0.1 * (K - lo) and dk_ > 0 and (not sik or (xk < son and float(np.max(H[xk:son + 1])) - float(L[xk]) >= 0.5 * dk_))
+            # haftalık/aylıkta (sik=False) geri dönüş şartı yok: TrendSpider SOFI aylık kulpu hâlâ düşüşte çizilmiş
+        tam_ = bool(len(tam)) or kulp                             # kulp varsa ana yay sağ kenarda (r) biter, kulp aynı aralığı ikinci kez çizmez
+        Kr0 = min(K, float(H[r])) if kulp else None               # ve sağ uç fiyatın ulaştığı tepede (ulaşılmamış kenara yapay dönüş yok)
+        y = _ts_yay(L, at, a, r, lo, K, K, son, log, tam=tam_, Kr=Kr0)   # yayın iki ucu kırılım bandında (K; SOFI sol uç bandın altında kalıyordu)
         if y is None: continue
         yay, _ = y; uy = _UYUM[0]; bos = _UYUM[1]; kes = _UYUM[2]
         if uy > 0.4 or bos > bos_en: continue
         bz = _benzerlik(yay, H, L, log)
         if sik and bz['uc'] > uc_en:                              # sağ kol fiyatın üstünde bitiyor (INSM, ATEN, RMD): sağ yarı son mumun tepesinde biter
-            xe_ = min(son, r if len(tam) else son)
-            y2 = _ts_yay(L, at, a, r, lo, K, K, son, log, tam=bool(len(tam)), Kr=min(K, float(H[xe_])))
+            xe_ = min(son, r if tam_ else son)
+            y2 = _ts_yay(L, at, a, r, lo, K, K, son, log, tam=tam_, Kr=min(K, float(H[xe_])))
             if y2 is not None: y, yay, bz = y2, y2[0], _benzerlik(y2[0], H, L, log); uy, bos = _UYUM[0], _UYUM[1]
         if sik and bz['dip'] < 3:                                 # dip tek mumluk iğne (WWD): yay mum gövdelerinin oturduğu dibe; iğnenin fitili yayın altında kalır
             G = np.minimum(A['O'], C).astype(float); lob = float(np.min(G[a:r + 1]))
             if lob > lo and z(K) - z(lob) >= 0.15 * (z(K) - z(lo)):
-                y2 = _ts_yay(L, at, a, r, lob, K, K, son, log, tam=bool(len(tam)), Kr=(min(K, float(H[min(son, r if len(tam) else son)])) if bz['uc'] > uc_en else None))
+                y2 = _ts_yay(L, at, a, r, lob, K, K, son, log, tam=tam_, Kr=(min(K, float(H[min(son, r if tam_ else son)])) if bz['uc'] > uc_en else Kr0))
                 if y2 is not None:
                     b2 = _benzerlik(y2[0], H, G, log)
                     if b2['dip'] >= 3: y, yay, bz = y2, y2[0], dict(_benzerlik(y2[0], H, L, log), dip=b2['dip']); uy, bos = _UYUM[0], _UYUM[1]
@@ -667,9 +694,10 @@ def ts_fincan(A, W=260, en_az=40, en_cok=0.65, log=False, oran=150.0, N=5, son_k
                                                                   # sivri iniş + dalgalı çıkış (ANET 0,45). TrendSpider APP 0,70-0,78, NVDA 0,69, SOFI ≥0,82, CCL 0,67
         if sik and bz['sap'] > 0.4: continue                              # fiyat yaydan dağınık sapıyor: yatay bant (CELH, BAH, CPNG 0,40-0,44; iyiler ≤0,38, TrendSpider ≤0,29)
         if sik and bz['tepe'] > 0.62 and bz['sap'] > 0.3: continue        # fincanın ortasında kenara yaklaşan tepe + sapma: W / dalgalı bant (TLN, CPNG)
+        if sik and bz['v'] > 2.0: continue                                # V: fiyat iki düz kolla iniyor-çıkıyor, U değil (yapay V örneklerinde ≥2,1; gerçek 27 fincanda ≤1,73,
+                                                                  # TrendSpider APP 0,99-1,01, NVDA 1,02; ChatGPT #3 negatif kontrolü)
         if sik and bz['dip'] < 3: continue                                # dip tek mumluk iğne (WWD); TrendSpider APP 7, NVDA 15
         if sik and bz['uc'] > uc_en: continue                             # sağ kol son mumun tepesinin üstünde bitiyor (INSM 0,16, ATEN, RMD; TrendSpider APP 0,05)
-        kulp = son - r >= 4 and float(np.min(L[r:son + 1])) < K - 0.1 * (K - lo)
         geri_al = min(1.0, (z(float(np.max(H[r:n]))) - z(lo)) / (z(Ka) - z(lo)))
         puan = (round(geri_al, 1), r - a)                         # önce kenara tam dönen (MSFT: ekim 553 yerine 513-519 kenarı), sonra en geniş (APP temmuz rafı)
         if en is None or puan > en[0]: en = (puan, a, r, K, brk, kulp, yay, son, uy, bos, kes, ben)
@@ -677,7 +705,7 @@ def ts_fincan(A, W=260, en_az=40, en_cok=0.65, log=False, oran=150.0, N=5, son_k
     _, a, r, K, brk, kulp, yay, son, uy, bos, kes, ben = en
     lines = [dict(p1=p1, p2=p2, color=CIZ, width=2.2) for p1, p2 in zip(yay[:-1], yay[1:])]
     if kulp:
-        ky = _kulp_yayi(L, at, r, son, K, son)
+        ky = _kulp_iki(L, H, at, yay[-1][0], son, yay[-1][1])
         lines += [dict(p1=p1, p2=p2, color=CIZ, width=1.6) for p1, p2 in zip(ky[:-1], ky[1:])]
     kut = [dict(i1=int(a), i2=int(min(n - 1, son + 2)), alt=float(K - 0.4 * at), ust=float(K + 0.1 * at), color=KUTU, text='')]
     mk = [dict(i=int(brk), position='aboveBar', shape='circle', color=YUK, size=1.6, halka=True)] if brk is not None else []
