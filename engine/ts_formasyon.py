@@ -868,12 +868,13 @@ def tara(df, A=None, cizimli=True):
     return R
 
 
-def tarihle(R, df, fmt=lambda i: i.strftime('%Y-%m-%d'), haftalik=False, aylik=False):
-    """Mum sıralarını tarihe çevirir (uygulamaya yazılacak biçim)."""
+def tarihle(R, df, fmt=lambda i: i.strftime('%Y-%m-%d'), haftalik=False, aylik=False, ileri=None):
+    """Mum sıralarını tarihe çevirir (uygulamaya yazılacak biçim). ileri: gün içi mumlarda son mumdan sonrası için bir mumun süresi (Timedelta)."""
     ix = df.index; n = len(ix)
     def d(i):                                            # son mumdan sonrası (fincan yayının sağ ucu): iş günü (haftalıkta hafta) olarak ileri
         i = int(i)
         if i <= n - 1: return fmt(ix[max(0, i)])
+        if ileri is not None: return fmt(ix[-1] + ileri * (i - (n - 1)))
         return fmt(ix[-1] + (pd.DateOffset(months=i - (n - 1)) if aylik else pd.Timedelta(weeks=i - (n - 1)) if haftalik else pd.offsets.BDay(i - (n - 1))))
     out = []
     for r in R:
@@ -1031,3 +1032,50 @@ def uygulama_a(t, df):
     df = df.dropna(subset=['Close']); R = tara_a(df)
     if not R: return None
     return {'not': NOT, 'liste': tarihle(R, df, aylik=True)}
+
+
+# ---------------------------------------------------------------- gün içi grafik (19 Ara, erdem: "Şunu hepsine uygula artık", "Bir daha eksik olmasın")
+def diziler_i(df):
+    """Gün içi mumlar (15 dk, 1 saat, 4 saat) için diziler. Ortalamalar mum sayısıyla adlandırılır (50 mumluk üssel, 200 mumluk basit)."""
+    O, H, L, C = (df[k].to_numpy(float) for k in ('Open', 'High', 'Low', 'Close'))
+    V = df['Volume'].to_numpy(float) if 'Volume' in df else np.zeros(len(C))
+    pc = np.r_[C[0], C[:-1]]
+    tr = np.maximum(H - L, np.maximum(np.abs(H - pc), np.abs(L - pc)))
+    atr = pd.Series(tr).ewm(alpha=1 / 14, adjust=False).mean().to_numpy()
+    c = pd.Series(C)
+    e50 = c.ewm(span=50, adjust=False).mean().to_numpy().copy(); e50[:50] = np.nan
+    s200 = c.rolling(200).mean().to_numpy().copy()
+    return dict(O=O, H=H, L=L, C=C, V=V, ATR=atr, RSI=_rsi(C), MACD=_macd(C),
+                MA={'50 mumluk üssel ortalama': e50, '200 mumluk ortalama': s200})
+
+
+def tara_i(df):
+    """Gün içi mumlar: kama/üçgen, bayrak, ters OBO, ortalama teması, trend çizgileri, yatay bant, RSI/MACD uyumsuzluğu, sıkışma, VWAP'lar, 50/200 kesişimi.
+    Fincan (günlük ayarlı), boşluk (her gece açılışı boşluk sayılırdı), 52 hafta zirvesi gün içinde aranmaz. Sınanmamış bilgi."""
+    df = df.dropna(subset=['Close'])
+    if len(df) < 120: return []
+    A = diziler_i(df); R = []
+    for f in (lambda: kama_ucgen(A), lambda: bayrak(A), lambda: tobo(df, A), lambda: ortalama(A)):
+        try: R += f()
+        except Exception: pass
+    if not any(r['tur'] in ('kama', 'ucgen') for r in R):
+        try: R += trend_kirilim(A)
+        except Exception: pass
+    try: R += yatay_bant(A)
+    except Exception: pass
+    for f in (lambda: rsi_uyumsuzluk(A), lambda: macd_uyumsuzluk(A), lambda: sikisma(A), lambda: avwap(A), lambda: yukselen_trend(A),
+              lambda: avwap_dip(A), lambda: kesisim(A)):
+        try: R += f()
+        except Exception: pass
+    return R
+
+
+def uygulama_i(t, df):
+    """Gün içi grafik çizimi (mtf/<T>.json içindeki ts_m15 / ts_h1 / ts_h4). Zamanlar unix saniye (gün içi mumlarla aynı)."""
+    df = df.dropna(subset=['Close'])
+    if len(df) < 120: return None
+    R = tara_i(df)
+    if not R: return None
+    adim = pd.Series(df.index[-60:]).diff().median()
+    if not isinstance(adim, pd.Timedelta) or pd.isna(adim) or adim <= pd.Timedelta(0): adim = pd.Timedelta(hours=1)
+    return {'not': NOT, 'liste': tarihle(R, df, fmt=lambda i: int(pd.Timestamp(i).timestamp()), ileri=adim)}

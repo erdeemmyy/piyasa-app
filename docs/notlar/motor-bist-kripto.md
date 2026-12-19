@@ -199,3 +199,4 @@ Not: uzun vade nedenleri artık ek almadan yazılıyor ("BIST içinde ilk %5"), 
 - 2. hedefte devam (takip.DEVAM; kod pazar ayırmıyor, BIST/kriptoda da çalışıyordu): açık ↔ kapalı BIST kısa vade +0,267 ↔ +0,250R (15/20 yarıyıl) · BIST aylık +0,492 ↔ +0,391R (14/20)
   · kripto kısa vade +0,349 ↔ +0,295R (11/20) · kripto aylık +0,446 ↔ +0,344R (15/20). Kural kalır. Motor ABD'ye: takip.py yorumundaki "yalnız ABD" ifadesi artık BIST/kripto için de sınandı.
 - Not (Tasarım/Koordinatör): BIST/kriptoda puan hâlâ satırda görünüyor (puan_gizli ABD'nin risk etiketine bağlı); puanın sıralama gücü yok.
+- 19 Ara (Teknik analiz kolu, erdem "hepsine uygula"): all_stocks.bir artık t/<T>.json'a `ts` (günlük formasyon çizimi), mtf'ye `ts_w`/`ts_mo` yazar; piyasa2 `ek()` gün içi `ts_m15/ts_h1/ts_h4` yazar (ts_formasyon.uygulama_i). Hepsi try içinde, yalnız çizim; satır/AL mantığı aynı. Kapsam tablosu docs/notlar/teknik-analiz.md.

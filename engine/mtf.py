@@ -45,14 +45,20 @@ def _an(o,tf,df):
         a=tf_an.analiz(df,tf)
         if a: o.setdefault('an',{})[tf]=_cl(a)
     except Exception: pass
+def _tsi(o,k,df,n):                                    # 19 Ara (erdem: "hepsine uygula"): gün içi grafikte de formasyon çizimleri (sınanmamış bilgi)
+    try:
+        import ts_formasyon
+        x=ts_formasyon.uygulama_i(None,df.dropna(subset=['Close']).iloc[-n:])
+        if x: o['ts_'+k]=_cl(x)
+    except Exception as e: print('  gün içi formasyon hatası',k,type(e).__name__)
 n=0
 for t in T:
     o={}
     try:
-        if t in M15: o['m15']=rows(M15[t],True,400); _an(o,'m15',M15[t])
+        if t in M15: o['m15']=rows(M15[t],True,400); _an(o,'m15',M15[t]); _tsi(o,'m15',M15[t],400)
         if t in D1:
-            o['h1']=rows(D1[t],True,500); _an(o,'h1',D1[t])
-            try: h4=TE.to4h(D1[t]); o['h4']=rows(h4,True,300); _an(o,'h4',h4)
+            o['h1']=rows(D1[t],True,500); _an(o,'h1',D1[t]); _tsi(o,'h1',D1[t],500)
+            try: h4=TE.to4h(D1[t]); o['h4']=rows(h4,True,300); _an(o,'h4',h4); _tsi(o,'h4',h4,300)
             except Exception: pass
         if t in D: o['d']=rows(D[t],False,520); _an(o,'d',D[t])
         if t in W: o['w']=rows(W[t],False,530); _an(o,'w',W[t])
