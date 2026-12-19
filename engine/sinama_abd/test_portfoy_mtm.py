@@ -78,6 +78,20 @@ def t8_kismi_alim():
     assert atl==0 and len(df)==2 and abs(float(df[1]['tutar'])-0.2)<1e-12, (atl,[float(p['tutar']) for p in df])
     return 'kısmi alım: ikinci alım kalan nakitle (0,2) yapıldı'
 
+def t9_tekrar_tavan_olcum():
+    """Aynı sembol iki kez: tekrar=False ikinciyi atlar; tekrar=True alır ve sayar. Risk %10 / stop payı %10 → ham tutar 1,0 > %50 tavan → tavan sayılır.
+    Açık risk (başlangıç stopuna göre): 1. gün tutar 0,5, fiyat 100, stop 90 → risk 0,05."""
+    A=kayit('A',G[1],100.0,90.0,G[6],100.0,'kapanis'); B=kayit('A',G[2],100.0,90.0,G[7],100.0,'kapanis')
+    say={}; olc={}
+    cv,df,atl=PM.portfoy(pd.DataFrame([A,B]),lambda k:0.10,{'A':kap(100.0)},0.0,False,None,G,tekrar=False,say=say,olc=olc)
+    assert len(df)==1 and say.get('tekrar_atla')==1 and say.get('tavan')==1, (len(df),say)
+    r=olc['gun'][G[1]]; assert abs(r[0]-0.05)<1e-12 and abs(r[1]-0.5)<1e-12 and r[2]==1 and r[3]==0, r
+    assert olc['alim']==Dm('0.5'), olc['alim']
+    say={}; olc={}
+    cv,df,atl=PM.portfoy(pd.DataFrame([A,B]),lambda k:0.10,{'A':kap(100.0)},0.0,False,None,G,tekrar=True,say=say,olc=olc)
+    assert len(df)==2 and say.get('tekrar')==1 and olc['gun'][G[2]][3]==1, (len(df),say,olc['gun'][G[2]])
+    return 'tekrar yok: ikinci alım atlandı; tekrar var: alındı ve sayıldı; tavan sayıldı; açık risk 0,05 (beklenen 0,05)'
+
 if __name__=='__main__':
-    for f in (t1_ayni_gun_stop,t1b_ayni_gun_stop_yuzde2,t7_donem_sonu_acik,t8_kismi_alim,t2_acilis_alimi_ayni_gun_cikis_nakdini_kullanmaz,t3_eszamanli_cikis,t4_yetersiz_nakit,t5_yari_satis_ve_cikis_ayni_gun,t6_acilista_alinan_ayni_gun_yari_satis):
+    for f in (t1_ayni_gun_stop,t1b_ayni_gun_stop_yuzde2,t7_donem_sonu_acik,t8_kismi_alim,t2_acilis_alimi_ayni_gun_cikis_nakdini_kullanmaz,t3_eszamanli_cikis,t4_yetersiz_nakit,t5_yari_satis_ve_cikis_ayni_gun,t6_acilista_alinan_ayni_gun_yari_satis,t9_tekrar_tavan_olcum):
         print('GEÇTİ', f.__name__, '·', f())
