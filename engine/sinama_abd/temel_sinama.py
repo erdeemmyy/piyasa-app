@@ -58,7 +58,7 @@ def anlik(g,asof,t):
         r=rev[e]; prev=next((rev[k] for k in rev if 350<=(SF.D(e)-SF.D(k)).days<=380),np.nan)
         o=near(oi,e); d_=near(da,e); oc=near(ocf,e); cp=near(cap,e)
         rows.append(dict(q=e[:7],rev=r,yoy=(r/prev-1)*100 if prev and pd.notna(prev) and prev>0 else np.nan,gm=near(gp,e)/r*100 if r else np.nan,
-                         om=o/r*100 if r and pd.notna(o) else np.nan,ni=near(ni,e),fcf=oc-(cp if pd.notna(cp) else 0) if pd.notna(oc) else np.nan,ebitda=o+d_ if pd.notna(o) and pd.notna(d_) else np.nan))
+                         om=o/r*100 if r and pd.notna(o) else np.nan,ni=near(ni,e),fcf=oc-cp if pd.notna(oc) and pd.notna(cp) else np.nan,ebitda=o+d_ if pd.notna(o) and pd.notna(d_) else np.nan))
     Q=pd.DataFrame(rows)
     wd=SF.quarterly(F(WD,'shares'),derive=False); sh=np.nan; sh4=np.nan
     if wd:
