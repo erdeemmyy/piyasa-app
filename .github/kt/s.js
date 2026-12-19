@@ -9,5 +9,7 @@ await p.evaluate(()=>openStock('PCILT.IS'));await p.waitForTimeout(6000);
 await p.evaluate(()=>{const c=document.getElementById('chart'),v=document.getElementById('view');const r=c.getBoundingClientRect(),vr=v.getBoundingClientRect();v.scrollTop+=r.top-vr.top-90});await p.waitForTimeout(1500);
 console.log(' A pl',JSON.stringify(await p.evaluate(()=>(window.__PL||[]).map(x=>{try{const o=x.l.options();return [o.title,o.price]}catch(e){return null}}))));
 console.log(' A ts',JSON.stringify(await p.evaluate(()=>{const L=(detail.ts&&(detail.ts.liste||detail.ts))||[];return L.map(x=>[x.ad,x.durum])})));
+console.log(' A sp',JSON.stringify(await p.evaluate(()=>{const sp=draw.last&&draw.last[1];if(!sp)return null;const B=draw.last[0].bars||[];return {keys:Object.keys(sp),lines:(sp.lines||[]).map(l=>[l.p1,l.p2,l.color,l.title||l.label||l.ad||'']),min:Math.min(...B.slice(-130).map(x=>x.low||x.l||x[3]||1e9))}})).slice(0,1500));
 await p.screenshot({path:'../kv/ss/pcilt_hisse.jpg',type:'jpeg',quality:75});
+await p.evaluate(()=>{const l=document.querySelector('[data-tsi="1"]');if(l)l.click()});await p.waitForTimeout(2000);await p.screenshot({path:'../kv/ss/pcilt_bosluk.jpg',type:'jpeg',quality:75});
 console.log(' A errs',JSON.stringify(errs.slice(0,5)));await b.close()})();
