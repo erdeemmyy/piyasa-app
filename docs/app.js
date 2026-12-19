@@ -1033,7 +1033,7 @@ function draw(D,spec){draw.last=[D,spec];const det=store.get('chartDet',false);c
   const vs=ch.addSeries(L.HistogramSeries,{priceFormat:{type:'volume'},priceLineVisible:false,lastValueVisible:false},1);vs.setData(bars.map(b=>({time:b[0],value:b[5],color:b[4]>=b[1]?'rgba(47,214,163,.4)':'rgba(255,93,124,.4)'})));
   if(det){const rs=ch.addSeries(L.LineSeries,{color:'#A78BFA',lineWidth:1.4,priceLineVisible:false},2);rs.setData(ser('RSI'));[70,30].forEach(p=>rs.createPriceLine({price:p,color:'#475569',lineWidth:1,lineStyle:2,axisLabelVisible:false}));
   const hi=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false},3);hi.setData((D.ind.HIST||[]).map((v,i)=>v==null?null:{time:times[i],value:v,color:v>=0?'#22AB94':'#F23645'}).filter(Boolean));line(ser('MACD'),'#3B82F6',1.1,false,false,3);line(ser('SIG'),'#F97316',1.1,false,false,3)}
-  const ps=ch.panes();(det?[5,1,1.3,1.3]:[6,1]).forEach((f,i)=>ps[i]&&ps[i].setStretchFactor&&ps[i].setStretchFactor(f));try{tsCiz(ch,D.bars,line);tsLeg()}catch(e){}ch.timeScale().fitContent();if(detail&&LIVE[detail.t])liveCandle(LIVE[detail.t].p)}
+  const ps=ch.panes();(det?[5,1,1.3,1.3]:[6,1]).forEach((f,i)=>ps[i]&&ps[i].setStretchFactor&&ps[i].setStretchFactor(f));try{tsCiz(ch,D.bars,line);tsLeg()}catch(e){}chGor(el,ch,()=>ch.timeScale().fitContent());mumBilgi(ch,el,candle,!!D.intraday);if(detail&&LIVE[detail.t])liveCandle(LIVE[detail.t].p)}
 function chBtn(){const ts=$('#tvslot');if(ts&&detail&&!ts.firstChild){ts.innerHTML=`<button class="ikb" id="tvgo" title="${(typeof LANG!=='undefined'&&LANG==='en')?'Advanced chart: indicators, drawing, full screen':'Gelişmiş grafik: göstergeler, çizim, tam ekran'}">⛶<small>${(typeof LANG!=='undefined'&&LANG==='en')?'Advanced':'Gelişmiş'}</small></button>`;$('#tvgo').onclick=()=>tvAc(detail.t,detail.tf||detail.def)}const b=$('#chdet');if(!b)return;b.style.display='';const det=store.get('chartDet',false),EN=(typeof LANG!=='undefined'&&LANG==='en');b.innerHTML=det?(EN?'▭<small>Simple</small>':'▭<small>Sade</small>'):(EN?'≋<small>Detailed</small>':'≋<small>Detaylı</small>');b.title=det?(EN?'Simple chart':'Sade grafik'):(EN?'Detailed: RSI, MACD, all levels':'Detaylı: RSI, MACD, tüm seviyeler');b.classList.toggle('on',det);b.onclick=()=>{store.set('chartDet',!store.get('chartDet',false));if(draw.last)draw(...draw.last)}}
 function liveCandle(p){if(!candle||!lastBar)return;const b={...lastBar,close:p,high:Math.max(lastBar.high,p),low:Math.min(lastBar.low,p)};try{candle.update(b)}catch(e){}}
 // ---------- kaldığı yerden devam ----------
@@ -1052,10 +1052,34 @@ const tfLab=x=>(typeof LANG!=='undefined'&&LANG==='en')?x[2]:x[1];
 const RGS=[['1g','1 gün','1D','m15',1],['1h','1 hafta','1W','h1',7],['1a','1 ay','1M','h1',31],['3a','3 ay','3M','d',92],['6a','6 ay','6M','d',183],['1y','1 yıl','1Y','d',366],['2y','2 yıl','2Y','w',731],['5y','5 yıl','5Y','w',1827],['10y','10 yıl','10Y','mo',3653],['tum','Tümü','All','uv',0]];
 function rgFrom(B,g){if(!B||!B.length)return null;const son=B[B.length-1][0];if(g===1){const d=new Date(son*1000),k=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/1000;const f=B.find(b=>b[0]>=k);return f?f[0]:son}return son-g*86400}
 function rgApply(ch,B,g){try{if(!ch||!B||!B.length||!g)return;const fr=rgFrom(B,g),to=B[B.length-1][0];if(fr>B[0][0])ch.timeScale().setVisibleRange({from:fr,to});else ch.timeScale().fitContent()}catch(e){}}
-function rgHTML(id,cur){return `<div class="tfb rgb" id="${id}"><small>${LN('Aralık','Range')}</small>${RGS.map(x=>`<button data-rg="${x[0]}" class="${x[0]===cur?'on':''}">${tfLab(x)}</button>`).join('')}</div>`}
-function rgBar(){const el=$('#rgb');if(!el||!detail)return;el.outerHTML=rgHTML('rgb',detail.rg);$('#rgb').querySelectorAll('button').forEach(b=>b.onclick=()=>setRG(b.dataset.rg))}
-async function setRG(r){if(!detail)return;const R=RGS.find(x=>x[0]===r);if(!R)return;await setTF(R[3],true);if(!detail||detail.tf!==R[3])return;detail.rg=r;rgBar();
-  if(R[3]==='uv'||!R[4])return;const M=MTF[detail.t],B=M&&M[R[3]];rgApply(chartObj,B,R[4])}
+function rgHTML(id,cur,not){return `<div class="tfb rgb" id="${id}"><small>${LN('Aralık','Range')}</small>${RGS.map(x=>`<button data-rg="${x[0]}" class="${x[0]===cur?'on':''}">${tfLab(x)}</button>`).join('')}${not&&cur?`<p class="rgn">${esc(not)}</p>`:''}</div>`}
+function rgBar(){const el=$('#rgb');if(!el||!detail)return;el.outerHTML=rgHTML('rgb',detail.rg,detail.rgn);$('#rgb').querySelectorAll('button').forEach(b=>b.onclick=()=>setRG(b.dataset.rg))}
+async function setRG(r){if(!detail)return;const R=RGS.find(x=>x[0]===r);if(!R)return;const t=detail.t,EN=LANG==='en';let k=R[3],g=R[4],M=null,not='';
+  try{M=await mtfAl(t)}catch(e){M=null}if(!detail||detail.t!==t)return;
+  if(k==='uv'){try{await uvAl(t)}catch(e){if(M){k=tfUygun(M,'mo');g=0;not=LN('Bu hisse için uzun geçmiş verisi yok; eldeki aylık mumların tümü gösteriliyor.','No long history for this stock; all available monthly candles are shown.')}}}
+  else if(M){const k2=tfUygun(M,k);if(k2!==k){not=['m15','h1','h4'].includes(k)?LN(`Bu hisse için gün içi veri yok; ${TFA[k2][0].toLocaleLowerCase('tr')} mumlar gösteriliyor.`,`No intraday data for this stock; ${TFA[k2][1].toLowerCase()} candles are shown.`):'';if(g&&k2==='d')g=Math.max(g,14);k=k2}}
+  await setTF(k,true);if(!detail||detail.t!==t||detail.tf!==k)return;detail.rg=r;
+  const B=M&&M[k];if(k!=='uv'&&g&&B&&B.length&&rgFrom(B,g)<B[0][0]-Math.max(30,g*.05)*86400)not=(not?not+' ':'')+LN(`Veri ${tarihY(B[0][0])} tarihinden başlıyor; eldeki tümü gösteriliyor.`,`Data starts on ${tarihY(B[0][0])}; everything available is shown.`);
+  detail.rgn=not;rgBar();if(k==='uv'||!g)return;const ch=chartObj;chGor($('#chart'),ch,()=>rgApply(ch,B,g))}
+// grafik görünmezken (Basit moddaki kapalı Ayrıntılar gibi) genişlik 0 olur; sığdırma ve aralık görünür olunca yeniden uygulanır
+function chGor(el,ch,fn){if(!el||!ch)return;const go=()=>{if(chartObj!==ch)return;try{fn()}catch(e){}};go();if(el.clientWidth>0||!window.ResizeObserver)return;const ro=new ResizeObserver(()=>{if(chartObj!==ch){ro.disconnect();return}if(el.clientWidth>0){ro.disconnect();requestAnimationFrame(go)}});ro.observe(el)}
+// eldeki en yakın zaman dilimi: istenen yoksa bir üst dilime geçer (gün içi verisi olmayan hisseler)
+function tfUygun(M,k){const O=['m15','h1','h4','d','w','mo'],i=O.indexOf(k);if(i<0)return k;for(let j=i;j<O.length;j++)if(M[O[j]]&&M[O[j]].length>=5)return O[j];return k}
+// çoklu zaman dilimi dosyası yoksa (analiz listesinde olmayan hisse) sayfanın günlük mumlarından haftalık / aylık türetilir
+async function mtfAl(t){try{return await mtfLoad(t)}catch(e){const B=detail&&detail.t===t&&detail.base&&detail.base.D&&detail.base.D.bars;if(!B||B.length<5)throw e;
+  const d=B.map(b=>[typeof b[0]==='number'?b[0]:Math.floor(Date.parse(String(b[0]).slice(0,10)+'T00:00:00Z')/1000),b[1],b[2],b[3],b[4],b[5]||0]).filter(b=>isFinite(b[0]));if(d.length<5)throw e;return MTF[t]={d,w:aggBars(d,false),mo:aggBars(d,true)}}}
+async function uvAl(t){if(UV[t])return UV[t];const r=await fetch(`${DBT(t)}uzun/${encodeURIComponent(t)}.json?`+S.built);if(!r.ok)throw 0;return UV[t]=await r.json()}
+function tarihY(ts){try{return new Date(ts*1000).toLocaleDateString(LOC,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}catch(e){return ''}}
+// muma dokununca / üstüne gelince: tarih, açılış, en yüksek, en düşük, kapanış ve değişim
+function mumBilgi(ch,el,ser,intra,cizgi){if(!ch||!el||!ser)return;let bx=el.querySelector(':scope>.mumb');if(!bx){bx=document.createElement('div');bx.className='mumb';el.appendChild(bx)}bx.hidden=true;bx.innerHTML='';
+  const tz=t=>{if(typeof t==='number')return new Date(t*1000);if(typeof t==='string')return new Date(t.slice(0,10)+'T00:00:00Z');if(t&&t.year)return new Date(Date.UTC(t.year,t.month-1,t.day));return null};
+  const tf=d=>d?d.toLocaleString(LOC,intra?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'}:{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})+(intra?' UTC':''):'';
+  const yaz=(t,b,onc)=>{const d=tz(t);if(cizgi){const v=b.value;if(v==null){bx.hidden=true;return}bx.innerHTML=`<b>${tf(d)}</b><span><i>${LN('Kapanış','Close')}</i>${fmt(v)}</span>`;bx.hidden=false;return}
+    if(b.open==null){bx.hidden=true;return}const ref=onc!=null?onc:b.open,ch=ref?((b.close-ref)/ref*100):null;
+    bx.innerHTML=`<b>${tf(d)}${ch!=null&&isFinite(ch)?` <em class="${ch>=0?'up':'dn'}">${LN(`${ch>=0?'+':'−'}%${Math.abs(ch).toLocaleString(LOC,{maximumFractionDigits:2})}`,`${ch>=0?'+':'−'}${Math.abs(ch).toLocaleString(LOC,{maximumFractionDigits:2})}%`)}</em>`:''}</b><span><i>${LN('Açılış','Open')}</i>${fmt(b.open)}</span><span><i>${LN('En yüksek','High')}</i>${fmt(b.high)}</span><span><i>${LN('En düşük','Low')}</i>${fmt(b.low)}</span><span><i>${LN('Kapanış','Close')}</i>${fmt(b.close)}</span>`;bx.hidden=false};
+  const goster=p=>{if(!p||p.time==null||!p.seriesData){bx.hidden=true;return}const b=p.seriesData.get(ser);if(!b){bx.hidden=true;return}let onc=null;try{if(!cizgi&&p.logical!=null&&p.logical>0){const o=ser.dataByIndex(Math.round(p.logical)-1);if(o&&o.close!=null)onc=o.close}}catch(e){}yaz(p.time,b,onc)};
+  ch.subscribeCrosshairMove(goster);ch.subscribeClick(goster)}
+
 // günlük mumlardan haftalık / aylık türetir (yalnızca günlük verisi olan hisseler için)
 function aggBars(B,mo){const o=[];let k0=null;B.forEach(b=>{const d=new Date(b[0]*1000),k=mo?d.getUTCFullYear()*12+d.getUTCMonth():Math.floor((b[0]/86400+3)/7);if(k!==k0){o.push([b[0],b[1],b[2],b[3],b[4],b[5]||0]);k0=k}else{const x=o[o.length-1];x[2]=Math.max(x[2],b[2]);x[3]=Math.min(x[3],b[3]);x[4]=b[4];x[5]+=b[5]||0}});return o}
 async function mtfLoad(t){if(MTF[t])return MTF[t];const r=await fetch(`${DBT(t)}mtf/${encodeURIComponent(t)}.json?`+S.built);if(!r.ok)throw 0;const M=await r.json();if(M.d&&!M.w)M.w=aggBars(M.d,false);if(M.d&&!M.mo)M.mo=aggBars(M.d,true);return MTF[t]=M}
@@ -1071,18 +1095,18 @@ const KC={AL:'var(--g)',ALMA:'var(--r)',BEKLE:'var(--o)'},TFA={m15:['15 dakikal�
 function karHTML(an,k){if(!an||!an.karar)return '';const EN=(typeof LANG!=='undefined'&&LANG==='en'),c=KC[an.karar.k]||'var(--mute)',g={AL:['olumlu','positive'],ALMA:['olumsuz','negative'],BEKLE:['belirsiz','unclear']}[an.karar.k]||['belirsiz','unclear'];
   return `<div class="tfg"><i style="background:${c}"></i><span><b>${EN?TFA[k][1]+' chart: '+g[1]:TFA[k][0]+' grafik: görünüm '+g[0]}</b><small>${esc(tr(an.karar.neden))}</small></span></div>`}
 function tfVerdict(an,k){const el=$('#tfv');if(el)el.innerHTML=karHTML(an,k)}
-function tfBar(){const el=$('#tfb');if(!el||!detail)return;const cur=detail.tf||detail.def;el.innerHTML=TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===cur?'on':''}">${tfLab(x)}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{detail.rg=null;setTF(b.dataset.tf)});rgBar()}
+function tfBar(){const el=$('#tfb');if(!el||!detail)return;const cur=detail.tf||detail.def;el.innerHTML=TFS.map(x=>`<button data-tf="${x[0]}" class="${x[0]===cur?'on':''}">${tfLab(x)}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{detail.rg=null;detail.rgn='';setTF(b.dataset.tf)});rgBar()}
 async function setTF(k,force){if(!detail||!detail.base)return;const t=detail.t,EN=(typeof LANG!=='undefined'&&LANG==='en');detail.tf=k;const dd=store.get('det',null);if(dd&&dd.t===t)store.set('det',{...dd,tf:k});tfBar();
   if(k===detail.def&&!force){draw(detail.base.D,detail.base.spec);tfVerdict(null,k);return}
   if(k==='uv'){uvDraw(t);return}
-  try{const M=await mtfLoad(t);if(!detail||detail.t!==t||detail.tf!==k)return;const B=M[k];if(!B||B.length<5){toast(EN?'No data for this timeframe':'Bu zaman dilimi için veri yok');return}
+  try{const M=await mtfAl(t);if(!detail||detail.t!==t||detail.tf!==k)return;const B=M[k];if(!B||B.length<5){toast(EN?'No data for this timeframe':'Bu zaman dilimi için veri yok');return}
     const an=M.an&&M.an[k],kl=(detail.base.spec.levels||[]).filter(v=>/^(Giriş|Tetik|Stop$|H1|H2)/.test(v.title||''));
     draw({bars:B,ind:indJS(B),intraday:['m15','h1','h4'].includes(k)},an?mapSpec({lines:an.lines,markers:an.markers,levels:[...(an.levels||[]),...kl]},B):mapSpec(detail.base.spec,B));tfVerdict(an,k)}
   catch(e){toast(EN?'Timeframe data will arrive with the next analysis':'Zaman dilimi verisi bir sonraki analizde gelecek');detail.tf=null;tfBar()}}
 // uzun vade (kol/uzun-vade): tüm geçmişin aylık kapanışı, log ölçek; 5–40 yıllık çanak / fincan–kulp aralığı mavi çizilir (engine/uzun_vade.py)
 const UV={};
 async function uvDraw(t){const EN=(typeof LANG!=='undefined'&&LANG==='en');let U=UV[t];
-  if(!U){try{const r=await fetch(`${DBT(t)}uzun/${encodeURIComponent(t)}.json?`+S.built);if(!r.ok)throw 0;U=UV[t]=await r.json()}catch(e){toast(EN?'Long-term data will arrive with the next analysis':'Uzun vade verisi bir sonraki analizde gelecek');detail.tf=null;tfBar();return}}
+  if(!U){try{U=await uvAl(t)}catch(e){toast(EN?'Long-term data will arrive with the next analysis':'Uzun vade verisi bir sonraki analizde gelecek');detail.tf=null;tfBar();return}}
   if(!detail||detail.t!==t||detail.tf!=='uv')return;
   const el=$('#chart');if(chartObj){chartObj.remove();chartObj=null}candle=null;lastBar=null;const b=$('#chdet');if(b)b.style.display='none';
   const L=LightweightCharts,cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim(),tm=m=>m+'-01';
@@ -1100,7 +1124,7 @@ async function uvDraw(t){const EN=(typeof LANG!=='undefined'&&LANG==='en');let U
     mk.push({time:tm(p.dip),position:'belowBar',shape:'circle',color:col,text:EN?'bottom':'dip'});
     if(p.kirilim)mk.push({time:tm(p.kirilim),position:'aboveBar',shape:'arrowUp',color:'#22AB94',text:EN?'breakout':'kırılım'})});
   if(mk.length)L.createSeriesMarkers(base,mk.sort((x,y)=>x.time<y.time?-1:1));
-  ch.timeScale().fitContent();
+  chGor(el,ch,()=>ch.timeScale().fitContent());mumBilgi(ch,el,base,false,true);
   const g=F.filter(p=>p.guncel),st={'oluşuyor':['oluşuyor','forming'],'teyitli':['kırıldı','broke out'],'hedefe ulaştı':['hedefe ulaştı','target reached'],'başarısız':['başarısız','failed']};
   const vv=$('#tfv');if(vv)vv.innerHTML=`<div class="tfg"><i style="background:${g.length?'#2962FF':'var(--mute)'}"></i><span><b>${EN?'Long-term chart ('+U.ilk.slice(0,4)+'–today, monthly, log scale)':'Uzun vade grafiği ('+U.ilk.slice(0,4)+'–bugün, aylık, log ölçek)'}</b><small>${F.length?F.map(p=>esc(EN?`${p.tip==='Çanak'?'Cup':'Cup & handle'} ${p.bas}–${p.kirilim||p.sag}: ${st[p.durum][1]}, rim ${p.kenar}, target ${p.hedef}`:p.msg)).join('<br>'):(EN?'No 5–40 year cup or cup-and-handle found.':'5–40 yıllık çanak / fincan–kulp bulunmadı.')}<br>${EN?'Information only, not a buy signal: in history these breakouts did not beat the same stocks\' average.':'Bilgi amaçlıdır, AL sinyali değildir: geçmişte bu kırılımlar aynı hisselerin ortalamasını geçmedi.'}</small></span></div>`}
 // analiz çizimlerini (çizgi, formasyon, işaret) başka bir zaman dilimine taşır: zamanlar o dilimin mumlarına oturtulur, çizgiler veri aralığına kırpılır
@@ -1206,8 +1230,8 @@ async function dwOpen(){const EN=dwEN(),t=(store.get(DWK,MK==='bist'?'THYAO.IS':
   if(chartObj){chartObj.remove();chartObj=null}DW.cs=null;DW.pts=[];DW.hover=null;DW.sel=-1;DW.drag=null;DW.t=t;DW.shapes=store.get('dw_'+t,[]);DW.D=null;dwBar();let M;
   const dj=fetch(`${DBT(t)}t/${encodeURIComponent(t)}.json?`+S.built).then(r=>r.ok?r.json():null).catch(()=>null);
   try{M=await mtfLoad(t)}catch(e){el.innerHTML=`<div class="empty">${EN?'No chart data for this symbol yet. Symbols in the analysis list get data with the next run.':'Bu sembol için grafik verisi yok. Analiz listesindeki semboller bir sonraki çalıştırmada veri alır.'}</div>`;DW.D=await dj;if(DW.D&&DW.D.row&&!ALL[t])ALL[t]=DW.D.row;if(DW.t===t)dwInfo();return}
-  const D=await dj;if(view!=='draw'||!$('#dwchart')||DW.t!==t)return;DW.D=D;if(D&&D.row&&!ALL[t])ALL[t]=D.row;const B=M[tf]&&M[tf].length>5?M[tf]:M.d;if(!B){el.innerHTML='<div class="empty">—</div>';dwInfo();return}el.innerHTML='';
-  const Lw=LightweightCharts,cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim(),intra=['m15','h1','h4'].includes(tf);
+  const D=await dj;if(view!=='draw'||!$('#dwchart')||DW.t!==t)return;DW.D=D;if(D&&D.row&&!ALL[t])ALL[t]=D.row;const tfK=M[tf]&&M[tf].length>5?tf:tfUygun(M,tf),B=M[tfK]&&M[tfK].length>5?M[tfK]:M.d;if(!B){el.innerHTML='<div class="empty">—</div>';dwInfo();return}el.innerHTML='';
+  const Lw=LightweightCharts,cv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim(),intra=['m15','h1','h4'].includes(tfK);
   const ch=Lw.createChart(el,{autoSize:true,handleScroll:{vertTouchDrag:false},layout:{attributionLogo:false,background:{color:cv('--chartbg')},textColor:cv('--axis'),fontFamily:"-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Trebuchet MS',sans-serif",fontSize:11},grid:{vertLines:{color:cv('--grid')},horzLines:{color:cv('--grid')}},rightPriceScale:{borderColor:cv('--line')},timeScale:{borderColor:cv('--line'),rightOffset:12,timeVisible:intra},localization:{locale:LOC},crosshair:{mode:0}});
   chartObj=ch;candle=null;lastBar=null;DW.B=B;DW.T=B.map(b=>b[0]);const df=[];for(let i=1;i<B.length;i++)df.push(B[i][0]-B[i-1][0]);df.sort((a,b)=>a-b);DW.sp=df[df.length>>1]||86400;
   DW.cs=ch.addSeries(Lw.CandlestickSeries,{upColor:'#22AB94',downColor:'#F23645',borderVisible:false,wickUpColor:'#22AB94',wickDownColor:'#F23645',priceLineVisible:false});
@@ -1215,7 +1239,7 @@ async function dwOpen(){const EN=dwEN(),t=(store.get(DWK,MK==='bist'?'THYAO.IS':
   const I=indJS(B),ln=(k,c,w)=>{const s=ch.addSeries(Lw.LineSeries,{color:c,lineWidth:w,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>null});s.setData(I[k].map((v,i)=>v==null?null:{time:B[i][0],value:v}).filter(Boolean))};ln('SMA50','#F59E0B',1);ln('SMA200','#94A3B8',1.4);
   DW.an=(M.an&&M.an[tf])||null;DW.tf=tf;
   if(algo){try{if(tf==='d'&&D&&D.spec)dwSpec(ch,DW.cs,mapSpec(D.spec,B));else if(DW.an)dwSpec(ch,DW.cs,mapSpec(DW.an,B));else if(D&&D.spec)dwSpec(ch,DW.cs,mapSpec(D.spec,B))}catch(e){}}
-  const n=B.length,RG=RGS.find(x=>x[0]===store.get('dwRG',null));if(RG&&(RG[3]===tf||(RG[3]==='uv'&&tf==='mo')))RG[4]?rgApply(ch,B,RG[4]):ch.timeScale().fitContent();else ch.timeScale().setVisibleLogicalRange({from:Math.max(0,n-140),to:n+12});DW.sig='';dwHint();dwInfo();requestAnimationFrame(dwLoop)}
+  const n=B.length,RG=RGS.find(x=>x[0]===store.get('dwRG',null));if(RG&&(RG[3]===tf||(RG[3]==='uv'&&tf==='mo')))RG[4]?rgApply(ch,B,RG[4]):ch.timeScale().fitContent();else ch.timeScale().setVisibleLogicalRange({from:Math.max(0,n-140),to:n+12});mumBilgi(ch,el,DW.cs,['m15','h1','h4'].includes(tfK));DW.sig='';dwHint();dwInfo();requestAnimationFrame(dwLoop)}
 function dwPanel(){const pn=$('#dwpanel');if(!pn)return;const EN=dwEN(),L=(a,b)=>EN?b:a;let fs=store.get('dwSec',''),all=[];
   const base=()=>Object.values(ALL).filter(r=>r&&r.t).map(r=>[r.t,r.name&&r.name!==r.t?r.name.split(' (')[0]:'',r.close,r.chg1,r.cls,r.sector||'',2]);
   const build=()=>{const m=new Map();base().forEach(x=>m.set(x[0],x));(ALLX||[]).forEach(x=>{const o=m.get(x[0]);if(!o)m.set(x[0],x);else if(!o[1]&&x[1])o[1]=x[1]});all=[...m.values()].sort((a,b)=>a[0]<b[0]?-1:1)};build();
