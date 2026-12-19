@@ -27,6 +27,20 @@ def _bitis(d,w,n=None): return bitis_n(d,n) if n else _bitis0(d,w)   # kayda öz
 TEK=(os.environ.get('TAKIP_KURAL')=='tek') or not os.environ.get('TAKIP_DOSYA')   # ABD: tek kural; BIST/kripto: sınanana dek eski kural
 SURE={w:TUTMA[w] for w in ('haftalik','aylik')}   # işlem günü. ABD 'gunluk' (kısa vade, günlük mum, 10 gün) 15 Ara'da 'haftalik' adına taşındı (kullanıcı: Günlük bölümü kapansın)
 BOZULMA=not TEK
+KAPALI_NOT='tetik SPY 200 ve 50 günlük ortalamasının altındayken geldi: AL verilmedi (bekleyen kayıt kapandı)'
+MAKRO=('QQQ','SPY','GLD','SLV','BTC-USD')
+def _kapali():
+    """ABD defterinde bugünkü SPY durumu 'kapali' mı (abd_liste.kirilim_isaretle yazar). BIST/kripto defterinde hep False."""
+    if os.environ.get('TAKIP_DOSYA'): return False
+    try:
+        import abd_liste; return abd_liste.SON_DURUM=='kapali'
+    except Exception: return False
+def _hisse(k):
+    """Hisse kaydı mı (kaldıraçlı ETF ve makro değil). Yeni kayıtlarda src, eskilerde ETF evreni ile."""
+    if k.get('src'): return k['src'] in ('izleme','tarama')
+    try: from etf_map import ETF_UNIV
+    except Exception: ETF_UNIV={}
+    return k.get('grp') in ('long','risk') and k['t'] not in ETF_UNIV and k['t'] not in MAKRO
 HEMEN=('gunluk','haftalik','aylik') if TEK else ()   # AL anı: kırılım kapanışında hemen (haftalıkta yalnız 'kv' kayıtları; eski 4 saatlik haftalık kayıtlarda fiyat giriş seviyesine dönünce) (sinama_abd/takip2_sinama.py, gunluk_sinama.py, 14 Ara 2026)
 HEMEN_T='2026-12-15'   # haftalıkta (eski 4 saatlik kayıtlar 15 Ara'dan önce açıldı, eski kuralla biter) ve aylıkta; bu kural bu tarihten sonra açılan kayıtlara uygulanır (eski kayıtlar açıldıkları kuralla biter)
 SAATLIK=os.environ.get('SAATLIK_DOSYA') or os.path.join(HERE,'saatlik.json')   # gece çalışmasında 'saatlik' dalından alınır
@@ -159,16 +173,19 @@ def guncelle(TR, D, CUT, RES=None):
                 if not len(df): continue
                 kay.append(dict(w=w,grp=grp,t=s['t'],side=s['side'],name=s.get('name',''),sector=s.get('sector') or s.get('under',''),tip=s.get('type',''),
                     entry=f(s['entry']),stop=f(s['stop']),t1=f(s['t1']),t2=f(s['t2']),rr=f(s.get('rr')),puan=int(round(min(100,s.get('score',0)))),
-                    sinyal=str(df.index[-1].date()),acildi=CUT,bitis=_bitis(CUT,w),ref=f(s.get('close') or df.Close.iloc[-1]),durum='bekliyor',
+                    sinyal=str(df.index[-1].date()),acildi=CUT,src=s.get('src'),bitis=_bitis(CUT,w),ref=f(s.get('close') or df.Close.iloc[-1]),durum='bekliyor',
                     neg0=bool((RES.get(s['t']) or {}).get('cls') in (OLUMSUZ if s['side']=='LONG' else OLUMLU)),ust50=_ust50(RES.get(s['t']),df,s['side'])))
                 if s.get('odak'): kay[-1].update(n=int(s.get('sure_gun') or 60),h1sat=False,odak=True,bitis=_bitis(CUT,w,int(s.get('sure_gun') or 60)))   # 2 aylık odaklı kural
                 if TEK and w=='haftalik': kay[-1]['kv']=True   # kısa vade kuralı (günlük mum); eski 4 saatlik haftalık kayıtlarda yok
                 aktif.add(key)
+    KAP=_kapali()
     for k in kay:
         if k.get('arsiv'): continue
         if k['t'] in D and not k.get('kilit'):
             try:
-                degerlendir(k,D[k['t']],CUT); r=RES.get(k['t'])
+                once=k.get('durum'); degerlendir(k,D[k['t']],CUT); r=RES.get(k['t'])
+                if KAP and once=='bekliyor' and k['durum'] not in ('bekliyor',)+BITTI and k['side']=='LONG' and _hisse(k):   # 19 Ara: İZLEME kuralıyla çelişen AL (ve bildirimi) çıkmasın
+                    k.update(durum='iptal',neden=KAPALI_NOT,giris=None,giris_t=None,h1=False,cikis=None,cikis_t=CUT,R=None,anlik=None)
                 if BOZULMA and k['durum'] not in BITTI and r:
                     L=k['side']=='LONG'; ned=None; s50=r.get('s50')
                     if r.get('cls') in (OLUMSUZ if L else OLUMLU) and not k.get('neg0'): ned='teknik görünüm “%s” oldu'%str(r.get('cls')).lower()
