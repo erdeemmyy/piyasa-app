@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 222 · Tek Evre Yazısı
+- Haftalık grafikte Weinstein evre çiziminde yalnız son evre değişimi yazılır; yazılar üst üste binmez (221 canlı kontrolünde CCL haftalıkta bulundu). Yalnız çizim. Teknik analiz 274b756 (cherry-pick; daldaki onaylanmamış fincan değişiklikleri alınmadı).
+
 ## 221 · Her Grafikte Çizim
 - Formasyon çizimleri artık tüm piyasalarda: BIST, kripto ve ABD 2. kademe hisselerinde günlük/haftalık/aylık; ABD ETF ve makro grafiklerinde günlük; 15 dk / 1 saat / 4 saat grafiklerinde de (ABD 2. kademe gün içi hariç). Grafik ve çizim ekranında "Algoritma çizimleri" açıkken de görünür.
 - Yeni çizimler (TrendSpider örnekleri): MACD ve RSI uyumsuzluğu, Bollinger alt bandı teması, sıkışma, 52 hafta zirvesi, boşluktan/dipten sabitlenmiş VWAP, 200 günlük üssel ortalama teması, 50/30 haftalık ortalama, Weinstein evreleri, yükselen trend çizgisi desteği, altın/ölüm kesişimi, uzun yatay bant, yükselen kama, aylık grafikte fincan.
