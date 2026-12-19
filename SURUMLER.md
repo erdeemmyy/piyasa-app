@@ -14,6 +14,8 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 224 · Takipten Karar
+- Hissenin herhangi bir pencerede açık takip kaydı (AL/TUT) varsa liste satırı, hisse sayfası başı, Grafik ve çizim ALGORİTMA kutusu ve "Diğer vadelerde" satırı kararı takipten alır; genel görünüm "Genel görünüm (bilgi)" olarak altında kalır. Motor ABD'nin bulduğu ALB tutarsızlığı kapandı. (Tasarım cdb05f0)
 ## 223 · Fincan ve Renkler
 - Fincan çizimi sıkılaştı: iki yarı ayrı U, uçlar kenarda ve kırılım bandında; düzgün çizilemeyen fincan gösterilmez (717 hissede 47). (Teknik analiz e58ceda, 916036f)
 - Her otomatik çizim türü kendi renginde; motorun çizdiği 200 ortalama mor, 50 amber. (Teknik analiz 064a798, 04d820c: yakın renkler ayrıldı, renk paylaşan türler kesik çizgi)
