@@ -65,7 +65,7 @@ async function ekranlar(p,pz){const V=['home','haftalik','aylik','risk','uzun','
   const list=V.map(v=>({ad:v,f:`go(${JSON.stringify(v)})`}));
   ev.h.forEach(t=>list.push({ad:'2 haftalık işlem '+t,f:`openTrade('haftalik',S.trades.haftalik.long.find(x=>x.t===${JSON.stringify(t)}))`}));
   ev.a.forEach(t=>list.push({ad:'2 aylık işlem '+t,f:`openTrade('aylik',S.trades.aylik.long.find(x=>x.t===${JSON.stringify(t)}))`}));
-  [...new Set([...ev.h,...ev.u,...(pz==='abd'?['RKLB','NFLX']:[])])].forEach(t=>list.push({ad:'hisse '+t,f:`openStock(${JSON.stringify(t)})`}));return list}
+  [...new Set([...ev.h,...ev.u,...(pz==='abd'?['RKLB','NFLX']:[])])].forEach(t=>list.push({ad:'hisse '+t,f:`openStock(${JSON.stringify(t)})`}));const h0=ev.h[0]||ev.u[0];if(h0)['w','mo'].forEach(tf=>list.push({ad:'hisse '+h0+' '+tf,f:`openStock(${JSON.stringify(h0)}).then?0:0;setTimeout(()=>setTF(${JSON.stringify(tf)}),3500)`}));return list}
 
 async function tur(b,cihaz,pz,lang,dokun){const ctx=await b.newContext({...pw.devices[cihaz],serviceWorkers:'block'});
   await ctx.addInitScript(([m,l,md])=>{localStorage.setItem('mkt',JSON.stringify(m));localStorage.setItem('lang',JSON.stringify(l));localStorage.setItem('ilkAcilis','false');localStorage.setItem('mod',JSON.stringify(md))},[pz,lang,cihaz==='iPhone SE'?'basit':'uzman']);await ctx.addInitScript(HOOK);
@@ -74,7 +74,7 @@ async function tur(b,cihaz,pz,lang,dokun){const ctx=await b.newContext({...pw.de
   await p.goto(URL0+'?gk='+Date.now(),{waitUntil:'load'});await p.waitForTimeout(6000);
   const apv=await p.evaluate(()=>typeof APPV!=='undefined'?APPV:'?');const etiket=`${pz}/${lang}/${cihaz.replace('iPhone ','i')}${cihaz==='iPhone SE'?'/basit':''}${dokun?'/dokunmatik':''}`;console.log(' B tur',etiket,'APPV',apv);
   const list=await ekranlar(p,pz);
-  for(const s of list){const ad=s.ad;try{await p.evaluate(f=>{if(typeof detail!=='undefined'&&detail&&!/^open/.test(f)){detail=null}return (0,eval)(f)},s.f);await p.waitForTimeout(/^(2 |hisse)/.test(ad)?4500:2200);
+  for(const s of list){const ad=s.ad;try{await p.evaluate(f=>{if(typeof detail!=='undefined'&&detail&&!/^open/.test(f)){detail=null}return (0,eval)(f)},s.f);await p.waitForTimeout(/ (w|mo)$/.test(ad)?8000:/^(2 |hisse)/.test(ad)?4500:2200);
     const gercek=await p.evaluate(()=>typeof view!=='undefined'?view:'');if(!/^(2 |hisse)/.test(ad)&&gercek&&gercek!==ad){console.log(' B atlandı',etiket,ad,'→',gercek);continue}EKRAN++;
     if(!dokun){(await p.evaluate(DENETLE)).forEach(x=>x.tur==='_grafik'?console.log(' B grafik',etiket,ad,x.ayrinti):ekle({...x,ekran:ad,pz:etiket}));
       const a=await p.evaluate(ALT);if(a&&a.mx>a.nt+1)ekle({tur:'alt menü içeriği örtüyor',ekran:ad,pz:etiket,ayrinti:`son içerik "${a.son}" alt ${a.mx}px, menü üstü ${a.nt}px (${a.mx-a.nt}px örtülü)`});
