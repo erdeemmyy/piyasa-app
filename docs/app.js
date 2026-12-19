@@ -1726,6 +1726,11 @@ function applyTheme(t){store.set('theme',t);let x=t;if(t==='auto')x=matchMedia('
 // ---------- üyelik (kayıtlar sahibin anahtarıyla şifrelenir; yalnız sahibi okuyabilir) ----------
 const GH=`https://api.github.com/repos/${REPO}`,RAW=`https://raw.githubusercontent.com/${REPO}/main/docs/`;let OWNER=null;
 const ghH=()=>({Authorization:'Bearer '+store.get('ghtok',''),Accept:'application/vnd.github+json'});
+// Taze owner.json: raw.githubusercontent ~5 dk önbellekler, yeni üretilen davet kodu orada hemen görünmez ("Davet kodu geçersiz" hatası).
+// GitHub API içerik ucu güncel dosyayı verir (açık depo, anahtarsız; IP başına saatte 60 istek, yalnız kayıtta çağrılır).
+async function loadOwnerTaze(){try{const r=await fetch(`${GH}/contents/docs/owner.json?ref=main&t=${Date.now()}`,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}});
+  if(r.ok){const j=await r.json();if(j&&j.pk){OWNER=j;store.set('ownerC',j);return true}}}catch(e){}
+  try{const r=await fetch(RAW+'owner.json?t='+Date.now()+Math.random(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.pk){OWNER=j;store.set('ownerC',j);return true}}}catch(e){}return false}
 async function loadOwner(){for(const u of [RAW+'owner.json?'+Math.floor(Date.now()/3e5),'owner.json?'+Date.now()]){try{const r=await fetch(u,{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.pk){OWNER=j;store.set('ownerC',j);return}}}catch(e){}}if(!OWNER)OWNER=store.get('ownerC',null)}
 const hasSK=()=>!!store.get('ownerSK',''),isOwner=()=>hasSK()||!!store.get('ownerOK',false);
 const tfetch=(u,o={},ms=8000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};
@@ -1746,7 +1751,7 @@ async function gate(hizli){const g=$('#gate'),oc=store.get('ownerC',null);
   const pend=store.get('memberPending',null);if(pend)sendMember(pend).then(ok=>{if(ok)store.set('memberPending',null)});
   if(!isOwner()&&store.get('ghtok','')){try{await ownerCheck();store.set('ownerOK',true)}catch(e){}}
   if(!OWNER?.pk||OWNER.gate===false||isOwner()){g.hidden=true;return}
-  const me=store.get('member',null);if(me){let st='ok';try{st=mSt(await mHash(me.email),await mHash(myDid()),me.kod,me.ts)}catch(e){}
+  const me=store.get('member',null);if(me){let st='ok';try{const H=await mHash(me.email),D=await mHash(myDid());st=mSt(H,D,me.kod,me.ts);if(st!=='ok'&&st!=='ban'&&await loadOwnerTaze())st=mSt(H,D,me.kod,me.ts)}catch(e){}
     if(st==='ok'){g.hidden=true;pingOpen(me);return}
     g.innerHTML=`<div class="in"><div class="logo">${$('#logo').innerHTML}</div>${st==='davetsiz'?`<h2 style="text-align:center">Davet gerekli</h2><p class="note" style="text-align:center">Bu uygulamaya yalnız davet edilenler girebilir. Uygulama sahibinden sana özel bir davet linki iste.</p><button class="btn" id="g_re">Tekrar kontrol et</button>`:st==='kod'?`<h2 style="text-align:center">Davet kodu başkasına ait</h2><p class="note" style="text-align:center">Bu davet kodu başka bir üye tarafından kullanılmış. Uygulama sahibinden yeni bir kod iste.</p><button class="btn" id="g_re">Tekrar kontrol et</button>`:st==='cihaz'?`<h2 style="text-align:center">Bu üyelik başka telefonda</h2><p class="note" style="text-align:center">Her üyelik tek telefonda kullanılabilir. Telefonunu değiştirdiysen uygulama sahibine haber ver; onaylayınca bu telefonda açılır.</p><button class="btn" id="g_re">Tekrar kontrol et</button>`:st==='ban'?`<h2 style="text-align:center">Erişimin kapatıldı</h2><p class="note" style="text-align:center">Uygulama sahibi bu hesabın erişimini kaldırdı. Yanlışlık olduğunu düşünüyorsan onunla iletişime geç.</p>`
       :`<h2 style="text-align:center">Onay bekleniyor</h2><p class="note" style="text-align:center">Merhaba ${esc((me.name||'').split(' ')[0])}, kaydın uygulama sahibine ulaştı. Onaylayınca uygulama açılır (onaydan sonra birkaç dakika sürebilir).</p><button class="btn" id="g_re">Tekrar kontrol et</button>`}
@@ -1777,7 +1782,7 @@ async function gate(hizli){const g=$('#gate'),oc=store.get('ownerC',null);
       store.set('ghtok',tok);try{await ownerCheck();store.set('ownerOK',true);g.hidden=true;toast('Yönetici olarak giriş yapıldı')}catch(e){btn.disabled=false;btn.textContent='Yönetici girişi';err('Giriş olmadı: '+e.message)}return}
     let e;if(mode==='giris'){e=v('g_e').toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return err('Geçerli bir e-posta gir (ör. ad@gmail.com).')}
     else{if(v('g_n').length<3)return err('Adını ve soyadını yaz.');const a=new Uint8Array(12);crypto.getRandomValues(a);e='id:'+[...a].map(x=>x.toString(16).padStart(2,'0')).join('')}
-    let kh='';if(mode==='kayit'&&davetOn()){const kd=v('g_k').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!kd)return err('Davet kodunu yaz ya da davet linkine dokun.');await loadOwner();kh=await mHash('kod:'+kd);
+    let kh='';if(mode==='kayit'&&davetOn()){const kd=v('g_k').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!kd)return err('Davet kodunu yaz ya da davet linkine dokun.');await loadOwner();kh=await mHash('kod:'+kd);if(!(OWNER.kodlar||[]).includes(kh)||(!kodSahip(kh)&&kodBitti(kh)))await loadOwnerTaze();
       if(!(OWNER.kodlar||[]).includes(kh))return err('Davet kodu geçersiz.');if(!kodSahip(kh)&&kodBitti(kh))return err('Bu davet linkinin süresi dolmuş. Yeni link iste.');if(kodSahip(kh))return err('Bu davet linki daha önce kullanılmış. Yeni link iste.')}
     if(mode==='giris'&&davetOn()){await loadOwner();if(!bilinen(await mHash(e)))return err('Bu e-postayla kayıtlı üye yok. Davet linkinle gir.')}
     const rec={type:mode,did:myDid(),kod:kh||undefined,name:v('g_n'),email:e,ts:new Date().toISOString(),dev:(navigator.platform||'')+' · '+(navigator.language||'')};
