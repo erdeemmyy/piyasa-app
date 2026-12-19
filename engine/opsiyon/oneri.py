@@ -289,6 +289,31 @@ def hedefli(en_cok=10):
     out.sort(key=lambda x:x['kontrat'])
     return out
 
+def iv_sira():
+    """IV sırası: bugünkü ~1 aylık ATM IV'nin hissenin son 1 yıllık aralığındaki yeri (0 = en düşük, 1 = en yüksek).
+    Geçmiş: DoltHub günlük ATM IV (veri/iv.csv.gz) + maxpain.py'nin her gün kaydettiği en yakın vade ATM IV'si (atm_iv).
+    Sınama (sina14, 94 hisse 2019-26): IV sırası ≤0,2 iken 3 aylık %10 OTM call 40 günde ortalamadan +16 puan, 8 yılın 7'sinde önde;
+    model fiyatıyla, sınırda. erdem 19 Ara: etiket eklensin, ucuzlar öne. Seçim kuralını değiştirmez."""
+    try:
+        a=pd.read_csv(os.path.join(HERE,'veri','iv.csv.gz'),parse_dates=['date'])[['date','t','iv']]
+        p=os.path.join(HERE,'veri','maxpain.csv.gz')
+        if os.path.exists(p):
+            m=pd.read_csv(p,parse_dates=['tarih','vade'])
+            if 'atm_iv' in m:
+                m=m.dropna(subset=['atm_iv']).sort_values('vade').groupby(['tarih','t']).first().reset_index()
+                a=pd.concat([a,m.rename(columns={'tarih':'date','atm_iv':'iv'})[['date','t','iv']]])
+        a=a[a.iv>0].sort_values('date'); son=a.date.max(); out={}
+        for t,g in a.groupby('t'):
+            g=g[g.date>g.date.max()-pd.Timedelta(days=365)]
+            if len(g)<100 or (son-g.date.max()).days>7: continue
+            lo,hi,c=g.iv.min(),g.iv.max(),g.iv.iloc[-1]
+            if hi>lo: out[t]=round(float((c-lo)/(hi-lo)),2)
+        return out
+    except Exception as e: print('iv sırası',repr(e)[:100]); return {}
+
+def iv_etiket(r):
+    return None if r is None else 'ucuz' if r<=0.2 else 'pahali' if r>=0.8 else 'orta'
+
 def son_fiyat(C,t):
     """Son geçerli kapanış; sütun yoksa ya da tamamen boşsa (ör. borsadan çıkmış hisse) None."""
     if t not in C: return None
@@ -336,7 +361,11 @@ def main():
     U=ucuz(C,tek,vol)
     B=bilanco_grup(C,tek)
     H=hedefli()
-    oneriler.sort(key=lambda x:(x['risk'],-x['kar_olasiligi']))
+    IVR=iv_sira()
+    for o in oneriler+U+B+H: o['iv_sira']=IVR.get(o['t']); o['iv_etiket']=iv_etiket(o['iv_sira'])
+    print('iv sırası',len(IVR),'hisse; ucuz',sum(v<=0.2 for v in IVR.values()))
+    oneriler.sort(key=lambda x:(x.get('iv_etiket')!='ucuz',x['risk'],-x['kar_olasiligi']))   # ucuzlar öne (sınırda bulgu, erdem onayı 19 Ara)
+    U.sort(key=lambda x:(x.get('iv_etiket')!='ucuz',not x['teknik'],x['prim_pct']))
     havuz=[]; say_ar={}
     for o in oneriler:                                    # fiyat filtresi için: her aralıktan en iyi ARALIK_HAVUZ öneri
         b=aralik(o['kontrat'])
