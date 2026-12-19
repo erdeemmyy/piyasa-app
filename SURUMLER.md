@@ -14,6 +14,14 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 220 · Dipteki Fincan
+- Fincan yayı en düşük mumun hemen altına oturur; sol ve sağ yarısı ayrı genişlikte (dip ortada değilse yay mumların altına inmiyor; 715 hissede en büyük sapma derinliğin %6'sı, önce %30). Yakın fiyat etiketleri "Stop · A1" gibi tek etikette birleşir, seviye etiketi son fiyata çok yakınsa son fiyat etiketi gizlenir. RSI uyumsuzluğu, sabitlenmiş VWAP, haftalık formasyon taraması, kulp %50; "Satış fırsatı" oku kaldırıldı (erdem "kalksın"). AL-SAT kuralı değişmedi. Teknik analiz 0d5bf24 + ba69440 + ac9f9ac.
+- Kademeli alım/satış tablosunda uzun etiketler kesilmiyor. Tasarım 9b63c1e.
+- Opsiyon kartlarında "kendi geçmişine göre ucuz/pahalı" etiketi (IV sırası), ucuzlar öne; seçim kuralı aynı (erdem onayı). Opsiyon 54a86b7.
+- WDCC (WDC 2x ETF) analiz evrenine eklendi (erdem "5 eklensin"). Motor ABD 32552a2.
+- Gece izleme raporu: canlı kural her gece yeniden sınanır, kapanan işlemler raporlanır (engine/izleme.json). Algoritma sınama 760c5c0.
+- Uzun vade haftalık tarama güncellemesi. Uzun vade afe8d59.
+
 ## 219 · SPY 50 Şartı
 - Kural (erdem "Listeye ekle"): SPY 200 günlüğün altındayken AL yalnız SPY 50 günlük ortalamanın üstündeyse verilir; 2 aylıkta yarım risk (%1), 2 haftalıkta tam risk. SPY hem 200 hem 50 günlüğün altındaysa AL'lar "AL bekliyor" (İZLEME). 1 ATR stop kaldırıldı. Verilmiş AL takipte kalır. Motor ABD 7997db9.
 - Ekran: rejim kartı, 2 aylık odak kutusu ve kılavuz bu kuralı yazar; İZLEME satırında "AL bekliyor: SPY 50 günlüğün altında". Tasarım 80cae88.
