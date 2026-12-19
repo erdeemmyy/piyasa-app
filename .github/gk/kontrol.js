@@ -12,7 +12,7 @@ const ekle=(b)=>{const k=[b.tur,b.ekran,b.pz,b.ayrinti].join('|');if(!BUL.some(x
 // Fiyat çizgisi etiketlerini kaydet (grafik tuvalde çizildiği için DOM'da görünmez)
 const HOOK=()=>{window.__PL=[];let LW;Object.defineProperty(window,'LightweightCharts',{configurable:true,get(){return LW},set(v){
   const cc=v.createChart;LW=Object.assign({},v,{createChart:(...a)=>{const ch=cc(...a);window.__PL=[];window.__CH=ch;const as=ch.addSeries.bind(ch);
-    ch.addSeries=(...b)=>{const s=as(...b);const cp=s.createPriceLine.bind(s);s.createPriceLine=o=>{window.__PL.push({s,o});return cp(o)};return s};return ch}});}});
+    ch.addSeries=(...b)=>{const s=as(...b);const cp=s.createPriceLine.bind(s);s.createPriceLine=o=>{const l=cp(o);window.__PL.push({s,o,l});return l};return s};return ch}});}});
   const gz=()=>{const g=document.getElementById('gate');if(g&&!g.hidden)g.hidden=true};setInterval(gz,300);};
 
 const DENETLE=()=>{const R=[],vw=innerWidth,vh=innerHeight;const sel=e=>{let s=e.tagName.toLowerCase();if(e.id)s+='#'+e.id;else if(e.classList.length)s+='.'+[...e.classList].slice(0,2).join('.');const p=e.parentElement;return (p&&p.id!=='view'&&p.tagName!=='BODY'?(p.id?'#'+p.id:p.classList[0]?'.'+p.classList[0]:p.tagName.toLowerCase())+' > ':'')+s};
@@ -40,7 +40,7 @@ const DENETLE=()=>{const R=[],vw=innerWidth,vh=innerHeight;const sel=e=>{let s=e
     R.push({tur:a.svg||b.svg?'grafikte üst üste binen etiket':'üst üste binen yazı',ayrinti:`"${a.t}" [${sel(a.e)}] ↔ "${b.t}" [${sel(b.e)}] (${Math.round(w)}×${Math.round(h)}px, y≈${Math.round(a.y1)})`});say++;break}
   // 3) grafik: fiyat çizgisi etiketleri birbirine çok yakın, çizimler görünen alanın dışında
   if(document.getElementById('chart')&&!window.__CH)R.push({tur:'_grafik',ayrinti:'grafik nesnesi yakalanamadı'});
-  if(window.__CH&&document.getElementById('chart')&&document.getElementById('chart').offsetHeight){try{const ch=window.__CH;const PL=(window.__PL||[]).filter(x=>x.o.axisLabelVisible!==false);const pane=ch.panes?ch.panes()[0]:null;const H=pane&&pane.getHeight?pane.getHeight():document.getElementById('chart').offsetHeight;
+  if(window.__CH&&document.getElementById('chart')&&document.getElementById('chart').offsetHeight){try{const ch=window.__CH;const PL=(window.__PL||[]).map(x=>({...x,o:(x.l&&x.l.options)?x.l.options():x.o})).filter(x=>x.o.axisLabelVisible!==false&&(x.o.title||'').trim()!=='');const pane=ch.panes?ch.panes()[0]:null;const H=pane&&pane.getHeight?pane.getHeight():document.getElementById('chart').offsetHeight;
     const ys=PL.map(x=>({y:x.s.priceToCoordinate(x.o.price),t:x.o.title||String(x.o.price)})).filter(x=>x.y!=null&&x.y>=0&&x.y<=H).sort((a,b)=>a.y-b.y);
     for(let i=1;i<ys.length;i++)if(ys[i].y-ys[i-1].y<13)R.push({tur:'grafikte üst üste binen etiket',ayrinti:`fiyat etiketleri "${ys[i-1].t}" ve "${ys[i].t}" ${Math.round(ys[i].y-ys[i-1].y)}px arayla`});
     R.push({tur:'_grafik',ayrinti:`fiyat etiketi ${PL.length}, görünen ${ys.length}`});
