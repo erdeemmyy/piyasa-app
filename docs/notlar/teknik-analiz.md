@@ -1,5 +1,11 @@
 # Teknik analiz denetimi kolu (claude/project-thread-bqrvor)
 
+## Fincan/çanak çizimi yeniden (19 Ara, erdem: "İlk 3 ve DPZ kötü", "Dümdüz çanak çiz eğik hala", "Değmesin, trend öyleyse üstüne oturt", "son anda kırılım gibi olmasın")
+- `_fincan_yayi`: iki kenarın ortasına göre TEK SİMETRİK parabol (TrendSpider APP/SOFI/MSFT gibi), hiçbir mumu kesmez (genişlik 1-1,3 kat), dibi mumların en çok derinliğin %15'i altında.
+  Yay en geç son mumda/kırılım mumunda biter. Elenir: sağ taraf kenara dönmedi, 50 mumdan dar (haftalık 20, aylık 12), dip kenara çok yakın, V (alt üçte birde <%25 mum), çift dip, kulp derinliğin üçte birinden derin.
+- Kulp ayrı küçük yay (`_kulp_yayi`). Yeni bulucu `u_fincan` (sol kenar tepe ya da son haftaların direnç kutusu). Fincan yoksa `dip_trendi`: dipten çıkan, mumları kesmeyen yükselen destek çizgisi (CCL); `yukselen_trend` fiyat üstünde sürerken de 'destek' olarak çizilir.
+- 717 hissede (yerel veri): fincan 7 (önce 59), çanak 0. TrendSpider'ın gönderdiği APP/SOFI/NVDA/MSFT fincanlarını bizim veride o tarihlerde bulamıyoruz (açık iş).
+
 ## KAPSAM LİSTESİ (19 Ara, erdem: "Şunu hepsine uygula artık", "Grafikleri", "Bir daha eksik olmasın")
 KURAL: her yeni çizim türü baştan TÜM pazar ve zaman dilimlerine eklenir; Koordinatör görsel kontrolü her yayında bu tabloya göre bakar.
 Hepsi sınanmamış bilgi ("sınanmamış · bilgi" etiketi), al-sat kuralı değil. Alan adı = veri dosyası anahtarı.
