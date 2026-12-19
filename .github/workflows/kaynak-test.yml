@@ -20,3 +20,4 @@ jobs:
           for f in sorted(glob.glob('model/*.joblib')): m=joblib.load(f); print(' T yuklendi',f)
           " 2>&1 | tail -15
       - run: cd engine && python wl_data.py | tail -2 && python saglik.py indirme; echo " T cikis $?"
+# deneme 2
