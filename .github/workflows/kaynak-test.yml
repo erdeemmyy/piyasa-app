@@ -9,10 +9,14 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: pip install -q -r engine/requirements.txt
       - run: |
-          python -V
-          pip install -q yfinance pandas numpy requests && pip install -q openpyxl scipy joblib 'scikit-learn==1.9.1'
-          pip freeze | sed 's/^/ F /'
+          cd engine/piyasa_yonu/dip_tepe && python -W error::UserWarning -c "
+          import joblib,glob
+          for f in sorted(glob.glob('model/*.joblib')): m=joblib.load(f); print(' T yuklendi',f)
+          " 2>&1 | tail -15
+      - run: cd engine && python wl_data.py | tail -2 && python saglik.py indirme; echo " T cikis $?"
