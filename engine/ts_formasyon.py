@@ -18,10 +18,13 @@ CIZ = '#94A3B8'; YUK = '#16A34A'; ASA = '#DC2626'; KUTU = '#3A78C9'
 # 19 Ara (erdem: "Otomatik çizilen şeyler hepsi farklı renk olsun", "Trend ve 200 günlük"): her çizim türünün kendi rengi var; uygulamanın kendi
 # ortalamaları 200 g mor #A78BFA, 50 g amber #F59E0B, 20 g mavi #3B82F6 (docs/app.js, Tasarım). Ortalama çizimleri aynı ortalamanın rengini alır.
 # Kırılım/temas halkaları (yeşil/kırmızı işaret) sinyaldir, olduğu gibi kalır.
-TUR_RENK = {'trend': '#06B6D4', 'kama': '#EC4899', 'ucgen': '#84CC16', 'fincan': '#94A3B8', 'bayrak': '#F97316', 'tobo': '#B45309',
-            'bosluk': '#FDE047', 'bant': '#3A78C9', 'kutu': '#3A78C9', 'zirve': '#3A78C9', 'avwap': '#FACC15', 'evre': '#7DD3FC',
-            'bb': '#BEF264', 'sikisma': '#BEF264'}
-MA_RENK = {'200': '#A78BFA', '50': '#F59E0B', '20': '#3B82F6', '30': '#7DD3FC'}
+TUR_RENK = {'trend': '#0891B2', 'kama': '#DB2777', 'ucgen': '#65A30D', 'fincan': '#94A3B8', 'bayrak': '#808000', 'tobo': '#9A6324',
+            'bosluk': '#4338CA', 'bant': '#7C2D12', 'kutu': '#7C2D12', 'zirve': '#64748B', 'avwap': '#FACC15', 'evre': '#C026D3',
+            'bb': '#0891B2', 'sikisma': '#0891B2'}
+# Açık ve koyu zeminde okunur orta tonlar; yeşil/kırmızı (sinyal, mum) ve uygulamanın ortalama renkleri kullanılmaz. Aynı anda yalnız SEÇİLİ tek çizim
+# gösterilir (app.js tsCiz: i===sec); renk paylaşan çiftler kesik çizgiyle ayrılır: kutu (bant ile aynı fiyat aralığı türü), zirve, Bollinger/sıkışma (trend düz).
+KESIK = ('kutu', 'zirve', 'bb', 'sikisma')
+MA_RENK = {'200': '#A78BFA', '50': '#F59E0B', '20': '#3B82F6', '30': '#C026D3'}   # 30 hafta = Weinstein evre çizgisi (aynı çizgi, bilerek aynı renk)
 
 
 def _renk(r, c):
@@ -36,7 +39,8 @@ def _renk(r, c):
         return dict(c, lines=[dict(l, color=ma(l)) for l in c['lines']], kutular=[dict(k, color=ma(k)) for k in c['kutular']])
     col = TUR_RENK.get(tur)
     if col is None: return c
-    return dict(c, lines=[dict(l, color=col) for l in c['lines']], kutular=[dict(k, color=col) for k in c['kutular']])
+    return dict(c, lines=[dict(l, color=col, dashed=True) if tur in KESIK else dict(l, color=col) for l in c['lines']],
+                kutular=[dict(k, color=col) for k in c['kutular']])
 SON = 5          # kırılım / temas son kaç mumda aranır
 NOT = 'Sınanmamış formasyon taraması: bilgi amaçlıdır, AL önerisi değildir.'
 
