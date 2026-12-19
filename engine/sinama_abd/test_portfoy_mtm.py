@@ -11,16 +11,16 @@ def kayit(t,giris_t,giris_f,stop,cikis_t,cikis_f,cikis_an,giris_an='acilis',h1_t
                 cikis_t=cikis_t,cikis_f=cikis_f,cikis_an=cikis_an,sira=sira)
 def kap(fiyat): return {d:fiyat for d in G}
 
-def t1_ayni_gun_stop():
-    """ChatGPT örneği: açılış 100, stop 90, gün içi 89, kapanış 110 → ilk gün stoptan çıkış, özsermaye 1'in altında."""
+def t1_ayni_gun_stop(risk=0.01):
+    """ChatGPT örneği: açılış 100, stop 90, gün içi 89, kapanış 110 → ilk gün stoptan çıkış: özsermaye 1 − risk (%1 → 0,99; %2 → 0,98)."""
     O=np.full(10,100.0); H=O+15; L=np.r_[89.0,np.full(9,99.0)]; C=np.r_[110.0,np.full(9,110.0)]
     dd=pd.DataFrame(dict(Open=O,High=H,Low=L,Close=C),index=G); dd['EMA20']=100.0; dd['ATR']=2.0
     r=PM.yol(dict(gun=G[0]-pd.Timedelta(days=1),ref=99.0,stop=90.0,t1=130.0,t2=160.0),dd,10,1.0,True,acilis=True)
     assert r is not None and r[4]==G[0] and r[6]=='gun' and r[5]==90.0, r
     T=pd.DataFrame([kayit('A',r[0],r[1],90.0,r[4],r[5],r[6])])
-    cv,df,atl=PM.portfoy(T,lambda k:0.01,{'A':dict(zip(G,C))},0.0,False,None,G)
-    assert len(df)==1 and abs(cv.iloc[0]-0.99)<1e-12, (cv.iloc[0],len(df))
-    return 'aynı gün stop: ilk gün özsermaye %.4f (beklenen 0,9900)'%cv.iloc[0]
+    cv,df,atl=PM.portfoy(T,lambda k:risk,{'A':dict(zip(G,C))},0.0,False,None,G)
+    assert len(df)==1 and abs(cv.iloc[0]-(1-risk))<1e-12, (cv.iloc[0],len(df))
+    return 'aynı gün stop, risk %%%g: ilk gün özsermaye %.4f (beklenen %.4f)'%(risk*100,cv.iloc[0],1-risk)
 
 def t2_acilis_alimi_ayni_gun_cikis_nakdini_kullanmaz():
     """A tüm nakitle alınmış, 3. gün gün içinde çıkıyor; B aynı gün açılışta alınmak isteniyor → nakit yok, atlanır. B kapanışta alınırsa alınır."""
@@ -61,6 +61,23 @@ def t6_acilista_alinan_ayni_gun_yari_satis():
     assert len(df)==1 and abs(float(df[0]['kar'])-(0.1/100*(0.5*110+0.5*95)-0.1))<1e-15 and abs(cv.loc[G[2]]-(1+float(df[0]['kar'])))<1e-12
     return 'açılışta alınan pozisyonda aynı gün yarı satış ve çıkış işlendi'
 
+def t1b_ayni_gun_stop_yuzde2(): return t1_ayni_gun_stop(0.02)
+
+def t7_donem_sonu_acik():
+    """Veri süre dolmadan biterse işlem elenmez: son kapanışla açık döner."""
+    C=np.r_[np.full(5,100.0),np.full(5,104.0)]
+    dd=pd.DataFrame(dict(Open=C,High=C+1,Low=C-1,Close=C),index=G); dd['EMA20']=100.0; dd['ATR']=2.0
+    r=PM.yol(dict(gun=G[2],ref=100.0,stop=90.0,t1=130.0,t2=160.0),dd,60,1.0,False)
+    assert r is not None and r[7] is True and r[4]==G[-1] and r[5]==104.0, r
+    return 'dönem sonunda açık işlem son kapanışla (104) defterde kalıyor'
+
+def t8_kismi_alim():
+    """Kısmi alım: nakit yetmezse nakde sığan kadar alınır."""
+    A=kayit('A',G[1],100.0,80.0,G[6],100.0,'kapanis'); B=kayit('B',G[1],100.0,80.0,G[6],100.0,'kapanis',sira=1)
+    cv,df,atl=PM.portfoy(pd.DataFrame([A,B]),lambda k:0.16,{'A':kap(100.0),'B':kap(100.0)},0.0,False,None,G,maxpay=Dm(1),kismi=True)
+    assert atl==0 and len(df)==2 and abs(float(df[1]['tutar'])-0.2)<1e-12, (atl,[float(p['tutar']) for p in df])
+    return 'kısmi alım: ikinci alım kalan nakitle (0,2) yapıldı'
+
 if __name__=='__main__':
-    for f in (t1_ayni_gun_stop,t2_acilis_alimi_ayni_gun_cikis_nakdini_kullanmaz,t3_eszamanli_cikis,t4_yetersiz_nakit,t5_yari_satis_ve_cikis_ayni_gun,t6_acilista_alinan_ayni_gun_yari_satis):
+    for f in (t1_ayni_gun_stop,t1b_ayni_gun_stop_yuzde2,t7_donem_sonu_acik,t8_kismi_alim,t2_acilis_alimi_ayni_gun_cikis_nakdini_kullanmaz,t3_eszamanli_cikis,t4_yetersiz_nakit,t5_yari_satis_ve_cikis_ayni_gun,t6_acilista_alinan_ayni_gun_yari_satis):
         print('GEÇTİ', f.__name__, '·', f())

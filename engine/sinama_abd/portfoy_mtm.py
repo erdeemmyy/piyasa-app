@@ -1,4 +1,5 @@
-"""Motor-ABD sınaması 33 (ChatGPT denetimi issue #2, 19 Ara): portföy ölçümünün düzeltilmesi.
+"""Motor-ABD sınaması 33 (ChatGPT denetimi issue #2, 19 Ara): portföy ölçümünün düzeltilmesi. Sürüm 3 (yorum 7873205067): dönem sonunda açık işlemler
+elenmez (son kapanışla, defterde donem_sonu_acik), bono faizi önceki seansın ^IRX oranıyla, 2 ayda kısmi alım seçeneği, tarama fazları, kayıt sayımı.
 Eski ölçümler (odak_sinama.portfoy ve yerel çekirdekteki port): kapanışlar giriş sırasına göre işleniyordu (odak_sinama) ve özsermaye yalnız
 kapanışlarda güncelleniyordu (ikisi de) → açık pozisyonların ara düşüşü görünmüyor, en büyük düşüş küçük çıkıyor.
 Bu betik (sürüm 2, denetim yorumu 7872306014 sonrası): kronolojik günlük adım (SPY işlem günleri), gün içi sıra:
@@ -24,7 +25,8 @@ D0=Dm(0)
 def dm(x): return Dm(repr(float(x)))
 
 def yol(k,dd,n,tk,h1sat,acilis=False):
-    """Fiyat olayları: (giris_t, giris_f, h1_t, h1_f, cikis_t, cikis_f, cikis_an) ya da None; cikis_an ∈ acilis / gun / kapanis.
+    """Fiyat olayları: (giris_t, giris_f, h1_t, h1_f, cikis_t, cikis_f, cikis_an, acik) ya da None (giriş yapılamadı); cikis_an ∈ acilis / gun / kapanis;
+    acik=True: veri bitti, pozisyon dönem sonunda açık (son kapanışla).
     acilis=True: sinyalin ertesi günü açılıştan giriş (o gün de stop ve hedefler geçerli)."""
     g=k['ref']; st=k['stop']; t1=g+tk*(k['t1']-g); t2=g+tk*(k['t2']-g)
     i0=dd.index.searchsorted(pd.Timestamp(k['gun']),side='right'); O,H,L,C=dd.Open.values,dd.High.values,dd.Low.values,dd.Close.values
@@ -32,11 +34,11 @@ def yol(k,dd,n,tk,h1sat,acilis=False):
     if i0>=len(C): return None
     if acilis:
         e=O[i0]
-        if not (e>st) or e>=t1: return None
+        if not (e>st) or e>=t1: return None   # açılış stopun altında ya da 1. hedefin üstünde: girişte bilinir
         gt=ix[i0]
     else: e=g; gt=ix[i0-1]
     h1=None; son=i0+n; iz=False; uz=False; i=i0
-    def f(x,j,an): return (gt,e,h1[0] if h1 else None,h1[1] if h1 else None,ix[min(j,len(C)-1)],x,an)
+    def f(x,j,an,acik=False): return (gt,e,h1[0] if h1 else None,h1[1] if h1 else None,ix[min(j,len(C)-1)],x,an,acik)
     while i<min(son,len(C)):
         o,hh,l,c=O[i],H[i],L[i],C[i]
         if o<=st and not (acilis and i==i0): return f(o,i,'acilis')
@@ -53,9 +55,9 @@ def yol(k,dd,n,tk,h1sat,acilis=False):
             if iz: return f(cb,i-1,'kapanis')
             if cb>g and not uz: uz=True; st=max(st,g); son=i+n; continue
             return f(cb,i-1,'kapanis')
-    return None
+    return f(C[-1],len(C)-1,'kapanis',True)   # veri bitti: dönem sonunda açık, son kapanışla değerlenir (gelecek bilgisiyle elenmez)
 
-def portfoy(T_,riskf,kapan,maliyet=0.002,nakit=False,irx=None,gunler=None,maxpay=Dm('0.5')):
+def portfoy(T_,riskf,kapan,maliyet=0.002,nakit=False,irx=None,gunler=None,maxpay=Dm('0.5'),kismi=False,say=None):
     """T_: seçilmiş işlemler + olaylar (giris_an: acilis/kapanis, cikis_an). kapan: t -> {tarih: kapanış}.
     Dönüş: (günlük özsermaye float Serisi, defter listesi, atlanan sayısı). Gün içi sıra modül açıklamasında."""
     mh=dm(maliyet)/2; cash=Dm(1); acik=[]; curve={}; defter=[]; atl=0; eq_dun=Dm(1)
@@ -63,12 +65,18 @@ def portfoy(T_,riskf,kapan,maliyet=0.002,nakit=False,irx=None,gunler=None,maxpay
     def al(k,d,eq):
         nonlocal cash,atl
         e=dm(k['giris_f']); rp=(e-dm(k['stop']))/e
-        if rp<=0: return
+        if rp<=0:
+            if say is not None: say['rp<=0']=say.get('rp<=0',0)+1
+            return
         pos=min(dm(riskf(k))*eq/rp,maxpay*eq); m=pos*mh
-        if pos+m>cash: atl+=1; return
+        if pos+m>cash:
+            if kismi and cash>Dm('0.01')*eq:   # nakde sığan kısmi alım (en az özsermayenin %1'i)
+                pos=cash/(1+mh); m=pos*mh
+                if say is not None: say['kismi']=say.get('kismi',0)+1
+            else: atl+=1; return
         cash-=pos+m
         acik.append(dict(t=k['t'],gun=k['gun'],kaynak=k['kaynak'],giris_t=d,giris_an=k['giris_an'],giris_f=k['giris_f'],stop=k['stop'],adet=pos/e,tutar=pos+m,
-                         h1_t=k['h1_t'],h1_f=k['h1_f'],h1ok=False,cikis_t=k['cikis_t'],cikis_f=k['cikis_f'],cikis_an=k['cikis_an'],gelir=D0,son=e))
+                         h1_t=k['h1_t'],h1_f=k['h1_f'],h1ok=False,cikis_t=k['cikis_t'],cikis_f=k['cikis_f'],cikis_an=k['cikis_an'],acik=bool(k.get('acik',False)),gelir=D0,son=e))
     def sat(p,fiyat,q):
         nonlocal cash
         tut=q*dm(fiyat); m=tut*mh; cash+=tut-m; p['gelir']+=tut-m; p['adet']-=q
@@ -158,7 +166,11 @@ def olay(args):
         for k in R:
             for ad,(n,tk,h,ac) in secs.items():
                 r=yol(k,dd,n,tk,h,ac)
-                if r: out.append(dict(rid=k['rid'],sec=ad,giris_t=r[0],giris_f=r[1],h1_t=r[2],h1_f=r[3],cikis_t=r[4],cikis_f=r[5],cikis_an=r[6],giris_an='acilis' if ac else 'kapanis'))
+                if r: out.append(dict(rid=k['rid'],sec=ad,giris_t=r[0],giris_f=r[1],h1_t=r[2],h1_f=r[3],cikis_t=r[4],cikis_f=r[5],cikis_an=r[6],acik=r[7],giris_an='acilis' if ac else 'kapanis'))
+                else:
+                    i0=dd.index.searchsorted(pd.Timestamp(k['gun']),side='right')
+                    nd='sinyal verinin son günü' if i0>=len(dd) else ('açılış stopun altında' if dd.Open.values[i0]<=k['stop'] else 'açılış 1. hedefin üstünde')
+                    out.append(dict(rid=k['rid'],sec=ad,neden=nd))
     except Exception as ex: print('hata',t,type(ex).__name__,ex)
     return out
 
@@ -177,52 +189,61 @@ if __name__=='__main__':
     X['sm']=[GR[grp[t]].get(g,np.nan) if grp.get(t) else np.nan for t,g in zip(X.t,X.gun)]
     print('rs dolu',X.rs.notna().mean().round(3),'sm dolu',X.sm.notna().mean().round(3),'sic',len(sic))
     r2h=lambda k:0.01; r2a=lambda k:0.02 if k['dur']=='normal' else 0.01
-    TR=X[X.score!=-3]
-    S={}  # ad -> (liste, seçim, çıkış, giriş açılış mı, maliyet, bono)
-    def ad_(L,kural,ac,nk,mal): return f"{L} {kural} · {'açılış' if ac else 'kapanış'} · bono {'var' if nk else 'yok'} · maliyet %{str(mal*100).rstrip('0').rstrip('.').replace('.',',')}"
-    KUR={'2a':(('canlı',sec_ay(X),(60,1.5,False)),('aday',sec_ay(TR),(60,1.5,False))),
-         '2h':(('canlı',sec_hafta(X),(10,1.0,True)),('aday',sec_hafta(TR),(20,2.0,True)))}
-    for L,kl in KUR.items():
+    # tarama fazları (istek 2): faz 0 = canli_havuz.csv.gz, faz 1/2 = portfoy_faz.py çıktıları (varsa)
+    HV={0:X}
+    for fz in (1,2):
+        fn=os.path.join(HERE,f'canli_havuz_f{fz}.csv.gz')
+        if os.path.exists(fn):
+            Y=pd.read_csv(fn,parse_dates=['gun']); Y=Y[Y.t.isin(D.keys())].reset_index(drop=True); Y['rid']=Y.index+fz*10**6; HV[fz]=Y
+    S={}  # ad -> (liste, seçim, çıkış, açılış mı, maliyet, bono, kısmi, irx gecikmeli mi)
+    def ad_(L,kural,ac,nk,mal,ek=''): return f"{L} {kural} · {'açılış' if ac else 'kapanış'} · bono {'var' if nk else 'yok'} · maliyet %{str(mal*100).rstrip('0').rstrip('.').replace('.',',')}{ek}"
+    def kur(Xf):
+        TR=Xf[Xf.score!=-3]
+        return {'2a':(('canlı',sec_ay(Xf),(60,1.5,False)),('aday',sec_ay(TR),(60,1.5,False))),
+                '2h':(('canlı',sec_hafta(Xf),(10,1.0,True)),('aday',sec_hafta(TR),(20,2.0,True)))}
+    K0=kur(X)
+    for L,kl in K0.items():
         for kural,Y,cik in kl:
             for ac in (False,True):
                 for nk in (False,True):
-                    for mal in (0.002,0.005): S[ad_(L,kural,ac,nk,mal)]=(L,Y,cik,ac,mal,nk)
-    for L,sel,cik in (('2a',sec_ay,(60,1.5,False)),('2h',sec_hafta,(10,1.0,True))):   # göreli güç / sektör momentumu: canlı · açılış · bono yok · %0,2 ile karşılaştırılır
-        for ek,Y in ((' göreli güç sırası',sel(X,key='rs')),(' göreli güç > SPY',sel(X[X.rs>0])),(' sektör momentumu üst yarı',sel(X[X.sm>=0.5])),
-                     (' sektör momentumu sırası',sel(X.assign(smk=X.sm.fillna(0)*100+X.hk/100),key='smk'))):
-            S[ad_(L,'canlı +'+ek,True,False,0.002)]=(L,Y,cik,True,0.002,False)
-    cks={f'{n}_{tk}_{int(h)}_{int(ac)}':(n,tk,h,ac) for (_,_,(n,tk,h),ac,_,_) in S.values()}
-    gerek=set().union(*[set(v[1].rid) for v in S.values()]); Z=X[X.rid.isin(gerek)]
+                    for mal in (0.002,0.005): S[ad_(L,kural,ac,nk,mal)]=(L,Y,cik,ac,mal,nk,False,True)
+            for mal in (0.002,0.005): S[ad_(L,kural,True,True,mal,' · kısmi alım')]=(L,Y,cik,True,mal,True,True,True)
+            S[ad_(L,kural,True,True,0.002,' · ^IRX aynı gün')]=(L,Y,cik,True,0.002,True,False,False)
+    for fz in [f for f in HV if f]:
+        for L,kl in kur(HV[fz]).items():
+            for kural,Y,cik in kl:
+                for mal in (0.002,0.005): S[ad_(L,kural,True,True,mal,f' · faz {fz}')]=(L,Y,cik,True,mal,True,False,True)
+    cks={f'{n}_{tk}_{int(h)}_{int(ac)}':(n,tk,h,ac) for (_,_,(n,tk,h),ac,*_) in S.values()}
+    gerek=set().union(*[set(v[1].rid) for v in S.values()]); Z=pd.concat(HV.values()); Z=Z[Z.rid.isin(gerek)]
     G={t:g.to_dict('records') for t,g in Z.groupby('t')}
     with cf.ProcessPoolExecutor() as ex: ol=[r for L_ in ex.map(olay,[(t,D[t],G[t],cks) for t in G],chunksize=2) for r in L_]
-    OL=pd.DataFrame(ol); print('olay',len(OL),'sn',round(time.time()-t0))
-    hk=pd.read_csv(os.path.join(HERE,'hedge_veri.csv.gz'),parse_dates=['Date']).set_index('Date')['^IRX'].dropna()
-    irx=hk.reindex(gunler).ffill().to_dict(); kapan={t:D[t].Close.to_dict() for t in G}
-    out=dict(tarih=str(pd.Timestamp.today().date()),surum=2,havuz=int(len(X)),aciklama=__doc__.split('\n')[0]); egri={}; deft={}
-    for ad,(L,Y,cik,ac,mal,nk) in S.items():
+    OL=pd.DataFrame(ol); OK=OL[OL.neden.isna()] if 'neden' in OL else OL; print('olay',len(OL),'giriş yok',int(OL.neden.notna().sum()) if 'neden' in OL else 0,'sn',round(time.time()-t0))
+    hk=pd.read_csv(os.path.join(HERE,'hedge_veri.csv.gz'),parse_dates=['Date']).set_index('Date')['^IRX'].dropna().reindex(gunler).ffill()
+    IRX={True:hk.shift(1).to_dict(),False:hk.to_dict()}   # True: önceki seansın oranı (varsayılan, istek 5)
+    kapan={t:D[t].Close.to_dict() for t in G}
+    out=dict(tarih=str(pd.Timestamp.today().date()),surum=3,havuz=int(len(X)),fazlar=sorted(HV),aciklama=__doc__.split('\n')[0]); egri={}; deft={}; SAY={}
+    for ad,(L,Y,cik,ac,mal,nk,ks,gec) in S.items():
         key=f'{cik[0]}_{cik[1]}_{int(cik[2])}_{int(ac)}'
-        T_=Y.merge(OL[OL.sec==key].drop(columns='sec'),on='rid'); T_['sira']=T_.groupby('gun').cumcount()
-        cv,df,atl=portfoy(T_,r2a if L=='2a' else r2h,kapan,mal,nk,irx,gunler); egri[ad]=cv; deft[ad]=df
-        print(ad,len(T_),len(df),atl,ist(cv))
-        out[ad]=dict(liste=L,islem=int(len(df)),atlanan=int(atl),secilen=int(len(Y)),**rap(cv))
+        T_=Y.merge(OK[OK.sec==key].drop(columns=[c for c in ('sec','neden') if c in OK]),on='rid'); T_['sira']=T_.groupby('gun').cumcount()
+        say={}; cv,df,atl=portfoy(T_,r2a if L=='2a' else r2h,kapan,mal,nk,IRX[gec],gunler,kismi=ks,say=say); egri[ad]=cv; deft[ad]=df
+        nd=OL[(OL.sec==key)&OL.rid.isin(Y.rid)].neden.value_counts().to_dict() if 'neden' in OL else {}
+        SAY[ad]=dict(secilen=int(len(Y)),giris_yok=nd,olayli=int(len(T_)),kapanan=int(sum(not p['acik'] for p in df)),donem_sonu_acik=int(sum(p['acik'] for p in df)),
+                     nakit_reddi=int(atl),**{k:int(v) for k,v in say.items()})
+        SAY[ad]['aciklanamayan']=SAY[ad]['secilen']-sum(nd.values())-len(df)-atl-say.get('rp<=0',0)
+        print(ad,SAY[ad],ist(cv))
+        out[ad]=dict(liste=L,islem=int(len(df)),atlanan=int(atl),secilen=int(len(Y)),sayim=SAY[ad],**rap(cv))
     sp=spy.Close[spy.index>=min(c.index[0] for c in egri.values())]; sp=sp/sp.iloc[0]; SPYAD='SPY toplam getiri (temettü dahil)'
     def tfark(a,b):
         m=pd.concat([aylik(a),aylik(b)],axis=1,sort=True).dropna(); return nwt(m.iloc[:,0]-m.iloc[:,1])
     for ad in list(S):
         out[ad]['nw_t_spy_karsi']=tfark(egri[ad],sp)
         if ' aday · ' in ad: out[ad]['nw_t_canliya_karsi_ayni_kosul']=tfark(egri[ad],egri[ad.replace(' aday · ',' canlı · ')])
-        if 'canlı +' in ad: out[ad]['nw_t_canliya_karsi_ayni_kosul']=tfark(egri[ad],egri[ad_(out[ad]['liste'],'canlı',True,False,0.002)])
-    for L in ('2a','2h'):
-        for kural in ('canlı','aday'):
-            for ac in (False,True):
-                ad=ad_(L,kural,ac,False,0.002); e=eski_egri(deft[ad],egri[ad].index[0])
-                out[ad]['eski_olcum_yalniz_kapanis']=dict(tum=ist(e),A_1993_2009=ist(e,'1993-01-01','2009-12-31'),B_2010_2026=ist(e,'2010-01-01','2026-12-31'))
     egri[SPYAD]=sp; out[SPYAD]=rap(sp)
     pd.DataFrame(egri).to_csv(os.path.join(HERE,'mtm_ozsermaye.csv.gz'),float_format='%.6f')
     q=lambda x:str(x.quantize(Dm('0.000001'))) if isinstance(x,Dm) else x
     rows=[dict(secenek=ad,t=p['t'],sinyal=p['gun'].date(),kaynak=p['kaynak'],giris_an=p['giris_an'],giris_t=p['giris_t'].date(),giris_f=round(p['giris_f'],4),stop=round(p['stop'],4),
                yari_satis_t=p['h1_t'].date() if p['h1_t'] is not None else None,yari_satis_f=round(p['h1_f'],4) if p['h1_f'] else None,
-               cikis_an=p['cikis_an'],cikis_t=p['cikis_t'].date(),cikis_f=round(p['cikis_f'],4),tutar=q(p['tutar']),gelir=q(p['gelir']),kar=q(p['kar']))
+               cikis_an=p['cikis_an'],cikis_t=p['cikis_t'].date(),cikis_f=round(p['cikis_f'],4),donem_sonu_acik=p['acik'],tutar=q(p['tutar']),gelir=q(p['gelir']),kar=q(p['kar']))
           for ad in S for p in deft[ad]]
     pd.DataFrame(rows).to_csv(os.path.join(HERE,'mtm_defter.csv.gz'),index=False)
     out['sure_sn']=round(time.time()-t0)
