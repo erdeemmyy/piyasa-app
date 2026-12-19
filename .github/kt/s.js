@@ -1,26 +1,14 @@
 const pw=require('playwright');const fs=require('fs');fs.mkdirSync('../kv/ss',{recursive:true});
-const T='ALB';
-async function ctx(b,mod){const c=await b.newContext({...pw.devices['iPhone 13'],serviceWorkers:'block',deviceScaleFactor:2});
-await c.addInitScript(([mod,T])=>{localStorage.setItem('mkt','"abd"');localStorage.setItem('lang','"tr"');localStorage.setItem('mod',JSON.stringify(mod));localStorage.setItem('q',JSON.stringify(T));localStorage.setItem('dwT',JSON.stringify(T));localStorage.setItem('dwAlgo','true');setInterval(()=>{const g=document.getElementById('gate');if(g&&!g.hidden)g.hidden=true},300)},[mod,T]);
-await c.addInitScript(fs.readFileSync('hook.js','utf8'));return c}
-const metin=p=>p.evaluate(()=>document.getElementById('view').innerText);
-const ozet=(ad,s)=>{const L=s.split('\n').filter(x=>/ALMA|AL\b|TUT|İZLE|Bekle|Genel görünüm|Giriş|Stop|ALGORİTMA|kapanışta/i.test(x)).slice(0,25);console.log(' A '+ad+' ALMA_var='+/\bALMA\b/.test(s)+' | '+L.join(' ¦ ').slice(0,1500))};
+const CASES=[['abd','CCL','d','223_ccl_gunluk'],['abd','CCL','w','223_ccl_haftalik'],['bist','KRPLS.IS','d','223_bist_krpls'],['kripto','GOMINING-USD','d','223_kripto_gomining']];
 (async()=>{const b=await pw.webkit.launch();const errs=[];
-let c=await ctx(b,'uzman');let p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
-await p.goto('https://erdeemmyy.github.io/piyasa-app/?v='+Date.now());await p.waitForTimeout(8000);
-console.log(' A APPV',await p.evaluate(()=>APPV),'built',await p.evaluate(()=>S.built));
-console.log(' A takip',JSON.stringify(await p.evaluate(T=>{const o={};for(const k of Object.keys(S)){const v=S[k];if(k.startsWith('takip')&&v){try{const s=JSON.stringify(v);const i=s.indexOf('"t":"'+T+'"');if(i>=0)o[k]=s.slice(Math.max(0,i-200),i+400)}catch(e){}}}return o},T)).slice(0,1500));
-await p.evaluate(()=>{const q=document.getElementById('q');if(q){q.dispatchEvent(new Event('input'));}});await p.waitForTimeout(1500);
-await p.evaluate(()=>{const s=document.getElementById('sres');if(s)s.scrollIntoView()});await p.waitForTimeout(800);
-ozet('arama',await p.evaluate(()=>(document.getElementById('sres')||{}).innerText||''));await p.screenshot({path:'../kv/ss/224_alb_arama.jpg',type:'jpeg',quality:72});
-await p.evaluate(T=>openStock(T),T);await p.waitForTimeout(6000);
-ozet('hisse',await metin(p));await p.screenshot({path:'../kv/ss/224_alb_hisse.jpg',type:'jpeg',quality:72});
-const var_=await p.evaluate(()=>{const e=[...document.querySelectorAll('#view *')].find(x=>x.children.length<4&&/Diğer vadelerde/.test(x.textContent));if(!e)return false;e.scrollIntoView();document.getElementById('view').scrollTop-=60;return true});await p.waitForTimeout(1000);
-console.log(' A diger_vadeler',var_);await p.screenshot({path:'../kv/ss/224_alb_diger_vadeler.jpg',type:'jpeg',quality:72});
-await p.evaluate(()=>go('draw'));await p.waitForTimeout(6000);
-const dn=await p.evaluate(()=>(document.getElementById('dwnow')||{}).innerText||'');ozet('cizim',dn);
-await p.evaluate(()=>{const e=document.getElementById('dwnow');if(e){e.scrollIntoView();document.getElementById('view').scrollTop-=120}});await p.waitForTimeout(800);
-await p.screenshot({path:'../kv/ss/224_alb_cizim_algoritma.jpg',type:'jpeg',quality:72});await c.close();
-c=await ctx(b,'basit');p=await c.newPage();p.on('pageerror',e=>errs.push('basit:'+e.message));await p.goto('https://erdeemmyy.github.io/piyasa-app/?v='+Date.now());await p.waitForTimeout(8000);
-await p.evaluate(T=>openStock(T),T);await p.waitForTimeout(6000);ozet('basit',await metin(p));await p.screenshot({path:'../kv/ss/224_alb_basit.jpg',type:'jpeg',quality:72});
+for(const [mk,T,tf,ad] of CASES){const c=await b.newContext({...pw.devices['iPhone 13'],serviceWorkers:'block',deviceScaleFactor:2});
+await c.addInitScript(mk=>{localStorage.setItem('mkt',JSON.stringify(mk));localStorage.setItem('lang','"tr"');localStorage.setItem('mod','"uzman"');setInterval(()=>{const g=document.getElementById('gate');if(g&&!g.hidden)g.hidden=true},300)},mk);
+await c.addInitScript(fs.readFileSync('hook.js','utf8'));
+const p=await c.newPage();p.on('pageerror',e=>errs.push(ad+':'+e.message));await p.goto('https://erdeemmyy.github.io/piyasa-app/?v='+Date.now());await p.waitForTimeout(8000);
+if(ad.endsWith('gunluk'))console.log(' A APPV',await p.evaluate(()=>APPV),'built',await p.evaluate(()=>S.built));
+await p.evaluate(T=>openStock(T),T);await p.waitForTimeout(6000);if(tf!=='d'){await p.evaluate(tf=>setTF(tf),tf);await p.waitForTimeout(4000)}
+await p.evaluate(()=>{const c=document.getElementById('chart'),v=document.getElementById('view');const r=c.getBoundingClientRect(),vr=v.getBoundingClientRect();v.scrollTop+=r.top-vr.top-90});await p.waitForTimeout(1500);
+const d=await p.evaluate(tf=>{const ts=detail&&detail.ts;const L=ts?(ts.liste||ts):[];return {n:L.length,f:(Array.isArray(L)?L:[]).map(x=>[x.ad||x.name||x.tur,x.tur,[...new Set(((x.cizim||{}).lines||[]).map(l=>l.color+(l.dashed||l.style?'~':'')))].join(','),[...new Set(((x.cizim||{}).kutular||[]).map(l=>l.color))].join(',')]),svg:[...document.querySelectorAll('#chart svg text')].map(t=>t.textContent).slice(0,10),lg:[...document.querySelectorAll('#chart .malg i, .malg i')].map(i=>i.style.background).slice(0,4)}},tf);
+console.log(' A',ad,JSON.stringify(d).slice(0,1800));
+await p.screenshot({path:`../kv/ss/${ad}.jpg`,type:'jpeg',quality:72});await c.close()}
 console.log(' A errs',JSON.stringify(errs.slice(0,5)));await b.close()})();
