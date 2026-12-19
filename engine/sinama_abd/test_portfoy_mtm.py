@@ -99,7 +99,7 @@ def t10_risk_tavani():
     cv,df,atl=PM.portfoy(pd.DataFrame([A,B,C]),lambda k:0.04,{'A':kap(100.0),'B':kap(100.0),'C':kap(100.0)},0.0,False,None,G,maxpay=Dm(1),risk_tavan=0.05,say=say)
     tut=sorted(float(p['tutar']) for p in df)
     assert len(df)==2 and abs(tut[0]-0.1)<1e-12 and abs(tut[1]-0.4)<1e-12 and say.get('risk_kisma')==1 and say.get('risk_red')==1, (tut,say)
-    return 'risk tavanı: ikinci alım 0,1'e küçüldü (beklenen 0,1), üçüncü alınmadı'
+    return 'risk tavanı: ikinci alım 0,1 tutara küçüldü (beklenen 0,1), üçüncü alınmadı'
 
 def t11_oynaklik_hedefi_ileri_bakmaz():
     """Oynaklık çarpanı gün d'de yalnız d'den önceki özsermayeden hesaplanır: dalgalı fiyat, pencere 3; her gün çarpan yeniden hesaplanıp karşılaştırılır."""

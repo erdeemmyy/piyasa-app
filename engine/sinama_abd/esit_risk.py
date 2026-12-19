@@ -14,7 +14,6 @@ Soru: risk eşitlenince 20 gün × 2 kat hedef, yayındaki 10 gün × 1 kat hede
 Ek ölçüm: açılış boşluğunda başlangıç stopunun altında kapanan işlemler (sayı, pay, stopu aşan zarar R cinsinden ve özsermaye yüzdesi olarak).
 Çıktılar: sonuc_esit_risk.json, esit_risk_ozsermaye.csv.gz, esit_risk_bosluk.csv.gz (stopu aşan boşluk işlemleri)."""
 import os, sys, json, time, hashlib, concurrent.futures as cf, warnings; warnings.filterwarnings('ignore')
-from decimal import Decimal as Dm
 import numpy as np, pandas as pd
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.path.insert(0,os.path.dirname(HERE))
 import portfoy_mtm as PM
