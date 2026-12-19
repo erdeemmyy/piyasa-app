@@ -147,6 +147,7 @@ function sonucHTML(x,pz){const o=hesap(x,pz);lastO=o;const P=PJ,pb=PB[pz],sv=(SU
   o.not.forEach(n=>h+=`<div class="note" style="color:var(--o)">${es(n)}</div>`);
   const k2=(P.profil||{}).kaldirac_2x;
   h+=`<div class="note">${L(`Yılda bir (Ocak) payları yeniden ${pay.map(([,v])=>'%'+nf(v,0)).join(' / ')} oranına getir. Hisseler Uzun vade listesinden; biri listeden çıkarsa sat, yerine listedeki sıradakini al. Kaldıraçlı (2x/3x) ETF eklenmez${k2?`: 2x S&P geçmişte ${yz(k2.en_buyuk_dusus,0)} düştü`:''}.`,`Once a year (January) bring the shares back to ${pay.map(([,v])=>nf(v,0)+'%').join(' / ')}. Stocks come from the long-term list; if one leaves the list, sell it and buy the next one. No leveraged (2x/3x) ETFs${k2?`: 2x S&P fell ${nf(-k2.en_buyuk_dusus,0)}% in the past`:''}.`)}</div>`;
+  h+=bostaHTML();
   if(new Date().getMonth()===0)h+=`<div class="card" style="border-color:var(--o)"><span style="color:var(--o)">${L('Ocak: yıllık dengeleme zamanı.','January: time for the yearly rebalance.')}</span></div>`;
   if(o.kalemler.some(k=>k.g==='hisse'&&k.nBin))h+=`<button class="btn" id="pa_ekle">${L('Hisseleri Portföyüme ekle','Add stocks to my portfolio')}</button>`;
   return h+`<p class="note" style="text-align:center">${L('Bu bir hesaptır, yatırım tavsiyesi değildir.','This is a calculation, not investment advice.')}</p>`}
@@ -292,9 +293,12 @@ function modSonucHTML(x){const P=PJ,M=P.modlar,[ad]=MODAD[x.mod]||[x.mod];
     h+=`</div>`});
   o.not.forEach(n=>h+=`<div class="note" style="color:var(--o)">${es(n)}</div>`);
   h+=`<div class="note">${L(`Yılda bir (Ocak) payları yeniden ${agr(w)} oranına getir. Hisseler Uzun vade listelerinden; biri listeden çıkarsa sat, yerine listedeki sıradakini al. Kaldıraçlı (2x/3x) ETF eklenmez.`,`Once a year (January) rebalance to ${agr(w)}. Stocks come from the long-term lists. No leveraged ETFs.`)}</div>`;
+  h+=bostaHTML();
   if(new Date().getMonth()===0)h+=`<div class="card" style="border-color:var(--o)"><span style="color:var(--o)">${L('Ocak: yıllık dengeleme zamanı.','January: time for the yearly rebalance.')}</span></div>`;
   if(o.kalemler.some(k=>(k.g==='abd'||k.g==='bist')&&k.nBin&&k.t&&k.t!=='IEF'))h+=`<button class="btn" id="pa_ekle">${L('Hisseleri Portföyüme ekle','Add stocks to my portfolio')}</button>`;
   return h+`<p class="note" style="text-align:center">${L('Bu bir hesaptır, yatırım tavsiyesi değildir.','This is a calculation, not investment advice.')}</p>`}
+// Boştaki işlem parası (erdem onayı 19 Ara 10:36 TR; Motor ABD sınaması 1993–2026, 2 aylık kural, kaba portföy hesabı: hazine bonosunda yıllık %29,8 → %30,7, en büyük düşüş −%26,3 → −%25,8).
+const bostaHTML=()=>`<div class="note">${L('İşlem için ayırıp boşta beklettiğin parayı para piyasası fonunda ya da hazine bonosunda tut (₺ için para piyasası fonu ya da mevduat). 1993–2026 sınamasında 2 aylık kurala yıllık yaklaşık 0,9 puan ekledi, en büyük düşüşü −%26,3’ten −%25,8’e indirdi.','Keep cash set aside for trades in a money market fund or T-bills (in ₺: a money market fund or deposit). In the 1993–2026 test it added about 0.9 points a year to the 2-month rule and cut the max drawdown from −26.3% to −25.8%.')}</div>`;
 let lastO=null;
 window.paHTML=function(){
   const a=pzlar();let h=`<h2>${L('Para planı','Money plan')} <small>${L('hesap telefonda yapılır','calculated on this phone')}</small></h2>`;
