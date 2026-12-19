@@ -14,7 +14,8 @@ Her gece analizinden sonra (run_all.sh, paper.py'den sonra) çalışır. Kural D
 5) Sanal hesaplar (paper.json) özetinden değer ve getiri.
 Uyarı şartı: canlı sonuçta n >= CANLI_N ve iid p < UYARI_P (kaba); 6 ay yeniden sınamada n >= UYARI_N ve tarihsel 6 aylık pencerelerin < %5'i daha kötü. Mesaj metinleri hazır yazılır (mesaj_gunluk, mesaj_haftalik); bildirim zamanlanmış
 görev tarafından Koordinatör'e iletilir. Ölçüler R (risk birimi) ve % getiridir; para tutarı hesaplanmaz.
-Takip R'si maliyetsizdir (gerçek fiyatlarla, takip.py kuralı); sınama R'si %0,2 maliyetlidir: karşılaştırma bu kadar kabadır, mesajda yazılır.
+Takip R'si maliyetsizdir (gerçek fiyatlarla, takip.py kuralı); sınama R'si %0,2 maliyetlidir. Karşılaştırmada canlı R'den de aynı
+maliyet düşülür (r_net, denetim D07); maliyetsiz canlı R yanında gösterilir. Açık işlemlerin anlık R'si maliyetsizdir.
 
 Çalıştırma: python izleme.py YYYY-AA-GG"""
 import json, os, sys, tempfile, datetime as dt
@@ -88,6 +89,18 @@ def yuzde(k):
     return round(100 * r, 2)
 
 
+MALIYET_GD = 0.002   # sınamalarla aynı gidiş-dönüş maliyet (%0,2)
+
+
+def r_net(k):
+    """Takip R'si maliyetsizdir; sınamayla aynı ölçü için %0,2 gidiş-dönüş maliyeti R biriminden düşülür:
+    maliyet_R = 0,002 × giriş / |giriş − stop|. Stop ya da giriş geçersizse None (kaba ölçü, para hesabı değil)."""
+    R, g, st = sayi(k.get('R')), sayi(k.get('giris')), sayi(k.get('stop'))
+    if R is None or g is None or st is None or g <= 0 or abs(g - st) <= 0:
+        return None
+    return round(R - MALIYET_GD * g / abs(g - st), 3)
+
+
 def bootstrap_p(gozlem, orneklem, n, tekrar=5000, tohum=7):
     """Beklenti örnekleminden n'lik rastgele ortalamaların gözlenenden küçük ya da eşit çıkma oranı (tek yönlü, kötüleşme)."""
     x = np.asarray(orneklem, float)
@@ -131,7 +144,7 @@ def kapananlar(kay, onceki, CUT):
         if ilk and str(k.get('cikis_t') or '') < CUT:   # ilk çalışmada geçmiş kapanışlar rapora dökülmez
             continue
         yeni.append(dict(w=k['w'], t=k['t'], tip=k.get('tip'), side=k.get('side'), odak=bool(k.get('odak')), giris_t=k.get('giris_t'), giris=k.get('giris'),
-                         cikis_t=k.get('cikis_t'), cikis=k.get('cikis'), yuzde=yuzde(k), R=round(float(k['R']), 2), neden=NEDEN.get(k.get('durum'), k.get('durum')),
+                         cikis_t=k.get('cikis_t'), cikis=k.get('cikis'), yuzde=yuzde(k), R=round(float(k['R']), 2), R_net=r_net(k), neden=NEDEN.get(k.get('durum'), k.get('durum')),
                          kural=str(k.get('acildi', '')) >= KURAL_T.get(k['w'], '9999')))
     return yeni, sorted(rap)
 
@@ -148,7 +161,8 @@ def kurulum_canli(kay, B):
         satir = {}
         for tip in TIPLER + ('hepsi',):
             grup = [k for k in yeni if tip == 'hepsi' or k.get('tip') == tip]
-            kap = [float(k['R']) for k in grup if k.get('R') is not None]
+            kap_brut = [float(k['R']) for k in grup if k.get('R') is not None]
+            kap = [r for r in (r_net(k) for k in grup if k.get('R') is not None) if r is not None]   # sınamayla aynı: %0,2 maliyetli
             acik = [sayi(k.get('anlik')) for k in grup if k.get('R') is None]
             acik = [a for a in acik if a is not None]
             if tip == 'hepsi':
@@ -158,6 +172,7 @@ def kurulum_canli(kay, B):
             else:
                 bek = ((B.get(w) or {}).get('tip') or {}).get(tip)
             o = ozet_R(kap)
+            o['ort_R_brut'] = round(float(np.mean(kap_brut)), 3) if kap_brut else None
             o.update(acik=len(acik), acik_ort_R=round(float(np.mean(acik)), 3) if acik else None,
                      bek_ort_R=(bek or {}).get('ort_R'), bek_kazanan=(bek or {}).get('kazanan'), bek_n=(bek or {}).get('n'))
             o['p'] = bootstrap_p(o['ort_R'], (bek or {}).get('R') or [], o['n']) if o['n'] else None
@@ -301,14 +316,14 @@ def mesaj_gunluk(kap, uyarilar, CUT):
         s.append(f'{W_AD[w]}:')
         for k in L:
             s.append(f"- {k['t']} ({TIP_AD.get(k['tip'], k['tip'])}): {k['giris_t']} {f(sayi(k['giris']))} → {k['cikis_t']} {f(sayi(k['cikis']))}, "
-                     f"%{f(k['yuzde'], 1)}, {f(k['R'])}R, {k['neden']}" + ('' if k['kural'] else ' (önceki kuralla açılmıştı)'))
+                     f"%{f(k['yuzde'], 1)}, {f(k['R'])}R (maliyetli {f(k.get('R_net'))}R), {k['neden']}" + ('' if k['kural'] else ' (önceki kuralla açılmıştı)'))
     if uyarilar:
         s.append('UYARI: ' + ' · '.join(uyarilar))
     return '\n'.join(s)
 
 
 def mesaj_haftalik(K, Y, U, S, sb, CUT):
-    s = [f'Haftalık algoritma raporu ({CUT}). R = risk birimi; takip R maliyetsiz, sınama R %0,2 maliyetli (kaba karşılaştırma).', '',
+    s = [f'Haftalık algoritma raporu ({CUT}). R = risk birimi. Canlı ve sınama R\'si ikisi de %0,2 gidiş-dönüş maliyetli; maliyetsiz canlı R parantezde.', '',
          'Kurulumlar, canlı kural yürürlüğe girdiğinden beri (kapanan; açık):']
     for w in W_AD:
         s.append(f"{W_AD[w]} (başlangıç {K[w]['kural_t']}):")
@@ -317,7 +332,7 @@ def mesaj_haftalik(K, Y, U, S, sb, CUT):
             if tip == 'Formasyon kırılımı' and w == 'aylik':
                 continue
             ad = 'Toplam' if tip == 'hepsi' else TIP_AD[tip]
-            s.append(f"- {ad}: {o['n']} kapandı, ort {f(o['ort_R'])}R, kazanan %{f(None if o['kazanan'] is None else 100*o['kazanan'],0)}; "
+            s.append(f"- {ad}: {o['n']} kapandı, ort {f(o['ort_R'])}R (maliyetsiz {f(o.get('ort_R_brut'))}R), kazanan %{f(None if o['kazanan'] is None else 100*o['kazanan'],0)}; "
                      f"{o['acik']} açık (anlık {f(o['acik_ort_R'])}R) · sınama {f(o['bek_ort_R'])}R" + (f", p={f(o['p'],3)}" if o.get('p') is not None else ''))
     s += ['', 'Son 6 ay yeniden sınama (güncel veriyle, tamamlanan işlemler):']
     if Y.get('durum') == 'tamam':
@@ -378,7 +393,7 @@ def calistir(CUT):
     out = dict(tarih=CUT, kural=KURAL_AD, kural_t=KURAL_T, kapanan_yeni=kap, kurulum=K, yeniden_sinama=Y, uzun_vade=U, sanal=S,
                uyarilar=uyarilar, yeni_uyari=yeni_uyari, raporlanan=rap[-3000:],
                mesaj_gunluk=mesaj_gunluk(kap, yeni_uyari, CUT), mesaj_haftalik=mesaj_haftalik(K, Y, U, S, sb, CUT),
-               not_='takip R maliyetsiz, sınama R %0,2 maliyetli; p = beklenti örnekleminden aynı sayıda işlemle bu kadar düşük ortalama çıkma olasılığı')
+               not_='canlı ort_R ve R_net %0,2 gidiş-dönüş maliyetli (sınamayla aynı), ort_R_brut ve R maliyetsiz; yüzdelik = 1993ten beri daha kötü 6 aylık dönem oranı; p (kaba) = beklenti örnekleminden aynı sayıda işlemle bu kadar düşük ortalama çıkma olasılığı')
     yaz_atomik(CIKTI, out)
     return out
 
