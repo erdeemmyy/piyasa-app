@@ -464,3 +464,6 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(10px +
 .mumb b{flex-basis:100%;font-weight:600}.mumb b em{font-style:normal;font-weight:600;margin-left:4px}.mumb b em.up{color:var(--g)}.mumb b em.dn{color:var(--r)}
 .mumb span{display:flex;flex-direction:column}.mumb i{font-style:normal;font-size:10px;color:var(--mute)}
 .rgb .rgn{flex-basis:100%;margin:4px 2px 0;font-size:11.5px;color:var(--mute)}
+/* yarım risk rozeti (SPY 200 altında motor riski yarıya indirir) */
+.tag.yarim{background:color-mix(in srgb,var(--o) 18%,transparent);color:var(--o);border:1px solid color-mix(in srgb,var(--o) 45%,transparent)}
+.bsyar{font-size:13px;color:var(--o);margin:2px 0 4px}
