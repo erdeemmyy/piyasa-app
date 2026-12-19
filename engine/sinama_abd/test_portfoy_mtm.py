@@ -92,6 +92,30 @@ def t9_tekrar_tavan_olcum():
     assert len(df)==2 and say.get('tekrar')==1 and olc['gun'][G[2]][3]==1, (len(df),say,olc['gun'][G[2]])
     return 'tekrar yok: ikinci alım atlandı; tekrar var: alındı ve sayıldı; tavan sayıldı; açık risk 0,05 (beklenen 0,05)'
 
+def t10_risk_tavani():
+    """Risk tavanı %5: A riski 0,04 (tutar 0,4 × stop payı %10); B'nin riski 0,04 olacaktı, boşluk 0,01 → B tutarı 0,1'e küçülür. C sığmaz → alınmaz."""
+    A=kayit('A',G[1],100.0,90.0,G[8],100.0,'kapanis'); B=kayit('B',G[1],100.0,90.0,G[8],100.0,'kapanis',sira=1); C=kayit('C',G[1],100.0,90.0,G[8],100.0,'kapanis',sira=2)
+    say={}
+    cv,df,atl=PM.portfoy(pd.DataFrame([A,B,C]),lambda k:0.04,{'A':kap(100.0),'B':kap(100.0),'C':kap(100.0)},0.0,False,None,G,maxpay=Dm(1),risk_tavan=0.05,say=say)
+    tut=sorted(float(p['tutar']) for p in df)
+    assert len(df)==2 and abs(tut[0]-0.1)<1e-12 and abs(tut[1]-0.4)<1e-12 and say.get('risk_kisma')==1 and say.get('risk_red')==1, (tut,say)
+    return 'risk tavanı: ikinci alım 0,1'e küçüldü (beklenen 0,1), üçüncü alınmadı'
+
+def t11_oynaklik_hedefi_ileri_bakmaz():
+    """Oynaklık çarpanı gün d'de yalnız d'den önceki özsermayeden hesaplanır: dalgalı fiyat, pencere 3; her gün çarpan yeniden hesaplanıp karşılaştırılır."""
+    GG=pd.bdate_range('2020-01-01',periods=40); px=100+10*np.sin(np.arange(40))
+    kp={'A':dict(zip(GG,px))}
+    A=dict(t='A',gun=GG[0],kaynak='test',dur='normal',giris_an='acilis',giris_t=GG[0],giris_f=float(px[0]),stop=50.0,h1_t=None,h1_f=None,cikis_t=GG[39],cikis_f=float(px[39]),cikis_an='kapanis',sira=0)
+    Bs=[dict(A,t='A',gun=GG[i],giris_t=GG[i],giris_f=float(px[i]),sira=0) for i in (10,20,30)]
+    olc={}
+    cv,df,atl=PM.portfoy(pd.DataFrame([A]+Bs),lambda k:0.05,kp,0.0,False,None,GG,maxpay=Dm(1),hedef_oyn=0.15,pencere=3,carpan=(0.25,2.0),olc=olc)
+    v=cv.values; n=0
+    for i,d in enumerate(GG):
+        if i>3:
+            r=v[i-4:i][1:]/v[i-4:i][:-1]-1; sd=r.std(ddof=1)*np.sqrt(252); bek=min(max(0.15/sd,0.25),2.0) if sd>0 else 2.0
+            assert abs(olc['carpan'][d]-bek)<1e-9, (d,olc['carpan'][d],bek); n+=1
+    return 'oynaklık çarpanı %d günde yalnız önceki günlerle yeniden hesaplandı, hepsi tuttu'%n
+
 if __name__=='__main__':
-    for f in (t1_ayni_gun_stop,t1b_ayni_gun_stop_yuzde2,t7_donem_sonu_acik,t8_kismi_alim,t2_acilis_alimi_ayni_gun_cikis_nakdini_kullanmaz,t3_eszamanli_cikis,t4_yetersiz_nakit,t5_yari_satis_ve_cikis_ayni_gun,t6_acilista_alinan_ayni_gun_yari_satis,t9_tekrar_tavan_olcum):
+    for f in (t1_ayni_gun_stop,t1b_ayni_gun_stop_yuzde2,t7_donem_sonu_acik,t8_kismi_alim,t2_acilis_alimi_ayni_gun_cikis_nakdini_kullanmaz,t3_eszamanli_cikis,t4_yetersiz_nakit,t5_yari_satis_ve_cikis_ayni_gun,t6_acilista_alinan_ayni_gun_yari_satis,t9_tekrar_tavan_olcum,t10_risk_tavani,t11_oynaklik_hedefi_ileri_bakmaz):
         print('GEÇTİ', f.__name__, '·', f())

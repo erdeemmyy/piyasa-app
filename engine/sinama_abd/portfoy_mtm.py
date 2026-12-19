@@ -57,13 +57,18 @@ def yol(k,dd,n,tk,h1sat,acilis=False):
             return f(cb,i-1,'kapanis')
     return f(C[-1],len(C)-1,'kapanis',True)   # veri bitti: dönem sonunda açık, son kapanışla değerlenir (gelecek bilgisiyle elenmez)
 
-def portfoy(T_,riskf,kapan,maliyet=0.002,nakit=False,irx=None,gunler=None,maxpay=Dm('0.5'),kismi=False,say=None,tekrar=True,olc=None):
+def portfoy(T_,riskf,kapan,maliyet=0.002,nakit=False,irx=None,gunler=None,maxpay=Dm('0.5'),kismi=False,say=None,tekrar=True,olc=None,hedef_oyn=None,pencere=60,carpan=(0.25,2.0),risk_tavan=None):
     """T_: seçilmiş işlemler + olaylar (giris_an: acilis/kapanis, cikis_an). kapan: t -> {tarih: kapanış}.
     Dönüş: (günlük özsermaye float Serisi, defter listesi, atlanan sayısı). Gün içi sıra modül açıklamasında.
     tekrar=False: aynı sembolde açık pozisyon varken yeni alım yapılmaz (say['tekrar_atla']). olc (dict, sürüm 4): yalnız ölçüm, para hesabına
     girmez: olc['alim'] alım tutarları toplamı (Decimal), olc['gun'][tarih]=(başlangıç stopuna göre açık risk / özsermaye, pozisyon değeri / özsermaye,
     açık pozisyon sayısı, aynı sembolde fazladan açık pozisyon sayısı) float olarak; say['tavan'] %50 tavanın bağladığı alımlar,
-    say['tekrar'] sembolde zaten açık pozisyon varken yapılan alımlar."""
+    say['tekrar'] sembolde zaten açık pozisyon varken yapılan alımlar.
+    Eşit risk (sürüm 5): hedef_oyn (yıllık, ör. 0.15) verilirse her gün, YALNIZ önceki seansların özsermayesinden son `pencere` günlük getirinin
+    yıllık oynaklığı ölçülür ve işlem riski hedef/oynaklık çarpanıyla ölçeklenir (çarpan `carpan` aralığına kırpılır; pencere dolmadan 1).
+    risk_tavan (ör. 0.15): açık risk (başlangıç stopuna göre, kapanış/son fiyatla) + yeni alımın riski özsermayenin bu payını aşamaz; aşacaksa
+    pozisyon sığan kadar küçültülür (say['risk_kisma']), sığan risk özsermayenin binde 1'inden azsa alım yapılmaz (say['risk_red']).
+    Oynaklık float ile ölçülür (istatistik); çarpan Decimal'e çevrilip para hesabına öyle girer."""
     mh=dm(maliyet)/2; cash=Dm(1); acik=[]; curve={}; defter=[]; atl=0; eq_dun=Dm(1)
     T_=T_.sort_values(['giris_t','sira']); recs=T_.to_dict('records'); j=0; n=len(recs)
     def al(k,d,eq):
@@ -76,7 +81,16 @@ def portfoy(T_,riskf,kapan,maliyet=0.002,nakit=False,irx=None,gunler=None,maxpay
         if ayni and not tekrar:
             if say is not None: say['tekrar_atla']=say.get('tekrar_atla',0)+1
             return
-        ham=dm(riskf(k))*eq/rp; pos=min(ham,maxpay*eq); m=pos*mh
+        ham=dm(riskf(k))*carp*eq/rp; pos=min(ham,maxpay*eq)
+        if risk_tavan is not None:
+            bos=dm(risk_tavan)*eq-sum(max(p['son']-dm(p['stop']),D0)*p['adet'] for p in acik)
+            if bos<Dm('0.001')*eq:
+                if say is not None: say['risk_red']=say.get('risk_red',0)+1
+                return
+            if pos*rp>bos:
+                pos=bos/rp
+                if say is not None: say['risk_kisma']=say.get('risk_kisma',0)+1
+        m=pos*mh
         if pos+m>cash:
             if kismi and cash>Dm('0.01')*eq:   # nakde sığan kısmi alım (en az özsermayenin %1'i)
                 pos=cash/(1+mh); m=pos*mh
@@ -94,7 +108,12 @@ def portfoy(T_,riskf,kapan,maliyet=0.002,nakit=False,irx=None,gunler=None,maxpay
         tut=q*dm(fiyat); m=tut*mh; cash+=tut-m; p['gelir']+=tut-m; p['adet']-=q
     def kapat(p,d):
         sat(p,p['cikis_f'],p['adet']); p['kar']=p['gelir']-p['tutar']; defter.append(p); acik.remove(p)
+    carp=Dm(1); gecmis=[]
     for d in gunler[gunler>=T_.giris_t.min()]:
+        if hedef_oyn is not None and len(gecmis)>pencere:
+            g_=np.asarray(gecmis[-(pencere+1):],float); r_=g_[1:]/g_[:-1]-1; v_=float(r_.std(ddof=1))*np.sqrt(252)
+            carp=dm(min(max(hedef_oyn/v_,carpan[0]),carpan[1])) if v_>0 else dm(carpan[1])
+        if olc is not None and hedef_oyn is not None: olc.setdefault('carpan',{})[d]=float(carp)
         if nakit:
             r=irx.get(d)
             if r is not None and r==r: cash+=cash*dm(r)/Dm(100)/Dm(252)
@@ -116,7 +135,7 @@ def portfoy(T_,riskf,kapan,maliyet=0.002,nakit=False,irx=None,gunler=None,maxpay
         eq=cash+sum(p['adet']*p['son'] for p in acik)
         for k in bugun:                                     # (6) kapanış alımları
             if k['giris_an']=='kapanis': al(k,d,eq)
-        eq_dun=cash+sum(p['adet']*p['son'] for p in acik); curve[d]=float(eq_dun)
+        eq_dun=cash+sum(p['adet']*p['son'] for p in acik); curve[d]=float(eq_dun); gecmis.append(float(eq_dun))
         if olc is not None and eq_dun>0:
             ts=[p['t'] for p in acik]
             olc.setdefault('gun',{})[d]=(float(sum(max(p['son']-dm(p['stop']),D0)*p['adet'] for p in acik)/eq_dun),
