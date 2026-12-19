@@ -457,3 +457,10 @@ header>.brand{min-width:0;flex:1 1 auto;overflow:hidden}header>.brand>div{min-wi
 .tsleg .tsli{cursor:pointer;padding:1px 6px;border-radius:8px}.tsleg .tsli.on{background:color-mix(in srgb,var(--gold) 16%,transparent);box-shadow:inset 0 0 0 1px var(--gold)}
 /* 19 Ara: alt menü ile ekranın altı arasında kalan şerit (kaydırılan yazı orada görünmesin) */
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(10px + env(safe-area-inset-bottom));background:var(--bg);z-index:5;pointer-events:none}
+/* muma dokununca bilgi kutusu (mumBilgi) ve aralık notu */
+#chart{position:relative}
+.mumb{position:absolute;left:6px;top:6px;z-index:5;pointer-events:none;display:flex;flex-wrap:wrap;gap:2px 10px;max-width:calc(100% - 76px);padding:5px 8px;border-radius:8px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);font-size:11px;line-height:1.35;color:var(--txt);font-variant-numeric:tabular-nums;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.mumb[hidden]{display:none}
+.mumb b{flex-basis:100%;font-weight:600}.mumb b em{font-style:normal;font-weight:600;margin-left:4px}.mumb b em.up{color:var(--g)}.mumb b em.dn{color:var(--r)}
+.mumb span{display:flex;flex-direction:column}.mumb i{font-style:normal;font-size:10px;color:var(--mute)}
+.rgb .rgn{flex-basis:100%;margin:4px 2px 0;font-size:11.5px;color:var(--mute)}
