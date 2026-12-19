@@ -15,7 +15,8 @@ Yatırım tavsiyesi değildir.
 
 
 ## 224 · Takipten Karar
-- Hissenin herhangi bir pencerede açık takip kaydı (AL/TUT) varsa liste satırı, hisse sayfası başı, Grafik ve çizim ALGORİTMA kutusu ve "Diğer vadelerde" satırı kararı takipten alır; genel görünüm "Genel görünüm (bilgi)" olarak altında kalır. Motor ABD'nin bulduğu ALB tutarsızlığı kapandı. (Tasarım cdb05f0)
+- Hissenin herhangi bir pencerede açık takip kaydı (AL/TUT) varsa liste satırı, hisse sayfası başı, Grafik ve çizim ALGORİTMA kutusu ve "Diğer vadelerde" satırı kararı takipten alır; genel görünüm "Genel görünüm (bilgi)" olarak altında kalır. Motor ABD'nin bulduğu ALB tutarsızlığı kapandı. Arama satırı ve Özet "En iyi kurulumlar" da takip kaydını öne alır. Basit modda İZLEME hissesinde "Bugün kapanışta al" yerine "Bekle · Bugün alma" yazar. (Tasarım cdb05f0, f5250d6)
+- SPY hem 200 hem 50 günlüğün altındayken bekleyen hisse kaydı tetiklenirse AL ve bildirim verilmez, kayıt nedeniyle kapanır (İZLEME kuralıyla tutarlı; kaldıraçlı ETF/makro ve açık TUT kayıtları etkilenmez). Bir sonraki analizden itibaren. (Motor ABD d830717)
 ## 223 · Fincan ve Renkler
 - Fincan çizimi sıkılaştı: iki yarı ayrı U, uçlar kenarda ve kırılım bandında; düzgün çizilemeyen fincan gösterilmez (717 hissede 47). (Teknik analiz e58ceda, 916036f)
 - Her otomatik çizim türü kendi renginde; motorun çizdiği 200 ortalama mor, 50 amber. (Teknik analiz 064a798, 04d820c: yakın renkler ayrıldı, renk paylaşan türler kesik çizgi)
