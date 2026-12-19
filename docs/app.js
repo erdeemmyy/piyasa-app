@@ -605,11 +605,12 @@ function modelKarar(X,salt){X=X||S;const Y2=X.yon2,pz=(X.mkt&&X.mkt.id)||(Y2&&Y2
 // sonra Günlük/Haftalık/Aylık kurulum (normal liste, sonra Riskli), Uzun vade, KEY portföyü; hiçbiri yoksa genel teknik görünüm.
 function birincil(t,p){const C=[];const tw=w=>{const d=S.trades[w]||{};const x=[...(d.long||[]),...(d.short||[]),...(d.etf||[])].find(x=>x.t===t)||(d.risk||[]).find(x=>x.t===t);if(x){const q=trSt(x,w,p);C.push({k:w,v:[q[0],q[1],q[2],WIN[w].t+' kurulum']})}};
   ['gunluk','haftalik','aylik'].forEach(tw);
+  {const h=tkHer(t);if(h&&!C.some(c=>c.k===h[1])){const [k,w]=h;C.unshift({k:w,v:[k.tavsiye,LN(`Takipte ${k.tavsiye}: giriş ${fmt(k.giris)}, stop ${fmt(k.stop2??k.stop)}.`,`${k.tavsiye} in tracking: entry ${fmt(k.giris)}, stop ${fmt(k.stop2??k.stop)}.`),G,WIN[w].t+' kurulum']})}}
   const m=(S.longterm&&S.longterm.members||[]).find(x=>x.t===t);if(m){const q=ltStatus(m,p);C.push({k:'uzun',v:[q[0],q[1],q[2],'Uzun vade listesi']})}
   const k=((S.claude_pf||{}).members||[]).find(x=>x.t===t);if(k)try{const q=keyAct(k);C.push({k:'cpf',v:[q[0],q[1],q[2],'Tema portföyü']})}catch(e){}
-  if(!C.length)return null;const pref=view==='risk'?null:C.find(c=>c.k===view);return (pref||C[0]).v}
+  if(!C.length)return null;const pref=view==='risk'?null:C.find(c=>c.k===view),tkC=C.find(c=>WIN[c.k]&&tkKay(t,c.k));return (pref||tkC||C[0]).v}   // takip kaydı olan pencere öne gelir
 function gorunumler(t,p){const o=[];['gunluk','haftalik','aylik'].forEach(w=>{const d=S.trades[w]||{};const L=[...(d.long||[]),...(d.short||[]),...(d.etf||[]),...(d.risk||[])].filter(x=>x.t===t);
-    L.forEach(x=>o.push([WIN[w].t+' kurulum',trSt(x,w,p)[0],w]));if(!L.length&&trgV().includes(w))o.push([WIN[w].t+' kurulum','',w])});
+    L.forEach(x=>o.push([WIN[w].t+' kurulum',trSt(x,w,p)[0],w]));if(!L.length){const k=tkKay(t,w);if(k)o.push([WIN[w].t+' kurulum',k.tavsiye,w]);else if(trgV().includes(w))o.push([WIN[w].t+' kurulum','',w])}});
   const m=(S.longterm&&S.longterm.members||[]).find(x=>x.t===t);if(m)o.push(['Uzun vade listesi',ltStatus(m,p)[0],'uzun']);else if(S.longterm)o.push(['Uzun vade listesi','','uzun']);
   const k=((S.claude_pf||{}).members||[]).find(x=>x.t===t);if(k)try{o.push(['Tema portföyü',keyAct(k)[0],'cpf'])}catch(e){}
   if(ALL[t]&&ALL[t].cls){const g=general(ALL[t],p);o.push(tkHer(t)?['Genel teknik görünüm (günlük)','','genel',genBilgi(g)]:['Genel teknik görünüm (günlük)',g[0],'genel'])}

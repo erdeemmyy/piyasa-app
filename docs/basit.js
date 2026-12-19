@@ -53,14 +53,15 @@ function bsCetvel(s,p){const X=[s.stop,s.entry,s.t1,s.t2].filter(v=>v!=null),lo0
 function bsAlCumle(w,s,p){const tk=tkKay(s.t,w);
   if(tk&&tk.tavsiye==='AL')return LN(`Giriş bugün ${bsF(tk.giris??s.entry)}’dan tetiklendi.`,`Entry triggered today at ${bsF(tk.giris??s.entry)}.`);
   if(tk&&tk.tavsiye==='TUT')return LN(`Giriş ${tkG(tk.giris_t)} günü ${bsF(tk.giris??s.entry)}’dan oldu. Şimdi ${bsF(p)} (${bsP(kp(s,p))}).`,`Entry was on ${tkG(tk.giris_t)} at ${bsF(tk.giris??s.entry)}. Now ${bsF(p)} (${bsP(kp(s,p))}).`);
-  const [a]=tradeStatus(s,p);
+  const [a,why]=tradeStatus(s,p);
+  if(a==='İZLEME')return LN(`Bugün alma. ${why}`,`Don't buy today. ${why}`);
   if(a==='STOP'||a==='HEDEF 2'||/^H1/.test(a))return LN(`Alma: fiyat (${bsF(p)}) planın dışında.`,`Don't buy: price (${bsF(p)}) is outside the plan.`);
   if(s.pending||a==='BEKLE')return LN(`Günlük kapanış ${bsF(s.entry)} üstünde olursa al.`,`Buy if the daily close is above ${bsF(s.entry)}.`);
   return LN(`Bugün kapanışta, ${bsF(s.entry)} civarında.`,`Today at the close, around ${bsF(s.entry)}.`)}
 function bsDet(w,s){if(!BASIT()||!s)return;const v=document.getElementById('view');if(!v)return;const p=price(s.t,s.close),N=sureW(w,s),dv=!S.mkt;
   const adim=(n,c,t,m)=>`<div class="bsad2"><span class="bsno" style="background:${c}">${n}</span><div><b>${t}</b><p>${m}</p></div></div>`;
   const h=`<div id="bsd">${bsCetvel(s,p)}
-  ${adim(1,'var(--g)',LN('Al','Buy'),bsAlCumle(w,s,p))}
+  ${(iz=>adim(1,iz?'var(--mute)':'var(--g)',iz?LN('Bekle','Wait'):LN('Al','Buy'),bsAlCumle(w,s,p)))(!tkKay(s.t,w)&&s.izleme)}
   ${adim(2,'var(--r)',LN('Zarar kes','Stop loss'),LN(`Fiyat ${bsF(s.stop)} altına inerse elindekinin hepsini sat. En çok ${bsP(kp(s,s.stop))}.`,`If the price falls below ${bsF(s.stop)}, sell all of it. At most ${bsP(kp(s,s.stop))}.`))}
   ${adim(3,'var(--b)',LN('Kâr al','Take profit'),s.h1sat===false?LN(`${bsF(s.t1)}’da satma, tut (${bsP(kp(s,s.t1))}). Tamamını ${bsF(s.t2)}’da sat (${bsP(kp(s,s.t2))}); zarar kes yerinde kalır.`,`Don’t sell at ${bsF(s.t1)}, hold (${bsP(kp(s,s.t1))}). Sell all of it at ${bsF(s.t2)} (${bsP(kp(s,s.t2))}); the stop stays where it is.`):LN(`${bsF(s.t1)}’da yarısını sat (${bsP(kp(s,s.t1))}). Kalanı ${bsF(s.t2)}’da sat (${bsP(kp(s,s.t2))}); zarar kes yerinde kalır.${dv?' Yükseliş sürerse uygulama “Elinde tut · zarar kes yükseldi” der.':''}`,`Sell half at ${bsF(s.t1)} (${bsP(kp(s,s.t1))}). Sell the rest at ${bsF(s.t2)} (${bsP(kp(s,s.t2))}); the stop stays where it is.${dv?' If the rise continues, the app says “Hold · stop raised”.':''}`))}
   ${adim('⏱','var(--card2)',LN(`En çok ${N} iş günü`,`At most ${N} trading days`),LN(`${N} iş günü dolunca: zarardaysan sat; kârdaysan zarar kes alış fiyatına çekilir ve kısa bir süre daha tutulur.`,`When ${N} trading days are up: if at a loss, sell; if in profit, the stop moves to the buy price and it is held a little longer.`))}
