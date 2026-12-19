@@ -14,6 +14,11 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 217 · Yarım Risk Kapalı
+- 216'daki "SPY 200 günlüğün altında yarım riskle AL" kısmı erdem yeniden karar verene kadar kapatıldı (abd_liste.SPY_ALTI_AL=False): 2 aylıkta SPY<200 iken AL yok (eski hali), 2 haftalıkta AL tam riskle, 1 ATR stop yok. Hacimli kırılım şartı açık kalıyor. Motor ABD b135093.
+- Rejim kartı, 2 aylık odak kutusu ve kılavuz "yarım risk" metnini yalnız bu anahtar açıkken gösterir; kapalıyken "SPY 200 altında yeni alım yok" yazar. (Koordinatör, Tasarım 924ea96 metinlerine koşul.)
+- 216 motor kısmı hiç çalışmadı (elle analiz yazmadan iptal edildi); ilk etki pazartesi gece analizinde.
+
 ## 216 · Hacimli Kırılım
 - Kural (erdem kararı "Yine kırılım", "Yani ilki olsun"): AL yalnız hacimli kırılımda (20 günlük zirve, geri çekilme tepesi, kama/üçgen; hacim 20 günlük ortalamanın 1,3 katından fazla). Geri çekilme, tetik bekleyen ve hacimsiz kırılım İZLEME. SPY 200 günlüğün altındayken iki listede de AL var ama yarım riskle (2 hafta %0,5, 2 ay %1); 2 aylıkta stop girişin en çok 1 ATR altı, eski stop "Eski stop" olarak görünür. Etki bir sonraki analizden sonra. Motor ABD 51859cb + 3c436f1.
 - Ekran: takip kaydı her pencerede önce gösterilir (verilmiş AL İZLEME'ye dönmez), "Risk %0,5" ve "yarım risk" rozeti, rejim kartı ve kılavuz yeni kuralı anlatır; "Ne kadar alayım" tamsayı hesap. Tasarım 366a3eb + 924ea96.
