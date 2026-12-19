@@ -460,7 +460,7 @@ def _fincan_ciz(L, at, x_l, x_r, kenar, brk, kulp, n, kay=0, H=None, en_dar=40):
     return dict(lines=lines, markers=mk, kutular=kut)
 
 
-def _ts_yay(L, at, a, r, lo, Ka, K, son, log=False):
+def _ts_yay(L, at, a, r, lo, Ka, K, son, log=False, tam=True):
     """TrendSpider yayı (APP, NVDA, MSFT, SOFI görüntüleri): TEK parça yumuşak parabol, köşe ya da düz taban yok.
     19 Ara 2. düzeltme (Genel Müdür: CHKP/IDXX/HCA/APP dibi mumlardan uzak, ANET/COST/CCL sağ kol mumların içinden geçiyor):
     yay artık sol kenara çivili değil. Merkez (sol ve sağ kenar arasının %30-70'i) ve yarı genişlik (iki kenar arası yarısının 0,8-1,6 katı)
@@ -482,21 +482,23 @@ def _ts_yay(L, at, a, r, lo, Ka, K, son, log=False):
     for us in (2.0, 2.25, 2.5):                                    # 2 = parabol; 2,25-2,5 = dibi biraz daha yuvarlak U (tek parça, köşesiz; kova değil)
         for c in a + w * np.linspace(0.35, 0.65, 13):
             for hw in 0.5 * w * np.linspace(0.85, 1.4, 12):
-                if c - hw > a + 0.15 * w or c + hw < r - 0.15 * w: continue   # yay iki kenara da ulaşır
+                if c + hw < r - 0.15 * w: continue                            # yay sağ kenara kadar sürer
                 u2 = np.abs((X - c) / hw) ** us; ic = u2 < 0.97         # yay mumları kesmez (kenar mumları hariç)
                 if ic.sum() < 3: continue
                 sin = np.sort((LX[ic] + tol - Ka_t * u2[ic]) / (1 - u2[ic]))
                 y0 = min(lo_t - m, float(sin[min(len(sin) - 1, k)]))
+                if y0 < lo_t - 0.35 * der: continue                           # dibin çok altına inen yay aday değil
                 yk = lambda x: min(Ka_t, y0 + (Ka_t - y0) * abs((x - c) / hw) ** us)
-                eksik = max(0.0, Ka_t - 0.25 * der - yk(a)) + max(0.0, Ka_t - 0.25 * der - yk(r))   # kollar iki kenarda kenar seviyesine yakın bitsin
+                eksik = 3.0 * max(0.0, Ka_t - yk(a))                          # sol uç kenar seviyesinden başlasın (yarım yay olmasın; erdem 19 Ara)
+                eksik += 3.0 * max(0.0, Ka_t - yk(min(r, son))) if tam else max(0.0, Ka_t - 0.25 * der - yk(son))   # fiyat kenara döndüyse sağ uç kenarda biter
                 yx = np.minimum(Ka_t, y0 + (Ka_t - y0) * u2)
                 bosluk = (lo_t - y0) + 0.5 * float(np.mean(LX[alt] - yx[alt])) if alt.any() else lo_t - y0
-                bosluk = (bosluk + 0.7 * eksik) * (1.0 + 0.08 * (us - 2.0))   # eşitlikte parabol
+                bosluk = (bosluk + eksik) * (1.0 + 0.08 * (us - 2.0))         # eşitlikte parabol
                 if en is None or bosluk < en[0]: en = (bosluk, y0, c, hw, us)
     if en is None: return None
     _, y0, c, hw, us = en
     if y0 < lo_t - 0.35 * der: return None                        # yay dibin çok altına inmek zorunda: kase değil
-    xs = max(int(a), int(np.ceil(c - hw))); xe = min(int(son), int(r), int(np.floor(c + hw)))
+    xs = int(a); xe = min(int(son), int(r), int(np.floor(c + hw))) if tam else int(son)   # kenara döndüyse kenarda, dönmediyse son mumda biter
     if xe - xs < 3: return None
     Xc = np.arange(xs, xe + 1); adim = max(1, len(Xc) // 60)
     f = lambda x: geri(min(Ka_t, y0 + (Ka_t - y0) * abs((x - c) / hw) ** us))
@@ -559,7 +561,7 @@ def ts_fincan(A, W=260, en_az=40, en_cok=0.65, log=False, oran=150.0, N=5, son_k
             if C[j] > K + 0.1 * at and C[j - 1] <= K + 0.1 * at: brk = j; break
         if brk is None and C[-1] > K + 0.1 * at: continue
         son = brk if brk is not None else n - 1
-        y = _ts_yay(L, at, a, r, lo, Ka, K, son, log)
+        y = _ts_yay(L, at, a, r, lo, Ka, K, son, log, tam=bool(len(tam)))
         if y is None: continue
         yay, _ = y
         kulp = son - r >= 4 and float(np.min(L[r:son + 1])) < K - 0.1 * (K - lo)
