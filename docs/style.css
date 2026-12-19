@@ -420,3 +420,36 @@ header>.brand{min-width:0;flex:1 1 auto;overflow:hidden}header>.brand>div{min-wi
 .kvade{font-size:13px;font-weight:600}.kvade small{display:block;font-weight:400;color:var(--mute);font-size:11.5px}.kkay{justify-content:space-between}.kkay>.rz{margin-left:auto}
 .kvs{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:4px 0}.kvs+.kvs{border-top:1px dashed var(--line)}.kyok{font-size:12px;color:var(--mute);text-align:right}
 .kvd{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin-top:2px}.kvd b{font-weight:700}.kvd .yok b{font-weight:400}
+/* Sanal hesap (paper trading) */
+.ppk{padding:14px}.pph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.pph small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+.ppv{font-size:22px;font-weight:700;text-align:right}.ppv small{display:block;font-size:13px}
+.ppeg{width:100%;height:60px;margin:8px 0 4px}.ppl{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}.ppl.up{stroke:var(--g)}.ppl.dn{stroke:var(--r)}.ppb{stroke:var(--line);stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.ppst{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px;color:var(--mute);margin:6px 0 4px}.ppst b{display:block;color:var(--txt);font-size:14px}
+.ppbas{font-weight:700;font-size:13px;margin:12px 0 4px}.ppbos{color:var(--mute);font-size:12.5px;padding:4px 0}
+.pprow{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:7px 0;border-top:1px dashed var(--line);cursor:pointer;font-size:13px}.pprow>span:nth-child(2){color:var(--mute);font-size:12px}.pprow small{grid-column:1/-1;color:var(--mute);font-size:11.5px}
+.odak{padding:12px 14px;margin:0 0 10px}.odak p{margin:6px 0 0}.odakdur{border-color:var(--gold)}.odakdur small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.tag.eski{border-color:var(--o);color:var(--o)}
+.rgb{flex-wrap:wrap;align-items:center}.rgb small{flex-basis:100%;color:var(--mute);font-size:11.5px;margin:0 0 2px 2px}.rgb button{flex:1 0 17%;padding:6px 0;font-size:12px}.rgb:empty{display:none}
+.tsov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}.tstx{font:600 11px var(--ui);fill:var(--txt);paint-order:stroke;stroke:var(--chartbg);stroke-width:3px}
+.tsleg{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12.5px;margin:-4px 2px 10px}.tsleg small{color:var(--mute)}.tsleg button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mute);border-radius:7px;padding:3px 8px;font:500 12px var(--ui)}
+.tsn{font-size:12.5px;color:var(--txt);margin:6px 0 0}span.tsn{margin:0}.tsn b{font-weight:600}
+/* Kullanım kılavuzu */
+.mrow.kilgo i{font-style:normal;font-weight:700;color:var(--gold)}
+.mrow.kilgo.yeni{border-color:var(--gold)}
+.kyeni{font-style:normal;font-size:10.5px;font-weight:600;color:#fff;background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.kbol{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.kbol>summary{padding:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.kbol>summary::-webkit-details-marker{display:none}
+.kbol>summary:after{content:"›";color:var(--mute);transition:transform .2s}.kbol[open]>summary:after{transform:rotate(90deg)}
+.kic{padding:0 14px 14px}
+.kimg{display:block;width:100%;max-width:300px;margin:0 auto 12px;border-radius:10px;border:1px solid var(--line)}
+.kol{list-style:none;margin:0;padding:0}.kol li{display:flex;gap:10px;align-items:flex-start;margin:0 0 9px;font-size:13.5px;line-height:1.45}
+.kn{flex:0 0 22px;height:22px;border-radius:50%;background:#E5484D;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.knot{color:var(--mute);font-size:12.5px;line-height:1.45;margin:6px 4px 10px}
+.kkural{font-size:13px;line-height:1.55;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.krz{display:grid;gap:8px}.krr{display:flex;gap:10px;align-items:center;font-size:13.5px;line-height:1.4}.krr .rz{flex:0 0 auto;min-width:64px;text-align:center}
+.gear.kilb{font-weight:700;font-size:15px;color:var(--gold)}
+.kicind{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 12px}.kicind button{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:16px;padding:6px 10px;font:500 12px var(--ui)}
+.kbol{scroll-margin-top:8px}
+/* piyasa seçici tam genişlik (erdem 18 Ara: "kocaman alan küçük küçük koymuşsun") */
+#mkbar{width:100%;box-sizing:border-box;align-self:stretch;gap:8px}#mkbar button{padding:10px 4px;font-size:14px;border-radius:12px;min-height:40px}

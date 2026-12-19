@@ -22,6 +22,12 @@ Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel pro
 - Mod hesabı TL: mevduat, altın (gram), ABD hisse (USD/TRY ile $'a çevrilir; ABD uzun vade listesi; kural "Çık" ise IEF), BIST hisse (BIST uzun vade listesi). Adetten artan mevduata gider. Hisse fiyatı payından büyükse o hisse atlanır.
 - `veri.py`: `fon.usdtry` ve `modlar` (ağırlık + sınama özetleri + `FAIZ_BUGUN`) eklendi. **FAIZ_BUGUN elle güncellenir** (politika faizi, 1 ay mevduat, ay). Faiz değişince güncelleyin.
 
+## 18 Ara: tutar TL ya da $, getiriler dolar cinsinden (erdem 13:16 TR)
+- Tutar kutusu artık mod seçiminin üstünde. ₺ / $ seçilebiliyor; para birimi değişince tutar o günkü kurla çevriliyor. İçeride TL'ye çevrilip kuruşa yuvarlanıyor (`tutarTL`). Kur `fon.usdtry`'den (veri.py, Yahoo TRY=X) geliyor.
+- Mod kartlarında tutar girilince her payın parası seçili birimde yazıyor ("Altın 3.000 $").
+- Getiriler önce $, sonra ₺. `modlar.py` her mod için `usd` (portföyün günlük TL değeri o günün kuruyla $'a çevrildi) ve `mevduat_usd` yazıyor. 2005–2026 dolar cinsinden: TL mevduat %1,0/yıl (−%77), Sağlam %6,9 (−%35), Dengeli %8,5 (−%26), Agresif %11,3 (−%25), Dolar+Altın %12,0 (−%20). `izgara.json` da dolar sütunlarını içeriyor.
+- ABD hisse seçimi: payından pahalı hisseler kesirli, diğerleri tam adet.
+
 ## Bekleyen
 - Tasarım: sekme ve kanca (aşağıda).
 - Koordinatör: run_all.sh satırı, bot commit listesi, sw.js SHELL listesi (aşağıda).
@@ -44,3 +50,35 @@ Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel pro
 - **Portföy**: Araç, Portföy'e `{t, side:'LONG', kind:'uzun', entry, qty, date, stop, t1, t2, zones, src:'Portföy aracı', note, hit:{}, srcStop, stop0, id}` kaydı ekliyor (pfsave ile aynı alanlar). Biçim değişirse haber verin. Kural "Çık" ve Ocak dengelemesi için bildirim isterseniz veri `data/portfoy_araci.json` → `kural.cik`'te.
 - **Motor ABD / Motor BIST / Uzun vade**: Araç `summary.json` → `longterm.members` (t, close, zones, stop) okuyor. Alan adları değişirse `engine/portfoy_araci/veri.py`'yi güncelleyin ya da bana yazın.
 - **Algoritma**: Piyasa kuralı v2'ye geçilirse araç bunu `buyume_trend.json` → `durum` üzerinden kendiliğinden alır. Sınamadaki geçmiş rakamlar v1 ile hesaplandı; v2'ye geçilirse `sinama.py` yeniden çalıştırılmalı.
+
+## 18 Ara · para kuralı (Decimal / tamsayı kuruş)
+- docs/portfoy-araci.js: tüm tutarlar tamsayı alt birimde (kuruş, cent); çarpma/bölme BigInt. Kayan nokta yalnız ekranda gösterirken (nf).
+- Yuvarlama: oranla bölüştürme ROUND_HALF_EVEN (banker's rounding), artan kuruş en büyük paya → paylar toplamı girilen tutara tam eşit. Kur çevirisi ve adet hesabı aşağı yuvarlanır, artan kuruş mevduat/nakit kalemine. Fiyat 2 hane, kur 4 hane.
+- Sınırlar: boş/negatif/geçersiz giriş = 0 ("Önce tutarı gir"); 1 trilyondan büyük reddedilir; kur yok/0/NaN → ABD payı mevduatta + not, $ giriş kabul edilmez; fiyat yok → o kalem alınmaz; veri dosyası gelmezse "bir sonraki analizde".
+- Kayıt: localStorage 'pa' artık paraA{pz} ve tutarA (alt birim). Eski para{pz}/tutar bir kez çevrilir.
+- engine/portfoy_araci/veri.py: fon fiyatı, gram altın, usdtry Decimal + ROUND_HALF_EVEN; geçersiz değer None. modlar.py/izgara.py/sinama.py para değil getiri istatistiği (oran) hesaplar, float kalır.
+- Denetim: /tmp betiği 5000 rastgele bölüştürme + 4 mod × ₺/$ × 8 tutar + kendim akışı: kalemler toplamı = girilen tutar (kuruş), hepsi tamsayı.
+
+## 18 Ara akşam · süre + beklenti (erdem onayı 21:55 TR "Olur yayınla")
+- Mod sonucu artık sabit mod oranı değil: süre (5 seçenek) hisse tavanı 20/40/60/80/100; beklenti ($ yıllık %8-12, %15+) tavan içinde getirisi yeten, en büyük düşüşü (dolar ve TL'nin kötüsü) en az karışım (izgara, 286). Ulaşılamazsa açık uyarı + gereken süre. Modlar = varsayılan beklenti (Sağlam 8, Dengeli 9, Agresif 11, Dolar+Altın 12; Dolar+Altın yalnız ABD+altın).
+- Kayıp kartı: en kötü dönem, en kötü 1 yıl, süre kadar tutunca en kötü sonuç ve zararla biten dönem oranı ($, tutar olarak; kur yoksa TL).
+- Hisse: süre <3 yıl ya da ABD payı <900 $ → SPY (kesirli); BIST <3 yıl ya da <15.000 ₺ → BIST 100 fonu. Tutar oranı değiştirmez.
+- izgara.py: 1/3/5/10 yıllık tutma alanları (aylık, dolar). veri.py izgara'yı portfoy_araci.json'a yazar (~25 KB). izgara.py veri değişince elle çalıştırılır (run_all.sh'de yok).
+
+## 18 Ara gece · kendi yazdığı beklenti + gerçekleşme ihtimali (erdem 23:53 TR)
+- Beklenti artık serbest yüzde (x.bekP, yüzdenin yüzde biri, 0 < ≤ %100; boş/negatif/çok büyük uyarı).
+- İhtimal = 2005–2026'da seçilen süre (1/3/5/10 yıl) kadar tutulan, her ay başında başlayan dönemlerin yüzde kaçında karışımın yıllık getirisi ($) ≥ beklenti. izgara.json 'olas' (0..%40, tam yüzde; ara değer doğrusal).
+- "Çok riskli": ihtimal < %50 ya da en kötü dönem ($) ≤ −%30.
+- Seçim kuralı SECKURAL='B' (ihtimali en yükseğe 5 puan yakın olanlardan düşüşü en az). 'A' = 18 Ara onaylı eski kural. B/A seçimi erdem'e soruldu; cevap A ise tek satır.
+
+## 19 Ara gece · hedefe ulaştıran karışım (erdem 23:57–23:59 TR)
+- Hisse tavanı kalktı ("elinden geleni yap, sonra riskli de"); KURAL B: en yüksek kazanma ihtimaline 5 puan yakın olanlardan düşüşü en az. BIST'e öncelik yok, tek varlık seçilebilir.
+- Gümüş eklendi (SI=F × USD/TRY): ızgara 5 varlık, 1001 karışım; dosyaya yalnız seçilebilen 105 karışım yazılır (izgara.py secilenler, JS secK ile aynı kural; JS kuralı değişirse izgara.py da değişmeli). veri.py gram_gumus_tl.
+- Para birimi: tutar $ → hedef/ihtimal/kayıp $; ₺ → ₺ (olas_tl, tl_* alanları). Kur yoksa ₺.
+- Bugünkü faiz: ₺ hedef, süre < 3 yıl ve hedef ≤ FAIZ_BUGUN.mevduat_1ay → TL mevduat %100, riskli karışım önerilmez; dolar geçmişi yazılır.
+- Kaybetme ihtimali = süre sonunda başlangıçtan az biten dönem oranı. "Riskli" = kazanma < %50 ya da en kötü dönem ≤ −%30 (hedef biriminde).
+
+## 19 Ara 00:18 TR · tek sayfa, karışık piyasa
+- Para planı modları her piyasa görünümünde (Genel, ABD, BIST, kripto) aynı sayfa; ABD + BIST karışık önerebilir (erdem istisnası). Sayfa içi seçenek "Hangi borsadan hisse?": Karışık (veri seçer, varsayılan) · Yalnız ABD · Yalnız BIST (x.pzf). Dolar + Altın modunda uygulanmaz.
+- izgara.py secilenler bu filtreleri de kapsar (196 seçilebilir karışım, ~300 KB). Seçim kuralı değişince: python portfoy_araci/izgara.py --secim (ham sonuç /tmp'de varsa) ya da tam koşu.
+- Açık BIST modları kartı (…1eFNR9ByYBVZG9GV5GCk7K) bununla gereksiz: Yalnız BIST seçeneği aynı işi görür.

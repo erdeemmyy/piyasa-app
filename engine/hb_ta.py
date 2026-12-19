@@ -139,6 +139,8 @@ def trendline2(df,kind,atr,look=None,ks=(5,10)):
             if (kind=='up' and m<=0) or (kind=='dn' and m>=0): continue
             ln=Y[a]+m*(xs_all[a:]-a); seg=C[a:]; viol=(seg<ln-0.5*atr) if kind=='up' else (seg>ln+0.5*atr)
             if viol[:max(0,len(viol)-8)].sum()>2: continue
+            ic=(C[a+1:b]<ln[1:b-a]-0.1*atr) if kind=='up' else (C[a+1:b]>ln[1:b-a]+0.1*atr)   # iki çapa arasında hiçbir kapanış çizginin öbür yanında olmasın (çizgi mumları kesmesin; 18 Ara)
+            if ic.any(): continue
             now=float(ln[-1])
             if abs(now-C[-1])>6*atr: continue
             tch=[]
@@ -225,10 +227,10 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
             elif U: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgiye geri çekilme alım fırsatı; stop çizginin biraz altı. Fiyat çizginin %{dist:.1f} üstünde.")
             elif dist>0: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Fiyat çizginin %{dist:.1f} üstünde kapandı: çizgi yukarı kırılıyor (teyit için kapanışların üstünde kalması gerekir).")   # Motor-ABD 17 Ara: fiyat çizginin üstündeyken "açığa satış fırsatı" demesin (IRDM çelişkisi)
             else: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgiye tepki yükselişi açığa satış fırsatı; stop çizginin biraz üstü. Fiyat çizginin %{abs(dist):.1f} altında.")
-            if U and abs(c-tl['now'])<=0.8*atr:
+            if U and c>=tl['now'] and abs(c-tl['now'])<=0.8*atr:   # ok metinle aynı tarafta (17/18 Ara çelişki düzeltmesi)
                 mk.append(dict(time=d(n-1),position='belowBar',shape='arrowUp',color=col,text='Alım fırsatı'))
                 levels.append(dict(price=float(tl['now']-0.5*atr),color=RESC,title='Stop (çizgi altı)'))
-            if not U and abs(c-tl['now'])<=0.8*atr:
+            if not U and c<=tl['now'] and abs(c-tl['now'])<=0.8*atr:
                 mk.append(dict(time=d(n-1),position='aboveBar',shape='arrowDown',color=col,text='Satış fırsatı'))
         ch=channel(df,tl,atr) if tl is main else None
         if ch and not tl['broken']:

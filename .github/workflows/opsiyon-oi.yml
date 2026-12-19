@@ -1,4 +1,5 @@
 name: Opsiyon OI kaydı
+# + OCC müşteri put/call günlük verisi ve sınaması (engine/opsiyon/occ.py)
 # Opsiyon açık pozisyon (OI) / max pain günlük görüntüsü (kol/opsiyon, engine/opsiyon/maxpain.py).
 # Piyasa analizinden ayrı çalışır: analiz sonunda Yahoo 429 verdiği için orada her istek başarısız oldu (13 Ara).
 on:
@@ -19,10 +20,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q yfinance pandas numpy
+      - run: pip install -q yfinance pandas numpy requests
       - run: cd engine && python opsiyon/maxpain.py
+      - run: cd engine && python opsiyon/occ.py || echo "OCC put/call göstergesi güncellenemedi"   # 18 Ara: OCC müşteri put/call, her gün yeniden sınanır (sınanmamış · bilgi)
       - name: Kaydet
         run: |
           git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
-          git add engine/opsiyon/veri/maxpain.csv.gz && git commit -qm "Opsiyon OI kaydı" || exit 0
+          git add engine/opsiyon/veri/maxpain.csv.gz engine/opsiyon/veri/occ engine/opsiyon/veri/occ_ozet.json && git commit -qm "Opsiyon OI kaydı" || exit 0
           for i in 1 2 3 4; do git pull -q --rebase --autostash -X ours && git push -q && break; sleep $((i*10)); done

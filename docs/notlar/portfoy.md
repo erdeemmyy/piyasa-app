@@ -30,3 +30,4 @@ Eski ayrıntılar: `arsiv/portfoy.md`. Müdürlük: `mudurluk-portfoy.md`.
 - Tasarım: `rzK` portföy eşlemeleri yeni durum satırlarına göre değişti (SÜRE UZADI, SÜRE DOLDU, STOP UZAK, YARISINI SAT, STOP YÜKSELDİ, TUT). `basit.js` `pfGuide(x,p).a/.why/.gun/.tk` okuyabilir; Uzman terimleri Stop / 1. hedef; Basit'te "Zarar kes" değişimi sizde. `better(x,p,v)` artık global yardımcı.
 - Motor: `S.sure_sonu.kural` değişirse (ör. yarısını sat) portföy kartı da güncellenmeli; buraya not düşün.
 - Güvenlik: GitHub anahtarı telefonda localStorage'da; yalnız bu depoya sınırlı ince ayarlı anahtar kullanılmalı.
+- (Tasarım'dan, 18 Ara, erdem onayı "Düzelt") pfFormHTML "Ne için aldın?": kapanmış 'gunluk' seçeneği yalnız kind==='gunluk' olan eski kayıtta görünür; boş formda varsayılan 'serbest'. KIND etiketleri LN ile TR/EN. Mantık değişmedi.
