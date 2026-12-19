@@ -1028,7 +1028,7 @@ def evre_h(A):
             kut.append(dict(i1=k, i2=min(n - 1, k + 1), alt=float(M[k]), ust=float(M[k]), color=RENK[E[k]], text='Evre %d' % E[k], uzat=False))
     AD = {1: 'Evre 1 (taban)', 2: 'Evre 2 (yükseliş)', 3: 'Evre 3 (tepe)', 4: 'Evre 4 (düşüş)'}
     return [dict(tur='evre', ad='Weinstein ' + AD[ev], yon=1 if ev == 2 else -1 if ev == 4 else 0, durum='kırılım' if ev == 2 and b >= n - SON else 'sürüyor',
-                 gun=int(b), seviye=float(M[-1]), bas=int(b), cizim=dict(lines=lines, markers=[], kutular=kut[-6:]))]
+                 gun=int(b), seviye=float(M[-1]), bas=int(b), cizim=dict(lines=lines, markers=[], kutular=kut[-1:]))]   # yalnız son evre değişimi yazılır (221 CCL haftalık etiketler üst üste biniyordu)
 
 
 # ---------------------------------------------------------------- 19 Ara 2. parti (TrendSpider gönderileri 1961-2019)
