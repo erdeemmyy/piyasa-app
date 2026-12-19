@@ -156,8 +156,10 @@ function tzParca(ms,tz){const o={};new Intl.DateTimeFormat('en-US',{timeZone:tz,
 function tzSaat(y,mo,d,h,tz){const g=Date.UTC(y,mo-1,d,h),q=tzParca(g,tz),f=Date.UTC(+q.year,+q.month-1,+q.day,+q.hour,+q.minute)-g;return g-f}
 // NYSE tam gün tatilleri (her yıl elle eklenir; BIST tatilleri yok)
 const NYSE_TATIL=new Set(['2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24']);
+// BIST: sabit tarihli resmî tatiller (dinî bayramlar her yıl değişir, eklenmedi)
+const BIST_TATIL=['01-01','04-23','05-01','05-19','07-15','08-30','10-29'];
 function sonKapanis(now,pz){const tz=pz==='bist'?'Europe/Istanbul':'America/New_York',kh=pz==='bist'?18:16;
-  for(let i=0;i<10;i++){const q=tzParca(now-i*864e5,tz);if(q.weekday==='Sat'||q.weekday==='Sun')continue;if(pz!=='bist'&&NYSE_TATIL.has(`${q.year}-${String(q.month).padStart(2,'0')}-${String(q.day).padStart(2,'0')}`))continue;const k=tzSaat(+q.year,+q.month,+q.day,kh,tz);if(k+6*3600e3<=now)return k}return null}
+  for(let i=0;i<10;i++){const q=tzParca(now-i*864e5,tz);if(q.weekday==='Sat'||q.weekday==='Sun')continue;{const md=`${String(q.month).padStart(2,'0')}-${String(q.day).padStart(2,'0')}`;if(pz==='bist'?BIST_TATIL.includes(md):NYSE_TATIL.has(`${q.year}-${md}`))continue}const k=tzSaat(+q.year,+q.month,+q.day,kh,tz);if(k+6*3600e3<=now)return k}return null}
 function veriBayat(now,pz){if(!S||!S.built)return null;const b=new Date(S.built.replace('Z',':00Z')).getTime();if(!isFinite(b))return null;now=now??Date.now();pz=pz||MK;
   if(pz==='kripto')return now-b>36*3600e3?{b}:null;const k=sonKapanis(now,pz==='bist'?'bist':'abd');return k!=null&&b<k?{b,k}:null}
 function bayatHTML(){const z=veriBayat();if(!z)return '';const g=x=>new Date(x).toLocaleDateString(LOC,{day:'numeric',month:'long',timeZone:MK==='bist'?'Europe/Istanbul':'America/New_York'}),f=x=>new Date(x).toLocaleString(LOC,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
