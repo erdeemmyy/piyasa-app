@@ -461,6 +461,7 @@ def _fincan_ciz(L, at, x_l, x_r, kenar, brk, kulp, n, kay=0, H=None, en_dar=40):
 
 
 _UYUM = [9.0, 9.0]
+_CIFT = [False]   # çift dip süzgeci: TrendSpider NVDA ve MSFT fincanlarını da eliyor (ikisinde de ortada tepe olan iki dip), kapalı
 _YAY_ADIM = [0.0, 0.03, 0.06, 0.1, 0.15, 0.2, 0.25]     # dip en çok derinliğin %25'si kadar aşağı alınabilir; olmazsa fincan gösterilmez (erdem: "öylesine çizme, düzgün çiz")
 
 
@@ -482,7 +483,7 @@ def _ts_yay(L, at, a, r, lo, Ka, K, son, log=False, tam=True):
     m = max(0.02 * der, (0.2 * at / max(lo, 1e-9)) if log else 0.2 * at); tol = (0.05 * at / max(lo, 1e-9)) if log else 0.05 * at
     xr = int(r) if tam else int(son)
     if xr - a < 4: return None
-    w = xr - a; PS = (2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5)
+    w = xr - a; PS = (2.0, 2.25, 2.5, 2.75, 3.0)     # 3'ün üstü tabanı düzleştirip kovaya yaklaştırıyordu (ATEN/IDXX/MSFT)
 
     def yari(x0, x1, c, y0, sol):
         """Bu yarı için mumları kesmeyen en küçük üs (ya da None). sol: c'den sola, x0..c; değilse c..x1."""
@@ -563,6 +564,17 @@ def ts_fincan(A, W=260, en_az=40, en_cok=0.65, log=False, oran=150.0, N=5, son_k
         s1 = max(0, a - (r - a))
         if a - s1 > 5 and abs(float(np.min(L[s1:a])) - lo) <= 0.15 * der: continue   # solda aynı seviyede bir dip daha: çift dibin yarısı (DPZ)
         if float(np.max(seg[:-1] - seg[1:])) > 0.45 * der: continue    # tek mum çöküşü
+        if _CIFT[0]:
+            Hs = H[a:r + 1].astype(float); w_ = r - a; ib = b - a
+            sol_d = seg[:max(1, ib - max(2, w_ // 10))]; sag_d = seg[min(len(seg) - 1, ib + max(2, w_ // 10)):]
+            for dd in (sol_d, sag_d):                                  # dibin bir yanında aynı seviyede ikinci dip ve arada derinliğin yarısını aşan tepe: çift dip (CHWY, CMCSA)
+                if len(dd) < 3: continue
+                j2 = int(np.argmin(dd)); x2 = (j2 if dd is sol_d else ib + max(2, w_ // 10) + j2)
+                if float(dd[j2]) <= lo + 0.15 * der:
+                    i1, i2 = sorted((ib, x2))
+                    if i2 - i1 > 3 and float(np.max(Hs[i1:i2 + 1])) > lo + 0.5 * der: x2 = None; break
+            else: x2 = 0
+            if x2 is None: continue
         z = (lambda v: float(np.log(max(v, 1e-9)))) if log else float   # aylık logaritmik grafikte oranlar log fiyatla (SOFI)
         if (z(C[-1]) - z(lo)) < fiyat * (z(Ka) - z(lo)): continue    # fiyat fincanın üst kısmında (günlük %20, NVDA %82, MSFT, APP kenarda; aylık SOFI %70)
         if n - 1 - r > max(10, 0.35 * (r - a)): continue          # sağ kenardan bu yana fincan süresinin %35'inden uzun (TrendSpider kulpları %23-26): eski fincan
@@ -577,7 +589,7 @@ def ts_fincan(A, W=260, en_az=40, en_cok=0.65, log=False, oran=150.0, N=5, son_k
             if C[j] > K + 0.1 * at and C[j - 1] <= K + 0.1 * at: brk = j; break
         if brk is None and C[-1] > K + 0.1 * at: continue
         son = brk if brk is not None else n - 1
-        y = _ts_yay(L, at, a, r, lo, Ka, K, son, log, tam=bool(len(tam)))
+        y = _ts_yay(L, at, a, r, lo, K, K, son, log, tam=bool(len(tam)))   # yayın iki ucu kırılım bandında (K; SOFI sol uç bandın altında kalıyordu)
         if y is None: continue
         yay, _ = y; uy = _UYUM[0]; bos = _UYUM[1]
         if uy > 0.4 or bos > 0.18: continue                       # yay dibi en düşük mumun derinliğin %18'inden fazla altında ya da mumlar yaya
