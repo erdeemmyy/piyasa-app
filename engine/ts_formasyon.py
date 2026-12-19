@@ -290,7 +290,7 @@ def bayrak(A):
 
 
 # ---------------------------------------------------------------- fincan–kulp / çanak
-def _fincan_yayi(L, at, x_l, x_r, kenar, H=None, son_x=None, en_dar=50):
+def _fincan_yayi(L, at, x_l, x_r, kenar, H=None, son_x=None, en_dar=40):
     """TrendSpider tarzı fincan yayı (19 Ara, erdem: "İlk 3 ve DPZ kötü, sana attıklarımda böyle mi çizmiş").
     TrendSpider (APP, SOFI, MSFT, ANT, PLTR görüntüleri): TEK, SİMETRİK, düzgün U. Sol kenarda kenar seviyesinden başlar, iki kenarın tam ortasında
     en derin yerine iner, sağ kenarda yine kenar seviyesine çıkar; yay mumların altından geçer (kenarlara yakın kollar mumların içinden geçebilir).
@@ -310,22 +310,37 @@ def _fincan_yayi(L, at, x_l, x_r, kenar, H=None, son_x=None, en_dar=50):
     xm = (x_l + x_rr) / 2.0; hw0 = (x_rr - x_l) / 2.0; us = 2
     son = min(int(son_x) if son_x is not None else n - 1, x_rr, n - 1)
     X = np.arange(x_l, son + 1); Lx = L[X].astype(float); tol = 0.05 * at
-    # erdem: "Dümdüz çanak çiz, eğik olmasın" + "Değmesin, üstüne oturt": iki kenarın ortasına göre TEK simetrik parabol, hiçbir mumu kesmez.
-    # Genişlik kenarlar arası ile 1,5 katı arasında; dibi mumlara en yakın olan seçilir (dip ortada değilse yay dibin biraz altından geçer).
-    en = None
-    for k_ in np.linspace(1.0, 1.3, 7):
-        hw = hw0 * k_; u2 = ((X - xm) / hw) ** 2; ic = u2 < 0.999
-        y = min(lo - max(0.03 * der, 0.3 * at), float(np.min((Lx[ic] + tol - K * u2[ic]) / (1 - u2[ic]))) if ic.any() else lo)
-        if en is None or y > en[0] + 1e-9: en = (y, hw)
-    y0, hw = en
-    if y0 < lo - 0.15 * der: return None                          # simetrik yay dibin çok altına inmek zorunda: çanak değil
-    dip = Lx <= lo + 0.33 * der                                   # V değil: alt üçte birde yeterince mum
-    if dip.sum() < max(8, 0.25 * len(X)): return None
+    # erdem: "Dümdüz çanak çiz, eğik olmasın" + "Değmesin, üstüne oturt" + Genel Müdür (TrendSpider farkı): TEK simetrik yay, sol kenar tepesinden
+    # sağ kenara kadar (iki ucu kenar seviyesinde); fincanın alt kısmında hiçbir mumu kesmez, dibi en düşük mumların hemen altında.
+    # Üs 2-3 arasında (3 daha düz dipli) dibi mumlara en yakın olan seçilir; kenara yakın üst kollar kenar mumlarının fitilinden geçebilir.
+    # Dip düz taban + iki eşit genişlikte yuvarlak kol (elips çeyreği): taban en düşük mumun hemen altında (dip ortada olmasa da yay
+    # dibin altında boşlukta kalmaz, CHKP/QGEN/EL), iki kol simetrik. Kol olabildiğince geniş (daha yuvarlak U) seçilir; kolun alt %45’i
+    # hiçbir mumu kesmez, kenara yakın üst kısım kenar mumlarının fitilinden geçebilir. Kol yarı genişliğin %45’inden darsa (kutu gibi dik kenar, V, keskin düşüş) çizilmez.
+    y0 = lo - max(0.02 * der, 0.2 * at); hK = K - y0
+    def egri(x, w):
+        a_, b_ = x_l + w, x_rr - w
+        t = np.where(x < a_, (a_ - x) / w, np.where(x > b_, (x - b_) / w, 0.0))
+        t = np.clip(t, 0.0, 1.0)
+        return y0 + hK * (1.0 - np.sqrt(1.0 - t * t))
+    w = None
+    for oran in np.linspace(1.0, 0.45, 12):
+        ww = hw0 * oran; yv = egri(X.astype(float), ww); ic = yv < y0 + 0.45 * hK
+        if not ic.any() or bool(np.all(Lx[ic] + tol >= yv[ic])): w = ww; break
+    if w is None: return None                                     # kollar mumları kesmeden inemiyor: V ya da çanak değil
+    s1 = max(0, x_l - (x_rr - x_l))
+    if x_l - s1 > 5 and abs(float(np.min(L[s1:x_l])) - lo) <= 0.15 * der: return None     # solda aynı seviyede bir dip daha var: çift dibin yarısı (DPZ)
+    dip = Lx <= lo + 0.5 * der                                    # V değil: fincan süresinin en az %30u alt yarıda (yuvarlak dip)
+    if dip.sum() < max(10, 0.3 * len(X)): return None
+    ia = np.nonzero(dip)[0]                                       # sol kenar yuvarlak: kenardan alt yarıya bir iki mumluk çöküş (FFIV) değil
+    if ia[0] < 0.08 * (x_rr - x_l): return None
+    if len(X) > 2:                                                # tek mumda derinliğin %45’inden fazla çöküş (FFIV, FTNT, IRTC): fincan değil
+        Lf = L[X].astype(float)
+        if float(np.max(Lf[:-1] - Lf[1:])) > 0.45 * der: return None
     alt = np.nonzero(Lx <= lo + 0.15 * der)[0]                    # çift dip (W) değil: iki ayrı dip arasında derinliğin %55'inden fazla yükseliş
     if len(alt) >= 2 and alt[-1] - alt[0] >= 0.2 * len(X):
         Hx = Hh[X].astype(float); i1 = alt[0]; i2 = alt[-1]
         if float(np.max(Hx[i1:i2 + 1])) >= lo + 0.45 * der: return None
-    f = lambda x: y0 + (K - y0) * abs((x - xm) / hw) ** us
+    f = lambda x: float(egri(np.array([float(x)]), w)[0])
     adim = max(1, len(X) // 60)
     pts = [(int(x), float(f(x))) for x in X[::adim]]
     xc = int(round(xm))
@@ -346,7 +361,7 @@ def _kulp_yayi(L, at, x0, x1, kenar, son_x):
     return [(int(x), float(min(K, f(x)))) for x in range(x0, x1 + 1)]
 
 
-def _fincan_ciz(L, at, x_l, x_r, kenar, brk, kulp, n, kay=0, H=None, en_dar=50):
+def _fincan_ciz(L, at, x_l, x_r, kenar, brk, kulp, n, kay=0, H=None, en_dar=40):
     son = (brk if brk is not None else n - 1)
     r = _fincan_yayi(L, at, x_l, x_r, kenar, H, son, en_dar)
     if r is None: return None
@@ -376,17 +391,17 @@ def u_fincan(A, W=260, en_az=25):
         sol = np.nonzero(H[s0:b2] >= K2)[0]
         if len(sol): P.append((s0 + int(sol[-1]), K2))
     for a, K in P:
-        if a + 1 < n - SON and float(np.max(H[a + 1:n - SON])) > K * 1.003 and K != P[-1][1]: continue     # kenar sonradan aşılmış: kenar değil
+        if a + 1 < n - SON and float(np.max(H[a + 1:n - SON])) > K * 1.02 and K != P[-1][1]: continue     # kenar sonradan aşılmış: kenar değil
         b = a + int(np.argmin(L[a:n])); lo = float(L[b]); der = K - lo
         if not (0.10 <= der / K <= 0.60) or b - a < 8 or n - 1 - b < 5: continue
-        if C[-1] < lo + 0.6 * der: continue
+        if C[-1] < lo + 0.5 * der: continue
         brk = None
         for j in range(max(b + 1, n - SON), n):
             if C[j] > K + 0.1 * at and C[j - 1] <= K + 0.1 * at: brk = j; break
         if brk is None and C[-1] > K + 0.1 * at: continue
         don = [x for x in range(b + 1, n) if H[x] >= K - 0.10 * der]
         kulp = bool(don) and don[0] < (brk if brk is not None else n - 1) - 2 and float(np.min(L[don[0]:n])) < K - 0.15 * der
-        cz = _fincan_ciz(L, at, a, n - 1, K, brk, kulp, n, H=H, en_dar=50 if en_az >= 25 else 20 if en_az >= 12 else 12)
+        cz = _fincan_ciz(L, at, a, n - 1, K, brk, kulp, n, H=H, en_dar=40 if en_az >= 25 else 16 if en_az >= 12 else 10)
         if cz is None: continue
         return [dict(tur='fincan', ad='Fincan–kulp' if kulp else 'Fincan (yuvarlak dip)', yon=1, durum='kırılım' if brk is not None else 'oluşuyor',
                      gun=int(brk if brk is not None else n - 1), seviye=K, bas=int(a), cizim=cz)]
@@ -440,7 +455,7 @@ def zirve_fincani(A, W=240):
         if C[j] > R + 0.1 * at and C[j - 1] <= R + 0.1 * at: brk = j
     if brk is None and not (R - 0.2 * (R - L[b]) <= C[-1] <= R + 0.1 * at): return []
     x_r = brk if brk is not None else n - 1
-    cz = _fincan_ciz(L, at, a, x_r, R, brk, None, n, H=H, en_dar=20 if W >= 250 else 12)
+    cz = _fincan_ciz(L, at, a, x_r, R, brk, None, n, H=H, en_dar=16 if W >= 250 else 10)
     if cz is None: return []
     return [dict(tur='fincan', ad='Fincan (yuvarlak dip)', yon=1, durum='kırılım' if brk is not None else 'oluşuyor', gun=int(x_r), seviye=R, bas=int(a), cizim=cz)]
 
@@ -1063,7 +1078,7 @@ def fincan_h(df, A, tf='w'):
         kulp = None
         if len(ku) >= 3:
             dk = min(ku[1:-1] or ku, key=lambda q: q[1]); kulp = [ku[0], dk, ku[-1]]
-        cz = _fincan_ciz(A['L'], at, int(eg[0][0]), int(eg[-1][0]), kenar, brk, kulp or bool(ku), n, H=A['H'], en_dar=20 if tf == 'w' else 12)
+        cz = _fincan_ciz(A['L'], at, int(eg[0][0]), int(eg[-1][0]), kenar, brk, kulp or bool(ku), n, H=A['H'], en_dar=16 if tf == 'w' else 10)
         if cz is None: continue
         out.append(dict(tur='fincan', ad=p['name'], yon=1, durum='kırılım' if brk is not None else 'oluşuyor', gun=int(brk if brk is not None else n - 1),
                         seviye=kenar, bas=int(p['start']), cizim=cz))
