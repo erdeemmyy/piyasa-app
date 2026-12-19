@@ -137,3 +137,8 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
 - 19 Ara (erdem 'sana göre alıp satıyorum', tam tarama): birincil() takip kaydı olan pencereyi öne alır, listede satırı kalmamış takip kaydını da ekler; gorunumler() satırı olmayan pencerede takip tavsiyesini gösterir (Özet vadeCip dahil); Basit hisse sayfasında İZLEME satırı 'Bugün kapanışta al' yerine 'Bekle · Bugün alma. <neden>'. Kalan farklı vadeli kararlar (Uzun vade ltStatus, Tema portföyü keyAct) vade adıyla gösteriliyor, takiple aynı vade değil.
 - 19 Ara (ChatGPT denetimi, Koordinatör): ltStatus kademe (zones)/stop yoksa '—' + 'Kademe verisi yok' (rozet VERİ YOK), eskiden AL (A1) dönüyordu. veriBayat()/bayatHTML(): son işlem günü kapanışı (NY 16:00 / İst 18:00, +6 sa) analiz edilmediyse Özet'in (Basit dahil) başında turuncu 'Veri eski' kutusu, üst çubuk tarihi turuncu; kripto 36 saat. NYSE_TATIL listesi her yıl elle güncellenir. Erdem onayı bekleniyor (Koordinatör'e verilmedi).
 - 19 Ara: bayat kutusu ve üst çubuk tarihi turuncu değil kırmızı (var(--r), uygulamadaki uyarı/Risk Yüksek rengi). BIST_TATIL sabit resmî tatiller; dinî bayramlar listede yok.
+
+## 19 Ara · Çanak-kulp eğrisi (ChatGPT denetimi #3)
+- Neden: elle çizimde çanak tek ikinci derece Bézier ile çiziliyordu; kontrol noktası sol uçtan dışarı (x<0) düşebiliyor, eğri sol kenarın ötesine taşıyordu (0/10/100 örneğinde x −4,4).
+- Düzeltme: iki parçalı kübik eğri (U()), dipte yatay teğet; kulp da aynı yolla. Sınama: x 0–99,96, en derin nokta tam dipte.
+- Durum: bayat veri uyarısı + ltStatus veri yok koruması (36d5fdc, 26d08ee, d249390) ile aynı onay paketinde; erdem onaylamadan Koordinatör'e verilmeyecek.

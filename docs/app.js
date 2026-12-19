@@ -1252,9 +1252,12 @@ function dwDraw(force){const svg=$('#dwsvg'),w=$('#dwwrap');if(!svg||!w||!chartO
     else if(s.type==='fib'&&P.length>=2){const x1=Math.min(X(P[0]),X(P[1]));[0,0.236,0.382,0.5,0.618,0.786,1].forEach(k=>{const pr=P[1].p-(P[1].p-P[0].p)*k,y=DW.cs.priceToCoordinate(pr);h+=`<line x1="${f(x1)}" x2="${W}" y1="${f(y)}" y2="${f(y)}" stroke="${C}" stroke-width="${sw(k===0||k===1||k===0.5?1.5:1)}" ${k===0.618||k===0.382?'':'stroke-dasharray="4 3"'}${o}/>`+lbl(x1+4,y-4,(k*100).toLocaleString(LOC,{maximumFractionDigits:1})+'% · '+nf(pr))+hitL(x1,y,W,y)})}
     else if(s.type==='cup'&&P.length>=2){const q=P.map(a=>[X(a),Y(a)]),A=q[0],Bt=q[1];
       if(P.length===2)h+=`<line x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(Bt[0])}" y2="${f(Bt[1])}" stroke="${C}" stroke-width="1.5" stroke-dasharray="4 4"${o}/>`;
-      if(P.length>=3){const Cr=q[2],cx=2*Bt[0]-(A[0]+Cr[0])/2,cy=2*Bt[1]-(A[1]+Cr[1])/2,d1=`M${f(A[0])} ${f(A[1])} Q${f(cx)} ${f(cy)} ${f(Cr[0])} ${f(Cr[1])}`;h+=`<path d="${d1}" fill="none" stroke="${C}" stroke-width="${sw(2.2)}"${o}/>`+hitP(d1);
+      if(P.length>=3){const Cr=q[2],
+          // iki parçalı kübik eğri, dipte yatay teğet: kontrol noktaları kendi parçasının x aralığında kalır, eğri sol kenarın soluna taşmaz (eski tek Q eğrisi x<0'a gidebiliyordu, ChatGPT denetimi #3)
+          U=(a,b,c)=>{const k=.55;return `M${f(a[0])} ${f(a[1])} C${f(a[0]+(b[0]-a[0])*.15)} ${f(a[1]+(b[1]-a[1])*k)} ${f(b[0]-(b[0]-a[0])*k)} ${f(b[1])} ${f(b[0])} ${f(b[1])} C${f(b[0]+(c[0]-b[0])*k)} ${f(b[1])} ${f(c[0]-(c[0]-b[0])*.15)} ${f(c[1]+(b[1]-c[1])*k)} ${f(c[0])} ${f(c[1])}`},
+          d1=U(A,Bt,Cr);h+=`<path d="${d1}" fill="none" stroke="${C}" stroke-width="${sw(2.2)}"${o}/>`+hitP(d1);
         const rim=P[2].p,dip=P[1].p,tg=rim+(rim-dip),yr=Cr[1],yt=DW.cs.priceToCoordinate(tg);let xe=Cr[0]+(Cr[0]-A[0])*0.35;
-        if(P.length>=4){const Dh=q[3];xe=Dh[0]+(Dh[0]-Cr[0]);const hx=2*Dh[0]-(Cr[0]+xe)/2,hy=2*Dh[1]-(Cr[1]+yr)/2,d2=`M${f(Cr[0])} ${f(Cr[1])} Q${f(hx)} ${f(hy)} ${f(xe)} ${f(yr)}`;h+=`<path d="${d2}" fill="none" stroke="${C}" stroke-width="${sw(2.2)}"${o}/>`+hitP(d2)}
+        if(P.length>=4){const Dh=q[3];xe=Dh[0]+(Dh[0]-Cr[0]);const d2=U(Cr,Dh,[xe,yr]);h+=`<path d="${d2}" fill="none" stroke="${C}" stroke-width="${sw(2.2)}"${o}/>`+hitP(d2)}
         h+=`<line x1="${f(A[0])}" x2="${f(Math.max(xe,Cr[0])+60)}" y1="${f(yr)}" y2="${f(yr)}" stroke="${C}" stroke-width="1.2" stroke-dasharray="5 4"/>`+lbl(A[0]+4,yr-5,(EN?'Breakout ':'Kırılım ')+nf(rim));
         if(yt!=null)h+=`<line x1="${f(Cr[0])}" x2="${W}" y1="${f(yt)}" y2="${f(yt)}" stroke="var(--g)" stroke-width="1.4" stroke-dasharray="6 4"/>`+lbl(W-4,yt-5,(EN?'Target ':'Hedef ')+nf(tg)+' (+'+((tg/rim-1)*100).toLocaleString(LOC,{maximumFractionDigits:1})+'%)','end','var(--g)')}
       h+=P.map(dot).join('')}
