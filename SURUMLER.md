@@ -14,6 +14,11 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 223 · Fincan ve Renkler
+- Fincan çizimi sıkılaştı: iki yarı ayrı U, uçlar kenarda ve kırılım bandında; düzgün çizilemeyen fincan gösterilmez (717 hissede 47). (Teknik analiz e58ceda, 916036f)
+- Her otomatik çizim türü kendi renginde; motorun çizdiği 200 ortalama mor, 50 amber. (Teknik analiz 064a798)
+- 200 günlük ortalama çizgisi griden mora (#A78BFA) geçti, lejant ve Grafik ve çizim dahil. (Tasarım 4af8ac4)
+- erdem onayı: "Okeyyyyy", "Yayınla" (19 Ara).
 ## 222 · Tek Evre Yazısı
 - Haftalık grafikte Weinstein evre çiziminde yalnız son evre değişimi yazılır; yazılar üst üste binmez (221 canlı kontrolünde CCL haftalıkta bulundu). Yalnız çizim. Teknik analiz 274b756 (cherry-pick; daldaki onaylanmamış fincan değişiklikleri alınmadı).
 
