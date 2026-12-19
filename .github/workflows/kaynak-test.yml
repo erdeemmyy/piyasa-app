@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: mkdir -p .github/kv/ss && for f in t/CCL.json mtf/CCL.json; do curl -sf "https://erdeemmyy.github.io/piyasa-app/data/$f?v=$RANDOM" -o ".github/kv/ss/$(echo $f|tr / _)" || echo yok $f; done; ls -la .github/kv/ss
       - run: cd .github/kt && npm i playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps webkit >/dev/null 2>&1 && node s.js
       - run: |
           git config user.name piyasa-koordinator; git config user.email piyasa-bot@users.noreply.github.com

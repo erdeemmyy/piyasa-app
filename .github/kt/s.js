@@ -7,6 +7,7 @@ const gor=async()=>{await p.evaluate(()=>{const c=document.getElementById('chart
 const sh=async n=>{await p.screenshot({path:`../kv/ss/${n}.jpg`,type:'jpeg',quality:70})};
 await p.evaluate(()=>openStock('CCL'));await p.waitForTimeout(5000);
 console.log(' A ts',JSON.stringify(await p.evaluate(()=>{const T=detail&&detail.ts;return T?{n:(T.liste||[]).length,ad:(T.liste||[]).map(f=>f.ad+'/'+f.durum),sec:typeof tsSec==='function'?tsSec(T):null}:null})));
+console.log(' A det',await p.evaluate(()=>store.get('chartDet',false)),JSON.stringify(await p.evaluate(()=>{const sp=draw.last&&draw.last[1];return sp?{polys:(sp.polys||[]).map(x=>({c:x.color,n:x.pts.length,min:Math.min(...x.pts.map(q=>q[1])),t0:x.pts[0][0]})),lines:(sp.lines||[]).length}:null})));
 console.log(' A leg',JSON.stringify(await p.evaluate(()=>(document.getElementById('tsleg')||{}).textContent)));
 await gor();await sh('1_ccl_hisse');
 const box=await p.evaluate(()=>{const r=document.getElementById('chart').getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}});
