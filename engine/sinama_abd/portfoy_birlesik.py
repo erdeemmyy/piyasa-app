@@ -16,7 +16,7 @@ Karşılaştırma: aylık getiri farklarında Newey-West t (gecikme 3).
 Çıktılar: sonuc_birlesik.json, birlesik_ozsermaye.csv.gz, birlesik_defter.csv.gz (her gün tarama seçenekleri)."""
 import os, sys, json, time, concurrent.futures as cf, warnings; warnings.filterwarnings('ignore')
 from decimal import Decimal as Dm
-import numpy as np, pandas as pd
+import pandas as pd
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.path.insert(0,os.path.dirname(HERE))
 import portfoy_mtm as PM
 
