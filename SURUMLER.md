@@ -14,6 +14,11 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 219 · SPY 50 Şartı
+- Kural (erdem "Listeye ekle"): SPY 200 günlüğün altındayken AL yalnız SPY 50 günlük ortalamanın üstündeyse verilir; 2 aylıkta yarım risk (%1), 2 haftalıkta tam risk. SPY hem 200 hem 50 günlüğün altındaysa AL'lar "AL bekliyor" (İZLEME). 1 ATR stop kaldırıldı. Verilmiş AL takipte kalır. Motor ABD 7997db9.
+- Ekran: rejim kartı, 2 aylık odak kutusu ve kılavuz bu kuralı yazar; İZLEME satırında "AL bekliyor: SPY 50 günlüğün altında". Tasarım 80cae88.
+- Para planı: "Yılda bir dengele" altında boşta bekleyen işlem parasını para piyasası fonunda ya da hazine bonosunda tut notu. Portföy aracı 4db47b2.
+
 ## 218 · Rejim Metni
 - SPY 200 günlüğün altındayken rejim kartı: "2 aylık listede yeni AL yok; 2 haftalık AL'lar SPY'a bakmaz" (216'daki "2 haftalıkta yarı boyut" metni 217 kuralıyla çelişiyordu). Yarım risk metinleri ve rozeti yalnız motor anahtarı açılınca görünür; 2 aylık odak kutusundaki "Bugün AL yok" uyarısı da buna bağlandı. Tasarım 1551f15.
 
