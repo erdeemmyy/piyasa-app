@@ -11,7 +11,7 @@ const ekle=(b)=>{const k=[b.tur,b.ekran,b.pz,b.ayrinti].join('|');if(!BUL.some(x
 
 // Fiyat çizgisi etiketlerini kaydet (grafik tuvalde çizildiği için DOM'da görünmez)
 const HOOK=()=>{window.__PL=[];let LW;Object.defineProperty(window,'LightweightCharts',{configurable:true,get(){return LW},set(v){
-  const cc=v.createChart;LW=Object.assign({},v,{createChart:(...a)=>{const ch=cc(...a);window.__PL=[];window.__CH=ch;const as=ch.addSeries.bind(ch);
+  const cc=v.createChart,csm=v.createSeriesMarkers;LW=Object.assign({},v,{createSeriesMarkers:(se,ms,...r)=>{window.__MK=(window.__MK||[]).concat([{se,ms}]);return csm(se,ms,...r)},createChart:(...a)=>{const ch=cc(...a);window.__PL=[];window.__MK=[];window.__CH=ch;const as=ch.addSeries.bind(ch);
     ch.addSeries=(...b)=>{const s=as(...b);const cp=s.createPriceLine.bind(s);s.createPriceLine=o=>{const l=cp(o);window.__PL.push({s,o,l});return l};return s};return ch}});}});
   const gz=()=>{const g=document.getElementById('gate');if(g&&!g.hidden)g.hidden=true};setInterval(gz,300);};
 
@@ -44,6 +44,8 @@ const DENETLE=()=>{const R=[],vw=innerWidth,vh=innerHeight;const sel=e=>{let s=e
     const ys=PL.map(x=>({y:x.s.priceToCoordinate(x.o.price),t:x.o.title||String(x.o.price)})).filter(x=>x.y!=null&&x.y>=0&&x.y<=H).sort((a,b)=>a.y-b.y);
     for(let i=1;i<ys.length;i++)if(ys[i].y-ys[i-1].y<13)R.push({tur:'grafikte üst üste binen etiket',ayrinti:`fiyat etiketleri "${ys[i-1].t}" ve "${ys[i].t}" ${Math.round(ys[i].y-ys[i-1].y)}px arayla`});
     R.push({tur:'_grafik',ayrinti:`fiyat etiketi ${PL.length}, görünen ${ys.length}`});
+    try{const ts=ch.timeScale();const B=(window.draw&&draw.last&&draw.last[0].bars)||[];const by=new Map(B.map(b=>[b[0],b]));const P=[];(window.__MK||[]).forEach(({se,ms})=>(ms||[]).forEach(m=>{if(!m.text)return;const x=ts.timeToCoordinate(m.time);const b=by.get(m.time);const pr=m.price!=null?m.price:b?(m.position==='belowBar'?b[3]:b[2]):null;if(x==null||pr==null)return;const y=se.priceToCoordinate(pr);if(y==null||y<0||y>H)return;P.push({x,y:y+(m.position==='belowBar'?14:m.position==='aboveBar'?-14:0),w:m.text.length*6.2,t:m.text})}));
+      let k=0;for(let i=0;i<P.length&&k<3;i++)for(let j=i+1;j<P.length;j++){const a=P[i],c=P[j];if(Math.abs(a.x-c.x)<(a.w+c.w)/2-2&&Math.abs(a.y-c.y)<11){R.push({tur:'grafikte üst üste binen etiket',ayrinti:`işaret yazıları "${a.t}" ve "${c.t}" (${Math.round(Math.abs(a.x-c.x))}px yatay, ${Math.round(Math.abs(a.y-c.y))}px dikey)`});k++;break}}}catch(e){}
     const D=window.draw&&draw.last;const sp=D&&D[1];const cnd=typeof candle!=='undefined'?candle:null;
     if(sp&&cnd){const disari=[];const bak=(v,ad)=>{const y=cnd.priceToCoordinate(v);if(y!=null&&(y<-4||y>H+4))disari.push(`${ad} ${v} (y=${Math.round(y)}, grafik 0–${Math.round(H)})`)};
       (sp.lines||[]).forEach(l=>{bak(l.p1[1],'çizgi');bak(l.p2[1],'çizgi')});(sp.polys||[]).forEach(p=>{const vs=p.pts.map(q=>q[1]);bak(Math.min(...vs),'yay/çokgen alt');bak(Math.max(...vs),'yay/çokgen üst')});
