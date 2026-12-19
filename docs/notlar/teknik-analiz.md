@@ -44,3 +44,8 @@ Almadıklarımız: içeriden alım işaretleri (GME/SOFI/BABA: veri uzun_akis'te
   hemen altında, kolun alt %45'i mum kesmez, kol en az yarı genişliğin %45'i (kutu değil). Süzgeçler: çift dibin yarısı (DPZ), V (alt yarıda ≥%30),
   W, sol kenardan alt yarıya <%8 süre, tek mumda derinliğin >%45'i çöküş (FFIV, FTNT, IRTC). 717 hisse: 13 günlük fincan; haftalık/aylık 0.
   TrendSpider dördü: APP bulundu (kenar 454,8), SOFI/NVDA/MSFT bulunmadı (kenar sonradan aşılmış ya da sağ taraf kenara dönmemiş). erdem onayı bekleniyor.
+- 19 Ara fincan 4. tur (erdem "TrendSpider'a göre kural güncelle", "Attıklarıma bak", "Olmayanlar aynı kalsın"): `ts_fincan` + `_ts_yay` (önce bu,
+  bulamazsa eski yollar). Kural APP/SOFI/NVDA/MSFT'den: sağ taraf kenara tam dönmese de derinliğin %75'i yeter (NVDA), sağ taraf kenarı aşabilir
+  (MSFT, SOFI), iki dip tek kasenin altında olabilir (MSFT), kulp en çok fincan süresinin %35'i ve derinliğin %65'i, derinlik %18-65 (aylık log %85),
+  kenar = sol tepe ile sağ taraf en yükseğinin büyüğü. V, tek mum çöküşü, DPZ yarım çift dip elenir. Yay tek parabol, sol kenardan, alt kısmı mum
+  kesmez (en çok 2 mum/%4). Dördü o tarihlerde bulunuyor (aylık SOFI log). 717 hisse: 66 günlük, 15 hissede haftalık 2, 14'te aylık 3. erdem onayı bekleniyor.

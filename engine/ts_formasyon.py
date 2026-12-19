@@ -312,21 +312,26 @@ def _fincan_yayi(L, at, x_l, x_r, kenar, H=None, son_x=None, en_dar=40):
     X = np.arange(x_l, son + 1); Lx = L[X].astype(float); tol = 0.05 * at
     # erdem: "Dümdüz çanak çiz, eğik olmasın" + "Değmesin, üstüne oturt" + Genel Müdür (TrendSpider farkı): TEK simetrik yay, sol kenar tepesinden
     # sağ kenara kadar (iki ucu kenar seviyesinde); fincanın alt kısmında hiçbir mumu kesmez, dibi en düşük mumların hemen altında.
-    # Üs 2-3 arasında (3 daha düz dipli) dibi mumlara en yakın olan seçilir; kenara yakın üst kollar kenar mumlarının fitilinden geçebilir.
-    # Dip düz taban + iki eşit genişlikte yuvarlak kol (elips çeyreği): taban en düşük mumun hemen altında (dip ortada olmasa da yay
-    # dibin altında boşlukta kalmaz, CHKP/QGEN/EL), iki kol simetrik. Kol olabildiğince geniş (daha yuvarlak U) seçilir; kolun alt %45’i
-    # hiçbir mumu kesmez, kenara yakın üst kısım kenar mumlarının fitilinden geçebilir. Kol yarı genişliğin %45’inden darsa (kutu gibi dik kenar, V, keskin düşüş) çizilmez.
+    # 19 Ara (Genel Müdür, TrendSpider APP/SOFI/NVDA/MSFT ile göz göze): TEK parça, yumuşak, simetrik yay (parabol ailesi, köşe ya da düz taban yok).
+    # Dibi en düşük mumun hemen altında (y0), alt %60'ı hiçbir mumu kesmez; kesmemek için yayın merkezi dibe doğru biraz kayabilir ve yay kenarların
+    # biraz dışından başlayıp bitebilir (TrendSpider APP'de de sağ kol kenarın dışına uzanıyor). Kenarlara en yakın (merkez ortada, genişlik
+    # kenardan kenara) uyan seçilir. Dar ve derin (sivri) şekil fincan sayılmaz: yay genişliği derinlik oranının 150 katı mumdan az olamaz.
     y0 = lo - max(0.02 * der, 0.2 * at); hK = K - y0
-    def egri(x, w):
-        a_, b_ = x_l + w, x_rr - w
-        t = np.where(x < a_, (a_ - x) / w, np.where(x > b_, (x - b_) / w, 0.0))
-        t = np.clip(t, 0.0, 1.0)
-        return y0 + hK * (1.0 - np.sqrt(1.0 - t * t))
-    w = None
-    for oran in np.linspace(1.0, 0.45, 12):
-        ww = hw0 * oran; yv = egri(X.astype(float), ww); ic = yv < y0 + 0.45 * hK
-        if not ic.any() or bool(np.all(Lx[ic] + tol >= yv[ic])): w = ww; break
-    if w is None: return None                                     # kollar mumları kesmeden inemiyor: V ya da çanak değil
+    if 2 * hw0 < 150 * der / K: return None                       # AGLT, AKAM, NRG gibi sivri U: fincan değil
+    s0_ = max(0, x_l - int(hw0)); XX = np.arange(s0_, son + 1).astype(float); LL = L[s0_:son + 1].astype(float)
+    en = None
+    for us in (2.0, 2.5):
+        for k_ in np.linspace(1.0, 1.6, 7):
+            hw = hw0 * k_
+            for dc in np.linspace(-0.3, 0.3, 13):
+                c = xm + dc * hw0
+                if c - hw > x_l + 0.1 * hw0 or c + hw < x_rr - 0.1 * hw0: continue     # yay iki kenara da ulaşmalı
+                yv = y0 + hK * np.abs((XX - c) / hw) ** us; ic = (yv < y0 + 0.6 * hK) & (np.abs(XX - c) <= hw)
+                if ic.any() and not bool(np.all(LL[ic] + tol >= yv[ic])): continue
+                puan = abs(dc) + 0.5 * (k_ - 1.0) + (0.15 if us > 2 else 0.0)
+                if en is None or puan < en[0]: en = (puan, c, hw, us)
+    if en is None: return None                                    # tek yumuşak yay mumları kesmeden çizilemiyor: V, kutu ya da çanak değil
+    _, c, hw, us = en
     s1 = max(0, x_l - (x_rr - x_l))
     if x_l - s1 > 5 and abs(float(np.min(L[s1:x_l])) - lo) <= 0.15 * der: return None     # solda aynı seviyede bir dip daha var: çift dibin yarısı (DPZ)
     dip = Lx <= lo + 0.5 * der                                    # V değil: fincan süresinin en az %30u alt yarıda (yuvarlak dip)
@@ -340,12 +345,14 @@ def _fincan_yayi(L, at, x_l, x_r, kenar, H=None, son_x=None, en_dar=40):
     if len(alt) >= 2 and alt[-1] - alt[0] >= 0.2 * len(X):
         Hx = Hh[X].astype(float); i1 = alt[0]; i2 = alt[-1]
         if float(np.max(Hx[i1:i2 + 1])) >= lo + 0.45 * der: return None
-    f = lambda x: float(egri(np.array([float(x)]), w)[0])
-    adim = max(1, len(X) // 60)
-    pts = [(int(x), float(f(x))) for x in X[::adim]]
-    xc = int(round(xm))
-    if x_l <= xc <= son and all(q[0] != xc for q in pts): pts = sorted(pts + [(xc, float(f(xc)))])
-    if pts[-1][0] != int(son): pts.append((int(son), float(f(son))))
+    f = lambda x: y0 + hK * abs((x - c) / hw) ** us
+    sc = min(n - 1, int(son_x) if son_x is not None else n - 1, int(np.floor(c + hw)))   # sağ kol kenar seviyesine (ya da kırılım/son muma) kadar
+    xs = max(0, int(np.ceil(c - hw))); Xc = np.arange(xs, max(son, sc) + 1); son = max(son, sc)
+    adim = max(1, len(Xc) // 60)
+    pts = [(int(x), float(min(K, f(x)))) for x in Xc[::adim]]
+    xc = int(round(c))
+    if xs <= xc <= son and all(q[0] != xc for q in pts): pts = sorted(pts + [(xc, float(f(xc)))])
+    if pts[-1][0] != int(son): pts.append((int(son), float(min(K, f(son)))))
     return pts, int(x_rr)
 
 
@@ -356,7 +363,7 @@ def _kulp_yayi(L, at, x0, x1, kenar, son_x):
     if x1 - x0 < 2: return []
     xd = x0 + int(np.argmin(L[x0:x1 + 1])); lo = float(L[xd]); K = float(kenar)
     if not K > lo: return []
-    hw = max(2.0, float(xd - x0)); y0 = lo - 0.15 * at
+    hw = max(2.0, float(xd - x0), float(x1 - xd)); y0 = lo - 0.15 * at    # küçük, yumuşak U (TrendSpider SOFI kulpu), dik çizgi değil
     f = lambda x: y0 + (K - y0) * ((x - xd) / hw) ** 2
     return [(int(x), float(min(K, f(x)))) for x in range(x0, x1 + 1)]
 
@@ -376,6 +383,116 @@ def _fincan_ciz(L, at, x_l, x_r, kenar, brk, kulp, n, kay=0, H=None, en_dar=40):
     kut = [dict(i1=x_l + kay, i2=uc + kay, alt=float(kenar - 0.4 * at), ust=float(kenar + 0.1 * at), color=KUTU, text='')]   # kenar seviyesi ince bant
     mk = [dict(i=brk + kay, position='aboveBar', shape='circle', color=YUK, size=1.6, halka=True)] if brk is not None else []
     return dict(lines=lines, markers=mk, kutular=kut)
+
+
+def _ts_yay(L, at, a, r, lo, Ka, K, son, log=False):
+    """TrendSpider yayı (APP, NVDA, MSFT, SOFI görüntüleri): TEK parça yumuşak parabol, köşe ya da düz taban yok. Sol kenar seviyesinden (a, Ka)
+    başlar, ortası iki kenarın ortasında ya da en çok %15 sağında (sağ kol sağ kenara ulaşır; APP’de son mumda kenarın altında kalabilir), en alt noktası en düşük mumların altında; yayın alt kısmı mumları kesmez (en çok 2 mum ya da
+    %4 fitilden geçebilir), üst kollar TrendSpider'daki gibi mumların içinden geçebilir. Bu şartlarla dibi mumlara en yakın olan seçilir; yay dibin
+    derinliğin %35'inden fazla altına inmek zorundaysa kase değildir. Sağ kol kenar seviyesinde ya da kırılım/son mumda biter (geleceğe uzanmaz).
+    log=True: aylık grafikte oranlar logaritmik (SOFI). Dönen: (noktalar, yarı genişlik) ya da None."""
+    tr = (lambda v: float(np.log(max(v, 1e-9)))) if log else float
+    geri = (lambda v: float(np.exp(v))) if log else float
+    Lt = np.log(np.maximum(L.astype(float), 1e-9)) if log else L.astype(float)
+    lo_t, Ka_t, K_t = tr(lo), tr(Ka), tr(K); der = Ka_t - lo_t
+    if not der > 0: return None
+    m = max(0.02 * der, (0.2 * at / max(lo, 1e-9)) if log else 0.2 * at); y0 = lo_t - m; tol = (0.05 * at / max(lo, 1e-9)) if log else 0.05 * at
+    xm = (a + r) / 2.0; en = None
+    for c in np.linspace(xm - 0.03 * (r - a), xm + 0.15 * (r - a), 10):    # TrendSpider: yayın ortası iki kenarın ortasında ya da biraz sağında, sağ kol sağ kenara
+                                                                    # ulaşır (iki dip tek kasenin altında; yay sağ kenardan önce bitip ikinci bir U gibi durmaz)
+        hw = c - a
+        if hw < 2: continue
+        x1 = min(int(son), int(np.floor(c + hw))); X = np.arange(a, x1 + 1).astype(float); LX = Lt[a:x1 + 1]
+        u2 = ((X - c) / hw) ** 2; ic = u2 < 0.55                  # yayın alt kısmı mumları kesmez (üst kollar geçebilir)
+        if not ic.any(): continue
+        sin = np.sort((LX[ic] + tol - Ka_t * u2[ic]) / (1 - u2[ic]))
+        k = min(len(sin) - 1, max(2, int(0.04 * len(X))))        # en çok 2 mum ya da %4 fitilden geçebilir (TrendSpider NVDA ikinci dip)
+        y = min(y0, float(sin[k]))
+        p = (round(y, 9), -abs(c - xm))
+        if en is None or p > en[0]: en = (p, y, c)
+    if en is None: return None
+    _, y0, c = en; hw = c - a
+    if y0 < lo_t - 0.35 * der: return None                        # yay dibin çok altına inmek zorunda: kase değil
+    q = (Ka_t - y0) / hw ** 2
+    xe = min(int(son), int(np.floor(c + hw)))                     # sağ kol sol kenar seviyesinde biter (MSFT: kenarı aşan sağ tarafın üstüne çıkmaz)
+    Xc = np.arange(a, xe + 1); adim = max(1, len(Xc) // 60)
+    f = lambda x: geri(min(Ka_t, y0 + q * (x - c) ** 2))
+    pts = [(int(x), f(x)) for x in Xc[::adim]]
+    xc = int(round(c))
+    if a <= xc <= xe and all(p[0] != xc for p in pts): pts = sorted(pts + [(xc, f(xc))])
+    if pts[-1][0] != xe: pts.append((xe, f(xe)))
+    return pts, hw
+
+
+def ts_fincan(A, W=260, en_az=40, en_cok=0.65, log=False, oran=150.0, N=5):
+    """TrendSpider kuralıyla fincan (19 Ara, erdem: "TrendSpider'a göre kural güncelle", "Attıklarıma bak"). Gönderdiği APP, NVDA, MSFT, SOFI
+    fincanlarından çıkan kural:
+    - Sol kenar bir tepe (a); dip ondan sonraki en düşük mum; derinlik %18-65 (NVDA %20 en sığı), genişlik günlükte ≥40 mum (aylık logaritmik grafikte %85'e kadar, SOFI 2021-2023).
+    - Sağ taraf kenara TAM dönmek zorunda değil: derinliğin %75'ini geri alması yeter (NVDA: 237 zirve, sağ tepe 227). Sağ taraf kenarı aşabilir
+      (MSFT, SOFI): sağ kenar, fiyatın kenar bölgesine ilk döndüğü mum.
+    - Dipteki iniş çıkışlar serbest: iki dipli kase (MSFT nisan + haziran) tek yayın altındaysa fincandır. V (alt yarıda süre %25'ten az) ve tek
+      mumda derinliğin %45'inden fazla çöküş fincan değil.
+    - Kulp: sağ kenardan sonraki geri çekilme (derinliğin en çok %65'i; NVDA "refill", SOFI CEO alımı, MSFT yükselen üçgen kutusu).
+    - Kenar (kırılım seviyesi) = sol tepe ile sağ taraftaki en yüksek seviyenin büyüğü (NVDA tüm zaman zirvesi, MSFT 512 kutusu).
+    - Birden çok aday varsa önce sağ tarafı kenara tam dönen, sonra en geniş seçilir.
+    - Yay: _ts_yay (tek parça parabol, dibe sarılır). Günlükte sivri (genişlik < derinlik oranı × `oran` mum) fincan sayılmaz.
+    Son 5 mumda kapanış kenarı geçtiyse 'kırılım'; daha önce geçip gittiyse eski fincan, gösterilmez."""
+    H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C); s0 = max(0, n - W); at = float(atr[-1])
+    if n - s0 < max(30, 2 * en_az) or not at > 0: return []
+    P = sorted(set([int(i) for i in _piv(H, N, True) if s0 <= i <= n - en_az] + [s0 + int(np.argmax(H[s0:s0 + N + 1]))]))
+    P = [(a, float(H[a]), 1) for a in P]
+    if n - 30 > s0 + 10:                                          # TrendSpider APP: kenar = son haftaların direnci (kutu), sol kenar dipten önce
+        K2 = float(np.max(H[n - 30:n - SON])); b2 = s0 + int(np.argmin(L[s0:n - 30]))     # bu seviyenin son görüldüğü mum (tepe olmak zorunda değil)
+        sol = np.nonzero(H[s0:b2] >= K2)[0]
+        if len(sol): P.append((s0 + int(sol[-1]), K2, 0))
+    en = None
+    for a, Ka, tepe in P:
+        ust = np.nonzero(H[a + 1:n] > Ka)[0]; e = a + 1 + int(ust[0]) if len(ust) else n
+        if e - a < 6: continue
+        b = a + int(np.argmin(L[a:e])); lo = float(L[b])
+        der = Ka - lo; dk = (np.log(Ka / lo) if log else der / Ka) if lo > 0 else 9
+        if not (0.18 <= (der / Ka) and dk <= (np.log(1 / (1 - en_cok)) if log else en_cok)): continue
+        tam = np.nonzero(H[b + 1:n] >= Ka - 0.05 * der)[0]          # sağ kenar: fiyat kenara tam döndüyse orası (APP: dipten sonraki ani sıçrama
+        don = tam if len(tam) else np.nonzero(H[b + 1:n] >= Ka - 0.25 * der)[0]   # kenar değil); dönmediyse derinliğin %75'ini geri aldığı ilk mum (NVDA)
+        if not len(don): continue
+        r = b + 1 + int(don[0])
+        if r - a < en_az or not (0.15 <= (b - a) / (r - a) <= 0.85): continue
+        if oran and (r - a) < oran * der / Ka: continue           # dar ve derin: sivri
+        seg = L[a:r + 1].astype(float)
+        if np.mean(seg <= lo + 0.5 * der) < 0.25 or np.mean(seg <= lo + 0.33 * der) < 0.15: continue   # V (SNPS gibi sivri dip)
+        s1 = max(0, a - (r - a))
+        if a - s1 > 5 and abs(float(np.min(L[s1:a])) - lo) <= 0.15 * der: continue   # solda aynı seviyede bir dip daha: çift dibin yarısı (DPZ)
+        if float(np.max(seg[:-1] - seg[1:])) > 0.45 * der: continue    # tek mum çöküşü
+        z = (lambda v: float(np.log(max(v, 1e-9)))) if log else float   # aylık logaritmik grafikte oranlar log fiyatla (SOFI)
+        if (z(C[-1]) - z(lo)) < 0.7 * (z(Ka) - z(lo)): continue    # fiyat fincanın üst %30'unda (NVDA %82, MSFT, APP kenarda)
+        if n - 1 - r > max(10, 0.35 * (r - a)): continue          # sağ kenardan bu yana fincan süresinin %35'inden uzun (TrendSpider kulpları %23-26): eski fincan
+        sag = H[r:max(r + 1, n - SON)]
+        K = max(Ka, float(np.max(sag)))
+        if (z(C[-1]) - z(lo)) < 0.6 * (z(K) - z(lo)): continue      # kenara göre de fincanın üst kısmında (RRC gibi kenarı aşıp geri düşen değil)
+        if r < n - SON and z(K) - z(float(np.min(L[r:n]))) > 0.65 * (z(K) - z(lo)): continue    # kulp derinliğin %65'inden derin: fincan bozulmuş (NVDA kulpu %62)
+        if r < n - SON - 1 and float(np.max(C[r:n - SON])) > K + 0.1 * at: continue  # kenar çoktan geçilmiş: eski fincan
+        brk = None
+        for j in range(max(r, n - SON), n):
+            if C[j] > K + 0.1 * at and C[j - 1] <= K + 0.1 * at: brk = j; break
+        if brk is None and C[-1] > K + 0.1 * at: continue
+        son = brk if brk is not None else n - 1
+        y = _ts_yay(L, at, a, r, lo, Ka, K, son, log)
+        if y is None: continue
+        yay, _ = y
+        kulp = son - r >= 4 and float(np.min(L[r:son + 1])) < K - 0.1 * (K - lo)
+        geri_al = min(1.0, (z(float(np.max(H[r:n]))) - z(lo)) / (z(Ka) - z(lo)))
+        puan = (round(geri_al, 1), r - a)                         # önce kenara tam dönen (MSFT: ekim 553 yerine 513-519 kenarı), sonra en geniş (APP temmuz rafı)
+        if en is None or puan > en[0]: en = (puan, a, r, K, brk, kulp, yay, son)
+    if en is None: return []
+    _, a, r, K, brk, kulp, yay, son = en
+    lines = [dict(p1=p1, p2=p2, color=CIZ, width=2.2) for p1, p2 in zip(yay[:-1], yay[1:])]
+    if kulp:
+        ky = _kulp_yayi(L, at, r, son, K, son)
+        lines += [dict(p1=p1, p2=p2, color=CIZ, width=1.6) for p1, p2 in zip(ky[:-1], ky[1:])]
+    kut = [dict(i1=int(a), i2=int(min(n - 1, son + 2)), alt=float(K - 0.4 * at), ust=float(K + 0.1 * at), color=KUTU, text='')]
+    mk = [dict(i=int(brk), position='aboveBar', shape='circle', color=YUK, size=1.6, halka=True)] if brk is not None else []
+    return [dict(tur='fincan', ad='Fincan–kulp' if kulp else 'Fincan (yuvarlak dip)', yon=1, durum='kırılım' if brk is not None else 'oluşuyor',
+                 gun=int(son), seviye=float(K), bas=int(a), cizim=dict(lines=lines, markers=mk, kutular=kut))]
 
 
 def u_fincan(A, W=260, en_az=25):
@@ -463,6 +580,10 @@ def zirve_fincani(A, W=240):
 def fincan(df, A=None):
     import canak
     A = A if A is not None else diziler(df)
+    try:                                                        # 19 Ara: önce TrendSpider kuralı (erdem "TrendSpider'a göre kural güncelle")
+        t = ts_fincan(A)
+        if t: return t
+    except Exception: pass
     g = df.iloc[-430:]; kay = len(df) - len(g); n = len(g); out = []
     Lg = A['L'][kay:]; at = float(A['ATR'][-1])
     try: R = canak.bul(g, None)
@@ -1091,7 +1212,7 @@ def tara_h(df):
     df = df.dropna(subset=['Close'])
     if len(df) < 120: return []
     A = diziler_h(df); R = []
-    for f in (lambda: ortalama_h(A), lambda: fincan_h(df, A) or u_fincan(A, W=260, en_az=12) or zirve_fincani(A, W=260), lambda: kama_ucgen(A), lambda: rsi_uyumsuzluk(A), lambda: evre_h(A), lambda: macd_uyumsuzluk(A),
+    for f in (lambda: ortalama_h(A), lambda: ts_fincan(A, W=260, en_az=12, oran=0, N=3) or fincan_h(df, A) or u_fincan(A, W=260, en_az=12) or zirve_fincani(A, W=260), lambda: kama_ucgen(A), lambda: rsi_uyumsuzluk(A), lambda: evre_h(A), lambda: macd_uyumsuzluk(A),
               lambda: yukselen_trend(A), lambda: avwap_dip(A), lambda: yatay_kutu(A, 52, 0.35, 400)):
         try: R += f()
         except Exception: pass
@@ -1115,7 +1236,7 @@ def tara_a(df):
     df = df.dropna(subset=['Close'])
     if len(df) < 60: return []
     A = diziler_h(df); R = []
-    for f in (lambda: fincan_h(df, A, 'mo') or u_fincan(A, W=200, en_az=8) or zirve_fincani(A), lambda: kama_ucgen(A)):
+    for f in (lambda: ts_fincan(A, W=200, en_az=8, en_cok=0.85, log=True, oran=0, N=2) or fincan_h(df, A, 'mo') or u_fincan(A, W=200, en_az=8) or zirve_fincani(A), lambda: kama_ucgen(A)):
         try: R += f()
         except Exception: pass
     if not any(r['tur'] in ('kama', 'ucgen') for r in R):
