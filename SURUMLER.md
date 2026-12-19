@@ -14,6 +14,14 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 216 · Hacimli Kırılım
+- Kural (erdem kararı "Yine kırılım", "Yani ilki olsun"): AL yalnız hacimli kırılımda (20 günlük zirve, geri çekilme tepesi, kama/üçgen; hacim 20 günlük ortalamanın 1,3 katından fazla). Geri çekilme, tetik bekleyen ve hacimsiz kırılım İZLEME. SPY 200 günlüğün altındayken iki listede de AL var ama yarım riskle (2 hafta %0,5, 2 ay %1); 2 aylıkta stop girişin en çok 1 ATR altı, eski stop "Eski stop" olarak görünür. Etki bir sonraki analizden sonra. Motor ABD 51859cb + 3c436f1.
+- Ekran: takip kaydı her pencerede önce gösterilir (verilmiş AL İZLEME'ye dönmez), "Risk %0,5" ve "yarım risk" rozeti, rejim kartı ve kılavuz yeni kuralı anlatır; "Ne kadar alayım" tamsayı hesap. Tasarım 366a3eb + 924ea96.
+- Formasyon çizimi (TrendSpider karşılaştırması): fincan yayı dibe oturur, grafikte tek formasyon çizilir, diğerleri listeden seçilir; yeni çizimler düşen trend çizgisi, eski direnç yeni destek bandı, ters OBO; el kitabı çizgileri Detaylı modda; alt menü altındaki şerit dolduruldu. AL-SAT kuralını değiştirmez. Teknik analiz 121380e.
+- Grafik: muma dokununca tarih/açılış/en yüksek/en düşük/kapanış kutusu; Aralık düzeltmesi (gizli çizilen grafik, gün içi verisi olmayan hisse, kısa veri notu). Tasarım 4b748dc.
+- Haftalık öneriler: kayan alan düğmesine basınca satır başa dönmüyor, seçili düğme ortada kalıyor. Tasarım 7ba31c6.
+- Yayın öncesi yeni görsel kontrolden geçti (169 ekran, iPhone 13/SE, dokunmatik kaydırma).
+
 ## 215 · Günlük Mum
 - 2 haftalık her piyasada (ABD, BIST, kripto) günlük mum olarak yazılıyor: liste başlığı, "nasıl çalışır" metni, hisse sayfasında "Grafik analizi · günlük mumlar", Riskli renk notu "2 haftalık/2 aylık"; 2 haftalık işlem grafiği günlükle açılır.
 - İngilizcede hisse analizindeki 74 motor cümlesi çevrildi (ör. "SMA20 crossed above SMA50"); Türkçe kalan madde yok. Kılavuz görselleri yenilendi. Tasarım 6bf9b5c.
