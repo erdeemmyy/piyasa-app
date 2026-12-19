@@ -40,3 +40,7 @@ Almadıklarımız: içeriden alım işaretleri (GME/SOFI/BABA: veri uzun_akis'te
   Almadıklarım: kapitülasyon göstergesi (SPY/NKE), düşüş ölçüm kutuları (BTC −%40, IREN), F/K ve gelir panelleri, opsiyon akışı notları, içeriden alımlar, art arda kırmızı haftalar.
 - erdem "Buradaki gri çizgi ne" (CCL H, 5 yıl): gri eğri fincan değil, 200 mumluk ortalama (haftalıkta 200 hafta; 2020 düşüşünden önceki fiyatlardan geldiği için 45'ten başlıyor). Adı yoktu → draw() grafiğin sol üstüne .malg etiketi (200 günlük/haftalık/aylık ortalama; Detaylı'da 20/50 de). Canlı mtf_CCL.json'da ts_w yok (o sürüm henüz canlıda değil).
 - Eski turlar (1. ve 2. tur): arsiv/teknik-analiz.md
+- 19 Ara fincan 3. tur (erdem "dümdüz çanak, değmesin" + Genel Müdür 4 madde): `_fincan_yayi` artık düz taban + iki eşit elips kol. Taban en düşük mumun
+  hemen altında, kolun alt %45'i mum kesmez, kol en az yarı genişliğin %45'i (kutu değil). Süzgeçler: çift dibin yarısı (DPZ), V (alt yarıda ≥%30),
+  W, sol kenardan alt yarıya <%8 süre, tek mumda derinliğin >%45'i çöküş (FFIV, FTNT, IRTC). 717 hisse: 13 günlük fincan; haftalık/aylık 0.
+  TrendSpider dördü: APP bulundu (kenar 454,8), SOFI/NVDA/MSFT bulunmadı (kenar sonradan aşılmış ya da sağ taraf kenara dönmemiş). erdem onayı bekleniyor.
