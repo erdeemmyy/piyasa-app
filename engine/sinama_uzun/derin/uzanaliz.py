@@ -79,7 +79,7 @@ def dilim(X, col, yon=1, q=5, minn=40):
     S = lambda x: pd.Series(x).sort_index()
     return S(top), S(bot), S(uni)
 
-def simule(X, skor, N=20, giris=None, cikis=None, agirlik='esit', filtre=None, stop=None, maliyet=0.002, tampon=2.0):
+def simule(X, skor, N=20, giris=None, cikis=None, agirlik='esit', filtre=None, stop=None, maliyet=0.002, tampon=2.0, katki=None):
     """Aylık kural simülasyonu.
     skor: X sütun adı (yüksek iyi). giris(g): uygun satırlar maskesi. cikis(row): True → sat.
     Tutulanlar: çıkış koşulu ya da sıra tampon*N dışına düşünce satılır (cikis None ise yalnız sıra). Boş yerlere en yüksek skorlu uygunlar.
@@ -110,7 +110,10 @@ def simule(X, skor, N=20, giris=None, cikis=None, agirlik='esit', filtre=None, s
         if agirlik == 'skor': w = g.loc[h, skor] - g[skor].min() + 1e-9
         w = w / w.sum()
         pay = 1.0 if filtre is None else filtre(d)
-        r = (w * g.loc[h, 'ret1f'].fillna(0)).sum() * pay
+        c_ = w * g.loc[h, 'ret1f'].fillna(0) * pay
+        if katki is not None:
+            for t_, v_ in c_.items(): katki[t_] = katki.get(t_, 0.0) + v_
+        r = c_.sum()
         turn = (len(sat) + len(yeni)) / max(N, 1)
         rets[d] = r - turn * maliyet / 2  # her satış ve her alım maliyet/2
         dev.append(turn)
