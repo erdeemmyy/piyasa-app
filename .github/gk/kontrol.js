@@ -48,7 +48,8 @@ const DENETLE=()=>{const R=[],vw=innerWidth,vh=innerHeight;const sel=e=>{let s=e
       let k=0;for(let i=0;i<P.length&&k<3;i++)for(let j=i+1;j<P.length;j++){const a=P[i],c=P[j];if(Math.abs(a.x-c.x)<(a.w+c.w)/2-2&&Math.abs(a.y-c.y)<11){R.push({tur:'grafikte üst üste binen etiket',ayrinti:`işaret yazıları "${a.t}" ve "${c.t}" (${Math.round(Math.abs(a.x-c.x))}px yatay, ${Math.round(Math.abs(a.y-c.y))}px dikey)`});k++;break}}}catch(e){}
     const D=window.draw&&draw.last;const sp=D&&D[1];const cnd=typeof candle!=='undefined'?candle:null;
     if(sp&&cnd){const disari=[];const bak=(v,ad)=>{const y=cnd.priceToCoordinate(v);if(y!=null&&(y<-4||y>H+4))disari.push(`${ad} ${v} (y=${Math.round(y)}, grafik 0–${Math.round(H)})`)};
-      (sp.lines||[]).forEach(l=>{bak(l.p1[1],'çizgi');bak(l.p2[1],'çizgi')});(sp.polys||[]).forEach(p=>{const vs=p.pts.map(q=>q[1]);bak(Math.min(...vs),'yay/çokgen alt');bak(Math.max(...vs),'yay/çokgen üst')});
+      const tsOn=!store.get('chartDet',false)&&typeof tsAcik==='function'&&tsAcik(D[0].bars);   // uygulama gibi: formasyon çizimi açıkken sade grafikte sp çizgileri çizilmez
+      if(!tsOn){(sp.lines||[]).forEach(l=>{bak(l.p1[1],'çizgi');bak(l.p2[1],'çizgi')});(sp.polys||[]).forEach(p=>{const vs=p.pts.map(q=>q[1]);bak(Math.min(...vs),'yay/çokgen alt');bak(Math.max(...vs),'yay/çokgen üst')});}
       disari.slice(0,4).forEach(d=>R.push({tur:'çizim grafiğin dışına taşıyor',ayrinti:d}))}}catch(e){R.push({tur:'grafik denetimi hata',ayrinti:String(e).slice(0,80)})}}
   return R};
 
