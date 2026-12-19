@@ -894,15 +894,22 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.
 // Sınanmamış bilgi: AL dili yok. Grafikte sade çizim: düz/yay çizgiler (seri), kırılım halkası ve boşluk kutusu (SVG katmanı).
 const tsU=d=>typeof d==='number'?d:d==null?0:Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))/1000;
 function tsGunluk(B){if(!B||B.length<3)return false;const g=(tsU(B[B.length-1][0])-tsU(B[B.length-3][0]))/2;return g>=0.9*86400&&g<=4*86400}
-function tsCiz(ch,B,line){const T=detail&&detail.ts;if(!T||!T.liste||!T.liste.length||store.get('tsGiz',false)||!tsGunluk(B))return;
+// 19 Ara (erdem: TrendSpider ile fark): grafikte bir seferde TEK formasyon çizilir (TrendSpider gibi); hangisi olduğu altındaki listeden seçilir.
+// Varsayılan: önce son 5 günde kırılım verenler, sonra fincan > ters OBO > kama/üçgen > bayrak > trend çizgisi > bant > ortalama > boşluk.
+const TSSIRA={fincan:0,tobo:1,kama:2,ucgen:2,bayrak:3,trend:4,bant:5,ortalama:6,bosluk:7};
+function tsSec(T){const L=(T&&T.liste)||[];if(!L.length)return -1;if(detail&&detail.tsSel!=null&&L[detail.tsSel])return detail.tsSel;
+  let en=0,ek=1e9;L.forEach((f,i)=>{const k=(TSSIRA[f.tur]??8)+(f.durum==='kırılım'?0:10);if(k<ek){ek=k;en=i}});return en}
+function tsAcik(B){const T=detail&&detail.ts;return !!(T&&T.liste&&T.liste.length&&!store.get('tsGiz',false)&&tsGunluk(B))}
+function tsCiz(ch,B,line){const T=detail&&detail.ts;if(!tsAcik(B))return;
   const el=$('#chart');if(!el)return;const str=typeof B[0][0]==='string',tm=d=>str?(typeof d==='string'?d.slice(0,10):new Date(d*1000).toISOString().slice(0,10)):tsU(d),
-    by=new Map(B.map(b=>[b[0],b])),son=B[B.length-1][0],R=[],K=[];
-  T.liste.forEach(f=>{const c=f.cizim||{};
-    const P=[];(c.lines||[]).forEach(l=>{const a=[tm(l.p1[0]),l.p1[1]],b=[tm(l.p2[0]),l.p2[1]];if(!(b[0]>a[0]))return;const q=P[P.length-1];
+    by=new Map(B.map(b=>[b[0],b])),ilk=B[0][0],son=B[B.length-1][0],R=[],K=[],sec=tsSec(T);
+  T.liste.filter((f,i)=>i===sec).forEach(f=>{const c=f.cizim||{};
+    const P=[];(c.lines||[]).forEach(l=>{let a=[tm(l.p1[0]),l.p1[1]];const b=[tm(l.p2[0]),l.p2[1]];if(!(b[0]>a[0])||b[0]<=ilk)return;   // grafiğin solundaki parça çizilmez (boş alan açmasın)
+      if(a[0]<ilk){const u0=tsU(a[0]),u1=tsU(b[0]),ui=tsU(ilk);a=[ilk,a[1]+(b[1]-a[1])*(ui-u0)/Math.max(1,u1-u0)]}const q=P[P.length-1];
       if(q&&q.c===l.color&&q.w===l.width&&!!q.d===!!l.dashed&&q.pts[q.pts.length-1][0]===a[0]&&Math.abs(q.pts[q.pts.length-1][1]-a[1])<1e-6)q.pts.push(b);else P.push({c:l.color,w:l.width,d:l.dashed,pts:[a,b]})});
     P.forEach(q=>line(q.pts.map(x=>({time:x[0],value:x[1]})),q.c||'#94A3B8',Math.max(1.5,q.w||1.8),q.d,false));
     (c.markers||[]).filter(m=>m.halka).forEach(m=>{const b=by.get(tm(m.time));if(b)R.push({t:b[0],hi:b[2],lo:b[3],c:m.color||'#22AB94'})});
-    (c.kutular||[]).forEach(k=>K.push({t1:tm(k.i1),t2:tm(k.i2)>son?tm(k.i2):son,a:k.alt,u:k.ust,c:k.color||'#2962FF',tx:k.text||''}))});
+    (c.kutular||[]).forEach(k=>K.push({t1:tm(k.i1)<ilk?ilk:tm(k.i1),t2:tm(k.i2)>son?tm(k.i2):son,a:k.alt,u:k.ust,c:k.color||'#2962FF',tx:k.text||''}))});
   if(!R.length&&!K.length)return;const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('class','tsov');el.style.position='relative';el.appendChild(sv);
   const ts=ch.timeScale(),ps=()=>candle;
   const ciz=()=>{if(!sv.isConnected||!candle)return;const W=el.clientWidth-(ch.priceScale('right').width()||0);let h='';
@@ -914,10 +921,11 @@ function tsCiz(ch,B,line){const T=detail&&detail.ts;if(!T||!T.liste||!T.liste.le
     sv.innerHTML=h};
   ts.subscribeVisibleLogicalRangeChange(()=>requestAnimationFrame(ciz));ch.subscribeCrosshairMove&&0;if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(ciz)).observe(el);
   [0,60,250,600].forEach(d=>setTimeout(ciz,d));tsCiz.f=ciz}
-function tsLeg(){const T=detail&&detail.ts,el=$('#tsleg');if(!el)return;if(!T||!T.liste||!T.liste.length){el.innerHTML='';return}const giz=store.get('tsGiz',false);
-  el.innerHTML=`<div class="tsleg"><span class="tag">${LN('sınanmamış · bilgi','untested · info')}</span>${T.liste.map(f=>`<span>${esc(tsAd(f.ad))} <small>${esc(tsDur(f.durum))}${f.gun?' '+tkG(f.gun):''}</small></span>`).join(' · ')}<button id="tsgiz">${giz?LN('Çizimleri göster','Show drawings'):LN('Çizimleri gizle','Hide drawings')}</button></div>`;
-  const b=$('#tsgiz');if(b)b.onclick=()=>{store.set('tsGiz',!giz);tsLeg();if(draw.last)draw(...draw.last)}}
-const TSAD={'Düşen kama':'Falling wedge','Yükselen kama':'Rising wedge','Daralan üçgen':'Symmetrical triangle','Yükselen üçgen':'Ascending triangle','Alçalan üçgen':'Descending triangle','Boğa bayrağı':'Bull flag','Bayrak':'Flag','Fincan–kulp':'Cup and handle','Geniş fincan–kulp':'Wide cup and handle','Fincan (yuvarlak dip)':'Cup (rounding bottom)','Çanak':'Saucer','Ters omuz–baş–omuz':'Inverse head and shoulders','Doldurulmamış yukarı boşluk':'Unfilled up gap','Doldurulmamış aşağı boşluk':'Unfilled down gap','Doldurulmamış boşluk':'Unfilled gap'};
+function tsLeg(){const T=detail&&detail.ts,el=$('#tsleg');if(!el)return;if(!T||!T.liste||!T.liste.length){el.innerHTML='';return}const giz=store.get('tsGiz',false);const sec=tsSec(T);
+  el.innerHTML=`<div class="tsleg"><span class="tag">${LN('sınanmamış · bilgi','untested · info')}</span>${T.liste.map((f,i)=>`<span class="tsli${!giz&&i===sec?' on':''}" data-tsi="${i}" role="button">${esc(tsAd(f.ad))} <small>${esc(tsDur(f.durum))}${f.gun?' '+tkG(f.gun):''}</small></span>`).join(' · ')}<button id="tsgiz">${giz?LN('Çizimleri göster','Show drawings'):LN('Çizimleri gizle','Hide drawings')}</button></div>`;
+  const b=$('#tsgiz');if(b)b.onclick=()=>{store.set('tsGiz',!giz);tsLeg();if(draw.last)draw(...draw.last)}
+  el.querySelectorAll('[data-tsi]').forEach(x=>x.onclick=()=>{detail.tsSel=+x.dataset.tsi;if(giz)store.set('tsGiz',false);tsLeg();if(draw.last)draw(...draw.last)})}
+const TSAD={'Düşen kama':'Falling wedge','Yükselen kama':'Rising wedge','Daralan üçgen':'Symmetrical triangle','Yükselen üçgen':'Ascending triangle','Alçalan üçgen':'Descending triangle','Boğa bayrağı':'Bull flag','Bayrak':'Flag','Fincan–kulp':'Cup and handle','Geniş fincan–kulp':'Wide cup and handle','Fincan (yuvarlak dip)':'Cup (rounding bottom)','Çanak':'Saucer','Ters omuz–baş–omuz':'Inverse head and shoulders','Doldurulmamış yukarı boşluk':'Unfilled up gap','Doldurulmamış aşağı boşluk':'Unfilled down gap','Doldurulmamış boşluk':'Unfilled gap','Düşen trend çizgisi':'Falling trendline','Eski direnç yeni destek':'Old resistance, new support'};
 const tsAd=a=>{a=String(a||'');return LN(a,TSAD[a]||a.replace(/ortalamaya temas/i,'average touch').replace(/Yükselen/,'Rising'))};
 const tsDur=d=>LN(d||'',{'kırılım':'breakout','temas':'touch','açık':'open','oluşuyor':'forming'}[d]||d||'');
 // Formasyon gerekçesi: Motor ABD uygun formasyonu işlem önerisine koyar (s.formasyon = {ad, durum, gun} ya da metin). erdem 18 Ara: ayrı liste/sekme yok.
@@ -1025,7 +1033,7 @@ function draw(D,spec){draw.last=[D,spec];const det=store.get('chartDet',false);c
   const line=(pts,color,w,dashed,noscale,pane)=>{if(!pts||!pts.length)return;color=fix(color);const o={color,lineWidth:w,lineStyle:dashed?2:0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false};if(noscale)o.autoscaleInfoProvider=()=>null;const s=ch.addSeries(L.LineSeries,o,pane||0);const seen=new Set();s.setData(pts.filter(p=>{if(seen.has(p.time))return false;seen.add(p.time);return true}).sort((a,b)=>a.time<b.time?-1:1));return s};
   const ser=k=>(D.ind[k]||[]).map((v,i)=>v==null?null:{time:times[i],value:v}).filter(Boolean);
   if(det){line(ser('EMA20'),'#3B82F6',1,false,true);line(ser('EMA50')||[],'#F59E0B',1.3,false,true);line(ser('SMA50'),'#F59E0B',1.3,false,true)}line(ser('SMA200'),'#94A3B8',1.8,false,true);
-  const sp=spec||{},idx=d=>times.indexOf(d);
+  const sp0=spec||{},tsOn=!det&&tsAcik(bars),sp=tsOn?{...sp0,lines:[],polys:[],markers:[]}:sp0,idx=d=>times.indexOf(d);   // 19 Ara: formasyon çizimi varken sade grafikte trend/destek çizgileri Detaylı'ya kalır
   const tset=new Set(times);(sp.lines||[]).forEach(l=>{if(!tset.has(l.p1[0])&&!(typeof l.p1[0]==='number'))return;let p1={time:l.p1[0],value:l.p1[1]},p2={time:l.p2[0],value:l.p2[1]};if(l.extend){const i1=idx(l.p1[0]),i2=idx(l.p2[0]);if(i1>=0&&i2>i1){const m=(l.p2[1]-l.p1[1])/(i2-i1),n=times.length-1;p2={time:times[n],value:l.p1[1]+m*(n-i1)}}}line([p1,p2],l.color||'#3B82F6',Math.max(2,l.width||2),l.dashed,true)});
   (sp.polys||[]).forEach(pl=>line(pl.pts.map(p=>({time:p[0],value:p[1]})).filter(p=>tset.has(p.time)),pl.color||'#F97316',Math.max(2,pl.width||2),pl.dashed,true));
   (sp.levels||[]).filter(v=>!/^(POC|A[23]\b|S[23]\b|Stop \(çizgi|Hedef \(tam)/.test(v.title||'')&&(det||/^(Giriş|Tetik|Stop|H1|H2|A1|Formasyon hedefi|Bayrak hedefi)/.test(v.title||''))).forEach(v=>candle.createPriceLine({price:v.price,color:fix(v.color),lineWidth:1,lineStyle:v.dashed===false?0:2,axisLabelVisible:true,title:tr(v.title||'').replace(/\s[\d.,]+$/,'')}));
