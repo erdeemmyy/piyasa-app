@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 218 · Rejim Metni
+- SPY 200 günlüğün altındayken rejim kartı: "2 aylık listede yeni AL yok; 2 haftalık AL'lar SPY'a bakmaz" (216'daki "2 haftalıkta yarı boyut" metni 217 kuralıyla çelişiyordu). Yarım risk metinleri ve rozeti yalnız motor anahtarı açılınca görünür; 2 aylık odak kutusundaki "Bugün AL yok" uyarısı da buna bağlandı. Tasarım 1551f15.
+
 ## 217 · Yarım Risk Kapalı
 - 216'daki "SPY 200 günlüğün altında yarım riskle AL" kısmı erdem yeniden karar verene kadar kapatıldı (abd_liste.SPY_ALTI_AL=False): 2 aylıkta SPY<200 iken AL yok (eski hali), 2 haftalıkta AL tam riskle, 1 ATR stop yok. Hacimli kırılım şartı açık kalıyor. Motor ABD b135093.
 - Rejim kartı, 2 aylık odak kutusu ve kılavuz "yarım risk" metnini yalnız bu anahtar açıkken gösterir; kapalıyken "SPY 200 altında yeni alım yok" yazar. (Koordinatör, Tasarım 924ea96 metinlerine koşul.)
