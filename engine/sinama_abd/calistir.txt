@@ -1,1 +1,1 @@
-short_alt_sinama.py
+spy_oynaklik.py
