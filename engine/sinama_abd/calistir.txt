@@ -1,1 +1,0 @@
-yakin_stop_sinama.py
