@@ -129,7 +129,7 @@ def risk_etiketi(s_,src,rk,t):
 ODAK=True; ODAK_N=60; ODAK_TK=1.5; ODAK_RISK=0.02; ODAK_MAXPAY=0.5
 ODAK_TEST=dict(yillik=27.7,dusus=-32,y1993_2009=28.9,y2010_2026=26.6,mc_orta=20.6,mc_dusus=-45,secim='3 işlem gününde bir',kaynak='1993-2026, 564 hisse, portföy: işlem başına %2 risk, tek işlem en çok %50')
 ODAK_NOT=' · 2 aylık odaklı kural: günün en hacimli kırılımı, 60 işlem günü, hedefler 1,5 kat uzak, 1. hedefte satış yok; işlem başına hesabın %2’si risk, tek işlem en çok %50'
-ODAK_ALT_NOT=' · SPY 200 altında: yarım risk (hesabın %1’i), stop girişin en çok 1 ATR altı'
+ODAK_ALT_NOT=' · SPY 200 altında, 50 günlüğün üstünde: yarım risk (hesabın %1’i)'
 ODAK_ANKOR='2026-12-15'   # seçim günleri: bu günden itibaren 3 işlem gününde bir (sınamayla aynı sıklık)
 def odak_gunu(cut):
     """cut (analiz günü) seçim günü mü; değilse sıradaki seçim günü. Sınama (odak_sinama.py, 18 Ara): her gün seçmek aynı getiride
@@ -146,9 +146,9 @@ def odak_isaretle(TR,rej,cut=None):
     ust=(rej or {}).get('spy200') is not False
     hepsi=[s_ for k in ('long','risk','etf','short') for s_ in (d.get(k) or [])]
     aday=[s_ for k in ('long','risk') for s_ in (d.get(k) or []) if s_.get('side')=='LONG' and s_.get('src') in ('izleme','tarama')
-          and not s_.get('pending') and s_.get('type')!='Tetik bekliyor' and kirilim_mi(s_)]
+          and not s_.get('pending') and s_.get('type')!='Tetik bekliyor' and kirilim_mi(s_) and not s_.get('izleme')]
     gun,sonraki=odak_gunu(cut) if cut else (True,None)
-    sec=max(aday,key=sira_anahtar) if (aday and gun and (ust or SPY_ALTI_AL)) else None
+    _d=spy_alti_durum(rej); sec=max(aday,key=sira_anahtar) if (aday and gun and _d in ('normal','acik')) else None
     for s_ in hepsi:
         if s_.get('t1') is not None and s_.get('t2') is not None and 't1_0' not in s_:
             g=s_['entry']; s_['t1_0'],s_['t2_0']=s_['t1'],s_['t2']; s_['t1']=float(g+ODAK_TK*(s_['t1']-g)); s_['t2']=float(g+ODAK_TK*(s_['t2']-g))
@@ -157,7 +157,8 @@ def odak_isaretle(TR,rej,cut=None):
         if s_ is sec: s_['why']=s_.get('why','')+ODAK_NOT+('' if ust else ODAK_ALT_NOT)
         else:
             s_['izleme_neden']=(izleme_nedeni(s_) if (s_.get('side')=='LONG' and s_.get('src') in ('izleme','tarama') and not kirilim_mi(s_)) else
-                               'SPY 200 günlük ortalamanın altında: odaklı kuralda yeni AL yok' if (not ust and not SPY_ALTI_AL) else
+                               'SPY 200 günlük ortalamanın altında: odaklı kuralda yeni AL yok' if _d=='eski' else
+                               SPY50_IZLEME_NOT if _d=='kapali' else
                                'odaklı kural 3 işlem gününde bir seçer; sıradaki seçim '+str(sonraki)+' kapanışında' if not gun else
                                'odaklı kural günün yalnız en hacimli 1. kırılımını alır'+('' if s_ in aday else ' (ETF, tetik bekleyen ve açığa satış kurulumları dışarıda)'))
     return sec['t'] if sec else None
@@ -202,11 +203,19 @@ def formasyon_kurulumu(dd):
 KIRILIM_TIP=('Kırılım','Tepe kırılımı')
 KIRILIM_TEST=dict(kaynak='sinama_abd/ger_kirilim_sinama.py + yakin_stop_sinama.py',donem='1993-2026',
                   hafta=dict(once=(15.7,-45),sonra=(15.4,-45),R=(0.083,0.077)),ay=dict(once=(30.5,-30.0),sonra=(26.5,-28.5)),
-                  spy_alti=dict(ay=((29.1,-30),(31.8,-37)),hafta=((8.9,-65),(10.4,-42))))
-SPY_ALTI_AL=False   # 19 Ara: erdem'e birleşik rakamla yeniden soruluyor (yalnız kırılım + SPY<200 yarım riskli AL: 2 aylık %27,7/−46, AL yok %26,5/−28,5).
-                    # False: 2 aylıkta SPY<200 AL yok, 2 haftalıkta tam riskle AL (eski davranış). True: iki listede yarım risk + 2 aylıkta 1 ATR stop.
+                  spy_alti=dict(kural='SPY<200: AL yalnız SPY>50g, 2 ayda yarım risk',ay=((26.5,-24.8),(30.2,-26.3)),hafta=((15.5,-62),(15.7,-34))))
+SPY_ALTI_AL=True   # 19 Ara erdem "Listeye ekle": SPY 200 altında AL yalnız SPY 50 günlük ortalamanın ÜSTÜNDEYKEN; 2 aylıkta yarım risk, 2 haftalıkta tam.
+                   # Sınama (yalnız-kırılımla birlikte, 1993-2026): 2 ay AL yok %26,5/−24,8 → %30,2/−26,3 (4 on yılda getiri ↑; SMA 20/75/100 de iyi);
+                   # 2 hafta her zaman AL %15,5/−62 → %15,7/−34. SPY<200 & >50g kırılımlar +0,45R, <50g +0,11R (2 ay). False: SPY<200'de 2 ay AL yok, 2 hafta AL.
+SPY50_IZLEME_NOT='AL bekliyor: SPY 200 ve 50 günlük ortalamasının altında; AL SPY 50 günlüğün üstüne dönünce verilir'
+def spy_alti_durum(rej):
+    """'normal' (SPY>200) · 'acik' (SPY<200 ama >50g: AL var) · 'kapali' (SPY<200 ve <50g: AL yok) · bayrak kapalıysa SPY<200 → 'eski'."""
+    r=rej or {}
+    if r.get('spy200') is not False: return 'normal'
+    if not SPY_ALTI_AL: return 'eski'
+    return 'acik' if r.get('spy50') else 'kapali'
 RISK_ORANI={'haftalik':'0.01','aylik':'0.02'}   # işlem başına hesabın payı; ondalık metin (uygulama Decimal ile okur, float değil)
-RISK_YARIM={'haftalik':'0.005','aylik':'0.01'}
+RISK_YARIM={'haftalik':'0.01','aylik':'0.01'}   # SPY<200 & >50g: 2 aylıkta yarım; 2 haftalık tam riskle sınandı
 KIRILIM_IZLEME_NOT='kırılım değil (geri çekilme): AL fiyat kırılım yapınca verilir'
 HACIM_IZLEME_NOT='kırılım hacimsiz (hacim 20 günlük ortalamanın 1,3 katından az): AL hacimli kırılımda verilir'
 TETIK_IZLEME_NOT='henüz kırılmadı: AL kırılım kapanışında verilir'
@@ -268,18 +277,14 @@ def kirilim_mi(s_):
     if s_.get('formasyon') or s_.get('type')=='Formasyon kırılımı': return True
     return s_.get('type') in KIRILIM_TIP and 'hacimli' in (s_.get('why') or '') and not s_.get('pending')
 def kirilim_isaretle(TR,rej):
-    """2 hafta ve 2 ay listelerinde (yalnız hisse kaynakları) kırılım olmayan LONG kurulumları İZLEME yapar; risk oranını yazar
-    (SPY 200 altında yarım); SPY 200 altında 2 aylıkta stopu en çok 1 ATR'ye yaklaştırır. odak_isaretle'den ÖNCE çağrılır."""
-    alt=SPY_ALTI_AL and (rej or {}).get('spy200') is False
+    """2 hafta ve 2 ay listelerinde (yalnız hisse kaynakları) kırılım olmayan LONG kurulumları İZLEME yapar; risk oranını yazar.
+    SPY 200 altında: SPY 50 günlüğün altındaysa hisse AL'ları İZLEME (SPY50_IZLEME_NOT); üstündeyse 2 aylıkta yarım risk. odak_isaretle'den ÖNCE çağrılır."""
+    d=spy_alti_durum(rej)
     for w in ('haftalik','aylik'):
         for k,L in ((TR.get(w) or {}).items()):
             for s_ in L:
                 if s_.get('side')!='LONG': continue
-                s_['risk_orani']=(RISK_YARIM if alt else RISK_ORANI)[w]; s_['yarim_risk']=bool(alt)
-                if alt and w=='aylik' and s_.get('atr') and 'stop_0' not in s_:
-                    st=max(float(s_['stop']),float(s_['entry'])-float(s_['atr']))
-                    if st<float(s_['entry']):
-                        s_['stop_0']=s_['stop']; s_['stop']=st
-                        if s_.get('t2') is not None: s_['rr']=float((s_['t2']-st)/(s_['entry']-st))
-                if s_.get('src') in ('izleme','tarama') and not kirilim_mi(s_):
-                    s_['izleme']=True; s_['izleme_neden']=izleme_nedeni(s_)
+                yar=(d=='acik' and w=='aylik'); s_['risk_orani']=(RISK_YARIM if yar else RISK_ORANI)[w]; s_['yarim_risk']=yar
+                if s_.get('src') not in ('izleme','tarama'): continue
+                if not kirilim_mi(s_): s_['izleme']=True; s_['izleme_neden']=izleme_nedeni(s_)
+                elif d=='kapali': s_['izleme']=True; s_['izleme_neden']=SPY50_IZLEME_NOT
