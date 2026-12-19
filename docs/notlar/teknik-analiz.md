@@ -46,3 +46,8 @@ Diğer kollara: Motor ABD hb_ta.py, canak.py, ts_formasyon.py, mtf.py; Tasarım 
 - yuvarlak_dip kenarı artık son 5 mum hariç (kırılım mumu kenarı yükseltmesin).
 - app.js: kutular `uzat:false` (evre etiketleri uzamaz), halka yarıçapı en çok 26 px, TSAD/tsDur ('sürüyor') yeni adlar.
 Almadıklarımız: içeriden alım işaretleri (GME/SOFI/BABA: veri uzun_akis'te; çizim adayı), F/K etiketleri (AMZN), gelir büyümesi (BABA), göreli performans paneli.
+- 2. parti (kalan 58 görüntü): `yukselen_trend` (yükselen trend çizgisi desteği, temas / aşağı kırılım; günlük, haftalık, aylık), `avwap_dip`
+  (dipten sabitlenmiş VWAP, temas / "GONE" aşağı kırılım; günlük, haftalık), `kesisim` (altın / ölüm kesişimi 50/200, günlük), `yatay_kutu`
+  (uzun yatay bant: haftalık ≥52 hafta ve %35 aralık, aylık ≥36 ay ve %50; MSFT 2013 kırılımı bulundu). 715 hissede: trend 39+10, dip VWAP 73+17, kesişim 14+20.
+  Zaten vardı: fincanlar (ANT), RSI uyumsuzluğu kamada (GOOG), sıkışma, 200 hafta/100 hafta/200 g EMA, evreler (CAT, TSLA), tepe/IPO/bilanço VWAP, ters OBO (ADBE), yükselen kamalar.
+  Almadıklarım: kapitülasyon göstergesi (SPY/NKE), düşüş ölçüm kutuları (BTC −%40, IREN), F/K ve gelir panelleri, opsiyon akışı notları, içeriden alımlar, art arda kırmızı haftalar.
