@@ -1,0 +1,813 @@
+{
+ "tarih": "2026-12-19",
+ "surum": 1,
+ "aciklama": "Motor-ABD sınaması 35 (ChatGPT denetimi issue #2, yorum 7875721238, 19 Ara): 2 haftalık çıkış seçenekleri eşit riskle.",
+ "fiyat_kopyasi_sha256": "2e69747f201bddbf5281c448b84ccab8c6d8b243c8b099286bddd676ae13a2ef",
+ "sembol": 575,
+ "son_gun": "2026-12-18",
+ "secilen": 20449,
+ "donemler": {
+  "gelistirme": [
+   "1993-01-01",
+   "2015-12-31"
+  ],
+  "ileri_test": [
+   "2016-01-01",
+   "2026-12-18"
+  ]
+ },
+ "10g×1 · sabit · maliyet %0,2": {
+  "cikis": "10g×1",
+  "boyut": "sabit",
+  "maliyet": 0.002,
+  "islem": 18968,
+  "nakit_reddi": 1349,
+  "risk_kisma": 0,
+  "risk_red": 0,
+  "tum": {
+   "getiri": 12.81,
+   "dusus": -28.72,
+   "oynaklik": 16.61,
+   "sharpe": 0.81
+  },
+  "gelistirme": {
+   "getiri": 12.45,
+   "dusus": -28.72,
+   "oynaklik": 16.0,
+   "sharpe": 0.813
+  },
+  "ileri_test": {
+   "getiri": 13.78,
+   "dusus": -27.19,
+   "oynaklik": 17.81,
+   "sharpe": 0.815
+  },
+  "acik_risk_yuzde": {
+   "ort": 9.87,
+   "p95": 16.41,
+   "en_cok": 21.29
+  },
+  "carpan_ort": 1.0,
+  "bosluk_stop_alti": {
+   "sayi": 378,
+   "islem_payi_yuzde": 1.99,
+   "asan_R_ort": 0.427,
+   "asan_R_en_cok": 5.321,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.139,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 1.764,
+   "ek_kayip_toplam_yuzde_puan": 52.54
+  }
+ },
+ "10g×1 · sabit · maliyet %0,5": {
+  "cikis": "10g×1",
+  "boyut": "sabit",
+  "maliyet": 0.005,
+  "islem": 18956,
+  "nakit_reddi": 1361,
+  "risk_kisma": 0,
+  "risk_red": 0,
+  "tum": {
+   "getiri": 7.75,
+   "dusus": -36.81,
+   "oynaklik": 16.66,
+   "sharpe": 0.532
+  },
+  "gelistirme": {
+   "getiri": 7.18,
+   "dusus": -36.81,
+   "oynaklik": 16.04,
+   "sharpe": 0.513
+  },
+  "ileri_test": {
+   "getiri": 9.11,
+   "dusus": -32.52,
+   "oynaklik": 17.88,
+   "sharpe": 0.578
+  },
+  "acik_risk_yuzde": {
+   "ort": 9.88,
+   "p95": 16.45,
+   "en_cok": 21.32
+  },
+  "carpan_ort": 1.0,
+  "bosluk_stop_alti": {
+   "sayi": 378,
+   "islem_payi_yuzde": 1.99,
+   "asan_R_ort": 0.428,
+   "asan_R_en_cok": 5.321,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.139,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 1.765,
+   "ek_kayip_toplam_yuzde_puan": 52.68
+  }
+ },
+ "10g×1 · eşit risk · maliyet %0,2": {
+  "cikis": "10g×1",
+  "boyut": "eşit risk",
+  "maliyet": 0.002,
+  "islem": 18138,
+  "nakit_reddi": 806,
+  "risk_kisma": 425,
+  "risk_red": 1373,
+  "tum": {
+   "getiri": 12.65,
+   "dusus": -29.24,
+   "oynaklik": 15.41,
+   "sharpe": 0.851
+  },
+  "gelistirme": {
+   "getiri": 11.36,
+   "dusus": -29.24,
+   "oynaklik": 15.18,
+   "sharpe": 0.785
+  },
+  "ileri_test": {
+   "getiri": 15.59,
+   "dusus": -20.5,
+   "oynaklik": 15.87,
+   "sharpe": 0.994
+  },
+  "acik_risk_yuzde": {
+   "ort": 9.17,
+   "p95": 14.64,
+   "en_cok": 19.07
+  },
+  "carpan_ort": 1.03,
+  "bosluk_stop_alti": {
+   "sayi": 350,
+   "islem_payi_yuzde": 1.93,
+   "asan_R_ort": 0.454,
+   "asan_R_en_cok": 9.334,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.141,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 2.865,
+   "ek_kayip_toplam_yuzde_puan": 49.36
+  }
+ },
+ "10g×1 · eşit risk · maliyet %0,5": {
+  "cikis": "10g×1",
+  "boyut": "eşit risk",
+  "maliyet": 0.005,
+  "islem": 18138,
+  "nakit_reddi": 806,
+  "risk_kisma": 429,
+  "risk_red": 1373,
+  "tum": {
+   "getiri": 7.88,
+   "dusus": -34.96,
+   "oynaklik": 15.43,
+   "sharpe": 0.569
+  },
+  "gelistirme": {
+   "getiri": 6.63,
+   "dusus": -34.96,
+   "oynaklik": 15.21,
+   "sharpe": 0.498
+  },
+  "ileri_test": {
+   "getiri": 10.72,
+   "dusus": -26.77,
+   "oynaklik": 15.87,
+   "sharpe": 0.722
+  },
+  "acik_risk_yuzde": {
+   "ort": 9.17,
+   "p95": 14.64,
+   "en_cok": 19.06
+  },
+  "carpan_ort": 1.028,
+  "bosluk_stop_alti": {
+   "sayi": 352,
+   "islem_payi_yuzde": 1.94,
+   "asan_R_ort": 0.455,
+   "asan_R_en_cok": 9.334,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.141,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 2.863,
+   "ek_kayip_toplam_yuzde_puan": 49.73
+  }
+ },
+ "10g×2 · sabit · maliyet %0,2": {
+  "cikis": "10g×2",
+  "boyut": "sabit",
+  "maliyet": 0.002,
+  "islem": 18412,
+  "nakit_reddi": 1953,
+  "risk_kisma": 0,
+  "risk_red": 0,
+  "tum": {
+   "getiri": 14.43,
+   "dusus": -29.9,
+   "oynaklik": 17.98,
+   "sharpe": 0.84
+  },
+  "gelistirme": {
+   "getiri": 13.63,
+   "dusus": -29.9,
+   "oynaklik": 17.2,
+   "sharpe": 0.829
+  },
+  "ileri_test": {
+   "getiri": 16.34,
+   "dusus": -25.7,
+   "oynaklik": 19.5,
+   "sharpe": 0.875
+  },
+  "acik_risk_yuzde": {
+   "ort": 10.84,
+   "p95": 18.39,
+   "en_cok": 25.18
+  },
+  "carpan_ort": 1.0,
+  "bosluk_stop_alti": {
+   "sayi": 374,
+   "islem_payi_yuzde": 2.03,
+   "asan_R_ort": 0.442,
+   "asan_R_en_cok": 5.321,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.146,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 1.764,
+   "ek_kayip_toplam_yuzde_puan": 54.58
+  }
+ },
+ "10g×2 · sabit · maliyet %0,5": {
+  "cikis": "10g×2",
+  "boyut": "sabit",
+  "maliyet": 0.005,
+  "islem": 18413,
+  "nakit_reddi": 1952,
+  "risk_kisma": 0,
+  "risk_red": 0,
+  "tum": {
+   "getiri": 9.66,
+   "dusus": -35.97,
+   "oynaklik": 18.04,
+   "sharpe": 0.602
+  },
+  "gelistirme": {
+   "getiri": 8.89,
+   "dusus": -35.97,
+   "oynaklik": 17.24,
+   "sharpe": 0.581
+  },
+  "ileri_test": {
+   "getiri": 11.48,
+   "dusus": -30.52,
+   "oynaklik": 19.6,
+   "sharpe": 0.654
+  },
+  "acik_risk_yuzde": {
+   "ort": 10.85,
+   "p95": 18.39,
+   "en_cok": 25.22
+  },
+  "carpan_ort": 1.0,
+  "bosluk_stop_alti": {
+   "sayi": 371,
+   "islem_payi_yuzde": 2.01,
+   "asan_R_ort": 0.441,
+   "asan_R_en_cok": 5.321,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.146,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 1.763,
+   "ek_kayip_toplam_yuzde_puan": 54.26
+  }
+ },
+ "10g×2 · eşit risk · maliyet %0,2": {
+  "cikis": "10g×2",
+  "boyut": "eşit risk",
+  "maliyet": 0.002,
+  "islem": 17290,
+  "nakit_reddi": 873,
+  "risk_kisma": 504,
+  "risk_red": 2202,
+  "tum": {
+   "getiri": 13.69,
+   "dusus": -25.07,
+   "oynaklik": 15.92,
+   "sharpe": 0.887
+  },
+  "gelistirme": {
+   "getiri": 11.99,
+   "dusus": -25.07,
+   "oynaklik": 15.68,
+   "sharpe": 0.801
+  },
+  "ileri_test": {
+   "getiri": 17.53,
+   "dusus": -18.93,
+   "oynaklik": 16.41,
+   "sharpe": 1.068
+  },
+  "acik_risk_yuzde": {
+   "ort": 9.6,
+   "p95": 15.07,
+   "en_cok": 20.26
+  },
+  "carpan_ort": 1.002,
+  "bosluk_stop_alti": {
+   "sayi": 353,
+   "islem_payi_yuzde": 2.04,
+   "asan_R_ort": 0.469,
+   "asan_R_en_cok": 9.334,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.145,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 2.837,
+   "ek_kayip_toplam_yuzde_puan": 51.03
+  }
+ },
+ "10g×2 · eşit risk · maliyet %0,5": {
+  "cikis": "10g×2",
+  "boyut": "eşit risk",
+  "maliyet": 0.005,
+  "islem": 17287,
+  "nakit_reddi": 859,
+  "risk_kisma": 485,
+  "risk_red": 2219,
+  "tum": {
+   "getiri": 9.59,
+   "dusus": -30.4,
+   "oynaklik": 15.95,
+   "sharpe": 0.655
+  },
+  "gelistirme": {
+   "getiri": 7.9,
+   "dusus": -30.4,
+   "oynaklik": 15.71,
+   "sharpe": 0.563
+  },
+  "ileri_test": {
+   "getiri": 13.39,
+   "dusus": -24.16,
+   "oynaklik": 16.42,
+   "sharpe": 0.849
+  },
+  "acik_risk_yuzde": {
+   "ort": 9.61,
+   "p95": 15.1,
+   "en_cok": 20.27
+  },
+  "carpan_ort": 1.0,
+  "bosluk_stop_alti": {
+   "sayi": 350,
+   "islem_payi_yuzde": 2.02,
+   "asan_R_ort": 0.469,
+   "asan_R_en_cok": 9.334,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.145,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 2.853,
+   "ek_kayip_toplam_yuzde_puan": 50.65
+  }
+ },
+ "20g×1 · sabit · maliyet %0,2": {
+  "cikis": "20g×1",
+  "boyut": "sabit",
+  "maliyet": 0.002,
+  "islem": 14149,
+  "nakit_reddi": 6168,
+  "risk_kisma": 0,
+  "risk_red": 0,
+  "tum": {
+   "getiri": 17.55,
+   "dusus": -35.83,
+   "oynaklik": 19.82,
+   "sharpe": 0.916
+  },
+  "gelistirme": {
+   "getiri": 17.74,
+   "dusus": -35.83,
+   "oynaklik": 18.65,
+   "sharpe": 0.97
+  },
+  "ileri_test": {
+   "getiri": 17.39,
+   "dusus": -34.83,
+   "oynaklik": 22.07,
+   "sharpe": 0.839
+  },
+  "acik_risk_yuzde": {
+   "ort": 14.05,
+   "p95": 22.92,
+   "en_cok": 32.26
+  },
+  "carpan_ort": 1.0,
+  "bosluk_stop_alti": {
+   "sayi": 492,
+   "islem_payi_yuzde": 3.48,
+   "asan_R_ort": 0.328,
+   "asan_R_en_cok": 5.321,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.103,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 1.773,
+   "ek_kayip_toplam_yuzde_puan": 50.54
+  }
+ },
+ "20g×1 · sabit · maliyet %0,5": {
+  "cikis": "20g×1",
+  "boyut": "sabit",
+  "maliyet": 0.005,
+  "islem": 14144,
+  "nakit_reddi": 6173,
+  "risk_kisma": 0,
+  "risk_red": 0,
+  "tum": {
+   "getiri": 13.84,
+   "dusus": -38.78,
+   "oynaklik": 19.83,
+   "sharpe": 0.754
+  },
+  "gelistirme": {
+   "getiri": 13.53,
+   "dusus": -35.83,
+   "oynaklik": 18.66,
+   "sharpe": 0.774
+  },
+  "ileri_test": {
+   "getiri": 14.72,
+   "dusus": -38.78,
+   "oynaklik": 22.04,
+   "sharpe": 0.735
+  },
+  "acik_risk_yuzde": {
+   "ort": 14.05,
+   "p95": 22.85,
+   "en_cok": 34.25
+  },
+  "carpan_ort": 1.0,
+  "bosluk_stop_alti": {
+   "sayi": 492,
+   "islem_payi_yuzde": 3.48,
+   "asan_R_ort": 0.326,
+   "asan_R_en_cok": 5.321,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.102,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 1.771,
+   "ek_kayip_toplam_yuzde_puan": 50.29
+  }
+ },
+ "20g×1 · eşit risk · maliyet %0,2": {
+  "cikis": "20g×1",
+  "boyut": "eşit risk",
+  "maliyet": 0.002,
+  "islem": 12440,
+  "nakit_reddi": 1426,
+  "risk_kisma": 952,
+  "risk_red": 6451,
+  "tum": {
+   "getiri": 16.15,
+   "dusus": -29.73,
+   "oynaklik": 16.39,
+   "sharpe": 0.996
+  },
+  "gelistirme": {
+   "getiri": 16.13,
+   "dusus": -29.73,
+   "oynaklik": 16.12,
+   "sharpe": 1.009
+  },
+  "ileri_test": {
+   "getiri": 16.44,
+   "dusus": -26.69,
+   "oynaklik": 16.94,
+   "sharpe": 0.985
+  },
+  "acik_risk_yuzde": {
+   "ort": 11.39,
+   "p95": 16.05,
+   "en_cok": 19.74
+  },
+  "carpan_ort": 0.969,
+  "bosluk_stop_alti": {
+   "sayi": 460,
+   "islem_payi_yuzde": 3.7,
+   "asan_R_ort": 0.326,
+   "asan_R_en_cok": 5.321,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.09,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 1.583,
+   "ek_kayip_toplam_yuzde_puan": 41.28
+  }
+ },
+ "20g×1 · eşit risk · maliyet %0,5": {
+  "cikis": "20g×1",
+  "boyut": "eşit risk",
+  "maliyet": 0.005,
+  "islem": 12467,
+  "nakit_reddi": 1467,
+  "risk_kisma": 994,
+  "risk_red": 6383,
+  "tum": {
+   "getiri": 12.43,
+   "dusus": -34.05,
+   "oynaklik": 16.4,
+   "sharpe": 0.797
+  },
+  "gelistirme": {
+   "getiri": 12.27,
+   "dusus": -34.05,
+   "oynaklik": 16.12,
+   "sharpe": 0.799
+  },
+  "ileri_test": {
+   "getiri": 13.04,
+   "dusus": -30.09,
+   "oynaklik": 16.96,
+   "sharpe": 0.809
+  },
+  "acik_risk_yuzde": {
+   "ort": 11.38,
+   "p95": 16.05,
+   "en_cok": 19.76
+  },
+  "carpan_ort": 0.969,
+  "bosluk_stop_alti": {
+   "sayi": 458,
+   "islem_payi_yuzde": 3.67,
+   "asan_R_ort": 0.329,
+   "asan_R_en_cok": 5.321,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.089,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 1.575,
+   "ek_kayip_toplam_yuzde_puan": 40.95
+  }
+ },
+ "20g×2 · sabit · maliyet %0,2": {
+  "cikis": "20g×2",
+  "boyut": "sabit",
+  "maliyet": 0.002,
+  "islem": 12668,
+  "nakit_reddi": 7697,
+  "risk_kisma": 0,
+  "risk_red": 0,
+  "tum": {
+   "getiri": 20.57,
+   "dusus": -31.35,
+   "oynaklik": 21.0,
+   "sharpe": 0.997
+  },
+  "gelistirme": {
+   "getiri": 19.52,
+   "dusus": -30.47,
+   "oynaklik": 19.56,
+   "sharpe": 1.01
+  },
+  "ileri_test": {
+   "getiri": 23.05,
+   "dusus": -31.35,
+   "oynaklik": 23.7,
+   "sharpe": 0.996
+  },
+  "acik_risk_yuzde": {
+   "ort": 15.45,
+   "p95": 25.27,
+   "en_cok": 34.72
+  },
+  "carpan_ort": 1.0,
+  "bosluk_stop_alti": {
+   "sayi": 433,
+   "islem_payi_yuzde": 3.42,
+   "asan_R_ort": 0.317,
+   "asan_R_en_cok": 4.842,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.103,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 1.569,
+   "ek_kayip_toplam_yuzde_puan": 44.77
+  }
+ },
+ "20g×2 · sabit · maliyet %0,5": {
+  "cikis": "20g×2",
+  "boyut": "sabit",
+  "maliyet": 0.005,
+  "islem": 12612,
+  "nakit_reddi": 7753,
+  "risk_kisma": 0,
+  "risk_red": 0,
+  "tum": {
+   "getiri": 16.95,
+   "dusus": -34.33,
+   "oynaklik": 20.97,
+   "sharpe": 0.853
+  },
+  "gelistirme": {
+   "getiri": 15.82,
+   "dusus": -34.33,
+   "oynaklik": 19.56,
+   "sharpe": 0.849
+  },
+  "ileri_test": {
+   "getiri": 19.54,
+   "dusus": -31.01,
+   "oynaklik": 23.63,
+   "sharpe": 0.875
+  },
+  "acik_risk_yuzde": {
+   "ort": 15.43,
+   "p95": 25.32,
+   "en_cok": 35.24
+  },
+  "carpan_ort": 1.0,
+  "bosluk_stop_alti": {
+   "sayi": 449,
+   "islem_payi_yuzde": 3.56,
+   "asan_R_ort": 0.332,
+   "asan_R_en_cok": 5.321,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.109,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 1.765,
+   "ek_kayip_toplam_yuzde_puan": 48.77
+  }
+ },
+ "20g×2 · eşit risk · maliyet %0,2": {
+  "cikis": "20g×2",
+  "boyut": "eşit risk",
+  "maliyet": 0.002,
+  "islem": 10706,
+  "nakit_reddi": 1315,
+  "risk_kisma": 867,
+  "risk_red": 8344,
+  "tum": {
+   "getiri": 15.74,
+   "dusus": -30.65,
+   "oynaklik": 16.67,
+   "sharpe": 0.961
+  },
+  "gelistirme": {
+   "getiri": 14.54,
+   "dusus": -30.65,
+   "oynaklik": 16.42,
+   "sharpe": 0.909
+  },
+  "ileri_test": {
+   "getiri": 18.5,
+   "dusus": -22.34,
+   "oynaklik": 17.18,
+   "sharpe": 1.076
+  },
+  "acik_risk_yuzde": {
+   "ort": 11.87,
+   "p95": 16.83,
+   "en_cok": 21.77
+  },
+  "carpan_ort": 0.957,
+  "bosluk_stop_alti": {
+   "sayi": 416,
+   "islem_payi_yuzde": 3.89,
+   "asan_R_ort": 0.37,
+   "asan_R_en_cok": 5.321,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.105,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 1.508,
+   "ek_kayip_toplam_yuzde_puan": 43.6
+  }
+ },
+ "20g×2 · eşit risk · maliyet %0,5": {
+  "cikis": "20g×2",
+  "boyut": "eşit risk",
+  "maliyet": 0.005,
+  "islem": 10748,
+  "nakit_reddi": 1267,
+  "risk_kisma": 917,
+  "risk_red": 8350,
+  "tum": {
+   "getiri": 13.42,
+   "dusus": -32.69,
+   "oynaklik": 16.7,
+   "sharpe": 0.838
+  },
+  "gelistirme": {
+   "getiri": 12.69,
+   "dusus": -32.69,
+   "oynaklik": 16.44,
+   "sharpe": 0.81
+  },
+  "ileri_test": {
+   "getiri": 15.13,
+   "dusus": -23.34,
+   "oynaklik": 17.23,
+   "sharpe": 0.905
+  },
+  "acik_risk_yuzde": {
+   "ort": 11.9,
+   "p95": 16.84,
+   "en_cok": 21.74
+  },
+  "carpan_ort": 0.954,
+  "bosluk_stop_alti": {
+   "sayi": 422,
+   "islem_payi_yuzde": 3.93,
+   "asan_R_ort": 0.36,
+   "asan_R_en_cok": 5.321,
+   "ek_kayip_ozsermaye_yuzde_ort": 0.1,
+   "ek_kayip_ozsermaye_yuzde_en_cok": 1.511,
+   "ek_kayip_toplam_yuzde_puan": 42.39
+  }
+ },
+ "karsilastirma": {
+  "10g×2 − 10g×1 · sabit · maliyet %0,2": {
+   "t_tum": 2.62,
+   "t_gelistirme": 1.7,
+   "t_ileri": 2.11,
+   "fark_getiri_tum": 1.62,
+   "fark_getiri_ileri": 2.56
+  },
+  "20g×1 − 10g×1 · sabit · maliyet %0,2": {
+   "t_tum": 2.99,
+   "t_gelistirme": 2.73,
+   "t_ileri": 1.36,
+   "fark_getiri_tum": 4.74,
+   "fark_getiri_ileri": 3.61
+  },
+  "20g×2 − 10g×1 · sabit · maliyet %0,2": {
+   "t_tum": 3.83,
+   "t_gelistirme": 2.92,
+   "t_ileri": 2.49,
+   "fark_getiri_tum": 7.76,
+   "fark_getiri_ileri": 9.27
+  },
+  "10g×2 − 10g×1 · sabit · maliyet %0,5": {
+   "t_tum": 3.31,
+   "t_gelistirme": 2.58,
+   "t_ileri": 2.07,
+   "fark_getiri_tum": 1.91,
+   "fark_getiri_ileri": 2.37
+  },
+  "20g×1 − 10g×1 · sabit · maliyet %0,5": {
+   "t_tum": 3.87,
+   "t_gelistirme": 3.42,
+   "t_ileri": 1.93,
+   "fark_getiri_tum": 6.09,
+   "fark_getiri_ileri": 5.61
+  },
+  "20g×2 − 10g×1 · sabit · maliyet %0,5": {
+   "t_tum": 4.63,
+   "t_gelistirme": 3.6,
+   "t_ileri": 2.94,
+   "fark_getiri_tum": 9.2,
+   "fark_getiri_ileri": 10.43
+  },
+  "10g×2 − 10g×1 · eşit risk · maliyet %0,2": {
+   "t_tum": 1.9,
+   "t_gelistirme": 0.97,
+   "t_ileri": 2.18,
+   "fark_getiri_tum": 1.04,
+   "fark_getiri_ileri": 1.94
+  },
+  "20g×1 − 10g×1 · eşit risk · maliyet %0,2": {
+   "t_tum": 2.68,
+   "t_gelistirme": 3.02,
+   "t_ileri": 0.46,
+   "fark_getiri_tum": 3.5,
+   "fark_getiri_ileri": 0.85
+  },
+  "20g×2 − 10g×1 · eşit risk · maliyet %0,2": {
+   "t_tum": 2.26,
+   "t_gelistirme": 1.93,
+   "t_ileri": 1.18,
+   "fark_getiri_tum": 3.09,
+   "fark_getiri_ileri": 2.91
+  },
+  "10g×2 − 10g×1 · eşit risk · maliyet %0,5": {
+   "t_tum": 3.12,
+   "t_gelistirme": 1.89,
+   "t_ileri": 2.99,
+   "fark_getiri_tum": 1.71,
+   "fark_getiri_ileri": 2.67
+  },
+  "20g×1 − 10g×1 · eşit risk · maliyet %0,5": {
+   "t_tum": 3.62,
+   "t_gelistirme": 3.8,
+   "t_ileri": 1.03,
+   "fark_getiri_tum": 4.55,
+   "fark_getiri_ileri": 2.32
+  },
+  "20g×2 − 10g×1 · eşit risk · maliyet %0,5": {
+   "t_tum": 4.08,
+   "t_gelistirme": 3.74,
+   "t_ileri": 1.8,
+   "fark_getiri_tum": 5.54,
+   "fark_getiri_ileri": 4.41
+  }
+ },
+ "karar_kurali": {
+  "maliyet %0,2": {
+   "a_t_tum_en_az_2": true,
+   "b_ileri_getiri_farki_arti": true,
+   "b_ileri_sharpe": true,
+   "c_gelistirme_sharpe": true
+  },
+  "maliyet %0,5": {
+   "a_t_tum_en_az_2": true,
+   "b_ileri_getiri_farki_arti": true,
+   "b_ileri_sharpe": true,
+   "c_gelistirme_sharpe": true
+  }
+ },
+ "karar": "açıkça iyi",
+ "SPY toplam getiri (temettü dahil)": {
+  "tum": {
+   "getiri": 10.6,
+   "dusus": -55.19,
+   "oynaklik": 18.56,
+   "sharpe": 0.636
+  },
+  "gelistirme": {
+   "getiri": 8.95,
+   "dusus": -55.19,
+   "oynaklik": 18.9,
+   "sharpe": 0.548
+  },
+  "ileri_test": {
+   "getiri": 14.28,
+   "dusus": -33.72,
+   "oynaklik": 17.84,
+   "sharpe": 0.839
+  }
+ },
+ "sure_sn": 84
+}
