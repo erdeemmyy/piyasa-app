@@ -33,7 +33,9 @@ def diziler(df):
     wema = wema.shift(1).reindex(c.index, method="ffill").to_numpy().copy()        # yalnız biten haftalar (ileriye bakma yok)
     sma200 = c.rolling(200).mean().to_numpy().copy()
     ema50 = c.ewm(span=50, adjust=False).mean().to_numpy().copy(); ema50[:50] = np.nan
-    return dict(O=O, H=H, L=L, C=C, V=V, ATR=atr, RSI=_rsi(C), MA={'50 g üssel ortalama': ema50, '200 g ortalama': sma200, '100 hafta üssel ortalama': wema})
+    ema200 = c.ewm(span=200, adjust=False).mean().to_numpy().copy(); ema200[:200] = np.nan      # 19 Ara: AVGO "200-day EMA"
+    return dict(O=O, H=H, L=L, C=C, V=V, ATR=atr, RSI=_rsi(C), MACD=_macd(C),
+                MA={'50 g üssel ortalama': ema50, '200 g ortalama': sma200, '200 g üssel ortalama': ema200, '100 hafta üssel ortalama': wema})
 
 
 def _rsi(C, n=14):
@@ -43,6 +45,13 @@ def _rsi(C, n=14):
     with np.errstate(divide='ignore', invalid='ignore'): r = 100 - 100 / (1 + u / v)
     r[v == 0] = 100.0; r[:n] = np.nan
     return r
+
+
+def _macd(C):
+    """MACD çizgisi (12/26 üssel; uygulamadaki MACD paneliyle aynı tanım)."""
+    c = pd.Series(C)
+    m = (c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean()).to_numpy().copy(); m[:26] = np.nan
+    return m
 
 
 def diziler_h(df):
@@ -55,7 +64,10 @@ def diziler_h(df):
     c = pd.Series(C)
     e100 = c.ewm(span=100, adjust=False).mean().to_numpy().copy(); e100[:100] = np.nan
     s200 = c.rolling(200).mean().to_numpy().copy()
-    return dict(O=O, H=H, L=L, C=C, V=V, ATR=atr, RSI=_rsi(C), MA={'100 hafta üssel ortalama': e100, '200 hafta ortalama': s200})
+    e50 = c.ewm(span=50, adjust=False).mean().to_numpy().copy(); e50[:50] = np.nan            # 19 Ara: RKLB "50-week EMA"
+    s30 = c.rolling(30).mean().to_numpy().copy()                                               # PLTR "30-week SMA" (Weinstein evreleri)
+    return dict(O=O, H=H, L=L, C=C, V=V, ATR=atr, RSI=_rsi(C), MACD=_macd(C), S30=s30,
+                MA={'100 hafta üssel ortalama': e100, '200 hafta ortalama': s200, '50 hafta üssel ortalama': e50, '30 hafta ortalama': s30})
 
 
 def dilim(A, a, b):
@@ -334,7 +346,7 @@ def yuvarlak_dip(A, W=260):
     if n - s < 60 or not at > 0: return []
     b = s + int(np.argmin(L[s:n - 8]))
     if n - 1 - b < 10: return []
-    R = float(H[b:n - 1].max()) if b < n - 1 else 0
+    R = float(H[b:n - SON].max()) if b < n - SON else 0      # 19 Ara: son 5 mum hariç (kırılım mumu kenarı yükseltmesin)
     sol = np.nonzero(H[s:b] >= R)[0]
     if not len(sol): return []
     x_l = s + int(sol[-1]); span = n - 1 - x_l
@@ -352,6 +364,29 @@ def yuvarlak_dip(A, W=260):
     x_r = brk if brk is not None else n - 1
     return [dict(tur='fincan', ad='Fincan (yuvarlak dip)', yon=1, durum='kırılım' if brk is not None else 'oluşuyor', gun=int(x_r), seviye=R, bas=int(x_l),
                  cizim=_fincan_ciz(L, at, x_l, x_r, R, brk, None, n))]
+
+
+def zirve_fincani(A, W=240):
+    """Tepeden fincan (aylık/haftalık; GLD/XLE "monthly" örnekleri): sol kenar pencerenin en yüksek tepesi (en az 24 mum önce), dip ondan sonraki
+    en düşük mum, kenar = sol tepe ile sağ taraftaki en yüksek tepenin büyüğü (son 5 mum hariç). Derinlik %15-70, dip ortada (%15-85),
+    sağ taraf kenarın en az %85'ine dönmüş. Son 5 mumda kapanış kenarı geçtiyse 'kırılım', fiyat kenara derinliğin %20'si kadar yakınsa 'oluşuyor'."""
+    H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C); s = max(0, n - W); at = float(atr[-1])
+    if n - s < 40 or not at > 0: return []
+    a = s + int(np.argmax(H[s:n - 24]))
+    b = a + int(np.argmin(L[a:n - SON]))
+    if b - a < 6 or n - 1 - b < 6: return []
+    if H[b:n - SON].max() > 1.05 * H[a]: return []                      # kenar çoktan aşılmış (eski kırılım)
+    R = float(max(H[a], H[b:n - SON].max()))
+    der = (R - L[b]) / R
+    if not (0.15 <= der <= 0.7) or H[b:n].max() < R - 0.15 * (R - L[b]): return []
+    if not (0.15 <= (b - a) / (n - 1 - a) <= 0.85): return []
+    brk = None
+    for j in range(n - SON, n):
+        if C[j] > R + 0.1 * at and C[j - 1] <= R + 0.1 * at: brk = j
+    if brk is None and not (R - 0.2 * (R - L[b]) <= C[-1] <= R + 0.1 * at): return []
+    x_r = brk if brk is not None else n - 1
+    return [dict(tur='fincan', ad='Fincan (yuvarlak dip)', yon=1, durum='kırılım' if brk is not None else 'oluşuyor', gun=int(x_r), seviye=R, bas=int(a),
+                 cizim=_fincan_ciz(L, at, a, x_r, R, brk, None, n))]
 
 
 def fincan(df, A=None):
@@ -490,12 +525,12 @@ def ortalama(A, geri=250):
 
 
 # ---------------------------------------------------------------- RSI uyumsuzluğu (19 Ara, GOOG / ASML örnekleri)
-def rsi_uyumsuzluk(A, geri=70):
+def _uyumsuzluk(A, R, geri, esik, ad, pane):
     """Pozitif uyumsuzluk: son ~70 mumda fiyatın iki ya da üç dibi (2 mumluk pivot, aralarında ≥4 mum) giderek alçalırken RSI(14) o diplerde
     her seferinde en az 4 puan yükseliyor; ilk dipte RSI ≤ 35, son dip pencerenin en düşüğü ve son 12 mum içinde, fiyat o dibin üstünde.
     Negatif uyumsuzluk tersi (tepeler yükselir, RSI düşer, ilk tepede RSI ≥ 65, son tepe pencerenin en yükseği). Çizim: fiyat diplerini (tepelerini) birleştiren kesik çizgi; Detaylı grafikte RSI panelinde
     RSI diplerini (tepelerini) birleştiren kesik çizgi (pane='rsi'). Durum 'oluşuyor': yön önerisi değil, bilgi."""
-    H, L, C, R, atr = A['H'], A['L'], A['C'], A['RSI'], A['ATR']; n = len(C); at = float(atr[-1])
+    H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C); at = float(atr[-1])
     if n < geri + 20 or not at > 0: return []
     out = []
     for yon in (1, -1):
@@ -507,20 +542,32 @@ def rsi_uyumsuzluk(A, geri=70):
             j = sec[-1]
             if j - i < 4: continue
             fy = (L[i] > L[j]) if yon > 0 else (H[i] < H[j])
-            ry = (R[i] < R[j] - 4) if yon > 0 else (R[i] > R[j] + 4)
+            ry = (R[i] < R[j] - esik) if yon > 0 else (R[i] > R[j] + esik)
             if fy and ry: sec.append(i)
             if len(sec) == 3: break
         if len(sec) < 2: continue
         sec = sec[::-1]; ilk, son = sec[0], sec[-1]
         if son < n - 12: continue
-        if yon > 0 and (R[ilk] > 35 or C[-1] < L[son] or L[son] > L[n - geri:].min()): continue      # son dip pencerenin en düşüğü
-        if yon < 0 and (R[ilk] < 65 or C[-1] > H[son] or H[son] < H[n - geri:].max()): continue
+        if yon > 0 and ((pane == 'rsi' and R[ilk] > 35) or (pane == 'macd' and R[ilk] >= 0) or C[-1] < L[son] or L[son] > L[n - geri:].min()): continue      # son dip pencerenin en düşüğü
+        if yon < 0 and ((pane == 'rsi' and R[ilk] < 65) or (pane == 'macd' and R[ilk] <= 0) or C[-1] > H[son] or H[son] < H[n - geri:].max()): continue
         Y = L if yon > 0 else H
         lines = [dict(p1=(int(a), float(Y[a])), p2=(int(b), float(Y[b])), color=YUK if yon > 0 else ASA, width=1.6, dashed=True) for a, b in zip(sec[:-1], sec[1:])]
-        lines += [dict(p1=(int(a), float(R[a])), p2=(int(b), float(R[b])), color=YUK if yon > 0 else ASA, width=1.6, dashed=True, pane='rsi') for a, b in zip(sec[:-1], sec[1:])]
-        out.append(dict(tur='rsi', ad='RSI pozitif uyumsuzluğu' if yon > 0 else 'RSI negatif uyumsuzluğu', yon=yon, durum='oluşuyor', gun=int(son),
+        lines += [dict(p1=(int(a), float(R[a])), p2=(int(b), float(R[b])), color=YUK if yon > 0 else ASA, width=1.6, dashed=True, pane=pane) for a, b in zip(sec[:-1], sec[1:])]
+        out.append(dict(tur=pane, ad=ad + (' pozitif uyumsuzluğu' if yon > 0 else ' negatif uyumsuzluğu'), yon=yon, durum='oluşuyor', gun=int(son),
                         seviye=float(Y[son]), bas=int(ilk), cizim=dict(lines=lines, markers=[], kutular=[])))
     return out
+
+
+def rsi_uyumsuzluk(A, geri=70):
+    return _uyumsuzluk(A, A['RSI'], geri, 4, 'RSI', 'rsi')
+
+
+def macd_uyumsuzluk(A, geri=70):
+    """MACD uyumsuzluğu (19 Ara, AVGO/AAPL örnekleri): RSI'daki kuralla aynı; MACD çizgisi diplerde yükselir (tepelerde düşer), adım ≥ 0,25 ATR,
+    ilk dipte MACD sıfırın altında (ilk tepede üstünde). Çizgi Detaylı grafikte MACD panelinde (pane='macd')."""
+    at = float(A['ATR'][-1])
+    if not at > 0: return []
+    return _uyumsuzluk(A, A['MACD'], geri, 0.25 * at, 'MACD', 'macd')
 
 
 # ---------------------------------------------------------------- sabitlenmiş VWAP (19 Ara, MU örneği)
@@ -561,6 +608,147 @@ def avwap(A):
     return []
 
 
+# ---------------------------------------------------------------- Bollinger, sıkışma, yıl zirvesi, boşluk VWAP (19 Ara, TrendSpider Instagram gönderileri)
+def _bb(C, k=20, m=2.0):
+    c = pd.Series(C); o = c.rolling(k).mean(); sd = c.rolling(k).std(ddof=0)
+    return o.to_numpy(), (o + m * sd).to_numpy(), (o - m * sd).to_numpy()
+
+
+def _bant_cizgi(x0, n, Y, renk, adim=2):
+    xs = list(range(x0, n, adim)) + ([n - 1] if (n - 1 - x0) % adim else [])
+    return [dict(p1=(a, float(Y[a])), p2=(b, float(Y[b])), color=renk, width=1.2, dashed=True) for a, b in zip(xs[:-1], xs[1:]) if np.isfinite(Y[a]) and np.isfinite(Y[b])]
+
+
+def bollinger_alt(A, geri=120):
+    """Bollinger alt bandı teması (MU "support at the bottom of the BBs"): yükselen 200 g ortalamanın üstünde, son 5 mumda dip alt banda (20, 2σ)
+    değdi ve kapanış bandın içinde kaldı. Çizim: son ~120 mumda üst/alt bant (kesik) + bantta tepki verilen yerlerde daireler (aralarında ≥10 mum)."""
+    H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C)
+    if n < 220: return []
+    M = A['MA'].get('200 g ortalama')
+    if M is None or not (np.isfinite(M[-1]) and np.isfinite(M[-21]) and M[-1] > M[-21] and C[-1] > M[-1]): return []
+    o, u, a = _bb(C)
+    t = lambda j: np.isfinite(a[j]) and L[j] <= a[j] and C[j] > a[j]
+    son = [j for j in range(n - SON, n) if t(j)]
+    if not son: return []
+    x0 = max(20, n - geri); T = []
+    for j in range(x0, n):
+        if t(j) and (not T or j - T[-1] >= 10): T.append(j)
+    if T[-1] != son[-1] and son[-1] - T[-1] < 10: T[-1] = son[-1]
+    mk = [dict(i=j, position='belowBar', shape='circle', color=YUK if j == T[-1] else CIZ, size=1.3, halka=True) for j in T]
+    lines = _bant_cizgi(x0, n, u, KUTU) + _bant_cizgi(x0, n, a, KUTU)
+    return [dict(tur='bb', ad='Bollinger alt bandı teması', yon=1, durum='temas', gun=int(son[-1]), seviye=float(a[son[-1]]), bas=int(x0),
+                 cizim=dict(lines=lines, markers=mk, kutular=[]))]
+
+
+def sikisma(A, geri=60):
+    """Sıkışma (NBIS "Squeezing"): Bollinger bantları (20, 2σ) Keltner kanalının (20, 1,5 ATR) içine girdi: en az 6 mumdur sürüyor ve bugün de
+    sürüyorsa 'oluşuyor'; son 5 mumda bittiyse ve kapanış üst bandın üstündeyse 'kırılım'. Çizim: sıkışma dönemini kapsayan kutu + bantlar."""
+    H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C)
+    if n < 80: return []
+    o, u, a = _bb(C)
+    kc = pd.Series(C).ewm(span=20, adjust=False).mean().to_numpy()
+    sq = np.isfinite(u) & (u < kc + 1.5 * atr) & (a > kc - 1.5 * atr)
+    j = n - 1; brk = None
+    if not sq[j]:
+        for k in range(n - 1, n - SON - 1, -1):
+            if sq[k - 1] and not sq[k] and C[k] > u[k] and C[-1] > o[-1]: brk = k; break
+        if brk is None: return []
+        j = brk - 1
+    b = j
+    while b > 0 and sq[b - 1]: b -= 1
+    if j - b + 1 < 6: return []
+    x0 = max(20, b - 20)
+    ust = float(H[b:j + 1].max()); alt = float(L[b:j + 1].min())
+    mk = [dict(i=brk, position='aboveBar', shape='circle', color=YUK, size=1.6, halka=True)] if brk is not None else []
+    return [dict(tur='sikisma', ad='Sıkışma (Bollinger Keltner içinde)', yon=1 if brk is not None else 0, durum='kırılım' if brk is not None else 'oluşuyor',
+                 gun=int(brk if brk is not None else n - 1), seviye=ust, bas=int(b),
+                 cizim=dict(lines=_bant_cizgi(x0, n, u, CIZ) + _bant_cizgi(x0, n, a, CIZ), markers=mk,
+                            kutular=[dict(i1=int(b), i2=int(j), alt=alt, ust=ust, color=KUTU, text='')]))]
+
+
+def yil_zirvesi(A, geri=250):
+    """52 haftalık zirve (PLTR "breaking out to its highest price of 2026", AAPL "pressing the ceiling"): önceki ~250 mumun en yüksek tepesi
+    (en az 20 mum önce). Son 5 mumda kapanış bunun 0,1 ATR üstüne çıktıysa 'kırılım'; fiyat tavanın 0,5 ATR altına kadar geldiyse ve bu
+    seviyeye en az iki kez (aralarında ≥10 mum) değildiyse 'temas' (tavana dayanma). Çizim: tavan seviyesinde ince bant + tepelerde daireler."""
+    H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C); at = float(atr[-1])
+    if n < 120 or not at > 0: return []
+    s = max(0, n - geri - SON); a = s + int(np.argmax(H[s:n - SON]))
+    if a > n - 20: return []
+    R = float(H[a]); brk = None
+    for j in range(n - SON, n):
+        if C[j] > R + 0.1 * at and C[j - 1] <= R + 0.1 * at: brk = j
+    if brk is not None and C[-1] < R - 0.3 * at: brk = None
+    T = [a]
+    for j in range(a + 10, n - SON):
+        if H[j] >= R - 0.5 * at and j - T[-1] >= 10: T.append(j)
+    if brk is None:
+        if not (R - 0.5 * at <= max(H[n - SON:]) and C[-1] <= R + 0.1 * at and len(T) >= 2): return []
+    mk = [dict(i=int(j), position='aboveBar', shape='circle', color=CIZ, size=1.0, halka=True) for j in T]
+    if brk is not None: mk.append(dict(i=int(brk), position='aboveBar', shape='circle', color=YUK, size=1.6, halka=True))
+    return [dict(tur='zirve', ad='52 hafta zirvesi', yon=1, durum='kırılım' if brk is not None else 'temas', gun=int(brk if brk is not None else n - 1),
+                 seviye=R, bas=int(a), cizim=dict(lines=[], markers=mk, kutular=[dict(i1=int(a), i2=n - 1, alt=R - 0.4 * at, ust=R + 0.1 * at, color=KUTU, text='')]))]
+
+
+def avwap_bosluk(A, geri=150):
+    """Boşluktan sabitlenmiş VWAP (bilanço boşluğu / halka arz VWAP'ının yerine): son ~150 mumdaki en büyük yukarı boşluk günü (açılış önceki tepenin
+    ≥1,5 ATR üstünde, hacim 20 günlük ortalamanın ≥2 katı, en az 15 mum önce). O günden bugüne VWAP; fiyat üstünde kalmış ve son 5 mumda
+    çizgiye 0,5 ATR yaklaştı ya da değdiyse 'temas' (destek). Çizim: mavi eğri + temas dairesi."""
+    H, L, C, O, V, atr = A['H'], A['L'], A['C'], A['O'], A['V'], A['ATR']; n = len(C); at = float(atr[-1])
+    if n < 60 or not at > 0 or not np.nansum(V[-geri:]) > 0: return []
+    en = None
+    for j in range(max(21, n - geri), n - 15):
+        o20 = np.nanmean(V[j - 20:j])
+        g = O[j] - H[j - 1]
+        if o20 > 0 and V[j] >= 2 * o20 and g >= 1.5 * atr[j - 1] and (en is None or g / atr[j - 1] > en[1]): en = (j, g / atr[j - 1])
+    if en is None: return []
+    a = en[0]; tp = (H[a:] + L[a:] + C[a:]) / 3.0; v = np.where(np.isfinite(V[a:]), V[a:], 0.0); cv = np.cumsum(v)
+    if not cv[-1] > 0: return []
+    vw = np.cumsum(tp * v) / np.where(cv > 0, cv, np.nan); f = lambda j: float(vw[j - a])
+    if np.mean(C[a:n] >= vw) < 0.8: return []
+    t = [j for j in range(n - SON, n) if L[j] <= f(j) + 0.5 * at and C[j] >= f(j) - 0.1 * at]
+    if not t or C[-1] < f(n - 1) - 0.1 * at: return []
+    adim = max(1, (n - a) // 80); xs = list(range(a, n, adim)) + ([n - 1] if (n - 1 - a) % adim else [])
+    lines = [dict(p1=(x1, f(x1)), p2=(x2, f(x2)), color=KUTU, width=1.8) for x1, x2 in zip(xs[:-1], xs[1:])]
+    mk = [dict(i=int(a), position='belowBar', shape='circle', color=CIZ, size=1.2, halka=True), dict(i=int(t[-1]), position='belowBar', shape='circle', color=YUK, size=1.4, halka=True)]
+    return [dict(tur='avwap', ad='Boşluktan sabitlenmiş VWAP', yon=1, durum='temas', gun=int(t[-1]), seviye=f(t[-1]), bas=int(a), cizim=dict(lines=lines, markers=mk, kutular=[]))]
+
+
+def evre_h(A):
+    """Weinstein evreleri (PLTR "Back to Stage 2"; haftalık, 30 hafta ortalama). Ortalamanın 10 haftalık eğimi ±%2 içinde ise yatay:
+    yatay + önceden düşüş = Evre 1 (taban), yükselen + fiyat üstünde = Evre 2 (yükseliş), yatay + önceden yükseliş = Evre 3 (tepe),
+    düşen + fiyat altında = Evre 4 (düşüş). Son 3 haftadır süren evre geçerli; son 5 haftada Evre 2'ye geçildiyse 'kırılım', yoksa 'sürüyor'.
+    Çizim: 30 hafta ortalaması evre rengiyle (2 yeşil, 3 turuncu, 4 kırmızı, 1 gri) ve evre başlangıçlarında küçük etiket."""
+    C, M = A['C'], A['S30']; n = len(C)
+    if n < 60 or not np.isfinite(M[-11]): return []
+    E = np.zeros(n, int); onc = 0
+    for k in range(40, n):
+        if not (np.isfinite(M[k]) and np.isfinite(M[k - 10])): continue
+        e = M[k] / M[k - 10] - 1
+        if e > 0.02 and C[k] > M[k]: E[k] = 2; onc = 2
+        elif e < -0.02 and C[k] < M[k]: E[k] = 4; onc = 4
+        elif abs(e) <= 0.02: E[k] = 1 if onc == 4 else 3 if onc == 2 else 0
+        else: E[k] = E[k - 1]
+    for k in range(41, n):                                  # 2 haftadan kısa evreler bir öncekine katılır (titreşim olmasın)
+        if E[k] != E[k - 1] and k + 2 < n and not (E[k + 1] == E[k] and E[k + 2] == E[k]): E[k] = E[k - 1]
+    ev = int(E[-1])
+    if ev == 0: return []
+    b = n - 1
+    while b > 0 and E[b - 1] == ev: b -= 1
+    if n - b < 3: return []
+    RENK = {1: CIZ, 2: YUK, 3: '#F59E0B', 4: ASA}
+    x0 = max(0, n - 260); lines = []
+    for k in range(max(x0, 41), n - 1):
+        if np.isfinite(M[k]) and np.isfinite(M[k + 1]) and E[k] in RENK:
+            lines.append(dict(p1=(k, float(M[k])), p2=(k + 1, float(M[k + 1])), color=RENK[E[k]], width=2.2))
+    kut = []
+    for k in range(max(x0, 42), n):
+        if E[k] != E[k - 1] and E[k] in RENK and not (kut and k - kut[-1]['i1'] < 8):      # etiketler üst üste binmesin
+            kut.append(dict(i1=k, i2=min(n - 1, k + 1), alt=float(M[k]), ust=float(M[k]), color=RENK[E[k]], text='Evre %d' % E[k], uzat=False))
+    AD = {1: 'Evre 1 (taban)', 2: 'Evre 2 (yükseliş)', 3: 'Evre 3 (tepe)', 4: 'Evre 4 (düşüş)'}
+    return [dict(tur='evre', ad='Weinstein ' + AD[ev], yon=1 if ev == 2 else -1 if ev == 4 else 0, durum='kırılım' if ev == 2 and b >= n - SON else 'sürüyor',
+                 gun=int(b), seviye=float(M[-1]), bas=int(b), cizim=dict(lines=lines, markers=[], kutular=kut[-6:]))]
+
+
 # ---------------------------------------------------------------- tümü
 def tara(df, A=None, cizimli=True):
     """df: günlük OHLCV (DatetimeIndex). Dönen kayıtlarda gun/bas mum sırasıdır (df içinde)."""
@@ -575,7 +763,8 @@ def tara(df, A=None, cizimli=True):
         except Exception: pass
     try: R += yatay_bant(A)
     except Exception: pass
-    for f in (lambda: rsi_uyumsuzluk(A), lambda: avwap(A)):        # 19 Ara
+    for f in (lambda: rsi_uyumsuzluk(A), lambda: avwap(A), lambda: macd_uyumsuzluk(A), lambda: bollinger_alt(A), lambda: sikisma(A),
+              lambda: yil_zirvesi(A), lambda: avwap_bosluk(A)):        # 19 Ara
         try: R += f()
         except Exception: pass
     if not cizimli:
@@ -583,13 +772,13 @@ def tara(df, A=None, cizimli=True):
     return R
 
 
-def tarihle(R, df, fmt=lambda i: i.strftime('%Y-%m-%d'), haftalik=False):
+def tarihle(R, df, fmt=lambda i: i.strftime('%Y-%m-%d'), haftalik=False, aylik=False):
     """Mum sıralarını tarihe çevirir (uygulamaya yazılacak biçim)."""
     ix = df.index; n = len(ix)
     def d(i):                                            # son mumdan sonrası (fincan yayının sağ ucu): iş günü (haftalıkta hafta) olarak ileri
         i = int(i)
         if i <= n - 1: return fmt(ix[max(0, i)])
-        return fmt(ix[-1] + (pd.Timedelta(weeks=i - (n - 1)) if haftalik else pd.offsets.BDay(i - (n - 1))))
+        return fmt(ix[-1] + (pd.DateOffset(months=i - (n - 1)) if aylik else pd.Timedelta(weeks=i - (n - 1)) if haftalik else pd.offsets.BDay(i - (n - 1))))
     out = []
     for r in R:
         z = dict(r); z['gun'] = d(r['gun']); z['bas'] = d(r['bas'])
@@ -670,14 +859,17 @@ def ortalama_h(A, son=3):
         k = T[-1] if T else n - 1
         out.append(dict(tur='ortalama', ad=ad + ' teması', yon=1, durum='temas' if guncel else 'destek', gun=int(k if guncel else n - 1), seviye=float(M[n - 1]),
                         bas=int(bas), cizim=dict(lines=lines, markers=mk, kutular=[]), ma=ad))
+    d = [r for r in out if r['durum'] == 'destek']
+    if len(d) > 1:                                            # birden çok ortalama destek: en çok temas edilen kalır
+        en = max(d, key=lambda r: len(r['cizim']['markers'])); out = [r for r in out if r['durum'] != 'destek' or r is en]
     return out
 
 
-def fincan_h(df, A):
+def fincan_h(df, A, tf='w'):
     """Haftalık fincan–kulp / çanak (canak.bul, haftalık mum ayarı 'w'); çizim günlüktekiyle aynı (tek yay + kenar bandı + kırılım dairesi)."""
     import canak
     n = len(df); at = float(A['ATR'][-1]); out = []
-    try: R = canak.bul(df, 'w')
+    try: R = canak.bul(df, tf)
     except Exception: R = []
     for p in R:
         if p['state'] in ('başarısız', 'arşiv'): continue
@@ -700,7 +892,7 @@ def tara_h(df):
     df = df.dropna(subset=['Close'])
     if len(df) < 120: return []
     A = diziler_h(df); R = []
-    for f in (lambda: ortalama_h(A), lambda: fincan_h(df, A), lambda: kama_ucgen(A), lambda: rsi_uyumsuzluk(A)):
+    for f in (lambda: ortalama_h(A), lambda: fincan_h(df, A) or zirve_fincani(A, W=260), lambda: kama_ucgen(A), lambda: rsi_uyumsuzluk(A), lambda: evre_h(A), lambda: macd_uyumsuzluk(A)):
         try: R += f()
         except Exception: pass
     if not any(r['tur'] in ('kama', 'ucgen') for r in R):
@@ -716,3 +908,26 @@ def uygulama_h(t, df):
     df = df.dropna(subset=['Close']); R = tara_h(df)
     if not R: return None
     return {'not': NOT, 'liste': tarihle(R, df, haftalik=True)}
+
+
+def tara_a(df):
+    """Aylık mumlar (GLD/XLE, SOFI aylık fincan örnekleri): fincan (canak aylık ayarı), kama/üçgen, düşen trend çizgisi, eski direnç bandı."""
+    df = df.dropna(subset=['Close'])
+    if len(df) < 60: return []
+    A = diziler_h(df); R = []
+    for f in (lambda: fincan_h(df, A, 'mo') or zirve_fincani(A), lambda: kama_ucgen(A)):
+        try: R += f()
+        except Exception: pass
+    if not any(r['tur'] in ('kama', 'ucgen') for r in R):
+        try: R += trend_kirilim(A)
+        except Exception: pass
+    try: R += yatay_bant(A, geri=200)
+    except Exception: pass
+    return R
+
+
+def uygulama_a(t, df):
+    """Aylık grafik çizimi (mtf/<T>.json içindeki ts_mo)."""
+    df = df.dropna(subset=['Close']); R = tara_a(df)
+    if not R: return None
+    return {'not': NOT, 'liste': tarihle(R, df, aylik=True)}

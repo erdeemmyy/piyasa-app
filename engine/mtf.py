@@ -63,6 +63,12 @@ for t in T:
                 if tw: o['ts_w']=_cl(tw)
             except Exception as e: print('  haftalık formasyon hatası',t,type(e).__name__)
         if t in MO: o['mo']=rows(MO[t],False,250); _an(o,'mo',MO[t])
+        if t in MO:                                        # 19 Ara: aylık grafikte formasyon çizimleri (sınanmamış bilgi)
+            try:
+                import ts_formasyon
+                ta=ts_formasyon.uygulama_a(t,MO[t].iloc[-250:])
+                if ta: o['ts_mo']=_cl(ta)
+            except Exception as e: print('  aylık formasyon hatası',t,type(e).__name__)
         if o: json.dump(o,open(os.path.join(OUT,t+'.json'),'w'),separators=(',',':')); n+=1
     except Exception as e: print('  mtf hatası',t,type(e).__name__)
 print('çoklu zaman dilimi:',n,'sembol')
