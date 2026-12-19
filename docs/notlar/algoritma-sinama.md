@@ -24,3 +24,10 @@
 - summary.odak.acik iken 2 aylık hesap yeni alım yapmaz (seçilmeyenler izleme, takibe girmez); açıkları kapanana kadar izlenir. summary'de odak yoksa eski davranış.
 - Tasarım'a not: "Sanal hesap" sekmesinde 2 aylık hesap bundan sonra alım yapmayabilir; atlanan nedeni "2 aylıkta odaklı kural geçerli: alım odaklı hesapta". Üçüncü hesabın adı aynı ('Odaklı kural (sınama önerisi)').
 - Motor ABD tanımıyla sınama farkı (değiştirilmedi): takipte süre sonu uzatmasında 2. hedef görülünce devam (EMA20) bakılmadan hedefte çıkılıyor; sınamada (oyna4) devam kuralı uzatmada da işliyordu. Etkisi küçük.
+
+## 19 Ara: sürekli sınama ve izleme raporu (engine/izleme.py)
+- Her gece (run_all.sh'ye Koordinatör ekleyecek: paper.py'den sonra `python izleme.py $CUT`): kapanan 2h/2a işlemler (giriş, çıkış, %, R, neden), kural başlangıcından (19 Ara) beri kurulum türü sonuçları vs sınama, son 6 ay canlı kural yeniden sınaması (ger_kirilim_sinama.hisse, wl_daily.pkl), uzun vade Ana liste vs SPY, sanal hesap özeti → engine/izleme.json (mesaj_gunluk, mesaj_haftalik).
+- Beklenti: engine/izleme_beklenti.json (islemler_gerkirilim 1993-2026, canlı seçim). Alarm: yeniden sınamada tarihsel 6 aylık pencerelerin <%5'i daha kötüyse (işlemler kümeli, iid p yanıltıcı); canlıda n≥20 ve iid p<0,05 (kaba).
+- Zamanlanmış görev 01:47 TR Salı-Cumartesi Koordinatör'e iletir.
+- İlk bulgu: son 6 ay zayıf (2a odaklı −0,52R, tarihin en kötü %8'i; 2h tüm −0,18R, %12), alarm sınırı altında değil.
+- Kural (KURAL_T, beklenti) değişirse izleme_beklenti.json yeniden üretilmeli.
