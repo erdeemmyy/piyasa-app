@@ -39,6 +39,7 @@ const DENETLE=()=>{const R=[],vw=innerWidth,vh=innerHeight;const sel=e=>{let s=e
   let say=0;for(let i=0;i<parca.length&&say<40;i++)for(let j=i+1;j<parca.length;j++){const a=parca[i],b=parca[j];if(a.e===b.e||!!a.h!==!!b.h||a.e.contains(b.e)||b.e.contains(a.e))continue;const w=Math.min(a.x2,b.x2)-Math.max(a.x1,b.x1),h=Math.min(a.y2,b.y2)-Math.max(a.y1,b.y1);if(w<=2||h<=3)continue;const kucuk=Math.min((a.x2-a.x1)*(a.y2-a.y1),(b.x2-b.x1)*(b.y2-b.y1));if(w*h<0.25*kucuk)continue;
     R.push({tur:a.svg||b.svg?'grafikte üst üste binen etiket':'üst üste binen yazı',ayrinti:`"${a.t}" [${sel(a.e)}] ↔ "${b.t}" [${sel(b.e)}] (${Math.round(w)}×${Math.round(h)}px, y≈${Math.round(a.y1)})`});say++;break}
   // 3) grafik: fiyat çizgisi etiketleri birbirine çok yakın, çizimler görünen alanın dışında
+  if(document.getElementById('chart')&&!window.__CH)R.push({tur:'_grafik',ayrinti:'grafik nesnesi yakalanamadı'});
   if(window.__CH&&document.getElementById('chart')&&document.getElementById('chart').offsetHeight){try{const ch=window.__CH;const PL=(window.__PL||[]).filter(x=>x.o.axisLabelVisible!==false);const pane=ch.panes?ch.panes()[0]:null;const H=pane&&pane.getHeight?pane.getHeight():document.getElementById('chart').offsetHeight;
     const ys=PL.map(x=>({y:x.s.priceToCoordinate(x.o.price),t:x.o.title||String(x.o.price)})).filter(x=>x.y!=null&&x.y>=0&&x.y<=H).sort((a,b)=>a.y-b.y);
     for(let i=1;i<ys.length;i++)if(ys[i].y-ys[i-1].y<13)R.push({tur:'grafikte üst üste binen etiket',ayrinti:`fiyat etiketleri "${ys[i-1].t}" ve "${ys[i].t}" ${Math.round(ys[i].y-ys[i-1].y)}px arayla`});
@@ -65,11 +66,11 @@ async function ekranlar(p,pz){const V=['home','haftalik','aylik','risk','uzun','
   [...new Set([...ev.h,...ev.u,...(pz==='abd'?['RKLB','NFLX']:[])])].forEach(t=>list.push({ad:'hisse '+t,f:`openStock(${JSON.stringify(t)})`}));return list}
 
 async function tur(b,cihaz,pz,lang,dokun){const ctx=await b.newContext({...pw.devices[cihaz],serviceWorkers:'block'});
-  await ctx.addInitScript(([m,l])=>{localStorage.setItem('mkt',JSON.stringify(m));localStorage.setItem('lang',JSON.stringify(l));localStorage.setItem('ilkAcilis','false')},[pz,lang]);await ctx.addInitScript(HOOK);
+  await ctx.addInitScript(([m,l,md])=>{localStorage.setItem('mkt',JSON.stringify(m));localStorage.setItem('lang',JSON.stringify(l));localStorage.setItem('ilkAcilis','false');localStorage.setItem('mod',JSON.stringify(md))},[pz,lang,cihaz==='iPhone SE'?'basit':'uzman']);await ctx.addInitScript(HOOK);
   if(HEDEF==='yerel')await ctx.route(/127\.0\.0\.1:8099\/data\//,async r=>{const u=r.request().url().replace('http://127.0.0.1:8099/',CANLI);try{const res=await ctx.request.get(u);await r.fulfill({response:res})}catch(e){await r.abort()}});
   const p=await ctx.newPage();const hata=[];p.on('pageerror',e=>hata.push(e.message));const cdp=dokun?await ctx.newCDPSession(p):null;
   await p.goto(URL0+'?gk='+Date.now(),{waitUntil:'load'});await p.waitForTimeout(6000);
-  const apv=await p.evaluate(()=>typeof APPV!=='undefined'?APPV:'?');const etiket=`${pz}/${lang}/${cihaz.replace('iPhone ','i')}${dokun?'/dokunmatik':''}`;console.log(' B tur',etiket,'APPV',apv);
+  const apv=await p.evaluate(()=>typeof APPV!=='undefined'?APPV:'?');const etiket=`${pz}/${lang}/${cihaz.replace('iPhone ','i')}${cihaz==='iPhone SE'?'/basit':''}${dokun?'/dokunmatik':''}`;console.log(' B tur',etiket,'APPV',apv);
   const list=await ekranlar(p,pz);
   for(const s of list){const ad=s.ad;try{await p.evaluate(f=>{if(typeof detail!=='undefined'&&detail&&!/^open/.test(f)){detail=null}return (0,eval)(f)},s.f);await p.waitForTimeout(/^(2 |hisse)/.test(ad)?4500:2200);
     const gercek=await p.evaluate(()=>typeof view!=='undefined'?view:'');if(!/^(2 |hisse)/.test(ad)&&gercek&&gercek!==ad){console.log(' B atlandı',etiket,ad,'→',gercek);continue}EKRAN++;
