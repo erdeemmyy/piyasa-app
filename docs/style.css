@@ -464,3 +464,7 @@ header>.brand{min-width:0;flex:1 1 auto;overflow:hidden}header>.brand>div{min-wi
 /* yarım risk rozeti (SPY 200 altında motor riski yarıya indirir) */
 .tag.yarim{background:color-mix(in srgb,var(--o) 18%,transparent);color:var(--o);border:1px solid color-mix(in srgb,var(--o) 45%,transparent)}
 .bsyar{font-size:13px;color:var(--o);margin:2px 0 4px}
+/* kademeli alım/satış: etiket kendi sütununda kırılır, A1/S1 sütunu sabit, fiyat tek satır */
+.lv.lvk span:first-child{display:grid;grid-template-columns:42px 1fr;column-gap:4px;min-width:0}
+.lv.lvk span:first-child i{font-style:normal;overflow-wrap:anywhere}
+.lv.lvk span:last-child{white-space:nowrap;flex-shrink:0}
