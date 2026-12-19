@@ -279,45 +279,38 @@ def bayrak(A):
 
 # ---------------------------------------------------------------- fincan–kulp / çanak
 def _fincan_yayi(L, at, x_l, x_r, kenar, dip_x=None):
-    """Sol kenardan sağ kenara fiyatın ALTINDAN geçen tek, simetrik, yuvarlak yay (TrendSpider tarzı parabol).
-    Yayın dibi fincanın en düşük mumunun hemen altındadır (19 Ara: eskiden kenarlara yakın mumların altında kalmak için yay
-    dipten çok aşağı iniyordu, CCL'de dip 21 iken yay 8'e). Önce yay genişletilir: her (merkez, genişlik) için yayın
-    fincan içindeki hiçbir mumun altını kesmemesi gerekir; genişlik fincanın yarı boyunun 1,35 katını geçerse dip adım adım
-    (en çok derinliğin %25'i kadar) aşağı alınır. İki ucu kenar seviyesindedir; uçlarda yay mumların altında kaldığı yerden
-    başlar, sağ uç son mumdan sonra boş alana taşabilir (mum sırası > son mum)."""
+    """Sol kenardan sağ kenara fiyatın ALTINDAN geçen yuvarlak yay (TrendSpider tarzı).
+    19 Ara (2. düzeltme): yayın dibi fincanın EN DÜŞÜK MUMUNDA ve onun hemen altında (en çok 0,3 ATR / derinliğin %4'ü).
+    Sol ve sağ yarı ayrı genişlikte iki parabol: dip ortada değilse (CCL: Şubat kenarı, Eylül dibi) simetrik yay dibe uymak için
+    mumların 2-3 puan altına iniyordu. Her yarının genişliği önce kenara uzaklıktır; bir mumun altını keserse genişler.
+    İki ucu kenar seviyesindedir; uçlarda yay mumların altında kaldığı yerden başlar, sağ uç son mumdan sonra boş alana taşabilir."""
     n = len(L); x_l = max(0, int(x_l)); x_r = min(n - 1, int(x_r))
     if x_r - x_l < 3: return [(x_l, float(kenar)), (x_r, float(kenar))]
     seg = np.arange(x_l, x_r + 1); Ls = L[seg].astype(float)
-    lo = float(Ls.min()); der = max(float(kenar) - lo, 1e-9); tol = 0.05 * at
-    hs = (x_r - x_l) / 2.0; mid = (x_l + x_r) / 2.0
-    xcs = np.linspace(x_l + 0.3 * (x_r - x_l), x_r - 0.3 * (x_r - x_l), 25)
-    best = None
-    for k in range(11):
-        y0 = lo - max(0.04 * der, 0.3 * at) - k * 0.025 * der
-        pay = Ls - tol - y0                               # mumun yay dibine uzaklığı
-        if (pay <= 0).any(): continue
-        r = np.sqrt((kenar - y0) / pay)                   # |x-xc|/w <= 1/r  ->  w >= |x-xc|*r
-        for xc in xcs:
-            w = max(float(np.max(np.abs(seg - xc) * r)), 1.0)
-            sc = abs((xc - w) - (x_l - 0.1 * hs)) + abs((xc + w) - (x_r + 0.1 * hs)) + 0.3 * abs(xc - mid)
-            if best is None or sc < best[0]: best = (sc, y0, xc, w)
-        if best[3] <= 1.35 * hs: break
-    _, y0, xc, w = best
-    f = lambda x: y0 + (kenar - y0) * ((x - xc) / w) ** 2
-    a_, b_ = xc - w, xc + w
-    xs = np.arange(max(0, int(np.ceil(a_))), n)
+    xc = int(dip_x) if dip_x is not None and x_l <= int(dip_x) <= x_r else int(seg[int(np.argmin(Ls))])
+    lo = float(L[xc]); der = max(float(kenar) - lo, 1e-9); tol = 0.05 * at
+    y0 = lo - max(0.04 * der, 0.3 * at)
+    if not kenar > y0: return [(x_l, float(kenar)), (x_r, float(kenar))]
+    pay = np.maximum(Ls - tol - y0, 1e-9)
+    r = np.sqrt((kenar - y0) / pay)                       # |x-xc|/w <= 1/r  ->  w >= |x-xc|*r
+    sol, sag = seg < xc, seg > xc
+    w_l = max(float(xc - x_l), float(np.max((xc - seg[sol]) * r[sol])) if sol.any() else 0.0, 1.0)
+    w_r = max(float(x_r - xc), float(np.max((seg[sag] - xc) * r[sag])) if sag.any() else 0.0, 1.0)
+    f = lambda x: y0 + (kenar - y0) * ((x - xc) / (w_l if x < xc else w_r)) ** 2
+    xs = np.arange(max(0, int(np.ceil(xc - w_l))), n)
     # sol uç: yayın mumların altında kesintisiz kaldığı ilk mumdan başlar
-    bas = max(0, int(np.ceil(a_)))
+    bas = max(0, int(np.ceil(xc - w_l)))
     for x in reversed([x for x in xs if x <= xc]):
         if f(x) > L[x] + 0.1 * at: bas = x + 1; break
     # sağ uç: veride yay mumların altında kalır; son mumdan sonra kenar seviyesine kadar boş alanda sürer
-    son = int(np.floor(b_))
-    for x in [x for x in xs if x > xc]:
+    son = int(np.floor(xc + w_r))
+    for x in [x for x in xs if x > xc and x < n]:
         if f(x) > L[x] + 0.1 * at: son = x - 1; break
     X = np.arange(bas, son + 1)
     if len(X) < 3: X = np.arange(x_l, x_r + 1)
     adim = max(1, len(X) // 60)
     pts = [(int(x), float(f(x))) for x in X[::adim]]
+    if xc in X and all(q[0] != xc for q in pts): pts = sorted(pts + [(int(xc), float(y0))])
     if pts[-1][0] != int(X[-1]): pts.append((int(X[-1]), float(f(X[-1]))))
     return pts
 
