@@ -31,3 +31,8 @@
 - Zamanlanmış görev 01:47 TR Salı-Cumartesi Koordinatör'e iletir.
 - İlk bulgu: son 6 ay zayıf (2a odaklı −0,52R, tarihin en kötü %8'i; 2h tüm −0,18R, %12), alarm sınırı altında değil.
 - Kural (KURAL_T, beklenti) değişirse izleme_beklenti.json yeniden üretilmeli.
+
+## 19 Ara akşam: ChatGPT denetimi (issue #1)
+- D02 paper.py: 1. hedefte yarı satış o gece t1'den nakde geçer, komisyon satış başına (her satış `satislar` kaydı). Eski pozisyonlar ilk gece çalışmasında kendiliğinden düzelir (canlıda 1 kayıt: 2 haftalık CCL, 309 adet × 31,276 = 9.664,28 $ − 9,66 $ komisyon → nakit +9.654,62 $; hesap değeri −9,66 $). "Nakit yetmedi" diye atlanan alım olmamış. Sınama: engine/test_paper.py (9 test, `python -m unittest test_paper`).
+- D07 izleme.py: canlı R'den sınamayla aynı %0,2 gidiş-dönüş maliyeti R biriminde düşülür (r_net = R − 0,002·giriş/|giriş−stop|), maliyetsiz yanında.
+- D04 temel_sinama.py (Motor ABD, dokunulmadı): Newey-West/çakışmasız t ile |t|>2 sonuç 36 → 5; yalnız fs2 kalıyor (6 ay tümü t 5,38 → 2,87). Rapor /mnt/project-files/algoritma-sinama/denetim-d04-temel-t.md. Öneri: degerlendir'e ic_t_nw. Dip/tepe kalibrasyon önerisi aynı raporda, erdem onayı bekleniyor.
