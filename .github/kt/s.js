@@ -11,7 +11,7 @@ async function dene(apiTaze,ad){const c=await b.newContext({...pw.devices['iPhon
   await c.route(/raw\.githubusercontent\.com\/.*owner\.json/,r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(real)}));
   await c.route(/api\.github\.com\/repos\/erdeemmyy\/piyasa-app\/contents\/docs\/owner\.json/,r=>{api++;r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(apiTaze?taze:real)})});
   await c.route(/ntfy\.sh/,r=>{ntfy++;r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:'{"id":"test"}'})});
-  const p=await c.newPage();p.on('console',m=>{if(/Content Security Policy|CSP/i.test(m.text()))csp.push(m.text().slice(0,160))});p.on('pageerror',e=>js.push(e.message.slice(0,160)));p.on('requestfailed',q=>fail.push(q.url().slice(0,80)+' '+(q.failure()||{}).errorText));
+  const p=await c.newPage();const istek=[];p.on('request',q=>{if(/github/.test(q.url()))istek.push(q.method()+' '+q.url().replace(/\?.*/,'').slice(-60))});p.on('console',m=>{if(m.type()==='error')istek.push('konsol: '+m.text().slice(0,140))});p.on('console',m=>{if(/Content Security Policy|CSP/i.test(m.text()))csp.push(m.text().slice(0,160))});p.on('pageerror',e=>js.push(e.message.slice(0,160)));p.on('requestfailed',q=>fail.push(q.url().slice(0,80)+' '+(q.failure()||{}).errorText));
   await p.goto('https://erdeemmyy.github.io/piyasa-app/?davet='+KOD+'&v='+Date.now());await p.waitForTimeout(7000);
   const apv=await p.evaluate(()=>APPV);
   const alan=await p.evaluate(()=>({g:!!document.getElementById('gate')&&!document.getElementById('gate').hidden,n:!!document.getElementById('g_n'),k:(document.getElementById('g_k')||{}).value?'dolu':'bos'}));
@@ -23,6 +23,6 @@ async function dene(apiTaze,ad){const c=await b.newContext({...pw.devices['iPhon
   if(await p.$('#g_go'))await p.click('#g_go');else console.log(' A',ad,'g_go yok');await p.waitForTimeout(4000);
   const son=await p.evaluate(()=>({err:(document.getElementById('g_err')||{}).textContent||'',gate:!document.getElementById('gate')||document.getElementById('gate').hidden,member:!!localStorage.getItem('member')}));
   await p.screenshot({path:`../kv/ss/227_${ad}_sonra.jpg`,type:'jpeg',quality:72});
-  console.log(' A',ad,'APPV',apv,'alan',JSON.stringify(alan),'sonuc',JSON.stringify(son),'api',api,'ntfy(yakalandı)',ntfy,'csp',JSON.stringify(csp),'js',JSON.stringify(js),'fail',JSON.stringify(fail.filter(x=>!/ntfy|google|finnhub|binance|tradingview/.test(x)).slice(0,4)));
+  console.log(' A',ad,'istekler',JSON.stringify(istek),'fn',await p.evaluate(()=>typeof loadOwnerTaze));console.log(' A',ad,'APPV',apv,'alan',JSON.stringify(alan),'sonuc',JSON.stringify(son),'api',api,'ntfy(yakalandı)',ntfy,'csp',JSON.stringify(csp),'js',JSON.stringify(js),'fail',JSON.stringify(fail.filter(x=>!/ntfy|google|finnhub|binance|tradingview/.test(x)).slice(0,4)));
   await c.close()}
 for(const [x,y] of [[false,'eski_onbellek'],[true,'taze_api']]){try{await dene(x,y)}catch(e){console.log(' A',y,'HATA',String(e).slice(0,200))}}await b.close()})();
