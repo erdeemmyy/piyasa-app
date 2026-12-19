@@ -1156,7 +1156,8 @@ def evre_h(A):
     for k in range(max(x0, 41), n - 1):
         if np.isfinite(M[k]) and np.isfinite(M[k + 1]) and E[k] in RENK:
             lines.append(dict(p1=(k, float(M[k])), p2=(k + 1, float(M[k + 1])), color=RENK[E[k]], width=2.2))
-    kut = [dict(i1=b, i2=min(n - 1, b + 1), alt=float(M[b]), ust=float(M[b]), color=RENK[ev], text='Evre %d' % ev, uzat=False)] if b >= x0 and np.isfinite(M[b]) else []
+    ya = float(M[b]) - max(1.5 * float(A['ATR'][-1]), 0.06 * float(M[b]))   # 226: yazı ortalama çizgisinin altında (üstte "Giriş · H1" fiyat etiketine değiyordu, CCL haftalık)
+    kut = [dict(i1=b, i2=min(n - 1, b + 1), alt=ya, ust=ya, color='transparent', text='Evre %d' % ev, uzat=False)] if b >= x0 and np.isfinite(M[b]) else []
     # 223: yalnız şimdiki evrenin başlangıcı yazılır (önceki kural 8 mumdan yakın geçişi atlayıp eski evreyi yazıyordu: CCL ad "Evre 2", yazı "Evre 1")
     AD = {1: 'Evre 1 (taban)', 2: 'Evre 2 (yükseliş)', 3: 'Evre 3 (tepe)', 4: 'Evre 4 (düşüş)'}
     return [dict(tur='evre', ad='Weinstein ' + AD[ev], yon=1 if ev == 2 else -1 if ev == 4 else 0, durum='kırılım' if ev == 2 and b >= n - SON else 'sürüyor',
