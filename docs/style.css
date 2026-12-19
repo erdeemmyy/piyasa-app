@@ -453,3 +453,6 @@ header>.brand{min-width:0;flex:1 1 auto;overflow:hidden}header>.brand>div{min-wi
 .kbol{scroll-margin-top:8px}
 /* piyasa seçici tam genişlik (erdem 18 Ara: "kocaman alan küçük küçük koymuşsun") */
 #mkbar{width:100%;box-sizing:border-box;align-self:stretch;gap:8px}#mkbar button{padding:10px 4px;font-size:14px;border-radius:12px;min-height:40px}
+.tsleg .tsli{cursor:pointer;padding:1px 6px;border-radius:8px}.tsleg .tsli.on{background:color-mix(in srgb,var(--gold) 16%,transparent);box-shadow:inset 0 0 0 1px var(--gold)}
+/* 19 Ara: alt menü ile ekranın altı arasında kalan şerit (kaydırılan yazı orada görünmesin) */
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(10px + env(safe-area-inset-bottom));background:var(--bg);z-index:5;pointer-events:none}
