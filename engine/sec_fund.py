@@ -34,6 +34,25 @@ def _facts(g,names,unit='USD'):
                 e=max(f['end'] for f in fs)
                 if e>bend: best,bend=fs,e
     return best
+CAP=['PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAssets','PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities']
+CAP_OG=['PaymentsToAcquireOilAndGasPropertyAndEquipment','PaymentsToAcquireOilAndGasProperty']
+CAP_DIGER=['PaymentsToAcquireOtherPropertyPlantAndEquipment']
+CAPV=2   # yatırım harcaması okuma sürümü: değişince önbellekteki SEC kayıtları yenilenir (refresh)
+def capex(g,fn):
+    """Yatırım harcaması {dönem sonu: tutar}. fn = quarterly ya da annual.
+    Genel PP&E etiketi en güncel kayıtsa o kullanılır (eski davranış). Yoksa ya da daha eskiyse (petrol-gaz şirketleri):
+    petrol-gaz varlık alımı + aynı dönemin 'diğer PP&E' alımı toplanır. Şirkete özel (uzantı) etiketler okunamaz."""
+    a=_facts(g,CAP); o=_facts(g,CAP_OG); x=_facts(g,CAP_DIGER)
+    son=lambda fs: max((f['end'] for f in fs),default='')
+    if a and son(a)>=max(son(o),son(x)): return fn(a)
+    if o:
+        r=dict(fn(o))
+        if x:
+            for e,v in fn(x).items():
+                if e in r: r[e]+=v
+        return r
+    if x: return fn(x)
+    return fn(a) if a else {}
 def quarterly(fs,derive=True):
     """{end: value} çeyreklik (≈90 gün) seriler"""
     best={}
@@ -78,7 +97,7 @@ def yearly(g):
     gp=annual(F(['GrossProfit'])); oi=annual(F(['OperatingIncomeLoss','ProfitLossFromOperatingActivities'])); ni=annual(F(['NetIncomeLoss','ProfitLoss','ProfitLossAttributableToOwnersOfParent']))
     eps=annual(F(['EarningsPerShareDiluted','EarningsPerShareBasicAndDiluted','EarningsPerShareBasic','DilutedEarningsLossPerShare'],'USD/shares'))
     ocf=annual(F(['NetCashProvidedByUsedInOperatingActivities','NetCashProvidedByUsedInOperatingActivitiesContinuingOperations','CashFlowsFromUsedInOperatingActivities']))
-    cap=annual(F(['PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAssets','PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities']))
+    cap=capex(g,annual)
     c1=instants(F(['CashAndCashEquivalentsAtCarryingValue','CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents','CashAndCashEquivalents'])); c2=instants(F(['ShortTermInvestments','MarketableSecuritiesCurrent','AvailableForSaleSecuritiesDebtSecuritiesCurrent']))
     d1=instants(F(['LongTermDebtNoncurrent','LongTermDebt'])); d2=instants(F(['LongTermDebtCurrent','DebtCurrent']))
     eq=instants(F(['StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','Equity'])); ta=instants(F(['Assets'])); tl=instants(F(['Liabilities']))
@@ -108,7 +127,7 @@ def get(t):
     ni=quarterly(_facts(g,['NetIncomeLoss','ProfitLoss','ProfitLossAttributableToOwnersOfParent']))
     eps=quarterly(_facts(g,['EarningsPerShareDiluted','EarningsPerShareBasicAndDiluted','EarningsPerShareBasic','DilutedEarningsLossPerShare'],'USD/shares'),derive=True)
     ocf=quarterly(_facts(g,['NetCashProvidedByUsedInOperatingActivities','NetCashProvidedByUsedInOperatingActivitiesContinuingOperations','CashFlowsFromUsedInOperatingActivities']))
-    cap=quarterly(_facts(g,['PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAssets','PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities']))
+    cap=capex(g,quarterly)
     da=quarterly(_facts(g,['DepreciationDepletionAndAmortization','DepreciationAndAmortization','DepreciationAmortizationAndAccretionNet','Depreciation']))
     ends=sorted(rev,reverse=True)[:8]
     def near(d,e):   # aynı çeyrek sonu (±10 gün)
@@ -138,14 +157,14 @@ def get(t):
     s4=lambda col: Q[col].iloc[:4].sum() if len(Q)>=4 and Q[col].iloc[:4].notna().all() else np.nan
     try: Y=yearly(g)
     except Exception: Y=[]
-    return t,dict(t=t,src='SEC',sic=sub.get('sicDescription') or '',ad=sub.get('name') or '',Y=Y,Q=Q,shares=sh,cash=cash,debt=debt,equity=eq,rev_ttm=s4('rev'),ni_ttm=s4('ni'),fcf_ttm=s4('fcf'),ebitda_ttm=s4('ebitda'),eps_ttm=s4('eps'),last=ends[0])
+    return t,dict(t=t,src='SEC',capv=CAPV,sic=sub.get('sicDescription') or '',ad=sub.get('name') or '',Y=Y,Q=Q,shares=sh,cash=cash,debt=debt,equity=eq,rev_ttm=s4('rev'),ni_ttm=s4('ni'),fcf_ttm=s4('fcf'),ebitda_ttm=s4('ebitda'),eps_ttm=s4('eps'),last=ends[0])
 def refresh(T,old,maxage=100,force=False):
     """yalnız eski (son çeyrek sonu > maxage gün) veya SEC dışı kayıtları yeniler"""
     today=date.today(); todo=[]
     for t in T:
         v=old.get(t)
         if t not in CIK: continue
-        if force or not v or v.get('src')!='SEC' or 'Y' not in v or (today-D(v['last'])).days>maxage: todo.append(t)
+        if force or not v or v.get('src')!='SEC' or 'Y' not in v or v.get('capv')!=CAPV or (today-D(v['last'])).days>maxage: todo.append(t)
     out={}
     def job(t):
         time.sleep(0.15); return get(t)
