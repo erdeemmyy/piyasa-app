@@ -24,7 +24,7 @@ TUR_RENK = {'trend': '#0891B2', 'kama': '#DB2777', 'ucgen': '#65A30D', 'fincan':
 # Açık ve koyu zeminde okunur orta tonlar; yeşil/kırmızı (sinyal, mum) ve uygulamanın ortalama renkleri kullanılmaz. Aynı anda yalnız SEÇİLİ tek çizim
 # gösterilir (app.js tsCiz: i===sec); renk paylaşan çiftler kesik çizgiyle ayrılır: kutu (bant ile aynı fiyat aralığı türü), zirve, Bollinger/sıkışma (trend düz).
 KESIK = ('kutu', 'zirve', 'bb', 'sikisma')
-MA_RENK = {'200': '#A78BFA', '50': '#F59E0B', '20': '#3B82F6', '30': '#C026D3'}   # 30 hafta = Weinstein evre çizgisi (aynı çizgi, bilerek aynı renk)
+MA_RENK = {'200': '#A78BFA', '100': '#BE185D', '50': '#F59E0B', '20': '#3B82F6', '30': '#C026D3'}   # 30 hafta = Weinstein evre çizgisi (aynı çizgi, bilerek aynı renk)
 
 
 def _renk(r, c):
@@ -33,10 +33,11 @@ def _renk(r, c):
     if tur in ('ortalama', 'kesisim'):
         def ma(l):
             if tur == 'kesisim': return MA_RENK['50'] if l.get('color') == '#F59E0B' else MA_RENK['200']
-            for k in ('200', '50', '30', '20'):
+            for k in ('200', '100', '50', '30', '20'):
                 if k in ad: return MA_RENK[k]
             return MA_RENK['200']
-        return dict(c, lines=[dict(l, color=ma(l)) for l in c['lines']], kutular=[dict(k, color=ma(k)) for k in c['kutular']])
+        us = tur == 'ortalama' and 'üssel' in ad           # üssel ortalama: aynı dönemin rengi, KESİK (uygulamanın düz 200 g basit ortalamasıyla karışmasın)
+        return dict(c, lines=[dict(l, color=ma(l), dashed=True) if us else dict(l, color=ma(l)) for l in c['lines']], kutular=[dict(k, color=ma(k)) for k in c['kutular']])
     col = TUR_RENK.get(tur)
     if col is None: return c
     return dict(c, lines=[dict(l, color=col, dashed=True) if tur in KESIK else dict(l, color=col) for l in c['lines']],
@@ -1079,10 +1080,8 @@ def evre_h(A):
     for k in range(max(x0, 41), n - 1):
         if np.isfinite(M[k]) and np.isfinite(M[k + 1]) and E[k] in RENK:
             lines.append(dict(p1=(k, float(M[k])), p2=(k + 1, float(M[k + 1])), color=RENK[E[k]], width=2.2))
-    kut = []
-    for k in range(max(x0, 42), n):
-        if E[k] != E[k - 1] and E[k] in RENK and not (kut and k - kut[-1]['i1'] < 8):      # etiketler üst üste binmesin
-            kut.append(dict(i1=k, i2=min(n - 1, k + 1), alt=float(M[k]), ust=float(M[k]), color=RENK[E[k]], text='Evre %d' % E[k], uzat=False))
+    kut = [dict(i1=b, i2=min(n - 1, b + 1), alt=float(M[b]), ust=float(M[b]), color=RENK[ev], text='Evre %d' % ev, uzat=False)] if b >= x0 and np.isfinite(M[b]) else []
+    # 223: yalnız şimdiki evrenin başlangıcı yazılır (önceki kural 8 mumdan yakın geçişi atlayıp eski evreyi yazıyordu: CCL ad "Evre 2", yazı "Evre 1")
     AD = {1: 'Evre 1 (taban)', 2: 'Evre 2 (yükseliş)', 3: 'Evre 3 (tepe)', 4: 'Evre 4 (düşüş)'}
     return [dict(tur='evre', ad='Weinstein ' + AD[ev], yon=1 if ev == 2 else -1 if ev == 4 else 0, durum='kırılım' if ev == 2 and b >= n - SON else 'sürüyor',
                  gun=int(b), seviye=float(M[-1]), bas=int(b), cizim=dict(lines=lines, markers=[], kutular=kut[-1:]))]   # yalnız son evre değişimi yazılır (221 CCL haftalık etiketler üst üste biniyordu)
