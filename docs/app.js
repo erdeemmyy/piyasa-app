@@ -901,11 +901,12 @@ const tsU=d=>typeof d==='number'?d:d==null?0:Date.UTC(+d.slice(0,4),+d.slice(5,7
 function tsGunluk(B){if(!B||B.length<3)return false;const g=(tsU(B[B.length-1][0])-tsU(B[B.length-3][0]))/2;return g>=0.9*86400&&g<=4*86400}
 // 19 Ara (erdem: TrendSpider ile fark): grafikte bir seferde TEK formasyon çizilir (TrendSpider gibi); hangisi olduğu altındaki listeden seçilir.
 // Varsayılan: önce son 5 günde kırılım verenler, sonra fincan > ters OBO > kama/üçgen > bayrak > trend çizgisi > bant > ortalama > boşluk.
-const TSSIRA={fincan:0,tobo:1,kama:2,ucgen:2,bayrak:3,trend:4,bant:5,avwap:5,ortalama:6,rsi:7,bosluk:8};
+const TSSIRA={fincan:0,tobo:1,kama:2,ucgen:2,bayrak:3,trend:4,zirve:4,bant:5,avwap:5,sikisma:5,ortalama:6,bb:6,evre:6,rsi:7,macd:7,bosluk:8};
 // Haftalık grafik (H) kendi listesini kullanır: mtf/<T>.json ts_w (uzun ortalama teması, fincan, kama, trend, bant, RSI uyumsuzluğu)
 function tsHaftalik(B){if(!B||B.length<3)return false;const g=(tsU(B[B.length-2][0])-tsU(B[B.length-3][0]));return g>=5*86400&&g<=9*86400}
-function tsVeri(B){if(!detail)return null;if(tsGunluk(B))return detail.ts||null;if(tsHaftalik(B))return detail.tsW||null;return null}
-const tsSelK=T=>T&&detail&&T===detail.tsW?'tsSelW':'tsSel';
+function tsAylik(B){if(!B||B.length<3)return false;const g=(tsU(B[B.length-2][0])-tsU(B[B.length-3][0]));return g>=25*86400&&g<=35*86400}   // A grafiği: mtf ts_mo (aylık fincan, kama, trend, bant)
+function tsVeri(B){if(!detail)return null;if(tsGunluk(B))return detail.ts||null;if(tsHaftalik(B))return detail.tsW||null;if(tsAylik(B))return detail.tsMo||null;return null}
+const tsSelK=T=>T&&detail&&T===detail.tsW?'tsSelW':T&&detail&&T===detail.tsMo?'tsSelMo':'tsSel';
 function tsSec(T){const L=(T&&T.liste)||[];if(!L.length)return -1;const sk=tsSelK(T);if(detail&&detail[sk]!=null&&L[detail[sk]])return detail[sk];
   let en=0,ek=1e9;L.forEach((f,i)=>{const k=sk==='tsSelW'&&f.tur==='ortalama'&&f.durum==='temas'?-1:(TSSIRA[f.tur]??8)+(f.durum==='kırılım'?0:10);   // haftalıkta uzun ortalama teması önce (TrendSpider gibi)
   if(k<ek){ek=k;en=i}});return en}
@@ -914,20 +915,21 @@ function tsCiz(ch,B,line,rsiS){const T=tsVeri(B);tsCiz.T=T;if(!tsAcik(B))return;
   const el=$('#chart');if(!el)return;const str=typeof B[0][0]==='string',tm=d=>str?(typeof d==='string'?d.slice(0,10):new Date(d*1000).toISOString().slice(0,10)):tsU(d),
     by=new Map(B.map(b=>[b[0],b])),ilk=B[0][0],son=B[B.length-1][0],R=[],K=[],sec=tsSec(T);
   T.liste.filter((f,i)=>i===sec).forEach(f=>{const c=f.cizim||{};
+    (c.lines||[]).filter(l=>l.pane==='macd').forEach(l=>{if(!rsiS)return;const a=tm(l.p1[0]),b=tm(l.p2[0]);if(b>a&&a>=ilk)line([{time:a,value:l.p1[1]},{time:b,value:l.p2[1]}],l.color||'#16A34A',1.6,true,true,3)});   // MACD uyumsuzluğu: Detaylı'da MACD panelinde
     const rp=[];(c.lines||[]).filter(l=>l.pane==='rsi').forEach(l=>{if(!rsiS)return;const a=tm(l.p1[0]),b=tm(l.p2[0]),va=rsiS.get(a),vb=rsiS.get(b);if(va!=null&&vb!=null&&b>a&&a>=ilk)line([{time:a,value:va},{time:b,value:vb}],l.color||'#16A34A',1.6,true,true,2)});   // RSI uyumsuzluğu: Detaylı'da RSI panelinde, gösterilen RSI değerleriyle
-    const P=[];(c.lines||[]).filter(l=>l.pane!=='rsi').forEach(l=>{let a=[tm(l.p1[0]),l.p1[1]];const b=[tm(l.p2[0]),l.p2[1]];if(!(b[0]>a[0])||b[0]<=ilk)return;   // grafiğin solundaki parça çizilmez (boş alan açmasın)
+    const P=[];(c.lines||[]).filter(l=>!l.pane).forEach(l=>{let a=[tm(l.p1[0]),l.p1[1]];const b=[tm(l.p2[0]),l.p2[1]];if(!(b[0]>a[0])||b[0]<=ilk)return;   // grafiğin solundaki parça çizilmez (boş alan açmasın)
       if(a[0]<ilk){const u0=tsU(a[0]),u1=tsU(b[0]),ui=tsU(ilk);a=[ilk,a[1]+(b[1]-a[1])*(ui-u0)/Math.max(1,u1-u0)]}const q=P[P.length-1];
       if(q&&q.c===l.color&&q.w===l.width&&!!q.d===!!l.dashed&&q.pts[q.pts.length-1][0]===a[0]&&Math.abs(q.pts[q.pts.length-1][1]-a[1])<1e-6)q.pts.push(b);else P.push({c:l.color,w:l.width,d:l.dashed,pts:[a,b]})});
     P.forEach(q=>line(q.pts.map(x=>({time:x[0],value:x[1]})),q.c||'#94A3B8',Math.max(1.5,q.w||1.8),q.d,false));
     (c.markers||[]).filter(m=>m.halka).forEach(m=>{const b=by.get(tm(m.time));if(b)R.push({t:b[0],hi:b[2],lo:b[3],c:m.color||'#22AB94'})});
-    (c.kutular||[]).forEach(k=>K.push({t1:tm(k.i1)<ilk?ilk:tm(k.i1),t2:tm(k.i2)>son?tm(k.i2):son,a:k.alt,u:k.ust,c:k.color||'#2962FF',tx:k.text||''}))});
+    (c.kutular||[]).forEach(k=>K.push({t1:tm(k.i1)<ilk?ilk:tm(k.i1),t2:k.uzat===false||tm(k.i2)>son?tm(k.i2):son,a:k.alt,u:k.ust,c:k.color||'#2962FF',tx:k.text||''}))});
   if(!R.length&&!K.length)return;const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('class','tsov');el.style.position='relative';el.appendChild(sv);
   const ts=ch.timeScale(),ps=()=>candle;
   const ciz=()=>{if(!sv.isConnected||!candle)return;const W=el.clientWidth-(ch.priceScale('right').width()||0);let h='';
     K.forEach(k=>{const x1=ts.timeToCoordinate(k.t1),x2=ts.timeToCoordinate(k.t2),y1=ps().priceToCoordinate(k.u),y2=ps().priceToCoordinate(k.a);if(x1==null||y1==null||y2==null)return;const xa=Math.max(0,x1),xb=Math.min(W,x2==null?W:x2);if(xb<=xa)return;
       h+=`<rect x="${xa}" y="${Math.min(y1,y2)}" width="${xb-xa}" height="${Math.max(2,Math.abs(y2-y1))}" fill="${k.c}" fill-opacity=".16" stroke="${k.c}" stroke-opacity=".8" stroke-width="1"/>`;
-      if(k.tx)h+=`<text x="${(xa+xb)/2}" y="${Math.min(y1,y2)-4}" text-anchor="middle" class="tstx">${esc(LN(k.tx,k.tx==='Doldurulmamış boşluk'?'Unfilled gap':k.tx))}</text>`});
-    R.forEach(r=>{const x=ts.timeToCoordinate(r.t),ya=ps().priceToCoordinate(r.hi),yb=ps().priceToCoordinate(r.lo);if(x==null||ya==null||yb==null||x<0||x>W)return;const rr=Math.max(11,Math.abs(yb-ya)/2+6);
+      if(k.tx)h+=`<text x="${(xa+xb)/2}" y="${Math.min(y1,y2)-4}" text-anchor="middle" class="tstx">${esc(LN(k.tx,k.tx==='Doldurulmamış boşluk'?'Unfilled gap':k.tx.replace(/^Evre/,'Stage')))}</text>`});
+    R.forEach(r=>{const x=ts.timeToCoordinate(r.t),ya=ps().priceToCoordinate(r.hi),yb=ps().priceToCoordinate(r.lo);if(x==null||ya==null||yb==null||x<0||x>W)return;const rr=Math.min(26,Math.max(11,Math.abs(yb-ya)/2+6));   // uzun mumlarda (aylık) daire grafiği kaplamasın
       h+=`<circle cx="${x}" cy="${(ya+yb)/2}" r="${rr}" fill="${r.c}" fill-opacity=".12" stroke="${r.c}" stroke-width="2"/>`});
     sv.innerHTML=h};
   ts.subscribeVisibleLogicalRangeChange(()=>requestAnimationFrame(ciz));ch.subscribeCrosshairMove&&0;if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(ciz)).observe(el);
@@ -936,9 +938,9 @@ function tsLeg(){const T=draw.last?tsVeri(draw.last[0].bars):(detail&&detail.ts)
   el.innerHTML=`<div class="tsleg"><span class="tag">${LN('sınanmamış · bilgi','untested · info')}</span>${T.liste.map((f,i)=>`<span class="tsli${!giz&&i===sec?' on':''}" data-tsi="${i}" role="button">${esc(tsAd(f.ad))} <small>${esc(tsDur(f.durum))}${f.gun?' '+tkG(f.gun):''}</small></span>`).join(' · ')}<button id="tsgiz">${giz?LN('Çizimleri göster','Show drawings'):LN('Çizimleri gizle','Hide drawings')}</button></div>`;
   const b=$('#tsgiz');if(b)b.onclick=()=>{store.set('tsGiz',!giz);tsLeg();if(draw.last)draw(...draw.last)}
   el.querySelectorAll('[data-tsi]').forEach(x=>x.onclick=()=>{detail[tsSelK(T)]=+x.dataset.tsi;if(giz)store.set('tsGiz',false);tsLeg();if(draw.last)draw(...draw.last)})}
-const TSAD={'Düşen kama':'Falling wedge','Yükselen kama':'Rising wedge','Daralan üçgen':'Symmetrical triangle','Yükselen üçgen':'Ascending triangle','Alçalan üçgen':'Descending triangle','Boğa bayrağı':'Bull flag','Bayrak':'Flag','Fincan–kulp':'Cup and handle','Geniş fincan–kulp':'Wide cup and handle','Fincan (yuvarlak dip)':'Cup (rounding bottom)','Çanak':'Saucer','Ters omuz–baş–omuz':'Inverse head and shoulders','Doldurulmamış yukarı boşluk':'Unfilled up gap','Doldurulmamış aşağı boşluk':'Unfilled down gap','Doldurulmamış boşluk':'Unfilled gap','Düşen trend çizgisi':'Falling trendline','Eski direnç yeni destek':'Old resistance, new support','RSI pozitif uyumsuzluğu':'RSI bullish divergence','RSI negatif uyumsuzluğu':'RSI bearish divergence','Tepeden sabitlenmiş VWAP':'VWAP anchored at the high','200 hafta ortalama teması':'200-week average touch','100 hafta üssel ortalama teması':'100-week EMA touch'};
+const TSAD={'Düşen kama':'Falling wedge','Yükselen kama':'Rising wedge','Daralan üçgen':'Symmetrical triangle','Yükselen üçgen':'Ascending triangle','Alçalan üçgen':'Descending triangle','Boğa bayrağı':'Bull flag','Bayrak':'Flag','Fincan–kulp':'Cup and handle','Geniş fincan–kulp':'Wide cup and handle','Fincan (yuvarlak dip)':'Cup (rounding bottom)','Çanak':'Saucer','Ters omuz–baş–omuz':'Inverse head and shoulders','Doldurulmamış yukarı boşluk':'Unfilled up gap','Doldurulmamış aşağı boşluk':'Unfilled down gap','Doldurulmamış boşluk':'Unfilled gap','Düşen trend çizgisi':'Falling trendline','Eski direnç yeni destek':'Old resistance, new support','RSI pozitif uyumsuzluğu':'RSI bullish divergence','RSI negatif uyumsuzluğu':'RSI bearish divergence','Tepeden sabitlenmiş VWAP':'VWAP anchored at the high','200 hafta ortalama teması':'200-week average touch','100 hafta üssel ortalama teması':'100-week EMA touch','50 hafta üssel ortalama teması':'50-week EMA touch','30 hafta ortalama teması':'30-week average touch','200 g üssel ortalama teması':'200-day EMA touch','MACD pozitif uyumsuzluğu':'MACD bullish divergence','MACD negatif uyumsuzluğu':'MACD bearish divergence','Bollinger alt bandı teması':'Lower Bollinger Band touch','Sıkışma (Bollinger Keltner içinde)':'Squeeze (Bollinger inside Keltner)','52 hafta zirvesi':'52-week high','Boşluktan sabitlenmiş VWAP':'VWAP anchored at the gap','Weinstein Evre 1 (taban)':'Weinstein Stage 1 (base)','Weinstein Evre 2 (yükseliş)':'Weinstein Stage 2 (advance)','Weinstein Evre 3 (tepe)':'Weinstein Stage 3 (top)','Weinstein Evre 4 (düşüş)':'Weinstein Stage 4 (decline)'};
 const tsAd=a=>{a=String(a||'');return LN(a,TSAD[a]||a.replace(/ortalamaya temas/i,'average touch').replace(/Yükselen/,'Rising'))};
-const tsDur=d=>LN(d||'',{'kırılım':'breakout','temas':'touch','açık':'open','oluşuyor':'forming','destek':'support'}[d]||d||'');
+const tsDur=d=>LN(d||'',{'kırılım':'breakout','temas':'touch','açık':'open','oluşuyor':'forming','destek':'support','sürüyor':'ongoing'}[d]||d||'');
 // Formasyon gerekçesi: Motor ABD uygun formasyonu işlem önerisine koyar (s.formasyon = {ad, durum, gun} ya da metin). erdem 18 Ara: ayrı liste/sekme yok.
 function tsNeden(s,blok){const f=s&&s.formasyon;if(!f)return'';const o=typeof f==='string'?{ad:f}:f,t=`${LN('Formasyon','Pattern')}: <b>${esc(tsAd(o.ad))}</b>${o.durum?' · '+esc(tsDur(o.durum)):''}${o.gun?' '+tkG(o.gun):''}`;return blok?`<p class="tsn">${t}</p>`:` <span class="tsn">· ${t}</span>`}
 // ---------- detay sayfaları ----------
@@ -1122,7 +1124,7 @@ function tfBar(){const el=$('#tfb');if(!el||!detail)return;const cur=detail.tf||
 async function setTF(k,force){if(!detail||!detail.base)return;const t=detail.t,EN=(typeof LANG!=='undefined'&&LANG==='en');detail.tf=k;const dd=store.get('det',null);if(dd&&dd.t===t)store.set('det',{...dd,tf:k});tfBar();
   if(k===detail.def&&!force){draw(detail.base.D,detail.base.spec);tfVerdict(null,k);return}
   if(k==='uv'){uvDraw(t);return}
-  try{const M=await mtfAl(t);if(!detail||detail.t!==t||detail.tf!==k)return;const B=M[k];detail.tsW=M.ts_w||null;if(!B||B.length<5){toast(EN?'No data for this timeframe':'Bu zaman dilimi için veri yok');return}
+  try{const M=await mtfAl(t);if(!detail||detail.t!==t||detail.tf!==k)return;const B=M[k];detail.tsW=M.ts_w||null;detail.tsMo=M.ts_mo||null;if(!B||B.length<5){toast(EN?'No data for this timeframe':'Bu zaman dilimi için veri yok');return}
     const an=M.an&&M.an[k],kl=(detail.base.spec.levels||[]).filter(v=>/^(Giriş|Tetik|Stop$|H1|H2)/.test(v.title||''));
     draw({bars:B,ind:indJS(B),intraday:['m15','h1','h4'].includes(k)},an?mapSpec({lines:an.lines,markers:an.markers,levels:[...(an.levels||[]),...kl]},B):mapSpec(detail.base.spec,B));tfVerdict(an,k)}
   catch(e){toast(EN?'Timeframe data will arrive with the next analysis':'Zaman dilimi verisi bir sonraki analizde gelecek');detail.tf=null;tfBar()}}

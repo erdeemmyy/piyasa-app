@@ -34,3 +34,15 @@ Diğer kollara: Motor ABD hb_ta.py, canak.py, ts_formasyon.py, mtf.py; Tasarım 
 - Fincan yayı 2. düzeltme (Koordinatör canlı CCL bulgusu): dip kenarlar arasında ortada değilse simetrik yay dibe uymak için mumların 2-3 puan altına iniyordu
   (canlı CCL: kenar 27.02, dip 24.09, yay 18,68). Şimdi yay dibi en düşük mumda, sol/sağ yarı ayrı genişlikte; 715 hissede en derin sapma derinliğin %6'sı (önce %30).
 - plBirles eşiği 13 px, grup ilk etikete göre (zincirleme birleşme yok); seviye son fiyata 13 px'ten yakınsa son fiyat etiketi gizli; çizimden 80/300/700 ms sonra ve boyut değişince yeniden hesaplanır.
+
+## 19 Ara 2026 · 3. tur (erdem: TrendSpider Instagram gönderileri, "Bunların hepsini tara öğren uygula")
+20 ekran görüntüsünde 21 grafik tarandı. Bizde olmayan ya da farklı çizilenler YALNIZ ÇİZİM olarak eklendi (sınanmamış bilgi, al-sat aynı, yeni sekme yok):
+- Günlük: `macd_uyumsuzluk` (MACD paneli, Detaylı), `bollinger_alt` (yükselen 200g üstünde alt bant teması, MU), `sikisma` (Bollinger Keltner içinde, NBIS),
+  `yil_zirvesi` (52 hafta zirvesi kırılımı / tavana dayanma, PLTR/AAPL), `avwap_bosluk` (büyük yukarı boşluk gününden VWAP desteği; bilanço/halka arz VWAP yerine),
+  200 g üssel ortalama teması (AVGO). 715 hissede: MACD 73+32, BB 54, sıkışma 19+3, zirve 5+8, boşluk VWAP 6, 200g EMA 39.
+- Haftalık: 50 hafta üssel (RKLB) ve 30 hafta ortalama teması, `evre_h` Weinstein evreleri (PLTR, 30 hafta ortalaması evre rengiyle + etiket), MACD uyumsuzluğu,
+  `zirve_fincani` (ATH'den fincan). Birden çok ortalama "destek" ise yalnız en çok temaslı olan.
+- Aylık (yeni): mtf.py `ts_mo` = `uygulama_a` (aylık fincan canak 'mo' ya da zirve_fincani, kama/üçgen, trend, bant). app.js `tsAylik/tsMo/tsSelMo`. GLD 2024-04 fincan kırılımı bulundu.
+- yuvarlak_dip kenarı artık son 5 mum hariç (kırılım mumu kenarı yükseltmesin).
+- app.js: kutular `uzat:false` (evre etiketleri uzamaz), halka yarıçapı en çok 26 px, TSAD/tsDur ('sürüyor') yeni adlar.
+Almadıklarımız: içeriden alım işaretleri (GME/SOFI/BABA: veri uzun_akis'te; çizim adayı), F/K etiketleri (AMZN), gelir büyümesi (BABA), göreli performans paneli.
