@@ -114,6 +114,14 @@ def hisse(args):
 
 # etken yönü: +1 yüksek iyi, -1 düşük iyi (değerleme oranları ve seyrelme)
 ETKEN={'fs':1,'yoy':1,'ivme':1,'om':1,'gm':1,'fcfm':1,'r40':1,'ps':-1,'evs':-1,'fcfy':1,'ey':1,'seyrelme':-1,'netnakit':1}
+def nw_t(x,lag):
+    """Newey-West (Bartlett) t değeri: ortalamanın sıfırdan farkı; çakışan getiriler (6/12 ay) için gecikme = ufuk − 1 (D04, Algoritma sınama 19 Ara)."""
+    x=np.asarray(x,float); x=x[np.isfinite(x)]; n=len(x)
+    if n<3: return None
+    e=x-x.mean(); v=(e@e)/n
+    for k in range(1,min(lag,n-1)+1): v+=2*(1-k/(lag+1))*(e[k:]@e[:-k])/n
+    return round(float(x.mean()/np.sqrt(v/n)),2) if v>0 else None
+
 def degerlendir(X,col,yon,hedef):
     ic=[]; ust=[]
     for d,g in X.groupby('tarih'):
@@ -124,7 +132,7 @@ def degerlendir(X,col,yon,hedef):
         ust.append(g[hedef][q>=0.8].mean()-g[hedef].mean())
     if not ic: return None
     ic=np.array(ic); ust=np.array(ust)
-    return dict(ic=round(float(ic.mean()),4),ic_t=round(float(ic.mean()/(ic.std(ddof=1)/np.sqrt(len(ic)))),2) if len(ic)>2 else None,ust20=round(float(np.nanmean(ust))*100,2),ay=len(ic))
+    return dict(ic=round(float(ic.mean()),4),ic_t=round(float(ic.mean()/(ic.std(ddof=1)/np.sqrt(len(ic)))),2) if len(ic)>2 else None,ic_t_nw=nw_t(ic,{'r6':5,'r12':11}.get(hedef,0)),ust20=round(float(np.nanmean(ust))*100,2),ay=len(ic))   # kararlarda ic_t_nw kullanılır (ic_t çakışmayı yok sayar, şişik)
 
 if __name__=='__main__':
     t0=time.time()
