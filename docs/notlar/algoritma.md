@@ -3,7 +3,7 @@
 Kural: kanıtlanmamış kural motora girmez. erdem: "daha iyi sonuç verenle devam et", "iyi çalışmalar direk entegre edilsin" (açıkça iyi → bağla, sınırda → sor).
 Ayrıntılar ve eski sınamalar: `arsiv/algoritma.md`. Sonuç tabloları: `engine/algoritma/sonuclar/`.
 
-## Durum (19 Ara 2026)
+## Durum (20 Ara 2026)
 - **ABD piyasa kuralı = büyüme-trend v1 (etkin)**: çık = S&P SMA200 altı **ve** işsizlik 12 aylık ortalamasının üstünde (`engine/buyume_trend.py`, `SURUM = 1`).
   **v2 (Sahm tipi: işsizlik 12 ay dibinden ≥0,5 puan yukarıda) kodda var ama KAPALI**: erdem 15 Ara "1990'a kadar sınansın, sonra" dedi; onaysız `SURUM = 2` yapılmaz.
   1990-2026 tablo (4 endeks, al-tut / v1 / v2): `engine/algoritma/sonuclar/bt2_tablo_1990.md`.
@@ -22,19 +22,24 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - Nasdaq / Dow / Russell 2014-26 ve son 3 yılda v2 v1'den iyi (Nasdaq son 3y %17,7 vs al-tut %16,6); 2001-13'te v1 daha iyi (Nasdaq düşüş −48 vs −36).
 - Nakit faizi (bono) eklenince bütün kurallar ~0,3-0,5 puan iyileşir; motor sınaması nakdi 0 sayıyor.
 
-## Gece 18 Ara (17 Ara gecesi): seçici kredi tetiği v1 ve v2 tabanında — SINIRDA/RED, motora girmedi (`kredi_v2.py`, `sonuclar/kredi_v2_ozet.csv`)
-- İzleme (veri 17 Ara; işsizlik FRED 403 → önbellek, son değer Kas 2026; BAA10Y önbellekte 10 Ara'ya kadar): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
-  3y Sharpe kural 0,82 / al-tut 0,97 (fark 0,15); BIST −0,40 / al-tut −0,25 (fark 0,15, eşik 0,20; dün 0,12 → biraz kötüleşti, izleniyor). 1y: kural %3,7 vs al-tut %5,8.
-- Hipotez: BAA10Y 20 günde ≥%30 sıçrar + fiyat SMA200'ün %5 altı → ani çıkış (14 Ara merkez değerleri, ayar yok; 27 adaylık aile topluluğu şans ölçüsü).
-| S&P 500 (yıllık / düşüş / Sharpe) | 1990-2000 | 2001-13 | 2014-26 | 2001-26 |
+## Gece 20 Ara (19 Ara gecesi): wl_analyze sınıfları sonraki getiriyi ayırıyor mu — AL tarafı RED, motora girmedi (`wl_sinif.py`, `sonuclar/wl_sinif_*`)
+- İzleme (veri 18 Ara kapanışı, hafta sonu; işsizlik FRED 403 → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+  3y Sharpe kural 0,84 / al-tut 0,99 (fark 0,15); 1y %6,5 vs %8,6. BIST −0,33 / al-tut −0,19 (fark 0,14, eşik 0,20).
+- Yöntem: motorun `wl_analyze.analyze()` fonksiyonu değiştirilmeden, her tarihte yalnız son 320 günlük veriyle; 20 günde bir; ölçü 20g sonraki getiri,
+  endekse göre fazla, aynı tarihteki evren ortalamasından fark (puan). Evren rs_puan/tfan_karar ile aynı (BIST 275, ABD 274); 40,9 bin / 66,7 bin gözlem.
+| Evren ortalamasından fark, 20g (puan) | BIST 2011-18 | BIST 2019-26 | ABD 2003-13 | ABD 2014-26 |
 |---|---|---|---|---|
-| v1 etkin | %11,4 / −19 / 0,83 | %7,3 / −21 / 0,61 | %9,5 / −34 / 0,62 | %8,4 / −34 / 0,61 |
-| v1 + kredi | %10,9 / −19 / 0,80 | aynı | %9,2 / −25 / 0,66 | %8,3 / −25 / 0,63 |
-| v2 (kapalı) | %11,3 / −19 / 0,81 | %6,5 / −28 / 0,51 | %10,9 / −34 / 0,69 | %8,7 / −34 / 0,61 |
-| v2 + kredi | %10,8 / −19 / 0,78 | aynı | %10,6 / −25 / 0,72 | %8,5 / −28 / 0,62 |
-- Tetik 2001-13'te hiç fark yaratmıyor (2008'i işsizlik zaten yakalıyor); 2014-26 kazancının tamamı tek olay (2020: düşüş −34 → −22, ama 2020 getirisi %11,5 → %7,9).
-  1990-2000'de Sharpe −0,03 (yanlış çıkışlar). Nasdaq'ta 2001-26 Sharpe düşüyor (0,63 → 0,61), Dow/Russell'da düşüş azalıyor. Topluluk merkezden kötü.
-  → "her yarıda Sharpe yüksek" şartı yok. 14 Ara sonucu v2'de de aynı. 2020 tipi çöküş maddesi kapandı (tek olaya dayalı, getiri bedeli var).
+| SWING LONG (~%5) | −0,14 | −0,66 (t −1,5) | −0,24 | −0,12 |
+| ALIM BÖLGESİNDE (~%15) | −0,09 | −0,05 | −0,02 | −0,07 |
+| TEKNİK OLUMLU (~%12) | +0,03 | +0,13 | −0,57 (t −2,1) | −0,12 |
+| ZAYIF / BEKLE (~%16) | **−0,69 (t −3,2)** | **−1,86 (t −3,3)** | +0,36 | +0,05 |
+| SWING SHORT (~%3) | −1,34 | −0,59 | +1,52 | +0,72 |
+| tscore üst %33 − alt %18 | +0,64 | +1,44 | −0,54 | −0,24 |
+| (karşılaştırma) tf_an AL−ALMA, 19 Ara | +1,05 | +1,92 | −0,56 | −0,30 |
+- **AL tarafındaki üç sınıfın hiçbiri ortalamayı geçmiyor**, iki piyasada da; SWING LONG her dönemde eksi. "SWING LONG / ALIM BÖLGESİNDE" etiketi getiri üstünlüğü göstermiyor.
+- **BIST'te ZAYIF / BEKLE çalışıyor** (iki yarıda eksi, t>3; 60g'de −1,5 / −5,3): kaçınma etiketi olarak anlamlı. 1. yarıda seçilen "en iyi" sınıf (TEKNİK OLUMLU) 2. yarıda +0,13 → şans.
+- tscore BIST'te çalışıyor ama tf_an'dan zayıf (iki yarıda da geride). ABD'de hepsi ≈0/ters (bugünkü evren, hayatta kalma yanlılığı; 19 Ara ile aynı engel).
+- Karar: motor değişmedi (mevcut kuralı açıkça geçen bir şey yok). Öneri: sınıf etiketleri getiri sinyali gibi sunulmasın; BIST'te ZAYIF / BEKLE "kaçın" anlamında doğru.
 
 ## Gece 19 Ara (18 Ara gecesi): ABD hisse kararı için fiyat tabanlı alternatif puan — RED, motora girmedi (`rs_puan.py`, `sonuclar/rs_puan_*`)
 - İzleme (veri 18 Ara kapanışı; işsizlik FRED 403 → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
@@ -57,12 +62,14 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - 2020 tipi ani çöküş: kredi tetiği v1 (14 Ara) ve v2 (18 Ara) tabanında sınırda; kapandı.
 - 1990-92 geç dönüş: fiyat (16 Ara) ve işsizlik dönüşü (17 Ara) denendi, ikisi de düzeltmedi. Kapandı; yeni fikir gelirse açılır.
 - ABD hisse puanı (tf_an alternatifi): 19 Ara red; batan şirketli veri olmadan yeniden açılmaz.
-- SIRADAKİ: wl_analyze sınıflarının getirisi (aynı yanlılık uyarısıyla; BIST tarafı öncelikli). Formasyon (ikili dip, TOBO).
+- wl_analyze sınıfları: 20 Ara gecesi sınandı; AL tarafı red, BIST ZAYIF/BEKLE çalışıyor.
+- SIRADAKİ: formasyon (ikili dip, TOBO) BIST tarafında; BIST'te tf_an + ZAYIF/BEKLE birleşimi (tf_an ALMA ile örtüşme ölçülsün).
 - BIST: bist_kod ileriye dönük kayıt, TL faizli çerçeve, sektör/XU030.
 
 ## Diğer kollara notlar
 - **Direktör/Motor-ABD (15 Ara):** v2 bir süre dalda etkindi (d6c4b5d), erdem kararıyla geri alındı: etkin kural v1, `yon.py` 13 Ara hâliyle aynı.
   `buyume_trend.py`'ye yalnız `SURUM` anahtarı ve `sinyaller(..., surum=)` parametresi eklendi. Birleştirirken `SURUM = 1` kalmalı. Birleştirmede yon.py piyasa bloğunu koruyun; `dt_durum.json` anahtarı `^GSPC_onceki` (eski model sinyali) duruyor.
 - `engine/algoritma/` yalnız araştırma kodu, run_all.sh'e eklenmez. Okunan motor dosyaları: dt_poz.py, bist_kod/sonuclar/oos_*.csv, wl_list.py, trade_engine.py, yon2.py, tf_an.py.
+- Motor ABD / Tasarım (20 Ara): wl_analyze sınıfları (SWING LONG, ALIM BÖLGESİNDE, TEKNİK OLUMLU) sınamada ortalamayı geçmiyor; getiri sinyali gibi sunulmasın. BIST'te ZAYIF / BEKLE kaçınma olarak doğru.
 - Motor ABD / Tasarım: ABD'de tf_an AL/BEKLE/ALMA etiketi "al sinyali" gibi sunulmamalı (sınamada öngörüsüz); BIST'te çalışıyor.
 - Swing long filtresi (13 Ara): BIST'te trend vs yon2 net kazanan yok; ABD'de piyasa filtresi işlem başına R'yi değiştirmiyor (ayrıntı arşivde).
