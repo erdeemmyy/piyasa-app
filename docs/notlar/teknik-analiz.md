@@ -31,3 +31,6 @@ Yalnız çizim/bilgi; al-sat kuralları, kama_ucgen ve abd_liste aynı.
 - app.js plBirles/plSira: sağ eksende 14 px'ten yakın fiyat etiketleri tek etikette birleşir ("Stop · A1"), çizgiler kalır (Koordinatör görsel kontrol, NFLX).
 - GOOG "boş" görünmesi: evrende GOOG yok, GOOGL'de düşen kama 18.12 var; hata değil.
 Diğer kollara: Motor ABD hb_ta.py, canak.py, ts_formasyon.py, mtf.py; Tasarım app.js (tsSec/tsCiz/tsLeg/setTF/plBirles), i18n.js. APPV/sw.js değişmedi.
+- Fincan yayı 2. düzeltme (Koordinatör canlı CCL bulgusu): dip kenarlar arasında ortada değilse simetrik yay dibe uymak için mumların 2-3 puan altına iniyordu
+  (canlı CCL: kenar 27.02, dip 24.09, yay 18,68). Şimdi yay dibi en düşük mumda, sol/sağ yarı ayrı genişlikte; 715 hissede en derin sapma derinliğin %6'sı (önce %30).
+- plBirles eşiği 13 px, grup ilk etikete göre (zincirleme birleşme yok); seviye son fiyata 13 px'ten yakınsa son fiyat etiketi gizli; çizimden 80/300/700 ms sonra ve boyut değişince yeniden hesaplanır.
