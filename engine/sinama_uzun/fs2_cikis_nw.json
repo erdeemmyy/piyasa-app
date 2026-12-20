@@ -1,0 +1,224 @@
+{
+ "giris70_cikis40": {
+  "r6 tümü": {
+   "ay": 64,
+   "cikis_olayi": 164,
+   "ort_kalan": 140.6,
+   "cik_ort": 14.28,
+   "kal_ort": 9.39,
+   "fark": 4.89,
+   "t_nw": 0.73,
+   "t_iid": 0.76,
+   "cakismasiz_fark": 4.45,
+   "fark_negatif_ay_payi": 58.0
+  },
+  "r6 2019-2022": {
+   "ay": 30,
+   "cikis_olayi": 67,
+   "ort_kalan": 112.1,
+   "cik_ort": 7.84,
+   "kal_ort": 9.73,
+   "fark": -1.88,
+   "t_nw": -0.28,
+   "t_iid": -0.35,
+   "cakismasiz_fark": -1.88,
+   "fark_negatif_ay_payi": 57.0
+  },
+  "r6 2023-2026": {
+   "ay": 34,
+   "cikis_olayi": 97,
+   "ort_kalan": 165.8,
+   "cik_ort": 19.96,
+   "kal_ort": 9.1,
+   "fark": 10.86,
+   "t_nw": 1.02,
+   "t_iid": 0.98,
+   "cakismasiz_fark": 9.68,
+   "fark_negatif_ay_payi": 59.0
+  },
+  "r12 tümü": {
+   "ay": 59,
+   "cikis_olayi": 149,
+   "ort_kalan": 138.0,
+   "cik_ort": 42.4,
+   "kal_ort": 23.97,
+   "fark": 18.43,
+   "t_nw": 0.8,
+   "t_iid": 0.85,
+   "cakismasiz_fark": 17.8,
+   "fark_negatif_ay_payi": 56.0
+  },
+  "r12 2019-2022": {
+   "ay": 30,
+   "cikis_olayi": 67,
+   "ort_kalan": 112.1,
+   "cik_ort": 60.04,
+   "kal_ort": 22.04,
+   "fark": 38.0,
+   "t_nw": 0.88,
+   "t_iid": 0.92,
+   "cakismasiz_fark": 28.86,
+   "fark_negatif_ay_payi": 60.0
+  },
+  "r12 2023-2026": {
+   "ay": 29,
+   "cikis_olayi": 82,
+   "ort_kalan": 164.8,
+   "cik_ort": 24.15,
+   "kal_ort": 25.97,
+   "fark": -1.82,
+   "t_nw": -0.36,
+   "t_iid": -0.17,
+   "cakismasiz_fark": -4.35,
+   "fark_negatif_ay_payi": 52.0
+  }
+ },
+ "giris70_cikis30": {
+  "r6 tümü": {
+   "ay": 48,
+   "cikis_olayi": 79,
+   "ort_kalan": 170.2,
+   "cik_ort": 18.84,
+   "kal_ort": 8.92,
+   "fark": 9.92,
+   "t_nw": 1.1,
+   "t_iid": 0.96,
+   "cakismasiz_fark": 9.92,
+   "fark_negatif_ay_payi": 56.0
+  },
+  "r6 2019-2022": {
+   "ay": 17,
+   "cikis_olayi": 25,
+   "ort_kalan": 115.6,
+   "cik_ort": 34.84,
+   "kal_ort": 8.11,
+   "fark": 26.73,
+   "t_nw": 1.19,
+   "t_iid": 1.09,
+   "cakismasiz_fark": 23.2,
+   "fark_negatif_ay_payi": 65.0
+  },
+  "r6 2023-2026": {
+   "ay": 31,
+   "cikis_olayi": 54,
+   "ort_kalan": 200.1,
+   "cik_ort": 10.07,
+   "kal_ort": 9.37,
+   "fark": 0.7,
+   "t_nw": 0.18,
+   "t_iid": 0.08,
+   "cakismasiz_fark": 1.48,
+   "fark_negatif_ay_payi": 52.0
+  },
+  "r12 tümü": {
+   "ay": 43,
+   "cikis_olayi": 67,
+   "ort_kalan": 165.4,
+   "cik_ort": 67.74,
+   "kal_ort": 24.98,
+   "fark": 42.76,
+   "t_nw": 1.61,
+   "t_iid": 1.7,
+   "cakismasiz_fark": 40.7,
+   "fark_negatif_ay_payi": 58.0
+  },
+  "r12 2019-2022": {
+   "ay": 17,
+   "cikis_olayi": 25,
+   "ort_kalan": 115.6,
+   "cik_ort": 112.05,
+   "kal_ort": 26.21,
+   "fark": 85.85,
+   "t_nw": 1.66,
+   "t_iid": 1.7,
+   "cakismasiz_fark": 59.47,
+   "fark_negatif_ay_payi": 59.0
+  },
+  "r12 2023-2026": {
+   "ay": 26,
+   "cikis_olayi": 42,
+   "ort_kalan": 198.0,
+   "cik_ort": 38.77,
+   "kal_ort": 24.18,
+   "fark": 14.58,
+   "t_nw": 1.08,
+   "t_iid": 0.6,
+   "cakismasiz_fark": 10.32,
+   "fark_negatif_ay_payi": 58.0
+  }
+ },
+ "giris70_cikis50": {
+  "r6 tümü": {
+   "ay": 73,
+   "cikis_olayi": 317,
+   "ort_kalan": 98.9,
+   "cik_ort": 14.96,
+   "kal_ort": 11.99,
+   "fark": 2.96,
+   "t_nw": 0.69,
+   "t_iid": 0.68,
+   "cakismasiz_fark": 3.07,
+   "fark_negatif_ay_payi": 51.0
+  },
+  "r6 2019-2022": {
+   "ay": 35,
+   "cikis_olayi": 134,
+   "ort_kalan": 80.5,
+   "cik_ort": 17.63,
+   "kal_ort": 11.57,
+   "fark": 6.06,
+   "t_nw": 1.22,
+   "t_iid": 1.6,
+   "cakismasiz_fark": 5.74,
+   "fark_negatif_ay_payi": 46.0
+  },
+  "r6 2023-2026": {
+   "ay": 38,
+   "cikis_olayi": 183,
+   "ort_kalan": 115.8,
+   "cik_ort": 12.49,
+   "kal_ort": 12.38,
+   "fark": 0.11,
+   "t_nw": 0.02,
+   "t_iid": 0.01,
+   "cakismasiz_fark": 0.75,
+   "fark_negatif_ay_payi": 55.0
+  },
+  "r12 tümü": {
+   "ay": 67,
+   "cikis_olayi": 284,
+   "ort_kalan": 98.0,
+   "cik_ort": 53.15,
+   "kal_ort": 29.0,
+   "fark": 24.15,
+   "t_nw": 1.35,
+   "t_iid": 1.86,
+   "cakismasiz_fark": 23.35,
+   "fark_negatif_ay_payi": 51.0
+  },
+  "r12 2019-2022": {
+   "ay": 35,
+   "cikis_olayi": 134,
+   "ort_kalan": 80.5,
+   "cik_ort": 64.72,
+   "kal_ort": 25.73,
+   "fark": 38.99,
+   "t_nw": 1.26,
+   "t_iid": 1.89,
+   "cakismasiz_fark": 36.58,
+   "fark_negatif_ay_payi": 46.0
+  },
+  "r12 2023-2026": {
+   "ay": 32,
+   "cikis_olayi": 150,
+   "ort_kalan": 117.2,
+   "cik_ort": 40.51,
+   "kal_ort": 32.58,
+   "fark": 7.92,
+   "t_nw": 0.91,
+   "t_iid": 0.53,
+   "cakismasiz_fark": 12.57,
+   "fark_negatif_ay_payi": 56.0
+  }
+ }
+}
