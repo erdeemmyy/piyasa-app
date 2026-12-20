@@ -353,13 +353,72 @@ function dtHTML(){const Y=S.yon;if(!Y||S.mkt)return '';const v=(Y.varliklar||[])
   const pz=m&&m.dip?`${dtSat('Dip bölgesi (şu an)',m.dip.olasilik_skoru,m.dip.esik,m.dip.sinyal)}${dtSat('Tepe bölgesi (şu an)',m.tepe.olasilik_skoru,m.tepe.esik,m.tepe.sinyal,1)}${o?['dip20','dip60','tepe20','tepe60'].map(h=>o[h]?dtSat(`${h.startsWith('dip')?'Dip':'Tepe'} oluşur mu · ${h.slice(-2)} gün içinde`,o[h].skor,o[h].esik,o[h].sinyal,h.startsWith('tepe')):'').join(''):''}`:'<div class="empty">Model verisi bu çalıştırmada hesaplanamadı</div>';
   const oz=D&&D.ozet?D.ozet:null,lst=k=>D?Object.keys(D.hisse).filter(t=>k(D.hisse[t])&&ALL[t]).sort((a,b)=>D.hisse[b].dip[0]-D.hisse[a].dip[0]):[];
   const ch=(L,c)=>L.slice(0,24).map(t=>`<button class="yns" data-t="${esc(t)}" style="color:${c};background:none">${esc(t)}</button>`).join('')||'<small class="mt">listemizde yok</small>';
-  return `<div class="sec">Dip / tepe modeli · S&amp;P 500</div><div class="card"><div class="why" style="-webkit-line-clamp:3;margin-bottom:4px">Veriden öğrenen model${m&&m.veri_tarihi?' · '+esc(m.veri_tarihi.split('-').reverse().join('.')):''}. Sinyal = skor, geçmişteki skorların en yüksek %5’inde.</div>${pz}
+  return kdMarket(D)+`<div class="sec">Dip / tepe modeli · S&amp;P 500</div><div class="card"><div class="why" style="-webkit-line-clamp:3;margin-bottom:4px">Veriden öğrenen model${m&&m.veri_tarihi?' · '+esc(m.veri_tarihi.split('-').reverse().join('.')):''}. Sinyal = skor, geçmişteki skorların en yüksek %5’inde.</div>${pz}
   ${D?dtPoz(D.piyasa_poz,D.par&&D.par.piyasa):''}${oz?`<div class="lv"><span>Hisseler (${D.n} hisse)</span><span style="font-size:12.5px">dip sinyali <b>${oz.dip}</b> · tepe <b>${oz.tepe}</b>${oz.kural_a!=null?` · fırsat kuralı <b>${oz.kural_a}</b>`:''}</span></div>`:''}
   <div class="ynm" data-dt style="cursor:pointer">${ac?'Gizle ▴':'Ayrıntı ve sınama sonuçları ▾'}</div>
   ${ac?`<div class="ynx">${D?`<div class="ynw"><b>Dip sinyali veren hisseler</b> <small class="mt">listemizde olanlar</small><div class="yng">${ch(lst(x=>x.dip[1]),'var(--g)')}</div><b>20 gün içinde dip uyarısı</b><div class="yng">${ch(lst(x=>x.on&&x.on.dip20&&x.on.dip20[1]),'var(--g)')}</div><b>Tepe / büyük hareket uyarısı</b><div class="yng">${ch(lst(x=>x.tepe[1]||(x.on&&x.on.tepe20&&x.on.tepe20[1])),'var(--o)')}</div></div>`:''}
   ${dtSinama(D)}<p class="note" style="margin:8px 0 0">Görülmemiş veride (1999–2026): piyasa dip sinyali günlerinin %34’ü gerçek dip bölgesindeydi (rastgele gün %2), 22 dipten 16’sı yakalandı; sinyal genellikle dipten 4–10 işlem günü önce gelir. Önceden uyarıda “20 günde dip” sinyalinin %38’i, “tepe” sinyalinin %19’u doğru çıktı (rastgele %7). Hisselerde dip sinyalinin %30’u gerçek dip bölgesiydi; ortalama getiri yükseliyor ama artıda kalma oranı değişmiyor ve yoldaki düşüş daha derin. <b>Tepe sinyali satış sinyali değildir;</b> yön değil, büyük hareket riski gösterir. Skor olasılık değildir. Ayrıntı: Rapor sayfası. Yatırım tavsiyesi değildir.</p></div>`:''}</div>`}
+// Kademeli plan • yalnız yerel simülasyon
+function kdCalc(m,h,b,q,p){
+  if(![m,h,b,q,p].every(Number.isFinite)||m<0||m>1||h<0||h>1||b<=0||q<0||p<=0)return null;
+  const goal=Math.min(m,h),now=q*p/b;
+  const delta=Math.max(-.25,Math.min(.25,goal-now));
+  const count=Math.floor(Math.abs(delta)*b/p+1e-9);
+  if(!Number.isSafeInteger(count)||!Number.isFinite(now))return null;
+  const units=delta<0?-Math.min(count,Math.floor(q)):count;
+  return {goal,now,units,after:(q+units)*p/b};
+}
+function kdPanel(t,D,x){
+  if(pzT(t)!=='abd'||S.mkt)return '';
+  const m=S.yon?.varliklar?.[0]?.dip_tepe,market=D.piyasa_poz?.[0],stock=x.poz?.[0];
+  const pct=v=>Number.isFinite(v)?'%'+(v*100).toLocaleString('tr-TR',{maximumFractionDigits:1}):'—';
+  const score=(a,b)=>[a,b].map(v=>Number.isFinite(v)?DTN(v):'—').join(' / ');
+  const row=(name,a,b,w)=>`<div class="lv"><span>${name}</span><b>${score(a,b)}</b><span>${pct(w)}</span></div>`;
+  const header=`<div class="card"><small class="mt">DENEYSEL · ${esc(D.tarih||'Tarih yok')}</small><h3 style="margin:6px 0">Kademeli plan · ${esc(t)}</h3>
+  <div class="lv mt"><span>Kaynak</span><span>Dip / Tepe</span><span>Hedef</span></div>
+  ${row('S&P 500',m?.dip?.olasilik_skoru,m?.tepe?.olasilik_skoru,market)}
+  ${row(esc(t),x.dip?.[0],x.tepe?.[0],stock)}
+  <p class="note">Dip ve tepe skorları olasılık değildir. İki hedeften düşük olanı kullanılır.</p>`;
+  const close=ALL[t]?.close, positions=PF().filter(a=>a.t===t);
+  if(positions.some(a=>a.side==='SHORT'))return header+'Bu plan yalnız uzun pozisyonlar içindir.</div>';
+  if(!(close>0)||!kdCalc(market,stock,1,0,close)||!D.tarih||m?.hata||!m?.dip||!m?.tepe||!Number.isFinite(x.dip?.[0])||!Number.isFinite(x.tepe?.[0])||!Number.isFinite(m.dip.olasilik_skoru)||!Number.isFinite(m.tepe.olasilik_skoru)||(m.veri_tarihi&&m.veri_tarihi!==D.tarih))
+    return header+'Eşleşen piyasa, hisse ve fiyat verisi bekleniyor.</div>';
+  const qty=positions.some(a=>!Number.isFinite(+a.qty)||!(+a.qty>0))?'':positions.reduce((n,a)=>n+Number(a.qty),0);
+  const budget=store.get('kdBudget_'+t,'');
+  return header+`<div data-kd="${esc(t)}" data-m="${market}" data-h="${stock}" data-price="${close}">
+  <div class="lv"><b>Ortak hedef ${pct(Math.min(market,stock))}</b><span>Kapanış $${fmt(close)}</span></div>
+  <label>Bu hisseye ayrılan toplam bütçe ($)<input inputmode="decimal" data-budget value="${esc(String(budget))}" placeholder="Örn. 2000"></label>
+  <label>Mevcut adet<input inputmode="decimal" data-qty value="${qty}" placeholder="Adet gir"></label>
+  <button type="button" class="btn sec" data-kcalc>Bir sonraki kademeyi hesapla</button>
+  <div role="status" data-kout style="padding:10px 0;line-height:1.55"></div>
+  <p class="note">Tek adım en fazla bütçenin %25’i. Tam adet, komisyon hariç. Bütçe bu cihazda saklanır. Hesaplama portföyü değiştirmez ve emir göndermez.</p></div></div>`;
+}
+function kdUpdate(box,save){
+  const read=k=>{const s=box.querySelector(k).value.trim().replace(',','.');return /^\d+(\.\d+)?$/.test(s)?Number(s):NaN};
+  const b=read('[data-budget]'),q=read('[data-qty]'),{m,h,price,kd:t}=box.dataset;
+  const r=kdCalc(+m,+h,b,q,+price),out=box.querySelector('[data-kout]');
+  if(!r){out.textContent='Bütçeyi ve mevcut adedi gir. Pozisyonun yoksa 0 yaz.';return}
+  if(save)store.set('kdBudget_'+t,b);
+  const pc=v=>'%'+(100*v).toLocaleString('tr-TR',{maximumFractionDigits:1});
+  const action=r.units?Math.abs(r.units)+' adet '+(r.units>0?'alım':'satış')+' · $'+fmt(Math.abs(r.units)*price):'Bekle';
+  const next=Math.abs(r.now-r.goal)<1e-8?'Hedefte. Yeni kademe için ortak hedefin değişmesi gerekir.':!r.units?'Tam adet için fark veya kademe bütçesi yetersiz.':Math.abs(r.after-r.goal)*b+1e-8<+price?'Hedefe ulaşıldı veya fark bir adetten az.':'Sonraki kademe için 5 seans sonra güncel hedefi ve adedi yeniden kontrol et.';
+  out.textContent='Simülasyon · '+action+' | Mevcut '+pc(r.now)+' → '+pc(r.after)+'. '+next;
+}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-kcalc]');if(b)kdUpdate(b.closest('[data-kd]'),true)});
+document.addEventListener('input',e=>{const box=e.target.closest?.('[data-kd]');if(box)kdUpdate(box,false)});
+// Kademeli plan sonu
+function kdMarket(D){
+  const m=D?.piyasa_poz?.[0];
+  if(!Number.isFinite(m)||m<0||m>1||!D.hisse)return '';
+  const tickers=Object.entries(D.hisse).filter(([t,x])=>ALL[t]&&pzT(t)==='abd'&&Number.isFinite(x?.poz?.[0])&&x.poz[0]>=0&&x.poz[0]<=1);
+  if(!tickers.length)return '';
+  const groups=[[],[],[],[]];
+  for(const [t,x] of tickers)groups[Math.max(0,Math.ceil(Math.min(m,x.poz[0])*4)-1)].push(t);
+  return `<details class="card"><summary><b>Kademeli plan · ${tickers.length} hisse</b> <small class="mt">Deneysel</small></summary><p class="note">Piyasa ve hisse hedeflerinden düşük olanına göre bütçe payı. Adet hesabı için hisseyi aç ve Plan’a gir.</p>${groups.map((g,i)=>g.length?`<div style="margin:10px 0"><b>${['%0–25','%25 üzeri – 50','%50 üzeri – 75','%75 üzeri – 100'][i]} · ${g.length}</b><br>${g.sort().map(t=>`<button class="yns" data-t="${esc(t)}">${esc(t)}</button>`).join(' ')}</div>`:'').join('')}</details>`;
+}
 function dtStock(t){const D=S&&S.yon&&S.yon.dt;if(!D||!D.hisse||!D.hisse[t])return '';const x=D.hisse[t],e=D.esik||{},o=x.on||{};
-  return `<div class="card"><b>Dip / tepe modeli</b> <small class="mt">${esc((D.tarih||'').split('-').reverse().join('.'))}</small>${dtSat('Dip bölgesi (şu an)',x.dip[0],e.dip,x.dip[1])}${dtSat('Tepe bölgesi (şu an)',x.tepe[0],e.tepe,x.tepe[1],1)}${['dip20','dip60','tepe20','tepe60'].map(h=>o[h]?dtSat(`${h.startsWith('dip')?'Dip':'Tepe'} oluşur mu · ${h.slice(-2)} gün içinde`,o[h][0],e[h],o[h][1],h.startsWith('tepe')):'').join('')}
+  if(!x.dip||!x.tepe)return kdPanel(t,D,x);
+  return kdPanel(t,D,x)+`<div class="card"><b>Dip / tepe modeli</b> <small class="mt">${esc((D.tarih||'').split('-').reverse().join('.'))}</small>${dtSat('Dip bölgesi (şu an)',x.dip[0],e.dip,x.dip[1])}${dtSat('Tepe bölgesi (şu an)',x.tepe[0],e.tepe,x.tepe[1],1)}${['dip20','dip60','tepe20','tepe60'].map(h=>o[h]?dtSat(`${h.startsWith('dip')?'Dip':'Tepe'} oluşur mu · ${h.slice(-2)} gün içinde`,o[h][0],e[h],o[h][1],h.startsWith('tepe')):'').join('')}
   ${dtPoz(x.poz,D.par&&D.par.hisse,1)}${x.fa?`<div class="lv"><span>Hisse fırsat kuralı (korku sonrası piyasa + zirveden %20 aşağıda)</span><span style="font-size:12.5px;text-align:right"><b style="color:${x.fa[0]?'var(--g)':'var(--mute)'}">${x.fa[0]?'AKTİF':'aktif değil'}</b> <small class="mt">zirveden ${pct((x.fa[1]||0)*100,0)}${x.fa[0]&&x.fa[2]?' · enflasyon uyarısı':''}</small></span></div>`:''}
   <p class="note" style="margin:8px 0 0">${x.ek?'Bu hisse modelin eğitim/sınama evreninde değil; skorlar aynı modelle hesaplandı. ':''}Hisselerde tepe uyarısında %20 azaltmak geçmişte getiriyi artırmadı (yıllık 0,1–0,6 puan düşürdü), düşüşü yaklaşık 1 puan azalttı. Hisse dip sinyalinin geçmişte %30’u gerçek dip bölgesiydi; tepe uyarısı satış sinyali değil, büyük hareket riskidir. Fırsat kuralı 6 ay sonra artıda olma oranını geçmişte %77–81 verdi, 1994–2000’de ise baz oranı geçemedi; enflasyon %3 üstündeyken 2022’de isabet %23–37’ye düştü. Yatırım tavsiyesi değildir.</p></div>`}
 function yonHTML(){const Y=S.yon;if(!Y||!Y.varliklar||!Y.varliklar.length)return '';const sel=store.get('ynSel',''),ind=store.get('olOpen',false),EN=(typeof LANG!=='undefined'&&LANG==='en'),L=(tr,en)=>EN?en:tr,
