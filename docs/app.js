@@ -1860,7 +1860,7 @@ function kodListHTML(){const now=new Date().toISOString(),son=x=>OWNER?.kodSon?.
   const ad=h=>{const m=(MEMBERS||[]).find(x=>x.h===h);return m?(m.name||m.email):'bir üye'},A=K.filter(x=>!kodSahip(x.h)).reverse(),U=K.filter(x=>kodSahip(x.h)).reverse();
   const dk=x=>Math.max(1,Math.ceil((new Date(son(x))-Date.now())/60e3)),tf=x=>x?new Date(x).toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
   return `<details class="katla gel" data-katla="davetler" ${store.get('k_davetler',false)?'open':''}><summary><span>Davet linkleri</span><small>${A.length} aktif · ${U.length} kullanıldı</small></summary><div class="katla-ic">
-  ${A.length?A.map(x=>`<div class="lv"><span><b>${esc(x.k)}</b><br><small class="mt">${dk(x)} dk geçerli</small></span><span><button class="btn sec" style="display:inline-block;width:auto;margin:0;padding:4px 12px" data-kshare="${esc(x.k)}">Paylaş</button></span></div>`).join(''):'<div class="note">Aktif davet linki yok.</div>'}
+  ${A.length?A.map(x=>`<div class="lv"><span><b>${esc(x.k)}</b><br><small class="mt">${dk(x)} dk geçerli</small></span><span><button class="btn sec" style="display:inline-block;width:auto;margin:0;padding:4px 12px" data-kshare="${esc(x.k)}">Paylaş</button><button class="btn sec" style="margin:4px 0 0;padding:4px 8px" data-kcopy="${esc(x.k)}">Linki kopyala</button></span></div>`).join(''):'<div class="note">Aktif davet linki yok.</div>'}
   ${U.length?`<div class="note" style="margin-top:8px">Kullanılan davetler</div>`+U.slice(0,30).map(x=>`<div class="lv"><span>${esc(ad(kodSahip(x.h)))}</span><span><small class="mt">${tf(((MEMBERS||[]).find(m=>m.h===kodSahip(x.h))||{}).first||x.ts)}</small></span></div>`).join(''):''}
   <div class="note">Süresi dolan kullanılmamış linkler kendiliğinden silinir. Liste yalnız bu telefonda görünür.</div></div></details>`}
 function membersHTML(){if(!hasSK())return `<div class="note">Üyeliği başlatmak ya da üye listesini görmek için GitHub anahtarın (depo sahibi; <b>Contents: Read and write</b> yetkisi) aşağıdaki “Analizi şimdi çalıştır” alanında kayıtlı olmalı.</div>
@@ -1884,7 +1884,8 @@ function bindOwner(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};const
   const od=$('#odavet');if(od)od.onchange=async()=>{const v=od.checked;try{await ownerSave(o=>{o.davet=v;return o},'Davet kodu '+(v?'açık':'kapalı'));toast(v?'Kayıt için davet kodu gerekli':'Davet kodu kapatıldı');render(true)}catch(e){od.checked=!v;toast(e.message)}};
   on('okod',async()=>{const A='ABCDEFGHJKLMNPRSTUVYZ23456789';let raw='';while(raw.length<16){const a=new Uint8Array(32);crypto.getRandomValues(a);for(const x of a)if(x<232&&raw.length<16)raw+=A[x%29]}const k=raw.match(/.{4}/g).join('-');
     try{const kh=await mHash('kod:'+raw),kk=await mHash('kk:'+await mHash('kanit:'+raw));await ownerSave(o=>{const sn=new Date(Date.now()-3600e3).toISOString();o.kodKanit={...(o.kodKanit||{}),[kh]:kk};o.kodlar=[...new Set([...(o.kodlar||[]).filter(x=>(o.kullanilan||{})[x]||!(o.kodSon||{})[x]||o.kodSon[x]>sn),kh])];o.kodSon={...(o.kodSon||{}),[kh]:new Date(Date.now()+10*60e3).toISOString()};return o},'Davet kodu');store.set('kodlarim',[...store.get('kodlarim',[]),{k,h:kh,ts:new Date().toISOString(),son:new Date(Date.now()+10*60e3).toISOString()}]);store.set('k_davetler',true);render(true);toast('Davet linki hazır · 10 dakika geçerli · “Paylaş”a dokun')}catch(e){toast(e.message)}});
-  document.querySelectorAll('[data-kshare]').forEach(b=>b.onclick=async()=>{const k=b.dataset.kshare,u=davetLink(k),t=davetMetni(k);try{if(navigator.share)await navigator.share({title:'Key daveti',text:t,url:u});else if(navigator.clipboard){await navigator.clipboard.writeText(t+'\n'+u);toast('Davet linki kopyalandı')}else{await navigator.clipboard.writeText(t);toast('Kopyalandı')}}catch(e){}});
+  document.querySelectorAll('[data-kshare]').forEach(b=>b.onclick=()=>shareInvite(b.dataset.kshare,false));
+  document.querySelectorAll('[data-kcopy]').forEach(b=>b.onclick=()=>shareInvite(b.dataset.kcopy,true));
   const ot=$('#otek');if(ot)ot.onchange=async()=>{const v=ot.checked;try{await ownerSave(o=>{o.tekCihaz=v;if(v){o.onay=true;const b=new Set(o.ban||[]);o.ok=[...new Set([...(o.ok||[]),...(MEMBERS||[]).map(m=>m.h).filter(h=>h&&!b.has(h))])];o.cihaz=o.cihaz||{};(MEMBERS||[]).forEach(m=>{if(m.h&&m.dh&&!o.cihaz[m.h])o.cihaz[m.h]=m.dh})}return o},'Tek telefon '+(v?'açık':'kapalı'));toast(v?'Üyelikler telefona bağlandı':'Tek telefon kapatıldı');render(true)}catch(e){ot.checked=!v;toast(e.message)}};
   document.querySelectorAll('[data-mact]').forEach(b=>b.onclick=async()=>{const h=b.dataset.mh,a=b.dataset.mact,dh=b.dataset.md;if(!h)return;b.disabled=true;
     try{await ownerSave(o=>{const add=k=>o[k]=[...new Set([...(o[k]||[]),h])],rm=k=>o[k]=(o[k]||[]).filter(x=>x!==h);if(a==='ban'){add('ban');rm('ok')}else{rm('ban');add('ok');if(dh&&(a==='tasi'||o.tekCihaz)){o.cihaz=o.cihaz||{};o.cihaz[h]=dh}}return o},'Üyelik listesi');toast(a==='ban'?'Erişim kaldırıldı':a==='tasi'?'Üyelik yeni telefona taşındı':'Onaylandı');render(true)}catch(e){b.disabled=false;toast(e.message)}});on('orestore',ownerRestore);on('mref',()=>{MEMBERS=null;render(true);loadMembers()});
@@ -1909,21 +1910,29 @@ if(window.bsNav)bsNav();if(view==='settings'||view==='detail'||view==='more')vie
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S){lastREST={};live();stampUp();quotePoll();if(key()){liveMarket();pfNewsPoll()}const age=Date.now()-new Date(S.built.replace('Z',':00Z'));if(age>2*3600e3)load()}});
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(store.get('theme','dark')==='auto')applyTheme('auto')});
 const setHH=()=>document.documentElement.style.setProperty('--hh',$('#top').offsetHeight+'px');setHH();addEventListener('resize',setHH);addEventListener('load',setHH);
-function davetMetni(k){return `Key davetin hazır.
+function davetMetni(k){return `Key davetin
+${davetLink(k)}
 
-1) Linke dokun, adını yaz, “Gir”e bas. Link 10 dakika geçerli ve tek kişilik.
+Kod: ${k}
+Davet oluşturulduktan sonra 10 dakika geçerli ve tek kişilik.
 
-2) Ana ekrana ekle:
-• Android (Chrome): sağ üstteki ⋮ menüsü > “Ana ekrana ekle” ya da “Uygulamayı yükle”.
-• iPhone (Safari): alttaki Paylaş düğmesi > “Ana Ekrana Ekle”. Sonra ana ekrandaki Key'i aç; senden kod ister. Linki açtığında çıkan ekrandaki “Kodu kopyala” ile kopyaladığını yapıştır.
+iPhone kullanıyorsan linki Safari’de aç. Kodu kopyala, Paylaş menüsünden Ana Ekrana Ekle’yi seç. İlk kaydını ana ekrandaki Key’de adını ve kodu girerek yap.
 
-3) Canlı fiyat için kendi ücretsiz Finnhub anahtarını al (2 dakika):
-• finnhub.io/register adresinden e-postanla ücretsiz kaydol (e-postana doğrulama bağlantısı gelebilir).
-• Giriş yapınca açılan panelde görünen API anahtarını kopyala.
-• Key'de sağ üstteki ⚙ (Ayarlar) > Canlı fiyat > “Finnhub API anahtarı” kutusuna yapıştır.
-Anahtar olmadan da uygulama çalışır, yalnız fiyatlar son kapanıştan gelir.
-
-Davet kodun: ${k}`}
+Android’de linki Chrome’da aç ve adını yazıp Gir’e dokun. Kod sorulursa yukarıdaki kodu kullan.`}
+async function shareInvite(k,copyOnly){
+  const entry=store.get('kodlarim',[]).find(x=>x.k===k);
+  const expires=entry&&(OWNER?.kodSon?.[entry.h]||entry.son);
+  if(!entry||kodSahip(entry.h)||!(Date.parse(expires)>Date.now())){
+    toast('Davet artık geçerli değil. Yeni bir davet oluştur.');return
+  }
+  if(!copyOnly&&navigator.share){
+    try{await navigator.share({text:davetMetni(k)});return}
+    catch(e){if(e?.name==='AbortError')return}
+  }
+  const link=davetLink(k);
+  try{await navigator.clipboard.writeText(link);toast('Davet linki kopyalandı')}
+  catch{window.prompt('Davet linkini seçip kopyala',link)}
+}
 function davetLink(k){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('davet',k.replace(/[^A-Za-z0-9]/g,'').toUpperCase());return u.toString()}
 (()=>{try{const u=new URL(location.href),k=(u.searchParams.get('davet')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!k)return;
   store.set('davetKod',k.match(/.{1,4}/g).join('-'));if(!store.get('member',null)){gate.mode='kayit'}u.searchParams.delete('davet');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}})();
