@@ -1,5 +1,12 @@
 [
  {
+  "id": "WF_ENJEKSIYON:.github/workflows/gorsel-kontrol.yml:33",
+  "kod": "WF_ENJEKSIYON",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/gorsel-kontrol.yml:33",
+  "ozet": "Kullanıcı girdisi doğrudan betiğe yazılıyor"
+ },
+ {
   "id": "HOST:docs/*.js",
   "kod": "HOST",
   "onem": "BİLGİ",
@@ -123,13 +130,6 @@
   "kod": "PIP_SABIT_DEGIL",
   "onem": "DÜŞÜK",
   "yer": ".github/workflows/opsiyon-veri.yml",
-  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
- },
- {
-  "id": "PIP_SABIT_DEGIL:.github/workflows/piyasa.yml",
-  "kod": "PIP_SABIT_DEGIL",
-  "onem": "DÜŞÜK",
-  "yer": ".github/workflows/piyasa.yml",
   "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
  },
  {

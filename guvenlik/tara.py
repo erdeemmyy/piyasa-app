@@ -35,7 +35,9 @@ for l in (dosya('docs/members.jsonl') or '').splitlines():
 # 3) İş akışları
 for wf in git('ls-tree', '--name-only', f'{REF}:.github/workflows').split():
     t = dosya('.github/workflows/' + wf); y = '.github/workflows/' + wf
-    if re.search(r'^\s+(pull_request_target|workflow_run|issue_comment|repository_dispatch|issues|pull_request):', t, re.M):
+    dis = re.search(r'^\s+(pull_request_target|issue_comment|repository_dispatch|issues|pull_request):', t, re.M)
+    wr = re.search(r'^\s+workflow_run:', t, re.M) and (re.search(r'secrets\.|contents:\s*write', t))
+    if dis or wr:
         bul('WF_DIS_TETIK', 'YÜKSEK', y, 'Dışarıdan tetiklenebilen olay')
     if re.search(r'permissions:\s*write-all', t) or 'permissions:' not in t:
         bul('WF_IZIN', 'ORTA', y, 'İzinler sınırlanmamış')
