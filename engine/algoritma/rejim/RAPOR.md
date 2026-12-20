@@ -1,9 +1,9 @@
-# @cevikfinance "MARKET CONTEXT" rejim sinyali: kaynak, yeniden kurulum, sınama (20 Ara 2026)
+# Üçüncü taraf rejim tablosu ("MARKET CONTEXT"): kaynak, yeniden kurulum, sınama (20 Ara 2026)
 
 İstek (erdem): "Bu sinyaller nerden geliyor", "Bul öğren uygula". Koordinatör: kaynağı bul, kendi verimizle yeniden kur, "üst üste 3 gün Rebound" sınansın, kural/ekran bağlanmasın.
 
 ## 1. Kaynak
-- Açık bir tanım bulunamadı. Tablo Cuma Cevik'in X hesabından (@cevikfinance); kendisi ücretli "Future Alpha Club" (Nasdaq/S&P swing topluluğu, Skool) kurucusu. Web aramasında (normal + kapsamlı) Market Regime / Rebound / Risk-off / Caution tanımı yok; skool.com bu ortamdan erişilemiyor. Büyük olasılıkla kendi ya da topluluğun aracı. **Aşağıdaki kural bir tahmin, kaynak değildir.**
+- Açık bir tanım bulunamadı. Tablo bir sosyal medya paylaşımından; kaynağı ücretli bir swing topluluğu. Web aramasında (normal + kapsamlı) Market Regime / Rebound / Risk-off / Caution tanımı yok. Büyük olasılıkla kendi ya da topluluğun aracı. **Aşağıdaki kural bir tahmin, kaynak değildir.**
 - Tablodaki SPY/QQQ yüzdeleri 7-17 Ara kapanışlarıyla birebir; 18 Ara +%1,05 (kapanış +%1,48) → tablo gün içinde alınmış.
 
 ## 2. Yeniden kurulum (açık eşdeğer)
