@@ -1,4 +1,4 @@
-"""@cevikfinance "MARKET CONTEXT" tablosu (Rebound / Risk-off / Caution) — açık karşılığın kurulması ve "üst üste 3 gün Rebound" sınaması.
+"""Üçüncü taraf "MARKET CONTEXT" rejim tablosu (Rebound / Risk-off / Caution) — açık karşılığın kurulması ve "üst üste 3 gün Rebound" sınaması.
 Kaynak bulunamadı (açık tanım yok). Tablodaki 10 gün (7-18 Ara 2026) ile tutan basit kural ailesi kuruldu; sonuç tek kural değil,
 tutan TÜM varyantlar üzerinden dağılım olarak verilir. Yalnız araştırma; hiçbir şey bağlanmaz.
 Aile: d200 = kapanış/SMA200 − 1. Taban: d200 < −z2 → Risk-off; −z2 ≤ d200 < −z1 → Caution; aksi → Risk-on.
