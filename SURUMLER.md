@@ -21,6 +21,7 @@ erdem onayı: "Hepsi evet" (20 Ara 04:45 TR).
 - İzleme seçimi sonucu bekleyen kayıtları sıradan atmaz; odaklı sanal hesap SPY 200 altında ve 50 üstündeyken yarım risk (canlı kuralla aynı); testler. (Algoritma sınama 35658bb, ChatGPT A01/A02)
 - Serbest nakit akışı (FCF): SEC yatırım harcaması etiketleri birlikte okunur (yazılım/diğer üretken varlık, petrol-gaz), eksikse boş bırakılır ve denetlenmiş Yahoo FCF kullanılır. 541 hissenin 83'ünde FCF değişir, 8'inde işaret döner; uzun vade listesi değişmez. İlk analizde SEC önbelleği yenilenir. (Motor ABD b8f5fb1)
 - İleri sınama: 2 haftalık "20 gün + hedef ×2" kuralı gece kâğıt üzerinde izlenir (ön kayıt issue #9); Sanal hesapta 4. kart "2 haftalık · 20 gün, hedef ×2 (ileri sınama)". Canlı AL-SAT kuralı değişmedi. (Algoritma sınama c8cd669; erdem: "Başlat")
+- Uzun vade seçimi: gelir büyümesi son 4 çeyrek (TTM), ivme = son çeyrek − TTM (eskiden ivme hep 0 çıkıyordu). (Uzun vade 10606f3)
 - Para planı tutar girişi dile göre okunur (İngilizcede "10,000" artık 10.000 $), kuruş korunur. (Portföy aracı abb87a1)
 ## 227 · Taze Davet Kodu
 - "Davet kodu geçersiz" hatası giderildi: yeni üretilen kod raw.githubusercontent önbelleği yüzünden ilk ~5 dakika görünmüyordu. Kod bulunamazsa ya da süresi dolmuş görünürse güncel owner.json GitHub API'den okunur (anahtarsız, yalnız kayıtta). (Üyelik 956cc03; erdem: "Davet kodu geçersiz diyor bug var çöz artık")
