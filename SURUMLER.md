@@ -14,6 +14,8 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 227 · Taze Davet Kodu
+- "Davet kodu geçersiz" hatası giderildi: yeni üretilen kod raw.githubusercontent önbelleği yüzünden ilk ~5 dakika görünmüyordu. Kod bulunamazsa ya da süresi dolmuş görünürse güncel owner.json GitHub API'den okunur (anahtarsız, yalnız kayıtta). (Üyelik 956cc03; erdem: "Davet kodu geçersiz diyor bug var çöz artık")
 ## 226 · Evre Etiketi
 - Haftalık Weinstein evre yazısı şimdiki evrenin başlangıcına konur; çizim adı ile grafikteki yazı çelişmez (223 canlı kontrolünde CCL'de "Evre 2" adı, "Evre 1" yazısı). Üssel ortalama temaları kendi döneminin renginde kesik çizgi (200 üssel mor kesik, 50 üssel amber kesik), 100 hafta üssel koyu pembe kesik; basit 200 düz mor. Yalnız çizim, bir sonraki analizden sonra. (Teknik analiz 36f185a)
 ## 225 · Denetim

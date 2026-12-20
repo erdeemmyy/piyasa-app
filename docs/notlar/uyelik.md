@@ -9,6 +9,7 @@
 - 2026-12-14: davet linkiyle doğrudan giriş: link açılınca yalnız "Ad soyad" + "Gir" (e-posta, telefon, onay kutusu yok). Üye kimliği telefonda üretilen rastgele `id:<hex>` (member.email alanında; karması diğer listelerde aynı yerde). iPhone Safari'de linkle açılınca önce "Ana Ekrana Ekle" yönergesi + kodu kopyala (ana ekran uygulaması ayrı depolama kullanır). Eski e-postalı üyeler "Giriş yap" ile girebilir.
 - 2026-12-18: davet paylaşım metni (`davetMetni`) kurulum anlatır: linkle giriş, ana ekrana ekleme (Android/iPhone), kendi ücretsiz Finnhub anahtarını alıp Ayarlar > Canlı fiyat'a ekleme. erdem kendi anahtarının paylaşılmamasını seçti; anahtar hiçbir yere yazılmıyor. Kullanım kılavuzuna (Tasarım alanı) aynı anlatım eklenebilir.
 - 2026-12-18: GitHub 401 (anahtar süresi dolmuş/silinmiş) için ownerCheck anlaşılır mesaj veriyor. Direktör/Tasarım alanına küçük dokunuş: Ayarlar > "Analizi başlat" hata mesajı artık koda göre nedeni yazıyor (401/403/404/422).
+- 2026-12-19: "Davet kodu geçersiz" hatası: raw.githubusercontent owner.json'ı ~5 dk önbellekliyor, yeni kod hemen görünmüyordu. Kayıtta ve onay bekleyen/davetsiz açılışta `loadOwnerTaze()` GitHub API içerik ucundan güncel dosyayı okuyor (anahtarsız).
 
 ## owner.json alanları (çalışma verisi, pakete konmaz)
 pk, topic, gate, onay, ok[], ban[], tekCihaz, cihaz{e→c}, davet, kodlar[], kodSon{k→zaman}, kodKanit{k→kanıt}, kullanilan{k→e}, uyeler[].

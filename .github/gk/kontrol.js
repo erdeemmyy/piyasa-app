@@ -6,7 +6,7 @@ const CANLI='https://erdeemmyy.github.io/piyasa-app/';
 const HEDEF=process.env.HEDEF||'canli';
 const URL0=HEDEF==='yerel'?'http://127.0.0.1:8099/':CANLI;
 const OUT=process.env.OUT||'cikti';fs.mkdirSync(OUT,{recursive:true});
-const BUL=[];let EKRAN=0;
+const BUL=[];let EKRAN=0;const ATLANAN=[],DENETLENEMEDI=[],TUR_HATA=[];   // denetim (ChatGPT): atlanan/hatalı ekran 'geçti' sayılmaz
 const ekle=(b)=>{const k=[b.tur,b.ekran,b.pz,b.ayrinti].join('|');if(!BUL.some(x=>x.k===k))BUL.push({...b,k})};
 
 // Fiyat çizgisi etiketlerini kaydet (grafik tuvalde çizildiği için DOM'da görünmez)
@@ -48,7 +48,8 @@ const DENETLE=()=>{const R=[],vw=innerWidth,vh=innerHeight;const sel=e=>{let s=e
       let k=0;for(let i=0;i<P.length&&k<3;i++)for(let j=i+1;j<P.length;j++){const a=P[i],c=P[j];if(Math.abs(a.x-c.x)<(a.w+c.w)/2-2&&Math.abs(a.y-c.y)<11){R.push({tur:'grafikte üst üste binen etiket',ayrinti:`işaret yazıları "${a.t}" ve "${c.t}" (${Math.round(Math.abs(a.x-c.x))}px yatay, ${Math.round(Math.abs(a.y-c.y))}px dikey)`});k++;break}}}catch(e){}
     const D=window.draw&&draw.last;const sp=D&&D[1];const cnd=typeof candle!=='undefined'?candle:null;
     if(sp&&cnd){const disari=[];const bak=(v,ad)=>{const y=cnd.priceToCoordinate(v);if(y!=null&&(y<-4||y>H+4))disari.push(`${ad} ${v} (y=${Math.round(y)}, grafik 0–${Math.round(H)})`)};
-      (sp.lines||[]).forEach(l=>{bak(l.p1[1],'çizgi');bak(l.p2[1],'çizgi')});(sp.polys||[]).forEach(p=>{const vs=p.pts.map(q=>q[1]);bak(Math.min(...vs),'yay/çokgen alt');bak(Math.max(...vs),'yay/çokgen üst')});
+      const tsOn=!store.get('chartDet',false)&&typeof tsAcik==='function'&&tsAcik(D[0].bars);   // uygulama gibi: formasyon çizimi açıkken sade grafikte sp çizgileri çizilmez
+      if(!tsOn){(sp.lines||[]).forEach(l=>{bak(l.p1[1],'çizgi');bak(l.p2[1],'çizgi')});(sp.polys||[]).forEach(p=>{const vs=p.pts.map(q=>q[1]);bak(Math.min(...vs),'yay/çokgen alt');bak(Math.max(...vs),'yay/çokgen üst')});}
       disari.slice(0,4).forEach(d=>R.push({tur:'çizim grafiğin dışına taşıyor',ayrinti:d}))}}catch(e){R.push({tur:'grafik denetimi hata',ayrinti:String(e).slice(0,80)})}}
   return R};
 
@@ -75,7 +76,7 @@ async function tur(b,cihaz,pz,lang,dokun){const ctx=await b.newContext({...pw.de
   const apv=await p.evaluate(()=>typeof APPV!=='undefined'?APPV:'?');const etiket=`${pz}/${lang}/${cihaz.replace('iPhone ','i')}${cihaz==='iPhone SE'?'/basit':''}${dokun?'/dokunmatik':''}`;console.log(' B tur',etiket,'APPV',apv);
   const list=await ekranlar(p,pz);
   for(const s of list){const ad=s.ad;try{await p.evaluate(f=>{if(typeof detail!=='undefined'&&detail&&!/^open/.test(f)){detail=null}return (0,eval)(f)},s.f);await p.waitForTimeout(/ (w|mo)$/.test(ad)?8000:/^(2 |hisse)/.test(ad)?4500:2200);
-    const gercek=await p.evaluate(()=>typeof view!=='undefined'?view:'');if(!/^(2 |hisse)/.test(ad)&&gercek&&gercek!==ad){console.log(' B atlandı',etiket,ad,'→',gercek);continue}EKRAN++;
+    const gercek=await p.evaluate(()=>typeof view!=='undefined'?view:'');if(!/^(2 |hisse)/.test(ad)&&gercek&&gercek!==ad){console.log(' B atlandı',etiket,ad,'→',gercek);ATLANAN.push(`[${etiket}] ${ad} → ${gercek}`);continue}
     if(!dokun){(await p.evaluate(DENETLE)).forEach(x=>x.tur==='_grafik'?console.log(' B grafik',etiket,ad,x.ayrinti):ekle({...x,ekran:ad,pz:etiket}));
       const a=await p.evaluate(ALT);if(a&&a.mx>a.nt+1)ekle({tur:'alt menü içeriği örtüyor',ekran:ad,pz:etiket,ayrinti:`son içerik "${a.son}" alt ${a.mx}px, menü üstü ${a.nt}px (${a.mx-a.nt}px örtülü)`});
       await p.screenshot({path:`${OUT}/${etiket.replace(/\//g,'_')}_${ad.replace(/[^\wçğıöşü]+/gi,'_')}.jpg`,type:'jpeg',quality:55,fullPage:false})}
@@ -92,15 +93,19 @@ async function tur(b,cihaz,pz,lang,dokun){const ctx=await b.newContext({...pw.de
         if(son.v!==bilgi.v){await p.evaluate(f=>(0,eval)(f),s.f);await p.waitForTimeout(1500)}}
       const dk=await p.evaluate(()=>{const v=document.getElementById('view');const sc=v.scrollHeight>v.clientHeight+2?v:document.scrollingElement;sc.scrollTop=0;const nt=(document.getElementById('tabs')||{getBoundingClientRect:()=>({top:innerHeight})}).getBoundingClientRect().top;return {uzun:sc.scrollHeight>sc.clientHeight+40,ad:sc===v?'view':'sayfa',y:Math.round(nt-60)}});
       if(dk.uzun){await surukle(cdp,200,dk.y,200,Math.max(140,dk.y-380));const t=await p.evaluate(()=>{const v=document.getElementById('view');const sc=v.scrollHeight>v.clientHeight+2?v:document.scrollingElement;return sc.scrollTop});if(t<20)ekle({tur:'sayfa parmakla aşağı kaymıyor',ekran:ad,pz:etiket,ayrinti:`kaydırma ${t}px`})}}
-  }catch(e){ekle({tur:'ekran denetlenemedi',ekran:ad,pz:etiket,ayrinti:String(e.message||e).slice(0,100)})}}
+    EKRAN++;   // yalnız denetimi sonuna kadar biten ekran sayılır
+  }catch(e){const m=String(e.message||e).slice(0,100);DENETLENEMEDI.push(`[${etiket}] ${ad}: ${m}`);ekle({tur:'ekran denetlenemedi',ekran:ad,pz:etiket,ayrinti:m})}}
   hata.forEach(h=>ekle({tur:'JS hatası',ekran:'-',pz:etiket,ayrinti:h.slice(0,120)}));await ctx.close()}
 
 (async()=>{const wk=await pw.webkit.launch(),cr=await pw.chromium.launch();
   const T=[[wk,'iPhone 13','abd','tr',0],[wk,'iPhone 13','abd','en',0],[wk,'iPhone 13','bist','tr',0],[wk,'iPhone 13','kripto','tr',0],[wk,'iPhone SE','abd','tr',0],[cr,'iPhone 13','abd','tr',1],[cr,'iPhone 13','bist','tr',1]];
   const sec=(process.env.TURLAR||'').split(',').filter(Boolean);
-  for(const [b,c,pz,l,d] of T){if(sec.length&&!sec.includes(`${pz}-${l}-${c}-${d}`))continue;try{await tur(b,c,pz,l,d)}catch(e){console.log(' B tur hata',pz,l,c,String(e).slice(0,200))}}
+  for(const [b,c,pz,l,d] of T){if(sec.length&&!sec.includes(`${pz}-${l}-${c}-${d}`))continue;try{await tur(b,c,pz,l,d)}catch(e){const m=String(e).slice(0,200);console.log(' B tur hata',pz,l,c,m);TUR_HATA.push(`${pz}/${l}/${c}${d?'/dokunmatik':''}: ${m}`)}}
   await wk.close();await cr.close();
-  const g={};BUL.forEach(x=>{(g[x.tur]=g[x.tur]||[]).push(x)});let md=`# Görsel kontrol (${HEDEF})\n\n${EKRAN} ekran gezildi, ${BUL.length} bulgu.\n`;
+  const g={};BUL.forEach(x=>{(g[x.tur]=g[x.tur]||[]).push(x)});let md=`# Görsel kontrol (${HEDEF})\n\n${EKRAN} ekran denetlendi · ${DENETLENEMEDI.length} ekran hata verdi (denetlenemedi) · ${ATLANAN.length} ekran atlandı (başka sayfaya yönleniyor, denetlenmedi) · ${TUR_HATA.length} tur çalışmadı · ${BUL.length} bulgu.\n`;
+  if(TUR_HATA.length){md+=`\n## ÇALIŞMAYAN TUR (${TUR_HATA.length}): bu turun ekranları hiç denetlenmedi\n`;TUR_HATA.forEach(x=>md+=`- ${x}\n`)}
+  if(ATLANAN.length){md+=`\n## atlanan ekran (${ATLANAN.length}): denetlenmedi\n`;ATLANAN.slice(0,60).forEach(x=>md+=`- ${x}\n`)}
   Object.entries(g).sort((a,b)=>b[1].length-a[1].length).forEach(([t,L])=>{md+=`\n## ${t} (${L.length})\n`;L.slice(0,60).forEach(x=>md+=`- [${x.pz}] ${x.ekran}: ${x.ayrinti}\n`)});
   fs.writeFileSync(`${OUT}/rapor.md`,md);console.log(md.split('\n').map(s=>' B '+s).join('\n'));
-  if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md);})();
+  if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md);
+  if(TUR_HATA.length||DENETLENEMEDI.length){console.log(`::error::Görsel kontrol eksik: ${TUR_HATA.length} tur çalışmadı, ${DENETLENEMEDI.length} ekran denetlenemedi`);process.exitCode=1}})();
