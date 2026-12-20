@@ -436,7 +436,7 @@ header>.brand{min-width:0;flex:1 1 auto;overflow:hidden}header>.brand>div{min-wi
 /* Kullanım kılavuzu */
 .mrow.kilgo i{font-style:normal;font-weight:700;color:var(--gold)}
 .mrow.kilgo.yeni{border-color:var(--gold)}
-.kyeni{font-style:normal;font-size:10.5px;font-weight:600;color:#fff;background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.kyeni,.mrow em.kyeni{font-style:normal;font-size:10.5px;font-weight:600;color:var(--onacc);background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 .kbol{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
 .kbol>summary{padding:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
 .kbol>summary::-webkit-details-marker{display:none}
