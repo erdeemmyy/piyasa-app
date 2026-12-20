@@ -322,9 +322,44 @@
    "score": 66.7,
    "why": "kalite skoru 67 (BIST'in en iyi %19'i; özkaynak kârlılığı %22, faaliyet marjı %9)",
    "kal": 66.5
+  },
+  "ENKAI.IS": {
+   "added": "2026-12-20",
+   "price_add": 78.3,
+   "zones": [
+    [
+     75.99,
+     "önceki dip + destek (3 temas)"
+    ],
+    [
+     71.01,
+     "destek (3 temas)"
+    ],
+    [
+     66.29,
+     "destek (2 temas)"
+    ]
+   ],
+   "targets": [
+    82.25,
+    84.67
+   ],
+   "stop": 64.05,
+   "fs_add": 60,
+   "kal_add": 75.2,
+   "score": 75.2,
+   "why": "kalite skoru 75 (BIST içinde ilk %10; özkaynak kârlılığı %10, faaliyet marjı %18)",
+   "kal": 75.2
   }
  },
  "log": [
+  {
+   "date": "2026-12-20",
+   "t": "ENKAI.IS",
+   "action": "EKLENDİ",
+   "reason": "kalite skoru 75 (BIST içinde ilk %10; özkaynak kârlılığı %10, faaliyet marjı %18)",
+   "price": 78.3
+  },
   {
    "date": "2026-12-13",
    "t": "DOCO.IS",
@@ -438,5 +473,5 @@
    "price": 7.7
   }
  ],
- "last_eval": "2026-12-13"
+ "last_eval": "2026-12-20"
 }
