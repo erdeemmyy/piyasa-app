@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 231 · Seçili Pazar Rengi
+- Üstteki seçili pazar düğmesinin yazısı diğer seçili düğmelerle aynı renk: açık temada beyaz yazı mavi zeminde, koyu temada koyu yazı açık mavi zeminde (Tasarım f6eb322).
+
 ## 230 · Okunur Rozet
 - Özet'teki Kullanım kılavuzu satırındaki "yeni/new" rozeti okunur: genel `.mrow em` kuralı rozetin rengini ve boyutunu eziyordu; yazı artık seçili düğme rengiyle aynı (Tasarım f157d01).
 
