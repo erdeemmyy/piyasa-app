@@ -317,6 +317,23 @@ if __name__ == '__main__':
     except Exception as e:
         print('SPY okunamadı', type(e).__name__)
     P = guncelle(OUT, CUT, spy)
-    yaz_atomik(os.path.join(OUT, 'paper.json'), ozet(P))
-    for w, o in ozet(P)['pencere'].items():
+    OZ = ozet(P)
+    try:   # 4. hesap: 2 haftalık 20 gün + hedef ×2 ileri sınaması (erdem 20 Ara "Başlat"); hatası ana defterleri durdurmasın
+        import ileri_sinama
+        with open(TAKIP) as f:
+            _kay = json.load(f).get('kayit', [])
+        try:
+            with open(os.path.join(OUT, 'summary.json')) as f:
+                _TR = (json.load(f).get('trades') or {})
+        except (OSError, json.JSONDecodeError):
+            _TR = {}
+        _hp = P['hesap'].get('haftalik') or {}
+        _ids = [x['id'] for x in (_hp.get('pozisyon') or []) + (_hp.get('kapanan') or []) if str(x.get('alim_t', '')) >= ileri_sinama.BASLA]
+        _k = ileri_sinama.kart(ileri_sinama.guncelle(_kay, _TR, CUT, spy, _ids))
+        if _k:
+            OZ['pencere']['haftalik_20x2'] = _k
+    except Exception as e:
+        print('ileri sınama güncellenemedi', type(e).__name__, e)
+    yaz_atomik(os.path.join(OUT, 'paper.json'), OZ)
+    for w, o in OZ['pencere'].items():
         print(w, 'değer', o['deger'], 'getiri %', o['getiri_yuzde'], 'açık', len(o['acik']), 'kapanan', o['kapanan'])
