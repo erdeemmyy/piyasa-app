@@ -140,7 +140,8 @@ Elimizdeki tek gerçek geçmiş kotasyon DoltHub bilanço arifesi verisi:
 - Spot fiyat alım-satım paritesinden alındı; Yahoo kapanışı temettüye göre düzeltilmiş olduğu için kullanılmadı.
 
 Sonuç ([sonuc15_gercek.json](../../engine/opsiyon/veri/sonuc15_gercek.json)):
-- **Gerçek ask, modelin ask'ından medyan 1,21 kat yüksek** (çeyrekler 1,15-1,29). Call ve put aynı.
+- **Bilanço arifesi ATM fiyat farkı: gerçek ask, modelin ask'ından medyan 1,21 kat yüksek** (çeyrekler 1,15-1,29). Call ve put aynı.
+- SINIR: bu karşılaştırma o günün (d0) IV'si ve kapanışıyla yapıldı. Ana test ise önceki günün IV'si ve ertesi açılışla giriyor. Zamanlama farklı olduğu için 1,21 ana testin alış maliyeti sapması olarak okunmamalı; yalnız bilanço arifesindeki ATM fiyat farkıdır.
 - Gerçek makas medyan %11; ATM için varsayılan %4'tü.
 - Bilanço arifesinde kısa vadeli IV, ~1 aylık IV'den yüksektir. Bu yüzden 1,21 normal günler için bir üst sınır sayılmalı.
 - **Gerçek veri olmayan dilimler:**
@@ -182,7 +183,7 @@ Tam kayıp oranları:
 İlk rapordaki karar değişmedi:
 - Akış ve kırılım işe yaramıyor.
 - IV düşükken put, kontrolden "daha az kaybettiren" sonuç olarak kalıyor ama mutlak olarak zararda.
-- Gerçek fiyatın modelden ~%21 pahalı çıkması bu zararı büyütür.
+- Bilanço arifesinde gerçek ATM fiyatı modelden ~%21 pahalı. Ana testin zamanlamasında bu fark ölçülmedi, ama aynı yönde olursa zarar büyür.
 
 Hiçbir şey bağlanmadı.
 
