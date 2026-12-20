@@ -144,3 +144,4 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
 - Durum: bayat veri uyarısı + ltStatus veri yok koruması (36d5fdc, 26d08ee, d249390) ile aynı onay paketinde; erdem onaylamadan Koordinatör'e verilmeyecek.
 - 20 Ara: İngilizce arayüzde üst pazar düğmeleri Türkçe kalıyordu (228 görsel kontrol bulgusu). mkBar etiketleri LN ile: US · Crypto · BIST · All (kılavuzdaki adlarla aynı); "yükleniyor…" da çevrildi.
 - 20 Ara: Kılavuz satırındaki "yeni" rozeti okunmuyordu: `.mrow em` kuralı rengini (soluk) ve boyutunu eziyordu. Seçici `.mrow em.kyeni`, yazı var(--onacc) (koyuda koyu, açıkta beyaz).
+- 20 Ara: Seçili pazar düğmesi (#mkbar .on) sabit #0B0B12 yazıyla açık temada okunmuyordu → var(--onacc) (açıkta beyaz, koyuda koyu), diğer seçili düğmelerle aynı.
