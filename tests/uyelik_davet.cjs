@@ -14,7 +14,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
   await p.route(/ntfy\.sh/,r=>{if(ntfyBlock&&r.request().method()==='POST')return r.fulfill({status:403,body:'{"code":40399,"error":"blocked"}'});if(ntfyDown){ntfyDown--;return r.fulfill({status:500,body:''})}posts.push(r.request().postData()||'');r.fulfill({body:'{}'})});return p};
  let p=await sayfa();await p.goto(URL0);await p.waitForTimeout(1200);
  const kh=await p.evaluate(k=>mHash('kod:'+k),KOD);
- fresh.kodlar=[kh];fresh.kodSon={[kh]:new Date(Date.now()+6e5).toISOString()};fresh.kodKanit={[kh]:await p.evaluate(async k=>mHash('kk:'+await mHash('kanit:'+k)),KOD)};
+ fresh.kodlar=[kh];fresh.kodSon={[kh]:new Date(Date.now()+18e5).toISOString()};fresh.kodKanit={[kh]:await p.evaluate(async k=>mHash('kk:'+await mHash('kanit:'+k)),KOD)};
  // 1) Yeni kod, önbellek eski: kayıt geçmeli
  p=await sayfa();await p.goto(URL0+'?davet='+KOD);await p.waitForTimeout(1500);
  ok('link açılınca yalnız ad sorulur',await p.isVisible('#g_n')&&!(await p.isVisible('#g_e')));
@@ -49,13 +49,13 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
  p=await sayfa();await p.goto(URL0+'?davet='+K3);await p.waitForTimeout(1500);await p.fill('#g_n','Can Su');await p.click('#g_go');await p.waitForTimeout(1500);
  ok('süresi dolmuş kod reddedilir',/süresi dolmuş/.test(await p.evaluate(()=>document.querySelector('#g_err')?.textContent||''))&&await p.isVisible('#gate'));
  // 8) Bağlantı kesintisi: yanlış "geçersiz" denmez, bağlantı gelince aynı ekrandan girilir
- const K4='NNNNPPPPRRRRSSSS',kh4=await yeniKod(K4);fresh.kodSon[kh4]=new Date(Date.now()+6e5).toISOString();
+ const K4='NNNNPPPPRRRRSSSS',kh4=await yeniKod(K4);fresh.kodSon[kh4]=new Date(Date.now()+18e5).toISOString();
  p=await sayfa();await p.goto(URL0+'?davet='+K4);await p.waitForTimeout(1500);netDown=1;
  await p.fill('#g_n','Ece Su');await p.click('#g_go');await p.waitForTimeout(2000);const m8=await p.evaluate(()=>document.querySelector('#g_err')?.textContent||'');
  ok('kesintide bağlantı hatası (geçersiz değil)',/ulaşılamadı/.test(m8)&&await p.isVisible('#gate'),m8);
  netDown=0;await p.click('#g_go');await p.waitForTimeout(1500);ok('bağlantı gelince tekrar denemede girilir',!(await p.isVisible('#gate')),await p.evaluate(()=>document.querySelector('#g_err')?.textContent||''));
  // 9) Gerçek durum (20 Ara): ntfy.sh başka siteden gelen tarayıcı isteklerine 403 veriyor. Önceden kayıtlı davet sunucuya bir şey göndermeden açılmalı.
- ntfyBlock=1;const K5='TTTTUUUUVVVVYYYY',kh5=await yeniKod(K5);fresh.kodSon[kh5]=new Date(Date.now()+6e5).toISOString();
+ ntfyBlock=1;const K5='TTTTUUUUVVVVYYYY',kh5=await yeniKod(K5);fresh.kodSon[kh5]=new Date(Date.now()+18e5).toISOString();
  const uh5=await p.evaluate(async k=>mHash(await uyeKimlik(k)),K5);fresh.kullanilan={...(fresh.kullanilan||{}),[kh5]:uh5};fresh.uyeler=[...fresh.uyeler,uh5];fresh.ok=[...(fresh.ok||[]),uh5];stale=structuredClone(fresh);
  p=await sayfa();await p.goto(URL0+'?davet='+K5);await p.waitForTimeout(1500);await p.fill('#g_n','Hakan Er');await p.click('#g_go');await p.waitForTimeout(1500);
  ok('ntfy kapalıyken önceden kayıtlı davetle girilir',!(await p.isVisible('#gate')),await p.evaluate(()=>document.querySelector('#g_err')?.textContent||''));
@@ -65,7 +65,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
  ok('süresi dolan link başka telefonda açılmaz',await p2.isVisible('#gate')&&/süresi dolmuş/.test(await p2.evaluate(()=>document.querySelector('#g_err')?.textContent||'')));
  fresh.ban=[uh5];stale=structuredClone(fresh);await p.reload();await p.waitForTimeout(2500);ok('kaldırılan üye giremez',await p.isVisible('#gate')&&/kapatıldı/.test(await p.textContent('#gate')));
  // 10) Eski tür link ntfy kapalıyken: anlaşılır mesaj
- const K6='ZZZZ2222333344445',kh6=await yeniKod(K6.slice(0,16));fresh.kodSon[kh6]=new Date(Date.now()+6e5).toISOString();
+ const K6='ZZZZ2222333344445',kh6=await yeniKod(K6.slice(0,16));fresh.kodSon[kh6]=new Date(Date.now()+18e5).toISOString();
  p=await sayfa();await p.goto(URL0+'?davet='+K6.slice(0,16));await p.waitForTimeout(1500);await p.fill('#g_n','Eski Tür');await p.click('#g_go');await p.waitForTimeout(1500);
  ok('eski tür linkte "yeni link iste" denir',/yeni bir davet linki/.test(await p.evaluate(()=>document.querySelector('#g_err')?.textContent||''))&&await p.isVisible('#gate'));
  // 11) Yönetici: link oluşturunca kişi owner.json'a önceden yazılır, ad şifreli; Üyeler listesinde görünür

@@ -18,7 +18,7 @@ Hepsi karma (SHA-256(topic:...) ilk 16 hane); isim/e-posta açık yazılmaz.
 
 ## 20 Ara gece: "Kayıt iletilemedi"
 Neden: ntfy.sh, Origin/Referer başka site olan tarayıcı yayınlarını 403 `{"code":40399,"error":"blocked","origin":"ntlb"}` ile reddediyor (GET okuma açık). 16 Ara'dan beri hiçbir kayıt/açılış ulaşmadı. Engeli aşmaya çalışmıyoruz (Referer gizleme vb. yok).
-Çözüm: önceden kayıtlı davet. Link oluşturulurken üye kimliği `id:`+H('uye:'+KOD) belirlenir, karması kullanilan/uyeler/ok'a yazılır; linki 10 dk içinde açan telefon kimliği kendi hesaplar, ağa yazmadan girer. Süre dolunca link yeni telefonda açılmaz, giren üye içeride kalır. Bedeli: kim girdi/açılış kaydı artık gelmiyor; 10 dk içinde iletilen link aynı üyelikle ikinci telefonda açılabilir; tek telefon bağlama bu üyeler için çalışmaz. Eski tür linkler "yeni link iste" der. Test: tests/uyelik_davet.cjs (22).
+Çözüm: önceden kayıtlı davet. Link oluşturulurken üye kimliği `id:`+H('uye:'+KOD) belirlenir, karması kullanilan/uyeler/ok'a yazılır; linki 30 dk içinde açan telefon kimliği kendi hesaplar, ağa yazmadan girer. Süre dolunca link yeni telefonda açılmaz, giren üye içeride kalır. Bedeli: kim girdi/açılış kaydı artık gelmiyor; 10 dk içinde iletilen link aynı üyelikle ikinci telefonda açılabilir; tek telefon bağlama bu üyeler için çalışmaz. Eski tür linkler "yeni link iste" der. Test: tests/uyelik_davet.cjs (22).
 
 ## Bekleyen işler
 - Gerçek gizlilik (veri herkese açık adreste): verileri şifrelemek ya da Cloudflare Access; erdem kararı bekliyor.
