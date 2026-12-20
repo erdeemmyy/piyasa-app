@@ -141,13 +141,13 @@ def main():
         hit, new_arm = check(v, up, before, win, arm.get(key), now.timestamp())
         if hit:
             last = float(win['Close'].iloc[-1]); e = (p or {}).get('entry')
-            pl = ((last / e - 1) * 100 * (-1 if p.get('side') == 'SHORT' else 1)) if e else None
+            pl = kz_yuzde(p.get('side'), e, last) if e else None
             ad = t.replace('.IS', '')
             yon = '' if p else (' (yukarı)' if up else ' (aşağı)')
             kz = f" · K/Z {pct(pl)}" if pl is not None else ''
             # metinler uygulamadaki durum satırıyla aynı (takip.py kuralı: 1. hedefte yarısı satılır, stop yerinde kalır)
             if p and lab == 'Stop': bas, msg = 'Sat · stop geldi', f"Stop {fmt(v)} görüldü: kalanın hepsini sat. Şimdi {fmt(last)}{kz}"
-            elif p and lab == 'Hedef 1': bas, msg = 'Yarısını sat · kalanı tut', f"1. hedef ({fmt(v)}) geldi. Kalanı 2. hedefe" + (f" {fmt(float(p['t2']))}" if p.get('t2') is not None else '') + f" kadar tut; stop yerinde" + (f": {fmt(float(p['stop']))}" if p.get('stop') is not None else '') + f".{kz}"
+            elif p and lab == 'Hedef 1': bas, msg = 'Yarısını sat · kalanı tut', f"1. hedef ({fmt(v)}) geldi. Kalanı 2. hedefe" + (f" {fmt(float(p['t2']))}" if p.get('t2') is not None else '') + " kadar tut; stop yerinde" + (f": {fmt(float(p['stop']))}" if p.get('stop') is not None else '') + f".{kz}"
             elif p and lab == 'Hedef 2': bas, msg = 'Sat · 2. hedef geldi', f"{fmt(v)} görüldü: kalanı sat.{kz}"
             else: bas, msg = lab, f"{ad} {lab[0].lower() + lab[1:]}{yon} {fmt(v)} seviyesine geldi · şimdi {fmt(last)}{kz}"
             if send(topic, f'{ad} · {bas}', msg, tags, prio, f'#t={t}'): sent += 1
@@ -228,28 +228,47 @@ def kirilim(topic, cfg, st):
     return n
 
 
+from decimal import Decimal, ROUND_HALF_UP
+def _D(v):
+    """Para hesabı Decimal ile (float yok). Girdi str(sayı) üzerinden çevrilir; geçersiz/≤0 → None."""
+    try:
+        d = Decimal(str(v))
+        return d if d.is_finite() and d > 0 else None
+    except Exception:
+        return None
+def kz_yuzde(side, giris, son):
+    """Giriş tutarına göre yüzde K/Z (uygulamadaki kzYuz ile aynı): LONG (son−giriş)/giriş, SHORT ters. 2 hane, yarım sıfırdan uzağa."""
+    e, l = _D(giris), _D(son)
+    if e is None or l is None: return None
+    r = (l - e) / e * 100 * (-1 if side == 'SHORT' else 1)
+    return float(r.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
+
+
 def summary(pos, F):
     """Para birimine göre toplam K/Z ve günlük değişim; en iyi/kötü pozisyon."""
-    tot = {}; rows = []
+    tot = {}; rows = []; yok = 0
     for p in pos:
-        d = F.get(p['t']); e = p.get('entry')
-        if d is None or not e: continue
-        last = float(d['Close'].iloc[-1]); sg = -1 if p.get('side') == 'SHORT' else 1
+        d = F.get(p['t']); e = _D(p.get('entry'))
+        if e is None: continue
+        if d is None or d.empty: yok += 1; continue
+        last = _D(float(d['Close'].iloc[-1])); sg = -1 if p.get('side') == 'SHORT' else 1
+        if last is None: yok += 1; continue
         days = sorted({i.date() for i in d.index})
         prev = d[d.index.date < days[-1]] if len(days) > 1 else d.iloc[:0]
-        pc = float(prev['Close'].iloc[-1]) if not prev.empty else None
-        r = (last / e - 1) * 100 * sg
-        rows.append((r, p['t'].replace('.IS', '')))
-        q = p.get('qty')
+        pc = _D(float(prev['Close'].iloc[-1])) if not prev.empty else None
+        rows.append((kz_yuzde(p.get('side'), e, last), p['t'].replace('.IS', '')))
+        q = _D(p.get('qty'))
         if q:
             cu = '₺' if p['t'].endswith('.IS') else '$'
-            T = tot.setdefault(cu, [0.0, 0.0, 0.0])
+            T = tot.setdefault(cu, [Decimal(0), Decimal(0), Decimal(0)])
             T[0] += e * q; T[1] += (last - e) * q * sg
             if pc: T[2] += (last - pc) * q * sg
     if not rows: return ''
     rows.sort()
-    parts = [f"{cu} K/Z {f'{v[1]:+,.0f}'.replace(',', '.')} ({pct(v[1] / v[0] * 100)}) · bugün {f'{v[2]:+,.0f}'.replace(',', '.')}" for cu, v in tot.items() if v[0]]
+    tam = lambda v: f"{int(v.quantize(Decimal('1'), rounding=ROUND_HALF_UP)):+,}".replace(',', '.')
+    parts = [f"{cu} K/Z {tam(v[1])} ({pct(float((v[1] / v[0] * 100).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)))}) · bugün {tam(v[2])}" for cu, v in tot.items() if v[0]]
     parts.append(f"En iyi {rows[-1][1]} {pct(rows[-1][0])} · en kötü {rows[0][1]} {pct(rows[0][0])}")
+    if yok: parts.append(f"{yok} pozisyonun fiyatı alınamadı, toplama girmedi")
     return '\n'.join(parts)
 
 
