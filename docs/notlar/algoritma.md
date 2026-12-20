@@ -22,6 +22,10 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - Nasdaq / Dow / Russell 2014-26 ve son 3 yılda v2 v1'den iyi (Nasdaq son 3y %17,7 vs al-tut %16,6); 2001-13'te v1 daha iyi (Nasdaq düşüş −48 vs −36).
 - Nakit faizi (bono) eklenince bütün kurallar ~0,3-0,5 puan iyileşir; motor sınaması nakdi 0 sayıyor.
 
+## Denetim #09 (issue #10, 20 Ara)
+- Doğrulama betiği `engine/algoritma/denetim10.py`, sonuç `sonuclar/denetim10.txt`. Kural değişmedi.
+- BIST oos_*.csv zaten ısınma sonrası; ikinci 500 gün ısınma 126/192 veriyor, doğrusu 105/305. Eski bist_kod+anahtar bulgusu (%3,3) geçersiz.
+
 ## Bekleyen işler
 - 2020 tipi ani çöküş: seçici kredi tetiği (14 Ara, sınırda: düşüş ~10 puan az, getiri 0,1-0,4 puan düşük) v2 ile yeniden.
 - 1990-92 geç dönüş: dönüş koşulu (dip) hızlandırma hipotezi.
