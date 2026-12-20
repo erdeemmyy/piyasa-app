@@ -50,6 +50,10 @@ def tavsiye(r,gun,adim,tur=None,bil=None):
     if tur=='bilanco':
         if bil and str(dt.date.today())>bil: return ('bilanco_sat','Bilanço açıklandı: sat')
         return ('tut','Bilançoya kadar tut')
+    if tur=='kucuk':
+        if r>=1.0: return ('hedef_sat','2× geldi (alış fiyatından): sat')
+        if gun<=7: return ('hedef_sat','Vadeye 7 gün kaldı: sat ya da kapat')
+        return ('tut','Tut')
     if tur=='hedefli':
         if r>=HEDEF_KAZANC: return ('hedef_sat','Hedef kazanç (+%70) geldi: sat')
         if bil and str(dt.date.today())>bil: return ('hedef_sat','Hisse işleminin süresi bitti: sat')
@@ -361,6 +365,17 @@ def main():
     U=ucuz(C,tek,vol)
     B=bilanco_grup(C,tek)
     H=hedefli()
+    try:
+        import kucuk
+        tk_al=[]
+        p=os.path.join(HERE,'..','takip.json')
+        if os.path.exists(p):
+            for k in json.load(open(p)).get('kayit',[]):
+                if k.get('side')=='LONG' and k.get('durum')=='acik' and k.get('son'): tk_al.append((k['t'],float(k['son']),'AL'))
+        ad=[x for x in tk_al if x[1]<=150]+[(t,son_fiyat(C,t),'trend') for t in HISSE if bool(tek.get(t,False)) and son_fiyat(C,t)]
+        gor=set(); ad=[x for x in ad if not (x[0] in gor or gor.add(x[0]))]
+        KB,KB_say=kucuk.tara(ad,opsiyonlar,zincir_olas,N)
+    except Exception as e: print('küçük bütçe',repr(e)[:150]); KB,KB_say=[],{}
     IVR=iv_sira()
     for o in oneriler+U+B+H: o['iv_sira']=IVR.get(o['t']); o['iv_etiket']=iv_etiket(o['iv_sira'])
     print('iv sırası',len(IVR),'hisse; ucuz',sum(v<=0.2 for v in IVR.values()))
@@ -376,6 +391,8 @@ def main():
     # takip: önerilen kontratların kâğıt kaydı
     T=json.load(open(TAKIP)) if os.path.exists(TAKIP) else dict(acik={},kapanan=[])
     eski=False
+    if KB: T['son_kucuk']=dict(tarih=bugun,liste=KB)
+    elif T.get('son_kucuk'): KB=T['son_kucuk']['liste']
     if H: T['son_hedefli']=dict(tarih=bugun,liste=H)
     elif T.get('son_hedefli'): H=T['son_hedefli']['liste']
     if B: T['son_bil']=dict(tarih=bugun,liste=B)
@@ -387,9 +404,9 @@ def main():
     if oneriler: T['son_oneriler']=dict(tarih=bugun,liste=oneriler)
     elif adaylar and T.get('son_oneriler'):              # Yahoo bugün zincir vermediyse son geçerli öneriler (tarihiyle) gösterilir
         oneriler=T['son_oneriler']['liste']; eski=T['son_oneriler']['tarih']
-    for o in ([] if eski else oneriler)+(U if T.get('son_ucuz',{}).get('tarih')==bugun else [])+(B if T.get('son_bil',{}).get('tarih')==bugun else [])+(H if T.get('son_hedefli',{}).get('tarih')==bugun else []):
+    for o in ([] if eski else oneriler)+(U if T.get('son_ucuz',{}).get('tarih')==bugun else [])+(B if T.get('son_bil',{}).get('tarih')==bugun else [])+(H if T.get('son_hedefli',{}).get('tarih')==bugun else [])+(KB if T.get('son_kucuk',{}).get('tarih')==bugun else []):
         if o['sym'] not in T['acik']:
-            T['acik'][o['sym']]=dict(t=o['t'],tur=o['tur'],K=o['K'],vade=o['vade'],tarih=bugun,giris=o['orta'],S0=o['fiyat'],adim={},nakit=0.0,adet=1.0,maliyet=o['orta'],**({'bil':o['bilanco']} if o['tur']=='bilanco' else {}),**({'bitis':o['islem_bitis']} if o['tur']=='hedefli' else {}))
+            T['acik'][o['sym']]=dict(t=o['t'],tur=o['tur'],K=o['K'],vade=o['vade'],tarih=bugun,giris=(o['ask'] if o['tur']=='kucuk' else o['orta']),S0=o['fiyat'],adim={},nakit=0.0,adet=1.0,maliyet=(o['ask'] if o['tur']=='kucuk' else o['orta']),**({'bil':o['bilanco']} if o['tur']=='bilanco' else {}),**({'bitis':o['islem_bitis']} if o['tur']=='hedefli' else {}))
     fiyatlar={}
     for sym,k in list(T['acik'].items()):
       try:
@@ -397,7 +414,7 @@ def main():
           try: q=kontrat_fiyat(sym)
           except Exception: q=None
           if q and q['bid']>=0 and q['ask']>0:
-              m=(q['bid']+q['ask'])/2; S=son_fiyat(C,k['t'])
+              m=q['bid'] if k.get('tur')=='kucuk' else (q['bid']+q['ask'])/2; S=son_fiyat(C,k['t'])   # küçük bütçe: çıkış bid
               r=m/k['giris']-1; kod,metin=tavsiye(r,gun,k['adim'],k.get('tur'),k.get('bil') or k.get('bitis'))
               if kod=='kademeli_sat': k['nakit']+=0.5*k['adet']*m; k['adet']*=0.5; k['adim']['sat1']=bugun
               elif kod=='kademeli_sat2': k['nakit']+=0.5*k['adet']*m; k['adet']*=0.5; k['adim']['sat2']=bugun
@@ -417,7 +434,7 @@ def main():
     kap=T['kapanan']
     kayit=dict(acik=len(T['acik']),kapanan=len(kap),ort=round(float(np.mean([x['getiri'] for x in kap])),1) if kap else None,
                isabet=round(float(np.mean([x['getiri']>0 for x in kap]))*100) if kap else None)
-    J=dict(tarih=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),oneri_tarihi=eski or bugun,eski=bool(eski),sayac=SAY,piyasa=dip,istatistik=ist,kural=KURAL,oneriler=oneriler,havuz=havuz,aralik=ARALIK,ucuz=U,ucuz_ist=ucuz_istatistik(),bilanco=B,bil_ist=bil_istatistik(),hedefli=H,hedef_kazanc=HEDEF_KAZANC,occ=(json.load(open(os.path.join(HERE,'veri','occ_ozet.json'))) if os.path.exists(os.path.join(HERE,'veri','occ_ozet.json')) else None),kural_ucuz=KURAL_UCUZ,
+    J=dict(tarih=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),oneri_tarihi=eski or bugun,eski=bool(eski),sayac=SAY,piyasa=dip,istatistik=ist,kural=KURAL,oneriler=oneriler,havuz=havuz,aralik=ARALIK,ucuz=U,ucuz_ist=ucuz_istatistik(),bilanco=B,bil_ist=bil_istatistik(),hedefli=H,hedef_kazanc=HEDEF_KAZANC,kucuk=KB,kucuk_sayac=KB_say,kucuk_kural=dict(komisyon='0.65',tavan='500.00',dilim=['25','50','100','200','300','500']),occ=(json.load(open(os.path.join(HERE,'veri','occ_ozet.json'))) if os.path.exists(os.path.join(HERE,'veri','occ_ozet.json')) else None),kural_ucuz=KURAL_UCUZ,
            fiyatlar=fiyatlar,kagit={s:{**{x:k[x] for x in ('t','tur','K','vade','tarih','giris')},**k.get('son',{})} for s,k in T['acik'].items()},kayit=kayit)
     json.dump(J,open(os.path.join(OUT,'opsiyon.json'),'w'),ensure_ascii=False)
     print('opsiyon:',len(oneriler),'öneri,',len(T['acik']),'takipte; dip aktif' if dip['aktif'] else '')
