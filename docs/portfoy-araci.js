@@ -66,9 +66,10 @@ function yukle(){if(PJ||PP)return;PP=fetch('data/portfoy_araci.json?'+(S?S.built
 // Uzun vade listesinden eşit tutarlı hisse seçimi (tamsayı alt birim: ABD cent, BIST kuruş). tekP: bu paya ayrılan tutar.
 // En az 3, en çok 10 hisse; tutar büyüdükçe sayı artar (ABD ~300 $, BIST ~5.000 ₺ başına bir hisse). Adet aşağı yuvarlanır; artanla en düşük tutarlıya birer adet eklenir.
 // Denetim #8 (20 Ara): canlı fiyatı stop'un altına inmiş liste hissesi seçilmez (uzun vade kuralı bir sonraki analizde onu listeden çıkarır).
-function stopAlti(s){const px=sayiAlt(fy(s.t,s.px),2),st=sayiAlt(+s.stop,2);return !!(px&&st&&px<st)}
-function hisseSec(pz,tekP,alan,not){const P=PJ||{},Ham=((P.liste||{})[pz]||[]),Sa=Ham.filter(stopAlti),Lst=Ham.filter(s=>!stopAlti(s)).map(s=>Object.assign({},s,{pxA:sayiAlt(fy(s.t,s.px),2)})).filter(s=>s.pxA);
-  if(Sa.length)not.push(L(`Stop seviyesinin altına inen ${Sa.map(s=>kod(s.t)).join(', ')} seçilmedi.`,`${Sa.map(s=>kod(s.t)).join(', ')} fell below stop and was skipped.`));let C=alan&&alan.length?Lst.filter(s=>alan.includes(s.sek)):Lst;
+// Stop'a eşit fiyat da STOP sayılır (uzun vade ltStatus ile aynı: p <= stop). st verilirse o stop kullanılır.
+function stopAlti(s,st0){const px=sayiAlt(fy(s.t,s.px),2),st=sayiAlt(+(st0??s.stop),2);return !!(px&&st&&px<=st)}
+function hisseSec(pz,tekP,alan,not){const P=PJ||{},Ham=((P.liste||{})[pz]||[]),Sa=Ham.filter(s=>stopAlti(s)),Lst=Ham.filter(s=>!stopAlti(s)).map(s=>Object.assign({},s,{pxA:sayiAlt(fy(s.t,s.px),2)})).filter(s=>s.pxA);
+  if(Sa.length)not.push(L(`Stop seviyesine ya da altına inen ${Sa.map(s=>kod(s.t)).join(', ')} seçilmedi.`,`${Sa.map(s=>kod(s.t)).join(', ')} hit or fell below stop and was skipped.`));let C=alan&&alan.length?Lst.filter(s=>alan.includes(s.sek)):Lst;
   if(alan&&alan.length&&!C.length){C=Lst;not.push(L('Seçtiğin alanlarda Uzun vade listesinde hisse yok; tüm liste kullanıldı.','No long-term list stocks in the chosen sectors; the whole list was used.'))}
   else if(alan&&alan.length&&C.length<3)not.push(L(`Seçtiğin alanlarda listede ${C.length} hisse var; hisse payı bu kadar hisseye bölündü.`,`Only ${C.length} list stocks in the chosen sectors.`));
   if(!C.length||!(tekP>0)){if(!C.length)not.push(pz==='abd'?L('ABD uzun vade listesi şu an boş; bu pay nakitte bekler.','The US long-term list is empty; this share stays in cash.'):L('BIST uzun vade listesi şu an boş; bu pay nakitte bekler.','The BIST long-term list is empty; this share stays in cash.'));return {K:[],art:tekP>0?tekP:0}}
@@ -347,9 +348,10 @@ window.paBind=function(){
     let sa=[];o.kalemler.filter(k=>(k.g==='hisse'||k.g==='abd'||k.g==='bist')&&k.nBin&&k.t&&k.t!=='IEF').forEach(k=>{if(L0.some(p=>p.t===k.t)){var_.push(kod(k.t));return}
       if(k.stop!=null&&stopAlti(k)){sa.push(kod(k.t));return}   // ekleme anında stop altındaysa LONG kaydı açılmaz
       let sg=null;try{sg=suggest(k.t,'uzun')}catch(e){}
+      if(sg&&sg.stop!=null&&stopAlti(k,sg.stop)){sa.push(kod(k.t));return}   // suggest() başka stop verirse son stop da denetlenir
       const d={t:k.t,side:'LONG',kind:'uzun',entry:altG(k.pxA),qty:k.nBin/1000,date:bugun,stop:sg?sg.stop:(k.stop??null),t1:sg&&sg.t1!=null?sg.t1:((k.hedef||[])[0]??null),t2:sg&&sg.t2!=null?sg.t2:((k.hedef||[])[1]??null),zones:sg?sg.zones:(k.kademe||[]),src:L('Portföy aracı','Portfolio tool'),note:L('Portföy aracı','Portfolio tool'),hit:{}};
       d.srcStop=d.stop;d.stop0=d.stop;d.id=(Date.now()+n).toString(36);L0.push(d);n++});
     if(n){store.set('pf',L0);if(typeof syncPF==='function')syncPF(true)}
-    const sx=sa.length?L(`stop altında, eklenmedi: ${sa.join(', ')}`,`below stop, not added: ${sa.join(', ')}`):'';
+    const sx=sa.length?L(`stop seviyesinde ya da altında, eklenmedi: ${sa.join(', ')}`,`at or below stop, not added: ${sa.join(', ')}`):'';
     toast(n?L(`${n} hisse Portföy'e eklendi`,`${n} stocks added`)+(var_.length?L(` · zaten vardı: ${var_.join(', ')}`,` · already there: ${var_.join(', ')}`):'')+(sx?' · '+sx:''):(var_.length?L('Hepsi Portföy’de zaten var','All already in your portfolio')+(sx?' · '+sx:''):(sx||L('Eklenecek hisse yok','Nothing to add'))))};};
 })();
