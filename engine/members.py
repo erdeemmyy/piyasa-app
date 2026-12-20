@@ -7,6 +7,7 @@ O=json.load(open(OJ)); topic=O.get('topic')
 old=[json.loads(l) for l in open(MJ) if l.strip()] if os.path.exists(MJ) else []
 ids={x['id'] for x in old}; since=str(max([x['time'] for x in old],default=0)+1) if old else '12h'
 r=requests.get(f'https://ntfy.sh/{topic}/json',params={'poll':'1','since':since},timeout=30)
+if r.status_code!=200: print('ntfy okuma hatası:',r.status_code)
 new=[]
 for l in r.text.splitlines():
     try: j=json.loads(l)
