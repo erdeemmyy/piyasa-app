@@ -61,6 +61,13 @@ if __name__=='__main__':
     yok=0
     for t,v in Y.items():
         if ok(v): v['src']='Yahoo'; F[t]=v; yok+=1
+    # 3) SEC'te yatırım harcaması okunamayan (şirkete özel etiket) kayıtlarda FCF Yahoo'dan; kayıt yenilenene kadar bir kez
+    eks=[t for t in T if ok(F.get(t)) and F[t].get('src')=='SEC' and F[t].get('cap_eksik') and not F[t].get('fcf_kaynak')]
+    with cf.ThreadPoolExecutor(3) as ex: YF=dict(ex.map(get,eks))
+    for t,v in YF.items():
+        rv=F[t].get('rev_ttm'); yfc=v.get('fcf_ttm') if ok(v) else np.nan
+        if pd.notna(yfc) and rv and pd.notna(rv) and abs(yfc)<=1.5*abs(rv): F[t]['fcf_ttm']=yfc; F[t]['fcf_kaynak']='Yahoo'   # para birimi farkına karşı büyüklük denetimi
+        else: F[t]['fcf_kaynak']='yok'; F[t]['fcf_ttm']=F[t].get('fcf_ttm_isl',np.nan)   # Yahoo yoksa eski yöntem (işletme nakdi − okunabilen yatırım)
     for t,v in F.items():
         if isinstance(v,dict): v['t']=t
     pickle.dump(F,open('wl_fund.pkl','wb'))
