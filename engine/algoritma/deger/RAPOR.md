@@ -1,4 +1,4 @@
-# Değerleme puanı ("kendi geçmişine göre ucuz mu pahalı mı", 0-100): yeniden kurulum ve sınama (20 Ara 2026)
+# Değerleme puanı — 1. ve 2. tur ("kendi geçmişine göre ucuz mu pahalı mı", 0-100): yeniden kurulum ve sınama (20 Ara 2026)
 
 İstek: üçüncü taraf, kaynak kodu kapalı bir TradingView göstergesi (0-20 ucuz, 20-80 normal, 80-100 pahalı; ekranda S&P 500 "76,2/100",
 "F/K 23,55 / medyan 24,21"). Formül açık değil, yalnız F/K'nın kendi medyanıyla karşılaştırıldığı görünüyor. Biz açık veriyle kendi karşılığımızı kurduk.
@@ -95,6 +95,91 @@ Gösterge mantığı (kendi geçmişine göre F/K yüzdeliği) açık veriyle ku
 - **Hissede:** canlı seçimde ucuzlar en kötü, pahalıları elemek gürültü düzeyinde.
 
 **Bağlanmasın.** İstenirse yalnız "bilgi · sınanmamış" bir sayı olarak gösterilebilir (ekran kararı Tasarım'da ve erdem'de). ChatGPT incelemesi için kod ve sonuçlar `engine/algoritma/deger/` altında.
+
+## 2. TUR (20 Ara akşam): göstergenin açıklanan bileşenleriyle
+Gösterge yazarının açıklamasına göre bileşenler: Shiller CAPE, ileriye dönük F/K, geçmiş F/K, fiyat/satış ve "kazanç verimi − ABD 10 yıllık faiz".
+Açıklamadaki doğrulama noktaları: S&P bugün 76,2; Eylül 2008'de 0; 2013-2026'da aylıkta hiç yeşil bölgeye (0-20) girmemiş; NVDA 1,5; MU ve UBER ucuz.
+
+**Kullanılan veri:**
+- **İleriye dönük F/K:** ücretsiz geçmiş verisi yok (analist tahmin arşivi ücretli), bu yüzden kullanılmadı.
+- **Endeks fiyat/satış:** S&P satış serisinin ücretsiz uzun geçmişi bulunamadı, kullanılmadı.
+- **Endeks puanı:** F/K + CAPE + (10y − kazanç verimi).
+- **Hisse puanı:** F/K + fiyat/satış (SEC gelir ve seyreltilmiş pay; ilk açıklanan değer, bölünme düzeltmeli) + (10y − kazanç verimi).
+
+**Yeniden kurulum ve doğrulama:** Endekste 10 pencere/yöntem denendi (`sonuc/endeks.txt`, en üstte). En iyi uyan: **son 10 yıla göre yüzdeliklerin ortalaması**.
+
+| Doğrulama noktası | Bizim puanımız | Açıklamadaki değer |
+|---|---|---|
+| Eylül 2008 | 8,8 | 0 |
+| Mart 2009 | 3,8 | — |
+| 2013-2026 en düşük | 26 | yeşile hiç girmedi |
+| Bugün | **76,0** | 76,2 |
+
+10 seçenek 3 noktaya uyduruldu; bu, aşırı uyum riski taşıyor.
+
+Hisse tarafı:
+
+| Hisse | Bizim puanımız | Açıklamadaki | Uyum |
+|---|---|---|---|
+| NVDA | 3,8 | 1,5 | Tutuyor |
+| MU | 53,6 | ucuz | Tutmuyor |
+| UBER | 34,0 | ucuz | Tutmuyor |
+
+MU ve UBER'deki fark büyük olasılıkla ileriye dönük F/K'dan geliyor; bu bileşen bizde yok.
+
+**Sınamalar bu puanla tekrarlandı:**
+
+Endeks, sonraki 12 ay getirisi ve 12 ay içindeki en büyük düşüş (1990-2026):
+
+| Bölge | 12 ay getiri % | En büyük düşüş % | Ay |
+|---|---|---|---|
+| Ucuz | +8,0 | −16,4 | 75 |
+| Normal | **+14,8** | −13,2 | 241 |
+| Pahalı | +10,2 | −12,9 | 128 |
+
+Yeşil bölge **en kötü**: puan çöküşlerin ortasında ucuzluyor ve düşüş sürüyor. Yazarın kendi uyarısı da bu (Eylül 2008 → Mart 2009).
+
+Canlı piyasa kuralıyla birlikte, 1990-2026 (yıllık % / en büyük düşüş %):
+
+| Seçenek | Sonuç |
+|---|---|
+| Canlı kural | **11,61 / −33,8** |
+| Pahalıda ağırlık en çok 0,7 | 11,47 / −33,8 (1990-2007 iyi, 2008-2026 kötü) |
+| Ucuzda tam pozisyon | 10,56 / **−55,2** (çöküşte alım) |
+| Kademeli azaltma | 10,55 / −31,5 |
+
+Hisse, canlı seçimde işlem başı R (2011-2026):
+
+| Grup | 2 hafta | 2 ay |
+|---|---|---|
+| Ucuz | −0,016 (79 işlem) | −0,700 (19 işlem) |
+| Normal | +0,122 | +0,278 |
+| Pahalı | +0,009 | +0,483 |
+| Tümü | +0,079 | +0,379 |
+
+Sıralamadan önce eleme yapılınca:
+
+| Seçenek | 2 hafta | 2 ay |
+|---|---|---|
+| Ucuzları çıkar | +0,077 | +0,408 |
+| Pahalıları çıkar | +0,083 | +0,384 |
+
+2 aylıkta "ucuzları çıkar" +0,029 R ekliyor, ama yalnız 19 işlemi değiştiriyor (2011-18'de 4, 2019-26'da 15). Bu açıkça iyi sayılmaz.
+
+Uzun vade vekilinde 12 ay getiri farkı, 2011-18 / 2019-26:
+- Ucuz: −9,1 / −16,4
+- Pahalı: −5,2 / −11,0
+
+Ucuz yine pahalıdan kötü.
+
+**2. tur sonucu:** Gösterge açık veriyle büyük ölçüde yeniden üretildi (S&P bugün 76,0, NVDA 3,8). Ancak 1. turun sonucu değişmedi:
+- Endekste getiriyi ayırmıyor.
+- Yeşil bölge en kötü dönem.
+- Canlı kurala ve listelere katkısı yok.
+
+**Bağlanmasın.** Puan bilgi olarak gösterilebilir, ama "ucuz = al" diye sunulmamalı.
+
+Not: 2. turda hisse kâr kavramı seçimi düzeltildi (şirket kavram değiştirdiyse en güncel kayıtlı olan). 1. tur hisse rakamları bu yüzden çok az değişti; `sonuc/hisse.txt` içinde güncel hâli var.
 
 Çalıştırma:
 - `python algoritma/deger/deger_endeks.py`

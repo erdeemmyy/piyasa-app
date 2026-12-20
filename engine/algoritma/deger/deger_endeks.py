@@ -59,6 +59,39 @@ def yuzdelik(x, pencere=None, en_az=240, bas="1900-01"):
     return pd.Series(out, index=x.index)
 
 
+def minmaks(x, pencere=None, en_az=240, bas="1900-01"):
+    """Pencere içindeki en düşük-en yüksek arasında konum, 0-100 (yalnız geçmiş + bugün)."""
+    x = x[x.index >= pd.Period(bas, "M")]; v = x.values; out = np.full(len(v), np.nan)
+    for i in range(len(v)):
+        if np.isnan(v[i]): continue
+        a = 0 if pencere is None else max(0, i - pencere + 1); h = v[a:i + 1]; h = h[~np.isnan(h)]
+        if len(h) >= (en_az if pencere is None else min(en_az, pencere)) and h.max() > h.min(): out[i] = 100 * (v[i] - h.min()) / (h.max() - h.min())
+    return pd.Series(out, index=x.index)
+
+
+OLCUT2 = ["pe", "cape", "ey_fark_ters"]     # açıklamadaki bileşenlerden ücretsiz geçmişi olanlar (ileriye dönük F/K ve fiyat/satış endeks için yok)
+
+
+def varyantlar(O):
+    V = {}
+    for yon in ("yuzdelik", "minmaks"):
+        f = yuzdelik if yon == "yuzdelik" else minmaks
+        for pen, ad, bas in ((None, "gen1900", "1900-01"), (None, "gen1950", "1950-01"), (120, "10y", "1900-01"), (240, "20y", "1900-01"), (360, "30y", "1900-01")):
+            V[f"{yon}·{ad}"] = pd.concat([f(O[k], pencere=pen, bas=bas) for k in OLCUT2], axis=1).mean(axis=1, skipna=False)
+    return pd.DataFrame(V)
+
+
+def dogrulama(V):
+    """Açıklamadaki doğrulama noktaları: Eyl 2008 ≈ 0, 2013-2026 aylıkta 0-20'ye hiç girmemiş, bugün 76,2."""
+    rows = []
+    for k in V:
+        x = V[k]; m = x[(x.index >= pd.Period("2013-01", "M"))]
+        rows.append(dict(varyant=k, eyl2008=round(x.get(pd.Period("2008-09", "M"), np.nan), 1), mar2009=round(x.get(pd.Period("2009-03", "M"), np.nan), 1),
+                         en_dusuk_2013_26=round(m.min(), 1), bugun=round(x.dropna().iloc[-1], 1),
+                         hata=round(abs(x.get(pd.Period("2008-09", "M"), np.nan) - 0) + abs(x.dropna().iloc[-1] - 76.2) + max(0, 20 - m.min()), 1)))
+    return pd.DataFrame(rows).sort_values("hata")
+
+
 def puanlar(O):
     R = {}
     for k in OLCUT:
@@ -127,10 +160,14 @@ def main():
     out = []; P_ = lambda *a: out.append(" ".join(str(x) for x in a))
     s = aylik(); g = gunluk(); O = olcutler(s, g); R = puanlar(O); F, r = ileri(g, s, None)
     son = R.dropna(subset=["puan_gen"]).index[-1]
+    V = varyantlar(O); DG = dogrulama(V); en_iyi = DG.varyant.iloc[0]; R["puan_mm"] = V[en_iyi]
+    P_("AÇIKLAMADAKİ BİLEŞENLERLE YENİDEN KURULUM (F/K, CAPE, kazanç verimi − 10y; ileriye dönük F/K ve fiyat/satış endeks için ücretsiz geçmiş yok)")
+    P_("Doğrulama noktaları: Eyl 2008 ≈ 0, 2013-2026 hiç <20 değil, bugün 76,2. 'hata' = |Eyl08| + |bugün−76,2| + max(0, 20−en düşük)")
+    P_(DG.to_string(index=False)); P_(f"→ sınamalarda 'puan_mm' = {en_iyi}\n")
     P_(f"S&P 500 değerleme puanı · veri {s.index[0]}…{s.index[-1]}, kazanç son {s.Earnings.dropna().index[-1]} (6 ay gecikmeli kullanılıyor)")
     P_(f"Bugün ({son}): puan genişleyen {R.puan_gen[son]:.1f}, 20 yıllık {R.puan_20y[son]:.1f}; F/K {O.pe[son]:.1f} (yüzdelik {R.pe_gen[son]:.0f}), CAPE {O.cape[son]:.1f} ({R.cape_gen[son]:.0f})")
     P_(f"  (gösterge ekranında: 76,2/100, F/K 23,55 vs medyan 24,21 — onların F/K'sı ileriye dönük ya da farklı kazanç tanımı olabilir; bizimki son 12 ay, 6 ay gecikmeli)")
-    for kol in ("puan_gen", "puan_20y", "pe_gen", "cape_gen"):
+    for kol in ("puan_mm", "puan_gen", "puan_20y", "pe_gen", "cape_gen"):
         for a, b in (("1950-01", "1989-12"), ("1990-01", "2007-12"), ("2008-01", "2026-12"), ("1990-01", "2026-12")):
             T, rho, nb = bolge_tablosu(R, F, kol, a, b)
             P_(f"\n[{kol}] {a[:4]}-{b[:4]} · sonraki 1/3/12 ay toplam getiri % ortalama, 12 ay içinde en büyük düşüş % · sıra korelasyonu (puan, 12 ay) {rho:+.2f}, ~{nb:.0f} bağımsız yıl")
@@ -140,9 +177,9 @@ def main():
     cash = (cash.reindex(g.index, method="ffill") / 100 / 252).fillna(0).values
     w = canli_w(g); gm = g.index.to_period("M")
     pz = R.puan_gen.shift(1).reindex(gm).values          # ay m'nin puanı m+1 boyunca (ay sonu hesaplandı, ertesi gün uygulanır)
-    pz20 = R.puan_20y.shift(1).reindex(gm).values
+    pz20 = R.puan_20y.shift(1).reindex(gm).values; pzm = R.puan_mm.shift(1).reindex(gm).values
     V = {"canlı kural": w, "al-tut": np.ones(len(w))}
-    for ad, p_ in (("gen", pz), ("20y", pz20)):
+    for ad, p_ in (("mm", pzm), ("gen", pz), ("20y", pz20)):
         V[f"[{ad}] pahalıda (≥80) w≤0,7"] = np.where(p_ >= 80, np.minimum(w, 0.7), w)
         V[f"[{ad}] pahalıda (≥80) w×0,5"] = np.where(p_ >= 80, w * 0.5, w)
         V[f"[{ad}] ucuzda (≤20) w=1"] = np.where(p_ <= 20, 1.0, w)

@@ -4,7 +4,7 @@ HER ÇEYREĞİN İLK AÇIKLANDIĞI (filed) tarihle; Yahoo kapanış (yalnız bö
   python algoritma/deger/deger_hisse_veri.py
 
 Evren: Motor ABD canlı kurulum havuzundaki hisseler (canli_havuz.csv.gz, kol/motor-abd) = BUGÜNKÜ evren → hayatta kalma yanlılığı.
-Çıktılar: girdi/hbk.csv.gz (t, bitis, acik_tarih, hbk, sure), girdi/bolunme.csv (t, tarih, oran); /tmp/deger/kapanis.pkl (depoya girmez).
+Çıktılar: girdi/temel.csv.gz (gelir, seyreltilmiş ağırlıklı pay; ilk açıklanan), girdi/hbk.csv.gz (t, bitis, acik_tarih, hbk, sure), girdi/bolunme.csv (t, tarih, oran); /tmp/deger/kapanis.pkl (depoya girmez).
 Çeyrek: süresi 80-100 gün olan kayıt doğrudan; 4. çeyrek = yıllık (350-380 gün) − aynı mali yılın 3 çeyreği, açıklanma = yıllığın tarihi.
 Sonradan düzeltilen (restated) değerler KULLANILMAZ: her dönem için ilk açıklanan değer."""
 import os, sys, time, json, gzip, io, concurrent.futures as cf, urllib.request
@@ -40,16 +40,22 @@ def getir(cik):
     return None
 
 
-def ceyrekler(j):
+GELIR = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet", "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueGoodsNet"]
+PAY = ["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfShareOutstandingBasicAndDiluted", "WeightedAverageNumberOfSharesOutstandingBasic"]
+
+
+def ceyrekler(j, KAV=KAV, birim="USD/shares", toplanir=True):
+    """Çeyreklik değerler, ilk açıklanan. toplanir=False (pay sayısı): 4. çeyrek = yıllık ortalama (çıkarma yok)."""
     g = (j or {}).get("facts", {}).get("us-gaap", {}); rows = []
     for k in KAV:
-        if k not in g or "USD/shares" not in g[k]["units"]: continue
-        for f in g[k]["units"]["USD/shares"]:
+        if k not in g or birim not in g[k]["units"]: continue
+        for f in g[k]["units"][birim]:
             if not f.get("form", "").startswith(("10-Q", "10-K")) or "start" not in f: continue
             d = (pd.Timestamp(f["end"]) - pd.Timestamp(f["start"])).days
             rows.append(dict(kav=KAV.index(k), bas=f["start"], bitis=f["end"], acik=f["filed"], deger=f["val"], sure=d))
     if not rows: return pd.DataFrame()
-    R = pd.DataFrame(rows); R = R[R.kav == R.kav.min()]                       # tek kavram: en öncelikli olan
+    R = pd.DataFrame(rows)
+    son = R.groupby("kav").bitis.max(); R = R[R.kav == (son[son == son.max()].index.min())]   # en güncel kaydı olan kavram (şirketler kavram değiştirir), eşitse öncelikli
     R = R.sort_values("acik").drop_duplicates(["bas", "bitis"], keep="first")   # ilk açıklanan değer
     Q = R[(R.sure >= 80) & (R.sure <= 100)].drop_duplicates("bitis", keep="first")[["bitis", "acik", "deger"]].assign(sure=90)
     Y = R[(R.sure >= 350) & (R.sure <= 380)]
@@ -58,7 +64,7 @@ def ceyrekler(j):
         b, e = pd.Timestamp(y.bas), pd.Timestamp(y.bitis)
         if (Q.bitis == y.bitis).any(): continue
         q = Q[(pd.to_datetime(Q.bitis) > b) & (pd.to_datetime(Q.bitis) < e - pd.Timedelta(days=30))]
-        if len(q) == 3: ek.append(dict(bitis=y.bitis, acik=max(y.acik, q.acik.max()), deger=y.deger - q.deger.sum(), sure=365))
+        if len(q) == 3: ek.append(dict(bitis=y.bitis, acik=max(y.acik, q.acik.max()), deger=(y.deger - q.deger.sum()) if toplanir else y.deger, sure=365))
     return pd.concat([Q, pd.DataFrame(ek)], ignore_index=True).sort_values("bitis")
 
 
@@ -67,13 +73,18 @@ def main():
     hv = pd.read_csv(os.path.join(TMP, "ma", "canli_havuz.csv.gz"), usecols=["t"]); T = sorted(hv.t.unique())
     C = cik_tablosu(); eksik = [t for t in T if t not in C]
     print(f"havuz hissesi {len(T)}, CIK yok {len(eksik)}: {eksik[:20]}")
-    out = []; bos = []
+    out = []; bos = []; tem = []
     def is_(t):
-        time.sleep(0.15); return t, ceyrekler(getir(C[t]))
+        time.sleep(0.15); j = getir(C[t])
+        return t, ceyrekler(j), ceyrekler(j, GELIR, "USD"), ceyrekler(j, PAY, "shares", toplanir=False)
     with cf.ThreadPoolExecutor(6) as ex:
-        for t, q in ex.map(is_, [t for t in T if t in C]):
+        for t, q, gl, py in ex.map(is_, [t for t in T if t in C]):
             if len(q): out.append(q.assign(t=t))
             else: bos.append(t)
+            for ad, x in (("gelir", gl), ("pay", py)):
+                if len(x): tem.append(x.assign(t=t, kalem=ad))
+    TM = pd.concat(tem); TM[["t", "kalem", "bitis", "acik", "deger"]].to_csv(os.path.join(BURA, "girdi", "temel.csv.gz"), index=False)
+    print(f"gelir {TM[TM.kalem=='gelir'].t.nunique()} hisse, pay {TM[TM.kalem=='pay'].t.nunique()} hisse")
     H = pd.concat(out); H.columns = ["bitis", "acik_tarih", "hbk", "sure", "t"]
     H[["t", "bitis", "acik_tarih", "hbk", "sure"]].to_csv(os.path.join(BURA, "girdi", "hbk.csv.gz"), index=False)
     print(f"HBK: {H.t.nunique()} hisse, {len(H)} çeyrek; XBRL kârı yok {len(bos)}: {bos[:30]}")
