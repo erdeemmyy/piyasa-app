@@ -215,3 +215,7 @@ Eklenenler:
 ## 20 Ara · #6/#7 sınaması (sina15_67.py, rapor docs/arastirma/opsiyon-rapor-6-7.md)
 - Ön kayda göre: akış (A1/A2/A3) ve kırılım (B3, B4) geçmedi; A3∩B4 1 gün, ölçülemedi. Ölçütü geçen yalnız IV düşük/sıkışma put'ları (B1, B2, B1+B2) ama mutlak zararda, taban karşılaştırmasında yalnız B1+B2 put +19 $ kalıyor (2020/2026'ya dayalı). Model fiyatı (skew yok) + hayatta kalan yanlılığı. Entegre yok.
 - İşlem defteri 24 MB, repoda değil: /mnt/project-files/opsiyon/islemler15_67.csv.gz.
+
+## 20 Ara · Küçük Bütçe düzeltmesi (ChatGPT bulgusu, denetim kolu doğruladı)
+- gerekli_fiyat çıkış komisyonunu iki kez sayıyordu. Yeni: S = K + (kat × fiilen ödenen giriş + 0,65)/100, giriş = ask×100 + 0,65; gösterilen fiyat ROUND_CEILING (K=10, ask=1: tam 11,013, gösterilen 11,02). gerekli_fiyat_tam yuvarlamasız.
+- son_islem(): lastTradeDate satır bazında; NaT/bozuk/ileri tarih → bayat sayılır, hissenin diğer satırları kesilmez. Testler test_kucuk.py (7/7).

@@ -6,9 +6,11 @@ SONRA yapılır (500,00 kabul, 500,01 ret). Komisyon varsayımı: kontrat başı
 aracı kullanıyorsa toplam 1,30 $ daha az olur.
 Seçim: teknik olumlu hisseler + motorun açık AL verdiği hisseler; vade 15-90 gün; kullanım fiyatı hissenin %0-25 üstü;
 canlı çift taraflı fiyat (bid>0, ask≥bid), makas ≤ ortanın %25'i, açık pozisyon ≥100, son işlem ≤3 gün önce.
+Başabaş ve net 2×/3×/5× fiyatları: fiilen ödenen giriş (ask×100 + 0,65) + tek çıkış ücreti; yukarı yuvarlanır (ROUND_CEILING).
+20 Ara düzeltme (ChatGPT, denetim kolu doğruladı): eski gerekli_fiyat çıkış komisyonunu iki kez sayıyordu; NaT/ileri tarihli son işlem satır bazında elenir.
 Her bütçe diliminde (≤25, 25-50, 50-100, 100-200, 200-300, 300-500 $; üst sınır dahil) piyasanın fiyatladığı kâr ihtimaline göre ilk 8."""
 import math, datetime as dt
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, ROUND_HALF_UP, ROUND_CEILING
 import pandas as pd
 
 CARPAN=100
@@ -26,9 +28,25 @@ def dilim(maliyet):
     for i,u in enumerate(DILIM):
         if maliyet<=u: return i
     return None
-def gerekli_fiyat(K,maliyet,kat):
-    """Vadede net kat× (çıkış komisyonu sonrası) için gereken hisse fiyatı: K + (kat × maliyet + çıkış komisyonu) / 100."""
-    return (Decimal(str(K))+(maliyet*kat+KOMISYON)/CARPAN).quantize(SENT,rounding=ROUND_HALF_UP)
+def gerekli_fiyat_tam(K,maliyet,kat,adet=1):
+    """Vadede net kat× için gereken hisse fiyatı (yuvarlamasız, Decimal).
+    Fiilen ödenen giriş = maliyet − çıkış rezervi (ask×100 + giriş komisyonu); çıkışta komisyon BİR kez düşülür:
+    (S−K)×100×adet − 0,65×adet ≥ kat × giriş  →  S = K + (kat × giriş + 0,65×adet) / (100×adet).
+    kat=1 → S = K + maliyet/(100×adet) (başabaş; çıkış komisyonu maliyetin içindeki rezervle zaten karşılanır)."""
+    giris=maliyet-KOMISYON*adet
+    return Decimal(str(K))+(giris*kat+KOMISYON*adet)/(CARPAN*adet)
+def gerekli_fiyat(K,maliyet,kat,adet=1):
+    """Gösterilen asgari hisse fiyatı: gerekli_fiyat_tam yukarı (ROUND_CEILING) 1 sente; aşağı yuvarlama hedefi kaçırtır."""
+    return gerekli_fiyat_tam(K,maliyet,kat,adet).quantize(SENT,rounding=ROUND_CEILING)
+def son_islem(v,bugun):
+    """lastTradeDate → tarih (naive). Satır bazında: boş/NaT/okunamaz → None; bugünden ileri tarih → None (veri hatası)."""
+    try:
+        if v is None: return None
+        lt=pd.Timestamp(v)
+        if pd.isna(lt): return None
+        if lt.tzinfo is not None: lt=lt.tz_convert(None)
+        return None if lt.normalize()>pd.Timestamp(bugun) else lt
+    except Exception: return None
 
 def tara(adaylar,opsiyonlar,zincir_olas,N,en_cok_hisse=30,dilim_basi=8,bugun=None):
     """adaylar: [(t, S, kaynak)]; opsiyonlar(tk) vade listesi; zincir_olas(c,X) piyasa olasılığı."""
@@ -55,7 +73,7 @@ def tara(adaylar,opsiyonlar,zincir_olas,N,en_cok_hisse=30,dilim_basi=8,bugun=Non
                     if (ask-bid)/orta>0.25: say['makas']+=1; continue
                     oi=int(0 if r.openInterest!=r.openInterest else r.openInterest)
                     if oi<100: say['oi']+=1; continue
-                    lt=pd.Timestamp(r.lastTradeDate).tz_localize(None) if getattr(r,'lastTradeDate',None) is not None else None
+                    lt=son_islem(getattr(r,'lastTradeDate',None),bugun)
                     if lt is None or (pd.Timestamp(bugun)-lt.normalize()).days>3: say['bayat']+=1; continue
                     m=toplam_maliyet(ask)
                     if not butcede(m): say['butce_disi']+=1; continue
