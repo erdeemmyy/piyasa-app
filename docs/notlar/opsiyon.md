@@ -211,3 +211,7 @@ Eklenenler:
 - sina11_occ.py ve occ.py sina(): büyük/küçük grup artık her gün yalnız önceki 60 seansın ortalama müşteri hacmiyle (eskisi tüm dönem ortalaması = ileriye bakma, ChatGPT #6 bulgusu). Eski sürüm `python sina11_occ.py eski` → veri/sonuc11_occ_eski.json.
 - Küçük hisse ppa 1g: eski +5,2 bp t 1,87 (2025 +2,5, 2026 +8,0) → yeni +7,1 bp t 2,52 (2025 +3,2, 2026 +10,9). Üç dilim 1g +4,5/1,39 → +6,3/2,02. 5g ve 20g yine yok.
 - Yorum: düzeltme bulguyu zayıflatmadı, ama 18 denemeden biri; 1 günlük 7 bp işlem maliyetinin altında. Entegre yok, günlük izlemede kalıyor.
+
+## 20 Ara · #6/#7 sınaması (sina15_67.py, rapor docs/arastirma/opsiyon-rapor-6-7.md)
+- Ön kayda göre: akış (A1/A2/A3) ve kırılım (B3, B4) geçmedi; A3∩B4 1 gün, ölçülemedi. Ölçütü geçen yalnız IV düşük/sıkışma put'ları (B1, B2, B1+B2) ama mutlak zararda, taban karşılaştırmasında yalnız B1+B2 put +19 $ kalıyor (2020/2026'ya dayalı). Model fiyatı (skew yok) + hayatta kalan yanlılığı. Entegre yok.
+- İşlem defteri 24 MB, repoda değil: /mnt/project-files/opsiyon/islemler15_67.csv.gz.
