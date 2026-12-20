@@ -339,13 +339,13 @@ function dtSat(ad,skor,esik,sinyal,tepe){return `<div class="lv"><span>${ad}</sp
 function dtPoz(pz,par,hisse){if(!pz||!par)return '';const w=Math.round(pz[0]*100),k=pz[1],A=Math.round(par.a*100),B=Math.round(par.b*100),Cc=Math.round(par.c*100);
   // Algoritma 8f93c6f: pz=[w,kod,azalt60,artti]. Piyasa: dip/dönüş kodu yalnız son 60 işlem gününde pozisyon azaltıldıysa (azalt60); "%w → alım" yalnız w bugün arttıysa (artti). Alan yoksa (eski veri) ya da hissede eski davranış.
   const yeE=n=>{n=Math.abs(Math.round(n));const o=n%10,d=Math.floor(n/10)%10;return n===0?'a':o?['','e','ye','e','e','e','ya','ye','e','a'][o]:n%100===0?'e':['','a','ye','a','a','ye','a','e','e','a'][d]},A2=Math.round((1-par.a)*100),B2=Math.round((1-par.a-par.b)*100);
-  let kk=k;if(!hisse&&pz.length>2){if(['dip_al','dip_bekle','donus'].includes(k)&&pz[2]===false&&w>=100)kk='tam';   // "Tam pozisyon" yalnız gerçek ağırlık %100 iken (denetim #19: ilk azaltma günü dip de etkinse w=%60)
-    else if(k==='dip_al'&&w<100&&pz[3]===false)kk='tepe_dip'}   // dip_al + artmadı = aynı gün tepe ile azaltılıp dip ile kısmen geri alındı (dt_poz.adim)
+  let kk=k;if(pz.length>4&&pz[4])kk=pz[4];   // Algoritma d983000: pz[4] = ağırlıktan üretilen ekran etiketi (w<1 iken asla 'tam'); piyasa ve hisse
+  else if(!hisse&&pz.length>2){if(['dip_al','dip_bekle','donus'].includes(k)&&pz[2]===false&&w>=100)kk='tam';   // 4 alanlı eski kayıt: "Tam pozisyon" yalnız w=%100 iken
+    else if(k==='dip_al'&&w<100&&pz[3]===false)kk='tepe_azalt'}   // ağırlık bugün artmadı: tepe uyarısı sürüyor (Algoritma, 1961-2026'da 170 gün)
   const don=`Uyarı sürerken de fiyat 20 günlük ortalamanın üstüne çıkıp dipten en az %3 toparlanırsa tam pozisyona dönülür; dip koşulu oluşursa eldeki nakdin %${Cc}’${Cc===50?'si':'i'} geri alınır.`;
   const m={tam:['var(--mute)','Tam pozisyon','Etkin tepe ya da dip uyarısı yok.'],
     tepe_azalt:['var(--o)',`%${w} yatırımda kal`,`Tepe uyarısı sürerken pozisyon %${A2}’${yeE(A2)}${B?`, fiyat 50 günlük ortalamanın altına inerse %${B2}’${yeE(B2)}`:''} indirilir. ${don}`],
-    tepe_dusus:['var(--r)',`%${w} yatırımda kal`,`Tepe uyarısı sürerken fiyat 50 günlük ortalamanın altına indi (düşüş teyidi): pozisyon %${w}’${yeE(w)} indirilir. ${don}`],
-    tepe_dip:['var(--o)',`%${w} yatırımda`,`Tepe ve dip sinyali birlikte: pozisyon azaltıldı, nakdin %${Cc}’${Cc===50?'si':'i'} geri alındı.`],
+    tepe_dusus:['var(--r)',`%${w} yatırımda kal`,`Tepe uyarısı sürerken fiyat 50 günlük ortalamanın altına indi (düşüş teyidi): pozisyon %${B2}’${yeE(B2)} indirilir. ${don}`],
     dip_al:['var(--g)',w<100?`%${w} → alım`:'Kademeli alım',`Dip sinyali: ${w<100?'eldeki nakdin':'yeni alım için ayırdığın tutarın'} %${Cc}’${Cc===50?'s':''}ini şimdi, kalanını dönüş teyidinde al (kapanış 20 günlük ortalamanın üstünde ve dipten en az %3 yukarıda).`],
     dip_bekle:['var(--g)','Dönüş teyidi bekleniyor','Dip sinyali son günlerde geldi; kalan alım için dönüş teyidi bekleniyor.'],
     donus:['var(--g)','Dönüş teyidi','Dip sinyalinden sonra dönüş teyidi geldi: kalan alım tamamlanır, tam pozisyon.'],
