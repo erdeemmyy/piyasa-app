@@ -171,16 +171,17 @@ def temel_puan(d):
     Eşikler Claude'un seçimi (16 Ara 2026), geçmişte sınanmadı."""
     t = (d or {}).get('temel') or {}
     b = t.get('buyume'); fpe = t.get('fpe'); ps = t.get('ps'); h = t.get('hedef'); tr = t.get('trend')
-    nk = t.get('nakit') or 0; br = t.get('borc') or 0; ac = t.get('aciga')
-    p = {}
-    p['buyume'] = 2 if b is None else 8 if b >= 0.5 else 6 if b >= 0.25 else 4 if b >= 0.10 else 2 if b >= 0 else 0
+    nk = t.get('nakit'); br = t.get('borc'); ac = t.get('aciga')
+    p = {}   # eksik veri puan almaz (0); gerçek sıfır ayrı (denetim #8, 20 Ara)
+    p['buyume'] = 0 if b is None else 8 if b >= 0.5 else 6 if b >= 0.25 else 4 if b >= 0.10 else 2 if b >= 0 else 0
     if fpe is not None and fpe > 0:
         p['deger'] = 8 if fpe <= 12 else 6 if fpe <= 20 else 4 if fpe <= 35 else 1
     else:
         p['deger'] = 0 if ps is None else 6 if ps <= 3 else 4 if ps <= 8 else 2 if ps <= 20 else 0
     p['hedef'] = 0 if h is None else 7 if h >= 0.6 else 5 if h >= 0.3 else 3 if h >= 0.1 else 1 if h >= 0 else 0
-    p['trend'] = 2 if tr is None else 6 if 0 <= tr <= 0.3 else 4 if tr > 0.3 else 3 if tr >= -0.15 else 1
-    p['bilanco'] = 6 if nk >= br else 3 if br <= 2 * nk else 0
+    p['trend'] = 0 if tr is None else 6 if 0 <= tr <= 0.3 else 4 if tr > 0.3 else 3 if tr >= -0.15 else 1
+    if nk is None or br is None: p['bilanco'] = 0                       # nakit ya da borç bilinmiyor
+    else: p['bilanco'] = 6 if nk >= br else 3 if br <= 2 * nk else 0
     p['aciga'] = -2 if (ac or 0) > 0.2 else 0
     return max(0, sum(p.values())), p
 

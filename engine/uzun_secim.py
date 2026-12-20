@@ -166,6 +166,8 @@ AGRESIF = {
 }
 
 AGR_SEKTOR_EN = dict(biyotek='Biotechnology', robot='Robotics and autonomy', uzay='Space', ai='AI infrastructure', enerji='Energy and defense', dalga='Next wave (forecast)', kucuk='Small caps (money flowing in)')
+from uzun_agr_ref import AGR_REF   # tahminin yapıldığı gün ve o günkü kapanış (beklenen katın referans fiyatı)
+
 AGRESIF_EN = {   # t: (what it does, key milestone)
  'S': ('SentinelOne: AI-based cybersecurity (endpoint, cloud, identity); moving into securing AI agents.', 'security spending rising as companies deploy AI agents, and reaching profitability; P/S ~10 (CrowdStrike ~42), volume 2.3x, 8 of top 10 institutions added; no insider buying'),
  'AMKR': ('Amkor: chip packaging and test; the largest US company in advanced packaging of AI chips.', 'advanced packaging (interposer) capacity multiplying on NVIDIA orders; the packaging bottleneck lasting through 2027-28'),
@@ -287,8 +289,11 @@ def agresif(R, F=None):
         d = r.get('fd') or {}; f = (F or {}).get(t) or {}; Q = f.get('Q'); qyoy = None
         if isinstance(Q, pd.DataFrame) and len(Q): qyoy = _n(Q.iloc[0].get('yoy'))
         bek = p * up + (1 - p) * dn
+        rt, rf = AGR_REF.get(t, (None, None)); px = _n(r.get('price'))
+        bek_b = bek * rf / px if rf and px == px and px > 0 else None   # hedef fiyat sabit: bugünkü fiyattan beklenen kat (denetim #8)
         out.append(dict(t=t, sektor=sk, ne=ne, isi=is_, p=round(p * 100), up=up, dn=dn, bek=round(bek, 2), close=r.get('price'),
-                        ps=_n(d.get('ps')), yoy=_n(d.get('yoy')), qyoy=qyoy, ust200=bool(r.get('s200') and r.get('price') and r['price'] >= r['s200']),
+                        ref_tarih=rt, ref_fiyat=rf, bek_bugun=None if bek_b is None else round(bek_b, 2),
+                        ps=_n(d.get('ps')), yoy=_n(d.get('yoy')), qyoy=qyoy, ust200=(None if not (_n(r.get('s200')) > 0 and _n(r.get('price')) > 0) else bool(r['price'] >= r['s200'])),   # eksik veri = None (denetim #8)
                         mtf=(r.get('ts') or {}).get('mtf'),
                         ne_en=(AGRESIF_EN.get(t) or (None, None))[0], isi_en=(AGRESIF_EN.get(t) or (None, None))[1]))
     try:   # para akışı / fon / içeriden alım (bilgi; sınanmadı) — uzun_akis.py
@@ -300,7 +305,7 @@ def agresif(R, F=None):
         d = AK.get(x['t'])
         if d: x.update(akis=d['isaret'], akis_tr=UA.metin(d), akis_en=UA.metin(d, en=True))
     sira = [k for k, _ in AGR_SEKTOR]
-    out.sort(key=lambda x: (sira.index(x['sektor']), -x['bek']))
+    out.sort(key=lambda x: (sira.index(x['sektor']), -(x['bek_bugun'] if x['bek_bugun'] is not None else x['bek'])))
     for x in out:
         for k in ('ps', 'yoy', 'qyoy'):
             if x[k] is not None and x[k] != x[k]: x[k] = None
