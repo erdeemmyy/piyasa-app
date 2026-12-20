@@ -53,6 +53,10 @@ bootstrap p (tek yönlü, 1000 tekrar) + Holm; dip için derinlik dilimlerinde P
 Not (ChatGPT sayımı): geçerli sınama 168 model + 42 kural-yön = 210; G1'e karşı karşılaştırma 144.
 - Grup katkısı: 144 karşılaştırmada ham p<0,05 7 tane, Holm sonrası 0 (en küçük düzeltilmiş p 0,29). Ek grupların sağlam katkısı yok.
 - Adaylar: 60'ta ham p<0,05 5, Holm sonrası 2: A4 oynaklık sıkışması SPY dip 5g/20g. Etki AUC +0,002 / +0,006 — istatistikte kalıyor, pratikte önemsiz.
+- EK DÜZELTME (tur2b.py, tur2b.txt): ilk hesapta p=k/n idi (1.000 tekrarda 0 olabiliyordu). p=(k+1)/(n+1) ve adaylar 20.000 tekrar:
+  A4 SPY dip 5g/20g'de 20.000 tekrarın hiçbirinde fark ≤ 0 çıkmadı → p = 0,00005, Holm 0,003 (geçiyor). 1.000 tekrarla alt sınır 0,001 → Holm 0,06 idi;
+  yani 0,06 tekrar sayısının sınırıydı, A4'ün değil. Sınıflama (1.000 tekrar, düzeltilmiş p): Holm sonrası 0, en küçük 0,43.
+  A4 çoğu gün 0 olduğu için skoru çok az değiştiriyor: fark küçük ama her örneklemde aynı yönde. Etki büyüklüğü (AUC +0,002/+0,006) pratikte önemsiz; QQQ'da ve diğer ufuklarda yok.
 - Kalibrasyon: geçmiş sıklığa göre Brier becerisi tepe modellerinin 84'ünün yalnız 7'sinde artı; dip G1 modellerinde artı (+0,07…+0,22).
 - Dip, aynı düşüş derinliğinde (G1, 20g): SPY %10-20 düşüşte PR-AUC 0,37 (taban 0,16), %20+ 0,60 (taban 0,28); QQQ 0,40 (0,25) / 0,56 (0,39).
   Yani fiyat modeli derinliğin ötesinde dip zamanlamasını bir ölçüde ayırıyor; ek gruplar bunu tutarlı biçimde artırmıyor.
