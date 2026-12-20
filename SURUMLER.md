@@ -17,6 +17,7 @@ Yatırım tavsiyesi değildir.
 ## 233 · Pozisyon Kuralı
 - Dip/tepe kartı motor bayraklarıyla çalışır: motor önceki 60 işlem gününde pozisyonun azaltılıp azaltılmadığını ve bugün artırılıp artırılmadığını yazar; etkin uyarı yoksa kart "Tam pozisyon" der (Algoritma 8f93c6f; ağırlık ve kural değişmedi).
 - Hisse sayfası Temel sekmesinde "Satış büyümesi hızlanıyor" satırı: son çeyrek ve önceki çeyrek gelir büyümesi; bilgi, AL değil, sınamada üstünlük yok (Uzun vade 68ba2ba, engine/uzun_radar.py).
+- Takipteki açığa satış (SHORT) kaydı artık kendi diliyle görünür: rozet "SHORT AÇ / SHORT TUT", metin "fiyat düşerse kazanır, yükselirse kaybeder", girişe göre (kârda)/(zararda) eki (uzun kayıtlarda da); EN "Kırılan seviye" çevirisi düzeldi (Tasarım 1188922).
 
 ## 232 · Kurala Bağlı Makro
 - Makro kaynaklar (QQQ, SPY, GLD, SLV, BTC) artık hisselerle aynı hacimli kırılım ve SPY 50 kuralına tabi; kural dışı açılan QQQ 2 haftalık AL kaydı (sinyal 18 Ara) giriş fiyatından 0R ile bir kez kapatılır (Motor ABD e1f1ae2, 9c49f9d).
