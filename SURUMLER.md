@@ -17,6 +17,7 @@ Yatırım tavsiyesi değildir.
 ## 235 · Sessiz Kapı
 - Üyelik kapısı açıkken (giriş yapılmamışken) kırılım ve hedefte devam bildirimleri ve baloncukları gösterilmez; giriş yapılınca normal çalışır. Baloncuk satır satır gösterilir, uzun listede en çok 3 satır, tamamı Bildirimler'de (Portföy f8ef87b).
 - Davet ekranındaki "Bu daveti bırak" linki uygulamanın vurgu renginde, okunur (Üyelik 5c52506).
+- Takip: AL ve "bugün tetiklendi" bildirimi yalnız tetiğin ilk görüldüğü analiz gününde; hafta sonu ve tatilde yeni mum gelmeden AL tekrarlanmaz, ertesi analizde TUT (ABD, BIST, kripto; Motor ABD fff488d).
 
 ## 234 · Güvenli Davet
 - Davet ekranı: eski davetle gelen "Bu daveti bırak" ile çıkabilir; kod kutusuna davet linkinin tamamı yapıştırılabilir; kayıt ya da kod bildirimi iletilemezse "Hoş geldin" denmez, bağlantı hatası yazar ve tekrar denemede aynı kimlik kullanılır (kod iki kez harcanmaz); bağlantı kesintisinde "geçersiz" yerine bağlantı hatası; yönetici davet listesinde "Kopyala" düğmesi.
