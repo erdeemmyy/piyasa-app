@@ -7,10 +7,10 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
 (async()=>{const b=await chromium.launch();const errs=[];
  const base={pk:'QEmlNFXlWfxg3QYhOeDinAkcUL/eGq314Ltrk0nUpBQ=',topic:'t',onay:true,tekCihaz:true,davet:true,uyeler:[],kodlar:[],kodSon:{},kodKanit:{}};
  // stale = raw.githubusercontent önbelleği (yeni kod yok), fresh = GitHub API (güncel)
- let stale=structuredClone(base),fresh=structuredClone(base),ntfyDown=0,posts=[];
+ let stale=structuredClone(base),fresh=structuredClone(base),ntfyDown=0,netDown=0,posts=[];
  const sayfa=async(opt={})=>{const c=await b.newContext({viewport:{width:390,height:844},...opt});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
-  await p.route(/raw\.githubusercontent.*owner\.json|localhost:\d+\/owner\.json/,r=>r.fulfill({body:JSON.stringify(stale)}));
-  await p.route(/api\.github\.com.*contents\/docs\/owner\.json/,r=>r.fulfill({body:JSON.stringify(fresh),contentType:'application/json'}));
+  await p.route(/raw\.githubusercontent.*owner\.json|localhost:\d+\/owner\.json/,r=>netDown?r.abort('internetdisconnected'):r.fulfill({body:JSON.stringify(stale)}));
+  await p.route(/api\.github\.com.*contents\/docs\/owner\.json/,r=>netDown?r.abort('internetdisconnected'):r.fulfill({body:JSON.stringify(fresh),contentType:'application/json'}));
   await p.route(/ntfy\.sh/,r=>{if(ntfyDown){ntfyDown--;return r.fulfill({status:500,body:''})}posts.push(r.request().postData()||'');r.fulfill({body:'{}'})});return p};
  let p=await sayfa();await p.goto(URL0);await p.waitForTimeout(1200);
  const kh=await p.evaluate(k=>mHash('kod:'+k),KOD);
@@ -43,5 +43,16 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
  // 6) iPhone Safari: yönerge + çıkış düğmesi
  p=await sayfa({...devices['iPhone 13'],viewport:undefined});await p.goto(URL0+'?davet='+KOD);await p.waitForTimeout(1500);
  ok('iPhone Safari yönergesi',await p.isVisible('#g_cp')&&await p.isVisible('#g_clear'));
+ // 7) Süresi dolmuş kod
+ const yeniKod=async k=>{const h=await p.evaluate(x=>mHash('kod:'+x),k);fresh.kodlar.push(h);fresh.kodKanit[h]=await p.evaluate(async x=>mHash('kk:'+await mHash('kanit:'+x)),k);return h};
+ const K3='JJJJKKKKLLLLMMMM',kh3=await yeniKod(K3);fresh.kodSon[kh3]=new Date(Date.now()-6e4).toISOString();
+ p=await sayfa();await p.goto(URL0+'?davet='+K3);await p.waitForTimeout(1500);await p.fill('#g_n','Can Su');await p.click('#g_go');await p.waitForTimeout(1500);
+ ok('süresi dolmuş kod reddedilir',/süresi dolmuş/.test(await p.evaluate(()=>document.querySelector('#g_err')?.textContent||''))&&await p.isVisible('#gate'));
+ // 8) Bağlantı kesintisi: yanlış "geçersiz" denmez, bağlantı gelince aynı ekrandan girilir
+ const K4='NNNNPPPPRRRRSSSS',kh4=await yeniKod(K4);fresh.kodSon[kh4]=new Date(Date.now()+6e5).toISOString();
+ p=await sayfa();await p.goto(URL0+'?davet='+K4);await p.waitForTimeout(1500);netDown=1;
+ await p.fill('#g_n','Ece Su');await p.click('#g_go');await p.waitForTimeout(2000);const m8=await p.evaluate(()=>document.querySelector('#g_err')?.textContent||'');
+ ok('kesintide bağlantı hatası (geçersiz değil)',/ulaşılamadı/.test(m8)&&await p.isVisible('#gate'),m8);
+ netDown=0;await p.click('#g_go');await p.waitForTimeout(1500);ok('bağlantı gelince tekrar denemede girilir',!(await p.isVisible('#gate')),await p.evaluate(()=>document.querySelector('#g_err')?.textContent||''));
  ok('sayfa hatası yok',errs.length===0,errs.join(' | '));
  await b.close();srv.close();console.log(fail?`${fail} KALDI`:'Hepsi geçti');process.exit(fail?1:0)})();

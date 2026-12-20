@@ -1825,7 +1825,7 @@ async function gate(hizli){const g=$('#gate'),oc=store.get('ownerC',null);
     let e;if(mode==='giris'){e=v('g_e').toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return err('Geçerli bir e-posta gir (ör. ad@gmail.com).')}
     else{if(v('g_n').length<3)return err('Adını ve soyadını yaz.');const a=new Uint8Array(12);crypto.getRandomValues(a);e='id:'+[...a].map(x=>x.toString(16).padStart(2,'0')).join('')}
     const kd=davetKodu(v('g_k'));
-    let kh='';if(mode==='kayit'&&davetOn()){if(!kd)return err('Davet kodunu ya da davet linkini yapıştır.');await loadOwner();kh=await mHash('kod:'+kd);if(!(OWNER.kodlar||[]).includes(kh)||(!kodSahip(kh)&&kodBitti(kh)))await loadOwnerTaze();
+    let kh='';if(mode==='kayit'&&davetOn()){if(!kd)return err('Davet kodunu ya da davet linkini yapıştır.');await loadOwner();kh=await mHash('kod:'+kd);if((!(OWNER.kodlar||[]).includes(kh)||(!kodSahip(kh)&&kodBitti(kh)))&&!await loadOwnerTaze()&&!(OWNER.kodlar||[]).includes(kh))return err('Davet listesine ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.');
       if(!(OWNER.kodlar||[]).includes(kh))return err('Davet kodu geçersiz.');if(!kodSahip(kh)&&kodBitti(kh))return err('Bu davet linkinin süresi dolmuş. Yeni link iste.');const dn=store.get('davetDeneme',null);if(dn&&dn.kh===kh)e=dn.e;
       if(kodSahip(kh)&&kodSahip(kh)!==await mHash(e))return err('Bu davet linki daha önce kullanılmış. Yeni link iste.')}
     if(mode==='giris'&&davetOn()){await loadOwner();if(!bilinen(await mHash(e)))return err('Bu e-postayla kayıtlı üye yok. Davet linkinle gir.')}
