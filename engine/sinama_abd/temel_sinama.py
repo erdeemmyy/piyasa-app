@@ -19,7 +19,7 @@ DA=['DepreciationDepletionAndAmortization','DepreciationAndAmortization','Deprec
 C1=['CashAndCashEquivalentsAtCarryingValue','CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents','CashAndCashEquivalents']; C2=['ShortTermInvestments','MarketableSecuritiesCurrent','AvailableForSaleSecuritiesDebtSecuritiesCurrent']
 D1=['LongTermDebtNoncurrent','LongTermDebt']; D2=['LongTermDebtCurrent','DebtCurrent']; EQ=['StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','Equity']
 WD=['WeightedAverageNumberOfDilutedSharesOutstanding']
-GEREK=set(REV+GP+OI+NI+OCF+CAP+DA+C1+C2+D1+D2+EQ+WD)
+GEREK=set(REV+GP+OI+NI+OCF+CAP+SF.CAP_OG+SF.CAP_DIGER+DA+C1+C2+D1+D2+EQ+WD)
 
 def sec_indir(T):
     fn=os.path.join(HERE,'sec_facts.pkl'); C=pickle.load(open(fn,'rb')) if os.path.exists(fn) else {}
@@ -48,7 +48,7 @@ def anlik(g,asof,t):
     if not rev: return None
     ends=sorted(rev,reverse=True)[:9]
     if (dt.date.fromisoformat(asof)-dt.date.fromisoformat(ends[0])).days>200: return None
-    gp=SF.quarterly(F(GP)); oi=SF.quarterly(F(OI)); ni=SF.quarterly(F(NI)); ocf=SF.quarterly(F(OCF)); cap=SF.quarterly(F(CAP)); da=SF.quarterly(F(DA))
+    gp=SF.quarterly(F(GP)); oi=SF.quarterly(F(OI)); ni=SF.quarterly(F(NI)); ocf=SF.quarterly(F(OCF)); cap=SF.capex(g,SF.quarterly); da=SF.quarterly(F(DA))
     def near(d,e):
         for k,v in d.items():
             if abs((SF.D(k)-SF.D(e)).days)<=10: return v
@@ -58,7 +58,7 @@ def anlik(g,asof,t):
         r=rev[e]; prev=next((rev[k] for k in rev if 350<=(SF.D(e)-SF.D(k)).days<=380),np.nan)
         o=near(oi,e); d_=near(da,e); oc=near(ocf,e); cp=near(cap,e)
         rows.append(dict(q=e[:7],rev=r,yoy=(r/prev-1)*100 if prev and pd.notna(prev) and prev>0 else np.nan,gm=near(gp,e)/r*100 if r else np.nan,
-                         om=o/r*100 if r and pd.notna(o) else np.nan,ni=near(ni,e),fcf=oc-(cp if pd.notna(cp) else 0) if pd.notna(oc) else np.nan,ebitda=o+d_ if pd.notna(o) and pd.notna(d_) else np.nan))
+                         om=o/r*100 if r and pd.notna(o) else np.nan,ni=near(ni,e),fcf=oc-cp if pd.notna(oc) and pd.notna(cp) else np.nan,ebitda=o+d_ if pd.notna(o) and pd.notna(d_) else np.nan))
     Q=pd.DataFrame(rows)
     wd=SF.quarterly(F(WD,'shares'),derive=False); sh=np.nan; sh4=np.nan
     if wd:

@@ -97,5 +97,37 @@ class SatisMuhasebesi(unittest.TestCase):
         self.assertEqual(Decimal(H['pozisyon'][0]['satislar'][0]['maliyet']), Decimal('0.24'))
 
 
+class OdakRisk(unittest.TestCase):
+    """Denetim A02: odaklı hesap SPY 200 altında ve 50 günlüğün üstünde yarım risk (%1) almalı."""
+    TR = {'aylik': {'long': [dict(t='XYZ', risk_orani='0.01', yarim_risk=True)]}}
+
+    def test_secilen_kurulumun_orani(self):
+        self.assertEqual(paper.odak_risk('XYZ', self.TR, {}, {}), Decimal('0.01'))
+
+    def test_kurulum_yoksa_kural_ozeti(self):
+        self.assertEqual(paper.odak_risk('ABC', {}, {'risk_alt': '0.01'}, {'yarim': True}), Decimal('0.01'))
+
+    def test_normal_piyasa_tam_risk(self):
+        TR = {'aylik': {'long': [dict(t='XYZ', risk_orani='0.02', yarim_risk=False)]}}
+        self.assertEqual(paper.odak_risk('XYZ', TR, {'risk_alt': '0.01'}, {'yarim': False}), Decimal('0.02'))
+
+    def test_gecersiz_oran_ust_sinira_takilir(self):
+        TR = {'aylik': {'long': [dict(t='XYZ', risk_orani='0.5')]}}
+        self.assertEqual(paper.odak_risk('XYZ', TR, {}, {}), Decimal('0.02'))
+
+    def test_yarim_riskte_adet_yarisi(self):
+        k = kayit(w='aylik', odak=True, yeni_tetik=True, giris=100.0, stop=90.0)
+        H1 = paper.bos_hesap(); H2 = paper.bos_hesap()
+        paper.al(H1, k, '2026-12-19', Decimal('0.02'), paper.OD['maks_pay'])
+        paper.al(H2, k, '2026-12-19', paper.odak_risk('XYZ', self.TR, {}, {}), paper.OD['maks_pay'])
+        self.assertEqual(H1['pozisyon'][0]['adet'], 200)    # 100.000 × %2 / 10
+        self.assertEqual(H2['pozisyon'][0]['adet'], 100)    # yarım risk
+
+    def test_atlanan_tekrar_yazilmaz(self):
+        H = paper.bos_hesap()
+        paper.atla(H, '-', '2026-12-19', 'x'); paper.atla(H, '-', '2026-12-19', 'x')
+        self.assertEqual(len(H['atlanan']), 1)
+
+
 if __name__ == '__main__':
     unittest.main()

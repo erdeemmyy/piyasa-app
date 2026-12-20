@@ -186,6 +186,14 @@ def kurulum_canli(kay, B):
 
 
 # ---------- 3) son dönem yeniden sınama ----------
+def secim(Y, N, col='hacim'):
+    """Canlıdaki gibi her gün hacim sırasında ilk N kurulum. Sonucu (R) boş olanlar da sıraya girer; boşlar sonradan atılır (denetim A01)."""
+    if not len(Y):
+        return Y
+    r = Y.groupby('gun')[col].rank(ascending=False, method='first')
+    return Y[r <= N]
+
+
 def yeniden_sinama(CUT, B):
     try:
         D = pd.read_pickle(VERI)
@@ -232,13 +240,15 @@ def yeniden_sinama(CUT, B):
     L = L.sort_values(['t', 'gun', 'o']).drop_duplicates(['t', 'gun'])
     L = L[(L.u200 == True) | (L.u50 == True)]
     L = L[L.gun >= pd.Timestamp(CUT) - pd.Timedelta(days=YAKIN_GUN)]
-    def top(Y, col, N):
-        r = Y.groupby('gun')[col].rank(ascending=False, method='first'); return Y[r <= N]
     out = dict(durum='tamam', donem=[str(L.gun.min().date()) if len(L) else None, str(L.gun.max().date()) if len(L) else None], toplam_kurulum=int(len(X)))
-    for ad, Y, col, bek in (('haftalik_tum', L.dropna(subset=['R10']), 'R10', B['haftalik']['tum']),
-                            ('haftalik_ilk3', top(L.dropna(subset=['R10']), 'hacim', 3), 'R10', B['haftalik']['ilk3']),
-                            ('aylik_odak', top(L.dropna(subset=['R60']), 'hacim', 1), 'R60', B['aylik']['odak'])):
+    # Seçim (hacim sırası) önce, sonucu henüz belli olmayanlar (R boş) SONRA atılır: önce atılırsa yerine yedek aday girer (denetim A01).
+    for ad, Y, col, bek in (('haftalik_tum', L, 'R10', B['haftalik']['tum']),
+                            ('haftalik_ilk3', secim(L, 3), 'R10', B['haftalik']['ilk3']),
+                            ('aylik_odak', secim(L, 1), 'R60', B['aylik']['odak'])):
+        bekleyen = int(Y[col].isna().sum())
+        Y = Y.dropna(subset=[col])
         o = ozet_R(list(Y[col].astype(float)))
+        o['sonucu_bekleyen'] = bekleyen
         o.update(bek_ort_R=bek['ort_R'], bek_kazanan=bek['kazanan'])
         pen = (B.get('pencere_6ay') or {}).get(ad) or []
         # tarihsel 6 aylık pencerelerin kaçta kaçı bugünkünden kötü (işlemler zamanda kümelendiği için iid p yerine bu kullanılır)
@@ -338,7 +348,7 @@ def mesaj_haftalik(K, Y, U, S, sb, CUT):
     if Y.get('durum') == 'tamam':
         for ad, et in (('haftalik_tum', '2 haftalık tüm AL'), ('haftalik_ilk3', '2 haftalık ilk 3'), ('aylik_odak', '2 aylık odaklı')):
             o = Y[ad]
-            s.append(f"- {et}: {o['n']} işlem, ort {f(o['ort_R'])}R (uzun dönem {f(o['bek_ort_R'])}R), kazanan %{f(None if o['kazanan'] is None else 100*o['kazanan'],0)}"
+            s.append(f"- {et}: {o['n']} işlem" + (f" (+{o['sonucu_bekleyen']} sonucu bekleyen)" if o.get('sonucu_bekleyen') else '') + f", ort {f(o['ort_R'])}R (uzun dönem {f(o['bek_ort_R'])}R), kazanan %{f(None if o['kazanan'] is None else 100*o['kazanan'],0)}"
                      + (f"; 1993'ten beri daha kötü 6 aylık dönem oranı %{f(100*o['yuzdelik'],0)}" if o.get('yuzdelik') is not None else ''))
     else:
         s.append('- yapılamadı: ' + str(Y.get('durum')))

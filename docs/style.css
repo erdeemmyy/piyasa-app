@@ -181,7 +181,7 @@ input,select,textarea{font-size:16px!important}
 .tkw{font-size:12.5px;line-height:1.45;color:var(--mute);margin-top:6px}
 .tkw.full{flex-basis:100%;padding-left:44px}
 
-#mkbar{display:flex;gap:6px;padding:8px 12px 0;max-width:760px;margin:0 auto}#mkbar button{flex:1;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 12.5px var(--ui);letter-spacing:.3px}#mkbar button.on{background:var(--gold);color:#0B0B12;border-color:var(--gold)}.tag.pz{color:var(--b)}
+#mkbar{display:flex;gap:6px;padding:8px 12px 0;max-width:760px;margin:0 auto}#mkbar button{flex:1;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 12.5px var(--ui);letter-spacing:.3px}#mkbar button.on{background:var(--gold);color:var(--onacc);border-color:var(--gold)}.tag.pz{color:var(--b)}
 
 .dtb{position:sticky;top:var(--hh,56px);z-index:4;background:var(--bg);padding:8px 2px 8px;margin:6px -2px 2px}.dpane>.dsec:first-child{margin-top:8px}.dpane[hidden]{display:none}
 .dpane.sl{animation:sl .22s ease-out}.dpane.sr{animation:sr .22s ease-out}
@@ -436,7 +436,7 @@ header>.brand{min-width:0;flex:1 1 auto;overflow:hidden}header>.brand>div{min-wi
 /* Kullanım kılavuzu */
 .mrow.kilgo i{font-style:normal;font-weight:700;color:var(--gold)}
 .mrow.kilgo.yeni{border-color:var(--gold)}
-.kyeni{font-style:normal;font-size:10.5px;font-weight:600;color:#fff;background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.kyeni,.mrow em.kyeni{font-style:normal;font-size:10.5px;font-weight:600;color:var(--onacc);background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 .kbol{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
 .kbol>summary{padding:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
 .kbol>summary::-webkit-details-marker{display:none}
@@ -473,3 +473,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(10px +
 .lv.lvk span:last-child{white-space:nowrap;flex-shrink:0}
 /* 19 Ara: grafikteki ortalama çizgilerinin adı (sol üst) */
 .malg{position:absolute;left:6px;top:4px;z-index:4;pointer-events:none;font:600 10.5px var(--ui);color:var(--muted,#8a94a6);background:color-mix(in srgb,var(--chartbg) 80%,transparent);padding:1px 5px;border-radius:4px}.malg i{display:inline-block;width:12px;height:2px;margin:0 4px 3px 0;vertical-align:middle;border-radius:1px}
+/* bayat veri uyarısı (veriBayat) */
+.bayat{border:1px solid var(--r);background:color-mix(in srgb,var(--r) 10%,transparent);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.bayat b{color:var(--r)}.bayat p{margin:4px 0 0;font-size:13.5px}
+#stamp.eski{color:var(--r)}

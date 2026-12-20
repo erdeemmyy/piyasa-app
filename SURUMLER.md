@@ -14,6 +14,23 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 231 · Seçili Pazar Rengi
+- Üstteki seçili pazar düğmesinin yazısı diğer seçili düğmelerle aynı renk: açık temada beyaz yazı mavi zeminde, koyu temada koyu yazı açık mavi zeminde (Tasarım f6eb322).
+
+## 230 · Okunur Rozet
+- Özet'teki Kullanım kılavuzu satırındaki "yeni/new" rozeti okunur: genel `.mrow em` kuralı rozetin rengini ve boyutunu eziyordu; yazı artık seçili düğme rengiyle aynı (Tasarım f157d01).
+
+## 229 · İngilizce Pazar Adları
+- İngilizce arayüzde üstteki pazar düğmeleri US · Crypto · BIST · All (kılavuzla aynı); pazar değişirken çıkan "yükleniyor" yazısı da çevrildi. Türkçede değişiklik yok. (Tasarım 3eb2ba9; 228 canlı kontrolünde bulundu)
+## 228 · Fincan ve Denetim
+erdem onayı: "Hepsi evet" (20 Ara 04:45 TR).
+- Fincan çiziminin son hâli: yatay bant, W ve V elenir; yay fiyata benzemeli ve dibe oturmalı, sağ kol son fiyatta biter; kulp ana yaya bağlı. 717 hissede 28 fincan. Evre yazısı ortalama çizgisinin altında. Yalnız çizim, analizden sonra görünür. (Teknik analiz e24804a, bd6d990, dd87ea0, 26ba626)
+- Kademe verisi yoksa karar yerine "VERİ YOK" (eskiden yanlış "AL (A1)"). Eski veri uyarısı: kırmızı bant; ABD kapanıştan 6, BIST 10, kripto 36 saat sonra; NYSE/BIST tatilleri dahil. Çanak-kulp elle çiziminde eğri sol kenardan taşmaz. (Tasarım 36d5fdc, 26d08ee, d249390, 4aa41f6)
+- İzleme seçimi sonucu bekleyen kayıtları sıradan atmaz; odaklı sanal hesap SPY 200 altında ve 50 üstündeyken yarım risk (canlı kuralla aynı); testler. (Algoritma sınama 35658bb, ChatGPT A01/A02)
+- Serbest nakit akışı (FCF): SEC yatırım harcaması etiketleri birlikte okunur (yazılım/diğer üretken varlık, petrol-gaz), eksikse boş bırakılır ve denetlenmiş Yahoo FCF kullanılır. 541 hissenin 83'ünde FCF değişir, 8'inde işaret döner; uzun vade listesi değişmez. İlk analizde SEC önbelleği yenilenir. (Motor ABD b8f5fb1)
+- İleri sınama: 2 haftalık "20 gün + hedef ×2" kuralı gece kâğıt üzerinde izlenir (ön kayıt issue #9); Sanal hesapta 4. kart "2 haftalık · 20 gün, hedef ×2 (ileri sınama)". Canlı AL-SAT kuralı değişmedi. (Algoritma sınama c8cd669; erdem: "Başlat")
+- Uzun vade seçimi: gelir büyümesi son 4 çeyrek (TTM), ivme = son çeyrek − TTM (eskiden ivme hep 0 çıkıyordu). (Uzun vade 10606f3)
+- Para planı tutar girişi dile göre okunur (İngilizcede "10,000" artık 10.000 $), kuruş korunur. (Portföy aracı abb87a1)
 ## 227 · Taze Davet Kodu
 - "Davet kodu geçersiz" hatası giderildi: yeni üretilen kod raw.githubusercontent önbelleği yüzünden ilk ~5 dakika görünmüyordu. Kod bulunamazsa ya da süresi dolmuş görünürse güncel owner.json GitHub API'den okunur (anahtarsız, yalnız kayıtta). (Üyelik 956cc03; erdem: "Davet kodu geçersiz diyor bug var çöz artık")
 ## 226 · Evre Etiketi

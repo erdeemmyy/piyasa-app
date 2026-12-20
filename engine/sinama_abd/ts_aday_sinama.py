@@ -31,6 +31,9 @@ DIP = ('temas',)
 dipmi = lambda r: r['durum'] == 'temas' or (r['tur'] in ('rsi', 'macd') and r['durum'] == 'oluşuyor')   # uyumsuzluk 'oluşuyor' = dipte
 
 
+YALNIZ_CANLI = os.environ.get('YALNIZ_CANLI') == '1'   # portfoy_faz.py: yalnız canlı havuz (hız için)
+
+
 def oyna10(k, dd, n=10):
     """kirilim_sinama.oyna(devam=True, tara=False) ile aynı; ayrıca çıkış tarihi ve risk payı."""
     i0 = dd.index.searchsorted(pd.Timestamp(k['gun']), side='right'); g = k['ref']; st = k['stop']; t1 = k['t1']; t2 = k['t2']; risk = abs(g - st) or 1e-9
@@ -127,6 +130,7 @@ def hisse(args):
                     gor.add(('c', r['ad'], a + r['gun']))
                     k = kayit(t, g, 'canlı:formasyon', 'canli', float(C[j]), float(r['alt']) - 0.1 * at[j], f, dd, hv(j), r.get('yuk'))
                     if k: out.append(k)
+            if YALNIZ_CANLI: continue
             # ---- TrendSpider tipi günlük adaylar
             B = F.dilim(A, a, j + 1)
             for r in gunluk_olay(B):
@@ -156,6 +160,7 @@ def hisse(args):
             if C[j] > C[j - 1] and dn and V[j] > max(dn) and C[j] > sma50[j] and C[j] > ema10[j] and C[j] >= 0.97 * H[j - 9:j + 1].max() and ema10[j] > ema10[j - 5]:
                 k = kayit(t, g, 'Cep pivotu', 'kendi', float(C[j]), float(L[j - 9:j + 1].min()) - 0.2 * at[j], f, dd, hv(j))
                 if k: out.append(k)
+        if YALNIZ_CANLI: return out
         # ---- haftalık adaylar (her haftanın son günü)
         AW = F.diziler_h(wk); wv = wk.Volume.rolling(20).mean().shift(1).to_numpy()
         for w in range(120, len(wk)):

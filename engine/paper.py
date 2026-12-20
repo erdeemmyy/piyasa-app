@@ -8,6 +8,7 @@ Kurallar (sınamalarla aynı):
 - Pencereler: 'haftalik' (2 haftalık, günlük mum 10 gün) ve 'aylik' (2 aylık, 40 gün). Her pencerenin kendi sanal hesabı vardır.
 - Seçim: o gün AL'ı gelen (takip kaydı yeni_tetik) kayıtlar, uygulamadaki liste sırasına (abd_liste.sira = kırılım hacmi) göre; günde en çok 3.
   Listede olmayan (Riskli, ETF) kayıtlar alınmaz.
+- Boyut (odaklı hesap): %2, SPY 200 altında ve 50 günlüğün üstünde %1 (canlı kuralın risk_orani'si; denetim A02, 19 Ara).
 - Boyut: her işlemde hesap değerinin %1'i riske edilir: adet = floor(risk tutarı / (giriş - stop)). Kaldıraç yok:
   bir işlem hesabın %25'inden büyük olamaz, toplam açık pozisyon nakdi aşamaz (nakit yetmezse işlem atlanır, nedeni yazılır).
 - Maliyet: her yön için işlem tutarının %0,1'i (sınamalardaki %0,2 gidiş-dönüş).
@@ -122,30 +123,55 @@ def hesap_degeri(H):
     return v
 
 
-def guncelle_odakli(P, kay, odak, CUT, spy=None):
+def odak_risk(sec, TR, odak, kk):
+    """Odaklı hesabın işlem başına risk oranı (Decimal), canlı kuralla aynı (abd_liste.kirilim_isaretle, denetim A02):
+    1) seçilen kurulumun summary'deki risk_orani'si (SPY 200 altında ve 50 günlüğün üstünde 2 aylıkta yarım: 0.01);
+    2) yoksa summary.kirilim_kurali.yarim ise summary.odak.risk_alt; 3) yoksa OD['risk'] (0.02). Geçersiz değer → bir sonrakine geçilir."""
+    for s_ in [x for k in ('long', 'risk') for x in (((TR or {}).get('aylik') or {}).get(k) or [])]:
+        if s_.get('t') == sec:
+            r = dec(s_.get('risk_orani'))
+            if r is not None and Decimal('0') < r <= OD['risk']:
+                return r
+    if (kk or {}).get('yarim'):
+        r = dec((odak or {}).get('risk_alt'))
+        if r is not None and Decimal('0') < r <= OD['risk']:
+            return r
+    return OD['risk']
+
+
+def guncelle_odakli(P, kay, odak, CUT, spy=None, TR=None, kk=None):
     """Odaklı kural hesabı: canlıdaki kuralın birebir aynısı (abd_liste.odak_isaretle, kol/motor-abd 4894a51).
     Kaynak 2 aylık liste; seçilen hisse summary.odak.secilen (SPY 200 üstünde, 3 işlem gününde bir seçim günü, hacim sırasında 1.).
     Sonuç takip.json'daki aynı kayıttan (odak kaydı: 60 gün, hedef x1,5, yarı satış yok). Boyut %2 risk, tek işlem en çok %50."""
     H = P['hesap'].setdefault('odakli', bos_hesap())
     takip_guncelle(H, kay, CUT)
     sec = (odak or {}).get('secilen')
+    durum = (kk or {}).get('durum')
     if not (odak or {}).get('acik'):
-        H['atlanan'].append(dict(id='-', t=CUT, neden='odaklı kural henüz yayında değil')); sec = None
+        atla(H, '-', CUT, 'odaklı kural henüz yayında değil'); sec = None
     elif not sec:
-        neden = ('SPY 200 günlük ortalamanın altında' if odak.get('spy200') is False else
+        neden = ('SPY 200 ve 50 günlük ortalamasının altında' if durum == 'kapali' else
+                 'SPY 200 günlük ortalamanın altında' if odak.get('spy200') is False and durum not in ('acik', 'normal') else
                  'seçim günü değil (sıradaki: %s)' % odak.get('sonraki_secim') if not odak.get('secim_gunu') else 'uygun kurulum yok')
-        H['atlanan'].append(dict(id='-', t=CUT, neden=neden))
+        atla(H, '-', CUT, neden)
     if sec:
         acik_id = {p['id'] for p in H['pozisyon']} | {c['id'] for c in H['kapanan']}
         aday = [k for k in kay if k['w'] == OD['kaynak'] and k['t'] == sec and k.get('odak') and k.get('side') == 'LONG' and not k.get('arsiv')
                 and k.get('yeni_tetik') and k.get('R') is None and anahtar(k) not in acik_id]
         if not aday and not any(i.split('|')[:2] == [OD['kaynak'], sec] for i in acik_id):
-            H['atlanan'].append(dict(id=sec, t=CUT, neden='seçilen hissenin takip kaydı bugün AL vermedi'))
+            atla(H, sec, CUT, 'seçilen hissenin takip kaydı bugün AL vermedi')
+        risk = odak_risk(sec, TR, odak, kk)
         for k in aday[:OD['n']]:
-            al(H, k, CUT, OD['risk'], OD['maks_pay'])
+            al(H, k, CUT, risk, OD['maks_pay'])
     H['atlanan'] = H['atlanan'][-200:]
     deger = para(hesap_degeri(H))
     H['gunluk'] = [g_ for g_ in H['gunluk'] if g_['t'] != CUT] + [dict(t=CUT, deger=str(deger), acik=len(H['pozisyon']), spy=spy)]
+
+
+def atla(H, id_, t, neden):
+    """Atlanan kaydı; aynı gün aynı neden ikinci kez yazılmaz (gece + sabah çalışması)."""
+    if not any(a.get('id') == id_ and a.get('t') == t and a.get('neden') == neden for a in H['atlanan']):
+        H['atlanan'].append(dict(id=id_, t=t, neden=neden))
 
 
 def takip_guncelle(H, kay, CUT=None):
@@ -253,7 +279,7 @@ def guncelle(OUT, CUT, spy=None):
         deger = para(hesap_degeri(H))
         H['gunluk'] = [g_ for g_ in H['gunluk'] if g_['t'] != CUT] + [dict(t=CUT, deger=str(deger), acik=len(H['pozisyon']), spy=spy)]
     try:
-        guncelle_odakli(P, kay, odak, CUT, spy)
+        guncelle_odakli(P, kay, odak, CUT, spy, TR, S.get('kirilim_kurali') if isinstance(S.get('kirilim_kurali'), dict) else None)
     except Exception as e:   # odaklı hesabın hatası ana defterleri durdurmasın
         print('odaklı hesap güncellenemedi', type(e).__name__, e)
     yaz_atomik(DOSYA, P)
@@ -291,6 +317,23 @@ if __name__ == '__main__':
     except Exception as e:
         print('SPY okunamadı', type(e).__name__)
     P = guncelle(OUT, CUT, spy)
-    yaz_atomik(os.path.join(OUT, 'paper.json'), ozet(P))
-    for w, o in ozet(P)['pencere'].items():
+    OZ = ozet(P)
+    try:   # 4. hesap: 2 haftalık 20 gün + hedef ×2 ileri sınaması (erdem 20 Ara "Başlat"); hatası ana defterleri durdurmasın
+        import ileri_sinama
+        with open(TAKIP) as f:
+            _kay = json.load(f).get('kayit', [])
+        try:
+            with open(os.path.join(OUT, 'summary.json')) as f:
+                _TR = (json.load(f).get('trades') or {})
+        except (OSError, json.JSONDecodeError):
+            _TR = {}
+        _hp = P['hesap'].get('haftalik') or {}
+        _ids = [x['id'] for x in (_hp.get('pozisyon') or []) + (_hp.get('kapanan') or []) if str(x.get('alim_t', '')) >= ileri_sinama.BASLA]
+        _k = ileri_sinama.kart(ileri_sinama.guncelle(_kay, _TR, CUT, spy, _ids))
+        if _k:
+            OZ['pencere']['haftalik_20x2'] = _k
+    except Exception as e:
+        print('ileri sınama güncellenemedi', type(e).__name__, e)
+    yaz_atomik(os.path.join(OUT, 'paper.json'), OZ)
+    for w, o in OZ['pencere'].items():
         print(w, 'değer', o['deger'], 'getiri %', o['getiri_yuzde'], 'açık', len(o['acik']), 'kapanan', o['kapanan'])
