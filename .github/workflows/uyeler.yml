@@ -26,5 +26,7 @@ jobs:
           python engine/members.py
           if [ -n "$(git status --porcelain docs/members.jsonl docs/owner.json)" ]; then
             git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
-            git add docs/members.jsonl docs/owner.json && git commit -qm "Üye kayıtları" && (git pull -q --rebase && git push -q || true)
+            git add docs/members.jsonl docs/owner.json && git commit -qm "Üye kayıtları"
+            git pull -q --rebase
+            git push -q
           fi

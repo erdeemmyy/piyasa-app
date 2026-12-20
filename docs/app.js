@@ -1781,8 +1781,46 @@ const kodSahip=kh=>OWNER?.kullanilan?.[kh],kodOk=(h,kh,ts)=>!!(davetOn()&&kh&&(O
 const mSt=(h,dh,kh,ts)=>(OWNER?.ban||[]).includes(h)?'ban':(davetOn()&&kh&&kodSahip(kh)&&kodSahip(kh)!==h)?'kod':(davetOn()&&!bilinen(h)&&!kodOk(h,kh,ts))?'davetsiz':(OWNER?.onay&&!(OWNER?.ok||[]).includes(h)&&!kodOk(h,kh,ts))?'bekle':(dh&&OWNER?.tekCihaz&&OWNER?.cihaz?.[h]&&OWNER.cihaz[h]!==dh)?'cihaz':'ok';
 function pingOpen(me){const d=new Date().toISOString().slice(0,10);if(store.get('mPing','')===d)return;sendMember({type:'acilis',did:myDid(),name:me.name||'',email:me.email,ts:new Date().toISOString(),dev:(navigator.platform||'')+' · '+(navigator.language||'')}).then(ok=>{if(ok)store.set('mPing',d)})}
 function gateInfo(mode){const d=davetOn(),t=mode==='kayit'?(d?'Bu uygulamaya davet linkiyle girilir. Linke dokununca yalnız adını yazıp girersin. Linkin yoksa uygulama sahibinden iste; link 10 dakika geçerlidir.':'Adını yaz ve “Üye ol”a bas. Adını yalnız uygulama sahibi görür.')
-  :mode==='giris'?'Daha önce üye olduysan, yeni telefonda ya da uygulamayı yeniden kurduğunda e-postanla buradan girersin.':'Bu bölüm yalnız uygulamanın sahibi içindir.';
+  :mode==='giris'?'Yalnız eski e-posta üyeleri buradan girebilir. Adınla kaydolduysan yeni cihaz için yöneticiden yeni davet iste.':'Bu bölüm yalnız uygulamanın sahibi içindir.';
   return `<div class="card" style="margin:0 0 14px;padding:10px 12px"><div class="note" style="margin:0">${t}</div></div>`}
+function inviteCode(value){
+  let code=value.trim();
+  if(/^https?:\/\//i.test(code)){
+    try{code=new URL(code).searchParams.get('davet')||''}catch{return ''}
+  }
+  return code.toUpperCase().replace(/[^A-Z0-9]/g,'');
+}
+async function lookupInvite(code){
+  // Read current settings before deriving the code hash. Never use a cached miss as a verdict.
+  const base=GH+'/contents/docs/owner.json?ref=main&t=';
+  for(let i=0;i<2;i++){
+    if(i)await new Promise(resolve=>setTimeout(resolve,900));
+    try{
+      const response=await tfetch(base+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github+json'}},4500);
+      if(!response.ok){if([403,429].includes(response.status))break;continue}
+      const data=await response.json();
+      const config=data.encoding==='base64'?JSON.parse(atob(data.content)):data;
+      if(!config?.pk||!config.topic||!Array.isArray(config.kodlar))continue;
+      OWNER=config;store.set('ownerC',config);
+      const hash=await mHash('kod:'+code);
+      if(config.kodlar.includes(hash))return {hash};
+      if(i)return {error:'Kod güncel davet listesinde bulunamadı. En son gönderilen linki aç veya kodu kontrol et.'};
+    }catch{}
+  }
+  // Fallback for API outages. Only a matching entry can confirm a newly created code.
+  try{
+    const response=await tfetch(RAW+'owner.json?t='+Date.now(),{cache:'no-store'},4000);
+    if(response.ok){
+      const config=await response.json();
+      if(config?.pk&&config.topic&&Array.isArray(config.kodlar)){
+        OWNER=config;store.set('ownerC',config);
+        const hash=await mHash('kod:'+code);
+        if(config.kodlar.includes(hash))return {hash};
+      }
+    }
+  }catch{}
+  return {error:'Güncel davet listesine ulaşılamadı. Bağlantını kontrol edip tekrar dene.'};
+}
 async function gate(hizli){const g=$('#gate'),oc=store.get('ownerC',null);
   if(g.hidden&&!isOwner()&&!store.get('member',null)&&!store.get('ghtok','')&&!(oc&&oc.gate===false)){g.innerHTML=`<div class="in"><div class="logo">${$('#logo').innerHTML}</div><p class="note" style="text-align:center;margin-top:24px">Yükleniyor…</p></div>`;g.hidden=false}
   if(!(hizli&&OWNER))await loadOwner();
@@ -1797,20 +1835,22 @@ async function gate(hizli){const g=$('#gate'),oc=store.get('ownerC',null);
     g.hidden=false;const re=$('#g_re');if(re)re.onclick=()=>gate();$('#g_out').onclick=()=>{store.set('member',null);gate()};return}
   const mode=gate.mode||'kayit',dk=store.get('davetKod',''),em=`<label>E-posta</label><input id="g_e" type="email" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false">`,
     ios=/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches;
+  function clearInvite(){store.set('davetKod','');gate.mode='kayit';gate(1)}
   if(mode==='kayit'&&dk&&ios&&!gate.burada){
     g.innerHTML=`<div class="in"><div class="logo">${$('#logo').innerHTML}</div><h2 style="text-align:center">Davetin hazır</h2>
     <div class="card" style="padding:12px 14px"><div class="note" style="margin:0;line-height:1.6">iPhone'da uygulama ana ekrandan açılır:<br>1. Aşağıdaki kodu kopyala.<br>2. Safari'nin altındaki <b>Paylaş</b> düğmesine, sonra <b>Ana Ekrana Ekle</b>'ye dokun.<br>3. Ana ekrandaki <b>Key</b>'i aç, adını yaz ve kodu yapıştır.<br><small class="mt">Kod 10 dakika geçerli.</small></div></div>
     <div style="text-align:center;font-size:18px;letter-spacing:1px;margin:14px 0"><b>${esc(dk)}</b></div>
-    <button class="btn" id="g_cp">Kodu kopyala</button><button class="btn sec" id="g_burada">Safari'de devam et</button></div>`;
-    g.hidden=false;$('#g_cp').onclick=async()=>{try{await navigator.clipboard.writeText(dk);toast('Kod kopyalandı')}catch(e){toast('Kodu basılı tutup kopyala')}};$('#g_burada').onclick=()=>{gate.burada=1;gate(1)};return}
+    <button class="btn" id="g_cp">Kodu kopyala</button><button class="btn sec" id="g_burada">Safari'de devam et</button><button class="btn sec" id="g_clear">Daveti kaldır ve giriş seçeneklerini göster</button></div>`;
+    $('#g_clear').onclick=clearInvite;    g.hidden=false;$('#g_cp').onclick=async()=>{try{await navigator.clipboard.writeText(dk);toast('Kod kopyalandı')}catch(e){toast('Kodu basılı tutup kopyala')}};$('#g_burada').onclick=()=>{gate.burada=1;gate(1)};return}
   g.innerHTML=`<div class="in"><div class="logo">${$('#logo').innerHTML}</div><div class="tag2">ABD hisse senedi analizi · haftalık / aylık işlemler</div>${dk&&mode==='kayit'?'':gateInfo(mode)}
-  ${dk&&mode==='kayit'?`<h2 style="text-align:center;margin:4px 0 12px">Davetin hazır</h2>`:`<div class="seg"><button data-gm="kayit" class="${mode==='kayit'?'on':''}">Üye ol</button><button data-gm="giris" class="${mode==='giris'?'on':''}">Giriş yap</button><button data-gm="yonetici" class="${mode==='yonetici'?'on':''}">Yönetici</button></div>`}
+  ${dk&&mode==='kayit'?`<h2 style="text-align:center;margin:4px 0 12px">Davetin hazır</h2><button class="btn sec" id="g_clear">Daveti kaldır ve giriş seçeneklerini göster</button>`:`<div class="seg"><button data-gm="kayit" class="${mode==='kayit'?'on':''}">Üye ol</button><button data-gm="giris" class="${mode==='giris'?'on':''}">Giriş yap</button><button data-gm="yonetici" class="${mode==='yonetici'?'on':''}">Yönetici</button></div>`}
   ${mode==='kayit'?`<label>Ad soyad</label><input id="g_n" autocomplete="name" autocapitalize="words">${dk?`<input id="g_k" type="hidden" value="${esc(dk)}">`:davetOn()?`<label>Davet kodu</label><input id="g_k" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX">`:''}
   <div class="note">Yalnız adın sorulur; onu da yalnız uygulama sahibi görür.</div>`
   :mode==='giris'?`${em}<div class="note">Önceden e-postayla üye olduysan buradan girersin. Yeni üyeler davet linkiyle girer.</div>`
   :`<label>Yedek yönetici anahtarı</label><input id="g_sk" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Üyeliği başlatırken verilen anahtar"><div class="note" style="margin:0 0 8px">ya da</div><label>GitHub anahtarı (github_pat_…)</label><input id="g_tok" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…"><div class="note">Uygulamanın sahibi sensen buradan girersin; üyelik ekranı sana bir daha çıkmaz.</div>`}
   <div id="g_err" class="gerr"></div><button class="btn" id="g_go">${mode==='kayit'?(dk?'Gir':'Üye ol'):mode==='giris'?'Giriş yap':'Yönetici girişi'}</button><p class="note">Yatırım tavsiyesi değildir. Analizler eğitim ve bilgi amaçlıdır.</p></div>`;
   g.hidden=false;g.scrollTop=0;g.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{gate.mode=b.dataset.gm;gate(1)});
+  if($('#g_clear'))$('#g_clear').onclick=clearInvite;
   const err=m=>{const e=$('#g_err');e.textContent=m;e.style.display=m?'block':'none'};
   $('#g_go').onclick=async()=>{const v=id=>($('#'+id)?.value||'').trim(),btn=$('#g_go');err('');
     if(mode==='yonetici'){const sk=v('g_sk'),tok=v('g_tok');if(!sk&&!tok)return err('Yedek anahtarı ya da GitHub anahtarını yapıştır.');
@@ -1818,15 +1858,35 @@ async function gate(hizli){const g=$('#gate'),oc=store.get('ownerC',null);
       if(sk){if(typeof dsPub==='function'&&dsPub(sk)===OWNER.pk){store.set('ownerSK',sk);store.set('ownerPK',OWNER.pk);g.hidden=true;toast('Yönetici olarak giriş yapıldı');return}
         if(!tok){btn.disabled=false;btn.textContent='Yönetici girişi';return err('Bu yedek anahtar eşleşmedi. GitHub anahtarıyla dene.')}}
       store.set('ghtok',tok);try{await ownerCheck();store.set('ownerOK',true);g.hidden=true;toast('Yönetici olarak giriş yapıldı')}catch(e){btn.disabled=false;btn.textContent='Yönetici girişi';err('Giriş olmadı: '+e.message)}return}
+    if(btn.disabled)return;
+    const label=btn.textContent,controls=[...g.querySelectorAll('input,button')];
+    controls.forEach(x=>x.disabled=true);
+    try{
     let e;if(mode==='giris'){e=v('g_e').toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return err('Geçerli bir e-posta gir (ör. ad@gmail.com).')}
     else{if(v('g_n').length<3)return err('Adını ve soyadını yaz.');const a=new Uint8Array(12);crypto.getRandomValues(a);e='id:'+[...a].map(x=>x.toString(16).padStart(2,'0')).join('')}
-    let kh='';if(mode==='kayit'&&davetOn()){const kd=v('g_k').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!kd)return err('Davet kodunu yaz ya da davet linkine dokun.');await loadOwner();kh=await mHash('kod:'+kd);if(!(OWNER.kodlar||[]).includes(kh)||(!kodSahip(kh)&&kodBitti(kh)))await loadOwnerTaze();
-      if(!(OWNER.kodlar||[]).includes(kh))return err('Davet kodu geçersiz.');if(!kodSahip(kh)&&kodBitti(kh))return err('Bu davet linkinin süresi dolmuş. Yeni link iste.');if(kodSahip(kh))return err('Bu davet linki daha önce kullanılmış. Yeni link iste.')}
+    let kh='',kd='';
+    if(mode==='kayit'&&davetOn()){
+      kd=inviteCode(v('g_k'));
+      if(!kd)return err('Davet kodunu yaz ya da davet linkini yapıştır.');
+      btn.textContent='Davet kontrol ediliyor…';
+      const result=await lookupInvite(kd);
+      if(result.error)return err(result.error);
+      kh=result.hash;
+      if(!kodSahip(kh)&&kodBitti(kh))return err('Bu davet linkinin süresi dolmuş. Yeni link iste.');const attempt=store.get('inviteAttempt',null);
+      if(attempt?.kh===kh)e=attempt.email;
+      if(kodSahip(kh)&&kodSahip(kh)!==await mHash(e))return err('Bu davet linki daha önce kullanılmış. Yeni link iste.')}
     if(mode==='giris'&&davetOn()){await loadOwner();if(!bilinen(await mHash(e)))return err('Bu e-postayla kayıtlı üye yok. Davet linkinle gir.')}
     const rec={type:mode,did:myDid(),kod:kh||undefined,name:v('g_n'),email:e,ts:new Date().toISOString(),dev:(navigator.platform||'')+' · '+(navigator.language||'')};
-    btn.disabled=true;btn.textContent='Gönderiliyor…';const ok=await sendMember(rec);if(!ok)store.set('memberPending',rec);
-    if(kh)try{await tfetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:OWNER.topic,message:JSON.stringify(OWNER.kodKanit?.[kh]?{t:'kod',k:kh,p:await mHash('kanit:'+v('g_k').toUpperCase().replace(/[^A-Z0-9]/g,'')),h:await mHash(e)}:{t:'kod',c:v('g_k').toUpperCase().replace(/[^A-Z0-9]/g,''),h:await mHash(e)})})})}catch(x){}
-    store.set('member',{name:rec.name,email:rec.email,ts:rec.ts,kod:kh||(store.get('member',null)||{}).kod||''});store.set('mPing',rec.ts.slice(0,10));if(mode==='kayit')store.set('davetKod','');toast(rec.name?`Hoş geldin, ${rec.name.split(' ')[0]}`:'Hoş geldin');gate()}}
+    btn.textContent='Gönderiliyor…';
+    if(kh)store.set('inviteAttempt',{kh,email:e});
+    if(!await sendMember(rec))return err('Kayıt iletilemedi. Bağlantını kontrol edip tekrar dene.');
+    if(kh){const response=await tfetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:OWNER.topic,message:JSON.stringify(OWNER.kodKanit?.[kh]?{t:'kod',k:kh,p:await mHash('kanit:'+kd),h:await mHash(e)}:{t:'kod',c:kd,h:await mHash(e)})})});
+      if(!response.ok)return err('Davet bildirimi iletilemedi. Tekrar dene.');
+      store.set('inviteAttempt',null)}
+    store.set('member',{name:rec.name,email:rec.email,ts:rec.ts,kod:kh||(store.get('member',null)||{}).kod||''});store.set('mPing',rec.ts.slice(0,10));if(mode==='kayit')store.set('davetKod','');toast(rec.name?`Hoş geldin, ${rec.name.split(' ')[0]}`:'Hoş geldin');return gate(1)
+    }catch(error){err('İşlem tamamlanamadı. Bağlantını kontrol edip tekrar dene.')}
+    finally{controls.forEach(x=>x.disabled=false);btn.textContent=label}
+  }}
 async function ownerCheck(){if(!store.get('ghtok',''))throw new Error('GitHub anahtarı yok: Ayarlar > Gelişmiş > “Analizi şimdi çalıştır” kutusuna yapıştır');const r=await fetch(GH,{headers:ghH()});if(r.status===401)throw new Error('GitHub anahtarının süresi dolmuş ya da silinmiş (401). Yeni anahtarı Ayarlar > Gelişmiş > “Analizi şimdi çalıştır” kutusuna yapıştır');if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();if(!j.permissions?.admin)throw new Error('bu anahtar depo sahibine ait değil');return true}
 async function ownerInit(){try{await ownerCheck();const k=dsKeyPair(),a=new Uint8Array(10);crypto.getRandomValues(a);
   const o={pk:k.pk,topic:'ds-uye-'+[...a].map(b=>(b%36).toString(36)).join(''),created:new Date().toISOString()};
@@ -1857,7 +1917,7 @@ function kodListHTML(){const now=new Date().toISOString(),son=x=>OWNER?.kodSon?.
   const ad=h=>{const m=(MEMBERS||[]).find(x=>x.h===h);return m?(m.name||m.email):'bir üye'},A=K.filter(x=>!kodSahip(x.h)).reverse(),U=K.filter(x=>kodSahip(x.h)).reverse();
   const dk=x=>Math.max(1,Math.ceil((new Date(son(x))-Date.now())/60e3)),tf=x=>x?new Date(x).toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
   return `<details class="katla gel" data-katla="davetler" ${store.get('k_davetler',false)?'open':''}><summary><span>Davet linkleri</span><small>${A.length} aktif · ${U.length} kullanıldı</small></summary><div class="katla-ic">
-  ${A.length?A.map(x=>`<div class="lv"><span><b>${esc(x.k)}</b><br><small class="mt">${dk(x)} dk geçerli</small></span><span><button class="btn sec" style="display:inline-block;width:auto;margin:0;padding:4px 12px" data-kshare="${esc(x.k)}">Paylaş</button></span></div>`).join(''):'<div class="note">Aktif davet linki yok.</div>'}
+  ${A.length?A.map(x=>`<div class="lv"><span><b>${esc(x.k)}</b><br><small class="mt">${dk(x)} dk geçerli</small></span><span><button class="btn sec" style="display:inline-block;width:auto;margin:0;padding:4px 12px" data-kshare="${esc(x.k)}">Paylaş</button><button class="btn sec" style="margin:4px 0 0;padding:4px 8px" data-kcopy="${esc(x.k)}">Linki kopyala</button></span></div>`).join(''):'<div class="note">Aktif davet linki yok.</div>'}
   ${U.length?`<div class="note" style="margin-top:8px">Kullanılan davetler</div>`+U.slice(0,30).map(x=>`<div class="lv"><span>${esc(ad(kodSahip(x.h)))}</span><span><small class="mt">${tf(((MEMBERS||[]).find(m=>m.h===kodSahip(x.h))||{}).first||x.ts)}</small></span></div>`).join(''):''}
   <div class="note">Süresi dolan kullanılmamış linkler kendiliğinden silinir. Liste yalnız bu telefonda görünür.</div></div></details>`}
 function membersHTML(){if(!hasSK())return `<div class="note">Üyeliği başlatmak ya da üye listesini görmek için GitHub anahtarın (depo sahibi; <b>Contents: Read and write</b> yetkisi) aşağıdaki “Analizi şimdi çalıştır” alanında kayıtlı olmalı.</div>
@@ -1881,7 +1941,8 @@ function bindOwner(){const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};const
   const od=$('#odavet');if(od)od.onchange=async()=>{const v=od.checked;try{await ownerSave(o=>{o.davet=v;return o},'Davet kodu '+(v?'açık':'kapalı'));toast(v?'Kayıt için davet kodu gerekli':'Davet kodu kapatıldı');render(true)}catch(e){od.checked=!v;toast(e.message)}};
   on('okod',async()=>{const A='ABCDEFGHJKLMNPRSTUVYZ23456789';let raw='';while(raw.length<16){const a=new Uint8Array(32);crypto.getRandomValues(a);for(const x of a)if(x<232&&raw.length<16)raw+=A[x%29]}const k=raw.match(/.{4}/g).join('-');
     try{const kh=await mHash('kod:'+raw),kk=await mHash('kk:'+await mHash('kanit:'+raw));await ownerSave(o=>{const sn=new Date(Date.now()-3600e3).toISOString();o.kodKanit={...(o.kodKanit||{}),[kh]:kk};o.kodlar=[...new Set([...(o.kodlar||[]).filter(x=>(o.kullanilan||{})[x]||!(o.kodSon||{})[x]||o.kodSon[x]>sn),kh])];o.kodSon={...(o.kodSon||{}),[kh]:new Date(Date.now()+10*60e3).toISOString()};return o},'Davet kodu');store.set('kodlarim',[...store.get('kodlarim',[]),{k,h:kh,ts:new Date().toISOString(),son:new Date(Date.now()+10*60e3).toISOString()}]);store.set('k_davetler',true);render(true);toast('Davet linki hazır · 10 dakika geçerli · “Paylaş”a dokun')}catch(e){toast(e.message)}});
-  document.querySelectorAll('[data-kshare]').forEach(b=>b.onclick=async()=>{const k=b.dataset.kshare,u=davetLink(k),t=davetMetni(k);try{if(navigator.share)await navigator.share({title:'Key daveti',text:t,url:u});else if(navigator.clipboard){await navigator.clipboard.writeText(t+'\n'+u);toast('Davet linki kopyalandı')}else{await navigator.clipboard.writeText(t);toast('Kopyalandı')}}catch(e){}});
+  document.querySelectorAll('[data-kshare]').forEach(b=>b.onclick=()=>shareInvite(b.dataset.kshare,false));
+  document.querySelectorAll('[data-kcopy]').forEach(b=>b.onclick=()=>shareInvite(b.dataset.kcopy,true));
   const ot=$('#otek');if(ot)ot.onchange=async()=>{const v=ot.checked;try{await ownerSave(o=>{o.tekCihaz=v;if(v){o.onay=true;const b=new Set(o.ban||[]);o.ok=[...new Set([...(o.ok||[]),...(MEMBERS||[]).map(m=>m.h).filter(h=>h&&!b.has(h))])];o.cihaz=o.cihaz||{};(MEMBERS||[]).forEach(m=>{if(m.h&&m.dh&&!o.cihaz[m.h])o.cihaz[m.h]=m.dh})}return o},'Tek telefon '+(v?'açık':'kapalı'));toast(v?'Üyelikler telefona bağlandı':'Tek telefon kapatıldı');render(true)}catch(e){ot.checked=!v;toast(e.message)}};
   document.querySelectorAll('[data-mact]').forEach(b=>b.onclick=async()=>{const h=b.dataset.mh,a=b.dataset.mact,dh=b.dataset.md;if(!h)return;b.disabled=true;
     try{await ownerSave(o=>{const add=k=>o[k]=[...new Set([...(o[k]||[]),h])],rm=k=>o[k]=(o[k]||[]).filter(x=>x!==h);if(a==='ban'){add('ban');rm('ok')}else{rm('ban');add('ok');if(dh&&(a==='tasi'||o.tekCihaz)){o.cihaz=o.cihaz||{};o.cihaz[h]=dh}}return o},'Üyelik listesi');toast(a==='ban'?'Erişim kaldırıldı':a==='tasi'?'Üyelik yeni telefona taşındı':'Onaylandı');render(true)}catch(e){b.disabled=false;toast(e.message)}});on('orestore',ownerRestore);on('mref',()=>{MEMBERS=null;render(true);loadMembers()});
@@ -1906,21 +1967,29 @@ if(window.bsNav)bsNav();if(view==='settings'||view==='detail'||view==='more')vie
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S){lastREST={};live();stampUp();quotePoll();if(key()){liveMarket();pfNewsPoll()}const age=Date.now()-new Date(S.built.replace('Z',':00Z'));if(age>2*3600e3)load()}});
 matchMedia('(prefers-color-scheme: light)').addEventListener?.('change',()=>{if(store.get('theme','dark')==='auto')applyTheme('auto')});
 const setHH=()=>document.documentElement.style.setProperty('--hh',$('#top').offsetHeight+'px');setHH();addEventListener('resize',setHH);addEventListener('load',setHH);
-function davetMetni(k){return `Key davetin hazır.
+function davetMetni(k){return `Key davetin
+${davetLink(k)}
 
-1) Linke dokun, adını yaz, “Gir”e bas. Link 10 dakika geçerli ve tek kişilik.
+Kod: ${k}
+Davet oluşturulduktan sonra 10 dakika geçerli ve tek kişilik.
 
-2) Ana ekrana ekle:
-• Android (Chrome): sağ üstteki ⋮ menüsü > “Ana ekrana ekle” ya da “Uygulamayı yükle”.
-• iPhone (Safari): alttaki Paylaş düğmesi > “Ana Ekrana Ekle”. Sonra ana ekrandaki Key'i aç; senden kod ister. Linki açtığında çıkan ekrandaki “Kodu kopyala” ile kopyaladığını yapıştır.
+iPhone kullanıyorsan linki Safari’de aç. Kodu kopyala, Paylaş menüsünden Ana Ekrana Ekle’yi seç. İlk kaydını ana ekrandaki Key’de adını ve kodu girerek yap.
 
-3) Canlı fiyat için kendi ücretsiz Finnhub anahtarını al (2 dakika):
-• finnhub.io/register adresinden e-postanla ücretsiz kaydol (e-postana doğrulama bağlantısı gelebilir).
-• Giriş yapınca açılan panelde görünen API anahtarını kopyala.
-• Key'de sağ üstteki ⚙ (Ayarlar) > Canlı fiyat > “Finnhub API anahtarı” kutusuna yapıştır.
-Anahtar olmadan da uygulama çalışır, yalnız fiyatlar son kapanıştan gelir.
-
-Davet kodun: ${k}`}
+Android’de linki Chrome’da aç ve adını yazıp Gir’e dokun. Kod sorulursa yukarıdaki kodu kullan.`}
+async function shareInvite(k,copyOnly){
+  const entry=store.get('kodlarim',[]).find(x=>x.k===k);
+  const expires=entry&&(OWNER?.kodSon?.[entry.h]||entry.son);
+  if(!entry||kodSahip(entry.h)||!(Date.parse(expires)>Date.now())){
+    toast('Davet artık geçerli değil. Yeni bir davet oluştur.');return
+  }
+  if(!copyOnly&&navigator.share){
+    try{await navigator.share({text:davetMetni(k)});return}
+    catch(e){if(e?.name==='AbortError')return}
+  }
+  const link=davetLink(k);
+  try{await navigator.clipboard.writeText(link);toast('Davet linki kopyalandı')}
+  catch{window.prompt('Davet linkini seçip kopyala',link)}
+}
 function davetLink(k){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('davet',k.replace(/[^A-Za-z0-9]/g,'').toUpperCase());return u.toString()}
 (()=>{try{const u=new URL(location.href),k=(u.searchParams.get('davet')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!k)return;
   store.set('davetKod',k.match(/.{1,4}/g).join('-'));if(!store.get('member',null)){gate.mode='kayit'}u.searchParams.delete('davet');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash)}catch(e){}})();
