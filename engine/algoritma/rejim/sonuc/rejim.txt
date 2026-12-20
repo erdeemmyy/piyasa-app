@@ -1,0 +1,62 @@
+Tabloyla 10/10 tutan varyant: 108 / 240 (10 gün tanımı belirlemeye yetmiyor; sonuçlar bu 108 varyantın dağılımı)
+Not: tablo 18 Ara'yı SPY +%1,05 gösteriyor, kapanış +%1,48 → tablo gün içinde alınmış; 7-17 Ara günlük yüzdeleri kapanışla aynı.
+
+'Üst üste 3 gün Rebound' sonrası (ertesi kapanışta giriş, gidiş-dönüş %0,2 maliyet), tutan varyantlar üzerinden: olay sayısı, ortalama getiri % (medyan varyant, en düşük-en yüksek), artıda kapanma %; karşılaştırma: tüm günler, aynı koşul (son 'bak' seansta Risk-off) günleri; wm = mevcut piyasa kuralının olay günündeki ağırlığı
+ seri     donem  h  varyant  olay_med  olay_min  olay_max  ort_med  ort_min  ort_max  arti_med  tum_ort  tum_arti  kos_ort_med       wm
+  QQQ 2000-2026  5      108      27.5        21        44     0.91    -0.15     1.48      70.0     0.22      57.0         0.06      NaN
+  QQQ 2000-2026 20      108      26.5        20        43     0.29    -0.31     0.77      57.0     0.86      62.0        -0.03      NaN
+  QQQ 2000-2026 60      108      26.5        20        43     0.74    -0.52     1.55      58.0     2.53      67.0         0.20      NaN
+  SPY 1994-2007  5      108       3.5         2        14    -1.88    -3.70    -0.58      29.0     0.22      57.0         0.06 0.466667
+  SPY 1994-2007 20      108       3.5         2        14     0.56    -1.57     4.09      71.0     0.83      63.0        -0.09 0.466667
+  SPY 1994-2007 60      108       3.5         2        14     2.03     0.29     2.57      54.0     2.46      67.0        -0.50 0.466667
+  SPY 2008-2026  5      108      14.0         9        23    -0.34    -0.73     0.34      60.0     0.24      60.0         0.33 0.813333
+  SPY 2008-2026 20      108      14.0         9        22     1.85     1.19     2.93      60.0     0.95      67.0         1.23 0.813333
+  SPY 2008-2026 60      108      14.0         9        22     3.61     2.85     4.61      67.0     2.95      74.0         2.82 0.813333
+^GSPC 1962-1989  5      108      15.0         9        41    -0.03    -0.11     0.12      54.0     0.14      55.0         0.04 0.644444
+^GSPC 1962-1989 20      108      15.0         9        41    -0.36    -0.40     0.31      55.0     0.55      58.0         0.33 0.644444
+^GSPC 1962-1989 60      108      15.0         9        41     4.57     2.68     5.04      80.0     1.64      61.0         1.35 0.644444
+^GSPC 1990-2007  5      108       5.5         3        16    -0.18    -1.19     0.24      63.0     0.18      56.0         0.12 0.520000
+^GSPC 1990-2007 20      108       5.5         3        16     0.13    -0.55     2.94      47.0     0.70      61.0         0.28 0.520000
+^GSPC 1990-2007 60      108       5.5         3        16     4.10     0.76     5.21      59.0     2.08      68.0         0.64 0.520000
+^GSPC 2008-2026  5      108      14.0        11        24    -0.33    -0.86     0.41      64.0     0.20      59.0         0.18 0.779850
+^GSPC 2008-2026 20      108      14.0        11        23     1.07     0.73     2.75      57.0     0.81      65.0         0.79 0.779850
+^GSPC 2008-2026 60      108      14.0        11        23     3.49     2.39     4.18      68.0     2.51      73.0         2.27 0.779850
+ ^NDX 1986-2007  5      108      20.0        15        35     1.56     0.62     1.81      67.0     0.32      56.0         0.26      NaN
+ ^NDX 1986-2007 20      108      20.0        15        35     1.27     0.11     2.31      56.0     1.25      60.0         0.91      NaN
+ ^NDX 1986-2007 60      108      20.0        15        35     8.52     5.24    11.24      71.0     3.75      66.0         3.25      NaN
+ ^NDX 2008-2026  5      108      14.0        12        25     0.34    -0.54     0.75      70.0     0.32      59.0         0.40      NaN
+ ^NDX 2008-2026 20      108      13.0        11        24     3.46     1.77     4.18      76.0     1.28      65.0         1.37      NaN
+ ^NDX 2008-2026 60      108      13.0        11        24     4.68     4.42     5.43      72.0     4.00      73.0         4.06      NaN
+
+Bugün (18 Ara gün içi, ilk tutan varyant (0, 0.02, 0.005, 3)): son 5 etiket ['R', 'R', 'B', 'B', 'B']; mevcut kural w = 1.00
+
+Kendi adaylarımız (olay = ilk gün, 20 seans ayrım; ertesi kapanış giriş, %0,2 maliyet):
+  ^GSPC 1962-1989 A1 üç gün üst üste ≥ +%1 (koşulsuz): olay 12; 20g ort %-0.25 (tüm günler %0.55), artı %58; 60g ort %4.05 (tüm %1.64), artı %83
+  ^GSPC 1990-2007 A1 üç gün üst üste ≥ +%1 (koşulsuz): olay 9; 20g ort %0.56 (tüm günler %0.70), artı %56; 60g ort %2.53 (tüm %2.08), artı %67
+  ^GSPC 2008-2026 A1 üç gün üst üste ≥ +%1 (koşulsuz): olay 15; 20g ort %2.58 (tüm günler %0.81), artı %64; 60g ort %3.66 (tüm %2.51), artı %64
+  ^GSPC 1962-1989 A2 10 günde ≥ +%8 itki, SMA200 altında: olay 9; 20g ort %0.48 (tüm günler %0.55), artı %44; 60g ort %5.99 (tüm %1.64), artı %78
+  ^GSPC 1990-2007 A2 10 günde ≥ +%8 itki, SMA200 altında: olay 7; 20g ort %0.51 (tüm günler %0.70), artı %57; 60g ort %5.86 (tüm %2.08), artı %71
+  ^GSPC 2008-2026 A2 10 günde ≥ +%8 itki, SMA200 altında: olay 9; 20g ort %5.08 (tüm günler %0.81), artı %89; 60g ort %9.91 (tüm %2.51), artı %89
+  ^GSPC 1962-1989 A3 SMA200 üstüne dönüş (60 gün içinde %5+ altındaydı): olay 15; 20g ort %2.02 (tüm günler %0.55), artı %73; 60g ort %4.01 (tüm %1.64), artı %73
+  ^GSPC 1990-2007 A3 SMA200 üstüne dönüş (60 gün içinde %5+ altındaydı): olay 7; 20g ort %1.59 (tüm günler %0.70), artı %57; 60g ort %5.20 (tüm %2.08), artı %57
+  ^GSPC 2008-2026 A3 SMA200 üstüne dönüş (60 gün içinde %5+ altındaydı): olay 19; 20g ort %0.84 (tüm günler %0.81), artı %61; 60g ort %3.87 (tüm %2.51), artı %72
+  ^GSPC 1990-2007 A4 VIX/VIX3M 1'in üstünden 0,9 altına (10 gün içinde): olay 1; 20g ort %2.46 (tüm günler %0.70), artı %100; 60g ort %-2.09 (tüm %2.08), artı %0
+  ^GSPC 2008-2026 A4 VIX/VIX3M 1'in üstünden 0,9 altına (10 gün içinde): olay 38; 20g ort %0.27 (tüm günler %0.81), artı %62; 60g ort %1.05 (tüm %2.51), artı %73
+  ^GSPC 1962-1989 A5 %10+ düşüşte 3 günün 2'sinde ≥ +%1: olay 45; 20g ort %0.60 (tüm günler %0.55), artı %56; 60g ort %2.84 (tüm %1.64), artı %62
+  ^GSPC 1990-2007 A5 %10+ düşüşte 3 günün 2'sinde ≥ +%1: olay 24; 20g ort %0.88 (tüm günler %0.70), artı %58; 60g ort %1.88 (tüm %2.08), artı %46
+  ^GSPC 2008-2026 A5 %10+ düşüşte 3 günün 2'sinde ≥ +%1: olay 30; 20g ort %0.24 (tüm günler %0.81), artı %67; 60g ort %2.89 (tüm %2.51), artı %67
+  SPY 1994-2007 A1 üç gün üst üste ≥ +%1 (koşulsuz): olay 10; 20g ort %3.00 (tüm günler %0.83), artı %90; 60g ort %4.97 (tüm %2.46), artı %90
+  SPY 2008-2026 A1 üç gün üst üste ≥ +%1 (koşulsuz): olay 14; 20g ort %2.32 (tüm günler %0.95), artı %62; 60g ort %3.71 (tüm %2.95), artı %62
+  SPY 1994-2007 A2 10 günde ≥ +%8 itki, SMA200 altında: olay 7; 20g ort %0.56 (tüm günler %0.83), artı %71; 60g ort %4.42 (tüm %2.46), artı %71
+  SPY 2008-2026 A2 10 günde ≥ +%8 itki, SMA200 altında: olay 8; 20g ort %5.34 (tüm günler %0.95), artı %100; 60g ort %10.36 (tüm %2.95), artı %88
+  SPY 1994-2007 A3 SMA200 üstüne dönüş (60 gün içinde %5+ altındaydı): olay 6; 20g ort %0.43 (tüm günler %0.83), artı %50; 60g ort %3.98 (tüm %2.46), artı %50
+  SPY 2008-2026 A3 SMA200 üstüne dönüş (60 gün içinde %5+ altındaydı): olay 18; 20g ort %-0.88 (tüm günler %0.95), artı %59; 60g ort %2.27 (tüm %2.95), artı %65
+  SPY 1994-2007 A4 VIX/VIX3M 1'in üstünden 0,9 altına (10 gün içinde): olay 1; 20g ort %2.40 (tüm günler %0.83), artı %100; 60g ort %-1.68 (tüm %2.46), artı %0
+  SPY 2008-2026 A4 VIX/VIX3M 1'in üstünden 0,9 altına (10 gün içinde): olay 38; 20g ort %0.41 (tüm günler %0.95), artı %62; 60g ort %1.49 (tüm %2.95), artı %73
+  SPY 1994-2007 A5 %10+ düşüşte 3 günün 2'sinde ≥ +%1: olay 21; 20g ort %-0.19 (tüm günler %0.83), artı %52; 60g ort %1.20 (tüm %2.46), artı %43
+  SPY 2008-2026 A5 %10+ düşüşte 3 günün 2'sinde ≥ +%1: olay 26; 20g ort %0.17 (tüm günler %0.95), artı %62; 60g ort %2.43 (tüm %2.95), artı %69
+  QQQ 2000-2026 A1 üç gün üst üste ≥ +%1 (koşulsuz): olay 34; 20g ort %0.17 (tüm günler %0.86), artı %61; 60g ort %1.87 (tüm %2.53), artı %70
+  QQQ 2000-2026 A2 10 günde ≥ +%8 itki, SMA200 altında: olay 25; 20g ort %-0.71 (tüm günler %0.86), artı %48; 60g ort %-2.50 (tüm %2.53), artı %52
+  QQQ 2000-2026 A3 SMA200 üstüne dönüş (60 gün içinde %5+ altındaydı): olay 32; 20g ort %0.87 (tüm günler %0.86), artı %62; 60g ort %3.19 (tüm %2.53), artı %66
+  QQQ 2000-2026 A4 VIX/VIX3M 1'in üstünden 0,9 altına (10 gün içinde): olay 39; 20g ort %0.59 (tüm günler %0.86), artı %61; 60g ort %1.89 (tüm %2.53), artı %74
+  QQQ 2000-2026 A5 %10+ düşüşte 3 günün 2'sinde ≥ +%1: olay 74; 20g ort %-1.33 (tüm günler %0.86), artı %49; 60g ort %-1.60 (tüm %2.53), artı %51
