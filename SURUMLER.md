@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 237 · Önceden Kayıtlı Davet
+- Davet kaydı düzeltildi: ntfy.sh 16 Aralık'tan beri tarayıcıdan gelen kayıt isteklerini 403 ile reddediyordu, bu yüzden davetle kayıt "Kayıt iletilemedi" diyordu. Artık davetli, link oluşturulurken uygulama sahibinin telefonundan listeye önceden yazılır; linki 10 dakika içinde açan telefon ağa bir şey yazmadan, yalnız adını yazarak girer. Eski tür linkler "yeni davet linki iste" der.
+- Ayarlar > Üyeler'de isteğe bağlı "Kimi davet ediyorsun?" kutusu (ad sahibin anahtarıyla şifreli, yalnız sahip görür); members.py ntfy okuma hatasını loglar (Üyelik 3526aa7; 22 durumluk sınama geçti).
+
 ## 236 · Doğru Hesap
 - Portföy hesapları tek ortak yoldan (BigInt tamsayı ölçek, yarım sıfırdan uzağa yuvarlama): canlı fiyat yoksa son kapanış ve "⚠ son kapanış · güncel değil", toplamda uyarı; fiyat hiç yoksa "Fiyat yok"; SHORT yüzdesi giriş tutarına göre (100→80 = +%20); eski zaman damgalı fiyat yazılmaz; bildirim hesapları (alerts.py) Decimal (Portföy 6e2369a, ChatGPT denetim #19).
 - Basit Aldıklarım ve takip kartları aynı hesabı kullanır (Tasarım c424d52).
