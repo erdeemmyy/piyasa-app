@@ -202,7 +202,9 @@ def guncelle(TR, D, CUT, RES=None):
                         k.update(durum='bozuldu',neden=ned,cikis_t=CUT)
             except Exception as e: print('takip hatası',type(e).__name__)
         if k.get('durum') in BITTI and not k.get('kilit'): k['kilit']=True; k['bitti_t']=CUT
-        d_=k.get('durum'); k['yeni_tetik']=bool(k.get('giris_t') and k['giris_t']==k.get('son_t') and d_ not in BITTI)
+        d_=k.get('durum'); tt=bool(k.get('giris_t') and k['giris_t']==k.get('son_t') and d_ not in BITTI)
+        if tt and not k.get('tetik_cut'): k['tetik_cut']=k['acildi'] if k['giris_t']<k.get('acildi','') and k.get('yeni_tetik') else CUT   # 20 Ara: tetiğin ilk görüldüğü analiz günü (eski kayıtta açılış günü)
+        k['yeni_tetik']=tt and k.get('tetik_cut')==CUT   # 20 Ara: hafta sonu/tatilde yeni mum gelmeden AL ve bildirim tekrarlanmaz; ertesi analiz günü TUT
         k['tavsiye']='KAPANDI' if d_ in BITTI else 'BEKLE' if d_=='bekliyor' else 'AL' if k['yeni_tetik'] else 'TUT'
         k['guncellendi']=bool(k.get('devam_t') and k['devam_t']==k.get('son_t') and d_=='devam')   # bildirim: hedef aşıldı, stop yükseltildi
         if CUT>(k.get('bitis3') or k.get('bitis2') or k['bitis']) or (k.get('bitti_t') and CUT>k['bitti_t']): k['arsiv']=True
