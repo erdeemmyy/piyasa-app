@@ -82,3 +82,11 @@ Onay: erdem, 15 Ara 10:44 TR, "Evet, taslaktaki gibi kur". Öneri ve görsel pro
 - Para planı modları her piyasa görünümünde (Genel, ABD, BIST, kripto) aynı sayfa; ABD + BIST karışık önerebilir (erdem istisnası). Sayfa içi seçenek "Hangi borsadan hisse?": Karışık (veri seçer, varsayılan) · Yalnız ABD · Yalnız BIST (x.pzf). Dolar + Altın modunda uygulanmaz.
 - izgara.py secilenler bu filtreleri de kapsar (196 seçilebilir karışım, ~300 KB). Seçim kuralı değişince: python portfoy_araci/izgara.py --secim (ham sonuç /tmp'de varsa) ya da tam koşu.
 - Açık BIST modları kartı (…1eFNR9ByYBVZG9GV5GCk7K) bununla gereksiz: Yalnız BIST seçeneği aynı işi görür.
+
+## 20 Ara: denetim #8 (ChatGPT issue #8) düzeltmesi — yayın erdem onayını bekliyor, Koordinatör'e VERİLMEDİ
+- veri.py liste artık uzun vade üyelerinin hedefini taşıyor: `hedef` = summary longterm members `targets` ilk 2.
+- hisseSec: canlı fiyatı (fy) stop'un altına inmiş liste hissesi seçilmez, sonuçta "Stop seviyesinin altına inen X seçilmedi." notu çıkar (longterm.py bu hisseyi ancak bir sonraki analizde listeden atıyordu).
+- "Hisseleri Portföyüme ekle": ekleme anında stop altındaki hisse için LONG kaydı açılmaz, toast'ta "stop altında, eklenmedi: X". suggest() t1/t2 vermezse t1/t2 uzun vade hedefinden dolar (eskiden null).
+- Portföy kolu notu: kayıt biçimi aynı (t, side, kind, entry, qty, stop, t1, t2, zones, src, note, hit, srcStop, stop0, id); tek fark araçtan gelen uzun kayıtlarda t1/t2 artık boş değil → pfGuide H1/hedef satırları bu kayıtlarda da çalışır.
+- Sınama: unit.js, giris.js, t2, yeni stop.js (birim) ve t10.js (tarayıcı: stop üstü hisse seçilmedi, hesap sonrası fiyatı düşen hisse eklenmedi, t1/t2 dolu) geçti.
+- Düzeltme 2 (20 Ara, denetim): stopAlti artık `px <= stop` (ltStatus ile aynı; fiyat stopa eşitse STOP). Ekle düğmesinde suggest() farklı stop verirse o son stop da denetlenir. Sınır testi 69,99/70,00/70,01 (stop 70) → atla/atla/al. Ayrıca filter(stopAlti) dizin argümanını stop sanıyordu, s=>stopAlti(s) yapıldı.
