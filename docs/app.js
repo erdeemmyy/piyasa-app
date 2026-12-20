@@ -213,7 +213,9 @@ function levelsFor(t){const L=[];['gunluk','haftalik','aylik'].forEach(w=>Object
   const m=S.longterm.members.find(x=>x.t===t);if(m){m.zones.forEach((z,i)=>L.push([`Uzun vade A${i+1}`,z[0]]));L.push(['Uzun vade stop',m.stop])}return L}
 function alerts(t,a,b){if(!store.get('notifAll',false)||!S)return;const day=new Date().toDateString(),seen=store.get('seen',{});
   levelsFor(t).forEach(([lab,lv])=>{if((a-lv)*(b-lv)<0){const k=t+lab+day;if(seen[k])return;seen[k]=1;store.set('seen',seen);notify('Key alarmı',`${t}: ${lab} ${fmt(lv)} ${b>lv?'yukarı':'aşağı'} geçildi (şimdi ${fmt(b)})`,k)}})}
-function notify(title,msg,tag,u){title=tr(title);msg=tr(msg);toast(msg);if('Notification'in window&&Notification.permission==='granted'){try{navigator.serviceWorker?.getRegistration().then(g=>g?g.showNotification(title,{body:msg,icon:'icon-192.png',tag,data:{u:u||'./#bildirim'}}):new Notification(title,{body:msg}))}catch(e){}}}   // u: dokununca açılacak adres (#t=HİSSE&w=pencere | #bildirim)
+// Üyelik kapısı açıkken (üye olmamış kişi) hiçbir bildirim/baloncuk gösterilmez (Yayın Direktörü 20 Ara, 234)
+const kapiAcik=()=>{const g=document.getElementById('gate');return!!(g&&!g.hidden)};
+function notify(title,msg,tag,u){if(kapiAcik())return;title=tr(title);msg=tr(msg);{const L=String(msg).split('\n');toast(L.slice(0,3).join('\n')+(L.length>3?'\n…':''));const te=$('#toast');if(te)te.style.whiteSpace='pre-line'}if('Notification'in window&&Notification.permission==='granted'){try{navigator.serviceWorker?.getRegistration().then(g=>g?g.showNotification(title,{body:msg,icon:'icon-192.png',tag,data:{u:u||'./#bildirim'}}):new Notification(title,{body:msg}))}catch(e){}}}   // u: dokununca açılacak adres (#t=HİSSE&w=pencere | #bildirim)
 // ---------- satırlar ----------
 // Özet için kısa satır (erdem 13.12: Özet kısalsın): hisse, pencere, karar, fiyat ve hedeflerin girişe göre yüzdesi; dokununca kurulum açılır
 // En iyi kurulumlar satırı: hissenin her vadedeki durumu (2 hafta / 2 ay / uzun vade), listede yoksa "—"
@@ -1484,7 +1486,7 @@ function pfKp(x,v){if(!x.entry||v==null)return'';const k=(x.side==='SHORT'?1-v/x
 // - kırılım: summary.takip.tetiklenen (BEKLE → AL)
 // - hedefte devam: summary.takip.guncellenen (H2 aşıldı, ivme sürüyor: stop yükseltildi, takip uzadı; durum 'devam')
 // Her olay bir kez (aynı hisse + pencere + yön için 5 gün; devamda yeni stop seviyesi başına); liste boşsa bildirim yok.
-async function kirilimKontrol(){try{if(!store.get('kirilim',true)||!S)return;const TK=S.takip||{};
+async function kirilimKontrol(){try{if(!store.get('kirilim',true)||!S||kapiAcik())return;const TK=S.takip||{};   // kapı açıkken görülmüş sayılmaz; kapı kapanınca yeniden bakılır
   ahLoad();const T=(TK.tetiklenen||[]).map(k=>({w:k.w,t:k.t,side:k.side,giris:k.giris,stop:k.stop,t1:k.t1})).filter(k=>k.t&&k.giris!=null);
   const D=(TK.guncellenen||[]).filter(k=>k.t&&k.stop!=null);if(!T.length&&!D.length)return;
   const seen=store.get('kirSeen2',{}),now=Date.now();Object.keys(seen).forEach(k=>{if(now-seen[k]>5*864e5)delete seen[k]});
@@ -1498,7 +1500,8 @@ async function kirilimKontrol(){try{if(!store.get('kirilim',true)||!S)return;con
     else if(L.length)notify(`${WIN[w].t}: ${L.length} ${bL('kırılım','breakouts')}`,L.slice(0,6).map(sat).join('\n')+(L.length>6?`\n+${L.length-6} ${bL('daha · Bildirimler','more · Notifications')}`:''),'kir'+w,'./#bildirim');
     if(M.length===1)notify(`${pfAd(M[0].t)} · ${WIN[w].t}: ${bL('hedefte devam','running past target')}`,dsat(M[0]),'dev'+w+M[0].t,`./#t=${encodeURIComponent(M[0].t)}&w=${w}`);
     else if(M.length)notify(`${WIN[w].t}: ${M.length} ${bL('hedefte devam','running past target')}`,M.slice(0,6).map(dsat).join('\n'),'dev'+w,'./#bildirim')})}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)kirilimKontrol()});setInterval(()=>{if(!document.hidden)kirilimKontrol()},15*60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)kirilimKontrol()});
+{const g=document.getElementById('gate');if(g)new MutationObserver(()=>{if(g.hidden)setTimeout(kirilimKontrol,1500)}).observe(g,{attributes:true,attributeFilter:['hidden']})}setInterval(()=>{if(!document.hidden)kirilimKontrol()},15*60e3);
 // ---------- bildirimler sayfası ----------
 // Kırılımlar veriden türetilir (takip kayıtları + seans içi saatlik AL), böylece uygulama açılmasa da liste eksiksizdir;
 // portföy ve fiyat alarmları telefonda kaydedilir (bldLog). Satıra dokununca hissenin analiz sayfası açılır.
