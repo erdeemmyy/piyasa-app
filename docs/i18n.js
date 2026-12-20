@@ -94,7 +94,7 @@ const P=[/* Motor ABD yeni kırılım kuralı (19 Ara) */["AL bekliyor: SPY 200 
 ['altında: günlük kapanış da altında kalırsa listeden çıkar.','below: remove from the list if the daily close stays below.'],
 ['Kırılıma','To breakout'],['kaldı:','left:'],['üstü günlük kapanışta al, stop','buy on a daily close above, stop'],
 ['Düşüş kırılımına','To breakdown'],['var:','away:'],['altı kapanışta sat / alma.','sell / don’t buy on a close below.'],
-['Haftalık trend aşağı:','Weekly trend down:'],['üstü kapanış ve dip oluşumu olmadan alma.','don’t buy without a close above and a base forming.'],
+['Haftalık trend aşağı:','Weekly trend down:'],['Haftalık trend aşağı','Weekly trend down'],['Yön belirsiz.','Direction unclear.'],['Kademe yok.','No levels.'],['üstü kapanış ve dip oluşumu olmadan alma.','don’t buy without a close above and a base forming.'],
 ['Trend olumlu ama fiyat yukarıda:','Trend positive but price extended:'],['civarına geri çekilmede al.','buy on a pullback to that level.'],
 ['Trend olumlu ve fiyat A1 geri çekilme bölgesinde','Trend positive and price in the A1 pullback zone'],['Trend olumlu; geri çekilme bekle.','Trend positive; wait for a pullback.'],
 ['Fiyat stopun altında: long pozisyonu kapat, kurgu bozuldu.','Price below stop: close the long, setup invalidated.'],['Fiyat stopun üstünde: short pozisyonu kapat.','Price above stop: close the short.'],
