@@ -27,13 +27,20 @@ function bsBind(){const v=document.getElementById('view');if(!v)return;
   v.querySelectorAll('[data-bsk]').forEach(b=>b.onclick=e=>{e.stopPropagation();const[w,t]=b.dataset.bsk.split('|');bsKac(w,t)});
   v.querySelectorAll('[data-bsc]').forEach(b=>b.onclick=()=>b.classList.toggle('acik'))}
 // ---------- 1 · Bugünün ilk 3'ü ----------
-function bsPiyasa(){const R=S.regime;if(!R)return'';const q=price(BN(),R.qqq),c=q>R.s200?(q>R.s50?0:1):2,ad=[LN('Olumlu','Positive'),LN('Temkinli','Cautious'),LN('Olumsuz','Negative')][c],
-  m=[LN('Ana trend yukarı, kısa vade güçlü.','Main trend up, short term strong.'),LN('Ana trend yukarı, kısa vade zayıf.','Main trend up, short term weak.'),LN(BNA()+' 200 günlük ortalamanın altında.',BNA()+' is below its 200-day average.')][c];
+function bsPiyasa(){const R=S.regime;if(!R)return'';
+  // ABD/Genel: liste kuralı SPY'ye bakar (summary.kirilim_kurali.durum) → başlık da SPY'yi söyler. BIST/kripto: kendi endeksi (BN), SPY kuralı yok.
+  const kk=(MK==='abd'||MK==='genel')?kkDur():'';let c,m;
+  if(kk==='normal'){c=0;m=LN('SPY 200 günlük ortalamanın üstünde: AL var.','SPY is above its 200-day average: BUY on.')}
+  else if(kk==='acik'){c=1;m=LN('SPY 200 günlüğün altında, 50 günlüğün üstünde: AL var; 2 aylıkta yarım risk.','SPY is below its 200-day, above its 50-day: BUY on; half risk in 2-month.')}
+  else if(kk==='kapali'){c=2;m=LN('SPY 200 ve 50 günlüğün altında: AL bekliyor.','SPY is below its 200-day and 50-day: BUY waiting.')}
+  else{const q=price(BN(),R.qqq);c=q>R.s200?(q>R.s50?0:1):2;
+    m=[LN('Ana trend yukarı, kısa vade güçlü.','Main trend up, short term strong.'),LN('Ana trend yukarı, kısa vade zayıf.','Main trend up, short term weak.'),LN(BNA()+' 200 günlük ortalamanın altında.',BNA()+' is below its 200-day average.')][c]}
+  const ad=[LN('Olumlu','Positive'),LN('Temkinli','Cautious'),LN('Olumsuz','Negative')][c];
   return `<div class="bspy"><i style="background:${['var(--g)','var(--o)','var(--r)'][c]}"></i><div><b>${LN('Piyasa','Market')}: ${ad}</b><small>${m}</small></div></div>`}
 function bsListe(w){const d=(S.trades||{})[w]||{};return (d.long||[]).filter(s=>s.side!=='SHORT'&&!s.izleme)}
 function bsNok(s){if(s.risk_sev==null)return'';const n=Math.min(5,Math.max(1,(+s.risk_sev)+2)),c=['var(--g)','var(--o)','var(--r)','var(--r)'][s.risk_sev]||'var(--o)';
   return `<div class="bsrk"><small>${LN('Risk','Risk')}: ${esc(rkAd(s))}</small><span>${[1,2,3,4,5].map(i=>`<i style="${i<=n?'background:'+c:''}"></i>`).join('')}</span></div>`}
-function bsHome(){const w=BSW(),L=bsListe(w),ilk=L.slice(0,3),nR=(((S.trades||{})[w]||{}).risk||[]).length,op=(MK==='abd'||MK==='genel')&&TRG.includes('opsiyon');
+function bsHome(){const w=BSW(),L=bsListe(w),ilk=L.slice(0,3),nR=(((S.trades||{})[w]||{}).risk||[]).length,nI=((((S.trades||{})[w]||{}).long)||[]).filter(s=>s.side!=='SHORT'&&s.izleme).length,op=(MK==='abd'||MK==='genel')&&TRG.includes('opsiyon');
   const kart=(s,i)=>{const r=ALL[s.t]||s,p=price(s.t,s.close);return `<div class="bskart" data-tr="${w}|${esc(s.t)}|${s.side}"><div class="bsk1"><span class="bsno">${i+1}</span><div class="bsad"><b>${esc(s.t)}</b><small>${esc(r.name?r.name.split(' (')[0]:'')}${r.name?' · ':''}${bsF(p)}</small></div>${bsNok(s)}</div>
     <div class="bs3"><div><small>${LN('1. hedef','Target 1')}</small><b class="up">${bsP(kp(s,s.t1))}</b></div><div><small>${LN('Zarar kes','Stop loss')}</small><b class="dn">${bsP(kp(s,s.stop))}</b></div><div><small>${LN('Süre','Time')}</small><b>${bsSure(w)}</b></div></div>
     ${i===0?`<button class="btn bsbtn">${LN('Nasıl alırım?','How do I buy?')}</button>`:''}</div>`};
@@ -43,7 +50,7 @@ function bsHome(){const w=BSW(),L=bsListe(w),ilk=L.slice(0,3),nR=(((S.trades||{}
   <h2>${LN('Bugünün ilk 3’ü','Today’s top 3')}</h2>
   ${ilk.length?ilk.map(kart).join(''):`<div class="card bsyok">${LN('Bugün AL yok. Yeni AL gelince bildirim gelir.','No BUY today. You get a notification when a new BUY comes.')}</div>`}
   ${ilk.length?`<p class="note bsnot">${LN('Sıra: kırılım günü hacmi (sınandı). Sınamada her taramada ilk 3-5 hisse alındı.','Order: breakout-day volume (tested). In testing, the top 3-5 were bought at each scan.')}</p>`:''}
-  <p class="bslink"><a data-bsgo="${w}">${LN('Tüm liste','Full list')} (${L.length})</a> · <a data-bsgo="risk">${LN('Riskli','Risky')} (${nR})</a>${op?` · <a data-bsgo="opsiyon">${LN('Opsiyon','Options')} →</a>`:''}</p>`}
+  <p class="bslink"><a data-bsgo="${w}">${LN('Tüm liste','Full list')} (${L.length} ${LN('AL','BUY')}${nI?` · ${nI} ${LN('İZLEME','WATCH')}`:''})</a> · <a data-bsgo="risk">${LN('Riskli','Risky')} (${nR})</a>${op?` · <a data-bsgo="opsiyon">${LN('Opsiyon','Options')} →</a>`:''}</p>`}
 // ---------- 2 · Hisse sayfası: cetvel + 3 adım ----------
 function bsCetvel(s,p){const X=[s.stop,s.entry,s.t1,s.t2].filter(v=>v!=null),lo0=Math.min(...X),hi0=Math.max(...X),pd=(hi0-lo0)*0.04,lo=Math.min(lo0,Math.max(p,lo0-pd*2)),hi=Math.max(hi0,Math.min(p,hi0+pd*2)),k=v=>hi>lo?Math.min(100,Math.max(0,((v-lo)/(hi-lo))*100)):50,dis=p<lo?'◂ ':p>hi?'▸ ':'▲ ',
     n=(v,t,c)=>v==null?'':`<div class="bsnk" style="left:${k(v).toFixed(1)}%"><small>${t}</small><b style="color:${c}">${fmt(v)}</b></div>`;
