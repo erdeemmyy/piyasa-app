@@ -16,9 +16,9 @@ const kay=(sel,dy)=>async p=>{await p.evaluate(v=>go(v),'radar');await p.waitFor
 (async()=>{const w=await pw.webkit.launch(),ch=await pw.chromium.launch();const ip={...pw.devices['iPhone 13'],deviceScaleFactor:2};
  await sayfa(w,ip,'tr','radar_tel_ust',kay(null));
  await sayfa(w,ip,'tr','radar_tel_kart',zip('rd-guclu'));
- await sayfa(w,ip,'tr','radar_tel_yeni',zip('rd-yeni'));
+ await sayfa(w,ip,'tr','radar_tel_yeni',kay('[data-jump="rd-guclu"]',-900));
  await sayfa(w,ip,'en','radar_tel_en',zip('rd-guclu'));
  await sayfa(ch,{viewport:{width:1280,height:900},deviceScaleFactor:1},'tr','radar_masaustu',kay('#rd-guclu',70));
  await sayfa(w,ip,'tr','yuksek_potansiyel_tel',async p=>{await p.evaluate(()=>go('agresif'));await p.waitForTimeout(1500);await p.evaluate(()=>{const e=document.querySelector('[data-ag]'),v=document.getElementById('view');if(e)v.scrollTop+=e.getBoundingClientRect().top-v.getBoundingClientRect().top-70})});
  await w.close();await ch.close()})();
-// 1797732993
+// 1797733182
