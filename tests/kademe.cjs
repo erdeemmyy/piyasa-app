@@ -1,0 +1,22 @@
+// node tests/kademe.cjs
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const src=fs.readFileSync(require('node:path').join(__dirname,'../docs/app.js'),'utf8');
+const document={addEventListener(){}},ALL={AAPL:{close:100}},PF=()=>[{t:'AAPL',qty:4}],pzT=()=>'abd';
+const esc=String,fmt=String,DTN=String,mem={},store={get:(k,d)=>mem[k]??d,set:(k,v)=>mem[k]=v};
+const S={yon:{varliklar:[{dip_tepe:{dip:{olasilik_skoru:.1},tepe:{olasilik_skoru:.3}}}]}};
+const {kdCalc,kdPanel,kdUpdate,kdMarket}=eval('(()=>{'+src.slice(src.indexOf('function kdCalc('),src.indexOf('function dtStock('))+';return {kdCalc,kdPanel,kdUpdate,kdMarket}})()');
+const D={tarih:'2026-12-11',piyasa_poz:[.5],hisse:{AAPL:{dip:[.3],tepe:[.2],poz:[1]}}};
+assert.match(kdPanel('AAPL',D,D.hisse.AAPL),/value="4"/);
+assert.match(kdMarket(D),/data-t="AAPL"/);
+assert.equal(kdCalc(.5,1,2000,0,100).units,5);
+assert.equal(kdCalc(1,.5,2000,20,100).units,-5);
+assert.equal(kdCalc(1,.5,2000,10,100).units,0);
+assert.equal(kdCalc(.5,1,2000,9,100).units,1);
+assert.equal(kdCalc(.5,1,200,0,100).units,0);
+assert.equal(kdCalc(null,1,2000,0,100),null);
+assert.equal(kdCalc(.5,1,0,0,100),null);
+const out={},box={dataset:{m:'.5',h:'1',price:'100',kd:'AAPL'},querySelector:k=>k==='[data-kout]'?out:{value:k==='[data-budget]'?'2000,00':'4'}};
+kdUpdate(box,true);assert.match(out.textContent,/5 adet alım/);assert.equal(mem.kdBudget_AAPL,2000);
+S.yon.varliklar[0].dip_tepe.veri_tarihi='2026-12-10';
+assert.doesNotMatch(kdPanel('AAPL',D,D.hisse.AAPL),/data-kcalc/);
+console.log('Kademe OK');
