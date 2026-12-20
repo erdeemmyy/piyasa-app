@@ -40,7 +40,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Paketler
-        run: pip install -q yfinance pandas numpy requests
+        run: pip install -q -r engine/requirements.txt   # sürümler sabit (D05); kurulamazsa iş durur, analiz ve yayın olmaz
       - name: Analiz
         run: bash engine/run_all.sh
       - name: Temel veri önbelleğini kaydet

@@ -356,6 +356,18 @@ def dusus_yakalama(D, gun=504):
         out[t] = float(r[dn].fillna(0).sum() / tot)
     return out
 
+def _ttm_yoy(Q):
+    """Son 4 çeyrek gelir toplamının bir yıl önceki 4 çeyreğe göre % değişimi (çeyrek yoy'lardan geri hesap)."""
+    try:
+        q = Q.iloc[:4]
+        if len(q) < 4: return np.nan
+        rv = pd.to_numeric(q['rev'], errors='coerce'); yy = pd.to_numeric(q['yoy'], errors='coerce')
+        onc = rv / (1 + yy / 100)
+        if rv.isna().any() or onc.isna().any() or onc.sum() <= 0: return np.nan
+        return float((rv.sum() / onc.sum() - 1) * 100)
+    except Exception:
+        return np.nan
+
 def ozellik(R, F, D):
     """Her ABD hissesi için grup koşulları ve sayılar. {t: dict}"""
     tema = tema_evreni()
@@ -364,26 +376,28 @@ def ozellik(R, F, D):
     for t in T:
         r = R[t]; d = r['fd']; f = F.get(t) or {}; Q = f.get('Q')
         rev = _n(f.get('rev_ttm')); fcfm = _n(f.get('fcf_ttm')) / rev * 100 if rev and rev > 0 else np.nan
-        qyoy = gm = gm0 = np.nan
+        qyoy = gm = gm0 = ttm = np.nan
         if isinstance(Q, pd.DataFrame) and len(Q):
             qyoy = _n(Q.iloc[0].get('yoy')); gm = _n(Q.iloc[0].get('gm'))
             if len(Q) >= 5: gm0 = _n(Q.iloc[4].get('gm'))
+            ttm = _ttm_yoy(Q)
         Y = f.get('Y') or []; yoy_y = _n(Y[0].get('yoy')) if Y else np.nan
+        if ttm != ttm: ttm = yoy_y if yoy_y == yoy_y else _n(d.get('yoy'))   # yedek: yıllık, sonra çeyrek
         eq = _n(f.get('equity')); debt = _n(f.get('debt'))
-        rows[t] = dict(fs2=_n(r.get('fs2')), yoy=_n(d.get('yoy')), yoy_y=yoy_y, qyoy=qyoy, nm=_n(d.get('nm')), fcfm=fcfm, gm=gm, gm0=gm0,
+        rows[t] = dict(fs2=_n(r.get('fs2')), yoy=ttm, yoy_q=_n(d.get('yoy')), yoy_y=yoy_y, qyoy=qyoy, nm=_n(d.get('nm')), fcfm=fcfm, gm=gm, gm0=gm0,
                        netcash=_n(d.get('netcash')), de=debt / eq if eq and eq > 0 and debt == debt else np.nan, ps=_n(d.get('ps')), dc=dc.get(t, np.nan),
                        tema=t in tema, arastirma=t in secili, robot=t in robot)
     X = pd.DataFrame(rows).T.apply(pd.to_numeric, errors='coerce') if rows else pd.DataFrame()
     if X.empty: return {}
     X['ps_pct'] = X.ps.rank(pct=True, ascending=False); X['dc_pct'] = X.dc.rank(pct=True)
-    b = X.yoy
+    b = X.yoy   # son 4 çeyrek (TTM) gelir büyümesi; sınama defterindeki tanım (denetim #2, 19 Ara)
     X['kalite'] = (b >= 10) & (X.nm >= 10) & (X.fcfm >= 5) & ((X.netcash >= 0) | (X.de < 1))
     X['temel_saglam'] = (b >= 0) & (X.qyoy.fillna(b) >= 0) & ((X.gm - X.gm0).fillna(0) >= -3) & ((X.nm >= 0) | (X.fcfm >= 0))
     X['G1'] = (X.fs2 >= 70) & X.kalite & (X.dc_pct <= 0.5)
     X['G3'] = (X.ps_pct >= 0.7) & X.temel_saglam & (b >= 10)
     X['G5'] = X.robot.astype(bool)         # robotik yeri (tahmin)
     X['G2'] = X.arastirma.astype(bool)     # ileriye dönük tez (araştırma); geçmiş filtresi yok
-    X['ivme'] = X.qyoy - b
+    X['ivme'] = X.qyoy - b   # son çeyrek büyümesi − TTM büyümesi (eskiden ikisi de çeyrekti, hep 0'dı)
     X['G4'] = X.tema.astype(bool) & (X.ps_pct >= 0.5) & (X.qyoy >= 10)   # ucuz yenilikçi (SanDisk tipi)
     yz = X.index.map(yazilim).astype(bool)   # erdem 16 Ara: yazılım (siber güvenlik hariç) hiçbir gruba girmez
     for g in ('G1', 'G2', 'G3', 'G4', 'G5'): X[g] = X[g].astype(bool) & ~yz
@@ -413,7 +427,7 @@ def neden(t, o, r):
         if v:
             tez = ' '.join(re.split(r'(?<=[.!?])\s+', v[3])[:2]); risk = (v[5] or [''])[0]
             return f"{GRUP_AD['G2']}: {tez} {tahmin_metni(t)} Başlıca risk: {risk}. {GRUP_KANIT['G2']}"
-    if o.get('yoy') is not None: s.append(f"gelir büyümesi {_p(o['yoy'])}")
+    if o.get('yoy') is not None: s.append(f"son 4 çeyrek gelir büyümesi {_p(o['yoy'])}")
     if 'G4' in g and o.get('qyoy') is not None: s.append(f"son çeyrek büyümesi {_p(o['qyoy'])}")
     if o.get('nm') is not None: s.append(f"net marj {_p(o['nm'])}")
     if o.get('fcfm') is not None: s.append(f"serbest nakit marjı {_p(o['fcfm'])}")
@@ -438,7 +452,7 @@ def neden_en(t, o, cache):
             if c.get('tez_tr') != tez or not c.get('tez_en'): c['tez_tr'] = tez; c['tez_en'] = _ceviri(tez, 'tr', 'en')
             if c.get('risk_tr') != risk or not c.get('risk_en'): c['risk_tr'] = risk; c['risk_en'] = _ceviri(risk, 'tr', 'en')
             return (f"{GRUP_AD_EN['G2']}: {c.get('tez_en') or ''} {tahmin_metni(t, True)} Main risk: {c.get('risk_en') or '—'}. {GRUP_KANIT_EN['G2']}").replace('  ', ' ')
-    if o.get('yoy') is not None: s.append(f"revenue growth {_pe(o['yoy'])}")
+    if o.get('yoy') is not None: s.append(f"trailing 4-quarter revenue growth {_pe(o['yoy'])}")
     if 'G4' in g and o.get('qyoy') is not None: s.append(f"latest-quarter growth {_pe(o['qyoy'])}")
     if o.get('nm') is not None: s.append(f"net margin {_pe(o['nm'])}")
     if o.get('fcfm') is not None: s.append(f"free cash flow margin {_pe(o['fcfm'])}")

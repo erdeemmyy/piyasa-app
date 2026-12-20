@@ -53,14 +53,15 @@ function bsCetvel(s,p){const X=[s.stop,s.entry,s.t1,s.t2].filter(v=>v!=null),lo0
 function bsAlCumle(w,s,p){const tk=tkKay(s.t,w);
   if(tk&&tk.tavsiye==='AL')return LN(`Giriş bugün ${bsF(tk.giris??s.entry)}’dan tetiklendi.`,`Entry triggered today at ${bsF(tk.giris??s.entry)}.`);
   if(tk&&tk.tavsiye==='TUT')return LN(`Giriş ${tkG(tk.giris_t)} günü ${bsF(tk.giris??s.entry)}’dan oldu. Şimdi ${bsF(p)} (${bsP(kp(s,p))}).`,`Entry was on ${tkG(tk.giris_t)} at ${bsF(tk.giris??s.entry)}. Now ${bsF(p)} (${bsP(kp(s,p))}).`);
-  const [a]=tradeStatus(s,p);
+  const [a,why]=tradeStatus(s,p);
+  if(a==='İZLEME')return LN(`Bugün alma. ${why}`,`Don't buy today. ${why}`);
   if(a==='STOP'||a==='HEDEF 2'||/^H1/.test(a))return LN(`Alma: fiyat (${bsF(p)}) planın dışında.`,`Don't buy: price (${bsF(p)}) is outside the plan.`);
   if(s.pending||a==='BEKLE')return LN(`Günlük kapanış ${bsF(s.entry)} üstünde olursa al.`,`Buy if the daily close is above ${bsF(s.entry)}.`);
   return LN(`Bugün kapanışta, ${bsF(s.entry)} civarında.`,`Today at the close, around ${bsF(s.entry)}.`)}
 function bsDet(w,s){if(!BASIT()||!s)return;const v=document.getElementById('view');if(!v)return;const p=price(s.t,s.close),N=sureW(w,s),dv=!S.mkt;
   const adim=(n,c,t,m)=>`<div class="bsad2"><span class="bsno" style="background:${c}">${n}</span><div><b>${t}</b><p>${m}</p></div></div>`;
   const h=`<div id="bsd">${bsCetvel(s,p)}
-  ${adim(1,'var(--g)',LN('Al','Buy'),bsAlCumle(w,s,p))}
+  ${(iz=>adim(1,iz?'var(--mute)':'var(--g)',iz?LN('Bekle','Wait'):LN('Al','Buy'),bsAlCumle(w,s,p)))(!tkKay(s.t,w)&&s.izleme)}
   ${adim(2,'var(--r)',LN('Zarar kes','Stop loss'),LN(`Fiyat ${bsF(s.stop)} altına inerse elindekinin hepsini sat. En çok ${bsP(kp(s,s.stop))}.`,`If the price falls below ${bsF(s.stop)}, sell all of it. At most ${bsP(kp(s,s.stop))}.`))}
   ${adim(3,'var(--b)',LN('Kâr al','Take profit'),s.h1sat===false?LN(`${bsF(s.t1)}’da satma, tut (${bsP(kp(s,s.t1))}). Tamamını ${bsF(s.t2)}’da sat (${bsP(kp(s,s.t2))}); zarar kes yerinde kalır.`,`Don’t sell at ${bsF(s.t1)}, hold (${bsP(kp(s,s.t1))}). Sell all of it at ${bsF(s.t2)} (${bsP(kp(s,s.t2))}); the stop stays where it is.`):LN(`${bsF(s.t1)}’da yarısını sat (${bsP(kp(s,s.t1))}). Kalanı ${bsF(s.t2)}’da sat (${bsP(kp(s,s.t2))}); zarar kes yerinde kalır.${dv?' Yükseliş sürerse uygulama “Elinde tut · zarar kes yükseldi” der.':''}`,`Sell half at ${bsF(s.t1)} (${bsP(kp(s,s.t1))}). Sell the rest at ${bsF(s.t2)} (${bsP(kp(s,s.t2))}); the stop stays where it is.${dv?' If the rise continues, the app says “Hold · stop raised”.':''}`))}
   ${adim('⏱','var(--card2)',LN(`En çok ${N} iş günü`,`At most ${N} trading days`),LN(`${N} iş günü dolunca: zarardaysan sat; kârdaysan zarar kes alış fiyatına çekilir ve kısa bir süre daha tutulur.`,`When ${N} trading days are up: if at a loss, sell; if in profit, the stop moves to the buy price and it is held a little longer.`))}
@@ -72,13 +73,17 @@ function bsDet(w,s){if(!BASIT()||!s)return;const v=document.getElementById('view
   v.querySelectorAll('[data-bsk]').forEach(b=>b.onclick=()=>bsKac(w,s.t))}
 // ---------- 3 · Ne kadar alayım? ----------
 function bsKac(w,t){const s=Object.values(S.trades[w]||{}).flat().find(x=>x.t===t&&x.side!=='SHORT');if(!s)return;const o=document.createElement('div');o.className='bsmod';document.body.appendChild(o);
-  const kr=MK==='kripto',E=s.entry,risk=E-s.stop;let ad=0;
-  const sonuc=()=>{const para=num(store.get('bsPara',''))||0,yol=store.get('bsYol','esit'),sin=num(store.get('bsSinir',''))||0,
-      ham=yol==='esit'?(para/3)/E:(risk>0?sin/risk:0),tut=0,nf=x=>x.toLocaleString(LOC,{maximumFractionDigits:kr?4:0});ad=kr?Math.floor(ham*1e4)/1e4:Math.floor(ham);
-    const kay=ad*risk,kaz=ad/2*(s.t1-E)+ad/2*(s.t2-E);
-    o.querySelector('#bsres').innerHTML=ad>0?`<div class="card bssonuc">${yol==='esit'?`<div>${LN('Bu hisseye','For this stock')}: <b>~${bsF(para/3)}</b></div>`:''}<div class="bsadet">${nf(ad)} ${LN('adet','shares')} <small>(${bsF(ad*E)})</small></div>
-      <div>${LN('Zarar kes olursa','If the stop is hit')}: <b class="dn">−${bsF(kay)}</b>${para?` <small>(${LN('paranın '+bsP(kay/para*100).replace(/^[−+]/,'')+'’i',bsP(kay/para*100).replace(/^[−+]/,'')+' of your money')})</small>`:''}</div>
-      <div>${LN('1. ve 2. hedef gelirse','If targets 1 and 2 are hit')}: <b class="up">+${bsF(kaz)}</b></div></div>`:`<div class="card bsyok">${yol==='esit'?LN('Parayı yaz; adet hesaplanır.','Enter the amount; the share count is calculated.'):LN('Kayıp sınırını yaz; adet hesaplanır.','Enter your loss limit; the share count is calculated.')}</div>`;
+  // Para hesabı tamsayıyla: tutar ve fiyatlar 1/10000 birimde BigInt; adet aşağı yuvarlanır (kripto 4 basamak), gösterim için bölmeler yarı-çift (banker) yuvarlama
+  const kr=MK==='kripto',D4=10000n,b4=v=>{if(v==null||v==='')return null;let t=String(v).replace(/\s/g,'');if(typeof v==='number'){if(!isFinite(v))return null;t=v.toFixed(4)}else{if(t.includes('.')&&t.includes(','))t=t.replace(/\./g,'');t=t.replace(',','.')}if(!/^-?\d+(\.\d+)?$/.test(t))return null;const ng=t[0]==='-';if(ng)t=t.slice(1);const [a,f='']=t.split('.'),x=BigInt(a)*D4+BigInt((f+'0000').slice(0,4));return ng?-x:x},
+    bol=(a,b)=>{if(b===0n)return 0n;const ng=(a<0n)!==(b<0n),A=a<0n?-a:a,B=b<0n?-b:b;let q=A/B;const r=A%B;if(r*2n>B||(r*2n===B&&q%2n===1n))q+=1n;return ng?-q:q},n4=x=>Number(x)/1e4,
+    E=b4(s.entry),risk=E!=null&&b4(s.stop)!=null?E-b4(s.stop):null,T1=b4(s.t1),T2=b4(s.t2),yarim=!!s.yarim_risk;let ad=0;
+  const sonuc=()=>{const para=b4(store.get('bsPara',''))||0n,yol=store.get('bsYol','esit'),sin=b4(store.get('bsSinir',''))||0n,nf=x=>x.toLocaleString(LOC,{maximumFractionDigits:kr?4:0});
+    let sh4=0n;   // adet × 10000
+    if(E&&E>0n&&para>=0n&&sin>=0n){const ham4=yol==='esit'?(para/3n)*D4/E:(risk&&risk>0n?sin*D4/risk:0n);sh4=kr?ham4:(ham4/D4)*D4;if(yarim)sh4=kr?sh4/2n:(sh4/D4/2n)*D4}
+    ad=n4(sh4);const kay4=risk?bol(sh4*risk,D4):0n,kaz4=T1!=null&&T2!=null?(s.h1sat===false?bol(sh4*(T2-E),D4):bol(sh4*((T1-E)+(T2-E)),2n*D4)):0n,mal4=bol(sh4*E,D4),pay=para>0n?bol(kay4*D4*100n,para):null;
+    o.querySelector('#bsres').innerHTML=sh4>0n?`<div class="card bssonuc">${yol==='esit'?`<div>${LN('Bu hisseye','For this stock')}: <b>~${bsF(n4(para/3n))}</b></div>`:''}${yarim?`<div class="bsyar">${LN('Yarım risk: SPY 200 günlük ortalamanın altında, adet yarıya indirildi.','Half risk: SPY is below its 200-day average, the share count is halved.')}</div>`:''}<div class="bsadet">${nf(ad)} ${LN('adet','shares')} <small>(${bsF(n4(mal4))})</small></div>
+      <div>${LN('Zarar kes olursa','If the stop is hit')}: <b class="dn">−${bsF(n4(kay4))}</b>${pay!=null?` <small>(${LN('paranın '+bsP(n4(pay)).replace(/^[−+]/,'')+'’i',bsP(n4(pay)).replace(/^[−+]/,'')+' of your money')})</small>`:''}</div>
+      <div>${LN('1. ve 2. hedef gelirse','If targets 1 and 2 are hit')}: <b class="up">+${bsF(n4(kaz4))}</b></div></div>`:`<div class="card bsyok">${yol==='esit'?LN('Parayı yaz; adet hesaplanır.','Enter the amount; the share count is calculated.'):LN('Kayıp sınırını yaz; adet hesaplanır.','Enter your loss limit; the share count is calculated.')}</div>`;
     const al=o.querySelector('#bsal');al.hidden=!(ad>0);al.textContent=`${nf(ad)} ${LN('adet aldım','shares bought')}`};
   const ciz=()=>{const yol=store.get('bsYol','esit');
     o.innerHTML=`<div class="bsmi"><div class="bsmh"><div><b>${LN('Ne kadar alayım?','How much to buy?')}</b><small>${esc(t)} · ${bsF(price(t,s.close))}</small></div><button class="bsx" aria-label="${LN('Kapat','Close')}">×</button></div>

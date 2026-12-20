@@ -19,7 +19,7 @@ DA=['DepreciationDepletionAndAmortization','DepreciationAndAmortization','Deprec
 C1=['CashAndCashEquivalentsAtCarryingValue','CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents','CashAndCashEquivalents']; C2=['ShortTermInvestments','MarketableSecuritiesCurrent','AvailableForSaleSecuritiesDebtSecuritiesCurrent']
 D1=['LongTermDebtNoncurrent','LongTermDebt']; D2=['LongTermDebtCurrent','DebtCurrent']; EQ=['StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','Equity']
 WD=['WeightedAverageNumberOfDilutedSharesOutstanding']
-GEREK=set(REV+GP+OI+NI+OCF+CAP+DA+C1+C2+D1+D2+EQ+WD)
+GEREK=set(REV+GP+OI+NI+OCF+CAP+SF.CAP_OG+SF.CAP_DIGER+DA+C1+C2+D1+D2+EQ+WD)
 
 def sec_indir(T):
     fn=os.path.join(HERE,'sec_facts.pkl'); C=pickle.load(open(fn,'rb')) if os.path.exists(fn) else {}
@@ -48,7 +48,7 @@ def anlik(g,asof,t):
     if not rev: return None
     ends=sorted(rev,reverse=True)[:9]
     if (dt.date.fromisoformat(asof)-dt.date.fromisoformat(ends[0])).days>200: return None
-    gp=SF.quarterly(F(GP)); oi=SF.quarterly(F(OI)); ni=SF.quarterly(F(NI)); ocf=SF.quarterly(F(OCF)); cap=SF.quarterly(F(CAP)); da=SF.quarterly(F(DA))
+    gp=SF.quarterly(F(GP)); oi=SF.quarterly(F(OI)); ni=SF.quarterly(F(NI)); ocf=SF.quarterly(F(OCF)); cap=SF.capex(g,SF.quarterly); da=SF.quarterly(F(DA))
     def near(d,e):
         for k,v in d.items():
             if abs((SF.D(k)-SF.D(e)).days)<=10: return v
@@ -58,7 +58,7 @@ def anlik(g,asof,t):
         r=rev[e]; prev=next((rev[k] for k in rev if 350<=(SF.D(e)-SF.D(k)).days<=380),np.nan)
         o=near(oi,e); d_=near(da,e); oc=near(ocf,e); cp=near(cap,e)
         rows.append(dict(q=e[:7],rev=r,yoy=(r/prev-1)*100 if prev and pd.notna(prev) and prev>0 else np.nan,gm=near(gp,e)/r*100 if r else np.nan,
-                         om=o/r*100 if r and pd.notna(o) else np.nan,ni=near(ni,e),fcf=oc-(cp if pd.notna(cp) else 0) if pd.notna(oc) else np.nan,ebitda=o+d_ if pd.notna(o) and pd.notna(d_) else np.nan))
+                         om=o/r*100 if r and pd.notna(o) else np.nan,ni=near(ni,e),fcf=oc-cp if pd.notna(oc) and pd.notna(cp) else np.nan,ebitda=o+d_ if pd.notna(o) and pd.notna(d_) else np.nan))
     Q=pd.DataFrame(rows)
     wd=SF.quarterly(F(WD,'shares'),derive=False); sh=np.nan; sh4=np.nan
     if wd:
@@ -114,6 +114,14 @@ def hisse(args):
 
 # etken yönü: +1 yüksek iyi, -1 düşük iyi (değerleme oranları ve seyrelme)
 ETKEN={'fs':1,'yoy':1,'ivme':1,'om':1,'gm':1,'fcfm':1,'r40':1,'ps':-1,'evs':-1,'fcfy':1,'ey':1,'seyrelme':-1,'netnakit':1}
+def nw_t(x,lag):
+    """Newey-West (Bartlett) t değeri: ortalamanın sıfırdan farkı; çakışan getiriler (6/12 ay) için gecikme = ufuk − 1 (D04, Algoritma sınama 19 Ara)."""
+    x=np.asarray(x,float); x=x[np.isfinite(x)]; n=len(x)
+    if n<3: return None
+    e=x-x.mean(); v=(e@e)/n
+    for k in range(1,min(lag,n-1)+1): v+=2*(1-k/(lag+1))*(e[k:]@e[:-k])/n
+    return round(float(x.mean()/np.sqrt(v/n)),2) if v>0 else None
+
 def degerlendir(X,col,yon,hedef):
     ic=[]; ust=[]
     for d,g in X.groupby('tarih'):
@@ -124,7 +132,7 @@ def degerlendir(X,col,yon,hedef):
         ust.append(g[hedef][q>=0.8].mean()-g[hedef].mean())
     if not ic: return None
     ic=np.array(ic); ust=np.array(ust)
-    return dict(ic=round(float(ic.mean()),4),ic_t=round(float(ic.mean()/(ic.std(ddof=1)/np.sqrt(len(ic)))),2) if len(ic)>2 else None,ust20=round(float(np.nanmean(ust))*100,2),ay=len(ic))
+    return dict(ic=round(float(ic.mean()),4),ic_t=round(float(ic.mean()/(ic.std(ddof=1)/np.sqrt(len(ic)))),2) if len(ic)>2 else None,ic_t_nw=nw_t(ic,{'r6':5,'r12':11}.get(hedef,0)),ust20=round(float(np.nanmean(ust))*100,2),ay=len(ic))   # kararlarda ic_t_nw kullanılır (ic_t çakışmayı yok sayar, şişik)
 
 if __name__=='__main__':
     t0=time.time()

@@ -28,16 +28,24 @@ function metinAlt(t,hane){t=String(t).trim();if(!/^\d+(\.\d+)?$/.test(t))return 
 // sayı (JSON fiyat/kur) → alt birim; >0 değilse null
 function sayiAlt(x,hane){if(typeof x!=='number'||!isFinite(x)||x<=0)return null;let t=String(x);if(/e/i.test(t))t=x.toFixed(12);const v=metinAlt(t,hane);return v>0?v:null}
 // kullanıcı girişi ('500.000', '10.000,50', '1250.5') → alt birim (kuruş/cent). Boş/negatif/geçersiz → 0, çok büyük → -1.
-function girisAlt(s){s=String(s==null?'':s).trim();if(!s||/-/.test(s))return 0;s=s.replace(/[^\d,.]/g,'');
-  const c=s.lastIndexOf(','),d=s.lastIndexOf('.');
-  if(c>=0&&(d<c))s=s.replace(/\./g,'').replace(',','.');                       // 10.000,50 (TR)
-  else if(d>=0&&c<d&&/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');      // 500.000 (TR binlik)
-  else s=s.replace(/,/g,'');                                                      // 1,250.50 ya da 1250.5
-  if(!s)return 0;const v=metinAlt(s,2);if(v==null)return /^\d/.test(s)&&s.replace(/\..*/,'').length>13?-1:0;return v>0?v:0}
+// Dile göre okunur (19 Ara, denetim: EN'de "1,250" 1,25 okunuyordu; kutuya yazılan "10,000" yeniden okununca 10 oluyordu).
+// TR: nokta binlik, virgül ondalık (500.000 · 10.000,50 · 1250,5; tek nokta ve 3'lü grup değilse ondalık: 1250.5).
+// EN: virgül binlik, nokta ondalık (500,000 · 10,000.50 · 1250.5; tek virgül ve 3'lü grup değilse ondalık: 1250,5).
+// Kendi dilinde geçersizse (ör. TR'de 1,250.50) öteki dilin kuralı denenir; kendi dilinde geçerli olan (TR'de 1,250 = 1,25) değiştirilmez.
+// İkisinde de geçersiz (birden çok ondalık işareti, karışık gruplama) → 0; boş/negatif → 0; çok büyük → -1.
+function girisAlt(s,en){en=en==null?EN():en;const v=girisDil(s,en);return v===0&&/\d/.test(String(s||''))&&!/-/.test(String(s))?girisDil(s,!en):v}
+function girisDil(s,en){s=String(s==null?'':s).trim();if(!s||/-/.test(s))return 0;s=s.replace(/[^\d,.]/g,'');if(!s)return 0;
+  const B=en?',':'.',O=en?'.':',',bs=s.split(B).length-1,os=s.split(O).length-1,grup=new RegExp('^\\d{1,3}(\\'+B+'\\d{3})+$');
+  if(os>1)return 0;
+  if(os===1){const [t,k]=s.split(O);if(bs&&!grup.test(t))return 0;s=t.split(B).join('')+'.'+k}
+  else if(bs){if(grup.test(s))s=s.split(B).join('');else if(bs===1)s=s.replace(B,'.');else return 0}
+  const v=metinAlt(s,2);if(v==null)return /^\d/.test(s)&&s.replace(/\..*/,'').length>13?-1:0;return v>0?v:0}
 // pay bölüştürme: toplam T (alt birim), ağırlıklar {k: tamsayı}; artan kuruş en büyük ağırlıklıya. Toplam = T.
 function bolustur(T,W){const k=Object.keys(W).filter(a=>W[a]>0),S=k.reduce((s,a)=>s+W[a],0),o={};if(!T||!S){k.forEach(a=>o[a]=0);return o}
   const en=k.reduce((m,a)=>W[a]>W[m]?a:m,k[0]);let top=0;k.forEach(a=>{if(a!==en){o[a]=bolHE(BI(T)*BI(W[a]),S);top+=o[a]}});o[en]=T-top;return o}
 const altG=v=>v==null?null:v/100;   // yalnız ekranda göstermek için (nf)
+// giriş kutusuna geri yazılan tutar: kuruş varsa 2 hane, yoksa tam; girisAlt ile geri okununca aynı alt birimi verir
+const gAlt=v=>nf(v/100,v%100?2:0);
 
 // --- sorular ---
 const SURE=[['s1',L('1 yıldan az','Under 1 year'),20],['s2',L('1–3 yıl','1–3 years'),40],['s3',L('3–5 yıl','3–5 years'),60],['s4',L('5–10 yıl','5–10 years'),80],['s5',L('10+ yıl','10+ years'),100]];
@@ -110,7 +118,7 @@ const altSatir=(k,pb)=>[k.ad&&k.ad!==kod(k.t)&&k.ad!==k.t?es(k.ad):'',k.sek?sekA
 const chip=(on,attr,txt)=>`<button class="chip ${on?'on':''}" ${attr} style="margin:0 6px 6px 0">${txt}</button>`;
 const wrap=s=>`<div style="display:flex;flex-wrap:wrap">${s}</div>`;
 function soruHTML(x,pz){const pb=PB[pz];
-  return `<div class="card"><b>1 · ${L('Ne kadar para yatıracaksın?','How much will you invest?')}</b><input id="pa_m" inputmode="decimal" placeholder="${pz==='bist'?'100000':'10000'}" value="${paraAlt(x,pz)?nf(altG(paraAlt(x,pz)),0):''}" style="margin:8px 0 4px"><div class="note" style="margin:0">${L(`Tutar ${pb} cinsinden. Bu bilgi yalnız bu telefonda kalır.`,`Amount in ${pb}. Stays on this phone only.`)}</div></div>
+  return `<div class="card"><b>1 · ${L('Ne kadar para yatıracaksın?','How much will you invest?')}</b><input id="pa_m" inputmode="decimal" placeholder="${pz==='bist'?'100000':'10000'}" value="${paraAlt(x,pz)?gAlt(paraAlt(x,pz)):''}" style="margin:8px 0 4px"><div class="note" style="margin:0">${L(`Tutar ${pb} cinsinden. Bu bilgi yalnız bu telefonda kalır.`,`Amount in ${pb}. Stays on this phone only.`)}</div></div>
   <div class="card"><b>2 · ${L('Bu parayı ne kadar süre bekletebilirsin?','How long can you leave this money invested?')}</b><div style="margin-top:8px">${wrap(SURE.map(s=>chip(x.sure===s[0],`data-pas="${s[0]}"`,s[1])).join(''))}</div></div>
   <div class="card"><b>3 · ${L('Paran bir dönem en çok ne kadar düşerse satmadan beklersin?','What is the largest drop you would sit through without selling?')}</b><div style="margin-top:8px">${wrap(DUS.map(s=>chip(x.dus===s[0],`data-pad="${s[0]}"`,s[1])).join(''))}</div></div>
   <div class="card"><b>4 · ${L('Yıllık ne kadar getiri bekliyorsun?','What yearly return do you expect?')}</b><div style="margin-top:8px">${wrap(BEK.map(s=>chip(+x.bek===s[0],`data-pab="${s[0]}"`,s[1])).join(''))}</div></div>
@@ -147,6 +155,7 @@ function sonucHTML(x,pz){const o=hesap(x,pz);lastO=o;const P=PJ,pb=PB[pz],sv=(SU
   o.not.forEach(n=>h+=`<div class="note" style="color:var(--o)">${es(n)}</div>`);
   const k2=(P.profil||{}).kaldirac_2x;
   h+=`<div class="note">${L(`Yılda bir (Ocak) payları yeniden ${pay.map(([,v])=>'%'+nf(v,0)).join(' / ')} oranına getir. Hisseler Uzun vade listesinden; biri listeden çıkarsa sat, yerine listedeki sıradakini al. Kaldıraçlı (2x/3x) ETF eklenmez${k2?`: 2x S&P geçmişte ${yz(k2.en_buyuk_dusus,0)} düştü`:''}.`,`Once a year (January) bring the shares back to ${pay.map(([,v])=>nf(v,0)+'%').join(' / ')}. Stocks come from the long-term list; if one leaves the list, sell it and buy the next one. No leveraged (2x/3x) ETFs${k2?`: 2x S&P fell ${nf(-k2.en_buyuk_dusus,0)}% in the past`:''}.`)}</div>`;
+  h+=bostaHTML();
   if(new Date().getMonth()===0)h+=`<div class="card" style="border-color:var(--o)"><span style="color:var(--o)">${L('Ocak: yıllık dengeleme zamanı.','January: time for the yearly rebalance.')}</span></div>`;
   if(o.kalemler.some(k=>k.g==='hisse'&&k.nBin))h+=`<button class="btn" id="pa_ekle">${L('Hisseleri Portföyüme ekle','Add stocks to my portfolio')}</button>`;
   return h+`<p class="note" style="text-align:center">${L('Bu bir hesaptır, yatırım tavsiyesi değildir.','This is a calculation, not investment advice.')}</p>`}
@@ -171,7 +180,7 @@ const gp=(x,tl)=>{const c=tl2usd(tl);if((x.pb||'TL')==='USD'&&c!=null)return `${
 const gp2=(x,tl)=>{const c=tl2usd(tl);if(c==null)return '';return (x.pb||'TL')==='USD'?`${nf(altG(tl),0)} ₺`:`~${nf(altG(c),0)} $`};       // öteki birimde
 function tutarHTML(x){const pb=x.pb||'TL',v=altG(tutarAlt(x));
   return `<div class="card"><label class="note" style="display:block;margin:0">${L('Yatıracağın tutar · yalnız bu telefonda kalır','Amount · stays on this phone')}</label>
-  <div style="display:flex;gap:6px;align-items:center"><input id="pa_tl" inputmode="decimal" placeholder="${pb==='USD'?'10000':'500000'}" value="${v?nf(v,0):''}" style="margin:6px 0;flex:1"><div class="seg" style="margin:0;flex:0 0 96px">${['TL','USD'].map(c=>`<button data-papb="${c}" class="${pb===c?'on':''}">${c==='TL'?'₺':'$'}</button>`).join('')}</div></div>
+  <div style="display:flex;gap:6px;align-items:center"><input id="pa_tl" inputmode="decimal" placeholder="${pb==='USD'?'10000':'500000'}" value="${v?gAlt(tutarAlt(x)):''}" style="margin:6px 0;flex:1"><div class="seg" style="margin:0;flex:0 0 96px">${['TL','USD'].map(c=>`<button data-papb="${c}" class="${pb===c?'on':''}">${c==='TL'?'₺':'$'}</button>`).join('')}</div></div>
   ${v&&KUR()?`<div class="note" style="margin:0">${pb==='USD'?`= ${nf(altG(tutarTL(x)),0)} ₺`:`≈ ${nf(altG(tl2usd(tutarTL(x))),0)} $`} · 1 $ = ${nf(KUR()/10000,2)} ₺</div>`:''}
   <button class="btn" id="pa_tlhes" style="margin-top:6px">${L('Dağıt','Allocate')}</button></div>`}
 const USD=o=>o&&o.usd?o.usd:null;
@@ -292,9 +301,12 @@ function modSonucHTML(x){const P=PJ,M=P.modlar,[ad]=MODAD[x.mod]||[x.mod];
     h+=`</div>`});
   o.not.forEach(n=>h+=`<div class="note" style="color:var(--o)">${es(n)}</div>`);
   h+=`<div class="note">${L(`Yılda bir (Ocak) payları yeniden ${agr(w)} oranına getir. Hisseler Uzun vade listelerinden; biri listeden çıkarsa sat, yerine listedeki sıradakini al. Kaldıraçlı (2x/3x) ETF eklenmez.`,`Once a year (January) rebalance to ${agr(w)}. Stocks come from the long-term lists. No leveraged ETFs.`)}</div>`;
+  h+=bostaHTML();
   if(new Date().getMonth()===0)h+=`<div class="card" style="border-color:var(--o)"><span style="color:var(--o)">${L('Ocak: yıllık dengeleme zamanı.','January: time for the yearly rebalance.')}</span></div>`;
   if(o.kalemler.some(k=>(k.g==='abd'||k.g==='bist')&&k.nBin&&k.t&&k.t!=='IEF'))h+=`<button class="btn" id="pa_ekle">${L('Hisseleri Portföyüme ekle','Add stocks to my portfolio')}</button>`;
   return h+`<p class="note" style="text-align:center">${L('Bu bir hesaptır, yatırım tavsiyesi değildir.','This is a calculation, not investment advice.')}</p>`}
+// Boştaki işlem parası (erdem onayı 19 Ara 10:36 TR; Motor ABD sınaması 1993–2026, 2 aylık kural, kaba portföy hesabı: hazine bonosunda yıllık %29,8 → %30,7, en büyük düşüş −%26,3 → −%25,8).
+const bostaHTML=()=>`<div class="note">${L('İşlem için ayırıp boşta beklettiğin parayı para piyasası fonunda ya da hazine bonosunda tut (₺ için para piyasası fonu ya da mevduat). 1993–2026 sınamasında 2 aylık kurala yıllık yaklaşık 0,9 puan ekledi, en büyük düşüşü −%26,3’ten −%25,8’e indirdi.','Keep cash set aside for trades in a money market fund or T-bills (in ₺: a money market fund or deposit). In the 1993–2026 test it added about 0.9 points a year to the 2-month rule and cut the max drawdown from −26.3% to −25.8%.')}</div>`;
 let lastO=null;
 window.paHTML=function(){
   const a=pzlar();let h=`<h2>${L('Para planı','Money plan')} <small>${L('hesap telefonda yapılır','calculated on this phone')}</small></h2>`;

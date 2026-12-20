@@ -181,7 +181,7 @@ input,select,textarea{font-size:16px!important}
 .tkw{font-size:12.5px;line-height:1.45;color:var(--mute);margin-top:6px}
 .tkw.full{flex-basis:100%;padding-left:44px}
 
-#mkbar{display:flex;gap:6px;padding:8px 12px 0;max-width:760px;margin:0 auto}#mkbar button{flex:1;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 12.5px var(--ui);letter-spacing:.3px}#mkbar button.on{background:var(--gold);color:#0B0B12;border-color:var(--gold)}.tag.pz{color:var(--b)}
+#mkbar{display:flex;gap:6px;padding:8px 12px 0;max-width:760px;margin:0 auto}#mkbar button{flex:1;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:600 12.5px var(--ui);letter-spacing:.3px}#mkbar button.on{background:var(--gold);color:var(--onacc);border-color:var(--gold)}.tag.pz{color:var(--b)}
 
 .dtb{position:sticky;top:var(--hh,56px);z-index:4;background:var(--bg);padding:8px 2px 8px;margin:6px -2px 2px}.dpane>.dsec:first-child{margin-top:8px}.dpane[hidden]{display:none}
 .dpane.sl{animation:sl .22s ease-out}.dpane.sr{animation:sr .22s ease-out}
@@ -436,7 +436,7 @@ header>.brand{min-width:0;flex:1 1 auto;overflow:hidden}header>.brand>div{min-wi
 /* Kullanım kılavuzu */
 .mrow.kilgo i{font-style:normal;font-weight:700;color:var(--gold)}
 .mrow.kilgo.yeni{border-color:var(--gold)}
-.kyeni{font-style:normal;font-size:10.5px;font-weight:600;color:#fff;background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.kyeni,.mrow em.kyeni{font-style:normal;font-size:10.5px;font-weight:600;color:var(--onacc);background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 .kbol{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
 .kbol>summary{padding:14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
 .kbol>summary::-webkit-details-marker{display:none}
@@ -453,3 +453,27 @@ header>.brand{min-width:0;flex:1 1 auto;overflow:hidden}header>.brand>div{min-wi
 .kbol{scroll-margin-top:8px}
 /* piyasa seçici tam genişlik (erdem 18 Ara: "kocaman alan küçük küçük koymuşsun") */
 #mkbar{width:100%;box-sizing:border-box;align-self:stretch;gap:8px}#mkbar button{padding:10px 4px;font-size:14px;border-radius:12px;min-height:40px}
+.chip b{margin-left:6px;font-weight:700;opacity:.8}
+.tsleg .tsli{cursor:pointer;padding:1px 6px;border-radius:8px}.tsleg .tsli.on{background:color-mix(in srgb,var(--gold) 16%,transparent);box-shadow:inset 0 0 0 1px var(--gold)}
+/* 19 Ara: alt menü ile ekranın altı arasında kalan şerit (kaydırılan yazı orada görünmesin) */
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(10px + env(safe-area-inset-bottom));background:var(--bg);z-index:5;pointer-events:none}
+/* muma dokununca bilgi kutusu (mumBilgi) ve aralık notu */
+#chart{position:relative}
+.mumb{position:absolute;left:6px;top:6px;z-index:5;pointer-events:none;display:flex;flex-wrap:wrap;gap:2px 10px;max-width:calc(100% - 76px);padding:5px 8px;border-radius:8px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);font-size:11px;line-height:1.35;color:var(--txt);font-variant-numeric:tabular-nums;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.mumb[hidden]{display:none}
+.mumb b{flex-basis:100%;font-weight:600}.mumb b em{font-style:normal;font-weight:600;margin-left:4px}.mumb b em.up{color:var(--g)}.mumb b em.dn{color:var(--r)}
+.mumb span{display:flex;flex-direction:column}.mumb i{font-style:normal;font-size:10px;color:var(--mute)}
+.rgb .rgn{flex-basis:100%;margin:4px 2px 0;font-size:11.5px;color:var(--mute)}
+/* yarım risk rozeti (SPY 200 altında motor riski yarıya indirir) */
+.tag.yarim{background:color-mix(in srgb,var(--o) 18%,transparent);color:var(--o);border:1px solid color-mix(in srgb,var(--o) 45%,transparent)}
+.bsyar{font-size:13px;color:var(--o);margin:2px 0 4px}
+/* kademeli alım/satış: etiket kendi sütununda kırılır, A1/S1 sütunu sabit, fiyat tek satır */
+.lv.lvk span:first-child{display:grid;grid-template-columns:42px 1fr;column-gap:4px;min-width:0}
+.lv.lvk span:first-child i{font-style:normal;overflow-wrap:anywhere}
+.lv.lvk span:last-child{white-space:nowrap;flex-shrink:0}
+/* 19 Ara: grafikteki ortalama çizgilerinin adı (sol üst) */
+.malg{position:absolute;left:6px;top:4px;z-index:4;pointer-events:none;font:600 10.5px var(--ui);color:var(--muted,#8a94a6);background:color-mix(in srgb,var(--chartbg) 80%,transparent);padding:1px 5px;border-radius:4px}.malg i{display:inline-block;width:12px;height:2px;margin:0 4px 3px 0;vertical-align:middle;border-radius:1px}
+/* bayat veri uyarısı (veriBayat) */
+.bayat{border:1px solid var(--r);background:color-mix(in srgb,var(--r) 10%,transparent);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.bayat b{color:var(--r)}.bayat p{margin:4px 0 0;font-size:13.5px}
+#stamp.eski{color:var(--r)}

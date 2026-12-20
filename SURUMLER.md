@@ -14,6 +14,82 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 231 · Seçili Pazar Rengi
+- Üstteki seçili pazar düğmesinin yazısı diğer seçili düğmelerle aynı renk: açık temada beyaz yazı mavi zeminde, koyu temada koyu yazı açık mavi zeminde (Tasarım f6eb322).
+
+## 230 · Okunur Rozet
+- Özet'teki Kullanım kılavuzu satırındaki "yeni/new" rozeti okunur: genel `.mrow em` kuralı rozetin rengini ve boyutunu eziyordu; yazı artık seçili düğme rengiyle aynı (Tasarım f157d01).
+
+## 229 · İngilizce Pazar Adları
+- İngilizce arayüzde üstteki pazar düğmeleri US · Crypto · BIST · All (kılavuzla aynı); pazar değişirken çıkan "yükleniyor" yazısı da çevrildi. Türkçede değişiklik yok. (Tasarım 3eb2ba9; 228 canlı kontrolünde bulundu)
+## 228 · Fincan ve Denetim
+erdem onayı: "Hepsi evet" (20 Ara 04:45 TR).
+- Fincan çiziminin son hâli: yatay bant, W ve V elenir; yay fiyata benzemeli ve dibe oturmalı, sağ kol son fiyatta biter; kulp ana yaya bağlı. 717 hissede 28 fincan. Evre yazısı ortalama çizgisinin altında. Yalnız çizim, analizden sonra görünür. (Teknik analiz e24804a, bd6d990, dd87ea0, 26ba626)
+- Kademe verisi yoksa karar yerine "VERİ YOK" (eskiden yanlış "AL (A1)"). Eski veri uyarısı: kırmızı bant; ABD kapanıştan 6, BIST 10, kripto 36 saat sonra; NYSE/BIST tatilleri dahil. Çanak-kulp elle çiziminde eğri sol kenardan taşmaz. (Tasarım 36d5fdc, 26d08ee, d249390, 4aa41f6)
+- İzleme seçimi sonucu bekleyen kayıtları sıradan atmaz; odaklı sanal hesap SPY 200 altında ve 50 üstündeyken yarım risk (canlı kuralla aynı); testler. (Algoritma sınama 35658bb, ChatGPT A01/A02)
+- Serbest nakit akışı (FCF): SEC yatırım harcaması etiketleri birlikte okunur (yazılım/diğer üretken varlık, petrol-gaz), eksikse boş bırakılır ve denetlenmiş Yahoo FCF kullanılır. 541 hissenin 83'ünde FCF değişir, 8'inde işaret döner; uzun vade listesi değişmez. İlk analizde SEC önbelleği yenilenir. (Motor ABD b8f5fb1)
+- İleri sınama: 2 haftalık "20 gün + hedef ×2" kuralı gece kâğıt üzerinde izlenir (ön kayıt issue #9); Sanal hesapta 4. kart "2 haftalık · 20 gün, hedef ×2 (ileri sınama)". Canlı AL-SAT kuralı değişmedi. (Algoritma sınama c8cd669; erdem: "Başlat")
+- Uzun vade seçimi: gelir büyümesi son 4 çeyrek (TTM), ivme = son çeyrek − TTM (eskiden ivme hep 0 çıkıyordu). (Uzun vade 10606f3)
+- Para planı tutar girişi dile göre okunur (İngilizcede "10,000" artık 10.000 $), kuruş korunur. (Portföy aracı abb87a1)
+## 227 · Taze Davet Kodu
+- "Davet kodu geçersiz" hatası giderildi: yeni üretilen kod raw.githubusercontent önbelleği yüzünden ilk ~5 dakika görünmüyordu. Kod bulunamazsa ya da süresi dolmuş görünürse güncel owner.json GitHub API'den okunur (anahtarsız, yalnız kayıtta). (Üyelik 956cc03; erdem: "Davet kodu geçersiz diyor bug var çöz artık")
+## 226 · Evre Etiketi
+- Haftalık Weinstein evre yazısı şimdiki evrenin başlangıcına konur; çizim adı ile grafikteki yazı çelişmez (223 canlı kontrolünde CCL'de "Evre 2" adı, "Evre 1" yazısı). Üssel ortalama temaları kendi döneminin renginde kesik çizgi (200 üssel mor kesik, 50 üssel amber kesik), 100 hafta üssel koyu pembe kesik; basit 200 düz mor. Yalnız çizim, bir sonraki analizden sonra. (Teknik analiz 36f185a)
+## 225 · Denetim
+ChatGPT denetimi (GitHub issue #1) düzeltmeleri. Yalnız motor; arayüz değişmedi.
+- D05: engine/requirements.txt ile bütün paket sürümleri sabit (scikit-learn 1.9.1 dahil); piyasa.yml bunu kurar, kurulamazsa analiz başlamaz. Sınandı: 12 dip/tepe modeli yüklendi. (Yayın Direktörü)
+- D08: engine/saglik.py. ABD günlük veride beklenen/gelen sembol sayısı yazılır, %90 altında analiz durur (19 Ara: 719/740). Sonda ABD/BIST/kripto summary satırları alt sınırın (500/450/550) altındaysa ya da dosya yoksa analiz durur: yayın yapılmaz, site önceki veriyle kalır. run_all.sh'de adımlar ikiye ayrıldı: durduranlar (veri, analiz, app_build, BIST/kripto paketi) ve yok sayılabilenler (önbellekle süren ya da yalnız kendi bölümü boş kalan); yok sayılan hatalar Actions uyarısı ve docs/data/saglik.json'a yazılır. (Yayın Direktörü)
+- D01: sınama iş akışı betik çökünce kırmızı biter, özet satırı yazar, push hatasını gizlemez. (Motor ABD d41bcc3)
+- D04: temel sınamaya Newey-West t değeri. (Motor ABD 27a145c)
+- D02: sanal hesapta 1. hedefteki yarı satış o gece nakde geçer, komisyon satış başına; 9 birim testi (engine/test_paper.py). (Algoritma sınama e345482)
+- D07: izleme raporunda canlı R'den sınamayla aynı %0,2 maliyet düşülür, maliyetsiz değer yanında. (Algoritma sınama 1f06e8e)
+## 224 · Takipten Karar
+- Hissenin herhangi bir pencerede açık takip kaydı (AL/TUT) varsa liste satırı, hisse sayfası başı, Grafik ve çizim ALGORİTMA kutusu ve "Diğer vadelerde" satırı kararı takipten alır; genel görünüm "Genel görünüm (bilgi)" olarak altında kalır. Motor ABD'nin bulduğu ALB tutarsızlığı kapandı. Arama satırı ve Özet "En iyi kurulumlar" da takip kaydını öne alır. Basit modda İZLEME hissesinde "Bugün kapanışta al" yerine "Bekle · Bugün alma" yazar. (Tasarım cdb05f0, f5250d6)
+- SPY hem 200 hem 50 günlüğün altındayken bekleyen hisse kaydı tetiklenirse AL ve bildirim verilmez, kayıt nedeniyle kapanır (İZLEME kuralıyla tutarlı; kaldıraçlı ETF/makro ve açık TUT kayıtları etkilenmez). Bir sonraki analizden itibaren. (Motor ABD d830717)
+## 223 · Fincan ve Renkler
+- Fincan çizimi sıkılaştı: iki yarı ayrı U, uçlar kenarda ve kırılım bandında; düzgün çizilemeyen fincan gösterilmez (717 hissede 47). (Teknik analiz e58ceda, 916036f)
+- Her otomatik çizim türü kendi renginde; motorun çizdiği 200 ortalama mor, 50 amber. (Teknik analiz 064a798, 04d820c: yakın renkler ayrıldı, renk paylaşan türler kesik çizgi)
+- 200 günlük ortalama çizgisi griden mora (#A78BFA) geçti, lejant ve Grafik ve çizim dahil. (Tasarım 4af8ac4)
+- erdem onayı: "Okeyyyyy", "Yayınla" (19 Ara).
+## 222 · Tek Evre Yazısı
+- Haftalık grafikte Weinstein evre çiziminde yalnız son evre değişimi yazılır; yazılar üst üste binmez (221 canlı kontrolünde CCL haftalıkta bulundu). Yalnız çizim. Teknik analiz 274b756 (cherry-pick; daldaki onaylanmamış fincan değişiklikleri alınmadı).
+
+## 221 · Her Grafikte Çizim
+- Formasyon çizimleri artık tüm piyasalarda: BIST, kripto ve ABD 2. kademe hisselerinde günlük/haftalık/aylık; ABD ETF ve makro grafiklerinde günlük; 15 dk / 1 saat / 4 saat grafiklerinde de (ABD 2. kademe gün içi hariç). Grafik ve çizim ekranında "Algoritma çizimleri" açıkken de görünür.
+- Yeni çizimler (TrendSpider örnekleri): MACD ve RSI uyumsuzluğu, Bollinger alt bandı teması, sıkışma, 52 hafta zirvesi, boşluktan/dipten sabitlenmiş VWAP, 200 günlük üssel ortalama teması, 50/30 haftalık ortalama, Weinstein evreleri, yükselen trend çizgisi desteği, altın/ölüm kesişimi, uzun yatay bant, yükselen kama, aylık grafikte fincan.
+- Fincan kuralı TrendSpider örneklerine göre yenilendi (erdem "Çizimler iyi"): yay dibe oturur, mumları kesmez (erdem'in onayladığı Teknik analiz 3330ac5 hali; yay uçlarını uzatan 07fa068 yayından sonra geri alındı, motor hiç çalışmadan).
+- Grafiğin sol üstünde gri çizginin adı ("200 günlük / haftalık / aylık ortalama"). "Object is disposed" sayfa hatası giderildi.
+- Yalnız çizim; AL-SAT kuralı değişmedi, yeni sekme yok. Teknik analiz 07bdba8 … 3330ac5 (747269d).
+
+## 220 · Dipteki Fincan
+- Fincan yayı en düşük mumun hemen altına oturur; sol ve sağ yarısı ayrı genişlikte (dip ortada değilse yay mumların altına inmiyor; 715 hissede en büyük sapma derinliğin %6'sı, önce %30). Yakın fiyat etiketleri "Stop · A1" gibi tek etikette birleşir, seviye etiketi son fiyata çok yakınsa son fiyat etiketi gizlenir. RSI uyumsuzluğu, sabitlenmiş VWAP, haftalık formasyon taraması, kulp %50; "Satış fırsatı" oku kaldırıldı (erdem "kalksın"). AL-SAT kuralı değişmedi. Teknik analiz 0d5bf24 + ba69440 + ac9f9ac.
+- Kademeli alım/satış tablosunda uzun etiketler kesilmiyor. Tasarım 9b63c1e.
+- Opsiyon kartlarında "kendi geçmişine göre ucuz/pahalı" etiketi (IV sırası), ucuzlar öne; seçim kuralı aynı (erdem onayı). Opsiyon 54a86b7.
+- WDCC (WDC 2x ETF) analiz evrenine eklendi (erdem "5 eklensin"). Motor ABD 32552a2.
+- Gece izleme raporu: canlı kural her gece yeniden sınanır, kapanan işlemler raporlanır (engine/izleme.json). Algoritma sınama 760c5c0.
+- Uzun vade haftalık tarama güncellemesi. Uzun vade afe8d59.
+
+## 219 · SPY 50 Şartı
+- Kural (erdem "Listeye ekle"): SPY 200 günlüğün altındayken AL yalnız SPY 50 günlük ortalamanın üstündeyse verilir; 2 aylıkta yarım risk (%1), 2 haftalıkta tam risk. SPY hem 200 hem 50 günlüğün altındaysa AL'lar "AL bekliyor" (İZLEME). 1 ATR stop kaldırıldı. Verilmiş AL takipte kalır. Motor ABD 7997db9.
+- Ekran: rejim kartı, 2 aylık odak kutusu ve kılavuz bu kuralı yazar; İZLEME satırında "AL bekliyor: SPY 50 günlüğün altında". Tasarım 80cae88.
+- Para planı: "Yılda bir dengele" altında boşta bekleyen işlem parasını para piyasası fonunda ya da hazine bonosunda tut notu. Portföy aracı 4db47b2.
+
+## 218 · Rejim Metni
+- SPY 200 günlüğün altındayken rejim kartı: "2 aylık listede yeni AL yok; 2 haftalık AL'lar SPY'a bakmaz" (216'daki "2 haftalıkta yarı boyut" metni 217 kuralıyla çelişiyordu). Yarım risk metinleri ve rozeti yalnız motor anahtarı açılınca görünür; 2 aylık odak kutusundaki "Bugün AL yok" uyarısı da buna bağlandı. Tasarım 1551f15.
+
+## 217 · Yarım Risk Kapalı
+- 216'daki "SPY 200 günlüğün altında yarım riskle AL" kısmı erdem yeniden karar verene kadar kapatıldı (abd_liste.SPY_ALTI_AL=False): 2 aylıkta SPY<200 iken AL yok (eski hali), 2 haftalıkta AL tam riskle, 1 ATR stop yok. Hacimli kırılım şartı açık kalıyor. Motor ABD b135093.
+- Rejim kartı, 2 aylık odak kutusu ve kılavuz "yarım risk" metnini yalnız bu anahtar açıkken gösterir; kapalıyken "SPY 200 altında yeni alım yok" yazar. (Koordinatör, Tasarım 924ea96 metinlerine koşul.)
+- 216 motor kısmı hiç çalışmadı (elle analiz yazmadan iptal edildi); ilk etki pazartesi gece analizinde.
+
+## 216 · Hacimli Kırılım
+- Kural (erdem kararı "Yine kırılım", "Yani ilki olsun"): AL yalnız hacimli kırılımda (20 günlük zirve, geri çekilme tepesi, kama/üçgen; hacim 20 günlük ortalamanın 1,3 katından fazla). Geri çekilme, tetik bekleyen ve hacimsiz kırılım İZLEME. SPY 200 günlüğün altındayken iki listede de AL var ama yarım riskle (2 hafta %0,5, 2 ay %1); 2 aylıkta stop girişin en çok 1 ATR altı, eski stop "Eski stop" olarak görünür. Etki bir sonraki analizden sonra. Motor ABD 51859cb + 3c436f1.
+- Ekran: takip kaydı her pencerede önce gösterilir (verilmiş AL İZLEME'ye dönmez), "Risk %0,5" ve "yarım risk" rozeti, rejim kartı ve kılavuz yeni kuralı anlatır; "Ne kadar alayım" tamsayı hesap. Tasarım 366a3eb + 924ea96.
+- Formasyon çizimi (TrendSpider karşılaştırması): fincan yayı dibe oturur, grafikte tek formasyon çizilir, diğerleri listeden seçilir; yeni çizimler düşen trend çizgisi, eski direnç yeni destek bandı, ters OBO; el kitabı çizgileri Detaylı modda; alt menü altındaki şerit dolduruldu. AL-SAT kuralını değiştirmez. Teknik analiz 121380e.
+- Grafik: muma dokununca tarih/açılış/en yüksek/en düşük/kapanış kutusu; Aralık düzeltmesi (gizli çizilen grafik, gün içi verisi olmayan hisse, kısa veri notu). Tasarım 4b748dc.
+- Haftalık öneriler: kayan alan düğmesine basınca satır başa dönmüyor, seçili düğme ortada kalıyor. Tasarım 7ba31c6.
+- Yayın öncesi yeni görsel kontrolden geçti (169 ekran, iPhone 13/SE, dokunmatik kaydırma).
+
 ## 215 · Günlük Mum
 - 2 haftalık her piyasada (ABD, BIST, kripto) günlük mum olarak yazılıyor: liste başlığı, "nasıl çalışır" metni, hisse sayfasında "Grafik analizi · günlük mumlar", Riskli renk notu "2 haftalık/2 aylık"; 2 haftalık işlem grafiği günlükle açılır.
 - İngilizcede hisse analizindeki 74 motor cümlesi çevrildi (ör. "SMA20 crossed above SMA50"); Türkçe kalan madde yok. Kılavuz görselleri yenilendi. Tasarım 6bf9b5c.
