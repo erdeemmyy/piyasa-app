@@ -285,3 +285,23 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - **BIST: momentum çalışıyor ama tf_an'ı geçmiyor** (seçilen aday 2. yarıda +1,21 < tf_an +1,92; SMA200 uzaklığı +2,09 ama 1. yarıda +0,93 < +1,05). Değişiklik yok.
 - Karar: motor değişmedi. ABD'de tf_an etiketi hâlâ "sınanmamış" sunulmalı (15 Ara notu geçerli).
 
+
+
+## Gece 20 Ara (19 Ara gecesi): wl_analyze sınıfları sonraki getiriyi ayırıyor mu — AL tarafı RED, motora girmedi (`wl_sinif.py`, `sonuclar/wl_sinif_*`)
+- İzleme (veri 18 Ara kapanışı, hafta sonu; işsizlik FRED 403 → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+  3y Sharpe kural 0,84 / al-tut 0,99 (fark 0,15); 1y %6,5 vs %8,6. BIST −0,33 / al-tut −0,19 (fark 0,14, eşik 0,20).
+- Yöntem: motorun `wl_analyze.analyze()` fonksiyonu değiştirilmeden, her tarihte yalnız son 320 günlük veriyle; 20 günde bir; ölçü 20g sonraki getiri,
+  endekse göre fazla, aynı tarihteki evren ortalamasından fark (puan). Evren rs_puan/tfan_karar ile aynı (BIST 275, ABD 274); 40,9 bin / 66,7 bin gözlem.
+| Evren ortalamasından fark, 20g (puan) | BIST 2011-18 | BIST 2019-26 | ABD 2003-13 | ABD 2014-26 |
+|---|---|---|---|---|
+| SWING LONG (~%5) | −0,14 | −0,66 (t −1,5) | −0,24 | −0,12 |
+| ALIM BÖLGESİNDE (~%15) | −0,09 | −0,05 | −0,02 | −0,07 |
+| TEKNİK OLUMLU (~%12) | +0,03 | +0,13 | −0,57 (t −2,1) | −0,12 |
+| ZAYIF / BEKLE (~%16) | **−0,69 (t −3,2)** | **−1,86 (t −3,3)** | +0,36 | +0,05 |
+| SWING SHORT (~%3) | −1,34 | −0,59 | +1,52 | +0,72 |
+| tscore üst %33 − alt %18 | +0,64 | +1,44 | −0,54 | −0,24 |
+| (karşılaştırma) tf_an AL−ALMA, 19 Ara | +1,05 | +1,92 | −0,56 | −0,30 |
+- **AL tarafındaki üç sınıfın hiçbiri ortalamayı geçmiyor**, iki piyasada da; SWING LONG her dönemde eksi. "SWING LONG / ALIM BÖLGESİNDE" etiketi getiri üstünlüğü göstermiyor.
+- **BIST'te ZAYIF / BEKLE çalışıyor** (iki yarıda eksi, t>3; 60g'de −1,5 / −5,3): kaçınma etiketi olarak anlamlı. 1. yarıda seçilen "en iyi" sınıf (TEKNİK OLUMLU) 2. yarıda +0,13 → şans.
+- tscore BIST'te çalışıyor ama tf_an'dan zayıf (iki yarıda da geride). ABD'de hepsi ≈0/ters (bugünkü evren, hayatta kalma yanlılığı; 19 Ara ile aynı engel).
+- Karar: motor değişmedi (mevcut kuralı açıkça geçen bir şey yok). Öneri: sınıf etiketleri getiri sinyali gibi sunulmasın; BIST'te ZAYIF / BEKLE "kaçın" anlamında doğru.

@@ -3,7 +3,7 @@
 Kural: kanıtlanmamış kural motora girmez. erdem: "daha iyi sonuç verenle devam et", "iyi çalışmalar direk entegre edilsin" (açıkça iyi → bağla, sınırda → sor).
 Ayrıntılar ve eski sınamalar: `arsiv/algoritma.md`. Sonuç tabloları: `engine/algoritma/sonuclar/`.
 
-## Durum (20 Ara 2026)
+## Durum (21 Ara 2026)
 - **ABD piyasa kuralı = büyüme-trend v1 (etkin)**: çık = S&P SMA200 altı **ve** işsizlik 12 aylık ortalamasının üstünde (`engine/buyume_trend.py`, `SURUM = 1`).
   **v2 (Sahm tipi: işsizlik 12 ay dibinden ≥0,5 puan yukarıda) kodda var ama KAPALI**: erdem 15 Ara "1990'a kadar sınansın, sonra" dedi; onaysız `SURUM = 2` yapılmaz.
   1990-2026 tablo (4 endeks, al-tut / v1 / v2): `engine/algoritma/sonuclar/bt2_tablo_1990.md`.
@@ -29,24 +29,22 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - Doğrulama betiği `engine/algoritma/denetim10.py`, sonuç `sonuclar/denetim10.txt`. Kural değişmedi.
 - BIST oos_*.csv zaten ısınma sonrası; ikinci 500 gün ısınma 126/192 veriyor, doğrusu 105/305. Eski bist_kod+anahtar bulgusu (%3,3) geçersiz.
 
-## Gece 20 Ara (19 Ara gecesi): wl_analyze sınıfları sonraki getiriyi ayırıyor mu — AL tarafı RED, motora girmedi (`wl_sinif.py`, `sonuclar/wl_sinif_*`)
-- İzleme (veri 18 Ara kapanışı, hafta sonu; işsizlik FRED 403 → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+## Gece 21 Ara (20 Ara gecesi): BIST'te tf_an + ZAYIF / BEKLE birleşimi — motora girmedi (`tfan_zayif.py`, `sonuclar/tfan_zayif_*`)
+- İzleme (veri 18 Ara kapanışı; işsizlik FRED bu ortamda kapalı → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
   3y Sharpe kural 0,84 / al-tut 0,99 (fark 0,15); 1y %6,5 vs %8,6. BIST −0,33 / al-tut −0,19 (fark 0,14, eşik 0,20).
-- Yöntem: motorun `wl_analyze.analyze()` fonksiyonu değiştirilmeden, her tarihte yalnız son 320 günlük veriyle; 20 günde bir; ölçü 20g sonraki getiri,
-  endekse göre fazla, aynı tarihteki evren ortalamasından fark (puan). Evren rs_puan/tfan_karar ile aynı (BIST 275, ABD 274); 40,9 bin / 66,7 bin gözlem.
-| Evren ortalamasından fark, 20g (puan) | BIST 2011-18 | BIST 2019-26 | ABD 2003-13 | ABD 2014-26 |
-|---|---|---|---|---|
-| SWING LONG (~%5) | −0,14 | −0,66 (t −1,5) | −0,24 | −0,12 |
-| ALIM BÖLGESİNDE (~%15) | −0,09 | −0,05 | −0,02 | −0,07 |
-| TEKNİK OLUMLU (~%12) | +0,03 | +0,13 | −0,57 (t −2,1) | −0,12 |
-| ZAYIF / BEKLE (~%16) | **−0,69 (t −3,2)** | **−1,86 (t −3,3)** | +0,36 | +0,05 |
-| SWING SHORT (~%3) | −1,34 | −0,59 | +1,52 | +0,72 |
-| tscore üst %33 − alt %18 | +0,64 | +1,44 | −0,54 | −0,24 |
-| (karşılaştırma) tf_an AL−ALMA, 19 Ara | +1,05 | +1,92 | −0,56 | −0,30 |
-- **AL tarafındaki üç sınıfın hiçbiri ortalamayı geçmiyor**, iki piyasada da; SWING LONG her dönemde eksi. "SWING LONG / ALIM BÖLGESİNDE" etiketi getiri üstünlüğü göstermiyor.
-- **BIST'te ZAYIF / BEKLE çalışıyor** (iki yarıda eksi, t>3; 60g'de −1,5 / −5,3): kaçınma etiketi olarak anlamlı. 1. yarıda seçilen "en iyi" sınıf (TEKNİK OLUMLU) 2. yarıda +0,13 → şans.
-- tscore BIST'te çalışıyor ama tf_an'dan zayıf (iki yarıda da geride). ABD'de hepsi ≈0/ters (bugünkü evren, hayatta kalma yanlılığı; 19 Ara ile aynı engel).
-- Karar: motor değişmedi (mevcut kuralı açıkça geçen bir şey yok). Öneri: sınıf etiketleri getiri sinyali gibi sunulmasın; BIST'te ZAYIF / BEKLE "kaçın" anlamında doğru.
+- Yöntem: 15 Ara tf_an ve 20 Ara wl_analyze kayıtları; her wl kaydına aynı hissenin o güne kadarki son tf_an puanı (≤14 gün). Aynı tarihteki evren ortalamasından fark, puan/20g. Eşik ailesi ±5…±25.
+- Örtüşme küçük: tf_an AL'ların yalnız %3'ü ZAYIF (±15). ZAYIF'ların yarısı tf_an ALMA.
+| BIST, puan/20g (t) | 2011-18 | 2019-26 |
+|---|---|---|
+| AL ±15 | 0,00 | +0,34 (1,0) |
+| AL'dan ZAYIF çıkarınca kazanç | +0,04 (1,3) | +0,09 (3,3) |
+| ALMA ±15 | −0,86 (−3,3) | −0,12 (−0,1) |
+| ZAYIF / BEKLE | −0,69 (−3,2) | −1,88 (−3,3) |
+| ALMA ve ZAYIF | −0,97 (−2,6) | −1,92 (−2,7); 60g −6,5 |
+| Yeni ayrım (AL∖Z)−(ALMA∪Z) eskiye göre | −0,17 | +1,00 |
+- AL tarafına katkı önemsiz (iyileşme 0,04-0,09 puan; 5 eşiğin hepsinde 1. yarıda ≈0). Ayrım iyileşmesi yalnız 2. yarıda → karışık. ABD'de (parametre aynı) hiçbiri çalışmıyor, ALMA ortalamanın üstünde (bilinen hayatta kalma yanlılığı).
+- Kaçınma tarafı tutarlı: BIST'te "ALMA ve ZAYIF" (±5…±20) iki yarıda da eksi; ama ZAYIF tek başına neredeyse aynı (2. yarı −1,88 vs −1,92) → tf_an ALMA bilgi eklemiyor.
+- Karar: motor değişmedi. Öneri (Tasarım/Motor BIST): BIST'te ZAYIF / BEKLE hisse "kaçın" uyarısı olarak gösterilebilir; tf_an AL'a ek süzgeç gerekmez.
 
 - 20 Ara öneri (`adim_oneri.py`, `sonuclar/adim_oneri.txt`): uyarı sürerken dönüşü kapatmak (D1/D2) karışık (1990-2026 %9,24 → %8,82/%9,06; son 3y iyi, 2014-26 kötü) → bağlanmadı. dip/dönüş kodu günlerin %87,5'inde; 'son 60 seansta w<1' koşuluyla %13,3. Karar erdem'de.
 - 20 Ara 2. tur (`denetim10b.py`): pencereler hizalı (önceki 60 seans) etiket %87,5 → %13,5; 'yeniden artırılıyor' yalnız w bugün arttıysa %2,05 → %0,73; birleşik %12,2. RSI adayı (ChatGPT tanımı) 1993-2000 ve 2001-13'te mevcuttan kötü, 1963+ GSPC'de de kötü → önerilmedi.
@@ -56,7 +54,8 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - 1990-92 geç dönüş: fiyat (16 Ara) ve işsizlik dönüşü (17 Ara) denendi, ikisi de düzeltmedi. Kapandı; yeni fikir gelirse açılır.
 - ABD hisse puanı (tf_an alternatifi): 19 Ara red; batan şirketli veri olmadan yeniden açılmaz.
 - wl_analyze sınıfları: 20 Ara gecesi sınandı; AL tarafı red, BIST ZAYIF/BEKLE çalışıyor.
-- SIRADAKİ: formasyon (ikili dip, TOBO) BIST tarafında; BIST'te tf_an + ZAYIF/BEKLE birleşimi (tf_an ALMA ile örtüşme ölçülsün).
+- tf_an + ZAYIF/BEKLE birleşimi: 21 Ara gecesi sınandı; AL tarafına katkı yok, kaçınmada ZAYIF tek başına yeterli.
+- SIRADAKİ: formasyon (ikili dip, TOBO) BIST tarafında.
 - BIST: bist_kod ileriye dönük kayıt, TL faizli çerçeve, sektör/XU030.
 
 ## Diğer kollara notlar
@@ -64,6 +63,7 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - **Direktör/Motor-ABD (15 Ara):** v2 bir süre dalda etkindi (d6c4b5d), erdem kararıyla geri alındı: etkin kural v1, `yon.py` 13 Ara hâliyle aynı.
   `buyume_trend.py`'ye yalnız `SURUM` anahtarı ve `sinyaller(..., surum=)` parametresi eklendi. Birleştirirken `SURUM = 1` kalmalı. Birleştirmede yon.py piyasa bloğunu koruyun; `dt_durum.json` anahtarı `^GSPC_onceki` (eski model sinyali) duruyor.
 - `engine/algoritma/` yalnız araştırma kodu, run_all.sh'e eklenmez. Okunan motor dosyaları: dt_poz.py, bist_kod/sonuclar/oos_*.csv, wl_list.py, trade_engine.py, yon2.py, tf_an.py.
+- Tasarım / Motor BIST (21 Ara): BIST'te ZAYIF / BEKLE 'kaçın' uyarısı sınamada iki yarıda da tutuyor (−0,7 / −1,9 puan/20g); tf_an ALMA eklemek bir şey katmıyor. Öneri, onaysız ekrana girmez.
 - Motor ABD / Tasarım (20 Ara): wl_analyze sınıfları (SWING LONG, ALIM BÖLGESİNDE, TEKNİK OLUMLU) sınamada ortalamayı geçmiyor; getiri sinyali gibi sunulmasın. BIST'te ZAYIF / BEKLE kaçınma olarak doğru.
 - Motor ABD / Tasarım: ABD'de tf_an AL/BEKLE/ALMA etiketi "al sinyali" gibi sunulmamalı (sınamada öngörüsüz); BIST'te çalışıyor.
 - Swing long filtresi (13 Ara): BIST'te trend vs yon2 net kazanan yok; ABD'de piyasa filtresi işlem başına R'yi değiştirmiyor (ayrıntı arşivde).
