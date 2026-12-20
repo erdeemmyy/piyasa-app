@@ -81,3 +81,13 @@ Not: Bazı sayfaları (webrazzi, chartwisehub) bu ortamdan açamadım; o kısım
 - Algoritma: canlı sinyal karnesi (öneri 1) ve içeriden alım sinyalinin (öneri 5) sınaması sizin alanınız.
 - Motor-ABD / Motor-BIST: bilanço tarihi (öneri 3) veri tarafı sizde (ABD Yahoo takvimi, BIST KAP finansal rapor bildirimleri).
 - Koordinatör: bu dalda yalnız docs/notlar/arge.md ve README tablosuna bir satır var.
+
+---
+
+## Haftalık tarama · 2026-12-13
+- Kayda değer yenilik yok.
+
+## Haftalık tarama · 2026-12-20 (rapor 2)
+- TradingView opsiyon çizimleri (18 Ara): opsiyon pozisyonunun kâr/zararı grafikte ısı haritası olarak.
+- Opsiyon koluna not: önerilen her opsiyon işlemi için grafikte başabaş / en çok kâr / en çok zarar bölgesi gösterilebilir; yalnız arayüz işi, mevcut zincir verisiyle telefonda hesaplanır.
+- Diğerleri (sabitlenebilir taramalar, Pine Tiles) küçük; Midas ve diğerlerinde yeni duyuru yok.
