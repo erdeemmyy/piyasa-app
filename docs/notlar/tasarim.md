@@ -142,3 +142,4 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
 - Neden: elle çizimde çanak tek ikinci derece Bézier ile çiziliyordu; kontrol noktası sol uçtan dışarı (x<0) düşebiliyor, eğri sol kenarın ötesine taşıyordu (0/10/100 örneğinde x −4,4).
 - Düzeltme: iki parçalı kübik eğri (U()), dipte yatay teğet; kulp da aynı yolla. Sınama: x 0–99,96, en derin nokta tam dipte.
 - Durum: bayat veri uyarısı + ltStatus veri yok koruması (36d5fdc, 26d08ee, d249390) ile aynı onay paketinde; erdem onaylamadan Koordinatör'e verilmeyecek.
+- 20 Ara: İngilizce arayüzde üst pazar düğmeleri Türkçe kalıyordu (228 görsel kontrol bulgusu). mkBar etiketleri LN ile: US · Crypto · BIST · All (kılavuzdaki adlarla aynı); "yükleniyor…" da çevrildi.

@@ -31,8 +31,8 @@ const DBT=t=>MK==='genel'?pzDir(pzT(t)):DB;
 const BN=()=>(S&&S.mkt&&S.mkt.endeks)||'QQQ',BNA=()=>(S&&S.mkt&&S.mkt.endeks_ad)||'QQQ';
 const PZL={abd:'ABD',bist:'BIST',kripto:'KRİPTO'};const DWK='dwT'+(MK==='abd'?'':'_'+MK);const pzTag=t=>MK==='genel'?`<span class="tag pz">${pzT(t)==='kripto'?LN('KRİPTO','CRYPTO'):PZL[pzT(t)]}</span>`:'';
 function mkBar(){const h=document.getElementById('top');if(!h||document.getElementById('mkbar'))return;const d=document.createElement('div');d.id='mkbar';
-  d.innerHTML=MKS.map(([k,l])=>`<button data-mk="${k}" class="${k===MK?'on':''}">${l}</button>`).join('');h.insertAdjacentElement('afterend',d);
-  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.mk===MK)return;store.set('mkt',b.dataset.mk);store.set('det',null);store.set('ly',null);store.set('q','');d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const v=$('#view');if(v){v.classList.add('fo');setTimeout(()=>{v.innerHTML=`<div class="empty yuk">${b.textContent} yükleniyor…</div>`;v.classList.remove('fo')},140)}setTimeout(()=>location.reload(),190)})}
+  const MKE={abd:'US',kripto:'Crypto',bist:'BIST',genel:'All'};d.innerHTML=MKS.map(([k,l])=>`<button data-mk="${k}" class="${k===MK?'on':''}">${LN(l,MKE[k])}</button>`).join('');h.insertAdjacentElement('afterend',d);
+  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.mk===MK)return;store.set('mkt',b.dataset.mk);store.set('det',null);store.set('ly',null);store.set('q','');d.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const v=$('#view');if(v){v.classList.add('fo');setTimeout(()=>{v.innerHTML=`<div class="empty yuk">${b.textContent} ${LN('yükleniyor…','loading…')}</div>`;v.classList.remove('fo')},140)}setTimeout(()=>location.reload(),190)})}
 if(document.readyState!=='loading')mkBar();else document.addEventListener('DOMContentLoaded',mkBar);
 async function genelEk(N){   // Genel: ABD özeti temel alınır; BIST ve kripto satırları, kurulumları ve takibi eklenir
   N.pz=[{id:'abd',ad:'ABD',endeks_ad:'Nasdaq-100 (QQQ)',regime:N.regime,oz:{yon:N.yon,yon2:N.yon2,mkt:{id:'abd'}}}];
