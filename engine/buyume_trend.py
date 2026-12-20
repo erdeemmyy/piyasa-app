@@ -71,6 +71,7 @@ def hesapla(c=None, u=None):
         tepe=bool(tepe.iloc[-1]), dip=bool(dip.iloc[-1]), w=float(w[-1]),
         kapanis=round(float(c.iloc[-1]), 2), sma200=round(float(sma.iloc[-1]), 2), sma_uzaklik=round(100 * float(c.iloc[-1] / sma.iloc[-1] - 1), 2),
         issizlik=round(float(uu.iloc[-1]), 2), issizlik_ort12a=round(float(um.iloc[-1]), 2),
+        son_azalt_tarih=(str(c.index[:-1][w[:-1] < 1][-1].date()) if (w[:-1] < 1).any() else None),   # ekran bayrağı (azalt60) için canlı durumu başlatır
         gecisler=[dict(tarih=str(t.date()), durum=v) for t, v in deg.iloc[-8:].items()],
         sinama=SINAMA, olusturma=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
 

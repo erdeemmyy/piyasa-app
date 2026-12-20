@@ -1,10 +1,13 @@
 """Dip / tepe sinyallerine göre kademeli pozisyon kuralı (piyasa ve hisse). Oranlar geçmiş sınamayla seçildi (bkz. SINAMA).
 w = yatırımda tutulması önerilen pay (0…1).
- - Tepe uyarısı etkin (son K işlem günü içinde sinyal):              w en çok 1 − a      (fiyat hâlâ yükselirken bir miktar azalt, yükselişin çoğunda kal)
- - Uyarı etkinken düşüş teyidi (kapanış < 50 günlük ortalama):       w en çok 1 − a − b
+ - Tepe uyarısı etkin (son K işlem günü içinde sinyal):              w 1 − a'ya indirilir (fiyat hâlâ yükselirken bir miktar azalt, yükselişin çoğunda kal)
+ - Uyarı etkinken düşüş teyidi (kapanış < 50 günlük ortalama):       w 1 − a − b'ye indirilir
+   (Uyarı sürerken de aşağıdaki iki adım çalışır: dönüş teyidi w'yi 1'e çıkarır, dip sinyali nakdin c kadarını geri alır; yani bu değerler kesin üst sınır değildir.)
  - Uyarı sona erdi ve kapanış 50 günlük ortalamanın üstünde:         w = 1
  - Nakit varken dip sinyali:                                         nakdin c kadarı alınır
  - Dönüş teyidi (kapanış > 20 günlük ortalama ve dipten >= %3 yukarı): w = 1
+Ekran bayrakları (ağırlığı değiştirmez; denetim #10, 20 Ara 2026): azalt60 = önceki 60 işlem gününde (bugün hariç) w < 1 oldu mu;
+artti = w bugün dünden yüksek mi. Dip/dönüş kodları yalnız azalt60 doğruyken, "yeniden artırılıyor" yalnız artti doğruyken gösterilmeli.
 Sinyal gün kapanışında bilinir; işlem ertesi gün yapılır varsayımıyla sınandı. Yatırım tavsiyesi değildir."""
 import numpy as np, pandas as pd
 PAR=dict(piyasa=dict(a=0.30,b=0.50,c=0.50,K=10,tepe='önceden tepe uyarısı (20 gün)',dip='dip bölgesi ya da 20 günlük dip uyarısı'),
@@ -25,8 +28,9 @@ def politika(c, tepe, dip, a, b, cc, K=10, uzun=50, kisa=20, don=0.03):
     return w
 
 def adim(d, i, c, mu, mk, tepe, dip, a, b, cc, K=10, don=0.03):
-    """Tek gün ilerletir. d: durum sözlüğü (yerinde güncellenir), i: işlem günü sırası (artan tam sayı). Döner: dict(w, kod)."""
-    cur=d.get('w',1.0); kod='tam' if cur>=1 else 'bekle'
+    """Tek gün ilerletir. d: durum sözlüğü (yerinde güncellenir), i: işlem günü sırası (artan tam sayı). Döner: dict(w, kod, azalt60, artti)."""
+    cur=d.get('w',1.0); onceki=cur; kod='tam' if cur>=1 else 'bekle'
+    sa=d.get('son_azalt'); azalt60=bool(sa is not None and 0<i-sa<=60)      # önceki 60 işlem günü, bugün hariç
     if tepe: d['lt']=i
     if dip:
         if i-d.get('ld',-10**9)>K: d['dmin']=c
@@ -43,4 +47,6 @@ def adim(d, i, c, mu, mk, tepe, dip, a, b, cc, K=10, don=0.03):
         elif dip: cur=min(1.0,cur+cc*(1-cur)); kod='dip_al'
     elif cur>=1 and da and not ta:
         kod='donus' if (mk==mk and c>mk and c>=d['dmin']*(1+don)) else ('dip_al' if dip else 'dip_bekle')      # tam yatırımdayken: yeni alım için bilgi
-    d['w']=round(float(cur),3); return dict(w=d['w'],kod=kod)
+    d['w']=round(float(cur),3)
+    if d['w']<1: d['son_azalt']=i
+    return dict(w=d['w'],kod=kod,azalt60=azalt60,artti=bool(d['w']>onceki+1e-9))
