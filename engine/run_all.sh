@@ -21,6 +21,7 @@ opt "analist verisi alınamadı, önbellek kullanılıyor" python analist.py cek
 # paketler: engine/requirements.txt (sürümler sabit), piyasa.yml "Paketler" adımında kurulur; kurulamazsa analiz başlamaz (D05)
 opt "piyasa yönü hesaplanamadı, önbellek kullanılıyor" python yon.py $CUT
 python app_build.py ../docs/data $CUT
+opt "Uzun vade deney çıktısı üretilemedi" python uzun_deney.py ../docs/data
 opt "çoklu zaman dilimi verisi yazılamadı" python mtf.py ../docs/data
 opt "uzun vade (5-40 yıllık formasyon) verisi yazılamadı" python uzun_vade.py ../docs/data
 opt "BIST dip/tepe modeli çalışmadı" python bist_dt.py
