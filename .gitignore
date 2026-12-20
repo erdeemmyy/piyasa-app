@@ -5,3 +5,4 @@ engine/live.json
 __pycache__/
 *.pyc
 .alarm_state.json
+engine/.adim_hatalari

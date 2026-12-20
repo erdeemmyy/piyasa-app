@@ -32,14 +32,34 @@ def sektorler(T):
         except Exception as e: print('  sektör alınamadı:', type(e).__name__)
     return S
 
+# Para kuralı (erdem 18 Ara 2026): fiyat ve kur hesabı Decimal ile, yuvarlama ROUND_HALF_EVEN (banker's rounding).
+# Fiyatlar 2 hane (cent/kuruş), kur 4 hane. Geçersiz değer (yok, NaN, sıfır, negatif) yazılmaz: None döner, uygulama o kalemi atlar.
+from decimal import Decimal, ROUND_HALF_EVEN, InvalidOperation
+ONS_GRAM = Decimal('31.1034768')   # 1 troy ons = 31,1034768 gram
+
+def dec(v):
+    try:
+        d = Decimal(str(v))
+        return d if d.is_finite() and d > 0 else None
+    except (InvalidOperation, TypeError, ValueError):
+        return None
+
+def yuv(d, hane):
+    return None if d is None else float(d.quantize(Decimal(1).scaleb(-hane), rounding=ROUND_HALF_EVEN))
+
 def fiyatlar():
     try:
         import yfinance as yf
-        d = yf.download(['IEF', 'SGOV', 'SPY', 'GC=F', 'TRY=X'], period='10d', auto_adjust=False, progress=False)['Close'].ffill().iloc[-1]
-        g = float(d['GC=F']) * float(d['TRY=X']) / 31.1035
-        return dict(IEF=round(float(d['IEF']), 2), SGOV=round(float(d['SGOV']), 2), SPY=round(float(d['SPY']), 2), gram_altin_tl=round(g, 2), usdtry=round(float(d['TRY=X']), 4))
+        d = yf.download(['IEF', 'SGOV', 'SPY', 'GC=F', 'SI=F', 'TRY=X'], period='10d', auto_adjust=False, progress=False)['Close'].ffill().iloc[-1]
     except Exception as e:
         print('  fon fiyatları alınamadı:', type(e).__name__); return None
+    kur, ons = dec(d.get('TRY=X')), dec(d.get('GC=F'))
+    gram = ons * kur / ONS_GRAM if kur and ons else None
+    gum = dec(d.get('SI=F')); gram_g = gum * kur / ONS_GRAM if kur and gum else None   # gümüş (erdem 18 Ara)
+    o = dict(IEF=yuv(dec(d.get('IEF')), 2), SGOV=yuv(dec(d.get('SGOV')), 2), SPY=yuv(dec(d.get('SPY')), 2), gram_altin_tl=yuv(gram, 2), gram_gumus_tl=yuv(gram_g, 2), usdtry=yuv(kur, 4))
+    eksik = [k for k, v in o.items() if v is None]
+    if eksik: print('  fiyat yok ya da geçersiz:', ','.join(eksik))
+    return o if any(v is not None for v in o.values()) else None
 
 def main(out):
     A = oku(os.path.join(out, 'summary.json'), {}) or {}; B = oku(os.path.join(out, 'bist', 'summary.json'), {}) or {}
@@ -63,7 +83,11 @@ def main(out):
     if MD.get('modlar'):
         K = ('yillik', 'en_buyuk_dusus', 'en_kotu_1y', 'mevduati_gecti_1y', 'mevduati_gecti_3y', 'mevduati_gecti_5y')
         o['modlar'] = dict(donem=MD.get('donem'), faiz_bugun=FAIZ_BUGUN, mevduat={a: MD['mevduat'][a] for a in K},
-                           liste={k: dict(agirlik=MD['modlar'][v]['agirlik'], **{a: MD['modlar'][v][a] for a in K}) for k, v in MODLAR.items()})
+                           mevduat_usd={a: MD['mevduat_usd'][a] for a in K} if MD.get('mevduat_usd') else None,
+                           liste={k: dict(agirlik=MD['modlar'][v]['agirlik'], usd=MD['modlar'][v].get('usd'), **{a: MD['modlar'][v][a] for a in K}) for k, v in MODLAR.items()})
+    # süre + beklenti seçimi için ızgara (izgara.py, 286 karışım; erdem onayı 18 Ara 2026)
+    IZ = oku(os.path.join(BURA, 'izgara.json'), {}) or {}
+    if IZ.get('ızgara'): o['izgara'] = dict(alanlar=IZ['alanlar'], donem=IZ.get('donem'), k=IZ['ızgara'], olas=IZ.get('olas'))
     json.dump(o, open(os.path.join(out, 'portfoy_araci.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f"portföy aracı: ABD {len(LA)} · BIST {len(LB)} hisse · kural {o['kural'] and o['kural']['durum']} · fon {'var' if F else 'yok'}")
 

@@ -18,7 +18,7 @@ if new:
         for x in new: f.write(json.dumps(x)+'\n')
     try:
         tp=json.loads(os.environ.get('PORTFOLIO') or '{}').get('topic')
-        if tp: requests.post('https://ntfy.sh/',json={'topic':tp,'title':'Phantom Finance','message':f'{len(new)} yeni üye kaydı/girişi. Ayarlar → Üyeler.','tags':['bust_in_silhouette']},timeout=15)
+        if tp: requests.post('https://ntfy.sh/',json={'topic':tp,'title':'Key','message':f'{len(new)} yeni üye kaydı/girişi. Ayarlar → Üyeler.','tags':['bust_in_silhouette']},timeout=15)
     except Exception: pass
 print('yeni kayıt:',len(new))
 # Davet kodu kullanım bildirimleri: {"t":"kod","c":KOD,"h":eposta_karmasi}. Kodun kendisi gelir (kanıt);

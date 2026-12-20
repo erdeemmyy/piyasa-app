@@ -39,7 +39,7 @@ def rejim(D,CUT):
     """SPY 200 gün durumu + piyasa yönü algoritmasının SPY için durumu (NORMAL / AYI / FIRSAT …)."""
     R=dict(spy200=None,durum=None)
     try:
-        c=D['SPY'].Close; c=c[c.index<CUT].dropna(); R['spy200']=bool(c.iloc[-1]>c.iloc[-200:].mean())
+        c=D['SPY'].Close; c=c[c.index<CUT].dropna(); R['spy200']=bool(c.iloc[-1]>c.iloc[-200:].mean()); R['spy50']=bool(c.iloc[-1]>c.iloc[-50:].mean())   # spy50: abd_liste.spy_alti_durum (19 Ara)
     except Exception: pass
     try:
         y=json.load(open(os.path.join(HERE,'yon.json'))); v=next((x for x in (y.get('varliklar') or []) if x.get('sembol')=='SPY'),None)
@@ -84,12 +84,17 @@ def bilanco(T,azami=40):
 
 from tutma import TUTMA as SURE                 # elde tutma süresi (işlem günü) — bilanço kontrolü için; tek tanım tutma.py (3/10/40)
 
+def _spy_alti_al():
+    try:
+        import abd_liste; return bool(abd_liste.SPY_ALTI_AL)
+    except Exception: return False
+
 def degerlendir(s,m,R,win,bil=None,today=None):
     """Bir long kurulum için kural uyumu. Döner: dict(k=[[ad, durum(1 uygun / 0 uymuyor / None bilinmiyor), açıklama]…], uyan, toplam, piyango, neden, boyut)."""
     K=[]; f=lambda v,d=1:('%.*f'%(d,v)).replace('.',',')
     def ek(ad,ok,txt): K.append([ad,None if ok is None else int(bool(ok)),txt])
     if R.get('spy200') is not None:
-        ek('Piyasa rejimi',R['mod']!='ayi',R.get('ad','SPY')+' 200 günlük ortalamanın '+('üstünde' if R['spy200'] else 'altında')+(' · piyasa yönü: '+R['durum'] if R.get('durum') else '')+({'ayi':' → yeni long açma ya da yarı boyut','firsat':' → dip sonrası toparlanma: küçük pozisyon','normal':''}[R['mod']]))
+        ek('Piyasa rejimi',R['mod']!='ayi',R.get('ad','SPY')+' 200 günlük ortalamanın '+('üstünde' if R['spy200'] else 'altında')+(' · piyasa yönü: '+R['durum'] if R.get('durum') else '')+({'ayi':(' → yarı boyut' if R.get('ad') else ((' → SPY 50 günlüğün üstünde: AL var, 2 aylıkta yarım risk' if R.get('spy50') else ' → SPY 50 günlüğün altında: AL bekliyor') if _spy_alti_al() else ' → 2 aylıkta yeni AL yok')),'firsat':' → dip sonrası toparlanma: küçük pozisyon','normal':''}[R['mod']]))   # 19 Ara erdem "Şimdiki ile devam": 2 haftalık kural aynı, metin listelerle çelişmesin (Motor-ABD)
     if m:
         ek('Hisse trendi',m.get('ust200'),'kapanış 200 günlük ortalamanın '+('üstünde' if m.get('ust200') else 'altında') if m.get('ust200') is not None else 'veri yetersiz')
         if win=='gunluk' and R.get('ad'): ek('Kısa vadeli sinyal',None,'BIST’te sayılmaz: sınamada kısa vadeli dönüş (RSI2) zarar ettirdi')
