@@ -473,3 +473,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(10px +
 .lv.lvk span:last-child{white-space:nowrap;flex-shrink:0}
 /* 19 Ara: grafikteki ortalama çizgilerinin adı (sol üst) */
 .malg{position:absolute;left:6px;top:4px;z-index:4;pointer-events:none;font:600 10.5px var(--ui);color:var(--muted,#8a94a6);background:color-mix(in srgb,var(--chartbg) 80%,transparent);padding:1px 5px;border-radius:4px}.malg i{display:inline-block;width:12px;height:2px;margin:0 4px 3px 0;vertical-align:middle;border-radius:1px}
+/* bayat veri uyarısı (veriBayat) */
+.bayat{border:1px solid var(--r);background:color-mix(in srgb,var(--r) 10%,transparent);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.bayat b{color:var(--r)}.bayat p{margin:4px 0 0;font-size:13.5px}
+#stamp.eski{color:var(--r)}

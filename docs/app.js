@@ -69,7 +69,10 @@ function tradeStatus(s,p){const L=s.side==='LONG',E=s.entry,band=Math.max(0.35*s
   if(Math.abs(p-E)<=band)return[L?'AL':'SHORT AÇ',`Giriş bölgesinde (${fmt(E)}). Stop ${fmt(s.stop)}, H1 ${fmt(s.t1)}.`,L?G:R_];
   if(L?p>E:p<E){const run=Math.abs(p-E)/Math.abs(s.t1-E);return run>0.5?['KAÇTI',`Fiyat girişten uzaklaştı (${pr(E)}): kovalama, ${fmt(E)} civarına dönüşte ${L?'al':'short aç'}.`,O]:[L?'AL (yakın)':'SHORT (yakın)',`Girişe yakın (${fmt(E)}); risk biraz arttı. Stop ${fmt(s.stop)}.`,L?G:R_]}
   return['BEKLE',`Fiyat girişin ${L?'altında':'üstünde'}, stopa yakın: ${fmt(E)} ${L?'üstü':'altı'} mum kapanışı ile teyit bekle.`,O]}
-function ltStatus(m,p){const zs=m.zones.map(z=>z[0]),W=['%40','%35','%25'];
+function ltStatus(m,p){const zs=(m.zones||[]).map(z=>z&&z[0]).filter(v=>v!=null&&isFinite(v)&&v>0),W=['%40','%35','%25'];
+  // Kademe (bölge) verisi yoksa karar verilmez: eksik veride AL gösterilmez (ChatGPT denetimi, 19 Ara)
+  if(!zs.length||m.stop==null||p==null||!isFinite(p))return['—',LN('Kademe verisi yok: bu hisse için karar gösterilmiyor.','No level data: no call is shown for this stock.'),Gr];
+  m={...m,targets:m.targets||[]};
   if(p<=m.stop)return['STOP',`Stop (${fmt(m.stop)}) altında: günlük kapanış da altında kalırsa listeden çıkar.`,R_];
   if(m.targets.length&&p>=m.targets[0])return['HEDEF',`İlk hedef (${fmt(m.targets[0])}) görüldü: kısmi kâr al.`,G];
   for(let k=0;k<zs.length;k++)if(Math.abs(p/zs[k]-1)<=0.015)return[`AL (A${k+1})`,`A${k+1} bölgesinde (${fmt(zs[k])}): ${W[k]||''} kademe al.`,G];
@@ -147,7 +150,21 @@ function mktPhase(t){const z=t?pzT(t):(MK==='genel'?'abd':MK);if(z==='kripto')re
   try{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),g=k=>p.find(x=>x.type===k).value,d=g('weekday'),m=(+g('hour')%24)*60+ +g('minute');
   if(d==='Sat'||d==='Sun')return 'kapali';return m<240?'kapali':m<570?'once':m<960?'acik':m<1200?'sonra':'kapali'}catch(e){return 'acik'}}
 const PHL={acik:['ABD açık','US open'],once:['açılış öncesi','pre-market'],sonra:['kapanış sonrası','after hours'],kapali:['ABD kapalı','US closed']};
-function stampUp(){if(!S||!$('#stamp'))return;const b=new Date(S.built.replace('Z',':00Z')),EN=(typeof LANG!=='undefined'&&LANG==='en');
+// Bayat veri: son işlem gününün kapanışı analiz edilmediyse Özet'te açık uyarı (ChatGPT denetimi, 19 Ara).
+// Beklenen: ABD/Genel NY 16:00 kapanışından 6 saat, BIST İstanbul 18:00 kapanışından 10 saat sonra analiz hazır; kripto 7/24, 36 saatten eskiyse bayat. Resmî tatiller hesaba katılmaz.
+function tzParca(ms,tz){const o={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',weekday:'short'}).formatToParts(new Date(ms)).forEach(x=>o[x.type]=x.value);return o}
+function tzSaat(y,mo,d,h,tz){const g=Date.UTC(y,mo-1,d,h),q=tzParca(g,tz),f=Date.UTC(+q.year,+q.month-1,+q.day,+q.hour,+q.minute)-g;return g-f}
+// NYSE tam gün tatilleri (her yıl elle eklenir; BIST tatilleri yok)
+const NYSE_TATIL=new Set(['2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24']);
+// BIST: sabit tarihli resmî tatiller (dinî bayramlar her yıl değişir, eklenmedi)
+const BIST_TATIL=['01-01','04-23','05-01','05-19','07-15','08-30','10-29'];
+function sonKapanis(now,pz){const tz=pz==='bist'?'Europe/Istanbul':'America/New_York',kh=pz==='bist'?18:16;
+  for(let i=0;i<10;i++){const q=tzParca(now-i*864e5,tz);if(q.weekday==='Sat'||q.weekday==='Sun')continue;{const md=`${String(q.month).padStart(2,'0')}-${String(q.day).padStart(2,'0')}`;if(pz==='bist'?BIST_TATIL.includes(md):NYSE_TATIL.has(`${q.year}-${md}`))continue}const k=tzSaat(+q.year,+q.month,+q.day,kh,tz);if(k+(pz==='bist'?10:6)*3600e3<=now)return k}return null}   // gece analizi ABD kapanışından ~35 dk sonra başlar, ~02:10 TR'de biter; BIST aynı çalıştırmada (kapanıştan ~8 sa sonra)
+function veriBayat(now,pz){if(!S||!S.built)return null;const b=new Date(S.built.replace('Z',':00Z')).getTime();if(!isFinite(b))return null;now=now??Date.now();pz=pz||MK;
+  if(pz==='kripto')return now-b>36*3600e3?{b}:null;const k=sonKapanis(now,pz==='bist'?'bist':'abd');return k!=null&&b<k?{b,k}:null}
+function bayatHTML(){const z=veriBayat();if(!z)return '';const g=x=>new Date(x).toLocaleDateString(LOC,{day:'numeric',month:'long',timeZone:MK==='bist'?'Europe/Istanbul':'America/New_York'}),f=x=>new Date(x).toLocaleString(LOC,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  return `<div class="bayat"><b>${LN('Veri eski','Data is out of date')}</b><p>${LN(`Son analiz ${f(z.b)}. ${z.k?`${g(z.k)} kapanışı henüz analiz edilmedi. `:''}Listeler ve kararlar eski kapanışa göre; yeni analiz gelene kadar yeni alım yapma.`,`Last analysis ${f(z.b)}. ${z.k?`The ${g(z.k)} close has not been analysed yet. `:''}Lists and calls are based on the old close; don't open new buys until the new analysis arrives.`)}</p></div>`}
+function stampUp(){if(!S||!$('#stamp'))return;$('#stamp').classList.toggle('eski',!!veriBayat());const b=new Date(S.built.replace('Z',':00Z')),EN=(typeof LANG!=='undefined'&&LANG==='en');
   $('#stamp').textContent=`${EN?'analysis':'analiz'} ${b.toLocaleString(LOC,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})} · ${MK==='kripto'?(EN?'24/7':'7/24 açık'):MK==='bist'?(mktPhase()==='acik'?(EN?'BIST open':'BIST açık'):(EN?'BIST closed':'BIST kapalı')):PHL[mktPhase()][EN?1:0]}`}
 setInterval(stampUp,30000);
 // Akış gelmeyen hisseler için sıralı tazeleme: ekrandaki sembollerden en eski fiyatlı olan her ~1 sn'de bir sorulur
@@ -282,6 +299,7 @@ function render(soft){if(!S)return;const y=soft?scY():0,v=$('#view');
   const chX=soft?[...v.querySelectorAll('.chips')].map(e=>[e.id,e.scrollLeft]):[];   // yatay kayan düğme satırları yeniden çizimde başa dönmesin (erdem 19 Ara)
   const bsh=window.bsHTML?bsHTML():null;   /* Basit mod (basit.js): Bugün, Aldıklarım, Ara, Daha fazla */
   v.innerHTML=bsh!=null?bsh:view==='rapor'?rpHTML():view==='draw'?dwHTML():view==='gurus'?gurusHTML():view==='kirilim'?kirHTML():view==='agresif'?agHTML():view==='otuz'?otHTML():view==='cpf'?cpfHTML():view==='news'?newsViewHTML():view==='risk'?riskHTML():view==='port'?pfHTML():view==='bildirim'?bldHTML():view==='pfedit'?pfFormHTML():view==='home'?homeHTML():WIN[view]?winHTML(view):view==='uzun'?ltHTML():view==='settings'?setHTML():view==='more'?moreHTML():view==='kilavuz'?kilHTML():view==='paper'?(S?subtabs():'')+ppHTML():view==='opsiyon'&&window.opsHTML?(TRG.includes('opsiyon')&&S?subtabs():'')+window.opsHTML():view==='analist'&&window.anHTML?ltsub()+window.anHTML():view==='arac'?(window.paHTML?window.paHTML():`<h2>${LN('Para planı','Money plan')}</h2><div class="empty">${LN('Portföy oluşturma aracı bu sürümde yok.','The portfolio builder is not in this version.')}</div>`):'';
+  if(view==='home'&&S){const bh=bayatHTML();if(bh)v.insertAdjacentHTML('afterbegin',bh)}
   {const C=[...v.querySelectorAll('.chips')];chX.forEach(([id,x],i)=>{const e=(id&&document.getElementById(id))||C[i];if(e)e.scrollLeft=x});C.forEach(e=>{const o=e.querySelector('.chip.on');if(!o)return;const a=o.offsetLeft-e.offsetLeft,b=a+o.offsetWidth;if(a<e.scrollLeft||b>e.scrollLeft+e.clientWidth)e.scrollLeft=Math.max(0,a-(e.clientWidth-o.offsetWidth)/2)})}
   bind();if(window.bsBind)bsBind();bellUp();if(view==='opsiyon'&&window.opsBind)window.opsBind();if(view==='analist'&&window.anBind)window.anBind();if(view==='arac'&&window.paBind)window.paBind();if(view==='draw')dwInit();if(view==='paper')ppLoad();if(view==='kilavuz')kilBind();if(view==='rapor')rpLoad();scTo(soft?y:0);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(b.dataset.v==='trade'&&TRG.includes(view))||(b.dataset.v==='uzun'&&LTG.includes(view))||(b.dataset.v==='more'&&MOREV.includes(view))))}
 function homeHTML(){const R=S.regime,q=price(BN(),R.qqq),reg=q>R.s200?(q>R.s50?['Olumlu','var(--g)','Ana trend yukarı, kısa vade güçlü.']:['Temkinli','var(--o)','Ana trend yukarı ama kısa vade zayıf; pozisyonları küçült.']):['Olumsuz','var(--r)',(S.mkt?BNA()+' 200 günlük ortalamanın altında; long’larda temkinli ol.':'QQQ 200 günlük ortalamanın altında; long’larda temkinli ol, SQQQ kısa vadeli koruma.')];
@@ -571,6 +589,7 @@ function kilBind(){store.set('kilGor',true);const ds=[...document.querySelectorA
   document.querySelectorAll('[data-kgit]').forEach(b=>b.onclick=()=>{const d=document.getElementById('kb-'+b.dataset.kgit);if(!d)return;d.open=true;setTimeout(()=>{const v=$('#view'),r=d.getBoundingClientRect(),vr=v.getBoundingClientRect();scTo(scY()+r.top-vr.top-8)},30)})}
 // ---------- rozetler: bütün al/sat uyarıları 6 sabit rozete indirilir; ayrıntı rozetin altındaki cümlede kalır ----------
 function rzK(a){const A=String(a||'').toLocaleUpperCase('tr-TR');
+  if(A==='—')return['bekle',LN('VERİ YOK','NO DATA')];   // eksik veride karar yok (ltStatus)
   if(/^SÜRE DOLDU · STOP/.test(A))return['tut','SÜRE UZADI'];   // portföy durumları (kol/portfoy, takip.py kuralı)
   if(/^SÜRE DOLDU/.test(A))return['bekle','SÜRE DOLDU'];
   if(/^STOP UZAK/.test(A))return['bekle','STOP UZAK'];
@@ -1233,9 +1252,12 @@ function dwDraw(force){const svg=$('#dwsvg'),w=$('#dwwrap');if(!svg||!w||!chartO
     else if(s.type==='fib'&&P.length>=2){const x1=Math.min(X(P[0]),X(P[1]));[0,0.236,0.382,0.5,0.618,0.786,1].forEach(k=>{const pr=P[1].p-(P[1].p-P[0].p)*k,y=DW.cs.priceToCoordinate(pr);h+=`<line x1="${f(x1)}" x2="${W}" y1="${f(y)}" y2="${f(y)}" stroke="${C}" stroke-width="${sw(k===0||k===1||k===0.5?1.5:1)}" ${k===0.618||k===0.382?'':'stroke-dasharray="4 3"'}${o}/>`+lbl(x1+4,y-4,(k*100).toLocaleString(LOC,{maximumFractionDigits:1})+'% · '+nf(pr))+hitL(x1,y,W,y)})}
     else if(s.type==='cup'&&P.length>=2){const q=P.map(a=>[X(a),Y(a)]),A=q[0],Bt=q[1];
       if(P.length===2)h+=`<line x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(Bt[0])}" y2="${f(Bt[1])}" stroke="${C}" stroke-width="1.5" stroke-dasharray="4 4"${o}/>`;
-      if(P.length>=3){const Cr=q[2],cx=2*Bt[0]-(A[0]+Cr[0])/2,cy=2*Bt[1]-(A[1]+Cr[1])/2,d1=`M${f(A[0])} ${f(A[1])} Q${f(cx)} ${f(cy)} ${f(Cr[0])} ${f(Cr[1])}`;h+=`<path d="${d1}" fill="none" stroke="${C}" stroke-width="${sw(2.2)}"${o}/>`+hitP(d1);
+      if(P.length>=3){const Cr=q[2],
+          // iki parçalı kübik eğri, dipte yatay teğet: kontrol noktaları kendi parçasının x aralığında kalır, eğri sol kenarın soluna taşmaz (eski tek Q eğrisi x<0'a gidebiliyordu, ChatGPT denetimi #3)
+          U=(a,b,c)=>{const k=.55;return `M${f(a[0])} ${f(a[1])} C${f(a[0]+(b[0]-a[0])*.15)} ${f(a[1]+(b[1]-a[1])*k)} ${f(b[0]-(b[0]-a[0])*k)} ${f(b[1])} ${f(b[0])} ${f(b[1])} C${f(b[0]+(c[0]-b[0])*k)} ${f(b[1])} ${f(c[0]-(c[0]-b[0])*.15)} ${f(c[1]+(b[1]-c[1])*k)} ${f(c[0])} ${f(c[1])}`},
+          d1=U(A,Bt,Cr);h+=`<path d="${d1}" fill="none" stroke="${C}" stroke-width="${sw(2.2)}"${o}/>`+hitP(d1);
         const rim=P[2].p,dip=P[1].p,tg=rim+(rim-dip),yr=Cr[1],yt=DW.cs.priceToCoordinate(tg);let xe=Cr[0]+(Cr[0]-A[0])*0.35;
-        if(P.length>=4){const Dh=q[3];xe=Dh[0]+(Dh[0]-Cr[0]);const hx=2*Dh[0]-(Cr[0]+xe)/2,hy=2*Dh[1]-(Cr[1]+yr)/2,d2=`M${f(Cr[0])} ${f(Cr[1])} Q${f(hx)} ${f(hy)} ${f(xe)} ${f(yr)}`;h+=`<path d="${d2}" fill="none" stroke="${C}" stroke-width="${sw(2.2)}"${o}/>`+hitP(d2)}
+        if(P.length>=4){const Dh=q[3];xe=Dh[0]+(Dh[0]-Cr[0]);const d2=U(Cr,Dh,[xe,yr]);h+=`<path d="${d2}" fill="none" stroke="${C}" stroke-width="${sw(2.2)}"${o}/>`+hitP(d2)}
         h+=`<line x1="${f(A[0])}" x2="${f(Math.max(xe,Cr[0])+60)}" y1="${f(yr)}" y2="${f(yr)}" stroke="${C}" stroke-width="1.2" stroke-dasharray="5 4"/>`+lbl(A[0]+4,yr-5,(EN?'Breakout ':'Kırılım ')+nf(rim));
         if(yt!=null)h+=`<line x1="${f(Cr[0])}" x2="${W}" y1="${f(yt)}" y2="${f(yt)}" stroke="var(--g)" stroke-width="1.4" stroke-dasharray="6 4"/>`+lbl(W-4,yt-5,(EN?'Target ':'Hedef ')+nf(tg)+' (+'+((tg/rim-1)*100).toLocaleString(LOC,{maximumFractionDigits:1})+'%)','end','var(--g)')}
       h+=P.map(dot).join('')}
