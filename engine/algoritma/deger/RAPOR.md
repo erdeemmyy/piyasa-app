@@ -5,8 +5,8 @@
 Kural ya da ekran değişikliği YAPILMADI.
 
 ## Veri ve bakış hatası önlemi
-- Endeks: Shiller aylık S&P verisi 1871-2026 (`veri/sp500_aylik.csv`, açık veri seti). Kazanç ve temettü **6 ay gecikmeli** kullanıldı; ay sonu hesaplanan puan ertesi işlem gününden itibaren uygulanır. Yüzdelik her ay yalnız o aya kadarki geçmişle hesaplanır: genişleyen pencere 1900'den başlar, en az 20 yıl veri ister; ayrıca kayan 20 yıllık pencere. Veri bugünkü sürüm, sonradan düzeltilmiş olabilir.
-- Hisse: SEC XBRL çeyreklik hisse başı kâr. Her çeyrek **ilk açıklandığı tarihle** alındı, sonradan düzeltilen değer kullanılmadı. Fiyat Yahoo kapanışı; kâr, açıklanmasından sonraki bölünmelere göre düzeltildi (`veri/hbk.csv.gz`, `veri/bolunme.csv`).
+- Endeks: Shiller aylık S&P verisi 1871-2026 (`girdi/sp500_aylik.csv`, açık veri seti). Kazanç ve temettü **6 ay gecikmeli** kullanıldı; ay sonu hesaplanan puan ertesi işlem gününden itibaren uygulanır. Yüzdelik her ay yalnız o aya kadarki geçmişle hesaplanır: genişleyen pencere 1900'den başlar, en az 20 yıl veri ister; ayrıca kayan 20 yıllık pencere. Veri bugünkü sürüm, sonradan düzeltilmiş olabilir.
+- Hisse: SEC XBRL çeyreklik hisse başı kâr. Her çeyrek **ilk açıklandığı tarihle** alındı, sonradan düzeltilen değer kullanılmadı. Fiyat Yahoo kapanışı; kâr, açıklanmasından sonraki bölünmelere göre düzeltildi (`girdi/hbk.csv.gz`, `girdi/bolunme.csv`).
   - F/K son 4 ardışık çeyreğin toplamı. Puan, hissenin kendi haftalık F/K geçmişindeki yüzdeliği; en az 3 yıl veri istenir.
   - XBRL 2009'da başladığı için hisse sınaması 2011'den başlıyor.
 - **Yanlılık:** hisse evreni bugünkü 566 hisse (Motor ABD canlı kurulum havuzu). Batanlar evrende yok ve bugün yükselişte olanlar fazla temsil ediliyor. 51 yabancı şirkette (20-F) XBRL kârı yok.

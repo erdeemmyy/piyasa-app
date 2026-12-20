@@ -2,7 +2,7 @@
 
   python algoritma/deger/deger_endeks.py
 
-Veri: veri/sp500_aylik.csv = R. Shiller aylık S&P verisi (github.com/datasets/s-and-p-500, data/data.csv; açık lisans).
+Veri: girdi/sp500_aylik.csv = R. Shiller aylık S&P verisi (github.com/datasets/s-and-p-500, data/data.csv; açık lisans).
 Günlük fiyat ^GSPC (algoritma/veri/abd_uzun.pkl), nakit DTB3 (piyasa_yonu/data/fred.csv).
 
 BAKIŞ HATASI ÖNLEMİ: aylık kazanç (E) ve temettü (D) Shiller'de çeyrek değerlerinin aralarına dağıtılmış hâli; çeyrek kazancı
@@ -24,7 +24,7 @@ OLCUT = ["pe", "cape", "dy_ters", "ey_fark_ters"]
 
 
 def aylik():
-    s = pd.read_csv(os.path.join(BURA, "veri", "sp500_aylik.csv"), parse_dates=["Date"], index_col="Date")
+    s = pd.read_csv(os.path.join(BURA, "girdi", "sp500_aylik.csv"), parse_dates=["Date"], index_col="Date")
     s.index = s.index.to_period("M")
     return s
 

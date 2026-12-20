@@ -4,7 +4,7 @@ HER ÇEYREĞİN İLK AÇIKLANDIĞI (filed) tarihle; Yahoo kapanış (yalnız bö
   python algoritma/deger/deger_hisse_veri.py
 
 Evren: Motor ABD canlı kurulum havuzundaki hisseler (canli_havuz.csv.gz, kol/motor-abd) = BUGÜNKÜ evren → hayatta kalma yanlılığı.
-Çıktılar: veri/hbk.csv.gz (t, bitis, acik_tarih, hbk, sure), veri/bolunme.csv (t, tarih, oran); /tmp/deger/kapanis.pkl (depoya girmez).
+Çıktılar: girdi/hbk.csv.gz (t, bitis, acik_tarih, hbk, sure), girdi/bolunme.csv (t, tarih, oran); /tmp/deger/kapanis.pkl (depoya girmez).
 Çeyrek: süresi 80-100 gün olan kayıt doğrudan; 4. çeyrek = yıllık (350-380 gün) − aynı mali yılın 3 çeyreği, açıklanma = yıllığın tarihi.
 Sonradan düzeltilen (restated) değerler KULLANILMAZ: her dönem için ilk açıklanan değer."""
 import os, sys, time, json, gzip, io, concurrent.futures as cf, urllib.request
@@ -75,7 +75,7 @@ def main():
             if len(q): out.append(q.assign(t=t))
             else: bos.append(t)
     H = pd.concat(out); H.columns = ["bitis", "acik_tarih", "hbk", "sure", "t"]
-    H[["t", "bitis", "acik_tarih", "hbk", "sure"]].to_csv(os.path.join(BURA, "veri", "hbk.csv.gz"), index=False)
+    H[["t", "bitis", "acik_tarih", "hbk", "sure"]].to_csv(os.path.join(BURA, "girdi", "hbk.csv.gz"), index=False)
     print(f"HBK: {H.t.nunique()} hisse, {len(H)} çeyrek; XBRL kârı yok {len(bos)}: {bos[:30]}")
     import yfinance as yf
     K = {}; B = []
@@ -93,7 +93,7 @@ def main():
                     s = d["Stock Splits"]; s = s[s > 0]
                     B += [dict(t=t, tarih=str(k.date()), oran=float(v)) for k, v in s.items()]
             except Exception: pass
-    pd.to_pickle(K, os.path.join(TMP, "kapanis.pkl")); pd.DataFrame(B).to_csv(os.path.join(BURA, "veri", "bolunme.csv"), index=False)
+    pd.to_pickle(K, os.path.join(TMP, "kapanis.pkl")); pd.DataFrame(B).to_csv(os.path.join(BURA, "girdi", "bolunme.csv"), index=False)
     print(f"kapanış {len(K)} hisse, bölünme {len(B)}")
 
 

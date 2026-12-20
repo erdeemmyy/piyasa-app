@@ -50,11 +50,11 @@ def puan_serisi(c, ttm):
 
 
 def main():
-    H = pd.read_csv(os.path.join(BURA, "veri", "hbk.csv.gz")); B = pd.read_csv(os.path.join(BURA, "veri", "bolunme.csv"))
+    H = pd.read_csv(os.path.join(BURA, "girdi", "hbk.csv.gz")); B = pd.read_csv(os.path.join(BURA, "girdi", "bolunme.csv"))
     K = pd.read_pickle(os.path.join(TMP, "kapanis.pkl"))
     bol = {t: [(pd.Timestamp(r.tarih), r.oran) for r in g.itertuples()] for t, g in B.groupby("t")}
     fn = os.path.join(TMP, "hisse_puan.pkl")
-    if os.path.exists(fn) and os.path.getmtime(fn) > os.path.getmtime(os.path.join(BURA, "veri", "hbk.csv.gz")): S = pd.read_pickle(fn); H = H.iloc[:0]
+    if os.path.exists(fn) and os.path.getmtime(fn) > os.path.getmtime(os.path.join(BURA, "girdi", "hbk.csv.gz")): S = pd.read_pickle(fn); H = H.iloc[:0]
     else: S = {}
     for t, q in H.groupby("t"):
         if t not in K: continue
