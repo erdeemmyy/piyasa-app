@@ -40,14 +40,17 @@ def hazirla(x):
     x['pp20']=x.groupby('t').pp.transform(lambda s:s.rolling(20,min_periods=10).mean().shift(1)); x['ppa']=x.pp-x.pp20
     return x
 def sina(x,P=None):
-    top=x.assign(v=x.c+x.p).groupby('t').v.mean().nlargest(600).index; x=x[x.t.isin(top)]; kucuk=set(top[200:])   # sina11: yalnız küçük grupta 1g'de t 1,9 (izleniyor)
-    if P is None: P=yf.download(sorted(top),start=str((x.tarih.min()-pd.Timedelta(days=10)).date()),auto_adjust=True,progress=False,threads=True)
+    # 20 Ara: gruplar her gün yalnız ÖNCEKİ 60 seansın ortalama müşteri hacmiyle (eskisi tüm dönem ortalaması = ileriye bakma)
+    W=x.assign(v=x.c+x.p).pivot_table(index='tarih',columns='t',values='v',aggfunc='sum').fillna(0)
+    rs=W.rolling(60,min_periods=20).mean().shift(1).rank(axis=1,ascending=False).stack().rename('sira').reset_index()
+    x=x.merge(rs,on=['tarih','t']); x=x[x.sira<=600]; top=sorted(x.t.unique())
+    if P is None: P=yf.download(top,start=str((x.tarih.min()-pd.Timedelta(days=10)).date()),auto_adjust=True,progress=False,threads=True)
     O,C=P['Open'],P['Close']; O.index=pd.to_datetime(O.index).tz_localize(None); C.index=O.index; g=C.index; son=x.tarih.max(); out={}
     for u in (1,5,20):
         R=pd.DataFrame({g[i]:C.iloc[i+u]/O.iloc[i+1]-1 for i in range(len(g)-u)}).T; R=R.sub(R.mean(1),axis=0)
         st=R.stack().rename('r').reset_index(); st.columns=['tarih','t','r']; m=x.merge(st,on=['tarih','t'])
         for s,ad in (('pp','pp'),('ppa','ppa'))+((('ppa','kucuk_ppa'),) if u==1 else ()):
-            f={}; mm=m[m.t.isin(kucuk)] if ad.startswith('kucuk') else m
+            f={}; mm=m[m.sira>200] if ad.startswith('kucuk') else m
             for d,y in mm.dropna(subset=[s,'r']).groupby('tarih'):
                 if len(y)<40: continue
                 q=pd.qcut(y[s].rank(method='first'),5,labels=False); f[d]=y.r[q==0].mean()-y.r[q==4].mean()
