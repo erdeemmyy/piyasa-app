@@ -1,0 +1,48 @@
+Veri 1961-01-03…2026-12-11 GSPC (fiyat endeksi), v1 sinyali, 10 bp, işlem ertesi gün.
+mevcut: uyarı etkin gün 1528, bunlarda w=1 192, ort. w 0.377; w<1 gün payı (1990+) %14.5
+D1: uyarı etkin gün 1528, bunlarda w=1 0, ort. w 0.226; w<1 gün payı (1990+) %16.6
+D2: uyarı etkin gün 1528, bunlarda w=1 0, ort. w 0.328; w<1 gün payı (1990+) %16.6
+
+=== nakit 0: yıllık % / en büyük düşüş % / Sharpe ===
+dönem | al-tut | mevcut | D1 | D2
+1963-72 | 6.54 / -36.1 / 0.70 | 7.08 / -22.2 / 0.89 | 7.16 / -22.2 / 0.91 | 7.22 / -22.2 / 0.91
+1973-82 | 1.76 / -48.2 / 0.19 | 1.35 / -30.9 / 0.17 | 1.47 / -26.9 / 0.18 | 2.24 / -26.9 / 0.25
+1983-92 | 11.93 / -33.5 / 0.77 | 10.40 / -33.5 / 0.71 | 9.73 / -33.5 / 0.67 | 10.53 / -33.5 / 0.72
+1993-2000 | 14.83 / -19.3 / 0.97 | 15.02 / -19.3 / 0.99 | 14.43 / -19.3 / 0.96 | 14.82 / -19.3 / 0.98
+2001-13 | 2.63 / -56.8 / 0.23 | 7.34 / -21.2 / 0.61 | 7.47 / -20.1 / 0.64 | 7.02 / -23.1 / 0.60
+2014-26 | 10.94 / -33.9 / 0.69 | 9.33 / -33.9 / 0.61 | 8.83 / -33.9 / 0.60 | 9.14 / -33.9 / 0.61
+son 3 yıl | 15.26 / -18.9 / 0.98 | 10.95 / -15.6 / 0.83 | 11.41 / -11.6 / 0.90 | 12.14 / -11.6 / 0.94
+1990-2026 | 8.45 / -56.8 / 0.54 | 9.24 / -33.9 / 0.67 | 8.82 / -33.9 / 0.66 | 9.06 / -33.9 / 0.67
+2001-2026 | 6.69 / -56.8 / 0.43 | 8.33 / -33.9 / 0.61 | 8.15 / -33.9 / 0.61 | 8.07 / -33.9 / 0.60
+
+=== nakit ^IRX: yıllık % / en büyük düşüş % / Sharpe ===
+dönem | al-tut | mevcut | D1 | D2
+1963-72 | 6.54 / -36.1 / 0.70 | 7.88 / -22.2 / 0.98 | 8.04 / -22.2 / 1.02 | 8.05 / -22.2 / 1.00
+1973-82 | 1.76 / -48.2 / 0.19 | 3.17 / -27.8 / 0.32 | 3.69 / -23.4 / 0.37 | 4.26 / -23.4 / 0.41
+1983-92 | 11.93 / -33.5 / 0.77 | 10.82 / -33.5 / 0.73 | 10.29 / -33.5 / 0.70 | 10.98 / -33.5 / 0.74
+1993-2000 | 14.83 / -19.3 / 0.97 | 15.10 / -19.3 / 1.00 | 14.55 / -19.3 / 0.97 | 14.90 / -19.3 / 0.99
+2001-13 | 2.63 / -56.8 / 0.23 | 7.75 / -20.0 / 0.64 | 7.94 / -19.4 / 0.68 | 7.45 / -21.8 / 0.63
+2014-26 | 10.94 / -33.9 / 0.69 | 9.40 / -33.9 / 0.62 | 8.94 / -33.9 / 0.60 | 9.22 / -33.9 / 0.62
+son 3 yıl | 15.26 / -18.9 / 0.98 | 11.18 / -15.5 / 0.85 | 11.75 / -11.6 / 0.92 | 12.40 / -11.6 / 0.96
+1990-2026 | 8.45 / -56.8 / 0.54 | 9.54 / -33.9 / 0.69 | 9.20 / -33.9 / 0.68 | 9.38 / -33.9 / 0.69
+2001-2026 | 6.69 / -56.8 / 0.43 | 8.57 / -33.9 / 0.62 | 8.44 / -33.9 / 0.63 | 8.33 / -33.9 / 0.62
+
+mevcut kod payı (1990+): tam %0.0, tepe_azalt %3.7, tepe_dusus %8.8, bekle %0.0, dip_al %30.9, dip_bekle %0.0, donus %56.6
+   gösterim 'yalnız w<1 iken': dip/dönüş kodu gün payı %2.1 (şimdi %87.5); dip_al %2.1, donus %0.0
+   gösterim 'son 60 seansta w<1 olduysa': dip/dönüş kodu gün payı %13.3 (şimdi %87.5); dip_al %5.2, donus %8.1
+   gösterim 'son 60 seansta tepe uyarısı olduysa': dip/dönüş kodu gün payı %13.5 (şimdi %87.5); dip_al %5.1, donus %8.4
+   sonraki 60 seans S&P getirisi, tüm günler: ort %2.30, artı %70, n=9245
+   sonraki 60 seans S&P getirisi, dip/dönüş kodu (şimdiki): ort %2.67, artı %73, n=8083
+   sonraki 60 seans S&P getirisi, dip/dönüş + son 60 seansta w<1: ort %2.77, artı %75, n=1239
+   sonraki 60 seans S&P getirisi, dip/dönüş + w<1: ort %4.09, artı %75, n=191
+
+D1 kod payı (1990+): tam %0.0, tepe_azalt %6.4, tepe_dusus %10.0, bekle %0.0, dip_al %29.0, dip_bekle %0.0, donus %54.6
+   gösterim 'yalnız w<1 iken': dip/dönüş kodu gün payı %0.2 (şimdi %83.6); dip_al %0.2, donus %0.0
+   gösterim 'son 60 seansta w<1 olduysa': dip/dönüş kodu gün payı %11.3 (şimdi %83.6); dip_al %3.6, donus %7.7
+   gösterim 'son 60 seansta tepe uyarısı olduysa': dip/dönüş kodu gün payı %9.6 (şimdi %83.6); dip_al %3.2, donus %6.4
+   sonraki 60 seans S&P getirisi, tüm günler: ort %2.30, artı %70, n=9245
+   sonraki 60 seans S&P getirisi, dip/dönüş kodu (şimdiki): ort %2.56, artı %73, n=7717
+   sonraki 60 seans S&P getirisi, dip/dönüş + son 60 seansta w<1: ort %2.78, artı %77, n=1051
+   sonraki 60 seans S&P getirisi, dip/dönüş + w<1: ort %8.89, artı %100, n=17
+son gün 2026-12-11 mevcut: w=1.0, kod=dip_al, tepe=False, uyarı etkin=False
+son gün 2026-12-11 D1: w=1.0, kod=dip_al, tepe=False, uyarı etkin=False

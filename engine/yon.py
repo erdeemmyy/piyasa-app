@@ -97,8 +97,11 @@ def dip_tepe_hisse(eng,piyasa=None):
         gun=int(np.busday_count('2000-01-03',str(T.tarih.max())[:10]))
         def poz(key,c,tepe,dip,par):
             d=ST.setdefault(key,{})
-            if d.get('gun')==gun: return [d.get('w',1.0),d.get('kod','tam')]
-            r=dt_poz.adim(d,gun,float(c.iloc[-1]),float(c.iloc[-50:].mean()),float(c.iloc[-20:].mean()),bool(tepe),bool(dip),par['a'],par['b'],par['c'],par['K']); d['gun']=gun; d['kod']=r['kod']; return [r['w'],r['kod']]
+            if d.get('gun')==gun: return [d.get('w',1.0),d.get('kod','tam'),bool(d.get('azalt60',False)),bool(d.get('artti',False))]
+            # ekran bayrakları (algoritma kolu, denetim #10): [2] önceki 60 işlem gününde w<1 oldu mu, [3] w bugün arttı mı; ağırlığı değiştirmez
+            if 'son_azalt' not in d and key=='^GSPC' and BT and BT.get('son_azalt_tarih'): d['son_azalt']=int(np.busday_count('2000-01-03',BT['son_azalt_tarih']))
+            r=dt_poz.adim(d,gun,float(c.iloc[-1]),float(c.iloc[-50:].mean()),float(c.iloc[-20:].mean()),bool(tepe),bool(dip),par['a'],par['b'],par['c'],par['K'])
+            d['gun']=gun; d['kod']=r['kod']; d['azalt60']=r['azalt60']; d['artti']=r['artti']; return [r['w'],r['kod'],r['azalt60'],r['artti']]
         for t,x in H.items():
             if t in KAP and len(KAP[t])>=60: x['poz']=poz(t,KAP[t],x['tepe'][1],x['dip'][1],dt_poz.PAR['hisse'])
         if piyasa and piyasa.get('dip') and getattr(dt_,'_g',None) is not None:
