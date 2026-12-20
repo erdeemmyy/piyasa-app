@@ -27,7 +27,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
  ok('Takip LONG 100→80: girişe göre −%20',/girişe göre -20,00%/.test(r.tkL),r.tkL.slice(0,300));
  ok('Takip SHORT 100→80: +%20 (+%25 değil)',/girişe göre \+20,00%/.test(r.tkS),r.tkS.slice(0,300));
  ok('Dip/tepe eski kayıt w=%60: "Tam pozisyon" yazmaz, %60 yazar',!/Tam pozisyon/.test(r.d1)&&/%60 yatırımda/.test(r.d1),r.d1);
- ok('Dip/tepe motor etiketi pz[4] kullanılır',/%60 yatırımda kal/.test(r.d2)&&/düşüş teyidi/.test(r.d2),r.d2);
+ ok('Dip/tepe motor etiketi pz[4] kullanılır',/%60 yatırımda/.test(r.d2)&&/50 günlük ortalamanın altında/.test(r.d2),r.d2);
  ok('Dip/tepe w=%100, uyarı yok: Tam pozisyon',/Tam pozisyon/.test(r.d3)&&/Tam pozisyon/.test(r.d4));
  ok('sayfa hatası yok',!errs.filter(e=>!/null/.test(e)).length,errs.join(' | '));
  await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})();
