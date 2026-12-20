@@ -1,0 +1,102 @@
+# Değerleme puanı ("kendi geçmişine göre ucuz mu pahalı mı", 0-100): yeniden kurulum ve sınama (20 Ara 2026)
+
+İstek: üçüncü taraf, kaynak kodu kapalı bir TradingView göstergesi (0-20 ucuz, 20-80 normal, 80-100 pahalı; ekranda S&P 500 "76,2/100",
+"F/K 23,55 / medyan 24,21"). Formül açık değil, yalnız F/K'nın kendi medyanıyla karşılaştırıldığı görünüyor. Biz açık veriyle kendi karşılığımızı kurduk.
+Kural ya da ekran değişikliği YAPILMADI.
+
+## Veri ve bakış hatası önlemi
+- Endeks: Shiller aylık S&P verisi 1871-2026 (`veri/sp500_aylik.csv`, açık veri seti). Kazanç ve temettü **6 ay gecikmeli** kullanıldı; ay sonu hesaplanan puan ertesi işlem gününden itibaren uygulanır. Yüzdelik her ay yalnız o aya kadarki geçmişle hesaplanır: genişleyen pencere 1900'den başlar, en az 20 yıl veri ister; ayrıca kayan 20 yıllık pencere. Veri bugünkü sürüm, sonradan düzeltilmiş olabilir.
+- Hisse: SEC XBRL çeyreklik hisse başı kâr. Her çeyrek **ilk açıklandığı tarihle** alındı, sonradan düzeltilen değer kullanılmadı. Fiyat Yahoo kapanışı; kâr, açıklanmasından sonraki bölünmelere göre düzeltildi (`veri/hbk.csv.gz`, `veri/bolunme.csv`).
+  - F/K son 4 ardışık çeyreğin toplamı. Puan, hissenin kendi haftalık F/K geçmişindeki yüzdeliği; en az 3 yıl veri istenir.
+  - XBRL 2009'da başladığı için hisse sınaması 2011'den başlıyor.
+- **Yanlılık:** hisse evreni bugünkü 566 hisse (Motor ABD canlı kurulum havuzu). Batanlar evrende yok ve bugün yükselişte olanlar fazla temsil ediliyor. 51 yabancı şirkette (20-F) XBRL kârı yok.
+
+## Puan (endeks)
+4 ölçütün kendi geçmişindeki yüzdeliklerinin ortalaması (yüksek = pahalı):
+- F/K (son 12 ay)
+- CAPE
+- temettü verimi (ters)
+- kazanç verimi − 10 yıllık faiz (ters)
+
+Bugün (Ara 2026) puan **93** (20 yıllık pencereyle 87): F/K 26,9, yüzdelik 92; CAPE 37,6, yüzdelik 96. Gösterge 76 diyor; muhtemelen ileriye dönük F/K ya da farklı bir pencere kullanıyor.
+
+## 1. Endeks: bölgeler sonraki getiriyi ayırıyor mu?
+Ölçü: sonraki 12 ay toplam getiri (temettü dahil) ortalaması ve 12 ay içindeki en büyük düşüş. Genişleyen puanla:
+
+| Dönem | Ucuz | Normal | Pahalı | Sıra korelasyonu |
+|---|---|---|---|---|
+| 1950-1989 | +38,2 (10 ay) | +15,5 (300) | +4,4 (170) | −0,40 |
+| 1990-2007 | — (0) | +10,3 (13) | +11,0 (203) | −0,06 |
+| 2008-2026 | — (0) | +13,9 (103) | +13,6 (125) | −0,11 |
+
+1990'dan beri S&P ayların **%74'ünde "pahalı"** bölgedeydi ve "ucuz" bölgeye hiç girmedi. Pahalı ve normal bölgelerin 12 aylık getirisi ve düşüşü neredeyse aynı. 1990 öncesinde çalışan ayrım 1990 sonrasında kaybolmuş. 20 yıllık pencere, yalnız F/K ve yalnız CAPE ile sonuç aynı (`sonuc/endeks.txt`).
+
+## 2. Endeks: canlı piyasa kuralıyla BİRLİKTE
+Günlük, temettü dahil, nakit hazine bonosu, %0,1 maliyet. Değerler yıllık % / en büyük düşüş % / Sharpe.
+
+| Seçenek | 1990-2026 | 1990-2007 | 2008-2026 | 1962-1989 |
+|---|---|---|---|---|
+| Canlı kural | **11,61 / −33,8 / 0,82** | 11,31 / −20,4 | 11,89 / −33,8 | 10,56 / −32,9 |
+| Al-tut | 10,71 / −55,3 / 0,66 | | | |
+| Pahalıda ağırlık en çok 0,7 | 10,24 / −31,3 / 0,86 | 9,46 / −15,8 | 10,98 / −31,3 | 10,91 / −25,9 |
+| Pahalıda ağırlık ×0,5 | 9,25 / −29,7 / 0,89 | | | |
+| Puana göre kademeli azaltma | 8,99 / −25,2 / 0,93 | | | |
+| [Aday B] pahalı VE 200 günlüğün altında → en çok 0,5 | 11,01 / −34,4 / 0,83 | 10,06 / −18,7 | 11,92 / −34,4 | 11,49 / −28,1 |
+| Ucuzda tam pozisyon | Canlı kuralla aynı (1990 sonrası ucuz ay yok) | | | |
+
+Değerleme puanı canlı kurala eklendiğinde 1990-2026'da yıllık getiri 0,6-2,6 puan **düşüyor**. Düşüş sınırı biraz azalıyor ama getiri kaybı daha büyük. Seçenek seçerken getiri esas alınıyor; bu yüzden **katkı yok**.
+
+## 3. Hisse: 2 haftalık ve 2 aylık canlı seçimle BİRLİKTE (2011-2026)
+İşlem sonuçları Motor ABD sınamasından alındı (R10, R60). Seçim canlı kuralla aynı.
+
+| Bölge (canlı seçilen işlemler) | 2 hafta R10 | 2 ay R60 |
+|---|---|---|
+| Ucuz (<20) | −0,049 (83) | −0,236 (18) |
+| Normal | +0,114 (263) | +0,129 (72) |
+| Pahalı (≥80) | −0,015 (215) | +0,366 (62) |
+| Zarar eden | +0,114 (797) | +0,649 (267) |
+| Puan yok (3 yıldan az kâr geçmişi) | +0,076 (2.112) | +0,323 (743) |
+| **Tümü** | **+0,079 (3.470)** | **+0,379 (1.162)** |
+
+Sıralamadan önce eleme yapılınca (boşalan yere sıradaki aday geliyor):
+
+| Seçenek | 2 hafta | 2 ay |
+|---|---|---|
+| Pahalıları çıkar | +0,081 | +0,396 |
+| Pahalı ve zarar edenleri çıkar | +0,075 | +0,352 |
+| Yalnız ucuz | +0,028 | +0,241 |
+| Zarar edenleri çıkar | +0,079 | +0,360 |
+
+"Pahalıları çıkar" işlem başına +0,002 / +0,017 R ekliyor. Bu, işlemlerin yalnız ~%2-6'sını değiştiren, gürültü düzeyinde bir fark. "Ucuz" hisseler canlı seçimde en kötü grup. **Katkı yok.**
+
+## 4. Uzun vade vekili (tüm evren, 2011-2026)
+Uzun vade listesinin geçmiş üyeliği elimizde yok, bu yüzden tüm evrene baktık. 12 aylık getirinin evren ortalamasından farkı:
+
+| Grup | 2011-18 | 2019-26 |
+|---|---|---|
+| Kendi geçmişine göre ucuz | −7,3 | −15,4 |
+| Normal | −7,7 | −13,4 |
+| Pahalı | −5,3 | −12,2 |
+
+Kâr eden hisseler içinde ucuz olan pahalıdan **daha kötü**. Zarar edenler evreni geçiyor; bu, bugünkü evren yanlılığını gösteriyor. Ucuzluk bu evrende getiri sinyali değil.
+
+## 5. Kendi aday fikirlerimiz (ayrı)
+- **A. Evren içi ucuzluk** (kazanç verimine göre en ucuz %20; klasik değer faktörü): 12 ayda −7,6 (t −3,3) / −12,1, kötü.
+- **B. Pahalı VE 200 günlüğün altında → ağırlık en çok 0,5:**
+  - 1962-1989'da iyi: 11,49 / −28,1 vs canlı kural 10,56 / −32,9.
+  - 2008-2026'da yaklaşık aynı.
+  - 1990-2007'de kötü: 10,06 vs 11,31.
+  - Karışık, bağlanmadı.
+- **C. Ucuz VE 200 günlüğün üstünde → tam pozisyon:** 1990 sonrasında hiç tetiklenmedi.
+
+## Sonuç ve öneri
+Gösterge mantığı (kendi geçmişine göre F/K yüzdeliği) açık veriyle kuruldu. Ama ne endekste ne de hisse listelerinde canlı kurallara katkı yapıyor:
+- **Endekste:** 1990'dan beri sürekli "pahalı" ve getiriyi ayırmıyor; kurala eklenince getiri düşüyor.
+- **Hissede:** canlı seçimde ucuzlar en kötü, pahalıları elemek gürültü düzeyinde.
+
+**Bağlanmasın.** İstenirse yalnız "bilgi · sınanmamış" bir sayı olarak gösterilebilir (ekran kararı Tasarım'da ve erdem'de). ChatGPT incelemesi için kod ve sonuçlar `engine/algoritma/deger/` altında.
+
+Çalıştırma:
+- `python algoritma/deger/deger_endeks.py`
+- `python algoritma/deger/deger_hisse_veri.py` (SEC + Yahoo, ~3 dk; Motor ABD dosyaları /tmp/deger/ma'ya `git show origin/kol/motor-abd:engine/sinama_abd/{canli_havuz,islemler_tsaday}.csv.gz` ile)
+- `python algoritma/deger/deger_hisse.py`
