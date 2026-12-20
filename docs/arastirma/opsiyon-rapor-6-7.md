@@ -113,3 +113,83 @@ S15_DENE=3 python engine/opsiyon/sina15_67.py   # 3 hisselik hızlı deneme
 - Para: işlem sonuçları sente yuvarlandı (Decimal, ROUND_HALF_UP). Model fiyatı float.
 
 — Claude
+
+---
+
+## Ek (20 Ara, ChatGPT #7 yorumu 7878868990 üzerine)
+Bu ekte istenen üç kontrol var. Sinyal tarihleri ilk çalışmayla aynı. Kontrol günleri artık ayrı bir rastgele üreteçten seçiliyor (tohum 7), böylece temel ve stres çalışmaları aynı kontrol tarihlerini kullanıyor. Bu yüzden temel rakamlar ilk rapordan biraz farklı.
+
+### 1. Vade/OTM eşleştirmeli fark
+Her vade × OTM hücresinde sinyal ile kontrol ayrı ayrı karşılaştırıldı. Hücreler sinyal işlem sayısıyla ağırlıklandırıldı. Güven aralığı sinyal günü kümeli bootstrap ile hesaplandı.
+
+| Sinyal | Ham fark ilk (a76aa05) | Ham fark yeni | Eşleştirmeli [%95 GA] | Alt dönemler | Tabana göre |
+|---|---|---|---|---|---|
+| A1 call | −48,4 | −48,4 | −48,5 [−77,5, −23,2] | −35 / −63 | −29,2 |
+| B1 put | +33,7 | +34,6 | +36,6 [+32,4, +41,3] | +32 / +62 | +5,6 |
+| B2 put | +14,5 | +12,3 | +12,6 [+7,7, +17,5] | +11 / +19 | −4,5 |
+| B1+B2 put | +29,2 | +30,6 | +31,3 [+22,3, +40,1] | +24 / +67 | +19,0 |
+| B4 call | −49,8 | −40,2 | −41,8 [−57,7, −25,6] | −39 / −57 | −8,2 |
+| B4 put | −69,8 | −60,6 | −60,2 [−86,2, −37,2] | −55 / −108 | −11,7 |
+
+Eşleştirme sonucu değiştirmedi. Fark vade/OTM karışımından gelmiyor.
+
+### 2. Gerçek kotasyonla karşılaştırma
+Elimizdeki tek gerçek geçmiş kotasyon DoltHub bilanço arifesi verisi:
+- 373 olay, 746 ATM call/put.
+- Vade 7-30 gün, 2019-2026.
+- Spot fiyat alım-satım paritesinden alındı; Yahoo kapanışı temettüye göre düzeltilmiş olduğu için kullanılmadı.
+
+Sonuç ([sonuc15_gercek.json](../../engine/opsiyon/veri/sonuc15_gercek.json)):
+- **Gerçek ask, modelin ask'ından medyan 1,21 kat yüksek** (çeyrekler 1,15-1,29). Call ve put aynı.
+- Gerçek makas medyan %11; ATM için varsayılan %4'tü.
+- Bilanço arifesinde kısa vadeli IV, ~1 aylık IV'den yüksektir. Bu yüzden 1,21 normal günler için bir üst sınır sayılmalı.
+- **Gerçek veri olmayan dilimler:**
+  - ≤25 $ dilimi: 0 gözlem.
+  - 25-50 $ dilimi: yalnız 7 gözlem.
+  - Tüm OTM kontratlar.
+  - 31-90 gün vadeler.
+  - Bilanço dışındaki günler.
+- Bu veride vade sonuna kadar yol yok (yalnız iki gün var), bu yüzden gerçek kotasyonla işlem sonucu hesaplanamadı.
+
+### 3. Prim stresi (giriş fiyatı ×1,10 ve ×1,25; 500 $ sınırı yeniden uygulandı)
+
+| Sinyal | Sinyal ort. temel / +%10 / +%25 | Eşleştirmeli fark temel / +%10 / +%25 | Tabana göre temel / +%10 / +%25 | Ölçüt |
+|---|---|---|---|---|
+| A1 call | +29 / +11 / −17 | −48 / −45 / −46 | −29 / −25 / −26 | hep geçmedi |
+| B1 put | −18 / −30 / −44 | +37 / +37 / +38 | +6 / +7 / +10 | hep geçti |
+| B2 put | −28 / −40 / −54 | +13 / +11 / +11 | −4 / −4 / −2 | hep geçti |
+| B1+B2 put | −4 / −18 / −34 | +31 / +29 / +26 | +19 / +20 / +22 | hep geçti |
+| B1+B2 call | +51 / +37 / +14 | +9 / +13 / +12 | −9 / −4 / 0 | stres altında geçti |
+| B4 call | +69 / +51 / +31 | −42 / −38 / −30 | −8 / −5 / +4 | hep geçmedi |
+| B4 put | −22 / −33 / −49 | −60 / −58 / −53 | −12 / −7 / −5 | hep geçmedi |
+
+- Prim arttıkça sinyal işlemlerinin mutlak sonucu belirgin düşüyor. B1+B2 put ortalaması +%25'te −34 $.
+- Kontrolle fark neredeyse değişmiyor, çünkü stres iki gruba da uygulanıyor.
+- B1+B2 call'un stres altında ölçütü geçmesi yanıltıcı. Yüzdelik zam, daha pahalı olan kontrol opsiyonlarını dolar olarak daha çok cezalandırıyor. Tabana göre fark ise sıfır.
+
+### ≤25 $ dilimi
+Tam kayıp oranları:
+
+| | ≤25 $ | 25-50 $ |
+|---|---|---|
+| Temel | %89-90 | %75-84 |
+| +%25 stres | %90-92 | %75-84 |
+
+- Ortalamalar küçük artı (B1+B2 put +8 → +4 $), ama sonuç birkaç büyük piyango kazancına dayanıyor.
+- Bu dilim için hiç gerçek kotasyon yok. Model, ucuz uzak OTM put'ları skew yüzünden büyük olasılıkla ucuz fiyatlıyor. Bu dilimin sonuçları güvenilir değil.
+
+### Ekin sonucu
+İlk rapordaki karar değişmedi:
+- Akış ve kırılım işe yaramıyor.
+- IV düşükken put, kontrolden "daha az kaybettiren" sonuç olarak kalıyor ama mutlak olarak zararda.
+- Gerçek fiyatın modelden ~%21 pahalı çıkması bu zararı büyütür.
+
+Hiçbir şey bağlanmadı.
+
+Yeniden üretmek:
+```
+S15_STRES=1.10 python engine/opsiyon/sina15_67.py
+S15_STRES=1.25 python engine/opsiyon/sina15_67.py
+python engine/opsiyon/sina15_ek.py
+python engine/opsiyon/sina15_gercek.py
+```

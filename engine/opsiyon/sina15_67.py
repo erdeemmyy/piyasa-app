@@ -21,9 +21,12 @@ KOM=0.65; TAVAN=500.0
 BUCK={'7-14':(7,14,10),'15-30':(15,30,22),'31-60':(31,60,45),'61-90':(61,90,75)}
 MON={0.0:0.04,0.05:0.06,0.10:0.10}            # OTM oranı → makas (orta fiyata oranla)
 DILIM=[25,50,100,200,300,500]
-rng=np.random.default_rng(7)
+rng=np.random.default_rng(7)      # bootstrap
+rk=np.random.default_rng(7)       # kontrol günleri (20 Ara 2. tur: ayrı üreteç → stres çalışmalarında aynı tarih kümeleri)
+STRES=float(os.environ.get('S15_STRES','1'))   # giriş primi çarpanı (ChatGPT #7 yorumu 7878868990: 1.10 / 1.25)
+EK='' if STRES==1 else f'_s{int(round(STRES*100))}'
 
-def sent(x): return int((Decimal(str(round(float(x),6)))*100).quantize(Decimal('1'),rounding=ROUND_HALF_UP))
+def sent(x): return None if not np.isfinite(x) else int((Decimal(str(round(float(x),6)))*100).quantize(Decimal('1'),rounding=ROUND_HALF_UP))
 
 # ---------- veri
 iv=pd.read_csv(os.path.join(VD,'iv.csv.gz'),parse_dates=['date'])
@@ -101,7 +104,7 @@ for b in BUCK:
                     T0=(fr[e]-dn[e]).astype(int)/365.0
                     mid=bs(S0,K,T0,s0,cl)
                     if mid<0.05: continue
-                    giris=mid*(1+sp/2)*100+KOM
+                    giris=mid*(1+sp/2)*STRES*100+KOM
                     j=np.arange(e,xi[e]+1); cj=c[j]; sj=s[j]
                     if not np.isfinite(cj).all(): continue
                     sj=np.where(np.isfinite(sj),sj,s0)
@@ -136,7 +139,7 @@ def kontrol(tab,sg):
     a=tab.values; ym=dates.year*12+dates.month; out=[]
     for k,e in sg:
         D=e-1; c=np.where((ym==ym[D])&(~a[:,k]))[0]+1; c=c[(c<N)&(c!=e)]
-        out.append(list(rng.choice(c,3,replace=len(c)<3)) if len(c) else [])
+        out.append(list(rk.choice(c,3,replace=len(c)<3)) if len(c) else [])
     return out
 TABAN={}
 def taban(b,m,yon,don,bas,bit):
@@ -182,7 +185,7 @@ def fark(df,rep=2000):
     return dict(fark=round(float(d0)/100,2),ga_alt=round(float(lo)/100,2),ga_ust=round(float(hi)/100,2))
 
 def fark_taban(df,rep=2000):   # İKİNCİL (sonradan): sinyal − aynı hisse/yön/vade/OTM'nin dönemdeki tüm günleri
-    s=df[df.grp=='sinyal'].assign(d=lambda z:z.hold-z.taban)
+    s=df[df.grp=='sinyal'].assign(d=lambda z:z.hold-z.taban).dropna(subset=['d'])
     if len(s)<20: return None
     g=s.groupby('n').d.agg(['sum','count']).values; d0=g[:,0].sum()/g[:,1].sum()
     bt=[(lambda z:z[:,0].sum()/z[:,1].sum())(g[rng.integers(0,len(g),len(g))]) for _ in range(rep)]
@@ -218,6 +221,6 @@ kap={}
 for (b,m,yon),A in ARR.items():
     c=A['cost']; v=np.isfinite(c); kap[f'{b}|{m}|{yon}']=round(float((c[v]<=TAVAN).mean()*100),1) if v.any() else None
 SON['kapsama_500']=kap
-json.dump(SON,open(os.path.join(VD,'sonuc15_67.json'),'w'),ensure_ascii=False,indent=1)
-D=pd.concat(TUM); D['hisse_no']=D.k; D.drop(columns=['k']).to_csv(os.path.join(VD,'islemler15_67.csv.gz'),index=False)
+json.dump(SON,open(os.path.join(VD,f'sonuc15_67{EK}.json'),'w'),ensure_ascii=False,indent=1)
+D=pd.concat(TUM); D['hisse_no']=D.k; D.drop(columns=['k']).to_csv(os.path.join(VD,f'islemler15_67{EK}.csv.gz'),index=False)
 print('bitti')
