@@ -20,3 +20,4 @@ const kay=(sel,dy)=>async p=>{await p.evaluate(v=>go(v),'radar');await p.waitFor
  await sayfa(ch,{viewport:{width:1280,height:900},deviceScaleFactor:1},'tr','radar_masaustu',kay('#rd-guclu',70));
  await sayfa(w,ip,'tr','yuksek_potansiyel_tel',async p=>{await p.evaluate(()=>go('agresif'));await p.waitForTimeout(1500);await p.evaluate(()=>{const e=document.querySelector('[data-ag]'),v=document.getElementById('view');if(e)v.scrollTop+=e.getBoundingClientRect().top-v.getBoundingClientRect().top-70})});
  await w.close();await ch.close()})();
+// 1797732597
