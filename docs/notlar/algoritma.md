@@ -45,23 +45,6 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - tscore BIST'te çalışıyor ama tf_an'dan zayıf (iki yarıda da geride). ABD'de hepsi ≈0/ters (bugünkü evren, hayatta kalma yanlılığı; 19 Ara ile aynı engel).
 - Karar: motor değişmedi (mevcut kuralı açıkça geçen bir şey yok). Öneri: sınıf etiketleri getiri sinyali gibi sunulmasın; BIST'te ZAYIF / BEKLE "kaçın" anlamında doğru.
 
-## Gece 19 Ara (18 Ara gecesi): ABD hisse kararı için fiyat tabanlı alternatif puan — RED, motora girmedi (`rs_puan.py`, `sonuclar/rs_puan_*`)
-- İzleme (veri 18 Ara kapanışı; işsizlik FRED 403 → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
-  3y Sharpe kural 0,84 / al-tut 0,99 (fark 0,15); 1y %6,5 vs %8,6. BIST −0,35 / al-tut −0,23 (fark 0,12, dünkü 0,15'ten iyi; eşik 0,20).
-- Hipotez (1b): tf_an yerine göreli güç / SMA200 / 52h zirve tabanlı puan. 9 aday (12-1 ay, 6 ay, 3 ay getiri, SMA200 uzaklığı, 52h zirveye yakınlık,
-  kaba trend, 1 ay tersine dönüş, düşük oynaklık, birleşik), tf_an ile aynı evren (ABD 274, BIST 275), aynı paylar (üst %33,5 AL, alt %17,7 ALMA), 10 günde bir.
-| AL−ALMA, 20 iş günü endekse göre fazla getiri (puan) | ABD 2003-13 | ABD 2014-26 | BIST 2011-18 | BIST 2019-26 |
-|---|---|---|---|---|
-| tf_an (mevcut) | −0,56 | −0,30 | +1,05 | +1,92 |
-| 1. yarıya göre seçilen (ABD: 1 ay ters, BIST: kaba trend) | +0,08 | −0,33 | +1,70 | +1,21 |
-| 6 ay getiri / SMA200 uzaklığı | −0,44 / −0,48 | −0,06 / −0,07 | +0,97 / +0,93 | +1,84 / +2,09 |
-| Aile ortalaması (9 aday) | −0,54 | −0,51 | +0,69 | +1,23 |
-- **ABD: hiçbir fiyat puanı çalışmıyor** (9 adayın 8'i iki yarıda da eksi; sıra korelasyonu ≈0). 2020-26'da momentum adayları yıllık +0,0..+0,2 (gürültü).
-  Neden büyük olasılıkla evren: bugünün listesi, batan şirketler yok → kaybedenler toparlanmış görünür (momentumun aleyhine). Bu veriyle ABD hisse puanı ölçülemez;
-  önce batan şirketleri içeren veri gerekli (Algoritma sınama kolu da aynı sonuca vardı: Norgate/Sharadar önerisi).
-- **BIST: momentum çalışıyor ama tf_an'ı geçmiyor** (seçilen aday 2. yarıda +1,21 < tf_an +1,92; SMA200 uzaklığı +2,09 ama 1. yarıda +0,93 < +1,05). Değişiklik yok.
-- Karar: motor değişmedi. ABD'de tf_an etiketi hâlâ "sınanmamış" sunulmalı (15 Ara notu geçerli).
-
 ## Bekleyen işler
 - 2020 tipi ani çöküş: kredi tetiği v1 (14 Ara) ve v2 (18 Ara) tabanında sınırda; kapandı.
 - 1990-92 geç dönüş: fiyat (16 Ara) ve işsizlik dönüşü (17 Ara) denendi, ikisi de düzeltmedi. Kapandı; yeni fikir gelirse açılır.

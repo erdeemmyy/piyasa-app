@@ -267,3 +267,21 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - Tetik 2001-13'te hiç fark yaratmıyor (2008'i işsizlik zaten yakalıyor); 2014-26 kazancının tamamı tek olay (2020: düşüş −34 → −22, ama 2020 getirisi %11,5 → %7,9).
   1990-2000'de Sharpe −0,03 (yanlış çıkışlar). Nasdaq'ta 2001-26 Sharpe düşüyor (0,63 → 0,61), Dow/Russell'da düşüş azalıyor. Topluluk merkezden kötü.
   → "her yarıda Sharpe yüksek" şartı yok. 14 Ara sonucu v2'de de aynı. 2020 tipi çöküş maddesi kapandı (tek olaya dayalı, getiri bedeli var).
+
+## Gece 19 Ara (18 Ara gecesi): ABD hisse kararı için fiyat tabanlı alternatif puan — RED, motora girmedi (`rs_puan.py`, `sonuclar/rs_puan_*`)
+- İzleme (veri 18 Ara kapanışı; işsizlik FRED 403 → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+  3y Sharpe kural 0,84 / al-tut 0,99 (fark 0,15); 1y %6,5 vs %8,6. BIST −0,35 / al-tut −0,23 (fark 0,12, dünkü 0,15'ten iyi; eşik 0,20).
+- Hipotez (1b): tf_an yerine göreli güç / SMA200 / 52h zirve tabanlı puan. 9 aday (12-1 ay, 6 ay, 3 ay getiri, SMA200 uzaklığı, 52h zirveye yakınlık,
+  kaba trend, 1 ay tersine dönüş, düşük oynaklık, birleşik), tf_an ile aynı evren (ABD 274, BIST 275), aynı paylar (üst %33,5 AL, alt %17,7 ALMA), 10 günde bir.
+| AL−ALMA, 20 iş günü endekse göre fazla getiri (puan) | ABD 2003-13 | ABD 2014-26 | BIST 2011-18 | BIST 2019-26 |
+|---|---|---|---|---|
+| tf_an (mevcut) | −0,56 | −0,30 | +1,05 | +1,92 |
+| 1. yarıya göre seçilen (ABD: 1 ay ters, BIST: kaba trend) | +0,08 | −0,33 | +1,70 | +1,21 |
+| 6 ay getiri / SMA200 uzaklığı | −0,44 / −0,48 | −0,06 / −0,07 | +0,97 / +0,93 | +1,84 / +2,09 |
+| Aile ortalaması (9 aday) | −0,54 | −0,51 | +0,69 | +1,23 |
+- **ABD: hiçbir fiyat puanı çalışmıyor** (9 adayın 8'i iki yarıda da eksi; sıra korelasyonu ≈0). 2020-26'da momentum adayları yıllık +0,0..+0,2 (gürültü).
+  Neden büyük olasılıkla evren: bugünün listesi, batan şirketler yok → kaybedenler toparlanmış görünür (momentumun aleyhine). Bu veriyle ABD hisse puanı ölçülemez;
+  önce batan şirketleri içeren veri gerekli (Algoritma sınama kolu da aynı sonuca vardı: Norgate/Sharadar önerisi).
+- **BIST: momentum çalışıyor ama tf_an'ı geçmiyor** (seçilen aday 2. yarıda +1,21 < tf_an +1,92; SMA200 uzaklığı +2,09 ama 1. yarıda +0,93 < +1,05). Değişiklik yok.
+- Karar: motor değişmedi. ABD'de tf_an etiketi hâlâ "sınanmamış" sunulmalı (15 Ara notu geçerli).
+
