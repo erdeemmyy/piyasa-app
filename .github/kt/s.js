@@ -1,0 +1,23 @@
+const pw=require('playwright');const fs=require('fs');fs.mkdirSync('../kv/ss',{recursive:true});
+const U='https://erdeemmyy.github.io/piyasa-app/?v='+Date.now();
+async function ctx(b,lang){const c=await b.newContext({...pw.devices['iPhone 13'],serviceWorkers:'block',deviceScaleFactor:2});
+await c.addInitScript(l=>{localStorage.setItem('mkt','"abd"');localStorage.setItem('lang',JSON.stringify(l));localStorage.setItem('mod','"uzman"');setInterval(()=>{const g=document.getElementById('gate');if(g&&!g.hidden)g.hidden=true},300)},lang);return c}
+const ss=(p,n)=>p.screenshot({path:'../kv/ss/233_'+n+'.jpg',type:'jpeg',quality:72});
+const yaz=(...a)=>console.log(' A',...a);const V=p=>p.evaluate(()=>document.getElementById('view').innerText);
+(async()=>{const b=await pw.webkit.launch();const errs=[];
+let c=await ctx(b,'tr'),p=await c.newPage();p.on('pageerror',e=>errs.push('tr:'+e.message));await p.goto(U);await p.waitForTimeout(9000);
+yaz('appv',await p.evaluate(()=>APPV),'analiz',await p.evaluate(()=>S&&(S.generated||S.tarih||S.ts)));
+yaz('poz',JSON.stringify(await p.evaluate(()=>({dt:S.yon&&S.yon.dt&&S.yon.dt.piyasa_poz,v0:S.yon&&S.yon.varliklar&&S.yon.varliklar[0]&&S.yon.varliklar[0].dip_tepe&&S.yon.varliklar[0].dip_tepe.piyasa_poz}))));
+await p.evaluate(()=>{const s=[...document.querySelectorAll('#view summary')].find(x=>/Piyasa yönü ve modeller/.test(x.textContent));if(s){s.click();s.scrollIntoView()}});await p.waitForTimeout(1500);
+let t=await V(p);let i=t.search(/Tam pozisyon|Pozisyon kuralı|Dip \/ tepe|Dip\/tepe/i);yaz('diptepe',JSON.stringify(i>=0?t.slice(Math.max(0,i-80),i+300):'yok'));
+await p.evaluate(()=>{const e=[...document.querySelectorAll('#view *')].find(x=>/Tam pozisyon|Pozisyon kuralı/.test(x.textContent)&&x.children.length<4);if(e){e.scrollIntoView();document.getElementById('view').scrollTop-=200}});await p.waitForTimeout(800);await ss(p,'diptepe');
+yaz('radar',JSON.stringify(await p.evaluate(()=>{const R=((S.longterm||{}).agresif||{}).radar||{};return{n:(R.liste||[]).length,onto:(R.liste||[]).some(x=>x.t==='ONTO'),ilk:(R.liste||[]).slice(0,6).map(x=>x.t)}})));
+const rt=await p.evaluate(()=>{const R=((S.longterm||{}).agresif||{}).radar||{};const L=R.liste||[];return (L.find(x=>x.t==='ONTO')||L[0]||{}).t});
+await p.evaluate(x=>openStock(x),rt);await p.waitForTimeout(3500);
+await p.evaluate(()=>{const b=[...document.querySelectorAll('#view button, #view [role=tab], #view .chip')].find(x=>x.textContent.trim()==='Temel');if(b)b.click()});await p.waitForTimeout(2500);
+t=await V(p);i=t.indexOf('Satış büyümesi hızlanıyor');yaz('temel',rt,JSON.stringify(i>=0?t.slice(i,i+220):'yok'));
+await p.evaluate(()=>{const e=[...document.querySelectorAll('#view *')].find(x=>/Satış büyümesi hızlanıyor/.test(x.textContent)&&x.children.length<6);if(e){e.scrollIntoView();document.getElementById('view').scrollTop-=150}});await p.waitForTimeout(800);await ss(p,'radar_'+rt);
+await p.evaluate(()=>openStock('QQQ'));await p.waitForTimeout(3500);t=await V(p);yaz('qqq_tr',JSON.stringify(t.slice(0,520)));await ss(p,'qqq_tr');await c.close();
+c=await ctx(b,'en');p=await c.newPage();p.on('pageerror',e=>errs.push('en:'+e.message));await p.goto(U);await p.waitForTimeout(9000);
+await p.evaluate(()=>openStock('QQQ'));await p.waitForTimeout(3500);t=await V(p);yaz('qqq_en',JSON.stringify(t.slice(0,420)));await ss(p,'qqq_en');
+yaz('errs',JSON.stringify(errs.slice(0,6)));await b.close()})();
