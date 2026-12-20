@@ -67,7 +67,8 @@ def main(out):
     S = sektorler([m['t'] for m in LA + LB])
     ad = lambda Sm, t: next((r.get('name') for r in (Sm.get('rows') or []) if r.get('t') == t and r.get('name')), '')
     liste = lambda L, Sm: [dict(t=m['t'], ad=(ad(Sm, m['t']) or '').split(' (')[0][:40], sek=S.get(m['t'], 'diger'), px=m.get('close'),
-                                kademe=[z[0] for z in (m.get('zones') or [])][:3], stop=m.get('stop')) for m in L]
+                                kademe=[z[0] for z in (m.get('zones') or [])][:3], stop=m.get('stop'),
+                                hedef=[x for x in (m.get('targets') or []) if isinstance(x, (int, float))][:2]) for m in L]   # uzun vade hedefleri (denetim #8, 20 Ara)
     eski = oku(os.path.join(out, 'portfoy_araci.json'), {}) or {}
     F = fiyatlar() or eski.get('fon')
     bt = oku(os.path.join(ENG, 'buyume_trend.json'), {}) or {}
