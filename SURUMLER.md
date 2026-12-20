@@ -14,6 +14,8 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 229 · İngilizce Pazar Adları
+- İngilizce arayüzde üstteki pazar düğmeleri US · Crypto · BIST · All (kılavuzla aynı); pazar değişirken çıkan "yükleniyor" yazısı da çevrildi. Türkçede değişiklik yok. (Tasarım 3eb2ba9; 228 canlı kontrolünde bulundu)
 ## 228 · Fincan ve Denetim
 erdem onayı: "Hepsi evet" (20 Ara 04:45 TR).
 - Fincan çiziminin son hâli: yatay bant, W ve V elenir; yay fiyata benzemeli ve dibe oturmalı, sağ kol son fiyatta biter; kulp ana yaya bağlı. 717 hissede 28 fincan. Evre yazısı ortalama çizgisinin altında. Yalnız çizim, analizden sonra görünür. (Teknik analiz e24804a, bd6d990, dd87ea0, 26ba626)
