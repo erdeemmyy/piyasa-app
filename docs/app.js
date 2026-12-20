@@ -1771,6 +1771,44 @@ function pingOpen(me){const d=new Date().toISOString().slice(0,10);if(store.get(
 function gateInfo(mode){const d=davetOn(),t=mode==='kayit'?(d?'Bu uygulamaya davet linkiyle girilir. Linke dokununca yalnız adını yazıp girersin. Linkin yoksa uygulama sahibinden iste; link 10 dakika geçerlidir.':'Adını yaz ve “Üye ol”a bas. Adını yalnız uygulama sahibi görür.')
   :mode==='giris'?'Yalnız eski e-posta üyeleri buradan girebilir. Adınla kaydolduysan yeni cihaz için yöneticiden yeni davet iste.':'Bu bölüm yalnız uygulamanın sahibi içindir.';
   return `<div class="card" style="margin:0 0 14px;padding:10px 12px"><div class="note" style="margin:0">${t}</div></div>`}
+function inviteCode(value){
+  let code=value.trim();
+  if(/^https?:\/\//i.test(code)){
+    try{code=new URL(code).searchParams.get('davet')||''}catch{return ''}
+  }
+  return code.toUpperCase().replace(/[^A-Z0-9]/g,'');
+}
+async function lookupInvite(code){
+  // Read current settings before deriving the code hash. Never use a cached miss as a verdict.
+  const base=GH+'/contents/docs/owner.json?ref=main&t=';
+  for(let i=0;i<2;i++){
+    if(i)await new Promise(resolve=>setTimeout(resolve,900));
+    try{
+      const response=await tfetch(base+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github+json'}},4500);
+      if(!response.ok){if([403,429].includes(response.status))break;continue}
+      const data=await response.json();
+      const config=data.encoding==='base64'?JSON.parse(atob(data.content)):data;
+      if(!config?.pk||!config.topic||!Array.isArray(config.kodlar))continue;
+      OWNER=config;store.set('ownerC',config);
+      const hash=await mHash('kod:'+code);
+      if(config.kodlar.includes(hash))return {hash};
+      if(i)return {error:'Kod güncel davet listesinde bulunamadı. En son gönderilen linki aç veya kodu kontrol et.'};
+    }catch{}
+  }
+  // Fallback for API outages. Only a matching entry can confirm a newly created code.
+  try{
+    const response=await tfetch(RAW+'owner.json?t='+Date.now(),{cache:'no-store'},4000);
+    if(response.ok){
+      const config=await response.json();
+      if(config?.pk&&config.topic&&Array.isArray(config.kodlar)){
+        OWNER=config;store.set('ownerC',config);
+        const hash=await mHash('kod:'+code);
+        if(config.kodlar.includes(hash))return {hash};
+      }
+    }
+  }catch{}
+  return {error:'Güncel davet listesine ulaşılamadı. Bağlantını kontrol edip tekrar dene.'};
+}
 async function gate(hizli){const g=$('#gate'),oc=store.get('ownerC',null);
   if(g.hidden&&!isOwner()&&!store.get('member',null)&&!store.get('ghtok','')&&!(oc&&oc.gate===false)){g.innerHTML=`<div class="in"><div class="logo">${$('#logo').innerHTML}</div><p class="note" style="text-align:center;margin-top:24px">Yükleniyor…</p></div>`;g.hidden=false}
   if(!(hizli&&OWNER))await loadOwner();
@@ -1814,8 +1852,15 @@ async function gate(hizli){const g=$('#gate'),oc=store.get('ownerC',null);
     try{
     let e;if(mode==='giris'){e=v('g_e').toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return err('Geçerli bir e-posta gir (ör. ad@gmail.com).')}
     else{if(v('g_n').length<3)return err('Adını ve soyadını yaz.');const a=new Uint8Array(12);crypto.getRandomValues(a);e='id:'+[...a].map(x=>x.toString(16).padStart(2,'0')).join('')}
-    let kh='';if(mode==='kayit'&&davetOn()){const kd=v('g_k').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!kd)return err('Davet kodunu yaz ya da davet linkine dokun.');await loadOwner();kh=await mHash('kod:'+kd);if(!(OWNER.kodlar||[]).includes(kh)||(!kodSahip(kh)&&kodBitti(kh)))await loadOwnerTaze();
-      if(!(OWNER.kodlar||[]).includes(kh))return err('Davet kodu geçersiz.');if(!kodSahip(kh)&&kodBitti(kh))return err('Bu davet linkinin süresi dolmuş. Yeni link iste.');const attempt=store.get('inviteAttempt',null);
+    let kh='',kd='';
+    if(mode==='kayit'&&davetOn()){
+      kd=inviteCode(v('g_k'));
+      if(!kd)return err('Davet kodunu yaz ya da davet linkini yapıştır.');
+      btn.textContent='Davet kontrol ediliyor…';
+      const result=await lookupInvite(kd);
+      if(result.error)return err(result.error);
+      kh=result.hash;
+      if(!kodSahip(kh)&&kodBitti(kh))return err('Bu davet linkinin süresi dolmuş. Yeni link iste.');const attempt=store.get('inviteAttempt',null);
       if(attempt?.kh===kh)e=attempt.email;
       if(kodSahip(kh)&&kodSahip(kh)!==await mHash(e))return err('Bu davet linki daha önce kullanılmış. Yeni link iste.')}
     if(mode==='giris'&&davetOn()){await loadOwner();if(!bilinen(await mHash(e)))return err('Bu e-postayla kayıtlı üye yok. Davet linkinle gir.')}
@@ -1823,7 +1868,7 @@ async function gate(hizli){const g=$('#gate'),oc=store.get('ownerC',null);
     btn.textContent='Gönderiliyor…';
     if(kh)store.set('inviteAttempt',{kh,email:e});
     if(!await sendMember(rec))return err('Kayıt iletilemedi. Bağlantını kontrol edip tekrar dene.');
-    if(kh){const response=await tfetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:OWNER.topic,message:JSON.stringify(OWNER.kodKanit?.[kh]?{t:'kod',k:kh,p:await mHash('kanit:'+v('g_k').toUpperCase().replace(/[^A-Z0-9]/g,'')),h:await mHash(e)}:{t:'kod',c:v('g_k').toUpperCase().replace(/[^A-Z0-9]/g,''),h:await mHash(e)})})});
+    if(kh){const response=await tfetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:OWNER.topic,message:JSON.stringify(OWNER.kodKanit?.[kh]?{t:'kod',k:kh,p:await mHash('kanit:'+kd),h:await mHash(e)}:{t:'kod',c:kd,h:await mHash(e)})})});
       if(!response.ok)return err('Davet bildirimi iletilemedi. Tekrar dene.');
       store.set('inviteAttempt',null)}
     store.set('member',{name:rec.name,email:rec.email,ts:rec.ts,kod:kh||(store.get('member',null)||{}).kod||''});store.set('mPing',rec.ts.slice(0,10));if(mode==='kayit')store.set('davetKod','');toast(rec.name?`Hoş geldin, ${rec.name.split(' ')[0]}`:'Hoş geldin');return gate(1)
