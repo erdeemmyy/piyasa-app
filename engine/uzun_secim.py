@@ -314,7 +314,12 @@ def agresif(R, F=None):
         otuz = UO.liste(R, AK, UA.metin)
     except Exception as e:
         print('seçilmiş hisseler hesaplanamadı:', e); otuz = None
-    return dict(sektorler=[dict(k=k, ad=a, en=AGR_SEKTOR_EN.get(k)) for k, a in AGR_SEKTOR], liste=out, otuz=otuz)
+    try:   # Büyüme Radarı sekmesi (uzun_radar.py, erdem onayı 20 Ara; bilgi ekranı, AL yok)
+        import uzun_radar as URD
+        radar = URD.tara(R, F, yazilim)
+    except Exception as e:
+        print('büyüme radarı hesaplanamadı:', e); radar = None
+    return dict(sektorler=[dict(k=k, ad=a, en=AGR_SEKTOR_EN.get(k)) for k, a in AGR_SEKTOR], liste=out, otuz=otuz, radar=radar)
 
 def beklenen(t):
     v = TAHMIN.get(t)
