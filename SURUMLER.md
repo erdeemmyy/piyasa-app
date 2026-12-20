@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 230 · Okunur Rozet
+- Özet'teki Kullanım kılavuzu satırındaki "yeni/new" rozeti okunur: genel `.mrow em` kuralı rozetin rengini ve boyutunu eziyordu; yazı artık seçili düğme rengiyle aynı (Tasarım f157d01).
+
 ## 229 · İngilizce Pazar Adları
 - İngilizce arayüzde üstteki pazar düğmeleri US · Crypto · BIST · All (kılavuzla aynı); pazar değişirken çıkan "yükleniyor" yazısı da çevrildi. Türkçede değişiklik yok. (Tasarım 3eb2ba9; 228 canlı kontrolünde bulundu)
 ## 228 · Fincan ve Denetim
