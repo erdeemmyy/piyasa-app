@@ -14,6 +14,11 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 232 · Küçük Bütçe
+- Opsiyon sayfasında "Küçük bütçe · sınanmamış" bölümü: 25-500 $ bütçe düğmeleri ve özel tutar; tek kontrat call, giriş ask, çıkış bid, iki yönlü komisyon dahil başabaş; kâğıt kaydı tutulur (Opsiyon 2f93d13, c3dcd7e, uç 1862e07). Bölüm bir sonraki analizle dolar.
+- Para planı: canlı fiyatı stopta ya da altında olan uzun vade hissesi seçilmez ve "Portföyüme ekle" kayıt açmaz; kayıtlarda hedef 1/2 uzun vade hedefinden dolar (Portföy aracı 71292a0, db230fb).
+- Basit ana sayfa: "Tüm liste" sayacı AL ve İZLEME sayısını gösterir; ABD/Genel piyasa başlığı SPY kuralına bakar (Olumlu / Temkinli / Olumsuz) (Tasarım c851d5e).
+
 ## 231 · Seçili Pazar Rengi
 - Üstteki seçili pazar düğmesinin yazısı diğer seçili düğmelerle aynı renk: açık temada beyaz yazı mavi zeminde, koyu temada koyu yazı açık mavi zeminde (Tasarım f6eb322).
 
