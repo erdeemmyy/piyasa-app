@@ -14,6 +14,11 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 236 · Doğru Hesap
+- Portföy hesapları tek ortak yoldan (BigInt tamsayı ölçek, yarım sıfırdan uzağa yuvarlama): canlı fiyat yoksa son kapanış ve "⚠ son kapanış · güncel değil", toplamda uyarı; fiyat hiç yoksa "Fiyat yok"; SHORT yüzdesi giriş tutarına göre (100→80 = +%20); eski zaman damgalı fiyat yazılmaz; bildirim hesapları (alerts.py) Decimal (Portföy 6e2369a, ChatGPT denetim #19).
+- Basit Aldıklarım ve takip kartları aynı hesabı kullanır (Tasarım c424d52).
+- Dip/tepe kartı gerçek ağırlığı yazar ("%60 yatırımda"); "Tam pozisyon" yalnız %100'de; kartta bugünkü durum ve nedeni, kuralın tamamı Ayrıntı'da. Motor etiketi ağırlıktan üretir, ağırlık değişmedi (Algoritma d983000).
+
 ## 235 · Sessiz Kapı
 - Üyelik kapısı açıkken (giriş yapılmamışken) kırılım ve hedefte devam bildirimleri ve baloncukları gösterilmez; giriş yapılınca normal çalışır. Baloncuk satır satır gösterilir, uzun listede en çok 3 satır, tamamı Bildirimler'de (Portföy f8ef87b).
 - Davet ekranındaki "Bu daveti bırak" linki uygulamanın vurgu renginde, okunur (Üyelik 5c52506).
