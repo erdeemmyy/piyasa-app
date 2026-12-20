@@ -80,7 +80,7 @@ const P=[/* Motor ABD yeni kırılım kuralı (19 Ara) */["AL bekliyor: SPY 200 
 ['altında: pozisyonu kapat.','below: close the position.'],['üstünde: pozisyonu kapat.','above: close the position.'],
 ['Geri çekilme','Pullback'],['Tepki satışı','Bounce short'],['Kırılım','Breakout'],
 ['TETİKLENDİ – AL','TRIGGERED – BUY'],['TETİKLENDİ – SHORT','TRIGGERED – SHORT'],['H1 – yarı kâr al','T1 – take half profit'],['H1 – yarı kâr','T1 – half profit'],['HEDEF 2','TARGET 2'],['HEDEF 1','TARGET 1'],
-['AL (yakın)','BUY (near)'],['SHORT (yakın)','SHORT (near)'],['SHORT AÇ','OPEN SHORT'],['KAÇTI','MISSED'],
+['AL (yakın)','BUY (near)'],['SHORT (yakın)','SHORT (near)'],['SHORT AÇ','OPEN SHORT'],['SHORT TUT','SHORT HOLD'],['Kırılan seviye','The broken level'],['artık destek ve test ediliyor: alım bölgesi,','is now support and being tested: buy zone,'],['artık direnç ve test ediliyor: short bölgesi,','is now resistance and being tested: short zone,'],['artık destek ve test ediliyor','is now support and being tested'],['artık direnç ve test ediliyor','is now resistance and being tested'],['altı kapanışta çık.','exit on a close below.'],['üstü kapanışta çık.','exit on a close above.'],['KAÇTI','MISSED'],
 ['yükselen trendde EMA20/50 desteğine geri çekilme, MACD dönüyor','pullback to EMA20/50 support in an uptrend, MACD turning'],
 ['düşen trendde EMA20/50 direncine tepki, MACD aşağı dönüyor','bounce into EMA20/50 resistance in a downtrend, MACD turning down'],
 ['zirveye sıkışma','squeeze under highs'],['dibe sıkışma','squeeze above lows'],['üstü mum kapanışında al','buy on a candle close above'],['altı mum kapanışında short','short on a candle close below'],

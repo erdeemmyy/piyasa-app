@@ -243,24 +243,32 @@ function rkKutu(s){return `<div class="puan rkb rs${s.risk_sev??1}" title="${esc
 function rkNeden(s){const t=String(s.risk_neden||'');return LN(t,t.replace(/stop olursa kayıp %([\d,]+)/,(m,x)=>'loss if stopped '+x.replace(',','.')+'%').replace(/([\d.]+)x kaldıraç: yatay piyasada erir/,'$1x leverage: decays in sideways markets').replace('ters ETF: dayanakta düşüşe oynar','inverse ETF: bets on the underlying falling'))}
 function rkSatir(s){return s.risk_neden?`<div class="rkn full rs${s.risk_sev??1}"><b>${LN('Risk','Risk')}: ${esc(rkAd(s))}</b> · ${esc(rkNeden(s))}</div>`:''}
 // Kurulum takipteyse güncel tavsiyesi (BEKLE → AL → TUT; BEKLE'ye dönmez, Motor-ABD takip.py)
+// Takip rozeti: SHORT kayıtta yön açık yazılır (AL→SHORT AÇ, TUT→SHORT TUT)
+const tkEt=k=>k&&k.side==='SHORT'&&(k.tavsiye==='AL'||k.tavsiye==='TUT')?(k.tavsiye==='AL'?'SHORT AÇ':'SHORT TUT'):k&&k.tavsiye;
 function tkKay(t,w){return ((S.takip||{})[w]?.acik||[]).find(x=>x.t===t&&(x.tavsiye==='AL'||x.tavsiye==='TUT'))}
 // Hissenin herhangi bir penceredeki açık takip kaydı (AL/TUT). Genel teknik görünüm (status.js general) takibe bakmaz; takip varsa karar takipten gelir, genel görünüm yalnız bilgi (19 Ara, ALB: takipte TUT iken başka yerde ALMA)
 function tkHer(t){for(const w of ['haftalik','aylik','gunluk']){const k=tkKay(t,w);if(k)return [k,w]}return null}
 const genBilgi=g=>LN('Genel görünüm (bilgi): ','General view (info): ')+String(g[1]||'').split(':')[0].replace(/\.$/,'');
-function generalT(t,r,p){const g=general(r,p),h=tkHer(t);if(!h)return g;const [k,w]=h,tv=k.tavsiye;
+function generalT(t,r,p){const g=general(r,p),h=tkHer(t);if(!h)return g;const [k,w]=h,tv=tkEt(k);
   return [tv,LN(`Takipte ${tv} (${WIN[w].t} işlem): giriş ${fmt(k.giris)}, stop ${fmt(k.stop2??k.stop)}. `,`${tv} in tracking (${WIN[w].t} trade): entry ${fmt(k.giris)}, stop ${fmt(k.stop2??k.stop)}. `)+genBilgi(g)+'.',G,w]}
-function tkTav(t,w){const k=((S.takip||{})[w]?.acik||[]).find(x=>x.t===t&&x.tavsiye&&x.tavsiye!=='KAPANDI');return k?`<span class="tag tkv ${k.tavsiye.toLowerCase()}">${LN('Takip','Tracking')}: ${k.tavsiye}</span>`:''}
+function tkTav(t,w){const k=((S.takip||{})[w]?.acik||[]).find(x=>x.t===t&&x.tavsiye&&x.tavsiye!=='KAPANDI');return k?`<span class="tag tkv ${k.tavsiye.toLowerCase()}">${LN('Takip','Tracking')}: ${tkEt(k)}</span>`:''}
 // Liste, hisse sayfası, Diğer görünümler aynı kararı göstersin: kurulum takipteyse (AL/TUT) karar takipten gelir, canlı fiyat yalnız bilgi satırıdır.
 // Takip seviyeleri (giriş, stop2/stop, H1, H2) canlı fiyatla geçildiyse STOP / H1 / H2 yazılır; BEKLE'ye asla dönmez.
 function trSt(s,w,p){const tk=tkKay(s.t,w);if(!tk)return tradeStatus(s,p);   // takip kaydı her pencerede önce gelir: verilmiş AL, bugünkü İZLEME (geri çekilme, hacimsiz kırılım, odaklı seçim) ile geri dönmez
   const L=(tk.side||s.side)==='LONG',E=tk.giris??s.entry,st=tk.stop2??tk.stop??s.stop,t1=tk.t1??s.t1,t2=tk.t2??s.t2,u=x=>{const v=Math.abs((p/x-1)*100).toFixed(1);return LN('%'+v.replace('.',','),v+'%')},
-    ab=x=>p>=x?LN('üstünde','above'):LN('altında','below'),tv=tk.tavsiye,
-    bil=LN(`Giriş ${fmt(E)}${tk.giris_t?' ('+tkG(tk.giris_t)+')':''}. Şimdi ${fmt(p)}: girişin ${u(E)} ${ab(E)}. Stop ${fmt(st)} (${u(st)} uzakta)${tk.h1?'':`, H1 ${fmt(t1)}`}, H2 ${fmt(t2)}.`,
-      `Entry ${fmt(E)}${tk.giris_t?' ('+tkG(tk.giris_t)+')':''}. Now ${fmt(p)}: ${u(E)} ${ab(E)} entry. Stop ${fmt(st)} (${u(st)} away)${tk.h1?'':`, T1 ${fmt(t1)}`}, T2 ${fmt(t2)}.`);
+    ab=x=>p>=x?LN('üstünde','above'):LN('altında','below'),tv=tk.tavsiye,kz=p===E?'':(L?p>E:p<E)?LN(' (kârda)',' (in profit)'):LN(' (zararda)',' (at a loss)'),
+    bil=LN(`Giriş ${fmt(E)}${tk.giris_t?' ('+tkG(tk.giris_t)+')':''}. Şimdi ${fmt(p)}: girişin ${u(E)} ${ab(E)}${kz}. Stop ${fmt(st)} (${u(st)} uzakta)${tk.h1?'':`, H1 ${fmt(t1)}`}, H2 ${fmt(t2)}.`,
+      `Entry ${fmt(E)}${tk.giris_t?' ('+tkG(tk.giris_t)+')':''}. Now ${fmt(p)}: ${u(E)} ${ab(E)} entry${kz}. Stop ${fmt(st)} (${u(st)} away)${tk.h1?'':`, T1 ${fmt(t1)}`}, T2 ${fmt(t2)}.`);
   if(st!=null&&(L?p<=st:p>=st))return['STOP',LN(`Takipteki pozisyon: fiyat (${fmt(p)}) stopun (${fmt(st)}) ${L?'altında':'üstünde'}: pozisyonu kapat.`,`Tracked position: price (${fmt(p)}) is ${L?'below':'above'} the stop (${fmt(st)}): close the position.`),R_];
   if(t2!=null&&(L?p>=t2:p<=t2))return['HEDEF 2',LN(`H2 (${fmt(t2)}) görüldü: kalan pozisyonu kapat.`,`T2 (${fmt(t2)}) reached: close the rest.`),G];
   if(!tk.h1&&t1!=null&&(L?p>=t1:p<=t1)&&tk.h1sat===false)return h1Tut(t1,st,t2);
   if(!tk.h1&&t1!=null&&(L?p>=t1:p<=t1))return['H1 – yarı kâr al',LN(`H1 (${fmt(t1)}) görüldü: yarısını sat; kalan için stop yerinde (${fmt(st)}), hedef H2 (${fmt(t2)}).`,`T1 (${fmt(t1)}) reached: sell half; stop stays (${fmt(st)}) for the rest, target T2 (${fmt(t2)}).`),G];
+  // SHORT kayıt (açığa satış): rozet ve metin yönü açıkça söyler (232 canlı kontrol, QQQ)
+  if(!L){const an=tv==='AL'?LN('Takipte açığa satış (SHORT): giriş bugün tetiklendi.','Short sale in tracking: entry triggered today.')
+    :tk.h1&&tk.h1sat===false?LN('Takipte açığa satış · TUT: 1. hedef görüldü; bu kuralda kapatma yok, tamamı H2, stop ya da süre sonuna kadar açık kalır.','Short sale in tracking · HOLD: T1 reached; this rule does not cover there, the whole short stays open until T2, the stop or time runs out.')
+    :tk.h1?LN('Takipte açığa satış · TUT: H1 görüldü, yarısı geri alınıp kapatıldı; kalan H2 ya da stop gelene ya da süre dolana kadar açık.','Short sale in tracking · HOLD: T1 reached, half covered; the rest stays open until T2, the stop or time runs out.')
+    :LN('Takipte açığa satış · TUT: fiyat düşerse kazanır, yükselirse kaybeder; stop ya da hedef gelene ya da süre dolana kadar açık. Bir kez açılan short BEKLE’ye dönmez.','Short sale in tracking · HOLD: gains if the price falls, loses if it rises; open until stop, target or time runs out. Once opened, a short never goes back to WAIT.');
+    return[tv==='AL'?'SHORT AÇ':'SHORT TUT',an+' '+bil,'var(--r)']}
   const ana=tv==='AL'?LN('Takipte AL: giriş bugün tetiklendi.','BUY in tracking: entry triggered today.')
     :tk.h1&&tk.h1sat===false?LN('Takipte TUT: 1. hedef görüldü; bu kuralda satış yok, tamamı H2, stop ya da süre sonuna kadar tutulur.','HOLD in tracking: T1 reached; this rule does not sell there, the whole position is held until T2, the stop or time runs out.')
     :tk.h1?LN('Takipte TUT: H1 görüldü, yarısı satıldı; kalan H2 ya da stop gelene ya da süre dolana kadar tutulur.','HOLD in tracking: T1 reached, half sold; the rest is held until T2, the stop or time runs out.')
@@ -606,6 +614,7 @@ function rzK(a){const A=String(a||'').toLocaleUpperCase('tr-TR');
   if(/KÂR AL|^HEDEF|^H[12]\b|KADEMELİ SAT/.test(A))return['kar','KÂR AL'];
   if(/^ALMA|UZAK DUR/.test(A))return['alma','ALMA'];
   if(/^TUT$/.test(A))return['tut','TUT'];
+  if(/^SHORT TUT$/.test(A))return['tut',LN('SHORT TUT','SHORT HOLD')];
   if(/^İZLEME$/.test(A))return['bekle','İZLEME'];
   if(/^BEKLE|KAÇTI|İZLE|GÖZDEN|DİKKAT|İPTAL/.test(A))return['bekle','BEKLE'];
   if(/SHORT/.test(A))return['short','SHORT'];
@@ -628,12 +637,12 @@ function modelKarar(X,salt){X=X||S;const Y2=X.yon2,pz=(X.mkt&&X.mkt.id)||(Y2&&Y2
 // sonra Günlük/Haftalık/Aylık kurulum (normal liste, sonra Riskli), Uzun vade, KEY portföyü; hiçbiri yoksa genel teknik görünüm.
 function birincil(t,p){const C=[];const tw=w=>{const d=S.trades[w]||{};const x=[...(d.long||[]),...(d.short||[]),...(d.etf||[])].find(x=>x.t===t)||(d.risk||[]).find(x=>x.t===t);if(x){const q=trSt(x,w,p);C.push({k:w,v:[q[0],q[1],q[2],WIN[w].t+' kurulum']})}};
   ['gunluk','haftalik','aylik'].forEach(tw);
-  {const h=tkHer(t);if(h&&!C.some(c=>c.k===h[1])){const [k,w]=h;C.unshift({k:w,v:[k.tavsiye,LN(`Takipte ${k.tavsiye}: giriş ${fmt(k.giris)}, stop ${fmt(k.stop2??k.stop)}.`,`${k.tavsiye} in tracking: entry ${fmt(k.giris)}, stop ${fmt(k.stop2??k.stop)}.`),G,WIN[w].t+' kurulum']})}}
+  {const h=tkHer(t);if(h&&!C.some(c=>c.k===h[1])){const [k,w]=h;C.unshift({k:w,v:[tkEt(k),LN(`Takipte ${tkEt(k)}: giriş ${fmt(k.giris)}, stop ${fmt(k.stop2??k.stop)}.`,`${tkEt(k)} in tracking: entry ${fmt(k.giris)}, stop ${fmt(k.stop2??k.stop)}.`),G,WIN[w].t+' kurulum']})}}
   const m=(S.longterm&&S.longterm.members||[]).find(x=>x.t===t);if(m){const q=ltStatus(m,p);C.push({k:'uzun',v:[q[0],q[1],q[2],'Uzun vade listesi']})}
   const k=((S.claude_pf||{}).members||[]).find(x=>x.t===t);if(k)try{const q=keyAct(k);C.push({k:'cpf',v:[q[0],q[1],q[2],'Tema portföyü']})}catch(e){}
   if(!C.length)return null;const pref=view==='risk'?null:C.find(c=>c.k===view),tkC=C.find(c=>WIN[c.k]&&tkKay(t,c.k));return (pref||tkC||C[0]).v}   // takip kaydı olan pencere öne gelir
 function gorunumler(t,p){const o=[];['gunluk','haftalik','aylik'].forEach(w=>{const d=S.trades[w]||{};const L=[...(d.long||[]),...(d.short||[]),...(d.etf||[]),...(d.risk||[])].filter(x=>x.t===t);
-    L.forEach(x=>o.push([WIN[w].t+' kurulum',trSt(x,w,p)[0],w]));if(!L.length){const k=tkKay(t,w);if(k)o.push([WIN[w].t+' kurulum',k.tavsiye,w]);else if(trgV().includes(w))o.push([WIN[w].t+' kurulum','',w])}});
+    L.forEach(x=>o.push([WIN[w].t+' kurulum',trSt(x,w,p)[0],w]));if(!L.length){const k=tkKay(t,w);if(k)o.push([WIN[w].t+' kurulum',tkEt(k),w]);else if(trgV().includes(w))o.push([WIN[w].t+' kurulum','',w])}});
   const m=(S.longterm&&S.longterm.members||[]).find(x=>x.t===t);if(m)o.push(['Uzun vade listesi',ltStatus(m,p)[0],'uzun']);else if(S.longterm)o.push(['Uzun vade listesi','','uzun']);
   const k=((S.claude_pf||{}).members||[]).find(x=>x.t===t);if(k)try{o.push(['Tema portföyü',keyAct(k)[0],'cpf'])}catch(e){}
   if(ALL[t]&&ALL[t].cls){const g=general(ALL[t],p);o.push(tkHer(t)?['Genel teknik görünüm (günlük)','','genel',genBilgi(g)]:['Genel teknik görünüm (günlük)',g[0],'genel'])}
@@ -690,7 +699,7 @@ function takipRow(k,arsiv){const bit=['h2','stop','h1stop','iptal','sure','tetik
   const uz=k.uzatildi&&!bit?LN(`Süre doldu, kârda: stop girişe çekildi (${fmt(k.stop2??k.giris)}), ${tkG(k.bitis2)} tarihine kadar izleniyor. `,`Time ran out in profit: stop moved to entry (${fmt(k.stop2??k.giris)}), tracked until ${tkG(k.bitis2)}. `):'';
   return `<div class="row tkr${bit?' bit':''}" data-t="${esc(k.t)}"><div class="puan tkg" style="color:${c}">${arsiv?tkG(k.acildi):gun+'<i>/'+top+'</i>'}</div>
   <div class="tk"><b>${esc(k.name?k.name.split(' (')[0]:k.t)}</b>${pzTag(k.t)}<span class="side ${k.side[0]}">${k.side}</span>${k.grp==='risk'?'<span class="tag r">RİSKLİ</span>':k.grp==='etf'?'<span class="tag e">ETF</span>':''}<small>${esc(k.sector||k.tip||'')}</small><small>${LN('açıldı','opened')} ${tkG(k.acildi)}${arsiv?LN(' · çıktı ',' · left ')+tkG(k.cikis_t||k.bitis):bit?LN(' · yarın çıkar',' · leaves tomorrow'):LN(' · kalan '+kalan+' iş günü',' · '+kalan+' trading days left')}</small></div>
-  <div class="mid">${k.tavsiye&&k.tavsiye!=='KAPANDI'&&!bit?`<div class="act">${rz(k.tavsiye)}${k.yeni_tetik?`<small class="tkyeni">${LN('giriş bugün','entered today')}</small>`:''}${k.guncellendi?`<small class="tkyeni">${LN('bugün güncellendi','updated today')}</small>`:''}</div>`:''}<div class="act" style="color:${c}">${a}</div>${k.w_eski==='gunluk'?`<small class="tkyeni" style="color:var(--mute)">${LN('eski Günlük kaydı','from old Daily list')}</small>`:''}</div>
+  <div class="mid">${k.tavsiye&&k.tavsiye!=='KAPANDI'&&!bit?`<div class="act">${rz(tkEt(k))}${k.yeni_tetik?`<small class="tkyeni">${LN('giriş bugün','entered today')}</small>`:''}${k.guncellendi?`<small class="tkyeni">${LN('bugün güncellendi','updated today')}</small>`:''}</div>`:''}<div class="act" style="color:${c}">${a}</div>${k.w_eski==='gunluk'?`<small class="tkyeni" style="color:var(--mute)">${LN('eski Günlük kaydı','from old Daily list')}</small>`:''}</div>
   <div class="px"><b>${fmt(p)}</b><small>${bit?tkR(k.R):(LIVE[k.t]?.pc?pct((p/LIVE[k.t].pc-1)*100):'')}</small></div>
   <div class="lvls full"><span>Giriş <b>${fmt(k.entry)}</b></span><span>Stop <b>${fmt((k.uzatildi||k.durum==='devam')&&k.stop2!=null?k.stop2:k.stop)}</b>${kpS(k,(k.uzatildi||k.durum==='devam')&&k.stop2!=null?k.stop2:k.stop)}</span><span>H1 <b>${fmt(k.t1)}</b>${kpS(k,k.t1)}</span><span>H2 <b>${fmt(k.t2)}</b>${kpS(k,k.t2)}</span>${rkVar(k)?`<span>${LN('Risk','Risk')} <b class="rsr${k.risk_sev??1}">${esc(rkAd(k))}</b></span>`:pGiz()?'':`<span>Puan <b>${k.puan}</b></span>`}</div>${rkVar(k)?rkSatir(k):''}<div class="tkw full">${k.tavsiye&&!bit?`<b>${({BEKLE:LN('Bekle: giriş seviyesi henüz gelmedi; gelirse al.','Wait: entry not reached yet; buy if it is.'),AL:LN('Al: giriş bugün tetiklendi; stop ve hedefler yukarıda.','Buy: entry triggered today; stop and targets above.'),TUT:LN('Tut: pozisyon açık; stop ya da hedef gelene ya da süre dolana kadar.','Hold: position open until stop, target or time runs out.')})[k.tavsiye]||''}</b> `:''}${uz}${LN(why,whyE)}</div></div>`}
 function takipHTML(w){const T=(S.takip||{})[w];if(!T)return '<div class="empty">Takip kaydı bir sonraki analizde başlayacak.</div>';const o=T.ozet||{},gun=tkSure(w);
