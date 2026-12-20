@@ -46,6 +46,7 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - Karar: motor değişmedi (mevcut kuralı açıkça geçen bir şey yok). Öneri: sınıf etiketleri getiri sinyali gibi sunulmasın; BIST'te ZAYIF / BEKLE "kaçın" anlamında doğru.
 
 - 20 Ara öneri (`adim_oneri.py`, `sonuclar/adim_oneri.txt`): uyarı sürerken dönüşü kapatmak (D1/D2) karışık (1990-2026 %9,24 → %8,82/%9,06; son 3y iyi, 2014-26 kötü) → bağlanmadı. dip/dönüş kodu günlerin %87,5'inde; 'son 60 seansta w<1' koşuluyla %13,3. Karar erdem'de.
+- 20 Ara 2. tur (`denetim10b.py`): pencereler hizalı (önceki 60 seans) etiket %87,5 → %13,5; 'yeniden artırılıyor' yalnız w bugün arttıysa %2,05 → %0,73; birleşik %12,2. RSI adayı (ChatGPT tanımı) 1993-2000 ve 2001-13'te mevcuttan kötü, 1963+ GSPC'de de kötü → önerilmedi.
 
 ## Bekleyen işler
 - 2020 tipi ani çöküş: kredi tetiği v1 (14 Ara) ve v2 (18 Ara) tabanında sınırda; kapandı.
