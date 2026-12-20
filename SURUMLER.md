@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 234 · Güvenli Davet
+- Davet ekranı: eski davetle gelen "Bu daveti bırak" ile çıkabilir; kod kutusuna davet linkinin tamamı yapıştırılabilir; kayıt ya da kod bildirimi iletilemezse "Hoş geldin" denmez, bağlantı hatası yazar ve tekrar denemede aynı kimlik kullanılır (kod iki kez harcanmaz); bağlantı kesintisinde "geçersiz" yerine bağlantı hatası; yönetici davet listesinde "Kopyala" düğmesi.
+- Üye kayıtları iş akışı (uyeler.yml) main'in en son hâli üzerinde 3 kez dener, yazamazsa kırmızı biter (Üyelik bff8f00; 14 durumluk sınama geçti).
+
 ## 233 · Pozisyon Kuralı
 - Dip/tepe kartı motor bayraklarıyla çalışır: motor önceki 60 işlem gününde pozisyonun azaltılıp azaltılmadığını ve bugün artırılıp artırılmadığını yazar; etkin uyarı yoksa kart "Tam pozisyon" der (Algoritma 8f93c6f; ağırlık ve kural değişmedi).
 - Hisse sayfası Temel sekmesinde "Satış büyümesi hızlanıyor" satırı: son çeyrek ve önceki çeyrek gelir büyümesi; bilgi, AL değil, sınamada üstünlük yok (Uzun vade 68ba2ba, engine/uzun_radar.py).
