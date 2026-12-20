@@ -3372,6 +3372,110 @@
 "tavsiye": "tut",
 "metin": "Tut"
 }
+},
+"METU270219C00032000": {
+"t": "METU",
+"tur": "kucuk",
+"K": 32.0,
+"vade": "2027-02-19",
+"tarih": "2026-12-20",
+"giris": 2.45,
+"S0": 27.75,
+"adim": {},
+"nakit": 0.0,
+"adet": 1.0,
+"maliyet": 2.45,
+"son": {
+"tarih": "2026-12-20",
+"orta": 1.95,
+"bid": 1.95,
+"ask": 2.45,
+"iv": 0.813,
+"S": null,
+"r": -20.4,
+"gun": 61,
+"risk": 7,
+"tavsiye": "tut",
+"metin": "Tut"
+}
+},
+"XENE270115C00052500": {
+"t": "XENE",
+"tur": "kucuk",
+"K": 52.5,
+"vade": "2027-01-15",
+"tarih": "2026-12-20",
+"giris": 2.2,
+"S0": 52.14,
+"adim": {},
+"nakit": 0.0,
+"adet": 1.0,
+"maliyet": 2.2,
+"son": {
+"tarih": "2026-12-20",
+"orta": 1.8,
+"bid": 1.8,
+"ask": 2.2,
+"iv": 0.419,
+"S": null,
+"r": -18.2,
+"gun": 26,
+"risk": 7,
+"tavsiye": "tut",
+"metin": "Tut"
+}
+},
+"METU270219C00029000": {
+"t": "METU",
+"tur": "kucuk",
+"K": 29.0,
+"vade": "2027-02-19",
+"tarih": "2026-12-20",
+"giris": 3.7,
+"S0": 27.75,
+"adim": {},
+"nakit": 0.0,
+"adet": 1.0,
+"maliyet": 3.7,
+"son": {
+"tarih": "2026-12-20",
+"orta": 2.95,
+"bid": 2.95,
+"ask": 3.7,
+"iv": 0.844,
+"S": null,
+"r": -20.3,
+"gun": 61,
+"risk": 7,
+"tavsiye": "tut",
+"metin": "Tut"
+}
+},
+"CSCO270219C00145000": {
+"t": "CSCO",
+"tur": "kucuk",
+"K": 145.0,
+"vade": "2027-02-19",
+"tarih": "2026-12-20",
+"giris": 4.3,
+"S0": 130.97,
+"adim": {},
+"nakit": 0.0,
+"adet": 1.0,
+"maliyet": 4.3,
+"son": {
+"tarih": "2026-12-20",
+"orta": 3.6,
+"bid": 3.6,
+"ask": 4.3,
+"iv": 0.431,
+"S": 130.97000122070312,
+"r": -16.3,
+"gun": 61,
+"risk": 5,
+"tavsiye": "tut",
+"metin": "Tut"
+}
 }
 },
 "kapanan": [],
@@ -6006,6 +6110,155 @@
 "sinanmamis": true,
 "iv_sira": null,
 "iv_etiket": null
+}
+]
+},
+"son_kucuk": {
+"tarih": "2026-12-20",
+"liste": [
+{
+"t": "METU",
+"kaynak": "AL",
+"tur": "kucuk",
+"sym": "METU270219C00032000",
+"vade": "2027-02-19",
+"gun": 61,
+"K": 32.0,
+"fiyat": 27.75,
+"bid": 1.95,
+"ask": 2.45,
+"orta": 2.2,
+"makas": 22.7,
+"oi": 924,
+"hacim": 42,
+"iv": 0.813,
+"son_islem": "2026-12-18",
+"maliyet": "246.30",
+"kontrat": 246.3,
+"dilim": 4,
+"basabas": "34.47",
+"basabas_pct": 24.2,
+"kat_fiyat": {
+"2": "36.92",
+"3": "39.38",
+"5": "44.29"
+},
+"kat_pct": {
+"2": 33.0,
+"3": 41.9,
+"5": 59.6
+},
+"kar_olasiligi": 41,
+"hisse_sermaye": "3200.00",
+"risk": 10
+},
+{
+"t": "XENE",
+"kaynak": "AL",
+"tur": "kucuk",
+"sym": "XENE270115C00052500",
+"vade": "2027-01-15",
+"gun": 26,
+"K": 52.5,
+"fiyat": 52.14,
+"bid": 1.8,
+"ask": 2.2,
+"orta": 2.0,
+"makas": 20.0,
+"oi": 123,
+"hacim": 90,
+"iv": 0.419,
+"son_islem": "2026-12-18",
+"maliyet": "221.30",
+"kontrat": 221.3,
+"dilim": 4,
+"basabas": "54.72",
+"basabas_pct": 4.9,
+"kat_fiyat": {
+"2": "56.92",
+"3": "59.13",
+"5": "63.54"
+},
+"kat_pct": {
+"2": 9.2,
+"3": 13.4,
+"5": 21.9
+},
+"kar_olasiligi": 20,
+"hisse_sermaye": "5250.00",
+"risk": 10
+},
+{
+"t": "METU",
+"kaynak": "AL",
+"tur": "kucuk",
+"sym": "METU270219C00029000",
+"vade": "2027-02-19",
+"gun": 61,
+"K": 29.0,
+"fiyat": 27.75,
+"bid": 2.95,
+"ask": 3.7,
+"orta": 3.33,
+"makas": 22.6,
+"oi": 110,
+"hacim": 2,
+"iv": 0.844,
+"son_islem": "2026-12-18",
+"maliyet": "371.30",
+"kontrat": 371.3,
+"dilim": 5,
+"basabas": "32.72",
+"basabas_pct": 17.9,
+"kat_fiyat": {
+"2": "36.42",
+"3": "40.13",
+"5": "47.54"
+},
+"kat_pct": {
+"2": 31.2,
+"3": 44.6,
+"5": 71.3
+},
+"kar_olasiligi": 28,
+"hisse_sermaye": "2900.00",
+"risk": 10
+},
+{
+"t": "CSCO",
+"kaynak": "AL",
+"tur": "kucuk",
+"sym": "CSCO270219C00145000",
+"vade": "2027-02-19",
+"gun": 61,
+"K": 145.0,
+"fiyat": 130.97,
+"bid": 3.6,
+"ask": 4.3,
+"orta": 3.95,
+"makas": 17.7,
+"oi": 751,
+"hacim": 293,
+"iv": 0.431,
+"son_islem": "2026-12-18",
+"maliyet": "431.30",
+"kontrat": 431.3,
+"dilim": 5,
+"basabas": "149.32",
+"basabas_pct": 14.0,
+"kat_fiyat": {
+"2": "153.62",
+"3": "157.93",
+"5": "166.54"
+},
+"kat_pct": {
+"2": 17.3,
+"3": 20.6,
+"5": 27.2
+},
+"kar_olasiligi": 21,
+"hisse_sermaye": "14500.00",
+"risk": 10
 }
 ]
 }
