@@ -2506,6 +2506,13 @@
     "tuttu": 75,
     "erken çıkış": 66
    },
+   "kosul_200alti_uzak": {
+    "tanim": "başlangıçta kapanış < SMA200 ya da 20 g zirvesinin > 2 ATR altı; bağımsız bayrak",
+    "tum_olay": 0.787,
+    "kacan": 0.7908,
+    "erken": 0.4752,
+    "artik_etiket_payi": 0.4474
+   },
    "kacan_AL": {
     "n": 11597,
     "gunluk_canli_AL": 3379,
@@ -2643,6 +2650,13 @@
     "tuttu": 645,
     "erken çıkış": 461
    },
+   "kosul_200alti_uzak": {
+    "tanim": "başlangıçta kapanış < SMA200 ya da 20 g zirvesinin > 2 ATR altı; bağımsız bayrak",
+    "tum_olay": 0.771,
+    "kacan": 0.7816,
+    "erken": 0.4548,
+    "artik_etiket_payi": 0.4967
+   },
    "kacan_AL": {
     "n": 33176,
     "gunluk_canli_AL": 7612,
@@ -2762,6 +2776,18 @@
      "kırılım yok: boşluk": 5
     }
    }
+  }
+ },
+ "etiket_bitis_fark": {
+  "2h": {
+   "bitis_farkli": 87,
+   "A_uyeligi_degisen": 0,
+   "toplam": 168185
+  },
+  "2a": {
+   "bitis_farkli": 87,
+   "A_uyeligi_degisen": 0,
+   "toplam": 168185
   }
  },
  "gosterge_eslesme": {
