@@ -4,7 +4,9 @@ const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 const APPV='240',APPN='Herkese Güncelleme';
 // Yalnız bu uygulamanın SW kaydı (kapsam = uygulamanın klasörü) ve pf- önbellekleri silinir; aynı alan adındaki başka uygulamalara dokunulmaz (denetim #3)
 const APP_SC=new URL('./',location.href).href;
-async function kabukSil(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.filter(r=>r.scope===APP_SC).map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.filter(k=>/^pf-/.test(k)).map(k=>caches.delete(k)))}}catch(e){}}
+// Key'in önbelleği: adı pf-vNNN ya da pf-data VE içinde en az bir kayıt bu uygulamanın klasöründe (APP_SC). sw.js activate aynı kuralı kullanır (Koordinatör).
+async function keyOnb(ad){if(!/^pf-(v\d+|data)$/.test(ad))return false;try{const c=await caches.open(ad),ks=await c.keys();return ks.some(r=>r.url.startsWith(APP_SC))}catch(e){return false}}
+async function kabukSil(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.filter(r=>r.scope===APP_SC).map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();for(const k of ks)if(await keyOnb(k))await caches.delete(k)}}catch(e){}}
 async function hardReload(){await kabukSil();location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:LN('2 haftalık','2-week'),s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:LN('2 aylık','2-month'),s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
