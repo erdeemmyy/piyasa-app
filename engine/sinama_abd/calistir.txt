@@ -1,2 +1,0 @@
-hacim_profil_sinama.py
-hacim_profil_guven.py
