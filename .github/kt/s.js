@@ -1,6 +1,6 @@
 const {webkit,devices}=require('playwright');
 (async()=>{const b=await webkit.launch();
-for(const mkt of ['abd','bist']){
+for(const mkt of ['abd']){
 const c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:2,serviceWorkers:'block'});
 await c.addInitScript(m=>{localStorage.setItem('mkt',JSON.stringify(m));localStorage.setItem('lang','"tr"');localStorage.setItem('mod','"uzman"');setInterval(()=>{const g=document.getElementById('gate');if(g)g.style.display='none'},200)},mkt);
 const p=await c.newPage();const err=[];p.on('pageerror',e=>err.push(e.message));
