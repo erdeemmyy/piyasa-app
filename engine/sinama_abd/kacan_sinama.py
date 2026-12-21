@@ -15,6 +15,8 @@
    Plasebo: öne almada ay eşleşmeli rastgele bayrak; kapı açmada aynı ay ve sayıda rastgele "gevşetme" (canlı olmayan evren kurulumlarından), 3'er tekrar.
    On yıllar, iki yarı, 2020 hariç yıllık getiri, NW t.
 DİKKAT: olaylar geriye bakılarak seçildi (kazananı sonradan bilmek). Düzeltmeler yalnız kazananlarda değil, tüm işlemlerde portföyle ölçülür; özellik bir dönemde seçilip öbüründe sınanır.
+SÜRÜM 3 (#22 yorum 7911810397): A dönemi taban etiket bitişi hissenin kendi takviminden (kacan_havuz son10/son60), değişen kayıt sayısı çıktıda;
+   "200g altı/zirveden uzak" koşulu bağımsız bayrak olarak tüm olay/kaçan/erken paylarıyla ayrıca (artık etiket payından ayrı).
 SÜRÜM 2 (ChatGPT denetimi, issue #22 yorum 7906299285): (1) dönem bölmesi sonucun bittiği güne göre (A: sonuç ≤ 2009-12-31, B: başlangıç ≥ 2010; sınırı aşanlar
    ikisinde de yok); gösterge adayı yalnız A'da seçilir, B'de süzülmez, B örneklem dışı raporlanır. (2) oz_olay olay türüyle (t, gün, olay) eşlenir ve tekilleştirilir.
    (3) erken çıkış getirisi defterden (kısmi satış ve maliyet dahil kar/tutar). (4) plaseboda eksik kalan bayrak sayısı raporlanır; taban havuz canli_havuz.csv.gz ile
@@ -135,7 +137,8 @@ if __name__ == '__main__':
                 elif o.alt200 or (o.uzak20 == o.uzak20 and o.uzak20 > 2): neden = 'kırılım yok: 200g altı/zirveden uzak'
                 else: neden = 'kırılım yok: diğer'
             gunluk_al = bool(len(W[W.canli])); faz0_al = bool(len(W[W.canli & W.faz0])); secildi = any((o.t, g) in secs for g in W.gun)
-            sinif.append(dict(t=o.t, olay=L_, s=s, son_gun=pd.Timestamp(o.son_gun), r=o.r, r_spy=o.r_spy, durum=durum, alt=alt, neden=neden,
+            kosul = bool(o.alt200 or (o.uzak20 == o.uzak20 and o.uzak20 > 2))
+            sinif.append(dict(t=o.t, olay=L_, s=s, kosul=kosul, son_gun=pd.Timestamp(o.son_gun), r=o.r, r_spy=o.r_spy, durum=durum, alt=alt, neden=neden,
                               gunluk_al=gunluk_al, faz0_al=faz0_al, secildi=secildi))
     SN = pd.DataFrame(sinif); SN['oy'] = (SN.s.dt.year // 10) * 10; SN['yari'] = np.where(SN.son_gun <= SINIR, '1993-2009', np.where(SN.s >= B_BAS, '2010-2026', 'sınır'))
     SN.to_csv(os.path.join(HERE, 'kacan_olay.csv.gz'), index=False)
@@ -143,6 +146,10 @@ if __name__ == '__main__':
     for L_, z in SN.groupby('olay'):
         o = dict(n=int(len(z)), durum=z.durum.value_counts(normalize=True).round(4).to_dict(), durum_n=z.durum.value_counts().to_dict(),
                  erken_alt=z[z.durum == 'erken'].alt.value_counts().to_dict(),
+                 kosul_200alti_uzak=dict(tanim='başlangıçta kapanış < SMA200 ya da 20 g zirvesinin > 2 ATR altı; bağımsız bayrak',
+                                         tum_olay=round(float(z.kosul.mean()), 4), kacan=round(float(z[z.durum != 'erken'].kosul.mean()), 4),
+                                         erken=round(float(z[z.durum == 'erken'].kosul.mean()), 4),
+                                         artik_etiket_payi=round(float((z[z.durum != 'erken'].neden == 'kırılım yok: 200g altı/zirveden uzak').mean()), 4)),
                  kacan_AL=dict(n=int((z.durum != 'erken').sum()), gunluk_canli_AL=int(z[z.durum != 'erken'].gunluk_al.sum()),
                                sinama_taramasinda_AL=int(z[z.durum != 'erken'].faz0_al.sum()), portfoy_secti=int(z[z.durum != 'erken'].secildi.sum())),
                  neden=z[z.durum != 'erken'].neden.value_counts(normalize=True).round(4).to_dict(), neden_n=z[z.durum != 'erken'].neden.value_counts().to_dict(),
@@ -159,9 +166,13 @@ if __name__ == '__main__':
         Gd = KH.gostergeler(TEI.ind(D[t]), spy.Close).reindex(pd.DatetimeIndex(g.gun.unique())); Gd.index.name = 'gun'; parca.append(Gd.reset_index().assign(t=t))
     Hf = Hf.merge(pd.concat(parca), on=['t', 'gun'], how='left')
     # ---- 3) göstergeler: taban oranı, dönem içi seçim, öbür dönemde sınama
-    OT['gun'] = pd.to_datetime(OT.gun); ii = gunler.searchsorted(OT.gun)
-    for L_, h in (('2h', 10), ('2a', 60)):                                     # sonucun bittiği gün (ufuk kadar seans sonra)
-        OT[f'A_{L_}'] = gunler[np.minimum(ii + h, len(gunler) - 1)] <= SINIR
+    OT['gun'] = pd.to_datetime(OT.gun); ii = gunler.searchsorted(OT.gun); out['etiket_bitis_fark'] = {}
+    for L_, h in (('2h', 10), ('2a', 60)):                                     # sürüm 3: sonucun bittiği gün HİSSENİN kendi takviminden (etiket C[j+h] ile aynı)
+        spy_son = pd.DatetimeIndex(gunler[np.minimum(ii + h, len(gunler) - 1)]); hs_son = pd.to_datetime(OT[f'son{h}'])
+        OT[f'A_{L_}'] = hs_son <= SINIR
+        out['etiket_bitis_fark'][L_] = dict(bitis_farkli=int((hs_son.to_numpy() != spy_son.to_numpy()).sum()),
+                                            A_uyeligi_degisen=int(((spy_son <= SINIR) != (hs_son <= SINIR)).sum()), toplam=int(len(OT)))
+    print('etiket bitiş farkı', out['etiket_bitis_fark'])
     OT['B'] = OT.gun >= B_BAS
     assert len(OO) == len(O); OO['olay'] = O['olay'].to_numpy()                # kacan_havuz oz_olay'ı olay listesiyle aynı sırada yazar
     OO['gun'] = pd.to_datetime(OO.gun); OO = OO.drop_duplicates(['t', 'gun', 'olay'])

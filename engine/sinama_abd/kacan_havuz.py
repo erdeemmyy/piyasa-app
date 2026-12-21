@@ -112,7 +112,7 @@ def hisse(args):
         for j in range(300, n - 61):
             if ix[j] < pd.Timestamp('1993-01-01') or rng.random() >= TABAN_PAY or not TS.evren(dd, x, j): continue
             r10 = C[j + 10] / C[j] - 1; r60 = C[j + 60] / C[j] - 1; s10 = spc[j + 10] / spc[j] - 1; s60 = spc[j + 60] / spc[j] - 1
-            oz_t.append(dict(t=t, gun=ix[j], r10=r10, r60=r60, k2h=bool(r10 >= 0.15 and r10 - s10 >= 0.10), k2a=bool(r60 >= 0.30 and r60 - s60 >= 0.20), **G.iloc[j].to_dict()))
+            oz_t.append(dict(t=t, gun=ix[j], son10=ix[j + 10], son60=ix[j + 60], r10=r10, r60=r60, k2h=bool(r10 >= 0.15 and r10 - s10 >= 0.10), k2a=bool(r60 >= 0.30 and r60 - s60 >= 0.20), **G.iloc[j].to_dict()))
         return havuz, olay, oz_o, oz_t
     except Exception as ex:
         print('hata', t, type(ex).__name__, ex); return havuz, olay, oz_o, []
