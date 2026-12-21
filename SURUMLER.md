@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 245 · Sığan Menü (21 Ara 2026)
+- Alt menü etiketleri 10px ve sıkı harf aralığıyla, 360px altındaki ekranlarda 9px; dar telefonda etiketler birbirine değmiyor, taşan yazı "…" ile kesiliyor (Tasarım 542878d, 244 bulgusu).
+
 ## 244 · Yeni Görünüm (21 Ara 2026)
 - Stil K (erdem'in taslağı): koyu lacivert zemin, sıcak sarı vurgu, sade kartlar, sistem yazı tipi; alt menünün yeri/adı/simgesi aynı, hiçbir bilgi kalkmadı (Tasarım bb1252b).
 - Uzun vade > Portföy altında katlanır "Bu portföyü kur": en az para ve eldeki paraya göre hisse başına adet/tutar (kuruş bazlı tamsayı, aşağı yuvarlama; ABD'de kesirli adet seçeneği; kriptoda yok) (Tasarım 64419ed + Para planı 47115eb).
