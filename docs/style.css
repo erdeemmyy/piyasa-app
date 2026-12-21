@@ -478,3 +478,47 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(10px +
 .bayat b{color:var(--r)}.bayat p{margin:4px 0 0;font-size:13.5px}
 #stamp.eski{color:var(--r)}
 .tag.pftag{color:var(--acc,#3A78C9);border-color:currentColor;margin-left:6px;font-size:10.5px;padding:1px 6px;vertical-align:middle}
+
+/* ---------- Stil K · Key taslağı (erdem 21 Ara: koyu lacivert zemin, sıcak sarı vurgu, büyük rakamlar, sade kartlar).
+   Alt menünün yeri, adları ve simgeleri aynı kalır; yalnız renkleri yeni paletten. Stil E'nin kalın kenar/gölge ve pastel satırları kalkar. ---------- */
+:root,:root[data-theme="dark"]{--bg:#0F131A;--hdr:#0F131A;--card:#181D26;--card2:#222834;--line:#272E3A;--txt:#F2F4F7;--mute:#8C95A4;--gold:#E9C46A;--acc:#E9C46A;--g:#4CC38A;--r:#EF6F6C;--o:#E9A23B;--b:#7FA7E8;--onacc:#16130B;--ink:transparent;--chartbg:#181D26;--grid:#222834;--axis:#8C95A4;--ui:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI',Roboto,sans-serif;--num:var(--ui);--disp:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,sans-serif}
+:root[data-theme="light"]{--bg:#F4F5F7;--hdr:#F4F5F7;--card:#FFFFFF;--card2:#EEF0F3;--line:#E2E5EA;--txt:#141820;--mute:#5F6774;--gold:#A87A12;--acc:#A87A12;--g:#14804A;--r:#D23B36;--o:#B0620B;--b:#2F5FB8;--onacc:#FFFFFF;--ink:transparent;--chartbg:#FFFFFF;--grid:#EEF0F3;--axis:#5F6774}
+html,body{font-family:var(--ui);-webkit-font-smoothing:antialiased}
+header{border-bottom:1px solid var(--line)}
+.brand b{font-family:var(--disp);font-size:20px;font-weight:700;letter-spacing:-.3px;color:var(--gold)}
+.sec,h2{font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:-.4px;color:var(--txt)}
+h2 small{font-weight:400;letter-spacing:0}
+.card,.kpi,.row{border:1px solid var(--line);border-radius:16px;box-shadow:none;background:var(--card)}
+.row,.row:nth-of-type(n){background:var(--card)}
+.row{--g:inherit;--r:inherit;--mute:inherit;--txt:inherit;--b:inherit;--o:inherit;color:var(--txt)}
+:root .row{--g:var(--g0,#4CC38A)}
+:root[data-theme="dark"] .row{--g:#4CC38A;--r:#EF6F6C;--mute:#8C95A4;--txt:#F2F4F7;--b:#7FA7E8;--o:#E9A23B}
+:root[data-theme="light"] .row{--g:#14804A;--r:#D23B36;--mute:#5F6774;--txt:#141820;--b:#2F5FB8;--o:#B0620B}
+.row.tr,.row.etf,.row.iz,.row.pf{border-left-width:3px}
+.regime{background:var(--card)!important;color:var(--txt);border:1px solid var(--line);border-left:3px solid var(--gold)}.regime *{color:inherit!important}.regime small,.regime .note{color:var(--mute)!important}
+.tk b{font-size:17px;font-weight:700;letter-spacing:-.2px}.px b{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.wtag{background:var(--card2)!important;color:var(--mute)!important;border-radius:999px;padding:3px 9px;font-weight:600}
+.rz{border:0;border-radius:999px;font-weight:700;letter-spacing:.2px}
+.rz-al{background:color-mix(in srgb,var(--g) 18%,transparent);color:var(--g)}
+.rz-sat{background:color-mix(in srgb,var(--r) 18%,transparent);color:var(--r)}
+.rz-bekle{background:color-mix(in srgb,var(--o) 16%,transparent);color:var(--o)}
+.rz-tut{background:color-mix(in srgb,var(--b) 18%,transparent);color:var(--b)}
+.rz-kar{background:color-mix(in srgb,var(--g) 12%,transparent);color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+.rz-short{background:color-mix(in srgb,var(--r) 10%,transparent);color:var(--r);box-shadow:inset 0 0 0 1px var(--r)}
+.chip{border:0;border-radius:999px;background:var(--card2);color:var(--txt);font-weight:600}.chip.on,:root[data-theme="dark"] .chip.on{background:var(--gold);color:var(--onacc);box-shadow:none}
+.bssw{border:1px solid var(--line);background:var(--card2)}.bssw button.on,:root[data-theme="dark"] .bssw button.on{background:var(--gold);color:var(--onacc)}
+input,#q{border:1px solid var(--line)!important;border-radius:14px!important;background:var(--card)!important}
+.btn{background:var(--gold);color:var(--onacc);border-radius:14px;font-weight:700}.btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+#mkbar{gap:4px;padding:8px 12px 0}#mkbar button{min-height:36px;padding:7px 4px;border-radius:10px;border:0;background:var(--card);color:var(--mute);font:600 13.5px var(--ui)}
+#mkbar button.on{background:var(--card2);color:var(--gold);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent)}
+.subtabs button.on{color:var(--txt);border-bottom-color:var(--gold)}
+.gear{border:1px solid var(--line);background:var(--card)}
+/* alt menü: yer, ad ve simge aynı; renkler yeni palet */
+nav{border:1px solid var(--line)!important;box-shadow:0 10px 28px rgba(0,0,0,.35)!important;border-radius:18px!important;background:var(--card)!important}
+:root[data-theme="light"] nav{box-shadow:0 8px 22px rgba(20,24,32,.10)!important}
+nav button.on{color:var(--gold)!important}
+button[data-theme-set="light"]{border:1px solid var(--line)!important}
+.puan{border-radius:12px}
+.mrow{border:1px solid var(--line);background:var(--card);border-radius:16px}
+.bsseg button.on{background:var(--gold);color:var(--onacc)}.bsno{background:var(--gold);color:var(--onacc)}.bslink a,.bsayr{color:var(--gold)}
+.kkay,.karar,.dbox{border-color:var(--line)}
