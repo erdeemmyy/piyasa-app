@@ -522,3 +522,6 @@ button[data-theme-set="light"]{border:1px solid var(--line)!important}
 .mrow{border:1px solid var(--line);background:var(--card);border-radius:16px}
 .bsseg button.on{background:var(--gold);color:var(--onacc)}.bsno{background:var(--gold);color:var(--onacc)}.bslink a,.bsayr{color:var(--gold)}
 .kkay,.karar,.dbox{border-color:var(--line)}
+/* alt menü etiketleri dar ekranda birbirine değmesin (244 bulgusu) */
+nav button{font-size:10px;letter-spacing:-.3px;padding-left:1px;padding-right:1px;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:360px){nav button{font-size:9px;letter-spacing:-.35px}}
