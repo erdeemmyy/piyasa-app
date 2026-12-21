@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 239 · Günlük Tarama 21 Ara
+- Uzun vade Yüksek potansiyel (agresif) listesine FEIM eklendi, "sınanmamış" etiketiyle (Uzun vade aaab7d1, günlük tarama). Motor değişikliği; bir sonraki analizle görünür.
+
 ## 238 · Seviye Şeridi
 - Basit > Aldıklarım: portföy ve "Önerilerin durumu (takip)" kartlarında dört kutulu şerit: Giriş · Zarar kes · 1. hedef (görüldüyse ✓) · 2. hedef; TUT metni kısaldı (Tasarım e85dcb0).
 - Grafik çizimi: RSI pozitif uyumsuzluğu son dipten 1 mum sonra çizilir (TrendSpider gibi; önceden 2 mum); günlük, haftalık ve gün içi. Yalnız çizim, AL-SAT kuralına bağlı değil (Teknik analiz f036a37).
