@@ -89,5 +89,9 @@ Yapılmadı. Ön kayıtlı tahmin sınaması geçilmediği için, aynı sinyalle
 | kucuk500 (ChatGPT'nin bildirdiği) | 1886,84 | 2002,44 |
 Görüş: hedef tanımı olarak risk21c doğru. `(q+u)·f = w·(V − 1,5 − 0,001·|u|·f)` çözümü tam olarak `u = δ / (f·(1 ± 0,001·w))`; işlemden sonra ağırlık tam w olur. kucuk500 satışta ücret öncesi özsermayeyi hedefliyor, ağırlık w'nin biraz üstünde kalıyor. Para hesabı olarak ise kucuk500'ün Decimal + kuruş yuvarlaması doğru (proje kuralı). En doğrusu ikisinin birleşimi (tablo 2. satır). Ücret öncesi hedefleme farkın ~0,4 $'ını açıklıyor; kalan ~1,1 $'ı tek tek ayırmadım (kucuk500'de satış ve alım ayrı bacak, alımda nakit tavanı). Fark 13 yılda ≤1,5 $ (%0,08). Al-tut 2914,44'ün çok altında kaldığı için sonuç değişmiyor.
 
+### Uzlaşı (21 Ara) ve risk21e tekrarı
+- 500 $ farkı tamamen açıklandı: kucuk500 satışta δ = w·V − q·f (sabit ücret hedeften düşülmüyor), ilk ayrışma 26.06.2013 (2,156895 vs 2,162750 pay, ücret ikisinde 1,78 $); tasfiyede brüt ve ücret ayrı kuruşa → üç bölge 2001,05. `denetim/hesap500.py` artık tüm kipleri veriyor (kuruş·sonra 1885,30 / 2001,05; kuruş·once_k 1886,84 / 2002,44).
+- risk21e (ca2a4f0d) aynı veriyle aynen çıktı: VIX 0/20, RV20 0/20 ortak kazanç; GT VIX −1,87 [−3,71, −0,20], RV −1,07 [−3,07, +0,79]; ilk başlangıç VIX 1885,30 (eşlenmiş 2399,41), RV20 1925,39 (2289,71), %80 sabit 2431,34, SPY 2914,44. `denetim/risk21e_kontrol.py` ayrı defterle 1885,30 / 1925,39, ortalama pay 0,8895 / 0,86278, GT −1,866 / −1,065 üretti. Hiza doğru: sinyal t kapanışı, işlem t+1 kapanışı, ağırlık w_t sonraki günün getirisiyle eşleniyor. Eşlenmiş al-tut geriye bakarak kuruluyor (betikte yazılı).
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
