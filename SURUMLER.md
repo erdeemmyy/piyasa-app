@@ -16,6 +16,7 @@ Yatırım tavsiyesi değildir.
 
 ## 238 · Seviye Şeridi
 - Basit > Aldıklarım: portföy ve "Önerilerin durumu (takip)" kartlarında dört kutulu şerit: Giriş · Zarar kes · 1. hedef (görüldüyse ✓) · 2. hedef; TUT metni kısaldı (Tasarım e85dcb0).
+- Grafik çizimi: RSI pozitif uyumsuzluğu son dipten 1 mum sonra çizilir (TrendSpider gibi; önceden 2 mum); günlük, haftalık ve gün içi. Yalnız çizim, AL-SAT kuralına bağlı değil (Teknik analiz f036a37).
 
 ## 237 · Önceden Kayıtlı Davet
 - Davet kaydı düzeltildi: ntfy.sh 16 Aralık'tan beri tarayıcıdan gelen kayıt isteklerini 403 ile reddediyordu, bu yüzden davetle kayıt "Kayıt iletilemedi" diyordu. Artık davetli, link oluşturulurken uygulama sahibinin telefonundan listeye önceden yazılır; linki 30 dakika içinde açan telefon ağa bir şey yazmadan, yalnız adını yazarak girer. Eski tür linkler "yeni davet linki iste" der.
