@@ -305,3 +305,21 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - **BIST'te ZAYIF / BEKLE çalışıyor** (iki yarıda eksi, t>3; 60g'de −1,5 / −5,3): kaçınma etiketi olarak anlamlı. 1. yarıda seçilen "en iyi" sınıf (TEKNİK OLUMLU) 2. yarıda +0,13 → şans.
 - tscore BIST'te çalışıyor ama tf_an'dan zayıf (iki yarıda da geride). ABD'de hepsi ≈0/ters (bugünkü evren, hayatta kalma yanlılığı; 19 Ara ile aynı engel).
 - Karar: motor değişmedi (mevcut kuralı açıkça geçen bir şey yok). Öneri: sınıf etiketleri getiri sinyali gibi sunulmasın; BIST'te ZAYIF / BEKLE "kaçın" anlamında doğru.
+
+## Gece 21 Ara (20 Ara gecesi): BIST'te tf_an + ZAYIF / BEKLE birleşimi — motora girmedi (`tfan_zayif.py`, `sonuclar/tfan_zayif_*`)
+- İzleme (veri 18 Ara kapanışı; işsizlik FRED bu ortamda kapalı → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+  3y Sharpe kural 0,84 / al-tut 0,99 (fark 0,15); 1y %6,5 vs %8,6. BIST −0,33 / al-tut −0,19 (fark 0,14, eşik 0,20).
+- Yöntem: 15 Ara tf_an ve 20 Ara wl_analyze kayıtları; her wl kaydına aynı hissenin o güne kadarki son tf_an puanı (≤14 gün). Aynı tarihteki evren ortalamasından fark, puan/20g. Eşik ailesi ±5…±25.
+- Örtüşme küçük: tf_an AL'ların yalnız %3'ü ZAYIF (±15). ZAYIF'ların yarısı tf_an ALMA.
+| BIST, puan/20g (t) | 2011-18 | 2019-26 |
+|---|---|---|
+| AL ±15 | 0,00 | +0,34 (1,0) |
+| AL'dan ZAYIF çıkarınca kazanç | +0,05 (1,7) [eski +0,04 (1,3)] | +0,09 (3,3) |
+| ALMA ±15 | −0,86 (−3,3) | −0,12 (−0,1) |
+| ZAYIF / BEKLE | −0,71 (−3,3) [eski −0,69 (−3,2)] | −1,88 (−3,3) |
+| ALMA ve ZAYIF | −0,97 (−2,6) | −1,92 (−2,7); 60g −6,5 |
+| Yeni ayrım (AL∖Z)−(ALMA∪Z) eskiye göre | −0,17 | +1,00 |
+- Denetim #12 (21 Ara): 1. yarı artık yalnız 20g sonucu 2019 öncesi biten kayıtlar (106 ZAYIF kaydı çıktı; 60g sonucu aşanların g60'ı boş). Rakamlar ≤0,05 puan değişti, sonuç aynı. Eskisi `--eski` ile, `sonuclar/tfan_zayif_ozet_eski.csv`. 2. bulgu: sınır artık endeksin GERÇEK 20./60. seansıyla (kayıtta bit20/bit60, `ufuk_ekle.py`); BDay ile sonuç bu kayıtlarda aynı çıktı. Aynı düzeltme wl_sinif.py'de (`--ozet [--eski]`): BIST 1. yarıda ZAYIF −0,69→−0,71, SWING SHORT −1,34→−1,31, tscore ayrımı +0,64→+0,70 (t 2,06); ABD SWING SHORT +1,52→+1,36; sonuçlar aynı. 3. bulgu (g60 maskesi 'tümü'yü de değiştiriyordu) düzeltildi; `test_yari_bolme.py` tümü/2. yarının eski bölmeyle aynı olduğunu sınar.
+- AL tarafına katkı önemsiz (iyileşme 0,04-0,09 puan; 5 eşiğin hepsinde 1. yarıda ≈0). Ayrım iyileşmesi yalnız 2. yarıda → karışık. ABD'de (parametre aynı) hiçbiri çalışmıyor, ALMA ortalamanın üstünde (bilinen hayatta kalma yanlılığı).
+- Kaçınma tarafı tutarlı: BIST'te "ALMA ve ZAYIF" (±5…±20) iki yarıda da eksi; ama ZAYIF tek başına neredeyse aynı (2. yarı −1,88 vs −1,92) → tf_an ALMA bilgi eklemiyor.
+- Karar: motor değişmedi. Öneri (Tasarım/Motor BIST): BIST'te ZAYIF / BEKLE hisse "kaçın" uyarısı olarak gösterilebilir; tf_an AL'a ek süzgeç gerekmez.
