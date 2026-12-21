@@ -1,16 +1,24 @@
 # 500 $ küçük hesap · az işlemli yöntemler (Algoritma sınama kolu, 20 Ara 2026)
 
-Kod: `engine/kucuk_hesap/kucuk500.py` + `test_kucuk500.py` (7 test), sonuç `engine/kucuk_hesap/sonuc_500.json`.
+Kod: `engine/kucuk_hesap/kucuk500.py` + `test_kucuk500.py` (9 test) + `karsilastir_chatgpt.py` (emir emir karşılaştırma), sonuç `engine/kucuk_hesap/sonuc_500.json`.
 Dal: `claude/project-thread-lv9ip6`. Yalnız araştırma; hiçbir şey bağlanmadı, ekran yok.
 
 ## Kısa sonuç
 - ChatGPT'nin rakamları Decimal ile yeniden üretildi: al-tut medyan 575,10 $ / −%33,7; 10 aylık trend 567,15 $ (onunki 567,12, fark float yuvarlaması) / −%23,2.
 - **En iyi aday: Key piyasa kuralı (SPY < 200g ortalama VE işsizlik > 12 aylık ortalaması → nakit), ayda bir kontrol.**
-  1994-2026 kesintisiz: yıllık %11,8 / en büyük düşüş −%33,7 (SPY al-tut %10,5 / −%55,2), 33 yılda 21 emir.
+  1994-2026 kesintisiz: yıllık %11,79 / en büyük düşüş −%33,7 (SPY al-tut %10,52 / −%55,2), 33 yılda 21 emir.
   ChatGPT ölçüsünde (her yıl 500 $ ile başla) 2010-2025: medyan 567,48 $, en kötü yıl içi düşüş −%33,7, zararlı yıl 2 (al-tut ile aynı).
-- **Ama son dönemde zayıf:** 2010-2026 yıllık %11,6 vs SPY %13,4; 2020'lerde %8,5 vs %13,4. Avantajı 2000'lerden (%5,7 vs −%0,9) geliyor.
+- **Ama son dönemde zayıf:** 2010-2026 yıllık %11,7 vs SPY %13,5; 2020'lerde %8,6 vs %13,5. Avantajı 2000'lerden (%5,6 vs −%1,0) geliyor.
 - Hiçbir aday 2010-2026'da al-tutu geçmedi. Al-tutu uzun dönemde geçen tek aday piyasa kuralı, o da kuralın bulunduğu verinin içinde (seçim yanlılığı).
 - 2 aylık odaklı kuralın tek pozisyonlu hâli 500 $ için uygun değil: tüm parayla tarama fazına göre yıllık −%19,5 ile +%13,5 arası, düşüş −%87 ile −%100; risk %2 ile %2-6/yıl.
+
+## Düzeltme 21 Ara (ChatGPT denetimi #17, denetim kolu doğruladı)
+Kesintisiz ölçüde yıllık getiri, ilk alımın ücreti düşülmüş ilk günün değerinden hesaplanıyordu (fiyat yatay kalan bir yıl %0 görünürdü, doğrusu ≈ −%0,40).
+Artık başlangıç maliyet öncesi 500,00 $; alt dönemlerde dönemden önceki son kapanış özsermayesi (önceden dönemin ilk günü, bir günlük getiri dışarıda kalıyordu).
+Oran Decimal, yıllık % 0,01'e ve düşüş 0,1'e ROUND_HALF_EVEN. Regresyon testleri: test_yatay_yil_maliyet_oncesi_500, test_alt_donem_onceki_kapanistan.
+Etki küçük: tüm dönem yıllık −0,01..−0,03 puan, 1994-2009 −0,03..−0,11, 2010-2026 +0,04..+0,11 puan (alt dönem başlangıcı), düşüş ve son değerler aynı. ChatGPT ölçüsü (Tablo 1) etkilenmedi.
+ChatGPT 82b6772 koduyla emir emir karşılaştırma (karsilastir_chatgpt.py, karsilastirma_chatgpt.csv, 2010-2025, iki yöntem): 90 emrin 90'ı aynı gün ve aynı yön;
+%50 dengelemelerde tutar farkı en çok 0,91 $ (ChatGPT ücreti hedef ağırlıkla bölüyor, biz ücreti önce düşüyoruz), ücret farkı ≤ 0,006 $, yıl sonu değer farkı ≤ 0,15 $.
 
 ## Varsayımlar
 - Fiyat: repo `engine/piyasa_yonu/data/yahoo.csv` SPY/IEF düzeltilmiş kapanış (temettü dahil), veri 11 Ara 2026'ya kadar.
@@ -34,16 +42,16 @@ Dal: `claude/project-thread-lv9ip6`. Yalnız araştırma; hiçbir şey bağlanma
 ## Tablo 2 · Kesintisiz 1994 → Ara 2026, 500 $ başlangıç, boşta nakit bono faizli
 | Yöntem | yıllık % | en büyük düşüş | son $ | emir (33 yıl) | 1994-2009 | 2010-2026 |
 |---|---|---|---|---|---|---|
-| SPY al-tut | 10,53 | −55,2 | 13.469 | 1 | 7,5 / −55,2 | 13,4 / −33,7 |
-| ChatGPT 10 ay trend (%50) | 9,95 | −30,5 | 11.330 | 47 | 9,6 / −30,5 | 10,1 / −22,4 |
-| 10 ay trend tam çıkış | 9,18 | −26,6 | 8.981 | 47 | 11,5 / −19,0 | 7,0 / −26,6 |
-| Piyasa kuralı aylık | 11,80 | −33,7 | 19.636 | 21 | 11,9 / −24,1 | 11,6 / −33,7 |
-| Piyasa kuralı günlük | 11,26 | −33,7 | 16.742 | 75 | 11,3 / −24,6 | 11,1 / −33,7 |
-| SMA200 aylık | 9,73 | −26,5 | 10.607 | 43 | 11,5 / −19,0 | 8,0 / −26,5 |
-| 60/40 SPY/IEF (2003+) | 7,98 | −30,7 | 3.120 | 47 | 5,4 / −30,7 | 9,0 / −21,4 |
-Faizsiz: piyasa kuralı aylık %11,54, ChatGPT trend %9,67, al-tut %10,53.
+| SPY al-tut | 10,52 | −55,2 | 13.469 | 1 | 7,5 / −55,2 | 13,5 / −33,7 |
+| ChatGPT 10 ay trend (%50) | 9,94 | −30,5 | 11.330 | 47 | 9,6 / −30,5 | 10,2 / −22,4 |
+| 10 ay trend tam çıkış | 9,16 | −26,6 | 8.981 | 47 | 11,4 / −19,0 | 7,0 / −26,6 |
+| Piyasa kuralı aylık | 11,79 | −33,7 | 19.636 | 21 | 11,9 / −24,1 | 11,7 / −33,7 |
+| Piyasa kuralı günlük | 11,25 | −33,7 | 16.742 | 75 | 11,3 / −24,6 | 11,2 / −33,7 |
+| SMA200 aylık | 9,72 | −26,5 | 10.607 | 43 | 11,5 / −19,0 | 8,1 / −26,5 |
+| 60/40 SPY/IEF (2003+) | 7,95 | −30,7 | 3.120 | 47 | 5,3 / −30,7 | 9,1 / −21,4 |
+Faizsiz: piyasa kuralı aylık %11,52, ChatGPT trend %9,66, al-tut %10,52.
 
-On yıllar (yıllık %, bono): al-tut 23,4 / −0,9 / 13,3 / 13,4 · piyasa kuralı 23,4 / 5,7 / 13,7 / 8,5 · ChatGPT trend 20,8 / 3,6 / 9,7 / 10,7 · 10 ay tam çıkış 18,5 / 7,6 / 6,1 / 8,1 (1994-99, 2000-09, 2010-19, 2020-26).
+On yıllar (yıllık %, bono): al-tut 23,3 / −1,0 / 13,4 / 13,5 · piyasa kuralı 23,3 / 5,6 / 13,9 / 8,6 · ChatGPT trend 20,7 / 3,5 / 9,8 / 10,9 · 10 ay tam çıkış 18,4 / 7,5 / 6,3 / 8,2 (1994-99, 2000-09, 2010-19, 2020-26).
 
 ## Tablo 3 · Kendi adayım: 2 aylık odaklı kuralın tek pozisyonlu hâli (hisse, 1994-2026, bono)
 Seçim Motor ABD `sec_ay` ile aynı (kapali günler hariç, 3 işlem gününde bir hacim katına göre 1. hisse), çıkış `portfoy_mtm.yol` ile aynı
@@ -70,4 +78,4 @@ Sonuç: tek hisse, tüm para = piyango; hangi gün taramaya başladığına gör
 4. Boşta nakit faizsiz: trend kurallarını cezalandırıyor (bono ile +0,3-0,5 puan).
 
 ## Önerim
-500 $ hesap için: SPY (ya da ucuz bir S&P 500 fonu) al-tut taban; düşüşü azaltmak isteniyorsa piyasa kuralı aylık kontrol (yılda ~0,6 emir) en az ücretli seçenek, ama 2010'dan beri getiriden ~2 puan/yıl veriyor. ChatGPT'nin 10 aylık %50 kuralı düşüşü daha çok azaltıyor (−%30,5) ama getiri ve zararlı yıl sayısı daha kötü. Seçim düşüş ile getiri arasında; hangisinin "iyi" olduğu erdem'in kararı.
+500 $ hesap için: SPY (ya da ucuz bir S&P 500 fonu) al-tut taban; düşüşü azaltmak isteniyorsa piyasa kuralı aylık kontrol (yılda ~0,6 emir) en az ücretli seçenek, ama 2010'dan beri getiriden ~1,8 puan/yıl veriyor. ChatGPT'nin 10 aylık %50 kuralı düşüşü daha çok azaltıyor (−%30,5) ama getiri ve zararlı yıl sayısı daha kötü. Seçim düşüş ile getiri arasında; hangisinin "iyi" olduğu erdem'in kararı.

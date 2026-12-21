@@ -93,6 +93,7 @@ def sinyal_sma200_aylik(spy):
 class Hesap:
     def __init__(self, nakit, adet_tipi='kesirli'):
         self.nakit = para(nakit); self.adet = {}; self.emir = 0; self.ucret = D('0'); self.tip = adet_tipi
+        self.gun = None; self.defter = []   # emir defteri: (gün, varlık, yön, adet, brüt, ücret)
 
     def _yuvarla_adet(self, a):
         a = D(a)
@@ -114,6 +115,7 @@ class Hesap:
         if brut + uc > self.nakit:
             raise RuntimeError('nakit eksiye düşerdi')
         self.nakit -= brut + uc; self.adet[k] = self.adet.get(k, D('0')) + a
+        self.defter.append((self.gun, k, 'al', a, brut, uc))
         self.emir += 1; self.ucret += uc
         return True
 
@@ -123,6 +125,7 @@ class Hesap:
             return False
         brut = para(a * f); uc = para(UCRET_SABIT + UCRET_ORAN * brut)
         self.nakit += brut - uc; self.adet[k] -= a
+        self.defter.append((self.gun, k, 'sat', a, brut, uc))
         if self.adet[k] <= 0:
             del self.adet[k]
         self.emir += 1; self.ucret += uc
@@ -159,6 +162,7 @@ def calistir(V, hedefler, bas, bit, nakit_faiz=False, yillik_kapat=False, adet_t
     tepe = SERMAYE; mdd = D('0')
     for i, t in enumerate(gun):
         f = {k: dm(s.loc[t]) for k, s in fiyatlar.items() if k in hedefler.columns and pd.notna(s.loc[t])}
+        h.gun = t
         if nakit_faiz and i > 0 and h.nakit > 0:
             gunler = (t - gun[i - 1]).days
             h.nakit = para(h.nakit * (1 + dm(V['dtb3'].loc[gun[i - 1]]) / 100 * gunler / 360))
@@ -175,7 +179,7 @@ def calistir(V, hedefler, bas, bit, nakit_faiz=False, yillik_kapat=False, adet_t
         E = h.deger(f); ozs.append(E)
         tepe = max(tepe, E); mdd = min(mdd, E / tepe - 1)
     s = pd.Series([float(x) for x in ozs], index=gun)
-    return dict(ozs=s, emir=h.emir, ucret=float(h.ucret), son=ozs[-1], mdd=float(mdd))
+    return dict(ozs=s, ozs_d=pd.Series(ozs, index=gun, dtype=object), defter=h.defter, emir=h.emir, ucret=float(h.ucret), son=ozs[-1], mdd=float(mdd))
 
 
 def yillik_olcu(V, hedefler, yillar, **kw):
@@ -191,11 +195,30 @@ def yillik_olcu(V, hedefler, yillar, **kw):
 
 
 def surekli_olcu(o, bas=None, bit=None):
-    s = o['ozs'] if bas is None else o['ozs'].loc[bas:bit]
-    yil = (s.index[-1] - s.index[0]).days / 365.25
-    cagr = (s.iloc[-1] / s.iloc[0]) ** (1 / yil) - 1
-    dd = (s / s.cummax() - 1).min()
-    return dict(yillik=round(100 * cagr, 2), en_buyuk_dusus=round(100 * dd, 1), son=round(float(s.iloc[-1]), 2), yil=round(yil, 1))
+    """Kesintisiz ölçü. Başlangıç değeri MALİYET ÖNCESİ: tüm dönemde 500,00 $ nakit (ilk alımın ücreti dönemin ilk günü düşer,
+    denetim #17); alt dönemde dönemden önceki son kapanış özsermayesi (yoksa 500,00 $). Oran Decimal ile; yıllık % ve düşüş %
+    0,01 / 0,1 puana ROUND_HALF_EVEN yuvarlanır. Süre: başlangıç değerinin tarihi (tüm dönemde ilk günden bir gün önce) ile son gün arası.
+    Düşüş tepe = başlangıç değeri dahil koşan en yüksek."""
+    tum = o['ozs_d']
+    s = tum if bas is None else tum.loc[bas:bit]
+    if len(s) == 0:
+        raise ValueError('dönemde gün yok')
+    once = tum.loc[:s.index[0]].iloc[:-1]
+    if len(once):
+        b0, t0 = once.iloc[-1], once.index[-1]
+    else:
+        b0, t0 = SERMAYE, s.index[0] - pd.Timedelta(days=1)
+    if b0 <= 0:
+        raise ValueError('başlangıç değeri sıfır ya da eksi')
+    yil = D((s.index[-1] - t0).days) / D('365.25')
+    oran = s.iloc[-1] / b0
+    cagr = (oran ** (D(1) / yil) - 1) if oran > 0 else D(-1)
+    tepe = b0; dd = D(0)
+    for v in s:
+        tepe = max(tepe, v); dd = min(dd, v / tepe - 1)
+    yuz = lambda x, q: float((x * 100).quantize(D(q), rounding=ROUND_HALF_EVEN))
+    return dict(yillik=yuz(cagr, '0.01'), en_buyuk_dusus=yuz(dd, '0.1'), son=float(para(s.iloc[-1])), basla=float(para(b0)),
+                yil=float(yil.quantize(D('0.1'), rounding=ROUND_HALF_EVEN)))
 
 
 def stratejiler(V):
@@ -313,7 +336,7 @@ def tek_pozisyon(secim, ohlc, gunler, nakit_faiz=False, dtb3=None, pay=D('1'), r
             c = ohlc[poz['t']].Close
             f[poz['t']] = dm(c.loc[:t].iloc[-1])
         ozs.append(h.deger(f))
-    return dict(ozs=pd.Series([float(x) for x in ozs], index=gunler), islemler=islemler, emir=h.emir, ucret=float(h.ucret), mdd=None)
+    return dict(ozs=pd.Series([float(x) for x in ozs], index=gunler), ozs_d=pd.Series(ozs, index=gunler, dtype=object), islemler=islemler, emir=h.emir, ucret=float(h.ucret), mdd=None)
 
 
 
@@ -340,6 +363,9 @@ def spy_adaylari(V):
             o = calistir(V, h, f'{bas}-01-01', '2026-12-31', nakit_faiz=nf, dengele_yillik=dy)
             r['surekli_bono' if nf else 'surekli'] = dict(surekli_olcu(o), emir=o['emir'], ucret=round(o['ucret'], 2),
                                                           ilk_yari=surekli_olcu(o, f'{bas}-01-01', '2009-12-31'), ikinci_yari=surekli_olcu(o, '2010-01-01', '2026-12-31'))
+            if nf:
+                r['on_yillar_bono'] = {f'{a}-{a + 9}': surekli_olcu(o, f'{max(a, bas)}-01-01', f'{a + 9}-12-31')['yillik']
+                                       for a in (1990, 2000, 2010, 2020) if a + 9 >= bas}
         out[k] = r
     return out
 
@@ -363,6 +389,13 @@ if __name__ == '__main__':
     V = veri_oku()
     sonuc = dict(tarih=str(pd.Timestamp.today().date()), veri_son=str(V['spy'].index[-1].date()), varsayimlar=__doc__.split('Varsayımlar (hepsi açık):')[1].strip(),
                  spy=spy_adaylari(V))
+    havuz = os.environ.get('ODAK_HAVUZ'); fiyat = os.environ.get('ODAK_FIYAT_PKL')   # isteğe bağlı: Motor ABD havuzları + indirilmiş OHLC
+    if havuz and fiyat and os.path.exists(fiyat):
+        import pickle
+        with open(fiyat, 'rb') as fh:
+            sonuc['odak_tek_pozisyon'] = odak_adaylari(V, havuz, pickle.load(fh))
+        sonuc['odak_not'] = ('Havuz: Motor ABD dalı engine/sinama_abd/canli_havuz*.csv.gz; fiyatlar Yahoo auto_adjust. Bugünkü hisse evreni: '
+                             'batan şirketler yok (hayatta kalma yanlılığı), sonuçlar iyimser.')
     with open(os.path.join(BURA, 'sonuc_500.json'), 'w', encoding='utf-8') as fh:
         json.dump(sonuc, fh, ensure_ascii=False, indent=1, default=float)
     for k, r in sonuc['spy'].items():

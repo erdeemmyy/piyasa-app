@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-20",
+ "tarih": "2026-12-21",
  "veri_son": "2026-12-11",
  "varsayimlar": "- Fiyat: engine/piyasa_yonu/data/yahoo.csv SPY ve IEF düzeltilmiş kapanış (temettü yeniden yatırılmış, toplam getiri).\n- Emir ücreti: her emirde 1,50 $ + işlem tutarının %0,10'u (ChatGPT varsayımı). Yıl sonu satışı da emirdir.\n- Kesirli pay: adet 6 ondalığa AŞAĞI yuvarlanır (nakit asla eksiye düşmez). 500 $ ile tam adet SPY 2020'den sonra alınamaz\n  (SPY ~300-700 $), tam adet seçeneği ADET='tam' ile denenebilir ama anlamlı değildir.\n- Para hesabı Decimal; nakit ve ücret 0,01 $'a ROUND_HALF_EVEN (banker's) yuvarlanır. float yalnız sinyal (ortalama) hesabında.\n- Sinyal: karar günü t'nin verisi t-1 kapanışına kadardır; emir t kapanışından. Aylık kurallar ayın ilk işlem gününde karar verir.\n- Boşta nakit: varsayılan getirisiz (ChatGPT ile aynı); NAKIT_FAIZ=True ise FRED DTB3 (3 aylık bono) günlük basit faiz (gün/360).\n- Değerleme günlük kapanışla; en büyük düşüş günlük özsermayeden.\n\n  python engine/kucuk_hesap/kucuk500.py   → engine/kucuk_hesap/sonuc_500.json + ekrana tablo",
  "spy": {
@@ -40,44 +40,56 @@
     "2025": 585.6
    },
    "surekli": {
-    "yillik": 10.53,
+    "yillik": 10.52,
     "en_buyuk_dusus": -55.2,
     "son": 13468.54,
+    "basla": 500.0,
     "yil": 32.9,
     "emir": 1,
     "ucret": 2.0,
     "ilk_yari": {
-     "yillik": 7.51,
+     "yillik": 7.48,
      "en_buyuk_dusus": -55.2,
      "son": 1584.28,
+     "basla": 500.0,
      "yil": 16.0
     },
     "ikinci_yari": {
-     "yillik": 13.36,
+     "yillik": 13.46,
      "en_buyuk_dusus": -33.7,
      "son": 13468.54,
+     "basla": 1584.28,
      "yil": 16.9
     }
    },
    "surekli_bono": {
-    "yillik": 10.53,
+    "yillik": 10.52,
     "en_buyuk_dusus": -55.2,
     "son": 13468.54,
+    "basla": 500.0,
     "yil": 32.9,
     "emir": 1,
     "ucret": 2.0,
     "ilk_yari": {
-     "yillik": 7.51,
+     "yillik": 7.48,
      "en_buyuk_dusus": -55.2,
      "son": 1584.28,
+     "basla": 500.0,
      "yil": 16.0
     },
     "ikinci_yari": {
-     "yillik": 13.36,
+     "yillik": 13.46,
      "en_buyuk_dusus": -33.7,
      "son": 13468.54,
+     "basla": 1584.28,
      "yil": 16.9
     }
+   },
+   "on_yillar_bono": {
+    "1990-1999": 23.29,
+    "2000-2009": -1.01,
+    "2010-2019": 13.44,
+    "2020-2029": 13.5
    }
   },
   "ChatGPT 10 ay trend (%50)": {
@@ -117,44 +129,56 @@
     "2025": 565.85
    },
    "surekli": {
-    "yillik": 9.67,
+    "yillik": 9.66,
     "en_buyuk_dusus": -31.2,
     "son": 10415.2,
+    "basla": 500.0,
     "yil": 32.9,
     "emir": 47,
     "ucret": 157.73,
     "ilk_yari": {
-     "yillik": 9.21,
+     "yillik": 9.18,
      "en_buyuk_dusus": -31.2,
      "son": 2038.14,
+     "basla": 500.0,
      "yil": 16.0
     },
     "ikinci_yari": {
-     "yillik": 10.0,
+     "yillik": 10.11,
      "en_buyuk_dusus": -23.1,
      "son": 10415.2,
+     "basla": 2038.14,
      "yil": 16.9
     }
    },
    "surekli_bono": {
-    "yillik": 9.95,
+    "yillik": 9.94,
     "en_buyuk_dusus": -30.5,
     "son": 11330.42,
+    "basla": 500.0,
     "yil": 32.9,
     "emir": 47,
     "ucret": 163.89,
     "ilk_yari": {
-     "yillik": 9.64,
+     "yillik": 9.61,
      "en_buyuk_dusus": -30.5,
      "son": 2169.84,
+     "basla": 500.0,
      "yil": 16.0
     },
     "ikinci_yari": {
-     "yillik": 10.14,
+     "yillik": 10.25,
      "en_buyuk_dusus": -22.4,
      "son": 11330.42,
+     "basla": 2169.84,
      "yil": 16.9
     }
+   },
+   "on_yillar_bono": {
+    "1990-1999": 20.7,
+    "2000-2009": 3.46,
+    "2010-2019": 9.82,
+    "2020-2029": 10.86
    }
   },
   "10 ay trend tam çıkış": {
@@ -194,44 +218,56 @@
     "2025": 549.58
    },
    "surekli": {
-    "yillik": 8.65,
+    "yillik": 8.64,
     "en_buyuk_dusus": -28.0,
     "son": 7656.98,
+    "basla": 500.0,
     "yil": 32.9,
     "emir": 47,
     "ucret": 229.04,
     "ilk_yari": {
-     "yillik": 10.68,
+     "yillik": 10.65,
      "en_buyuk_dusus": -19.0,
      "son": 2521.59,
+     "basla": 500.0,
      "yil": 16.0
     },
     "ikinci_yari": {
-     "yillik": 6.67,
+     "yillik": 6.77,
      "en_buyuk_dusus": -28.0,
      "son": 7656.98,
+     "basla": 2521.59,
      "yil": 16.9
     }
    },
    "surekli_bono": {
-    "yillik": 9.18,
+    "yillik": 9.16,
     "en_buyuk_dusus": -26.6,
     "son": 8980.64,
+    "basla": 500.0,
     "yil": 32.9,
     "emir": 47,
     "ucret": 250.11,
     "ilk_yari": {
-     "yillik": 11.48,
+     "yillik": 11.45,
      "en_buyuk_dusus": -19.0,
      "son": 2829.57,
+     "basla": 500.0,
      "yil": 16.0
     },
     "ikinci_yari": {
-     "yillik": 6.95,
+     "yillik": 7.05,
      "en_buyuk_dusus": -26.6,
      "son": 8980.64,
+     "basla": 2829.57,
      "yil": 16.9
     }
+   },
+   "on_yillar_bono": {
+    "1990-1999": 18.39,
+    "2000-2009": 7.48,
+    "2010-2019": 6.26,
+    "2020-2029": 8.21
    }
   },
   "Piyasa kuralı aylık": {
@@ -271,44 +307,56 @@
     "2025": 549.58
    },
    "surekli": {
-    "yillik": 11.54,
+    "yillik": 11.52,
     "en_buyuk_dusus": -33.7,
     "son": 18147.75,
+    "basla": 500.0,
     "yil": 32.9,
     "emir": 21,
     "ucret": 169.3,
     "ilk_yari": {
-     "yillik": 11.47,
+     "yillik": 11.44,
      "en_buyuk_dusus": -27.5,
      "son": 2829.18,
-     "yil": 16.0
-    },
-    "ikinci_yari": {
-     "yillik": 11.49,
-     "en_buyuk_dusus": -33.7,
-     "son": 18147.75,
-     "yil": 16.9
-    }
-   },
-   "surekli_bono": {
-    "yillik": 11.8,
-    "en_buyuk_dusus": -33.7,
-    "son": 19636.49,
-    "yil": 32.9,
-    "emir": 21,
-    "ucret": 178.73,
-    "ilk_yari": {
-     "yillik": 11.92,
-     "en_buyuk_dusus": -24.1,
-     "son": 3015.64,
+     "basla": 500.0,
      "yil": 16.0
     },
     "ikinci_yari": {
      "yillik": 11.59,
      "en_buyuk_dusus": -33.7,
-     "son": 19636.49,
+     "son": 18147.75,
+     "basla": 2829.18,
      "yil": 16.9
     }
+   },
+   "surekli_bono": {
+    "yillik": 11.79,
+    "en_buyuk_dusus": -33.7,
+    "son": 19636.49,
+    "basla": 500.0,
+    "yil": 32.9,
+    "emir": 21,
+    "ucret": 178.73,
+    "ilk_yari": {
+     "yillik": 11.89,
+     "en_buyuk_dusus": -24.1,
+     "son": 3015.64,
+     "basla": 500.0,
+     "yil": 16.0
+    },
+    "ikinci_yari": {
+     "yillik": 11.69,
+     "en_buyuk_dusus": -33.7,
+     "son": 19636.49,
+     "basla": 3015.64,
+     "yil": 16.9
+    }
+   },
+   "on_yillar_bono": {
+    "1990-1999": 23.29,
+    "2000-2009": 5.57,
+    "2010-2019": 13.87,
+    "2020-2029": 8.63
    }
   },
   "Piyasa kuralı günlük": {
@@ -348,44 +396,56 @@
     "2025": 546.76
    },
    "surekli": {
-    "yillik": 11.0,
+    "yillik": 10.98,
     "en_buyuk_dusus": -33.7,
     "son": 15484.62,
+    "basla": 500.0,
     "yil": 32.9,
     "emir": 75,
     "ucret": 371.03,
     "ilk_yari": {
-     "yillik": 10.87,
+     "yillik": 10.84,
      "en_buyuk_dusus": -26.0,
      "son": 2593.53,
+     "basla": 500.0,
      "yil": 16.0
     },
     "ikinci_yari": {
-     "yillik": 11.02,
+     "yillik": 11.12,
      "en_buyuk_dusus": -33.7,
      "son": 15484.62,
+     "basla": 2593.53,
      "yil": 16.9
     }
    },
    "surekli_bono": {
-    "yillik": 11.26,
+    "yillik": 11.25,
     "en_buyuk_dusus": -33.7,
     "son": 16741.86,
+    "basla": 500.0,
     "yil": 32.9,
     "emir": 75,
     "ucret": 386.95,
     "ilk_yari": {
-     "yillik": 11.34,
+     "yillik": 11.31,
      "en_buyuk_dusus": -24.6,
      "son": 2776.37,
+     "basla": 500.0,
      "yil": 16.0
     },
     "ikinci_yari": {
-     "yillik": 11.08,
+     "yillik": 11.19,
      "en_buyuk_dusus": -33.7,
      "son": 16741.86,
+     "basla": 2776.37,
      "yil": 16.9
     }
+   },
+   "on_yillar_bono": {
+    "1990-1999": 22.58,
+    "2000-2009": 5.06,
+    "2010-2019": 12.02,
+    "2020-2029": 10.0
    }
   },
   "SMA200 aylık": {
@@ -425,44 +485,56 @@
     "2025": 549.58
    },
    "surekli": {
-    "yillik": 9.21,
+    "yillik": 9.19,
     "en_buyuk_dusus": -28.0,
     "son": 9058.86,
+    "basla": 500.0,
     "yil": 32.9,
     "emir": 43,
     "ucret": 238.86,
     "ilk_yari": {
-     "yillik": 10.73,
+     "yillik": 10.7,
      "en_buyuk_dusus": -19.0,
      "son": 2542.91,
+     "basla": 500.0,
      "yil": 16.0
     },
     "ikinci_yari": {
-     "yillik": 7.68,
+     "yillik": 7.79,
      "en_buyuk_dusus": -28.0,
      "son": 9058.86,
+     "basla": 2542.91,
      "yil": 16.9
     }
    },
    "surekli_bono": {
-    "yillik": 9.73,
+    "yillik": 9.72,
     "en_buyuk_dusus": -26.5,
     "son": 10607.15,
+    "basla": 500.0,
     "yil": 32.9,
     "emir": 43,
     "ucret": 262.15,
     "ilk_yari": {
-     "yillik": 11.52,
+     "yillik": 11.49,
      "en_buyuk_dusus": -19.0,
      "son": 2848.52,
+     "basla": 500.0,
      "yil": 16.0
     },
     "ikinci_yari": {
-     "yillik": 7.97,
+     "yillik": 8.07,
      "en_buyuk_dusus": -26.5,
      "son": 10607.15,
+     "basla": 2848.52,
      "yil": 16.9
     }
+   },
+   "on_yillar_bono": {
+    "1990-1999": 18.39,
+    "2000-2009": 7.55,
+    "2010-2019": 7.97,
+    "2020-2029": 8.21
    }
   },
   "60/40 SPY/IEF yıllık": {
@@ -502,44 +574,55 @@
     "2025": 562.45
    },
    "surekli": {
-    "yillik": 7.98,
+    "yillik": 7.95,
     "en_buyuk_dusus": -30.7,
     "son": 3120.31,
+    "basla": 500.0,
     "yil": 23.9,
     "emir": 47,
     "ucret": 73.21,
     "ilk_yari": {
-     "yillik": 5.42,
+     "yillik": 5.31,
      "en_buyuk_dusus": -30.7,
      "son": 718.36,
+     "basla": 500.0,
      "yil": 7.0
     },
     "ikinci_yari": {
-     "yillik": 9.01,
+     "yillik": 9.05,
      "en_buyuk_dusus": -21.4,
      "son": 3120.31,
+     "basla": 718.36,
      "yil": 16.9
     }
    },
    "surekli_bono": {
-    "yillik": 7.98,
+    "yillik": 7.95,
     "en_buyuk_dusus": -30.7,
     "son": 3120.31,
+    "basla": 500.0,
     "yil": 23.9,
     "emir": 47,
     "ucret": 73.21,
     "ilk_yari": {
-     "yillik": 5.42,
+     "yillik": 5.31,
      "en_buyuk_dusus": -30.7,
      "son": 718.36,
+     "basla": 500.0,
      "yil": 7.0
     },
     "ikinci_yari": {
-     "yillik": 9.01,
+     "yillik": 9.05,
      "en_buyuk_dusus": -21.4,
      "son": 3120.31,
+     "basla": 718.36,
      "yil": 16.9
     }
+   },
+   "on_yillar_bono": {
+    "2000-2009": 5.31,
+    "2010-2019": 9.72,
+    "2020-2029": 8.1
    }
   }
  },
@@ -548,6 +631,7 @@
    "yillik": -15.78,
    "en_buyuk_dusus": -99.9,
    "son": 1.75,
+   "basla": 500.0,
    "yil": 32.9,
    "islem": 119,
    "emir": 238,
@@ -556,12 +640,14 @@
     "yillik": -6.63,
     "en_buyuk_dusus": -94.0,
     "son": 166.79,
+    "basla": 500.0,
     "yil": 16.0
    },
    "ikinci_yari": {
-    "yillik": -23.74,
+    "yillik": -23.58,
     "en_buyuk_dusus": -99.4,
     "son": 1.75,
+    "basla": 166.79,
     "yil": 16.9
    }
   },
@@ -569,6 +655,7 @@
    "yillik": 2.0,
    "en_buyuk_dusus": -23.2,
    "son": 961.39,
+   "basla": 500.0,
    "yil": 32.9,
    "islem": 145,
    "emir": 290,
@@ -577,12 +664,14 @@
     "yillik": 1.95,
     "en_buyuk_dusus": -22.3,
     "son": 681.1,
+    "basla": 500.0,
     "yil": 16.0
    },
    "ikinci_yari": {
-    "yillik": 2.03,
+    "yillik": 2.05,
     "en_buyuk_dusus": -17.5,
     "son": 961.39,
+    "basla": 681.1,
     "yil": 16.9
    }
   },
@@ -590,6 +679,7 @@
    "yillik": 3.2,
    "en_buyuk_dusus": -45.5,
    "son": 1409.63,
+   "basla": 500.0,
    "yil": 32.9,
    "islem": 145,
    "emir": 290,
@@ -598,12 +688,14 @@
     "yillik": 1.39,
     "en_buyuk_dusus": -45.5,
     "son": 623.74,
+    "basla": 500.0,
     "yil": 16.0
    },
    "ikinci_yari": {
-    "yillik": 4.87,
+    "yillik": 4.93,
     "en_buyuk_dusus": -35.2,
     "son": 1409.63,
+    "basla": 623.74,
     "yil": 16.9
    }
   },
@@ -611,20 +703,23 @@
    "yillik": 13.46,
    "en_buyuk_dusus": -86.6,
    "son": 31980.46,
+   "basla": 500.0,
    "yil": 32.9,
    "islem": 123,
    "emir": 247,
    "ucret": 3130.79,
    "ilk_yari": {
-    "yillik": 9.46,
+    "yillik": 9.45,
     "en_buyuk_dusus": -86.6,
     "son": 2120.65,
+    "basla": 500.0,
     "yil": 16.0
    },
    "ikinci_yari": {
-    "yillik": 16.84,
+    "yillik": 17.37,
     "en_buyuk_dusus": -85.0,
     "son": 31980.46,
+    "basla": 2120.65,
     "yil": 16.9
    }
   },
@@ -632,6 +727,7 @@
    "yillik": 5.81,
    "en_buyuk_dusus": -15.4,
    "son": 3210.75,
+   "basla": 500.0,
    "yil": 32.9,
    "islem": 123,
    "emir": 247,
@@ -640,12 +736,14 @@
     "yillik": 6.01,
     "en_buyuk_dusus": -15.4,
     "son": 1271.29,
+    "basla": 500.0,
     "yil": 16.0
    },
    "ikinci_yari": {
-    "yillik": 5.58,
+    "yillik": 5.62,
     "en_buyuk_dusus": -13.5,
     "son": 3210.75,
+    "basla": 1271.29,
     "yil": 16.9
    }
   },
@@ -653,6 +751,7 @@
    "yillik": 11.83,
    "en_buyuk_dusus": -35.4,
    "son": 19857.53,
+   "basla": 500.0,
    "yil": 32.9,
    "islem": 123,
    "emir": 247,
@@ -661,104 +760,89 @@
     "yillik": 11.13,
     "en_buyuk_dusus": -35.4,
     "son": 2702.16,
+    "basla": 500.0,
     "yil": 16.0
    },
    "ikinci_yari": {
-    "yillik": 12.37,
+    "yillik": 12.49,
     "en_buyuk_dusus": -29.4,
     "son": 19857.53,
+    "basla": 2702.16,
     "yil": 16.9
    }
   },
   "tüm para · faz 2": {
-   "yillik": -19.52,
+   "yillik": -19.53,
    "en_buyuk_dusus": -99.9,
    "son": 0.39,
+   "basla": 500.0,
    "yil": 32.9,
    "islem": 91,
    "emir": 182,
    "ucret": 309.56,
    "ilk_yari": {
-    "yillik": -5.29,
+    "yillik": -5.31,
     "en_buyuk_dusus": -92.0,
     "son": 208.76,
+    "basla": 500.0,
     "yil": 16.0
    },
    "ikinci_yari": {
-    "yillik": -30.96,
+    "yillik": -30.98,
     "en_buyuk_dusus": -99.9,
     "son": 0.39,
+    "basla": 208.76,
     "yil": 16.9
    }
   },
   "risk %2 · faz 2": {
-   "yillik": 2.47,
+   "yillik": 2.46,
    "en_buyuk_dusus": -36.6,
    "son": 1114.89,
+   "basla": 500.0,
    "yil": 32.9,
    "islem": 143,
    "emir": 286,
    "ucret": 456.99,
    "ilk_yari": {
-    "yillik": 2.61,
+    "yillik": 2.59,
     "en_buyuk_dusus": -14.4,
     "son": 753.12,
+    "basla": 500.0,
     "yil": 16.0
    },
    "ikinci_yari": {
-    "yillik": 2.35,
+    "yillik": 2.34,
     "en_buyuk_dusus": -36.6,
     "son": 1114.89,
+    "basla": 753.12,
     "yil": 16.9
    }
   },
   "risk %5 · faz 2": {
-   "yillik": 4.67,
+   "yillik": 4.66,
    "en_buyuk_dusus": -61.5,
    "son": 2241.19,
+   "basla": 500.0,
    "yil": 32.9,
    "islem": 143,
    "emir": 286,
    "ucret": 498.06,
    "ilk_yari": {
-    "yillik": 3.54,
+    "yillik": 3.52,
     "en_buyuk_dusus": -39.1,
     "son": 869.63,
+    "basla": 500.0,
     "yil": 16.0
    },
    "ikinci_yari": {
-    "yillik": 5.77,
+    "yillik": 5.75,
     "en_buyuk_dusus": -61.5,
     "son": 2241.19,
+    "basla": 869.63,
     "yil": 16.9
    }
   }
  },
- "odak_not": "Havuz: Motor ABD dalı engine/sinama_abd/canli_havuz*.csv.gz; fiyatlar Yahoo auto_adjust (20 Ara indirildi). Bugünkü hisse evreni: batan şirketler yok (hayatta kalma yanlılığı), sonuçlar iyimser.",
- "on_yillar_bono": {
-  "SPY al-tut": {
-   "1990-1999": 23.38,
-   "2000-2009": -0.91,
-   "2010-2019": 13.26,
-   "2020-2029": 13.36
-  },
-  "ChatGPT 10 ay trend (%50)": {
-   "1990-1999": 20.79,
-   "2000-2009": 3.57,
-   "2010-2019": 9.65,
-   "2020-2029": 10.72
-  },
-  "Piyasa kuralı aylık": {
-   "1990-1999": 23.38,
-   "2000-2009": 5.68,
-   "2010-2019": 13.69,
-   "2020-2029": 8.5
-  },
-  "10 ay trend tam çıkış": {
-   "1990-1999": 18.48,
-   "2000-2009": 7.59,
-   "2010-2019": 6.09,
-   "2020-2029": 8.07
-  }
- }
+ "odak_not": "Havuz: Motor ABD dalı engine/sinama_abd/canli_havuz*.csv.gz; fiyatlar Yahoo auto_adjust. Bugünkü hisse evreni: batan şirketler yok (hayatta kalma yanlılığı), sonuçlar iyimser."
 }

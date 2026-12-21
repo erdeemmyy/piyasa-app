@@ -58,6 +58,35 @@ def test_yol_stop():
     assert r[2] == idx[2] and r[3] == 9.0
 
 
+def _yatay_veri(gun_sayisi=253, fiyat=100.0):
+    idx = pd.bdate_range('2021-01-04', periods=gun_sayisi)
+    return dict(spy=pd.Series(fiyat, index=idx), ief=pd.Series(float('nan'), index=idx), dtb3=pd.Series(0.0, index=idx), u=pd.Series(4.0, index=idx))
+
+
+def test_yatay_yil_maliyet_oncesi_500():
+    """Denetim #17 regresyonu: fiyat 1 yıl yatay → yıllık getiri 0 değil, ilk alım ücreti kadar eksi.
+    Ücret 1,50 + 0,10% × 498,00 = 1,998 → 2,00 $; özsermaye 498,00 $ → 498/500 − 1 = −%0,40 (süre ~1 yıl)."""
+    V = _yatay_veri()
+    h = pd.DataFrame({'SPY': pd.Series(1.0, index=V['spy'].index)})
+    o = K.calistir(V, h, '2021-01-01', '2022-12-31')
+    m = K.surekli_olcu(o)
+    assert m['basla'] == 500.0 and m['son'] == 498.0
+    assert m['en_buyuk_dusus'] == -0.4
+    yil = (V['spy'].index[-1] - V['spy'].index[0] + pd.Timedelta(days=1)).days / 365.25
+    beklenen = round(100 * ((498 / 500) ** (1 / yil) - 1), 2)
+    assert m['yillik'] == beklenen and m['yillik'] < 0
+
+
+def test_alt_donem_onceki_kapanistan():
+    """Alt dönem başlangıcı dönemden önceki son özsermaye: yatay fiyatta ikinci yarı %0, ilk yarı ücret kadar eksi."""
+    V = _yatay_veri(504)
+    h = pd.DataFrame({'SPY': pd.Series(1.0, index=V['spy'].index)})
+    o = K.calistir(V, h, '2021-01-01', '2022-12-31')
+    a = K.surekli_olcu(o, '2021-01-01', '2021-12-31'); b = K.surekli_olcu(o, '2022-01-01', '2022-12-31')
+    assert a['basla'] == 500.0 and a['yillik'] < 0
+    assert b['basla'] == 498.0 and b['yillik'] == 0.0 and b['en_buyuk_dusus'] == 0.0
+
+
 if __name__ == '__main__':
     for n, f in list(globals().items()):
         if n.startswith('test_'):
