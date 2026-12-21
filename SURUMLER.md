@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 243 · Tek Uzun Liste (21 Ara 2026)
+- Uzun vade (ABD/Genel): Ana liste ile Haftalık öneriler tek ekranda. Sekme adı "Haftalık öneriler 60"; üstte Portföy · Haftalık öneriler · Henüz yükselmemişler atlama çipleri, önce Portföy (eski Ana liste), sonra son değişiklikler, altta 60'lık liste (portföydekiler "portföy" etiketli). BIST/kripto değişmedi (Tasarım 05ee69f, erdem onayı).
+
 ## 242 · Rastgele Kimlik (21 Ara 2026)
 - E-postadan türetilmiş eski üye kimlikleri, telefon kimliğinden türeyen kimliğe bir kez çevrilir (engine/uye_goc.py, uyeler.yml'in ilk çalışmasında; owner.json goc=1). Aynı telefon yeni kimliği kendisi hesaplayıp girer, kimse yeniden kayıt olmaz (Üyelik 80db9ad, erdem kararı #8).
 
