@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 238 · Seviye Şeridi
+- Basit > Aldıklarım: portföy ve "Önerilerin durumu (takip)" kartlarında dört kutulu şerit: Giriş · Zarar kes · 1. hedef (görüldüyse ✓) · 2. hedef; TUT metni kısaldı (Tasarım e85dcb0).
+
 ## 237 · Önceden Kayıtlı Davet
 - Davet kaydı düzeltildi: ntfy.sh 16 Aralık'tan beri tarayıcıdan gelen kayıt isteklerini 403 ile reddediyordu, bu yüzden davetle kayıt "Kayıt iletilemedi" diyordu. Artık davetli, link oluşturulurken uygulama sahibinin telefonundan listeye önceden yazılır; linki 30 dakika içinde açan telefon ağa bir şey yazmadan, yalnız adını yazarak girer. Eski tür linkler "yeni davet linki iste" der.
 - Ayarlar > Üyeler'de isteğe bağlı "Kimi davet ediyorsun?" kutusu (ad sahibin anahtarıyla şifreli, yalnız sahip görür); members.py ntfy okuma hatasını loglar ; davet linki 30 dakika geçerli (erdem) (Üyelik 3526aa7, 2b15360; sınama geçti).
