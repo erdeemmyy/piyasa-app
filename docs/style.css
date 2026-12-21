@@ -477,3 +477,4 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(10px +
 .bayat{border:1px solid var(--r);background:color-mix(in srgb,var(--r) 10%,transparent);border-radius:12px;padding:10px 12px;margin:0 0 10px}
 .bayat b{color:var(--r)}.bayat p{margin:4px 0 0;font-size:13.5px}
 #stamp.eski{color:var(--r)}
+.tag.pftag{color:var(--acc,#3A78C9);border-color:currentColor;margin-left:6px;font-size:10.5px;padding:1px 6px;vertical-align:middle}
