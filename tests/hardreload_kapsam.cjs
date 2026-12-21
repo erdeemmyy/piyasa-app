@@ -19,17 +19,18 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
   await pg.route(/finnhub|ntfy\.sh|api\.github|yahoo|binance|tradingview/,r=>r.abort());
   await pg.goto(`http://localhost:${PORT}/piyasa-app/`);await pg.waitForTimeout(2500);
   const o=await c.newPage();await o.goto(`http://localhost:${PORT}/baska/`);
-  await o.evaluate(async()=>{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const x=await caches.open('baska-v1');await x.put('/baska/a',new Response('a'))});
-  await pg.evaluate(async()=>{const x=await caches.open('pf-data');await x.put('/piyasa-app/data/t',new Response('t'))});
+  await o.evaluate(async()=>{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;for(const ad of ['baska-v1','pf-v7','pf-data-b','pf-baska']){const x=await caches.open(ad);await x.put('/baska/'+ad,new Response('a'))}});
+  await pg.evaluate(async()=>{const x=await caches.open('pf-data');await x.put('/piyasa-app/data/t',new Response('t'));const y=await caches.open('pf-v1');await y.put('/piyasa-app/index.html',new Response('eski'))});
   const once=await o.evaluate(async()=>({sc:(await navigator.serviceWorker.getRegistrations()).map(r=>r.scope),k:await caches.keys()}));
-  ok('Hazırlık: iki SW kaydı ve iki uygulamanın önbelleği var',once.sc.length===2&&once.k.includes('baska-v1')&&once.k.includes('pf-data'),JSON.stringify(once));
+  ok('Hazırlık: iki SW kaydı ve iki uygulamanın önbelleği var',once.sc.length===2&&once.k.includes('baska-v1')&&once.k.includes('pf-data')&&once.k.includes('pf-v1')&&once.k.includes('pf-v7'),JSON.stringify(once));
   // hardReload'un silme adımı (kabukSil) tek başına; yeniden açılışta Key SW'si tekrar kurulacağı için gezinmeden önce ölçülür
   await pg.evaluate(()=>kabukSil());
   const sonra=await o.evaluate(async()=>({sc:(await navigator.serviceWorker.getRegistrations()).map(r=>r.scope),k:await caches.keys()}));
   ok('Key SW kaydı silindi',!sonra.sc.some(s=>s.endsWith('/piyasa-app/')),JSON.stringify(sonra.sc));
-  ok('Key pf- önbellekleri silindi',!sonra.k.some(k=>/^pf-/.test(k)),JSON.stringify(sonra.k));
+  ok('Key önbellekleri (pf-data, eski pf-v1, güncel pf-vNNN) silindi',!sonra.k.includes('pf-data')&&!sonra.k.includes('pf-v1')&&!sonra.k.some(k=>/^pf-v\d{3}$/.test(k)),JSON.stringify(sonra.k));
   ok('Başka uygulamanın SW kaydı kaldı',sonra.sc.some(s=>s.endsWith('/baska/')),JSON.stringify(sonra.sc));
   ok('Başka uygulamanın önbelleği kaldı',sonra.k.includes('baska-v1'),JSON.stringify(sonra.k));
+  ok('Başka uygulamanın pf- önekli önbellekleri (pf-v7, pf-data-b, pf-baska) kaldı',sonra.k.includes('pf-v7')&&sonra.k.includes('pf-data-b')&&sonra.k.includes('pf-baska'),JSON.stringify(sonra.k));
   await Promise.all([pg.waitForNavigation(),pg.evaluate(()=>hardReload())]);
   ok('hardReload Key adresini ?v= ile yeniden açar',/\/piyasa-app\/\?v=\d+/.test(pg.url()),pg.url());
   ok('Sayfa hatası yok',errs.filter(e=>!/null/.test(e)).length===0,errs.join(' | '));
