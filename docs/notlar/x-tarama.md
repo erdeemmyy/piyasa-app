@@ -29,3 +29,12 @@ Amaç: teknik analiz hesaplarının (ilk: TrendSpider) gönderilerini her gün o
   gönderileri atlanır; özette de yer almaz.
 - farklar.md biçimi (Genel Müdür, 18 Ara): her gönderi ayrı başlık; formasyon türü, çizginin geçtiği tepe/dip tarihleri ve
   seviyeleri, kırılım günü ve seviyesi, kullanılan gösterge, bizdeki durum, fark. Hesabın yön görüşü Motor ABD için girdi değil.
+
+## Kural (erdem, 21 Ara): gönderinin altındaki yazı da okunur
+- Her gönderide grafikle birlikte açıklama yazısı (caption) TAM okunur. akis.py `metin` alanı RSS `description`dan gelir
+  (en çok 2000 karakter); `title` ~120 karakterde "..." ile kesilir, kullanılmaz.
+- Yazıda grafikte olmayan her şey (seviye, koşul, süre, gerekçe, haber) farklar.md'de ayrı "Yazı:" satırına, kayıtta
+  `hesap_metin` alanına girer; özette grafikte olmayan bir ek varsa satıra eklenir. Haber/temel veri kısmı bilgi olarak yazılır,
+  yön ölçümüne girmez.
+- Akışın Instagram yazısını kısaltıp kısaltmadığı Instagram'la karşılaştırılarak doğrulanamadı (www.instagram.com oturumdan kapalı);
+  şimdiye kadarki 9 gönderinin hepsi hashtag satırıyla bitiyor, yani tam yazı gibi görünüyor.
