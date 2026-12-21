@@ -1,0 +1,23 @@
+taban {'K5': 0.0057, 'K3': 0.0365, 'Y': 0.0501} med 1.4419495844708554 ort 1.5300764033125285
+20 oynaklik                 5x 3.1% 3x 9.3% yari 15.6% med 1.25 ort 1.58 log 0.087 [np.float64(0.91), np.float64(1.2), np.float64(0.93)] 20 166
+20 trend                    5x 0.1% 3x 4.4% yari 6.0% med 1.51 ort 1.56 log 0.304 [np.float64(0.97), np.float64(1.02), np.float64(0.92)] 15 273
+20 hiz                      5x 0.7% 3x 5.3% yari 4.1% med 1.53 ort 1.60 log 0.332 [np.float64(0.97), np.float64(1.05), np.float64(0.99)] 17 209
+20 A oy+trend               5x 1.0% 3x 9.1% yari 11.5% med 1.34 ort 1.55 log 0.193 [np.float64(0.94), np.float64(1.07), np.float64(0.95)] 20 227
+20 B oy+hiz                 5x 0.7% 3x 8.4% yari 10.0% med 1.38 ort 1.55 log 0.205 [np.float64(0.91), np.float64(1.04), np.float64(1.02)] 26 194
+20 C oy+trend+hiz           5x 1.0% 3x 7.8% yari 8.0% med 1.35 ort 1.57 log 0.248 [np.float64(0.92), np.float64(1.06), np.float64(1.01)] 23 224
+20 D +arge                  5x 2.4% 3x 11.5% yari 10.2% med 1.42 ort 1.70 log 0.271 [np.float64(0.98), np.float64(1.24), np.float64(1.07)] 23 193
+20 E +arge+marj+para        5x 2.1% 3x 11.5% yari 9.3% med 1.42 ort 1.69 log 0.283 [np.float64(1.01), np.float64(1.23), np.float64(1.02)] 26 216
+20 F hiz+trend+arge+marj    5x 1.4% 3x 8.7% yari 4.1% med 1.53 ort 1.72 log 0.390 [np.float64(1.02), np.float64(1.15), np.float64(1.12)] 21 203
+20 G hiz+trend              5x 0.3% 3x 6.3% yari 3.7% med 1.55 ort 1.65 log 0.374 [np.float64(0.96), np.float64(1.11), np.float64(1.05)] 20 234
+20 H dongu                  5x 2.0% 3x 7.8% yari 6.6% med 1.46 ort 1.65 log 0.304 [np.float64(0.95), np.float64(1.25), np.float64(0.87)] 21 193
+50 oynaklik                 5x 2.6% 3x 8.9% yari 13.5% med 1.31 ort 1.58 log 0.148 [np.float64(0.97), np.float64(1.11), np.float64(0.89)] 43 358
+50 trend                    5x 0.1% 3x 4.8% yari 4.3% med 1.51 ort 1.59 log 0.343 [np.float64(0.97), np.float64(1.06), np.float64(0.98)] 31 495
+50 hiz                      5x 0.6% 3x 5.4% yari 5.0% med 1.50 ort 1.58 log 0.321 [np.float64(0.98), np.float64(1.01), np.float64(1.0)] 36 426
+50 A oy+trend               5x 0.8% 3x 7.1% yari 9.1% med 1.38 ort 1.55 log 0.235 [np.float64(0.96), np.float64(1.05), np.float64(0.9)] 39 441
+50 B oy+hiz                 5x 1.5% 3x 7.9% yari 9.7% med 1.36 ort 1.58 log 0.223 [np.float64(0.93), np.float64(1.07), np.float64(1.0)] 47 393
+50 C oy+trend+hiz           5x 0.7% 3x 6.6% yari 7.4% med 1.41 ort 1.55 log 0.261 [np.float64(0.94), np.float64(1.02), np.float64(0.96)] 40 436
+50 D +arge                  5x 2.0% 3x 9.3% yari 8.0% med 1.44 ort 1.67 log 0.284 [np.float64(0.99), np.float64(1.2), np.float64(1.0)] 43 407
+50 E +arge+marj+para        5x 1.5% 3x 7.6% yari 8.0% med 1.43 ort 1.60 log 0.260 [np.float64(0.95), np.float64(1.12), np.float64(0.95)] 41 437
+50 F hiz+trend+arge+marj    5x 1.0% 3x 5.5% yari 4.6% med 1.52 ort 1.61 log 0.341 [np.float64(0.98), np.float64(1.07), np.float64(1.03)] 30 422
+50 G hiz+trend              5x 0.4% 3x 4.9% yari 3.9% med 1.52 ort 1.59 log 0.346 [np.float64(0.95), np.float64(1.08), np.float64(1.0)] 30 462
+50 H dongu                  5x 1.2% 3x 5.8% yari 7.6% med 1.44 ort 1.58 log 0.278 [np.float64(0.95), np.float64(1.11), np.float64(0.91)] 36 422
