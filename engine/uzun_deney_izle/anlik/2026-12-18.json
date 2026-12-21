@@ -1,0 +1,129 @@
+{
+ "kaynak": "deney/uzun-vade-coklu 0c163476 · engine/uzun_deney.py (blob e82818d2)",
+ "built": "2026-12-21T05:46Z",
+ "close": "2026-12-18",
+ "gozlem": 7290,
+ "tam_skor": 0,
+ "sepetler": {
+  "base_without_news": {
+   "hisseler": [
+    "AMPH",
+    "EXLS",
+    "RMD",
+    "VNT"
+   ],
+   "agirlik": 0.05,
+   "nakit": 0.8,
+   "puan": {
+    "RMD": 71.61,
+    "EXLS": 66.43,
+    "AMPH": 66.22,
+    "VNT": 65.82
+   }
+  },
+  "score": {
+   "hisseler": [],
+   "agirlik": 0.05,
+   "nakit": 1.0,
+   "puan": {}
+  },
+  "same_news_universe_without_news": {
+   "hisseler": [],
+   "agirlik": 0.05,
+   "nakit": 1.0,
+   "puan": {}
+  }
+ },
+ "ana_liste": [
+  {
+   "t": "ET",
+   "added": "2026-12-15",
+   "close": 19.05
+  },
+  {
+   "t": "LUNR",
+   "added": "2026-12-16",
+   "close": 10.82
+  },
+  {
+   "t": "SEI",
+   "added": "2026-12-17",
+   "close": 70.74
+  },
+  {
+   "t": "HPE",
+   "added": "2026-12-15",
+   "close": 48.32
+  },
+  {
+   "t": "TEM",
+   "added": "2026-12-16",
+   "close": 67.71
+  },
+  {
+   "t": "HHH",
+   "added": "2026-12-17",
+   "close": 72.09
+  },
+  {
+   "t": "CVX",
+   "added": "2026-12-15",
+   "close": 200.57
+  },
+  {
+   "t": "EOG",
+   "added": "2026-12-16",
+   "close": 141.44
+  },
+  {
+   "t": "AR",
+   "added": "2026-12-16",
+   "close": 32.71
+  },
+  {
+   "t": "ACAD",
+   "added": "2026-12-16",
+   "close": 18.47
+  },
+  {
+   "t": "ELF",
+   "added": "2026-12-15",
+   "close": 111.8
+  },
+  {
+   "t": "KTOS",
+   "added": "2026-12-16",
+   "close": 33.49
+  },
+  {
+   "t": "TER",
+   "added": "2026-12-17",
+   "close": 245.48
+  },
+  {
+   "t": "GEV",
+   "added": "2026-12-16",
+   "close": 817.66
+  },
+  {
+   "t": "OUST",
+   "added": "2026-12-16",
+   "close": 30.15
+  },
+  {
+   "t": "ASND",
+   "added": "2026-12-08",
+   "close": 270.75
+  },
+  {
+   "t": "ASTS",
+   "added": "2026-12-16",
+   "close": 28.12
+  },
+  {
+   "t": "RKLB",
+   "added": "2026-12-16",
+   "close": 59.93
+  }
+ ]
+}
