@@ -13,7 +13,7 @@
 - 2026-12-20: ChatGPT PR #14 incelendi, işe yarayan kısımlar kendi kodumla: eski davetten çıkış ("Bu daveti bırak"), kayıt/kod bildirimi ulaşmazsa içeri almama + tekrar denemede aynı kimlik (`davetDeneme`), kod kutusuna tam link yapıştırma, çift dokunma kilidi, "Kopyala" düğmesi; uyeler.yml her denemede main'in son hâli üzerinde yeniden işler, yazamazsa kırmızı biter. Sınama: `node tests/uyelik_davet.cjs` (sahte ağ; 227 öncesi kodda önbellek hatasını yakalıyor).
 
 ## owner.json alanları (çalışma verisi, pakete konmaz)
-pk, topic, gate, onay, ok[], ban[], tekCihaz, cihaz{e→c}, davet, kodlar[], kodSon{k→zaman}, kodKanit{k→kanıt}, kullanilan{k→e}, uyeler[], kodTs{e→zaman}, kodAd{e→ad, sahibin anahtarıyla şifreli}.
+pk, topic, gate, onay, ok[], ban[], tekCihaz, cihaz{e→c}, davet, kodlar[], kodSon{k→zaman}, kodKanit{k→kanıt}, kullanilan{k→e}, uyeler[], kodTs{e→zaman}, kodAd{e→ad, sahibin anahtarıyla şifreli}, goc (1 = kimlik göçü yapıldı).
 Hepsi karma (SHA-256(topic:...) ilk 16 hane); isim/e-posta açık yazılmaz.
 
 ## 20 Ara gece: "Kayıt iletilemedi"
@@ -30,3 +30,6 @@ Neden: ntfy.sh, Origin/Referer başka site olan tarayıcı yayınlarını 403 `{
 - Sınır: kilit uygulama ekranını kapatır; docs/*.json veriye teknik biri yine ulaşabilir.
 
 Eski ayrıntılar: `docs/notlar/arsiv/uyelik.md`.
+
+## 21 Ara: kimlik göçü (erdem 8 evet, ChatGPT denetim bulgusu)
+Eski üye karmaları e-postadan türetilmişti (tahmin doğrulanabiliyordu). engine/uye_goc.py (members.py her 10 dk çağırır, bir kez): telefona bağlı her eski üye → H('id:goc:'+cihaz[eski]); uyeler/ok/ban/kullanilan/cihaz çevrilir, goc=1. Uygulama aynı telefonda yeni kimliği kendisi hesaplar (gate), kimse yeniden kayıt olmaz. Canlı veride 3 eski üyenin 3'ü de telefona bağlı → 0 kişi yeniden girer. Sınır: git geçmişinde eski karmalar duruyor (silmek main geçmişini yeniden yazmayı gerektirir, ayrı karar). Test: tests/uyelik_davet.cjs (28).

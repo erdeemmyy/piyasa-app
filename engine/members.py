@@ -61,3 +61,12 @@ try:
         json.dump(O,open(OJ,'w'),ensure_ascii=False,separators=(',',':'))
     print('kullanılan davet:',deg)
 except Exception as e: print('davet kontrolü atlandı:',e)
+
+# Kimlik göçü (bir kez): e-postadan türetilmiş eski üye karmaları rastgele kimliğe çevrilir (engine/uye_goc.py).
+try:
+    import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+    from uye_goc import goc
+    O=json.load(open(OJ)); n=goc(O)
+    if n is not None:
+        json.dump(O,open(OJ,'w'),ensure_ascii=False,separators=(',',':')); print('kimlik göçü:',n[0],'üye çevrildi,',n[1],'üye telefona bağlı değil')
+except Exception as e: print('kimlik göçü atlandı:',e)
