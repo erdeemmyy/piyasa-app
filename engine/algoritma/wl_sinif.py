@@ -48,8 +48,9 @@ def ozet(D, bolme, eski=False):
     if eski: D["yari"] = np.where(D.tarih < bolme, "1. yarı", "2. yarı")
     else:
         D["yari"] = np.where(D.bit20 < bolme, "1. yarı", np.where(D.tarih >= bolme, "2. yarı", "sınırda"))
-        D.loc[(D.yari == "1. yarı") & ~(D.bit60.fillna(pd.Timestamp.max) < bolme), "g60"] = np.nan
-    for donem, Z in (("tümü", D), ("1. yarı", D[D.yari == "1. yarı"]), ("2. yarı", D[D.yari == "2. yarı"])):
+    Z1 = D[D.yari == "1. yarı"].copy()
+    if not eski: Z1.loc[~(Z1.bit60.fillna(pd.Timestamp.max) < bolme), "g60"] = np.nan    # yalnız 1. yarının kopyası; 'tümü' ve 2. yarı etkilenmez
+    for donem, Z in (("tümü", D), ("1. yarı", Z1), ("2. yarı", D[D.yari == "2. yarı"])):
         for s, Y in Z.groupby("cls"):
             p = Y.groupby("tarih").g20.mean()
             se = p.std() / np.sqrt(len(p)) if len(p) > 2 else np.nan
