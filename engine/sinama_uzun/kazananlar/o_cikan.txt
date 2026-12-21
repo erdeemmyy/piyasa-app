@@ -1,0 +1,7 @@
+cikan sirket 2420 hisse-ay 101692 canli 162706
+tum 
+  canli 162706 cikan-ay 101692 36 ayda kaybolan 16.1% | satin alma 13.0 iflas 1.7 diger 1.4 | 5x canli 1.41% duzeltilmis 0.87% 3x 5.3 -> 3.3 | ort kat canli 1.43, (1,2/0/0,5) 1.34, (1,0/0/0) 1.30
+ucuz+buyume+az sulanma 
+  canli 14704 cikan-ay 9842 36 ayda kaybolan 15.8% | satin alma 13.6 iflas 0.9 diger 1.3 | 5x canli 2.22% duzeltilmis 1.33% 3x 7.3 -> 4.4 | ort kat canli 1.52, (1,2/0/0,5) 1.43, (1,0/0/0) 1.38
+  +dusmus (canli: 5y zirve -50; cikan: halka acik deger -40) 
+  canli 2554 cikan-ay 2716 36 ayda kaybolan 25.4% | satin alma 19.8 iflas 2.6 diger 3.0 | 5x canli 4.78% duzeltilmis 2.31% 3x 13.8 -> 6.7 | ort kat canli 1.65, (1,2/0/0,5) 1.43, (1,0/0/0) 1.35
