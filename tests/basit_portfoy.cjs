@@ -15,6 +15,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
   store.set('pf',[{id:'a',t:'AAA',kind:'serbest',entry:100,qty:1,date:'2026-12-18'},{id:'s',t:'SSS',kind:'serbest',side:'SHORT',entry:100,qty:1,date:'2026-12-18'},{id:'y',t:'YOKK',kind:'serbest',entry:10,qty:1,date:'2026-12-18'}]);
   const T=h=>{const d=document.createElement('div');d.innerHTML=h;return d.innerText.replace(/\s+/g,' ')};const o={};
   o.basit=T(bsAldik());
+  S.takip={haftalik:{acik:[{t:'CCC',w:'haftalik',side:'LONG',durum:'acik',tavsiye:'TUT',entry:50,giris:50,giris_t:'2026-12-15',stop:45,t1:56,t2:62,acildi:'2026-12-14',bitis:'2027-01-01',son:52}]}};o.tk=T(bsAldik());
   o.tkL=T(takipRow({t:'AAA',w:'haftalik',side:'LONG',durum:'acik',tavsiye:'TUT',entry:100,giris:100,giris_t:'2026-12-10',stop:90,t1:120,t2:140,acildi:'2026-12-09',bitis:'2027-02-01',son:80}));
   o.tkS=T(takipRow({t:'SSS',w:'haftalik',side:'SHORT',durum:'acik',tavsiye:'TUT',entry:100,giris:100,giris_t:'2026-12-10',stop:130,t1:70,t2:60,acildi:'2026-12-09',bitis:'2027-02-01',son:80}));
   const par={a:.3,b:.5,c:.5};o.d1=T(dtPoz([0.6,'dip_al',false,false],par));o.d2=T(dtPoz([0.6,'dip_al',false,false,'tepe_dusus'],par));o.d3=T(dtPoz([1,'dip_al',false,false],par));o.d4=T(dtPoz([1,'tam',false,false,'tam'],par));
@@ -29,5 +30,6 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
  ok('Dip/tepe eski kayıt w=%60: "Tam pozisyon" yazmaz, %60 yazar',!/Tam pozisyon/.test(r.d1)&&/%60 yatırımda/.test(r.d1),r.d1);
  ok('Dip/tepe motor etiketi pz[4] kullanılır',/%60 yatırımda/.test(r.d2)&&/50 günlük ortalamanın altında/.test(r.d2),r.d2);
  ok('Dip/tepe w=%100, uyarı yok: Tam pozisyon',/Tam pozisyon/.test(r.d3)&&/Tam pozisyon/.test(r.d4));
+ ok('Basit takip TUT kartı: giriş, zarar kes, 1. ve 2. hedef görünür',/CCC[\s\S]*Elinde tut[\s\S]*Giriş ?50,00 ?Zarar kes ?45,00 ?1\. hedef ?56,00 ?2\. hedef ?62,00/.test(r.tk),r.tk.slice(r.tk.indexOf('CCC'),r.tk.indexOf('CCC')+300));
  ok('sayfa hatası yok',!errs.filter(e=>!/null/.test(e)).length,errs.join(' | '));
  await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})();
