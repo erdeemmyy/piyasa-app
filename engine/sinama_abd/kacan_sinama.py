@@ -15,6 +15,14 @@
    Plasebo: öne almada ay eşleşmeli rastgele bayrak; kapı açmada aynı ay ve sayıda rastgele "gevşetme" (canlı olmayan evren kurulumlarından), 3'er tekrar.
    On yıllar, iki yarı, 2020 hariç yıllık getiri, NW t.
 DİKKAT: olaylar geriye bakılarak seçildi (kazananı sonradan bilmek). Düzeltmeler yalnız kazananlarda değil, tüm işlemlerde portföyle ölçülür; özellik bir dönemde seçilip öbüründe sınanır.
+SÜRÜM 2 (ChatGPT denetimi, issue #22 yorum 7906299285): (1) dönem bölmesi sonucun bittiği güne göre (A: sonuç ≤ 2009-12-31, B: başlangıç ≥ 2010; sınırı aşanlar
+   ikisinde de yok); gösterge adayı yalnız A'da seçilir, B'de süzülmez, B örneklem dışı raporlanır. (2) oz_olay olay türüyle (t, gün, olay) eşlenir ve tekilleştirilir.
+   (3) erken çıkış getirisi defterden (kısmi satış ve maliyet dahil kar/tutar). (4) plaseboda eksik kalan bayrak sayısı raporlanır; taban havuz canli_havuz.csv.gz ile
+   anahtar düzeyinde karşılaştırılır (fazla/eksik kurulum, yıl ve kaynak). (5) "kırılım yok: 200g altı/zirveden uzak" = başlangıçta kapanış < SMA200 ya da 20 g zirvesinin
+   > 2 ATR altı (V dönüşünü kanıtlamaz). Olay eşiği: getiri ≥ %15/%30 VE SPY'dan ≥ 10/20 puan fazla (düşüş sınırı yok). Kaçanlarda günlük canlı AL (canlı her gün tarar)
+   ile 3 günlük sınama taramasındaki AL ve işlem ayrı sayılır.
+YENİDEN ÜRETİM: girdi kacan_ara.pkl depoda yok (büyük); kacan_havuz.py aynı koşuda sabit fiyat kopyasından (Actions önbelleği fiyat-kopya-20261219, gunluk_1989.pkl) üretir.
+   calistir.txt: kacan_havuz.py sonra kacan_sinama.py.
 Çıktı: sonuc_kacan.json (katı JSON), kacan_olay.csv.gz (olay başına durum ve neden), kacan_ornek.csv (son 2 yıl en büyük 40 kaçan)."""
 import os, sys, time, concurrent.futures as cf, warnings; warnings.filterwarnings('ignore')
 import numpy as np, pandas as pd
@@ -46,6 +54,7 @@ def yil_disi(cv, yil=2020):
 
 
 if __name__ == '__main__':
+    SINIR, B_BAS = pd.Timestamp('2009-12-31'), pd.Timestamp('2010-01-01')
     t0 = time.time(); D = veri(); spy = D['SPY']; gunler = spy.index
     Z = pd.read_pickle(os.path.join(HERE, 'kacan_ara.pkl')); H, O, OO, OT = Z['havuz'], Z['olay'], Z['oz_olay'], Z['oz_taban']
     H = H.reset_index(drop=True); H['rid'] = H.index; H['gun'] = pd.to_datetime(H.gun)
@@ -54,7 +63,12 @@ if __name__ == '__main__':
     CH = pd.read_csv(os.path.join(HERE, 'canli_havuz.csv.gz'), parse_dates=['gun'])
     B = H[H.canli & H.faz0]
     out['taban_karsilastirma'] = dict(bu_betik=B.kaynak.value_counts().to_dict(), canli_havuz=CH.kaynak.value_counts().to_dict())
-    print('taban', out['taban_karsilastirma'])
+    kk = ['t', 'gun', 'kaynak']; M = B[kk].drop_duplicates().merge(CH[kk].drop_duplicates(), on=kk, how='outer', indicator=True)
+    out['taban_fark'] = {k: dict(n=int(len(z)), kaynak=z.kaynak.value_counts().to_dict(), yil=z.gun.dt.year.value_counts().sort_index().to_dict(),
+                                 hisse_ilk10=z.t.value_counts().head(10).to_dict())
+                         for k, z in M.groupby('_merge', observed=True)}
+    out['taban_fark']['tekrar_satir'] = dict(bu_betik=int(B.duplicated(kk).sum()), canli_havuz=int(CH.duplicated(kk).sum()))
+    print('taban', out['taban_karsilastirma'], {k: v['n'] if 'n' in v else v for k, v in out['taban_fark'].items()})
     hk = pd.read_csv(os.path.join(HERE, 'hedge_veri.csv.gz'), parse_dates=['Date']).set_index('Date')['^IRX'].dropna().reindex(gunler).ffill()
     irx = hk.shift(1).to_dict(); kapan = {t: D[t].Close.to_dict() for t in H.t.unique()}
     r2h = lambda k: 0.01; r2a = lambda k: 0.02 if k['dur'] == 'normal' else 0.01
@@ -98,7 +112,7 @@ if __name__ == '__main__':
             erken = [tr[(o.t, g)] for g in W.gun.unique() if (o.t, g) in tr]
             durum, alt = 'hiç', None
             if erken:
-                p = erken[0]; kaz = float(p['cikis_f']) / float(p['giris_f']) - 1
+                p = erken[0]; kaz = float(p['kar']) / float(p['tutar'])        # defter getirisi: kısmi satış + maliyet dahil
                 durum = 'erken'; alt = 'erken çıkış' if kaz < o.r / 3 else 'tuttu'
             else:
                 gec = [(g, float(Gc[Gc.gun == g].ref.iloc[0])) for g in sorted(Gc.gun.unique()) if (o.t, g) in tr]
@@ -118,15 +132,19 @@ if __name__ == '__main__':
                 elif len(We[~We.htf]): neden = 'haftalık trend aşağı'
                 elif len(We[~(We.rr & We.bek & We.h2)]): neden = 'beklenti/hedef süzgeci'
                 elif o.bos_ertesi == o.bos_ertesi and o.bos_ertesi >= 2: neden = 'kırılım yok: boşluk'
-                elif o.alt200 or (o.uzak20 == o.uzak20 and o.uzak20 > 2): neden = 'kırılım yok: dipten/V'
+                elif o.alt200 or (o.uzak20 == o.uzak20 and o.uzak20 > 2): neden = 'kırılım yok: 200g altı/zirveden uzak'
                 else: neden = 'kırılım yok: diğer'
-            sinif.append(dict(t=o.t, olay=L_, s=s, r=o.r, r_spy=o.r_spy, durum=durum, alt=alt, neden=neden))
-    SN = pd.DataFrame(sinif); SN['oy'] = (SN.s.dt.year // 10) * 10; SN['yari'] = np.where(SN.s.dt.year <= 2009, '1993-2009', '2010-2026')
+            gunluk_al = bool(len(W[W.canli])); faz0_al = bool(len(W[W.canli & W.faz0])); secildi = any((o.t, g) in secs for g in W.gun)
+            sinif.append(dict(t=o.t, olay=L_, s=s, son_gun=pd.Timestamp(o.son_gun), r=o.r, r_spy=o.r_spy, durum=durum, alt=alt, neden=neden,
+                              gunluk_al=gunluk_al, faz0_al=faz0_al, secildi=secildi))
+    SN = pd.DataFrame(sinif); SN['oy'] = (SN.s.dt.year // 10) * 10; SN['yari'] = np.where(SN.son_gun <= SINIR, '1993-2009', np.where(SN.s >= B_BAS, '2010-2026', 'sınır'))
     SN.to_csv(os.path.join(HERE, 'kacan_olay.csv.gz'), index=False)
     out['olaylar'] = {}
     for L_, z in SN.groupby('olay'):
         o = dict(n=int(len(z)), durum=z.durum.value_counts(normalize=True).round(4).to_dict(), durum_n=z.durum.value_counts().to_dict(),
                  erken_alt=z[z.durum == 'erken'].alt.value_counts().to_dict(),
+                 kacan_AL=dict(n=int((z.durum != 'erken').sum()), gunluk_canli_AL=int(z[z.durum != 'erken'].gunluk_al.sum()),
+                               sinama_taramasinda_AL=int(z[z.durum != 'erken'].faz0_al.sum()), portfoy_secti=int(z[z.durum != 'erken'].secildi.sum())),
                  neden=z[z.durum != 'erken'].neden.value_counts(normalize=True).round(4).to_dict(), neden_n=z[z.durum != 'erken'].neden.value_counts().to_dict(),
                  yari={k: dict(n=int(len(y)), erken=round(float((y.durum == 'erken').mean()), 4), neden=y[y.durum != 'erken'].neden.value_counts(normalize=True).round(3).to_dict()) for k, y in z.groupby('yari')},
                  on_yil={str(k): dict(n=int(len(y)), erken=round(float((y.durum == 'erken').mean()), 4)) for k, y in z.groupby('oy')},
@@ -141,15 +159,21 @@ if __name__ == '__main__':
         Gd = KH.gostergeler(TEI.ind(D[t]), spy.Close).reindex(pd.DatetimeIndex(g.gun.unique())); Gd.index.name = 'gun'; parca.append(Gd.reset_index().assign(t=t))
     Hf = Hf.merge(pd.concat(parca), on=['t', 'gun'], how='left')
     # ---- 3) göstergeler: taban oranı, dönem içi seçim, öbür dönemde sınama
-    OT['gun'] = pd.to_datetime(OT.gun); OT['A'] = OT.gun.dt.year <= 2009
-    OO['gun'] = pd.to_datetime(OO.gun); OOk = OO.merge(SN[SN.durum != 'erken'][['t', 's', 'olay']].rename(columns={'s': 'gun'}), on=['t', 'gun'])
+    OT['gun'] = pd.to_datetime(OT.gun); ii = gunler.searchsorted(OT.gun)
+    for L_, h in (('2h', 10), ('2a', 60)):                                     # sonucun bittiği gün (ufuk kadar seans sonra)
+        OT[f'A_{L_}'] = gunler[np.minimum(ii + h, len(gunler) - 1)] <= SINIR
+    OT['B'] = OT.gun >= B_BAS
+    assert len(OO) == len(O); OO['olay'] = O['olay'].to_numpy()                # kacan_havuz oz_olay'ı olay listesiyle aynı sırada yazar
+    OO['gun'] = pd.to_datetime(OO.gun); OO = OO.drop_duplicates(['t', 'gun', 'olay'])
+    OOk = OO.merge(SN[SN.durum != 'erken'][['t', 's', 'olay']].rename(columns={'s': 'gun'}).drop_duplicates(), on=['t', 'gun', 'olay'])
+    out['gosterge_eslesme'] = {L_: dict(kacan=int(((SN.olay == L_) & (SN.durum != 'erken')).sum()), eslesen=int((OOk.olay == L_).sum())) for L_ in ('2h', '2a')}
     OAL = Hf[Hf.canli].drop_duplicates(['t', 'gun'])                       # bizim AL'lar (canlı kurulum günleri)
     out['gosterge'] = {}; tut = {}
     for L_, lab, rr in (('2h', 'k2h', 'r10'), ('2a', 'k2a', 'r60')):
         res = {}
         for ad in OZ:
             o = {}
-            for donem, Y in (('A_1993_2009', OT[OT.A]), ('B_2010_2026', OT[~OT.A])):
+            for donem, Y in (('A_1993_2009', OT[OT[f'A_{L_}']]), ('B_2010_2026', OT[OT.B])):
                 f = oz_bayrak(Y, ad); p0 = float(Y[lab].mean()); p1 = float(Y.loc[f, lab].mean()) if f.any() else np.nan
                 o[donem] = dict(pay=round(float(f.mean()), 4), olay_orani=round(p1, 4), taban=round(p0, 4), lift=round(p1 / p0, 3) if p0 > 0 else None,
                                 ort_getiri=round(float(Y.loc[f, rr].mean()), 4) if f.any() else None, ort_getiri_hepsi=round(float(Y[rr].mean()), 4),
@@ -159,11 +183,12 @@ if __name__ == '__main__':
             o['bizim_AL_pay'] = round(float(oz_bayrak(OAL, ad).mean()), 4) if len(OAL) else None
             a, b = o['A_1993_2009'], o['B_2010_2026']
             o['A_da_secildi'] = bool(a['lift'] and a['lift'] >= 1.25 and 0.05 <= a['pay'] <= 0.60)
-            o['B_de_tuttu'] = bool(o['A_da_secildi'] and b['lift'] and b['lift'] >= 1.10 and (b['ort_getiri'] or 0) > b['ort_getiri_hepsi'])
+            o['B_de_tuttu'] = bool(o['A_da_secildi'] and b['lift'] and b['lift'] >= 1.10 and (b['ort_getiri'] or 0) > b['ort_getiri_hepsi'])   # yalnız rapor; seçimde kullanılmaz
             res[ad] = o
-            if o['B_de_tuttu']: tut.setdefault(L_, []).append(ad)
+            if o['A_da_secildi']: tut.setdefault(L_, []).append(ad)
         out['gosterge'][L_] = res
-    out['gosterge_tutan'] = tut; print('tutan göstergeler', tut)
+    out['gosterge_A_secilen'] = tut; out['gosterge_B_de_tutan_rapor'] = {L_: [a for a in v if out['gosterge'][L_][a]['B_de_tuttu']] for L_, v in tut.items()}
+    print('A seçilen', tut, 'B tutan (rapor)', out['gosterge_B_de_tutan_rapor'])
 
     # ---- 4) birleştirme ve düzeltme adayları
     base_ids = set(Hf[Hf.canli].rid)
@@ -194,10 +219,11 @@ if __name__ == '__main__':
         out['kapi'][ad] = dict(ek_kurulum=int(len(ek)), **{L_: dict(kacan_yakalanan=yakalanan(L_, ad), **yeni_islem(L_, ad)) for L_ in ('2h', '2a') if (L_, ad) in DEF})
         aday = Hf[~Hf.canli & ~Hf.rid.isin(ek.rid)]; ay = ek.gun.dt.to_period('M'); ay_a = aday.gun.dt.to_period('M')
         for r in range(3):
-            rng = np.random.default_rng(100 + r); sec = []
+            rng = np.random.default_rng(100 + r); sec = []; eksik = 0
             for m, k in ay.value_counts().items():
-                ix = np.flatnonzero((ay_a == m).to_numpy())
+                ix = np.flatnonzero((ay_a == m).to_numpy()); eksik += k - min(k, len(ix))
                 if len(ix): sec += list(aday.index[rng.choice(ix, size=min(k, len(ix)), replace=False)])
+            out.setdefault('plasebo_eksik', {})[f'gevşetme {ad} {r}'] = dict(istenen=int(len(ek)), eksik=int(eksik))
             kos(f'plasebo gevşetme {ad} {r}', pd.concat([Hf[Hf.canli], Hf.loc[sec]]))
         print('kapı', ad, out['kapi'][ad], flush=True)
     Bp = Hf[Hf.canli].assign(dur=lambda z: z.dur.replace('kapali', 'acik')); kos('piyasa süzgecinde yarım riskle AL', Bp)
@@ -206,13 +232,14 @@ if __name__ == '__main__':
     out['kapi']['2 haftada ilk 5'] = {'2h': dict(kacan_yakalanan=yakalanan('2h', '2 haftada ilk 5'), **yeni_islem('2h', '2 haftada ilk 5'))}
     # tutan göstergelerle öne alma / yalnız
     Bc = Hf[Hf.canli].copy()
-    for L_, lst in tut.items():
-        for ad in lst:
+    for ad in sorted({a for v in tut.values() for a in v}):            # A'da (iki listeden birinde) seçilen her gösterge, iki listede de
+        if True:
             f = f'oz_{ad}'; Bc[f] = oz_bayrak(Bc, ad).to_numpy()
             kos(f'{ad} öne', Bc.assign(hk=Bc.hk + np.where(Bc[f], 1e6, 0)), f)
             kos(f'yalnız {ad}', Bc[Bc[f]], f)
             for r in range(3):
                 pf = f'pl_{f}_{r}'; Zp = Bc.assign(**{pf: RK.plasebo_bayrak(Bc, f, 10 * r + 1)})
+                out.setdefault('plasebo_eksik', {})[f'{ad} öne {r}'] = dict(istenen=int(Bc[f].sum()), eksik=int(Bc[f].sum() - Zp[pf].sum()))
                 kos(f'plasebo {ad} öne {r}', Zp.assign(hk=Zp.hk + np.where(Zp[pf], 1e6, 0)), pf)
     RU.yaz_json(out, os.path.join(HERE, 'sonuc_kacan.json'))
     print('süre sn', round(time.time() - t0))
