@@ -1,7 +1,8 @@
 """Gece 20 Ara 2026 — hipotez: wl_analyze sınıfları (SWING LONG/SHORT, ALIM BÖLGESİNDE, TEKNİK OLUMLU, İZLE, ZAYIF / BEKLE)
 ve teknik puan (tscore) sonraki getiriyi ayırıyor mu?
 
-  python algoritma/wl_sinif.py bist|abd
+  python algoritma/wl_sinif.py bist|abd            (tam çalışma)
+  python algoritma/wl_sinif.py bist|abd --ozet [--eski]   (kayıttan yalnız özet; --eski: denetim #12 öncesi bölme)
 
 Yöntem: motorun kendi wl_analyze.analyze() fonksiyonu değiştirilmeden, her tarihte yalnız o güne kadarki son 320 günlük OHLCV ile çağrılır
 (ileriye bakış yok). Takvim: endeks işlem günlerinde 20 günde bir. Ölçü: 20 ve 60 işlem günü sonraki getiri, endekse göre fazla (puan).
@@ -36,11 +37,18 @@ def _hisse(t):
     return out
 
 
-def ozet(D, bolme):
+def ozet(D, bolme, eski=False):
+    """Denetim #12 (21 Ara): 1. yarıya yalnız 20 günlük sonucu sınırdan önce biten kayıtlar girer (bit20 < bölme; endeksin gerçek
+    20. seansı, ufuk_ekle.py); 60 günlük sonucu sınırı aşanların g60'ı 1. yarıda boş. Sınırı aşan kayıtlar hiçbir yarıya girmez.
+    eski=True: eski bölme (yalnız sinyal tarihine göre)."""
     sat = []
-    D = D.copy(); D["yari"] = np.where(D.tarih < bolme, "1. yarı", "2. yarı")
+    D = D.copy()
     D["g20"] = D.f20 - D.groupby("tarih").f20.transform("mean")
     D["g60"] = D.f60 - D.groupby("tarih").f60.transform("mean")
+    if eski: D["yari"] = np.where(D.tarih < bolme, "1. yarı", "2. yarı")
+    else:
+        D["yari"] = np.where(D.bit20 < bolme, "1. yarı", np.where(D.tarih >= bolme, "2. yarı", "sınırda"))
+        D.loc[(D.yari == "1. yarı") & ~(D.bit60.fillna(pd.Timestamp.max) < bolme), "g60"] = np.nan
     for donem, Z in (("tümü", D), ("1. yarı", D[D.yari == "1. yarı"]), ("2. yarı", D[D.yari == "2. yarı"])):
         for s, Y in Z.groupby("cls"):
             p = Y.groupby("tarih").g20.mean()
@@ -57,8 +65,18 @@ def ozet(D, bolme):
     return pd.DataFrame(sat)
 
 
+def yalniz_ozet(piy, eski):
+    """Kayıtlardan özet (analiz yeniden çalıştırılmaz): python algoritma/wl_sinif.py bist|abd --ozet [--eski]"""
+    _, _, bolme, _, _ = evren(piy)
+    D = pd.read_csv(os.path.join(SON, f"wl_sinif_{piy}_kayit.csv.gz"), parse_dates=["tarih", "bit20", "bit60"])
+    O = ozet(D, bolme, eski=eski); O.to_csv(os.path.join(SON, f"wl_sinif_{piy}_ozet{'_eski' if eski else ''}.csv"), index=False)
+    print(f"{piy}: sınırda (hiçbir yarıya girmeyen) kayıt {int(((D.tarih < bolme) & ~(D.bit20 < bolme)).sum()) if not eski else 0}")
+    return O
+
+
 def main():
     piy = sys.argv[1] if len(sys.argv) > 1 else "bist"; t0 = time.time()
+    if "--ozet" in sys.argv: yalniz_ozet(piy, "--eski" in sys.argv); return
     ev, bas, bolme, end, ilk = evren(piy)
     os.makedirs(veri.VERI, exist_ok=True)
     fn = os.path.join(veri.VERI, f"swing_{piy}.pkl")
@@ -82,6 +100,8 @@ def main():
             L.append(pd.Series(f.values, index=Y.index))
     D["f20"] = pd.concat(f20); D["f60"] = pd.concat(f60)
     D = D.dropna(subset=["f20"]); D["f20"] = D.f20.clip(-1, 3); D["f60"] = D.f60.clip(-1, 5)
+    pos = x.index.get_indexer(D.tarih)
+    for h in (20, 60): D[f"bit{h}"] = [x.index[i + h] if i + h < len(x.index) else pd.NaT for i in pos]   # sonucun bittiği gerçek seans
     D.to_csv(os.path.join(SON, f"wl_sinif_{piy}_kayit.csv.gz"), index=False)
     O = ozet(D, bolme)
     b1 = O[(O.donem == "1. yarı") & O.sinif.str.isupper()].sort_values("g20", ascending=False)

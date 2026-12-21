@@ -22,7 +22,7 @@ ZAYIF = "ZAYIF / BEKLE"
 
 
 def yukle(p):
-    W = pd.read_csv(os.path.join(SON, f"wl_sinif_{p}_kayit.csv.gz"), parse_dates=["tarih"])
+    W = pd.read_csv(os.path.join(SON, f"wl_sinif_{p}_kayit.csv.gz"), parse_dates=["tarih", "bit20", "bit60"])
     T = pd.read_csv(os.path.join(SON, f"tfan_{p}_kayit.csv.gz"), parse_dates=["tarih"])
     T = T[T.tf == "d"][["hisse", "tarih", "puan"]].rename(columns={"hisse": "t", "tarih": "tf_tarih"}).dropna()
     W = W.sort_values("tarih"); T = T.sort_values("tf_tarih")
@@ -54,10 +54,11 @@ def adaylar(D, e):
 def ozet(D, p):
     sat = []
     # Denetim #12 düzeltmesi (21 Ara): 1. yarıya yalnız SONUCU da sınırdan önce biten kayıtlar girer. 20 günlük sonucu sınırı aşanlar
-    # 1. yarıdan çıkarılır; 60 günlük sonucu aşanların g60'ı 1. yarıda boş bırakılır. (İş günü takvimi yaklaşık; BIST tatilleri dahil değil → temkinli.)
-    # ESKI=True eski bölmeyi (yalnız sinyal tarihine göre) yeniden üretir.
+    # 1. yarıdan çıkarılır; 60 günlük sonucu aşanların g60'ı 1. yarıda boş bırakılır. Bitiş = endeksin GERÇEK 20./60. seansı
+    # (wl_sinif kaydındaki bit20/bit60, ufuk_ekle.py; tatiller dahil). ESKI=True eski bölmeyi (yalnız sinyal tarihine göre) yeniden üretir.
     b = BOLME[p]
-    bit20 = D.tarih + pd.offsets.BDay(20); bit60 = D.tarih + pd.offsets.BDay(60)
+    if "bit20" not in D: raise SystemExit("kayıtta bit20/bit60 yok: önce python algoritma/ufuk_ekle.py")
+    bit20 = D.bit20; bit60 = D.bit60.fillna(pd.Timestamp.max)
     m1 = (D.tarih < b) if ESKI else (bit20 < b)
     for donem, mm in (("tümü", D.tarih.notna()), ("1. yarı", m1), ("2. yarı", D.tarih >= b)):
         S = D[mm].copy()
