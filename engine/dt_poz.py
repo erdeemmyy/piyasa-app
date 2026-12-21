@@ -1,10 +1,13 @@
 """Dip / tepe sinyallerine göre kademeli pozisyon kuralı (piyasa ve hisse). Oranlar geçmiş sınamayla seçildi (bkz. SINAMA).
 w = yatırımda tutulması önerilen pay (0…1).
- - Tepe uyarısı etkin (son K işlem günü içinde sinyal):              w en çok 1 − a      (fiyat hâlâ yükselirken bir miktar azalt, yükselişin çoğunda kal)
- - Uyarı etkinken düşüş teyidi (kapanış < 50 günlük ortalama):       w en çok 1 − a − b
+ - Tepe uyarısı etkin (son K işlem günü içinde sinyal):              w 1 − a'ya indirilir (fiyat hâlâ yükselirken bir miktar azalt, yükselişin çoğunda kal)
+ - Uyarı etkinken düşüş teyidi (kapanış < 50 günlük ortalama):       w 1 − a − b'ye indirilir
+   (Uyarı sürerken de aşağıdaki iki adım çalışır: dönüş teyidi w'yi 1'e çıkarır, dip sinyali nakdin c kadarını geri alır; yani bu değerler kesin üst sınır değildir.)
  - Uyarı sona erdi ve kapanış 50 günlük ortalamanın üstünde:         w = 1
  - Nakit varken dip sinyali:                                         nakdin c kadarı alınır
  - Dönüş teyidi (kapanış > 20 günlük ortalama ve dipten >= %3 yukarı): w = 1
+Ekran bayrakları (ağırlığı değiştirmez; denetim #10, 20 Ara 2026): azalt60 = önceki 60 işlem gününde (bugün hariç) w < 1 oldu mu;
+artti = w bugün dünden yüksek mi. etiket = gerçek ağırlıktan üretilmiş ekran etiketi (issue #19/4): ekran kod yerine bunu göstermeli.
 Sinyal gün kapanışında bilinir; işlem ertesi gün yapılır varsayımıyla sınandı. Yatırım tavsiyesi değildir."""
 import numpy as np, pandas as pd
 PAR=dict(piyasa=dict(a=0.30,b=0.50,c=0.50,K=10,tepe='önceden tepe uyarısı (20 gün)',dip='dip bölgesi ya da 20 günlük dip uyarısı'),
@@ -25,8 +28,9 @@ def politika(c, tepe, dip, a, b, cc, K=10, uzun=50, kisa=20, don=0.03):
     return w
 
 def adim(d, i, c, mu, mk, tepe, dip, a, b, cc, K=10, don=0.03):
-    """Tek gün ilerletir. d: durum sözlüğü (yerinde güncellenir), i: işlem günü sırası (artan tam sayı). Döner: dict(w, kod)."""
-    cur=d.get('w',1.0); kod='tam' if cur>=1 else 'bekle'
+    """Tek gün ilerletir. d: durum sözlüğü (yerinde güncellenir), i: işlem günü sırası (artan tam sayı). Döner: dict(w, kod, azalt60, artti, etiket)."""
+    cur=d.get('w',1.0); onceki=cur; kod='tam' if cur>=1 else 'bekle'
+    sa=d.get('son_azalt'); azalt60=bool(sa is not None and 0<i-sa<=60)      # önceki 60 işlem günü, bugün hariç
     if tepe: d['lt']=i
     if dip:
         if i-d.get('ld',-10**9)>K: d['dmin']=c
@@ -43,4 +47,16 @@ def adim(d, i, c, mu, mk, tepe, dip, a, b, cc, K=10, don=0.03):
         elif dip: cur=min(1.0,cur+cc*(1-cur)); kod='dip_al'
     elif cur>=1 and da and not ta:
         kod='donus' if (mk==mk and c>mk and c>=d['dmin']*(1+don)) else ('dip_al' if dip else 'dip_bekle')      # tam yatırımdayken: yeni alım için bilgi
-    d['w']=round(float(cur),3); return dict(w=d['w'],kod=kod)
+    d['w']=round(float(cur),3)
+    if d['w']<1: d['son_azalt']=i
+    artti=bool(d['w']>onceki+1e-9)
+    return dict(w=d['w'],kod=kod,azalt60=azalt60,artti=artti,etiket=etiket(d['w'],kod,azalt60,artti,ta,bool(ta and mu==mu and c<mu),b))
+
+def etiket(w, kod, azalt60, artti, ta, dus, b):
+    """Ekran etiketi, gerçek ağırlıktan (denetim issue #19 madde 4, 20 Ara 2026). Ağırlığı değiştirmez.
+    w = 1: dip/dönüş kodu yalnız azalt60 doğruyken, yoksa 'tam'.   w < 1: bugün arttıysa 'dip_al'; değilse tepe uyarısı
+    sürüyorsa 'tepe_dusus' / 'tepe_azalt'; uyarı bittiyse 'bekle'. Böylece w < 1 iken asla 'tam', w = 1 iken asla azaltma etiketi çıkmaz."""
+    if w>=1: return kod if (kod in ('dip_al','dip_bekle','donus') and azalt60) else 'tam'
+    if artti: return 'dip_al'
+    if ta: return 'tepe_dusus' if (dus and b>0) else 'tepe_azalt'
+    return 'bekle'

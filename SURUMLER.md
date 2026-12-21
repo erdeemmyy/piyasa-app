@@ -14,6 +14,39 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 238 · Seviye Şeridi
+- Basit > Aldıklarım: portföy ve "Önerilerin durumu (takip)" kartlarında dört kutulu şerit: Giriş · Zarar kes · 1. hedef (görüldüyse ✓) · 2. hedef; TUT metni kısaldı (Tasarım e85dcb0).
+- Grafik çizimi: RSI pozitif uyumsuzluğu son dipten 1 mum sonra çizilir (TrendSpider gibi; önceden 2 mum); günlük, haftalık ve gün içi. Yalnız çizim, AL-SAT kuralına bağlı değil (Teknik analiz f036a37).
+
+## 237 · Önceden Kayıtlı Davet
+- Davet kaydı düzeltildi: ntfy.sh 16 Aralık'tan beri tarayıcıdan gelen kayıt isteklerini 403 ile reddediyordu, bu yüzden davetle kayıt "Kayıt iletilemedi" diyordu. Artık davetli, link oluşturulurken uygulama sahibinin telefonundan listeye önceden yazılır; linki 30 dakika içinde açan telefon ağa bir şey yazmadan, yalnız adını yazarak girer. Eski tür linkler "yeni davet linki iste" der.
+- Ayarlar > Üyeler'de isteğe bağlı "Kimi davet ediyorsun?" kutusu (ad sahibin anahtarıyla şifreli, yalnız sahip görür); members.py ntfy okuma hatasını loglar ; davet linki 30 dakika geçerli (erdem) (Üyelik 3526aa7, 2b15360; sınama geçti).
+
+## 236 · Doğru Hesap
+- Portföy hesapları tek ortak yoldan (BigInt tamsayı ölçek, yarım sıfırdan uzağa yuvarlama): canlı fiyat yoksa son kapanış ve "⚠ son kapanış · güncel değil", toplamda uyarı; fiyat hiç yoksa "Fiyat yok"; SHORT yüzdesi giriş tutarına göre (100→80 = +%20); eski zaman damgalı fiyat yazılmaz; bildirim hesapları (alerts.py) Decimal (Portföy 6e2369a, ChatGPT denetim #19).
+- Basit Aldıklarım ve takip kartları aynı hesabı kullanır (Tasarım c424d52).
+- Dip/tepe kartı gerçek ağırlığı yazar ("%60 yatırımda"); "Tam pozisyon" yalnız %100'de; kartta bugünkü durum ve nedeni, kuralın tamamı Ayrıntı'da. Motor etiketi ağırlıktan üretir, ağırlık değişmedi (Algoritma d983000).
+
+## 235 · Sessiz Kapı
+- Üyelik kapısı açıkken (giriş yapılmamışken) kırılım ve hedefte devam bildirimleri ve baloncukları gösterilmez; giriş yapılınca normal çalışır. Baloncuk satır satır gösterilir, uzun listede en çok 3 satır, tamamı Bildirimler'de (Portföy f8ef87b).
+- Davet ekranındaki "Bu daveti bırak" linki uygulamanın vurgu renginde, okunur (Üyelik 5c52506).
+- Takip: AL ve "bugün tetiklendi" bildirimi yalnız tetiğin ilk görüldüğü analiz gününde; hafta sonu ve tatilde yeni mum gelmeden AL tekrarlanmaz, ertesi analizde TUT (ABD, BIST, kripto; Motor ABD fff488d).
+
+## 234 · Güvenli Davet
+- Davet ekranı: eski davetle gelen "Bu daveti bırak" ile çıkabilir; kod kutusuna davet linkinin tamamı yapıştırılabilir; kayıt ya da kod bildirimi iletilemezse "Hoş geldin" denmez, bağlantı hatası yazar ve tekrar denemede aynı kimlik kullanılır (kod iki kez harcanmaz); bağlantı kesintisinde "geçersiz" yerine bağlantı hatası; yönetici davet listesinde "Kopyala" düğmesi.
+- Üye kayıtları iş akışı (uyeler.yml) main'in en son hâli üzerinde 3 kez dener, yazamazsa kırmızı biter (Üyelik bff8f00; 14 durumluk sınama geçti).
+
+## 233 · Pozisyon Kuralı
+- Dip/tepe kartı motor bayraklarıyla çalışır: motor önceki 60 işlem gününde pozisyonun azaltılıp azaltılmadığını ve bugün artırılıp artırılmadığını yazar; etkin uyarı yoksa kart "Tam pozisyon" der (Algoritma 8f93c6f; ağırlık ve kural değişmedi).
+- Hisse sayfası Temel sekmesinde "Satış büyümesi hızlanıyor" satırı: son çeyrek ve önceki çeyrek gelir büyümesi; bilgi, AL değil, sınamada üstünlük yok (Uzun vade 68ba2ba, engine/uzun_radar.py).
+- Takipteki açığa satış (SHORT) kaydı artık kendi diliyle görünür: rozet "SHORT AÇ / SHORT TUT", metin "fiyat düşerse kazanır, yükselirse kaybeder", girişe göre (kârda)/(zararda) eki (uzun kayıtlarda da); EN "Kırılan seviye" çevirisi düzeldi (Tasarım 1188922).
+
+## 232 · Kurala Bağlı Makro
+- Makro kaynaklar (QQQ, SPY, GLD, SLV, BTC) artık hisselerle aynı hacimli kırılım ve SPY 50 kuralına tabi; kural dışı açılan QQQ 2 haftalık AL kaydı (sinyal 18 Ara) giriş fiyatından 0R ile bir kez kapatılır (Motor ABD e1f1ae2, 9c49f9d).
+- Opsiyon sayfasında "Küçük bütçe · sınanmamış" bölümü: 25-500 $ bütçe düğmeleri ve özel tutar; tek kontrat call, giriş ask, çıkış bid, iki yönlü komisyon dahil başabaş; kâğıt kaydı tutulur (Opsiyon 2f93d13, c3dcd7e). Bölüm bir sonraki analizle dolar.
+- Para planı: canlı fiyatı stopta ya da altında olan uzun vade hissesi seçilmez ve "Portföyüme ekle" kayıt açmaz; kayıtlarda hedef 1/2 uzun vade hedefinden dolar (Portföy aracı 71292a0, db230fb).
+- Basit ana sayfa: "Tüm liste" sayacı AL ve İZLEME sayısını gösterir; ABD/Genel piyasa başlığı SPY kuralına bakar (Olumlu / Temkinli / Olumsuz). Takipte iptal kaydı nedenini yazar ("stop görüldü" yanlışı gitti). Dip/tepe kartı pozisyon kuralına göre: etkin uyarı yoksa "Tam pozisyon". İngilizce hisse sayfasında "Haftalık trend aşağı." gibi motor cümleleri çevrilir (Tasarım c851d5e, edc2267, 51408de, 70d7dc8).
+- Uzun vade (Denetim #8): eksik temel veri 0 puan, 200 günlük veri yoksa "veri yok"; Yüksek potansiyel beklenen katı tahmin günündeki fiyata göre (Uzun vade 77d7e84).
 ## 231 · Seçili Pazar Rengi
 - Üstteki seçili pazar düğmesinin yazısı diğer seçili düğmelerle aynı renk: açık temada beyaz yazı mavi zeminde, koyu temada koyu yazı açık mavi zeminde (Tasarım f6eb322).
 

@@ -201,3 +201,21 @@ Eklenenler:
 - 18 Ara 22:00 UTC HATA DÜZELTMESİ: run 50385338141'de takip döngüsü çöktü (borsadan çıkmış hisse, boş fiyat serisi → IndexError, opsiyon.json yazılmadı). son_fiyat() boş seride None; takip döngüsünde kayıt başına try (SAY['hata']).
 - 19 Ara erdem onayı ("1 eklensin"): oneri.iv_sira() IV sırası (DoltHub iv.csv + maxpain atm_iv, en yakın vade; son 1 yıl, ≥100 gün, son veri ≤7 gün) → her öneride iv_sira/iv_etiket (ucuz ≤0,2, pahali ≥0,8, orta). Ana öneriler ve riskli ucuz: ucuz olanlar öne; seçim kuralı aynı. Kartta 'Opsiyon ucuz/pahalı (kendi geçmişine göre)' (TR/EN, üzerine gelince açıklama). Hedefli liste hisseleri çoğunlukla 94'lük IV evreninde olmadığı için etiketsiz kalabilir.
 - TASARIM'A NOT (19 Ara): docs/opsiyon.js'te turuncu kalan iki yer var; renk ölçeği kararı Tasarım'da. (1) Risk kategorisi renkleri RKR: Düşük var(--g), Orta var(--o,#e09a2b), Yüksek #e8622c, Çok yüksek var(--r). (2) Öneri kartında "vadeden önce bilanço" uyarısı var(--o). Seçtiğiniz renkleri yazarsanız Opsiyon kolu uygular. "Opsiyon pahalı" etiketi --mute'a çekildi (54a86b7).
+
+## 20 Ara · Küçük Bütçe (GitHub #5, erdem "Hepsi evet")
+- engine/opsiyon/kucuk.py: işlem başına ≤500 $ (kontrat ask×100 + 0,65 $ giriş + 0,65 $ çıkış rezervi), Decimal, 1 sent, ROUND_HALF_UP, bütçe kontrolü yuvarlamadan sonra (500,00 kabul, 500,01 ret). Tek bacaklı long call, tam kontrat. Süzgeç: vade 15-90 g (≈30 ve ≈60 günlük iki vade), K hissenin %0-25 üstü, bid>0 ve ask≥bid, makas ≤%25, açık poz. ≥100, son işlem ≤3 gün. Dilimler ≤25/50/100/200/300/500 (üst sınır dahil), dilim başına piyasa kâr ihtimaline göre 8, aynı hisse+vadeden tek. Aday: teknik olumlu HISSE + motorun açık AL verdiği ≤150 $ hisseler (ilk 30).
+- Kart: en çok kayıp (toplam maliyet), komisyonlu başabaş, vadede net 2×/3×/5× için hisse hareketi, piyasa ihtimali, makas, açık poz., son işlem; açıklamada zaman erimesi, oynaklık düşüşü, 100 hisseye dönüşme ve gereken sermaye. Bütçe seçimi localStorage 'opsButce' (25/50/100/200/300/500 ya da özel ≤500); varsayılan seçim yok. Kâğıt kaydı tur 'kucuk': giriş ask, değerleme bid, 2×'te ya da vadeye 7 gün kala sat.
+- Testler: python engine/opsiyon/test_kucuk.py (sınır, ücretle aşım, 1/2 kontrat, yuvarlama, dilim, gerekli fiyat). Sınanmamış; gerçek geçmiş zincir verisi yetersiz (bilanco_zincir 2.588 kaydın 375'i tam).
+
+## 20 Ara · OCC küçük hisse sınamasında ileriye bakma düzeltildi
+- sina11_occ.py ve occ.py sina(): büyük/küçük grup artık her gün yalnız önceki 60 seansın ortalama müşteri hacmiyle (eskisi tüm dönem ortalaması = ileriye bakma, ChatGPT #6 bulgusu). Eski sürüm `python sina11_occ.py eski` → veri/sonuc11_occ_eski.json.
+- Küçük hisse ppa 1g: eski +5,2 bp t 1,87 (2025 +2,5, 2026 +8,0) → yeni +7,1 bp t 2,52 (2025 +3,2, 2026 +10,9). Üç dilim 1g +4,5/1,39 → +6,3/2,02. 5g ve 20g yine yok.
+- Yorum: düzeltme bulguyu zayıflatmadı, ama 18 denemeden biri; 1 günlük 7 bp işlem maliyetinin altında. Entegre yok, günlük izlemede kalıyor.
+
+## 20 Ara · #6/#7 sınaması (sina15_67.py, rapor docs/arastirma/opsiyon-rapor-6-7.md)
+- Ön kayda göre: akış (A1/A2/A3) ve kırılım (B3, B4) geçmedi; A3∩B4 1 gün, ölçülemedi. Ölçütü geçen yalnız IV düşük/sıkışma put'ları (B1, B2, B1+B2) ama mutlak zararda, taban karşılaştırmasında yalnız B1+B2 put +19 $ kalıyor (2020/2026'ya dayalı). Model fiyatı (skew yok) + hayatta kalan yanlılığı. Entegre yok.
+- İşlem defteri 24 MB, repoda değil: /mnt/project-files/opsiyon/islemler15_67.csv.gz.
+
+## 20 Ara · Küçük Bütçe düzeltmesi (ChatGPT bulgusu, denetim kolu doğruladı)
+- gerekli_fiyat çıkış komisyonunu iki kez sayıyordu. Yeni: S = K + (kat × fiilen ödenen giriş + 0,65)/100, giriş = ask×100 + 0,65; gösterilen fiyat ROUND_CEILING (K=10, ask=1: tam 11,013, gösterilen 11,02). gerekli_fiyat_tam yuvarlamasız.
+- son_islem(): lastTradeDate satır bazında; NaT/bozuk/ileri tarih → bayat sayılır, hissenin diğer satırları kesilmez. Testler test_kucuk.py (7/7).

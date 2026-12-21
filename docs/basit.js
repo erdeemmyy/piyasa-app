@@ -27,13 +27,20 @@ function bsBind(){const v=document.getElementById('view');if(!v)return;
   v.querySelectorAll('[data-bsk]').forEach(b=>b.onclick=e=>{e.stopPropagation();const[w,t]=b.dataset.bsk.split('|');bsKac(w,t)});
   v.querySelectorAll('[data-bsc]').forEach(b=>b.onclick=()=>b.classList.toggle('acik'))}
 // ---------- 1 · Bugünün ilk 3'ü ----------
-function bsPiyasa(){const R=S.regime;if(!R)return'';const q=price(BN(),R.qqq),c=q>R.s200?(q>R.s50?0:1):2,ad=[LN('Olumlu','Positive'),LN('Temkinli','Cautious'),LN('Olumsuz','Negative')][c],
-  m=[LN('Ana trend yukarı, kısa vade güçlü.','Main trend up, short term strong.'),LN('Ana trend yukarı, kısa vade zayıf.','Main trend up, short term weak.'),LN(BNA()+' 200 günlük ortalamanın altında.',BNA()+' is below its 200-day average.')][c];
+function bsPiyasa(){const R=S.regime;if(!R)return'';
+  // ABD/Genel: liste kuralı SPY'ye bakar (summary.kirilim_kurali.durum) → başlık da SPY'yi söyler. BIST/kripto: kendi endeksi (BN), SPY kuralı yok.
+  const kk=(MK==='abd'||MK==='genel')?kkDur():'';let c,m;
+  if(kk==='normal'){c=0;m=LN('SPY 200 günlük ortalamanın üstünde: AL var.','SPY is above its 200-day average: BUY on.')}
+  else if(kk==='acik'){c=1;m=LN('SPY 200 günlüğün altında, 50 günlüğün üstünde: AL var; 2 aylıkta yarım risk.','SPY is below its 200-day, above its 50-day: BUY on; half risk in 2-month.')}
+  else if(kk==='kapali'){c=2;m=LN('SPY 200 ve 50 günlüğün altında: AL bekliyor.','SPY is below its 200-day and 50-day: BUY waiting.')}
+  else{const q=price(BN(),R.qqq);c=q>R.s200?(q>R.s50?0:1):2;
+    m=[LN('Ana trend yukarı, kısa vade güçlü.','Main trend up, short term strong.'),LN('Ana trend yukarı, kısa vade zayıf.','Main trend up, short term weak.'),LN(BNA()+' 200 günlük ortalamanın altında.',BNA()+' is below its 200-day average.')][c]}
+  const ad=[LN('Olumlu','Positive'),LN('Temkinli','Cautious'),LN('Olumsuz','Negative')][c];
   return `<div class="bspy"><i style="background:${['var(--g)','var(--o)','var(--r)'][c]}"></i><div><b>${LN('Piyasa','Market')}: ${ad}</b><small>${m}</small></div></div>`}
 function bsListe(w){const d=(S.trades||{})[w]||{};return (d.long||[]).filter(s=>s.side!=='SHORT'&&!s.izleme)}
 function bsNok(s){if(s.risk_sev==null)return'';const n=Math.min(5,Math.max(1,(+s.risk_sev)+2)),c=['var(--g)','var(--o)','var(--r)','var(--r)'][s.risk_sev]||'var(--o)';
   return `<div class="bsrk"><small>${LN('Risk','Risk')}: ${esc(rkAd(s))}</small><span>${[1,2,3,4,5].map(i=>`<i style="${i<=n?'background:'+c:''}"></i>`).join('')}</span></div>`}
-function bsHome(){const w=BSW(),L=bsListe(w),ilk=L.slice(0,3),nR=(((S.trades||{})[w]||{}).risk||[]).length,op=(MK==='abd'||MK==='genel')&&TRG.includes('opsiyon');
+function bsHome(){const w=BSW(),L=bsListe(w),ilk=L.slice(0,3),nR=(((S.trades||{})[w]||{}).risk||[]).length,nI=((((S.trades||{})[w]||{}).long)||[]).filter(s=>s.side!=='SHORT'&&s.izleme).length,op=(MK==='abd'||MK==='genel')&&TRG.includes('opsiyon');
   const kart=(s,i)=>{const r=ALL[s.t]||s,p=price(s.t,s.close);return `<div class="bskart" data-tr="${w}|${esc(s.t)}|${s.side}"><div class="bsk1"><span class="bsno">${i+1}</span><div class="bsad"><b>${esc(s.t)}</b><small>${esc(r.name?r.name.split(' (')[0]:'')}${r.name?' · ':''}${bsF(p)}</small></div>${bsNok(s)}</div>
     <div class="bs3"><div><small>${LN('1. hedef','Target 1')}</small><b class="up">${bsP(kp(s,s.t1))}</b></div><div><small>${LN('Zarar kes','Stop loss')}</small><b class="dn">${bsP(kp(s,s.stop))}</b></div><div><small>${LN('Süre','Time')}</small><b>${bsSure(w)}</b></div></div>
     ${i===0?`<button class="btn bsbtn">${LN('Nasıl alırım?','How do I buy?')}</button>`:''}</div>`};
@@ -43,7 +50,7 @@ function bsHome(){const w=BSW(),L=bsListe(w),ilk=L.slice(0,3),nR=(((S.trades||{}
   <h2>${LN('Bugünün ilk 3’ü','Today’s top 3')}</h2>
   ${ilk.length?ilk.map(kart).join(''):`<div class="card bsyok">${LN('Bugün AL yok. Yeni AL gelince bildirim gelir.','No BUY today. You get a notification when a new BUY comes.')}</div>`}
   ${ilk.length?`<p class="note bsnot">${LN('Sıra: kırılım günü hacmi (sınandı). Sınamada her taramada ilk 3-5 hisse alındı.','Order: breakout-day volume (tested). In testing, the top 3-5 were bought at each scan.')}</p>`:''}
-  <p class="bslink"><a data-bsgo="${w}">${LN('Tüm liste','Full list')} (${L.length})</a> · <a data-bsgo="risk">${LN('Riskli','Risky')} (${nR})</a>${op?` · <a data-bsgo="opsiyon">${LN('Opsiyon','Options')} →</a>`:''}</p>`}
+  <p class="bslink"><a data-bsgo="${w}">${LN('Tüm liste','Full list')} (${L.length} ${LN('AL','BUY')}${nI?` · ${nI} ${LN('İZLEME','WATCH')}`:''})</a> · <a data-bsgo="risk">${LN('Riskli','Risky')} (${nR})</a>${op?` · <a data-bsgo="opsiyon">${LN('Opsiyon','Options')} →</a>`:''}</p>`}
 // ---------- 2 · Hisse sayfası: cetvel + 3 adım ----------
 function bsCetvel(s,p){const X=[s.stop,s.entry,s.t1,s.t2].filter(v=>v!=null),lo0=Math.min(...X),hi0=Math.max(...X),pd=(hi0-lo0)*0.04,lo=Math.min(lo0,Math.max(p,lo0-pd*2)),hi=Math.max(hi0,Math.min(p,hi0+pd*2)),k=v=>hi>lo?Math.min(100,Math.max(0,((v-lo)/(hi-lo))*100)):50,dis=p<lo?'◂ ':p>hi?'▸ ':'▲ ',
     n=(v,t,c)=>v==null?'':`<div class="bsnk" style="left:${k(v).toFixed(1)}%"><small>${t}</small><b style="color:${c}">${fmt(v)}</b></div>`;
@@ -111,7 +118,7 @@ function bsDurum(k,w){const kal=v=>{const p=price(k.t,k.son);return v!=null&&p?b
   if(k.durum==='h1')return['tr',LN('Yarısını sat · kalanı tut','Sell half · hold the rest'),LN(`1. hedef (${bsF(k.t1)}) geldi. Kalanı 2. hedefe ${bsF(k.t2)} (${kal(k.t2)} kaldı) kadar tut; zarar kes yerinde: ${bsF(k.stop)}.`,`Target 1 (${bsF(k.t1)}) hit. Hold the rest up to target 2 ${bsF(k.t2)} (${kal(k.t2)} to go); stop stays at ${bsF(k.stop)}.`)];
   if(k.tavsiye==='AL'||k.yeni_tetik)return['ys',LN('Al · bugün','Buy · today'),LN(`Al ${bsF(k.giris??k.entry)}. Zarar kes ${bsF(k.stop)} · 1. hedef ${bsF(k.t1)}.`,`Buy ${bsF(k.giris??k.entry)}. Stop ${bsF(k.stop)} · target 1 ${bsF(k.t1)}.`)];
   if(k.durum==='bekliyor'||k.tavsiye==='BEKLE')return['gr',LN('Bekle','Wait'),LN(`Günlük kapanış ${bsF(k.entry)} üstünde olursa al. Zarar kes ${bsF(k.stop)}.`,`Buy if the daily close is above ${bsF(k.entry)}. Stop ${bsF(k.stop)}.`)];
-  return['ys',LN('Elinde tut','Hold'),LN(`Zarar kes ${bsF(k.stop)} · 1. hedef ${bsF(k.t1)} (${kal(k.t1)} kaldı).`,`Stop ${bsF(k.stop)} · target 1 ${bsF(k.t1)} (${kal(k.t1)} to go).`)]}
+  return['ys',LN('Elinde tut','Hold'),LN(`1. hedefe ${kal(k.t1)} kaldı. Zarar kes ya da hedef gelene, süre dolana kadar tut.`,`${kal(k.t1)} to target 1. Hold until the stop or a target is hit, or time runs out.`)]}
 // Portföy pozisyonu: aynı hissenin motor takip kaydı varsa onun durumu; yoksa portföy yönlendirmesi (pfGuide)
 function bsPfDurum(x,p){const g=pfGuide(x,p),N=g&&g.N||SURE_IG[x.kind],gun=pfGun(x);
   // Portföy kolu (kol/portfoy 5728678) pfGuide'ı oneri.md durumlarıyla döndürüyor: etiket + tek cümle (.why). Varsa onu kullan, Basit dilde "stop" → "zarar kes".
@@ -122,15 +129,18 @@ function bsPfDurum(x,p){const g=pfGuide(x,p),N=g&&g.N||SURE_IG[x.kind],gun=pfGun
   if(N&&gun!=null&&gun>=N)return['gr',LN('Süre doldu','Time up'),LN(`${N} iş günü doldu: zarardaysan sat; kârdaysan zarar kes alış fiyatına (${bsF(x.entry)}) çekilir.`,`${N} trading days are up: if at a loss, sell; if in profit, the stop moves to the buy price (${bsF(x.entry)}).`)];
   return['ys',LN('Elinde tut','Hold'),x.stop!=null?LN(`Zarar kes ${bsF(x.stop)}${x.t1!=null?` · 1. hedef ${bsF(x.t1)}`:''}.`,`Stop ${bsF(x.stop)}${x.t1!=null?` · target 1 ${bsF(x.t1)}`:''}.`):LN('Zarar kes girilmemiş: Portföy’de pozisyona dokunup ekle.','No stop entered: tap the position in Portfolio to add one.')]}
 function bsGun(g,N){if(g==null||!N)return'';g=Math.min(Math.max(g,0),N);return `<div class="bsgun"><small>${LN('Gün','Day')} ${g} / ${N}</small><span><i style="width:${(g/N*100).toFixed(0)}%"></i></span></div>`}
-function bsKart(t,p,ch,d,gun,ek,ayr){const[c,a,m]=d;return `<div class="bskart bsal" data-bsc><div class="bsk1"><div class="bsad"><b>${esc(t)}</b></div><div class="bspx"><b>${bsF(p)}</b>${ch!=null?` <small>${bsP(ch)}</small>`:''}</div></div>
+// Giriş ve çıkış seviyeleri (erdem 21 Ara: "Giriş çıkış yerleri de yazmıyor"): takip ve portföy kartlarında her zaman görünür
+function bsSev(e,st,t1,t2,h1){const c=(a,v,x)=>`<div><small>${a}</small><b${x?` class="${x}"`:''}>${v!=null?fmt(v):'—'}</b></div>`;
+  return `<div class="bs3 bs4">${c(LN('Giriş','Entry'),e)}${c(LN('Zarar kes','Stop'),st,'dn')}${c(LN('1. hedef','Target 1')+(h1?' ✓':''),t1,'up')}${c(LN('2. hedef','Target 2'),t2,'up')}</div>`}
+function bsKart(t,p,ch,d,gun,ek,ayr,fn){const[c,a,m]=d;return `<div class="bskart bsal" data-bsc><div class="bsk1"><div class="bsad"><b>${esc(t)}</b></div><div class="bspx">${p!=null?`<b>${bsF(p)}</b>`:`<b class="dn">${LN('Fiyat yok','No price')}</b>`}${ch!=null?` <small>${bsP(ch)}</small>`:''}${fn?`<div>${fn}</div>`:''}</div></div>
   <div class="bsdr ${c}">${a}</div><p class="bsm">${m}</p>${gun}${ek||''}<div class="bsayd">${ayr}</div></div>`}
 function bsAldik(){const pz=MK,P=PF().filter(x=>pz==='genel'||pzT(x.t)===pz),T=S.takip||{},o=[];
   const tkBul=(t,w)=>(((T[w]||{}).acik||[]).find(k=>k.t===t&&k.giris!=null));
-  P.forEach(x=>{const p=price(x.t,x.entry),k=WIN[x.kind]?tkBul(x.t,x.kind):null,d=k?bsDurum(k,x.kind):bsPfDurum(x,p),N=k?sureW(x.kind,k):SURE_IG[x.kind],ch=x.entry?((x.side==='SHORT'?x.entry/p:p/x.entry)-1)*100:null;
-    o.push(bsKart(x.t,p,ch,d,bsGun(pfGun(x),N),'',LN(`Alış ${bsF(x.entry)}${x.qty?` · ${x.qty} adet`:''}${x.date?` · ${tkG(x.date)}`:''}${k?` · takip: ${k.tavsiye||k.durum}`:''}`,`Bought ${bsF(x.entry)}${x.qty?` · ${x.qty} shares`:''}${x.date?` · ${tkG(x.date)}`:''}${k?` · tracking: ${k.tavsiye||k.durum}`:''}`)+(g=>g.an?' · '+esc(g.an):'')(pfGuide(x,p))))});
-  const tk=[];['haftalik','aylik'].forEach(w=>((T[w]||{}).acik||[]).forEach(k=>{if(k.side==='SHORT'||P.some(x=>x.t===k.t))return;const p=price(k.t,k.son),g=k.giris_t?Math.max(0,isG(k.giris_t,new Date())-1):null,
-    ch=k.giris?(p/k.giris-1)*100:null;tk.push(bsKart(k.t,p,ch,bsDurum(k,w),k.giris!=null&&!BITEN.includes(k.durum)?bsGun(g,tkSure(w)):'',`<small class="bsw">${w==='aylik'?LN('~2 ay','~2 months'):LN('~2 hafta','~2 weeks')}</small>`,
-      LN(`Açılış ${tkG(k.acildi)}${k.R!=null?` · sonuç ${String((Math.round(k.R*100)/100)).replace('.',',')}R`:''}`,`Opened ${tkG(k.acildi)}${k.R!=null?` · result ${Math.round(k.R*100)/100}R`:''}`)+(k.why?' · '+esc(k.why):'')))}));
+  P.forEach(x=>{const F=pfFiyat(x.t),p=F.p,k=WIN[x.kind]?tkBul(x.t,x.kind):null,d=k?bsDurum(k,x.kind):p==null?['gr',LN('Durum yok','No status'),LN('Bu hisse için fiyat alınamadı; durum gösterilmiyor.','No price for this stock; status not shown.')]:bsPfDurum(x,p),N=k?sureW(x.kind,k):SURE_IG[x.kind],ch=kzYuz(x.side,x.entry,p);   // denetim #19: Uzman ile aynı fiyat ve formül
+    o.push(bsKart(x.t,p,ch,d,bsGun(pfGun(x),N),bsSev(x.entry,x.stop,x.t1,x.t2,k&&k.h1),LN(`Alış ${bsF(x.entry)}${x.qty?` · ${x.qty} adet`:''}${x.date?` · ${tkG(x.date)}`:''}${k?` · takip: ${k.tavsiye||k.durum}`:''}`,`Bought ${bsF(x.entry)}${x.qty?` · ${x.qty} shares`:''}${x.date?` · ${tkG(x.date)}`:''}${k?` · tracking: ${k.tavsiye||k.durum}`:''}`)+(p==null?'':(g=>g.an?' · '+esc(g.an):'')(pfGuide(x,p))),p==null?'':pfFiyatNot(F)))});
+  const tk=[];['haftalik','aylik'].forEach(w=>((T[w]||{}).acik||[]).forEach(k=>{if(k.side==='SHORT'||P.some(x=>x.t===k.t))return;const F0=pfFiyat(k.t),F=F0.p!=null?F0:{p:k.son??null,kaynak:k.son!=null?'kapanis':'yok',guncel:false},p=F.p,g=k.giris_t?Math.max(0,isG(k.giris_t,new Date())-1):null,
+    ch=kzYuz('LONG',k.giris,p);tk.push(bsKart(k.t,p,ch,bsDurum(k,w),k.giris!=null&&!BITEN.includes(k.durum)?bsGun(g,tkSure(w)):'',bsSev(k.giris??k.entry,k.uzatildi?k.giris:(k.stop2??k.stop),k.t1,k.t2,k.h1)+`<small class="bsw">${w==='aylik'?LN('~2 ay','~2 months'):LN('~2 hafta','~2 weeks')}</small>`,
+      LN(`Açılış ${tkG(k.acildi)}${k.R!=null?` · sonuç ${String((Math.round(k.R*100)/100)).replace('.',',')}R`:''}`,`Opened ${tkG(k.acildi)}${k.R!=null?` · result ${Math.round(k.R*100)/100}R`:''}`)+(k.why?' · '+esc(k.why):''),p==null?'':pfFiyatNot(F)))}));
   return `<h2>${LN('Aldıklarım','My trades')}</h2>${o.length?o.join(''):`<div class="card bsyok">${LN('Portföyde pozisyon yok. Bir hissede “Aldım”a basınca burada görünür.','No positions in your portfolio. Tap “I bought” on a stock and it appears here.')}</div>`}
   ${tk.length?`<h3 class="tkh">${LN('Önerilerin durumu (takip)','Status of the picks (tracking)')}</h3><p class="note">${LN('Uygulamanın kendi kâğıt üstü takibi; almadıysan bilgi içindir.','The app’s own paper tracking; for information if you did not buy.')}</p>${tk.join('')}`:''}
   <p class="bslink"><a data-bsgo="port">${LN('Portföy ayrıntısı','Portfolio details')} →</a></p>`}

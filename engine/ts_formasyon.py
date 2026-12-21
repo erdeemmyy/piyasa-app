@@ -941,7 +941,16 @@ def ortalama(A, geri=250):
 
 
 # ---------------------------------------------------------------- RSI uyumsuzluğu (19 Ara, GOOG / ASML örnekleri)
-def _uyumsuzluk(A, R, geri, esik, ad, pane):
+def _piv_ss(x, sol, sag, tepe):
+    """x[i], [i-sol, i+sag] aralığının en küçüğü (tepe: en büyüğü) ise pivot; i+sag mumunda görülür (sağda daha az mumla erken pivot)."""
+    n = len(x); w = sol + sag + 1
+    if n < w: return np.zeros(0, int)
+    v = np.lib.stride_tricks.sliding_window_view(x, w)
+    m = v.max(1) if tepe else v.min(1)
+    return np.nonzero(x[sol:n - sag] == m)[0] + sol
+
+
+def _uyumsuzluk(A, R, geri, esik, ad, pane, sag_poz=2):
     """Pozitif uyumsuzluk: son ~70 mumda fiyatın iki ya da üç dibi (2 mumluk pivot, aralarında ≥4 mum) giderek alçalırken RSI(14) o diplerde
     her seferinde en az 4 puan yükseliyor; ilk dipte RSI ≤ 35, son dip pencerenin en düşüğü ve son 12 mum içinde, fiyat o dibin üstünde.
     Negatif uyumsuzluk tersi (tepeler yükselir, RSI düşer, ilk tepede RSI ≥ 65, son tepe pencerenin en yükseği). Çizim: fiyat diplerini (tepelerini) birleştiren kesik çizgi; Detaylı grafikte RSI panelinde
@@ -950,7 +959,8 @@ def _uyumsuzluk(A, R, geri, esik, ad, pane):
     if n < geri + 20 or not at > 0: return []
     out = []
     for yon in (1, -1):
-        P = _piv(L if yon > 0 else H, 2, yon < 0); P = P[(P >= n - geri) & (P <= n - 3)]
+        sg = sag_poz if yon > 0 else 2                     # 21 Ara (erdem, TrendSpider ORCL haftalık): RSI pozitif uyumsuzluğu dipten 1 mum sonra görülür (2 sol / 1 sağ pivot)
+        P = _piv_ss(L, 2, sg, False) if yon > 0 else _piv(H, 2, True); P = P[(P >= n - geri) & (P <= n - 1 - sg)]
         sec = []
         for i in P[::-1]:                                  # en yeniden geriye: fiyat dipleri alçalan, RSI yükselen zincir
             if not np.isfinite(R[i]): break
@@ -975,7 +985,7 @@ def _uyumsuzluk(A, R, geri, esik, ad, pane):
 
 
 def rsi_uyumsuzluk(A, geri=70):
-    return _uyumsuzluk(A, A['RSI'], geri, 4, 'RSI', 'rsi')
+    return _uyumsuzluk(A, A['RSI'], geri, 4, 'RSI', 'rsi', sag_poz=1)   # Motor ABD sınama 36 "taze" tanımı: olay kalitesi canlıyla aynı (günlük 20g +1,16 t 4,5; haftalık +2,34 t 2,4)
 
 
 def macd_uyumsuzluk(A, geri=70):

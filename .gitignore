@@ -6,3 +6,7 @@ __pycache__/
 *.pyc
 .alarm_state.json
 engine/.adim_hatalari
+engine/opsiyon/veri/islemler15_67.csv.gz
+engine/opsiyon/veri/islemler15_67_s110.csv.gz
+engine/opsiyon/veri/islemler15_67_s125.csv.gz
+engine/algoritma/sonuclar/swing_*_adaylar.pkl

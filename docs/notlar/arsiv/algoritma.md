@@ -1,0 +1,287 @@
+# Algoritma kolu arşivi (15 Ara 2026'ya kadar, organizasyon gereği taşındı)
+
+# Algoritma araştırma ve test kolu (kol/algoritma)
+
+Kural: kanıtlanmamış hiçbir kural motora girmez. Bu kol motor dosyalarını yalnızca okur; öneriler bu dalda ve bu notta kalır.
+
+## Hedef (erdem, 12 Ara 2026)
+ABD ve BIST için **ayrı ayrı** dip/tepe al-sat uyarısı veren bir algoritma bulmak. Her türlü parametre denenecek, motordaki
+mevcut kuraldan geçmiş veride daha iyi olana kadar testler sürecek. İki piyasanın sonucu ayrı raporlanır.
+
+## Yapılanlar (12 Ara 2026)
+- Motor incelendi: dip/tepe tarafında mevcut olanlar
+  - `dt_poz.py` kademeli pozisyon kuralı (tepe uyarısında azalt, dipte al). Motorun kendi sınaması: S&P 500 2001-2026,
+    **%7,6 yıllık, en büyük düşüş −%49, Sharpe 0,50** (al-tut %6,6 / −%57 / 0,43). Kazancın tamamı 2001-2013'ten; 2014-2026'da al-tut biraz daha iyi.
+  - Hisse dip/tepe modeli: sinyal sonrası fazla getiri tamamen piyasa zamanlaması, hisse seçimi değeri yok (ABD ve BIST).
+  - BIST endeks modeli (`bist_kod`): "20 gün içinde dip" sinyali sonrası 60g +%6,9 (tüm günler +%0,8), tepe bölgesi sonrası −%2,5; yalnız 25 dönüm.
+  - `tf_an.py` AL/BEKLE/ALMA puanı: kendi docstring'i "geçmişte sınanmış bir getiri beklentisi değildir" diyor. Sonraki hipotez adayı.
+- Test altyapısı yazıldı: `engine/algoritma/`
+  - `veri.py`: Yahoo'dan ABD (^GSPC 1990+, VIX, izleme listesi hisseleri) ve BIST (XU100 + bist_kod evreni, USD'ye çevrilmiş, bölünme hataları
+    bist_kod/bist/veri.py ile temizlenmiş). Önbellek `engine/algoritma/veri/` depoya girmez.
+  - `kurallar.py`: 8 kural ailesi, ~1.200 parametre kombinasyonu (RSI, Bollinger, ATR uzaklığı, zirveden düşüş + dönüş teyidi, nedensel zigzag,
+    hacim doruğu, MACD dönüşü, VIX korku doruğu).
+  - `degerlendir.py`: pozisyon kuralı olarak motorun `dt_poz.politika` fonksiyonu aynen kullanılır (kıyas adil olsun diye); sinyal t kapanışı,
+    işlem t+1, %0,1 maliyet, nakit getirisi 0. Olay çalışması: sinyal sonrası 20/60/120 gün, hisselerde endekse göre.
+  - `tara.py`: endeks taraması (kural × parametre × 4 politika, iki yarı ayrı), en iyi dip × en iyi tepe çaprazı, **yürüyen seçim**
+    (her yıl yalnızca geçmişe bakarak en iyiyi seç, o yıl uygula: binlerce deneme arasından şanslıyı seçme yanılgısını ölçer), hisse olay taraması.
+  - Sentetik veriyle uçtan uca çalıştı (ABD ~1 dk). Sentetik denemede yürüyen seçim al-tutu geçemedi: altyapı aşırı uydurmayı yakalıyor.
+
+## "Daha iyi" ölçütü
+- Endeks: yürüyen seçimin örneklem dışı Sharpe'ı tabandan yüksek **ve** en büyük düşüşü daha küçük, **iki yarıda da**.
+  Taban ABD: dt_poz sınaması + al-tut. Taban BIST: bist_kod modelinin örneklem dışı sinyalleri (aynı politika ile yeniden hesaplanır).
+- Hisse: dip sinyali sonrası 60g endekse göre getiri tüm günlerden yüksek, tepe sinyali sonrası düşük, iki yarıda da.
+
+## Gerçek veriyle sonuçlar (12 Ara 2026, piyasa-app ortamı, Yahoo erişimi var)
+Veri: ABD ^GSPC 1962-2026 + 109 izleme listesi hissesi; BIST XU100 2006-2026 + 168 hisse, hepsi USD. Nakit getirisi 0, %0,1 maliyet, işlem t+1.
+Tur 2 (`tara2.py`): 11 aile (yeni: trend/SMA seviyesi, ortalama kesişimi, momentum), 7 pozisyon politikası, çapraz dip×tepe ile
+**ABD 11.684, BIST 11.328 aday**. Kurallar yalnız geçmişle seçilir; ABD'de 2001-2026, BIST'te 2012-2026 tamamen örneklem dışı.
+`hizli.py` motorun dt_poz.politika'sının numba kopyası (30/30 rastgele testte birebir aynı).
+
+### ABD (S&P 500, örneklem dışı 2001-2026)
+| | yıllık | en büyük düşüş | Sharpe | 2001-13 yıllık | 2014-26 yıllık |
+|---|---|---|---|---|---|
+| Motor (dt_poz.SINAMA) | %7,6 | −%49 | 0,50 | %4,7 | %10,3 |
+| Al-tut | %6,7 | −%57 | 0,43 | %2,6 | %10,9 |
+| **Yürüyen seçim, getiri/düşüş ölçütü** | **%7,7** | **−%34** | **0,59** | %5,1 (−%25) | %10,3 (−%34) |
+| Yürüyen seçim, en iyi Sharpe | %7,6 | −%41 | 0,54 | %4,9 | %10,3 |
+| Yürüyen, ilk 10 ortalaması | %6,3 | −%41 | 0,48 | %4,1 | %8,5 |
+| Sabit (2000'e kadarki en iyi tek kural) | %2,0 | −%56 | 0,20 | −%0,6 | %4,5 |
+| trend(SMA200, %2 tampon) + motor politikası | ≈%6,8 | −%21 | 0,63 | %5,9 | %7,7 |
+- Yürüyen seçimin seçtiği kural: 2002-2011 "kapanış 200 günlük ortalamanın altında = tepe/çık", 2012'den beri
+  "dip: kapanış SMA200'ün %3 üstünde / tepe: Bollinger(20,2) üst bandı aşıldı, anahtar politikası (tepede nakde, dipte tam)".
+- Yorum: getiri motorla **aynı**, düşüş belirgin **daha küçük** (−%34'e karşı −%49), Sharpe 0,59'a karşı 0,50. 2014-2026'da getiri eşit, ilk yarıda biraz iyi.
+  Kazancın kaynağı 200 günlük trend filtresi (literatürde bilinen, Faber 2007). SMA200 türevlerinin hepsi örneklem dışı Sharpe 0,55-0,63 verdi: sağlam bir bulgu, ama getiri artırmıyor, riski azaltıyor.
+- Uyarı: 4 seçim yönteminden en iyisini rapor etmek de küçük bir seçim yanlılığı. Sabit tek kural seçimi tamamen başarısız (en iyi görünen çapraz kural geleceği taşımadı).
+  Örneklem öncesi ve sonrası Sharpe korelasyonu 0,53 (ABD'de kurallar kısmen kalıcı).
+- Hisseler (tur 1, 109 hisse, hayatta kalma yanlılığı var): dip sinyallerinin hiçbiri endekse göre fazla getiri vermedi. Tek tutarlı bulgu tepe tarafında:
+  **RSI(2) > 70 iken fiyat 200 günlük ortalamanın altındaysa** (düşüş trendinde tepki yükselişi) sonraki 60 gün endeksten −%2,8 / −%2,7 kötü (iki yarıda da).
+
+### BIST (XU100, USD, örneklem dışı 2012-2026)
+| | yıllık | en büyük düşüş | Sharpe | 2012-18 | 2019-26 |
+|---|---|---|---|---|---|
+| Al-tut | −%1,6 | −%76 | 0,09 | −%6,1 | %2,5 |
+| Taban: bist_kod sinyalleri + motor politikası | −%1,9 | −%76 | 0,07 | −%6,0 | %1,9 |
+| bist_kod sinyalleri + anahtar politikası | %3,3 | −%63 | 0,26 | −%1,6 | %7,8 |
+| Yürüyen seçimler (4 yöntem) | −%6,1 … −%0,7 | −%46 … −%67 | −0,32 … 0,02 | | |
+- Yorum: **teknik kuralların hiçbiri BIST endeksinde örneklem dışında işe yaramadı.** Örneklem öncesi en iyi kurallar sonrasında en kötüler arasında
+  (Sharpe korelasyonu −0,45). Mevcut bist_kod modelinden iyisi bulunamadı.
+- Tek olumlu ipucu: bist_kod'un kendi dip/tepe sinyalleri, motor politikası yerine basit anahtar politikasıyla (tepe uyarısında nakde, dip uyarısında tam) kullanılınca
+  iki yarıda da daha iyi. Ancak yalnız 3 politika denendi ve sonuca bakılarak seçildi: kanıt zayıf, ileriye dönük kayıtla doğrulanmalı.
+- USD çerçevesi: nakit = getirisiz dolar. TL mevduat faizini içeren bir çerçeve sonucu değiştirebilir (veri yok, denenmedi).
+
+### Karar
+Motor değiştirilmedi. ABD sonucu "aynı getiri, daha az düşüş" düzeyinde: sınırda, entegrasyon için kullanıcı onayı bekleniyor.
+BIST'te mevcut modelden iyisi yok.
+
+## Tur 3: bağımsız doğrulama (12 Ara 2026, erdem "daha fazla test et" dedi) — `dogrula.py`
+Tur 2'de seçilen kurallar parametresi değiştirilmeden 9 endekste, nakit faizli senaryoda ve 274 hisselik evrende sınandı.
+Kurallar: A trend200 [sert], **B dip: kapanış SMA200'ün %3 üstü / tepe: Bollinger(20,2) üst bandı, anahtar politikası**, C trend200 %2 tampon [motor], D 50/200 kesişimi [motor].
+- Sharpe al-tuttan iyi olduğu endeks sayısı (9 endeks, yerel para): **B 6/9** (Nasdaq, DAX, Nikkei, Euro Stoxx, Hang Seng, S&P; Dow eşit; Russell 2000 ve FTSE kötü),
+  A 5/9, C 5/9, D 4/9. En büyük düşüşü B 8/9 endekste azalttı.
+- Saf SMA200 filtreleri (A, C, D) 2014-2026'da hemen her endekste ciddi getiri kaybettirdi (örn. DAX %7,8 → %2,4-4,6, FTSE %3,7 → %−4,3-1,5). Genel geçer değil.
+- Nakitte hazine bonosu faizi (S&P 500, 2001-2026): al-tut %6,7/−%57/0,43; A %6,4/−%23/0,61; **B %9,7/−%34/0,70**; C %7,2/−%20/0,66; D %7,7/−%34/0,61.
+- Dikkat: B'yi yürüyen seçim ancak 2012'den itibaren seçti; 2001-2011 için B'nin iyi sonucu geriye bakarak bilinen bir bilgi. Dürüst örneklem dışı rakam yürüyen seçimin %7,7/−%34/0,59'u.
+- Hisse tepe bulgusu (RSI2>70 & SMA200 altı) 274 hisselik evrende **kayboldu** (60g fark −%0,07 / +%0,06). Tur 1'deki sonuç küçük evrenin şansıydı. Connors dip (RSI2<10 & SMA200 üstü) da sıfır.
+- Sonuç: B adayı tutarlı ama "çok iyi" değil; ileriye dönük gölge kayıtla izlenmesi önerildi.
+
+## Tur 4: fiyat dışı veri (13 Ara 2026 gecesi, erdem "daha iyisini araştır") — `makro.py`, `tara4.py`, `aile_topluluk.py`, `dogrula_issizlik.py`
+Yeni aileler. ABD: işsizlik + trend (büyüme-trend), BAA kredi farkı, faiz eğrisi (10y−3a), VIX ortalamaya göre, çoklu koşul oylaması.
+BIST: USDTRY momentumu ve trendi, S&P/EEM/dolar endeksi trendi, çoklu oylama. FRED verisi piyasa_yonu/data/fred.csv önbelleğinden, yayın gecikmeli (işsizlik 45 gün).
+- Tüm adaylar arasında yürüyen seçim makro eklenince **kötüleşti** (ABD %6,2-6,4). Aday sayısı arttıkça şanslıyı seçme hatası büyüyor.
+- Parametre yerine **aile topluluğu** (bir ailenin tüm parametrelerinin ortalaması) daha sağlam. Örneklem öncesi en iyi aile (faiz eğrisi) sonrasında vasat çıktı.
+  Buna karşılık **büyüme-trend ailesi** örneklem öncesinde de sonrasında da üst sırada (Sharpe 0,65 → 0,63-0,65).
+- **En iyi aday: büyüme-trend** (literatür: Philosophical Economics 2016). Merkez parametreler, ayar yok: tepe/çık = S&P SMA200 altında **ve** işsizlik 12 aylık ortalamasının üstünde;
+  dip/gir = fiyat SMA200 üstüne döner **ya da** işsizlik ortalamanın altına iner. Motor politikasıyla:
+| S&P 500 | yıllık | düşüş | Sharpe | 2001-13 | 2014-26 |
+|---|---|---|---|---|---|
+| Motor (dt_poz.SINAMA) | %7,6 | −%49 | 0,50 | %4,7 | %10,3 |
+| Büyüme-trend [motor politikası] | **%8,3** | **−%34** | **0,61** | %7,3 (−%21) | %9,3 (−%34) |
+| Al-tut | %6,7 | −%57 | 0,43 | %2,6 | %10,9 |
+  Diğer ABD endeksleri (2001-2026, al-tuta göre): Nasdaq %10,3/−%36/0,62 (al-tut %9,1/−%61/0,49), Dow %6,4/−%37/0,50 (%6,0/−%54/0,41),
+  Russell 2000 %6,4/−%43/0,41 (%6,8/−%60/0,39). 1950-1962 ve 1963-2000'de de al-tuttan iyi ya da eşit, düşüş hep daha küçük.
+  Zayıf yanı: 2014-2026'da getiri motordan 1 puan düşük, 2020 çöküşünden kaçmıyor (işsizlik gecikmeli). 2001-2026 günlerin %16'sında "çık" durumunda.
+  Bugünkü durum (11 Ara 2026): S&P SMA200'ün altında ama işsizlik (4,1) ortalamasının (4,27) altında → kural "içeride kal" diyor.
+- BIST: makro/kur filtreleri de örneklem dışında çalışmadı (örneklem öncesi/sonrası korelasyon −0,44 / topluluklarda −0,64: geçmişte iyi olan sonra kötü).
+  Hâlâ en iyi seçenek bist_kod sinyalleri + anahtar politikası.
+
+## Entegrasyon (13 Ara 2026) — erdem: "daha iyi sonuç verenle devam et", "iyi çalışmalar direk entegre edilsin"
+- **ABD piyasa pozisyon kuralı artık büyüme-trend sinyaliyle çalışıyor.** Yeni `engine/buyume_trend.py` (S&P 500 + FRED UNRATE, FRED kapalıysa
+  piyasa_yonu/data/fred.csv önbelleği). `yon.py` içinde `dt_poz` pozisyonu bu sinyalle hesaplanır (`piyasa_poz`). Eski model sinyaliyle hesaplanan pozisyon
+  `piyasa_poz_onceki` olarak kalır; büyüme-trend hata verirse otomatik olarak eskiye düşer. `par.piyasa` metinleri ve `sinama.piyasa` yeni kuralın sınamasıyla
+  doldurulur, böylece arayüz (dtPoz/dtSinama) değişmeden doğru metni gösterir. Ek çıktı: `engine/buyume_trend.json`, yon çıktısında `piyasa_bt`.
+- Neden: 2001-2026 görülmemiş yıllarda %8,3 / −%34 / Sharpe 0,61 (önceki %7,6 / −%49 / 0,50); Nasdaq, Dow, Russell, 1950-2000'de tutarlı. Zayıf yan: 2014-26 getirisi 1 puan düşük.
+- Uçtan uca denendi (yon.py, 11 Ara 2026 verisi): durum "İÇERİDE KAL", piyasa_poz [1,0, dip_al].
+- İzleme: `algoritma/gece.py` her gece güncel veriyle 1/3 yıllık performansı `sonuclar/izleme.csv`'ye yazar; 3 yılda al-tutun belirgin gerisine düşerse "KÖTÜLEŞME" der.
+- Gece görevi: her gece 02:35 (TR) yeni bir oturum: izleme + tek hipotez + rapor; açıkça daha iyi kural çıkarsa kol/algoritma'da motora bağlar, sınırdakini yalnız önerir.
+  Kapsam şimdilik ABD ve BIST tepe/dip; kripto ve opsiyon kollarının algoritmaları dahil değil.
+
+## Gece 13 Ara 2026 (ilk zamanlanmış çalışma) — `dogrula_kredi.py`
+**İzleme (gece.py, veri 11 Ara 2026):** durum İÇERİDE KAL, kötüleşme yok. ABD büyüme-trend son 3 yıl %10,9 / −%15,6 / Sharpe 0,83 (al-tut %15,3 / −%18,9 / 0,98),
+son 1 yıl Sharpe 0,11 (al-tut 0,24). BIST bist_kod+anahtar son 3 yıl Sharpe −0,38 (al-tut −0,20), eşiğin içinde ama izlenmeli.
+FRED bu ortamda kapalı (403): işsizlik önbellekten (piyasa_yonu/data/fred.csv, UNRATE son değer Kasım 2026 = 4,0). Actions'ta FRED açık.
+
+**Hipotez:** büyüme-trendin zayıf yanı işsizliğin gecikmesi (2020'den kaçmıyor). Makro "kötü" koşuluna hızlı kredi göstergesi eklenirse
+(çık = SMA200 altı VE (işsizlik > 12a ort. YA DA BAA10Y > 126g ort. ×1,10); merkez değerler, ayar yok) daha iyi mi? Şans ölçüsü: 12 kredi parametresinin topluluğu.
+| S&P 500 | 1987-2000 | 2001-2013 | 2014-2026 | 2001-2026 | 2020 düşüşü |
+|---|---|---|---|---|---|
+| Büyüme-trend (motor) | %11,8 / 0,77 | %7,3 / 0,61 | %9,3 / 0,61 | %8,3 / −%34 / 0,61 | −%34 |
+| + kredi (aday) | %11,0 / 0,76 | %5,8 / 0,52 | %8,0 / 0,62 | %6,9 / −%29 / 0,57 | −%14 |
+| + kredi topluluğu | %10,5 / 0,74 | %6,1 / 0,56 | %7,9 / 0,64 | %7,0 / −%26 / 0,60 | −%17 |
+- Nasdaq, Dow, Russell 2000'de de aynı tablo: 2020 düşüşü yarıya iniyor (Russell −%42 → −%20) ama 2001-2026 Sharpe dört endeksin dördünde de düşük
+  (Nasdaq 0,62 → 0,57, Dow 0,50 → 0,48, Russell 0,41 → 0,34). Kredi koşulu sık tetikleniyor ("çık" günleri %14 → %18), 2022'de ve 2001-2013'te getiri kaybettiriyor.
+- **Karar: reddedildi, motor değişmedi.** Entegrasyon ölçütü (iki yarıda da Sharpe yüksek) sağlanmıyor. Ani çöküş koruması için kredi farkı tek başına
+  fazla gürültülü; daha seçici bir tetik (ör. kredi farkının hızlı sıçraması, yalnız SMA200'ün belirgin altında) ayrı hipotez olarak denenebilir.
+
+## Swing kurulumlarında "yeni long açılsın mı" filtresi (13 Ara 2026, koordinatör sorusu) — `swing_rejim.py`, `swing_kadran.py`
+Soru: BIST'te swing kuralı (rejim_pazar: BIST 100 < SMA200 → 'ayı', yeni long açma) ile yon2 piyasa yönü kartı ("Olumlu") çelişiyor; hangisi yönetmeli?
+Yöntem: motorun kurulum motoru (trade_engine.setup, aylık pencere: günlük mum, haftalık yön, RR ≥ 2, hedef ≥ %10) her gün her hissede çalıştırıldı;
+giriş kapanışta ya da 5 gün içinde tetikle, çıkış stop (−1R) / 2. hedef / 30 işlem günü. Aynı hissede açık işlem varken yenisi yok. Motor dosyaları yalnız okundu.
+yon2 rozeti geçmişte yon2.agirlikli ile (yalnız geçmişle ağırlık) yeniden üretildi. BIST TL nominal (enflasyon her şeyi yukarı iter), bugünkü hisselerle (hayatta kalma yanlılığı).
+
+**BIST (275 hisse, 2011-2026; işlem başına ortalama R, iki yarı 2011-18 / 2019-26):**
+| Filtre | işlem | R | kazanan | 2011-18 R | 2019-26 R | gün payı |
+|---|---|---|---|---|---|---|
+| Filtre yok | 17.276 | 0,39 | %48 | 0,21 | 0,50 | %100 |
+| Trend (XU100 > SMA200) | 15.219 | 0,40 | %49 | **0,27** | 0,47 | %70 |
+| yon2 olumlu (AL/ZAYIF AL) | 7.419 | 0,48 | %52 | 0,20 | 0,77 | %40 |
+| yon2 SAT değil | 10.254 | 0,43 | %50 | 0,20 | 0,60 | %57 |
+| Trend VE yon2 olumlu | 5.570 | **0,52** | %53 | 0,25 | **0,80** | %24 |
+| Motorun bugünkü kuralı (trend VE yon2≠SAT) | 8.347 | 0,45 | %50 | 0,26 | 0,58 | %35 |
+Dört durum ayrı: trend+/yon2+ 0,52R · trend+/yon2− 0,41R · **trend−/yon2+ (bugünkü çelişki) 0,44R** (2011-18: 0,02; 2019-26: 0,80; 2026: −0,85) · trend−/yon2− 0,21R.
+Yorum: yon2 olumluyken açılan longlar ortalamada daha iyi, ama bu fark tamamen 2019 sonrasından; 2011-2018'de trend filtresi biraz daha iyi.
+Çelişki durumunda long açmak tarihsel olarak zarar ettirmedi (0,44R) ama ilk yarıda başa baş, 2026'da belirgin zararda. Net kazanan yok: sınırda.
+
+**ABD (274 hisse, 2003-2026):** filtre yok 0,171R (en kötü kümülatif düşüş −393R) · trend (SPY>SMA200) 0,175R (−345R) · **büyüme-trend 'içeride' 0,183R (−250R)** ·
+trend VE büyüme-trend 0,174R. Piyasa filtresi işlem başına getiriyi neredeyse değiştirmiyor; büyüme-trend 2008'de long açtırmadığı için düşüşü en çok azaltıyor.
+Trend filtresi 2022'de kötüleştirdi (−0,44R, filtresiz −0,13R: ayı piyasası tepkilerinde long). regime4 (ABD yön modeli) geçmiş durumları burada yeniden üretilmedi.
+Karar koordinatörde/erdem'de; bu kol hiçbir şeyi bağlamadı.
+
+## Gece 14 Ara 2026 — `dogrula_kredi2.py` (seçici kredi tetiği)
+**İzleme (gece.py, veri 11 Ara 2026):** durum İÇERİDE KAL, kötüleşme yok (dünkü değerlerle aynı; hafta sonu yeni veri yok). ABD büyüme-trend son 3 yıl %10,9 / −%15,6 / Sharpe 0,83
+(al-tut %15,3 / −%18,9 / 0,98); BIST bist_kod+anahtar son 3 yıl Sharpe −0,38 (al-tut −0,20). FRED bu ortamda yine kapalı (403): önbellek kullanıldı
+(piyasa_yonu/data/fred.csv; BAA10Y 10 Ara 2026'ya, UNRATE Kasım 2026'ya kadar güncel).
+
+**Hipotez:** 13 Ara'daki geniş kredi koşulu fazla sık tetikleniyordu. Yalnız ani kredi sıçramasında çıkılırsa?
+Çık = büyüme-trend YA DA (BAA10Y 20 günde ≥ %30 arttı [son 20 gün içinde] VE S&P SMA200'ün %5 altında). Merkez değerler, ayar yok.
+Şans ölçüsü: 27 adaylı topluluk (L 10/20/40 × sıçrama %20/30/50 × fiyat boşluğu 0/%5/%10).
+| S&P 500 | 1987-2000 | 2001-2013 | 2014-2026 | 2001-2026 | 2020 düşüşü |
+|---|---|---|---|---|---|
+| Büyüme-trend (motor) | %11,8 / 0,77 | %7,3 / 0,61 | %9,3 / −%34 / 0,62 | %8,3 / −%34 / 0,61 | −%34 |
+| + seçici kredi (aday) | %10,8 / 0,73 | %7,3 / 0,61 | %9,1 / −%25 / 0,65 | %8,2 / −%25 / 0,63 | −%22 |
+| + seçici kredi topluluğu | %11,5 / 0,77 | %7,2 / 0,61 | %8,7 / −%26 / 0,62 | %7,9 / −%26 / 0,61 | −%25 |
+- 2001-2013'te tetik hiç fark yaratmıyor (2008'den büyüme-trend zaten çıkıyordu); bütün iyileşme tek bir olaydan, 2020'den geliyor.
+- Diğer endeksler 2001-2026 Sharpe: Nasdaq 0,62 → 0,61 (düşük), Dow 0,50 → 0,52, Russell 0,41 → 0,41. En büyük düşüş hepsinde azalıyor (Dow −%37 → −%27, Russell −%43 → −%32).
+- Topluluk motorla aynı Sharpe'ı veriyor: seçilen merkez değerlerin artısı büyük ölçüde şans. 1987-2000'de aday motordan kötü (0,73 vs 0,77).
+- **Karar: sınırda, motora bağlanmadı.** Ölçüt (iki yarıda da Sharpe yüksek, diğer endekslerde tutarlı) sağlanmıyor: ilk yarı eşit, Nasdaq'ta düşük, kazanç tek olaya dayalı.
+  Düşüşü yaklaşık 10 puan azaltması dikkate değer; erdem "düşüş tarafını da söyle" dediği için öneri olarak duruyor (getiri ~0,1-0,4 puan/yıl düşük).
+
+## Gece 15 Ara 2026 — `tfan_karar.py` (hisse teknik kararı AL/BEKLE/ALMA sınaması)
+**İzleme (gece.py, veri 14 Ara 2026):** durum İÇERİDE KAL, kötüleşme yok. S&P 14 Ara'da düştü (7066 → 6985), son 3 yıl büyüme-trend %9,8 / −%15,6 / Sharpe 0,75
+(al-tut %14,1 / −%18,9 / 0,91; ikisi birlikte geriledi, kural farkı değişmedi). BIST bist_kod+anahtar 3y Sharpe −0,38 (al-tut −0,20), değişmedi.
+FRED bu ortamda yine kapalı (403): önbellek kullanıldı (piyasa_yonu/data/fred.csv).
+
+**Hipotez (bekleyen 1):** hisse sayfasındaki zaman dilimi kararı (tf_an.py: puan ≥ +15 AL, ≤ −15 ALMA, arası BEKLE) sonraki getiriyi ayrıştırıyor mu?
+Yöntem: her hisse için günlükte 10 işlem gününde bir, haftalıkta 2 haftada bir, yalnız o güne kadarki veriyle tf_an.analiz (motor kodu değişmeden).
+ABD 274 hisse 2003-2026 (271 bin kayıt), BIST 275 hisse 2011-2026 (167 bin kayıt). Getiri endekse (SPY / XU100) göre fazla getiri. Eşik ailesi ±5…±25.
+Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama batmamış hisseler kazançlı görünür, yani ALMA lehine bir yanlılık).
+
+| 20 iş günü fazla getiri (%) | AL | BEKLE | ALMA | AL−ALMA 1. yarı | AL−ALMA 2. yarı |
+|---|---|---|---|---|---|
+| BIST günlük | +1,62 | +0,71 | +0,03 | +1,05 | +1,92 |
+| ABD günlük | +0,48 | +0,53 | +0,89 | −0,56 | −0,30 |
+| BIST haftalık (13 hafta) | +4,84 | +2,83 | +1,40 | +2,26 | +3,69 |
+| ABD haftalık (13 hafta) | +1,42 | +2,01 | +3,41 | −2,52 | −1,54 |
+
+- **BIST: karar çalışıyor.** Puan dilimleri sıralı (en düşük dilim −0,39 → en yüksek +1,80), aynı gün içi karşılaştırmada AL−ALMA 16 yılın 13'ünde pozitif,
+  ±5…±25 eşiklerinin hepsinde ve iki yarıda da AL > ALMA. Hayatta kalma yanlılığı ALMA lehine olduğu hâlde AL kazanıyor: sonuç sağlam.
+  İstisna: haftalık kararda 52 haftalık ufukta ALMA ortalaması yüksek (birkaç büyük dönüşün etkisi; medyan bunu göstermiyor), uzun vade için karar anlamlı değil.
+- **ABD: kararın öngörü gücü yok.** AL, BEKLE ve ALMA'dan iyi değil; puanla sonraki getiri arasındaki sıra korelasyonu ≈0 (günlük −0,02, 24 yılın 7'sinde pozitif).
+  ALMA'nın üstün görünmesi büyük ölçüde hayatta kalma yanlılığı: yanlılığın az olduğu son yıllarda günlük AL−ALMA 2024 +1,2, 2025 0,0, 2026 +0,5 (karışık).
+- **Karar: motorda değişiklik yok** (yeni kural bağlanmadı; mevcut kural sınandı). Öneri: ABD'de bu AL/ALMA etiketi "al sinyali" gibi sunulmamalı
+  (tf_an.py belgesi zaten "sınanmış getiri beklentisi değildir" diyor; arayüzde de bu açık olmalı). BIST'te etiket korunabilir.
+  ABD için daha iyi bir hisse kararı ayrı bir hipotez olarak bekleyen işlere eklendi.
+
+## Bekleyen işler
+- ABD öneri (onay bekliyor): piyasa dip/tepe uyarısına 200 günlük ortalama filtresi eklemek (tepe: kapanış SMA200'ün altında; dip: SMA200'ün %2-3 üstüne dönüş).
+- BIST: bist_kod sinyalleri + anahtar politikasını ileriye dönük kayıtla izlemek; TL faizli çerçeve; hisse düzeyi (sektör/XU030) testleri.
+- Hisse tepe bulgusu (RSI2>70 & SMA200 altı) S&P 500 geniş evreninde, hayatta kalma yanlılığı olmadan doğrulanmalı.
+- Gece görevi: her gece tek hipotez seç, test et, sonucu bu dosyaya ekle. Kurulumu veri yolu netleşince.
+- Sıradaki hipotezler: ((0) seçici kredi tetiği 14 Ara: sınırda; (1) tf_an kararı 15 Ara: BIST'te çalışıyor, ABD'de öngörü yok) (1b) ABD hisse kararı için alternatif (göreli güç / SMA200 tabanlı) puan, (2) wl_analyze sınıflarının (SWING LONG, ALIM BÖLGESİNDE,
+  TEKNİK OLUMLU, İZLE, ZAYIF/BEKLE) sonraki 20/60 gün getirisi, (3) yeni formasyon.py'deki ikili dip ve TOBO (kol/koordinator dalında).
+
+## Diğer kollara notlar
+- **Motor-ABD / Koordinatör (13 Ara):** erdem'in "direk entegre edilsin" talimatıyla `engine/yon.py` (piyasa pozisyon bloğu ve dönüş sözlüğü) bu dalda değiştirildi,
+  `engine/buyume_trend.py` eklendi. run_all.sh değişmedi (yon.py modülü kendisi çağırır). Gereken paketler: yfinance, pandas, numpy, requests (Actions'ta var).
+  dt_durum.json'a yeni anahtar `^GSPC_onceki` eklenir. Birleştirirken yon.py'de çakışma olursa bu bloğu koruyun. APPV/sw.js değişmedi (arayüz dokunulmadı).
+- Koordinatör: `engine/algoritma/` yalnız araştırma kodudur, run_all.sh'e eklenmemeli. `engine/algoritma/veri/` ve `sonuclar/*_sentetik_*` .gitignore'da.
+- **Motor ABD / Tasarım (15 Ara):** ABD hisse sayfasındaki günlük/haftalık AL/BEKLE/ALMA kararı (tf_an.py) 2003-2026'da sonraki getiriyi ayrıştırmıyor
+  (AL, ALMA'dan iyi değil). BIST'te ayrıştırıyor (AL−ALMA iki yarıda da +1…+2 puan/20 gün). Motor değiştirilmedi; ABD'de etiketin "al sinyali" gibi sunulmaması önerilir. Ayrıntı: yukarıdaki 15 Ara bölümü.
+- Motor kolları: dt_poz.py, bist_kod/sonuclar/oos_*.csv ve wl_list.py okunuyor; bunların biçimi değişirse bu nota yazın.
+## Gece 16 Ara (15 Ara gecesi): dönüş hızlandırma — REDDEDİLDİ, motora girmedi (`algoritma/donus.py`, `sonuclar/donus_*.csv`)
+- İzleme: KÖTÜLEŞME yok (veri 15 Ara, işsizlik FRED kapalı → önbellek). ABD durum İÇERİDE KAL. 3y Sharpe kural 0,72 / al-tut 0,88 (eşik 0,20, fark 0,16).
+  BIST 3y Sharpe bist_kod+anahtar −0,35 / al-tut −0,20 (fark 0,16, eşiğe yakın; izlenecek).
+- Hipotez: çıkış döneminde fiyat SMA k üstüne çıkıp dönem dibinden ≥x yükselince erken yeniden gir (1990-92 / 2020 geç dönüş). 2 taban (v1, v2) × k{20,50,100,150} × x{0..20%}.
+  1963-2000 ile seçilen: iki tabanda da k=150 x=10. Aile topluluğu da raporlandı.
+| S&P 500 (yıllık / düşüş / Sharpe) | 1990-2000 | 2001-13 | 2014-26 | 2001-26 |
+|---|---|---|---|---|
+| v1 etkin | %11,4 / −19 / 0,83 | %7,3 / −21 / 0,61 | %9,1 / −34 / 0,60 | %8,2 / −34 / 0,60 |
+| v1 + dönüş k150 x10 | %11,5 / −19 / 0,84 | %7,3 / −22 / 0,60 | %9,1 / −34 / 0,60 | %8,2 / −34 / 0,60 |
+| v1 + topluluk | %11,4 | %7,1 / −27 / 0,57 | %9,2 / 0,61 | %8,2 / −34 / 0,59 |
+| v2 + dönüş k150 x10 | %11,4 / 0,81 | %6,7 / −29 / 0,52 (v2 0,51) | %10,5 / 0,67 (aynı) | %8,6 / −34 / 0,60 |
+- S&P'de 2001-13 Sharpe düşük, düşüş büyük → "açıkça geçer" şartı yok. Nasdaq/Russell'da +0,3-0,8 puan, Dow'da ~aynı. Hızlı k (20/50) 2001-13'te
+  düşüşü −40'a çıkarıyor (2008 ayı piyasası rallilerinde yeniden giriş). 1990-92 geç dönüşü bu yolla düzelmiyor (+0,1 puan). Fikir kapandı.
+
+
+## Gece 16 Ara (15 Ara gecesi): fiyat tabanlı dönüş hızlandırma — REDDEDİLDİ (`donus.py`, `sonuclar/donus_*.csv`)
+- Çıkışta fiyat SMA k üstü + dipten ≥x yükselişte erken giriş. Seçilen k150 x10: S&P 2001-13 Sharpe/düşüş kötüleşti, 1990-92'yi düzeltmedi. Ayrıntı arşivde/CSV'de.
+
+## Gece 17 Ara (16 Ara gecesi): işsizlik dönüşüyle erken yeniden giriş — SINIRDA, motora girmedi (`issdonus.py`, `sonuclar/issdonus_*.csv`)
+- İzleme (veri 16 Ara, işsizlik FRED kapalı → önbellek, son değer Kas 2026): KÖTÜLEŞME yok, ABD İÇERİDE KAL. 3y Sharpe kural 0,75 / al-tut 0,91 (fark 0,16);
+  BIST bist_kod+anahtar −0,35 / al-tut −0,23 (fark 0,12, dünkü 0,16'dan iyi).
+- Hipotez: işsizlik tepe yapıp düşmeye başlayınca "kötü" koşulu biter (ortalamanın altına inmeyi beklemez). 2 taban × 12 aday
+  (son 6/12 ay tepesinden d{0,2 0,3 0,5} aşağı; 3/6 ay öncesinden d{0 0,2 0,3} aşağı). Seçim 1963-2000 ile; aile topluluğu raporlandı.
+| S&P 500 (yıllık / düşüş / Sharpe) | 1990-2000 | 2001-13 | 2014-26 | son 3y | 2001-26 |
+|---|---|---|---|---|---|
+| v1 etkin | %11,4 / 0,83 | %7,3 / −21 / 0,61 | %9,2 / 0,61 | %9,7 / 0,75 | %8,3 / −34 / 0,61 |
+| v1 + seçilen (3 ay öncesinden düşük) | %11,7 / 0,85 | %6,7 / −30 / 0,54 | %10,0 / 0,64 | %13,0 / 0,87 | %8,3 / −34 / 0,59 |
+| v1 + topluluk | %11,5 / 0,84 | %7,5 / −21 / 0,62 | %9,4 / 0,61 | %10,2 / 0,77 | %8,4 / −34 / 0,61 |
+| v2 (kapalı) | %11,3 / 0,81 | %6,5 / −28 / 0,51 | %10,6 / 0,67 | %14,5 / 0,95 | %8,5 / −34 / 0,60 |
+| v2 + seçilen (12 ay tepesinden 0,2 aşağı) | %11,5 / 0,82 | %6,9 / −27 / 0,53 | %10,7 / 0,67 | %14,5 / 0,95 | %8,8 / −34 / 0,61 |
+- v1'de seçilen aday 2001-13'te açıkça kötü (2008 öncesi/sırasında erken giriş, düşüş −21 → −30) → red. Etkin kural değişmedi.
+- v2'de seçilen aday her dönemde eşit ya da biraz iyi, Dow/Russell/Nasdaq'ta da Sharpe +0,01-0,04 (Nasdaq 2001-13 düşüş 1 puan kötü).
+  AMA fark neredeyse tamamen tek olaydan (2002, 43 gün); d=0,3'te etki sıfır (parametreye kırılgan); 1990-92'de yalnız 11 gün erken. Sınırda: motora girmez.
+  v2 için erdem karar verirse bu ek ayrıca sorulmaz, v2 tek başına sunulur. 1990-92 geç dönüşü işsizlikle de düzelmiyor; bu iki yol kapandı.
+
+
+
+## Gece 18 Ara (17 Ara gecesi): seçici kredi tetiği v1 ve v2 tabanında — SINIRDA/RED, motora girmedi (`kredi_v2.py`, `sonuclar/kredi_v2_ozet.csv`)
+- İzleme (veri 17 Ara; işsizlik FRED 403 → önbellek, son değer Kas 2026; BAA10Y önbellekte 10 Ara'ya kadar): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+  3y Sharpe kural 0,82 / al-tut 0,97 (fark 0,15); BIST −0,40 / al-tut −0,25 (fark 0,15, eşik 0,20; dün 0,12 → biraz kötüleşti, izleniyor). 1y: kural %3,7 vs al-tut %5,8.
+- Hipotez: BAA10Y 20 günde ≥%30 sıçrar + fiyat SMA200'ün %5 altı → ani çıkış (14 Ara merkez değerleri, ayar yok; 27 adaylık aile topluluğu şans ölçüsü).
+| S&P 500 (yıllık / düşüş / Sharpe) | 1990-2000 | 2001-13 | 2014-26 | 2001-26 |
+|---|---|---|---|---|
+| v1 etkin | %11,4 / −19 / 0,83 | %7,3 / −21 / 0,61 | %9,5 / −34 / 0,62 | %8,4 / −34 / 0,61 |
+| v1 + kredi | %10,9 / −19 / 0,80 | aynı | %9,2 / −25 / 0,66 | %8,3 / −25 / 0,63 |
+| v2 (kapalı) | %11,3 / −19 / 0,81 | %6,5 / −28 / 0,51 | %10,9 / −34 / 0,69 | %8,7 / −34 / 0,61 |
+| v2 + kredi | %10,8 / −19 / 0,78 | aynı | %10,6 / −25 / 0,72 | %8,5 / −28 / 0,62 |
+- Tetik 2001-13'te hiç fark yaratmıyor (2008'i işsizlik zaten yakalıyor); 2014-26 kazancının tamamı tek olay (2020: düşüş −34 → −22, ama 2020 getirisi %11,5 → %7,9).
+  1990-2000'de Sharpe −0,03 (yanlış çıkışlar). Nasdaq'ta 2001-26 Sharpe düşüyor (0,63 → 0,61), Dow/Russell'da düşüş azalıyor. Topluluk merkezden kötü.
+  → "her yarıda Sharpe yüksek" şartı yok. 14 Ara sonucu v2'de de aynı. 2020 tipi çöküş maddesi kapandı (tek olaya dayalı, getiri bedeli var).
+
+## Gece 19 Ara (18 Ara gecesi): ABD hisse kararı için fiyat tabanlı alternatif puan — RED, motora girmedi (`rs_puan.py`, `sonuclar/rs_puan_*`)
+- İzleme (veri 18 Ara kapanışı; işsizlik FRED 403 → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+  3y Sharpe kural 0,84 / al-tut 0,99 (fark 0,15); 1y %6,5 vs %8,6. BIST −0,35 / al-tut −0,23 (fark 0,12, dünkü 0,15'ten iyi; eşik 0,20).
+- Hipotez (1b): tf_an yerine göreli güç / SMA200 / 52h zirve tabanlı puan. 9 aday (12-1 ay, 6 ay, 3 ay getiri, SMA200 uzaklığı, 52h zirveye yakınlık,
+  kaba trend, 1 ay tersine dönüş, düşük oynaklık, birleşik), tf_an ile aynı evren (ABD 274, BIST 275), aynı paylar (üst %33,5 AL, alt %17,7 ALMA), 10 günde bir.
+| AL−ALMA, 20 iş günü endekse göre fazla getiri (puan) | ABD 2003-13 | ABD 2014-26 | BIST 2011-18 | BIST 2019-26 |
+|---|---|---|---|---|
+| tf_an (mevcut) | −0,56 | −0,30 | +1,05 | +1,92 |
+| 1. yarıya göre seçilen (ABD: 1 ay ters, BIST: kaba trend) | +0,08 | −0,33 | +1,70 | +1,21 |
+| 6 ay getiri / SMA200 uzaklığı | −0,44 / −0,48 | −0,06 / −0,07 | +0,97 / +0,93 | +1,84 / +2,09 |
+| Aile ortalaması (9 aday) | −0,54 | −0,51 | +0,69 | +1,23 |
+- **ABD: hiçbir fiyat puanı çalışmıyor** (9 adayın 8'i iki yarıda da eksi; sıra korelasyonu ≈0). 2020-26'da momentum adayları yıllık +0,0..+0,2 (gürültü).
+  Neden büyük olasılıkla evren: bugünün listesi, batan şirketler yok → kaybedenler toparlanmış görünür (momentumun aleyhine). Bu veriyle ABD hisse puanı ölçülemez;
+  önce batan şirketleri içeren veri gerekli (Algoritma sınama kolu da aynı sonuca vardı: Norgate/Sharadar önerisi).
+- **BIST: momentum çalışıyor ama tf_an'ı geçmiyor** (seçilen aday 2. yarıda +1,21 < tf_an +1,92; SMA200 uzaklığı +2,09 ama 1. yarıda +0,93 < +1,05). Değişiklik yok.
+- Karar: motor değişmedi. ABD'de tf_an etiketi hâlâ "sınanmamış" sunulmalı (15 Ara notu geçerli).
+

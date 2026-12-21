@@ -1,0 +1,9 @@
+Adaylar (20.000 tekrar, p=(k+1)/(n+1)): 60 karşılaştırma; ham p<0,05 4, Holm p<0,05 2
+varlik  tip  h             aday   fark        p  p_holm
+   SPY  dip  5       A4_sikisma 0.0022 0.000050   0.003
+   SPY  dip 20       A4_sikisma 0.0061 0.000050   0.003
+   QQQ tepe 20  A3_vade_duzelme 0.0111 0.028449   1.000
+   QQQ tepe  5 A2_bakir_altin60 0.0246 0.037148   1.000
+   SPY tepe  5  A3_vade_duzelme 0.0134 0.052900   1.000
+   QQQ tepe 20 A2_bakir_altin60 0.0274 0.068197   1.000
+Sınıflama (1.000 tekrar, düzeltilmiş p): Holm p<0,05 0, en küçük Holm p 0.432

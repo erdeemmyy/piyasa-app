@@ -28,6 +28,8 @@ TEK=(os.environ.get('TAKIP_KURAL')=='tek') or not os.environ.get('TAKIP_DOSYA') 
 SURE={w:TUTMA[w] for w in ('haftalik','aylik')}   # işlem günü. ABD 'gunluk' (kısa vade, günlük mum, 10 gün) 15 Ara'da 'haftalik' adına taşındı (kullanıcı: Günlük bölümü kapansın)
 BOZULMA=not TEK
 KAPALI_NOT='tetik SPY 200 ve 50 günlük ortalamasının altındayken geldi: AL verilmedi (bekleyen kayıt kapandı)'
+DUZELT={('haftalik','QQQ','LONG','2026-12-18')}   # 20 Ara erdem kararı: makro kaynağın kural dışı AL'ı (hacimsiz, SPY<200&<50g) bir kez kapatılır; AL Cmt verildi, o günden beri işlem olmadı → giriş fiyatından, 0R
+DUZELT_NOT='kural düzeltmesi (20 Ara): bu kurulum hacimli kırılım ve SPY 50 kuralının dışındaydı; işlem görmeden giriş fiyatından kapatıldı'
 MAKRO=('QQQ','SPY','GLD','SLV','BTC-USD')
 def _kapali():
     """ABD defterinde bugünkü SPY durumu 'kapali' mı (abd_liste.kirilim_isaretle yazar). BIST/kripto defterinde hep False."""
@@ -181,10 +183,12 @@ def guncelle(TR, D, CUT, RES=None):
     KAP=_kapali()
     for k in kay:
         if k.get('arsiv'): continue
-        if k['t'] in D and not k.get('kilit'):
+        if not k.get('kilit') and (k['w'],k['t'],k['side'],k.get('sinyal')) in DUZELT:
+            k.update(durum='bozuldu',neden=DUZELT_NOT,h1=False,cikis=k.get('giris'),cikis_t=CUT,R=0.0 if k.get('giris') is not None else None,anlik=None)
+        elif k['t'] in D and not k.get('kilit'):
             try:
                 once=k.get('durum'); degerlendir(k,D[k['t']],CUT); r=RES.get(k['t'])
-                if KAP and once=='bekliyor' and k['durum'] not in ('bekliyor',)+BITTI and k['side']=='LONG' and _hisse(k):   # 19 Ara: İZLEME kuralıyla çelişen AL (ve bildirimi) çıkmasın
+                if KAP and once=='bekliyor' and k['durum'] not in ('bekliyor',)+BITTI and k['side']=='LONG' and (_hisse(k) or k.get('src')=='makro' or k['t'] in MAKRO):   # 20 Ara: makro da   # 19 Ara: İZLEME kuralıyla çelişen AL (ve bildirimi) çıkmasın
                     k.update(durum='iptal',neden=KAPALI_NOT,giris=None,giris_t=None,h1=False,cikis=None,cikis_t=CUT,R=None,anlik=None)
                 if BOZULMA and k['durum'] not in BITTI and r:
                     L=k['side']=='LONG'; ned=None; s50=r.get('s50')
@@ -198,7 +202,9 @@ def guncelle(TR, D, CUT, RES=None):
                         k.update(durum='bozuldu',neden=ned,cikis_t=CUT)
             except Exception as e: print('takip hatası',type(e).__name__)
         if k.get('durum') in BITTI and not k.get('kilit'): k['kilit']=True; k['bitti_t']=CUT
-        d_=k.get('durum'); k['yeni_tetik']=bool(k.get('giris_t') and k['giris_t']==k.get('son_t') and d_ not in BITTI)
+        d_=k.get('durum'); tt=bool(k.get('giris_t') and k['giris_t']==k.get('son_t') and d_ not in BITTI)
+        if tt and not k.get('tetik_cut'): k['tetik_cut']=k['acildi'] if k['giris_t']<k.get('acildi','') and k.get('yeni_tetik') else CUT   # 20 Ara: tetiğin ilk görüldüğü analiz günü (eski kayıtta açılış günü)
+        k['yeni_tetik']=tt and k.get('tetik_cut')==CUT   # 20 Ara: hafta sonu/tatilde yeni mum gelmeden AL ve bildirim tekrarlanmaz; ertesi analiz günü TUT
         k['tavsiye']='KAPANDI' if d_ in BITTI else 'BEKLE' if d_=='bekliyor' else 'AL' if k['yeni_tetik'] else 'TUT'
         k['guncellendi']=bool(k.get('devam_t') and k['devam_t']==k.get('son_t') and d_=='devam')   # bildirim: hedef aşıldı, stop yükseltildi
         if CUT>(k.get('bitis3') or k.get('bitis2') or k['bitis']) or (k.get('bitti_t') and CUT>k['bitti_t']): k['arsiv']=True

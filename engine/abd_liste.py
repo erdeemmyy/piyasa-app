@@ -277,8 +277,9 @@ def kirilim_mi(s_):
     if s_.get('formasyon') or s_.get('type')=='Formasyon kırılımı': return True
     return s_.get('type') in KIRILIM_TIP and 'hacimli' in (s_.get('why') or '') and not s_.get('pending')
 SON_DURUM=None
+KURAL_SRC=('izleme','tarama','makro')   # kırılım ve SPY 50 kuralının uygulandığı kaynaklar. Makro ayrıca sınanmadı; kuralsız AL vermemesi için hisseyle aynı (Motor-ABD 20 Ara)
 def kirilim_isaretle(TR,rej):
-    """2 hafta ve 2 ay listelerinde (yalnız hisse kaynakları) kırılım olmayan LONG kurulumları İZLEME yapar; risk oranını yazar.
+    """2 hafta ve 2 ay listelerinde (hisse ve makro kaynakları; kaldıraçlı ETF ayrı kurallı) kırılım olmayan LONG kurulumları İZLEME yapar; risk oranını yazar.
     SPY 200 altında: SPY 50 günlüğün altındaysa hisse AL'ları İZLEME (SPY50_IZLEME_NOT); üstündeyse 2 aylıkta yarım risk. odak_isaretle'den ÖNCE çağrılır."""
     global SON_DURUM
     d=spy_alti_durum(rej); SON_DURUM=d                     # takip.py okur: 'kapali'da bekleyen hisse kaydı tetiklenirse AL verilmez
@@ -287,6 +288,6 @@ def kirilim_isaretle(TR,rej):
             for s_ in L:
                 if s_.get('side')!='LONG': continue
                 yar=(d=='acik' and w=='aylik'); s_['risk_orani']=(RISK_YARIM if yar else RISK_ORANI)[w]; s_['yarim_risk']=yar
-                if s_.get('src') not in ('izleme','tarama'): continue
+                if s_.get('src') not in KURAL_SRC: continue   # 20 Ara: makro (QQQ, SPY, GLD, SLV, BTC) de aynı kurala tabi (canlı 231 çelişkisi: kapali'da QQQ AL)
                 if not kirilim_mi(s_): s_['izleme']=True; s_['izleme_neden']=izleme_nedeni(s_)
                 elif d=='kapali': s_['izleme']=True; s_['izleme_neden']=SPY50_IZLEME_NOT

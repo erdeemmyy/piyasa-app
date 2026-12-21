@@ -1,0 +1,37 @@
+A1 seans 6525 (2001-01-02…2026-12-11); politika_iz == dt_poz.politika: True
+A2 tepe (risk uyarısı) günü 969; bunların w=1 olanı 45; dip koşulu doğru gün payı %85.15
+A2b uyarı etkin (son K=10 günde tepe) gün 1133
+A3 dönüş teyidinin tavanı kaldırdığı gün (uyarı etkinken w=1'e dönüş) 117; ekranda 'dip_al' kodlu gün payı %28.4, 'donus' %57.5
+A1b SPY sınaması (10 bp, nakit 0): %9.89 / %-33.72 / Sharpe 0.71  (denetçi: %9,88 / −%33,72)
+A4 canlı yol (iş günü sayacı) ile sınama yolu farklı ağırlık verdiği gün 3 / 6525; bu günlerde ortalama |fark| 0.250
+A4b canlı yolla sınama: %9.89 / %-33.72 / 0.71
+A5 GSPC sinyali + SPY işlem, 10 bp: %10.01 / %-33.72 / 0.72   (al-tut SPY %8.62 / %-55.19 / 0.53)
+A5 GSPC sinyali + SPY işlem, 30 bp: %9.68 / %-33.72 / 0.70   (al-tut SPY %8.62 / %-55.19 / 0.53)
+A5b 2001-02 dot-com: kural %-13.8, al-tut %-33.3, fark +19.4 puan
+A5b 2007-09 kriz: kural %-14.5, al-tut %-37.2, fark +22.6 puan
+A5b 2011 borç: kural %-3.8, al-tut %-3.8, fark +0.0 puan
+A5b 2015-16: kural %-0.8, al-tut %-0.8, fark +0.0 puan
+A5b 2018 Q4: kural %-2.4, al-tut %-1.8, fark -0.6 puan
+A5b 2020 Covid: kural %+1.2, al-tut %+4.8, fark -3.6 puan
+A5b 2022: kural %-18.2, al-tut %-18.2, fark +0.0 puan
+A5b 2025 Nisan: kural %-5.3, al-tut %+4.0, fark -9.3 puan
+A5c kriz dışı günler: kural yıllık %18.43, al-tut %19.07
+A6 GSPC %10 ZigZag tepesi 22: tepeden önceki 20 seansta uyarı 8, yalnız sonraki 20 seansta (teyit) 2, hiç (±20) 12
+B bant+RSI (SPY, 10 bp): %9.29 / %-28.67 / 0.74
+   2001-2014: aday %7.80/%-22.0/0.71  mevcut %8.49/%-23.3/0.70
+   2014-2026: aday %10.81/%-28.7/0.78  mevcut %11.31/%-33.7/0.73
+B bant (RSI'sız) (SPY, 10 bp): %9.11 / %-23.45 / 0.76
+   2001-2014: aday %7.73/%-22.0/0.71  mevcut %8.49/%-23.3/0.70
+   2014-2026: aday %10.51/%-23.4/0.80  mevcut %11.31/%-33.7/0.73
+C odip20: CSV 3847 satır 2011-12-02…2026-12-11, eşik sonrası gün 3347, sinyal (esik_genisleyen) 126, (algoritma kolu tabanı) 126; dt_piyasa.csv gbm 105; p eşsiz değer 2368, bist_dt.py canlı eşik (tüm örnek %95) 0.7046
+C tepe: CSV 3847 satır 2011-12-02…2026-12-11, eşik sonrası gün 3347, sinyal (esik_genisleyen) 192, (algoritma kolu tabanı) 192; dt_piyasa.csv gbm 305; p eşsiz değer 1617, bist_dt.py canlı eşik (tüm örnek %95) 0.6506
+C2 yeniden üretim (aynı kod, veri 2026-12-18'e kadar, bist_yeniden.py): OOS 2010-01-01'den 4352 satır, 500 gözlem ısınma sonrası 3852; sinyal odip20 110, tepe 306.
+C2 ortak 3847 günde CSV p ile yeniden üretilen p: korelasyon odip20 0.999, tepe 1.000; ort |Δp| 0.0018 / 0.0000
+C2 SONUÇ: oos_*.csv zaten ısınma sonrası kısım. CSV'ye ikinci kez 500 gün ısınma uygulamak eşik havuzunu kaydırıyor → 126/192 (yanlış). Doğrusu 105/305 (dt_piyasa.csv). Algoritma kolunun eski tara.bist_taban'ı da aynı hatayı yapıyordu.
+C3 etki (BIST endeksi, USD, 2012+), doğru sinyal 106/301 vs eski 126/188:
+   motor_piyasa eski %-1.88 → doğru %-2.31 / %-74.9 / 0.05 (y1 -6.16, y2 1.25)
+   anahtar0 eski %3.30 / %-62.7 / 0.26 → doğru %-0.01 / %-67.9 / 0.11 (y1 -8.68, y2 8.38)
+   al-tut %-1.60 / %-75.6 / 0.09 (y1 -6.05, y2 2.52)
+   → eski "bist_kod + anahtar" ipucu (%3,3) doğru sinyalle kayboluyor.
+D UNRATE ilk yayın (ALFRED vintage) sınanamadı: FRED bu ortamda 403.
+Hiçbir kural değiştirilmedi.
