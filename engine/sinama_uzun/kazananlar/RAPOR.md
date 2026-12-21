@@ -50,11 +50,27 @@ SPY 14,3 / −23. Ön kayıt ölçütünün (t ≥ 2,6 dahil) tamamını geçen 
 ## Borsadan çıkanlar
 36 ayda kaybolan: bütün şirketlerde %16 (13 satın alma, 1,7 iflas), D7 benzerinde %25 (20 satın alma, 2,6 iflas, 3 diğer). Fiyat yerine halka açık değer kullanıldığı için D7 eşleşmesi yaklaşıktır. Satın alma 1,2 / iflas 0 / diğer 0,5 varsayımıyla ortalama kat D7 1,65 → 1,43, evren 1,43 → 1,34. 5 kat oranı alt sınırı: D7 %2,3, evren %0,9. Yani üstünlüğün yarıdan fazlası hayatta kalma yanlılığı olabilir.
 
+## İçeriden alım (Form 4, SEC toplu veri; tanım sonuçtan önce sabitlendi)
+I1: son 6 ayda ≥2 yönetici/yönetim kurulu üyesi, toplam ≥100 bin $ (kod P, başvuru tarihi ≤ t).
+| Grup | Hisse-ay / şirket | 5 kat | 3 kat | Yarıya | Medyan | Ort. | Aynı oynaklık | Fark %95 |
+|---|---|---|---|---|---|---|---|---|
+| I1 tek başına | 14.033 / 1.175 | 2,7 | 8,1 | 15,6 | 1,20 | 1,51 | 1,46 | −0,03; 0,13 |
+| CEO/CFO alımı | 8.868 / 870 | 2,6 | 7,7 | 17,6 | 1,16 | 1,47 | 1,46 | −0,09; 0,12 |
+| D7 + I1 | 424 / 136 | 7,3 | 20,1 | 19,3 | 1,11 | 1,91 | 1,55 | 0,00; 0,75 |
+| D7, alım yok | 2.130 / 456 | 4,3 | 12,5 | 19,8 | 1,09 | 1,60 | 1,44 | 0,00; 0,32 |
+| fs2 ≥ 80 + I1 | 908 / 205 | 6,0 | 15,2 | 16,2 | 1,28 | 1,81 | 1,45 | 0,06; 0,67 |
+| fs2 ≥ 80, alım yok | 7.263 / 648 | 1,6 | 6,3 | 10,4 | 1,26 | 1,48 | 1,41 | 0,00; 0,15 |
+- D7 + I1, dört alt dönem: 1,24 / 1,02 / 1,40 / 1,19; taze 24 ay 1,77'ye 1,55, taze 12 ay 1,42'ye 1,37. fs2+I1: 1,06 / 0,95 / 1,26 / 1,41; taze 1,90'a 1,49 ve 1,46'ya 1,34.
+- Aynı kuraldan rastgele aynı sayıda seçime göre yüzdelik: D7 98,9, fs2 100 (şirket tekrarı düzeltilmedi, iyimser).
+- En iyi 10 şirket çıkınca 1,36'ya 1,54 ve 1,40'a 1,44. 36 ay portföy: 14,4 / −55 ve 11,8 / −59 (SPY 13,9 / −23; t 0,8 ve 0,3).
+- Tek başına içeriden alım 2023 sonrası başlangıçlarda benzerlerinin gerisinde (1,28'e 1,39; 1,21'e 1,28).
+- Güncel liste: guncel_iceriden.csv (49 hissede 2 Form 4 / şirket okunamadı).
+
 ## Örnek hisseler
 D7 ve K5, erdem'in saydığı 8 hissenin **hiçbirini** hiçbir ay seçmedi: PLTR ve RKLB satışa göre pahalıydı, MU'nun satışı düşüyordu, SNDK/NBIS/IREN'in geçmişi yeni ya da eksikti, AAPL/AMD ölçütlere girmedi. Yakaladıkları: ASTS, CVNA, VRT, TSLA (2019), ATRO, POWL, HIMS, MOD, FSLR, NFLX (2012).
 
 ## Kendi ek fikirlerimiz (sınanmadı)
-1. İçeriden alım (Form 4) ve fon girişi: SEC toplu verisi (www.sec.gov) gerekiyor.
+1. Fon girişi (13F): SEC toplu verisiyle.
 2. Döngü dönüşü için stok/satış ve ürün fiyatı (MU, SNDK tipi); K3 yalnız satış ivmesiyle bunu yakalayamadı.
 3. Bölünme/ayrılma ve yeniden listeleme (SNDK, NBIS): Form 10-12B listesiyle ayrı olay sınaması.
 4. Sipariş defteri (RPO) büyümesi: 2018 sonrası var, kapsama düşük.
