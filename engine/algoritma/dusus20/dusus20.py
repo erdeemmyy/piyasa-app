@@ -94,7 +94,7 @@ def kalibrasyon(F, P, ad, a="2000-01-01"):
 
 
 def olay_sayisi(F, a, b):
-    """Bağımsız olay: olayın başladığı gün (önceki gün olay değilken)."""
+    """Olay başlangıcı sayısı: önceki gün olay değilken olay olan gün. Pencereler örtüşür; bağımsızlık iddiası yok."""
     y = F.y[(F.index >= a) & (F.index <= b)].dropna(); return int(((y == 1) & (y.shift(1) != 1)).sum())
 
 
@@ -105,11 +105,17 @@ def main():
         bilinen = F.y.dropna().index[-1]
         P_(f"\n######## {seri} · {F.index[0].date()}…{F.index[-1].date()} · sonucu bilinen son gün {bilinen.date()} · olay: 20 seansta kapanış ≤ %95")
         P = pd.DataFrame({ad: ileri(F, kol) for ad, kol in {**MODELLER, **ADAY}.items()})
-        for dad, a, b in DONEM: P_(f"  {dad}: olay günü payı {F.y[(F.index>=a)&(F.index<=b)].mean():.3f}, bağımsız olay (başlangıç) {olay_sayisi(F, a, b)}")
+        for dad, a, b in DONEM: P_(f"  {dad}: olay günü payı {F.y[(F.index>=a)&(F.index<=b)].mean():.3f}, olay başlangıcı sayısı {olay_sayisi(F, a, b)}")
         P_("\nANA KARŞILAŞTIRMA (ön kayıtlı). dBrier_x1e4 = (Brier_VIX − Brier_model)×10⁴, + = model VIX'ten iyi; ci = blok bootstrap %95 (60 seans, 5000)")
         T = degerlendir(F, P, list(MODELLER)); P_(T.to_string(index=False))
         m2020 = ~((F.index >= "2020-01-01") & (F.index <= "2020-12-31"))
-        P_("\n2020 HARİÇ"); P_(degerlendir(F, P, list(MODELLER), m2020).to_string(index=False))
+        P_("\n2020 HARİÇ (ön kayıtlı tanım: tahmin günü 2020'de olanlar dışarıda)"); P_(degerlendir(F, P, list(MODELLER), m2020).to_string(index=False))
+        # Duyarlılık (denetim #21): hedef penceresi 2020'ye değen günler de dışarıda (t ≤ 2020-12-31 ve t+20 ≥ 2020-01-01)
+        m2020p = ~((F.index <= "2020-12-31") & (F.bit >= pd.Timestamp("2020-01-01"))).values
+        T3 = degerlendir(F, P, list(MODELLER), m2020p)
+        P_("\n2020 HARİÇ · PENCERE DAHİL (duyarlılık; t+1…t+20 2020'ye değen günler de dışarıda)"); P_(T3.to_string(index=False))
+        t3 = T3[(T3.model == "M_ANA") & (T3.donem == "2000-2026")].iloc[0]
+        P_(f"  c ölçütü pencere tanımıyla: BSS {t3.bss_vix} → {'tutar' if t3.bss_vix > 0 else 'tutmaz'}")
         a = T[(T.model == "M_ANA")]; t0 = a[a.donem == "2000-2026"].iloc[0]
         T2 = degerlendir(F, P, list(MODELLER), m2020); t2 = T2[(T2.model == "M_ANA") & (T2.donem == "2000-2026")].iloc[0]
         kosul = dict(a_aralik_0_disinda=bool(t0.ci_alt > 0), b_alt_donemlerin_hepsinde_iyi=bool((a[a.donem != "2000-2026"].dBrier_x1e4 > 0).all()),

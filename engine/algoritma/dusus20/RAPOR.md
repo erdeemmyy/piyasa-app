@@ -13,7 +13,7 @@ Yalnız araştırma; canlıya bağlanmadı. Ön kayıt: `PLAN.md` (7d5ebb5, sın
 
 ## Sonuç: ön kayıtlı karar **VIX'TEN İYİ SAYILMAZ** (^GSPC ve SPY)
 
-| Seri | Dönem | Olay günü payı | Bağımsız olay | Brier VIX | Brier ANA | ΔBrier×10⁴ | %95 aralık |
+| Seri | Dönem | Olay günü payı | Olay başlangıcı sayısı* | Brier VIX | Brier ANA | ΔBrier×10⁴ | %95 aralık |
 |---|---|---|---|---|---|---|---|
 | ^GSPC | 2000-2026 | 0,184 | 169 | 0,1433 | 0,1428 | +4,8 | −11,0 … +20,4 |
 | ^GSPC | 2000-2007 | 0,203 | 56 | 0,1572 | 0,1586 | **−14,3** | −48,5 … +14,8 |
@@ -26,9 +26,19 @@ Yalnız araştırma; canlıya bağlanmadı. Ön kayıt: `PLAN.md` (7d5ebb5, sın
 | SPY | 2017-2026 | 0,167 | 51 | 0,1380 | 0,1365 | +15,7 | −6,9 … +39,1 |
 | SPY | 2000-2026, 2020 hariç | 0,185 | – | 0,1424 | 0,1421 | +2,7 (BSS 0,002) | −15,4 … +24,6 |
 
+*Olay başlangıcı = önceki gün olay değilken olay olan gün. 20 günlük pencereler örtüştüğü için bu sayı bağımsız olay sayısı değildir.
+
 Ölçütler: a = tutmadı (aralık 0'ı içeriyor), b = tutmadı (2000-07 kötü), c = tuttu. Kazanç Brier'in ~%0,3'ü; ölçüm belirsizliğinin içinde.
 
 M_RV20 (yalnız gerçekleşen oynaklık) de VIX'ten ayrılmıyor: ^GSPC +4,8 (−27,2 … +32,7), SPY +2,3 (−29,1 … +28,6).
+
+### 2020 hariç duyarlılığı (denetim)
+Ön kayıtlı tanım yalnız tahmin günü 2020'de olanları dışarıda bırakıyordu. 2019 sonundaki 20 günün hedef penceresi 2020'ye taşıyor. Pencereyi de dışlayınca (t ≤ 2020-12-31 ve t+20 ≥ 2020-01-01):
+| Seri | 2000-2026 ΔBrier×10⁴ (aralık) | BSS | 2017-2026 |
+|---|---|---|---|
+| ^GSPC | +5,8 (−9,9 … +21,4) | 0,004 | +16,1 (−4,1 … +36,1) |
+| SPY | +2,7 (−15,9 … +24,9) | 0,002 | +17,0 (−3,6 … +38,2) |
+Eklenen 20 günde olay yok; sonuç ve c ölçütü değişmedi.
 
 ## Kalibrasyon (2000-, 10 dilim, ^GSPC; SPY aynı biçim)
 | Dilim | VIX tahmin / gözlenen | RV20 | ANA |
@@ -61,6 +71,23 @@ Denenmemiş fikir: kalibrasyon bozukluğu için doğrusal olmayan bağlantı (VI
 
 ## İşlem benzetimi
 Yapılmadı. Ön kayıtlı tahmin sınaması geçilmediği için, aynı sinyalle 500 $/yıl SPY benzetimi sonuca yeni bilgi katmaz; şans payını büyütür. İstenirse A6 için ayrı ön kayıtla yapılabilir.
+
+## ChatGPT risk21b / risk21c bağımsız tekrarı (denetim, dal deney/chatgpt-spy-500 6a8e83c, veri 87303024)
+- Rakamlar aynen çıktı: risk21b VIX 0,116518, 200g etkileşim 0,115179 (spline 0,118146, ağaçlar 0,118306); risk21c üç bölge 0,116905; 500 $ 2914,44 / 1885,33 / 2001,07. risk21b matplotlib olmadan çizim satırları çıkarılarak çalıştırıldı (hesap aynı).
+- Etiket kesimi doğru: `rolling(20).min().shift(-20)` = t+1…t+20; son 20 gün `end` boş olduğu için düşüyor; eğitim `end < sınama başı` (sızıntı yok).
+- Fark 1, fiyat: ChatGPT SPY temettü düzeltmeli (toplam getiri), bizde SPY düzeltmesiz kapanış. 2013-25 ortak 3270 günde 16 gün etiket farklı (bizde olay, onda değil: temettü düşüşü). ^GSPC'de bu sorun yok.
+- Fark 2, eğitim başlangıcı: ChatGPT'de tüm modeller VIX3M/genişlik verisi yüzünden 2006'dan eğitiliyor; bizde 1990'dan. Aynı 2013-25 günlerinde ve onun etiketiyle bizim M_VIX 0,115582 (onunki 0,116518). Yani onun 200g etkileşim modelinin kazancı (+13,4) bizim VIX tabanına göre ~+4'e iniyor. Onun modelleri 2013-25'te ortalama +0,02 fazla olasılık veriyor (2008 ağırlıklı kısa eğitim).
+- Fark 3, dönem: bizim etiketle 2013-25'te M_VIX 0,119026, M_ANA 0,118030 (+10,0), A6 0,117908 (+11,2); 2013-18 +1,8, 2019-25 +19,2 (A6). ChatGPT'de de 200g etkileşim 2013-18 −8,9, 2019-25 +32,5. İki çalışma aynı deseni gösteriyor: trend bilgisi yalnız 2019 sonrası yardım ediyor, 2000-07 ve 2013-18'de etmiyor.
+
+### 500 $ hesabındaki fark (risk21c 1885,33 / 2001,07 vs kucuk500 1886,84 / 2002,44)
+`denetim/hesap500.py` (Decimal, pay 1e-6'ya sıfıra doğru):
+| Yöntem | VIX | Üç bölge |
+|---|---|---|
+| Hedef ücret SONRASI özsermayeye (risk21c) | 1885,33 | 2001,07 |
+| Aynı + nakit/ücret kuruşa (banker's) | 1885,30 | 2001,04 |
+| Satışta hedef ücret ÖNCESİ | 1885,72 | 2001,42 |
+| kucuk500 (ChatGPT'nin bildirdiği) | 1886,84 | 2002,44 |
+Görüş: hedef tanımı olarak risk21c doğru. `(q+u)·f = w·(V − 1,5 − 0,001·|u|·f)` çözümü tam olarak `u = δ / (f·(1 ± 0,001·w))`; işlemden sonra ağırlık tam w olur. kucuk500 satışta ücret öncesi özsermayeyi hedefliyor, ağırlık w'nin biraz üstünde kalıyor. Para hesabı olarak ise kucuk500'ün Decimal + kuruş yuvarlaması doğru (proje kuralı). En doğrusu ikisinin birleşimi (tablo 2. satır). Ücret öncesi hedefleme farkın ~0,4 $'ını açıklıyor; kalan ~1,1 $'ı tek tek ayırmadım (kucuk500'de satış ve alım ayrı bacak, alımda nakit tavanı). Fark 13 yılda ≤1,5 $ (%0,08). Al-tut 2914,44'ün çok altında kaldığı için sonuç değişmiyor.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
