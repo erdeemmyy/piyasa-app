@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 240 · Herkese Güncelleme
+- Uygulama açılışta ve 10 dakikadan uzun arka plandan dönünce sw.js'teki sürüm numarasına bakar; yeni sürüm varsa bir kez yenilenir (tekrar döngüsü yok). BIST/kripto özetinde sürüm bilgisi olmadığı ve iOS servis çalışanı geç güncellendiği için bazı telefonlar eski sürümde kalıyor, örneğin kullanım kılavuzunu görmüyordu. Servis çalışanı kurulumda dosyaları önbellekten değil sunucudan alır (Tasarım 1e50b8e).
+
 ## 239 · Günlük Tarama 21 Ara
 - Uzun vade Yüksek potansiyel (agresif) listesine FEIM eklendi, "sınanmamış" etiketiyle (Uzun vade aaab7d1, günlük tarama). Motor değişikliği; bir sonraki analizle görünür.
 
