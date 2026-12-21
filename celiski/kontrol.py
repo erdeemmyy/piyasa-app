@@ -31,8 +31,9 @@ for mk in ['abd', 'bist', 'kripto']:
         ek(f'{mk}:swing-ici-celiski', 2, f'{AD[mk]}: trade sekmelerindeki rejim satırı kendi içinde çelişiyor: "Ayı rejimi … yeni long açma" ile "Piyasa yönü: {sw.get("durum")}" yan yana.')
     if sw.get('mod') == 'firsat' and shorts:
         ek(f'{mk}:firsat-short', 2, f'{AD[mk]}: rejim satırı "Fırsat rejimi … short yok" diyor ama listelerde {shorts} short kurulumu var.')
-    if olumsuz and longs:
-        ek(f'{mk}:olumsuz-long', 2, f'{AD[mk]}: piyasa "Olumsuz" iken AL listelerinde {longs} long kurulum var.')
+    longs_al = sum(1 for Ls in v.get('rozet', {}).values() for x in Ls if x[0].endswith('.long.LONG') and x[1] == 'AL')
+    if olumsuz and longs_al:
+        ek(f'{mk}:olumsuz-long', 2, f'{AD[mk]}: piyasa "Olumsuz" iken AL listelerinde {longs_al} long kurulum "AL" rozetiyle duruyor.')
     # (önbellek sürüm şartı 102 · Hızlı Açılış'ta kalktı; o kural silindi)
     if v.get('appver') and v.get('APPV') and int(v['appver'] or 0) > int(v['APPV'] or 0):
         ek(f'{mk}:appver', 2, f'Veri sürümü ({v["appver"]}) uygulama sürümüyle ({v["APPV"]}) aynı değil: bir sonraki tam analize kadar uygulama her açılışta "Yeni sürüm yükleniyor…" deyip kendini bir kez yeniden yükler ve önbellekteki veriyi kullanmaz.')
