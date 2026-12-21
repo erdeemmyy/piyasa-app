@@ -1,1 +1,0 @@
-kacan2_sinama.py
