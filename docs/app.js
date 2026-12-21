@@ -1962,6 +1962,10 @@ let swBoot=Date.now(),swBand=false;
 function swYeni(){if(swBand)return;if(Date.now()-swBoot<8000){toast('Yeni sürüm yükleniyor…');return hardReload()}swBand=true;
   const d=document.createElement('div');d.id='updband';d.innerHTML='<span>Yeni sürüm hazır</span><button id="updgo">Güncelle</button><button id="updx" aria-label="Kapat">✕</button>';document.body.appendChild(d);
   $('#updgo').onclick=()=>hardReload();$('#updx').onclick=()=>d.remove()}
+// Sürüm denetimi her piyasada (BIST/kripto özetinde appver yok; iOS'ta SW güncellemesi gecikebilir): sw.js'teki pf-vNNN, APPV'den büyükse bir kez tam yenile
+async function surumDen(){try{const r=await fetch('sw.js?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=/pf-v(\d+)/.exec(await r.text());if(!m)return;const v=m[1];
+  if((+v||0)>(+APPV||0)&&sessionStorage.getItem('upd')!==v){sessionStorage.setItem('upd',v);toast('Yeni sürüm yükleniyor…');hardReload()}}catch(e){}}
+setTimeout(surumDen,1500);let surumT=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-surumT>10*60e3){surumT=Date.now();surumDen()}});
 if('serviceWorker'in navigator){const ilk=!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!ilk)swYeni()});
   navigator.serviceWorker.register('sw.js').then(reg=>{let gizli=0;
