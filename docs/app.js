@@ -2,7 +2,10 @@ const kp=(s,v)=>s.entry&&v!=null?(s.side==='SHORT'?(1-v/s.entry):(v/s.entry-1))*
 const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 // Key – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
 const APPV='240',APPN='Herkese Güncelleme';
-async function hardReload(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}location.replace(location.pathname+'?v='+Date.now())}
+// Yalnız bu uygulamanın SW kaydı (kapsam = uygulamanın klasörü) ve pf- önbellekleri silinir; aynı alan adındaki başka uygulamalara dokunulmaz (denetim #3)
+const APP_SC=new URL('./',location.href).href;
+async function kabukSil(){try{if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.filter(r=>r.scope===APP_SC).map(r=>r.unregister()))}if(window.caches){const ks=await caches.keys();await Promise.all(ks.filter(k=>/^pf-/.test(k)).map(k=>caches.delete(k)))}}catch(e){}}
+async function hardReload(){await kabukSil();location.replace(location.pathname+'?v='+Date.now())}
 const REPO='erdeemmyy/piyasa-app', WORKFLOW='piyasa.yml';
 const WIN={gunluk:{t:'Günlük trade',s:'1 saatlik mumlar · yön filtresi 4 saatlik · gün içi – birkaç gün'},haftalik:{t:LN('2 haftalık','2-week'),s:'4 saatlik mumlar · yön filtresi günlük · birkaç gün – 2 hafta'},aylik:{t:LN('2 aylık','2-month'),s:'günlük mumlar + 4 saatlik zamanlama · yön filtresi haftalık · 2 – 6 hafta'}};
 // Pencerelerin anlamı (motor: app_build.py pencere tanımı, sinama_abd/kisa_sinama.py PEN elde tutma süresi, takip.py SURE, piyasa.yml çalışma saatleri)
