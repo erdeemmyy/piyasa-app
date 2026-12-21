@@ -83,5 +83,20 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
  ok('Üyeler listesinde davetlinin adı görünür',(await p.textContent('#uyt')).includes('Hakkı Deneme'));
  const q=await sayfa();await q.goto(URL0+'?davet='+yk.replace(/-/g,''));await q.waitForTimeout(1500);await q.fill('#g_n','Hakkı');await q.click('#g_go');await q.waitForTimeout(1500);
  ok('yeni oluşturulan linkle girilir (ntfy kapalı)',!(await q.isVisible('#gate')),await q.evaluate(()=>document.querySelector('#g_err')?.textContent||''));
+ // 12) Kimlik göçü: e-postadan türetilmiş eski üye, owner.json çevrilince (engine/uye_goc.py) aynı telefonda içeride kalır
+ {const {execFileSync}=require('child_process'),os=require('os');const DID='0123456789abcdef01234567',EP='eski.uye@ornek.com';
+  const p0=await sayfa();await p0.goto(URL0);await p0.waitForTimeout(800);
+  const [hE,dE,khE]=await p0.evaluate(async([e,d])=>[await mHash(e),await mHash(d),await mHash('kod:QQQQWWWWXXXXRRRR')],[EP,DID]);
+  const eski={...structuredClone(base),pk:fresh.pk,uyeler:[hE],ok:[hE],cihaz:{[hE]:dE},kodlar:[khE],kullanilan:{[khE]:hE},ban:[]};
+  const tf=path.join(os.tmpdir(),'goc_'+PORT+'.json');fs.writeFileSync(tf,JSON.stringify(eski));execFileSync('python3',[path.join(__dirname,'..','engine','uye_goc.py'),tf]);const yeni=JSON.parse(fs.readFileSync(tf,'utf8'));
+  ok('göçte e-posta karması kalmaz',!JSON.stringify(yeni).includes(hE)&&yeni.goc===1);
+  fresh=structuredClone(yeni);stale=structuredClone(yeni);ntfyBlock=1;
+  const pg=await sayfa();await pg.goto(URL0);await pg.evaluate(([e,d,k])=>{localStorage.did=JSON.stringify(d);localStorage.member=JSON.stringify({name:'Eski Üye',email:e,ts:new Date().toISOString(),kod:k})},[EP,DID,khE]);
+  await pg.reload();await pg.waitForTimeout(2500);ok('göç sonrası eski üye aynı telefonda içeride',!(await pg.isVisible('#gate')),await pg.evaluate(()=>document.querySelector('#gate')?.innerText?.slice(0,80)||''));
+  ok('telefondaki kimlik rastgele kimliğe geçer',/^id:goc:/.test(await pg.evaluate(()=>JSON.parse(localStorage.member).email)));
+  await pg.reload();await pg.waitForTimeout(2500);ok('ikinci açılışta da içeride',!(await pg.isVisible('#gate')));
+  const pd=await sayfa();await pd.goto(URL0);await pd.evaluate(([e,k])=>{localStorage.did=JSON.stringify('ffffffffffffffffffffffff');localStorage.member=JSON.stringify({name:'Başka',email:e,ts:new Date().toISOString(),kod:k})},[EP,khE]);
+  await pd.reload();await pd.waitForTimeout(2500);ok('aynı e-postayla başka telefon giremez',await pd.isVisible('#gate'));
+  fresh.ban=[yeni.uyeler[0]];stale=structuredClone(fresh);await pg.reload();await pg.waitForTimeout(2500);ok('göç sonrası kaldırma çalışır',await pg.isVisible('#gate')&&/kapatıldı/.test(await pg.textContent('#gate')));}
  ok('sayfa hatası yok',errs.length===0,errs.join(' | '));
  await b.close();srv.close();console.log(fail?`${fail} KALDI`:'Hepsi geçti');process.exit(fail?1:0)})();
