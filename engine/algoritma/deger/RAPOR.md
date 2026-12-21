@@ -181,7 +181,52 @@ Ucuz yine pahalıdan kötü.
 
 Not: 2. turda hisse kâr kavramı seçimi düzeltildi (şirket kavram değiştirdiyse en güncel kayıtlı olan). 1. tur hisse rakamları bu yüzden çok az değişti; `sonuc/hisse.txt` içinde güncel hâli var.
 
+## Denetim #20 (21 Ara): türetilmiş 4. çeyrek, kalibrasyon, belirsizlik
+**Endeks tanımı sabitlendi.** Tanım = F/K, CAPE ve (10y − kazanç verimi) ölçütlerinin son 10 yıla göre yüzdeliklerinin ortalaması (`SABIT`, deger_endeks.py). Bu tanım 10 aday arasından doğrulama noktalarına bakılarak seçildi; bu yüzden **kalibrasyon** sayılır, bağımsız kanıt değildir.
+
+**Belirsizlik.** Sonraki 12 ay toplam getirisi %, 1990-2026, `sonuc/endeks.txt` BELİRSİZLİK tablosu:
+
+| Bölge | Ay | n12 | Ortalama | Medyan | En düşük | Örtüşmez pencere (ort.) | Yıllar |
+|---|---|---|---|---|---|---|---|
+| Ucuz | 75 | 75 | 7,99 | 12,42 | −43,3 | 8 (7,58) | 2004-2012 |
+| Normal | 241 | 239 | 14,76 | 16,02 | −36,1 | 26 (14,97) | 1990-2023 |
+| Pahalı | 128 | 118 | 10,22 | 12,83 | −24,4 | 14 (13,66) | 1991-2025 |
+
+- Ucuz aylar iki kümede toplanıyor: 2004-07'de 35 ay (ortalama 6,4) ve 2008-12'de 40 ay (ortalama 9,4).
+- En çok 8 bağımsız 12 aylık pencere var. Bu sayıyla ucuz bölge için bir üstünlük de, istatistiksel olarak sağlam bir aşağı yönlü fark da gösterilemiyor.
+- **Bağımsız üstünlük kanıtı yok.**
+
+**Hisse: türetilmiş 4. çeyrek dışlanınca.** HBK satırlarının %13'ü (3.309 / 24.901) 4. çeyrekti ve yıllık − 3 çeyrek ile türetilmişti. İki ayrı tanımla yeniden ölçüldü:
+- **yıllık:** yalnız raporlanan yıllık HBK; türetme yok, 10-K'dan sonra geçerli.
+- **net kâr:** son 4 çeyrek net kâr / son seyreltilmiş pay. Net kârın 4. çeyreği toplanabildiği için hisse başına çıkarma yapılmıyor.
+
+2. tur puanı, canlı seçim, işlem başı R (2011-2026). Hücreler: çeyrek (temel) / yıllık / net kâr.
+
+| Grup | 2 hafta | 2 ay |
+|---|---|---|
+| Ucuz | −0,016 / +0,071 / −0,044 | −0,700 / −0,507 / −0,620 |
+| Pahalı | +0,009 / +0,088 / +0,022 | +0,483 / +0,652 / +0,308 |
+| Tümü | +0,079 | +0,379 |
+
+Sıralamadan önce eleme, işlem başı R. Hücreler aynı sırada:
+
+| Filtre | 2 hafta | 2 ay |
+|---|---|---|
+| Ucuzları çıkar | +0,077 / +0,081 / +0,078 | +0,408 / +0,406 / +0,410 |
+| Pahalıları çıkar | +0,083 / +0,080 / +0,080 | +0,384 / +0,375 / +0,393 |
+
+Uzun vade vekili, 12 ay, 2019-2026, getirinin evren ortalamasından farkı:
+- Ucuz: −16,4 / −14,3 / −14,1
+- Pahalı: −11,0 / −8,7 / −10,6
+
+Doğrulama noktalarında, çeyrek ve net kâr tanımlarıyla NVDA 3,8, MU 53,6, UBER 34. Yıllık tanımla NVDA 25 çıkıyor, çünkü yıllık kâr bayat kalıyor.
+
+**Sonuç değişmedi:**
+- Hiçbir tanımda üstünlük yok.
+- "Ucuzları çıkar" 2 aylıkta üç tanımda da ~+0,03 R ekliyor, ama yalnız 19-29 işlemi değiştiriyor; açıkça iyi değil.
+- Bağlanmadı.
+
 Çalıştırma:
 - `python algoritma/deger/deger_endeks.py`
 - `python algoritma/deger/deger_hisse_veri.py` (SEC + Yahoo, ~3 dk; Motor ABD dosyaları /tmp/deger/ma'ya `git show origin/kol/motor-abd:engine/sinama_abd/{canli_havuz,islemler_tsaday}.csv.gz` ile)
-- `python algoritma/deger/deger_hisse.py`
+- `python algoritma/deger/deger_hisse.py [--hbk=ceyrek|yillik|net_kar]`

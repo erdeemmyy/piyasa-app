@@ -1,0 +1,104 @@
+DOĞRULAMA (açıklamadaki örnekler: NVDA 1,5 · MU ve UBER ucuz bölgede). Son veri günü:
+  NVDA 2026-12-18: puan_mm 25.4 (F/K 28.8 → %8, F/S 9.4 → %8, 10y−kazanç verimi → %60) · 1. tur F/K puanı 29.4
+  MU 2026-12-18: puan_mm 59.1 (F/K 10.8 → %46, F/S 6.9 → %83, 10y−kazanç verimi → %49) · 1. tur F/K puanı 43.1
+  UBER 2026-12-18: puan_mm 6.1 (F/K 12.6 → %nan, F/S 2.2 → %12, 10y−kazanç verimi → %0) · 1. tur F/K puanı nan
+
+===== 2. TUR: F/K + F/S + (10y − kazanç verimi), son 10 yıl yüzdeliği · 2011+ havuz satırı 30047, bölge dağılımı {'veri yok': 18717, 'normal': 7410, 'pahalı': 2362, 'ucuz': 1558}
+
+2 HAFTA (R10): canlı seçimde bölgeye göre işlem başı R (ortalama, işlem sayısı) — 2011-2026 | 2011-2018 | 2019-2026
+  ucuz      +0.071 (99) | +0.093 (32) | +0.060 (67)
+  normal    +0.106 (541) | +0.132 (146) | +0.097 (395)
+  pahalı    +0.088 (251) | +0.034 (115) | +0.133 (136)
+  veri yok  +0.073 (2579) | +0.072 (1497) | +0.074 (1082)
+  tümü      +0.079 (3470) | +0.075 (1790) | +0.084 (1680)
+  filtreli seçim (sıralamadan önce eleme):
+  canlı (filtresiz)      +0.079 (3470) | +0.075 (1790) | +0.084 (1680)  · R toplamı/yıl +17.1
+  pahalı (≥80) çıkar     +0.080 (3463) | +0.072 (1784) | +0.087 (1679)  · R toplamı/yıl +17.2
+  yalnız ucuz (<20)      +0.006 (962) | -0.110 (249) | +0.047 (713)  · R toplamı/yıl +0.4
+  yalnız <50             -0.001 (1902) | -0.040 (533) | +0.014 (1369)  · R toplamı/yıl -0.1
+  ucuz (<20) çıkar       +0.081 (3464) | +0.072 (1786) | +0.090 (1678)  · R toplamı/yıl +17.5
+
+2 AY (R60): canlı seçimde bölgeye göre işlem başı R (ortalama, işlem sayısı) — 2011-2026 | 2011-2018 | 2019-2026
+  ucuz      -0.507 (29) | -0.533 (7) | -0.498 (22)
+  normal    +0.202 (164) | +0.114 (49) | +0.239 (115)
+  pahalı    +0.652 (67) | +0.438 (29) | +0.816 (38)
+  veri yok  +0.420 (902) | +0.517 (521) | +0.287 (381)
+  tümü      +0.379 (1162) | +0.468 (606) | +0.282 (556)
+  filtreli seçim (sıralamadan önce eleme):
+  canlı (filtresiz)      +0.379 (1162) | +0.468 (606) | +0.282 (556)  · R toplamı/yıl +27.5
+  pahalı (≥80) çıkar     +0.375 (1160) | +0.484 (605) | +0.256 (555)  · R toplamı/yıl +27.2
+  yalnız ucuz (<20)      +0.188 (540) | +0.083 (163) | +0.234 (377)  · R toplamı/yıl +6.4
+  yalnız <50             +0.110 (795) | +0.176 (271) | +0.076 (524)  · R toplamı/yıl +5.5
+  ucuz (<20) çıkar       +0.406 (1162) | +0.475 (606) | +0.331 (556)  · R toplamı/yıl +29.5
+
+===== 1. TUR: yalnız F/K, genişleyen yüzdelik (zarar ayrı) · 2011+ havuz satırı 30047, bölge dağılımı {'veri yok': 12005, 'zarar': 9312, 'normal': 4396, 'pahalı': 2571, 'ucuz': 1763}
+
+2 HAFTA (R10): canlı seçimde bölgeye göre işlem başı R (ortalama, işlem sayısı) — 2011-2026 | 2011-2018 | 2019-2026
+  ucuz      +0.073 (97) | +0.093 (31) | +0.063 (66)
+  normal    +0.099 (306) | +0.135 (124) | +0.075 (182)
+  pahalı    +0.051 (263) | +0.043 (125) | +0.058 (138)
+  zarar     +0.118 (1091) | +0.130 (379) | +0.112 (712)
+  veri yok  +0.055 (1713) | +0.052 (1131) | +0.060 (582)
+  tümü      +0.079 (3470) | +0.075 (1790) | +0.084 (1680)
+  filtreli seçim (sıralamadan önce eleme):
+  canlı (filtresiz)      +0.079 (3470) | +0.075 (1790) | +0.084 (1680)  · R toplamı/yıl +17.1
+  pahalı (≥80) çıkar     +0.082 (3463) | +0.073 (1784) | +0.092 (1679)  · R toplamı/yıl +17.7
+  yalnız ucuz (<20)      +0.009 (1093) | -0.094 (261) | +0.041 (832)  · R toplamı/yıl +0.6
+  yalnız <50             +0.033 (1766) | -0.033 (532) | +0.061 (1234)  · R toplamı/yıl +3.6
+  ucuz (<20) çıkar       +0.079 (3464) | +0.072 (1787) | +0.087 (1677)  · R toplamı/yıl +17.2
+  pahalı + zarar çıkar   +0.066 (3401) | +0.053 (1752) | +0.080 (1649)  · R toplamı/yıl +14.0
+  zarar çıkar            +0.067 (3422) | +0.056 (1766) | +0.079 (1656)  · R toplamı/yıl +14.3
+
+2 AY (R60): canlı seçimde bölgeye göre işlem başı R (ortalama, işlem sayısı) — 2011-2026 | 2011-2018 | 2019-2026
+  ucuz      -0.458 (25) | -0.663 (8) | -0.362 (17)
+  normal    +0.141 (84) | +0.281 (38) | +0.025 (46)
+  pahalı    +0.096 (73) | +0.139 (32) | +0.062 (41)
+  zarar     +0.634 (376) | +0.785 (132) | +0.552 (244)
+  veri yok  +0.323 (604) | +0.430 (396) | +0.119 (208)
+  tümü      +0.379 (1162) | +0.468 (606) | +0.282 (556)
+  filtreli seçim (sıralamadan önce eleme):
+  canlı (filtresiz)      +0.379 (1162) | +0.468 (606) | +0.282 (556)  · R toplamı/yıl +27.5
+  pahalı (≥80) çıkar     +0.420 (1160) | +0.512 (605) | +0.319 (555)  · R toplamı/yıl +30.4
+  yalnız ucuz (<20)      +0.343 (584) | +0.163 (171) | +0.417 (413)  · R toplamı/yıl +12.5
+  yalnız <50             +0.193 (778) | +0.225 (274) | +0.177 (504)  · R toplamı/yıl +9.4
+  ucuz (<20) çıkar       +0.405 (1162) | +0.476 (606) | +0.327 (556)  · R toplamı/yıl +29.4
+  pahalı + zarar çıkar   +0.353 (1157) | +0.501 (604) | +0.191 (553)  · R toplamı/yıl +25.5
+  zarar çıkar            +0.366 (1158) | +0.442 (605) | +0.284 (553)  · R toplamı/yıl +26.5
+
+UZUN VADE VEKİLİ (tüm evren, aylık, eşit ağırlık; sonraki getiri − aynı ayın evren ortalaması, puan; kaba t örtüşmeyi kabaca düzeltir)
+   3 ay · 2.tur ucuz (<20)                             2011-2018:  -2.46 (ay 75, kaba t -2.5)
+   3 ay · 2.tur ucuz (<20)                             2019-2026:  -1.60 (ay 93, kaba t -1.1)
+   3 ay · 2.tur normal                                 2011-2018:  -1.92 (ay 75, kaba t -1.9)
+   3 ay · 2.tur normal                                 2019-2026:  -1.22 (ay 93, kaba t -1.3)
+   3 ay · 2.tur pahalı (≥80)                           2011-2018:  -1.62 (ay 72, kaba t -2.3)
+   3 ay · 2.tur pahalı (≥80)                           2019-2026:  -1.93 (ay 93, kaba t -1.3)
+   3 ay · 1.tur ucuz (<20)                             2011-2018:  -1.77 (ay 75, kaba t -1.8)
+   3 ay · 1.tur ucuz (<20)                             2019-2026:  -2.02 (ay 93, kaba t -1.4)
+   3 ay · 1.tur normal (20-80)                         2011-2018:  -1.92 (ay 75, kaba t -1.9)
+   3 ay · 1.tur normal (20-80)                         2019-2026:  -1.99 (ay 93, kaba t -1.8)
+   3 ay · 1.tur pahalı (≥80)                           2011-2018:  -1.71 (ay 72, kaba t -2.5)
+   3 ay · 1.tur pahalı (≥80)                           2019-2026:  -2.35 (ay 93, kaba t -1.9)
+   3 ay · zarar                                        2011-2018:  +2.02 (ay 96, kaba t +1.7)
+   3 ay · zarar                                        2019-2026:  +3.54 (ay 93, kaba t +2.2)
+   3 ay · [aday A] evren içi en ucuz %20 (kazanç verimi) 2011-2018:  -1.38 (ay 96, kaba t -2.5)
+   3 ay · [aday A] evren içi en ucuz %20 (kazanç verimi) 2019-2026:  -1.18 (ay 93, kaba t -0.8)
+   3 ay · [aday A] evren içi en pahalı %20             2011-2018:  +0.09 (ay 96, kaba t +0.2)
+   3 ay · [aday A] evren içi en pahalı %20             2019-2026:  -1.55 (ay 93, kaba t -1.8)
+  12 ay · 2.tur ucuz (<20)                             2011-2018:  -8.61 (ay 75, kaba t -1.8)
+  12 ay · 2.tur ucuz (<20)                             2019-2026: -14.31 (ay 84, kaba t -1.9)
+  12 ay · 2.tur normal                                 2011-2018:  -8.00 (ay 75, kaba t -1.9)
+  12 ay · 2.tur normal                                 2019-2026:  -8.36 (ay 84, kaba t -1.5)
+  12 ay · 2.tur pahalı (≥80)                           2011-2018:  -6.80 (ay 72, kaba t -2.0)
+  12 ay · 2.tur pahalı (≥80)                           2019-2026:  -8.68 (ay 84, kaba t -1.2)
+  12 ay · 1.tur ucuz (<20)                             2011-2018:  -7.87 (ay 75, kaba t -1.6)
+  12 ay · 1.tur ucuz (<20)                             2019-2026: -15.72 (ay 84, kaba t -2.1)
+  12 ay · 1.tur normal (20-80)                         2011-2018:  -7.67 (ay 75, kaba t -1.8)
+  12 ay · 1.tur normal (20-80)                         2019-2026: -13.10 (ay 84, kaba t -2.0)
+  12 ay · 1.tur pahalı (≥80)                           2011-2018:  -6.66 (ay 72, kaba t -1.9)
+  12 ay · 1.tur pahalı (≥80)                           2019-2026: -10.84 (ay 84, kaba t -1.8)
+  12 ay · zarar                                        2011-2018: +12.37 (ay 96, kaba t +1.2)
+  12 ay · zarar                                        2019-2026: +19.06 (ay 84, kaba t +2.6)
+  12 ay · [aday A] evren içi en ucuz %20 (kazanç verimi) 2011-2018:  -6.60 (ay 96, kaba t -3.0)
+  12 ay · [aday A] evren içi en ucuz %20 (kazanç verimi) 2019-2026: -10.76 (ay 84, kaba t -1.4)
+  12 ay · [aday A] evren içi en pahalı %20             2011-2018:  -1.67 (ay 96, kaba t -0.8)
+  12 ay · [aday A] evren içi en pahalı %20             2019-2026:  -8.10 (ay 84, kaba t -2.0)

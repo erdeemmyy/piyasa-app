@@ -4,7 +4,7 @@ HER ÇEYREĞİN İLK AÇIKLANDIĞI (filed) tarihle; Yahoo kapanış (yalnız bö
   python algoritma/deger/deger_hisse_veri.py
 
 Evren: Motor ABD canlı kurulum havuzundaki hisseler (canli_havuz.csv.gz, kol/motor-abd) = BUGÜNKÜ evren → hayatta kalma yanlılığı.
-Çıktılar: girdi/temel.csv.gz (gelir, seyreltilmiş ağırlıklı pay; ilk açıklanan), girdi/hbk.csv.gz (t, bitis, acik_tarih, hbk, sure), girdi/bolunme.csv (t, tarih, oran); /tmp/deger/kapanis.pkl (depoya girmez).
+Çıktılar: girdi/temel.csv.gz (gelir, seyreltilmiş ağırlıklı pay, raporlanan yıllık HBK, net kâr; ilk açıklanan; sure=365 = türetilmiş 4. çeyrek), girdi/hbk.csv.gz (t, bitis, acik_tarih, hbk, sure), girdi/bolunme.csv (t, tarih, oran); /tmp/deger/kapanis.pkl (depoya girmez).
 Çeyrek: süresi 80-100 gün olan kayıt doğrudan; 4. çeyrek = yıllık (350-380 gün) − aynı mali yılın 3 çeyreği, açıklanma = yıllığın tarihi.
 Sonradan düzeltilen (restated) değerler KULLANILMAZ: her dönem için ilk açıklanan değer."""
 import os, sys, time, json, gzip, io, concurrent.futures as cf, urllib.request
@@ -41,11 +41,13 @@ def getir(cik):
 
 
 GELIR = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet", "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueGoodsNet"]
+NETKAR = ["NetIncomeLoss", "NetIncomeLossAvailableToCommonStockholdersDiluted", "ProfitLoss"]   # denetim #20: 4. çeyrek toplanabilir (hisse başı değil)
 PAY = ["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfShareOutstandingBasicAndDiluted", "WeightedAverageNumberOfSharesOutstandingBasic"]
 
 
-def ceyrekler(j, KAV=KAV, birim="USD/shares", toplanir=True):
-    """Çeyreklik değerler, ilk açıklanan. toplanir=False (pay sayısı): 4. çeyrek = yıllık ortalama (çıkarma yok)."""
+def ceyrekler(j, KAV=KAV, birim="USD/shares", toplanir=True, yillik=False):
+    """Çeyreklik değerler, ilk açıklanan. toplanir=False (pay sayısı): 4. çeyrek = yıllık ortalama (çıkarma yok).
+    sure=365 satırları TÜRETİLMİŞ 4. çeyrektir (yıllık − 3 çeyrek). yillik=True: yalnız raporlanan yıllık değerler (türetme yok)."""
     g = (j or {}).get("facts", {}).get("us-gaap", {}); rows = []
     for k in KAV:
         if k not in g or birim not in g[k]["units"]: continue
@@ -59,6 +61,7 @@ def ceyrekler(j, KAV=KAV, birim="USD/shares", toplanir=True):
     R = R.sort_values("acik").drop_duplicates(["bas", "bitis"], keep="first")   # ilk açıklanan değer
     Q = R[(R.sure >= 80) & (R.sure <= 100)].drop_duplicates("bitis", keep="first")[["bitis", "acik", "deger"]].assign(sure=90)
     Y = R[(R.sure >= 350) & (R.sure <= 380)]
+    if yillik: return Y.drop_duplicates("bitis", keep="first")[["bitis", "acik", "deger"]].assign(sure=365).sort_values("bitis")
     ek = []
     for _, y in Y.iterrows():
         b, e = pd.Timestamp(y.bas), pd.Timestamp(y.bitis)
@@ -76,14 +79,15 @@ def main():
     out = []; bos = []; tem = []
     def is_(t):
         time.sleep(0.15); j = getir(C[t])
-        return t, ceyrekler(j), ceyrekler(j, GELIR, "USD"), ceyrekler(j, PAY, "shares", toplanir=False)
+        return (t, ceyrekler(j), ceyrekler(j, GELIR, "USD"), ceyrekler(j, PAY, "shares", toplanir=False),
+                ceyrekler(j, yillik=True), ceyrekler(j, NETKAR, "USD"))
     with cf.ThreadPoolExecutor(6) as ex:
-        for t, q, gl, py in ex.map(is_, [t for t in T if t in C]):
+        for t, q, gl, py, hy, nk in ex.map(is_, [t for t in T if t in C]):
             if len(q): out.append(q.assign(t=t))
             else: bos.append(t)
-            for ad, x in (("gelir", gl), ("pay", py)):
+            for ad, x in (("gelir", gl), ("pay", py), ("hbk_yillik", hy), ("net_kar", nk)):
                 if len(x): tem.append(x.assign(t=t, kalem=ad))
-    TM = pd.concat(tem); TM[["t", "kalem", "bitis", "acik", "deger"]].to_csv(os.path.join(BURA, "girdi", "temel.csv.gz"), index=False)
+    TM = pd.concat(tem); TM[["t", "kalem", "bitis", "acik", "deger", "sure"]].to_csv(os.path.join(BURA, "girdi", "temel.csv.gz"), index=False)
     print(f"gelir {TM[TM.kalem=='gelir'].t.nunique()} hisse, pay {TM[TM.kalem=='pay'].t.nunique()} hisse")
     H = pd.concat(out); H.columns = ["bitis", "acik_tarih", "hbk", "sure", "t"]
     H[["t", "bitis", "acik_tarih", "hbk", "sure"]].to_csv(os.path.join(BURA, "girdi", "hbk.csv.gz"), index=False)

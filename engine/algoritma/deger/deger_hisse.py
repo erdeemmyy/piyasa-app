@@ -1,7 +1,7 @@
 """Hisse değerleme puanı (kendi geçmişine göre F/K yüzdeliği, 0-100) ve canlı 2 haftalık / 2 aylık seçimle BİRLİKTE sınama.
 
   python algoritma/deger/deger_hisse_veri.py   (önce: veri)
-  python algoritma/deger/deger_hisse.py
+  python algoritma/deger/deger_hisse.py [--hbk=ceyrek|yillik|net_kar]   (denetim #20 duyarlılığı)
 
 Nokta-zamanlı F/K: d gününde yalnız açıklanma tarihi ≤ d olan çeyrekler; son 4 ardışık çeyrek (ilk ile son çeyrek sonu ≤ 300 gün,
 son çeyrek sonu d'den ≤ 200 gün önce). Hisse başı kâr, açıklanma tarihinden SONRAKİ bölünmelerle düzeltilir (fiyat bugünkü pay tabanında).
@@ -25,13 +25,14 @@ def _gunluge(c, olaylar):
     return x
 
 
-def ttm(q, bol=None, toplam=True):
+def ttm(q, bol=None, toplam=True, hisse_basi=None):
     """q: (bitis, acik_tarih, deger). Her açıklanma tarihinde: son 4 ardışık çeyreğin toplamı (toplam=False: son çeyrek), son çeyrek sonu.
     bol verilirse değer, açıklanmasından SONRAKİ bölünmelerle düzeltilir: hisse başı → böl, pay sayısı → çarp."""
     q = q.copy(); q["bitis"] = pd.to_datetime(q.bitis); q["acik_tarih"] = pd.to_datetime(q.acik_tarih)
+    hisse_basi = toplam if hisse_basi is None else hisse_basi
     if bol is not None:
         f = np.array([np.prod([o for tt, o in bol if tt > a] or [1.0]) for a in q.acik_tarih])
-        q["deger"] = q.deger / f if toplam else q.deger * f
+        q["deger"] = q.deger / f if hisse_basi else q.deger * f
     out = {}
     for d in sorted(q.acik_tarih.unique()):
         v = q[q.acik_tarih <= d].sort_values("bitis").drop_duplicates("bitis", keep="last")
@@ -42,9 +43,9 @@ def ttm(q, bol=None, toplam=True):
     return out
 
 
-def _seri(c, o):
+def _seri(c, o, gun=200):
     deg = _gunluge(c, {k: v[0] for k, v in o.items()}); son = _gunluge(c, {k: v[1].value if v[1] is not pd.NaT else np.nan for k, v in o.items()})
-    bayat = (c.index.values.astype("int64") - son.values) / 864e11 > 200; deg[bayat | np.isnan(son.values)] = np.nan
+    bayat = (c.index.values.astype("int64") - son.values) / 864e11 > gun; deg[bayat | np.isnan(son.values)] = np.nan
     return deg
 
 
@@ -59,13 +60,22 @@ def yuzdelik_h(x, c_index, pencere=None, en_az=156):
     return out
 
 
-def puan_serisi(c, H, G, Py, bol, faiz):
+MOD = next((a.split("=")[1] for a in sys.argv if a.startswith("--hbk=")), "ceyrek")
+# denetim #20 duyarlılığı: ceyrek = 4 çeyrek HBK toplamı (4. çeyrek yıllıktan türetilmiş, temel tanım);
+# yillik = yalnız raporlanan yıllık HBK (türetme yok; 10-K'dan sonra geçerli, 400 güne kadar); net_kar = son 4 çeyrek net kâr / son seyreltilmiş pay
+# (net kârın 4. çeyreği toplanabilir; hisse başı çıkarma yok).
+
+
+def puan_serisi(c, H, G, Py, bol, faiz, HY=None, NK=None, mod="ceyrek"):
     """Günlük F/K, F/S, kazanç verimi − 10y ve puanlar. puan = F/K genişleyen yüzdelik (1. tur);
     puan_mm = son 10 yılda (520 hafta) F/K, F/S, (10y − kazanç verimi) yüzdeliklerinin ortalaması (en az 2 bileşen; açıklamadaki bileşenler,
     ileriye dönük F/K ücretsiz geçmiş olmadığı için yok)."""
-    eps = _seri(c, ttm(H, bol)) if H is not None else pd.Series(np.nan, index=c.index)
-    sat = _seri(c, ttm(G)) if G is not None else pd.Series(np.nan, index=c.index)
-    pay = _seri(c, ttm(Py, bol, toplam=False)) if Py is not None else pd.Series(np.nan, index=c.index)
+    bos = pd.Series(np.nan, index=c.index)
+    sat = _seri(c, ttm(G)) if G is not None else bos.copy()
+    pay = _seri(c, ttm(Py, bol, toplam=False)) if Py is not None else bos.copy()
+    if mod == "ceyrek": eps = _seri(c, ttm(H, bol)) if H is not None else bos.copy()
+    elif mod == "yillik": eps = _seri(c, ttm(HY, bol, toplam=False, hisse_basi=True), gun=400) if HY is not None else bos.copy()
+    else: eps = (_seri(c, ttm(NK)) / pay) if NK is not None else bos.copy()
     pe = c / eps; zarar = eps <= 0; pe[zarar] = np.nan
     ps = c * pay / sat; ps[sat <= 0] = np.nan
     eyf = -(eps / c - faiz.reindex(c.index, method="ffill").values / 100)
@@ -85,12 +95,13 @@ def main():
     faiz = pd.read_csv(os.path.join(os.path.dirname(os.path.dirname(BURA)), "piyasa_yonu", "data", "fred.csv"), index_col=0, parse_dates=True).DGS10.ffill()
     Hg = {t: q.rename(columns={"hbk": "deger"}) for t, q in H.groupby("t")}
     Gg = {t: q for t, q in TM[TM.kalem == "gelir"].groupby("t")}; Pg = {t: q for t, q in TM[TM.kalem == "pay"].groupby("t")}
-    fn = os.path.join(TMP, "hisse_puan2.pkl")
+    HYg = {t: q for t, q in TM[TM.kalem == "hbk_yillik"].groupby("t")}; NKg = {t: q for t, q in TM[TM.kalem == "net_kar"].groupby("t")}
+    fn = os.path.join(TMP, f"hisse_puan2_{MOD}.pkl")
     if os.path.exists(fn) and os.path.getmtime(fn) > os.path.getmtime(os.path.join(BURA, "girdi", "temel.csv.gz")): S = pd.read_pickle(fn)
     else:
         S = {}
         for t in K:
-            if t in Hg or t in Gg: S[t] = puan_serisi(K[t], Hg.get(t), Gg.get(t), Pg.get(t), bol.get(t, []), faiz)
+            if t in Hg or t in Gg: S[t] = puan_serisi(K[t], Hg.get(t), Gg.get(t), Pg.get(t), bol.get(t, []), faiz, HYg.get(t), NKg.get(t), MOD)
         pd.to_pickle(S, fn)
     hv = pd.read_csv(os.path.join(TMP, "ma", "canli_havuz.csv.gz"), parse_dates=["gun"])
     ts = pd.read_csv(os.path.join(TMP, "ma", "islemler_tsaday.csv.gz"), parse_dates=["gun"], usecols=["t", "gun", "kaynak", "R10", "R60"])
@@ -103,7 +114,7 @@ def main():
         i = s.index.searchsorted(r.gun, side="right") - 1
         return (np.nan, np.nan, np.nan) if i < 0 else (s.puan.iloc[i], s.puan_mm.iloc[i], float(s.zarar.iloc[i]))
     v = np.array([bak(r) for r in X[["t", "gun"]].itertuples()]); X["puan"] = v[:, 0]; X["puan_mm"] = v[:, 1]; X["zarar"] = v[:, 2]
-    X.to_csv(os.path.join(TMP, "havuz_puanli.csv.gz"), index=False)
+    X.to_csv(os.path.join(TMP, f"havuz_puanli_{MOD}.csv.gz"), index=False)
     out = []; P_ = lambda *a: out.append(" ".join(str(x) for x in a))
     P_("DOĞRULAMA (açıklamadaki örnekler: NVDA 1,5 · MU ve UBER ucuz bölgede). Son veri günü:")
     for t in ("NVDA", "MU", "UBER"):
@@ -154,7 +165,7 @@ def main():
                 ser = Fx.where(m).mean(axis=1).dropna()
                 t_ = ser.mean() / (ser.std() / np.sqrt(len(ser) / h)) if len(ser) > 5 else np.nan
                 P_(f"  {h:2d} ay · {ad:44s} {a}-{b}: {ser.mean():+6.2f} (ay {len(ser)}, kaba t {t_:+.1f})")
-    open(os.path.join(BURA, "sonuc", "hisse.txt"), "w").write("\n".join(out) + "\n"); print("\n".join(out))
+    open(os.path.join(BURA, "sonuc", "hisse.txt" if MOD == "ceyrek" else f"hisse_{MOD}.txt"), "w").write("\n".join(out) + "\n"); print("\n".join(out))
 
 
 if __name__ == "__main__":

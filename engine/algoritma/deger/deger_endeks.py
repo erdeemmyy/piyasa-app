@@ -69,6 +69,7 @@ def minmaks(x, pencere=None, en_az=240, bas="1900-01"):
     return pd.Series(out, index=x.index)
 
 
+SABIT = "yuzdelik·10y"   # denetim #20: 10 aday içinden doğrulama noktalarına bakılarak seçildi → KALİBRASYON sayılır ve bu tanım sabitlenir
 OLCUT2 = ["pe", "cape", "ey_fark_ters"]     # açıklamadaki bileşenlerden ücretsiz geçmişi olanlar (ileriye dönük F/K ve fiyat/satış endeks için yok)
 
 
@@ -133,6 +134,27 @@ def bolge_tablosu(R, F, kol, a, b):
     return pd.DataFrame(rows), rho, nb
 
 
+def belirsizlik(R, F, kol="puan_mm"):
+    """Denetim #20: bölge başına tamamlanmış 12 aylık sonuç sayısı, ortalama, medyan, en düşük, en yüksek, artı payı;
+    örtüşmeyen 12 aylık pencere sayısı (ilk aydan itibaren ≥12 ay arayla açgözlü seçim) ve onların ortalaması; dönemlere göre."""
+    X = R[[kol]].join(F); X["bolge"] = bolge(X[kol]); rows = []
+    for a, b in (("1990-01", "2026-12"), ("1990-01", "2007-12"), ("2008-01", "2026-12")):
+        Y = X[(X.index >= pd.Period(a, "M")) & (X.index <= pd.Period(b, "M"))]
+        for z in ("ucuz 0-20", "normal 20-80", "pahalı 80-100", "tümü"):
+            q = (Y if z == "tümü" else Y[Y.bolge == z]).g12.dropna(); ay = int((Y if z == "tümü" else Y[Y.bolge == z]).shape[0])
+            sec, son = [], None
+            for m in q.index:
+                if son is None or (m - son).n >= 12: sec.append(m); son = m
+            ns = q.loc[sec]
+            rows.append(dict(donem=f"{a[:4]}-{b[:4]}", bolge=z, ay=ay, n12=len(q), ort=round(q.mean(), 2), medyan=round(q.median(), 2),
+                             en_dusuk=round(q.min(), 2), en_yuksek=round(q.max(), 2), arti=round(100 * (q > 0).mean(), 0) if len(q) else np.nan,
+                             ortusmez_n=len(ns), ortusmez_ort=round(ns.mean(), 2) if len(ns) else np.nan,
+                             yillar=f"{q.index.min().year}-{q.index.max().year}" if len(q) else ""))
+    T = pd.DataFrame(rows)
+    return ("BELİRSİZLİK (sabit tanım puan_mm; sonraki 12 ay toplam getiri %; n12 = 12 ayı tamamlanmış ay; örtüşmez = ≥12 ay arayla seçilen aylar):\n"
+            + T.to_string(index=False) + "\n")
+
+
 def canli_w(g):
     """Canlı piyasa kuralı (büyüme-trend v1 + dt_poz) günlük ağırlık (yon.py canlı yolu)."""
     u, _ = BT.unrate(); tg, dg, *_ = BT.sinyaller(g, u, surum=1)
@@ -160,13 +182,14 @@ def main():
     out = []; P_ = lambda *a: out.append(" ".join(str(x) for x in a))
     s = aylik(); g = gunluk(); O = olcutler(s, g); R = puanlar(O); F, r = ileri(g, s, None)
     son = R.dropna(subset=["puan_gen"]).index[-1]
-    V = varyantlar(O); DG = dogrulama(V); en_iyi = DG.varyant.iloc[0]; R["puan_mm"] = V[en_iyi]
+    V = varyantlar(O); DG = dogrulama(V); en_iyi = SABIT; R["puan_mm"] = V[en_iyi]
     P_("AÇIKLAMADAKİ BİLEŞENLERLE YENİDEN KURULUM (F/K, CAPE, kazanç verimi − 10y; ileriye dönük F/K ve fiyat/satış endeks için ücretsiz geçmiş yok)")
     P_("Doğrulama noktaları: Eyl 2008 ≈ 0, 2013-2026 hiç <20 değil, bugün 76,2. 'hata' = |Eyl08| + |bugün−76,2| + max(0, 20−en düşük)")
-    P_(DG.to_string(index=False)); P_(f"→ sınamalarda 'puan_mm' = {en_iyi}\n")
+    P_(DG.to_string(index=False)); P_(f"→ sınamalarda 'puan_mm' = {en_iyi} (SABİT; 10 adaydan doğrulama noktalarıyla seçildi = kalibrasyon, bağımsız kanıt değil)\n")
     P_(f"S&P 500 değerleme puanı · veri {s.index[0]}…{s.index[-1]}, kazanç son {s.Earnings.dropna().index[-1]} (6 ay gecikmeli kullanılıyor)")
     P_(f"Bugün ({son}): puan genişleyen {R.puan_gen[son]:.1f}, 20 yıllık {R.puan_20y[son]:.1f}; F/K {O.pe[son]:.1f} (yüzdelik {R.pe_gen[son]:.0f}), CAPE {O.cape[son]:.1f} ({R.cape_gen[son]:.0f})")
     P_(f"  (gösterge ekranında: 76,2/100, F/K 23,55 vs medyan 24,21 — onların F/K'sı ileriye dönük ya da farklı kazanç tanımı olabilir; bizimki son 12 ay, 6 ay gecikmeli)")
+    P_(belirsizlik(R, F))
     for kol in ("puan_mm", "puan_gen", "puan_20y", "pe_gen", "cape_gen"):
         for a, b in (("1950-01", "1989-12"), ("1990-01", "2007-12"), ("2008-01", "2026-12"), ("1990-01", "2026-12")):
             T, rho, nb = bolge_tablosu(R, F, kol, a, b)
