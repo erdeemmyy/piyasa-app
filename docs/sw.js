@@ -1,6 +1,6 @@
 const C='pf-v240',DC='pf-data',SHELL=['./','index.html','style.css','fonts/bricolage-grotesque-latin-wght-normal.woff2','fonts/bricolage-grotesque-latin-ext-wght-normal.woff2','app.js','basit.js','bist-canli.js','opsiyon.js','analist.js','portfoy-araci.js','status.js','seal.js','i18n.js','lw.js','manifest.webmanifest','icon-192.png','mark-dark.png','mark-light.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==DC).map(x=>caches.delete(x)))));self.clients.claim()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('pf-')&&x!==C&&x!==DC).map(x=>caches.delete(x)))));self.clients.claim()});
 const put=(name,req,res)=>{if(res&&res.ok){const cp=res.clone();caches.open(name).then(c=>c.put(req,cp)).catch(()=>{})}return res};
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin||e.request.method!=='GET'||u.pathname.endsWith('/sw.js'))return;
   if(u.pathname.includes('/data/')){
