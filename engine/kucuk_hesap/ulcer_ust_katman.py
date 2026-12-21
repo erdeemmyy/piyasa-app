@@ -20,12 +20,22 @@ def yuzdelik_genisleyen(s, en_az=500):
     return pd.Series(out, index=s.index)
 
 
-def olc(o, a=None, b=None, haric2020=False):
-    s = o['ozs'].loc[a:b] if a else o['ozs']
+def olc(o, a=None, b=None, haric2020=False, sermaye=None):
+    """Yıllık % ve en büyük düşüş %. Başlangıç MALİYET ÖNCESİ (denetim #17, kucuk500 d541fa8 ile aynı): tüm dönemde sermaye
+    (ilk günden bir gün önce), alt dönemde dönemden önceki son kapanış özsermayesi. haric2020: 2020 günlük getirileri zincirden çıkarılır.
+    Oranlar istatistik (float); para hesabı kucuk500 içinde Decimal."""
+    tum = o['ozs']
+    bas = pd.Series([float(K.SERMAYE if sermaye is None else sermaye)], index=[tum.index[0] - pd.Timedelta(days=1)])
+    s = pd.concat([bas, tum])
+    if a:
+        dil = tum.loc[a:b]
+        once = s.loc[:dil.index[0]].iloc[:-1]
+        s = pd.concat([once.iloc[-1:], dil])
     r = s.pct_change().dropna()
     if haric2020:
         r = r[r.index.year != 2020]
-    eq = (1 + r).cumprod(); yil = len(r) / 252
+    eq = (1 + r).cumprod(); eq = pd.concat([pd.Series([1.0]), eq.reset_index(drop=True)])
+    yil = len(r) / 252
     return round(100 * (eq.iloc[-1] ** (1 / yil) - 1), 2), round(100 * (eq / eq.cummax() - 1).min(), 1)
 
 
@@ -51,11 +61,12 @@ def piyasa_kurali_katman(X, adlar=('UI14', 'RV20', 'VIX'), esik=0.8):
     return out, PCT
 
 
-def iki_aylik(X, gs, PCT, dosya='engine/sinama_abd/islemler_gerkirilim.csv.gz'):
-    G = pd.read_csv(dosya, parse_dates=['gun', 'c60'])
+def secim_2a(G, gs):
+    """Önce seç, sonra sonucu eksikleri at (denetim #17 madde 1): günün hacim lideri sonucu eksikse yerine 2. aday GEÇMEZ.
+    Dönüş: (seçilen ve sonucu olan işlemler, sayım sözlüğü)."""
     L = G[G.hacimli & G.typ.isin(['Kırılım', 'Tepe kırılımı'])].copy()
     L['o'] = (L.typ != 'Kırılım').astype(int)
-    L = L.sort_values(['t', 'gun', 'o']).drop_duplicates(['t', 'gun']).dropna(subset=['R60', 'rp60'])
+    L = L.sort_values(['t', 'gun', 'o']).drop_duplicates(['t', 'gun'])
     s50, s200 = gs.rolling(50).mean(), gs.rolling(200).mean()
     L['ust50'] = (gs > s50).reindex(L.gun).values; L['ust200x'] = (gs > s200).reindex(L.gun).values
     L = L[L.ust200x | L.ust50]; L['risk'] = np.where(L.ust200x, 0.02, 0.01)
@@ -66,7 +77,20 @@ def iki_aylik(X, gs, PCT, dosya='engine/sinama_abd/islemler_gerkirilim.csv.gz'):
         if r.tp - son >= 3:
             sec.append(i); son = r.tp
     S1 = L1.loc[sec].sort_values('gun')
+    eksik = S1.R60.isna() | S1.rp60.isna()
+    sayim = dict(aday=int(len(L)), aday_eksik=int((L.R60.isna() | L.rp60.isna()).sum()), secilen=int(len(S1)), secilen_eksik=int(eksik.sum()),
+                 eksik_liste=[f"{t} {g.date()}" for t, g in zip(S1.t[eksik], S1.gun[eksik])])
+    return S1[~eksik], sayim
 
+
+def pencere_2020(T_):
+    """İşlem penceresi [giriş, çıkış] 2020'ye değiyor mu (madde 3)."""
+    return (T_.gun <= '2020-12-31') & (T_.c60 >= '2020-01-01')
+
+
+def iki_aylik(X, gs, PCT, dosya='engine/sinama_abd/islemler_gerkirilim.csv.gz'):
+    G = pd.read_csv(dosya, parse_dates=['gun', 'c60'])
+    S1, sayim = secim_2a(G, gs)
     def portfoy(T_, carp):
         eq = 1.0; cash = 1.0; acik = []; curve = [(T_.gun.iloc[0], 1.0)]
         for k in T_.itertuples():
@@ -93,7 +117,10 @@ def iki_aylik(X, gs, PCT, dosya='engine/sinama_abd/islemler_gerkirilim.csv.gz'):
         for dn, (x0, x1) in {'1993-2009': ('1993', '2010'), '2010-2026': ('2010', '2027')}.items():
             T = S1[(S1.gun >= x0) & (S1.gun < x1)]; r[dn] = portfoy(T, c)
             if dn == '2010-2026':
-                r['2010-2026 (2020 hariç)'] = portfoy(T[T.gun.dt.year != 2020], c)
-        r['tüm'] = portfoy(S1, c); r['tüm (2020 hariç)'] = portfoy(S1[S1.gun.dt.year != 2020], c)
+                r['2010-2026 (2020 hariç)'] = portfoy(T[~pencere_2020(T)], c)
+        r['tüm'] = portfoy(S1, c); r['tüm (2020 hariç)'] = portfoy(S1[~pencere_2020(S1)], c)
         out[ad] = r
-    return out
+    sayim['pencere_2020'] = int(pencere_2020(S1).sum())
+    sayim['giris_2019_cikis_2020'] = int(((S1.gun.dt.year == 2019) & (S1.c60.dt.year == 2020)).sum())
+    sayim['giris_2020_cikis_2021'] = int(((S1.gun.dt.year == 2020) & (S1.c60.dt.year == 2021)).sum())
+    return out, sayim
