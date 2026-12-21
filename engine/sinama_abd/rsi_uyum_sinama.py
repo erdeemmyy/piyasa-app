@@ -14,7 +14,9 @@ Günlük ve haftalık (W-FRI mumları, 70 hafta pencere) ayrı. Olay = tanımın
   C) Portföy (portfoy_mtm sürüm 5, açılış girişi, bono, %0,2): canlı havuz (canli_havuz.csv.gz, 3 günde bir tarama) + pozitif uyumsuzluk olayları
      (aynı tarama günleri, olay son 3 mumda, evren süzgeci ve h2p ≥ 0,10 canlı havuzla aynı). Ayrıca kendi adayım: negatif uyumsuzluk son 10 günde
      görüldüyse canlı AL'ı alma. Plasebo: aday sayısı kadar rastgele hisse-günü (stop son 10 günün dibi) 5 tekrar.
-  D) Bugün: verinin son gününde (dondurulmuş kopya 18 Ara) ORCL ve tüm evrende hangi uyumsuzluklar var.
+  D) Bugün: verinin son mumunda (dondurulmuş kopya 18 Ara) hâlâ geçerli uyumsuzluklar (bugun_son_mum) ve son 21 günde görülenler ayrı.
+Düzeltme (ChatGPT denetimi issue #2 yorum 7901426099, 21 Ara): plasebo aday ile aynı süzgeçten geçer ve her aday türü için aynı aydan aynı sayıda çekilir
+  (3 tekrar, eksik raporlanır); pozitif oran paydasında yalnız sonucu ölçülmüş olaylar (n20/n60 ayrı); bugün listesi son mumda yeniden değerlendirilir.
 Çıktı: sonuc_rsi_uyum.json, rsi_uyum_olay.csv.gz."""
 import os, sys, json, time, concurrent.futures as cf, warnings; warnings.filterwarnings('ignore')
 import numpy as np, pandas as pd
@@ -81,6 +83,32 @@ def olaylar(H, L, C, R, geri, bas, ma):
     return out
 
 
+def son_mum(H, L, C, R, geri, ma):
+    """Verinin SON mumunda hangi tanımlar hâlâ geçerli (denetim #2 bulgu 3: 'bugun' son 21 günü topluyordu)."""
+    j = len(C) - 1; P = {('L', 2): piv(L, 2, 2, False), ('L', 1): piv(L, 2, 1, False), ('H', 2): piv(H, 2, 2, True)}; out = []
+    for ad, (tur, sag) in TANIM.items():
+        X = H if tur == 'neg' else L
+        if tespit(j, P[('H' if tur == 'neg' else 'L', sag)], X, R, C, geri, sag, tur, ma=ma): out.append(ad)
+    return out
+
+
+def pay(s):
+    """Pozitif oran yalnız sonucu ölçülmüş olaylarla (denetim #2 bulgu 2: NaN paydadaydı). (oran, n)"""
+    s = pd.Series(s, dtype=float).dropna()
+    return (round(float((s > 0).mean()), 3) if len(s) else None), int(len(s))
+
+
+def esle(Cn, PL, seed):
+    """Plasebo eşleştirme (denetim #2 bulgu 1): ikisi de AYNI süzgeçten (havuz) geçmiş olmalı. Adayın her ayındaki sayı kadar plasebo aynı aydan,
+    yerine koymadan çekilir; havuz yetmezse eksik sayılır. Dönüş: (plasebo satırları, eksik)."""
+    rng = np.random.default_rng(seed); ay_c = Cn.gun.dt.to_period('M').value_counts(); ay_p = PL.gun.dt.to_period('M'); sec = []; eksik = 0
+    for m, k in ay_c.items():
+        ix = np.flatnonzero((ay_p == m).to_numpy())
+        if len(ix) < k: eksik += int(k - len(ix))
+        if len(ix): sec += list(rng.choice(ix, size=min(k, len(ix)), replace=False))
+    return PL.iloc[sorted(sec)], eksik
+
+
 def dur_seri(spy):
     c = spy.Close; s200 = c.rolling(200).mean(); s50 = c.rolling(50).mean()
     return pd.Series(np.where(c > s200, 'normal', np.where(c > s50, 'acik', 'kapali')), index=c.index).where(s200.notna())
@@ -137,12 +165,13 @@ def hisse(args):
                 ekle('haftalik', ad, j, ilk, son, Hw[son] if ad == 'negatif' else Lw[son], at[j], 1.5, 6.0, w - son)
         # plasebo havuzu: tarama günlerinden rastgele, evren süzgecinden geçen (stop son 10 günün dibi − 0,2 ATR)
         rng = np.random.default_rng(seed); J = [j for j in range(320, n - 1) if dd.index[j] in tarama]
-        for j in rng.choice(J, size=min(len(J), 40), replace=False) if J else []:
+        for j in rng.choice(J, size=min(len(J), 150), replace=False) if J else []:
             if not TA.evren(dd, x, j): continue
             g = dd.index[j]; k = TA.kayit(t, g, 'plasebo', 'plasebo', float(C[j]), float(L[j - 9:j + 1].min()) - 0.2 * at[j], dd.iloc[j - 299:j + 1], dd, hv(j))
             if k: plas.append(dict(t=t, gun=g, entry=k['entry'], stop=k['stop'], t1=k['t1'], t2=k['t2'], ref=k['ref'], h2p=k['h2p'], hk=k['hacim'], R10=k['R10'], R60=k['R60'], dur=DUR.get(g)))
-    except Exception as ex: print('hata', t, type(ex).__name__, ex)
-    return out, kont, plas
+        sm = dict(t=t, gunluk=son_mum(H, L, C, R, GERI_G, ma50), haftalik=son_mum(Hw, Lw, Cw, Rw, GERI_H, ma50w))
+    except Exception as ex: print('hata', t, type(ex).__name__, ex); sm = None
+    return out, kont, plas, sm
 
 
 def aylik_t(df, col):
@@ -157,7 +186,8 @@ def ozet(df, base):
     df['x20'] = 100 * (df.f20 - b20); df['x60'] = 100 * (df.f60 - b60); df['spy20'] = 100 * (df.f20 - df.s20); df['spy60'] = 100 * (df.f60 - df.s60)
     def tek(g):
         o = dict(n=int(len(g)), fark20=round(float(g.x20.mean()), 2), fark60=round(float(g.x60.mean()), 2), t20=aylik_t(g, 'x20'), t60=aylik_t(g, 'x60'),
-                 spy_fark20=round(float(g.spy20.mean()), 2), artı20_payi=round(float((g.f20 > 0).mean()), 3))
+                 spy_fark20=round(float(g.spy20.mean()), 2))
+        o['arti20_payi'], o['n20'] = pay(g.f20); o['arti60_payi'], o['n60'] = pay(g.f60)
         if 'R10' in g and g.R10.notna().any(): o.update(R10=round(float(g.R10.mean()), 3), R60=round(float(g.R60.mean()), 3), nR=int(g.R10.notna().sum()))
         return o
     res = dict(tum=tek(df), on_yil={str(k): tek(g) for k, g in df.groupby('oy') if len(g) >= 20}, spy={str(k): tek(g) for k, g in df.groupby('dur') if len(g) >= 20})
@@ -171,7 +201,7 @@ if __name__ == '__main__':
     tk = [t for t in D if t != 'SPY']; kontrol_t = set(tk[::40])
     with cf.ProcessPoolExecutor() as ex:
         RES = list(ex.map(hisse, [(t, D[t], spy, DUR, tarama, t in kontrol_t, i) for i, t in enumerate(tk)], chunksize=2))
-    OL = pd.DataFrame([o for r in RES for o in r[0]]); KON = [r[1] for r in RES if r[1]]; PL = pd.DataFrame([p for r in RES for p in r[2]])
+    OL = pd.DataFrame([o for r in RES for o in r[0]]); KON = [r[1] for r in RES if r[1]]; PL = pd.DataFrame([p for r in RES for p in r[2]]); SM = [r[3] for r in RES if r[3]]
     OL['gun'] = pd.to_datetime(OL.gun); OL.to_csv(os.path.join(HERE, 'rsi_uyum_olay.csv.gz'), index=False)
     print('olay', len(OL), 'sn', round(time.time() - t0)); print(OL.groupby(['per', 'tanim']).size().to_string())
     out = dict(tarih=str(pd.Timestamp.today().date()), veri_son=str(gunler[-1].date()), aciklama=__doc__.split('\n')[0],
@@ -200,10 +230,12 @@ if __name__ == '__main__':
             Y = OL[(OL.per == p_) & (OL.tanim == ad) & OL.p_gun.notna()].copy()
             Y['gun'] = pd.to_datetime(Y.p_gun); Y['dur'] = Y.p_dur
             EV[pk + ad] = havuz(Y, pk + ad, 10 ** 6 * (len(EV) + 1))
-    PLs = {}
-    for r in range(5):
-        Y = PL.sample(n=min(len(PL), len(EV['g_canli'])), random_state=r) if len(PL) else PL
-        PLs[f'plasebo{r}'] = havuz(Y, f'plasebo{r}', 10 ** 6 * (20 + r))
+    PLh = havuz(PL, 'plasebo', 9 * 10 ** 7) if len(PL) else PL; PLs = {}; out['plasebo'] = dict(havuz=int(len(PLh)), eksik={})
+    for i, (k, v) in enumerate(EV.items()):
+        for r in range(3):
+            Y, eks = esle(v, PLh, 100 * i + r); out['plasebo']['eksik'][f'{k}·{r}'] = dict(aday=int(len(v)), plasebo=int(len(Y)), eksik=eks)
+            PLs[f'plasebo·{k}·{r}'] = Y.assign(rid=Y.rid + 10 ** 6 * (100 * i + r + 1), kay=f'plasebo·{k}·{r}')
+    print('plasebo', out['plasebo']['havuz'], {k: v['eksik'] for k, v in out['plasebo']['eksik'].items() if v['eksik']})
     # kendi adayım: negatif uyumsuzluk son 10 işlem gününde görüldüyse canlı AL yok
     NG = OL[(OL.per == 'gunluk') & (OL.tanim == 'negatif')][['t', 'gun']]; ngs = {}
     for t, g in NG.groupby('t'): ngs[t] = np.array(sorted(g.gun.map(tp).dropna().astype(int)))
@@ -232,7 +264,8 @@ if __name__ == '__main__':
             out['portfoy'][f'{L_} · {ad}'] = o; print(L_, ad, o['A_1993_2009'], o['B_2010_2026'], o.get('nw_t_fark'), 'aday', o['aday_secilen'])
     # D: bugün
     son = gunler[-1]; S = OL[OL.gun >= son - pd.Timedelta(days=21)]
-    out['bugun'] = {f'{p}:{a}': sorted(g.t.unique().tolist()) for (p, a), g in S.groupby(['per', 'tanim'])}
+    out['bugun_son_mum'] = {f'{p}:{a}': sorted(x['t'] for x in SM if a in x[p]) for p in ('gunluk', 'haftalik') for a in TANIM}   # son mumda geçerli
+    out['son21_gun_gorulen'] = {f'{p}:{a}': sorted(g.t.unique().tolist()) for (p, a), g in S.groupby(['per', 'tanim'])}   # geçmiş olay (bugün geçerli olmayabilir)
     out['ORCL'] = OL[OL.t == 'ORCL'].sort_values('gun').tail(8).assign(gun=lambda z: z.gun.dt.date.astype(str))[['gun', 'per', 'tanim', 'yas', 'f20']].to_dict('records')
     print('ORCL', out['ORCL'])
     json.dump(out, open(os.path.join(HERE, 'sonuc_rsi_uyum.json'), 'w'), ensure_ascii=False, indent=1, default=str)
