@@ -6,15 +6,22 @@ Bayraklar (yalnız kırılım gününe kadarki veriyle; ileri bakış yok):
   uy_ic   : formasyon satırında formasyonun başlangıcı (ts_formasyon.kama_ucgen 'bas') ile kırılım günü arasında görülmüş pozitif RSI uyumsuzluğu
             (uygulamadaki tanım; son dip formasyonun içinde). Kırılım/tepe kırılımı satırlarında pencere son 40 mum.
   uy_ic2  : aynı, iki dip de pencerenin içinde (TrendSpider GOOG gibi).
-  uy_taze : 1 mumluk "taze" tanımla uy_ic.
+  uy_taze : (sürüm 1) 1 mumluk "taze" tanımla uy_ic; sürüm 2de uy_ic bu tanım.
   Kendi adaylarım: mc_ic = pencerede MACD pozitif uyumsuzluğu (uygulamadaki tanım); rsi30 = pencerede RSI(14) ≤ 30 görülmüş (aşırı satımdan kırılım);
             neg10 = son 10 günde negatif RSI uyumsuzluğu (Sınama 36'daki süzgeç, kaynağa göre).
 Ölçüler: (1) bayraklı / bayraksız R10, R60, isabet (R>0, yalnız ölçülmüş), n, kaynak ve on yıl kırılımı, fark t'si (aylık ortalamalar).
   (2) portföy (portfoy_mtm sürüm 5, açılış girişi, bono, %0,2): baz; bayraklıyı sıralamada öne al; bayraklıda risk ×1,5; yalnız bayraklı; bayraklıyı at.
       Plasebo (ChatGPT #2 düzeltmesine uygun): aynı havuzda, her ay bayraklı satır sayısı kadar rastgele satır bayraklanır (yerine koymadan), 3 tekrar;
       öne alma ve risk varyantları plasebo bayrakla da koşulur.
-Çıktı: sonuc_rsi_kirilim.json, rsi_kirilim_bayrak.csv.gz."""
-import os, sys, json, time, concurrent.futures as cf, warnings; warnings.filterwarnings('ignore')
+Çıktı: sonuc_rsi_kirilim.json, rsi_kirilim_bayrak.csv.gz.
+Sürüm 2 (21 Ara, ChatGPT #2 yorum 7903594060, denetim kolu doğruladı):
+  - Pencere gerçek kırılım gününde biter: formasyonda kırılım günü = a + f['gun'] (tarama günü j'den en çok 2 gün önce olabilir), 20g/tepe kırılımında j.
+    'öncesi' = kırılım gününden ÖNCEKİ günlerde görülmüş; kırılım günü ilk kez görülen (_gun) ve kırılımdan sonra tarama gününe kadar ilk kez görülen (_sonra) ayrı.
+    Sürüm 1 pencereyi j'de bitiriyordu: kırılımdan sonra görülen uyumsuzluk 'öncesi' sayılabiliyordu.
+  - İki tanım ayrı: uy_ic = 238'den beri uygulamadaki çizim (2 sol / 1 sağ mum); uy_ic_eski = 237'ye kadarki çizim (2 sol / 2 sağ mum). uy_taze kalktı (= uy_ic).
+  - Formasyonu yeniden bulunamayan satırlar ('formasyon (bulunamadı)') bayraksız tutulur ve 'tum' olay karşılaştırmasına girmez; sayısı raporlanır.
+  - JSON katı (NaN → null)."""
+import os, sys, time, concurrent.futures as cf, warnings; warnings.filterwarnings('ignore')
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); ENG = os.path.dirname(HERE); sys.path.insert(0, ENG); sys.path.insert(0, HERE)
 import ts_formasyon as F0
@@ -43,6 +50,27 @@ def mtespit(j, P, L, M, C, at, geri=70):
     return int(ilk), int(son)
 
 
+def pencere(det, bas, kj, j):
+    """det(q, ad) → q gününe kadarki veriyle görülen (ilk, son) ya da None. Son dip pencerede (son ≥ bas) olanlar sayılır.
+    Döner: her tanım için kırılım gününden önce (q < kj), kırılım günü ilk kez (q == kj), kırılımdan sonra ilk kez (kj < q ≤ j)."""
+    o = {}
+    for ad, k in (('yeni', 'uy_ic'), ('eski', 'uy_ic_eski'), ('macd', 'mc_ic')):
+        once = gun = sonra = iki = False
+        for q in range(max(bas, 0), j + 1):
+            x = det(q, ad)
+            if not (x and x[1] >= bas): continue
+            if q < kj: once = True; iki = iki or x[0] >= bas
+            elif q == kj: gun = True
+            else: sonra = True
+        o[k] = once; o[k + '_gun'] = gun and not once; o[k + '_sonra'] = sonra and not (once or gun)
+        if ad == 'yeni': o['uy_ic2'] = iki
+    return o
+
+
+BAYRAK = ('uy_ic', 'uy_ic_gun', 'uy_ic_sonra', 'uy_ic2', 'uy_ic_eski', 'uy_ic_eski_gun', 'uy_ic_eski_sonra', 'mc_ic', 'mc_ic_gun', 'mc_ic_sonra', 'rsi30', 'neg10')
+BULUNAMADI = 'formasyon (bulunamadı)'
+
+
 def bayrak(args):
     t, d, rows = args; out = []
     try:
@@ -53,30 +81,25 @@ def bayrak(args):
         def det(j, ad):                                   # j gününde görülen uyumsuzluk (ilk, son) — önbellekli
             k = (j, ad)
             if k not in cache:
-                if ad == 'canli': cache[k] = RU.tespit(j, PL2, L, R, C, 70, 2, 'poz')
-                elif ad == 'taze': cache[k] = RU.tespit(j, PL1, L, R, C, 70, 1, 'poz')
+                if ad == 'eski': cache[k] = RU.tespit(j, PL2, L, R, C, 70, 2, 'poz')
+                elif ad == 'yeni': cache[k] = RU.tespit(j, PL1, L, R, C, 70, 1, 'poz')
                 elif ad == 'neg': cache[k] = RU.tespit(j, PH2, H, R, C, 70, 2, 'neg', ma=ma)
                 else: cache[k] = mtespit(j, PL2, L, M, C, at)
             return cache[k]
         for r in rows:
             j = int(ix.searchsorted(pd.Timestamp(r['gun']), side='right')) - 1
             if j < 400 or ix[j] != pd.Timestamp(r['gun']): continue
-            bas = j - PEN; tur = 'kirilim'
+            bas = j - PEN; kj = j; tur = 'kirilim'
             if r['kaynak'] == 'canlı:formasyon':
                 a = max(0, j - 429); tur = None
                 for f in F0.kama_ucgen(F0.dilim(A, a, j + 1)):
                     if f['ad'] in CANLI_F and f['yon'] > 0 and f['durum'] == 'kırılım' and f['gun'] >= j - a - 2:
-                        bas = a + int(f['bas']); tur = f['ad']; break
-                if tur is None: tur = 'formasyon (bulunamadı)'
-            o = dict(rid=r['rid'], tur=tur, pen=int(j - bas), uy_ic=False, uy_ic2=False, uy_taze=False, mc_ic=False, rsi30=bool(np.nanmin(R[bas:j + 1]) <= 30), neg10=False)
-            for q in range(max(bas, 0), j + 1):            # pencerede herhangi bir gün görülmüş uyumsuzluk (son dibi pencerede)
-                x = det(q, 'canli')
-                if x and x[1] >= bas: o['uy_ic'] = True; o['uy_ic2'] = o['uy_ic2'] or x[0] >= bas
-                y = det(q, 'taze')
-                if y and y[1] >= bas: o['uy_taze'] = True
-                z = det(q, 'macd')
-                if z and z[1] >= bas: o['mc_ic'] = True
-            o['neg10'] = any(det(q, 'neg') for q in range(max(0, j - 10), j + 1))
+                        bas = a + int(f['bas']); kj = a + int(f['gun']); tur = f['ad']; break
+                if tur is None:
+                    out.append(dict(rid=r['rid'], tur=BULUNAMADI, pen=None, kj_fark=None, **{b: False for b in BAYRAK})); continue
+            o = dict(rid=r['rid'], tur=tur, pen=int(kj - bas), kj_fark=int(j - kj), **pencere(det, bas, kj, j))
+            o['rsi30'] = bool(kj > bas and np.nanmin(R[bas:kj]) <= 30)
+            o['neg10'] = any(det(q, 'neg') for q in range(max(0, j - 10), j + 1))   # Sınama 36 süzgeci: AL kararı günü (j) itibarıyla
             out.append(o)
     except Exception as ex: print('hata', t, type(ex).__name__, ex)
     return out
@@ -117,18 +140,20 @@ if __name__ == '__main__':
     G = {t: g.to_dict('records') for t, g in X.groupby('t')}
     with cf.ProcessPoolExecutor() as ex: B = pd.DataFrame([o for L_ in ex.map(bayrak, [(t, D[t], G[t]) for t in G], chunksize=2) for o in L_])
     X = X.merge(B, on='rid', how='left')
-    for c in ('uy_ic', 'uy_ic2', 'uy_taze', 'mc_ic', 'rsi30', 'neg10'): X[c] = X[c].fillna(False).astype(bool)
+    for c in BAYRAK: X[c] = X[c].fillna(False).astype(bool)
     X0 = pd.read_csv(os.path.join(HERE, 'islemler_tsaday.csv.gz'), parse_dates=['gun']); X0 = X0[X0.grup == 'canli'][['t', 'gun', 'kaynak', 'entry', 'R10', 'R60']]
     X0['ek'] = X0.entry.round(4); X['ek'] = X.entry.round(4)
     X = X.merge(X0.drop(columns='entry').drop_duplicates(['t', 'gun', 'kaynak', 'ek']), on=['t', 'gun', 'kaynak', 'ek'], how='left')
     X.drop(columns='ek').to_csv(os.path.join(HERE, 'rsi_kirilim_bayrak.csv.gz'), index=False)
-    print('havuz', len(X), 'R eşleşen', int(X.R10.notna().sum()), 'sn', round(time.time() - t0)); print(X.groupby('tur')[['uy_ic', 'uy_ic2', 'uy_taze', 'mc_ic', 'rsi30', 'neg10']].mean().round(3).to_string())
+    print('havuz', len(X), 'R eşleşen', int(X.R10.notna().sum()), 'sn', round(time.time() - t0)); print(X.groupby('tur')[list(BAYRAK)].mean().round(3).to_string())
     X['grup'] = np.where(X.kaynak == 'canlı:formasyon', X.tur, X.kaynak.str.replace('canlı:', '', regex=False)); X['oy'] = (X.gun.dt.year // 10) * 10
-    out = dict(tarih=str(pd.Timestamp.today().date()), aciklama=__doc__.split('\n')[0], havuz=int(len(X)), pencere_mum=PEN,
-               bayrak_payi={c: round(float(X[c].mean()), 4) for c in ('uy_ic', 'uy_ic2', 'uy_taze', 'mc_ic', 'rsi30', 'neg10')})
+    XB = X[X.tur != BULUNAMADI]
+    out = dict(tarih=str(pd.Timestamp.today().date()), surum=2, aciklama=__doc__.split('\n')[0], havuz=int(len(X)), pencere_mum=PEN,
+               formasyon_bulunamadi=int((X.tur == BULUNAMADI).sum()), kirilim_tarama_farki=X.kj_fark.value_counts().sort_index().to_dict(),
+               bayrak_payi={c: round(float(XB[c].mean()), 4) for c in BAYRAK})
     out['olay'] = {}
-    for f in ('uy_ic', 'uy_ic2', 'uy_taze', 'mc_ic', 'rsi30', 'neg10'):
-        o = dict(tum=kars(X, f), grup={g: kars(z, f) for g, z in X.groupby('grup')}, on_yil={str(k): kars(z, f) for k, z in X.groupby('oy')})
+    for f in BAYRAK:
+        o = dict(tum=kars(XB, f), grup={g: kars(z, f) for g, z in X.groupby('grup')}, on_yil={str(k): kars(z, f) for k, z in XB.groupby('oy')})
         out['olay'][f] = o; print(f, o['tum'])
     # portföy
     cks = {'10_1.0_1_1': (10, 1.0, True, True), '60_1.5_0_1': (60, 1.5, False, True)}
@@ -150,7 +175,7 @@ if __name__ == '__main__':
         return res
     egri = {}; out['portfoy'] = {}
     kos('baz', X)
-    for f in ('uy_ic', 'uy_taze', 'mc_ic', 'rsi30'):
+    for f in ('uy_ic', 'uy_ic_eski', 'mc_ic', 'rsi30'):
         Y = X.assign(hk=X.hk + np.where(X[f], 1e6, 0)); kos(f'{f} öne', Y, f)
         kos(f'{f} risk ×1,5', X, f, 1.5)
         kos(f'yalnız {f}', X[X[f]], f)
@@ -160,5 +185,5 @@ if __name__ == '__main__':
             kos(f'plasebo {f} öne {r}', Z.assign(hk=Z.hk + np.where(Z[pf], 1e6, 0)), pf)
             kos(f'plasebo {f} risk ×1,5 {r}', Z, pf, 1.5)
     kos('neg10 at', X[~X.neg10])
-    json.dump(out, open(os.path.join(HERE, 'sonuc_rsi_kirilim.json'), 'w'), ensure_ascii=False, indent=1, default=str)
+    RU.yaz_json(out, os.path.join(HERE, 'sonuc_rsi_kirilim.json'))
     print('süre sn', round(time.time() - t0))

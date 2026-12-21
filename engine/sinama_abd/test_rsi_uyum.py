@@ -13,20 +13,32 @@ def veri(seed, n=1500):
     return pd.DataFrame(dict(Open=o, High=h, Low=l, Close=c, Volume=1e6), index=ix)
 
 
-def t1_canli_uygulamayla_ayni():
-    """Canlı tanım uygulamadaki ts_formasyon.rsi_uyumsuzluk ile her gün aynı (ilk, son) dipleri verir."""
+def _karsilastir(sag_poz, uygulama):
+    """RU.tespit (pozitif sag_poz mum, negatif 2 mum) ile verilen ts_formasyon işlevi her gün aynı (yön, ilk, son) dipleri verir."""
     top = 0
     for sd in range(4):
-        A = F0.diziler(veri(sd)); H, L, C, R = A['H'], A['L'], A['C'], A['RSI']; PL, PH = RU.piv(L, 2, 2, False), RU.piv(H, 2, 2, True)
+        A = F0.diziler(veri(sd)); H, L, C, R = A['H'], A['L'], A['C'], A['RSI']; PL, PH = RU.piv(L, 2, sag_poz, False), RU.piv(H, 2, 2, True)
         for j in range(400, len(C)):
-            a = j - 299; ref = {(r['yon'], a + r['bas'], a + r['gun']) for r in F0.rsi_uyumsuzluk(F0.dilim(A, a, j + 1))}
+            a = j - 299; ref = {(r['yon'], a + r['bas'], a + r['gun']) for r in uygulama(F0.dilim(A, a, j + 1))}
             biz = set()
-            x = RU.tespit(j, PL, L, R, C, 70, 2, 'poz')
+            x = RU.tespit(j, PL, L, R, C, 70, sag_poz, 'poz')
             if x: biz.add((1,) + x)
             x = RU.tespit(j, PH, H, R, C, 70, 2, 'neg')
             if x: biz.add((-1,) + x)
-            assert ref == biz, (sd, j, ref, biz); top += len(ref)
+            assert ref == biz, (sag_poz, sd, j, ref, biz); top += len(ref)
     assert top > 0, 'hiç uyumsuzluk yok: test boş'
+
+
+def t1_guncel_cizimle_ayni():
+    """238'den beri uygulamadaki çizim (ts_formasyon.rsi_uyumsuzluk, pozitifte 1 sağ mum) = TANIM['taze'] (ChatGPT #2 yorum 7903594060)."""
+    assert RU.TANIM['taze'] == ('poz', 1)
+    _karsilastir(1, F0.rsi_uyumsuzluk)
+
+
+def t1b_eski_cizimle_ayni():
+    """237'ye kadarki çizim (pozitifte 2 sağ mum) = TANIM['canli']."""
+    assert RU.TANIM['canli'] == ('poz', 2)
+    _karsilastir(2, lambda A: F0._uyumsuzluk(A, A['RSI'], 70, 4, 'RSI', 'rsi', sag_poz=2))
 
 
 def t2_pay_nan_paydada_yok():
@@ -62,6 +74,16 @@ def t4_bugun_son_mum():
                                      h if RU.TANIM[ad][0] == 'neg' else l, r, c, 70, RU.TANIM[ad][1], RU.TANIM[ad][0], ma=m)
 
 
+def t5_katı_json():
+    """ChatGPT #2 yorum 7903605054: sonuç dosyası katı JSON (NaN/sonsuz yok); yazıcı NaN'ı null yazar."""
+    import json, tempfile
+    def red(x): raise ValueError('standart dışı JSON sabiti: ' + x)
+    json.loads(open(os.path.join(HERE, 'sonuc_rsi_uyum.json')).read(), parse_constant=red)
+    yol = os.path.join(tempfile.mkdtemp(), 'x.json')
+    RU.yaz_json(dict(a=float('nan'), b=[np.float64('inf'), np.int64(3), 1.5], c={'d': np.nan}), yol)
+    assert json.loads(open(yol).read(), parse_constant=red) == dict(a=None, b=[None, 3, 1.5], c={'d': None})
+
+
 if __name__ == '__main__':
-    for f in (t1_canli_uygulamayla_ayni, t2_pay_nan_paydada_yok, t3_plasebo_esleme, t4_bugun_son_mum):
+    for f in (t1_guncel_cizimle_ayni, t1b_eski_cizimle_ayni, t2_pay_nan_paydada_yok, t3_plasebo_esleme, t4_bugun_son_mum, t5_katı_json):
         f(); print('geçti', f.__name__)

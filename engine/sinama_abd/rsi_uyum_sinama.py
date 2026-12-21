@@ -68,6 +68,21 @@ def tespit(j, P, X, R, C, geri, sag, tur, esik=4.0, ma=None):
     return int(ilk), int(son)
 
 
+def temiz(o):
+    """Katı JSON için: NaN/sonsuz → None (ChatGPT #2, yorum 7903605054); numpy sayıları düz Python sayısına."""
+    if isinstance(o, dict): return {str(k): temiz(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)): return [temiz(v) for v in o]
+    if isinstance(o, (np.bool_,)): return bool(o)
+    if isinstance(o, (np.integer,)): return int(o)
+    if isinstance(o, (float, np.floating)): return float(o) if np.isfinite(o) else None
+    return o
+
+
+def yaz_json(out, yol):
+    with open(yol, 'w') as f: json.dump(temiz(out), f, ensure_ascii=False, indent=1, default=str, allow_nan=False)
+
+
+# 'canli' = 237'ye kadarki çizim (2 sol / 2 sağ mum); 'taze' = 238'den beri uygulamadaki çizim (2 sol / 1 sağ mum, ts_formasyon.rsi_uyumsuzluk sag_poz=1).
 TANIM = {'canli': ('poz', 2), 'taze': ('poz', 1), 'gizli': ('gizli', 2), 'negatif': ('neg', 2)}
 
 
@@ -268,5 +283,5 @@ if __name__ == '__main__':
     out['son21_gun_gorulen'] = {f'{p}:{a}': sorted(g.t.unique().tolist()) for (p, a), g in S.groupby(['per', 'tanim'])}   # geçmiş olay (bugün geçerli olmayabilir)
     out['ORCL'] = OL[OL.t == 'ORCL'].sort_values('gun').tail(8).assign(gun=lambda z: z.gun.dt.date.astype(str))[['gun', 'per', 'tanim', 'yas', 'f20']].to_dict('records')
     print('ORCL', out['ORCL'])
-    json.dump(out, open(os.path.join(HERE, 'sonuc_rsi_uyum.json'), 'w'), ensure_ascii=False, indent=1, default=str)
+    yaz_json(out, os.path.join(HERE, 'sonuc_rsi_uyum.json'))
     print('süre sn', round(time.time() - t0))
