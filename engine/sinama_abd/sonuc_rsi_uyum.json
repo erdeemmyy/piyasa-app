@@ -1,0 +1,2267 @@
+{
+ "tarih": "2026-12-21",
+ "veri_son": "2026-12-18",
+ "aciklama": "Motor-ABD sınaması 36 (erdem 21 Ara: \"Bullish rsi ekler misiniz uygulamaya\", TrendSpider ORCL haftalık örneği).",
+ "kontrol": {
+  "hisse": 15,
+  "gun": 5890,
+  "farkli": 0
+ },
+ "olay": {
+  "gunluk:canli": {
+   "tum": {
+    "n": 18774,
+    "fark20": 1.15,
+    "fark60": 2.15,
+    "t20": 3.4,
+    "t60": 3.37,
+    "spy_fark20": 1.85,
+    "artı20_payi": 0.546,
+    "R10": 0.155,
+    "R60": 0.395,
+    "nR": 18684
+   },
+   "on_yil": {
+    "1990": {
+     "n": 2975,
+     "fark20": 0.52,
+     "fark60": 1.36,
+     "t20": 0.81,
+     "t60": 0.67,
+     "spy_fark20": 1.49,
+     "artı20_payi": 0.529,
+     "R10": 0.179,
+     "R60": 0.683,
+     "nR": 2975
+    },
+    "2000": {
+     "n": 4506,
+     "fark20": 0.05,
+     "fark60": 1.06,
+     "t20": 1.53,
+     "t60": 2.6,
+     "spy_fark20": 2.1,
+     "artı20_payi": 0.518,
+     "R10": 0.104,
+     "R60": 0.092,
+     "nR": 4506
+    },
+    "2010": {
+     "n": 5077,
+     "fark20": 2.53,
+     "fark60": 3.96,
+     "t20": 2.66,
+     "t60": 2.1,
+     "spy_fark20": 2.62,
+     "artı20_payi": 0.604,
+     "R10": 0.259,
+     "R60": 0.583,
+     "nR": 5077
+    },
+    "2020": {
+     "n": 6216,
+     "fark20": 1.13,
+     "fark60": 1.81,
+     "t20": 1.51,
+     "t60": 0.73,
+     "spy_fark20": 1.14,
+     "artı20_payi": 0.526,
+     "R10": 0.097,
+     "R60": 0.32,
+     "nR": 6126
+    }
+   },
+   "spy": {
+    "acik": {
+     "n": 613,
+     "fark20": 4.88,
+     "fark60": 6.84,
+     "t20": 1.22,
+     "t60": 1.74,
+     "spy_fark20": 7.8,
+     "artı20_payi": 0.6,
+     "R10": 0.945,
+     "R60": 0.494,
+     "nR": 613
+    },
+    "kapali": {
+     "n": 6296,
+     "fark20": 2.03,
+     "fark60": 3.3,
+     "t20": 2.98,
+     "t60": 2.42,
+     "spy_fark20": 2.04,
+     "artı20_payi": 0.577,
+     "R10": 0.171,
+     "R60": 0.371,
+     "nR": 6224
+    },
+    "normal": {
+     "n": 10888,
+     "fark20": 0.51,
+     "fark60": 1.45,
+     "t20": 1.65,
+     "t60": 2.99,
+     "spy_fark20": 1.4,
+     "artı20_payi": 0.529,
+     "R10": 0.112,
+     "R60": 0.379,
+     "nR": 10870
+    }
+   },
+   "on_yil_arti20": 4,
+   "on_yil_say": 4
+  },
+  "gunluk:gizli": {
+   "tum": {
+    "n": 134083,
+    "fark20": -0.28,
+    "fark60": -0.82,
+    "t20": -2.43,
+    "t60": -1.68,
+    "spy_fark20": 0.84,
+    "artı20_payi": 0.547,
+    "R10": 0.034,
+    "R60": 0.248,
+    "nR": 133919
+   },
+   "on_yil": {
+    "1990": {
+     "n": 23882,
+     "fark20": -0.14,
+     "fark60": -0.95,
+     "t20": -0.98,
+     "t60": -0.77,
+     "spy_fark20": 1.04,
+     "artı20_payi": 0.557,
+     "R10": 0.094,
+     "R60": 0.448,
+     "nR": 23882
+    },
+    "2000": {
+     "n": 29283,
+     "fark20": -0.08,
+     "fark60": 0.16,
+     "t20": -1.66,
+     "t60": -0.64,
+     "spy_fark20": 1.3,
+     "artı20_payi": 0.539,
+     "R10": 0.008,
+     "R60": 0.155,
+     "nR": 29283
+    },
+    "2010": {
+     "n": 43379,
+     "fark20": -0.28,
+     "fark60": -0.77,
+     "t20": -1.01,
+     "t60": -1.11,
+     "spy_fark20": 0.62,
+     "artı20_payi": 0.575,
+     "R10": 0.05,
+     "R60": 0.317,
+     "nR": 43379
+    },
+    "2020": {
+     "n": 37539,
+     "fark20": -0.55,
+     "fark60": -1.58,
+     "t20": -1.09,
+     "t60": -1.0,
+     "spy_fark20": 0.63,
+     "artı20_payi": 0.515,
+     "R10": -0.002,
+     "R60": 0.112,
+     "nR": 37375
+    }
+   },
+   "spy": {
+    "acik": {
+     "n": 5631,
+     "fark20": -0.95,
+     "fark60": -0.42,
+     "t20": -1.13,
+     "t60": -0.11,
+     "spy_fark20": 1.25,
+     "artı20_payi": 0.509,
+     "R10": -0.058,
+     "R60": 0.025,
+     "nR": 5631
+    },
+    "kapali": {
+     "n": 10518,
+     "fark20": -1.32,
+     "fark60": -1.5,
+     "t20": -1.26,
+     "t60": 0.28,
+     "spy_fark20": 0.21,
+     "artı20_payi": 0.496,
+     "R10": -0.074,
+     "R60": -0.075,
+     "nR": 10361
+    },
+    "normal": {
+     "n": 110274,
+     "fark20": -0.16,
+     "fark60": -0.7,
+     "t20": -2.13,
+     "t60": -1.48,
+     "spy_fark20": 0.86,
+     "artı20_payi": 0.554,
+     "R10": 0.044,
+     "R60": 0.278,
+     "nR": 110267
+    }
+   },
+   "on_yil_arti20": 0,
+   "on_yil_say": 4
+  },
+  "gunluk:negatif": {
+   "tum": {
+    "n": 41531,
+    "fark20": -0.46,
+    "fark60": -1.15,
+    "t20": -3.18,
+    "t60": -2.0,
+    "spy_fark20": 0.77,
+    "artı20_payi": 0.552
+   },
+   "on_yil": {
+    "1990": {
+     "n": 6901,
+     "fark20": -0.17,
+     "fark60": -0.78,
+     "t20": -1.09,
+     "t60": -0.38,
+     "spy_fark20": 1.08,
+     "artı20_payi": 0.577
+    },
+    "2000": {
+     "n": 8712,
+     "fark20": -0.08,
+     "fark60": -0.52,
+     "t20": -1.85,
+     "t60": -1.48,
+     "spy_fark20": 1.02,
+     "artı20_payi": 0.545
+    },
+    "2010": {
+     "n": 13997,
+     "fark20": -0.72,
+     "fark60": -1.12,
+     "t20": -2.42,
+     "t60": -1.73,
+     "spy_fark20": 0.47,
+     "artı20_payi": 0.569
+    },
+    "2020": {
+     "n": 11921,
+     "fark20": -0.62,
+     "fark60": -1.87,
+     "t20": -1.14,
+     "t60": -0.74,
+     "spy_fark20": 0.81,
+     "artı20_payi": 0.524
+    }
+   },
+   "spy": {
+    "acik": {
+     "n": 1439,
+     "fark20": -1.71,
+     "fark60": -1.7,
+     "t20": -1.79,
+     "t60": -2.05,
+     "spy_fark20": -0.04,
+     "artı20_payi": 0.506
+    },
+    "kapali": {
+     "n": 2558,
+     "fark20": -2.16,
+     "fark60": -3.23,
+     "t20": -1.38,
+     "t60": 0.81,
+     "spy_fark20": -0.44,
+     "artı20_payi": 0.479
+    },
+    "normal": {
+     "n": 35339,
+     "fark20": -0.31,
+     "fark60": -0.94,
+     "t20": -1.08,
+     "t60": -0.48,
+     "spy_fark20": 0.9,
+     "artı20_payi": 0.559
+    }
+   },
+   "on_yil_arti20": 0,
+   "on_yil_say": 4
+  },
+  "gunluk:taze": {
+   "tum": {
+    "n": 24228,
+    "fark20": 1.16,
+    "fark60": 2.47,
+    "t20": 4.47,
+    "t60": 3.82,
+    "spy_fark20": 1.76,
+    "artı20_payi": 0.544,
+    "R10": 0.151,
+    "R60": 0.387,
+    "nR": 24124
+   },
+   "on_yil": {
+    "1990": {
+     "n": 3714,
+     "fark20": 0.71,
+     "fark60": 1.97,
+     "t20": 1.25,
+     "t60": 1.14,
+     "spy_fark20": 1.79,
+     "artı20_payi": 0.534,
+     "R10": 0.159,
+     "R60": 0.71,
+     "nR": 3714
+    },
+    "2000": {
+     "n": 5863,
+     "fark20": -0.04,
+     "fark60": 0.62,
+     "t20": 2.75,
+     "t60": 2.76,
+     "spy_fark20": 1.94,
+     "artı20_payi": 0.514,
+     "R10": 0.075,
+     "R60": 0.055,
+     "nR": 5863
+    },
+    "2010": {
+     "n": 6555,
+     "fark20": 2.45,
+     "fark60": 4.1,
+     "t20": 2.85,
+     "t60": 2.31,
+     "spy_fark20": 2.37,
+     "artı20_payi": 0.6,
+     "R10": 0.247,
+     "R60": 0.556,
+     "nR": 6555
+    },
+    "2020": {
+     "n": 8096,
+     "fark20": 1.2,
+     "fark60": 2.74,
+     "t20": 1.82,
+     "t60": 1.01,
+     "spy_fark20": 1.12,
+     "artı20_payi": 0.525,
+     "R10": 0.124,
+     "R60": 0.342,
+     "nR": 7992
+    }
+   },
+   "spy": {
+    "acik": {
+     "n": 678,
+     "fark20": 2.18,
+     "fark60": 5.34,
+     "t20": 0.94,
+     "t60": 1.12,
+     "spy_fark20": 5.51,
+     "artı20_payi": 0.559,
+     "R10": 0.76,
+     "R60": 0.517,
+     "nR": 678
+    },
+    "kapali": {
+     "n": 8572,
+     "fark20": 2.18,
+     "fark60": 3.95,
+     "t20": 3.09,
+     "t60": 2.82,
+     "spy_fark20": 1.91,
+     "artı20_payi": 0.561,
+     "R10": 0.184,
+     "R60": 0.381,
+     "nR": 8469
+    },
+    "normal": {
+     "n": 13767,
+     "fark20": 0.58,
+     "fark60": 1.65,
+     "t20": 2.39,
+     "t60": 3.03,
+     "spy_fark20": 1.48,
+     "artı20_payi": 0.536,
+     "R10": 0.111,
+     "R60": 0.353,
+     "nR": 13766
+    }
+   },
+   "on_yil_arti20": 3,
+   "on_yil_say": 4
+  },
+  "haftalik:canli": {
+   "tum": {
+    "n": 2350,
+    "fark20": 1.45,
+    "fark60": 3.66,
+    "t20": 1.35,
+    "t60": 1.83,
+    "spy_fark20": 1.76,
+    "artı20_payi": 0.522,
+    "R10": -0.003,
+    "R60": 0.197,
+    "nR": 2341
+   },
+   "on_yil": {
+    "1990": {
+     "n": 307,
+     "fark20": 2.48,
+     "fark60": 7.1,
+     "t20": 1.4,
+     "t60": 0.94,
+     "spy_fark20": 1.27,
+     "artı20_payi": 0.557,
+     "R10": 0.181,
+     "R60": 0.599,
+     "nR": 307
+    },
+    "2000": {
+     "n": 629,
+     "fark20": 3.11,
+     "fark60": 6.26,
+     "t20": 1.33,
+     "t60": 1.84,
+     "spy_fark20": 4.29,
+     "artı20_payi": 0.544,
+     "R10": -0.192,
+     "R60": -0.168,
+     "nR": 629
+    },
+    "2010": {
+     "n": 590,
+     "fark20": -0.31,
+     "fark60": 1.02,
+     "t20": -1.0,
+     "t60": -0.07,
+     "spy_fark20": -0.29,
+     "artı20_payi": 0.519,
+     "R10": 0.04,
+     "R60": 0.346,
+     "nR": 590
+    },
+    "2020": {
+     "n": 824,
+     "fark20": 1.04,
+     "fark60": 2.24,
+     "t20": 0.08,
+     "t60": 0.85,
+     "spy_fark20": 1.42,
+     "artı20_payi": 0.494,
+     "R10": 0.043,
+     "R60": 0.22,
+     "nR": 815
+    }
+   },
+   "spy": {
+    "acik": {
+     "n": 338,
+     "fark20": 0.32,
+     "fark60": 5.19,
+     "t20": 0.62,
+     "t60": 0.91,
+     "spy_fark20": 1.36,
+     "artı20_payi": 0.491,
+     "R10": -0.589,
+     "R60": -0.749,
+     "nR": 338
+    },
+    "kapali": {
+     "n": 642,
+     "fark20": 2.38,
+     "fark60": 7.2,
+     "t20": -0.56,
+     "t60": 1.28,
+     "spy_fark20": 2.18,
+     "artı20_payi": 0.567,
+     "R10": 0.079,
+     "R60": 0.317,
+     "nR": 633
+    },
+    "normal": {
+     "n": 1251,
+     "fark20": 1.11,
+     "fark60": 0.95,
+     "t20": 1.22,
+     "t60": 0.96,
+     "spy_fark20": 1.71,
+     "artı20_payi": 0.504,
+     "R10": 0.088,
+     "R60": 0.331,
+     "nR": 1251
+    }
+   },
+   "on_yil_arti20": 3,
+   "on_yil_say": 4
+  },
+  "haftalik:gizli": {
+   "tum": {
+    "n": 30935,
+    "fark20": -0.56,
+    "fark60": -1.16,
+    "t20": -3.5,
+    "t60": -2.73,
+    "spy_fark20": 0.52,
+    "artı20_payi": 0.554,
+    "R10": 0.055,
+    "R60": 0.349,
+    "nR": 30833
+   },
+   "on_yil": {
+    "1990": {
+     "n": 5088,
+     "fark20": -0.45,
+     "fark60": -0.31,
+     "t20": -1.41,
+     "t60": -0.27,
+     "spy_fark20": 0.44,
+     "artı20_payi": 0.566,
+     "R10": 0.101,
+     "R60": 0.573,
+     "nR": 5088
+    },
+    "2000": {
+     "n": 5906,
+     "fark20": -0.44,
+     "fark60": -1.64,
+     "t20": -2.01,
+     "t60": -2.39,
+     "spy_fark20": 0.8,
+     "artı20_payi": 0.554,
+     "R10": 0.028,
+     "R60": 0.211,
+     "nR": 5906
+    },
+    "2010": {
+     "n": 11057,
+     "fark20": -0.51,
+     "fark60": -0.8,
+     "t20": -2.53,
+     "t60": -1.41,
+     "spy_fark20": 0.44,
+     "artı20_payi": 0.578,
+     "R10": 0.072,
+     "R60": 0.412,
+     "nR": 11057
+    },
+    "2020": {
+     "n": 8884,
+     "fark20": -0.78,
+     "fark60": -1.81,
+     "t20": -1.34,
+     "t60": -1.26,
+     "spy_fark20": 0.48,
+     "artı20_payi": 0.516,
+     "R10": 0.026,
+     "R60": 0.229,
+     "nR": 8782
+    }
+   },
+   "spy": {
+    "acik": {
+     "n": 1156,
+     "fark20": -0.31,
+     "fark60": -2.02,
+     "t20": -0.61,
+     "t60": -0.7,
+     "spy_fark20": 1.44,
+     "artı20_payi": 0.555,
+     "R10": 0.058,
+     "R60": 0.301,
+     "nR": 1156
+    },
+    "kapali": {
+     "n": 3484,
+     "fark20": -0.09,
+     "fark60": 0.2,
+     "t20": -0.5,
+     "t60": -0.98,
+     "spy_fark20": 0.45,
+     "artı20_payi": 0.531,
+     "R10": -0.006,
+     "R60": 0.254,
+     "nR": 3382
+    },
+    "normal": {
+     "n": 24830,
+     "fark20": -0.64,
+     "fark60": -1.35,
+     "t20": -3.16,
+     "t60": -2.19,
+     "spy_fark20": 0.49,
+     "artı20_payi": 0.557,
+     "R10": 0.061,
+     "R60": 0.349,
+     "nR": 24830
+    }
+   },
+   "on_yil_arti20": 0,
+   "on_yil_say": 4
+  },
+  "haftalik:negatif": {
+   "tum": {
+    "n": 11040,
+    "fark20": -0.39,
+    "fark60": -1.09,
+    "t20": 0.56,
+    "t60": -1.37,
+    "spy_fark20": 0.68,
+    "artı20_payi": 0.566
+   },
+   "on_yil": {
+    "1990": {
+     "n": 1870,
+     "fark20": 0.13,
+     "fark60": 0.49,
+     "t20": 1.34,
+     "t60": 1.02,
+     "spy_fark20": 1.03,
+     "artı20_payi": 0.587
+    },
+    "2000": {
+     "n": 1925,
+     "fark20": -0.34,
+     "fark60": -2.25,
+     "t20": 0.64,
+     "t60": -1.5,
+     "spy_fark20": 1.18,
+     "artı20_payi": 0.55
+    },
+    "2010": {
+     "n": 4019,
+     "fark20": -0.43,
+     "fark60": -0.85,
+     "t20": -0.65,
+     "t60": -0.74,
+     "spy_fark20": 0.45,
+     "artı20_payi": 0.595
+    },
+    "2020": {
+     "n": 3226,
+     "fark20": -0.66,
+     "fark60": -1.63,
+     "t20": -0.87,
+     "t60": -1.34,
+     "spy_fark20": 0.5,
+     "artı20_payi": 0.529
+    }
+   },
+   "spy": {
+    "acik": {
+     "n": 237,
+     "fark20": -2.28,
+     "fark60": -3.9,
+     "t20": -1.04,
+     "t60": -0.32,
+     "spy_fark20": 0.41,
+     "artı20_payi": 0.489
+    },
+    "kapali": {
+     "n": 1279,
+     "fark20": 0.27,
+     "fark60": 1.92,
+     "t20": 1.21,
+     "t60": 0.76,
+     "spy_fark20": 1.03,
+     "artı20_payi": 0.544
+    },
+    "normal": {
+     "n": 9044,
+     "fark20": -0.46,
+     "fark60": -1.44,
+     "t20": -0.88,
+     "t60": -1.76,
+     "spy_fark20": 0.63,
+     "artı20_payi": 0.569
+    }
+   },
+   "on_yil_arti20": 1,
+   "on_yil_say": 4
+  },
+  "haftalik:taze": {
+   "tum": {
+    "n": 2959,
+    "fark20": 2.34,
+    "fark60": 5.19,
+    "t20": 2.43,
+    "t60": 2.3,
+    "spy_fark20": 2.52,
+    "artı20_payi": 0.533,
+    "R10": 0.055,
+    "R60": 0.267,
+    "nR": 2947
+   },
+   "on_yil": {
+    "1990": {
+     "n": 373,
+     "fark20": 2.62,
+     "fark60": 7.7,
+     "t20": 1.31,
+     "t60": 0.78,
+     "spy_fark20": 1.09,
+     "artı20_payi": 0.542,
+     "R10": 0.227,
+     "R60": 0.699,
+     "nR": 373
+    },
+    "2000": {
+     "n": 796,
+     "fark20": 1.97,
+     "fark60": 7.8,
+     "t20": 2.41,
+     "t60": 2.37,
+     "spy_fark20": 3.74,
+     "artı20_payi": 0.523,
+     "R10": -0.169,
+     "R60": -0.096,
+     "nR": 796
+    },
+    "2010": {
+     "n": 700,
+     "fark20": 1.56,
+     "fark60": 2.68,
+     "t20": -0.59,
+     "t60": -0.76,
+     "spy_fark20": 1.15,
+     "artı20_payi": 0.553,
+     "R10": 0.131,
+     "R60": 0.365,
+     "nR": 700
+    },
+    "2020": {
+     "n": 1090,
+     "fark20": 3.02,
+     "fark60": 3.97,
+     "t20": 0.9,
+     "t60": 1.34,
+     "spy_fark20": 2.85,
+     "artı20_payi": 0.525,
+     "R10": 0.112,
+     "R60": 0.324,
+     "nR": 1078
+    }
+   },
+   "spy": {
+    "acik": {
+     "n": 276,
+     "fark20": 2.22,
+     "fark60": 9.9,
+     "t20": 0.79,
+     "t60": 1.34,
+     "spy_fark20": 3.28,
+     "artı20_payi": 0.525,
+     "R10": -0.649,
+     "R60": -1.108,
+     "nR": 276
+    },
+    "kapali": {
+     "n": 1013,
+     "fark20": 4.08,
+     "fark60": 7.41,
+     "t20": 1.24,
+     "t60": 1.21,
+     "spy_fark20": 3.75,
+     "artı20_payi": 0.563,
+     "R10": 0.092,
+     "R60": 0.424,
+     "nR": 1001
+    },
+    "normal": {
+     "n": 1530,
+     "fark20": 1.06,
+     "fark60": 2.26,
+     "t20": 1.12,
+     "t60": 1.16,
+     "spy_fark20": 1.62,
+     "artı20_payi": 0.512,
+     "R10": 0.136,
+     "R60": 0.349,
+     "nR": 1530
+    }
+   },
+   "on_yil_arti20": 4,
+   "on_yil_say": 4
+  }
+ },
+ "canli_havuz_R": {
+  "R10": 0.064,
+  "R60": 0.389,
+  "n": 49152
+ },
+ "negatif_suzgec": {
+  "pay": 0.0789,
+  "n": 3865
+ },
+ "portfoy": {
+  "2h · baz": {
+   "secilen": 6814,
+   "aday_secilen": 0,
+   "islem": 5941,
+   "tum": [
+    14.8,
+    -28.1
+   ],
+   "A_1993_2009": [
+    14.5,
+    -26.8
+   ],
+   "B_2010_2026": [
+    14.9,
+    -28.1
+   ],
+   "on_yil": [
+    14.5,
+    10.8,
+    16.3,
+    12.9
+   ],
+   "nw_t_fark": null
+  },
+  "2a · baz": {
+   "secilen": 2334,
+   "aday_secilen": 0,
+   "islem": 1047,
+   "tum": [
+    23.8,
+    -41.7
+   ],
+   "A_1993_2009": [
+    23.9,
+    -41.7
+   ],
+   "B_2010_2026": [
+    23.4,
+    -34.8
+   ],
+   "on_yil": [
+    27.3,
+    16.5,
+    24.4,
+    22.0
+   ],
+   "nw_t_fark": null
+  },
+  "2h · baz + g_canli": {
+   "secilen": 7008,
+   "aday_secilen": 587,
+   "islem": 6035,
+   "tum": [
+    13.7,
+    -30.4
+   ],
+   "A_1993_2009": [
+    14.0,
+    -29.8
+   ],
+   "B_2010_2026": [
+    13.3,
+    -30.4
+   ],
+   "on_yil": [
+    13.6,
+    9.8,
+    17.8,
+    7.0
+   ],
+   "nw_t_fark": -0.44
+  },
+  "2a · baz + g_canli": {
+   "secilen": 2371,
+   "aday_secilen": 176,
+   "islem": 1057,
+   "tum": [
+    26.9,
+    -41.7
+   ],
+   "A_1993_2009": [
+    25.8,
+    -39.2
+   ],
+   "B_2010_2026": [
+    27.8,
+    -41.7
+   ],
+   "on_yil": [
+    24.0,
+    22.1,
+    29.2,
+    25.8
+   ],
+   "nw_t_fark": 1.22
+  },
+  "2h · baz + g_taze": {
+   "secilen": 7032,
+   "aday_secilen": 761,
+   "islem": 5986,
+   "tum": [
+    12.8,
+    -29.2
+   ],
+   "A_1993_2009": [
+    13.2,
+    -29.2
+   ],
+   "B_2010_2026": [
+    12.4,
+    -28.6
+   ],
+   "on_yil": [
+    10.1,
+    12.2,
+    14.9,
+    8.9
+   ],
+   "nw_t_fark": -0.92
+  },
+  "2a · baz + g_taze": {
+   "secilen": 2374,
+   "aday_secilen": 213,
+   "islem": 1059,
+   "tum": [
+    22.0,
+    -49.0
+   ],
+   "A_1993_2009": [
+    21.3,
+    -46.3
+   ],
+   "B_2010_2026": [
+    22.5,
+    -49.0
+   ],
+   "on_yil": [
+    22.3,
+    16.7,
+    27.4,
+    16.0
+   ],
+   "nw_t_fark": 0.0
+  },
+  "2h · baz + g_gizli": {
+   "secilen": 7132,
+   "aday_secilen": 2493,
+   "islem": 6032,
+   "tum": [
+    14.2,
+    -32.6
+   ],
+   "A_1993_2009": [
+    11.7,
+    -29.4
+   ],
+   "B_2010_2026": [
+    16.6,
+    -32.6
+   ],
+   "on_yil": [
+    12.7,
+    9.3,
+    17.8,
+    14.8
+   ],
+   "nw_t_fark": -0.13
+  },
+  "2a · baz + g_gizli": {
+   "secilen": 2381,
+   "aday_secilen": 792,
+   "islem": 1057,
+   "tum": [
+    21.8,
+    -42.4
+   ],
+   "A_1993_2009": [
+    22.1,
+    -37.5
+   ],
+   "B_2010_2026": [
+    21.3,
+    -42.4
+   ],
+   "on_yil": [
+    26.3,
+    12.4,
+    27.6,
+    12.9
+   ],
+   "nw_t_fark": -0.54
+  },
+  "2h · baz + h_canli": {
+   "secilen": 7418,
+   "aday_secilen": 628,
+   "islem": 6262,
+   "tum": [
+    14.6,
+    -32.9
+   ],
+   "A_1993_2009": [
+    15.4,
+    -32.9
+   ],
+   "B_2010_2026": [
+    13.7,
+    -29.9
+   ],
+   "on_yil": [
+    13.9,
+    12.0,
+    14.5,
+    12.5
+   ],
+   "nw_t_fark": 0.07
+  },
+  "2a · baz + h_canli": {
+   "secilen": 2345,
+   "aday_secilen": 29,
+   "islem": 1040,
+   "tum": [
+    25.1,
+    -41.7
+   ],
+   "A_1993_2009": [
+    23.8,
+    -41.7
+   ],
+   "B_2010_2026": [
+    26.3,
+    -34.8
+   ],
+   "on_yil": [
+    27.1,
+    16.6,
+    24.2,
+    29.3
+   ],
+   "nw_t_fark": 0.75
+  },
+  "2h · baz + h_taze": {
+   "secilen": 7524,
+   "aday_secilen": 744,
+   "islem": 6280,
+   "tum": [
+    14.6,
+    -31.9
+   ],
+   "A_1993_2009": [
+    15.9,
+    -27.9
+   ],
+   "B_2010_2026": [
+    13.3,
+    -31.9
+   ],
+   "on_yil": [
+    14.7,
+    13.1,
+    12.3,
+    14.6
+   ],
+   "nw_t_fark": 0.08
+  },
+  "2a · baz + h_taze": {
+   "secilen": 2346,
+   "aday_secilen": 33,
+   "islem": 1046,
+   "tum": [
+    25.3,
+    -41.2
+   ],
+   "A_1993_2009": [
+    23.5,
+    -41.2
+   ],
+   "B_2010_2026": [
+    27.0,
+    -34.8
+   ],
+   "on_yil": [
+    26.5,
+    19.8,
+    24.8,
+    30.2
+   ],
+   "nw_t_fark": 0.82
+  },
+  "2h · baz + h_gizli": {
+   "secilen": 9420,
+   "aday_secilen": 2818,
+   "islem": 6941,
+   "tum": [
+    12.7,
+    -39.5
+   ],
+   "A_1993_2009": [
+    10.7,
+    -32.6
+   ],
+   "B_2010_2026": [
+    14.6,
+    -39.5
+   ],
+   "on_yil": [
+    10.6,
+    7.1,
+    10.9,
+    20.0
+   ],
+   "nw_t_fark": -1.09
+  },
+  "2a · baz + h_gizli": {
+   "secilen": 2360,
+   "aday_secilen": 100,
+   "islem": 1054,
+   "tum": [
+    27.2,
+    -40.9
+   ],
+   "A_1993_2009": [
+    24.7,
+    -40.9
+   ],
+   "B_2010_2026": [
+    29.5,
+    -33.1
+   ],
+   "on_yil": [
+    26.8,
+    18.6,
+    30.7,
+    27.9
+   ],
+   "nw_t_fark": 1.47
+  },
+  "2h · baz + plasebo0": {
+   "secilen": 6987,
+   "aday_secilen": 660,
+   "islem": 6008,
+   "tum": [
+    12.3,
+    -28.4
+   ],
+   "A_1993_2009": [
+    13.9,
+    -26.1
+   ],
+   "B_2010_2026": [
+    10.5,
+    -28.4
+   ],
+   "on_yil": [
+    15.1,
+    8.9,
+    11.7,
+    8.9
+   ],
+   "nw_t_fark": -1.63
+  },
+  "2a · baz + plasebo0": {
+   "secilen": 2367,
+   "aday_secilen": 204,
+   "islem": 1052,
+   "tum": [
+    23.7,
+    -48.5
+   ],
+   "A_1993_2009": [
+    20.2,
+    -45.2
+   ],
+   "B_2010_2026": [
+    27.2,
+    -48.5
+   ],
+   "on_yil": [
+    21.7,
+    16.1,
+    28.2,
+    25.7
+   ],
+   "nw_t_fark": 0.25
+  },
+  "2h · baz + plasebo1": {
+   "secilen": 6981,
+   "aday_secilen": 658,
+   "islem": 6007,
+   "tum": [
+    12.8,
+    -35.9
+   ],
+   "A_1993_2009": [
+    15.6,
+    -27.1
+   ],
+   "B_2010_2026": [
+    10.0,
+    -35.9
+   ],
+   "on_yil": [
+    15.0,
+    11.4,
+    13.4,
+    5.3
+   ],
+   "nw_t_fark": -1.14
+  },
+  "2a · baz + plasebo1": {
+   "secilen": 2368,
+   "aday_secilen": 190,
+   "islem": 1047,
+   "tum": [
+    23.3,
+    -38.5
+   ],
+   "A_1993_2009": [
+    22.1,
+    -38.5
+   ],
+   "B_2010_2026": [
+    24.4,
+    -38.4
+   ],
+   "on_yil": [
+    21.2,
+    17.8,
+    23.4,
+    25.9
+   ],
+   "nw_t_fark": 0.2
+  },
+  "2h · baz + plasebo2": {
+   "secilen": 6974,
+   "aday_secilen": 649,
+   "islem": 5999,
+   "tum": [
+    13.2,
+    -31.9
+   ],
+   "A_1993_2009": [
+    16.3,
+    -27.0
+   ],
+   "B_2010_2026": [
+    10.1,
+    -31.9
+   ],
+   "on_yil": [
+    15.3,
+    12.7,
+    12.9,
+    6.1
+   ],
+   "nw_t_fark": -0.89
+  },
+  "2a · baz + plasebo2": {
+   "secilen": 2365,
+   "aday_secilen": 193,
+   "islem": 1048,
+   "tum": [
+    21.3,
+    -43.6
+   ],
+   "A_1993_2009": [
+    22.9,
+    -36.5
+   ],
+   "B_2010_2026": [
+    19.6,
+    -43.6
+   ],
+   "on_yil": [
+    25.2,
+    17.2,
+    25.6,
+    11.5
+   ],
+   "nw_t_fark": -0.69
+  },
+  "2h · baz + plasebo3": {
+   "secilen": 6980,
+   "aday_secilen": 667,
+   "islem": 5994,
+   "tum": [
+    12.7,
+    -36.6
+   ],
+   "A_1993_2009": [
+    15.1,
+    -28.4
+   ],
+   "B_2010_2026": [
+    10.2,
+    -36.6
+   ],
+   "on_yil": [
+    13.6,
+    12.5,
+    13.0,
+    6.4
+   ],
+   "nw_t_fark": -1.15
+  },
+  "2a · baz + plasebo3": {
+   "secilen": 2368,
+   "aday_secilen": 206,
+   "islem": 1060,
+   "tum": [
+    24.3,
+    -38.5
+   ],
+   "A_1993_2009": [
+    22.8,
+    -38.5
+   ],
+   "B_2010_2026": [
+    25.6,
+    -36.3
+   ],
+   "on_yil": [
+    22.9,
+    19.7,
+    30.4,
+    18.8
+   ],
+   "nw_t_fark": 0.45
+  },
+  "2h · baz + plasebo4": {
+   "secilen": 6980,
+   "aday_secilen": 670,
+   "islem": 6011,
+   "tum": [
+    13.2,
+    -38.0
+   ],
+   "A_1993_2009": [
+    16.4,
+    -26.8
+   ],
+   "B_2010_2026": [
+    9.9,
+    -38.0
+   ],
+   "on_yil": [
+    16.9,
+    11.4,
+    14.5,
+    3.5
+   ],
+   "nw_t_fark": -1.12
+  },
+  "2a · baz + plasebo4": {
+   "secilen": 2365,
+   "aday_secilen": 199,
+   "islem": 1067,
+   "tum": [
+    22.7,
+    -53.2
+   ],
+   "A_1993_2009": [
+    24.5,
+    -45.3
+   ],
+   "B_2010_2026": [
+    20.8,
+    -53.2
+   ],
+   "on_yil": [
+    27.1,
+    18.9,
+    28.7,
+    10.2
+   ],
+   "nw_t_fark": -0.05
+  },
+  "2h · baz − negatif uyumsuzluk": {
+   "secilen": 6763,
+   "aday_secilen": 0,
+   "islem": 5868,
+   "tum": [
+    13.8,
+    -28.7
+   ],
+   "A_1993_2009": [
+    15.7,
+    -28.7
+   ],
+   "B_2010_2026": [
+    11.8,
+    -24.0
+   ],
+   "on_yil": [
+    16.4,
+    11.0,
+    11.9,
+    11.6
+   ],
+   "nw_t_fark": -0.94
+  },
+  "2a · baz − negatif uyumsuzluk": {
+   "secilen": 2330,
+   "aday_secilen": 0,
+   "islem": 1016,
+   "tum": [
+    29.2,
+    -43.0
+   ],
+   "A_1993_2009": [
+    27.7,
+    -43.0
+   ],
+   "B_2010_2026": [
+    30.3,
+    -35.6
+   ],
+   "on_yil": [
+    32.7,
+    19.2,
+    28.7,
+    32.6
+   ],
+   "nw_t_fark": 1.76
+  }
+ },
+ "bugun": {
+  "gunluk:canli": [
+   "AAOI",
+   "ACMR",
+   "ADBE",
+   "AEHR",
+   "AEVA",
+   "ALAB",
+   "ALB",
+   "ALGM",
+   "ALHC",
+   "AMAT",
+   "AMD",
+   "AMKR",
+   "ANET",
+   "APH",
+   "APLD",
+   "ARBE",
+   "ARM",
+   "ASML",
+   "ASTS",
+   "AUR",
+   "AVGO",
+   "AXTI",
+   "BA",
+   "BE",
+   "BKNG",
+   "BKR",
+   "BKSY",
+   "BLDP",
+   "CALX",
+   "CAMT",
+   "CCJ",
+   "CEVA",
+   "CIEN",
+   "CIFR",
+   "CLS",
+   "COHU",
+   "COIN",
+   "CORZ",
+   "CRDO",
+   "CRM",
+   "CRUS",
+   "CRWV",
+   "CVS",
+   "CYTK",
+   "DDD",
+   "DECK",
+   "DELL",
+   "DIOD",
+   "DKNG",
+   "DNN",
+   "DOCN",
+   "EBAY",
+   "ENPH",
+   "EOSE",
+   "ESLT",
+   "ETN",
+   "EXE",
+   "FCEL",
+   "FLEX",
+   "FN",
+   "FORM",
+   "GEV",
+   "GFS",
+   "GLW",
+   "GOOGL",
+   "GWRE",
+   "HAL",
+   "HIMX",
+   "HPE",
+   "ICHR",
+   "INDI",
+   "INTC",
+   "IONQ",
+   "IPGP",
+   "IREN",
+   "JBL",
+   "JOBY",
+   "KEYS",
+   "KITT",
+   "KLAC",
+   "KLIC",
+   "KRMN",
+   "LCID",
+   "LEU",
+   "LITE",
+   "LRCX",
+   "LSCC",
+   "LUNR",
+   "MBLY",
+   "MCHP",
+   "MP",
+   "MPC",
+   "MRVL",
+   "MTSI",
+   "MU",
+   "MXL",
+   "NBIS",
+   "NIO",
+   "NNDM",
+   "NNE",
+   "NOK",
+   "NOW",
+   "NVDA",
+   "NVMI",
+   "NVTS",
+   "NXT",
+   "OCUL",
+   "ODFL",
+   "OKLO",
+   "ON",
+   "ONDS",
+   "ONTO",
+   "OSCR",
+   "PEGA",
+   "PENG",
+   "PL",
+   "PLAB",
+   "PLUG",
+   "PLXS",
+   "PM",
+   "PODD",
+   "POWI",
+   "PRLB",
+   "QBTS",
+   "RDW",
+   "RGTI",
+   "RKLB",
+   "RMBS",
+   "RR",
+   "RUN",
+   "SERV",
+   "SHLS",
+   "SIMO",
+   "SLB",
+   "SMCI",
+   "SMTC",
+   "SNDX",
+   "SNOW",
+   "SOFI",
+   "SOUN",
+   "SPIR",
+   "SRPT",
+   "SSYS",
+   "STX",
+   "TE",
+   "TEAM",
+   "TER",
+   "TSEM",
+   "TSM",
+   "UCTT",
+   "UEC",
+   "USAR",
+   "UUUU",
+   "VEEV",
+   "VICR",
+   "VOYG",
+   "VRT",
+   "VSH",
+   "WDC",
+   "WULF",
+   "XPEV",
+   "ZBRA"
+  ],
+  "gunluk:gizli": [
+   "A",
+   "AAPL",
+   "ABBV",
+   "ABT",
+   "ADMA",
+   "ADP",
+   "ADSK",
+   "AEP",
+   "ALGN",
+   "ALKS",
+   "AMGN",
+   "APA",
+   "APH",
+   "APPF",
+   "ASAN",
+   "ASND",
+   "BAH",
+   "BAX",
+   "BDX",
+   "BIIB",
+   "BMRN",
+   "BOX",
+   "BRZE",
+   "BSX",
+   "CACI",
+   "CCEP",
+   "CCL",
+   "CDW",
+   "CELH",
+   "CGON",
+   "CL",
+   "CMCSA",
+   "COP",
+   "COST",
+   "CPNG",
+   "CPRT",
+   "CRL",
+   "CROX",
+   "CRWD",
+   "CTAS",
+   "CVX",
+   "DAL",
+   "DG",
+   "DHR",
+   "DLTR",
+   "DOCU",
+   "DPZ",
+   "DRI",
+   "DUOL",
+   "EL",
+   "ELF",
+   "EMR",
+   "EOG",
+   "EW",
+   "EXC",
+   "EXEL",
+   "EXTR",
+   "FAST",
+   "FROG",
+   "GD",
+   "GE",
+   "GILD",
+   "GSAT",
+   "GSK",
+   "GTLB",
+   "GXO",
+   "HCA",
+   "HEI",
+   "HII",
+   "HLT",
+   "HON",
+   "HPQ",
+   "HUM",
+   "IBM",
+   "ICLR",
+   "IDXX",
+   "INTA",
+   "IOT",
+   "IQV",
+   "IRON",
+   "JNJ",
+   "KDP",
+   "KMI",
+   "KO",
+   "KRMN",
+   "KRYS",
+   "KYMR",
+   "LHX",
+   "LIN",
+   "LLY",
+   "LMT",
+   "LNG",
+   "LNTH",
+   "LULU",
+   "MANH",
+   "MAR",
+   "MCD",
+   "MDLZ",
+   "MEDP",
+   "MO",
+   "MRNA",
+   "MTD",
+   "NBIX",
+   "NCLH",
+   "NDSN",
+   "NOC",
+   "NVS",
+   "NXPI",
+   "OKTA",
+   "ORLY",
+   "PAYC",
+   "PCOR",
+   "PCTY",
+   "PDD",
+   "PEN",
+   "PEP",
+   "PFE",
+   "PG",
+   "PODD",
+   "PRCT",
+   "PTC",
+   "QLYS",
+   "RARE",
+   "RBRK",
+   "RCL",
+   "REGN",
+   "RL",
+   "RMD",
+   "ROIV",
+   "ROP",
+   "RRC",
+   "RVTY",
+   "S",
+   "SAIC",
+   "SAIL",
+   "SBUX",
+   "SDGR",
+   "SHOP",
+   "SLAB",
+   "SMMT",
+   "SNPS",
+   "SNY",
+   "SONO",
+   "STZ",
+   "SWKS",
+   "TDG",
+   "TDOC",
+   "TEL",
+   "TENB",
+   "TGT",
+   "TGTX",
+   "THC",
+   "TLN",
+   "TMO",
+   "TRI",
+   "TYL",
+   "U",
+   "UHS",
+   "ULTA",
+   "UTHR",
+   "VCEL",
+   "VERA",
+   "VRDN",
+   "VRNS",
+   "VRSK",
+   "WAT",
+   "WING",
+   "WMB",
+   "WMT",
+   "WWD",
+   "XEL",
+   "XNCR",
+   "YUM",
+   "ZETA",
+   "ZLAB",
+   "ZS"
+  ],
+  "gunluk:negatif": [
+   "A",
+   "ABBV",
+   "ADMA",
+   "ADP",
+   "AEP",
+   "AMGN",
+   "APP",
+   "ASND",
+   "BBIO",
+   "BBY",
+   "BDX",
+   "BIIB",
+   "BMRN",
+   "BOX",
+   "CCEP",
+   "CDW",
+   "CELH",
+   "CHKP",
+   "CHWY",
+   "COST",
+   "CPNG",
+   "CROX",
+   "CSX",
+   "DOCU",
+   "DPZ",
+   "DRI",
+   "DUK",
+   "EL",
+   "ELF",
+   "EMR",
+   "ENTG",
+   "EW",
+   "GILD",
+   "GTLB",
+   "GXO",
+   "HD",
+   "IDXX",
+   "INTA",
+   "IRON",
+   "KHC",
+   "KMB",
+   "LDOS",
+   "LIN",
+   "MANH",
+   "MAR",
+   "MCD",
+   "MO",
+   "NBIX",
+   "NCLH",
+   "NDSN",
+   "OKTA",
+   "PCOR",
+   "PCTY",
+   "PEN",
+   "PG",
+   "PTC",
+   "RBLX",
+   "RCL",
+   "RPD",
+   "RYTM",
+   "S",
+   "SNY",
+   "SO",
+   "STZ",
+   "TGT",
+   "TLN",
+   "TOST",
+   "TTWO",
+   "TYL",
+   "ULTA",
+   "VCEL",
+   "VRDN",
+   "VRTX",
+   "WAT",
+   "XEL",
+   "XNCR",
+   "YUM"
+  ],
+  "gunluk:taze": [
+   "AAOI",
+   "ACMR",
+   "ADBE",
+   "AEHR",
+   "AEVA",
+   "ALAB",
+   "ALB",
+   "ALGM",
+   "ALHC",
+   "AMAT",
+   "AMD",
+   "AMKR",
+   "ANET",
+   "APH",
+   "APLD",
+   "ARBE",
+   "ARM",
+   "ASML",
+   "ASTS",
+   "AUR",
+   "AVGO",
+   "AXTI",
+   "BA",
+   "BBAI",
+   "BE",
+   "BKNG",
+   "BKR",
+   "BKSY",
+   "BLDP",
+   "CALX",
+   "CAMT",
+   "CCJ",
+   "CEVA",
+   "CIEN",
+   "CIFR",
+   "CLS",
+   "COHU",
+   "COIN",
+   "CORZ",
+   "CRCL",
+   "CRDO",
+   "CRM",
+   "CRUS",
+   "CRWV",
+   "CVS",
+   "CYTK",
+   "DDD",
+   "DECK",
+   "DELL",
+   "DIOD",
+   "DKNG",
+   "DNN",
+   "DOCN",
+   "EBAY",
+   "ENPH",
+   "EOSE",
+   "ESLT",
+   "ETN",
+   "EXE",
+   "FCEL",
+   "FLEX",
+   "FN",
+   "FORM",
+   "GEV",
+   "GFS",
+   "GIS",
+   "GLW",
+   "GOOGL",
+   "GWRE",
+   "HIMX",
+   "HPE",
+   "HUBS",
+   "ICHR",
+   "INDI",
+   "INTC",
+   "IONQ",
+   "IPGP",
+   "IREN",
+   "JBL",
+   "JOBY",
+   "KEYS",
+   "KITT",
+   "KLAC",
+   "KLIC",
+   "KRMN",
+   "LCID",
+   "LEU",
+   "LITE",
+   "LRCX",
+   "LSCC",
+   "LUNR",
+   "MBLY",
+   "MCHP",
+   "MP",
+   "MPC",
+   "MRVL",
+   "MSTR",
+   "MTSI",
+   "MU",
+   "MXL",
+   "NBIS",
+   "NIO",
+   "NNDM",
+   "NNE",
+   "NOK",
+   "NOVT",
+   "NOW",
+   "NVDA",
+   "NVMI",
+   "NVTS",
+   "NXT",
+   "OCUL",
+   "ODFL",
+   "OKLO",
+   "ON",
+   "ONDS",
+   "ONTO",
+   "OSCR",
+   "OUST",
+   "PATH",
+   "PEGA",
+   "PENG",
+   "PL",
+   "PLAB",
+   "PLUG",
+   "PLXS",
+   "PM",
+   "PODD",
+   "PONY",
+   "POWI",
+   "PRLB",
+   "QBTS",
+   "QS",
+   "RDW",
+   "RGTI",
+   "RKLB",
+   "RMBS",
+   "RR",
+   "RUN",
+   "SERV",
+   "SHLS",
+   "SIMO",
+   "SMCI",
+   "SMTC",
+   "SNDX",
+   "SNOW",
+   "SOFI",
+   "SOUN",
+   "SPIR",
+   "SRPT",
+   "SSYS",
+   "STX",
+   "TE",
+   "TEAM",
+   "TER",
+   "TSEM",
+   "TSM",
+   "UCTT",
+   "UEC",
+   "UMAC",
+   "USAR",
+   "UUUU",
+   "VEEV",
+   "VICR",
+   "VOYG",
+   "VRT",
+   "VSH",
+   "W",
+   "WDC",
+   "WULF",
+   "XPEV",
+   "ZBRA"
+  ],
+  "haftalik:canli": [
+   "ARVN",
+   "DKNG",
+   "HSAI",
+   "IRTC",
+   "JOBY",
+   "KRMN",
+   "LEGN",
+   "LI",
+   "RUN",
+   "SOFI",
+   "SRPT",
+   "UBER"
+  ],
+  "haftalik:gizli": [
+   "ABSI",
+   "ADI",
+   "AGIO",
+   "AKAM",
+   "AMD",
+   "AMZN",
+   "ANET",
+   "APH",
+   "APPF",
+   "ARQT",
+   "ASX",
+   "ATRO",
+   "AZN",
+   "BE",
+   "BEAM",
+   "BMY",
+   "CCL",
+   "COHR",
+   "CRL",
+   "CRSR",
+   "CRWD",
+   "CSCO",
+   "CSX",
+   "CTSH",
+   "DBX",
+   "DELL",
+   "DNLI",
+   "DOCU",
+   "DT",
+   "DXCM",
+   "EL",
+   "ENTG",
+   "EPD",
+   "ERAS",
+   "ESLT",
+   "ET",
+   "EXEL",
+   "FAST",
+   "FFIV",
+   "FROG",
+   "GD",
+   "GDDY",
+   "GE",
+   "GM",
+   "GRMN",
+   "GSAT",
+   "GSK",
+   "HALO",
+   "HCA",
+   "HEI",
+   "HLT",
+   "HON",
+   "HPE",
+   "HPQ",
+   "HRMY",
+   "HUM",
+   "ICLR",
+   "ILMN",
+   "INCY",
+   "IQV",
+   "IRON",
+   "JBL",
+   "KEYS",
+   "KYMR",
+   "LGND",
+   "LIN",
+   "LNTH",
+   "LOGI",
+   "LSCC",
+   "MEDP",
+   "MNST",
+   "MO",
+   "MPC",
+   "MPWR",
+   "MRCY",
+   "MRK",
+   "MRVL",
+   "MU",
+   "NDSN",
+   "NET",
+   "NTAP",
+   "NTRA",
+   "OKE",
+   "PAYC",
+   "PENG",
+   "PFE",
+   "PRLB",
+   "PSX",
+   "PTGX",
+   "PYPL",
+   "QLYS",
+   "RCL",
+   "RL",
+   "RTX",
+   "RVMD",
+   "SDGR",
+   "SLAB",
+   "SMTC",
+   "SNOW",
+   "TEL",
+   "TSAT",
+   "TWST",
+   "UI",
+   "ULTA",
+   "UTHR",
+   "VIR",
+   "VLO",
+   "VRTX",
+   "VSAT",
+   "WMB",
+   "WWD",
+   "XENE",
+   "ZETA"
+  ],
+  "haftalik:negatif": [
+   "ABBV",
+   "ABNB",
+   "AMGN",
+   "ASND",
+   "CGON",
+   "CL",
+   "CROX",
+   "CSX",
+   "DLTR",
+   "EMR",
+   "GILD",
+   "GSAT",
+   "GTLB",
+   "HUM",
+   "JNJ",
+   "KO",
+   "KYMR",
+   "LLY",
+   "MO",
+   "MRNA",
+   "NDSN",
+   "NET",
+   "OKTA",
+   "PRAX",
+   "ROIV",
+   "SWKS",
+   "U",
+   "VIR",
+   "VRTX",
+   "XEL"
+  ],
+  "haftalik:taze": [
+   "ARVN",
+   "CEG",
+   "CRUS",
+   "DKNG",
+   "HIMS",
+   "HSAI",
+   "JOBY",
+   "KRMN",
+   "LCID",
+   "LEGN",
+   "LI",
+   "NFLX",
+   "ORCL",
+   "RUN",
+   "SOFI",
+   "SRPT",
+   "UBER",
+   "XPEV"
+  ]
+ },
+ "ORCL": [
+  {
+   "gun": "2026-06-15",
+   "per": "gunluk",
+   "tanim": "gizli",
+   "yas": 2,
+   "f20": -0.3098476983062892
+  },
+  {
+   "gun": "2026-07-29",
+   "per": "gunluk",
+   "tanim": "taze",
+   "yas": 1,
+   "f20": 0.26439613542279794
+  },
+  {
+   "gun": "2026-07-30",
+   "per": "gunluk",
+   "tanim": "canli",
+   "yas": 2,
+   "f20": 0.19112579080180114
+  },
+  {
+   "gun": "2026-08-07",
+   "per": "haftalik",
+   "tanim": "taze",
+   "yas": 1,
+   "f20": 0.07998907037679381
+  },
+  {
+   "gun": "2026-08-14",
+   "per": "haftalik",
+   "tanim": "canli",
+   "yas": 2,
+   "f20": -0.03806817777135629
+  },
+  {
+   "gun": "2026-09-18",
+   "per": "gunluk",
+   "tanim": "gizli",
+   "yas": 2,
+   "f20": -0.12807899713242887
+  },
+  {
+   "gun": "2026-11-13",
+   "per": "haftalik",
+   "tanim": "taze",
+   "yas": 1,
+   "f20": -0.21340247567312598
+  },
+  {
+   "gun": "2026-12-18",
+   "per": "haftalik",
+   "tanim": "taze",
+   "yas": 1,
+   "f20": NaN
+  }
+ ]
+}
