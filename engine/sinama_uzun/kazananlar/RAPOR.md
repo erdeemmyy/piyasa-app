@@ -43,7 +43,7 @@ SPY 14,3 / −23. Ön kayıt ölçütünün (t ≥ 2,6 dahil) tamamını geçen 
 ## 2. tur: D7 "Düşmüş ama büyüyen"
 5 yıl zirvesinin ≥%50 altında + EV/Satış ucuz yarıda + son çeyrek satış ≥ +%15 + hisse sayısı artışı ≤ %10. ~40 denemenin en iyisi.
 - 2010-2023 başlangıçları (494 şirket, ayda ~16): 5 kat %4,8, 3 kat %13,8, yarıya düşen %19,7, medyan 1,10, ortalama 1,65 (aynı oynaklıktaki hisseler 1,46). Fark 0,19 kat, şirket bootstrap %95 [0,04; 0,36]; deneme sayısı için düzeltilmedi.
-- Eşikler oynatılınca sonuç benzer (ort. 1,61-1,72). En çok kazandıran 10 şirket çıkınca üstünlük ilk ölçümde neredeyse sıfırlandı (1,49'a karşı 1,46).
+- Eşikler oynatılınca sonuç benzer (ort. 1,61-1,72). En çok kazandıran 10 şirket çıkınca üstünlük neredeyse sıfırlanıyor (1,49'a karşı 1,45).
 - **Hiç kullanılmamış pencere:** 2023-12…2024-11 başlangıç, 24 ay: 1,92 kat (aynı oynaklık 1,46), K5 1,93 (1,43). 2024-12…2025-11 başlangıç, 12 ay: D7 1,26 (1,34), K5 1,24 (1,29) → ilki iyi, ikincisi geride.
 - 36 ay tutma portföyü 2011-07…2026-11: D7 %17,2 / −53, K5 %16,7 / −39, evren %12,7 / −30, SPY %13,9 / −23. SPY'ye göre t 1,1 ve 1,2: kanıt yok. Aynı oynaklıktan 100 rastgele portföyün en iyisi %14,6 / %14,2.
 
