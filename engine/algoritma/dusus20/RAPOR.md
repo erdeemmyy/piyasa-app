@@ -101,7 +101,7 @@ Görüş: hedef tanımı olarak risk21c doğru. `(q+u)·f = w·(V − 1,5 − 0,
 |---|---|---|---|---|
 | VIX | 1885,30 / 30 / −25,5 | 2264,43 / 76 / −34,1 | 2134,62 / 76 / −34,6 | 2914,44 / −33,7 |
 | RV20 | 1925,39 / 41 / −23,2 | 2128,55 / 91 / −34,1 | 2006,06 / 91 / −34,7 | |
-20 başlangıçta kırılım eskiyi 18/20 (VIX) ve 16/20 (RV20) geçiyor, koşulsuz dönüşü 0/20 ve 1/20 geçiyor; ortak başarı 0/20. Dönüş kuralları düşüş korumasını tamamen siliyor (al-tutun bile altında). Kırılım yönü bilgi katmıyor.
+20 başlangıçta kırılım eskiyi 18/20 (VIX) ve 16/20 (RV20) geçiyor, koşulsuz dönüşü 0/20 ve 1/20 geçiyor; ortak başarı 0/20. Dönüş kuralları düşüş korumasını tamamen siliyor (al-tutun bile altında). Kırılım yönü bilgi katmıyor. Not (7920501660): kırılım koşulundaki 5 seans beklemesi yalnız serinin başı içindir; döngü içinde %50 kararından bir seans sonra da kırılımla dönülebilir (sentetik örnek: 20. seansta %50, 21. seansta dönüş). Sonuç değişmez.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

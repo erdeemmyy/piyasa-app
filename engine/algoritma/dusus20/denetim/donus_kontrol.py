@@ -1,7 +1,10 @@
 """#21 denetimi · üçüncü taraf risk21f erken dönüş kuralının bağımsız tekrarı (Decimal defter).
 Kural: 20 karar seansında bir p≥0,20 → %50, değilse %100. %50'deyken:
   zaman  : karar döngüsünün 5. seansında %100'e dön (koşulsuz).
-  kirilim: kapanış önceki 5 kapanışın en yükseğini aşarsa (döngünün ≥5. seansı) %100'e dön.
+  kirilim: kapanış önceki 5 kapanışın en yükseğini aşarsa %100'e dön. `i >= 5` yalnız serinin başında 5 seans
+           bekletir; döngü içinde bekleme yok, karardan bir seans sonra da dönülebilir. Sentetik örnek (risk21f
+           schedule ile doğrulandı): 45 seans fiyat 1, 21. seans 2, olasılık hep 0,3 → {0: %50, 21: %100, 40: %50};
+           20. seansta %50 kararı, 21. seansta kırılımla dönüş.
 Sinyal t kapanışı → işlem t+1 kapanışı; hedef ücret sonrası; brüt/ücret kuruşa; son gün tasfiye.
 python3 -I donus_kontrol.py yahoo.csv risk21d.py
 """
