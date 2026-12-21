@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 246 · Dar Ekran (21 Ara 2026)
+- 360px ve altındaki telefonlarda alt menü etiketleri kesilmeden iki satıra iner; "2 hafta" rozeti tek satırda kalır (Tasarım 44f8e69, 245 bulguları).
+
 ## 245 · Sığan Menü (21 Ara 2026)
 - Alt menü etiketleri 10px ve sıkı harf aralığıyla, 360px altındaki ekranlarda 9px; dar telefonda etiketler birbirine değmiyor, taşan yazı "…" ile kesiliyor (Tasarım 542878d, 244 bulgusu).
 
