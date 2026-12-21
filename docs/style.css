@@ -525,3 +525,6 @@ button[data-theme-set="light"]{border:1px solid var(--line)!important}
 /* alt menü etiketleri dar ekranda birbirine değmesin (244 bulgusu) */
 nav button{font-size:10px;letter-spacing:-.3px;padding-left:1px;padding-right:1px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:360px){nav button{font-size:9px;letter-spacing:-.35px}}
+/* 245 bulgusu: geniş yazı tipinde (iPhone'da Kalın Metin/büyük yazı) dar ekranda etiket iki satıra iner, kesilmez; "2 hafta" rozeti bölünmez */
+@media (max-width:360px){nav button{white-space:normal;line-height:1.05;text-align:center;font-size:9.5px;letter-spacing:-.2px;overflow:visible;word-break:normal;hyphens:none}}
+.wtag{display:inline-block;white-space:nowrap}
