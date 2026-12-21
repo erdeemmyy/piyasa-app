@@ -1,0 +1,37 @@
+name: Gecici uzun deney anlik
+on:
+  push:
+    branches: [claude/project-thread-lv9ip6]
+    paths: ['.github/workflows/gecici-uzun-deney.yml', 'engine/uzun_deney_izle/anlik.py', 'engine/uzun_deney_izle/tetik.txt']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  anlik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Son başarılı analizin veri kimliği
+        id: k
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          RID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=veri&per_page=1" --jq '.artifacts[0].workflow_run.id')
+          echo "rid=$RID" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: veri
+          path: /tmp/veri
+          run-id: ${{ steps.k.outputs.rid }}
+          github-token: ${{ github.token }}
+      - name: Dondurulmuş kuralla anlık görüntü
+        run: cd engine/uzun_deney_izle && python anlik.py /tmp/veri
+      - name: Sonucu dala yaz
+        run: |
+          git config user.name "claude-algoritma-sinama"
+          git config user.email "noreply@anthropic.com"
+          git add engine/uzun_deney_izle/anlik
+          git commit -m "Uzun deney izleme: anlık görüntü (veri run ${{ steps.k.outputs.rid }})" || exit 0
+          git push
