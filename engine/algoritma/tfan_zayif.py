@@ -1,6 +1,6 @@
 """Gece 21 Ara 2026 — hipotez: BIST'te tf_an kararı ile wl_analyze 'ZAYIF / BEKLE' sınıfını birleştirmek hisse seçimini iyileştirir mi?
 
-  python algoritma/tfan_zayif.py            (bist ve abd)
+  python algoritma/tfan_zayif.py            (bist ve abd; --eski: denetim #12 öncesi bölme)
 
 Girdi (yeniden hesap yok, iki önceki gecenin kayıtları):
   sonuclar/tfan_<p>_kayit.csv.gz     tf_an günlük karar puanı (15 Ara, 10 günde bir, o güne kadarki veri)
@@ -17,6 +17,7 @@ import numpy as np, pandas as pd
 BURA = os.path.dirname(os.path.abspath(__file__)); SON = os.path.join(BURA, "sonuclar")
 BOLME = {"bist": pd.Timestamp("2019-01-01"), "abd": pd.Timestamp("2014-01-01")}
 ESIKLER = (5, 10, 15, 20, 25)
+ESKI = "--eski" in sys.argv          # eski (hatalı) bölme: yalnız sinyal tarihine göre
 ZAYIF = "ZAYIF / BEKLE"
 
 
@@ -52,8 +53,15 @@ def adaylar(D, e):
 
 def ozet(D, p):
     sat = []
-    for donem, mm in (("tümü", D.tarih.notna()), ("1. yarı", D.tarih < BOLME[p]), ("2. yarı", D.tarih >= BOLME[p])):
-        S = D[mm]
+    # Denetim #12 düzeltmesi (21 Ara): 1. yarıya yalnız SONUCU da sınırdan önce biten kayıtlar girer. 20 günlük sonucu sınırı aşanlar
+    # 1. yarıdan çıkarılır; 60 günlük sonucu aşanların g60'ı 1. yarıda boş bırakılır. (İş günü takvimi yaklaşık; BIST tatilleri dahil değil → temkinli.)
+    # ESKI=True eski bölmeyi (yalnız sinyal tarihine göre) yeniden üretir.
+    b = BOLME[p]
+    bit20 = D.tarih + pd.offsets.BDay(20); bit60 = D.tarih + pd.offsets.BDay(60)
+    m1 = (D.tarih < b) if ESKI else (bit20 < b)
+    for donem, mm in (("tümü", D.tarih.notna()), ("1. yarı", m1), ("2. yarı", D.tarih >= b)):
+        S = D[mm].copy()
+        if donem == "1. yarı" and not ESKI: S.loc[bit60[mm] >= b, "g60"] = np.nan
         for e in ESIKLER:
             A = adaylar(S, e)
             for ad, m in A.items():
@@ -109,7 +117,8 @@ def main():
         b1 = O[(O.donem == "1. yarı") & O.aday.isin(["AL", "AL ve ZAYIF değil"])].sort_values("g20", ascending=False).iloc[0]
         b2 = O[(O.donem == "2. yarı") & (O.aday == b1.aday) & (O.esik == b1.esik)].iloc[0]
         print(f"\n  1. yarıda en iyi AL tanımı: {b1.aday} ±{b1.esik} ({b1.g20:+.2f}) → 2. yarı {b2.g20:+.2f} (t {b2.t20})")
-    pd.concat(tum).to_csv(os.path.join(SON, "tfan_zayif_ozet.csv"), index=False)
+    ek = "_eski" if ESKI else ""
+    pd.concat(tum).to_csv(os.path.join(SON, f"tfan_zayif_ozet{ek}.csv"), index=False)
     pd.concat(ort).to_csv(os.path.join(SON, "tfan_zayif_ortusme.csv"), index=False)
 
 

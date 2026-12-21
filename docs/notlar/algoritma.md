@@ -37,11 +37,12 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 | BIST, puan/20g (t) | 2011-18 | 2019-26 |
 |---|---|---|
 | AL ±15 | 0,00 | +0,34 (1,0) |
-| AL'dan ZAYIF çıkarınca kazanç | +0,04 (1,3) | +0,09 (3,3) |
+| AL'dan ZAYIF çıkarınca kazanç | +0,05 (1,7) [eski +0,04 (1,3)] | +0,09 (3,3) |
 | ALMA ±15 | −0,86 (−3,3) | −0,12 (−0,1) |
-| ZAYIF / BEKLE | −0,69 (−3,2) | −1,88 (−3,3) |
+| ZAYIF / BEKLE | −0,71 (−3,3) [eski −0,69 (−3,2)] | −1,88 (−3,3) |
 | ALMA ve ZAYIF | −0,97 (−2,6) | −1,92 (−2,7); 60g −6,5 |
 | Yeni ayrım (AL∖Z)−(ALMA∪Z) eskiye göre | −0,17 | +1,00 |
+- Denetim #12 (21 Ara): 1. yarı artık yalnız 20g sonucu 2019 öncesi biten kayıtlar (106 ZAYIF kaydı çıktı; 60g sonucu aşanların g60'ı boş). Rakamlar ≤0,05 puan değişti, sonuç aynı. Eskisi `--eski` ile, `sonuclar/tfan_zayif_ozet_eski.csv`.
 - AL tarafına katkı önemsiz (iyileşme 0,04-0,09 puan; 5 eşiğin hepsinde 1. yarıda ≈0). Ayrım iyileşmesi yalnız 2. yarıda → karışık. ABD'de (parametre aynı) hiçbiri çalışmıyor, ALMA ortalamanın üstünde (bilinen hayatta kalma yanlılığı).
 - Kaçınma tarafı tutarlı: BIST'te "ALMA ve ZAYIF" (±5…±20) iki yarıda da eksi; ama ZAYIF tek başına neredeyse aynı (2. yarı −1,88 vs −1,92) → tf_an ALMA bilgi eklemiyor.
 - Karar: motor değişmedi. Öneri (Tasarım/Motor BIST): BIST'te ZAYIF / BEKLE hisse "kaçın" uyarısı olarak gösterilebilir; tf_an AL'a ek süzgeç gerekmez.
