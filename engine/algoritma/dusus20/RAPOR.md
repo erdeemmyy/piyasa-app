@@ -95,5 +95,13 @@ Görüş: hedef tanımı olarak risk21c doğru. `(q+u)·f = w·(V − 1,5 − 0,
 
 - Denetim (7917009746): hesap500 sinyali satır sırasından okuyordu; tahmin dosyasında eksik satır sinyali bir gün kaydırıp ileri bilgi kullandırıyordu (16.01.2013 çıkarılınca 26 emir / 2026,27). Düzeltme: sinyal tarihle (önceki seansın tahmini), `takvim_denetle` tahmin tarihlerinin sıralı, benzersiz ve fiyat takvimiyle birebir olmasını şart koşuyor (aynı denetim risk21e_kontrol.py'de). `test_hesap500.py` 5 test: eksik/fazla/sırasız/tekrar satır reddedilir, sinyal tarihle okunur. Tam veride sonuçlar değişmedi.
 
+- Denetim (7918812211): NaN olasılık `< 0,2` karşılaştırmasında sessizce %50 seçtiriyordu. `olasilik_denetle` artık eksik/sonlu olmayan/[0,1] dışı değeri reddediyor (hesap500 + risk21e_kontrol, 2 yeni test; bb51b16).
+- risk21f erken dönüş (4626a16, 7919192892) aynen çıktı ve `denetim/donus_kontrol.py` ayrı Decimal defterle bağımsız üretti. İlk başlangıç son değer / emir / en büyük düşüş:
+| Model | Eski | Koşulsuz 5. seans dönüşü | Kırılımla dönüş | SPY al-tut |
+|---|---|---|---|---|
+| VIX | 1885,30 / 30 / −25,5 | 2264,43 / 76 / −34,1 | 2134,62 / 76 / −34,6 | 2914,44 / −33,7 |
+| RV20 | 1925,39 / 41 / −23,2 | 2128,55 / 91 / −34,1 | 2006,06 / 91 / −34,7 | |
+20 başlangıçta kırılım eskiyi 18/20 (VIX) ve 16/20 (RV20) geçiyor, koşulsuz dönüşü 0/20 ve 1/20 geçiyor; ortak başarı 0/20. Dönüş kuralları düşüş korumasını tamamen siliyor (al-tutun bile altında). Kırılım yönü bilgi katmıyor.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
