@@ -18,8 +18,10 @@ s = pd.read_csv(yahoo, index_col=0, parse_dates=True).sort_index().loc["2006":].
 
 import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hesap500 import takvim_denetle
-takvim_denetle(z, s)   # tahmin takvimi = fiyat takvimi (eksik satır sinyali kaydırır)
+from hesap500 import takvim_denetle, olasilik_denetle
+takvim_denetle(z, s)
+for _k in ("pvix", "prv"):
+    olasilik_denetle(z, _k)   # tahmin takvimi = fiyat takvimi (eksik satır sinyali kaydırır)
 
 
 def kos(k):

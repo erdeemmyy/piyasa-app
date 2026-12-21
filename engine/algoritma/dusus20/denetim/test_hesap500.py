@@ -48,5 +48,19 @@ class Test(unittest.TestCase):
         self.assertNotEqual(a, hesap(q, s, "base", "sonra", True))
 
 
+    def test_gecersiz_olasilik_reddedilir(self):
+        for kotu in (np.nan, np.inf, -np.inf, -0.01, 1.01, "x"):
+            p, s = veri()
+            p["base"] = p["base"].astype(object)
+            p.iloc[0, 0] = kotu
+            with self.assertRaises(ValueError, msg=repr(kotu)):
+                hesap(p, s, "base", "sonra", True)
+
+    def test_sinir_olasiliklar_kabul(self):
+        p, s = veri()
+        p.iloc[0, 0] = 0.0; p.iloc[20, 0] = 1.0
+        hesap(p, s, "base", "sonra", True)
+
+
 if __name__ == "__main__":
     unittest.main()

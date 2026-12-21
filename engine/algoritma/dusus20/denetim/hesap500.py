@@ -11,6 +11,7 @@ kuruş=True: brüt tutar ve ücret işlemde ve tasfiyede ayrı ayrı 0,01 $'a RO
 Uzlaşı (#21, 21 Ara): kuruş·sonra VIX 1885,30 / üç bölge 2001,05; kuruş·once_k 1886,84 / 2002,44 (= kucuk500).
 """
 import sys
+import numpy as np
 import pandas as pd
 from decimal import Decimal as D, ROUND_DOWN, ROUND_HALF_EVEN, getcontext
 
@@ -36,10 +37,22 @@ def takvim_denetle(p, s):
         raise ValueError(f"takvim uyuşmuyor: eksik {len(eksik)} ({list(eksik[:3].date)}), fazla {len(fazla)} ({list(fazla[:3].date)})")
 
 
+def olasilik_denetle(p, k):
+    """Olasılık sütunu sayısal, sonlu ve [0, 1] içinde olmalı (NaN < 0,2 sessizce False döner → %50 seçilirdi; denetim #21 7918812211)."""
+    if k not in p.columns:
+        raise ValueError(f"sütun yok: {k}")
+    x = pd.to_numeric(p[k], errors="coerce").to_numpy(dtype=float)
+    kotu = ~np.isfinite(x) | (x < 0) | (x > 1)
+    if kotu.any():
+        raise ValueError(f"geçersiz olasılık {k}: {int(kotu.sum())} değer, ilk {p.index[kotu][0].date()}")
+
+
 def hesap(p, s, k, mod, kurus):
     if mod not in ("sonra", "once", "once_k"):
         raise ValueError(f"bilinmeyen kip: {mod}")
     takvim_denetle(p, s)
+    if k != "hold":
+        olasilik_denetle(p, k)
     nakit, q, eski, n = D("500"), D("0"), None, 0
     gun = p.index
     f = None
