@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 242 · Rastgele Kimlik (21 Ara 2026)
+- E-postadan türetilmiş eski üye kimlikleri, telefon kimliğinden türeyen kimliğe bir kez çevrilir (engine/uye_goc.py, uyeler.yml'in ilk çalışmasında; owner.json goc=1). Aynı telefon yeni kimliği kendisi hesaplayıp girer, kimse yeniden kayıt olmaz (Üyelik 80db9ad, erdem kararı #8).
+
 ## 241 · Kendi Önbelleği (21 Ara 2026)
 - Yeni sürüme geçerken uygulama artık yalnız Key'in kendi servis çalışanı kaydını ve önbelleklerini siliyor (ad pf-vNNN/pf-data ve içinde Key adresi); aynı adresteki başka uygulamalara dokunmuyor (ChatGPT denetim #3, Tasarım dc30074 + Koordinatör sw.js). Testler: sw_kapsam, hardreload_kapsam.
 
