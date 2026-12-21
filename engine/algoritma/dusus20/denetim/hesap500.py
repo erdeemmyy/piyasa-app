@@ -1,6 +1,7 @@
 """#21 denetimi · ChatGPT risk21c 500 $ hesabının bağımsız tekrarı (Decimal).
 Çalıştır: python3 -I hesap500.py yahoo.csv pred21c.csv  (yahoo.csv = 87303024:engine/piyasa_yonu/data/yahoo.csv, pred21c.csv = risk21c.py çıktısı)
 Kural risk21c ile aynı: 20 seansta bir, p<0,2 → %100 SPY, değilse %50; ağırlık değişince işlem (sinyal t, işlem t+1 kapanışı).
+Sinyal TARİHLE okunur; tahmin takvimi fiyat takvimiyle birebir değilse hata (denetim #21, 7917009746).
 Emir: 1,50 $ + %0,1. Pay 1e-6'ya, büyüklük AŞAĞI (sıfıra doğru) yuvarlanır.
 Kipler:
   sonra  : hedef ağırlık ücret SONRASI özsermayeye (risk21c; işlemden sonra ağırlık tam w). Uzlaşılan doğru tanım.
@@ -21,20 +22,38 @@ def kr(x, kurus):
     return x.quantize(KURUS, rounding=ROUND_HALF_EVEN) if kurus else x
 
 
+def takvim_denetle(p, s):
+    """Tahmin tarihleri sıralı, benzersiz ve fiyat takviminin [ilk, son] aralığıyla birebir aynı olmalı (eksik satır = sinyal kayması)."""
+    if len(p) < 3:
+        raise ValueError("tahmin yok")
+    if not p.index.is_monotonic_increasing or not p.index.is_unique:
+        raise ValueError("tahmin tarihleri sıralı/benzersiz değil")
+    if not s.index.is_monotonic_increasing or not s.index.is_unique:
+        raise ValueError("fiyat tarihleri sıralı/benzersiz değil")
+    takvim = s.loc[p.index[0]:p.index[-1]].index
+    if not takvim.equals(p.index):
+        eksik = takvim.difference(p.index); fazla = p.index.difference(takvim)
+        raise ValueError(f"takvim uyuşmuyor: eksik {len(eksik)} ({list(eksik[:3].date)}), fazla {len(fazla)} ({list(fazla[:3].date)})")
+
+
 def hesap(p, s, k, mod, kurus):
     if mod not in ("sonra", "once", "once_k"):
         raise ValueError(f"bilinmeyen kip: {mod}")
+    takvim_denetle(p, s)
     nakit, q, eski, n = D("500"), D("0"), None, 0
-    fiyatlar = s.loc[p.index[1]:p.index[-1]]
-    if len(fiyatlar) < 2:
-        raise ValueError("fiyat yok")
+    gun = p.index
     f = None
-    for i, (dt, fx) in enumerate(fiyatlar.items()):
+    for i in range(1, len(gun)):
+        dt, onceki = gun[i], gun[i - 1]                       # işlem dt kapanışı, sinyal önceki seansın tahmini
+        fx = s.loc[dt]
         if not fx > 0:
             raise ValueError(f"geçersiz fiyat {dt}")
         f = D(repr(float(fx)))
-        if i % 20 == 0 and i < len(p) - 2:
-            w = D(1) if k == "hold" or p[k].iloc[i] < 0.2 else D("0.5")
+        if (i - 1) % 20 == 0 and i < len(gun) - 1:
+            sinyal = p.at[onceki, k] if k != "hold" else 0.0
+            if pd.isna(sinyal):
+                raise ValueError(f"sinyal yok {onceki}")
+            w = D(1) if k == "hold" or sinyal < 0.2 else D("0.5")
             if w != eski:
                 V = nakit + q * f
                 delta = w * (V - SAB) - q * f

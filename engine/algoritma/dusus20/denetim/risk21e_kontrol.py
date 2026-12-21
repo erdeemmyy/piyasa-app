@@ -16,12 +16,18 @@ with contextlib.redirect_stdout(io.StringIO()):
 s = pd.read_csv(yahoo, index_col=0, parse_dates=True).sort_index().loc["2006":].dropna(subset=["SPY"]).round(6).SPY
 
 
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hesap500 import takvim_denetle
+takvim_denetle(z, s)   # tahmin takvimi = fiyat takvimi (eksik satır sinyali kaydırır)
+
+
 def kos(k):
     gun = z.index; nakit, q, eski = D(500), D(0), None; W = []
     for j in range(1, len(gun)):
         f = D(repr(float(s.loc[gun[j]]))); i = j - 1
         if i % 20 == 0 and j < len(gun) - 1:
-            w = D(1) if z["p" + k].iloc[i] < .2 else D("0.5")
+            w = D(1) if z.at[gun[i], "p" + k] < .2 else D("0.5")
             if w != eski:
                 delta = w * (nakit + q * f - D("1.5")) - q * f; sg = 1 if delta > 0 else -1
                 u = (abs(delta) / (f * (1 + sg * w * D("0.001")))).quantize(D("0.000001"), rounding=ROUND_DOWN) * sg
