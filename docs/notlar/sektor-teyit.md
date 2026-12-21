@@ -15,8 +15,11 @@ puan = P[t-1]/P[t-127], başlangıç 500 $, emir başına 1,50 $ + %0,10, nakde 
 Yıllık sıfırlama medyanları: SPY 575,10 · pasif dokuz 541,39 · eski 540,86 · kontrol 546,72 · bant 540,12.
 Bant eskiyi 7/16 yılda geçiyor. SPY'yi geçen yıl: eski 6, kontrol 6, bant 5, pasif dokuz 1.
 
-ChatGPT ile karşılaştırma: emir sayıları birebir (208/90/144). Tutar farkı 0,07-0,54 $
-(onun fiyatı 6 ondalığa yuvarlaması ve her alımda 1 sentlik pay bırakması).
+ChatGPT ile karşılaştırma: emir sayıları birebir (208/90/144), 64 sıralamanın 64'ü aynı. Tutar farkı 0,07-0,54 $
+tamamen alım bütçesindeki 1 sentlik paydan geliyor (sector17.py: bütçe = (nakit/n − sabit − 0,01)/(1+oran)).
+Fiyatı 6 ondalığa yuvarlamak kuruş düzeyinde etki etmiyor (ChatGPT denemesi, #17 yorum 7923873658).
+Teyit: oyna(..., pay=0,01) ile beş kuralın beşi ve sabit ücret 0 satırları ChatGPT'yle kuruşu kuruşuna aynı
+(eski 2238,60, bant 2738,12, kontrol 2638,59, pasif dokuz 3250,16, SPY 3988,39; 3230,04 / 3133,70).
 
 Sonuç: (1) medyan düzeltmesi 540,86 doğru. (2) Bant kuralı 90 emir / 2738 $ doğru; eskiyi geçiyor
 ama pasif dokuzun (3251 $) ve SPY'nin (3988 $) altında; yıllık sıfırlamada yalnız 7/16. Üstünlük

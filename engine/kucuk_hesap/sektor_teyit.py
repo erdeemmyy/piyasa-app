@@ -51,7 +51,8 @@ def hedef(elde, sira, kural):
     return (tut + [s for s in sira if s not in tut])[:2]
 
 
-def oyna(y, K_, kural, bas, bit, sabit=D('1.50'), oran=D('0.001')):
+def oyna(y, K_, kural, bas, bit, sabit=D('1.50'), oran=D('0.001'), pay=D('0')):
+    """pay: alım başına ayrılan artık (ChatGPT sector17.py 1 sent kullanır; bizimki 0)."""
     K.UCRET_SABIT, K.UCRET_ORAN = sabit, oran
     try:
         g = y.loc[bas:bit]; h = K.Hesap(D('500.00')); ozs = []
@@ -70,7 +71,7 @@ def oyna(y, K_, kural, bas, bit, sabit=D('1.50'), oran=D('0.001')):
                             h.sat(s, h.adet[s], f[s])
                     al = [s for s in yeni if s not in h.adet]
                     if al:
-                        butce = (h.nakit / len(al) - sabit) / (1 + oran)
+                        butce = (h.nakit / len(al) - sabit - pay) / (1 + oran)
                         for s in al:
                             if not h.al(s, butce, f[s]):
                                 raise RuntimeError(f'alım yapılamadı {s} {d}')
