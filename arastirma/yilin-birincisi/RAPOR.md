@@ -39,7 +39,7 @@ Güvenilirlik:
 | Birinci, aynı nakit kuralı | %26,5 / −%69,0 | %12,0 | %65,4 |
 | Yarı SPY, yarı ilk 10 | %12,3 / −%54,5 | %9,0 | %19,8 |
 
-Nakit kuralı dışında hiçbir çeşit 1995-2016'da SPY'yi geçmedi. Nakit kuralında SPY 32 yıl sonunun 10'unda 200 günlüğün altındaydı; az örnek, sonradan denenmiş bir süzgeç, kanıt saymıyorum.
+Nakit kuralı dışında hiçbir çeşit 1995-2016'da SPY'yi geçmedi (ilk 5 başa baş kaldı). Nakit kuralında SPY 32 yıl sonunun 10'unda 200 günlüğün altındaydı; az örnek, sonradan denenmiş bir süzgeç, kanıt saymıyorum.
 Farklı tutma süresi (3-6 ay, 2 yıl) **sınanmadı**: elde yalnız yıl sonu fiyatları olan, batmış ya da satın alınmış şirketler var; ara tarih fiyatı yok.
 
 ## 4. Yöntem ve sınırlar
