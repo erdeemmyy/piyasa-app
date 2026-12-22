@@ -1,11 +1,12 @@
+# main'deki engine/sec_fund.py kopyası (secfix_etki karşılaştırması için); tek fark: veri dosyaları engine/ klasöründen okunur.
 """SEC EDGAR XBRL companyfacts -> çeyreklik temel veriler (wl_fund ile aynı yapı).
 Çeyrek değerleri: doğrudan ~90 günlük kayıtlar + YTD/yıllık farklarından türetilir (10-Q nakit akışı YTD olduğu için)."""
 import requests, json, time, pickle, os, sys, numpy as np, pandas as pd, concurrent.futures as cf
 from datetime import date
 UA={'User-Agent':'Mozilla/5.0 (WatchlistResearch; research-bot)','Accept-Encoding':'gzip, deflate'}
-CIK={l.split()[0]:int(l.split()[1]) for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cik_map.txt')) if l.strip()}
+CIK={l.split()[0]:int(l.split()[1]) for l in open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),'cik_map.txt')) if l.strip()}
 def _cik_all():  # SEC'in tüm şirket listesi (geniş tarama için); 30 günlük önbellek
-    fn=os.path.join(os.path.dirname(os.path.abspath(__file__)),'cik_all.json')
+    fn=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),'cik_all.json')
     try:
         if not os.path.exists(fn) or time.time()-os.path.getmtime(fn)>30*86400:
             r=requests.get('https://www.sec.gov/files/company_tickers.json',headers=UA,timeout=40)
