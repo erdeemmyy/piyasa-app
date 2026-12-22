@@ -1,0 +1,809 @@
+{
+ "tarih": "2026-12-22",
+ "aciklama": "Motor-ABD sınaması 45, 1. koşu (Genel Müdür 22 Ara, \"Sınama düzenini bağımsız denetle\" kolunun 4 bulgusu sonrası): sınama havuzunu CANLI kuralla eşle.",
+ "pencere": {
+  "ANA_2010_2026": [
+   "2010-01-01",
+   "2026-12-31"
+  ],
+  "YAKIN_2017_2026": [
+   "2017-01-01",
+   "2026-12-31"
+  ],
+  "ESKI_1996_2009": [
+   "1996-01-01",
+   "2009-12-31"
+  ],
+  "TUM_1996_2026": [
+   "1996-01-01",
+   "2026-12-31"
+  ]
+ },
+ "suzgec": {
+  "min_fiyat": 5.0,
+  "min_tutar": 20000000.0,
+  "muaf": "wl_list.WL + KEYPF",
+  "tarama_hisse": 430
+ },
+ "kontrol": {
+  "NVDA 2010-01-04": {
+   "gercek": 18.49,
+   "duzeltilmis_kopya": 0.4221,
+   "bolunmeler": [
+    {
+     "t": "NVDA",
+     "gun": "2000-06-27",
+     "oran": 2.0
+    },
+    {
+     "t": "NVDA",
+     "gun": "2001-09-10",
+     "oran": 2.0
+    },
+    {
+     "t": "NVDA",
+     "gun": "2006-04-07",
+     "oran": 2.0
+    },
+    {
+     "t": "NVDA",
+     "gun": "2007-09-11",
+     "oran": 1.5
+    },
+    {
+     "t": "NVDA",
+     "gun": "2021-07-20",
+     "oran": 4.0
+    },
+    {
+     "t": "NVDA",
+     "gun": "2024-06-10",
+     "oran": 10.0
+    }
+   ]
+  },
+  "AAPL 2010-01-04": {
+   "gercek": 214.01,
+   "duzeltilmis_kopya": 6.3961,
+   "bolunmeler": [
+    {
+     "t": "AAPL",
+     "gun": "2000-06-21",
+     "oran": 2.0
+    },
+    {
+     "t": "AAPL",
+     "gun": "2005-02-28",
+     "oran": 2.0
+    },
+    {
+     "t": "AAPL",
+     "gun": "2014-06-09",
+     "oran": 7.0
+    },
+    {
+     "t": "AAPL",
+     "gun": "2020-08-31",
+     "oran": 4.0
+    }
+   ]
+  },
+  "AMZN 2010-01-04": {
+   "gercek": 133.9,
+   "duzeltilmis_kopya": 6.695,
+   "bolunmeler": [
+    {
+     "t": "AMZN",
+     "gun": "1998-06-02",
+     "oran": 2.0
+    },
+    {
+     "t": "AMZN",
+     "gun": "1999-01-05",
+     "oran": 3.0
+    },
+    {
+     "t": "AMZN",
+     "gun": "1999-09-02",
+     "oran": 2.0
+    },
+    {
+     "t": "AMZN",
+     "gun": "2022-06-06",
+     "oran": 20.0
+    }
+   ]
+  },
+  "GOOGL 2010-01-04": {
+   "gercek": 626.75,
+   "duzeltilmis_kopya": 15.5246,
+   "bolunmeler": [
+    {
+     "t": "GOOGL",
+     "gun": "2014-04-03",
+     "oran": 1.998
+    },
+    {
+     "t": "GOOGL",
+     "gun": "2022-07-18",
+     "oran": 20.0
+    }
+   ]
+  },
+  "TSLA 2012-01-03": {
+   "gercek": 28.08,
+   "duzeltilmis_kopya": 1.872,
+   "bolunmeler": [
+    {
+     "t": "TSLA",
+     "gun": "2020-08-31",
+     "oran": 5.0
+    },
+    {
+     "t": "TSLA",
+     "gun": "2022-08-25",
+     "oran": 3.0
+    }
+   ]
+  },
+  "NVDA 2024-06-03": {
+   "gercek": 1150.0,
+   "duzeltilmis_kopya": 114.49,
+   "bolunmeler": [
+    {
+     "t": "NVDA",
+     "gun": "2000-06-27",
+     "oran": 2.0
+    },
+    {
+     "t": "NVDA",
+     "gun": "2001-09-10",
+     "oran": 2.0
+    },
+    {
+     "t": "NVDA",
+     "gun": "2006-04-07",
+     "oran": 2.0
+    },
+    {
+     "t": "NVDA",
+     "gun": "2007-09-11",
+     "oran": 1.5
+    },
+    {
+     "t": "NVDA",
+     "gun": "2021-07-20",
+     "oran": 4.0
+    },
+    {
+     "t": "NVDA",
+     "gun": "2024-06-10",
+     "oran": 10.0
+    }
+   ]
+  },
+  "AAPL 2020-08-28": {
+   "gercek": 499.23,
+   "duzeltilmis_kopya": 120.8638,
+   "bolunmeler": [
+    {
+     "t": "AAPL",
+     "gun": "2000-06-21",
+     "oran": 2.0
+    },
+    {
+     "t": "AAPL",
+     "gun": "2005-02-28",
+     "oran": 2.0
+    },
+    {
+     "t": "AAPL",
+     "gun": "2014-06-09",
+     "oran": 7.0
+    },
+    {
+     "t": "AAPL",
+     "gun": "2020-08-31",
+     "oran": 4.0
+    }
+   ]
+  },
+  "indirilemeyen": [
+   "ALHC"
+  ]
+ },
+ "havuz": {
+  "faz0": {
+   "ANA_2010_2026": {
+    "kurulum": 31321,
+    "tarama_kurulum": 20921,
+    "fiyat_eler": 2643,
+    "tutar_eler": 6767,
+    "likidite_eler": 7033,
+    "veri_yok": 39,
+    "formasyon": 21883,
+    "formasyon_pay": 0.699
+   },
+   "YAKIN_2017_2026": {
+    "kurulum": 22444,
+    "tarama_kurulum": 14888,
+    "fiyat_eler": 1491,
+    "tutar_eler": 3959,
+    "likidite_eler": 4198,
+    "veri_yok": 39,
+    "formasyon": 15808,
+    "formasyon_pay": 0.704
+   },
+   "ESKI_1996_2009": {
+    "kurulum": 16081,
+    "tarama_kurulum": 10979,
+    "fiyat_eler": 1543,
+    "tutar_eler": 5806,
+    "likidite_eler": 5932,
+    "veri_yok": 0,
+    "formasyon": 11493,
+    "formasyon_pay": 0.715
+   },
+   "TUM_1996_2026": {
+    "kurulum": 47402,
+    "tarama_kurulum": 31900,
+    "fiyat_eler": 4186,
+    "tutar_eler": 12573,
+    "likidite_eler": 12965,
+    "veri_yok": 39,
+    "formasyon": 33376,
+    "formasyon_pay": 0.704
+   }
+  },
+  "faz1": {
+   "ANA_2010_2026": {
+    "kurulum": 31021,
+    "tarama_kurulum": 20642,
+    "fiyat_eler": 2583,
+    "tutar_eler": 6716,
+    "likidite_eler": 6964,
+    "veri_yok": 40,
+    "formasyon": 21907,
+    "formasyon_pay": 0.706
+   },
+   "YAKIN_2017_2026": {
+    "kurulum": 22324,
+    "tarama_kurulum": 14764,
+    "fiyat_eler": 1469,
+    "tutar_eler": 3936,
+    "likidite_eler": 4167,
+    "veri_yok": 40,
+    "formasyon": 15847,
+    "formasyon_pay": 0.71
+   },
+   "ESKI_1996_2009": {
+    "kurulum": 15967,
+    "tarama_kurulum": 10947,
+    "fiyat_eler": 1557,
+    "tutar_eler": 5810,
+    "likidite_eler": 5942,
+    "veri_yok": 0,
+    "formasyon": 11483,
+    "formasyon_pay": 0.719
+   },
+   "TUM_1996_2026": {
+    "kurulum": 46988,
+    "tarama_kurulum": 31589,
+    "fiyat_eler": 4140,
+    "tutar_eler": 12526,
+    "likidite_eler": 12906,
+    "veri_yok": 40,
+    "formasyon": 33390,
+    "formasyon_pay": 0.711
+   }
+  },
+  "faz2": {
+   "ANA_2010_2026": {
+    "kurulum": 31155,
+    "tarama_kurulum": 20798,
+    "fiyat_eler": 2616,
+    "tutar_eler": 6749,
+    "likidite_eler": 6995,
+    "veri_yok": 34,
+    "formasyon": 21842,
+    "formasyon_pay": 0.701
+   },
+   "YAKIN_2017_2026": {
+    "kurulum": 22571,
+    "tarama_kurulum": 14980,
+    "fiyat_eler": 1517,
+    "tutar_eler": 4004,
+    "likidite_eler": 4227,
+    "veri_yok": 34,
+    "formasyon": 15846,
+    "formasyon_pay": 0.702
+   },
+   "ESKI_1996_2009": {
+    "kurulum": 15851,
+    "tarama_kurulum": 10879,
+    "fiyat_eler": 1540,
+    "tutar_eler": 5806,
+    "likidite_eler": 5934,
+    "veri_yok": 0,
+    "formasyon": 11502,
+    "formasyon_pay": 0.726
+   },
+   "TUM_1996_2026": {
+    "kurulum": 47006,
+    "tarama_kurulum": 31677,
+    "fiyat_eler": 4156,
+    "tutar_eler": 12555,
+    "likidite_eler": 12929,
+    "veri_yok": 34,
+    "formasyon": 33344,
+    "formasyon_pay": 0.709
+   }
+  }
+ },
+ "sonuc": {
+  "faz0 · 2h · eski": {
+   "ANA_2010_2026": {
+    "cagr": 14.9,
+    "dd": -28.1,
+    "islem": 3174
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 14.7,
+    "dd": -28.1,
+    "islem": 1923
+   },
+   "ESKI_1996_2009": {
+    "cagr": 12.3,
+    "dd": -26.8,
+    "islem": 2303
+   },
+   "TUM_1996_2026": {
+    "cagr": 13.8,
+    "dd": -28.1,
+    "islem": 5477
+   }
+  },
+  "faz0 · 2h · canli (=likidite)": {
+   "ANA_2010_2026": {
+    "cagr": 11.3,
+    "dd": -28.1,
+    "islem": 2965,
+    "t_eskiye_gore": -1.38
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 13.9,
+    "dd": -28.1,
+    "islem": 1825
+   },
+   "ESKI_1996_2009": {
+    "cagr": 6.6,
+    "dd": -32.6,
+    "islem": 2069
+   },
+   "TUM_1996_2026": {
+    "cagr": 9.2,
+    "dd": -32.6,
+    "islem": 5034
+   }
+  },
+  "faz0 · 2a · eski": {
+   "ANA_2010_2026": {
+    "cagr": 23.4,
+    "dd": -34.8,
+    "islem": 548
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 23.9,
+    "dd": -32.0,
+    "islem": 343
+   },
+   "ESKI_1996_2009": {
+    "cagr": 14.3,
+    "dd": -41.7,
+    "islem": 426
+   },
+   "TUM_1996_2026": {
+    "cagr": 19.3,
+    "dd": -41.7,
+    "islem": 974
+   }
+  },
+  "faz0 · 2a · likidite": {
+   "ANA_2010_2026": {
+    "cagr": 30.4,
+    "dd": -41.7,
+    "islem": 497,
+    "t_eskiye_gore": 1.35
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 31.1,
+    "dd": -34.1,
+    "islem": 326
+   },
+   "ESKI_1996_2009": {
+    "cagr": 13.8,
+    "dd": -40.6,
+    "islem": 372
+   },
+   "TUM_1996_2026": {
+    "cagr": 22.8,
+    "dd": -41.7,
+    "islem": 869
+   }
+  },
+  "faz0 · 2a · formasyonsuz": {
+   "ANA_2010_2026": {
+    "cagr": 30.5,
+    "dd": -43.6,
+    "islem": 530,
+    "t_eskiye_gore": 1.15
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 28.5,
+    "dd": -43.6,
+    "islem": 327
+   },
+   "ESKI_1996_2009": {
+    "cagr": 25.3,
+    "dd": -27.7,
+    "islem": 384
+   },
+   "TUM_1996_2026": {
+    "cagr": 28.2,
+    "dd": -43.6,
+    "islem": 914
+   }
+  },
+  "faz0 · 2a · canli": {
+   "ANA_2010_2026": {
+    "cagr": 21.8,
+    "dd": -37.9,
+    "islem": 459,
+    "t_eskiye_gore": -0.42
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 19.7,
+    "dd": -37.9,
+    "islem": 299
+   },
+   "ESKI_1996_2009": {
+    "cagr": 17.1,
+    "dd": -36.9,
+    "islem": 329
+   },
+   "TUM_1996_2026": {
+    "cagr": 19.7,
+    "dd": -37.9,
+    "islem": 788
+   }
+  },
+  "faz1 · 2h · eski": {
+   "ANA_2010_2026": {
+    "cagr": 12.2,
+    "dd": -38.4,
+    "islem": 3154
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 16.6,
+    "dd": -24.6,
+    "islem": 1920
+   },
+   "ESKI_1996_2009": {
+    "cagr": 8.8,
+    "dd": -35.6,
+    "islem": 2323
+   },
+   "TUM_1996_2026": {
+    "cagr": 10.7,
+    "dd": -38.4,
+    "islem": 5477
+   }
+  },
+  "faz1 · 2h · canli (=likidite)": {
+   "ANA_2010_2026": {
+    "cagr": 5.9,
+    "dd": -35.8,
+    "islem": 2964,
+    "t_eskiye_gore": -2.49
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 8.2,
+    "dd": -27.8,
+    "islem": 1846
+   },
+   "ESKI_1996_2009": {
+    "cagr": 7.2,
+    "dd": -30.1,
+    "islem": 2062
+   },
+   "TUM_1996_2026": {
+    "cagr": 6.5,
+    "dd": -35.8,
+    "islem": 5026
+   }
+  },
+  "faz1 · 2a · eski": {
+   "ANA_2010_2026": {
+    "cagr": 26.5,
+    "dd": -41.5,
+    "islem": 542
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 33.7,
+    "dd": -41.5,
+    "islem": 355
+   },
+   "ESKI_1996_2009": {
+    "cagr": 21.0,
+    "dd": -43.4,
+    "islem": 421
+   },
+   "TUM_1996_2026": {
+    "cagr": 24.1,
+    "dd": -43.4,
+    "islem": 963
+   }
+  },
+  "faz1 · 2a · likidite": {
+   "ANA_2010_2026": {
+    "cagr": 14.8,
+    "dd": -53.8,
+    "islem": 490,
+    "t_eskiye_gore": -2.16
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 14.5,
+    "dd": -53.8,
+    "islem": 319
+   },
+   "ESKI_1996_2009": {
+    "cagr": 20.6,
+    "dd": -46.0,
+    "islem": 393
+   },
+   "TUM_1996_2026": {
+    "cagr": 17.5,
+    "dd": -53.8,
+    "islem": 883
+   }
+  },
+  "faz1 · 2a · formasyonsuz": {
+   "ANA_2010_2026": {
+    "cagr": 23.9,
+    "dd": -47.3,
+    "islem": 513,
+    "t_eskiye_gore": -0.52
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 25.3,
+    "dd": -47.3,
+    "islem": 337
+   },
+   "ESKI_1996_2009": {
+    "cagr": 23.4,
+    "dd": -39.3,
+    "islem": 397
+   },
+   "TUM_1996_2026": {
+    "cagr": 23.7,
+    "dd": -47.3,
+    "islem": 910
+   }
+  },
+  "faz1 · 2a · canli": {
+   "ANA_2010_2026": {
+    "cagr": 14.0,
+    "dd": -48.3,
+    "islem": 480,
+    "t_eskiye_gore": -2.02
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 18.4,
+    "dd": -48.3,
+    "islem": 308
+   },
+   "ESKI_1996_2009": {
+    "cagr": 13.5,
+    "dd": -54.8,
+    "islem": 361
+   },
+   "TUM_1996_2026": {
+    "cagr": 13.8,
+    "dd": -54.8,
+    "islem": 841
+   }
+  },
+  "faz2 · 2h · eski": {
+   "ANA_2010_2026": {
+    "cagr": 6.4,
+    "dd": -38.4,
+    "islem": 3199
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 8.7,
+    "dd": -38.4,
+    "islem": 1944
+   },
+   "ESKI_1996_2009": {
+    "cagr": 7.1,
+    "dd": -33.7,
+    "islem": 2303
+   },
+   "TUM_1996_2026": {
+    "cagr": 6.8,
+    "dd": -38.4,
+    "islem": 5502
+   }
+  },
+  "faz2 · 2h · canli (=likidite)": {
+   "ANA_2010_2026": {
+    "cagr": 7.7,
+    "dd": -33.3,
+    "islem": 2981,
+    "t_eskiye_gore": 0.83
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 12.6,
+    "dd": -30.6,
+    "islem": 1846
+   },
+   "ESKI_1996_2009": {
+    "cagr": 5.5,
+    "dd": -31.1,
+    "islem": 2064
+   },
+   "TUM_1996_2026": {
+    "cagr": 6.7,
+    "dd": -33.3,
+    "islem": 5045
+   }
+  },
+  "faz2 · 2a · eski": {
+   "ANA_2010_2026": {
+    "cagr": 22.7,
+    "dd": -44.1,
+    "islem": 557
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 31.1,
+    "dd": -38.4,
+    "islem": 348
+   },
+   "ESKI_1996_2009": {
+    "cagr": 24.3,
+    "dd": -30.1,
+    "islem": 416
+   },
+   "TUM_1996_2026": {
+    "cagr": 23.4,
+    "dd": -44.1,
+    "islem": 973
+   }
+  },
+  "faz2 · 2a · likidite": {
+   "ANA_2010_2026": {
+    "cagr": 10.5,
+    "dd": -49.1,
+    "islem": 527,
+    "t_eskiye_gore": -2.12
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 22.5,
+    "dd": -39.9,
+    "islem": 324
+   },
+   "ESKI_1996_2009": {
+    "cagr": 23.9,
+    "dd": -33.7,
+    "islem": 377
+   },
+   "TUM_1996_2026": {
+    "cagr": 16.4,
+    "dd": -49.1,
+    "islem": 904
+   }
+  },
+  "faz2 · 2a · formasyonsuz": {
+   "ANA_2010_2026": {
+    "cagr": 22.7,
+    "dd": -32.1,
+    "islem": 508,
+    "t_eskiye_gore": -0.04
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 28.3,
+    "dd": -32.1,
+    "islem": 336
+   },
+   "ESKI_1996_2009": {
+    "cagr": 22.3,
+    "dd": -36.3,
+    "islem": 372
+   },
+   "TUM_1996_2026": {
+    "cagr": 22.5,
+    "dd": -36.3,
+    "islem": 880
+   }
+  },
+  "faz2 · 2a · canli": {
+   "ANA_2010_2026": {
+    "cagr": 10.4,
+    "dd": -43.8,
+    "islem": 476,
+    "t_eskiye_gore": -2.04
+   },
+   "YAKIN_2017_2026": {
+    "cagr": 17.8,
+    "dd": -43.8,
+    "islem": 314
+   },
+   "ESKI_1996_2009": {
+    "cagr": 14.7,
+    "dd": -30.7,
+    "islem": 332
+   },
+   "TUM_1996_2026": {
+    "cagr": 12.3,
+    "dd": -43.8,
+    "islem": 808
+   }
+  }
+ },
+ "rastgele": {
+  "faz0 · 2h": {
+   "canli": 11.3,
+   "rastgele_medyan": 8.25,
+   "rastgele_min": 2.9,
+   "rastgele_max": 12.6,
+   "canliden_iyi": 2,
+   "t_medyan": 0.9850000000000001,
+   "n": 20
+  },
+  "faz0 · 2a": {
+   "canli": 21.8,
+   "rastgele_medyan": 15.55,
+   "rastgele_min": 11.1,
+   "rastgele_max": 20.9,
+   "canliden_iyi": 0,
+   "t_medyan": 1.24,
+   "n": 20
+  },
+  "faz1 · 2h": {
+   "canli": 5.9,
+   "rastgele_medyan": 7.95,
+   "rastgele_min": 3.6,
+   "rastgele_max": 14.6,
+   "canliden_iyi": 15,
+   "t_medyan": -0.585,
+   "n": 20
+  },
+  "faz1 · 2a": {
+   "canli": 14.0,
+   "rastgele_medyan": 13.6,
+   "rastgele_min": 8.9,
+   "rastgele_max": 22.8,
+   "canliden_iyi": 8,
+   "t_medyan": 0.19,
+   "n": 20
+  },
+  "faz2 · 2h": {
+   "canli": 7.7,
+   "rastgele_medyan": 6.9,
+   "rastgele_min": 4.7,
+   "rastgele_max": 11.6,
+   "canliden_iyi": 6,
+   "t_medyan": 0.28500000000000003,
+   "n": 20
+  },
+  "faz2 · 2a": {
+   "canli": 10.4,
+   "rastgele_medyan": 12.3,
+   "rastgele_min": 7.3,
+   "rastgele_max": 20.0,
+   "canliden_iyi": 17,
+   "t_medyan": -0.36,
+   "n": 20
+  }
+ }
+}
