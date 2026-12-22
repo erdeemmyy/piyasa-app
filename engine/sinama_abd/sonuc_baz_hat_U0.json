@@ -72,10 +72,10 @@
     },
     "canli_sabit_sure": 13.7,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 11.9,
-     "p5": 5.5649999999999995,
-     "p95": 18.354999999999997,
-     "p": 0.366
+     "medyan": 8.7,
+     "p5": 3.685,
+     "p95": 16.939999999999998,
+     "p": 0.139
     },
     "canli_eksi_esit": {
      "yillik_puan": -9.6,
@@ -107,10 +107,10 @@
     },
     "canli_sabit_sure": 11.7,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 13.25,
-     "p5": 2.2,
-     "p95": 25.63,
-     "p": 0.634
+     "medyan": 8.85,
+     "p5": 2.47,
+     "p95": 20.009999999999998,
+     "p": 0.347
     },
     "canli_eksi_esit": {
      "yillik_puan": -8.9,
@@ -142,10 +142,10 @@
     },
     "canli_sabit_sure": 5.4,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 7.35,
-     "p5": 1.995,
-     "p95": 12.244999999999997,
-     "p": 0.713
+     "medyan": 8.649999999999999,
+     "p5": 4.1850000000000005,
+     "p95": 13.52,
+     "p": 0.921
     },
     "canli_eksi_esit": {
      "yillik_puan": -12.2,
@@ -177,10 +177,10 @@
     },
     "canli_sabit_sure": 10.0,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 9.5,
-     "p5": 6.155,
-     "p95": 15.42,
-     "p": 0.446
+     "medyan": 8.7,
+     "p5": 5.4,
+     "p95": 13.514999999999999,
+     "p": 0.277
     },
     "canli_eksi_esit": {
      "yillik_puan": -10.9,
@@ -214,10 +214,10 @@
     },
     "canli_sabit_sure": 12.6,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 11.7,
-     "p5": 4.995,
-     "p95": 18.805,
-     "p": 0.416
+     "medyan": 8.3,
+     "p5": 3.89,
+     "p95": 14.139999999999997,
+     "p": 0.099
     },
     "canli_eksi_esit": {
      "yillik_puan": -14.9,
@@ -249,10 +249,10 @@
     },
     "canli_sabit_sure": 14.4,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 12.149999999999999,
-     "p5": 2.895,
-     "p95": 21.64,
-     "p": 0.356
+     "medyan": 9.149999999999999,
+     "p5": 1.375,
+     "p95": 17.145,
+     "p": 0.129
     },
     "canli_eksi_esit": {
      "yillik_puan": -14.1,
@@ -284,10 +284,10 @@
     },
     "canli_sabit_sure": 7.5,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 7.6,
-     "p5": 1.39,
-     "p95": 13.415,
-     "p": 0.525
+     "medyan": 8.25,
+     "p5": 3.395,
+     "p95": 13.915,
+     "p": 0.673
     },
     "canli_eksi_esit": {
      "yillik_puan": -11.5,
@@ -319,10 +319,10 @@
     },
     "canli_sabit_sure": 10.3,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 9.95,
-     "p5": 5.3950000000000005,
-     "p95": 14.139999999999997,
-     "p": 0.436
+     "medyan": 8.55,
+     "p5": 4.3950000000000005,
+     "p95": 12.729999999999997,
+     "p": 0.238
     },
     "canli_eksi_esit": {
      "yillik_puan": -13.5,
@@ -356,10 +356,10 @@
     },
     "canli_sabit_sure": 12.8,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 10.350000000000001,
-     "p5": 4.19,
-     "p95": 19.4,
-     "p": 0.337
+     "medyan": 6.7,
+     "p5": 1.87,
+     "p95": 15.325,
+     "p": 0.129
     },
     "canli_eksi_esit": {
      "yillik_puan": -13.0,
@@ -391,10 +391,10 @@
     },
     "canli_sabit_sure": 16.2,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 10.0,
-     "p5": 2.8,
-     "p95": 22.815,
-     "p": 0.218
+     "medyan": 5.75,
+     "p5": -0.905,
+     "p95": 17.049999999999997,
+     "p": 0.089
     },
     "canli_eksi_esit": {
      "yillik_puan": -10.1,
@@ -426,10 +426,10 @@
     },
     "canli_sabit_sure": 12.8,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 8.95,
-     "p5": 2.48,
-     "p95": 16.715,
-     "p": 0.129
+     "medyan": 11.25,
+     "p5": 7.085,
+     "p95": 16.529999999999998,
+     "p": 0.267
     },
     "canli_eksi_esit": {
      "yillik_puan": -13.5,
@@ -461,10 +461,10 @@
     },
     "canli_sabit_sure": 12.9,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 9.75,
-     "p5": 5.3,
-     "p95": 16.4,
-     "p": 0.168
+     "medyan": 8.75,
+     "p5": 5.385000000000001,
+     "p95": 15.5,
+     "p": 0.129
     },
     "canli_eksi_esit": {
      "yillik_puan": -13.3,
@@ -931,10 +931,10 @@
     },
     "canli_sabit_sure": 12.9,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 12.4,
-     "p5": 8.495,
-     "p95": 17.404999999999998,
-     "p": 0.465
+     "medyan": 8.149999999999999,
+     "p5": 5.195,
+     "p95": 14.5,
+     "p": 0.139
     },
     "esit": [
      22.8,
@@ -979,10 +979,10 @@
     },
     "canli_sabit_sure": 14.6,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 13.350000000000001,
-     "p5": 6.28,
-     "p95": 20.24,
-     "p": 0.386
+     "medyan": 8.2,
+     "p5": 3.895,
+     "p95": 17.705,
+     "p": 0.119
     },
     "esit": [
      23.8,
@@ -1027,10 +1027,10 @@
     },
     "canli_sabit_sure": 9.2,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 8.55,
-     "p5": 4.5,
-     "p95": 12.62,
-     "p": 0.386
+     "medyan": 10.05,
+     "p5": 6.79,
+     "p95": 13.1,
+     "p": 0.644
     },
     "esit": [
      19.0,
@@ -1075,10 +1075,10 @@
     },
     "canli_sabit_sure": 11.3,
     "rastgele_hisse_sabit_sure": {
-     "medyan": 10.6,
-     "p5": 7.6,
-     "p95": 14.11,
-     "p": 0.386
+     "medyan": 9.350000000000001,
+     "p5": 6.695,
+     "p95": 13.02,
+     "p": 0.178
     },
     "esit": [
      21.1,
