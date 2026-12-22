@@ -7,7 +7,7 @@
 1. **Canlı uzun vade çekirdeğinin üstünlüğüne kanıt yok.** Bizim hisselerde yılda %18,9 getirdi, aynı hisseleri hiç seçmeden eşit tutmak %18,7. O günkü S&P 500 üyelerinde %9,2 getirdi; eşit tutmak %12,9, SPY %13,6.
 2. **Denenen 100 değişiklikten hiçbiri iki hisse grubunda birden anlamlı iyileşme sağlamadı.** Çok deneme yapıldığı hesaba katılınca tek grupta bile geçen yok.
 3. **En dikkat çekici bulgu: kural sadeleşince kötüleşmiyor.** Yalnız "en yüksek fs2'li 20 hisse, sırası 40'ın dışına düşünce değiştir" canlı çekirdekten bizim listede yılda 3,4, S&P'de 5,6 puan iyi. Bedeli daha derin düşüş (−%42 ve −%40; canlı −%31 ve −%27).
-4. **Temel veride geleceğe bakma yok.** Ama iki veri hatası bulundu; biri şu an canlıda (SITM'in piyasa değeri 14,8 yerine 4,9 milyar $ okunuyor).
+4. **Temel veride geleceğe bakma yok.** Ama ikisi de bugün canlıda olan iki veri hatası bulundu: SITM'in piyasa değeri 14,8 yerine 4,9 milyar $ okunuyor; 482 hissenin 5'inde eski bilanço kalemi puanı 5'ten çok oynatıyor.
 5. **Elle seçilen listeler henüz ölçülemez:** 2-4 işlem günlük geçmişleri var.
 
 ## Nasıl ölçüldü
