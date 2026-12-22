@@ -323,3 +323,23 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - AL tarafına katkı önemsiz (iyileşme 0,04-0,09 puan; 5 eşiğin hepsinde 1. yarıda ≈0). Ayrım iyileşmesi yalnız 2. yarıda → karışık. ABD'de (parametre aynı) hiçbiri çalışmıyor, ALMA ortalamanın üstünde (bilinen hayatta kalma yanlılığı).
 - Kaçınma tarafı tutarlı: BIST'te "ALMA ve ZAYIF" (±5…±20) iki yarıda da eksi; ama ZAYIF tek başına neredeyse aynı (2. yarı −1,88 vs −1,92) → tf_an ALMA bilgi eklemiyor.
 - Karar: motor değişmedi. Öneri (Tasarım/Motor BIST): BIST'te ZAYIF / BEKLE hisse "kaçın" uyarısı olarak gösterilebilir; tf_an AL'a ek süzgeç gerekmez.
+
+## Gece 22 Ara: BIST'te ikili dip ve TOBO kırılımı — motora girmedi (`bist_formasyon.py`, ek `bist_formasyon_ek.py`, `sonuclar/formasyon_*`)
+- İzleme (ABD verisi 21 Ara, BIST 18 Ara; işsizlik FRED kapalı → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+  3y Sharpe kural 0,86 / al-tut 1,00 (fark 0,14); 1y %5,4 vs %7,6. BIST −0,33 / al-tut −0,19 (fark 0,14, eşik 0,20).
+- Yöntem: main'deki formasyon.py fonksiyonları aynen; ölçütler sonuçtan önce yazıldı (7117245). Sinyal = kırılım ve son pivotun zigzag onayı; giriş ertesi açılış.
+  Fark = aynı günkü evren ortalamasından, puan. Eşlenik = aynı gün 20g getirisi ve zirveye uzaklığı en yakın 5 hisseden. İleriye bakış denetimi: BIST ve ABD 200/200 temiz.
+| 20 gün, puan (t) | n | BIST 2011-18 fark / eşlenik | BIST 2019-26 fark / eşlenik | ABD 2003-13 / 2014-26 fark |
+|---|---|---|---|---|
+| İkili dip | 2.204 | +0,65 (1,5) / +0,38 | −0,25 (−0,6) / −0,50 | −0,08 / +0,33 |
+| TOBO | 1.538 | +0,55 (1,2) / +0,31 | −0,07 (−0,1) / −0,48 | 0,00 / −0,44 |
+| İkili tepe | 1.689 | −1,11 (−2,6) / −0,48 | −1,14 (−2,4) / −1,09 | +0,21 / +0,48 |
+| OBO | 1.353 | −0,55 (−1,8) / −0,39 | −1,18 (−2,1) / −0,83 | −0,04 / −0,63 |
+- AL tarafı RED: 27 ikili dip ayarının ortalaması +0,70 → −0,27, 9 TOBO ayarının +0,70 → −0,19; 1. yarıda seçilen en iyi ayarlar 2. yarıda −1,01 ve −1,18.
+  Kırılım hacmi şartı (≥1,5×) düzeltmiyor (2. yarı −0,44 / −0,35).
+- `arastirma/bist/README.md` (main) ile fark: orada ikili dip 60g'de 'küçük, tutarlı fark' (rastgele güne göre +1,7 / +1,0). Burada rastgele güne göre +1,2 / +0,1, aynı güne göre +0,4 / −0,1.
+  Tespit kodu ve dönem sınırı farklı, birebir tekrar değil; ama aynı gün kıyasında üstünlük yok. Aynı README 'short formasyon sonrası hisse kötü gitmiyor' diyor, aşağıdaki sonuç buna da uymuyor.
+- Kaçınma tarafı (ikincil; aile ve örtüşme sınaması sonuçtan sonra eklendi): BIST'te ikili tepe ve OBO sonrası ortalama iki yarıda da eksi, 36 ayarın 35'i / 36'sı eksi.
+  Zayıf yanları: uç değere dayanıklı sıralama ölçüsünde 2. yarı anlamsız (t −1,4 / −1,0), eşlenik 1. yarıda anlamsız, ABD'de tutmuyor. ZAYIF ile örtüşme %22 / %17;
+  ZAYIF olmayanlarda ikili tepe −0,71 / −1,09, OBO −0,44 / −0,54 (anlamsız). Mevcut ZAYIF / BEKLE uyarısından güçlü değil → bağlanmadı, yalnız not.
+- Karar: motor değişmedi. Uyarı: evren bugünün listesi (batan şirket yok).

@@ -104,7 +104,7 @@ def olay_sinama(E, Z, M, bolme):
         es = yal[np.argsort(np.where(np.isfinite(u), u, np.inf))[:3]] if np.isfinite(u).sum() >= 3 else None
         for h in UFUK:
             r[f"bit{h}"] = ix[i + h] if i + h < len(ix) else pd.NaT
-            for ad, A, k in (("g", G[h], 1), ("s", S[h], 1)):
+            for ad, A in (("g", G[h]), ("s", S[h])):
                 kon = A[i, yal]; r[f"{ad}{h}"] = A[i, j]; r[f"{ad}{h}_fark"] = A[i, j] - np.nanmean(kon) if np.isfinite(kon).any() else np.nan
                 r[f"{ad}{h}_es"] = A[i, j] - np.nanmean(A[i, es]) if es is not None and np.isfinite(A[i, es]).any() else np.nan
         sat.append(r)
@@ -126,27 +126,27 @@ def izgara(AE, M, piy, bolme):
     W = pd.read_csv(os.path.join(SON, f"wl_sinif_{piy}_kayit.csv.gz"), parse_dates=["tarih"]); W = W[(W.cls == ZAYIF) & W.t.isin(no) & W.tarih.isin(ix)]
     W = W.assign(i=ix.get_indexer(W.tarih), j=W.t.map(no)); W["s"], W["g"] = S[20][W.i, W.j], 100 * G[20][W.i, W.j]; W = W[W.s.notna() & W.g.notna()]
     W["bit20"] = [ix[i + 20] if i + 20 < len(ix) else pd.NaT for i in W.i]; W = W.reset_index(drop=True)
-    for o in ("s", "g"): W[f"{o}r"] = W[o]
     def fark(V, f):       # tarih başına (olan − olmayan) farkının, olan sayısıyla ağırlıklı ortalaması
         A = V.assign(f=f).groupby(["i", "f"])[["s", "g"]].mean().unstack().dropna(); n = V.assign(f=f).groupby("i").f.sum().reindex(A.index)
         return [((A[o][True] - A[o][False]) * n).sum() / n.sum() for o in ("s", "g")] + [int(n.sum())] if len(A) else [np.nan, np.nan, 0]
-    sat = []; vf = None
+    sat = []; VF = {}
     for (tip, ad), Y in AE.groupby(["tip", "ayar"]):
         F0 = np.zeros((len(ix), len(kol)), np.int32); F0[ix.get_indexer(Y.tarih), Y.t.map(no)] = 1; cs = np.vstack([np.zeros((1, len(kol)), np.int32), F0.cumsum(0)])
         for N in NLER:
             f = (cs[W.i + 1, W.j] - cs[np.maximum(0, W.i + 1 - N), W.j]) > 0
-            if N == 20 and ad == VARS[tip]: vf = f if vf is None else (vf | f)
+            if ad == VARS[tip]: VF[N] = VF.get(N, False) | f
             for don, m in (("tümü", W.tarih.notna()), ("1. yarı", W.bit20 < bolme), ("2. yarı", W.tarih >= bolme)):
                 a, b, n = fark(W[m], f[m.values]); sat.append(dict(tip=tip, ayar=ad, N=N, donem=don, n=n, s_fark=a, g_fark=b))
-    O = pd.DataFrame(sat).round(3)
-    son = {don: fark(W[m], vf[m.values]) for don, m in (("tümü", W.tarih.notna()), ("1. yarı", W.bit20 < bolme), ("2. yarı", W.tarih >= bolme))}
-    # karıştırma: her tarihte 'olan' sayısı sabit; istatistik fark() ile aynı
-    r = np.random.default_rng(2312); T = np.zeros(5000); top = 0
-    for _, ii in W.groupby("i").indices.items():
-        k = int(vf[ii].sum()); m = len(ii)
-        if k == 0 or k == m: continue
-        s = W.s.values[ii]; a = s[np.argsort(r.random((5000, m)), axis=1)[:, :k]].sum(1); T += k * (a / k - (s.sum() - a) / (m - k)); top += k
-    p = (1 + (T / top <= son["tümü"][0]).sum()) / 5001
+    O = pd.DataFrame(sat).round(3); r = np.random.default_rng(2312); son, p = {}, {}
+    # karıştırma: her tarihte 'olan' sayısı sabit; istatistik fark() ile aynı. Ön kayıtlı olan N=20; diğer N'ler sonuçtan sonra eklendi (bilgi).
+    for N in (20, 5, 10, 40):
+        vf = VF[N]; son[N] = {don: fark(W[m], vf[m.values]) for don, m in (("tümü", W.tarih.notna()), ("1. yarı", W.bit20 < bolme), ("2. yarı", W.tarih >= bolme))}
+        T = np.zeros(5000); top = 0
+        for ii in W.groupby("i").indices.values():
+            k = int(vf[ii].sum()); m = len(ii)
+            if k == 0 or k == m: continue
+            v = W.s.values[ii]; a = v[np.argsort(r.random((5000, m)), axis=1)[:, :k]].sum(1); T += k * (a / k - (v.sum() - a) / (m - k)); top += k
+        p[N] = (1 + (T / top <= son[N]["tümü"][0]).sum()) / 5001
     return O, son, p
 
 
@@ -172,7 +172,8 @@ def main():
         for N in (*NLER, None):
             q = A if N is None else A[A.N == N]; d = {k: q[q.donem == k][o].dropna() for k in ("1. yarı", "2. yarı")}
             print(f"  ızgara {o} N={N or 'hepsi'}: aile ort " + " / ".join(f"{v.mean():+.2f} (eksi {int((v<0).sum())}/{len(v)})" for v in d.values()))
-    print("  ızgara varsayılan N=20 [sıra, getiri, n]:", {k: [round(float(q), 2) for q in v] for k, v in son.items()}, f"karıştırma p={p:.4f}")
+    for N in son: print(f"  ızgara varsayılan N={N}{'' if N == 20 else ' (ek)'} [sıra, getiri, n]:", {k: [round(float(q), 2) for q in v] for k, v in son[N].items()}, f"karıştırma p={p[N]:.4f}")
+    y = K.groupby(K.tarih.dt.year).agg(n=("s20", "size"), s=("s20_fark", "mean"), g=("g20_fark", "mean")); print("  yıl yıl (n, sıra farkı, getiri farkı):", "; ".join(f"{i} {int(v.n)} {v.s:+.1f} {100*v.g:+.1f}" for i, v in y.iterrows()))
     print(f"  bitti {time.time()-t0:.0f} sn")
 
 
