@@ -1,0 +1,2289 @@
+{
+ "tarih": "2026-12-22",
+ "aciklama": "Motor-ABD sınaması 44 (erdem 22 Ara): (1) \"hacimlenen şirketler üstünden yap\" → dolar hacmi yükselen hisseleri öne alma; (2) \"20 gün fazla, duruma göre",
+ "pencere": {
+  "ANA_2010_2026": [
+   "2010-01-01",
+   "2026-12-31"
+  ],
+  "YAKIN_2017_2026": [
+   "2017-01-01",
+   "2026-12-31"
+  ],
+  "ESKI_1996_2009": [
+   "1996-01-01",
+   "2009-12-31"
+  ]
+ },
+ "plasebo": 10,
+ "evren": {
+  "U0": {
+   "kurulum_once": 47402,
+   "kurulum_likidite_sonrasi": 32441,
+   "dartis": 2531
+  },
+  "U2": {
+   "kurulum_once": 23408,
+   "kurulum_likidite_sonrasi": 22716,
+   "dartis": 633
+  }
+ },
+ "sonuc": {
+  "U0": {
+   "2h · taban": {
+    "ANA_2010_2026": {
+     "cagr": 9.5,
+     "dd": -25.7,
+     "islem": 2789
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 8.2,
+     "dd": -25.7,
+     "islem": 1782
+    },
+    "ESKI_1996_2009": {
+     "cagr": 7.2,
+     "dd": -32.6,
+     "islem": 1935
+    }
+   },
+   "2a · taban": {
+    "ANA_2010_2026": {
+     "cagr": 21.7,
+     "dd": -46.0,
+     "islem": 457
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 18.1,
+     "dd": -46.0,
+     "islem": 307
+    },
+    "ESKI_1996_2009": {
+     "cagr": 13.9,
+     "dd": -41.4,
+     "islem": 330
+    }
+   },
+   "2h · D1 dolar hacmi artıyor (20g/120g ≥ 1,5) · öne · 2h": {
+    "ANA_2010_2026": {
+     "cagr": 9.2,
+     "dd": -39.3,
+     "taban": [
+      9.5,
+      -25.7
+     ],
+     "fark": -0.3,
+     "t": -0.09,
+     "islem": 2881,
+     "degisen_islem": 758,
+     "plasebo": {
+      "n": 10,
+      "min": 4.8,
+      "medyan": 8.600000000000001,
+      "max": 12.6,
+      "adaydan_iyi": 4
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 8.3,
+     "dd": -39.3,
+     "taban": [
+      8.2,
+      -25.7
+     ],
+     "fark": 0.1,
+     "t": 0.14,
+     "islem": 1850,
+     "degisen_islem": 600,
+     "plasebo": {
+      "n": 10,
+      "min": 3.9,
+      "medyan": 8.75,
+      "max": 13.4,
+      "adaydan_iyi": 5
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 6.0,
+     "dd": -31.8,
+     "taban": [
+      7.2,
+      -32.6
+     ],
+     "fark": -1.2,
+     "t": -1.15,
+     "islem": 1957,
+     "degisen_islem": 228,
+     "plasebo": {
+      "n": 10,
+      "min": 3.8,
+      "medyan": 5.75,
+      "max": 7.0,
+      "adaydan_iyi": 4
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      16.4,
+      16.3
+     ],
+     "2000-2009": [
+      2.3,
+      3.9
+     ],
+     "2010-2019": [
+      9.8,
+      11.8
+     ],
+     "2020-2026": [
+      8.2,
+      6.1
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2h · D2 sıra: dolar hacmi oranı 20g/120g · 2h": {
+    "ANA_2010_2026": {
+     "cagr": 12.6,
+     "dd": -27.0,
+     "taban": [
+      9.5,
+      -25.7
+     ],
+     "fark": 3.1,
+     "t": 0.94,
+     "islem": 2858,
+     "degisen_islem": 1730,
+     "plasebo": {
+      "n": 10,
+      "min": 4.3,
+      "medyan": 6.5,
+      "max": 10.1,
+      "adaydan_iyi": 0
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 13.7,
+     "dd": -27.0,
+     "taban": [
+      8.2,
+      -25.7
+     ],
+     "fark": 5.5,
+     "t": 1.2,
+     "islem": 1842,
+     "degisen_islem": 1199,
+     "plasebo": {
+      "n": 10,
+      "min": 3.7,
+      "medyan": 6.35,
+      "max": 10.1,
+      "adaydan_iyi": 0
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 5.3,
+     "dd": -32.2,
+     "taban": [
+      7.2,
+      -32.6
+     ],
+     "fark": -1.9,
+     "t": -0.93,
+     "islem": 1942,
+     "degisen_islem": 803,
+     "plasebo": {
+      "n": 10,
+      "min": 2.5,
+      "medyan": 6.0,
+      "max": 6.9,
+      "adaydan_iyi": 6
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      15.2,
+      16.3
+     ],
+     "2000-2009": [
+      1.8,
+      3.9
+     ],
+     "2010-2019": [
+      9.2,
+      11.8
+     ],
+     "2020-2026": [
+      17.4,
+      6.1
+     ]
+    },
+    "karar": "sınırda"
+   },
+   "2h · D3 sıra: kırılım günü dolar tutarı · 2h": {
+    "ANA_2010_2026": {
+     "cagr": 10.1,
+     "dd": -29.5,
+     "taban": [
+      9.5,
+      -25.7
+     ],
+     "fark": 0.6,
+     "t": 0.14,
+     "islem": 2563,
+     "degisen_islem": 1504,
+     "plasebo": {
+      "n": 10,
+      "min": 4.3,
+      "medyan": 6.5,
+      "max": 10.1,
+      "adaydan_iyi": 1
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 12.0,
+     "dd": -29.5,
+     "taban": [
+      8.2,
+      -25.7
+     ],
+     "fark": 3.8,
+     "t": 1.07,
+     "islem": 1607,
+     "degisen_islem": 1022,
+     "plasebo": {
+      "n": 10,
+      "min": 3.7,
+      "medyan": 6.35,
+      "max": 10.1,
+      "adaydan_iyi": 0
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 3.8,
+     "dd": -44.4,
+     "taban": [
+      7.2,
+      -32.6
+     ],
+     "fark": -3.4,
+     "t": -1.84,
+     "islem": 1872,
+     "degisen_islem": 757,
+     "plasebo": {
+      "n": 10,
+      "min": 2.5,
+      "medyan": 6.0,
+      "max": 6.9,
+      "adaydan_iyi": 7
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      21.1,
+      16.3
+     ],
+     "2000-2009": [
+      -2.4,
+      3.9
+     ],
+     "2010-2019": [
+      7.5,
+      11.8
+     ],
+     "2020-2026": [
+      13.6,
+      6.1
+     ]
+    },
+    "karar": "sınırda"
+   },
+   "2a · D1 dolar hacmi artıyor (20g/120g ≥ 1,5) · öne · 2a": {
+    "ANA_2010_2026": {
+     "cagr": 27.7,
+     "dd": -43.4,
+     "taban": [
+      21.7,
+      -46.0
+     ],
+     "fark": 6.0,
+     "t": 1.11,
+     "islem": 486,
+     "degisen_islem": 283,
+     "plasebo": {
+      "n": 10,
+      "min": 13.5,
+      "medyan": 17.299999999999997,
+      "max": 22.4,
+      "adaydan_iyi": 0
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 31.1,
+     "dd": -40.7,
+     "taban": [
+      18.1,
+      -46.0
+     ],
+     "fark": 13.0,
+     "t": 1.69,
+     "islem": 327,
+     "degisen_islem": 201,
+     "plasebo": {
+      "n": 10,
+      "min": 7.7,
+      "medyan": 13.7,
+      "max": 20.7,
+      "adaydan_iyi": 0
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 14.5,
+     "dd": -39.3,
+     "taban": [
+      13.9,
+      -41.4
+     ],
+     "fark": 0.6,
+     "t": 0.17,
+     "islem": 338,
+     "degisen_islem": 145,
+     "plasebo": {
+      "n": 10,
+      "min": 9.1,
+      "medyan": 15.3,
+      "max": 17.8,
+      "adaydan_iyi": 6
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      29.4,
+      43.4
+     ],
+     "2000-2009": [
+      9.0,
+      4.0
+     ],
+     "2010-2019": [
+      28.7,
+      26.2
+     ],
+     "2020-2026": [
+      26.4,
+      15.2
+     ]
+    },
+    "karar": "sınırda"
+   },
+   "2a · D2 sıra: dolar hacmi oranı 20g/120g · 2a": {
+    "ANA_2010_2026": {
+     "cagr": 23.2,
+     "dd": -53.4,
+     "taban": [
+      21.7,
+      -46.0
+     ],
+     "fark": 1.5,
+     "t": 0.28,
+     "islem": 531,
+     "degisen_islem": 460,
+     "plasebo": {
+      "n": 10,
+      "min": 8.9,
+      "medyan": 14.85,
+      "max": 18.9,
+      "adaydan_iyi": 0
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 29.7,
+     "dd": -53.4,
+     "taban": [
+      18.1,
+      -46.0
+     ],
+     "fark": 11.6,
+     "t": 1.27,
+     "islem": 363,
+     "degisen_islem": 315,
+     "plasebo": {
+      "n": 10,
+      "min": 9.2,
+      "medyan": 14.3,
+      "max": 22.8,
+      "adaydan_iyi": 0
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 8.6,
+     "dd": -39.1,
+     "taban": [
+      13.9,
+      -41.4
+     ],
+     "fark": -5.3,
+     "t": -1.0,
+     "islem": 357,
+     "degisen_islem": 271,
+     "plasebo": {
+      "n": 10,
+      "min": 4.7,
+      "medyan": 12.0,
+      "max": 15.5,
+      "adaydan_iyi": 8
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      12.7,
+      43.4
+     ],
+     "2000-2009": [
+      7.2,
+      4.0
+     ],
+     "2010-2019": [
+      23.8,
+      26.2
+     ],
+     "2020-2026": [
+      22.0,
+      15.2
+     ]
+    },
+    "karar": "sınırda"
+   },
+   "2a · D3 sıra: kırılım günü dolar tutarı · 2a": {
+    "ANA_2010_2026": {
+     "cagr": 17.1,
+     "dd": -45.8,
+     "taban": [
+      21.7,
+      -46.0
+     ],
+     "fark": -4.6,
+     "t": -0.66,
+     "islem": 397,
+     "degisen_islem": 342,
+     "plasebo": {
+      "n": 10,
+      "min": 8.9,
+      "medyan": 14.85,
+      "max": 18.9,
+      "adaydan_iyi": 1
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 21.7,
+     "dd": -45.8,
+     "taban": [
+      18.1,
+      -46.0
+     ],
+     "fark": 3.6,
+     "t": 0.4,
+     "islem": 255,
+     "degisen_islem": 219,
+     "plasebo": {
+      "n": 10,
+      "min": 9.2,
+      "medyan": 14.3,
+      "max": 22.8,
+      "adaydan_iyi": 1
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 16.4,
+     "dd": -46.0,
+     "taban": [
+      13.9,
+      -41.4
+     ],
+     "fark": 2.5,
+     "t": 0.61,
+     "islem": 325,
+     "degisen_islem": 252,
+     "plasebo": {
+      "n": 10,
+      "min": 4.7,
+      "medyan": 12.0,
+      "max": 15.5,
+      "adaydan_iyi": 0
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      44.9,
+      43.4
+     ],
+     "2000-2009": [
+      6.4,
+      4.0
+     ],
+     "2010-2019": [
+      9.4,
+      26.2
+     ],
+     "2020-2026": [
+      28.8,
+      15.2
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2h · C1 yatayda erken çık (5. gün)": {
+    "ANA_2010_2026": {
+     "cagr": 7.3,
+     "dd": -23.8,
+     "taban": [
+      9.5,
+      -25.7
+     ],
+     "fark": -2.2,
+     "t": -1.5,
+     "islem": 3068,
+     "degisen_islem": 395,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 6.5,
+     "dd": -22.9,
+     "taban": [
+      8.2,
+      -25.7
+     ],
+     "fark": -1.7,
+     "t": -1.01,
+     "islem": 1930,
+     "degisen_islem": 188,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 4.3,
+     "dd": -28.4,
+     "taban": [
+      7.2,
+      -32.6
+     ],
+     "fark": -2.9,
+     "t": -2.33,
+     "islem": 2088,
+     "degisen_islem": 210,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      10.7,
+      16.3
+     ],
+     "2000-2009": [
+      1.9,
+      3.9
+     ],
+     "2010-2019": [
+      7.7,
+      11.8
+     ],
+     "2020-2026": [
+      6.6,
+      6.1
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2h · C2 hedefe gidiyorsa 20 güne uzat": {
+    "ANA_2010_2026": {
+     "cagr": 9.2,
+     "dd": -31.0,
+     "taban": [
+      9.5,
+      -25.7
+     ],
+     "fark": -0.3,
+     "t": -0.29,
+     "islem": 2757,
+     "degisen_islem": 128,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 8.1,
+     "dd": -31.0,
+     "taban": [
+      8.2,
+      -25.7
+     ],
+     "fark": -0.1,
+     "t": 0.14,
+     "islem": 1766,
+     "degisen_islem": 60,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 7.4,
+     "dd": -32.7,
+     "taban": [
+      7.2,
+      -32.6
+     ],
+     "fark": 0.2,
+     "t": 0.22,
+     "islem": 1913,
+     "degisen_islem": 59,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      17.7,
+      16.3
+     ],
+     "2000-2009": [
+      3.7,
+      3.9
+     ],
+     "2010-2019": [
+      10.2,
+      11.8
+     ],
+     "2020-2026": [
+      7.5,
+      6.1
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2h · C3 trendde 10 g uzat (en çok 40)": {
+    "ANA_2010_2026": {
+     "cagr": 9.1,
+     "dd": -31.0,
+     "taban": [
+      9.5,
+      -25.7
+     ],
+     "fark": -0.4,
+     "t": -0.22,
+     "islem": 2533,
+     "degisen_islem": 178,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 7.2,
+     "dd": -31.0,
+     "taban": [
+      8.2,
+      -25.7
+     ],
+     "fark": -1.0,
+     "t": -0.39,
+     "islem": 1640,
+     "degisen_islem": 90,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 6.2,
+     "dd": -35.9,
+     "taban": [
+      7.2,
+      -32.6
+     ],
+     "fark": -1.0,
+     "t": -0.74,
+     "islem": 1794,
+     "degisen_islem": 70,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      18.1,
+      16.3
+     ],
+     "2000-2009": [
+      1.8,
+      3.9
+     ],
+     "2010-2019": [
+      11.3,
+      11.8
+     ],
+     "2020-2026": [
+      5.8,
+      6.1
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2h · C4 C1 + C2": {
+    "ANA_2010_2026": {
+     "cagr": 6.6,
+     "dd": -26.3,
+     "taban": [
+      9.5,
+      -25.7
+     ],
+     "fark": -2.9,
+     "t": -1.76,
+     "islem": 3020,
+     "degisen_islem": 385,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 6.8,
+     "dd": -24.1,
+     "taban": [
+      8.2,
+      -25.7
+     ],
+     "fark": -1.4,
+     "t": -0.79,
+     "islem": 1896,
+     "degisen_islem": 181,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 3.7,
+     "dd": -26.5,
+     "taban": [
+      7.2,
+      -32.6
+     ],
+     "fark": -3.5,
+     "t": -2.32,
+     "islem": 2060,
+     "degisen_islem": 191,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      7.0,
+      16.3
+     ],
+     "2000-2009": [
+      2.6,
+      3.9
+     ],
+     "2010-2019": [
+      6.2,
+      11.8
+     ],
+     "2020-2026": [
+      7.0,
+      6.1
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2h · C5 EMA10 altında çık (en çok 20) [kendi]": {
+    "ANA_2010_2026": {
+     "cagr": 6.1,
+     "dd": -24.9,
+     "taban": [
+      9.5,
+      -25.7
+     ],
+     "fark": -3.4,
+     "t": -2.23,
+     "islem": 3115,
+     "degisen_islem": 455,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 6.7,
+     "dd": -23.8,
+     "taban": [
+      8.2,
+      -25.7
+     ],
+     "fark": -1.5,
+     "t": -0.88,
+     "islem": 1949,
+     "degisen_islem": 221,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 1.7,
+     "dd": -33.4,
+     "taban": [
+      7.2,
+      -32.6
+     ],
+     "fark": -5.5,
+     "t": -3.09,
+     "islem": 2120,
+     "degisen_islem": 239,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      7.1,
+      16.3
+     ],
+     "2000-2009": [
+      -0.2,
+      3.9
+     ],
+     "2010-2019": [
+      6.1,
+      11.8
+     ],
+     "2020-2026": [
+      5.9,
+      6.1
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2a · C6 yatayda erken çık (20. gün)": {
+    "ANA_2010_2026": {
+     "cagr": 19.2,
+     "dd": -45.2,
+     "taban": [
+      21.7,
+      -46.0
+     ],
+     "fark": -2.5,
+     "t": -0.34,
+     "islem": 504,
+     "degisen_islem": 156,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 15.0,
+     "dd": -45.2,
+     "taban": [
+      18.1,
+      -46.0
+     ],
+     "fark": -3.1,
+     "t": -0.67,
+     "islem": 339,
+     "degisen_islem": 100,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 10.6,
+     "dd": -41.1,
+     "taban": [
+      13.9,
+      -41.4
+     ],
+     "fark": -3.3,
+     "t": -0.98,
+     "islem": 385,
+     "degisen_islem": 119,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      29.9,
+      43.4
+     ],
+     "2000-2009": [
+      3.9,
+      4.0
+     ],
+     "2010-2019": [
+      24.8,
+      26.2
+     ],
+     "2020-2026": [
+      11.2,
+      15.2
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2a · C7 trendde 20 g uzat (en çok 120)": {
+    "ANA_2010_2026": {
+     "cagr": 17.5,
+     "dd": -50.4,
+     "taban": [
+      21.7,
+      -46.0
+     ],
+     "fark": -4.2,
+     "t": -0.63,
+     "islem": 516,
+     "degisen_islem": 167,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 17.9,
+     "dd": -50.4,
+     "taban": [
+      18.1,
+      -46.0
+     ],
+     "fark": -0.2,
+     "t": 0.09,
+     "islem": 342,
+     "degisen_islem": 103,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 13.8,
+     "dd": -37.9,
+     "taban": [
+      13.9,
+      -41.4
+     ],
+     "fark": -0.1,
+     "t": 0.0,
+     "islem": 362,
+     "degisen_islem": 104,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      32.1,
+      43.4
+     ],
+     "2000-2009": [
+      7.3,
+      4.0
+     ],
+     "2010-2019": [
+      22.9,
+      26.2
+     ],
+     "2020-2026": [
+      10.0,
+      15.2
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2a · C8 C6 + C7 [kendi]": {
+    "ANA_2010_2026": {
+     "cagr": 15.3,
+     "dd": -32.9,
+     "taban": [
+      21.7,
+      -46.0
+     ],
+     "fark": -6.4,
+     "t": -1.32,
+     "islem": 573,
+     "degisen_islem": 233,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 16.9,
+     "dd": -32.9,
+     "taban": [
+      18.1,
+      -46.0
+     ],
+     "fark": -1.2,
+     "t": -0.11,
+     "islem": 379,
+     "degisen_islem": 143,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 13.5,
+     "dd": -37.0,
+     "taban": [
+      13.9,
+      -41.4
+     ],
+     "fark": -0.4,
+     "t": -0.04,
+     "islem": 413,
+     "degisen_islem": 148,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      27.1,
+      43.4
+     ],
+     "2000-2009": [
+      8.8,
+      4.0
+     ],
+     "2010-2019": [
+      15.9,
+      26.2
+     ],
+     "2020-2026": [
+      14.2,
+      15.2
+     ]
+    },
+    "karar": "geçmedi"
+   }
+  },
+  "U2": {
+   "2h · taban": {
+    "ANA_2010_2026": {
+     "cagr": 0.6,
+     "dd": -36.8,
+     "islem": 2212
+    },
+    "YAKIN_2017_2026": {
+     "cagr": -1.0,
+     "dd": -36.8,
+     "islem": 1347
+    },
+    "ESKI_1996_2009": {
+     "cagr": 4.5,
+     "dd": -35.4,
+     "islem": 1653
+    }
+   },
+   "2a · taban": {
+    "ANA_2010_2026": {
+     "cagr": 11.9,
+     "dd": -35.7,
+     "islem": 317
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 8.0,
+     "dd": -35.7,
+     "islem": 201
+    },
+    "ESKI_1996_2009": {
+     "cagr": 9.9,
+     "dd": -45.9,
+     "islem": 296
+    }
+   },
+   "2h · D1 dolar hacmi artıyor (20g/120g ≥ 1,5) · öne · 2h": {
+    "ANA_2010_2026": {
+     "cagr": 1.9,
+     "dd": -35.9,
+     "taban": [
+      0.6,
+      -36.8
+     ],
+     "fark": 1.3,
+     "t": 1.08,
+     "islem": 2218,
+     "degisen_islem": 225,
+     "plasebo": {
+      "n": 10,
+      "min": -0.1,
+      "medyan": 1.0,
+      "max": 2.2,
+      "adaydan_iyi": 2
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 1.3,
+     "dd": -35.9,
+     "taban": [
+      -1.0,
+      -36.8
+     ],
+     "fark": 2.3,
+     "t": 1.28,
+     "islem": 1349,
+     "degisen_islem": 159,
+     "plasebo": {
+      "n": 10,
+      "min": -1.2,
+      "medyan": 0.1,
+      "max": 1.3,
+      "adaydan_iyi": 1
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 4.0,
+     "dd": -40.8,
+     "taban": [
+      4.5,
+      -35.4
+     ],
+     "fark": -0.5,
+     "t": -0.74,
+     "islem": 1664,
+     "degisen_islem": 127,
+     "plasebo": {
+      "n": 10,
+      "min": 3.1,
+      "medyan": 4.25,
+      "max": 5.8,
+      "adaydan_iyi": 7
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      16.1,
+      15.1
+     ],
+     "2000-2009": [
+      -0.5,
+      0.6
+     ],
+     "2010-2019": [
+      3.3,
+      2.1
+     ],
+     "2020-2026": [
+      -0.2,
+      -1.7
+     ]
+    },
+    "karar": "sınırda"
+   },
+   "2h · D2 sıra: dolar hacmi oranı 20g/120g · 2h": {
+    "ANA_2010_2026": {
+     "cagr": -2.3,
+     "dd": -45.9,
+     "taban": [
+      0.6,
+      -36.8
+     ],
+     "fark": -2.9,
+     "t": -1.29,
+     "islem": 2230,
+     "degisen_islem": 1234,
+     "plasebo": {
+      "n": 10,
+      "min": -3.8,
+      "medyan": -1.25,
+      "max": 1.6,
+      "adaydan_iyi": 8
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": -1.4,
+     "dd": -41.2,
+     "taban": [
+      -1.0,
+      -36.8
+     ],
+     "fark": -0.4,
+     "t": -0.24,
+     "islem": 1351,
+     "degisen_islem": 793,
+     "plasebo": {
+      "n": 10,
+      "min": -7.1,
+      "medyan": -1.7,
+      "max": 2.4,
+      "adaydan_iyi": 5
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 1.7,
+     "dd": -38.0,
+     "taban": [
+      4.5,
+      -35.4
+     ],
+     "fark": -2.8,
+     "t": -1.62,
+     "islem": 1650,
+     "degisen_islem": 672,
+     "plasebo": {
+      "n": 10,
+      "min": 2.0,
+      "medyan": 3.75,
+      "max": 5.5,
+      "adaydan_iyi": 10
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      13.1,
+      15.1
+     ],
+     "2000-2009": [
+      -2.4,
+      0.6
+     ],
+     "2010-2019": [
+      -1.1,
+      2.1
+     ],
+     "2020-2026": [
+      -4.1,
+      -1.7
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2h · D3 sıra: kırılım günü dolar tutarı · 2h": {
+    "ANA_2010_2026": {
+     "cagr": 0.5,
+     "dd": -34.4,
+     "taban": [
+      0.6,
+      -36.8
+     ],
+     "fark": -0.1,
+     "t": -0.0,
+     "islem": 2246,
+     "degisen_islem": 1064,
+     "plasebo": {
+      "n": 10,
+      "min": -3.8,
+      "medyan": -1.25,
+      "max": 1.6,
+      "adaydan_iyi": 2
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 1.1,
+     "dd": -34.4,
+     "taban": [
+      -1.0,
+      -36.8
+     ],
+     "fark": 2.1,
+     "t": 0.68,
+     "islem": 1378,
+     "degisen_islem": 714,
+     "plasebo": {
+      "n": 10,
+      "min": -7.1,
+      "medyan": -1.7,
+      "max": 2.4,
+      "adaydan_iyi": 1
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 4.5,
+     "dd": -38.5,
+     "taban": [
+      4.5,
+      -35.4
+     ],
+     "fark": 0.0,
+     "t": 0.09,
+     "islem": 1628,
+     "degisen_islem": 603,
+     "plasebo": {
+      "n": 10,
+      "min": 2.0,
+      "medyan": 3.75,
+      "max": 5.5,
+      "adaydan_iyi": 3
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      18.9,
+      15.1
+     ],
+     "2000-2009": [
+      -0.7,
+      0.6
+     ],
+     "2010-2019": [
+      1.5,
+      2.1
+     ],
+     "2020-2026": [
+      -1.2,
+      -1.7
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2a · D1 dolar hacmi artıyor (20g/120g ≥ 1,5) · öne · 2a": {
+    "ANA_2010_2026": {
+     "cagr": 7.1,
+     "dd": -34.8,
+     "taban": [
+      11.9,
+      -35.7
+     ],
+     "fark": -4.8,
+     "t": -1.8,
+     "islem": 321,
+     "degisen_islem": 137,
+     "plasebo": {
+      "n": 10,
+      "min": 5.5,
+      "medyan": 8.05,
+      "max": 13.4,
+      "adaydan_iyi": 7
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": -0.4,
+     "dd": -34.8,
+     "taban": [
+      8.0,
+      -35.7
+     ],
+     "fark": -8.4,
+     "t": -2.42,
+     "islem": 210,
+     "degisen_islem": 83,
+     "plasebo": {
+      "n": 10,
+      "min": 1.2,
+      "medyan": 6.8,
+      "max": 14.2,
+      "adaydan_iyi": 10
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 9.9,
+     "dd": -46.5,
+     "taban": [
+      9.9,
+      -45.9
+     ],
+     "fark": 0.0,
+     "t": -0.01,
+     "islem": 300,
+     "degisen_islem": 110,
+     "plasebo": {
+      "n": 10,
+      "min": 3.4,
+      "medyan": 10.2,
+      "max": 12.1,
+      "adaydan_iyi": 5
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      20.4,
+      19.6
+     ],
+     "2000-2009": [
+      6.0,
+      6.4
+     ],
+     "2010-2019": [
+      11.9,
+      12.8
+     ],
+     "2020-2026": [
+      0.5,
+      10.5
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2a · D2 sıra: dolar hacmi oranı 20g/120g · 2a": {
+    "ANA_2010_2026": {
+     "cagr": 10.4,
+     "dd": -40.7,
+     "taban": [
+      11.9,
+      -35.7
+     ],
+     "fark": -1.5,
+     "t": -0.39,
+     "islem": 324,
+     "degisen_islem": 276,
+     "plasebo": {
+      "n": 10,
+      "min": 5.2,
+      "medyan": 8.25,
+      "max": 12.0,
+      "adaydan_iyi": 3
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 9.0,
+     "dd": -40.7,
+     "taban": [
+      8.0,
+      -35.7
+     ],
+     "fark": 1.0,
+     "t": 0.26,
+     "islem": 202,
+     "degisen_islem": 168,
+     "plasebo": {
+      "n": 10,
+      "min": 1.5,
+      "medyan": 5.05,
+      "max": 8.2,
+      "adaydan_iyi": 0
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 16.4,
+     "dd": -39.1,
+     "taban": [
+      9.9,
+      -45.9
+     ],
+     "fark": 6.5,
+     "t": 1.49,
+     "islem": 293,
+     "degisen_islem": 214,
+     "plasebo": {
+      "n": 10,
+      "min": 7.6,
+      "medyan": 9.9,
+      "max": 12.6,
+      "adaydan_iyi": 0
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      31.7,
+      19.6
+     ],
+     "2000-2009": [
+      10.8,
+      6.4
+     ],
+     "2010-2019": [
+      9.1,
+      12.8
+     ],
+     "2020-2026": [
+      12.3,
+      10.5
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2a · D3 sıra: kırılım günü dolar tutarı · 2a": {
+    "ANA_2010_2026": {
+     "cagr": 12.7,
+     "dd": -41.1,
+     "taban": [
+      11.9,
+      -35.7
+     ],
+     "fark": 0.8,
+     "t": 0.32,
+     "islem": 340,
+     "degisen_islem": 275,
+     "plasebo": {
+      "n": 10,
+      "min": 5.2,
+      "medyan": 8.25,
+      "max": 12.0,
+      "adaydan_iyi": 0
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 13.9,
+     "dd": -41.1,
+     "taban": [
+      8.0,
+      -35.7
+     ],
+     "fark": 5.9,
+     "t": 1.0,
+     "islem": 211,
+     "degisen_islem": 170,
+     "plasebo": {
+      "n": 10,
+      "min": 1.5,
+      "medyan": 5.05,
+      "max": 8.2,
+      "adaydan_iyi": 0
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 13.6,
+     "dd": -39.7,
+     "taban": [
+      9.9,
+      -45.9
+     ],
+     "fark": 3.7,
+     "t": 0.88,
+     "islem": 290,
+     "degisen_islem": 206,
+     "plasebo": {
+      "n": 10,
+      "min": 7.6,
+      "medyan": 9.9,
+      "max": 12.6,
+      "adaydan_iyi": 0
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      41.4,
+      19.6
+     ],
+     "2000-2009": [
+      4.3,
+      6.4
+     ],
+     "2010-2019": [
+      10.4,
+      12.8
+     ],
+     "2020-2026": [
+      16.1,
+      10.5
+     ]
+    },
+    "karar": "sınırda"
+   },
+   "2h · C1 yatayda erken çık (5. gün)": {
+    "ANA_2010_2026": {
+     "cagr": 0.9,
+     "dd": -30.9,
+     "taban": [
+      0.6,
+      -36.8
+     ],
+     "fark": 0.3,
+     "t": 0.03,
+     "islem": 2517,
+     "degisen_islem": 484,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 1.2,
+     "dd": -28.5,
+     "taban": [
+      -1.0,
+      -36.8
+     ],
+     "fark": 2.2,
+     "t": 0.59,
+     "islem": 1520,
+     "degisen_islem": 280,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 3.2,
+     "dd": -31.7,
+     "taban": [
+      4.5,
+      -35.4
+     ],
+     "fark": -1.3,
+     "t": -1.18,
+     "islem": 1782,
+     "degisen_islem": 213,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      7.3,
+      15.1
+     ],
+     "2000-2009": [
+      1.5,
+      0.6
+     ],
+     "2010-2019": [
+      1.7,
+      2.1
+     ],
+     "2020-2026": [
+      -0.4,
+      -1.7
+     ]
+    },
+    "karar": "sınırda"
+   },
+   "2h · C2 hedefe gidiyorsa 20 güne uzat": {
+    "ANA_2010_2026": {
+     "cagr": 1.1,
+     "dd": -37.7,
+     "taban": [
+      0.6,
+      -36.8
+     ],
+     "fark": 0.5,
+     "t": 0.68,
+     "islem": 2165,
+     "degisen_islem": 113,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": -0.4,
+     "dd": -33.9,
+     "taban": [
+      -1.0,
+      -36.8
+     ],
+     "fark": 0.6,
+     "t": 0.46,
+     "islem": 1312,
+     "degisen_islem": 73,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 5.5,
+     "dd": -29.7,
+     "taban": [
+      4.5,
+      -35.4
+     ],
+     "fark": 1.0,
+     "t": 1.2,
+     "islem": 1617,
+     "degisen_islem": 43,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      15.4,
+      15.1
+     ],
+     "2000-2009": [
+      1.8,
+      0.6
+     ],
+     "2010-2019": [
+      1.9,
+      2.1
+     ],
+     "2020-2026": [
+      -0.2,
+      -1.7
+     ]
+    },
+    "karar": "sınırda"
+   },
+   "2h · C3 trendde 10 g uzat (en çok 40)": {
+    "ANA_2010_2026": {
+     "cagr": 0.2,
+     "dd": -36.6,
+     "taban": [
+      0.6,
+      -36.8
+     ],
+     "fark": -0.4,
+     "t": -0.39,
+     "islem": 1963,
+     "degisen_islem": 173,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": -1.4,
+     "dd": -36.6,
+     "taban": [
+      -1.0,
+      -36.8
+     ],
+     "fark": -0.4,
+     "t": -0.38,
+     "islem": 1214,
+     "degisen_islem": 106,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 5.8,
+     "dd": -31.7,
+     "taban": [
+      4.5,
+      -35.4
+     ],
+     "fark": 1.3,
+     "t": 0.98,
+     "islem": 1515,
+     "degisen_islem": 78,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      12.8,
+      15.1
+     ],
+     "2000-2009": [
+      3.2,
+      0.6
+     ],
+     "2010-2019": [
+      1.5,
+      2.1
+     ],
+     "2020-2026": [
+      -1.7,
+      -1.7
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2h · C4 C1 + C2": {
+    "ANA_2010_2026": {
+     "cagr": 2.2,
+     "dd": -28.9,
+     "taban": [
+      0.6,
+      -36.8
+     ],
+     "fark": 1.6,
+     "t": 0.74,
+     "islem": 2464,
+     "degisen_islem": 468,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 2.9,
+     "dd": -24.7,
+     "taban": [
+      -1.0,
+      -36.8
+     ],
+     "fark": 3.9,
+     "t": 1.18,
+     "islem": 1493,
+     "degisen_islem": 273,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 3.7,
+     "dd": -29.6,
+     "taban": [
+      4.5,
+      -35.4
+     ],
+     "fark": -0.8,
+     "t": -0.77,
+     "islem": 1760,
+     "degisen_islem": 203,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      8.6,
+      15.1
+     ],
+     "2000-2009": [
+      1.7,
+      0.6
+     ],
+     "2010-2019": [
+      1.9,
+      2.1
+     ],
+     "2020-2026": [
+      2.5,
+      -1.7
+     ]
+    },
+    "karar": "sınırda"
+   },
+   "2h · C5 EMA10 altında çık (en çok 20) [kendi]": {
+    "ANA_2010_2026": {
+     "cagr": 0.1,
+     "dd": -35.3,
+     "taban": [
+      0.6,
+      -36.8
+     ],
+     "fark": -0.5,
+     "t": -0.44,
+     "islem": 2594,
+     "degisen_islem": 560,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": -2.0,
+     "dd": -30.7,
+     "taban": [
+      -1.0,
+      -36.8
+     ],
+     "fark": -1.0,
+     "t": -0.56,
+     "islem": 1589,
+     "degisen_islem": 338,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 1.0,
+     "dd": -36.1,
+     "taban": [
+      4.5,
+      -35.4
+     ],
+     "fark": -3.5,
+     "t": -2.75,
+     "islem": 1841,
+     "degisen_islem": 258,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      6.5,
+      15.1
+     ],
+     "2000-2009": [
+      -1.2,
+      0.6
+     ],
+     "2010-2019": [
+      1.6,
+      2.1
+     ],
+     "2020-2026": [
+      -2.3,
+      -1.7
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2a · C6 yatayda erken çık (20. gün)": {
+    "ANA_2010_2026": {
+     "cagr": 5.7,
+     "dd": -48.0,
+     "taban": [
+      11.9,
+      -35.7
+     ],
+     "fark": -6.2,
+     "t": -2.12,
+     "islem": 379,
+     "degisen_islem": 148,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 3.2,
+     "dd": -48.0,
+     "taban": [
+      8.0,
+      -35.7
+     ],
+     "fark": -4.8,
+     "t": -1.43,
+     "islem": 237,
+     "degisen_islem": 92,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 13.4,
+     "dd": -40.5,
+     "taban": [
+      9.9,
+      -45.9
+     ],
+     "fark": 3.5,
+     "t": 1.08,
+     "islem": 321,
+     "degisen_islem": 87,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      28.2,
+      19.6
+     ],
+     "2000-2009": [
+      7.9,
+      6.4
+     ],
+     "2010-2019": [
+      4.1,
+      12.8
+     ],
+     "2020-2026": [
+      7.8,
+      10.5
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2a · C7 trendde 20 g uzat (en çok 120)": {
+    "ANA_2010_2026": {
+     "cagr": 4.7,
+     "dd": -31.4,
+     "taban": [
+      11.9,
+      -35.7
+     ],
+     "fark": -7.2,
+     "t": -2.47,
+     "islem": 366,
+     "degisen_islem": 143,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": -1.4,
+     "dd": -31.4,
+     "taban": [
+      8.0,
+      -35.7
+     ],
+     "fark": -9.4,
+     "t": -2.08,
+     "islem": 232,
+     "degisen_islem": 92,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 13.5,
+     "dd": -45.9,
+     "taban": [
+      9.9,
+      -45.9
+     ],
+     "fark": 3.6,
+     "t": 1.1,
+     "islem": 315,
+     "degisen_islem": 89,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      30.9,
+      19.6
+     ],
+     "2000-2009": [
+      7.4,
+      6.4
+     ],
+     "2010-2019": [
+      7.4,
+      12.8
+     ],
+     "2020-2026": [
+      0.8,
+      10.5
+     ]
+    },
+    "karar": "geçmedi"
+   },
+   "2a · C8 C6 + C7 [kendi]": {
+    "ANA_2010_2026": {
+     "cagr": 3.8,
+     "dd": -37.7,
+     "taban": [
+      11.9,
+      -35.7
+     ],
+     "fark": -8.1,
+     "t": -2.26,
+     "islem": 419,
+     "degisen_islem": 205,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 1.0,
+     "dd": -37.7,
+     "taban": [
+      8.0,
+      -35.7
+     ],
+     "fark": -7.0,
+     "t": -1.77,
+     "islem": 268,
+     "degisen_islem": 125,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 11.5,
+     "dd": -43.0,
+     "taban": [
+      9.9,
+      -45.9
+     ],
+     "fark": 1.6,
+     "t": 0.37,
+     "islem": 353,
+     "degisen_islem": 126,
+     "plasebo": {
+      "n": 0,
+      "min": null,
+      "medyan": null,
+      "max": null,
+      "adaydan_iyi": null
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      25.5,
+      19.6
+     ],
+     "2000-2009": [
+      6.4,
+      6.4
+     ],
+     "2010-2019": [
+      5.3,
+      12.8
+     ],
+     "2020-2026": [
+      1.7,
+      10.5
+     ]
+    },
+    "karar": "geçmedi"
+   }
+  }
+ }
+}
