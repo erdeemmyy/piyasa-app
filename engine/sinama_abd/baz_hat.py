@@ -93,7 +93,7 @@ def main(u):
         rh = {f: [] for f in FAZ}
         for f in FAZ:
             tar = gunler[f::3]; tar = tar[tar >= CE.BAS]
-            if L_ == '2a': tar = tar[kapali.reindex(tar).fillna(False).to_numpy() == False]     # canlı 2a gibi: SPY 200 ve 50 altıyken alım yok
+            tar = tar[~kapali.reindex(tar).fillna(False).to_numpy().astype(bool)]     # canlı gibi (sec_hafta/sec_ay): SPY 200 ve 50 altıyken alım yok
             Ev = E.to_numpy(); gi = {g: i for i, g in enumerate(gunler)}; Ta = np.array(T)
             for r in range(NR):
                 rng = np.random.default_rng(1000 * r + 7 + f); sec = {}
