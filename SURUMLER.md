@@ -14,6 +14,31 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 246 · Dar Ekran (21 Ara 2026)
+- 360px ve altındaki telefonlarda alt menü etiketleri kesilmeden iki satıra iner; "2 hafta" rozeti tek satırda kalır (Tasarım 44f8e69, 245 bulguları).
+
+## 245 · Sığan Menü (21 Ara 2026)
+- Alt menü etiketleri 10px ve sıkı harf aralığıyla, 360px altındaki ekranlarda 9px; dar telefonda etiketler birbirine değmiyor, taşan yazı "…" ile kesiliyor (Tasarım 542878d, 244 bulgusu).
+
+## 244 · Yeni Görünüm (21 Ara 2026)
+- Stil K (erdem'in taslağı): koyu lacivert zemin, sıcak sarı vurgu, sade kartlar, sistem yazı tipi; alt menünün yeri/adı/simgesi aynı, hiçbir bilgi kalkmadı (Tasarım bb1252b).
+- Uzun vade > Portföy altında katlanır "Bu portföyü kur": en az para ve eldeki paraya göre hisse başına adet/tutar (kuruş bazlı tamsayı, aşağı yuvarlama; ABD'de kesirli adet seçeneği; kriptoda yok) (Tasarım 64419ed + Para planı 47115eb).
+
+## 243 · Tek Uzun Liste (21 Ara 2026)
+- Uzun vade (ABD/Genel): Ana liste ile Haftalık öneriler tek ekranda. Sekme adı "Haftalık öneriler 60"; üstte Portföy · Haftalık öneriler · Henüz yükselmemişler atlama çipleri, önce Portföy (eski Ana liste), sonra son değişiklikler, altta 60'lık liste (portföydekiler "portföy" etiketli). BIST/kripto değişmedi (Tasarım 05ee69f, erdem onayı).
+
+## 242 · Rastgele Kimlik (21 Ara 2026)
+- E-postadan türetilmiş eski üye kimlikleri, telefon kimliğinden türeyen kimliğe bir kez çevrilir (engine/uye_goc.py, uyeler.yml'in ilk çalışmasında; owner.json goc=1). Aynı telefon yeni kimliği kendisi hesaplayıp girer, kimse yeniden kayıt olmaz (Üyelik 80db9ad, erdem kararı #8).
+
+## 241 · Kendi Önbelleği (21 Ara 2026)
+- Yeni sürüme geçerken uygulama artık yalnız Key'in kendi servis çalışanı kaydını ve önbelleklerini siliyor (ad pf-vNNN/pf-data ve içinde Key adresi); aynı adresteki başka uygulamalara dokunmuyor (ChatGPT denetim #3, Tasarım dc30074 + Koordinatör sw.js). Testler: sw_kapsam, hardreload_kapsam.
+
+## 240 · Herkese Güncelleme
+- Uygulama açılışta ve 10 dakikadan uzun arka plandan dönünce sw.js'teki sürüm numarasına bakar; yeni sürüm varsa bir kez yenilenir (tekrar döngüsü yok). BIST/kripto özetinde sürüm bilgisi olmadığı ve iOS servis çalışanı geç güncellendiği için bazı telefonlar eski sürümde kalıyor, örneğin kullanım kılavuzunu görmüyordu. Servis çalışanı kurulumda dosyaları önbellekten değil sunucudan alır (Tasarım 1e50b8e).
+
+## 239 · Günlük Tarama 21 Ara
+- Uzun vade Yüksek potansiyel (agresif) listesine FEIM eklendi, "sınanmamış" etiketiyle (Uzun vade aaab7d1, günlük tarama). Motor değişikliği; bir sonraki analizle görünür.
+
 ## 238 · Seviye Şeridi
 - Basit > Aldıklarım: portföy ve "Önerilerin durumu (takip)" kartlarında dört kutulu şerit: Giriş · Zarar kes · 1. hedef (görüldüyse ✓) · 2. hedef; TUT metni kısaldı (Tasarım e85dcb0).
 - Grafik çizimi: RSI pozitif uyumsuzluğu son dipten 1 mum sonra çizilir (TrendSpider gibi; önceden 2 mum); günlük, haftalık ve gün içi. Yalnız çizim, AL-SAT kuralına bağlı değil (Teknik analiz f036a37).

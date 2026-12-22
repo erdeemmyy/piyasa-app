@@ -1,8 +1,8 @@
-const C='pf-v238',DC='pf-data',SHELL=['./','index.html','style.css','fonts/bricolage-grotesque-latin-wght-normal.woff2','fonts/bricolage-grotesque-latin-ext-wght-normal.woff2','app.js','basit.js','bist-canli.js','opsiyon.js','analist.js','portfoy-araci.js','status.js','seal.js','i18n.js','lw.js','manifest.webmanifest','icon-192.png','mark-dark.png','mark-light.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).catch(()=>{}));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==DC).map(x=>caches.delete(x)))));self.clients.claim()});
+const C='pf-v246',DC='pf-data',SHELL=['./','index.html','style.css','fonts/bricolage-grotesque-latin-wght-normal.woff2','fonts/bricolage-grotesque-latin-ext-wght-normal.woff2','app.js','basit.js','bist-canli.js','opsiyon.js','analist.js','portfoy-araci.js','status.js','seal.js','i18n.js','lw.js','manifest.webmanifest','icon-192.png','mark-dark.png','mark-light.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^pf-(v\d+|data)$/.test(x)&&x!==C&&x!==DC).map(async x=>{try{const c=await caches.open(x),r=await c.keys();if(r.some(q=>q.url.startsWith(self.registration.scope)))await caches.delete(x)}catch(e){}}))));self.clients.claim()});
 const put=(name,req,res)=>{if(res&&res.ok){const cp=res.clone();caches.open(name).then(c=>c.put(req,cp)).catch(()=>{})}return res};
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin||e.request.method!=='GET')return;
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin||e.request.method!=='GET'||u.pathname.endsWith('/sw.js'))return;
   if(u.pathname.includes('/data/')){
     // sürüm etiketli veri (…json?<analiz zamanı>): içerik değişmez -> önce önbellek; etiketsiz ya da zaman damgalı istek -> ağ, olmazsa önbellek
     if(u.search&&!/^\?\d{13}$/.test(u.search)){e.respondWith(caches.open(DC).then(c=>c.match(e.request)).then(h=>h||fetch(e.request).then(r=>put(DC,e.request,r))));return}
