@@ -1,0 +1,13 @@
+const {webkit,devices}=require('playwright');
+(async()=>{const b=await webkit.launch();
+const c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:2,serviceWorkers:'block'});
+await c.addInitScript(()=>{const s=(k,v)=>localStorage.setItem(k,JSON.stringify(v));s('mkt','abd');s('lang','tr');s('mod','uzman');setInterval(()=>{const g=document.getElementById('gate');if(g)g.style.display='none'},200)});
+const p=await c.newPage();const err=[];p.on('pageerror',e=>err.push(e.message));
+await p.goto('https://erdeemmyy.github.io/piyasa-app/?t='+Date.now(),{waitUntil:'networkidle'});await p.waitForTimeout(4000);
+await p.evaluate(()=>go('agresif'));await p.waitForTimeout(3000);
+const r=await p.evaluate(()=>{const e=document.querySelector('[data-ag="FEIM"]');if(!e)return 'FEIM satırı yok';e.scrollIntoView({block:'center'});return e.innerText.replace(/\s+/g,' ').slice(0,300)});
+console.log(' A FEIM: '+r+' hata='+err.length);await p.waitForTimeout(800);
+await p.screenshot({path:'../kv/ss/239-feim.jpg',type:'jpeg',quality:75});
+await p.evaluate(()=>go('home'));await p.waitForTimeout(2500);
+const d=await p.evaluate(()=>{const t=document.body.innerText;const i=t.search(/Dip\/tepe|dip\/tepe/);return i<0?'dip/tepe yok':t.slice(i,i+200).replace(/\s+/g,' ')});console.log(' A diptepe: '+d);
+await b.close()})().catch(e=>console.log(' A HATA '+e.message));
