@@ -86,7 +86,7 @@ def hazirla(u, faz, H, D, T, spy, vix, gunler, dur, tpi, yv, sp126, R, UY, DU):
     return dict(H=H, E={'vix30': P, 'rt': Zr}, OK=OK, kapan={t: D[t].Close.to_dict() for t in T}), ev
 
 
-def main(u):
+def main(u, fazlar=FAZLAR):
     t0 = time.time(); D0 = veri(); spy = D0['SPY']; gunler = spy.index; YD.G0['gunler'] = gunler
     hv = pd.read_csv(os.path.join(HERE, 'hedge_veri.csv.gz'), parse_dates=['Date']).set_index('Date'); vix = hv['^VIX'].dropna()
     YD.G0['irx'] = hv['^IRX'].dropna().reindex(gunler).ffill().shift(1).to_dict()
@@ -105,13 +105,15 @@ def main(u):
     out = dict(tarih=str(pd.Timestamp.today().date()), aciklama=__doc__.split('\n')[0], evren_adi=u, pencere=YD.PEN, plasebo=YD.NPL,
                gercek_fiyat_yok=sorted(set(T) - set(R)), evren={}, sonuc={}, ozet={})
     AD = aday_tanim()
-    for faz in FAZLAR:
+    ek = '' if tuple(fazlar) == FAZLAR else '_f' + ''.join(map(str, fazlar))
+    for faz in fazlar:
         if u == 'U0':
             H = pd.read_csv(os.path.join(HERE, CE.FAZ[faz]), parse_dates=['gun']); H = H[H.t.isin(D0.keys()) & (H.gun >= SY.BAS)].reset_index(drop=True)
         else:
             with cf.ProcessPoolExecutor() as ex:
                 H = pd.DataFrame([k for L_ in ex.map(SY.kurulumlar, [(t, D[t], spy, set(gunler[faz::3])) for t in T], chunksize=2) for k in L_])
             H['gun'] = pd.to_datetime(H.gun); H['dur'] = H.gun.map(dur); H['tp'] = H.gun.map(tpi); H = H[uye_maskesi(H, DU)].reset_index(drop=True)
+            H[['t', 'gun', 'kaynak', 'entry', 'stop', 't1', 't2', 'ref', 'hk', 'dur', 'tp']].to_csv(os.path.join(HERE, f'kurulum_u2_f{faz}.csv.gz'), index=False)   # hisse seçimi araştırması için (süzgeçsiz)
         H['hk'] = H.hk.fillna(0.0)
         YD.U.clear(); YD.U[u], ev = hazirla(u, faz, H, D, T, spy, vix, gunler, dur, tpi, yv, sp126, R, UY, DU)
         out['evren'][f'faz{faz}'] = ev; print(u, 'faz', faz, json.dumps(ev, ensure_ascii=False), 'sn', round(time.time() - t0), flush=True)
@@ -136,6 +138,6 @@ def main(u):
                       '| YAKIN', Y_['cagr'], Y_['taban'][0], '| ESKI', E_['cagr'], E_['taban'][0], '|', o['karar'], flush=True)
             else: print(u, faz, L_, ad, o, flush=True)
         out['sonuc'][f'faz{faz}'] = so
-        RU.yaz_json(out, os.path.join(HERE, f'sonuc_esle_aday_{u}.json'))      # her başlangıç gününden sonra yaz (zaman aşımına karşı)
-    for k, v in out['ozet'].items(): v['uc_gunde_gecti'] = all(v.get(f'faz{f}') == 'geçti' for f in FAZLAR)
-    RU.yaz_json(out, os.path.join(HERE, f'sonuc_esle_aday_{u}.json')); print('süre sn', round(time.time() - t0), flush=True)
+        RU.yaz_json(out, os.path.join(HERE, f'sonuc_esle_aday_{u}{ek}.json'))      # her başlangıç gününden sonra yaz (zaman aşımına karşı)
+    for k, v in out['ozet'].items(): v['uc_gunde_gecti'] = all(v.get(f'faz{f}') == 'geçti' for f in FAZLAR) if tuple(fazlar) == FAZLAR else None
+    RU.yaz_json(out, os.path.join(HERE, f'sonuc_esle_aday_{u}{ek}.json')); print('süre sn', round(time.time() - t0), flush=True)
