@@ -102,7 +102,7 @@ def bars_json(df,intraday):
     return dict(bars=[[tf(i),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()],
                 ind={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','EMA50','RSI','MACD','SIG','HIST')},intraday=intraday)
 W={'gunluk':[],'haftalik':[],'aylik':[]}
-from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT, gunluk_isaretle, risk_etiketi, hacim_kat, sira, odak_isaretle, odak_gunu, ODAK_TEST, formasyon_kurulumu, kurulum_sec, kirilim_isaretle, KIRILIM_TEST, RISK_ORANI, RISK_YARIM, SPY_ALTI_AL, spy_alti_durum   # ABD liste kuralları (Motor-ABD)
+from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT, gunluk_isaretle, risk_etiketi, hacim_kat, sira, odak_isaretle, odak_gunu, ODAK_TEST, formasyon_kurulumu, kurulum_sec, kirilim_isaretle, KIRILIM_TEST, RISK_ORANI, RISK_YARIM, SPY_ALTI_AL, spy_alti_durum, islem_tutari   # ABD liste kuralları (Motor-ABD)
 _spy=D['SPY'].Close.pct_change() if 'SPY' in D else None
 def _beta(t):
     try:
@@ -171,6 +171,7 @@ for t,r in R.items():
             s_.update(t=t,src=r['src'],under=r.get('under',''),sector=r.get('sector',''),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=bool(rk),rk=rk)
             s_.update(risk_etiketi(s_,r['src'],rk,t))   # risk etiketi (abd_liste, Motor-ABD 15 Ara)
             s_['hacim_kat']=hacim_kat(dd)                 # sıralama ölçüsü (abd_liste.sira, topn_sinama)
+            s_['tutar20']=islem_tutari(dd)                # son 20 g ortalama işlem tutarı $ (abd_liste.MIN_TUTAR, erdem 22 Ara)
             if swing_kural and r['src'] in ('izleme','tarama') and s_['side']=='LONG':
                 try:
                     s_['kural']=swing_kural.degerlendir(s_,SK.get(t),REJ,win,None,CUT)
