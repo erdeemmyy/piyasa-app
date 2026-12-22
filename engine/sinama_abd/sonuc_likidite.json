@@ -1,0 +1,219 @@
+{
+ "tarih": "2026-12-22",
+ "aciklama": "Motor-ABD sınaması 43b (erdem 22 Ara: \"bazı hisseler piyasa öncesi/sonrası neredeyse hareket etmiyor\", \"hacimsiz yani\"): likidite incelemesi. Yalnız rapor.",
+ "hisse": 574,
+ "son_gun": "2026-12-18",
+ "tutar20_milyon_dolar": {
+  "tum": {
+   "%5": 19.79,
+   "%10": 36.22,
+   "%25": 89.93,
+   "%50": 276.12
+  },
+  "kurulum_2026": {
+   "%5": 13.37,
+   "%10": 33.38,
+   "%25": 66.16,
+   "%50": 209.03
+  }
+ },
+ "esik_alti": {
+  "< 5 milyon $": {
+   "tum": 7,
+   "kurulum_2026": 7
+  },
+  "< 10 milyon $": {
+   "tum": 14,
+   "kurulum_2026": 14
+  },
+  "< 25 milyon $": {
+   "tum": 34,
+   "kurulum_2026": 34
+  }
+ },
+ "seans_disi": {
+  "veri_olan": 574,
+  "pay_ortanca": 0.0045,
+  "gunluk_tutar_ortanca_bin_dolar": 1136.0,
+  "gunluk_100bin_dolar_alti": 94,
+  "gunluk_100bin_dolar_alti_kurulum_2026": 83
+ },
+ "en_dusuk_20_kurulum_2026": [
+  {
+   "t": "KITT",
+   "tutar20": 163738.3444,
+   "fiyat": 0.712,
+   "seans_disi_pay": 0.0,
+   "seans_disi_tutar_gun": 0.0
+  },
+  {
+   "t": "ARBE",
+   "tutar20": 281277.4603,
+   "fiyat": 0.346,
+   "seans_disi_pay": 0.0006,
+   "seans_disi_tutar_gun": 254.6803
+  },
+  {
+   "t": "INVZ",
+   "tutar20": 650601.1911,
+   "fiyat": 1.915,
+   "seans_disi_pay": 0.0002,
+   "seans_disi_tutar_gun": 2725.5484
+  },
+  {
+   "t": "NNDM",
+   "tutar20": 2288337.6589,
+   "fiyat": 1.12,
+   "seans_disi_pay": 0.0034,
+   "seans_disi_tutar_gun": 6875.2607
+  },
+  {
+   "t": "BLDP",
+   "tutar20": 3895577.7863,
+   "fiyat": 1.15,
+   "seans_disi_pay": 0.0015,
+   "seans_disi_tutar_gun": 6093.9298
+  },
+  {
+   "t": "RR",
+   "tutar20": 4019911.6383,
+   "fiyat": 0.693,
+   "seans_disi_pay": 0.0013,
+   "seans_disi_tutar_gun": 11014.3533
+  },
+  {
+   "t": "SPIR",
+   "tutar20": 4761907.9507,
+   "fiyat": 8.31,
+   "seans_disi_pay": 0.0073,
+   "seans_disi_tutar_gun": 31046.8182
+  },
+  {
+   "t": "DDD",
+   "tutar20": 5153217.5534,
+   "fiyat": 1.32,
+   "seans_disi_pay": 0.0009,
+   "seans_disi_tutar_gun": 9583.7083
+  },
+  {
+   "t": "SSYS",
+   "tutar20": 5427780.3485,
+   "fiyat": 5.26,
+   "seans_disi_pay": 0.0083,
+   "seans_disi_tutar_gun": 46799.986
+  },
+  {
+   "t": "EDIT",
+   "tutar20": 5786767.8358,
+   "fiyat": 1.77,
+   "seans_disi_pay": 0.0027,
+   "seans_disi_tutar_gun": 15674.68
+  },
+  {
+   "t": "ARVN",
+   "tutar20": 7627437.3808,
+   "fiyat": 6.85,
+   "seans_disi_pay": 0.0142,
+   "seans_disi_tutar_gun": 77034.0387
+  },
+  {
+   "t": "ENVX",
+   "tutar20": 8008439.0127,
+   "fiyat": 1.24,
+   "seans_disi_pay": 0.0008,
+   "seans_disi_tutar_gun": 15667.289
+  },
+  {
+   "t": "HIMX",
+   "tutar20": 8912545.041,
+   "fiyat": 7.96,
+   "seans_disi_pay": 0.0009,
+   "seans_disi_tutar_gun": 12874.9693
+  },
+  {
+   "t": "SANA",
+   "tutar20": 9476855.8141,
+   "fiyat": 2.26,
+   "seans_disi_pay": 0.0026,
+   "seans_disi_tutar_gun": 22372.7217
+  },
+  {
+   "t": "SPCE",
+   "tutar20": 10016819.2074,
+   "fiyat": 1.16,
+   "seans_disi_pay": 0.0007,
+   "seans_disi_tutar_gun": 14053.0773
+  },
+  {
+   "t": "TSAT",
+   "tutar20": 10692978.1082,
+   "fiyat": 56.21,
+   "seans_disi_pay": 0.0046,
+   "seans_disi_tutar_gun": 36442.9645
+  },
+  {
+   "t": "CEVA",
+   "tutar20": 11082638.3216,
+   "fiyat": 27.55,
+   "seans_disi_pay": 0.0048,
+   "seans_disi_tutar_gun": 48544.722
+  },
+  {
+   "t": "WVE",
+   "tutar20": 11323566.0474,
+   "fiyat": 2.76,
+   "seans_disi_pay": 0.008,
+   "seans_disi_tutar_gun": 72430.5683
+  },
+  {
+   "t": "SERV",
+   "tutar20": 11967054.7234,
+   "fiyat": 2.16,
+   "seans_disi_pay": 0.0025,
+   "seans_disi_tutar_gun": 45171.7248
+  },
+  {
+   "t": "PONY",
+   "tutar20": 12262900.1347,
+   "fiyat": 2.87,
+   "seans_disi_pay": 0.0003,
+   "seans_disi_tutar_gun": 7307.192
+  }
+ ],
+ "sanal_hesap": [
+  {
+   "t": "CCL",
+   "tutar20": 561344275.3532,
+   "seans_disi_pay": 0.0018,
+   "seans_disi_tutar_gun": 818415.6292
+  },
+  {
+   "t": "GE",
+   "tutar20": 1555726382.8256,
+   "seans_disi_pay": 0.0039,
+   "seans_disi_tutar_gun": 4010344.63
+  },
+  {
+   "t": "NCLH",
+   "tutar20": 287210079.9256,
+   "seans_disi_pay": 0.0018,
+   "seans_disi_tutar_gun": 449748.0135
+  },
+  {
+   "t": "PLTR",
+   "tutar20": 3752966128.5979,
+   "seans_disi_pay": 0.0046,
+   "seans_disi_tutar_gun": 17097460.8567
+  },
+  {
+   "t": "UI",
+   "tutar20": 60596207.2949,
+   "seans_disi_pay": 0.046,
+   "seans_disi_tutar_gun": 2259584.4967
+  }
+ ],
+ "sanal_hesap_evren_disi": [
+  "MIR",
+  "QQQ"
+ ]
+}
