@@ -1,0 +1,18 @@
+# Uzun vade test planı kolu
+
+## Yapılan (22 Ara 2026, erdem "Bu planı uygula")
+- Planın uzun vade kısmı (3. bölüm + 4. bölümün 4. adımı) ve rehberin ağırlık tavanı / tez bozulması maddeleri sınandı. **Kural değişmedi, yayın yok, ChatGPT denetimi bekliyor.**
+- Rapor: `engine/sinama_uzun/plan/RAPOR.md`. Kod aynı klasörde; sıra: `indir.py V` → `teknik.py V biz` ve `V sp` → `temel.py V` → `sinama.py V biz|sp sonuc 200` → `ek_kiyas.py V sonuc`, `elle.py V sonuc`.
+- Dondurulmuş veri (fiyat, temel, teknik): `/mnt/project-files/uzun-vade/plan/veri/*.pkl.gz` (gunzip edip V klasörüne koy; `temel_revize.pkl` ve `sec.pkl` yok, gerekirse indir.py + temel.py).
+
+## Sonuç
+- Canlı fs2 çekirdeği eşit ağırlıklı evreni geçmiyor: bizim liste 18,9 / 18,7; o günkü S&P 9,2 / 12,9.
+- 100 varyantın hiçbiri iki grupta birden anlamlı değil. Sade fs2 (ilk 20, sıra 40 dışı çıkar) iki grupta da canlıdan iyi (+3,4 ve +5,6), düşüşü 11-13 puan derin.
+- 19 Ara raporundaki S1 "+11,5" uygulamanın likidite ve yazılım sınırlarıyla +3,7'ye iniyor.
+
+## Bekleyen
+- erdem / ChatGPT denetimi: sade fs2 ve stop-hedef kaldırma adayları izlensin mi.
+
+## Diğer kollara notlar
+- **Motor ABD (sec_fund.py, dokunulmadı):** (1) Hisse bölünmesinden sonraki ilk bilançoya kadar `shares` eski kalıyor: SITM 22 Ara'da 14,8 yerine 4,9 milyar $. Düzeltme: hisse sayısının `filed` gününden sonraki bölünmelerin çarpımıyla çarp. (2) `instant()` yaş denetimi yapmıyor, bırakılmış nakit/borç etiketinin yıllar önceki değeri toplanıyor (INCY, HHH, CRWV, IONS, TMUS).
+- **Uzun vade:** haftalık listelerin ileri ölçümü `elle.py`; her hafta yeni SECIM sürümü `SURUM` listesine eklenmeli.
