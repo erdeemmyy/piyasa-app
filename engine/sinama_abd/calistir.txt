@@ -1,4 +1,2 @@
-secfix_etki.py
-baz_u2.py
-sira_u2.py
-filtre_u2.py
+secim_u2.py
+risk_cikis_u2.py
