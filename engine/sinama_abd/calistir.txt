@@ -1,3 +1,4 @@
-takip_hacim.py
-esle_aday_u2_f0.py
-secim_u3.py
+baz_u0.py
+esle_aday_u2_f1.py
+sira_u0.py
+filtre_u0.py
