@@ -1,6 +1,4 @@
-# Çelişki taraması 2026-12-21
+# Çelişki taraması 2026-12-22
 
-Toplam 0 bulgu, 0 yeni, 1 düzelmiş.
+Toplam 0 bulgu, 0 yeni, 0 düzelmiş.
 
-## Düzelmiş
-- abd:olumsuz-long
