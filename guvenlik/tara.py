@@ -35,14 +35,15 @@ for l in (dosya('docs/members.jsonl') or '').splitlines():
 # 3) İş akışları
 for wf in git('ls-tree', '--name-only', f'{REF}:.github/workflows').split():
     t = dosya('.github/workflows/' + wf); y = '.github/workflows/' + wf
-    dis = re.search(r'^\s+(pull_request_target|issue_comment|repository_dispatch|issues|pull_request):', t, re.M)
+    dis = re.search(r'^\s+(pull_request_target|issue_comment|repository_dispatch|issues):', t, re.M)
+    if re.search(r'^\s+pull_request:', t, re.M) and (re.search(r'secrets\.|contents:\s*write', t) or 'persist-credentials: false' not in t): dis = True
     wr = re.search(r'^\s+workflow_run:', t, re.M) and (re.search(r'secrets\.|contents:\s*write', t))
     if dis or wr:
         bul('WF_DIS_TETIK', 'YÜKSEK', y, 'Dışarıdan tetiklenebilen olay')
     if re.search(r'permissions:\s*write-all', t) or 'permissions:' not in t:
         bul('WF_IZIN', 'ORTA', y, 'İzinler sınırlanmamış')
     for i, s in enumerate(t.splitlines(), 1):
-        if re.search(r'\$\{\{\s*github\.event\.(inputs|issue|comment|pull_request|head_commit)', s) and 'env' not in s.split(':')[0]:
+        if re.search(r'\$\{\{\s*github\.event\.(inputs|issue|comment|pull_request\.(title|body|head)|head_commit)', s) and 'env' not in s.split(':')[0]:
             if not re.match(r'\s*[A-Z_]+:\s', s):
                 bul('WF_ENJEKSIYON', 'DÜŞÜK', f'{y}:{i}', 'Kullanıcı girdisi doğrudan betiğe yazılıyor')
         if re.search(r'curl[^|]*(drive\.google|drive\.usercontent)', s): bul('WF_DIS_PAKET', 'DÜŞÜK', f'{y}:{i}', 'Doğrulanmamış dış paket indirilip kuruluyor')
