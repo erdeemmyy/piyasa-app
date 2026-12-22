@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 247 · Günlük Tarama 22 Ara (22 Ara 2026, yalnız motor)
+- Uzun vade Yüksek potansiyel: TH (Target Hospitality, küçük şirket) eklendi; VST tahmini Amazon nükleer anlaşmasıyla yenilendi (olasılık 0,60→0,70, başarı katı 2,2→2,0, referans 148,90 $). Tahminler sınanmamış (Uzun vade 233e983). Bir sonraki analizde görünür.
+
 ## 246 · Dar Ekran (21 Ara 2026)
 - 360px ve altındaki telefonlarda alt menü etiketleri kesilmeden iki satıra iner; "2 hafta" rozeti tek satırda kalır (Tasarım 44f8e69, 245 bulguları).
 
