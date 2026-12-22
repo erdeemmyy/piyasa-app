@@ -1,0 +1,1304 @@
+{
+ "tarih": "2026-12-22",
+ "aciklama": "Motor-ABD sınaması 47: BAZ HAT (erdem 22 Ara \"Key Algoritma İyileştirme ve Test Planı\", 4. bölüm 1. adım; Genel Müdür talimatı). Yalnız rapor.",
+ "grup": "U2",
+ "hisse": 616,
+ "pencere": {
+  "ANA_2010_2026": [
+   "2010-01-01",
+   "2026-12-31"
+  ],
+  "YAKIN_2017_2026": [
+   "2017-01-01",
+   "2026-12-31"
+  ],
+  "ESKI_1996_2009": [
+   "1996-01-01",
+   "2009-12-31"
+  ],
+  "TUM_1996_2026": [
+   "1996-01-01",
+   "2026-12-31"
+  ]
+ },
+ "esit": {
+  "ANA_2010_2026": [
+   13.5,
+   -40.0
+  ],
+  "YAKIN_2017_2026": [
+   12.6,
+   -40.0
+  ],
+  "ESKI_1996_2009": [
+   13.0,
+   -55.4
+  ],
+  "TUM_1996_2026": [
+   13.3,
+   -55.4
+  ]
+ },
+ "spy": {
+  "ANA_2010_2026": [
+   13.6,
+   -33.7
+  ],
+  "YAKIN_2017_2026": [
+   14.3,
+   -33.7
+  ],
+  "ESKI_1996_2009": [
+   6.0,
+   -55.2
+  ],
+  "TUM_1996_2026": [
+   10.1,
+   -55.2
+  ]
+ },
+ "faz": {
+  "2h · faz0": {
+   "ANA_2010_2026": {
+    "canli": [
+     0.7,
+     -38.3
+    ],
+    "rastgele_sira": {
+     "medyan": -0.35,
+     "p5": -2.5,
+     "p95": 1.8249999999999986,
+     "p": 0.257
+    },
+    "canli_sabit_sure": 0.4,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 4.0,
+     "p5": 1.0850000000000002,
+     "p95": 7.6049999999999995,
+     "p": 0.97
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -12.1,
+     "t": -4.06,
+     "boot90": [
+      -15.5,
+      -8.4
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -11.9,
+     "t": -4.48,
+     "boot90": [
+      -15.8,
+      -9.0
+     ]
+    }
+   },
+   "YAKIN_2017_2026": {
+    "canli": [
+     -0.8,
+     -38.3
+    ],
+    "rastgele_sira": {
+     "medyan": -0.8500000000000001,
+     "p5": -3.2150000000000003,
+     "p95": 3.0099999999999993,
+     "p": 0.505
+    },
+    "canli_sabit_sure": -0.7,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 4.4,
+     "p5": -0.4,
+     "p95": 9.32,
+     "p": 0.97
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -12.7,
+     "t": -2.86,
+     "boot90": [
+      -17.5,
+      -6.6
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -14.0,
+     "t": -3.7,
+     "boot90": [
+      -18.5,
+      -9.0
+     ]
+    }
+   },
+   "ESKI_1996_2009": {
+    "canli": [
+     5.5,
+     -35.8
+    ],
+    "rastgele_sira": {
+     "medyan": 4.1,
+     "p5": 2.395,
+     "p95": 6.3,
+     "p": 0.158
+    },
+    "canli_sabit_sure": 2.8,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 4.6,
+     "p5": 1.29,
+     "p95": 7.905,
+     "p": 0.832
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -7.7,
+     "t": -1.92,
+     "boot90": [
+      -12.5,
+      -0.8
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -1.0,
+     "t": -0.26,
+     "boot90": [
+      -7.2,
+      6.3
+     ]
+    }
+   },
+   "TUM_1996_2026": {
+    "canli": [
+     2.9,
+     -38.3
+    ],
+    "rastgele_sira": {
+     "medyan": 1.7,
+     "p5": 0.295,
+     "p95": 3.1,
+     "p": 0.119
+    },
+    "canli_sabit_sure": 1.5,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 4.4,
+     "p5": 2.095,
+     "p95": 6.905,
+     "p": 0.98
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -10.1,
+     "t": -4.15,
+     "boot90": [
+      -13.2,
+      -6.5
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -7.0,
+     "t": -3.0,
+     "boot90": [
+      -10.8,
+      -2.8
+     ]
+    }
+   }
+  },
+  "2h · faz1": {
+   "ANA_2010_2026": {
+    "canli": [
+     2.8,
+     -29.4
+    ],
+    "rastgele_sira": {
+     "medyan": -0.05,
+     "p5": -2.61,
+     "p95": 2.105,
+     "p": 0.04
+    },
+    "canli_sabit_sure": 0.7,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 3.5,
+     "p5": 1.0,
+     "p95": 7.01,
+     "p": 0.97
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -10.3,
+     "t": -3.83,
+     "boot90": [
+      -13.5,
+      -5.3
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -10.2,
+     "t": -4.01,
+     "boot90": [
+      -13.7,
+      -5.6
+     ]
+    }
+   },
+   "YAKIN_2017_2026": {
+    "canli": [
+     2.5,
+     -24.8
+    ],
+    "rastgele_sira": {
+     "medyan": 0.1,
+     "p5": -3.8049999999999997,
+     "p95": 2.6099999999999994,
+     "p": 0.069
+    },
+    "canli_sabit_sure": -1.6,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 3.3,
+     "p5": 0.48500000000000004,
+     "p95": 7.224999999999999,
+     "p": 0.98
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -9.6,
+     "t": -2.48,
+     "boot90": [
+      -14.8,
+      -2.6
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -10.9,
+     "t": -3.02,
+     "boot90": [
+      -16.7,
+      -4.5
+     ]
+    }
+   },
+   "ESKI_1996_2009": {
+    "canli": [
+     5.9,
+     -28.2
+    ],
+    "rastgele_sira": {
+     "medyan": 5.3,
+     "p5": 3.1950000000000003,
+     "p95": 7.8199999999999985,
+     "p": 0.327
+    },
+    "canli_sabit_sure": 3.3,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 5.2,
+     "p5": 2.0,
+     "p95": 7.41,
+     "p": 0.871
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -7.0,
+     "t": -1.85,
+     "boot90": [
+      -11.7,
+      -1.2
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -0.4,
+     "t": -0.1,
+     "boot90": [
+      -6.2,
+      6.1
+     ]
+    }
+   },
+   "TUM_1996_2026": {
+    "canli": [
+     4.2,
+     -29.4
+    ],
+    "rastgele_sira": {
+     "medyan": 2.3,
+     "p5": 0.795,
+     "p95": 4.0,
+     "p": 0.04
+    },
+    "canli_sabit_sure": 1.9,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 4.3,
+     "p5": 2.29,
+     "p95": 6.3,
+     "p": 0.98
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -8.7,
+     "t": -3.87,
+     "boot90": [
+      -11.8,
+      -5.3
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -5.7,
+     "t": -2.57,
+     "boot90": [
+      -9.2,
+      -1.6
+     ]
+    }
+   }
+  },
+  "2h · faz2": {
+   "ANA_2010_2026": {
+    "canli": [
+     1.0,
+     -38.3
+    ],
+    "rastgele_sira": {
+     "medyan": 1.0,
+     "p5": -1.6,
+     "p95": 3.6,
+     "p": 0.515
+    },
+    "canli_sabit_sure": -0.1,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 3.25,
+     "p5": 0.59,
+     "p95": 6.119999999999998,
+     "p": 0.96
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -12.0,
+     "t": -4.64,
+     "boot90": [
+      -14.5,
+      -8.3
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -11.9,
+     "t": -5.25,
+     "boot90": [
+      -14.7,
+      -9.0
+     ]
+    }
+   },
+   "YAKIN_2017_2026": {
+    "canli": [
+     1.2,
+     -38.3
+    ],
+    "rastgele_sira": {
+     "medyan": 1.6,
+     "p5": -1.32,
+     "p95": 5.334999999999998,
+     "p": 0.653
+    },
+    "canli_sabit_sure": -2.3,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 2.4,
+     "p5": -1.62,
+     "p95": 6.719999999999999,
+     "p": 0.96
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -11.1,
+     "t": -2.9,
+     "boot90": [
+      -15.1,
+      -6.1
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -12.4,
+     "t": -3.78,
+     "boot90": [
+      -16.5,
+      -8.1
+     ]
+    }
+   },
+   "ESKI_1996_2009": {
+    "canli": [
+     5.4,
+     -25.0
+    ],
+    "rastgele_sira": {
+     "medyan": 3.45,
+     "p5": 1.885,
+     "p95": 5.714999999999999,
+     "p": 0.089
+    },
+    "canli_sabit_sure": 4.3,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 6.4,
+     "p5": 3.275,
+     "p95": 9.709999999999999,
+     "p": 0.851
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -7.7,
+     "t": -1.86,
+     "boot90": [
+      -12.8,
+      0.3
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -1.0,
+     "t": -0.25,
+     "boot90": [
+      -7.4,
+      7.9
+     ]
+    }
+   },
+   "TUM_1996_2026": {
+    "canli": [
+     3.0,
+     -38.3
+    ],
+    "rastgele_sira": {
+     "medyan": 2.3,
+     "p5": 0.6,
+     "p95": 4.0,
+     "p": 0.257
+    },
+    "canli_sabit_sure": 1.9,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 4.75,
+     "p5": 2.7849999999999997,
+     "p95": 6.7,
+     "p": 0.99
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -10.0,
+     "t": -4.28,
+     "boot90": [
+      -13.2,
+      -6.3
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -7.0,
+     "t": -3.05,
+     "boot90": [
+      -10.8,
+      -2.5
+     ]
+    }
+   }
+  },
+  "2a · faz0": {
+   "ANA_2010_2026": {
+    "canli": [
+     5.1,
+     -30.9
+    ],
+    "rastgele_sira": {
+     "medyan": 7.800000000000001,
+     "p5": 3.27,
+     "p95": 12.405,
+     "p": 0.792
+    },
+    "canli_sabit_sure": 5.5,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 8.149999999999999,
+     "p5": 5.495,
+     "p95": 12.32,
+     "p": 0.95
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -7.4,
+     "t": -2.21,
+     "boot90": [
+      -10.5,
+      -1.5
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -7.3,
+     "t": -2.27,
+     "boot90": [
+      -10.5,
+      -2.3
+     ]
+    }
+   },
+   "YAKIN_2017_2026": {
+    "canli": [
+     5.7,
+     -30.9
+    ],
+    "rastgele_sira": {
+     "medyan": 6.7,
+     "p5": -0.10499999999999998,
+     "p95": 12.405,
+     "p": 0.574
+    },
+    "canli_sabit_sure": 5.5,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 7.15,
+     "p5": 3.18,
+     "p95": 13.004999999999999,
+     "p": 0.703
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -5.9,
+     "t": -1.23,
+     "boot90": [
+      -10.4,
+      2.3
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -7.3,
+     "t": -1.59,
+     "boot90": [
+      -11.4,
+      0.2
+     ]
+    }
+   },
+   "ESKI_1996_2009": {
+    "canli": [
+     17.4,
+     -30.3
+    ],
+    "rastgele_sira": {
+     "medyan": 10.5,
+     "p5": 7.485,
+     "p95": 14.514999999999999,
+     "p": 0.02
+    },
+    "canli_sabit_sure": 11.1,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 9.7,
+     "p5": 7.095,
+     "p95": 14.224999999999998,
+     "p": 0.248
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": 4.2,
+     "t": 0.84,
+     "boot90": [
+      -0.8,
+      11.5
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": 10.9,
+     "t": 2.44,
+     "boot90": [
+      5.9,
+      17.2
+     ]
+    }
+   },
+   "TUM_1996_2026": {
+    "canli": [
+     10.5,
+     -30.9
+    ],
+    "rastgele_sira": {
+     "medyan": 8.9,
+     "p5": 5.9,
+     "p95": 11.8,
+     "p": 0.248
+    },
+    "canli_sabit_sure": 8.0,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 8.9,
+     "p5": 7.29,
+     "p95": 12.11,
+     "p": 0.802
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -2.2,
+     "t": -0.75,
+     "boot90": [
+      -5.3,
+      2.8
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": 0.8,
+     "t": 0.3,
+     "boot90": [
+      -2.4,
+      5.8
+     ]
+    }
+   }
+  },
+  "2a · faz1": {
+   "ANA_2010_2026": {
+    "canli": [
+     6.9,
+     -30.6
+    ],
+    "rastgele_sira": {
+     "medyan": 7.2,
+     "p5": 3.995,
+     "p95": 10.905,
+     "p": 0.594
+    },
+    "canli_sabit_sure": 9.2,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 8.0,
+     "p5": 5.195,
+     "p95": 12.214999999999998,
+     "p": 0.267
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -5.6,
+     "t": -1.74,
+     "boot90": [
+      -10.2,
+      -0.1
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -5.5,
+     "t": -1.85,
+     "boot90": [
+      -9.9,
+      -1.0
+     ]
+    }
+   },
+   "YAKIN_2017_2026": {
+    "canli": [
+     7.0,
+     -29.0
+    ],
+    "rastgele_sira": {
+     "medyan": 7.95,
+     "p5": 3.395,
+     "p95": 12.5,
+     "p": 0.723
+    },
+    "canli_sabit_sure": 9.1,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 7.15,
+     "p5": 2.395,
+     "p95": 12.514999999999999,
+     "p": 0.248
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -4.7,
+     "t": -1.08,
+     "boot90": [
+      -10.2,
+      2.4
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -6.0,
+     "t": -1.56,
+     "boot90": [
+      -10.4,
+      -0.3
+     ]
+    }
+   },
+   "ESKI_1996_2009": {
+    "canli": [
+     4.4,
+     -50.6
+    ],
+    "rastgele_sira": {
+     "medyan": 7.5,
+     "p5": 3.39,
+     "p95": 11.61,
+     "p": 0.911
+    },
+    "canli_sabit_sure": 6.9,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 9.8,
+     "p5": 5.8,
+     "p95": 13.209999999999999,
+     "p": 0.921
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -7.8,
+     "t": -1.59,
+     "boot90": [
+      -15.4,
+      0.6
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -1.2,
+     "t": -0.26,
+     "boot90": [
+      -8.7,
+      7.1
+     ]
+    }
+   },
+   "TUM_1996_2026": {
+    "canli": [
+     5.9,
+     -50.6
+    ],
+    "rastgele_sira": {
+     "medyan": 7.7,
+     "p5": 4.585,
+     "p95": 9.9,
+     "p": 0.832
+    },
+    "canli_sabit_sure": 8.2,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 8.9,
+     "p5": 6.6,
+     "p95": 11.11,
+     "p": 0.723
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -6.7,
+     "t": -2.36,
+     "boot90": [
+      -10.7,
+      -1.8
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -3.6,
+     "t": -1.38,
+     "boot90": [
+      -7.4,
+      1.1
+     ]
+    }
+   }
+  },
+  "2a · faz2": {
+   "ANA_2010_2026": {
+    "canli": [
+     7.2,
+     -45.2
+    ],
+    "rastgele_sira": {
+     "medyan": 6.65,
+     "p5": 2.485,
+     "p95": 10.709999999999999,
+     "p": 0.416
+    },
+    "canli_sabit_sure": 4.7,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 7.699999999999999,
+     "p5": 5.095,
+     "p95": 11.229999999999997,
+     "p": 0.97
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -5.3,
+     "t": -1.56,
+     "boot90": [
+      -9.9,
+      -1.2
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -5.1,
+     "t": -1.62,
+     "boot90": [
+      -10.4,
+      -1.6
+     ]
+    }
+   },
+   "YAKIN_2017_2026": {
+    "canli": [
+     7.0,
+     -45.2
+    ],
+    "rastgele_sira": {
+     "medyan": 6.75,
+     "p5": 1.2850000000000001,
+     "p95": 12.02,
+     "p": 0.485
+    },
+    "canli_sabit_sure": 4.9,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 6.45,
+     "p5": 2.495,
+     "p95": 12.209999999999999,
+     "p": 0.743
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -4.6,
+     "t": -0.97,
+     "boot90": [
+      -11.8,
+      0.7
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -5.9,
+     "t": -1.36,
+     "boot90": [
+      -13.7,
+      -1.2
+     ]
+    }
+   },
+   "ESKI_1996_2009": {
+    "canli": [
+     17.3,
+     -24.3
+    ],
+    "rastgele_sira": {
+     "medyan": 12.8,
+     "p5": 8.285,
+     "p95": 17.209999999999997,
+     "p": 0.059
+    },
+    "canli_sabit_sure": 7.4,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 10.350000000000001,
+     "p5": 7.095,
+     "p95": 13.514999999999999,
+     "p": 0.931
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": 4.0,
+     "t": 0.73,
+     "boot90": [
+      -3.0,
+      12.7
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": 10.7,
+     "t": 2.12,
+     "boot90": [
+      3.5,
+      19.2
+     ]
+    }
+   },
+   "TUM_1996_2026": {
+    "canli": [
+     11.7,
+     -45.2
+    ],
+    "rastgele_sira": {
+     "medyan": 9.4,
+     "p5": 6.595,
+     "p95": 12.2,
+     "p": 0.109
+    },
+    "canli_sabit_sure": 6.0,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 9.1,
+     "p5": 6.8950000000000005,
+     "p95": 11.439999999999998,
+     "p": 1.0
+    },
+    "canli_eksi_esit": {
+     "yillik_puan": -1.2,
+     "t": -0.38,
+     "boot90": [
+      -5.7,
+      3.1
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": 1.9,
+     "t": 0.63,
+     "boot90": [
+      -3.1,
+      6.6
+     ]
+    }
+   }
+  }
+ },
+ "ortalama": {
+  "2h": {
+   "ANA_2010_2026": {
+    "canli_uc_gun_ort": [
+     1.6,
+     -30.6
+    ],
+    "faz_dagilim": [
+     0.7,
+     2.8,
+     1.0
+    ],
+    "rastgele_sira": {
+     "medyan": 0.3,
+     "p5": -1.1,
+     "p95": 1.7099999999999993,
+     "p": 0.099
+    },
+    "canli_sabit_sure": 0.3,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 3.8,
+     "p5": 2.29,
+     "p95": 5.81,
+     "p": 1.0
+    },
+    "esit": [
+     13.5,
+     -40.0
+    ],
+    "spy": [
+     13.6,
+     -33.7
+    ],
+    "canli_eksi_esit": {
+     "yillik_puan": -11.5,
+     "t": -4.79,
+     "boot90": [
+      -14.0,
+      -8.0
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -11.4,
+     "t": -5.41,
+     "boot90": [
+      -14.2,
+      -8.4
+     ]
+    }
+   },
+   "YAKIN_2017_2026": {
+    "canli_uc_gun_ort": [
+     1.1,
+     -30.6
+    ],
+    "faz_dagilim": [
+     -0.8,
+     2.5,
+     1.2
+    ],
+    "rastgele_sira": {
+     "medyan": 0.6,
+     "p5": -1.71,
+     "p95": 2.5149999999999992,
+     "p": 0.356
+    },
+    "canli_sabit_sure": -1.6,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 3.7,
+     "p5": 0.9,
+     "p95": 6.51,
+     "p": 1.0
+    },
+    "esit": [
+     12.6,
+     -40.0
+    ],
+    "spy": [
+     14.3,
+     -33.7
+    ],
+    "canli_eksi_esit": {
+     "yillik_puan": -11.2,
+     "t": -3.13,
+     "boot90": [
+      -15.1,
+      -6.1
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -12.5,
+     "t": -4.16,
+     "boot90": [
+      -16.6,
+      -8.2
+     ]
+    }
+   },
+   "ESKI_1996_2009": {
+    "canli_uc_gun_ort": [
+     5.6,
+     -25.3
+    ],
+    "faz_dagilim": [
+     5.5,
+     5.9,
+     5.4
+    ],
+    "rastgele_sira": {
+     "medyan": 4.4,
+     "p5": 3.39,
+     "p95": 5.6,
+     "p": 0.069
+    },
+    "canli_sabit_sure": 3.5,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 5.65,
+     "p5": 3.1,
+     "p95": 7.3,
+     "p": 0.941
+    },
+    "esit": [
+     13.0,
+     -55.4
+    ],
+    "spy": [
+     6.0,
+     -55.2
+    ],
+    "canli_eksi_esit": {
+     "yillik_puan": -7.6,
+     "t": -2.06,
+     "boot90": [
+      -12.0,
+      -1.2
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -1.0,
+     "t": -0.27,
+     "boot90": [
+      -6.6,
+      6.3
+     ]
+    }
+   },
+   "TUM_1996_2026": {
+    "canli_uc_gun_ort": [
+     3.4,
+     -30.6
+    ],
+    "faz_dagilim": [
+     2.9,
+     4.2,
+     3.0
+    ],
+    "rastgele_sira": {
+     "medyan": 2.2,
+     "p5": 1.2950000000000002,
+     "p95": 3.105,
+     "p": 0.02
+    },
+    "canli_sabit_sure": 1.8,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 4.7,
+     "p5": 3.1950000000000003,
+     "p95": 5.71,
+     "p": 1.0
+    },
+    "esit": [
+     13.3,
+     -55.4
+    ],
+    "spy": [
+     10.1,
+     -55.2
+    ],
+    "canli_eksi_esit": {
+     "yillik_puan": -9.7,
+     "t": -4.57,
+     "boot90": [
+      -12.3,
+      -6.6
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -6.7,
+     "t": -3.25,
+     "boot90": [
+      -10.0,
+      -2.7
+     ]
+    }
+   }
+  },
+  "2a": {
+   "ANA_2010_2026": {
+    "canli_uc_gun_ort": [
+     6.3,
+     -33.5
+    ],
+    "faz_dagilim": [
+     5.1,
+     6.9,
+     7.2
+    ],
+    "rastgele_sira": {
+     "medyan": 7.3,
+     "p5": 4.595,
+     "p95": 9.905,
+     "p": 0.792
+    },
+    "canli_sabit_sure": 6.5,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 8.25,
+     "p5": 6.5,
+     "p95": 11.214999999999998,
+     "p": 0.97
+    },
+    "esit": [
+     13.5,
+     -40.0
+    ],
+    "spy": [
+     13.6,
+     -33.7
+    ],
+    "canli_eksi_esit": {
+     "yillik_puan": -6.5,
+     "t": -2.42,
+     "boot90": [
+      -9.5,
+      -2.4
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -6.4,
+     "t": -2.6,
+     "boot90": [
+      -9.7,
+      -3.0
+     ]
+    }
+   },
+   "YAKIN_2017_2026": {
+    "canli_uc_gun_ort": [
+     6.5,
+     -33.5
+    ],
+    "faz_dagilim": [
+     5.7,
+     7.0,
+     7.0
+    ],
+    "rastgele_sira": {
+     "medyan": 7.5,
+     "p5": 3.6900000000000004,
+     "p95": 10.305,
+     "p": 0.644
+    },
+    "canli_sabit_sure": 6.6,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 7.35,
+     "p5": 4.095,
+     "p95": 11.104999999999999,
+     "p": 0.644
+    },
+    "esit": [
+     12.6,
+     -40.0
+    ],
+    "spy": [
+     14.3,
+     -33.7
+    ],
+    "canli_eksi_esit": {
+     "yillik_puan": -5.5,
+     "t": -1.43,
+     "boot90": [
+      -10.1,
+      0.4
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": -6.8,
+     "t": -1.99,
+     "boot90": [
+      -11.4,
+      -2.0
+     ]
+    }
+   },
+   "ESKI_1996_2009": {
+    "canli_uc_gun_ort": [
+     14.8,
+     -25.3
+    ],
+    "faz_dagilim": [
+     17.4,
+     4.4,
+     17.3
+    ],
+    "rastgele_sira": {
+     "medyan": 10.7,
+     "p5": 8.49,
+     "p95": 13.6,
+     "p": 0.03
+    },
+    "canli_sabit_sure": 8.7,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 10.2,
+     "p5": 8.3,
+     "p95": 12.4,
+     "p": 0.891
+    },
+    "esit": [
+     13.0,
+     -55.4
+    ],
+    "spy": [
+     6.0,
+     -55.2
+    ],
+    "canli_eksi_esit": {
+     "yillik_puan": 1.5,
+     "t": 0.31,
+     "boot90": [
+      -3.6,
+      8.6
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": 8.1,
+     "t": 1.92,
+     "boot90": [
+      2.7,
+      14.7
+     ]
+    }
+   },
+   "TUM_1996_2026": {
+    "canli_uc_gun_ort": [
+     10.1,
+     -33.5
+    ],
+    "faz_dagilim": [
+     10.5,
+     5.9,
+     11.7
+    ],
+    "rastgele_sira": {
+     "medyan": 8.95,
+     "p5": 7.2,
+     "p95": 10.704999999999998,
+     "p": 0.158
+    },
+    "canli_sabit_sure": 7.5,
+    "rastgele_hisse_sabit_sure": {
+     "medyan": 9.2,
+     "p5": 7.795,
+     "p95": 11.209999999999999,
+     "p": 0.99
+    },
+    "esit": [
+     13.3,
+     -55.4
+    ],
+    "spy": [
+     10.1,
+     -55.2
+    ],
+    "canli_eksi_esit": {
+     "yillik_puan": -3.0,
+     "t": -1.15,
+     "boot90": [
+      -6.2,
+      1.0
+     ]
+    },
+    "canli_eksi_spy": {
+     "yillik_puan": 0.1,
+     "t": 0.03,
+     "boot90": [
+      -3.4,
+      4.3
+     ]
+    }
+   }
+  }
+ }
+}
