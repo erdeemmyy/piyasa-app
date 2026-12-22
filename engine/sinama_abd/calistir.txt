@@ -1,2 +1,0 @@
-sp500_yarim.py
-sp500_vix.py
