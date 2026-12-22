@@ -36,7 +36,11 @@ def uyelik():
     os.makedirs(os.path.join(HERE, 'girdi'), exist_ok=True); fn = os.path.join(HERE, 'girdi', 'sp500_uyelik.csv.gz')
     try:
         raw = urllib.request.urlopen(urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
-        U = pd.read_csv(io.BytesIO(raw)); U.to_csv(fn, index=False); sha = hashlib.sha256(raw).hexdigest()
+        U = pd.read_csv(io.BytesIO(raw)); sha = hashlib.sha256(raw).hexdigest()
+        if os.path.exists(fn):   # depodaki kopyanın üstüne yazma (gzip zaman damgası dalı kirletip sonuç commit'ini bozuyordu)
+            print('üyelik indirilen = depodaki kopya:', U.equals(pd.read_csv(fn)))
+        else:
+            U.to_csv(fn, index=False)
     except Exception as ex:
         print('üyelik indirilemedi, kopya kullanılıyor', type(ex).__name__); U = pd.read_csv(fn); sha = 'kopya'
     U['start_date'] = pd.to_datetime(U.start_date); U['end_date'] = pd.to_datetime(U.end_date)
