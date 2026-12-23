@@ -1,22 +1,25 @@
-# Agresif portföy ve "En az gereken para" satırı (23 Ara 2026)
+# Portföy sekmesinin içeriği: Agresif + Tema, alım etiketi, tutar önerisi (23 Ara 2026)
 
-İstek (erdem, 23 Ara): 23:06 "agresif uzun vade çok getirecek bir portföy yap, tema portföyü gibi sektörel"; 23:08 "tema ve agresif portföy için min ne kadar lazım, onu da açıklama olarak yaz"; 23:11 "Onaylıyorum" (listeyi görmeden). Liste 23 Ara'da thread'e yazıldı. Yayın Koordinatör'de.
+İstek (erdem, 23 Ara): 23:06 agresif sektörel uzun vade portföyü; 23:08 en az gereken para; 23:21 "alım zamanı geldiğinde uyarı ver, kademeli alım al tut gibi; yüksek potansiyel listesinden de alabilirsin"; 23:24 Tema + Agresif ayrı "Portföy" sekmesi, nakit ve para olarak öneri, "hemen yayınla". Menü Tasarım'da, yayın Koordinatör'de.
 
-## Bu dalda (yalnız yeni dosyalar)
-- `engine/agresif_pf.py`: tek veri kaynağı. 27 hisse / 8 sektör, ağırlık, tez, risk, satma nedeni (TR/EN), kaynak, 3 yıllık varsayım katları. `denetle()` toplam %100 ve tavanları (tek hisse %5, biyotek %3) denetler. Durum dosyası yok, run_all.sh değişmez.
-- `docs/agresif-pf.js`: `agPfHTML()` Tema portföyü ekranında katlanır bölüm, `agEnAzHTML(M)` en az tutar satırı. Yeni sekme yok.
-- `tests/agresif_pf.cjs`: 390 px, TR/koyu + EN/açık. Kanca yaması uygulanmadan geçmez.
+## Bu daldaki dosyalar
+- `engine/agresif_pf.py`: 27 hisse / 8 sektör, tek veri kaynağı. Son değişiklik: HALO %3 girdi, RXRX çıktı, ABCL %3 → %2. `BOZULAN`: tezi bozan olay elle yazılır, ekranda TEZ BOZULDU çıkar.
+- `docs/agresif-pf.js`: `agParaHTML()` tutar önerisi, `agPfHTML()` Agresif bölümü, `agEnAzHTML(M)` en az para, `agEtiket(t)` ortak etiket, `agBildir()` uyarı. BIST ve kripto görünümünde bölümler boş döner.
+- `tests/agresif_pf.cjs`: kanca yaması uygulanmadan geçmez.
 
-## Başka kolların dosyaları: dokunulmadı, `agresif-portfoy-kanca.patch` içinde
-Uygulama: `git apply docs/notlar/agresif-portfoy-kanca.patch`, sonra `node tests/agresif_pf.cjs`.
-- Portföy aracı, `docs/portfoy-araci.js`: uvDagit/uvSap isteğe bağlı ağırlık (`w`) alır, yoksa eşit: "Bu portföyü kur" sonucu aynı. Yeni `window.uvPortfoyEnAz`.
-- Tasarım, `docs/app.js`: cpfHTML'de tek satır kanca; wanted() agresif hisselerin canlı fiyatını da ister. `docs/index.html`: script satırı.
+## Kurallar
+- Etiket: `uzun_akis.oneri` (Haftalık öneriler kuralı), değişmesi için 3 kapanış. İZLE burada BEKLE diye yazılır. Tema, Agresif ve Haftalık öneriler'de aynı hisse aynı etiketi taşır (`haftalik_esitle`). Elinde varsa TUT; satma nedeni yalnız `BOZULAN` ile gelir.
+- Uyarı: BEKLE'den alıma geçince hisse başına bir kez (30 gün); eldeki hisseye gitmez. Mevcut "Kırılım bildirimi" ayarına bağlı.
+- Tutar: tamsayı cent. AL payın tamamı, KADEMELİ 1/3, BEKLE 0. Etiketi alım ama fiyatı o gün iki ortalamanın altına inen hisse de alınmaz. Nakit = BEKLE payı + KADEMELİ'nin kalanı + adetten artan. Şimdi + nakit = girilen tutar. Adet aşağı yuvarlanır. Para planı ABD kuralı "Çık" ise alım 0. Yarı yarıya bölüşüm ve nakit oranı sınanmadı; ekranda yazıyor.
+
+## Sınama
+- Etiket üstünlük göstermedi (AL, 12 ayda −2,2 puan).
+- Kademeli (3 eşit parça, 0/21/42 gün) ile tek seferde, 982 hisse, 2011-2025, 252 gün: %16,3 / %17,9; ortalama en kötü düşüş −%18,3 / −%19,5. Kademeli getiriyi biraz düşürür, düşüşü biraz azaltır. Hisse havuzunda batanlar eksik, bekleyen nakde faiz sayılmadı.
+
+## Başka kolların dosyaları: `agresif-portfoy-kanca.patch`
+`git apply docs/notlar/agresif-portfoy-kanca.patch`, sonra `node tests/agresif_pf.cjs`.
+- Tasarım, `docs/app.js`: cpfHTML kancası, wanted(), keyAct() ilk satırı, rzK() iki rozet. `docs/index.html`: script satırı. Sekme taşınınca cpfHTML kancasının yeri Tasarım'ın.
+- Portföy aracı, `docs/portfoy-araci.js`: ağırlıklı dağıtım, `uvPortfoyEnAz`, `uvPara`. Ağırlık yoksa eski sonuç aynı.
 - Koordinatör, `docs/sw.js`: SHELL'e `agresif-pf.js`. APPV ve önbellek adı artırılmadı.
-- Motor ABD, `engine/app_build.py`: summary.json `agresif_pf` alanı. `engine/wl_list.py`: 27 hisse taramaya girer (yalnız STRL yeniydi).
-
-## Hesap
-En az tutar = tam adetle her pay hedefin ±%20'si içinde kalan en küçük tutar (tamsayı cent, 10 $'a yukarı). 23 Ara fiyatıyla Agresif 12.450 $ (STRL yükseltiyor), Tema 11.430 $ (GEV). Kesirli: en küçük pay %2, en az emir 1 $ ise 50 $. 1,5 $ komisyon örnektir.
-
-## Bekleyen / notlar
-- erdem listeyi değiştirirse yalnız `engine/agresif_pf.py` değişir. Liste sınanmadı; katlar varsayımdır.
-- Uzun vade kolu: LEGN hâlâ AGRESIF ve HIKAYE listelerinde. 22 Ara'da FDA rakip tedaviyi (anito-cel) onayladı, hisse o gün ~%12 düştü; tahmin yeniden bakılmalı.
+- Motor ABD, `engine/app_build.py` (summary `agresif_pf`, Haftalık öneri etiketi eşitleme), `engine/wl_list.py`, `engine/alerts.py` (`agresif`).
+- Etiketler ve Agresif listesi ilk analizden sonra dolar; o zamana kadar bölümler boştur.
