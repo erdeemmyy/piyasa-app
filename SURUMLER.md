@@ -14,6 +14,11 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 249 · Doğru Bilanço (23 Ara 2026, yalnız motor)
+- SEC bilanço verisi düzeltmesi (Motor ABD 9e7508c..da87450e, yalnız sec_fund.py): bölünmeden sonra hisse sayısı doğru (SITM, SNDK), yıllardır güncellenmemiş hisse sayısı yerine seyreltilmiş ortalama (CMCSA, NKE, VICR), güncel borç/yatırım etiketleri (GM, SO, WMB), eski bilanço kalemi yalnız güncel alternatif yoksa düşer. CAPV 4: ilk gece bütün SEC kayıtları yenilenir. Ölçülen etki: 40 hissede temel puan 1 puandan fazla değişir.
+- Uzun vade günlük tarama 23 Ara: HOS (Hornbeck Offshore, küçük şirket) eklendi; AXTI tahmini Çin misilleme riskiyle düşürüldü (Uzun vade 9b73d82). Tahminler sınanmamış.
+- erdem "Yayınla" (23 Ara 16:45 TR); 248 likidite kuralı ve sınama işleri bu sürümde yok.
+
 ## 248 · Hacimli Hisseler (22 Ara 2026, yalnız motor)
 - GERİ ALINDI (22 Ara 22:45 TR, erdem: "Hiçbir şey yayınlama hepsi beklesin ChatGPT'yi"): hiç devreye girmeden main'den çıkarıldı; kod kol/motor-abd'de, ChatGPT denetimi bekliyor.
 - ABD 2 haftalık, 2 aylık ve Riskli: son 20 seans ortalama işlem tutarı (kapanış × hacim) günde 10 milyon $ altındaki hisse/ETF AL almaz, İZLEME'de nedeniyle görünür. Açık AL kayıtları etkilenmez; bekleyen kayıt düşük tutarla tetiklenirse AL verilmez, kayıt kapanır. Sınama 43 (2010-2026, bizim havuz): 2 aylık %23,4→%21,7, 2 haftalık %14,9→%9,5 (erdem kararı, bedel bilinerek) (Motor ABD b5fb877).
