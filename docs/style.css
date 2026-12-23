@@ -543,3 +543,4 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 #pnl .pnlx{background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;width:32px;height:30px;font-size:14px}
 #pnl .mrow{width:100%}#pnl .mrow.on{border-color:var(--gold)}
 @media (prefers-reduced-motion:reduce){#pnl,#pnlo{transition:none}}
+#tabs button[hidden]{display:none!important}
