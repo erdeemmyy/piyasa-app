@@ -180,8 +180,15 @@ def get(t):
     # bilanço kalemleri: yalnız en güncel bilanço tarihine yakın (≤400 gün) değerler; şirketin bıraktığı kalemin eski değeri toplanmaz
     bs=[f['end'] for n in ('StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','Equity','Assets') for f in _facts(g,[n]) if 'start' not in f]
     ref=max(bs) if bs else None
-    cash=np.nansum([instant_taze(_facts(g,['CashAndCashEquivalentsAtCarryingValue','CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents','CashAndCashEquivalents']),ref),instant_taze(_facts(g,['ShortTermInvestments','MarketableSecuritiesCurrent','AvailableForSaleSecuritiesDebtSecuritiesCurrent']),ref)])
-    debt=np.nansum([instant_taze(_facts(g,['LongTermDebtNoncurrent','LongTermDebt']),ref),instant_taze(_facts(g,['LongTermDebtCurrent','DebtCurrent']),ref)])
+    # aday etiketler: _facts en güncel tarihli etiketi seçer; borcu "LongTermDebtAndCapitalLeaseObligations…" ile bildiren şirketler (RTX, KHC, CVS ...)
+    # eski listede yoktu, eski kod bu yüzden yıllar önceki etiketi topluyordu (secfix_etiket teşhisi, 23 Ara)
+    cash=np.nansum([instant_taze(_facts(g,['CashAndCashEquivalentsAtCarryingValue','CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents','CashAndCashEquivalents']),ref),
+                    instant_taze(_facts(g,['ShortTermInvestments','MarketableSecuritiesCurrent','AvailableForSaleSecuritiesDebtSecuritiesCurrent','DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent']),ref)])
+    d1=instant_taze(_facts(g,['LongTermDebtNoncurrent','LongTermDebt','LongTermDebtAndCapitalLeaseObligations']),ref)
+    d2=instant_taze(_facts(g,['LongTermDebtCurrent','DebtCurrent','LongTermDebtAndCapitalLeaseObligationsCurrent']),ref)
+    if pd.isna(d1) and pd.isna(d2):   # ayrık kalem yoksa güncel toplam borç etiketi (SMCI, SOFI ...)
+        d1=instant_taze(_facts(g,['LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities','DebtLongtermAndShorttermCombinedAmount','DebtInstrumentCarryingAmount']),ref)
+    debt=np.nansum([d1,d2])
     eq=instant(_facts(g,['StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','Equity']))
     s4=lambda col: Q[col].iloc[:4].sum() if len(Q)>=4 and Q[col].iloc[:4].notna().all() else np.nan
     try: Y=yearly(g)
