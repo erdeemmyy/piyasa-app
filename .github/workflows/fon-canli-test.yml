@@ -1,0 +1,21 @@
+name: fon-canli-test (gecici, kol/analist)
+on:
+  push:
+    branches: [kol/analist]
+    paths: ['.github/workflows/fon-canli-test.yml','arastirma/fon-canli/topla.py']
+permissions:
+  contents: write
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: kol/analist}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q requests
+      - run: python arastirma/fon-canli/topla.py
+      - run: |
+          git config user.name piyasa-bot; git config user.email piyasa-bot@users.noreply.github.com
+          git add arastirma/fon-canli/veri && git commit -qm "fon-canli: ham veri (geçici sınama)" && git pull -q --rebase && git push -q
