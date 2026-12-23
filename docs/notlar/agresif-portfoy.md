@@ -3,7 +3,7 @@
 İstek (erdem, 23 Ara): 23:06 agresif sektörel uzun vade portföyü; 23:08 en az gereken para; 23:21 "alım zamanı geldiğinde uyarı ver, kademeli alım al tut gibi; yüksek potansiyel listesinden de alabilirsin"; 23:24 Tema + Agresif ayrı "Portföy" sekmesi, nakit ve para olarak öneri, "hemen yayınla". Menü Tasarım'da, yayın Koordinatör'de.
 
 ## Bu daldaki dosyalar
-- `engine/agresif_pf.py`: 33 hisse / 9 bölüm (24 Ara incelemesi, aşağıda), tek veri kaynağı. 23 Ara sürümü: HALO ve "Yarının işleri" (INFQ XE FRVO BEAM %2, LPTH HSAI %1) girdi; RXRX, MBLY, TTMI çıktı; ABCL %2, SNDK CRDO CLS S %4. `BOZULAN`: tezi bozan olay elle yazılır, ekranda TEZ BOZULDU çıkar.
+- `engine/agresif_pf.py`: 40 hisse / 9 bölüm (24 Ara, aşağıda), tek veri kaynağı. 23 Ara sürümü: HALO ve "Yarının işleri" (INFQ XE FRVO BEAM %2, LPTH HSAI %1) girdi; RXRX, MBLY, TTMI çıktı; ABCL %2, SNDK CRDO CLS S %4. `BOZULAN`: tezi bozan olay elle yazılır, ekranda TEZ BOZULDU çıkar.
 - `docs/agresif-pf.js`: `agParaHTML()` tutar önerisi, `agPfHTML()` Agresif bölümü, `agEnAzHTML(M)` en az para, `agEtiket(t)` ortak etiket, `agBildir()` uyarı. BIST ve kripto görünümünde bölümler boş döner.
 - `tests/agresif_pf.cjs`: kanca yaması uygulanmadan geçmez.
 
@@ -24,6 +24,18 @@
 - HATA DÜZELTİLDİ: "Walmart dışı sipariş defteri 22,3 milyar $" yanlıştı. 10-K: defterin ~%47'si Walmart, 11,5 milyar $'ı kendi ortak girişimi. Aynı yanlış `engine/key_pf.py` 103-105 ve `key_pf_en.py` 56'da (Tema portföyü) duruyor; dosya sahibi Uzun vade düzeltmeli.
 - Teyit edilemeyen: ONTO müşteri payları, S'nin en büyük bayisi, SEI'nin 3. çeyrek müşteri payı, CAI'nin 5 Kasım düşüşünün nedeni.
 - 23 Ara kapanışıyla en az tutar 15.730 $ (zorlayan MU), etiketler AL 9, KADEMELİ 10, BEKLE 14.
+
+## Küçük şirketler (erdem, 24 Ara 01:00 TR: "gen çalışmaları, fiziksel ai, uzaydan da küçük ama büyüme potansiyeli yüksek şirketler ekleyelim")
+- "Küçük" sınırı benim seçimim: piyasa değeri ~0,3–5 milyar $, günlük işlem en az 10 milyon $. 134 şirketin SEC verisi tarandı, öne çıkanların 10-Q'su ve haberleri okundu.
+- Giren (%12): gen CRSP 2, CDNA 2, PGEN 1; fiziksel yapay zekâ ALNT 2, AMPX 1; uzay BKSY 2, PL 2.
+- Yer açmak için birer puan inen: SNDK CLS VST FPS STRL POWL RKLB HAWK NTRA CAI NOVT S. "Yarının işleri" %10 tavanı değişmedi; yeni gelenler satışı olan ya da onaylı ürünü bulunan şirketler, o bölüme girmedi.
+- Alınmayan: LUNR (büyüme satın almadan, kendi işi +%6; Ay görevi 2027'ye kaldı), FLY (9 ayda ~270 milyon $ nakit yaktı), VOYG (borç ve zarar), PRCT (çeyrekte 26,5 milyon $ zarar, toplu dava), VCYT (test sayısı beklentinin altında, bir ayda −%37), NTLA STOK QURE (satış yok), AGLT (9 ayda 360 bin $ gelir), SERV RR KITT (küçük satış), RDW YSS (büyüme yok).
+- Dikkat: PGEN'in rakibi VOCERYQ (Inovio) Kasım başında hızlandırılmış FDA onayı aldı. PL müşteri payları (%17, %10) basından, 10-Q'dan teyit edilemedi. CDNA patent temyizi karara bağlanmamış görünüyor (karar haberi bulunamadı).
+
+## En az parayla alım tablosu (erdem, 24 Ara 01:04 TR)
+- `agEnAzPlan(M)`: "En az gereken para" kartında iki katlanır tablo (tam adet, kesirli adet), Agresif ve Tema için. Hesap `uvPara.dagit`; satırlar + artan nakit = toplam. app.js ve portfoy-araci.js'e dokunulmadı.
+- Kesirli en az tutar artık adet yuvarlandıktan sonra da her emrin 1 $'ı geçtiği ilk tam dolar (100 $ yetmiyordu, Agresif 103 $, Tema 52 $).
+- 23 Ara kapanışıyla en az tam adet: Agresif 16.610 $ (zorlayan MU); Tema 11.430 $ (22-23 Ara fiyatları, zorlayan GEV).
 
 ## Sınama
 - Etiket üstünlük göstermedi (AL, 12 ayda −2,2 puan).

@@ -13,14 +13,34 @@ const SEV={3:['GÜÇLÜ','STRONG','--g'],2:['ORTA','MEDIUM','--gold'],1:['ZAYIF'
 const ABD=()=>MK==='abd'||MK==='genel';
 const kat=v=>Number(v).toLocaleString(L('tr-TR','en-US'),{minimumFractionDigits:2,maximumFractionDigits:2});
 
-window.agEnAzHTML=function(M){
+// En az parayla hangi hisseden ne kadar (erdem, 24 Ara 2026). Hesap uvPara.dagit ("Bu portföyü kur" ile aynı); hisse tutarları + artan nakit = toplam, cent cent.
+// Kesirli en az tutar: adet binde bire aşağı yuvarlandıktan sonra da her emrin 1 $'ı geçtiği ilk tam dolar.
+const agAdet=n=>(n/1000).toLocaleString(L('tr-TR','en-US'),{maximumFractionDigits:3});
+function agEnAzPlan(M){
+  const E=uvPortfoyEnAz(M);if(!E||E.yak==null)return null;
+  const C=[];M.forEach(m=>{const pxA=uvPara.fiyat(m.t,m.close),w=Math.round(Number(m.weight)*10);if(pxA&&w>0)C.push({t:m.t,pxA,w})});
+  let k=null,T=Math.ceil(E.kes(EMIR)/100)*100;for(let i=0;i<2000;i++,T+=100){const R=uvPara.dagit(T,C,true);if(R.K.every(x=>x.tut>=EMIR)){k={T,...R};break}}
+  const et=P=>P&&{...P,K:P.K.map(x=>({...x,e:agEt(x.t)}))};
+  return{E,tam:et({T:E.yak,...uvPara.dagit(E.yak,C,false)}),kes:et(k)}}
+window.agEnAzPlan=agEnAzPlan;
+function alimTablo(P){
+  const hazir=e=>e==='AL'||e==='KADEMELI',et=e=>e==='BOZUK'?L('TEZ BOZULDU','THESIS BROKEN'):e==='DUSTU'?L('şimdi alma','not now'):L(...AD[e]);
+  const oran=c=>yz((c/P.T*100).toLocaleString(L('tr-TR','en-US'),{minimumFractionDigits:1,maximumFractionDigits:1})),K=[...P.K].sort((a,b)=>b.tut-a.tut),al=K.filter(x=>hazir(x.e)).reduce((a,x)=>a+x.tut,0),bek=K.reduce((a,x)=>a+x.tut,0)-al;
+  const sat=(a,c)=>`<div class="lv"><span>${a}</span><b style="white-space:nowrap">${p2(c)}</b></div>`;
+  return `<div class="lv"><span class="mt">${L('hisse · bugünkü etiket','stock · label today')}</span><span class="mt" style="white-space:nowrap">${L('adet · tutar · pay','shares · amount · weight')}</span></div>`
+    +K.map(x=>`<div class="lv"><span><b>${esc(x.t)}</b> <small style="color:var(${hazir(x.e)?'--g':x.e==='BOZUK'?'--r':'--mute'})">${et(x.e)}</small></span><span style="white-space:nowrap">${agAdet(x.nBin)} · <b>${p2(x.tut)}</b> · ${oran(x.tut)}</span></div>`).join('')
+    +sat(L('Alım etiketi olanlar','With a buy label'),al)+sat(L('Alım zamanını bekleyenler','Waiting for a buy alert'),bek)+sat(L('Adetten artan nakit','Cash left over from rounding'),P.art)+sat(`<b>${L('Toplam','Total')}</b>`,P.T)
+    +`<div class="note" style="margin-bottom:0">${agCik()?`<span style="color:var(--r)">${L('ABD piyasa kuralı “Çık” diyor: şimdi alım yok, para nakitte bekler.','The US market rule says “Exit”: no buying now, the money waits in cash.')}</span> `:''}${L('BEKLE yazanın parasını ayır, uyarı gelince al. KADEMELİ AL: üçte biri şimdi, kalanı birer ay arayla iki parça. Komisyon hariç.','Set aside the money for WAIT stocks and buy when the alert comes. BUY IN STAGES: a third now, the rest in two parts a month apart. Before commission.')}</div>`}
+
+window.agEnAzHTML=function(M,ad='tema'){
   if(typeof uvPortfoyEnAz!=='function'||!ABD())return'';
-  const E=uvPortfoyEnAz(M);if(!E||E.yak==null)return'';
+  const P=agEnAzPlan(M||[]);if(!P)return'';const E=P.E,kT=P.kes?P.kes.T:E.kes(EMIR);
   const canli=(M||[]).some(m=>LIVE[m.t]&&LIVE[m.t].p),gun=String((S&&S.close_date)||'').split('-').reverse().join('.');
   const kom=KOMISYON*100*E.n;   // toplam komisyonun tutarın %1'i olduğu tutar
   return `<div class="card" style="padding:10px 14px"><div class="lv"><span><b>${L('En az gereken para','Minimum amount needed')}</b></span><b style="white-space:nowrap">${para(E.yak)}</b></div>
-  <div class="note" style="margin:0">${L(`Tam adetle, her pay hedefin ±%20’si içinde. Tutarı en çok ${esc(E.zor)} yükseltiyor. Kesirli adetle ${para(E.kes(EMIR))} yeter (en az emir 1 $ ise); emir başına 1,5 $ komisyon varsa ${para(kom)} altında komisyon %1’i geçer.`,
-    `Whole shares, each weight within ±20% of target. ${esc(E.zor)} raises the amount the most. With fractional shares ${para(E.kes(EMIR))} is enough (if the minimum order is $1); at $1.50 commission per order, below ${para(kom)} the commission exceeds 1%.`)} ${canli?L('Fiyat: canlı.','Price: live.'):L(`Fiyat: ${esc(gun)} kapanışı.`,`Price: ${esc(gun)} close.`)}${E.yok.length?' '+L(`Fiyatı olmadığı için hesaba girmedi: ${esc(E.yok.join(', '))}.`,`Left out, no price: ${esc(E.yok.join(', '))}.`):''}</div></div>`};
+  <div class="note" style="margin:0">${L(`Tam adetle, her pay hedefin ±%20’si içinde. Tutarı en çok ${esc(E.zor)} yükseltiyor. Kesirli adetle ${para(kT)} yeter (en az emir 1 $ ise); emir başına 1,5 $ komisyon varsa ${para(kom)} altında komisyon %1’i geçer.`,
+    `Whole shares, each weight within ±20% of target. ${esc(E.zor)} raises the amount the most. With fractional shares ${para(kT)} is enough (if the minimum order is $1); at $1.50 commission per order, below ${para(kom)} the commission exceeds 1%.`)} ${canli?L('Fiyat: canlı.','Price: live.'):L(`Fiyat: ${esc(gun)} kapanışı.`,`Price: ${esc(gun)} close.`)}${E.yok.length?' '+L(`Fiyatı olmadığı için hesaba girmedi: ${esc(E.yok.join(', '))}.`,`Left out, no price: ${esc(E.yok.join(', '))}.`):''}</div>
+  ${katla('agaz_'+ad,L('Hangisinden ne kadar: tam adet','How much of each: whole shares'),para(E.yak),alimTablo(P.tam))}${P.kes?katla('agazk_'+ad,L('Hangisinden ne kadar: kesirli adet','How much of each: fractional'),para(kT),alimTablo(P.kes)):''}</div>`};
 
 // Alım etiketi: kural engine/uzun_akis.oneri, 3 kapanış teyitli (agresif_pf.etiket). Elinde varsa TUT; tezi bozan olay girilmişse TEZ BOZULDU.
 // Trade olarak açılan pozisyon portföy hissesi sayılmaz
@@ -205,7 +225,7 @@ window.agPfHTML=function(){
   const A=S&&S.agresif_pf,U=(A&&A.uye)||[];if(!U.length||!ABD())return'';
   const gun=String(A.asof||'').split('-').reverse().join('.'),sn=A.senaryo||[],DU=U.map(durum),say=k=>DU.filter(d=>d.k===k).length;
   const ret=U.reduce((a,m)=>a+m.w/100*(price(m.t,m.close)/m.ref-1),0)*100;
-  const ic=`${window.agEnAzHTML(U.map(m=>({t:m.t,close:m.close,weight:m.w})))}
+  const ic=`${window.agEnAzHTML(U.map(m=>({t:m.t,close:m.close,weight:m.w})),'ag')}
   <div class="card" style="padding:10px 14px"><div class="lv"><span>${esc(gun)} ${L('fiyatından bugüne','price to today')}</span><b>${pct(ret,1)}</b></div>
   <div class="lv"><span>${L('Bugünkü etiketler','Labels today')}</span><b style="text-align:right">${[['AL',...AD.AL],['KADEMELI',...AD.KADEMELI],['TUT','TUT','HOLD'],['BEKLE',...AD.BEKLE],['BOZUK','TEZ BOZULDU','THESIS BROKEN']].filter(x=>say(x[0])).map(x=>`${L(x[1],x[2])} ${say(x[0])}`).join(' · ')}</b></div>
   <div class="note" style="margin:0">${L('BEKLE’den alıma geçince bir kez bildirim gelir. Etiketler sınamada üstünlük göstermedi: AL etiketliler 12 ayda ortalamanın 2,2 puan gerisinde kaldı.','You get one alert when WAIT turns into a buy. The labels showed no edge in testing: BUY stocks trailed the average by 2.2 points over 12 months.')}</div>
