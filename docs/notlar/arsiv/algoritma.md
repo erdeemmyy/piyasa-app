@@ -343,3 +343,23 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
   Zayıf yanları: uç değere dayanıklı sıralama ölçüsünde 2. yarı anlamsız (t −1,4 / −1,0), eşlenik 1. yarıda anlamsız, ABD'de tutmuyor. ZAYIF ile örtüşme %22 / %17;
   ZAYIF olmayanlarda ikili tepe −0,71 / −1,09, OBO −0,44 / −0,54 (anlamsız). Mevcut ZAYIF / BEKLE uyarısından güçlü değil → bağlanmadı, yalnız not.
 - Karar: motor değişmedi. Uyarı: evren bugünün listesi (batan şirket yok).
+
+## Gece 23 Ara: BIST'te ZAYIF / BEKLE + ikili tepe / OBO aynı anda — sınırda, motora girmedi (`zayif_formasyon.py`, `sonuclar/zayif_formasyon_*`)
+- İzleme (ABD verisi 22 Ara, BIST 21 Ara; işsizlik FRED kapalı → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+  3y Sharpe kural 0,84 / al-tut 0,99 (fark 0,15); 1y %5,0 vs %7,1. BIST −0,30 / al-tut −0,16 (fark 0,14, eşik 0,20).
+- Soru: formasyon, ZAYIF'ın zaten bilinen etkisine bir şey ekliyor mu? Ölçü = aynı gün ZAYIF olup son 20 seansta formasyonu olmayan hisselerden fark.
+  Ölçütler sonuçtan önce yazıldı (773605c). Ön eleme denetimi: 1.500 rastgele hisse-günde kaçan ZAYIF 0. Eşlenik = benzer düşüşteki 3 yalnız-ZAYIF hisse.
+| 20 gün, birlikte − yalnız ZAYIF (t) | n | tümü | 1. yarı | 2. yarı |
+|---|---|---|---|---|
+| BIST getiri farkı, puan | 1.046 | −0,98 (−3,3) | −1,13 (−3,8) | −0,65 (−1,2) |
+| BIST yüzdelik sıra farkı (ana ölçü) | 1.046 | −2,70 (−3,0) | −3,23 (−3,0) | −1,33 (−1,0) |
+| BIST eşlenik, puan | | −1,00 (−2,7) | −0,86 (−2,2) | −1,01 (−1,5) |
+| BIST 60 gün, puan | 1.034 | −2,80 (−4,3) | −1,73 (−2,4) | −4,21 (−4,3) |
+| ABD getiri farkı, puan | 1.549 | −0,30 (−1,1) | −0,58 (−1,8) | −0,18 (−0,5) |
+| ABD yüzdelik sıra farkı | 1.549 | −0,28 (−0,4) | −1,46 (−1,1) | +0,28 (+0,3) |
+- Tutan ölçütler: iki yarıda eksi, tüm dönem t, eşlenik, 144 hücrelik ızgara ortalaması (sıra −2,69 / −2,29).
+- **Tutmayan ölçüt: karıştırma sınaması** (son 20 seansta formasyon, 20 günde bir tarih): fark −0,95 sıra, p = 0,16 (gereken < 0,05). ABD'de de tutmuyor (p = 0,31).
+  Sonradan bakılan N = 5 / 10 / 40 için p = 0,13 / 0,03 / 0,02; dört pencereden seçme olduğu için kanıt sayılmaz.
+- 2. yarıda 20 günlük etki tek başına anlamlı değil; 2022 ve 2024'te ters. 60 gün daha güçlü görünüyor ama karar ölçüsü değildi.
+- wl_analyze ayı formasyonunu görünce puanı zaten 10 düşürüyor; iki ölçü bağımsız değil.
+- Karar: motor değişmedi. ZAYIF tek başına yeterli uyarı olarak kalır; birleşim yalnız ileriye dönük izlenmeye değer. Evren bugünün listesi (batan şirket yok).
