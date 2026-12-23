@@ -18,6 +18,7 @@
 <body>
 <template id="logo"><img class="lg-d" src="full-dark.png" alt="Key"><img class="lg-l" src="full-light.png" alt="Key"></template>
 <header id="top">
+  <button id="menub" class="gear menub" aria-label="Menü" aria-expanded="false"><i></i></button>
   <div class="brand"><span id="hlogo"><img class="lg-d" src="mark-dark.png" alt=""><img class="lg-l" src="mark-light.png" alt=""></span><div><b>Key</b><small id="stamp">yükleniyor…</small></div></div>
   <div style="display:flex;gap:8px;align-items:center"><div class="live" id="livebadge" title="Canlı fiyat">● canlı kapalı</div><button id="drwb" class="gear drwb" aria-label="Grafik ve çizim"></button><button id="bell" class="gear bell" aria-label="Bildirimler">🔔<span id="belln" hidden></span></button><button id="kilb" class="gear kilb" aria-label="Kullanım kılavuzu">?</button><button id="gear" class="gear" aria-label="Ayarlar">⚙</button></div>
 </header>
@@ -26,9 +27,8 @@
   <button data-v="home" class="on"><i>⌂</i>Özet</button>
   <button data-v="trade"><i>⇅</i>İşlemler</button>
   <button data-v="uzun"><i>◆</i>Uzun vade</button>
-  <button data-v="port"><i>$</i>Portföy</button>
-  <button data-v="arac"><i>✚</i>Para planı</button>
-  <button data-v="more"><i>≡</i>Daha fazla</button>
+  <button data-v="pfoy"><i>◇</i>Portföy</button>
+  <button data-v="port"><i>$</i>Varlıklarım</button>
 </nav>
 <div id="gate" hidden></div>
 <div id="toast"></div>
@@ -40,6 +40,7 @@
 <script src="analist.js" defer></script>
 <script src="basit.js" defer></script>
 <script src="portfoy-araci.js" defer></script>
+<script src="agresif-pf.js" defer></script>
 <script src="app.js" defer></script>
 <script src="bist-canli.js" defer></script>
 </body>
