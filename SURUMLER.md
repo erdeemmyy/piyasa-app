@@ -14,6 +14,13 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 248 · Hacimli Hisseler (22 Ara 2026, yalnız motor)
+- GERİ ALINDI (22 Ara 22:45 TR, erdem: "Hiçbir şey yayınlama hepsi beklesin ChatGPT'yi"): hiç devreye girmeden main'den çıkarıldı; kod kol/motor-abd'de, ChatGPT denetimi bekliyor.
+- ABD 2 haftalık, 2 aylık ve Riskli: son 20 seans ortalama işlem tutarı (kapanış × hacim) günde 10 milyon $ altındaki hisse/ETF AL almaz, İZLEME'de nedeniyle görünür. Açık AL kayıtları etkilenmez; bekleyen kayıt düşük tutarla tetiklenirse AL verilmez, kayıt kapanır. Sınama 43 (2010-2026, bizim havuz): 2 aylık %23,4→%21,7, 2 haftalık %14,9→%9,5 (erdem kararı, bedel bilinerek) (Motor ABD b5fb877).
+
+## 247 · Günlük Tarama 22 Ara (22 Ara 2026, yalnız motor)
+- Uzun vade Yüksek potansiyel: TH (Target Hospitality, küçük şirket) eklendi; VST tahmini Amazon nükleer anlaşmasıyla yenilendi (olasılık 0,60→0,70, başarı katı 2,2→2,0, referans 148,90 $). Tahminler sınanmamış (Uzun vade 233e983). Bir sonraki analizde görünür.
+
 ## 246 · Dar Ekran (21 Ara 2026)
 - 360px ve altındaki telefonlarda alt menü etiketleri kesilmeden iki satıra iner; "2 hafta" rozeti tek satırda kalır (Tasarım 44f8e69, 245 bulguları).
 
