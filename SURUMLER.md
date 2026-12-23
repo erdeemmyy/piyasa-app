@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 250 · Portföy Sekmesi (23 Ara 2026)
+- Alt menü: Özet · İşlemler · Uzun vade · Portföy (yeni: Agresif portföy + Tema portföyü; alım etiketleri, "Yarının işleri" bölümü, nakit ve tutar önerisi; yalnız ABD/Genel) · Varlıklarım (eski Portföy). "Daha fazla" yerine sol üstte ☰ ile soldan açılan liste (Para planı, Grafik ve çizim, Kılavuz, Haberler, Ayarlar). Uzun vade'deki "Portföy" bölümü "Ana liste" adını aldı. Portföy sekmesindeki etiket değişimi bildirim olarak gelir. Etiketler sınanmamış (Tasarım 8db6bf1 + Agresif portföy a73e379; erdem onayı 23 Ara).
+
 ## 249 · Doğru Bilanço (23 Ara 2026, yalnız motor)
 - SEC bilanço verisi düzeltmesi (Motor ABD 9e7508c..da87450e, yalnız sec_fund.py): bölünmeden sonra hisse sayısı doğru (SITM, SNDK), yıllardır güncellenmemiş hisse sayısı yerine seyreltilmiş ortalama (CMCSA, NKE, VICR), güncel borç/yatırım etiketleri (GM, SO, WMB), eski bilanço kalemi yalnız güncel alternatif yoksa düşer. CAPV 4: ilk gece bütün SEC kayıtları yenilenir. Ölçülen etki: 40 hissede temel puan 1 puandan fazla değişir.
 - Uzun vade günlük tarama 23 Ara: HOS (Hornbeck Offshore, küçük şirket) eklendi; AXTI tahmini Çin misilleme riskiyle düşürüldü (Uzun vade 9b73d82). Tahminler sınanmamış.
