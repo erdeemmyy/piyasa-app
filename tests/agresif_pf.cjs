@@ -84,7 +84,7 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
   ok(ad+'ekleme ekranı kâr uyarısını yazar',/kapanmış işlemlerin net kârını|net profit from closed trades/.test(r.ekMetin),r.ekMetin);
   ok(ad+'kâr zinciri aktarılan kâra tam eşit, agresif sınırı aşılmaz',!r.zin.length,JSON.stringify(r.zin.slice(0,2)));
   ok(ad+'agresif sınırı doluysa pay Tema ve altına gider, aşan kısım satışa yazılır',r.dolu.join()==='0,20000,100000,true,0',r.dolu.join());
-  ok(ad+'kâr zinciri ekranı çizilir, taşmaz',/sınırı doldu|limit reached/.test(r.zinMetin)&&!r.zinTasma&&!(dil==='en'&&/[ığşİĞŞ]/.test(r.zinMetin)),r.zinTasma+r.zinMetin);
+  ok(ad+'kâr zinciri ekranı çizilir, taşmaz',/sınırı doldu|limit reached/.test(r.zinMetin)&&/kanıtlı değil|no proven edge/.test(r.zinMetin)&&!r.zinTasma&&!(dil==='en'&&/[ığşİĞŞ]/.test(r.zinMetin)),r.zinTasma+r.zinMetin);
   ok(ad+'piyasa kuralı Çık derse şimdi alım 0',r.cik===0,r.cik);
   ok(ad+'tutar kutusu yazılan tutarla çizilir, seçim düğmesi çalışır',/STRL|VST/.test(r.kutu)&&r.tik==='tema',r.kutu.slice(0,200));
   ok(ad+'ortak hisse aynı etiketi taşır',r.ortak==='KADEMELİ AL',r.ortak);
