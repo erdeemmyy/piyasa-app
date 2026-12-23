@@ -60,7 +60,7 @@ const paraAlt=(x,pz)=>{const a=(x.paraA||{})[pz];if(Number.isSafeInteger(a)&&a>0
 const paraA=(v,pz)=>para(altG(v),pz);
 const pzlar=()=>(MK==='abd'||MK==='bist')?[MK]:['abd','bist'];   // kendim (5 soru) akışı; modlar her piyasada tek sayfa
 function pzSec(){const a=pzlar();let p=st.get('paPz','abd');if(!a.includes(p))p=a[0];return p}
-function yukle(){if(PJ||PP)return;PP=fetch('data/portfoy_araci.json?'+(S?S.built:'')).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{PJ=j||{yok:1};PP=null;if(view==='arac'&&!detail)render(true);else if(document.getElementById('uvk'))uvYenile()})}
+function yukle(){if(PJ||PP)return;PP=fetch('data/portfoy_araci.json?'+(S?S.built:'')).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{PJ=j||{yok:1};PP=null;if(view==='arac'&&!detail)render(true);else{if(document.getElementById('uvk'))uvYenile();if(typeof agParaYenile==='function')agParaYenile()}})}
 
 // --- hesap ---
 // Uzun vade listesinden eşit tutarlı hisse seçimi (tamsayı alt birim: ABD cent, BIST kuruş). tekP: bu paya ayrılan tutar.
@@ -364,20 +364,29 @@ window.paBind=function(){
 const UVSAP=20;   // "eşit paya yakın": her hissenin payı eşit payın ±%20'si içinde (en az para hesabı bu tanımla)
 function uvAday(M,pz){const ok=[],sa=[],yok=[];(M||[]).forEach(m=>{const p=fy(m.t,m.close),s={t:m.t,px:p,stop:m.stop,sek:m.sector||''};
   const pxA=sayiAlt(p,2);if(!pxA){yok.push(kod(m.t));return}if(m.stop!=null&&stopAlti(s)){sa.push(kod(m.t));return}ok.push({t:m.t,pxA})});return {C:ok,sa,yok}}
-// T: alt birim tutar; C: [{t,pxA}]. Döner {K:[{t,pxA,nBin,tut}], art}
+// T: alt birim tutar; C: [{t,pxA,w?}], w tamsayı ağırlık, yoksa eşit (1). Döner {K:[{t,pxA,w,nBin,tut}], art}
 function uvDagit(T,C,kesir){if(!(T>0)||!C.length)return {K:C.map(c=>({t:c.t,pxA:c.pxA,nBin:0,tut:0})),art:T>0?T:0};
-  const W={};C.forEach((c,i)=>W[i]=1);const P=bolustur(T,W);
-  const K=C.map((c,i)=>{const pay=P[i];if(kesir){const bin=bolAs(BI(pay)*1000n,c.pxA);return {t:c.t,pxA:c.pxA,nBin:bin,tut:bolAs(BI(bin)*BI(c.pxA),1000)}}const n=bolAs(pay,c.pxA);return {t:c.t,pxA:c.pxA,nBin:n*1000,tut:n*c.pxA}});
+  const W={};C.forEach((c,i)=>W[i]=c.w||1);const P=bolustur(T,W);
+  const K=C.map((c,i)=>{const pay=P[i];if(kesir){const bin=bolAs(BI(pay)*1000n,c.pxA);return {t:c.t,pxA:c.pxA,w:c.w||1,nBin:bin,tut:bolAs(BI(bin)*BI(c.pxA),1000)}}const n=bolAs(pay,c.pxA);return {t:c.t,pxA:c.pxA,w:c.w||1,nBin:n*1000,tut:n*c.pxA}});
   let art=T-K.reduce((a,k)=>a+k.tut,0);
-  if(!kesir)for(let i=0;i<20000;i++){let b=null;for(const k of K)if(k.pxA<=art&&(!b||k.tut<b.tut||(k.tut===b.tut&&k.pxA<b.pxA)))b=k;if(!b)break;b.nBin+=1000;b.tut+=b.pxA;art-=b.pxA}
+  if(!kesir)for(let i=0;i<20000;i++){let b=null;for(const k of K)if(k.pxA<=art&&(!b||k.tut*b.w<b.tut*k.w||(k.tut*b.w===b.tut*k.w&&k.pxA<b.pxA)))b=k;if(!b)break;b.nBin+=1000;b.tut+=b.pxA;art-=b.pxA}
   return {K,art}}
 // en büyük sapma: her hissenin tutarının eşit paya (harcanabilir T/N) oranı, yüzde puan değil göreli %. Yalnız göstermek için Number.
-function uvSap(K,T){const N=K.length;if(!N||!(T>0))return null;const e=T/N;return Math.max(...K.map(k=>Math.abs(k.tut-e)/e*100))}
+function uvSap(K,T){const N=K.length;if(!N||!(T>0))return null;const S=K.reduce((a,k)=>a+(k.w||1),0);return Math.max(...K.map(k=>{const e=T*(k.w||1)/S;return Math.abs(k.tut-e)/e*100}))}
 // en az para: (1) her hisseden 1 adet = fiyatlar toplamı; (2) tam adetle her hisse eşit payın ±UVSAP içinde kalan en küçük tutar (%1 adımlarla taranır, yukarı 10'a yuvarlanır)
 function uvEnAz(C){if(!C.length)return null;const top=C.reduce((a,c)=>a+c.pxA,0);let T=top,yak=null;
   for(let i=0;i<800;i++){const r=uvDagit(T,C,false);if(r.K.every(k=>k.nBin>0)&&uvSap(r.K,T)<=UVSAP){yak=T;break}T=Math.max(T+1,bolAs(BI(T)*101n,100))}
   const yuk=v=>v==null?null:Math.ceil(v/1000)*1000;   // 10 $/₺'ye yukarı (alt birimde 1000)
   return {bir:top,yak:yuk(yak)}}
+// Ağırlıklı portföyün en az parası (Tema ve Agresif portföy satırı): M [{t,close,weight}], ağırlık % (binde bire yuvarlı tamsayı). Tutarlar cent, yukarı yuvarlı.
+// Döner {n, yak: tam adet ±UVSAP, zor: tutarı en çok yükselten hisse, kes(enAz): en küçük paya en az emir düşen toplam, yok: fiyatı olmayanlar} ya da null
+// Portföy sekmesindeki tutar önerisi (agresif-pf.js) aynı para fonksiyonlarını kullanır; ikinci bir hesap yok.
+window.uvPara={giris:s=>girisAlt(s),kutu:gAlt,tl2usd,kur:KUR,bolustur,bolAs,fiyat:(t,c)=>sayiAlt(fy(t,c),2),dagit:uvDagit,enAz:uvEnAz,kural:()=>{yukle();return PJ&&PJ.kural||null}};
+const uvPE={};
+window.uvPortfoyEnAz=function(M){const yok=[],C=[];(M||[]).forEach(m=>{const pxA=sayiAlt(fy(m.t,m.close),2),w=Math.round(Number(m.weight)*10);if(!pxA||!(w>0)){yok.push(kod(m.t));return}C.push({t:m.t,pxA,w})});
+  if(!C.length)return null;const ad=C.map(c=>c.t).join(),ak=C.map(c=>c.pxA+':'+c.w).join()+'|'+yok.join();if(uvPE[ad]&&uvPE[ad].ak===ak)return uvPE[ad].E;
+  const z=C.reduce((a,c)=>c.pxA*a.w>a.pxA*c.w?c:a,C[0]),T=C.reduce((a,c)=>a+c.w,0),mw=Math.min(...C.map(c=>c.w));
+  const E={n:C.length,yak:uvEnAz(C).yak,zor:kod(z.t),kes:enAz=>Math.ceil(enAz*T/mw),yok};uvPE[ad]={ak,E};return E};
 const UVK=()=>Object.assign({uvA:{},uvPb:'USD',uvKes:false},ST());
 let uvM=null,uvPz='abd';
 function uvKurIc(){const x=UVK(),pz=uvPz,{C,sa,yok}=uvAday(uvM,pz),B=pz==='bist'?'₺':'$',pb=pz==='bist'?'TL':(x.uvPb==='TL'&&KUR()?'TL':'USD'),kes=pz==='abd'&&!!x.uvKes;
