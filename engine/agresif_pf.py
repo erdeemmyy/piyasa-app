@@ -6,6 +6,7 @@ from decimal import Decimal, ROUND_HALF_EVEN, InvalidOperation
 
 ASOF = '2026-12-23'                       # fiyat ve araştırma günü (fiyatlar 23:11 TR, seans içi)
 TAVAN, TAVAN_BIYO = Decimal(5), Decimal(3)   # tek hisse / tek biyotek tavanı (%)
+TAVAN_YARIN, TAVAN_YARIN_TOPLAM = Decimal(2), Decimal(10)   # yarının işleri: hepsi sıfırlansa portföy en çok %10 kaybeder
 
 # anahtar: (TR ad, EN ad, TR gerekçe, EN gerekçe, (kötü, orta, iyi) 3 yıl sonunda kaç kat; Claude'un varsayımı)
 SEKTOR = {
@@ -14,29 +15,27 @@ SEKTOR = {
  'uzay': ('Uzay ve savunma', 'Space and defense', 'Uydu, fırlatma, insansız uçak ve sinyal istihbaratı bütçeleri büyüyor.', 'Budgets for satellites, launch, drones and signals intelligence are growing.', ('0.35', '1.35', '2.60')),
  'biyo': ('Biyoteknoloji', 'Biotech', 'Biri kârlı, biri yapay zekâyla ilaç buluyor, ikisi geç aşamada; sonuçlar ikili olduğu için paylar küçük.', 'One is profitable, one finds drugs with AI, two are late stage; outcomes are binary, so weights are small.', ('0.35', '1.25', '2.50')),
  'tani': ('Tanı ve tıbbi cihaz', 'Diagnostics and devices', 'Kandan kanser takibi ve yapay zekâlı tümör profili standart hale geliyor.', 'Blood-based cancer monitoring and AI tumor profiling are becoming standard.', ('0.50', '1.30', '2.10')),
- 'robot': ('Robot ve sensör', 'Robots and sensors', 'Depo robotu, hassas hareket parçası ve sürüş çipi: yapay zekânın fiziksel tarafı.', 'Warehouse robots, precision motion parts and driving chips: the physical side of AI.', ('0.50', '1.30', '2.20')),
+ 'robot': ('Robot ve sensör', 'Robots and sensors', 'Depo robotu ve hassas hareket parçası: yapay zekânın fiziksel tarafı.', 'Warehouse robots and precision motion parts: the physical side of AI.', ('0.50', '1.30', '2.20')),
  'siber': ('Siber güvenlik', 'Cybersecurity', 'Yapay zekâ ajanları yayıldıkça korunacak yer artıyor. Listedeki tek yazılım alanı.', 'More AI agents mean more to protect. The only software area in the list.', ('0.60', '1.25', '1.80')),
  'maden': ('Kritik mineraller', 'Critical minerals', 'Çin dışı nadir toprak ve uranyum; Çin haberlerine çok duyarlı.', 'Non-China rare earths and uranium; very sensitive to China news.', ('0.30', '1.10', '2.50')),
+ 'yarin': ('Yarının işleri', "Tomorrow's businesses", 'Kuantum, yeni nesil nükleer, derin jeotermal, gen düzenleme, kızılötesi optik ve robot parçası. En belirsiz bölüm: çoğunun geliri küçük, işin tutup tutmayacağı yıllar sonra belli olur. Bu yüzden tek hisse en çok %2, bölüm en çok %10; hepsi sıfırlansa portföyün %10’u gider.', 'Quantum, next-generation nuclear, deep geothermal, gene editing, infrared optics and robot parts. The most uncertain section: most have little revenue and success will only be clear years from now. So 2% at most per stock and 10% in total; if all went to zero, the portfolio would lose 10%.', ('0.20', '1.00', '3.50')),
 }
 
 # hisse: (sektör, ağırlık %, 23 Ara fiyatı $, piyasa değeri milyar $, bayraklar, ad, tez, risk, bozan, ad_en, tez_en, risk_en, bozan_en, kaynak)
 # bayrak: nakit = son 4 çeyrek serbest nakit akışı eksi; borc = net borç piyasa değerinin %25'inden çok; hisse = hisse sayısı bir yılda %10'dan çok arttı
 H = {
-'SNDK': ('cip', 5, '86.93', '98.8', '', 'SanDisk: veri merkezi ve cihazlar için bellek (NAND)',
+'SNDK': ('cip', 4, '86.93', '98.8', '', 'SanDisk: veri merkezi ve cihazlar için bellek (NAND)',
   'Son çeyrek gelir 11,0 milyar $, veri merkezi geliri üç ayda %61 arttı; gelecek çeyrek hedefi 12,2–12,6 milyar $.', 'Bellek döngüseldir: arz yetişince fiyat ve kâr birlikte düşer.', 'Şirketin gelecek çeyrek gelir hedefinin bir önceki çeyreğin altına inmesi.',
   'SanDisk: memory (NAND) for data centers and devices', 'Last quarter revenue $11.0B, data-center revenue up 61% in three months; next-quarter guide $12.2–12.6B.', 'Memory is cyclical: once supply catches up, price and profit fall together.', 'Next-quarter revenue guide below the previous quarter.', 'https://www.sandisk.com/company/newsroom/press-releases/2026/2026-10-29-sandisk-reports-fiscal-first-quarter-2027-financial-results'),
-'CRDO': ('cip', 5, '95.36', '18.0', '', 'Credo: sunucuları bağlayan kablo ve çipler',
+'CRDO': ('cip', 4, '95.36', '18.0', '', 'Credo: sunucuları bağlayan kablo ve çipler',
   'Son çeyrek gelir 540 milyon $ (+%101); gelecek çeyrek hedefi 645–655 milyon $; borcu yok denecek kadar az.', 'İlk üç müşterinin her biri gelirin %10’undan fazla.', 'Büyük müşterilerden birinin siparişi kesmesi ya da rakibe geçmesi.',
   'Credo: cables and chips that connect servers', 'Last quarter revenue $540M (+101%); next-quarter guide $645–655M; almost no debt.', 'Each of the top three customers is over 10% of revenue.', 'A large customer cutting orders or moving to a rival.', 'https://www.zacks.com/stock/news/3038397/credo-q2-earnings-beat-estimates-on-ai-connectivity-demand'),
-'CLS': ('cip', 5, '226.89', '28.6', '', 'Celestica: bulut devlerine sunucu ve ağ anahtarı üretimi',
+'CLS': ('cip', 4, '226.89', '28.6', '', 'Celestica: bulut devlerine sunucu ve ağ anahtarı üretimi',
   '2026 gelir hedefi 21, 2027 hedefi 40 milyar $; 2027 hisse başı kâr hedefi 21,50 $.', 'Kâr marjı ince, müşteri az; 3,45 milyar $’lık hisse satışı yaptı.', '40 milyar $’lık 2027 hedefinin düşürülmesi.',
   'Celestica: builds servers and switches for cloud giants', '2026 revenue target $21B, 2027 target $40B; 2027 EPS target $21.50.', 'Thin margins, few customers; sold $3.45B of new shares.', 'A cut to the $40B 2027 target.', 'https://www.sec.gov/Archives/edgar/data/0001030894/000103089426000049/cls-20260930prcondensedfs.htm'),
 'ONTO': ('cip', 4, '170.00', '8.3', '', 'Onto Innovation: çip paketleme için ölçüm ve denetim cihazı',
   'Son çeyrek gelir 409,7 milyon $ (+%88), sipariş defteri 1,3 milyar $’ın üstünde.', 'Çip yatırımı durursa cihaz siparişi ilk kesilen kalemdir.', 'Sipariş defterinin iki çeyrek üst üste küçülmesi.',
   'Onto Innovation: inspection tools for chip packaging', 'Last quarter revenue $409.7M (+88%), backlog above $1.3B.', 'If chip spending stops, tool orders are cut first.', 'Backlog shrinking two quarters in a row.', 'https://www.sec.gov/Archives/edgar/data/0000704532/000119312526453582/onto-ex99_1.htm'),
-'TTMI': ('cip', 3, '69.58', '7.3', '', 'TTM Technologies: yapay zekâ sunucusu ve savunma için devre kartı',
-  'Son çeyrek satış ~1,2 milyar $ (+%60), yeni sipariş satışın 2,13 katı; yöneticiler 6 ayda 7 kez, ~4,2 milyon $ aldı.', 'Yatırımlar nakdi yiyor: son 4 çeyrek serbest nakit akışı neredeyse sıfır, borç 1,8 milyar $.', '4. çeyrek satışının 1,42 milyar $ hedefinin altında kalması.',
-  'TTM Technologies: circuit boards for AI servers and defense', 'Last quarter sales ~$1.2B (+60%), new orders 2.13x sales; insiders bought 7 times in 6 months, ~$4.2M.', 'Investment eats cash: free cash flow near zero over 4 quarters, debt $1.8B.', 'Q4 sales below the $1.42B guide.', 'https://investors.ttm.com/news-events/press-releases/detail/420/ttm-technologies-inc-reports-third-quarter-2026-results'),
 'NBIS': ('cip', 3, '94.77', '27.7', 'nakit borc hisse', 'Nebius: kiralık yapay zekâ bulutu',
   'Son çeyrek gelir 981 milyon $ (bir yılda 6,7 kat; 325 milyon $’ı tek seferlik); 2027 hedefi 12–13 milyar $.', '2027’de 40–45 milyar $ yatırım planı var; borç ve yeni hisseyle finanse ediyor.', '2027 gelir hedefinin düşmesi ya da finansman bulamaması.',
   'Nebius: AI cloud for rent', 'Last quarter revenue $981M (6.7x in a year; $325M one-off); 2027 target $12–13B.', 'Plans $40–45B capex in 2027, funded with debt and new shares.', 'A cut to the 2027 revenue target or a failed financing.', 'https://www.sec.gov/Archives/edgar/data/0001513845/000110465926126008/tm2629571d1_ex99-2.htm'),
@@ -88,10 +87,7 @@ H = {
 'NOVT': ('robot', 4, '140.09', '5.3', '', 'Novanta: robot ve tıbbi cihaz için hassas parça',
   'Son çeyrek gelir 305 milyon $ (+%23), sipariş +%29; portföyün daha sakin hissesi.', 'Büyümenin yarıdan fazlası satın almadan; organik büyüme %9,9.', 'Organik büyümenin %5’in altına inmesi.',
   'Novanta: precision parts for robots and medical devices', 'Last quarter revenue $305M (+23%), bookings +29%; one of the calmer stocks here.', 'More than half of growth is from acquisitions; organic growth 9.9%.', 'Organic growth falling below 5%.', 'https://www.sec.gov/Archives/edgar/data/0001076930/000119312526453760/novt-ex99_1.htm'),
-'MBLY': ('robot', 3, '4.68', '4.0', '', 'Mobileye: sürüş destek ve sürücüsüz araç çipi',
-  'Ucuz kalmış: net nakdi ~1,4 milyar $, nakit üretiyor, satışın ~2 katına işlem görüyor.', 'Büyümüyor: son çeyrek gelir %2 düştü; yeni yönetici aranıyor.', 'Büyük bir otomobil üreticisinin başka çipe geçmesi.',
-  'Mobileye: driver-assist and self-driving chips', 'Left cheap: ~$1.4B net cash, generates cash, trades at ~2x sales.', 'Not growing: last quarter revenue fell 2%; searching for a new CEO.', 'A large carmaker switching to another chip.', 'https://www.sec.gov/Archives/edgar/data/0001910139/000110465926119830/tm2628197d1_ex99-1.htm'),
-'S': ('siber', 5, '34.28', '11.9', '', 'SentinelOne: yapay zekâ tabanlı siber güvenlik',
+'S': ('siber', 4, '34.28', '11.9', '', 'SentinelOne: yapay zekâ tabanlı siber güvenlik',
   'Son çeyrek gelir 315 milyon $ (+%22), faaliyet marjı rekor %14 (düzeltilmiş); 300 milyon $ geri alım.', 'Fiyat yılın zirvesinde ve ısınmış; Microsoft ve CrowdStrike ile yarışıyor.', 'Yıllık abonelik gelirinin büyümesinin %15’in altına inmesi.',
   'SentinelOne: AI-based cybersecurity', 'Last quarter revenue $315M (+22%), record 14% operating margin (adjusted); $300M buyback.', 'Price is at its yearly high and overheated; competes with Microsoft and CrowdStrike.', 'Recurring revenue growth falling below 15%.', 'https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/sentineloneq327exhibit991.htm'),
 'NTSK': ('siber', 3, '39.22', '16.3', 'nakit', 'Netskope: bulut ve yapay zekâ kullanımı güvenliği',
@@ -103,6 +99,35 @@ H = {
 'MP': ('maden', 3, '44.52', '7.9', 'nakit', 'MP Materials: ABD’nin nadir toprak madeni ve mıknatıs fabrikası',
   'Son çeyrek gelir 147,7 milyon $ (+%176); devlet fiyat desteği, Apple ve GM müşteri.', 'Çin’in ihracat yasağı haberiyle iki günde ~%24 yükseldi; haber yalan çıkarsa geri verir.', 'Devlet fiyat desteğinin iptali ya da ABD ile Çin’in anlaşması.',
   'MP Materials: US rare-earth mine and magnet plant', 'Last quarter revenue $147.7M (+176%); government price support, Apple and GM as customers.', 'Up ~24% in two days on China export-ban news; gives it back if the news fades.', 'Price support being cancelled or a US–China deal.', 'https://mpmaterials.com/news/mp-materials-reports-third-quarter-2026-results/'),
+# yarının işleri: bugün gelirleri küçük ya da hiç yok; tek hisse en çok %2, toplam en çok %10 (TAVAN_YARIN)
+'INFQ': ('yarin', 2, '9.09', '2.1', 'nakit', 'Infleqtion: kuantum sensör, saat ve bilgisayar',
+  'Kuantum sensörleri bugün satılıyor: 9 ayda gelir 32,6 milyon $ (+%57); kasada 560 milyon $, borç yok.', 'Son çeyrek gelir (9,1 milyon $) beklentinin altında, 34,5 milyon $ faaliyet zararı var; fiyatı satışın ~47 katı.', 'Gelirin 2026’daki en az 45,1 milyon $ hedefinin altında kalması ya da 100 kübit hedefinin ertelenmesi.',
+  'Infleqtion: quantum sensors, clocks and computers', 'Quantum sensors sell today: 9-month revenue $32.6M (+57%); $560M cash, no debt.', 'Last quarter revenue ($9.1M) missed estimates, with a $34.5M operating loss; priced at ~47x sales.', 'Revenue below its 2026 target of at least $45.1M, or a delay to the 100-qubit goal.', 'https://www.sec.gov/Archives/edgar/data/0002007825/000162828026074184/infq-20260930xex991.htm'),
+'XE': ('yarin', 2, '10.05', '4.1', 'nakit', 'X-Energy: yeni nesil küçük nükleer reaktör ve yakıtı',
+  'ABD’de Dow sahasındaki dört reaktör için inşaat izni 9 Kasım’da çıktı; Amazon ortağı, elinde ~1,8 milyar $ var.', 'Çalışan reaktörü yok; son 4 çeyrekte ~490 milyon $ nakit yaktı ve işletme izni ayrıca gerekiyor.', 'İşletme izninin ya da yakıt fabrikasının belirgin biçimde ertelenmesi.',
+  'X-Energy: next-generation small nuclear reactors and fuel', 'US construction permit for four reactors at a Dow site came on Nov 9; Amazon is a partner, ~$1.8B in hand.', 'No working reactor; burned ~$490M over 4 quarters and still needs an operating license.', 'A clear delay to the operating license or the fuel plant.', 'https://www.sec.gov/Archives/edgar/data/0002088896/000119312526456659/xe-20260930.htm'),
+'FRVO': ('yarin', 2, '17.81', '5.3', 'nakit', 'Fervo: derin sondajla 7/24 jeotermal elektrik',
+  'İlk 33 MW 30 Eylül’de devreye girdi; 1.054 MW bağlayıcı anlaşma (~11,9 milyar $), alıcılardan biri Google.', 'Geliri henüz yok denecek kadar az; son 4 çeyrekte ~890 milyon $ yatırıp yaktı, yeni para gerekebilir.', 'Google sahasında ilk elektriğin 2028 ortasından sonraya kalması.',
+  'Fervo: round-the-clock geothermal power from deep drilling', 'First 33 MW went live on Sep 30; 1,054 MW in binding contracts (~$11.9B), Google among the buyers.', 'Almost no revenue yet; spent ~$890M over 4 quarters and may need new money.', 'First power at the Google site slipping past mid-2028.', 'https://www.sec.gov/Archives/edgar/data/1853868/000162828026071911/exhibit991earningsrelease1.htm'),
+'BEAM': ('yarin', 2, '26.12', '2.7', 'nakit', 'Beam: genin tek harfini düzelten ilaçlar',
+  'Orak hücre ilacı için onay başvurusu yakın; karaciğer/akciğer hastalığında tek doz etkisini 18 aya kadar korudu; kasada 1,04 milyar $.', 'Onaylı ilacı yok, üç ayda ~134 milyon $ zarar; gen düzenlemede ciddi yan etki riski var.', 'Ciddi güvenlik sorunu ya da onay başvurusunun 2027 ortasından sonraya kalması.',
+  'Beam: drugs that fix a single letter of a gene', 'Approval filing for its sickle-cell drug is near; one dose held for up to 18 months in a liver/lung disease; $1.04B cash.', 'No approved drug, ~$134M quarterly loss; gene editing carries serious side-effect risk.', 'A serious safety problem, or the approval filing slipping past mid-2027.', 'https://www.sec.gov/Archives/edgar/data/0001745999/000119312526444454/beam-ex99_1.htm'),
+'LPTH': ('yarin', 1, '7.01', '0.5', 'nakit hisse', 'LightPath: germanyumsuz kızılötesi mercek ve kamera',
+  'Çin’in kısıtladığı germanyum yerine kendi camını kullanıyor; sipariş defteri rekor 132,9 milyon $, son çeyrek gelir +%38.', 'Çok küçük şirket; hisse sayısı bir yılda ~%57 arttı, tedarik gecikmesi geliri düşürdü.', 'Sipariş defterinin iki çeyrek üst üste küçülmesi ya da yeni büyük hisse satışı.',
+  'LightPath: germanium-free infrared lenses and cameras', 'Uses its own glass instead of China-restricted germanium; record $132.9M backlog, last quarter revenue +38%.', 'Very small; share count rose ~57% in a year, supply delays hurt revenue.', 'Backlog shrinking two quarters in a row or another large share sale.', 'https://www.tradingview.com/news/acceswire:c7aca5e43094b:0-lightpath-technologies-reports-fiscal-2027-first-quarter-financial-results/'),
+'HSAI': ('yarin', 1, '16.93', '2.6', '', 'Hesai: robotlar için lazer göz ve hareket parçası',
+  'Robot sensörü satışı +%51 (91.618 adet); yeni robot hareket modülü üç ayda iki katına yaklaştı (23.405 adet). Bölümün tek kârlı şirketi.', 'Çin şirketi ve Pentagon’un “Çin askeri şirketi” listesinde; son çeyrek net kâr %68 düştü.', 'ABD’nin ticari satışı da yasaklaması ya da robot modülü satışının düşmesi.',
+  'Hesai: laser eyes and motion parts for robots', 'Robot sensor sales +51% (91,618 units); its new robot motion module nearly doubled in three months (23,405 units). The only profitable company in this section.', 'A Chinese company on the Pentagon’s “Chinese military company” list; net profit fell 68% last quarter.', 'The US banning commercial sales too, or robot module sales falling.', 'https://www.sec.gov/Archives/edgar/data/0001861737/000110465926125142/tm2629463d1_ex99-1.htm'),
+}
+
+# Yarının işleri: ne gerçekleşmeli ve ne zaman belli olur (TR, EN). Tarihler şirketlerin kendi hedefleri.
+GEREK = {
+ 'INFQ': ('30 birlikte çalışan kübiti 100’e çıkarmalı: şirket hedefi 2028.', 'Must go from 30 working logical qubits to 100: company target 2028.'),
+ 'XE': ('Yakıt fabrikası: hedef 2028 ilk yarı. İlk reaktör: 2030’ların başı.', 'Fuel plant: target first half of 2028. First reactor: early 2030s.'),
+ 'FRVO': ('İki 33 MW’lık blok daha: hedef 1 Ocak 2027. Google sahasında ilk elektrik: 2028 ortası.', 'Two more 33 MW blocks: target Jan 1, 2027. First power at the Google site: mid-2028.'),
+ 'BEAM': ('Orak hücre başvurusu: en erken 2026 sonu. Diğer ilacın onay çalışmasında dozlama: 2027 ilk yarı.', 'Sickle-cell filing: year-end 2026 at the earliest. Dosing in the other drug’s pivotal trial: first half of 2027.'),
+ 'LPTH': ('Defterdeki 110,8 milyon $’lık siparişi Eylül 2027’ye kadar teslim etmeli.', 'Must deliver $110.8M of its backlog by September 2027.'),
+ 'HSAI': ('Robot modülü satışı artmaya devam etmeli (her çeyrek açıklanır). Pentagon listesi kararının tarihi belli değil.', 'Robot module sales must keep rising (reported quarterly). No date for the Pentagon list decision.'),
 }
 
 RISK = dict(ark='-80.9', ark_tarih='2021-02-12 → 2022-12-28')   # ARKK (benzer tarz fon) en büyük düşüş, Yahoo düzeltilmiş kapanış
@@ -113,8 +138,11 @@ def denetle():
     if sum(Decimal(v[1]) for v in H.values()) != Decimal(100): raise ValueError('agresif_pf: ağırlık toplamı 100 değil')
     for t, v in H.items():
         if len(v) != 14 or v[0] not in SEKTOR: raise ValueError(f'agresif_pf: {t} kaydı bozuk')
-        if Decimal(v[1]) > (TAVAN_BIYO if v[0] == 'biyo' else TAVAN) or Decimal(v[1]) <= 0: raise ValueError(f'agresif_pf: {t} tavanı aşıyor')
+        if Decimal(v[1]) > {'biyo': TAVAN_BIYO, 'yarin': TAVAN_YARIN}.get(v[0], TAVAN) or Decimal(v[1]) <= 0: raise ValueError(f'agresif_pf: {t} tavanı aşıyor')
         if Decimal(v[2]) <= 0 or not set(v[4].split()) <= {'nakit', 'borc', 'hisse'}: raise ValueError(f'agresif_pf: {t} fiyat/bayrak hatalı')
+
+    if sum(Decimal(v[1]) for v in H.values() if v[0] == 'yarin') > TAVAN_YARIN_TOPLAM: raise ValueError('agresif_pf: yarının işleri toplam tavanı aşıyor')
+    if set(GEREK) != {t for t, v in H.items() if v[0] == 'yarin'}: raise ValueError('agresif_pf: GEREK listesi uymuyor')
 
 
 def senaryo():
@@ -184,7 +212,8 @@ def export(R, D=None, CUT=None, tema=()):
         r = (R or {}).get(t)
         out.append(dict(t=t, s=s, w=w, ref=float(Decimal(px)), close=float(_kapanis(r, px)), eski=not r, mc=mc, bayrak=by.split(), et=E.get(t),
                         boz=dict(zip(('gun', 'tr', 'en'), BOZULAN[t])) if t in BOZULAN else None,
-                        ad=ad, tez=tez, risk=risk, bozan=boz, ad_en=ad_e, tez_en=tez_e, risk_en=risk_e, bozan_en=boz_e, src=src))
+                        ad=ad, tez=tez, risk=risk, bozan=boz, ad_en=ad_e, tez_en=tez_e, risk_en=risk_e, bozan_en=boz_e, src=src,
+                        gerek=GEREK.get(t, ('', ''))[0], gerek_en=GEREK.get(t, ('', ''))[1]))
     return dict(asof=ASOF, uye=out, sektor=[dict(k=k, ad=v[0], ad_en=v[1], ned=v[2], ned_en=v[3]) for k, v in SEKTOR.items()], senaryo=senaryo(), risk=RISK, tema={t: E.get(t) for t in tema})
 
 

@@ -107,7 +107,7 @@ index 92119cf4..3d380cb7 100644
  self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^pf-(v\d+|data)$/.test(x)&&x!==C&&x!==DC).map(async x=>{try{const c=await caches.open(x),r=await c.keys();if(r.some(q=>q.url.startsWith(self.registration.scope)))await caches.delete(x)}catch(e){}}))));self.clients.claim()});
  const put=(name,req,res)=>{if(res&&res.ok){const cp=res.clone();caches.open(name).then(c=>c.put(req,cp)).catch(()=>{})}return res};
 diff --git a/engine/alerts.py b/engine/alerts.py
-index 541c4f38..9d617e17 100644
+index 541c4f38..731fbaf0 100644
 --- a/engine/alerts.py
 +++ b/engine/alerts.py
 @@ -108,7 +108,7 @@ def main():
@@ -133,7 +133,7 @@ index 541c4f38..9d617e17 100644
 +        return 0
 +    A = _json(os.environ['SUMMARY_URL']).get('agresif_pf') or {}; U = A.get('uye') or []
 +    U = U + [dict(t=t, et=e) for t, e in (A.get('tema') or {}).items() if t not in {m.get('t') for m in U}]   # Portföy sekmesi: Agresif + Tema
-+    elde = {p.get('t') for p in cfg.get('pos') or [] if p.get('side') != 'SHORT'}   # elindeki hisse TUT: alım uyarısı gitmez
++    elde = {p.get('t') for p in cfg.get('pos') or [] if p.get('side') != 'SHORT' and p.get('kind') not in ('gunluk', 'haftalik', 'aylik')}   # uzun vadeli elindeki hisse TUT: alım uyarısı gitmez
 +    seen = st.setdefault('agr', {}); today = dt.date.today()
 +    for k in [k for k, v in seen.items() if (today - dt.date.fromisoformat(v)).days > AG_TEKRAR_GUN]:
 +        del seen[k]
