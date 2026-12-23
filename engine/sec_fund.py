@@ -176,7 +176,7 @@ def get(t):
     wd=quarterly(_facts(g,['WeightedAverageNumberOfDilutedSharesOutstanding'],'shares'),derive=False)
     if wd:
         w=wd[max(wd)]
-        if pd.isna(sh) or sh<0.5*w or sh>2*w: sh=w; sh_t=max(wd)   # dei eksik/tek sınıf ise seyreltilmiş ortalama
+        if pd.isna(sh) or sh<0.5*w or sh>2*w or (sh_t and (D(max(wd))-D(sh_t)).days>400): sh=w; sh_t=max(wd)   # dei eksik/tek sınıf/yıllardır güncellenmemiş (CMCSA 2009, ATRO 2023) ise seyreltilmiş ortalama
     # bilanço kalemleri: yalnız en güncel bilanço tarihine yakın (≤400 gün) değerler; şirketin bıraktığı kalemin eski değeri toplanmaz
     bs=[f['end'] for n in ('StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','Equity','Assets') for f in _facts(g,[n]) if 'start' not in f]
     ref=max(bs) if bs else None
@@ -222,7 +222,7 @@ def bolunmeler(T):
         for t in part:
             try:
                 s_=(x[t] if len(part)>1 else x)['Stock Splits'].dropna(); s_=s_[s_>0]
-                out[t]=[(str(g.date()),float(v)) for g,v in s_.items() if v!=1.0]
+                out[t]=[(str(g.date()),float(v)) for g,v in s_.items() if v>=1.5 or v<=2/3]   # gerçek bölünme / birleştirme; Yahoo yan şirket ayrılmasını küçük oranlı 'bölünme' yazabiliyor (CMCSA 1,067)
             except Exception: pass
     return out
 def bolunme_uygula(F):
