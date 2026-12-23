@@ -36,3 +36,7 @@ Getiri kolundan ayrı. Her çeyrek sonunda bayraklı ve bayraksız hisselerin so
 
 ## Bugünkü listeler
 origin/main'deki Haftalık öneriler (`uzun_otuz.SECIM`) ve Ana liste (`longterm.json`), bugüne kadar dosyalanan bilançolarla. PEG'siz ve PEG'li puan, bayraklar; finans kurumu, zarar eden ve verisi olmayan ayrı yazılır.
+
+## Sonuçlara bakmadan eklenen iki netleştirme (23 Aralık, veri kontrolünde)
+- Hisse sayısı 3 yılda 10 kattan çok değişmiş görünüyorsa (dosyada bin/adet birimi karışmış, ör. GRMN) bilinmiyor sayılır.
+- PEG'deki piyasa değeri, bilanço dosyalandıktan sonraki bölünmelerle düzeltilir (SITM gibi).

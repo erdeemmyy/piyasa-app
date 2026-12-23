@@ -16,3 +16,8 @@
 ## Diğer kollara notlar
 - **Motor ABD (sec_fund.py, dokunulmadı):** (1) Hisse bölünmesinden sonraki ilk bilançoya kadar `shares` eski kalıyor: SITM 22 Ara'da 14,8 yerine 4,9 milyar $. Düzeltme: hisse sayısının `filed` gününden sonraki bölünmelerin çarpımıyla çarp. (2) `instant()` yaş denetimi yapmıyor, bırakılmış borç etiketinin eski değeri toplanıyor (doğrulanan: INCY). 23 Ara düzeltme: HHH, CRWV, IONS, TMUS örnekleri geri çekildi; kalemi atmak borcu 0 yapıyor (CVS, RTX, KO...), çözüm güncel etiketi eklemek (Motor ABD, kol/motor-abd). Bizim borçlu satırlar `borc_kontrol.py` ile yeniden koşuldu, sonuç aynı.
 - **Uzun vade:** haftalık listelerin ileri ölçümü `elle.py`; her hafta yeni SECIM sürümü `SURUM` listesine eklenmeli.
+
+## Rehber puanı (23 Ara, erdem'in ROIC/nakit/borç/PEG rehberi)
+- Kod ve rapor `engine/sinama_uzun/rehber/` (RAPOR.md, ön kayıt b95a057). Yalnız sınama; kural, liste, yayın değişmedi.
+- Rehber puanı, karışım ve bayrak elemesi geçmedi. Bayrak uyarı olarak ölçütü geçti (büyük düşüş 2,3 ve 1,6 kat).
+- Bekleyen: erdem'in kararı (kırmızı bayrak uyarısı ekranı; iki ayrı liste izlensin mi), ChatGPT denetimi.
