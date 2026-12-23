@@ -41,6 +41,9 @@ Ham fark ön kayıttaki balina ölçütünü birçok aralıkta geçiyor. Ama ayn
 ## Dönemler
 - 2000-2009'da aşağı %4-7 boşluk 5 günde SPY'den +0,5 puan (t 3,0), %7-10 +1,2 puan (t 2,9) kazandırıyordu. 2010 sonrasında bu yok (−0,3 ve −0,2). Eski yıllarda batan şirketlerin çoğunun fiyatı eksik, sayı iyimser olabilir.
 
+## Önceki bulguyla fark
+18 Aralık'taki formasyon sınamasında "yeni yukarı boşluk" 20 günde +0,7..+1,1 puan görünüyordu. Burada yukarı boşlukta açılışta alıp 20 gün tutmanın SPY'den fazlası −0,3 ile +0,1 puan arasında. Tanım, havuz (bugün yaşayan hisseler / o günkü üyeler) ve kıyas farklı; farkın hangisinden geldiği ayrıca ölçülmedi. Canlı kuralda boşluk zaten yok.
+
 ## Kendi fikirlerim (ölçüte girmez)
 1. **Piyasa boşluğu / hisseye özel:** büyük boşluklar SPY de boşluk yaptığında daha çok doluyor (yukarı %7-10: 40'a karşı 22), ama aynası da aynı artıyor; kazanç yok.
 2. **Tam / kısmi boşluk:** önceki günün aralığı içinde kalan boşluk daha çok doluyor (yukarı %4-7: 65'e karşı 40). Tek dikkat çeken: aşağı %7-10 kısmi boşluk +%2,2 (t 3,6), yalnız 131 olay ve onlarca hücreden biri; kanıt değil.
