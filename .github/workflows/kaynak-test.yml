@@ -1,0 +1,21 @@
+name: kaynak-test
+on:
+  push:
+    branches: [kol/koordinator]
+    paths: ['.github/workflows/kaynak-test.yml']
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -s "https://erdeemmyy.github.io/piyasa-app/data/summary.json?t=$(date +%s)" -o s.json
+          python3 - <<'P'
+          import json
+          raw=open('s.json').read();S=json.loads(raw)
+          print(' A built',S.get('built'),'tutar20' in raw,'tutar_dusuk' in raw,'düşük işlem tutarı' in raw)
+          ag=((S.get('longterm') or {}).get('agresif') or {}).get('liste') or []
+          d={x.get('t'):x for x in ag}
+          print(' A agresif',len(ag),'TH' in d,'VST p',(d.get('VST') or {}).get('p'),'TH p',(d.get('TH') or {}).get('p'))
+          P
