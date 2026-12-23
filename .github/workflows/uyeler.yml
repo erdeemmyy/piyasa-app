@@ -23,8 +23,14 @@ jobs:
         env:
           PORTFOLIO: ${{ secrets.PORTFOLIO }}
         run: |
-          python engine/members.py
-          if [ -n "$(git status --porcelain docs/members.jsonl docs/owner.json)" ]; then
-            git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
-            git add docs/members.jsonl docs/owner.json && git commit -qm "Üye kayıtları" && (git pull -q --rebase && git push -q || true)
-          fi
+          git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+          # Her denemede main'in en son hâli üzerinde yeniden işle (yönetici aynı anda owner.json yazmış olabilir); yazılamazsa iş kırmızı biter.
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python engine/members.py
+            [ -z "$(git status --porcelain docs/members.jsonl docs/owner.json)" ] && exit 0
+            git add docs/members.jsonl docs/owner.json && git commit -qm "Üye kayıtları"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i*5))
+          done
+          echo "::error::Üye kayıtları depoya yazılamadı"; exit 1

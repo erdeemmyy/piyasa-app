@@ -14,6 +14,65 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 249 · Doğru Bilanço (23 Ara 2026, yalnız motor)
+- SEC bilanço verisi düzeltmesi (Motor ABD 9e7508c..da87450e, yalnız sec_fund.py): bölünmeden sonra hisse sayısı doğru (SITM, SNDK), yıllardır güncellenmemiş hisse sayısı yerine seyreltilmiş ortalama (CMCSA, NKE, VICR), güncel borç/yatırım etiketleri (GM, SO, WMB), eski bilanço kalemi yalnız güncel alternatif yoksa düşer. CAPV 4: ilk gece bütün SEC kayıtları yenilenir. Ölçülen etki: 40 hissede temel puan 1 puandan fazla değişir.
+- Uzun vade günlük tarama 23 Ara: HOS (Hornbeck Offshore, küçük şirket) eklendi; AXTI tahmini Çin misilleme riskiyle düşürüldü (Uzun vade 9b73d82). Tahminler sınanmamış.
+- erdem "Yayınla" (23 Ara 16:45 TR); 248 likidite kuralı ve sınama işleri bu sürümde yok.
+
+## 248 · Hacimli Hisseler (22 Ara 2026, yalnız motor)
+- GERİ ALINDI (22 Ara 22:45 TR, erdem: "Hiçbir şey yayınlama hepsi beklesin ChatGPT'yi"): hiç devreye girmeden main'den çıkarıldı; kod kol/motor-abd'de, ChatGPT denetimi bekliyor.
+- ABD 2 haftalık, 2 aylık ve Riskli: son 20 seans ortalama işlem tutarı (kapanış × hacim) günde 10 milyon $ altındaki hisse/ETF AL almaz, İZLEME'de nedeniyle görünür. Açık AL kayıtları etkilenmez; bekleyen kayıt düşük tutarla tetiklenirse AL verilmez, kayıt kapanır. Sınama 43 (2010-2026, bizim havuz): 2 aylık %23,4→%21,7, 2 haftalık %14,9→%9,5 (erdem kararı, bedel bilinerek) (Motor ABD b5fb877).
+
+## 247 · Günlük Tarama 22 Ara (22 Ara 2026, yalnız motor)
+- Uzun vade Yüksek potansiyel: TH (Target Hospitality, küçük şirket) eklendi; VST tahmini Amazon nükleer anlaşmasıyla yenilendi (olasılık 0,60→0,70, başarı katı 2,2→2,0, referans 148,90 $). Tahminler sınanmamış (Uzun vade 233e983). Bir sonraki analizde görünür.
+
+## 246 · Dar Ekran (21 Ara 2026)
+- 360px ve altındaki telefonlarda alt menü etiketleri kesilmeden iki satıra iner; "2 hafta" rozeti tek satırda kalır (Tasarım 44f8e69, 245 bulguları).
+
+## 245 · Sığan Menü (21 Ara 2026)
+- Alt menü etiketleri 10px ve sıkı harf aralığıyla, 360px altındaki ekranlarda 9px; dar telefonda etiketler birbirine değmiyor, taşan yazı "…" ile kesiliyor (Tasarım 542878d, 244 bulgusu).
+
+## 244 · Yeni Görünüm (21 Ara 2026)
+- Stil K (erdem'in taslağı): koyu lacivert zemin, sıcak sarı vurgu, sade kartlar, sistem yazı tipi; alt menünün yeri/adı/simgesi aynı, hiçbir bilgi kalkmadı (Tasarım bb1252b).
+- Uzun vade > Portföy altında katlanır "Bu portföyü kur": en az para ve eldeki paraya göre hisse başına adet/tutar (kuruş bazlı tamsayı, aşağı yuvarlama; ABD'de kesirli adet seçeneği; kriptoda yok) (Tasarım 64419ed + Para planı 47115eb).
+
+## 243 · Tek Uzun Liste (21 Ara 2026)
+- Uzun vade (ABD/Genel): Ana liste ile Haftalık öneriler tek ekranda. Sekme adı "Haftalık öneriler 60"; üstte Portföy · Haftalık öneriler · Henüz yükselmemişler atlama çipleri, önce Portföy (eski Ana liste), sonra son değişiklikler, altta 60'lık liste (portföydekiler "portföy" etiketli). BIST/kripto değişmedi (Tasarım 05ee69f, erdem onayı).
+
+## 242 · Rastgele Kimlik (21 Ara 2026)
+- E-postadan türetilmiş eski üye kimlikleri, telefon kimliğinden türeyen kimliğe bir kez çevrilir (engine/uye_goc.py, uyeler.yml'in ilk çalışmasında; owner.json goc=1). Aynı telefon yeni kimliği kendisi hesaplayıp girer, kimse yeniden kayıt olmaz (Üyelik 80db9ad, erdem kararı #8).
+
+## 241 · Kendi Önbelleği (21 Ara 2026)
+- Yeni sürüme geçerken uygulama artık yalnız Key'in kendi servis çalışanı kaydını ve önbelleklerini siliyor (ad pf-vNNN/pf-data ve içinde Key adresi); aynı adresteki başka uygulamalara dokunmuyor (ChatGPT denetim #3, Tasarım dc30074 + Koordinatör sw.js). Testler: sw_kapsam, hardreload_kapsam.
+
+## 240 · Herkese Güncelleme
+- Uygulama açılışta ve 10 dakikadan uzun arka plandan dönünce sw.js'teki sürüm numarasına bakar; yeni sürüm varsa bir kez yenilenir (tekrar döngüsü yok). BIST/kripto özetinde sürüm bilgisi olmadığı ve iOS servis çalışanı geç güncellendiği için bazı telefonlar eski sürümde kalıyor, örneğin kullanım kılavuzunu görmüyordu. Servis çalışanı kurulumda dosyaları önbellekten değil sunucudan alır (Tasarım 1e50b8e).
+
+## 239 · Günlük Tarama 21 Ara
+- Uzun vade Yüksek potansiyel (agresif) listesine FEIM eklendi, "sınanmamış" etiketiyle (Uzun vade aaab7d1, günlük tarama). Motor değişikliği; bir sonraki analizle görünür.
+
+## 238 · Seviye Şeridi
+- Basit > Aldıklarım: portföy ve "Önerilerin durumu (takip)" kartlarında dört kutulu şerit: Giriş · Zarar kes · 1. hedef (görüldüyse ✓) · 2. hedef; TUT metni kısaldı (Tasarım e85dcb0).
+- Grafik çizimi: RSI pozitif uyumsuzluğu son dipten 1 mum sonra çizilir (TrendSpider gibi; önceden 2 mum); günlük, haftalık ve gün içi. Yalnız çizim, AL-SAT kuralına bağlı değil (Teknik analiz f036a37).
+
+## 237 · Önceden Kayıtlı Davet
+- Davet kaydı düzeltildi: ntfy.sh 16 Aralık'tan beri tarayıcıdan gelen kayıt isteklerini 403 ile reddediyordu, bu yüzden davetle kayıt "Kayıt iletilemedi" diyordu. Artık davetli, link oluşturulurken uygulama sahibinin telefonundan listeye önceden yazılır; linki 30 dakika içinde açan telefon ağa bir şey yazmadan, yalnız adını yazarak girer. Eski tür linkler "yeni davet linki iste" der.
+- Ayarlar > Üyeler'de isteğe bağlı "Kimi davet ediyorsun?" kutusu (ad sahibin anahtarıyla şifreli, yalnız sahip görür); members.py ntfy okuma hatasını loglar ; davet linki 30 dakika geçerli (erdem) (Üyelik 3526aa7, 2b15360; sınama geçti).
+
+## 236 · Doğru Hesap
+- Portföy hesapları tek ortak yoldan (BigInt tamsayı ölçek, yarım sıfırdan uzağa yuvarlama): canlı fiyat yoksa son kapanış ve "⚠ son kapanış · güncel değil", toplamda uyarı; fiyat hiç yoksa "Fiyat yok"; SHORT yüzdesi giriş tutarına göre (100→80 = +%20); eski zaman damgalı fiyat yazılmaz; bildirim hesapları (alerts.py) Decimal (Portföy 6e2369a, ChatGPT denetim #19).
+- Basit Aldıklarım ve takip kartları aynı hesabı kullanır (Tasarım c424d52).
+- Dip/tepe kartı gerçek ağırlığı yazar ("%60 yatırımda"); "Tam pozisyon" yalnız %100'de; kartta bugünkü durum ve nedeni, kuralın tamamı Ayrıntı'da. Motor etiketi ağırlıktan üretir, ağırlık değişmedi (Algoritma d983000).
+
+## 235 · Sessiz Kapı
+- Üyelik kapısı açıkken (giriş yapılmamışken) kırılım ve hedefte devam bildirimleri ve baloncukları gösterilmez; giriş yapılınca normal çalışır. Baloncuk satır satır gösterilir, uzun listede en çok 3 satır, tamamı Bildirimler'de (Portföy f8ef87b).
+- Davet ekranındaki "Bu daveti bırak" linki uygulamanın vurgu renginde, okunur (Üyelik 5c52506).
+- Takip: AL ve "bugün tetiklendi" bildirimi yalnız tetiğin ilk görüldüğü analiz gününde; hafta sonu ve tatilde yeni mum gelmeden AL tekrarlanmaz, ertesi analizde TUT (ABD, BIST, kripto; Motor ABD fff488d).
+
+## 234 · Güvenli Davet
+- Davet ekranı: eski davetle gelen "Bu daveti bırak" ile çıkabilir; kod kutusuna davet linkinin tamamı yapıştırılabilir; kayıt ya da kod bildirimi iletilemezse "Hoş geldin" denmez, bağlantı hatası yazar ve tekrar denemede aynı kimlik kullanılır (kod iki kez harcanmaz); bağlantı kesintisinde "geçersiz" yerine bağlantı hatası; yönetici davet listesinde "Kopyala" düğmesi.
+- Üye kayıtları iş akışı (uyeler.yml) main'in en son hâli üzerinde 3 kez dener, yazamazsa kırmızı biter (Üyelik bff8f00; 14 durumluk sınama geçti).
+
 ## 233 · Pozisyon Kuralı
 - Dip/tepe kartı motor bayraklarıyla çalışır: motor önceki 60 işlem gününde pozisyonun azaltılıp azaltılmadığını ve bugün artırılıp artırılmadığını yazar; etkin uyarı yoksa kart "Tam pozisyon" der (Algoritma 8f93c6f; ağırlık ve kural değişmedi).
 - Hisse sayfası Temel sekmesinde "Satış büyümesi hızlanıyor" satırı: son çeyrek ve önceki çeyrek gelir büyümesi; bilgi, AL değil, sınamada üstünlük yok (Uzun vade 68ba2ba, engine/uzun_radar.py).
