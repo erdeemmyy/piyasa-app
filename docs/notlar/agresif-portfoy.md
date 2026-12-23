@@ -19,7 +19,7 @@
 
 ## Şirket incelemesi (erdem, 24 Ara 00:21 TR: "yaptığı işleri oku, ne kadar satıyor, birden fazla müşterisi var mı, haberleri oku")
 - 46 şirket SEC 10-Q/10-K, şirket duyurusu ve son 3 ayın haberiyle okundu. `INCELE`: seviye (3 güçlü, 2 orta, 1 zayıf) + müşteri satırı, ekranda görünür. Zayıf yalnız "Yarının işleri"nde ve en çok %1; `denetle()` zorlar.
-- Çıkan: SYM (gelirin %87'si Walmart), ABCL (satışı yok, ürün 2030'lara doğru), UUUU (zarar büyüyor, VAC alımı için para ve yeni hisse gerek). Giren: MU 5, POWL 4, GKOS 3, TER 3, OUST 2.
+- Çıkan: SYM (gelirin %87'si Walmart), ABCL (ürün satışı yok, bir ilacını 1. fazdan sonra bıraktı, son aşama 2027'de başlıyor), UUUU (zarar büyüyor, VAC alımı için para ve yeni hisse gerek). Giren: MU 5, POWL 4, GKOS 3, TER 3, OUST 2.
 - Pay değişen: FPS 4→5, DCTH 2→3; SNDK CRDO ONTO 4→3, NBIS SEI CAI 3→2, RKLB 5→4, KTOS HAWK 4→3; LPTH HSAI 1→2, INFQ XE BEAM 2→1.
 - HATA DÜZELTİLDİ: "Walmart dışı sipariş defteri 22,3 milyar $" yanlıştı. 10-K: defterin ~%47'si Walmart, 11,5 milyar $'ı kendi ortak girişimi. Aynı yanlış `engine/key_pf.py` 103-105 ve `key_pf_en.py` 56'da (Tema portföyü) duruyor; dosya sahibi Uzun vade düzeltmeli.
 - Teyit edilemeyen: ONTO müşteri payları, S'nin en büyük bayisi, SEI'nin 3. çeyrek müşteri payı, CAI'nin 5 Kasım düşüşünün nedeni.
