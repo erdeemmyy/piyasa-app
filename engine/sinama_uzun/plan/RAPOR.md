@@ -230,3 +230,6 @@ Stop ve hedefi kaldırma adayı çoklu deneme düzeltmesini geçmiyor (bizim lis
 - Karar kapanışta, stop günlük kapanışla. Boştaki nakde faiz yok.
 - p ve aralıklar 6 aylık bloklarla yeniden örneklemeden (4.000 tekrar).
 - Kod: `engine/sinama_uzun/plan/`. Tüm varyantlar: `sonuc/sonuc_biz.csv`, `sonuc/sonuc_sp.csv`. Dondurulmuş veri: `/mnt/project-files/uzun-vade/plan/veri/`.
+
+## Düzeltme (23 Aralık, kâr zinciri sınamasında bulundu)
+`motor.py`, liste 10-20 hisseyken nakit kalmadığında yeni giren hisseye para vermiyordu. Düzeltilince A tabanı bizim listede 18,9 → 18,8 (−31), S&P üyelerinde 9,2 → 9,3 (−27); B tabanı değişmedi. Varyantlar yeniden koşulmadı; bu rapordaki sayılar eski motorundur.

@@ -21,3 +21,8 @@
 - Kod ve rapor `engine/sinama_uzun/rehber/` (RAPOR.md, ön kayıt b95a057). Yalnız sınama; kural, liste, yayın değişmedi.
 - Rehber puanı, karışım ve bayrak elemesi geçmedi. Bayrak uyarı olarak ölçütü geçti (büyük düşüş 2,3 ve 1,6 kat).
 - Bekleyen: erdem'in kararı (kırmızı bayrak uyarısı ekranı; iki ayrı liste izlensin mi), ChatGPT denetimi.
+
+## Kâr zinciri sınaması (23 Aralık)
+- `engine/sinama_uzun/zincir/RAPOR.md`. Ölçütü tam geçen düzen yok; sınırda: kâr çekirdeğe (b), zincir + agresif ≤ %15 (e). 50/30/20 (f) e'ye çok yakın, düşüşte 0,7 puanla kaçırdı. Sınırsız zincirde para agresifte toplanıyor (−%39, yarı başlangıçta −%55).
+- Agresif sepet vekildir. Uygulama değişmedi.
+- `plan/motor.py` küçük hata: para almayan yeni üye; taban etkisi ±0,1 puan.
