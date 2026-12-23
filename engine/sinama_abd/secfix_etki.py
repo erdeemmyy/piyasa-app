@@ -3,7 +3,7 @@ Uzun vade kolu bulgusu (rapor /mnt/project-files/uzun-vade/plan/rapor.md madde 2
 (SITM piyasa değeri 1/3), (b) şirketin yazmayı bıraktığı nakit/borç kaleminin yıllar önceki değeri toplanıyor (INCY, HHH).
 Yöntem: wl_fund.pkl'deki SEC kayıtları için companyfacts bir kez indirilir; eski kod (girdi/sec_fund_eski.py = main) ve yeni sec_fund.get aynı
 veriden hisse/nakit/borç üretir; yeni kayda bolunme_uygula uygulanır. Diğer alanlar (gelir, FCF ...) pkl'deki gibi kalır. Puanlar bugünkü son
-kapanışla: eski fscore (fs) ve fs2 (temel2: EV/Satış ve büyüme yüzdeliği, evren = pkl'deki tüm hisseler). Sonuç sonuc_secfix_etki.json + secfix_etki.csv.gz."""
+kapanışla (sec_fund da87450e: güncel borç etiketleri, gerçek bölünme oranı, bayat hisse sayısı yedeği): eski fscore (fs) ve fs2 (temel2: EV/Satış ve büyüme yüzdeliği, evren = pkl'deki tüm hisseler). Sonuç sonuc_secfix_etki.json + secfix_etki.csv.gz."""
 import os, sys, json, copy, pickle, time, warnings, concurrent.futures as cf; warnings.filterwarnings('ignore')
 import numpy as np, pandas as pd
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.dirname(HERE)); sys.path.insert(0,os.path.join(HERE,'girdi'))
