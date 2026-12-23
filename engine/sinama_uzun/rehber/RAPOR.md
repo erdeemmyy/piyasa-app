@@ -62,7 +62,7 @@ Bayrak: iki yıl üst üste eksi serbest nakit, net borç/FAVÖK > 4,5, ya da hi
 | Bayraksız | %3,8 | %2,8 | 19,8 / 14,8 |
 | Fark | 2,3 kat (t 3,9) | 1,6 kat (t 2,2) | |
 
-- Uyarı ölçütünü (iki grupta ≥ 1,5 kat, t ≥ 2) **geçti**. İki grupta da en güçlü tek işaret hisse sayısının artması.
+- Uyarı ölçütünü (iki grupta ≥ 1,5 kat, t ≥ 2) **geçti**. Üç bayraktan iki grupta da tek başına t ≥ 2 veren yalnız hisse sayısının artması (2,9 ve 2,1 kat).
 - Getiri tarafı bizim listede ters: bayraklılar ortalamada **daha çok** kazandırmış. Bunun bir kısmı yanıltıcı, çünkü batan bayraklı şirketler listede yok. Uyarı "sat" değil, "risk yüksek" demektir.
 
 ## Bugünkü listeler
