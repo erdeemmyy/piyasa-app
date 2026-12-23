@@ -38,7 +38,7 @@ CAP=['PaymentsToAcquirePropertyPlantAndEquipment','PaymentsToAcquireProductiveAs
 CAP_OG=['PaymentsToAcquireOilAndGasPropertyAndEquipment','PaymentsToAcquireOilAndGasProperty']
 CAP_DIGER=['PaymentsToAcquireOtherPropertyPlantAndEquipment']
 CAP_EK=['PaymentsToDevelopSoftware','PaymentsToAcquireOtherProductiveAssets']   # nakit akışında ayrı satır: PP&E'ye eklenir
-CAPV=3   # yatırım harcaması okuma sürümü: değişince önbellekteki SEC kayıtları yenilenir (refresh)
+CAPV=4   # kayıt okuma sürümü (3: yatırım harcaması; 4: hisse sayısı tarihi + eski bilanço kalemi düzeltmesi, Motor-ABD 22 Ara): değişince önbellekteki SEC kayıtları yenilenir (refresh)
 def _secilen(g,names,unit='USD'):
     """_facts'in seçeceği kavramın adı (en güncel kaydı olan)."""
     ad=None; bend=''
@@ -130,6 +130,15 @@ def instant(fs):
     fs=[f for f in fs if 'start' not in f]
     if not fs: return np.nan
     f=max(fs,key=lambda f:(f['end'],f['filed'])); return f['val']
+def instant_taze(fs,ref,gun=400):
+    """instant gibi; ama kalemin son değeri en güncel bilanço tarihinden (ref) `gun` günden eskiyse NaN. Şirket bir kalemi yazmayı bırakınca
+    yıllar önceki değerin toplanmasını önler (uzun vade kolu bulgusu 22 Ara: INCY, HHH). Sınır 400 gün: birçok şirket borç/yatırım kalemini yalnız
+    yıllık raporda verir (TMUS, CVS, ABBV ...); 100 günlük sınır bu borçları sıfırlıyordu (secfix_etki 1. koşu, 102 hissede borç düştü)."""
+    fs=[f for f in fs if 'start' not in f]
+    if not fs: return np.nan
+    f=max(fs,key=lambda f:(f['end'],f['filed']))
+    if ref and (D(ref)-D(f['end'])).days>gun: return np.nan
+    return f['val']
 def get(t):
     c=CIK.get(t)
     if not c: return t,None
@@ -160,22 +169,32 @@ def get(t):
                          fcf=oc-cp if pd.notna(oc) and pd.notna(cp) else np.nan,capy=pd.isna(cp),fcf0=oc-(cp if pd.notna(cp) else 0) if pd.notna(oc) else np.nan,ebitda=o+dd if pd.notna(o) and pd.notna(dd) else np.nan))
     Q=pd.DataFrame(rows)
     shf=[f for f in _facts(dei,['EntityCommonStockSharesOutstanding'],'shares') if 'start' not in f]
-    sh=np.nan
+    sh=np.nan; sh_t=None
     if shf:   # çok sınıflı hisselerde aynı tarihteki tüm sınıfları topla
         le=max(f['end'] for f in shf); lf=max(f['filed'] for f in shf if f['end']==le)
-        sh=sum(f['val'] for f in shf if f['end']==le and f['filed']==lf)
+        sh=sum(f['val'] for f in shf if f['end']==le and f['filed']==lf); sh_t=le
     wd=quarterly(_facts(g,['WeightedAverageNumberOfDilutedSharesOutstanding'],'shares'),derive=False)
     if wd:
         w=wd[max(wd)]
-        if pd.isna(sh) or sh<0.5*w or sh>2*w: sh=w   # dei eksik/tek sınıf ise seyreltilmiş ortalama
-    cash=np.nansum([instant(_facts(g,['CashAndCashEquivalentsAtCarryingValue','CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents','CashAndCashEquivalents'])),instant(_facts(g,['ShortTermInvestments','MarketableSecuritiesCurrent','AvailableForSaleSecuritiesDebtSecuritiesCurrent']))])
-    debt=np.nansum([instant(_facts(g,['LongTermDebtNoncurrent','LongTermDebt'])),instant(_facts(g,['LongTermDebtCurrent','DebtCurrent']))])
+        if pd.isna(sh) or sh<0.5*w or sh>2*w or (sh_t and (D(max(wd))-D(sh_t)).days>400): sh=w; sh_t=max(wd)   # dei eksik/tek sınıf/yıllardır güncellenmemiş (CMCSA 2009, ATRO 2023) ise seyreltilmiş ortalama
+    # bilanço kalemleri: yalnız en güncel bilanço tarihine yakın (≤400 gün) değerler; şirketin bıraktığı kalemin eski değeri toplanmaz
+    bs=[f['end'] for n in ('StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','Equity','Assets') for f in _facts(g,[n]) if 'start' not in f]
+    ref=max(bs) if bs else None
+    # aday etiketler: _facts en güncel tarihli etiketi seçer; borcu "LongTermDebtAndCapitalLeaseObligations…" ile bildiren şirketler (RTX, KHC, CVS ...)
+    # eski listede yoktu, eski kod bu yüzden yıllar önceki etiketi topluyordu (secfix_etiket teşhisi, 23 Ara)
+    cash=np.nansum([instant_taze(_facts(g,['CashAndCashEquivalentsAtCarryingValue','CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents','CashAndCashEquivalents']),ref),
+                    instant_taze(_facts(g,['ShortTermInvestments','MarketableSecuritiesCurrent','AvailableForSaleSecuritiesDebtSecuritiesCurrent','DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent']),ref)])
+    d1=instant_taze(_facts(g,['LongTermDebtNoncurrent','LongTermDebt','LongTermDebtAndCapitalLeaseObligations']),ref)
+    d2=instant_taze(_facts(g,['LongTermDebtCurrent','DebtCurrent','LongTermDebtAndCapitalLeaseObligationsCurrent']),ref)
+    if pd.isna(d1) and pd.isna(d2):   # ayrık kalem yoksa güncel toplam borç etiketi (SMCI, SOFI ...)
+        d1=instant_taze(_facts(g,['LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities','DebtLongtermAndShorttermCombinedAmount','DebtInstrumentCarryingAmount']),ref)
+    debt=np.nansum([d1,d2])
     eq=instant(_facts(g,['StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','Equity']))
     s4=lambda col: Q[col].iloc[:4].sum() if len(Q)>=4 and Q[col].iloc[:4].notna().all() else np.nan
     try: Y=yearly(g)
     except Exception: Y=[]
     cap_eksik=bool(len(Q)<4 or Q.capy.iloc[:4].any()); fcf0=s4('fcf0'); Q=Q.drop(columns=['capy','fcf0'])   # fcf0 = eski yöntem (yatırım harcaması okunamazsa 0 sayılır)
-    return t,dict(t=t,src='SEC',capv=CAPV,cap_eksik=cap_eksik,fcf_ttm_isl=fcf0,sic=sub.get('sicDescription') or '',ad=sub.get('name') or '',Y=Y,Q=Q,shares=sh,cash=cash,debt=debt,equity=eq,rev_ttm=s4('rev'),ni_ttm=s4('ni'),fcf_ttm=s4('fcf'),ebitda_ttm=s4('ebitda'),eps_ttm=s4('eps'),last=ends[0])
+    return t,dict(t=t,src='SEC',capv=CAPV,cap_eksik=cap_eksik,fcf_ttm_isl=fcf0,sic=sub.get('sicDescription') or '',ad=sub.get('name') or '',Y=Y,Q=Q,shares=sh,shares_ham=sh,shares_t=sh_t,cash=cash,debt=debt,equity=eq,rev_ttm=s4('rev'),ni_ttm=s4('ni'),fcf_ttm=s4('fcf'),ebitda_ttm=s4('ebitda'),eps_ttm=s4('eps'),last=ends[0])
 def refresh(T,old,maxage=100,force=False):
     """yalnız eski (son çeyrek sonu > maxage gün) veya SEC dışı kayıtları yeniler"""
     today=date.today(); todo=[]
@@ -189,6 +208,35 @@ def refresh(T,old,maxage=100,force=False):
     with cf.ThreadPoolExecutor(5) as ex:
         for t,v in ex.map(job,todo):
             if v and 'Q' in v and not v['Q'].empty: out[t]=v
+    bolunme_uygula({**{t:old[t] for t in T if t in old}, **out})
     return out,len(todo)
+def bolunmeler(T):
+    """Yahoo'dan son 2 yılın hisse bölünmeleri: {t: [(tarih 'YYYY-MM-DD', oran), ...]}. Hata olursa o hisse boş (düzeltme yapılmaz)."""
+    out={}
+    try: import yfinance as yf
+    except Exception: return out
+    for i in range(0,len(T),50):
+        part=T[i:i+50]
+        try: x=yf.download(part,period='2y',interval='1d',auto_adjust=False,actions=True,group_by='ticker',progress=False,threads=True)
+        except Exception as e: print('bölünme indirilemedi',type(e).__name__); continue
+        for t in part:
+            try:
+                s_=(x[t] if len(part)>1 else x)['Stock Splits'].dropna(); s_=s_[s_>0]
+                out[t]=[(str(g.date()),float(v)) for g,v in s_.items() if v>=1.5 or v<=2/3]   # gerçek bölünme / birleştirme; Yahoo yan şirket ayrılmasını küçük oranlı 'bölünme' yazabiliyor (CMCSA 1,067)
+            except Exception: pass
+    return out
+def bolunme_uygula(F):
+    """Hisse sayısını, sayının tarihinden (shares_t) SONRAKİ bölünmelerle çarpar (uzun vade kolu bulgusu 22 Ara: SITM 3'e bölündükten sonra
+    ilk bilançoya kadar eski sayı kalıyordu, piyasa değeri 1/3 okunuyordu). Her çalışmada shares_ham'dan yeniden hesaplanır (iki kez uygulanmaz)."""
+    T=[t for t,v in F.items() if v and v.get('src')=='SEC' and v.get('shares_t') and pd.notna(v.get('shares_ham',np.nan))]
+    if not T: return 0
+    B=bolunmeler(T); n=0
+    for t in T:
+        v=F[t]; m=1.0
+        for g,r in B.get(t,[]):
+            if g>v['shares_t']: m*=r
+        v['shares']=v['shares_ham']*m; v['bolunme_carpan']=m; n+=m!=1.0
+    if n: print('bölünme düzeltmesi:',n,'hisse')
+    return n
 if __name__=='__main__':
     t=sys.argv[1] if len(sys.argv)>1 else 'AAPL'; r=get(t)[1]; print({k:v for k,v in r.items() if k!='Q'}); print(r['Q'])
