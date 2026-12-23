@@ -1,0 +1,607 @@
+{
+ "spy": {
+  "ana": [
+   13.6,
+   -33.7
+  ],
+  "eski": [
+   6.0,
+   -55.2
+  ]
+ },
+ "esit": {
+  "ana": [
+   13.5,
+   -40.0
+  ],
+  "eski": [
+   12.9,
+   -55.6
+  ]
+ },
+ "strateji": {
+  "A": {
+   "kapisiz": {
+    "ana": [
+     -1.7,
+     -49.9
+    ],
+    "eski": [
+     -1.7,
+     -41.6
+    ],
+    "t_spy": -5.88
+   },
+   "kapili": {
+    "ana": [
+     0.1,
+     -24.7
+    ],
+    "eski": [
+     -1.2,
+     -22.6
+    ],
+    "t_spy": -4.88
+   },
+   "kapisiz_2x": {
+    "ana": [
+     -6.8,
+     -73.7
+    ],
+    "eski": [
+     -5.7,
+     -60.9
+    ],
+    "t_spy": -7.72
+   },
+   "kapili_2x": {
+    "ana": [
+     -1.8,
+     -34.4
+    ],
+    "eski": [
+     -2.4,
+     -33.0
+    ],
+    "t_spy": -5.43
+   },
+   "tut10_kapisiz": {
+    "ana": [
+     2.2,
+     -23.2
+    ],
+    "eski": [
+     0.8,
+     -22.7
+    ]
+   },
+   "tut10_kapili": {
+    "ana": [
+     1.3,
+     -9.8
+    ],
+    "eski": [
+     -0.2,
+     -11.3
+    ]
+   },
+   "kaydirma": {
+    "medyan": -0.6,
+    "iyi": 158,
+    "n": 200
+   },
+   "rastgele": {
+    "medyan": 0.1,
+    "kapisiz_iyi": 7,
+    "n": 100
+   },
+   "olay_5g": {
+    "ana": {
+     "hisse_gun": 19050,
+     "ham_yuzde": 0.208,
+     "esitten_fark": 0.033,
+     "t_fark": 1.13,
+     "acik": 0.273,
+     "kapali": 0.174,
+     "t_acik_kapali": 0.21,
+     "fark_acik": 0.05,
+     "fark_kapali": 0.024,
+     "t_fark_acik_kapali": -1.08,
+     "durum": {
+      "QUIET": 0.285,
+      "VOL": 0.252,
+      "CHOP": 0.167
+     }
+    },
+    "eski": {
+     "hisse_gun": 8437,
+     "ham_yuzde": 0.153,
+     "esitten_fark": 0.003,
+     "t_fark": -0.22,
+     "acik": 0.059,
+     "kapali": 0.191,
+     "t_acik_kapali": 0.67,
+     "fark_acik": -0.026,
+     "fark_kapali": 0.015,
+     "t_fark_acik_kapali": 0.95,
+     "durum": {
+      "QUIET": -0.072,
+      "VOL": -0.089,
+      "CHOP": 0.265
+     }
+    }
+   }
+  },
+  "D": {
+   "kapisiz": {
+    "ana": [
+     4.5,
+     -25.5
+    ],
+    "eski": [
+     0.3,
+     -26.5
+    ],
+    "t_spy": -3.4
+   },
+   "kapili": {
+    "ana": [
+     2.2,
+     -13.5
+    ],
+    "eski": [
+     -0.4,
+     -23.3
+    ],
+    "t_spy": -4.08
+   },
+   "kapisiz_2x": {
+    "ana": [
+     0.3,
+     -28.9
+    ],
+    "eski": [
+     -1.0,
+     -31.8
+    ],
+    "t_spy": -4.91
+   },
+   "kapili_2x": {
+    "ana": [
+     1.6,
+     -13.9
+    ],
+    "eski": [
+     -0.7,
+     -24.6
+    ],
+    "t_spy": -4.31
+   },
+   "tut10_kapisiz": {
+    "ana": [
+     6.5,
+     -18.5
+    ],
+    "eski": [
+     1.4,
+     -29.3
+    ]
+   },
+   "tut10_kapili": {
+    "ana": [
+     2.0,
+     -13.4
+    ],
+    "eski": [
+     -0.6,
+     -24.5
+    ]
+   },
+   "kaydirma": {
+    "medyan": 0.6,
+    "iyi": 197,
+    "n": 200
+   },
+   "rastgele": {
+    "medyan": 0.1,
+    "kapisiz_iyi": 97,
+    "n": 100
+   },
+   "olay_5g": {
+    "ana": {
+     "hisse_gun": 13243,
+     "ham_yuzde": 0.401,
+     "esitten_fark": 0.133,
+     "t_fark": 1.11,
+     "acik": 0.929,
+     "kapali": 0.319,
+     "t_acik_kapali": 2.88,
+     "fark_acik": 0.303,
+     "fark_kapali": 0.106,
+     "t_fark_acik_kapali": 1.72,
+     "durum": {
+      "QUIET": 0.063,
+      "VOL": 0.929,
+      "CHOP": 0.421
+     }
+    },
+    "eski": {
+     "hisse_gun": 2905,
+     "ham_yuzde": 0.407,
+     "esitten_fark": 0.149,
+     "t_fark": 1.25,
+     "acik": 0.475,
+     "kapali": 0.386,
+     "t_acik_kapali": 1.67,
+     "fark_acik": 0.486,
+     "fark_kapali": 0.044,
+     "t_fark_acik_kapali": 1.79,
+     "durum": {
+      "QUIET": 0.063,
+      "VOL": 0.475,
+      "CHOP": 0.484
+     }
+    }
+   }
+  },
+  "B_sektor_yo3": {
+   "pencere": 5472,
+   "uygun": 11,
+   "islem": 38,
+   "ana": {
+    "islem": 3
+   },
+   "eski": {
+    "islem": 35,
+    "brut": -0.068,
+    "net": -0.268,
+    "t_net": -0.94,
+    "kazanan": 37,
+    "chop": [
+     21,
+     -0.248
+    ],
+    "diger": [
+     14,
+     -0.299
+    ],
+    "t_chop_diger": -0.17
+   },
+   "kapisiz": {
+    "ana": [
+     0.0,
+     -0.3
+    ],
+    "eski": [
+     -0.1,
+     -1.1
+    ]
+   },
+   "kapili": {
+    "ana": [
+     0.0,
+     -0.2
+    ],
+    "eski": [
+     -0.0,
+     -0.6
+    ]
+   },
+   "kapisiz_2x": {
+    "ana": [
+     0.0,
+     -0.3
+    ],
+    "eski": [
+     -0.1,
+     -1.7
+    ]
+   },
+   "kapili_2x": {
+    "ana": [
+     0.0,
+     -0.3
+    ],
+    "eski": [
+     -0.1,
+     -1.0
+    ]
+   },
+   "kaydirma": {
+    "medyan": 0.0,
+    "iyi": 0,
+    "n": 200
+   }
+  },
+  "B_sektor_yo10": {
+   "pencere": 5472,
+   "uygun": 292,
+   "islem": 841,
+   "ana": {
+    "islem": 430,
+    "brut": 0.048,
+    "net": -0.152,
+    "t_net": -3.2,
+    "kazanan": 43,
+    "chop": [
+     268,
+     -0.165
+    ],
+    "diger": [
+     162,
+     -0.131
+    ],
+    "t_chop_diger": 0.28
+   },
+   "eski": {
+    "islem": 411,
+    "brut": -0.068,
+    "net": -0.268,
+    "t_net": -1.11,
+    "kazanan": 39,
+    "chop": [
+     273,
+     -0.03
+    ],
+    "diger": [
+     138,
+     -0.737
+    ],
+    "t_chop_diger": 2.01
+   },
+   "kapisiz": {
+    "ana": [
+     -0.4,
+     -9.0
+    ],
+    "eski": [
+     -0.8,
+     -13.9
+    ]
+   },
+   "kapili": {
+    "ana": [
+     -0.3,
+     -5.9
+    ],
+    "eski": [
+     -0.1,
+     -4.7
+    ]
+   },
+   "kapisiz_2x": {
+    "ana": [
+     -0.9,
+     -15.5
+    ],
+    "eski": [
+     -1.4,
+     -20.0
+    ]
+   },
+   "kapili_2x": {
+    "ana": [
+     -0.6,
+     -10.2
+    ],
+    "eski": [
+     -0.4,
+     -9.1
+    ]
+   }
+  },
+  "B_kripto_yo3": {
+   "pencere": 628,
+   "uygun": 0,
+   "islem": 0,
+   "ana": {
+    "islem": 0
+   },
+   "kapisiz": {
+    "ana": [
+     0.0,
+     0.0
+    ]
+   },
+   "kapili": {
+    "ana": [
+     0.0,
+     0.0
+    ]
+   },
+   "kapisiz_2x": {
+    "ana": [
+     0.0,
+     0.0
+    ]
+   },
+   "kapili_2x": {
+    "ana": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "B_kripto_yo10": {
+   "pencere": 628,
+   "uygun": 38,
+   "islem": 65,
+   "ana": {
+    "islem": 65,
+    "brut": -0.092,
+    "net": -0.292,
+    "t_net": -0.45,
+    "kazanan": 42,
+    "chop": [
+     36,
+     0.485
+    ],
+    "diger": [
+     29,
+     -1.257
+    ],
+    "t_chop_diger": 0.88
+   },
+   "kapisiz": {
+    "ana": [
+     -0.2,
+     -4.1
+    ]
+   },
+   "kapili": {
+    "ana": [
+     0.1,
+     -1.6
+    ]
+   },
+   "kapisiz_2x": {
+    "ana": [
+     -0.3,
+     -4.8
+    ]
+   },
+   "kapili_2x": {
+    "ana": [
+     0.1,
+     -1.8
+    ]
+   }
+  }
+ },
+ "masa": {
+  "sabit": {
+   "ana": [
+    1.1,
+    -16.0
+   ],
+   "eski": [
+    -0.3,
+    -21.2
+   ],
+   "ort_agirlik": 1.05
+  },
+  "durum": {
+   "ana": [
+    -0.3,
+    -13.4
+   ],
+   "eski": [
+    -0.7,
+    -13.6
+   ],
+   "ort_agirlik": 0.38
+  },
+  "saglik": {
+   "ana": [
+    0.2,
+    -7.6
+   ],
+   "eski": [
+    -1.7,
+    -27.1
+   ],
+   "ort_agirlik": 0.21
+  },
+  "durum+saglik": {
+   "ana": [
+    -0.2,
+    -5.5
+   ],
+   "eski": [
+    -1.0,
+    -15.0
+   ],
+   "ort_agirlik": 0.03
+  }
+ },
+ "kapilar": {
+  "A": {
+   "pencere_arti": 45,
+   "iki_kat_maliyet": -6.8,
+   "en_yuksek_iliski": 0.61
+  },
+  "B_sektor": {
+   "pencere_arti": 1,
+   "iki_kat_maliyet": 0.0,
+   "en_yuksek_iliski": 0.01
+  },
+  "D": {
+   "pencere_arti": 57,
+   "iki_kat_maliyet": 0.3,
+   "en_yuksek_iliski": 0.46
+  },
+  "canli_2h": {
+   "pencere_arti": 56,
+   "iki_kat_maliyet": -1.5,
+   "en_yuksek_iliski": 0.72
+  },
+  "canli_2a": {
+   "pencere_arti": 59,
+   "iki_kat_maliyet": 5.8,
+   "en_yuksek_iliski": 0.72
+  },
+  "SPY": {
+   "pencere_arti": 79
+  },
+  "EŞİT": {
+   "pencere_arti": 74
+  },
+  "rastgele_100": {
+   "pencere70": 0,
+   "iki_kat_arti": 0.0,
+   "ikisi": 0,
+   "pencere_medyan": 55.0,
+   "pencere60": 17
+  }
+ },
+ "iliski": {
+  "A": {
+   "A": 1.0,
+   "B_sektor": 0.0,
+   "D": 0.4,
+   "canli_2h": 0.61,
+   "canli_2a": 0.5,
+   "SPY": 0.5
+  },
+  "B_sektor": {
+   "A": 0.0,
+   "B_sektor": 1.0,
+   "D": 0.01,
+   "canli_2h": -0.01,
+   "canli_2a": -0.01,
+   "SPY": -0.01
+  },
+  "D": {
+   "A": 0.4,
+   "B_sektor": 0.01,
+   "D": 1.0,
+   "canli_2h": 0.46,
+   "canli_2a": 0.41,
+   "SPY": 0.55
+  },
+  "canli_2h": {
+   "A": 0.61,
+   "B_sektor": -0.01,
+   "D": 0.46,
+   "canli_2h": 1.0,
+   "canli_2a": 0.72,
+   "SPY": 0.59
+  },
+  "canli_2a": {
+   "A": 0.5,
+   "B_sektor": -0.01,
+   "D": 0.41,
+   "canli_2h": 0.72,
+   "canli_2a": 1.0,
+   "SPY": 0.62
+  },
+  "SPY": {
+   "A": 0.5,
+   "B_sektor": -0.01,
+   "D": 0.55,
+   "canli_2h": 0.59,
+   "canli_2a": 0.62,
+   "SPY": 1.0
+  }
+ }
+}
