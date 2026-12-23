@@ -36,7 +36,7 @@ def saglik(T_):
 
 def kos(a):
     f, L, ad, k = a; T_ = G['T'][(f, L)]; X = G['X']; rf = RISK[L]; kw = {}
-    kap = {'G1': X.G1, 'G1K1': X.G1, 'G1K2': X.G1, 'G1_20': G['X20'].G1, 'G1_40': G['X40'].G1, 'G2': X.G1 & ~X.makro, 'G5': X.G1, 'K3': ~X.ters}.get(ad)
+    kap = {'G1': X.G1, 'G1K1': X.G1, 'G1K2': X.G1, 'G1K1_2x': X.G1, 'G1_20': G['X20'].G1, 'G1_40': G['X40'].G1, 'G2': X.G1 & ~X.makro, 'G5': X.G1, 'K3': ~X.ters}.get(ad)
     if kap is not None:
         if k: kap = kaydir(kap, k)
         T_ = T_[T_.gun.map(kap).fillna(False).astype(bool)]
@@ -50,8 +50,8 @@ def kos(a):
     if ad == 'G4_20': kw['kesici'] = 20
     if ad == 'G6': rf0 = rf; rf = lambda q: rf0(q) / 2
     if ad.startswith('sabit'): c = float(ad[5:]); T_ = T_.assign(olcek=c)
-    if ad in ('K1', 'K2', 'G1K1', 'G1K2'): kw['spyr'] = G['spyr']; kw['spyizin'] = None if ad in ('K1', 'G1K1') else X.sma200.shift(1).fillna(False).to_dict()
-    olc = []; cv, say = pf(T_, rf, G['kapan'], 0.004 if ad == 'canli_2x' else 0.002, G['irx'], G['gun'], G['ac'], olc=olc, **kw)
+    if ad in ('K1', 'K2', 'G1K1', 'G1K2', 'K1_2x', 'G1K1_2x'): kw['spyr'] = G['spyr']; kw['spyizin'] = None if not ad.endswith('K2') else X.sma200.shift(1).fillna(False).to_dict()
+    olc = []; cv, say = pf(T_, rf, G['kapan'], 0.004 if ad.endswith('_2x') else 0.002, G['irx'], G['gun'], G['ac'], olc=olc, gecis=0.001 if ad.endswith('_2x') else 0.0005, **kw)
     return a, cv, say, float(np.mean(olc)), len(T_)
 
 

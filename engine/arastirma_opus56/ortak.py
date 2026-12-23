@@ -47,11 +47,11 @@ def durumlar(D1, er_esik=0.30):
                              makro=ert.isin(olay), ters=ters, rvyuz=rv.rolling(60).apply(lambda x: (x <= x[-1]).mean() * 100, raw=True), sma200=C > C.rolling(200).mean()))
 
 
-def pf(T_, riskf, kapan, maliyet, irx, gunler, acfiyat=None, kesici=None, vkis=None, spyr=None, spyizin=None, olc=None):
+def pf(T_, riskf, kapan, maliyet, irx, gunler, acfiyat=None, kesici=None, vkis=None, spyr=None, spyizin=None, olc=None, gecis=0.0005):
     """portfoy_mtm.portfoy (açılış girişi, bono) ile aynı gün içi sıra. Ekler:
     T_['olcek']: işlem riski çarpanı. vkis: ertesi gün yarım boy günleri {tarih: bool}. kesici=(kilit seansı): hesap kaybı kuralları.
-    spyr: {tarih: SPY günlük getirisi}: boştaki nakit açılış alımlarından SONRA kalan tutarla SPY'de; geçişte tek yön %0,05. spyizin False ise bono."""
-    mh = dm(maliyet) / 2; cash = Dm(1); acik = []; curve = {}; eq_dun = Dm(1); eqh = []; kilit = 0; carp = Dm(1); GM = Dm('0.0005'); say = dict(kilit=0, sari=0, turuncu=0)
+    spyr: {tarih: SPY günlük getirisi}: boştaki nakit açılış alımlarından SONRA kalan tutarla SPY'de; geçişte tek yön `gecis`. spyizin False ise bono."""
+    mh = dm(maliyet) / 2; cash = Dm(1); acik = []; curve = {}; eq_dun = Dm(1); eqh = []; kilit = 0; carp = Dm(1); GM = dm(gecis); say = dict(kilit=0, sari=0, turuncu=0)
     T_ = T_.sort_values(['giris_t', 'sira']); recs = T_.to_dict('records'); j = 0; n = len(recs); spyde = False
     def sat(p, f, q):
         nonlocal cash
