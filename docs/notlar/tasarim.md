@@ -171,4 +171,4 @@ Eski ayrıntılar: `docs/notlar/arsiv/tasarim.md` (sürüm 65–87, ilk inceleme
 - Tema portföyü Uzun vade alt sekmelerinden çıktı. Yüksek potansiyel Uzun vade'de kaldı.
 - "Daha fazla" alt menüden kalktı: sol üstte ☰ (#menub) → soldan açılan liste (#pnl, pnlAc/pnlKapa): Para planı, Grafik ve çizim, Kılavuz, Haberler, Ayarlar. Basit görünümde Basit'in listesi (bsMoreIt). Dışına dokununca / sola kaydırınca / Esc / ✕ ile kapanır; kenardan açılmaz (iPhone geri hareketiyle çakışmaz). go('more') listeyi açar.
 - Agresif kol dalı (claude/project-thread-a6zz5b e4b7d21) bu dala birleştirildi; app.js + index.html kancaları burada. Kalan yama (sw.js, portfoy-araci.js, engine/*) Koordinatör'de: docs/notlar/agresif-portfoy-kanca.patch, --include ile app.js/index.html hariç uygulanır. tests/agresif_pf.cjs tam yamayla geçti.
-- Açık: Uzun vade içindeki "Portföy" bölümü (eski Ana liste) ile yeni Portföy sekmesi aynı adı taşıyor → Genel Müdür'e soruldu.
+- Uzun vade içindeki "Portföy" bölümü + "portföy" etiketi → "Ana liste"/"Main list" (Genel Müdür kararı, erdem eski onaylı ad); "Bu portföyü kur" → "Ana listeyi kur".
