@@ -14,6 +14,11 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 251 · Kâr Zinciri (23 Ara 2026)
+- Portföy sekmesi: kâr zinciri (trade kârı %50 Tema, %30 altın-gümüş, %20 Agresif; Agresif toplamın %20'sini geçince fazlası uzun vade/altına; uzun vade kârı içeride kalır; yüzdeler başlangıç önerisi, sınama sonucu ekranda) ve şirket incelemesiyle 33 hisselik Agresif liste (MU POWL GKOS TER OUST girdi, SYM ABCL UUUU çıktı) (Agresif portföy 7c89c0e; erdem "Olur").
+- BIST/kriptoda alt menüde Portföy düğmesi gizli; ☰ listesi başlığı "Menü" (Tasarım 5c1167c).
+- Tema portföyü SYM metni düzeltildi (10-K: 22,3 milyar $ sipariş defteri, gelirin %87'si Walmart) (909b272).
+
 ## 250 · Portföy Sekmesi (23 Ara 2026)
 - Alt menü: Özet · İşlemler · Uzun vade · Portföy (yeni: Agresif portföy + Tema portföyü; alım etiketleri, "Yarının işleri" bölümü, nakit ve tutar önerisi; yalnız ABD/Genel) · Varlıklarım (eski Portföy). "Daha fazla" yerine sol üstte ☰ ile soldan açılan liste (Para planı, Grafik ve çizim, Kılavuz, Haberler, Ayarlar). Uzun vade'deki "Portföy" bölümü "Ana liste" adını aldı. Portföy sekmesindeki etiket değişimi bildirim olarak gelir. Etiketler sınanmamış (Tasarım 8db6bf1 + Agresif portföy a73e379; erdem onayı 23 Ara).
 
