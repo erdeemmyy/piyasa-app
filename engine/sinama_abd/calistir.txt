@@ -1,2 +1,1 @@
-secim_u2.py
-risk_cikis_u2.py
+secfix_etki.py

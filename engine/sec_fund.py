@@ -130,9 +130,10 @@ def instant(fs):
     fs=[f for f in fs if 'start' not in f]
     if not fs: return np.nan
     f=max(fs,key=lambda f:(f['end'],f['filed'])); return f['val']
-def instant_taze(fs,ref,gun=100):
+def instant_taze(fs,ref,gun=400):
     """instant gibi; ama kalemin son değeri en güncel bilanço tarihinden (ref) `gun` günden eskiyse NaN. Şirket bir kalemi yazmayı bırakınca
-    yıllar önceki değerin toplanmasını önler (uzun vade kolu bulgusu 22 Ara: INCY, HHH)."""
+    yıllar önceki değerin toplanmasını önler (uzun vade kolu bulgusu 22 Ara: INCY, HHH). Sınır 400 gün: birçok şirket borç/yatırım kalemini yalnız
+    yıllık raporda verir (TMUS, CVS, ABBV ...); 100 günlük sınır bu borçları sıfırlıyordu (secfix_etki 1. koşu, 102 hissede borç düştü)."""
     fs=[f for f in fs if 'start' not in f]
     if not fs: return np.nan
     f=max(fs,key=lambda f:(f['end'],f['filed']))
@@ -176,7 +177,7 @@ def get(t):
     if wd:
         w=wd[max(wd)]
         if pd.isna(sh) or sh<0.5*w or sh>2*w: sh=w; sh_t=max(wd)   # dei eksik/tek sınıf ise seyreltilmiş ortalama
-    # bilanço kalemleri: yalnız en güncel bilanço tarihine yakın (≤100 gün) değerler; şirketin bıraktığı kalemin eski değeri toplanmaz
+    # bilanço kalemleri: yalnız en güncel bilanço tarihine yakın (≤400 gün) değerler; şirketin bıraktığı kalemin eski değeri toplanmaz
     bs=[f['end'] for n in ('StockholdersEquity','StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest','Equity','Assets') for f in _facts(g,[n]) if 'start' not in f]
     ref=max(bs) if bs else None
     cash=np.nansum([instant_taze(_facts(g,['CashAndCashEquivalentsAtCarryingValue','CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents','CashAndCashEquivalents']),ref),instant_taze(_facts(g,['ShortTermInvestments','MarketableSecuritiesCurrent','AvailableForSaleSecuritiesDebtSecuritiesCurrent']),ref)])
