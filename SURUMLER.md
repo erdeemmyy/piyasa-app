@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 252 · En Az Para Tablosu (23 Ara 2026)
+- Portföy sekmesi: Agresif listeye gen çalışmaları, fiziksel yapay zekâ ve uzaydan 7 küçük şirket eklendi (40 hisse). Agresif ve Tema için en az parayla hangi hisseden kaç adet/ne kadar alınır tablosu (tam ve kesirli adet; tutarlar + artan nakit = toplam, cent cent). Etiketler sınanmamış (Agresif portföy 914d840; erdem "Yayınlayabilirsin").
+
 ## 251 · Kâr Zinciri (23 Ara 2026)
 - Portföy sekmesi: kâr zinciri (trade kârı %50 Tema, %30 altın-gümüş, %20 Agresif; Agresif toplamın %20'sini geçince fazlası uzun vade/altına; uzun vade kârı içeride kalır; yüzdeler başlangıç önerisi, sınama sonucu ekranda) ve şirket incelemesiyle 33 hisselik Agresif liste (MU POWL GKOS TER OUST girdi, SYM ABCL UUUU çıktı) (Agresif portföy 7c89c0e; erdem "Olur").
 - BIST/kriptoda alt menüde Portföy düğmesi gizli; ☰ listesi başlığı "Menü" (Tasarım 5c1167c).
