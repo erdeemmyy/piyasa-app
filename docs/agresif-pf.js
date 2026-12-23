@@ -80,7 +80,7 @@ function satir(m){
 // Para tamsayı cent. Paylar uvDagit ile (half-even; artan cent en büyük paya), adet ve parça AŞAĞI yuvarlanır; şimdi + ayrılan + artan = girilen tutar.
 // Nakit uydurulmaz: BEKLE hisselerinin payı + KADEMELİ AL'ın kalan iki parçası + adetten artan. Para planı'ndaki ABD piyasa kuralı "Çık" ise şimdi alım yok, hepsi nakitte.
 const ORNEK=1000000,KAR=[['iki',L=>L('Yarı yarıya','Half and half')],['ag',L=>L('Yalnız Agresif','Aggressive only')],['tema',L=>L('Yalnız Tema','Theme only')]];
-const PST=()=>Object.assign({a:0,pb:'USD',kar:'iki',kes:null,ekle:false},store.get('agPara',{}));
+const PST=()=>Object.assign({a:0,u:0,top:0,pb:'USD',kar:'iki',kes:null,ekle:false},store.get('agPara',{}));
 const p2=c=>L('','$')+(c/100).toLocaleString(L('tr-TR','en-US'),{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2})+L(' $','');
 function agListe(kar){
   const A=S.agresif_pf,U=A.uye||[],TM=(S.claude_pf||{}).members||[],W={},yok=[];
@@ -100,9 +100,34 @@ function agEkle(N,kar,kes){
   const H=uvPara.bolustur(V+N,W),G={};let top=0;
   C.forEach(x=>{const e=agEt(x.t),g=Math.max(0,H[x.t]-D[x.t]),a=cik?0:e==='AL'?g:e==='KADEMELI'?uvPara.bolAs(g,3):0;if(a>0){G[x.t]=a;top+=a}});
   const P=top<=N?G:uvPara.bolustur(N,G),o={T:N,kes:kes!==false,cik,yok,V,K:[],simdi:0};
-  C.forEach(x=>{if(!P[x.t])return;let n=uvPara.bolAs(BigInt(P[x.t])*1000n,x.pxA);if(!o.kes)n-=n%1000;const s=uvPara.bolAs(BigInt(n)*BigInt(x.pxA),1000);if(s>0){o.simdi+=s;o.K.push({t:x.t,pxA:x.pxA,e:agEt(x.t),n,s,ay:0})}});
+  C.forEach(x=>{if(!P[x.t])return;let n=uvPara.bolAs(BigInt(P[x.t])*1000n,x.pxA);if(!o.kes)n-=n%1000;const s=uvPara.bolAs(BigInt(n)*BigInt(x.pxA),1000);if(s>=EMIR){o.simdi+=s;o.K.push({t:x.t,pxA:x.pxA,e:agEt(x.t),n,s,ay:0})}});
   o.nakit=N-o.simdi;return o}
 window.agEkle=agEkle;
+// ---------- kâr zinciri (erdem 23 Ara) ----------
+// Sıra ve yüzdeler erdem'in "Olur"u (23 Ara 23:38 TR); yüzdeler sınanmadı.
+// Oranlar ve yönler YALNIZ burada: her kaynağın toplamı 100. uzun = Tema portföyü, metal = altın+gümüş, ag = Agresif. Boş yön ({}) = o kâr satılmaz, yerinde kalır.
+// altin: metal payının altına giden yüzdesi. GLD/SLV 2006-2026, yıl başı eşitlenen: yalnız altın %8,2/−%46, 80/20 %7,9/−%51, 50/50 %7,0/−%59 (yıllık/en büyük düşüş).
+// sinir: Agresif, toplam paranın bu yüzdesini geçmez; ARKK gibi %81 düşse toplam en çok ~%16 kaybeder. Fazlası `tasma` oranıyla dağılır.
+const ZINCIR={trade:{uzun:50,metal:30,ag:20},uzun:{},altin:80,sinir:20,tasma:{uzun:50,metal:30}};
+window.agZincirAyar=ZINCIR;
+const yuzdeTam=o=>Object.values(o).reduce((a,x)=>a+x,0);
+// Agresif portföyün bugünkü değeri (cent). İki portföyde de olan hisse, ağırlıkları oranında bölünür.
+function agDeger(){
+  const wT={};((S.claude_pf||{}).members||[]).forEach(m=>wT[m.t]=Math.round(m.weight*10));let v=0;
+  ((S.agresif_pf||{}).uye||[]).forEach(m=>{const q=PF().filter(x=>x.t===m.t&&uzunMu(x)).reduce((a,x)=>a+Math.max(0,Math.round(Number(x.qty)*1000)||0),0),p=q?uvPara.fiyat(m.t,m.close):0;
+    if(q&&p){const d=uvPara.bolAs(BigInt(q)*BigInt(p),1000),w=Math.round(m.w*10);v+=wT[m.t]?uvPara.bolustur(d,{a:w,t:wT[m.t]}).a:d}});
+  return v}
+// P: trade kârı, U: satılmış uzun vade kârı, T: bütün birikim (cent). Çıkan tutarların toplamı P+U.
+function agZincir(P,U,T,Z=ZINCIR){
+  P=P>0?P:0;U=U>0&&yuzdeTam(Z.uzun)?U:0;const N=P+U,o={N,uzun:0,metal:0,ag:0,tasan:0};if(!N)return null;
+  for(const[kaynak,m]of[[Z.trade,P],[Z.uzun,U]])if(m){if(yuzdeTam(kaynak)!==100)throw new Error('ZINCIR toplamı 100 değil');const b=uvPara.bolustur(m,kaynak);Object.keys(b).forEach(k=>o[k]+=b[k])}
+  o.agVar=agDeger();o.top=Math.max(T>0?T:0,o.agVar)+N;
+  const yer=Math.max(0,uvPara.bolAs(o.top*Z.sinir,100)-o.agVar);
+  if(o.ag>yer){o.tasan=o.ag-yer;o.ag=yer;const b=uvPara.bolustur(o.tasan,Z.tasma);Object.keys(b).forEach(k=>o[k]+=b[k])}
+  // Sınırı zaten aşmışsa: aşan kısım satılıp aynı oranla uzun vade ve metale geçer. Bütün birikim yazılmadıysa hesaplanmaz.
+  o.sat=T>=o.agVar&&T>0?Math.max(0,o.agVar-uvPara.bolAs(o.top*Z.sinir,100)):0;o.satB=uvPara.bolustur(o.sat,Z.tasma);
+  const m=uvPara.bolustur(o.metal,{altin:Z.altin,gumus:100-Z.altin});o.altin=m.altin||0;o.gumus=m.gumus||0;return o}
+window.agZincir=agZincir;
 function agHesap(T,kar,kes){
   const {C,yok}=agListe(kar);if(!C.length||!(T>0))return null;
   const enAz=uvPara.enAz(C).yak,k=kes==null?(enAz==null||T<enAz):kes,R=uvPara.dagit(T,C,k),cik=agCik();
@@ -114,9 +139,31 @@ function agHesap(T,kar,kes){
     o.simdi+=s;if(e==='KADEMELI')o.kad+=ay;else o.bek+=ay;o.K.push({t:x.t,pxA:x.pxA,e,n,s,ay,tut:x.tut})});
   o.nakit=T-o.simdi;return o}
 window.agHesap=agHesap;
+const komNot=K=>{const m=K.length*KOMISYON,t=K.reduce((a,k)=>a+k.s,0);return K.length&&m*100>t?`<div class="note">${L(`Emir başına 1,5 $ komisyon varsa ${K.length} emir ${p2(m)} tutar, alımın %1’inden fazla. O durumda parayı biriktir ya da listenin başındaki birkaç hisseyi al. 1 $’ın altındaki emirler yazılmaz.`,`At $1.50 commission per order, ${K.length} orders cost ${p2(m)}, over 1% of the purchase. In that case save up, or buy only the first few on the list. Orders under $1 are left out.`)}</div>`:''};
+// Aynı hisse iki portföyden de alınıyorsa tek satır
+const birlestir=A=>{const o={};A.forEach(k=>{if(o[k.t]){o[k.t].n+=k.n;o[k.t].s+=k.s}else o[k.t]={...k}});return Object.values(o).sort((a,b)=>b.s-a.s)};
+function zincirIc(x,pb){
+  const usd=c=>c>0?(pb==='TL'?uvPara.tl2usd(c):c):0,orn=!(x.a>0||x.u>0),Z=ZINCIR,P=orn?ORNEK/10:usd(x.a),U=usd(x.u),T=usd(x.top)||(orn?ORNEK:0),uz=yuzdeTam(Z.uzun)>0;
+  const gir=(id,ad,c)=>`<label style="margin:6px 0 2px">${ad}</label><input id="${id}" inputmode="decimal" value="${c>0?uvPara.kutu(c):''}" style="margin:0">`;
+  let h=`<div class="note" style="margin:0 0 4px">${orn?L('Örnek: 1.000 $ trade kârı, 10.000 $ birikim. Kendi tutarını yaz.','Example: $1,000 trade profit, $10,000 savings. Enter your own.'):L('Tutarlar yalnız bu telefonda kalır.','Amounts stay on this phone.')}</div>
+  ${gir('agp_t',L('Kapanmış işlemlerin net kârı','Net profit from closed trades'),x.a)}${uz?gir('agp_u',L('Uzun vadeden satışla alınan kâr','Profit realized from long-term sales'),x.u):''}${gir('agp_top',L('Bütün birikimin (nakit dahil)','All your savings (cash included)'),x.top)}
+  <div style="display:flex;gap:6px;margin:8px 0"><div class="seg" style="margin:0;flex:0 0 84px">${['USD','TL'].map(c=>`<button data-agpb="${c}" class="${pb===c?'on':''}">${c==='TL'?'₺':'$'}</button>`).join('')}</div><button class="btn" id="agp_h" style="margin:0;flex:1">${L('Hesapla','Calculate')}</button></div>`;
+  const o=agZincir(P,U,T);if(!o)return h+`<div class="note">${L('Aktarılacak kâr yok. Zarar ettiğin dönemde aktarma yapılmaz.','No profit to move. Nothing is moved in a losing period.')}</div>`;
+  const yon=[['uzun',L('Tema portföyü','Theme portfolio')],['metal',L('Altın ve gümüş','Gold and silver')],['ag',L('Agresif portföy','Aggressive portfolio')]],E={uzun:o.uzun?agEkle(o.uzun,'tema',null):null,ag:o.ag?agEkle(o.ag,'ag',null):null};
+  const satir=(a,c,k)=>`<div class="lv"><span>${k?`<b>${a}</b>`:a}</span><b style="white-space:nowrap">${p2(c)}</b></div>`,al=e=>e?e.simdi:0;
+  h+=yon.map(([k,ad],i)=>satir(`${i+1}. ${ad} <small class="mt">${yz(Z.trade[k]||0)}</small>`,o[k],1)+(k==='metal'?satir(L('· Altın','· Gold'),o.altin)+satir(L('· Gümüş','· Silver'),o.gumus):o[k]?satir(L('· Şimdi hisse al','· Buy stocks now'),al(E[k]))+satir(L('· Alım zamanını bekle (nakit)','· Wait for buy alerts (cash)'),o[k]-al(E[k])):'')).join('');
+  if(o.tasan)h+=`<div class="note" style="color:var(--gold)">${L(`Agresif sınırı doldu: ${p2(o.tasan)} Tema portföyüne ve altın/gümüşe aktarıldı.`,`Aggressive limit reached: ${p2(o.tasan)} went to the Theme portfolio and gold/silver.`)}</div>`;
+  if(o.sat)h+=`<div class="lv"><span><b>${L('Agresiften satıp aktar','Sell from Aggressive and move')}</b><br><small class="mt">${L(`sınırı aşan kısım: ${p2(o.satB.uzun||0)} Tema’ya, ${p2(o.satB.metal||0)} altın ve gümüşe`,`above the limit: ${p2(o.satB.uzun||0)} to Theme, ${p2(o.satB.metal||0)} to gold and silver`)}</small></span><b style="white-space:nowrap">${p2(o.sat)}</b></div>`;
+  if(!orn&&!(T>=o.agVar&&T>0))h+=`<div class="note" style="color:var(--gold)">${L('Bütün birikimini yaz; yoksa agresif sınırı olduğundan dar hesaplanır.','Enter all your savings; otherwise the aggressive limit is computed too tight.')}</div>`;
+  h+=`<div class="note" style="margin:4px 0">${L(`Agresif portföyün üst sınırı bütün birikimin ${yz(Z.sinir)}’si; şu an elinde ${p2(o.agVar)}. Benzer fon ARKK gibi %81 düşerse toplam kaybın ~${yz(Math.round(Z.sinir*.81))} olur.`,`The aggressive portfolio is capped at ${yz(Z.sinir)} of all savings; you hold ${p2(o.agVar)} now. If it fell 81% like the similar fund ARKK, you would lose ~${yz(Math.round(Z.sinir*.81))} in total.`)}${uz?'':' '+L('Uzun vade kârı satılmaz; yalnız satma nedeni oluşan hisse satılır, parası uzun vadede kalır. Yüzdeler sınanmadı.','Long-term profits are not sold; only a stock with a sell reason is sold, and that money stays in long term. The percentages are untested.')}</div>`;
+  const K=birlestir([...(E.uzun?E.uzun.K:[]),...(E.ag?E.ag.K:[])]),ad=n=>(n/1000).toLocaleString(L('tr-TR','en-US'),{maximumFractionDigits:3});
+  if(K.length)h+=katla('agzin',L('Şimdi alınacak hisseler','Stocks to buy now'),String(K.length),K.map(k=>`<div class="lv"><span><b>${esc(k.t)}</b> <small class="mt">${p2(k.pxA)} · ${k.e==='KADEMELI'?L('1. parça','part 1'):L(...AD.AL)}</small></span><span style="white-space:nowrap">${ad(k.n)} · <b>${p2(k.s)}</b></span></div>`).join(''))+komNot(K);
+  return h+`<div class="note" style="margin-bottom:0">${L(`Vergi ve komisyon payını önce ayır. Altın payı ${yz(Z.altin)}: 2006–2026’da gümüş payı arttıkça getiri düştü, düşüş büyüdü (yalnız altın yılda %8,2 / −%46, yarı yarıya %7,0 / −%59).`,`Set aside tax and commission first. Gold share ${yz(Z.altin)}: in 2006–2026 more silver meant lower return and deeper drops (gold only 8.2% a year / −46%, half and half 7.0% / −59%).`)}</div>`}
 function paraIc(){
   const x=PST(),kur=uvPara.kur(),pb=x.pb==='TL'&&kur?'TL':'USD',v=x.a>0?x.a:0,T=v?(pb==='TL'?uvPara.tl2usd(v):v):x.ekle?ORNEK/10:ORNEK;
-  let h=`<div class="seg" style="margin:8px 0">${[[0,'Sıfırdan kur','Start from zero'],[1,'Üstüne ekle','Add new money']].map(([k,a,b])=>`<button data-agek="${k}" class="${!!x.ekle===!!k?'on':''}">${L(a,b)}</button>`).join('')}</div><div class="note" style="margin:0 0 6px">${v?L('Tutar yalnız bu telefonda kalır.','The amount stays on this phone.'):x.ekle?L('Örnek: 1.000 $. Eklemek istediğin tutarı yaz.','Example: $1,000. Enter the amount you want to add.'):L('Örnek: 10.000 $. Hisseye ayırdığın parayı yaz, hesap değişsin.','Example: $10,000. Enter the money you set aside for stocks.')}</div>
+  let h=`<div class="seg" style="margin:8px 0">${[[0,'Sıfırdan kur','Start from zero'],[1,'Üstüne ekle','Add new money'],[2,'Kâr zinciri','Profit chain']].map(([k,a,b])=>`<button data-agek="${k}" class="${Number(x.ekle)===k?'on':''}">${L(a,b)}</button>`).join('')}</div>`;
+  if(x.ekle===2)return h+zincirIc(x,pb);
+  h+=`<div class="note" style="margin:0 0 6px">${v?L('Tutar yalnız bu telefonda kalır.','The amount stays on this phone.'):x.ekle?L('Örnek: 1.000 $. Eklemek istediğin tutarı yaz.','Example: $1,000. Enter the amount you want to add.'):L('Örnek: 10.000 $. Hisseye ayırdığın parayı yaz, hesap değişsin.','Example: $10,000. Enter the money you set aside for stocks.')}</div>
   <div style="display:flex;gap:6px;align-items:center"><input id="agp_t" inputmode="decimal" placeholder="${L('Tutar','Amount')}" value="${v?uvPara.kutu(v):''}" style="margin:0;flex:1;min-width:0"><div class="seg" style="margin:0;flex:0 0 84px">${['USD','TL'].map(c=>`<button data-agpb="${c}" class="${pb===c?'on':''}">${c==='TL'?'₺':'$'}</button>`).join('')}</div><button class="btn" id="agp_h" style="margin:0;flex:0 0 92px">${L('Hesapla','Calculate')}</button></div>
   <div class="seg" style="margin:8px 0">${KAR.map(([k,f])=>`<button data-agkar="${k}" class="${x.kar===k?'on':''}">${f(L)}</button>`).join('')}</div>`;
   const o=T>0?(x.ekle?agEkle:agHesap)(T,x.kar,x.kes):null;if(!o)return h+`<div class="note">${L('Hesap için fiyat ya da tutar yok.','No price or amount to calculate with.')}</div>`;
@@ -126,7 +173,7 @@ function paraIc(){
   h+=`<div style="display:flex;gap:6px;margin-bottom:4px"><button class="chip ${o.kes?'':'on'}" data-agkes="0" style="margin:0">${L('Tam adet','Whole shares')}</button><button class="chip ${o.kes?'on':''}" data-agkes="1" style="margin:0">${L('Kesirli adet','Fractional')}</button></div>`;
   if(x.ekle)h+=`<div class="note" style="margin:4px 0">${L('Yalnız kapanmış işlemlerin net kârını aktar; toplamda zarar ettiğin dönemde aktarma. Vergi ve komisyon payını önce ayır.','Move only net profit from closed trades; skip periods where you lost money overall. Set aside tax and commission first.')}</div>`;
   if(o.cik)h+=`<div class="note" style="color:var(--r)">${L('ABD piyasa kuralı “Çık” diyor (Para planı ile aynı): şimdi alım yok, para nakitte bekler.','The US market rule says “Exit” (same as Money plan): no buying now, the money waits in cash.')}</div>`;
-  if(x.ekle)return h+sat(L('Şimdi hisse al','Buy stocks now'),o.simdi,1)+sat(L('Nakitte beklet','Keep in cash'),o.nakit,1)+`<div class="lv"><span>${L('Elindeki uzun vadeli hisseler','Long-term stocks you hold')}</span><b>${p2(o.V)}</b></div>`+alT(o.K.sort((a,b)=>b.s-a.s))+(o.K.length*KOMISYON*100>o.simdi&&o.K.length?`<div class="note">${L(`Emir başına 1,5 $ komisyon varsa ${o.K.length} emir ${p2(o.K.length*KOMISYON)} tutar, alımın %1’inden fazla. O durumda parayı biriktir ya da listenin başındaki birkaç hisseyi al.`,`At $1.50 commission per order, ${o.K.length} orders cost ${p2(o.K.length*KOMISYON)}, over 1% of the purchase. In that case save up, or buy only the first few on the list.`)}</div>`:'')+`<div class="note" style="margin-bottom:0">${L('Para, payı hedefin altında kalan ve bugün alım etiketi olan hisselere gider; hiçbir şey satılmaz. Kalanı alım uyarısını bekler. Elindekiler Varlıklarım’dan okunur, 2 haftalık ve 2 aylık işlemler sayılmaz. Bu düzen sınanmadı.','Money goes to stocks below their target weight with a buy label today; nothing is sold. The rest waits for a buy alert. Holdings come from My holdings; 2-week and 2-month trades are not counted. This method is untested.')}${o.yok.length?` ${L('Fiyatı yok','No price')}: ${esc(o.yok.join(', '))}.`:''}</div>`;
+  if(x.ekle)return h+sat(L('Şimdi hisse al','Buy stocks now'),o.simdi,1)+sat(L('Nakitte beklet','Keep in cash'),o.nakit,1)+`<div class="lv"><span>${L('Elindeki uzun vadeli hisseler','Long-term stocks you hold')}</span><b>${p2(o.V)}</b></div>`+alT(o.K.sort((a,b)=>b.s-a.s))+komNot(o.K)+`<div class="note" style="margin-bottom:0">${L('Para, payı hedefin altında kalan ve bugün alım etiketi olan hisselere gider; hiçbir şey satılmaz. Kalanı alım uyarısını bekler. Elindekiler Varlıklarım’dan okunur, 2 haftalık ve 2 aylık işlemler sayılmaz. Bu düzen sınanmadı.','Money goes to stocks below their target weight with a buy label today; nothing is sold. The rest waits for a buy alert. Holdings come from My holdings; 2-week and 2-month trades are not counted. This method is untested.')}${o.yok.length?` ${L('Fiyatı yok','No price')}: ${esc(o.yok.join(', '))}.`:''}</div>`;
   h+=sat(L('Şimdi hisse al','Buy stocks now'),o.simdi,1)+sat(L('Nakitte tut','Keep in cash'),o.nakit,1)
     +sat(L('· BEKLE hisseleri için','· for WAIT stocks'),o.bek)+(o.kad?sat(L('· KADEMELİ AL’ın kalan iki parçası','· remaining two parts of BUY IN STAGES'),o.kad):'')+(o.art?sat(L('· adetten artan','· left over from rounding'),o.art):'');
   if(B)h+=`<div class="lv"><span>${L('Hedef: Agresif / Tema','Target: Aggressive / Theme')}</span><b style="white-space:nowrap">${p2(B.ag)} / ${p2(B.tema)}</b></div>`;
@@ -141,15 +188,15 @@ function paraIc(){
   return h+`<div class="note" style="margin-bottom:0">${L('Sıfırdan kurulacakmış gibi hesaplanır; elindeki hisseler düşülmez. Komisyon hariç.','Calculated as if starting from zero; your holdings are not deducted. Before commission.')}</div>`}
 window.agParaHTML=function(){if(!S||!S.agresif_pf||!ABD()||typeof uvPara==='undefined')return'';return `<div class="card" style="padding:12px 14px"><b>${L('Paranı nasıl dağıtırsın','How to split your money')}</b><div id="agp">${paraIc()}</div></div>`};
 window.agParaYenile=()=>{const b=document.getElementById('agp');if(b)b.innerHTML=paraIc()};
-const paraOku=()=>{const e=document.getElementById('agp_t');if(!e)return;const v=uvPara.giris(e.value);if(v<0)toast(L('Tutar çok büyük','Amount too large'));store.set('agPara',{...PST(),a:v>0?v:0});agParaYenile()};
+const paraOku=()=>{const e=document.getElementById('agp_t');if(!e)return;const v=uvPara.giris(e.value);if(v<0)toast(L('Tutar çok büyük','Amount too large'));const oku=id=>{const e=document.getElementById(id);if(!e)return 0;const c=uvPara.giris(e.value);return c>0?c:0};store.set('agPara',{...PST(),a:v>0?v:0,u:oku('agp_u'),top:oku('agp_top')});agParaYenile()};
 if(typeof document!=='undefined'){document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#agp'))return;let b;
   if(t.closest('#agp_h'))return paraOku();
   if(b=t.closest('[data-agpb]')){if(b.dataset.agpb==='TL'&&!uvPara.kur())return toast(L('Dolar kuru yok; tutarı $ gir','No USD rate; enter $'));store.set('agPara',{...PST(),pb:b.dataset.agpb});return agParaYenile()}
-  if(b=t.closest('[data-agek]')){store.set('agPara',{...PST(),ekle:b.dataset.agek==='1',a:0,kes:null});return agParaYenile()}
+  if(b=t.closest('[data-agek]')){store.set('agPara',{...PST(),ekle:Number(b.dataset.agek),a:0,kes:null});return agParaYenile()}
   if(b=t.closest('[data-agkar]')){store.set('agPara',{...PST(),kar:b.dataset.agkar});return agParaYenile()}
   if(b=t.closest('[data-agkes]')){store.set('agPara',{...PST(),kes:b.dataset.agkes==='1'});return agParaYenile()}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='agp_t')paraOku()});
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='agp_t')paraOku()})}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&/^agp_(t|u|top)$/.test(e.target.id))paraOku()});
+document.addEventListener('change',e=>{if(e.target&&/^agp_(t|u|top)$/.test(e.target.id))paraOku()})}
 
 window.agPfHTML=function(){
   const A=S&&S.agresif_pf,U=(A&&A.uye)||[];if(!U.length||!ABD())return'';

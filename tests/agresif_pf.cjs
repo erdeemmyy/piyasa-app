@@ -57,7 +57,12 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
    store.set('pf',[{t:'NTRA',side:'LONG',kind:'uzun',qty:10,entry:200},{t:'VST',side:'LONG',kind:'haftalik',qty:50,entry:100}]);
    o.ek=[];for(const N of [100,9999,100000,5000000])for(const kar of ['iki','ag','tema'])for(const kes of [null,false]){const h=agEkle(N,kar,kes),t=h.K.reduce((a,x)=>a+x.s,0);if(t!==h.simdi||h.simdi+h.nakit!==N||h.nakit<0||h.K.some(x=>!/^(AL|KADEMELI)$/.test(x.e)||(!h.kes&&x.n%1000)))o.ek.push([N,kar,kes,h.simdi,h.nakit])}
    const e0=agEkle(100000,'iki',null);o.ekle={V:e0.V,ntra:e0.K.some(x=>x.t==='NTRA'),vst:e0.K.some(x=>x.t==='VST'),simdi:e0.simdi};o.tut=[agEtiket('NTRA')[0]];
-   store.set('agPara',{ekle:true});cz();o.ekMetin=document.getElementById('agp').innerText;store.set('pf',[]);store.set('agPara',{});
+   // kâr zinciri: dağılım aktarılan kâra tam eşit, agresif sınırı aşılmaz, oran tablosu değişince yön değişir
+   o.zin=[];const ZZ={...agZincirAyar,uzun:{ag:100}};for(const P of [0,1,9999,100000,7654321])for(const U of [0,33333])for(const T of [0,500000,90000000])for(const Z of [agZincirAyar,ZZ]){const z=agZincir(P,U,T,Z),N=P+(Z===ZZ?U:0);if(!N){if(z!==null)o.zin.push(['bos',P,U]);continue}
+     if(z.uzun+z.metal+z.ag!==N||z.altin+z.gumus!==z.metal||[z.uzun,z.metal,z.ag,z.altin,z.gumus].some(v=>v<0)||(z.ag>0&&(z.agVar+z.ag)*100>z.top*Z.sinir))o.zin.push([P,U,T,z])}
+   store.set('pf',[{t:'SNDK',side:'LONG',kind:'uzun',qty:100,entry:80}]);const zd=agZincir(100000,0,1000000);o.dolu=[zd.ag,zd.tasan,zd.uzun+zd.metal,zd.sat===zd.agVar-220000&&zd.satB.uzun+zd.satB.metal===zd.sat,agZincir(100000,0,0).sat];
+   store.set('agPara',{ekle:2});cz();o.zinMetin=document.getElementById('agp').innerText;o.zinTasma=[...document.querySelectorAll('#agp *')].filter(e=>e.getBoundingClientRect().right>391).length;
+   store.set('pf',[]);store.set('agPara',{ekle:true});cz();o.ekMetin=document.getElementById('agp').innerText;store.set('pf',[]);store.set('agPara',{});
    store.set('agPara',{a:2500000,pb:'USD',kar:'ag',kes:null});cz();o.kutu=document.getElementById('agp').innerText;document.querySelector('[data-agkar="tema"]').click();o.tik=store.get('agPara').kar;store.set('agPara',{});cz();
    // etiket: iki portföyde aynı hisse aynı etiket; elde varsa TUT
    const R0=S.claude_pf.members.find(x=>x.t==='RKLB');o.ortak=keyAct(R0)[0];store.set('agSeen',{});o.bil=[agBildir(),agBildir()];o.bilOzet=(store.get('bild',[])||[]).length;
@@ -77,6 +82,9 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
   ok(ad+'ekleme 24 durumda eklenen tutara eşit, alım etiketi olmayana gitmez',!r.ek.length,JSON.stringify(r.ek.slice(0,3)));
   ok(ad+'ekleme: payı dolu NTRA alınmaz, trade olan VST sayılmaz ve alınır, elde olan TUT',r.ekle.V>300000&&!r.ekle.ntra&&r.ekle.vst&&r.tut[0]==='TUT',JSON.stringify([r.ekle,r.tut]));
   ok(ad+'ekleme ekranı kâr uyarısını yazar',/kapanmış işlemlerin net kârını|net profit from closed trades/.test(r.ekMetin),r.ekMetin);
+  ok(ad+'kâr zinciri aktarılan kâra tam eşit, agresif sınırı aşılmaz',!r.zin.length,JSON.stringify(r.zin.slice(0,2)));
+  ok(ad+'agresif sınırı doluysa pay Tema ve altına gider, aşan kısım satışa yazılır',r.dolu.join()==='0,20000,100000,true,0',r.dolu.join());
+  ok(ad+'kâr zinciri ekranı çizilir, taşmaz',/sınırı doldu|limit reached/.test(r.zinMetin)&&!r.zinTasma&&!(dil==='en'&&/[ığşİĞŞ]/.test(r.zinMetin)),r.zinTasma+r.zinMetin);
   ok(ad+'piyasa kuralı Çık derse şimdi alım 0',r.cik===0,r.cik);
   ok(ad+'tutar kutusu yazılan tutarla çizilir, seçim düğmesi çalışır',/STRL|VST/.test(r.kutu)&&r.tik==='tema',r.kutu.slice(0,200));
   ok(ad+'ortak hisse aynı etiketi taşır',r.ortak==='KADEMELİ AL',r.ortak);
