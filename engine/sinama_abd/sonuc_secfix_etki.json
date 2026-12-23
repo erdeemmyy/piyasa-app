@@ -2,17 +2,17 @@
  "okunamayan": {},
  "hisse": 542,
  "fiyatli": 542,
- "girdi_degisen": 198,
- "hisse_sayisi_degisen": 4,
- "bolunme_duzeltilen": 4,
+ "girdi_degisen": 205,
+ "hisse_sayisi_degisen": 13,
+ "bolunme_duzeltilen": 2,
  "nakit_degisen": 71,
  "borc_degisen": 145,
- "fs_degisen": 33,
- "fs2_degisen_0_5": 75,
- "fs2_degisen_1": 37,
- "fs2_degisen_5": 6,
+ "fs_degisen": 35,
+ "fs2_degisen_0_5": 117,
+ "fs2_degisen_1": 40,
+ "fs2_degisen_5": 9,
  "fs2_70_esigi_gecen": 3,
- "fs2_40_esigi_gecen": 6,
+ "fs2_40_esigi_gecen": 7,
  "fs_60_esigi_gecen": 7,
  "ornek": {
   "SITM": {
@@ -25,7 +25,7 @@
    "mcap_eski": 5206344929.908661,
    "mcap_yeni": 15619034789.725983,
    "fs2_eski": 64.5,
-   "fs2_yeni": 52.7
+   "fs2_yeni": 52.8
   },
   "INCY": {
    "sh_eski": 203832492.0,
@@ -37,7 +37,7 @@
    "mcap_eski": 23697565955.35318,
    "mcap_yeni": 23697565955.35318,
    "fs2_eski": 42.2,
-   "fs2_yeni": 56.1
+   "fs2_yeni": 56.2
   },
   "HHH": {
    "sh_eski": 59716007.0,
@@ -133,6 +133,7 @@
   "HLT",
   "HON",
   "HPQ",
+  "HSY",
   "IBM",
   "ICHR",
   "ICLR",
@@ -154,6 +155,7 @@
   "KRYS",
   "KTOS",
   "LDOS",
+  "LEU",
   "LHX",
   "LI",
   "LMT",
@@ -176,6 +178,7 @@
   "NKE",
   "NOC",
   "NTRA",
+  "NVTS",
   "NXPI",
   "OCUL",
   "OKLO",
@@ -199,6 +202,7 @@
   "RBRK",
   "RCAT",
   "RCL",
+  "REGN",
   "RGTI",
   "RMD",
   "ROIV",
@@ -237,12 +241,15 @@
   "ULTA",
   "UUUU",
   "VCEL",
+  "VICR",
   "VLO",
   "VRDN",
   "VRSK",
   "VSAT",
+  "VSH",
   "VST",
   "WAT",
+  "WDAY",
   "WMB",
   "XEL",
   "XENE",
@@ -256,7 +263,7 @@
   {
    "t": "INCY",
    "fs2_eski": 42.2,
-   "fs2_yeni": 56.1,
+   "fs2_yeni": 56.2,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": true,
@@ -265,16 +272,25 @@
   {
    "t": "SITM",
    "fs2_eski": 64.5,
-   "fs2_yeni": 52.7,
+   "fs2_yeni": 52.8,
    "bolunme": 3.0,
    "hisse_deg": true,
    "nakit_deg": false,
    "borc_deg": true
   },
   {
+   "t": "VICR",
+   "fs2_eski": 65.4,
+   "fs2_yeni": 54.0,
+   "bolunme": 1.0,
+   "hisse_deg": true,
+   "nakit_deg": false,
+   "borc_deg": false
+  },
+  {
    "t": "SO",
    "fs2_eski": 47.0,
-   "fs2_yeni": 37.1,
+   "fs2_yeni": 37.2,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": false,
@@ -290,20 +306,47 @@
    "borc_deg": true
   },
   {
+   "t": "LEU",
+   "fs2_eski": 51.1,
+   "fs2_yeni": 44.2,
+   "bolunme": 1.0,
+   "hisse_deg": true,
+   "nakit_deg": false,
+   "borc_deg": false
+  },
+  {
    "t": "WMB",
    "fs2_eski": 27.3,
-   "fs2_yeni": 20.6,
+   "fs2_yeni": 20.7,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": false,
    "borc_deg": true
   },
   {
+   "t": "ATRO",
+   "fs2_eski": 69.1,
+   "fs2_yeni": 62.9,
+   "bolunme": 1.0,
+   "hisse_deg": true,
+   "nakit_deg": false,
+   "borc_deg": false
+  },
+  {
    "t": "DPZ",
    "fs2_eski": 44.2,
-   "fs2_yeni": 38.8,
+   "fs2_yeni": 39.0,
    "bolunme": 1.0,
    "hisse_deg": false,
+   "nakit_deg": false,
+   "borc_deg": true
+  },
+  {
+   "t": "CMCSA",
+   "fs2_eski": 51.2,
+   "fs2_yeni": 46.8,
+   "bolunme": 1.0,
+   "hisse_deg": true,
    "nakit_deg": false,
    "borc_deg": true
   },
@@ -319,7 +362,7 @@
   {
    "t": "HLT",
    "fs2_eski": 34.2,
-   "fs2_yeni": 30.6,
+   "fs2_yeni": 30.7,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": false,
@@ -335,18 +378,9 @@
    "borc_deg": true
   },
   {
-   "t": "CMCSA",
-   "fs2_eski": 51.2,
-   "fs2_yeni": 47.8,
-   "bolunme": 1.067,
-   "hisse_deg": true,
-   "nakit_deg": false,
-   "borc_deg": true
-  },
-  {
    "t": "GM",
    "fs2_eski": 56.9,
-   "fs2_yeni": 53.5,
+   "fs2_yeni": 53.7,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": false,
@@ -355,7 +389,7 @@
   {
    "t": "GTLB",
    "fs2_eski": 43.2,
-   "fs2_yeni": 46.2,
+   "fs2_yeni": 46.3,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": true,
@@ -364,43 +398,52 @@
   {
    "t": "YUM",
    "fs2_eski": 33.0,
-   "fs2_yeni": 30.1,
+   "fs2_yeni": 30.2,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": false,
    "borc_deg": true
-  },
-  {
-   "t": "ATRO",
-   "fs2_eski": 69.1,
-   "fs2_yeni": 66.3,
-   "bolunme": 1.253,
-   "hisse_deg": true,
-   "nakit_deg": false,
-   "borc_deg": false
   },
   {
    "t": "RCL",
    "fs2_eski": 41.9,
-   "fs2_yeni": 39.4,
+   "fs2_yeni": 39.5,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": false,
    "borc_deg": true
   },
   {
+   "t": "NKE",
+   "fs2_eski": 51.2,
+   "fs2_yeni": 48.9,
+   "bolunme": 1.0,
+   "hisse_deg": true,
+   "nakit_deg": true,
+   "borc_deg": false
+  },
+  {
    "t": "OSPN",
    "fs2_eski": 53.6,
-   "fs2_yeni": 51.1,
+   "fs2_yeni": 51.3,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": true,
    "borc_deg": false
   },
   {
+   "t": "REGN",
+   "fs2_eski": 59.9,
+   "fs2_yeni": 57.7,
+   "bolunme": 1.0,
+   "hisse_deg": true,
+   "nakit_deg": false,
+   "borc_deg": false
+  },
+  {
    "t": "PM",
    "fs2_eski": 29.9,
-   "fs2_yeni": 27.7,
+   "fs2_yeni": 27.8,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": false,
@@ -418,7 +461,7 @@
   {
    "t": "THC",
    "fs2_eski": 58.1,
-   "fs2_yeni": 56.2,
+   "fs2_yeni": 56.3,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": true,
@@ -427,7 +470,7 @@
   {
    "t": "CSX",
    "fs2_eski": 40.5,
-   "fs2_yeni": 38.6,
+   "fs2_yeni": 38.7,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": false,
@@ -436,47 +479,11 @@
   {
    "t": "DOCS",
    "fs2_eski": 22.7,
-   "fs2_yeni": 24.3,
+   "fs2_yeni": 24.4,
    "bolunme": 1.0,
    "hisse_deg": false,
    "nakit_deg": true,
    "borc_deg": false
-  },
-  {
-   "t": "XNCR",
-   "fs2_eski": 58.5,
-   "fs2_yeni": 57.1,
-   "bolunme": 1.0,
-   "hisse_deg": false,
-   "nakit_deg": true,
-   "borc_deg": false
-  },
-  {
-   "t": "BSX",
-   "fs2_eski": 38.5,
-   "fs2_yeni": 37.1,
-   "bolunme": 1.0,
-   "hisse_deg": false,
-   "nakit_deg": false,
-   "borc_deg": true
-  },
-  {
-   "t": "FCEL",
-   "fs2_eski": 53.0,
-   "fs2_yeni": 51.6,
-   "bolunme": 1.0,
-   "hisse_deg": false,
-   "nakit_deg": true,
-   "borc_deg": true
-  },
-  {
-   "t": "MELI",
-   "fs2_eski": 72.9,
-   "fs2_yeni": 71.6,
-   "bolunme": 1.0,
-   "hisse_deg": false,
-   "nakit_deg": false,
-   "borc_deg": true
   }
  ]
 }
