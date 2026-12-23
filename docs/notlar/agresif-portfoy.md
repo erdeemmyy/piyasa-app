@@ -3,7 +3,7 @@
 İstek (erdem, 23 Ara): 23:06 agresif sektörel uzun vade portföyü; 23:08 en az gereken para; 23:21 "alım zamanı geldiğinde uyarı ver, kademeli alım al tut gibi; yüksek potansiyel listesinden de alabilirsin"; 23:24 Tema + Agresif ayrı "Portföy" sekmesi, nakit ve para olarak öneri, "hemen yayınla". Menü Tasarım'da, yayın Koordinatör'de.
 
 ## Bu daldaki dosyalar
-- `engine/agresif_pf.py`: 31 hisse / 9 bölüm, tek veri kaynağı. HALO ve "Yarının işleri" (INFQ XE FRVO BEAM %2, LPTH HSAI %1) girdi; RXRX, MBLY, TTMI çıktı; ABCL %2, SNDK CRDO CLS S %4. `BOZULAN`: tezi bozan olay elle yazılır, ekranda TEZ BOZULDU çıkar.
+- `engine/agresif_pf.py`: 33 hisse / 9 bölüm (24 Ara incelemesi, aşağıda), tek veri kaynağı. 23 Ara sürümü: HALO ve "Yarının işleri" (INFQ XE FRVO BEAM %2, LPTH HSAI %1) girdi; RXRX, MBLY, TTMI çıktı; ABCL %2, SNDK CRDO CLS S %4. `BOZULAN`: tezi bozan olay elle yazılır, ekranda TEZ BOZULDU çıkar.
 - `docs/agresif-pf.js`: `agParaHTML()` tutar önerisi, `agPfHTML()` Agresif bölümü, `agEnAzHTML(M)` en az para, `agEtiket(t)` ortak etiket, `agBildir()` uyarı. BIST ve kripto görünümünde bölümler boş döner.
 - `tests/agresif_pf.cjs`: kanca yaması uygulanmadan geçmez.
 
@@ -16,6 +16,14 @@
 - Üstüne ekle (erdem 23:31, trade kazancı uzun vadeye): yeni para, hedefinin altında kalan ve o gün alım etiketi olan hisselere gider, satış yok, kalanı nakit. Trade türündeki pozisyonlar sayılmaz. Sınanmadı. Sonraki yayına kalan: kapanan işlemlerden net kârı otomatik okumak (şimdi yalnız uyarı metni var, tutarı kullanıcı yazar).
 
 - Kâr zinciri (erdem 23:38 "Olur"; sonraki sürüm): trade kârı %50 Tema, %30 altın+gümüş (80/20), %20 Agresif. Agresif bütün birikimin %20'sini geçerse aşan kısım 50:30 oranıyla Tema ve metale. Uzun vade kârı satılmaz. Bütün oran ve yönler `ZINCIR` sabitinde. 80/20 dayanağı: GLD/SLV 2006-2026, yalnız altın %8,2/−%46, 80/20 %7,9/−%51, 50/50 %7,0/−%59. Sınama (2011-2026, zincir/rapor.md, düzen f): bizim liste %19,2/−%32 (şişik), S&P üyeleri %8,5/−%22; baştan SPY %14,2/−%34. Üstünlük kanıtlı değil; ekranda yazıyor. Agresif sepet vekille ölçüldü, altın/gümüş yarı yarıya alındı (80/20 zincir içinde denenmedi).
+
+## Şirket incelemesi (erdem, 24 Ara 00:21 TR: "yaptığı işleri oku, ne kadar satıyor, birden fazla müşterisi var mı, haberleri oku")
+- 46 şirket SEC 10-Q/10-K, şirket duyurusu ve son 3 ayın haberiyle okundu. `INCELE`: seviye (3 güçlü, 2 orta, 1 zayıf) + müşteri satırı, ekranda görünür. Zayıf yalnız "Yarının işleri"nde ve en çok %1; `denetle()` zorlar.
+- Çıkan: SYM (gelirin %87'si Walmart), ABCL (ürün satışı yok, bir ilacını 1. fazdan sonra bıraktı, son aşama 2027'de başlıyor), UUUU (zarar büyüyor, VAC alımı için para ve yeni hisse gerek). Giren: MU 5, POWL 4, GKOS 3, TER 3, OUST 2.
+- Pay değişen: FPS 4→5, DCTH 2→3; SNDK CRDO ONTO 4→3, NBIS SEI CAI 3→2, RKLB 5→4, KTOS HAWK 4→3; LPTH HSAI 1→2, INFQ XE BEAM 2→1.
+- HATA DÜZELTİLDİ: "Walmart dışı sipariş defteri 22,3 milyar $" yanlıştı. 10-K: defterin ~%47'si Walmart, 11,5 milyar $'ı kendi ortak girişimi. Aynı yanlış `engine/key_pf.py` 103-105 ve `key_pf_en.py` 56'da (Tema portföyü) duruyor; dosya sahibi Uzun vade düzeltmeli.
+- Teyit edilemeyen: ONTO müşteri payları, S'nin en büyük bayisi, SEI'nin 3. çeyrek müşteri payı, CAI'nin 5 Kasım düşüşünün nedeni.
+- 23 Ara kapanışıyla en az tutar 15.730 $ (zorlayan MU), etiketler AL 9, KADEMELİ 10, BEKLE 14.
 
 ## Sınama
 - Etiket üstünlük göstermedi (AL, 12 ayda −2,2 puan).
