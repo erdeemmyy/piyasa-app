@@ -46,7 +46,7 @@ Tahmin → gerçekleşen, %. 79 coin, 2017-2026; 2 haftada 1.937, 2 ayda 1.578 k
 
 ## Kendi eklediğim adaylar (keşif)
 
-- Hızlı uyarlanan oynaklık (EWMA) ve coinin gerçek getirilerinden yol çekme: sapma sürüyor (ana olaylarda 11-18 puan).
+- Hızlı uyarlanan oynaklık (EWMA) ve coinin gerçek getirilerinden yol çekme: sapma sürüyor (ana olaylarda 10-18 puan).
 - Geçmiş isabetle düzeltilmiş ihtimal: 2022-26'da ortalama sapma ~5 puana indi, ama 2018-21'de 11-15 puan ve kurulumları ayırt etme gücü yok (0,43-0,56). Aday değil.
 
 ## Neden
