@@ -15,6 +15,8 @@
 - Yarının işleri (erdem 23:30, "bugün değil yarın önemli işler"): tek hisse en çok %2, bölüm en çok %10; `denetle()` zorlar. `GEREK`: her birinde ne olmalı, ne zaman belli olur.
 - Üstüne ekle (erdem 23:31, trade kazancı uzun vadeye): yeni para, hedefinin altında kalan ve o gün alım etiketi olan hisselere gider, satış yok, kalanı nakit. Trade türündeki pozisyonlar sayılmaz. Sınanmadı. Sonraki yayına kalan: kapanan işlemlerden net kârı otomatik okumak (şimdi yalnız uyarı metni var, tutarı kullanıcı yazar).
 
+- Kâr zinciri (erdem 23:38 "Olur"; sonraki sürüm): trade kârı %50 Tema, %30 altın+gümüş (80/20), %20 Agresif. Agresif bütün birikimin %20'sini geçerse aşan kısım 50:30 oranıyla Tema ve metale. Uzun vade kârı satılmaz. Bütün oran ve yönler `ZINCIR` sabitinde. 80/20 dayanağı: GLD/SLV 2006-2026, yalnız altın %8,2/−%46, 80/20 %7,9/−%51, 50/50 %7,0/−%59. Sınama (2011-2026, zincir/rapor.md, düzen f): bizim liste %19,2/−%32 (şişik), S&P üyeleri %8,5/−%22; baştan SPY %14,2/−%34. Üstünlük kanıtlı değil; ekranda yazıyor. Agresif sepet vekille ölçüldü, altın/gümüş yarı yarıya alındı (80/20 zincir içinde denenmedi).
+
 ## Sınama
 - Etiket üstünlük göstermedi (AL, 12 ayda −2,2 puan).
 - Kademeli (3 eşit parça, 0/21/42 gün) ile tek seferde, 982 hisse, 2011-2025, 252 gün: %16,3 / %17,9; ortalama en kötü düşüş −%18,3 / −%19,5. Kademeli getiriyi biraz düşürür, düşüşü biraz azaltır. Hisse havuzunda batanlar eksik, bekleyen nakde faiz sayılmadı.
