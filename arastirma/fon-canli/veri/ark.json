@@ -1,0 +1,7 @@
+{
+ "ARK_INNOVATION_ETF_ARKK_HOLDINGS": {
+  "url": "https://assets.ark-funds.com/fund-documents/funds-etf-csv/ARK_INNOVATION_ETF_ARKK_HOLDINGS.csv",
+  "status": 200,
+  "head": "date,fund,company,ticker,cusip,shares,market value ($),weight (%)\r\n12/23/2026,ARKK,TESLA INC,TSLA,88160R101,\"1,711,130\",\"$671,036,740.80\",11.81%\r\n12/23/2026,ARKK,SPACE EXPLORATION TECH CORP,SPCX,84615Q103,\"3,630,938\",\"$545,911,528.30\",9.61%\r\n12/23/2026,ARKK,TEMPUS AI INC-CL A,TEM,88023B103,\"4,647,028\",\"$317,252,601.56\",5.58%\r\n12/23/2026,ARKK,OPENAI GROUP PBC SERIES C,,PPOPENAIC,\"254,476\",\"$252,456"
+ }
+}
