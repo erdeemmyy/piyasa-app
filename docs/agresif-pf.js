@@ -8,6 +8,8 @@ const EMIR=100,KOMISYON=150;   // örnek en az emir ve emir başına komisyon, c
 const para=c=>L('','$')+(c/100).toLocaleString(L('tr-TR','en-US'),{maximumFractionDigits:0})+L(' $','');
 const yz=v=>L('%'+v,v+'%');
 const BAYRAK={nakit:['nakit yakıyor','burning cash'],borc:['borcu ağır','heavy debt'],hisse:['hisse artırıyor','issuing shares']};
+// Şirket incelemesi seviyesi (agresif_pf.INCELE): işler, satış ve müşteri sayısı
+const SEV={3:['GÜÇLÜ','STRONG','--g'],2:['ORTA','MEDIUM','--gold'],1:['ZAYIF','WEAK','--r']};
 const ABD=()=>MK==='abd'||MK==='genel';
 const kat=v=>Number(v).toLocaleString(L('tr-TR','en-US'),{minimumFractionDigits:2,maximumFractionDigits:2});
 
@@ -72,6 +74,7 @@ function satir(m){
     ${m.bayrak.length?`<div class="lvls full" style="color:var(--r)">${m.bayrak.filter(b=>BAYRAK[b]).map(b=>`<span>⚠ ${L(...BAYRAK[b])}</span>`).join('')}</div>`:''}
     <div class="lvls full" style="color:var(--txt)"><b>${e('ad')}</b></div>
     <div class="lvls full" style="color:var(--txt)">${e('tez')}</div>
+    ${SEV[m.inc]?`<div class="lvls full" style="color:var(--txt)"><span><b style="color:var(${SEV[m.inc][2]})">${L(SEV[m.inc][0],SEV[m.inc][1])}</b> · <b>${L('Müşteri','Customers')}:</b> ${e('mus')}</span></div>`:''}
     ${m.gerek?`<div class="lvls full" style="color:var(--gold)"><span><b>${L('Ne olmalı, ne zaman belli olur','What must happen, and when we will know')}:</b> ${e('gerek')}</span></div>`:''}
     <div class="lvls full"><span>Risk: ${e('risk')}</span></div>
     <div class="lvls full"><span>${L('Satma nedeni','Sell if')}: ${e('bozan')}</span></div></div>`}
@@ -211,6 +214,7 @@ window.agPfHTML=function(){
     return katla('agp_'+esc(s.k),esc(L(s.ad,s.ad_en)),yz(G.reduce((a,m)=>a+m.w,0)),
       `<div class="note" style="margin-top:0">${G.map(m=>esc(m.t)).join(' · ')}. ${esc(L(s.ned,s.ned_en))}</div>${G.map(satir).join('')}
       <div class="note">${L('Kaynaklar','Sources')}: ${G.map(m=>`<a style="color:var(--b)" href="${esc(safeU(m.src))}" target="_blank" rel="noopener">${esc(m.t)}</a>`).join(' · ')}</div>`)}).join('')}
+  <p class="note">${L('GÜÇLÜ: satışı büyüyor, tek müşteriye bağlı değil, işini teslim ediyor. ORTA: biri eksik. ZAYIF: ürün satışı yok ya da neredeyse tek müşterisi var; en çok %1 alınır.','STRONG: sales growing, not tied to one customer, delivering its work. MEDIUM: one of these missing. WEAK: no product sales or almost a single customer; 1% at most.')}</p>
   <p class="note">${L(`Elle seçilmiş, yüksek riskli liste (${esc(gun)}). Satma nedenleri otomatik izlenmez; haberle gerçekleşince elle işaretlenir.`,`Hand-picked, high-risk list (${esc(gun)}). Sell reasons are not tracked automatically; they are flagged by hand when news confirms them.`)}</p>`;
   return katla('agpf',L('Agresif portföy','Aggressive portfolio'),`${U.length} ${L('hisse · yüksek risk','stocks · high risk')}`,ic)};
 })();
