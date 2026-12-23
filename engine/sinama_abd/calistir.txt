@@ -1,1 +1,1 @@
-secfix_etki.py
+secfix_etiket.py
