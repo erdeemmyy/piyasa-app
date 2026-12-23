@@ -3,7 +3,7 @@
 İstek (erdem, 23 Ara): 23:06 agresif sektörel uzun vade portföyü; 23:08 en az gereken para; 23:21 "alım zamanı geldiğinde uyarı ver, kademeli alım al tut gibi; yüksek potansiyel listesinden de alabilirsin"; 23:24 Tema + Agresif ayrı "Portföy" sekmesi, nakit ve para olarak öneri, "hemen yayınla". Menü Tasarım'da, yayın Koordinatör'de.
 
 ## Bu daldaki dosyalar
-- `engine/agresif_pf.py`: 27 hisse / 8 sektör, tek veri kaynağı. Son değişiklik: HALO %3 girdi, RXRX çıktı, ABCL %3 → %2. `BOZULAN`: tezi bozan olay elle yazılır, ekranda TEZ BOZULDU çıkar.
+- `engine/agresif_pf.py`: 31 hisse / 9 bölüm, tek veri kaynağı. HALO ve "Yarının işleri" (INFQ XE FRVO BEAM %2, LPTH HSAI %1) girdi; RXRX, MBLY, TTMI çıktı; ABCL %2, SNDK CRDO CLS S %4. `BOZULAN`: tezi bozan olay elle yazılır, ekranda TEZ BOZULDU çıkar.
 - `docs/agresif-pf.js`: `agParaHTML()` tutar önerisi, `agPfHTML()` Agresif bölümü, `agEnAzHTML(M)` en az para, `agEtiket(t)` ortak etiket, `agBildir()` uyarı. BIST ve kripto görünümünde bölümler boş döner.
 - `tests/agresif_pf.cjs`: kanca yaması uygulanmadan geçmez.
 
@@ -11,6 +11,9 @@
 - Etiket: `uzun_akis.oneri` (Haftalık öneriler kuralı), değişmesi için 3 kapanış. İZLE burada BEKLE diye yazılır. Tema, Agresif ve Haftalık öneriler'de aynı hisse aynı etiketi taşır (`haftalik_esitle`). Elinde varsa TUT; satma nedeni yalnız `BOZULAN` ile gelir.
 - Uyarı: BEKLE'den alıma geçince hisse başına bir kez (30 gün); eldeki hisseye gitmez. Mevcut "Kırılım bildirimi" ayarına bağlı.
 - Tutar: tamsayı cent. AL payın tamamı, KADEMELİ 1/3, BEKLE 0. Etiketi alım ama fiyatı o gün iki ortalamanın altına inen hisse de alınmaz. Nakit = BEKLE payı + KADEMELİ'nin kalanı + adetten artan. Şimdi + nakit = girilen tutar. Adet aşağı yuvarlanır. Para planı ABD kuralı "Çık" ise alım 0. Yarı yarıya bölüşüm ve nakit oranı sınanmadı; ekranda yazıyor.
+
+- Yarının işleri (erdem 23:30, "bugün değil yarın önemli işler"): tek hisse en çok %2, bölüm en çok %10; `denetle()` zorlar. `GEREK`: her birinde ne olmalı, ne zaman belli olur.
+- Üstüne ekle (erdem 23:31, trade kazancı uzun vadeye): yeni para, hedefinin altında kalan ve o gün alım etiketi olan hisselere gider, satış yok, kalanı nakit. Trade türündeki pozisyonlar sayılmaz. Sınanmadı. Sonraki yayına kalan: kapanan işlemlerden net kârı otomatik okumak (şimdi yalnız uyarı metni var, tutarı kullanıcı yazar).
 
 ## Sınama
 - Etiket üstünlük göstermedi (AL, 12 ayda −2,2 puan).
