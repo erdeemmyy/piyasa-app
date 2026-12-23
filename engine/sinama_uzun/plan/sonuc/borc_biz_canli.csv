@@ -1,0 +1,26 @@
+ad,okuma,yil,dusus,eski_fark,fark,t
+A · TABAN,canli,18.9372,-31.1274,,,
+B · TABAN,canli,22.3654,-41.9176,,,
+A · eski bilanço kalemi taşınmaz,canli,18.9372,-31.1274,0.2846,0.0000,
+B · eski bilanço kalemi taşınmaz,canli,22.3654,-41.9176,-2.3357,0.0000,
+A · ikisi birden (temiz veri),canli,16.1683,-32.6876,-2.2352,-2.7688,-2.3719
+B · ikisi birden (temiz veri),canli,22.3353,-40.7715,-1.8335,-0.0301,-0.0695
+A · ROIC ≥ %12,canli,15.0029,-31.0650,-5.6195,-3.9343,-1.4863
+B · ROIC ≥ %12,canli,19.3607,-41.8911,-3.0124,-3.0047,-1.2054
+A · net borç/FAVÖK < 3,canli,14.3201,-36.7873,-3.9085,-4.6171,-2.5510
+B · net borç/FAVÖK < 3,canli,21.1951,-41.0464,-0.7369,-1.1703,-0.7757
+A · faiz karşılama > 4,canli,15.3307,-31.4339,-2.8120,-3.6065,-1.7274
+B · faiz karşılama > 4,canli,18.4922,-41.4282,-3.3351,-3.8732,-2.0520
+A · ROIC + nakit + borç birlikte,canli,14.8016,-31.9854,-4.5743,-4.1356,-1.3349
+B · ROIC + nakit + borç birlikte,canli,18.6466,-41.8911,-2.7383,-3.7188,-1.3378
+"A · aynısı, verisi eksik olan da elenir",canli,15.7848,-31.8483,-4.4741,-3.1523,-0.9791
+"B · aynısı, verisi eksik olan da elenir",canli,18.5351,-36.1278,-3.0326,-3.8303,-1.1245
+"A · rehberin süzgeci (ROIC, artan nakit, B/Ö<1, 3y büyüme>%10, >2 mlr $)",canli,12.6660,-29.9309,-4.2738,-6.2711,-1.7520
+"B · rehberin süzgeci (ROIC, artan nakit, B/Ö<1, 3y büyüme>%10, >2 mlr $)",canli,18.6155,-40.3440,-2.4971,-3.7499,-0.9071
+B · puana ROIC + nakit getirisi eklendi,canli,19.4426,-42.8988,-4.1937,-2.9228,-0.7163
+A · tez: borç hızla arttı → çık,canli,16.3081,-30.9918,-2.6023,-2.6290,-1.4772
+A · tez: üçünden biri → çık,canli,17.6715,-34.7663,0.3093,-1.2657,-0.6020
+B · tez: borç hızla arttı → çık,canli,21.9713,-43.7496,-1.0098,-0.3941,-0.2205
+B · tez: üçünden biri → çık,canli,22.0680,-43.1270,-0.9252,-0.2974,-0.1356
+A · stop da hedef de yok,canli,25.6532,-40.1958,6.7160,6.7160,2.3419
+A · stop/hedef yok + temiz veri,canli,28.2970,-43.2905,7.2476,9.3598,2.4955

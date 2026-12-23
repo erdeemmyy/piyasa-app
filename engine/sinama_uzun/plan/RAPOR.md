@@ -7,7 +7,7 @@
 1. **Canlı uzun vade çekirdeğinin üstünlüğüne kanıt yok.** Bizim hisselerde yılda %18,9 getirdi, aynı hisseleri hiç seçmeden eşit tutmak %18,7. O günkü S&P 500 üyelerinde %9,2 getirdi; eşit tutmak %12,9, SPY %13,6.
 2. **Denenen 100 değişiklikten hiçbiri iki hisse grubunda birden anlamlı iyileşme sağlamadı.** Çok deneme yapıldığı hesaba katılınca tek grupta bile geçen yok.
 3. **En dikkat çekici bulgu: kural sadeleşince kötüleşmiyor.** Yalnız "en yüksek fs2'li 20 hisse, sırası 40'ın dışına düşünce değiştir" canlı çekirdekten bizim listede yılda 3,4, S&P'de 5,6 puan iyi. Bedeli daha derin düşüş (−%42 ve −%40; canlı −%31 ve −%27).
-4. **Temel veride geleceğe bakma yok.** Ama ikisi de bugün canlıda olan iki veri hatası bulundu: SITM'in piyasa değeri 14,8 yerine 4,9 milyar $ okunuyor; 482 hissenin 5'inde eski bilanço kalemi puanı 5'ten çok oynatıyor.
+4. **Temel veride geleceğe bakma yok.** Ama canlıda iki veri hatası var: SITM'in piyasa değeri 14,8 yerine 4,9 milyar $ okunuyor; INCY'de yıllar önceki borç hâlâ sayılıyor (fs2 42, doğrusu 55).
 5. **Elle seçilen listeler henüz ölçülemez:** 2-4 işlem günlük geçmişleri var.
 
 ## Nasıl ölçüldü
@@ -84,9 +84,11 @@ Okuma:
 
 **İki veri hatası (canlı kodda da var, düzeltilmedi):**
 1. **Hisse bölünmesi.** Bölünmeden sonraki ilk bilançoya kadar hisse sayısı eski kalıyor, şirket olduğundan ucuz görünüyor. Canlı kodu bugün çalıştırıp doğruladım: **SITM** (7 Aralık'ta 3'e bölündü) 14,8 yerine 4,9 milyar $ okunuyor; fs2'si 64, doğrusu 53. Tarihte hisse-haftaların %0,4'ünü, fs2 ≥ 70 olanların %1,1'ini etkiliyor.
-2. **Eski bilanço kalemi.** Şirket bir nakit ya da borç kalemini artık yazmıyorsa yıllar önceki değeri toplanmaya devam ediyor. Bugün 482 hissenin 5'inde fs2'yi 5 puandan çok oynatıyor (ör. INCY 42 → 55, HHH 80 → 92).
+2. **Eski bilanço kalemi.** Şirket bir borç kalemini artık yazmıyorsa yıllar önceki değeri sayılmaya devam ediyor. Doğrulanan örnek **INCY** (fs2 42 → 55; Motor ABD de aynı sonucu buldu).
 
-Dürüst not: bu hataları düzeltmek geçmiş getiriyi artırmıyor. Bizim listede ikisi birden A'yı 2,2, B'yi 1,8 puan **düşürüyor**; S&P'de fark sıfıra yakın. Bölünme hatası yükselmiş hisseleri yanlışlıkla ucuz gösterip bugünün kazananlarına yöneltmiş olabilir. Yine de yanlış veri yanlıştır, düzeltilmesini öneririm.
+**Düzeltme (23 Aralık):** ilk sürümde "482 hissenin 5'i" ve HHH 80 → 92 yazıyordu; bu yanlıştı. Eski kalemi atınca borcu 0 saymışım. Oysa CVS, RTX, KO gibi şirketler borcu listemizde olmayan başka bir SEC etiketiyle bildiriyor, HHH ise yalnız yıllık bilançoda. Eldeki kayıtlarda borcu görünen 777 hissenin 175'inde güncel etiket yok. Doğru çözüm kalemi atmak değil, güncel etiketi eklemek. Etkilenen bütün satırlar iki ayrı okumayla yeniden koşuldu (`borc_kontrol.py`, `sonuc/borc_*.csv`): güncel kalem yoksa son bilinen değer, ya da her yerde canlı kodun değeri. Sonuçlar değişmedi; aşağıdaki tablolar birinci okumadır.
+
+Dürüst not: bu hataları düzeltmek geçmiş getiriyi artırmıyor. Güncel kalemi olmayanda son bilinen değer kullanılınca fark bizim listede A'da −0,7, B'de −0,7, S&P'de +0,3 ve +0,1; hiçbiri anlamlı değil. Yalnız bölünmeyi düzeltmek bizim listede A'yı 2,8 puan düşürüyor (t −2,4), öteki üç ölçümde fark sıfıra yakın: hata, yükselip bölünen hisseleri yanlışlıkla ucuz göstermiş olabilir. Yanlış veri yine de düzeltilmeli.
 
 ## 3. Kalite ve borç süzgeci
 
@@ -94,13 +96,13 @@ Tabana göre fark, puan/yıl, 2011-2026. Verisi eksik hisse elenmedi (ROIC veris
 
 | Süzgeç | A: bizim / S&P | B: bizim / S&P |
 |---|---|---|
-| ROIC ≥ %12 | −5,6 / +1,5 | −3,0 / −0,3 |
+| ROIC ≥ %12 | −4,1 / +1,7 | −2,8 / −0,2 |
 | Serbest nakit akışı > 0 | −3,2 / +1,5 | −1,8 / +1,1 |
 | Serbest nakit getirisi ≥ %4 | −3,4 / +2,0 | −2,3 / −1,1 |
-| Net borç/FAVÖK < 3 | −3,9 / +0,7 | −0,7 / −0,7 |
-| Faiz karşılama > 4 | −2,8 / −0,1 | −3,3 / −1,2 |
-| ROIC + nakit + borç birlikte | −4,6 / +2,5 | −2,7 / −0,5 |
-| Puana ROIC ve nakit getirisi eklendi | ölçülmedi | −4,2 / −1,4 |
+| Net borç/FAVÖK < 3 | −4,4 / +0,9 | −0,5 / −0,6 |
+| Faiz karşılama > 4 | −3,6 / +1,0 | −3,9 / −1,3 |
+| ROIC + nakit + borç birlikte | −5,7 / +2,1 | −3,2 / −0,6 |
+| Puana ROIC ve nakit getirisi eklendi | ölçülmedi | −3,8 / −1,7 |
 
 - **Eklemek için kanıt yok.** Bizim listede hepsi zarar yazdı, S&P'de yarısı küçük artı; S&P'deki artıların hiçbiri anlamlı değil (en yüksek t 1,9).
 - Bizim listedeki zarar kısmen yanıltıcı: kötü bilançolu olup batan şirketler listede olmadığı için borçlu ve zayıf şirketler olduğundan iyi görünüyor.
@@ -109,7 +111,7 @@ Tabana göre fark, puan/yıl, 2011-2026. Verisi eksik hisse elenmedi (ROIC veris
 
 | | A: bizim / S&P | B: bizim / S&P |
 |---|---|---|
-| Rehber süzgeci (ROIC, artan nakit, borç/özsermaye < 1, 3 yıl büyüme > %10, > 2 milyar $) | −4,3 / +1,4 | −2,5 / −2,8 |
+| Rehber süzgeci (ROIC, artan nakit, borç/özsermaye < 1, 3 yıl büyüme > %10, > 2 milyar $) | −5,5 / +2,3 | −1,7 / −3,5 |
 | Yalnız büyük yarı | −5,0 / +3,5 | −6,3 / −1,3 |
 | Senin: küçük yarı | −1,1 / +0,7 | +0,7 / −2,1 |
 | Senin: 10 milyar $ altı | −1,9 / −0,9 | +3,6 / −0,6 |
@@ -179,9 +181,9 @@ Ana listedeki 18 hisse, eklendikleri günün kapanışından beri evrene göre: 
 | Hisse ve sektör ≤ %20, 3 ayda bir* | +0,1 / +0,2 | +0,8 / +0,3 |
 | Hisse ve sektör ≤ %20, 6 ayda bir* | 0,0 / 0,0 | +0,2 / −0,1 |
 | Satış büyümesi durdu → çık | +0,2 / +0,6 | −1,4 / 0,0 |
-| Borç bir yılda 1,5 katını aştı → çık | −2,6 / −0,4 | −1,0 / −0,1 |
+| Borç bir yılda 1,5 katını aştı → çık | −2,9 / −0,6 | −0,9 / +0,1 |
 | Nakit akışı eksiye döndü → çık | −1,3 / +0,4 | −1,7 / −0,2 |
-| Üçünden biri → çık | +0,3 / +0,9 | −0,9 / +0,2 |
+| Üçünden biri → çık | +0,2 / +0,7 | −0,9 / +0,3 |
 
 *Tavanın kıyası "ağırlıkları serbest bırak". Serbest bırakmak her ay eşitlemeye göre bizim listede 1,5-1,7 puan geride, S&P'de farksız.
 

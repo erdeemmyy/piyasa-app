@@ -1,0 +1,26 @@
+ad,okuma,yil,dusus,eski_fark,fark,t
+A · TABAN,doldur,9.2250,-27.2345,,,
+B · TABAN,doldur,14.7875,-40.1516,,,
+A · eski bilanço kalemi taşınmaz,doldur,10.0247,-26.8035,-0.0328,0.7997,1.1027
+B · eski bilanço kalemi taşınmaz,doldur,14.6616,-42.7383,-0.5641,-0.1259,-0.2389
+A · ikisi birden (temiz veri),doldur,9.5637,-26.5427,-0.2146,0.3387,0.4465
+B · ikisi birden (temiz veri),doldur,14.8573,-42.7383,0.0101,0.0697,0.1179
+A · ROIC ≥ %12,doldur,10.9516,-24.7966,1.4611,1.7266,1.2854
+B · ROIC ≥ %12,doldur,14.6328,-41.7301,-0.3423,-0.1548,-0.1122
+A · net borç/FAVÖK < 3,doldur,10.1517,-27.9116,0.6849,0.9267,1.0581
+B · net borç/FAVÖK < 3,doldur,14.2172,-39.5803,-0.7349,-0.5703,-0.7721
+A · faiz karşılama > 4,doldur,10.2011,-30.2521,-0.1241,0.9761,1.0232
+B · faiz karşılama > 4,doldur,13.5056,-41.7178,-1.1576,-1.2820,-1.2921
+A · ROIC + nakit + borç birlikte,doldur,11.3038,-24.4900,2.4873,2.0788,1.5409
+B · ROIC + nakit + borç birlikte,doldur,14.1766,-42.1363,-0.4639,-0.6110,-0.4340
+"A · aynısı, verisi eksik olan da elenir",doldur,11.0165,-25.3200,2.1793,1.7915,0.9118
+"B · aynısı, verisi eksik olan da elenir",doldur,11.0994,-39.6580,-2.9964,-3.6881,-1.5080
+"A · rehberin süzgeci (ROIC, artan nakit, B/Ö<1, 3y büyüme>%10, >2 mlr $)",doldur,11.5527,-32.2658,1.3833,2.3277,0.9075
+"B · rehberin süzgeci (ROIC, artan nakit, B/Ö<1, 3y büyüme>%10, >2 mlr $)",doldur,11.3140,-48.5234,-2.8482,-3.4736,-1.4523
+B · puana ROIC + nakit getirisi eklendi,doldur,13.1187,-45.2899,-1.4285,-1.6688,-0.6976
+A · tez: borç hızla arttı → çık,doldur,8.6651,-27.2773,-0.3520,-0.5599,-0.6753
+A · tez: üçünden biri → çık,doldur,9.8792,-25.0081,0.8541,0.6542,0.5775
+B · tez: borç hızla arttı → çık,doldur,14.8567,-41.2444,-0.1255,0.0692,0.1512
+B · tez: üçünden biri → çık,doldur,15.1008,-41.7631,0.1936,0.3133,0.2931
+A · stop da hedef de yok,doldur,10.6608,-39.9316,1.4358,1.4358,1.4058
+A · stop/hedef yok + temiz veri,doldur,10.7475,-38.5214,1.7238,1.5225,1.4364

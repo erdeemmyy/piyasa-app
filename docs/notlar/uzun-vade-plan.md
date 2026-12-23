@@ -14,5 +14,5 @@
 - erdem / ChatGPT denetimi: sade fs2 ve stop-hedef kaldırma adayları izlensin mi.
 
 ## Diğer kollara notlar
-- **Motor ABD (sec_fund.py, dokunulmadı):** (1) Hisse bölünmesinden sonraki ilk bilançoya kadar `shares` eski kalıyor: SITM 22 Ara'da 14,8 yerine 4,9 milyar $. Düzeltme: hisse sayısının `filed` gününden sonraki bölünmelerin çarpımıyla çarp. (2) `instant()` yaş denetimi yapmıyor, bırakılmış nakit/borç etiketinin yıllar önceki değeri toplanıyor (INCY, HHH, CRWV, IONS, TMUS).
+- **Motor ABD (sec_fund.py, dokunulmadı):** (1) Hisse bölünmesinden sonraki ilk bilançoya kadar `shares` eski kalıyor: SITM 22 Ara'da 14,8 yerine 4,9 milyar $. Düzeltme: hisse sayısının `filed` gününden sonraki bölünmelerin çarpımıyla çarp. (2) `instant()` yaş denetimi yapmıyor, bırakılmış borç etiketinin eski değeri toplanıyor (doğrulanan: INCY). 23 Ara düzeltme: HHH, CRWV, IONS, TMUS örnekleri geri çekildi; kalemi atmak borcu 0 yapıyor (CVS, RTX, KO...), çözüm güncel etiketi eklemek (Motor ABD, kol/motor-abd). Bizim borçlu satırlar `borc_kontrol.py` ile yeniden koşuldu, sonuç aynı.
 - **Uzun vade:** haftalık listelerin ileri ölçümü `elle.py`; her hafta yeni SECIM sürümü `SURUM` listesine eklenmeli.
