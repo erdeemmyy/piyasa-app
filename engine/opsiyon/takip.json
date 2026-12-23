@@ -2985,7 +2985,7 @@
 "ask": 4.5,
 "iv": 0.803,
 "S": null,
-"r": -43.0,
+"r": -39.6,
 "gun": 23,
 "risk": 9,
 "tavsiye": "tut",
@@ -5814,7 +5814,7 @@
 "bilanco": "2027-01-26",
 "bilanco_vadede": true,
 "beat": 4,
-"surpriz": 15.8,
+"surpriz": 5.7,
 "teknik": true,
 "risk": 9,
 "kar_olasiligi": 20,
@@ -6248,7 +6248,7 @@
 "iv_etiket": "ucuz"
 },
 {
-"t": "ABBV",
+"t": "WMT",
 "tur": "dip",
 "fiyat": 290.72,
 "sym": "ABBV270319C00290000",
@@ -7592,7 +7592,7 @@
 "iv_etiket": null
 },
 {
-"t": "RCL",
+"t": "SHOP",
 "tur": "dip",
 "fiyat": 309.77,
 "sym": "RCL270319C00310000",
@@ -8227,7 +8227,7 @@
 "t": "CSCO",
 "kaynak": "AL",
 "tur": "kucuk",
-"sym": "CSCO270219C00155000",
+"sym": "CSCO270219C00150000",
 "vade": "2027-02-19",
 "gun": 58,
 "K": 155.0,
@@ -8507,7 +8507,7 @@
 "3": 19.1,
 "5": 24.9
 },
-"kar_olasiligi": 20,
+"kar_olasiligi": 18,
 "hisse_sermaye": "14500.00",
 "risk": 10
 }
