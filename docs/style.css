@@ -199,6 +199,7 @@ details.katla>summary small{color:var(--mute);font-weight:500;font-size:12px}
 details.katla>summary::after{content:"›";margin-left:auto;color:var(--mute);font-size:20px;line-height:1;transition:transform .15s}
 details.katla[open]>summary::after{transform:rotate(90deg)}
 details.katla>.katla-ic{padding:0 10px 10px}
+details.katla>summary>span:has(.pfbas){flex:1 1 0;min-width:0}details.katla>summary .pfbas small{display:block;margin-top:2px;font-weight:400;line-height:1.35}
 details.katla.gel{margin-top:18px}details.katla.gel .katla-ic h2{margin-top:10px}
 details.acik{margin:14px 4px}details.acik>summary{list-style:none;color:var(--mute);font-size:12px;cursor:pointer}details.acik>summary::-webkit-details-marker{display:none}details.acik .note{margin-top:6px}
 .mrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:8px;color:var(--txt);font:inherit;position:relative}
