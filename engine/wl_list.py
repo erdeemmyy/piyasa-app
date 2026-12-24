@@ -32,6 +32,9 @@ try:
     import uzun_otuz as _UO
     KEYPF += [_t for _t in list(_US.AGRESIF) + list(_UO.HIKAYE) if _t not in KEYPF]   # Agresif + Seçilmiş hisseler (likidite muafiyeti, taramaya girer)
 except Exception: pass
+try:
+    import agresif_pf as _AP; KEYPF += [_t for _t in _AP.H if _t not in KEYPF]   # Agresif portföy (23 Ara)
+except Exception: pass
 for _t in KEYPF:
     if _t not in WL and _t not in SCAN_SECTOR: SCAN_SECTOR[_t]=SECTOR.get(_t,'')
 SCAN=list(dict.fromkeys(SCAN_SECTOR))
