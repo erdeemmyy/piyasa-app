@@ -363,3 +363,24 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - 2. yarıda 20 günlük etki tek başına anlamlı değil; 2022 ve 2024'te ters. 60 gün daha güçlü görünüyor ama karar ölçüsü değildi.
 - wl_analyze ayı formasyonunu görünce puanı zaten 10 düşürüyor; iki ölçü bağımsız değil.
 - Karar: motor değişmedi. ZAYIF tek başına yeterli uyarı olarak kalır; birleşim yalnız ileriye dönük izlenmeye değer. Evren bugünün listesi (batan şirket yok).
+
+## Gece 24 Ara: BIST'te nakit TL faizi kazanırsa çıkış uyarıları al-tutu geçiyor mu — RED, motora girmedi (`bist_tl_faiz.py`, `sonuclar/bist_tl_faiz_*`)
+- İzleme (ABD verisi 23 Ara, BIST 21 Ara; işsizlik FRED kapalı → önbellek piyasa_yonu/data/fred.csv): ABD'de kötüleşme yok, İÇERİDE KAL.
+  3y Sharpe kural 0,86 / al-tut 1,01 (fark 0,14); 1y %5,2 vs %7,3.
+- **BIST izlemesinde KÖTÜLEŞME; nedeni piyasa değil, bizim düzeltilmemiş hatamız.** `tara.bist_taban` 20 Ara'da (denetim #09) bulunan çift ısınma hatasını hâlâ
+  taşıyordu; 13-23 Ara izleme satırlarındaki BIST rakamları (fark 0,12-0,15) yanlış sinyalle hesaplandı. Düzeltildi (tam skor: `sonuclar/bist_oos_tam.csv`).
+  Doğru sinyalle 3y Sharpe (USD) −0,98, al-tut −0,16. Bu politika (bist_kod + anahtar) yalnız izlenen ipucuydu, motorda bağlı değil.
+  Neden: Ağu 2023 - May 2026 nakitte kaldı (endeks USD +%17), 21 May 2026'daki dip uyarısıyla girdi, sonra −%28,5. Motor politikasıyla fark 0,07 (eşik altında).
+- Sınama: ölçütler sonuçtan önce yazıldı (8865009). Faiz = TCMB gecelik borç alma (piyasa faizinin altında, 2023'ün boş ayları eski değerle dolu). Sharpe faiz düşülerek.
+| TL, 2012-2026 | yıllık | düşüş | fazla Sharpe | 2012-18 | 2019-26 |
+|---|---|---|---|---|---|
+| Al-tut | %23,0 | −%34 | 0,30 | 0,14 | 0,41 |
+| Taban: bist_kod + motor politikası | %22,3 | −%32 | 0,28 | 0,18 | 0,35 |
+| **bist_kod + anahtar (ana kural)** | %23,2 | −%28 | 0,34 | **−0,10** | 0,66 |
+| Trend ailesi topluluğu (14 ayar) | %20,2 | −%32 | 0,20 | −0,02 | 0,32 |
+| Trend yürüyen seçim | %19,4 | −%32 | 0,16 | −0,01 | 0,27 |
+| Hep TL faizinde | %17,9 | 0 | – | – | – |
+- Ana kural tüm dönemde al-tuta yakın, 1. yarıda açıkça kötü (%4,8 vs %8,6; sabit karışım %8,8). Kaydırma p = 0,33; trend ailesi p = 0,50. Yani zamanlama şanstan ayrılmıyor.
+  XBANK'ta 1. yarı −0,21. 14 trend ayarının hiçbiri tüm dönemde al-tutu (0,30) geçmiyor. %15 stopaj, faiz +3/+6 puan ve temettü eklemek 1. yarıyı düzeltmiyor.
+- Faiz sıralamayı yıl yıl değiştiriyor: 2024-26'da TL faizi (%59/%51/%41) XU100'ü (%32/%15/−%2) her yıl geçti, ama bunu önceden söyleyen bir kural bulunmadı.
+- Ayrıntı kaydı: ana kural 2. yarıda güçlü (%42,2 vs %37,2), bu tek başına kanıt değil. Karar: motor değişmedi.

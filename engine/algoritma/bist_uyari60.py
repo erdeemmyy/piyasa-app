@@ -18,6 +18,7 @@
 - Karar: geçse bile bu gece motora kural bağlanmaz (işlem kuralı 24 Ara'da reddedildi). Geçmezse ekrandaki 60 gün cümlesi için düzeltme önerilir.
 - Bilgi (karar ölçütü değil): benzer düşüş derinliği kıyası (252 günlük zirveye uzaklığı ±5 puan içinde, olaya 60 günden uzak günler);
   olay arası 20 gün; ufuk 20 / 120 gün; eşik %90 / %92,5 / %97,5; XU030; eşit ağırlıklı evren (sağkalım yanlılığı var, yalnız zaman farkı okunur).
+- Sonuçtan sonra eklenen tek şey: gün ortalamasında tek olayın payını yazan satır (bilgi; karar ölçütü değil).
 Motor dosyası değiştirilmez."""
 import os, sys
 import numpy as np, pandas as pd
@@ -108,6 +109,9 @@ def main():
         ev = olaylar(s); m = gecerli(idx, y, 60, BAS, None); v = y[ev[m[ev]]]; t = y[m].mean(); cik = [np.delete(v, i).mean() - t for i in range(len(v))]
         print("  tek olay çıkarınca fark en düşük / en yüksek", round(min(cik), 2), round(max(cik), 2), "| derinlik kıyası", {d: (round(a, 2), n) for d, (a, n) in derinlik(idx, c, s).items()})
         olay += [dict(uyari=ad, tarih=str(idx[i].date()), getiri60=round(y[i], 1)) for i in ev]
+        g = np.flatnonzero(s & m); q = np.searchsorted(ev, g, side="right") - 1       # gün ortalamasında tek olayın payı (sonuçtan sonra eklendi, bilgi)
+        t = pd.DataFrame(dict(olay=[str(idx[ev[i]].date()) for i in q], y=y[g])).groupby("olay").y.agg(["size", "mean", "sum"]); u = (YON[ad] * t["sum"]).idxmax()
+        print(f"  gün ortalaması {y[g].mean():.2f}; en etkili olay {u} ({t['size'][u]} gün, ort. {t['mean'][u]:.1f}); onsuz {(y[g].sum() - t['sum'][u]) / (len(g) - t['size'][u]):.2f}")
     o = sorted(P, key=P.get); h1 = min(1, 2 * P[o[0]]); print("Holm p:", {o[0]: round(h1, 4), o[1]: round(max(h1, P[o[1]]), 4)})
     O = pd.DataFrame(olay); O.to_csv(os.path.join(SON, "bist_uyari60_olay.csv"), index=False); print(O.to_string(index=False))
 
