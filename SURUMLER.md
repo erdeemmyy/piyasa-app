@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 254 · Portföy Sekmeleri (24 Ara 2026)
+- erdem'in isteği ("Agresif ve tema portföyü sekmeler şeklinde yap çok uzun olmuş"): Portföy ekranının üstünde Agresif | Tema sekmeleri; dokunarak ya da sağa-sola kaydırarak geçilir, seçim hatırlanır. Para önerisi iki sekmede ortak ve katlı; Tema bölümleri, karar takvimi, son değişiklikler ve notlar katlı. Bilgi silinmedi, alt menü değişmedi. Sayfa boyu her şey kapalıyken 11.500 px → ~1.470 / 1.340 px. (Agresif portföy kolu aaa68a3, 521a82b; Tasarım dosyaları app.js, style.css)
+
 ## 253 · Doğru En Az Tutar (24 Ara 2026)
 - 252 düzeltmesi: ağırlıklı portföyde en az para hesabında artan para hedefin +%20'sini aşan hisseye gitmez; Tema'nın en az tutarı iki katına sıçramaz (canlıda 22.750 $ görünüyordu, doğrusu ~11.410 $). (Portföy aracı dosyası docs/portfoy-araci.js, Agresif portföy kolu e186c28)
 - 200 günlük fiyat geçmişi olmayan hisse BEKLE yerine VERİ YOK yazar; alım listesi başlıkları "Tam adetle / Kesirli adetle alım listesi". (e9c483c)
