@@ -32,6 +32,10 @@ for mk in ['abd', 'bist', 'kripto']:
     if sw.get('mod') == 'firsat' and shorts:
         ek(f'{mk}:firsat-short', 2, f'{AD[mk]}: rejim satırı "Fırsat rejimi … short yok" diyor ama listelerde {shorts} short kurulumu var.')
     longs_al = sum(1 for Ls in v.get('rozet', {}).values() for x in Ls if x[0].endswith('.long.LONG') and x[1] == 'AL')
+    hm = ek_tr.get('home', '')
+    if 'SPY 200 günlük ortalamanın üstünde' in hm and '200 günlüğün altında' in (ek_tr.get('haftalik', '') + ek_tr.get('aylik', '')):
+        ek(f'{mk}:spy200-metin-ters', 1, f'{AD[mk]}: ana sayfa "SPY 200 günlük ortalamanın üstünde: AL var" diyor, işlem sekmelerindeki rejim satırı "Ayı rejimi (SPY 200 günlüğün altında)" diyor. İkisinden biri yanlış.')
+    if 'Piyasa: Olumlu' in hm: olumsuz = False  # ekrandaki başlık esas
     if olumsuz and longs_al:
         ek(f'{mk}:olumsuz-long', 2, f'{AD[mk]}: piyasa "Olumsuz" iken AL listelerinde {longs_al} long kurulum "AL" rozetiyle duruyor.')
     # (önbellek sürüm şartı 102 · Hızlı Açılış'ta kalktı; o kural silindi)
