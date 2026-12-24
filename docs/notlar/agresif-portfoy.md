@@ -37,6 +37,11 @@
 - Kesirli en az tutar artık adet yuvarlandıktan sonra da her emrin 1 $'ı geçtiği ilk tam dolar (100 $ yetmiyordu, Agresif 103 $, Tema 52 $).
 - 23 Ara kapanışıyla en az tam adet: Agresif 16.610 $ (zorlayan MU); Tema 11.430 $ (22-23 Ara fiyatları, zorlayan GEV).
 
+## 252 sonrası düzeltmeler (24 Ara)
+- Tema en az tutarı canlıda 11.430 yerine 22.750 $ çıkıyordu. Neden: `uvDagit` artan parayı payı zaten dolu hisselere de veriyordu; bu hisse +%20'yi aşınca o tutar elenip arama bir sonraki uygun tutara, iki katına atlıyordu. ±%2 fiyat oynamasında eski hesap Tema 10.790–23.710 $, Agresif 15.920–26.840 $ veriyordu.
+- Düzeltme `docs/portfoy-araci.js` (Portföy aracı kolunun dosyası, Genel Müdür isteğiyle; sahibine not): ağırlıklı portföyde artan para bir hisseyi hedefin +%20'sinin üstüne çıkarmaz, nakit kalır; en az tutar doğrudan 10 $'a yuvarlı tutarda sınanır. Eşit ağırlıklı "Bu portföyü kur" aynı.
+- Etiketi hesaplanamayan (200 günden kısa geçmiş) hisse BEKLE değil VERİ YOK yazar: Agresif'te HAWK, FRVO, XE; Tema'da SPCX. Parası ayrılır, alım yapılmaz.
+
 ## Sınama
 - Etiket üstünlük göstermedi (AL, 12 ayda −2,2 puan).
 - Kademeli (3 eşit parça, 0/21/42 gün) ile tek seferde, 982 hisse, 2011-2025, 252 gün: %16,3 / %17,9; ortalama en kötü düşüş −%18,3 / −%19,5. Kademeli getiriyi biraz düşürür, düşüşü biraz azaltır. Hisse havuzunda batanlar eksik, bekleyen nakde faiz sayılmadı.

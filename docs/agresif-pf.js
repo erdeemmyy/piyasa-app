@@ -15,6 +15,7 @@ const kat=v=>Number(v).toLocaleString(L('tr-TR','en-US'),{minimumFractionDigits:
 
 // En az parayla hangi hisseden ne kadar (erdem, 24 Ara 2026). Hesap uvPara.dagit ("Bu portföyü kur" ile aynı); hisse tutarları + artan nakit = toplam, cent cent.
 // Kesirli en az tutar: adet binde bire aşağı yuvarlandıktan sonra da her emrin 1 $'ı geçtiği ilk tam dolar.
+const tek=s=>`<span style="white-space:nowrap">${s}</span>`;
 const agAdet=n=>(n/1000).toLocaleString(L('tr-TR','en-US'),{maximumFractionDigits:3});
 function agEnAzPlan(M){
   const E=uvPortfoyEnAz(M);if(!E||E.yak==null)return null;
@@ -24,13 +25,13 @@ function agEnAzPlan(M){
   return{E,tam:et({T:E.yak,...uvPara.dagit(E.yak,C,false)}),kes:et(k)}}
 window.agEnAzPlan=agEnAzPlan;
 function alimTablo(P){
-  const hazir=e=>e==='AL'||e==='KADEMELI',et=e=>e==='BOZUK'?L('TEZ BOZULDU','THESIS BROKEN'):e==='DUSTU'?L('şimdi alma','not now'):L(...AD[e]);
+  const hazir=e=>e==='AL'||e==='KADEMELI',et=e=>e==='BOZUK'?L('TEZ BOZULDU','THESIS BROKEN'):e==='DUSTU'?L('şimdi alma','not now'):e==='YOK'?L(...YOKAD):L(...AD[e]);
   const oran=c=>yz((c/P.T*100).toLocaleString(L('tr-TR','en-US'),{minimumFractionDigits:1,maximumFractionDigits:1})),K=[...P.K].sort((a,b)=>b.tut-a.tut),al=K.filter(x=>hazir(x.e)).reduce((a,x)=>a+x.tut,0),bek=K.reduce((a,x)=>a+x.tut,0)-al;
   const sat=(a,c)=>`<div class="lv"><span>${a}</span><b style="white-space:nowrap">${p2(c)}</b></div>`;
   return `<div class="lv"><span class="mt">${L('hisse · bugünkü etiket','stock · label today')}</span><span class="mt" style="white-space:nowrap">${L('adet · tutar · pay','shares · amount · weight')}</span></div>`
     +K.map(x=>`<div class="lv"><span><b>${esc(x.t)}</b> <small style="color:var(${hazir(x.e)?'--g':x.e==='BOZUK'?'--r':'--mute'})">${et(x.e)}</small></span><span style="white-space:nowrap">${agAdet(x.nBin)} · <b>${p2(x.tut)}</b> · ${oran(x.tut)}</span></div>`).join('')
     +sat(L('Alım etiketi olanlar','With a buy label'),al)+sat(L('Alım zamanını bekleyenler','Waiting for a buy alert'),bek)+sat(L('Adetten artan nakit','Cash left over from rounding'),P.art)+sat(`<b>${L('Toplam','Total')}</b>`,P.T)
-    +`<div class="note" style="margin-bottom:0">${agCik()?`<span style="color:var(--r)">${L('ABD piyasa kuralı “Çık” diyor: şimdi alım yok, para nakitte bekler.','The US market rule says “Exit”: no buying now, the money waits in cash.')}</span> `:''}${L('BEKLE yazanın parasını ayır, uyarı gelince al. KADEMELİ AL: üçte biri şimdi, kalanı birer ay arayla iki parça. Komisyon hariç.','Set aside the money for WAIT stocks and buy when the alert comes. BUY IN STAGES: a third now, the rest in two parts a month apart. Before commission.')}</div>`}
+    +`<div class="note" style="margin-bottom:0">${agCik()?`<span style="color:var(--r)">${L('ABD piyasa kuralı “Çık” diyor: şimdi alım yok, para nakitte bekler.','The US market rule says “Exit”: no buying now, the money waits in cash.')}</span> `:''}${L('BEKLE, VERİ YOK ve “şimdi alma” yazanın parasını ayır, uyarı gelince al. KADEMELİ AL: üçte biri şimdi, kalanı birer ay arayla iki parça. Komisyon hariç.','Set aside the money for WAIT, NO DATA and “not now” stocks and buy when the alert comes. BUY IN STAGES: a third now, the rest in two parts a month apart. Before commission.')}</div>`}
 
 window.agEnAzHTML=function(M,ad='tema'){
   if(typeof uvPortfoyEnAz!=='function'||!ABD())return'';
@@ -40,13 +41,14 @@ window.agEnAzHTML=function(M,ad='tema'){
   return `<div class="card" style="padding:10px 14px"><div class="lv"><span><b>${L('En az gereken para','Minimum amount needed')}</b></span><b style="white-space:nowrap">${para(E.yak)}</b></div>
   <div class="note" style="margin:0">${L(`Tam adetle, her pay hedefin ±%20’si içinde. Tutarı en çok ${esc(E.zor)} yükseltiyor. Kesirli adetle ${para(kT)} yeter (en az emir 1 $ ise); emir başına 1,5 $ komisyon varsa ${para(kom)} altında komisyon %1’i geçer.`,
     `Whole shares, each weight within ±20% of target. ${esc(E.zor)} raises the amount the most. With fractional shares ${para(kT)} is enough (if the minimum order is $1); at $1.50 commission per order, below ${para(kom)} the commission exceeds 1%.`)} ${canli?L('Fiyat: canlı.','Price: live.'):L(`Fiyat: ${esc(gun)} kapanışı.`,`Price: ${esc(gun)} close.`)}${E.yok.length?' '+L(`Fiyatı olmadığı için hesaba girmedi: ${esc(E.yok.join(', '))}.`,`Left out, no price: ${esc(E.yok.join(', '))}.`):''}</div>
-  ${katla('agaz_'+ad,L('Hangisinden ne kadar: tam adet','How much of each: whole shares'),para(E.yak),alimTablo(P.tam))}${P.kes?katla('agazk_'+ad,L('Hangisinden ne kadar: kesirli adet','How much of each: fractional'),para(kT),alimTablo(P.kes)):''}</div>`};
+  ${katla('agaz_'+ad,L('Tam adetle alım listesi','Buy list, whole shares'),tek(para(E.yak)),alimTablo(P.tam))}${P.kes?katla('agazk_'+ad,L('Kesirli adetle alım listesi','Buy list, fractional'),tek(para(kT)),alimTablo(P.kes)):''}</div>`};
 
 // Alım etiketi: kural engine/uzun_akis.oneri, 3 kapanış teyitli (agresif_pf.etiket). Elinde varsa TUT; tezi bozan olay girilmişse TEZ BOZULDU.
 // Trade olarak açılan pozisyon portföy hissesi sayılmaz
 const uzunMu=x=>x.side!=='SHORT'&&!/^(gunluk|haftalik|aylik)$/.test(x.kind||'');
 const ELDE=t=>{try{return PF().some(x=>x.t===t&&uzunMu(x))}catch(e){return false}};
 const AD={AL:['AL','BUY'],KADEMELI:['KADEMELİ AL','BUY IN STAGES'],BEKLE:['BEKLE','WAIT']};
+const YOKAD=['VERİ YOK','NO DATA'];   // yeni halka açılan: etiket için 200 kapanış gerekir
 const RENK={AL:'--g',KADEMELI:'--g',BEKLE:'--mute'};
 function kosul(E){
   const s50=fmt(E.s50),s200=fmt(E.s200);
@@ -60,11 +62,11 @@ function durum(m){
   const E=m.et&&AD[m.et.e]&&AD[m.et.ham]?m.et:null,el=ELDE(m.t);
   if(m.boz)return{k:'BOZUK',ad:L('TEZ BOZULDU','THESIS BROKEN'),r:'--r',c:`${L(m.boz.tr,m.boz.en)} ${el?L('Elinde var: satmayı değerlendir.','You hold it: consider selling.'):L('Alma.','Do not buy.')}`};
   if(el)return{k:'TUT',ad:L('TUT','HOLD'),r:'--b',c:L('Elinde var, satma nedeni işaretlenmedi. ','You hold it, no sell reason flagged. ')+(E?`${L('Ek alım','Adding')}: ${L(...AD[E.e])}. ${kosul(E)}`:'')};
-  if(!E)return{k:'BEKLE',ad:L(...AD.BEKLE),r:'--mute',c:L('200 günlük fiyat geçmişi dolmadı; alım etiketi henüz hesaplanamıyor.','Less than 200 days of prices; no buy label yet.')};
+  if(!E)return{k:'YOK',ad:L(...YOKAD),r:'--mute',c:L('200 günlük fiyat geçmişi yok, etiket hesaplanamıyor. Şimdi alma; geçmiş dolunca etiket çıkar.','No 200 days of price history, so no label can be computed. Do not buy now; the label appears once the history is long enough.')};
   return{k:E.e,ad:L(...AD[E.e]),r:RENK[E.e],c:kosul(E)}}
 // Tema portföyü için aynı etiket (app.js keyAct): [rozet, neden, renk] ya da veri yoksa null
 const temaEt=t=>{const T=S&&S.agresif_pf&&S.agresif_pf.tema;if(!T||!(t in T))return null;const a=(S.agresif_pf.uye||[]).find(m=>m.t===t);return{t,et:T[t],boz:a&&a.boz}};
-window.agEtiket=function(t){const m=temaEt(t);if(!m)return null;const d=durum(m);return[d.k==='BOZUK'?'TEZ BOZULDU':d.k==='KADEMELI'?'KADEMELİ AL':d.k,d.c,`var(${d.r})`]};
+window.agEtiket=function(t){const m=temaEt(t);if(!m)return null;const d=durum(m);return[d.k==='YOK'?'—':d.k==='BOZUK'?'TEZ BOZULDU':d.k==='KADEMELI'?'KADEMELİ AL':d.k,d.c,`var(${d.r})`]};
 
 // BEKLE'den alıma geçiş ve tez bozulması bildirimi: hisse başına bir kez (30 gün), Bildirimler sayfasına da yazılır. Uygulama kapalıyken: engine/alerts.py agresif().
 const TEKRAR=30*864e5;
@@ -111,8 +113,8 @@ function agListe(kar){
   if(kar!=='tema')U.forEach(m=>ekle(m.t,m.close,m.w));
   if(kar!=='ag')TM.forEach(m=>ekle(m.t,m.close,m.weight));
   return{C:Object.values(W),yok}}
-// Alım izni: AL, KADEMELI ya da neden alınmadığı (BEKLE, DUSTU = bugün iki ortalamanın altına indi, BOZUK)
-const agEt=t=>{const m=((S.agresif_pf||{}).uye||[]).find(x=>x.t===t)||temaEt(t)||{t};if(m.boz)return'BOZUK';if(!m.et||!AD[m.et.e])return'BEKLE';return m.et.ham==='BEKLE'&&m.et.e!=='BEKLE'?'DUSTU':m.et.e};
+// Alım izni: AL, KADEMELI ya da neden alınmadığı (BEKLE, YOK = 200 günlük geçmiş yok, DUSTU = bugün iki ortalamanın altına indi, BOZUK)
+const agEt=t=>{const m=((S.agresif_pf||{}).uye||[]).find(x=>x.t===t)||temaEt(t)||{t};if(m.boz)return'BOZUK';if(!m.et||!AD[m.et.e])return'YOK';return m.et.ham==='BEKLE'&&m.et.e!=='BEKLE'?'DUSTU':m.et.e};
 const agCik=()=>{const k=uvPara.kural();return!!(k&&k.cik)};
 // Eldeki uzun vadeli hisseye ekleme (erdem 23 Ara: trade kazancı uzun vadeye). Hiçbir şey satılmaz.
 // Hedef = (listedeki hisselerin değeri + yeni para) × pay. Yeni para, hedefinin altında kalan ve bugün alım etiketi olan hisselere açığı kadar gider (KADEMELİ: açığın 1/3'ü); kalanı nakit.
@@ -203,7 +205,7 @@ function paraIc(){
   h+=`<div class="note" style="margin:4px 0 8px">${L('Nakit, alım etiketi gelmemiş hisselerin payıdır; uyarı geldikçe azalır. Bu oran','Cash is the share of stocks without a buy label; it shrinks as alerts arrive. This ratio')}${x.kar==='iki'?L(' ve yarı yarıya bölüşüm',' and the half-half split'):''}${L(' sınanmadı. 3 yıldan önce lazım olacak parayı buraya koyma; toplam birikimin dağılımı Para planı’nda.',x.kar==='iki'?' are untested. Do not put money here that you need within 3 years; Money plan covers your total savings.':' is untested. Do not put money here that you need within 3 years; Money plan covers your total savings.')}</div>`;
   const al=o.K.filter(k=>k.s>0).sort((a,b)=>b.s-a.s),bk=o.K.filter(k=>k.ay>0).sort((a,b)=>b.ay-a.ay);
   h+=alT(al);
-  if(bk.length)h+=katla('agbek',L('Nakitte bekleyen paylar','Shares waiting in cash'),String(bk.length),bk.map(k=>`<div class="lv"><span><b>${esc(k.t)}</b> <small class="mt">${k.e==='KADEMELI'?L('kalan parçalar','remaining parts'):k.e==='DUSTU'?L('koşulu bozuldu, şimdi alma','condition lost, do not buy now'):L(...(AD[k.e]||['TEZ BOZULDU','THESIS BROKEN']))}</small></span><b>${p2(k.ay)}</b></div>`).join(''));
+  if(bk.length)h+=katla('agbek',L('Nakitte bekleyen paylar','Shares waiting in cash'),String(bk.length),bk.map(k=>`<div class="lv"><span><b>${esc(k.t)}</b> <small class="mt">${k.e==='KADEMELI'?L('kalan parçalar','remaining parts'):k.e==='DUSTU'?L('koşulu bozuldu, şimdi alma','condition lost, do not buy now'):L(...(AD[k.e]||(k.e==='YOK'?YOKAD:['TEZ BOZULDU','THESIS BROKEN'])))}</small></span><b>${p2(k.ay)}</b></div>`).join(''));
   const az=o.K.filter(k=>!k.tut);
   if(!o.kes&&o.enAz!=null&&T<o.enAz)h+=`<div class="note">${L(`Tam adetle paylar bozulur${az.length?`; ${az.length} hisseye para yetmiyor`:''}. Hedef paylar için en az ${para(o.enAz)} gerekir.`,`Weights are distorted with whole shares${az.length?`; ${az.length} stocks cannot be bought`:''}. Target weights need at least ${para(o.enAz)}.`)}</div>`;
   if(o.kes)h+=`<div class="note">${L('Kesirli adet, bunu sunan aracı kurumda olur.','Fractional shares need a broker that offers them.')}${o.enAz!=null&&T<o.enAz?' '+L(`Tam adet için en az ${para(o.enAz)} gerekir.`,`Whole shares need at least ${para(o.enAz)}.`):''}</div>`;
@@ -227,7 +229,7 @@ window.agPfHTML=function(){
   const ret=U.reduce((a,m)=>a+m.w/100*(price(m.t,m.close)/m.ref-1),0)*100;
   const ic=`${window.agEnAzHTML(U.map(m=>({t:m.t,close:m.close,weight:m.w})),'ag')}
   <div class="card" style="padding:10px 14px"><div class="lv"><span>${esc(gun)} ${L('fiyatından bugüne','price to today')}</span><b>${pct(ret,1)}</b></div>
-  <div class="lv"><span>${L('Bugünkü etiketler','Labels today')}</span><b style="text-align:right">${[['AL',...AD.AL],['KADEMELI',...AD.KADEMELI],['TUT','TUT','HOLD'],['BEKLE',...AD.BEKLE],['BOZUK','TEZ BOZULDU','THESIS BROKEN']].filter(x=>say(x[0])).map(x=>`${L(x[1],x[2])} ${say(x[0])}`).join(' · ')}</b></div>
+  <div class="lv"><span>${L('Bugünkü etiketler','Labels today')}</span><b style="text-align:right">${[['AL',...AD.AL],['KADEMELI',...AD.KADEMELI],['TUT','TUT','HOLD'],['BEKLE',...AD.BEKLE],['YOK',...YOKAD],['BOZUK','TEZ BOZULDU','THESIS BROKEN']].filter(x=>say(x[0])).map(x=>`${L(x[1],x[2])} ${say(x[0])}`).join(' · ')}</b></div>
   <div class="note" style="margin:0">${L('BEKLE’den alıma geçince bir kez bildirim gelir. Etiketler sınamada üstünlük göstermedi: AL etiketliler 12 ayda ortalamanın 2,2 puan gerisinde kaldı.','You get one alert when WAIT turns into a buy. The labels showed no edge in testing: BUY stocks trailed the average by 2.2 points over 12 months.')}</div>
   ${sn.length===3?`<div class="lv"><span>${L('3 yıl sonra: kötü / orta / iyi','In 3 years: bad / mid / good')}</span><b style="white-space:nowrap">${sn.map(kat).join(' / ')} ${L('kat','x')}</b></div><div class="note" style="margin:0">${L('Bu katlar varsayımdır, tahmin ya da söz değildir. Portföy sınanmadı; benzer fon ARKK 2021–2022’de %81 düştü.','These multiples are assumptions, not a forecast or promise. The portfolio is untested; a similar fund, ARKK, fell 81% in 2021–2022.')}</div>`:''}</div>
   ${(A.sektor||[]).map(s=>{const G=U.filter(m=>m.s===s.k);if(!G.length)return'';
