@@ -445,7 +445,7 @@ const PK_AR=()=>[['1g',LN('1G','1D')],['1h',LN('1H','1W')],['1a',LN('1A','1M')],
 function pkSeri(M,k){if(!M)return[];if(k==='1g'){const b=M.m15||[];if(!b.length)return[];const g=new Date(b.at(-1)[0]*1000).toDateString();return b.filter(x=>new Date(x[0]*1000).toDateString()===g)}
   if(k==='1h')return (M.h1||[]).slice(-35);return (M.d||[]).slice(k==='1a'?-22:-252)}
 // Canlı (erdem 24 Ara "seansta canlı hareket etsin"): uygulamanın canlı fiyat yolu (LIVE: Finnhub anahtarı varsa anlık, yoksa 5 dakikalık fiyat dosyası). Yalnız seans açıkken; gün içi çizgi uygulama açıkken toplanır.
-const PKL={};function pkCanli(t){const L=LIVE[t];if(!L||!(L.p>0)||!L.ts||mktPhase(t)!=='acik')return null;const a=PKL[t]=PKL[t]||[];if(!a.length||a.at(-1)[0]!==L.ts){a.push([L.ts,L.p]);if(a.length>600)a.shift()}return L}
+const PKL={};function pkCanli(t){const L=LIVE[t];if(!L||!(L.p>0)||!L.ts||mktPhase(t)!=='acik'||Date.now()-L.ts>20*60e3)return null;/* 20 dk'dan eski fiyat canlı sayılmaz (24 Ara: fiyat dosyasında BTC-USD fiyatı 22 Ara 21:00 damgalı kalmıştı → +%6,67) */const a=PKL[t]=PKL[t]||[];if(!a.length||a.at(-1)[0]!==L.ts){a.push([L.ts,L.p]);if(a.length>600)a.shift()}return L}
 function pkSaat(L){const hm=new Date(L.ts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}),ws=MK==='kripto'||(typeof key==='function'&&key());return ws?LN('canlı · '+hm,'live · '+hm):LN('fiyat saati '+hm+' · ~5 dk gecikmeli','price at '+hm+' · ~5 min delayed')}
 function pkNabiz(){const t=pkEnd(),M=PKM[t],mc=(S.macro||[]).find(m=>m.t===t)||{},CL=pkCanli(t),ad=t==='SPY'?'S&amp;P 500 · SPY':t==='XU100.IS'?'BIST 100':'Bitcoin';
   let ar=store.get('fkAr','1a'),B=pkSeri(M,ar);if(B.length<2&&M){ar='1a';B=pkSeri(M,ar)}
