@@ -1,7 +1,7 @@
 const {webkit,devices}=require('playwright');
 (async()=>{const b=await webkit.launch();let c,p,v='';
 for(let i=0;i<12;i++){c=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:2,serviceWorkers:'block'});
-await c.addInitScript(()=>{const s=(k,v)=>localStorage.setItem(k,JSON.stringify(v));s('mkt','abd');s('lang','tr');s('mod','uzman');setInterval(()=>{const g=document.getElementById('gate');if(g)g.style.display='none'},200)});
+await c.addInitScript(()=>{const s=(k,v)=>localStorage.setItem(k,JSON.stringify(v));if(!localStorage.getItem('mkt')){s('mkt','abd');s('lang','tr');s('mod','uzman')}setInterval(()=>{const g=document.getElementById('gate');if(g)g.style.display='none'},200)});
 p=await c.newPage();p._e=[];p.on('pageerror',e=>p._e.push(e.message));await p.goto('https://erdeemmyy.github.io/piyasa-app/?t='+Date.now(),{waitUntil:'networkidle'});await p.waitForTimeout(4000);
 v=await p.evaluate(()=>APPV);if(v==='254')break;await c.close();await new Promise(r=>setTimeout(r,30000))}
 console.log(' A APPV '+v);
@@ -14,7 +14,7 @@ ev('touchstart',200,1);ev('touchend',200+dx,0)},dx).catch(e=>console.log(' A swi
 await sw(150);await p.waitForTimeout(1500);console.log(' A '+(await info('saga kaydir')));
 await sw(-150);await p.waitForTimeout(1500);console.log(' A '+(await info('sola kaydir')));
 await p.reload({waitUntil:'networkidle'});await p.waitForTimeout(4000);await p.evaluate(()=>go('cpf'));await p.waitForTimeout(2000);console.log(' A '+(await info('yeniden ac (hatirlama)')));
-await p.locator('[data-mk="bist"]:visible').first().tap();await p.waitForTimeout(3500);
+await p.locator('[data-mk="bist"]:visible').first().tap();await p.waitForTimeout(6000);
 console.log(' A bist: mkt='+await p.evaluate(()=>MK+' view='+view+' nav '+[...document.querySelectorAll('#tabs button')].filter(b=>b.offsetWidth>0).map(b=>b.textContent.trim()).join('|')+' pftab '+document.querySelectorAll('#view [data-pftab]').length));await ss('3-bist');
-await p.locator('[data-mk="abd"]:visible').first().tap();await p.waitForTimeout(3000);await p.evaluate(()=>go('cpf'));await p.waitForTimeout(2000);console.log(' A '+(await info('abd geri')));
+await p.locator('[data-mk="abd"]:visible').first().tap();await p.waitForTimeout(6000);console.log(' A abd geri view='+await p.evaluate(()=>MK+' '+view));await p.evaluate(()=>go('cpf'));await p.waitForTimeout(2000);console.log(' A '+(await info('abd geri')));
 console.log(' A hata='+p._e.length+' '+p._e.slice(0,3).join('|'));await b.close()})().catch(e=>console.log(' A HATA '+e.message));
