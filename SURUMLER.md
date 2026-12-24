@@ -14,6 +14,29 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 254 · Portföy Sekmeleri (24 Ara 2026)
+- erdem'in isteği ("Agresif ve tema portföyü sekmeler şeklinde yap çok uzun olmuş"): Portföy ekranının üstünde Agresif | Tema sekmeleri; dokunarak ya da sağa-sola kaydırarak geçilir, seçim hatırlanır. Para önerisi iki sekmede ortak ve katlı; Tema bölümleri, karar takvimi, son değişiklikler ve notlar katlı. Bilgi silinmedi, alt menü değişmedi. Sayfa boyu her şey kapalıyken 11.500 px → ~1.470 / 1.340 px. (Agresif portföy kolu aaa68a3, 521a82b; Tasarım dosyaları app.js, style.css)
+
+## 253 · Doğru En Az Tutar (24 Ara 2026)
+- 252 düzeltmesi: ağırlıklı portföyde en az para hesabında artan para hedefin +%20'sini aşan hisseye gitmez; Tema'nın en az tutarı iki katına sıçramaz (canlıda 22.750 $ görünüyordu, doğrusu ~11.410 $). (Portföy aracı dosyası docs/portfoy-araci.js, Agresif portföy kolu e186c28)
+- 200 günlük fiyat geçmişi olmayan hisse BEKLE yerine VERİ YOK yazar; alım listesi başlıkları "Tam adetle / Kesirli adetle alım listesi". (e9c483c)
+
+## 252 · En Az Para Tablosu (23 Ara 2026)
+- Portföy sekmesi: Agresif listeye gen çalışmaları, fiziksel yapay zekâ ve uzaydan 7 küçük şirket eklendi (40 hisse). Agresif ve Tema için en az parayla hangi hisseden kaç adet/ne kadar alınır tablosu (tam ve kesirli adet; tutarlar + artan nakit = toplam, cent cent). Etiketler sınanmamış (Agresif portföy 914d840; erdem "Yayınlayabilirsin").
+
+## 251 · Kâr Zinciri (23 Ara 2026)
+- Portföy sekmesi: kâr zinciri (trade kârı %50 Tema, %30 altın-gümüş, %20 Agresif; Agresif toplamın %20'sini geçince fazlası uzun vade/altına; uzun vade kârı içeride kalır; yüzdeler başlangıç önerisi, sınama sonucu ekranda) ve şirket incelemesiyle 33 hisselik Agresif liste (MU POWL GKOS TER OUST girdi, SYM ABCL UUUU çıktı) (Agresif portföy 7c89c0e; erdem "Olur").
+- BIST/kriptoda alt menüde Portföy düğmesi gizli; ☰ listesi başlığı "Menü" (Tasarım 5c1167c).
+- Tema portföyü SYM metni düzeltildi (10-K: 22,3 milyar $ sipariş defteri, gelirin %87'si Walmart) (909b272).
+
+## 250 · Portföy Sekmesi (23 Ara 2026)
+- Alt menü: Özet · İşlemler · Uzun vade · Portföy (yeni: Agresif portföy + Tema portföyü; alım etiketleri, "Yarının işleri" bölümü, nakit ve tutar önerisi; yalnız ABD/Genel) · Varlıklarım (eski Portföy). "Daha fazla" yerine sol üstte ☰ ile soldan açılan liste (Para planı, Grafik ve çizim, Kılavuz, Haberler, Ayarlar). Uzun vade'deki "Portföy" bölümü "Ana liste" adını aldı. Portföy sekmesindeki etiket değişimi bildirim olarak gelir. Etiketler sınanmamış (Tasarım 8db6bf1 + Agresif portföy a73e379; erdem onayı 23 Ara).
+
+## 249 · Doğru Bilanço (23 Ara 2026, yalnız motor)
+- SEC bilanço verisi düzeltmesi (Motor ABD 9e7508c..da87450e, yalnız sec_fund.py): bölünmeden sonra hisse sayısı doğru (SITM, SNDK), yıllardır güncellenmemiş hisse sayısı yerine seyreltilmiş ortalama (CMCSA, NKE, VICR), güncel borç/yatırım etiketleri (GM, SO, WMB), eski bilanço kalemi yalnız güncel alternatif yoksa düşer. CAPV 4: ilk gece bütün SEC kayıtları yenilenir. Ölçülen etki: 40 hissede temel puan 1 puandan fazla değişir.
+- Uzun vade günlük tarama 23 Ara: HOS (Hornbeck Offshore, küçük şirket) eklendi; AXTI tahmini Çin misilleme riskiyle düşürüldü (Uzun vade 9b73d82). Tahminler sınanmamış.
+- erdem "Yayınla" (23 Ara 16:45 TR); 248 likidite kuralı ve sınama işleri bu sürümde yok.
+
 ## 248 · Hacimli Hisseler (22 Ara 2026, yalnız motor)
 - GERİ ALINDI (22 Ara 22:45 TR, erdem: "Hiçbir şey yayınlama hepsi beklesin ChatGPT'yi"): hiç devreye girmeden main'den çıkarıldı; kod kol/motor-abd'de, ChatGPT denetimi bekliyor.
 - ABD 2 haftalık, 2 aylık ve Riskli: son 20 seans ortalama işlem tutarı (kapanış × hacim) günde 10 milyon $ altındaki hisse/ETF AL almaz, İZLEME'de nedeniyle görünür. Açık AL kayıtları etkilenmez; bekleyen kayıt düşük tutarla tetiklenirse AL verilmez, kayıt kapanır. Sınama 43 (2010-2026, bizim havuz): 2 aylık %23,4→%21,7, 2 haftalık %14,9→%9,5 (erdem kararı, bedel bilinerek) (Motor ABD b5fb877).
