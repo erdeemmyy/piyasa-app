@@ -9,12 +9,12 @@ const info=n=>p.evaluate(n=>{const V=document.querySelector('#view');const t=[..
 const ss=n=>p.screenshot({path:'../kv/ss/254-'+n+'.jpg',type:'jpeg',quality:72});
 await p.evaluate(()=>go('cpf'));await p.waitForTimeout(2500);console.log(' A '+(await info('ilk')));await ss('1-agresif');
 await p.tap('[data-pftab="tema"]');await p.waitForTimeout(1500);console.log(' A '+(await info('tema dokun')));await ss('2-tema');
-const sw=async dx=>p.evaluate(dx=>{const V=document.getElementById('view'),el=V.querySelector('.subtabs')||V,mk=x=>new Touch({identifier:1,target:el,clientX:x,clientY:400});
-V.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[mk(200)],changedTouches:[mk(200)]}));V.dispatchEvent(new TouchEvent('touchend',{bubbles:true,touches:[],changedTouches:[mk(200+dx)]}))},dx).catch(e=>console.log(' A swipe hata '+e.message));
+const sw=async dx=>p.evaluate(dx=>{const V=document.getElementById('view'),el=V.querySelector('.subtabs')||V,ev=(n,x,t)=>{const e=new Event(n,{bubbles:true});const o={clientX:x,clientY:400,target:el};Object.defineProperty(e,'touches',{value:t?[o]:[]});Object.defineProperty(e,'changedTouches',{value:[o]});el.dispatchEvent(e)};
+ev('touchstart',200,1);ev('touchend',200+dx,0)},dx).catch(e=>console.log(' A swipe hata '+e.message));
 await sw(150);await p.waitForTimeout(1500);console.log(' A '+(await info('saga kaydir')));
 await sw(-150);await p.waitForTimeout(1500);console.log(' A '+(await info('sola kaydir')));
 await p.reload({waitUntil:'networkidle'});await p.waitForTimeout(4000);await p.evaluate(()=>go('cpf'));await p.waitForTimeout(2000);console.log(' A '+(await info('yeniden ac (hatirlama)')));
-await p.tap('[data-mk="bist"]');await p.waitForTimeout(3500);
-console.log(' A bist: view='+await p.evaluate(()=>view+' nav '+[...document.querySelectorAll('#tabs button')].filter(b=>b.offsetWidth>0).map(b=>b.textContent.trim()).join('|')+' pftab '+document.querySelectorAll('#view [data-pftab]').length));await ss('3-bist');
-await p.tap('[data-mk="abd"]');await p.waitForTimeout(3000);await p.evaluate(()=>go('cpf'));await p.waitForTimeout(2000);console.log(' A '+(await info('abd geri')));
+await p.locator('[data-mk="bist"]:visible').first().tap();await p.waitForTimeout(3500);
+console.log(' A bist: mkt='+await p.evaluate(()=>MK+' view='+view+' nav '+[...document.querySelectorAll('#tabs button')].filter(b=>b.offsetWidth>0).map(b=>b.textContent.trim()).join('|')+' pftab '+document.querySelectorAll('#view [data-pftab]').length));await ss('3-bist');
+await p.locator('[data-mk="abd"]:visible').first().tap();await p.waitForTimeout(3000);await p.evaluate(()=>go('cpf'));await p.waitForTimeout(2000);console.log(' A '+(await info('abd geri')));
 console.log(' A hata='+p._e.length+' '+p._e.slice(0,3).join('|'));await b.close()})().catch(e=>console.log(' A HATA '+e.message));
