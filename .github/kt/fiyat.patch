@@ -1,0 +1,21 @@
+diff --git a/engine/fiyat.py b/engine/fiyat.py
+index eb2f302..dccdbe4 100644
+--- a/engine/fiyat.py
++++ b/engine/fiyat.py
+@@ -53,6 +53,7 @@ def cek(T,Q,PC,son):
+                     except Exception: pass
+             except Exception: pass
+         for t in part:
++            if t.endswith('-USD'): continue                             # kripto 7/24 işlem görür: normal seans / resmi kapanış mantığı uymaz, fiyatı gece() toplu uçtan yazar (24 Ara: BTC-USD 22 Ara kapanışında kalmıştı)
+             try:
+                 try: x=m[t]['Close'].dropna()
+                 except Exception: x=[]
+@@ -93,7 +94,7 @@ def gece(T,Q):
+             for j in r.json().get('quoteResponse',{}).get('result',[]) or []:
+                 t=j.get('symbol'); durum.add(str(j.get('marketState'))); ks=[k for k in j if k.lower().startswith('overnight')]; alan.update(ks)
+                 if not t: continue
+-                if t not in TAZE:                               # mumdan güncellenmeyenler (tüm piyasa, işlem görmeyenler) her turda buradan yazılır
++                if t not in TAZE or t not in Q:                 # mumdan güncellenmeyenler (tüm piyasa, işlem görmeyenler, ayrı dosyadaki diğer piyasalar) her turda buradan yazılır
+                     rp,rt,pc=j.get('regularMarketPrice'),j.get('regularMarketTime'),j.get('regularMarketPreviousClose')
+                     if not(num(rp) and num(rt)):
+                         if t not in Q: continue

@@ -1,0 +1,34 @@
+name: kaynak-test
+on:
+  push:
+    branches: [kol/koordinator]
+    paths: ['.github/workflows/kaynak-test.yml','.github/kt/**']
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q yfinance pandas
+      - name: once (mevcut kod) ve sonra (yama) tek tur, dala yazmadan
+        run: |
+          ozet(){ python - "$1" <<'P'
+          import json,sys,time
+          d=sys.argv[1];f=lambda t:time.strftime('%m-%d %H:%M',time.gmtime(t))
+          q=json.load(open(d+'/q1.json'))['q'];b=q.get('BTC-USD')
+          print(' A q1 BTC-USD',b,f(b[2]) if b else '','| gun degisimi %',round((b[0]/b[1]-1)*100,2) if b and b[1] else '-')
+          k=json.load(open(d+'/qk.json'));Q=k['q'];print(' A qk',len(Q),'sembol, hata=',k['tani'].get('hata'),'| BTC',Q.get('BTC-USD'),'| ETH',Q.get('ETH-USD'))
+          now=time.time();print(' A qk 1 saatten eski fiyat:',sum(1 for v in Q.values() if now-v[2]>3600))
+          P
+          }
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/fiyat/durum.json" -o /tmp/onceki.json || true
+          cd engine
+          mkdir -p /tmp/a /tmp/b
+          FIYAT_SURE=120 FIYAT_ONCEKI=/tmp/onceki.json python fiyat.py /tmp/a | grep -E "fiyat" | sed 's/^/ A once: /'; ozet /tmp/a
+          cd .. && git apply .github/kt/fiyat.patch && cd engine
+          FIYAT_SURE=120 FIYAT_ONCEKI=/tmp/onceki.json python fiyat.py /tmp/b | grep -E "fiyat" | sed 's/^/ A sonra: /'; ozet /tmp/b
