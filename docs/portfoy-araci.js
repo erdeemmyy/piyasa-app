@@ -369,13 +369,15 @@ function uvDagit(T,C,kesir){if(!(T>0)||!C.length)return {K:C.map(c=>({t:c.t,pxA:
   const W={};C.forEach((c,i)=>W[i]=c.w||1);const P=bolustur(T,W);
   const K=C.map((c,i)=>{const pay=P[i];if(kesir){const bin=bolAs(BI(pay)*1000n,c.pxA);return {t:c.t,pxA:c.pxA,w:c.w||1,nBin:bin,tut:bolAs(BI(bin)*BI(c.pxA),1000)}}const n=bolAs(pay,c.pxA);return {t:c.t,pxA:c.pxA,w:c.w||1,nBin:n*1000,tut:n*c.pxA}});
   let art=T-K.reduce((a,k)=>a+k.tut,0);
-  if(!kesir)for(let i=0;i<20000;i++){let b=null;for(const k of K)if(k.pxA<=art&&(!b||k.tut*b.w<b.tut*k.w||(k.tut*b.w===b.tut*k.w&&k.pxA<b.pxA)))b=k;if(!b)break;b.nBin+=1000;b.tut+=b.pxA;art-=b.pxA}
+  // Ağırlıklı portföyde artan para, payı hedefinin +%UVSAP'ını aşacak hisseye verilmez, nakit kalır (yoksa en az tutar küçük fiyat oynamasında ikiye katlanıyordu). Eşit ağırlıkta eski davranış.
+  const S=C.reduce((a,c)=>a+BI(c.w||0),0n),sig=k=>!S||!k.tut||BI(k.tut+k.pxA)*100n*S<=BI(T)*BI(k.w)*BI(100+UVSAP);
+  if(!kesir)for(let i=0;i<20000;i++){let b=null;for(const k of K)if(k.pxA<=art&&sig(k)&&(!b||k.tut*b.w<b.tut*k.w||(k.tut*b.w===b.tut*k.w&&k.pxA<b.pxA)))b=k;if(!b)break;b.nBin+=1000;b.tut+=b.pxA;art-=b.pxA}
   return {K,art}}
 // en büyük sapma: her hissenin tutarının eşit paya (harcanabilir T/N) oranı, yüzde puan değil göreli %. Yalnız göstermek için Number.
 function uvSap(K,T){const N=K.length;if(!N||!(T>0))return null;const S=K.reduce((a,k)=>a+(k.w||1),0);return Math.max(...K.map(k=>{const e=T*(k.w||1)/S;return Math.abs(k.tut-e)/e*100}))}
 // en az para: (1) her hisseden 1 adet = fiyatlar toplamı; (2) tam adetle her hisse eşit payın ±UVSAP içinde kalan en küçük tutar (%1 adımlarla taranır, yukarı 10'a yuvarlanır)
-function uvEnAz(C){if(!C.length)return null;const top=C.reduce((a,c)=>a+c.pxA,0);let T=top,yak=null;
-  for(let i=0;i<800;i++){const r=uvDagit(T,C,false);if(r.K.every(k=>k.nBin>0)&&uvSap(r.K,T)<=UVSAP){yak=T;break}T=Math.max(T+1,bolAs(BI(T)*101n,100))}
+function uvEnAz(C){if(!C.length)return null;const top=C.reduce((a,c)=>a+c.pxA,0),agirlikli=C.some(c=>c.w);let T=top,yak=null;
+  for(let i=0;i<800;i++){if(agirlikli)T=Math.ceil(T/1000)*1000;const r=uvDagit(T,C,false);if(r.K.every(k=>k.nBin>0)&&uvSap(r.K,T)<=UVSAP){yak=T;break}T=Math.max(T+1,bolAs(BI(T)*101n,100))}
   const yuk=v=>v==null?null:Math.ceil(v/1000)*1000;   // 10 $/₺'ye yukarı (alt birimde 1000)
   return {bir:top,yak:yuk(yak)}}
 // Ağırlıklı portföyün en az parası (Tema ve Agresif portföy satırı): M [{t,close,weight}], ağırlık % (binde bire yuvarlı tamsayı). Tutarlar cent, yukarı yuvarlı.
