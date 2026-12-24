@@ -211,7 +211,7 @@ function paraIc(){
   if(o.kes)h+=`<div class="note">${L('Kesirli adet, bunu sunan aracı kurumda olur.','Fractional shares need a broker that offers them.')}${o.enAz!=null&&T<o.enAz?' '+L(`Tam adet için en az ${para(o.enAz)} gerekir.`,`Whole shares need at least ${para(o.enAz)}.`):''}</div>`;
   if(o.yok.length)h+=`<div class="note">${L('Fiyatı olmadığı için girmedi','Left out, no price')}: ${esc(o.yok.join(', '))}</div>`;
   return h+`<div class="note" style="margin-bottom:0">${L('Sıfırdan kurulacakmış gibi hesaplanır; elindeki hisseler düşülmez. Komisyon hariç.','Calculated as if starting from zero; your holdings are not deducted. Before commission.')}</div>`}
-window.agParaHTML=function(){if(!S||!S.agresif_pf||!ABD()||typeof uvPara==='undefined')return'';return `<div class="card" style="padding:12px 14px"><b>${L('Paranı nasıl dağıtırsın','How to split your money')}</b><div id="agp">${paraIc()}</div></div>`};
+window.agParaHTML=function(){if(!S||!S.agresif_pf||!ABD()||typeof uvPara==='undefined')return'';return katla('pfpara',L('Paranı nasıl dağıtırsın','How to split your money'),L('kâr zinciri dahil','incl. profit chain'),`<div id="agp">${paraIc()}</div>`)};
 window.agParaYenile=()=>{const b=document.getElementById('agp');if(b)b.innerHTML=paraIc()};
 const paraOku=()=>{const e=document.getElementById('agp_t');if(!e)return;const v=uvPara.giris(e.value);if(v<0)toast(L('Tutar çok büyük','Amount too large'));const oku=id=>{const e=document.getElementById(id);if(!e)return 0;const c=uvPara.giris(e.value);return c>0?c:0};store.set('agPara',{...PST(),a:v>0?v:0,u:oku('agp_u'),top:oku('agp_top')});agParaYenile()};
 if(typeof document!=='undefined'){document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#agp'))return;let b;
@@ -227,16 +227,15 @@ window.agPfHTML=function(){
   const A=S&&S.agresif_pf,U=(A&&A.uye)||[];if(!U.length||!ABD())return'';
   const gun=String(A.asof||'').split('-').reverse().join('.'),sn=A.senaryo||[],DU=U.map(durum),say=k=>DU.filter(d=>d.k===k).length;
   const ret=U.reduce((a,m)=>a+m.w/100*(price(m.t,m.close)/m.ref-1),0)*100;
-  const ic=`${window.agEnAzHTML(U.map(m=>({t:m.t,close:m.close,weight:m.w})),'ag')}
+  return `<h2>${L('Agresif portföy','Aggressive portfolio')} <small>${U.length} ${L('hisse · yüksek risk','stocks · high risk')}</small></h2>${window.agEnAzHTML(U.map(m=>({t:m.t,close:m.close,weight:m.w})),'ag')}
   <div class="card" style="padding:10px 14px"><div class="lv"><span>${esc(gun)} ${L('fiyatından bugüne','price to today')}</span><b>${pct(ret,1)}</b></div>
   <div class="lv"><span>${L('Bugünkü etiketler','Labels today')}</span><b style="text-align:right">${[['AL',...AD.AL],['KADEMELI',...AD.KADEMELI],['TUT','TUT','HOLD'],['BEKLE',...AD.BEKLE],['YOK',...YOKAD],['BOZUK','TEZ BOZULDU','THESIS BROKEN']].filter(x=>say(x[0])).map(x=>`${L(x[1],x[2])} ${say(x[0])}`).join(' · ')}</b></div>
   <div class="note" style="margin:0">${L('BEKLE’den alıma geçince bir kez bildirim gelir. Etiketler sınamada üstünlük göstermedi: AL etiketliler 12 ayda ortalamanın 2,2 puan gerisinde kaldı.','You get one alert when WAIT turns into a buy. The labels showed no edge in testing: BUY stocks trailed the average by 2.2 points over 12 months.')}</div>
   ${sn.length===3?`<div class="lv"><span>${L('3 yıl sonra: kötü / orta / iyi','In 3 years: bad / mid / good')}</span><b style="white-space:nowrap">${sn.map(kat).join(' / ')} ${L('kat','x')}</b></div><div class="note" style="margin:0">${L('Bu katlar varsayımdır, tahmin ya da söz değildir. Portföy sınanmadı; benzer fon ARKK 2021–2022’de %81 düştü.','These multiples are assumptions, not a forecast or promise. The portfolio is untested; a similar fund, ARKK, fell 81% in 2021–2022.')}</div>`:''}</div>
   ${(A.sektor||[]).map(s=>{const G=U.filter(m=>m.s===s.k);if(!G.length)return'';
-    return katla('agp_'+esc(s.k),esc(L(s.ad,s.ad_en)),yz(G.reduce((a,m)=>a+m.w,0)),
-      `<div class="note" style="margin-top:0">${G.map(m=>esc(m.t)).join(' · ')}. ${esc(L(s.ned,s.ned_en))}</div>${G.map(satir).join('')}
+    return katla('agp_'+esc(s.k),pfBas(L(s.ad,s.ad_en),G),yz(G.reduce((a,m)=>a+m.w,0)),
+      `<div class="note" style="margin-top:0">${esc(L(s.ned,s.ned_en))}</div>${G.map(satir).join('')}
       <div class="note">${L('Kaynaklar','Sources')}: ${G.map(m=>`<a style="color:var(--b)" href="${esc(safeU(m.src))}" target="_blank" rel="noopener">${esc(m.t)}</a>`).join(' · ')}</div>`)}).join('')}
-  <p class="note">${L('GÜÇLÜ: satışı büyüyor, tek müşteriye bağlı değil, işini teslim ediyor. ORTA: biri eksik. ZAYIF: ürün satışı yok ya da neredeyse tek müşterisi var; en çok %1 alınır.','STRONG: sales growing, not tied to one customer, delivering its work. MEDIUM: one of these missing. WEAK: no product sales or almost a single customer; 1% at most.')}</p>
-  <p class="note">${L(`Elle seçilmiş, yüksek riskli liste (${esc(gun)}). Satma nedenleri otomatik izlenmez; haberle gerçekleşince elle işaretlenir.`,`Hand-picked, high-risk list (${esc(gun)}). Sell reasons are not tracked automatically; they are flagged by hand when news confirms them.`)}</p>`;
-  return katla('agpf',L('Agresif portföy','Aggressive portfolio'),`${U.length} ${L('hisse · yüksek risk','stocks · high risk')}`,ic)};
+  ${katla('agnasil',L('Nasıl okunur','How to read this'),'',`<p class="note">${L('GÜÇLÜ: satışı büyüyor, tek müşteriye bağlı değil, işini teslim ediyor. ORTA: biri eksik. ZAYIF: ürün satışı yok ya da neredeyse tek müşterisi var; en çok %1 alınır.','STRONG: sales growing, not tied to one customer, delivering its work. MEDIUM: one of these missing. WEAK: no product sales or almost a single customer; 1% at most.')}</p>
+  <p class="note">${L(`Elle seçilmiş, yüksek riskli liste (${esc(gun)}). Satma nedenleri otomatik izlenmez; haberle gerçekleşince elle işaretlenir.`,`Hand-picked, high-risk list (${esc(gun)}). Sell reasons are not tracked automatically; they are flagged by hand when news confirms them.`)}</p>`)}`};
 })();
