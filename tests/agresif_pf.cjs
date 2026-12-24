@@ -42,8 +42,9 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
   await pg.goto(`http://localhost:${PORT}/index.html`);await pg.waitForTimeout(1200);
   const r=await pg.evaluate(([V,dil])=>{const g=document.getElementById('gate');if(g)g.hidden=true;window.LANG=dil;
    S={built:'x',close_date:'2026-12-23',rows:[],macro:[],trades:{haftalik:{long:[],short:[],etf:[]},aylik:{long:[],short:[],etf:[]}},longterm:{members:[],log:[]},takip:{},claude_pf:V.cpf,agresif_pf:V.ag};LIVE={};
-   const cz=()=>{document.getElementById('view').innerHTML=cpfHTML();document.querySelectorAll('#view details').forEach(d=>d.open=true)};
-   cz();const v=document.getElementById('view'),t=v.innerText,o={t,tasma:[...v.querySelectorAll('details.katla,details.katla *')].filter(e=>e.getBoundingClientRect().right>391).length,satir:v.querySelectorAll('details .row.cpf').length,baglanti:v.querySelectorAll('details a[href^="https://"]').length};
+   const cz=()=>{store.set('pfTab','ag');document.getElementById('view').innerHTML=cpfHTML()+temaHTML();   // iki sekmenin içeriği birlikte; sekmelerin kendisi aşağıda gerçek ekranda sınanır
+    document.querySelectorAll('#view details').forEach(d=>d.open=true)};
+   cz();const v=document.getElementById('view'),t=v.innerText,o={t,tasma:[...v.querySelectorAll('details.katla,details.katla *')].filter(e=>e.getBoundingClientRect().right>391).length,satir:v.querySelectorAll('[data-katla^="agp_"] .row.cpf').length,baglanti:v.querySelectorAll('details a[href^="https://"]').length};
    const M=V.ag.uye.map(m=>({t:m.t,close:m.close,weight:m.w}));o.E=uvPortfoyEnAz(M);o.E50=o.E.kes(100);o.tema=uvPortfoyEnAz(V.cpf.members);o.bos=uvPortfoyEnAz([]);
    o.eksik=uvPortfoyEnAz(M.concat({t:'YOK',close:null,weight:3})).yok;
    // en az parayla alım: satırlar + artan = toplam, hedefe ±%20, kesirlide her emir ≥ 1 $, ekrandaki pay ve tutar hesapla aynı
@@ -107,10 +108,28 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
   if(dil==='tr')console.log('BİLGİ',r.canliTema,JSON.stringify(r.sic),JSON.stringify(r.plan.map(x=>[x.T,x.art,x.sap])),JSON.stringify(r.ekle),JSON.stringify(r.ornek),JSON.stringify(r.E),VERI.uyari[4]);
   ok(ad+'hesap süresi < 200 ms',r.ms<200,r.ms);
   ok(ad+'sayfa hatası yok',!errs.filter(e=>!/null/.test(e)).length,errs.join(' | '));
+  // sekmeler: gerçek ekranda dokunarak ve kaydırarak
+  await pg.evaluate(()=>{Object.keys(localStorage).filter(k=>/^k_|pfTab/.test(k)).forEach(k=>localStorage.removeItem(k));go('cpf')});await pg.waitForTimeout(300);
+  const ek=()=>pg.evaluate(()=>{const v=document.getElementById('view'),q=s=>v.querySelectorAll(s).length;return{on:[...v.querySelectorAll('[data-pftab].on')].map(b=>b.dataset.pftab).join(),n:q('[data-pftab]'),sayi:[...v.querySelectorAll('[data-pftab] small')].map(x=>x.textContent).join(),ag:q('[data-katla^="agp_"]'),th:q('[data-katla^="th_"]'),acik:q('details[open]'),para:q('#agp'),h:v.scrollHeight,sat:q('.row.cpf'),tas:[...v.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).length,t:v.innerText}});
+  const cek=(x0,x1)=>pg.evaluate(([a,b])=>{const v=document.getElementById('view'),T=x=>new Touch({identifier:1,target:v,clientX:x,clientY:400});v.dispatchEvent(new TouchEvent('touchstart',{touches:[T(a)],changedTouches:[T(a)],bubbles:true}));v.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[T(b)],bubbles:true}))},[x0,x1]);
+  const e1=await ek();if(RESIM){await pg.evaluate(()=>{const t=document.getElementById('toast');if(t)t.style.display='none'});await pg.screenshot({path:path.join(RESIM,`sekme-ag-${dil}.png`)})}
+  await pg.tap('[data-pftab="tema"]');await pg.waitForTimeout(400);const e2=await ek();if(RESIM){await pg.screenshot({path:path.join(RESIM,`sekme-tema-${dil}.png`)});await pg.setViewportSize({width:390,height:2200});await pg.waitForTimeout(200);await pg.screenshot({path:path.join(RESIM,`tam-tema-${dil}.png`)});await pg.evaluate(()=>{store.set('pfTab','ag');render()});await pg.waitForTimeout(300);await pg.screenshot({path:path.join(RESIM,`tam-ag-${dil}.png`)});await pg.evaluate(()=>{store.set('pfTab','tema');render()});await pg.setViewportSize({width:390,height:844})}
+  ok(ad+'iki sekme: Agresif açılır, yalnız kendi içeriği (9 bölüm, 40 hisse)',e1.on==='ag'&&e1.n===2&&e1.ag===VERI.ag.sektor.length&&e1.th===0&&e1.sat===40&&e1.para===1&&!/Tema portföyü|Theme portfolio/.test(e1.t),JSON.stringify({...e1,t:0}));
+  ok(ad+'Tema sekmesi: yalnız kendi içeriği, bütün hisseler bölümlerde',e2.on==='tema'&&e2.ag===0&&e2.th>0&&e2.sat===VERI.cpf.members.length&&e2.para===1&&VERI.cpf.members.every(m=>e2.t.includes(m.t))&&!/Agresif portföy|Aggressive portfolio/.test(e2.t),JSON.stringify({...e2,t:0}));
+  console.log('BİLGİ sayfa boyu',e1.h,e2.h);ok(ad+'sekme sayıları liste uzunluğu, her şey kapalı açılır, sayfa 2,5 ekrandan kısa',e1.sayi===`${VERI.ag.uye.length},${VERI.cpf.members.length}`&&!e1.acik&&!e2.acik&&Math.max(e1.h,e2.h)<2110,[e1.sayi,e1.h,e2.h].join());
+  ok(ad+'kapalı hâlde 390 px taşma yok',!e1.tas&&!e2.tas,e1.tas+'/'+e2.tas);
+  if(dil==='en')ok(ad+'sekme ve başlıklarda Türkçe harf yok',!/[ığşİĞŞ]/.test(e1.t+e2.t),((e1.t+e2.t).match(/.{0,30}[ığşİĞŞ].{0,30}/g)||[]).slice(0,4).join(' | '));
+  await pg.evaluate(()=>{const d=document.querySelector('[data-katla^="th_"]');d.open=true});await pg.waitForTimeout(100);await pg.evaluate(()=>render(true));const e3=await ek();
+  ok(ad+'fiyat yenilenince sekme ve açık bölüm korunur',e3.on==='tema'&&e3.acik===1,e3.on+e3.acik);
+  if(RESIM)await pg.screenshot({path:path.join(RESIM,`sekme-tema-acik-${dil}.png`)});
+  await cek(100,300);const k1=(await ek()).on;await cek(100,300);const k2=(await ek()).on;await cek(300,100);const k3=(await ek()).on;await cek(300,100);const k4=(await ek()).on;
+  ok(ad+'kaydırınca sekme değişir, uçta kalır',[k1,k2,k3,k4].join()==='ag,ag,tema,tema',[k1,k2,k3,k4].join());
+  await pg.evaluate(()=>{go('kilavuz');go('cpf')});ok(ad+'ekrana dönünce son sekme açık',(await ek()).on==='tema');
+  const yk=await pg.evaluate(()=>{const A=S.agresif_pf,C=S.claude_pf,o=[];S.agresif_pf=null;render();o.push(document.querySelectorAll('[data-pftab]').length,document.querySelectorAll('.row.cpf').length>0);S.agresif_pf=A;S.claude_pf=null;render();o.push(document.querySelectorAll('[data-pftab]').length,document.querySelectorAll('#view .empty').length);S.claude_pf=C;store.set('pfTab','<x>');render();o.push(document.querySelector('[data-pftab].on').dataset.pftab);return o.join()});
+  ok(ad+'biri eksikse ekran bozulmaz, bozuk kayıt Agresif açar',yk==='0,true,2,1,ag',yk);
+  await pg.evaluate(()=>{document.getElementById('view').innerHTML=cpfHTML()+temaHTML();document.querySelectorAll('#view details').forEach(d=>d.open=true)});
   await pg.setViewportSize({width:360,height:740});ok(ad+'360 px taşma yok',await pg.evaluate(()=>![...document.querySelectorAll('#view .card,#view details,#view details *')].some(e=>e.getBoundingClientRect().right>361)));await pg.setViewportSize({width:390,height:844});
-  if(RESIM){await pg.evaluate(()=>{const t=document.getElementById('toast');if(t)t.style.display='none'});await pg.locator('#view .card:has(#agp)').screenshot({path:path.join(RESIM,`tutar-${dil}.png`)});
-   await pg.setViewportSize({width:390,height:3000});for(const k of ['agaz_tema','agaz_ag','agazk_ag'])await pg.locator(`[data-katla="${k}"]`).screenshot({path:path.join(RESIM,`${k}-${dil}.png`)});await pg.setViewportSize({width:390,height:844});
-   await pg.evaluate(()=>{document.querySelectorAll('#view details').forEach((d,i)=>d.open=i<2);window.scrollTo(0,0)});await pg.waitForTimeout(300);await pg.screenshot({path:path.join(RESIM,`agresif-${dil}-1.png`)});
-   await pg.evaluate(()=>document.querySelectorAll('#view details')[1].scrollIntoView());await pg.waitForTimeout(300);await pg.screenshot({path:path.join(RESIM,`agresif-${dil}-2.png`)})}
+  if(RESIM){await pg.evaluate(()=>{const t=document.getElementById('toast');if(t)t.style.display='none'});await pg.locator('[data-katla="pfpara"]').screenshot({path:path.join(RESIM,`tutar-${dil}.png`)});
+   await pg.setViewportSize({width:390,height:3000});for(const k of ['agaz_tema','agaz_ag','agazk_ag'])await pg.locator(`[data-katla="${k}"]`).screenshot({path:path.join(RESIM,`${k}-${dil}.png`)});await pg.setViewportSize({width:390,height:844});}
   await c.close()}
  await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})().catch(e=>{console.error(e);process.exit(1)});
