@@ -574,3 +574,11 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 .fk-hm>div.sec{outline:2px solid var(--gold);outline-offset:-2px;z-index:1}
 .pk.ilk .fk-hm>div{opacity:0;transform:scale(.96);animation:fkTl .5s ease-out forwards}@keyframes fkTl{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.fk-cz,.fk-al,.fk-nb,.fk-hm>div{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
+
+/* nabız: yön rengi (seçili dönemde yükseliş yeşil, düşüş kırmızı) */
+#pkn{border-radius:14px;transition:background .4s}
+#pkn.pk-up{background:linear-gradient(180deg,color-mix(in srgb,var(--g) 16%,transparent),color-mix(in srgb,var(--g) 4%,transparent) 75%,transparent)}
+#pkn.pk-dn{background:linear-gradient(180deg,color-mix(in srgb,var(--r) 16%,transparent),color-mix(in srgb,var(--r) 4%,transparent) 75%,transparent)}
+#pkn{padding-top:8px;padding-bottom:8px;margin:0 6px;flex-basis:calc(100% - 12px)}
+.fk-px.up{color:var(--g)}.fk-px.dn{color:var(--r)}
+.fk-saat{font-size:11px;color:var(--mute);margin-top:1px;font-variant-numeric:tabular-nums}
