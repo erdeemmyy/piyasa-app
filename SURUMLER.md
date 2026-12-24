@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 257 · Çelişkisiz Nabız (24 Ara 2026)
+- 256 düzeltmesi: Piyasa nabzı kartında "Piyasa: Olumlu" yerine "AL kuralı: AL var · tam risk / AL var · 2 ayda yarım risk / yeni AL yok" (yalnız ABD/Genel). Üstteki "Piyasa:" kartı yön modelidir; iki kart artık zıt söylemiyor. (Tasarım 2cd9415)
+
 ## 256 · Piyasa Nabzı (24 Ara 2026)
 - erdem: "Piyasa nabzı ve sektör ısı haritası eklensin" (24 Ara 12:43 TR). Özet'te "Piyasa:" kartının altında tek kart, iki bölme yana kaydırılır: Piyasa nabzı (endeks çizgisi 1G/1H/1A/1Y, yükselen/düşen çubuğu, yan çipler) ve Sektör ısı haritası (kutu = hisse sayısı, renk = ortalama günlük değişim; küçük sektörler tek kutuda, kutuya dokununca ayrıntı). Yalnız gerçek veri; veri yoksa yazar. Basit görünümde yok. (Tasarım fd7eed1)
 
