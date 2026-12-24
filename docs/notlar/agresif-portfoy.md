@@ -53,3 +53,10 @@
 - Koordinatör, `docs/sw.js`: SHELL'e `agresif-pf.js`. APPV ve önbellek adı artırılmadı.
 - Motor ABD, `engine/app_build.py` (summary `agresif_pf`, Haftalık öneri etiketi eşitleme), `engine/wl_list.py`, `engine/alerts.py` (`agresif`).
 - Etiketler ve Agresif listesi ilk analizden sonra dolar; o zamana kadar bölümler boştur.
+
+## İki sekme (erdem, 24 Ara 07:28 TR: "Agresif ve tema portföyü sekmeler şeklinde yap çok uzun olmuş")
+- Portföy ekranının üstünde Agresif | Tema (`data-pftab`, seçim `pfTab` kaydında, ilk açılış Agresif). Dokunarak ya da kaydırarak geçilir. Alt menüye düğme eklenmedi.
+- "Paranı nasıl dağıtırsın" (kâr zinciri dahil) iki portföyde ortak: sekmelerin altında, katlı.
+- Tema'da her tema katlı; adı, payı ve hisseleri kapalıyken görünür (eski çipler ve özet kartının yerine). Takvim, Son değişiklikler ve yöntem notu da katlı. Bilgi silinmedi.
+- Her şey kapalıyken sayfa boyu 390 px telefonda 11.500 px'ten Agresif ~1.470, Tema ~1.340 px'e indi.
+- Tasarım kolunun dosyaları: `docs/app.js` (cpfHTML, temaHTML, pfTab, kaydırma, kılavuz metni), `docs/style.css` (tek satır). Ayrı commit.
