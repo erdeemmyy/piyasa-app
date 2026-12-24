@@ -3,6 +3,7 @@ Beklenen kat bu fiyata göredir; fiyat yükselince bugünden beklenen kat düşe
 AGR_REF = {
     'AGLT': ('2026-12-16', 10.28),
     'AMKR': ('2026-12-16', 30.98),
+    'ANGX': ('2026-12-23', 5.37),
     'APLD': ('2026-12-16', 11.0),
     'ATEN': ('2026-12-16', 39.71),
     'ATRO': ('2026-12-16', 71.79),
