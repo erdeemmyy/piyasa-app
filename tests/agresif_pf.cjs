@@ -50,12 +50,16 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
    const tut=(P,W)=>P.K.reduce((a,x)=>a+x.tut,0)+P.art===P.T&&P.art>=0&&P.K.length===W.length&&P.K.every(x=>x.tut===Math.floor(x.nBin*x.pxA/1000));
    const sap=(P)=>{const w=P.K.reduce((a,x)=>a+x.w,0);return Math.max(...P.K.map(x=>Math.abs(x.tut/(P.T*x.w/w)-1)))*100};
    o.plan=[M,V.cpf.members].map(X=>{const P=agEnAzPlan(X);return{tam:tut(P.tam,X)&&P.tam.K.every(x=>x.nBin%1000===0&&x.nBin>0),sap:sap(P.tam),kes:tut(P.kes,X)&&P.kes.K.every(x=>x.tut>=100),T:[P.tam.T,P.kes.T],art:[P.tam.art,P.kes.art],K:P.tam.K.map(x=>[x.t,x.nBin/1000,x.tut/100,Math.round(x.tut/P.tam.T*1000)/10,x.e]),Kk:P.kes.K.map(x=>[x.t,x.nBin/1000,x.tut/100])}});
+   // 23 Ara kapanışındaki canlı fiyatlar (eski hesap burada 22.750 $'a sıçrıyordu) ve her fiyatın rastgele ±%4 oynadığı 60 durum: en az tutar sıçramaz
+   const CAN={RKLB:57.395,SPCX:154.94,ASTS:28.565,KRMN:38.35,KTOS:33.89,NTRA:313.5,RVMD:183.38,MDGL:456.43,TEM:67.22,NTLA:9.52,SYM:33.63,TER:226.42,ISRG:436.09,OUST:28.8,MU:770.41,VRT:186.97,CRDO:97.05,ALAB:211.92,GEV:814.55,CEG:281.63,BWXT:141.19,LEU:79.48,MP:40.07,IONQ:31.205};
+   o.canliTema=uvPortfoyEnAz(V.cpf.members.map(m=>({...m,close:CAN[m.t]}))).yak;let sr=7;const rs=()=>(sr=(sr*48271)%2147483647)/2147483647;
+   o.sic=[M,V.cpf.members].map(X=>{const y=[];for(let i=0;i<60;i++){const Y=X.map(m=>({...m,close:Math.round(m.close*(0.96+0.08*rs())*100)/100})),P=agEnAzPlan(Y);y.push(tut(P.tam,Y)&&sap(P.tam)<=20.001?P.tam.T:1e12)}return[Math.min(...y),Math.max(...y)]});
    o.planBek=['ag','tema'].map(k=>[...v.querySelectorAll(`[data-katla="agaz_${k}"] small`)].filter(e=>/^(BEKLE|WAIT)$/.test(e.textContent)).length);
    LIVE.MU={p:1600,ts:Date.now()};o.canli=uvPortfoyEnAz(M).yak;o.canliMetin=agEnAzHTML(M);LIVE={};
    const T0=performance.now();for(let i=0;i<5;i++){LIVE.STRL={p:300+i,ts:1};uvPortfoyEnAz(M)}o.ms=(performance.now()-T0)/5;LIVE={};
    // tutar önerisi: her seçimde şimdi + nakit = girilen tutar, satırlar toplama eşit
    o.par=[];for(const T of [50000,123457,1000000,1234567,9999999])for(const kar of ['iki','ag','tema'])for(const kes of [null,true,false]){const h=agHesap(T,kar,kes),s=k=>h.K.reduce((a,x)=>a+x[k],0);
-     if(!(h.simdi+h.nakit===T&&h.nakit===h.bek+h.kad+h.art&&s('s')===h.simdi&&s('ay')===h.bek+h.kad&&s('tut')+h.art===T&&h.art>=0&&h.K.every(x=>x.s>=0&&x.ay>=0&&(!/BEKLE|DUSTU|BOZUK/.test(x.e)||x.n===0)&&(h.kes||x.n%1000===0))))o.par.push([T,kar,kes,h.simdi,h.nakit])}
+     if(!(h.simdi+h.nakit===T&&h.nakit===h.bek+h.kad+h.art&&s('s')===h.simdi&&s('ay')===h.bek+h.kad&&s('tut')+h.art===T&&h.art>=0&&h.K.every(x=>x.s>=0&&x.ay>=0&&(!/BEKLE|DUSTU|BOZUK|YOK/.test(x.e)||x.n===0)&&(h.kes||x.n%1000===0))))o.par.push([T,kar,kes,h.simdi,h.nakit])}
    const h0=agHesap(1000000,'iki',null);o.ornek={simdi:h0.simdi,nakit:h0.nakit,kes:h0.kes,n:h0.K.filter(x=>x.s).length};
    const K0=uvPara.kural;uvPara.kural=()=>({cik:true});o.cik=agHesap(1000000,'iki',null).simdi;uvPara.kural=K0;
    // ekleme: satış yok, şimdi + nakit = eklenen tutar, hedefini aşan ve alım etiketi olmayan hisse alınmaz, trade pozisyonu sayılmaz
@@ -70,15 +74,18 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
    store.set('pf',[]);store.set('agPara',{ekle:true});cz();o.ekMetin=document.getElementById('agp').innerText;store.set('pf',[]);store.set('agPara',{});
    store.set('agPara',{a:2500000,pb:'USD',kar:'ag',kes:null});cz();o.kutu=document.getElementById('agp').innerText;document.querySelector('[data-agkar="tema"]').click();o.tik=store.get('agPara').kar;store.set('agPara',{});cz();
    // etiket: iki portföyde aynı hisse aynı etiket; elde varsa TUT
-   const R0=S.claude_pf.members.find(x=>x.t==='RKLB');o.ortak=keyAct(R0)[0];store.set('agSeen',{});o.bil=[agBildir(),agBildir()];o.bilOzet=(store.get('bild',[])||[]).length;
+   o.spcx=document.querySelector('#view .row.cpf[data-t="SPCX"]').innerText;const R0=S.claude_pf.members.find(x=>x.t==='RKLB');o.ortak=keyAct(R0)[0];store.set('agSeen',{});o.bil=[agBildir(),agBildir()];o.bilOzet=(store.get('bild',[])||[]).length;
    const MK0=S.agresif_pf;S.agresif_pf=null;o.yoksa=agPfHTML()+agParaHTML();S.agresif_pf=MK0;V.ag.uye[0].tez='<img src=x onerror=1>';o.xss=agPfHTML().includes('<img');V.ag.uye[0].tez='x';
    return o},[JSON.parse(JSON.stringify(VERI)),dil]);
   const ad=dil.toUpperCase()+'/'+tema+': ';
   ok(ad+'40 hisse, 40 kaynak bağlantısı, 40 seviye ve müşteri satırı',r.satir===40&&r.baglanti===40&&(r.t.match(dil==='en'?/(STRONG|MEDIUM|WEAK) · Customers:/g:/(GÜÇLÜ|ORTA|ZAYIF) · Müşteri:/g)||[]).length===40,r.satir+'/'+r.baglanti);
   ok(ad+'Agresif en az tutar hesaplandı, zorlayan MU',r.E.yak>0&&r.E.zor==='MU',JSON.stringify(r.E));
-  ok(ad+'Tema en az tutar 11.430 $, zorlayan GEV',r.tema.yak===1143000&&r.tema.zor==='GEV',JSON.stringify(r.tema));
+  ok(ad+'Tema en az tutar 11.200–11.350 $, zorlayan GEV',r.tema.yak>=1120000&&r.tema.yak<=1135000&&r.tema.zor==='GEV',JSON.stringify(r.tema));
   ok(ad+'en az tutar satırı iki portföyde de var',(r.t.match(dil==='en'?/Minimum amount needed/g:/En az gereken para/g)||[]).length===2);
-  ok(ad+'en az parayla alım: satırlar + artan = toplam, tam adet ±%20 içinde, kesirlide her emir 1 $ ve üstü',r.plan.every(x=>x.tam&&x.kes&&x.sap<=20.5),JSON.stringify(r.plan.map(x=>[x.tam,x.kes,x.sap,x.T])));
+  ok(ad+'en az parayla alım: satırlar + artan = toplam, tam adet ±%20 içinde, kesirlide her emir 1 $ ve üstü',r.plan.every(x=>x.tam&&x.kes&&x.sap<=20.001),JSON.stringify(r.plan.map(x=>[x.tam,x.kes,x.sap,x.T])));
+  ok(ad+'canlı fiyatla Tema 11.300–11.450 $ (22.750 değil); ±%4 oynamada en az tutar en çok %20 değişir',r.canliTema>=1130000&&r.canliTema<=1145000&&r.sic.every(([a,b])=>b<=a*1.2),r.canliTema+' '+JSON.stringify(r.sic));
+  ok(ad+'geçmişi olmayan 3 hisse VERİ YOK yazar (HAWK FRVO XE)',r.plan[0].K.filter(k=>k[4]==='YOK').map(k=>k[0]).sort().join()==='FRVO,HAWK,XE'&&(r.t.match(dil==='en'?/NO DATA/g:/VERİ YOK/g)||[]).length>=6);
+  ok(ad+'Tema kartında SPCX VERİ YOK rozeti taşır',/VERİ YOK|NO DATA/.test(r.spcx),r.spcx.slice(0,200));
   ok(ad+'alım tablosunda BEKLE hisseleri beklediğini söyler',r.planBek.every((n,i)=>n>0&&n===r.plan[i].K.filter(k=>k[4]==='BEKLE').length),r.planBek.join());
   if(dil==='tr'&&RESIM)fs.writeFileSync(path.join(RESIM,'plan.json'),JSON.stringify(r.plan));
   ok(ad+'fiyat değişince tutar değişir, metin "canlı" der',r.canli>r.E.yak&&/canlı|live/.test(r.canliMetin),r.canli);
@@ -97,7 +104,7 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
   ok(ad+'tutar kutusu yazılan tutarla çizilir, seçim düğmesi çalışır',/STRL|VST/.test(r.kutu)&&r.tik==='tema',r.kutu.slice(0,200));
   ok(ad+'ortak hisse aynı etiketi taşır',r.ortak==='KADEMELİ AL',r.ortak);
   ok(ad+'uygulama içi uyarı ikinci kez gitmez',r.bil[0]>0&&!r.bil[1],r.bil.join());
-  if(dil==='tr')console.log('BİLGİ',JSON.stringify(r.ekle),JSON.stringify(r.ornek),JSON.stringify(r.E),VERI.uyari[4]);
+  if(dil==='tr')console.log('BİLGİ',r.canliTema,JSON.stringify(r.sic),JSON.stringify(r.plan.map(x=>[x.T,x.art,x.sap])),JSON.stringify(r.ekle),JSON.stringify(r.ornek),JSON.stringify(r.E),VERI.uyari[4]);
   ok(ad+'hesap süresi < 200 ms',r.ms<200,r.ms);
   ok(ad+'sayfa hatası yok',!errs.filter(e=>!/null/.test(e)).length,errs.join(' | '));
   await pg.setViewportSize({width:360,height:740});ok(ad+'360 px taşma yok',await pg.evaluate(()=>![...document.querySelectorAll('#view .card,#view details,#view details *')].some(e=>e.getBoundingClientRect().right>361)));await pg.setViewportSize({width:390,height:844});
