@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 253 · Doğru En Az Tutar (24 Ara 2026)
+- 252 düzeltmesi: ağırlıklı portföyde en az para hesabında artan para hedefin +%20'sini aşan hisseye gitmez; Tema'nın en az tutarı iki katına sıçramaz (canlıda 22.750 $ görünüyordu, doğrusu ~11.410 $). (Portföy aracı dosyası docs/portfoy-araci.js, Agresif portföy kolu e186c28)
+- 200 günlük fiyat geçmişi olmayan hisse BEKLE yerine VERİ YOK yazar; alım listesi başlıkları "Tam adetle / Kesirli adetle alım listesi". (e9c483c)
+
 ## 252 · En Az Para Tablosu (23 Ara 2026)
 - Portföy sekmesi: Agresif listeye gen çalışmaları, fiziksel yapay zekâ ve uzaydan 7 küçük şirket eklendi (40 hisse). Agresif ve Tema için en az parayla hangi hisseden kaç adet/ne kadar alınır tablosu (tam ve kesirli adet; tutarlar + artan nakit = toplam, cent cent). Etiketler sınanmamış (Agresif portföy 914d840; erdem "Yayınlayabilirsin").
 
