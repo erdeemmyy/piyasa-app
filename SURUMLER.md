@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 256 · Piyasa Nabzı (24 Ara 2026)
+- erdem: "Piyasa nabzı ve sektör ısı haritası eklensin" (24 Ara 12:43 TR). Özet'te "Piyasa:" kartının altında tek kart, iki bölme yana kaydırılır: Piyasa nabzı (endeks çizgisi 1G/1H/1A/1Y, yükselen/düşen çubuğu, yan çipler) ve Sektör ısı haritası (kutu = hisse sayısı, renk = ortalama günlük değişim; küçük sektörler tek kutuda, kutuya dokununca ayrıntı). Yalnız gerçek veri; veri yoksa yazar. Basit görünümde yok. (Tasarım fd7eed1)
+
 ## 255 · Tek SPY Cümlesi (24 Ara 2026)
 - ABD 'Piyasa rejimi' satırı ve 2 hafta / 2 ay notu artık listelerin kullandığı SPY 200/50 kuralından yazılır (normal / AL var, 2 aylıkta yarım risk / yeni AL yok); piyasa yön modeli yalnız bilgi satırı. AL-SAT davranışı değişmedi. EN karşılıkları eklendi. (Motor ABD ea8d619 engine/swing_kural.py, Tasarım 0b9c1af; Çelişki bulgusu)
 - Uzun vade Yüksek potansiyel (Agresif) listesine ANGX (Angel Studios, küçük şirket) eklendi. (Uzun vade 263aab3, günlük tarama 24 Ara)
