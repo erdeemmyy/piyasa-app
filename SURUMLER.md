@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 258 · Canlı Nabız (24 Ara 2026)
+- erdem: "Piyasa nabzı kısmını yeşil ve kırmızı yapar mısın bir de piyasa nabzı ve spy canlı hareket etsin seansta". Nabız bölmesi ve büyük fiyat seçili dönemde yükselişte yeşil, düşüşte kırmızı. Seans açıkken SPY fiyatı, yüzdesi, çizginin ucu ve QQQ/GLD/BTC çipleri uygulamanın mevcut canlı fiyat yoluyla güncellenir (yeni dış adres yok); fiyatın altında "fiyat saati HH:MM · ~5 dk gecikmeli" ya da Finnhub anahtarı varsa "canlı · HH:MM", seans kapalıyken "seans kapalı · son kapanış". Yükselen/düşen sayısı son kapanıştan. (Tasarım 553d1f8)
+
 ## 257 · Çelişkisiz Nabız (24 Ara 2026)
 - 256 düzeltmesi: Piyasa nabzı kartında "Piyasa: Olumlu" yerine "AL kuralı: AL var · tam risk / AL var · 2 ayda yarım risk / yeni AL yok" (yalnız ABD/Genel). Üstteki "Piyasa:" kartı yön modelidir; iki kart artık zıt söylemiyor. (Tasarım 2cd9415)
 
