@@ -14,6 +14,11 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 255 · Tek SPY Cümlesi (24 Ara 2026)
+- ABD 'Piyasa rejimi' satırı ve 2 hafta / 2 ay notu artık listelerin kullandığı SPY 200/50 kuralından yazılır (normal / AL var, 2 aylıkta yarım risk / yeni AL yok); piyasa yön modeli yalnız bilgi satırı. AL-SAT davranışı değişmedi. EN karşılıkları eklendi. (Motor ABD ea8d619 engine/swing_kural.py, Tasarım 0b9c1af; Çelişki bulgusu)
+- Uzun vade Yüksek potansiyel (Agresif) listesine ANGX (Angel Studios, küçük şirket) eklendi. (Uzun vade 263aab3, günlük tarama 24 Ara)
+- erdem onayı: 24 Ara 11:38 TR "Yayınla".
+
 ## 254 · Portföy Sekmeleri (24 Ara 2026)
 - erdem'in isteği ("Agresif ve tema portföyü sekmeler şeklinde yap çok uzun olmuş"): Portföy ekranının üstünde Agresif | Tema sekmeleri; dokunarak ya da sağa-sola kaydırarak geçilir, seçim hatırlanır. Para önerisi iki sekmede ortak ve katlı; Tema bölümleri, karar takvimi, son değişiklikler ve notlar katlı. Bilgi silinmedi, alt menü değişmedi. Sayfa boyu her şey kapalıyken 11.500 px → ~1.470 / 1.340 px. (Agresif portföy kolu aaa68a3, 521a82b; Tasarım dosyaları app.js, style.css)
 
