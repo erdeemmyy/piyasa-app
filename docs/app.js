@@ -447,7 +447,7 @@ function pkSeri(M,k){if(!M)return[];if(k==='1g'){const b=M.m15||[];if(!b.length)
 function pkNabiz(){const t=pkEnd(),M=PKM[t],mc=(S.macro||[]).find(m=>m.t===t)||{},ad=t==='SPY'?'S&amp;P 500 · SPY':t==='XU100.IS'?'BIST 100':'Bitcoin';
   let ar=store.get('fkAr','1a'),B=pkSeri(M,ar);if(B.length<2&&M){ar='1a';B=pkSeri(M,ar)}
   const R=(S.rows||[]).filter(r=>r.chg1!=null&&isFinite(r.chg1)),up=R.filter(r=>r.chg1>0).length,dn=R.filter(r=>r.chg1<0).length,n=R.length;
-  const d=kkDur(),dz=MK==='abd'||MK==='genel'?(d==='normal'?[LN('Olumlu','Positive'),'up']:d==='acik'?[LN('Temkinli','Cautious'),'']:d==='kapali'?[LN('Olumsuz','Negative'),'dn']:null):null;
+  const d=kkDur(),dz=MK==='abd'||MK==='genel'?(d==='normal'?[LN('AL var · tam risk','BUY on · full risk'),'up']:d==='acik'?[LN('AL var · 2 ayda yarım risk','BUY on · half risk in 2-month'),'']:d==='kapali'?[LN('yeni AL yok','no new BUY'),'dn']:null):null;   // 2 hafta/2 ay notuyla aynı ayrım: bu AL kuralıdır, üstteki 'Piyasa:' yön modelidir
   let gr,son=mc.close,deg=mc.chg1;
   if(B.length>=2){const ilk=ar==='1g'?(((M.d||[]).at(-2)||[])[4]||B[0][1]):B[0][4],V=B.map(x=>x[4]);son=V.at(-1);deg=(son/ilk-1)*100;
     const mn=Math.min(...V,ilk),mx=Math.max(...V,ilk),pd=(mx-mn)*.08||1,lo=mn-pd,hi=mx+pd,X=i=>i/(V.length-1)*300,Y=v=>116-(v-lo)/(hi-lo)*112;
@@ -456,7 +456,7 @@ function pkNabiz(){const t=pkEnd(),M=PKM[t],mc=(S.macro||[]).find(m=>m.t===t)||{
     <div class="fk-ar">${PK_AR().map(([k,l])=>`<button data-fkar="${k}" class="${k===ar?'on':''}"${pkSeri(M,k).length<2?' disabled':''}>${l}</button>`).join('')}</div>`}
   else gr=`<div class="fk-yok">${M===undefined?LN('Grafik yükleniyor…','Loading chart…'):LN('Bu endeks için grafik verisi yok.','No chart data for this index.')}</div>`;
   const ch=(MK==='bist'?['XU030.IS','XBANK.IS']:MK==='kripto'?[]:['QQQ','GLD','BTC-USD']).map(k=>(S.macro||[]).find(m=>m.t===k)).filter(m=>m&&m.close!=null);
-  return `<div class="fk-ust"><b>${ad}</b>${dz?`<span>${LN('Piyasa','Market')}: <b class="${dz[1]}">${dz[0]}</b></span>`:''}</div>
+  return `<div class="fk-ust"><b>${ad}</b>${dz?`<span>${LN('AL kuralı','BUY rule')}: <b class="${dz[1]}">${dz[0]}</b></span>`:''}</div>
   <div class="fk-px">${son!=null?fmt(son):'—'}<small class="${pkCl(deg)}">${pkPc(deg)}</small></div>${gr}
   ${n?`<div class="fk-br"><i style="flex:${up};background:var(--g)"></i><i style="flex:${n-up-dn};background:var(--line)"></i><i style="flex:${dn};background:var(--r)"></i></div>
   <div class="fk-bl"><span><b class="up">${up}</b> ${LN('yükselen','up')}</span><span>${n} ${MK==='kripto'?LN('coin','coins'):LN('hisse','stocks')} · ${LN('son kapanış','last close')}</span><span><b class="dn">${dn}</b> ${LN('düşen','down')}</span></div>`:`<div class="fk-yok">${LN('Günlük değişim verisi yok.','No daily change data.')}</div>`}
