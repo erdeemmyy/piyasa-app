@@ -1,1 +1,1 @@
-kirilim_denetim.py
+saglam_kapanis.py
