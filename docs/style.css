@@ -584,3 +584,4 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 .fk-saat{font-size:11px;color:var(--mute);margin-top:1px;font-variant-numeric:tabular-nums}
 
 .live.gec{color:var(--o);border-color:var(--o)}   /* fiyat 7-30 dk önce */
+.tk small.gecti{color:var(--o);font-weight:600}
