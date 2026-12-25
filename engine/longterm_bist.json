@@ -25,7 +25,7 @@
    "fs_add": 70,
    "score": 58.4,
    "why": "temel skor 70, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
-   "kal": 62.4
+   "kal": 62.8
   },
   "LOGO.IS": {
    "added": "2026-12-13",
@@ -46,7 +46,7 @@
    "kal_add": 90.2,
    "score": 90.2,
    "why": "kalite skoru 90 (BIST'in en iyi %1'i; özkaynak kârlılığı %40, faaliyet marjı %21)",
-   "kal": 89.8
+   "kal": 90.2
   },
   "ATATP.IS": {
    "added": "2026-12-13",
@@ -70,7 +70,7 @@
    "kal_add": 82.7,
    "score": 82.7,
    "why": "kalite skoru 83 (BIST'in en iyi %3'i; özkaynak kârlılığı %47, faaliyet marjı %66)",
-   "kal": 82.6
+   "kal": 82.7
   },
   "AGESA.IS": {
    "added": "2026-12-13",
@@ -99,7 +99,7 @@
    "kal_add": 80.1,
    "score": 80.1,
    "why": "kalite skoru 80 (BIST'in en iyi %6'i; özkaynak kârlılığı %55)",
-   "kal": 80.1
+   "kal": 80.3
   },
   "ORGE.IS": {
    "added": "2026-12-13",
@@ -127,7 +127,7 @@
    "kal_add": 79.6,
    "score": 79.6,
    "why": "kalite skoru 80 (BIST'in en iyi %6'i; özkaynak kârlılığı %15, faaliyet marjı %50)",
-   "kal": 79.4
+   "kal": 79.7
   },
   "PCILT.IS": {
    "added": "2026-12-13",
@@ -151,7 +151,7 @@
    "kal_add": 78.7,
    "score": 78.7,
    "why": "kalite skoru 79 (BIST'in en iyi %7'i; özkaynak kârlılığı %26, faaliyet marjı %5)",
-   "kal": 78.2
+   "kal": 78.5
   },
   "EGPRO.IS": {
    "added": "2026-12-13",
@@ -179,7 +179,7 @@
    "kal_add": 77.4,
    "score": 77.4,
    "why": "kalite skoru 77 (BIST'in en iyi %8'i; özkaynak kârlılığı %13, faaliyet marjı %17)",
-   "kal": 76.9
+   "kal": 77.2
   },
   "RYSAS.IS": {
    "added": "2026-12-13",
@@ -207,7 +207,7 @@
    "kal_add": 73.3,
    "score": 73.3,
    "why": "kalite skoru 73 (BIST'in en iyi %12'i; özkaynak kârlılığı %12, faaliyet marjı %33)",
-   "kal": 73.2
+   "kal": 73.5
   },
   "ASELS.IS": {
    "added": "2026-12-13",
@@ -236,7 +236,7 @@
    "kal_add": 69.7,
    "score": 69.7,
    "why": "kalite skoru 70 (BIST'in en iyi %16'i; özkaynak kârlılığı %12, faaliyet marjı %23)",
-   "kal": 69.5
+   "kal": 69.8
   },
   "KLSYN.IS": {
    "added": "2026-12-13",
@@ -265,7 +265,7 @@
    "kal_add": 69.6,
    "score": 69.6,
    "why": "kalite skoru 70 (BIST'in en iyi %16'i; özkaynak kârlılığı %17, faaliyet marjı %18)",
-   "kal": 69.3
+   "kal": 69.6
   },
   "OZSUB.IS": {
    "added": "2026-12-13",
@@ -294,7 +294,7 @@
    "kal_add": 67.2,
    "score": 67.2,
    "why": "kalite skoru 67 (BIST'in en iyi %18'i; özkaynak kârlılığı %28, faaliyet marjı %16)",
-   "kal": 66.7
+   "kal": 66.9
   },
   "DOCO.IS": {
    "added": "2026-12-13",
@@ -321,7 +321,7 @@
    "kal_add": 66.7,
    "score": 66.7,
    "why": "kalite skoru 67 (BIST'in en iyi %19'i; özkaynak kârlılığı %22, faaliyet marjı %9)",
-   "kal": 66.3
+   "kal": 66.7
   },
   "ENKAI.IS": {
    "added": "2026-12-20",
@@ -349,7 +349,7 @@
    "kal_add": 75.2,
    "score": 75.2,
    "why": "kalite skoru 75 (BIST içinde ilk %10; özkaynak kârlılığı %10, faaliyet marjı %18)",
-   "kal": 74.9
+   "kal": 75.2
   }
  },
  "log": [
