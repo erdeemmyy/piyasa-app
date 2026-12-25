@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 265 · Diğer Sonda (25 Ara 2026)
+- İşlemler: sektörü bilinmeyen sağlam AL'lar artık "Diğer" başlığıyla en sonda; öteki sektör grupları hacim sırasıyla (Tasarım f4eec01).
+
 ## 264 · Sektöre Göre AL (26 Ara 2026)
 - erdem: "trade de sektörlere göre ayır ... çok doldurma", "Sektör başı 2 al değil senin iyi seçtiklerini sektörüne göre sınıflandır". İşlemler'in açık bölümündeki hacimli AL'lar sektör başlıkları altında gruplu; sektör sınırı yok, toplam en çok 12, seçim ölçütü ve AL-SAT kuralı aynı. (Tasarım 359c7dc, 44e9e4d)
 
