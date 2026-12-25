@@ -10,3 +10,4 @@ let i=1;for(const v of ['haftalik','aylik']){await p.evaluate(v=>go(v),v);await 
  await p.evaluate(()=>{const e=document.querySelector('#view .alsek');if(e)e.scrollIntoView({block:'center'})});await p.waitForTimeout(600);
  await p.screenshot({path:`../kv/ss/0${i++}-${v}.jpg`,type:'jpeg',quality:72});}
 L('JS hata '+errs.length+' '+errs.slice(0,3).join(' / '));await b.close()})().catch(e=>L('HATA '+e.message));
+// r2
