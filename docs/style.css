@@ -545,3 +545,40 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 #pnl .mrow{width:100%}#pnl .mrow.on{border-color:var(--gold)}
 @media (prefers-reduced-motion:reduce){#pnl,#pnlo{transition:none}}
 #tabs button[hidden]{display:none!important}
+
+/* ---- 24 Ara: Piyasa nabzı + Sektör ısı haritası (Özet, tek kart, yana kaydırmalı) ---- */
+.fk{position:relative;padding:12px 0 12px;margin:0 0 12px;overflow:hidden}
+.pkbas{display:flex;gap:4px;margin:0 12px 8px;background:var(--card2);border-radius:11px;padding:3px}
+.pkbas button{flex:1;border:0;background:none;color:var(--mute);font:600 12.5px var(--ui);padding:7px 4px;border-radius:9px}.pkbas button.on{background:var(--card);color:var(--gold);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.pkkay{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}.pkkay::-webkit-scrollbar{display:none}
+.pkkay>section{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;padding:0 14px;min-width:0}
+.fk-ust{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);gap:8px}.fk-ust b{color:var(--txt);font-weight:600;font-size:13px}
+.fk-px{font:700 28px var(--ui);letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin-top:2px;display:flex;align-items:baseline;justify-content:space-between}.fk-px small{font:600 15px var(--ui);letter-spacing:0}
+.fk .up{color:var(--g)}.fk .dn{color:var(--r)}.fk .mt{color:var(--mute)}
+.fk-gr{height:110px;margin:6px -2px 2px}.fk-gr svg{width:100%;height:100%;display:block;overflow:visible}
+.fk-cz{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.pk.ilk .fk-cz{stroke-dasharray:var(--L);stroke-dashoffset:var(--L);animation:fkCiz 1.4s cubic-bezier(.3,.7,.2,1) forwards}@keyframes fkCiz{to{stroke-dashoffset:0}}
+.pk.ilk .fk-al{opacity:0;animation:fkGel .8s .6s forwards}@keyframes fkGel{to{opacity:1}}
+.fk-nb{animation:fkNb 2s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes fkNb{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
+.fk-ar{display:flex;gap:4px;margin:2px 0 10px}.fk-ar button{flex:1;border:0;background:none;color:var(--mute);font:600 12.5px var(--ui);padding:6px 0;border-radius:9px}.fk-ar button.on{background:var(--card2);color:var(--gold)}.fk-ar button:disabled{opacity:.35}
+.fk-br{display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px}.fk-br i{display:block;height:100%}
+.fk-bl{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
+.fk-ch{display:flex;gap:6px;margin-top:10px}.fk-ch span{flex:1;min-width:0;background:var(--card2);border-radius:10px;padding:7px 8px;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.fk-ch b{display:block;color:var(--txt);font-size:13px}.fk-ch em{font-style:normal;font-size:11.5px;font-weight:600}
+.fk-yok{display:flex;align-items:center;justify-content:center;text-align:center;height:120px;color:var(--mute);font-size:12.5px;border:1px dashed var(--line);border-radius:12px;margin:8px 0}
+.fk-not{font-size:11px;color:var(--mute);margin-top:8px;line-height:1.4}
+.fk-sec{font-size:12px;color:var(--mute);margin-top:8px;line-height:1.45;min-height:34px}.fk-sec b{color:var(--txt)}.fk-sec .up,.fk-sec b.up{color:var(--g)}.fk-sec .dn,.fk-sec b.dn{color:var(--r)}
+.fk-hm{position:relative;height:210px;margin:10px 0 2px;border-radius:12px;overflow:hidden}
+.fk-hm>div{position:absolute;box-sizing:border-box;border:1.5px solid var(--card);border-radius:7px;padding:5px 6px;overflow:hidden;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start}
+.fk-hm>div b{display:block;font-size:12px;font-weight:700;line-height:1.15;overflow-wrap:normal;word-break:keep-all;hyphens:manual;text-shadow:0 1px 2px rgba(0,0,0,.3)}.fk-hm>div small{font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.95;white-space:nowrap}
+.fk-hm>div.k1{padding:3px 4px}.fk-hm>div.k1 b{font-size:10px}.fk-hm>div.k1 small{font-size:10px}.fk-hm>div.k2 b{display:none}.fk-hm>div.k3 small{display:none}
+.fk-hm>div.sec{outline:2px solid var(--gold);outline-offset:-2px;z-index:1}
+.pk.ilk .fk-hm>div{opacity:0;transform:scale(.96);animation:fkTl .5s ease-out forwards}@keyframes fkTl{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fk-cz,.fk-al,.fk-nb,.fk-hm>div{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
+
+/* nabız: yön rengi (seçili dönemde yükseliş yeşil, düşüş kırmızı) */
+#pkn{border-radius:14px;transition:background .4s}
+#pkn.pk-up{background:linear-gradient(180deg,color-mix(in srgb,var(--g) 16%,transparent),color-mix(in srgb,var(--g) 4%,transparent) 75%,transparent)}
+#pkn.pk-dn{background:linear-gradient(180deg,color-mix(in srgb,var(--r) 16%,transparent),color-mix(in srgb,var(--r) 4%,transparent) 75%,transparent)}
+#pkn{padding-top:8px;padding-bottom:8px;margin:0 6px;flex-basis:calc(100% - 12px)}
+.fk-px.up{color:var(--g)}.fk-px.dn{color:var(--r)}
+.fk-saat{font-size:11px;color:var(--mute);margin-top:1px;font-variant-numeric:tabular-nums}
