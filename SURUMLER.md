@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 259 · Taze Fiyat (24 Ara 2026)
+- 258 düzeltmesi: Piyasa nabzı 20 dakikadan eski fiyatı canlı saymaz, analiz değerini gösterir (fiyat dosyasında BTC-USD 22 Ara damgalı kalmıştı, çip +%6,67 gösteriyordu). (Tasarım cc5b89e)
+
 ## 258 · Canlı Nabız (24 Ara 2026)
 - erdem: "Piyasa nabzı kısmını yeşil ve kırmızı yapar mısın bir de piyasa nabzı ve spy canlı hareket etsin seansta". Nabız bölmesi ve büyük fiyat seçili dönemde yükselişte yeşil, düşüşte kırmızı. Seans açıkken SPY fiyatı, yüzdesi, çizginin ucu ve QQQ/GLD/BTC çipleri uygulamanın mevcut canlı fiyat yoluyla güncellenir (yeni dış adres yok); fiyatın altında "fiyat saati HH:MM · ~5 dk gecikmeli" ya da Finnhub anahtarı varsa "canlı · HH:MM", seans kapalıyken "seans kapalı · son kapanış". Yükselen/düşen sayısı son kapanıştan. (Tasarım 553d1f8)
 
