@@ -1,9 +1,6 @@
-# Çelişki taraması 2026-12-24
+# Çelişki taraması 2026-12-25
 
-Toplam 1 bulgu, 1 yeni, 1 düzelmiş.
-
-## Önemli
-- ABD: ana sayfa "SPY 200 günlük ortalamanın üstünde: AL var" diyor, işlem sekmelerindeki rejim satırı "Ayı rejimi (SPY 200 günlüğün altında)" diyor. İkisinden biri yanlış.
+Toplam 0 bulgu, 0 yeni, 1 düzelmiş.
 
 ## Düzelmiş
-- abd:olumsuz-long
+- abd:spy200-metin-ters
