@@ -204,6 +204,10 @@ def guncelle(TR, D, CUT, RES=None):
     for k in kay:
         if k.get('arsiv'): continue
         if 'hacim_kat' not in k and k['t'] in D and k.get('sinyal'): k['hacim_kat']=_hacim_kat(D[k['t']],k['sinyal'])   # eski kayıtlar bir kez doldurulur
+        if not k.get('sector') and not os.environ.get('TAKIP_DOSYA'):   # 25 Ara: boş sektör (eski/saatlik kayıtlar) ABD defterinde wl_list'ten
+            try:
+                from wl_list import sektor as _sk; k['sector']=_sk(k['t'])
+            except Exception: pass
         if not k.get('kilit') and (k['w'],k['t'],k['side'],k.get('sinyal')) in DUZELT:
             k.update(durum='bozuldu',neden=DUZELT_NOT,h1=False,cikis=k.get('giris'),cikis_t=CUT,R=0.0 if k.get('giris') is not None else None,anlik=None)
         elif k['t'] in D and not k.get('kilit'):
