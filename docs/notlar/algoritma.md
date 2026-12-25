@@ -47,7 +47,7 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
   medyan 17. gün. 17 olayın 11'inde 60 gün içinde en az bir sinyal günü gerçek dip bölgesine denk geldi. En etkili olay Ocak 2022 (34/89 isabetli gün); onsuz gün isabeti %27.
 - '60 günde tepe' (yalnız bilgi) sonrası olay farkı −4,1 puan, p 0,03, iki yarıda eksi; altı uyarıdan biri, çoklu sınama düzeltilmeden, eşik %90'da −0,2'ye iniyor → iddia değil.
 - Sınır: 12-24 olay; kaydırma sapması 1,3-1,9 puan, yani ~3 puandan küçük gerçek etki görülemez. Skor yeniden üretimdir; dip eşiği canlıda 0,29, burada 0,19.
-- Karar: motor ve piyasa ağırlığı değişmedi (uyarı etiketi ağırlığı zaten değiştirmiyor). Ekran cümlesi için öneri aşağıda, erdem onayı bekliyor.
+- Karar: motor ve piyasa ağırlığı değişmedi (uyarı etiketi ağırlığı zaten değiştirmiyor). Ekran cümlesi düzeltmesi Koordinatör'e teslim edildi (aşağıda).
 - Önceki gece (25 Ara, BIST uyarısı, GÖSTERİLEMEDİ) arşivde.
 
 - 20 Ara öneri (`adim_oneri.py`, `sonuclar/adim_oneri.txt`): uyarı sürerken dönüşü kapatmak (D1/D2) karışık (1990-2026 %9,24 → %8,82/%9,06; son 3y iyi, 2014-26 kötü) → bağlanmadı. dip/dönüş kodu günlerin %87,5'inde; 'son 60 seansta w<1' koşuluyla %13,3. Karar erdem'de.
@@ -69,7 +69,7 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - BIST: bist_kod ileriye dönük kayıt, sektör/XU030.
 
 ## Diğer kollara notlar
-- **Tasarım / Koordinatör (26 Ara, ÖNERİ, erdem onayı yok):** ABD 'Dip / tepe modeli' kartının ayrıntı notunda (docs/app.js dtHTML) tepe cümlesi bugünü yansıtmıyor: '%19 (rastgele %7)' yalnız
+- **Tasarım / Koordinatör (26 Ara, Genel Müdür kararı; Koordinatör'e teslim, dal claude/project-thread-6tev67 d1eab44):** ABD 'Dip / tepe modeli' kartının ayrıntı notunda (docs/app.js dtHTML) tepe cümlesi bugünü yansıtmıyor: '%19 (rastgele %7)' yalnız
   2001-13'ten geliyor, 2014'ten beri %7,2 (tüm günler %6,8). Öneri: '“tepe” sinyalinin %19’u' ibaresi çıksın,
   yerine: 'Önceden uyarıda “20 günde dip” sinyalinin %38’i doğru çıktı (rastgele %7). Tepe uyarısı 2014’ten beri rastgeleden iyi değil. Uyarılardan sonraki 60 günün getirisi olağan günlerden ayrılmıyor.'
   Notun kalanı aynı. EN çevirisi varsa birlikte güncellenir.
