@@ -4,8 +4,8 @@ Dal: `kol/motor-abd` · Motor Müdürlüğü lideri · Kapsam: ABD teknik + teme
 Eski ayrıntılar ve sınama tabloları: `arsiv/motor-abd.md`; sınama kodu ve sonuçları `engine/sinama_abd/` (`sonuc_*.json`).
 Sınamalar Actions "Sinama ABD" iş akışında çalışır (yalnız `kol/motor-abd`, `sinama_abd/calistir.txt`'teki betikler).
 
+- 25 Ara sektör (Tasarım isteği, 265 · Diğer Sonda): `wl_list.SECTOR_EK` + `sektor(t)` gösterim etiketi (78 boşun 70'i). **Direktör dosyası `app_build.py`: 3 satır** (`row`, `det`, `s_` sector = `r['sector'] or _sektor(t)`). `R['sector']` aynı kaldı → longterm/abd_liste sektör sınırı değişmez (`abd_liste._sk_eski` eski anahtar). takip: ABD kaydında boş sector bir kez doldurulur.
 ## Durum (2026-12-14)
-- Liste kuralları `engine/abd_liste.py`'de (`elendi`, `short_acik`, `TRADE_TEST`); `app_build.py` yalnız içe aktarır.
 - Yayında: orta/zayıf bant ve 1s/4s "tetik bekliyor" elemesi; fırsat rejiminde short yok; kart: günlük −0,002R, haftalık +0,074R, aylık +0,204R.
 - Temel skor v2 (`temel2.py`, fs2 = ucuzluk EV/Satış + büyüme): uzun vade listesi ve puan bunu kullanır; eski fscore getiriyi sıralamadı.
 - Uzun vade (`longterm.py`): fs2 ≥ 70 ekle, < 40 çıkar, rotasyon (haftada ≤ 3); alım kademesi şartı yalnız SPY 200 günlük altındayken.
