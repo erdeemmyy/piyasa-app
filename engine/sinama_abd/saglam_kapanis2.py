@@ -43,7 +43,7 @@ def _yildiz(a):
     mc = c_.ewm(span=12, adjust=False).mean() - c_.ewm(span=26, adjust=False).mean(); sg = mc.ewm(span=9, adjust=False).mean(); hs = (mc - sg).to_numpy(); mc = mc.to_numpy(); sg = sg.to_numpy()
     V = d.Volume.to_numpy(float); VM = d.Volume.rolling(20).mean().to_numpy()
     for k, gun in rows:
-        o = dict(k=k, yildiz=False, onay_gun=None, onay_c=np.nan, sikis=False, hac13=False, macd_ok=False)
+        o = dict(k_=k, yildiz=False, onay_gun=None, onay_c=np.nan, sikis=False, hac13=False, macd_ok=False)
         try:
             i = ix.get_loc(pd.Timestamp(gun))
             if i >= 130:
