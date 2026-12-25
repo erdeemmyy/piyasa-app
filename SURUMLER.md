@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 261 · Sade Özet (25 Ara 2026)
+- erdem: "En iyi kurunmlar yüksek risk getiri özetten tamamen çıksın". Özet'ten "En iyi kurulumlar" ve "Yüksek risk / yüksek getiri" kalktı. Kurulumlar zaten İşlemler > 2 hafta / 2 ay'da; riskli listenin başka yerde olmayan hisseleri kaybolmasın diye İşlemler > Riskli altına katlanır "Kurulumu olmayan riskli hisseler" bölümü. Yeni sekme yok; Basit görünüm aynı. (Tasarım e6db4d9)
+
 ## 260 · Beş Dakika (25 Ara 2026)
 erdem onayı: 25 Ara 22:43 TR "6-7 yi geç diğerleri yayınla" (Genel Müdür listesinin 1-5. maddeleri).
 - Fiyat botu: ABD seansı boyunca tek iş açık kalır, 5 dakikada bir fiyat yazar (.github/workflows/fiyat-seans.yml; zamanlanmış */5 işler gerçekte 35-55 dk'da bir çalışıyordu). fiyat.yml seans saatleri dışına çekildi. Kripto 7/24: BTC-USD artık eski "resmi kapanışta" kalmaz; kripto fiyat dosyası 144/726 yerine 726/726 (BTC'de kesiliyordu). (engine/fiyat.py, Motor ABD dosyası, Koordinatör yaması)
