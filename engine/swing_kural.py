@@ -89,12 +89,31 @@ def _spy_alti_al():
         import abd_liste; return bool(abd_liste.SPY_ALTI_AL)
     except Exception: return False
 
+def _spy_durum(R):
+    """abd_liste.spy_alti_durum ile aynı karar: 'normal' / 'acik' / 'kapali' / 'eski'. abd_liste yüklenemezse aynı kural burada (bayrak kapalı sayılır)."""
+    try:
+        import abd_liste; return abd_liste.spy_alti_durum(R)
+    except Exception:
+        return 'normal' if R.get('spy200') is not False else 'eski'
+
+def _spy_satiri(R):
+    """ABD 'Piyasa rejimi' satırı: (uygun mu, metin). Listelerdeki AL / risk kararıyla birebir aynı durumdan yazılır."""
+    d=_spy_durum(R)
+    if d=='normal': return True,'SPY 200 günlük ortalamanın üstünde → AL var, tam risk'
+    if d=='acik': return True,'SPY 200 günlük ortalamanın altında, 50 günlüğün üstünde → AL var, 2 aylıkta yarım risk'
+    if d=='kapali': return False,'SPY 200 ve 50 günlük ortalamanın altında → yeni AL yok, kurulumlar İZLEME’de'
+    return False,'SPY 200 günlük ortalamanın altında → 2 aylıkta yeni AL yok'
+
 def degerlendir(s,m,R,win,bil=None,today=None):
     """Bir long kurulum için kural uyumu. Döner: dict(k=[[ad, durum(1 uygun / 0 uymuyor / None bilinmiyor), açıklama]…], uyan, toplam, piyango, neden, boyut)."""
     K=[]; f=lambda v,d=1:('%.*f'%(d,v)).replace('.',',')
     def ek(ad,ok,txt): K.append([ad,None if ok is None else int(bool(ok)),txt])
     if R.get('spy200') is not None:
-        ek('Piyasa rejimi',R['mod']!='ayi',R.get('ad','SPY')+' 200 günlük ortalamanın '+('üstünde' if R['spy200'] else 'altında')+(' · piyasa yönü: '+R['durum'] if R.get('durum') else '')+({'ayi':(' → yarı boyut' if R.get('ad') else ((' → SPY 50 günlüğün üstünde: AL var, 2 aylıkta yarım risk' if R.get('spy50') else ' → SPY 50 günlüğün altında: AL bekliyor') if _spy_alti_al() else ' → 2 aylıkta yeni AL yok')),'firsat':' → dip sonrası toparlanma: küçük pozisyon','normal':''}[R['mod']]))   # 19 Ara erdem "Şimdiki ile devam": 2 haftalık kural aynı, metin listelerle çelişmesin (Motor-ABD)
+        if R.get('ad'):   # BIST: endeks 200 gün + yön kartı rozeti birlikte (değişmedi)
+            ek('Piyasa rejimi',R['mod']!='ayi',R['ad']+' 200 günlük ortalamanın '+('üstünde' if R['spy200'] else 'altında')+(' · piyasa yönü: '+R['durum'] if R.get('durum') else '')+{'ayi':' → yarı boyut','firsat':' → dip sonrası toparlanma: küçük pozisyon','normal':''}[R['mod']])
+        else:             # ABD: satır listelerin kullandığı kuraldan (abd_liste.spy_alti_durum: yalnız SPY 200/50); yön modeli yalnız bilgi (24 Ara, Motor-ABD)
+            ok,txt=_spy_satiri(R)
+            ek('Piyasa rejimi',ok,txt+(' · piyasa yönü: '+R['durum']+' (bilgi, listeleri değiştirmez)' if R.get('durum') else ''))
     if m:
         ek('Hisse trendi',m.get('ust200'),'kapanış 200 günlük ortalamanın '+('üstünde' if m.get('ust200') else 'altında') if m.get('ust200') is not None else 'veri yetersiz')
         if win=='gunluk' and R.get('ad'): ek('Kısa vadeli sinyal',None,'BIST’te sayılmaz: sınamada kısa vadeli dönüş (RSI2) zarar ettirdi')
