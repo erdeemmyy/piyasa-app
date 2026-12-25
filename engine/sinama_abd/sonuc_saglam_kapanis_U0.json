@@ -6487,111 +6487,184 @@
  "ozet": {
   "2h · S1 kapanış mumun üst yarısında · 2h": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "geçmedi",
+   "faz1_uc_sartla": "geçmedi",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2a · S1 kapanış mumun üst yarısında · 2a": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "sınırda",
+   "faz1_uc_sartla": "sınırda",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2h · S2 üst fitil < %40 · 2h": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "sınırda",
+   "faz1_uc_sartla": "sınırda",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2a · S2 üst fitil < %40 · 2a": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "sınırda",
+   "faz1_uc_sartla": "sınırda",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2h · S3 seviyenin ≥ 0,25 ATR üstünde · 2h": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "geçmedi",
+   "faz1_uc_sartla": "geçmedi",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2a · S3 seviyenin ≥ 0,25 ATR üstünde · 2a": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "geçmedi",
+   "faz1_uc_sartla": "geçmedi",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2h · S4 seviyenin ≥ 0,5 ATR üstünde · 2h": {
    "faz0": "sınırda",
+   "faz0_uc_sartla": "sınırda",
    "faz1": "geçmedi",
+   "faz1_uc_sartla": "geçmedi",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2a · S4 seviyenin ≥ 0,5 ATR üstünde · 2a": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "geçmedi",
+   "faz1_uc_sartla": "geçmedi",
    "faz2": "sınırda",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "sınırda",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2h · S5 hacim ≥ 1,5× · 2h": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "geçmedi",
+   "faz1_uc_sartla": "geçmedi",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2a · S5 hacim ≥ 1,5× · 2a": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "geçmedi",
+   "faz1_uc_sartla": "geçmedi",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2h · S6 hacim ≥ 2× · 2h": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "geçmedi",
+   "faz1_uc_sartla": "geçmedi",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2a · S6 hacim ≥ 2× · 2a": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "sınırda",
+   "faz1_uc_sartla": "sınırda",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2h · S7 formasyonda da hacim ≥ 1,3× · 2h": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "geçmedi",
+   "faz1_uc_sartla": "geçmedi",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2h · S8 formasyon yalnız kırılım günü · 2h": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "sınırda",
+   "faz1_uc_sartla": "sınırda",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2h · K1 formasyon + 20 g zirve de kırılmış · 2h [kendi]": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "geçmedi",
+   "faz1_uc_sartla": "geçmedi",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2h · K2 birleşik (yer, 0,25 ATR, hacim 1,3) · 2h [kendi]": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "geçmedi",
+   "faz1_uc_sartla": "geçmedi",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2a · K2 birleşik (yer, 0,25 ATR, hacim 1,3) · 2a [kendi]": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "geçti",
+   "faz1_uc_sartla": "geçmedi (üç şart)",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   },
   "2h · K3 formasyon yok · 2h [kendi]": {
    "faz0": "geçmedi",
+   "faz0_uc_sartla": "geçmedi",
    "faz1": "geçmedi",
+   "faz1_uc_sartla": "geçmedi",
    "faz2": "geçmedi",
-   "uc_gunde_gecti": false
+   "faz2_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": false,
+   "uc_gunde_gecti_uc_sartla": false
   }
- }
+ },
+ "ozet_duzeltme": "issue #28: fazN = temel karar, fazN_uc_sartla = üç şartla birleşik (ozet_yeniden.py)"
 }

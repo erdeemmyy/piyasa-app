@@ -132,6 +132,7 @@ def main(u, fazlar=FAZLAR):
             except Exception as ex: o = dict(hata=f'{type(ex).__name__}: {ex}')
             so[f'{L_} · {ad}'] = o
             out['ozet'].setdefault(f'{L_} · {ad}', {})[f'faz{faz}'] = o.get('karar', 'hata')
+            if 'karar_uc_sartla' in o: out['ozet'][f'{L_} · {ad}'][f'faz{faz}_uc_sartla'] = o['karar_uc_sartla']   # temel ve birleşik karar ayrı sütun
             if 'ANA_2010_2026' in o:
                 A_, Y_, E_ = o['ANA_2010_2026'], o['YAKIN_2017_2026'], o['ESKI_1996_2009']
                 print(u, faz, L_, ad, '| ANA', A_['cagr'], A_['dd'], 'taban', A_['taban'], 't', A_['t'], 'iyi', A_['plasebo']['adaydan_iyi'],
@@ -139,5 +140,7 @@ def main(u, fazlar=FAZLAR):
             else: print(u, faz, L_, ad, o, flush=True)
         out['sonuc'][f'faz{faz}'] = so
         RU.yaz_json(out, os.path.join(HERE, f'sonuc_esle_aday_{u}{ek}.json'))      # her başlangıç gününden sonra yaz (zaman aşımına karşı)
-    for k, v in out['ozet'].items(): v['uc_gunde_gecti'] = all(v.get(f'faz{f}') == 'geçti' for f in FAZLAR) if tuple(fazlar) == FAZLAR else None
+    for k, v in out['ozet'].items():
+        v['uc_gunde_gecti'] = all(v.get(f'faz{f}') == 'geçti' for f in FAZLAR) if tuple(fazlar) == FAZLAR else None
+        if any(f'faz{f}_uc_sartla' in v for f in fazlar): v['uc_gunde_gecti_uc_sartla'] = all(v.get(f'faz{f}_uc_sartla') == 'geçti' for f in FAZLAR) if tuple(fazlar) == FAZLAR else None
     RU.yaz_json(out, os.path.join(HERE, f'sonuc_esle_aday_{u}{ek}.json')); print('süre sn', round(time.time() - t0), flush=True)

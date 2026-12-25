@@ -160,11 +160,22 @@ def kos(a):
     return u, ad, rep, out
 
 
+def birlesik_karar(karar, uc):
+    """Temel karar + erdem'in üç şartı. 'geçti' yalnız temel 'geçti' VE üç şartın üçü de açıkça True ise.
+    Şartlardan biri False, None, eksik ya da hata ise 'geçmedi (üç şart)'. (Düzeltme 25 Ara, issue #28 yorum 8078886256:
+    eski kod ucu_gecti False/None iken de temel 'geçti'yi aynen döndürüyordu.)"""
+    if karar != 'geçti': return karar
+    if not isinstance(uc, dict) or uc.get('hata'): return 'geçmedi (üç şart)'
+    s = [v for k, v in uc.items() if k.startswith('s')]
+    ok = len(s) == 3 and all(isinstance(v, dict) and v.get('gecti') is True for v in s) and uc.get('ucu_gecti') is True
+    return 'geçti' if ok else 'geçmedi (üç şart)'
+
+
 _olc = YD.olc
 def olc(r, b, pl):
     o = _olc(r, b, pl)
     o['uc_sart'] = r.get('uc_sart'); o['uc_sart_taban'] = b.get('uc_sart')
-    if 'karar' in o and isinstance(o['uc_sart'], dict): o['karar_uc_sartla'] = 'geçti' if (o['karar'] == 'geçti' and o['uc_sart'].get('ucu_gecti')) else o['karar']
+    if 'karar' in o: o['karar_uc_sartla'] = birlesik_karar(o['karar'], o['uc_sart'])
     print('   üç şart', json.dumps(o['uc_sart'], ensure_ascii=False), flush=True)
     return o
 

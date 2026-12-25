@@ -1374,47 +1374,70 @@
  "ozet": {
   "2h · B1 düşen kama yalnız yükseliş trendinde · 2h": {
    "faz1": "geçmedi",
-   "uc_gunde_gecti": null
+   "faz1_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": null,
+   "uc_gunde_gecti_uc_sartla": null
   },
   "2h · B2a düşen kama süre ≥ 63 gün · 2h": {
    "faz1": "geçmedi",
-   "uc_gunde_gecti": null
+   "faz1_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": null,
+   "uc_gunde_gecti_uc_sartla": null
   },
   "2h · B2b düşen kama süre < 63 gün · 2h": {
    "faz1": "geçmedi",
-   "uc_gunde_gecti": null
+   "faz1_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": null,
+   "uc_gunde_gecti_uc_sartla": null
   },
   "2h · B3a shooting star → AL yok · 2h": {
    "faz1": "sınırda",
-   "uc_gunde_gecti": null
+   "faz1_uc_sartla": "sınırda",
+   "uc_gunde_gecti": null,
+   "uc_gunde_gecti_uc_sartla": null
   },
   "2a · B3a shooting star → AL yok · 2a": {
    "faz1": "geçmedi",
-   "uc_gunde_gecti": null
+   "faz1_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": null,
+   "uc_gunde_gecti_uc_sartla": null
   },
   "2h · B3b shooting star → tepesi aşılınca AL · 2h": {
    "faz1": "geçmedi",
-   "uc_gunde_gecti": null
+   "faz1_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": null,
+   "uc_gunde_gecti_uc_sartla": null
   },
   "2a · B3b shooting star → tepesi aşılınca AL · 2a": {
    "faz1": "geçmedi",
-   "uc_gunde_gecti": null
+   "faz1_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": null,
+   "uc_gunde_gecti_uc_sartla": null
   },
   "2h · C1 Bollinger daralması + hacimli kırılım · 2h": {
    "faz1": "sınırda",
-   "uc_gunde_gecti": null
+   "faz1_uc_sartla": "sınırda",
+   "uc_gunde_gecti": null,
+   "uc_gunde_gecti_uc_sartla": null
   },
   "2a · C1 Bollinger daralması + hacimli kırılım · 2a": {
    "faz1": "geçmedi",
-   "uc_gunde_gecti": null
+   "faz1_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": null,
+   "uc_gunde_gecti_uc_sartla": null
   },
   "2h · C2 C1 + MACD teyidi · 2h": {
    "faz1": "geçmedi",
-   "uc_gunde_gecti": null
+   "faz1_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": null,
+   "uc_gunde_gecti_uc_sartla": null
   },
   "2a · C2 C1 + MACD teyidi · 2a": {
    "faz1": "geçmedi",
-   "uc_gunde_gecti": null
+   "faz1_uc_sartla": "geçmedi",
+   "uc_gunde_gecti": null,
+   "uc_gunde_gecti_uc_sartla": null
   }
- }
+ },
+ "ozet_duzeltme": "issue #28: fazN = temel karar, fazN_uc_sartla = üç şartla birleşik (ozet_yeniden.py)"
 }
