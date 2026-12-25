@@ -1,3 +1,5 @@
-saglam_kapanis_u2_f0.py
-saglam_kapanis_u2_f1.py
-saglam_kapanis_u2_f2.py
+tespit_denetim.py
+saglam_kapanis2.py
+saglam_kapanis2_u2_f0.py
+saglam_kapanis2_u2_f1.py
+saglam_kapanis2_u2_f2.py
