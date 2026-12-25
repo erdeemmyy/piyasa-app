@@ -14,6 +14,12 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 263 · Şirket İlişkileri (26 Ara 2026)
+erdem: "Yayınla her şeyi" (ilişki ağı görüntüsü sorulduktan sonra), "trade de al da 40 tane hisse var ... hacimli olanları seç", "Özetteki makro ... piyasa olumsuzun altında".
+- Özet'teki Piyasa kartına 3. bölme "Şirket ilişkileri" (yalnız ABD/Genel): şirketler arası ilişki ağı, şirkete dokununca bağlantıları ve SEC kaynakları (docs/iliski.json). (Tasarım c8650d7)
+- İşlemler 2 hafta / 2 ay / Riskli: açıkta yalnız hacimli AL'lar (kırılım günü hacmi ≥1,3× ve fiyat girişin üstünde, hacme göre, en çok 12); kalanlar "Diğer N AL · takip sürüyor" katlısında. AL-SAT kuralı değişmedi. Takip kaydına kırılım günü hacim katı (hacim_kat) eklendi; eski kayıtlar ilk analizde doldurulur. (Tasarım c8650d7, 1ce7133; Motor ABD fa45abe)
+- Özet'te Makro bölümü piyasa yönü kartının hemen altında. (Tasarım c8650d7)
+
 ## 262 · Net Etiket (25 Ara 2026)
 erdem onayı: 25 Ara 00:04 TR "Yayınla her şeyi" (Genel Müdür'ün sorduğu açık yayınlar).
 - İşlemlerde yalnız AL / BEKLE / SAT: takipteki AL stop, hedef ya da süre sonuna kadar AL kalır; bugün çıkan SAT görünür; İZLEME → BEKLE; TUT yalnız portföyde (Varlıklarım). AL-SAT kuralı değişmedi. (Tasarım 1295e88)
