@@ -26,3 +26,8 @@ Yıllık getiri ve en büyük düşüş (sepetlerin ortancası), eşit paya kar�
 - **Geçti:** iki S&P grubunda da (a) getiri farkı artı ve t ≥ 2, **ya da** (b) en büyük düşüş en az 3 puan az, getiri kaybı en çok 0,5 puan; ve seçilen koşul iki dönemde de aynı yönde. Ayrıca Tema ve Agresif'te bugünkü paya göre yön ters olmamalı.
 - **Sınırda:** S&P gruplarından yalnız birinde. **Geçmedi:** kalan.
 - 9 yöntem denendiği için t ≥ 2 tek başına zayıf kanıt; raporda yazılır.
+
+## Ek: üç doğrulama şartı (25 Aralık, sonuçlar görülmeden eklendi; erdem onayı aynı gün)
+1. **İki kat maliyet:** işlem gören tutarın %0,2'siyle de yıllık getiri artıda ve taban paydan geri düşmemiş (getiriyle geçen yöntem için), düşüşle geçen yöntem için kayıp yine en çok 0,5 puan.
+2. **45 işlem günlük dönemler:** her günden başlayan pencerelerin en az %70'i artıda (sepetlerin ortancası). Kıyas için eşit pay ve SPY de yazılır.
+3. **Listelerin benzerliği:** pay dağıtımı yeni hisse listesi üretmez, bu yüzden geçti/kaldı verilmez. Bilgi olarak Tema ile Agresif'in günlük getiri bağıntısı yazılır.
