@@ -1527,14 +1527,14 @@
 "adet": 1.0,
 "maliyet": 172.03,
 "son": {
-"tarih": "2026-12-23",
+"tarih": "2026-12-25",
 "orta": 172.03,
 "bid": 170.3,
 "ask": 173.75,
-"iv": 1.425,
-"S": 331.30999755859375,
+"iv": 1.408,
+"S": 332.3999938964844,
 "r": -0.0,
-"gun": 86,
+"gun": 84,
 "risk": 8,
 "tavsiye": "tut",
 "metin": "Tut"
@@ -6761,7 +6761,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 73.23,
+"direnc": 86.91
 },
 {
 "t": "AAPL",
@@ -6793,7 +6795,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 326.57,
+"direnc": 358.54
 },
 {
 "t": "AMZN",
@@ -6825,7 +6829,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 240.35,
+"direnc": 274.21
 },
 {
 "t": "MSFT",
@@ -6857,7 +6863,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 422.28,
+"direnc": 554.73
 },
 {
 "t": "CMCSA",
@@ -6889,7 +6897,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 20.66,
+"direnc": 27.36
 },
 {
 "t": "NFLX",
@@ -6921,7 +6931,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 56.73,
+"direnc": 72.61
 },
 {
 "t": "PYPL",
@@ -6953,7 +6965,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 52.4,
+"direnc": 60.05
 },
 {
 "t": "META",
@@ -6985,7 +6999,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 560.41,
+"direnc": 761.92
 },
 {
 "t": "GOOGL",
@@ -7017,7 +7033,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 262.57,
+"direnc": 353.51
 },
 {
 "t": "ADBE",
@@ -7049,7 +7067,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.14,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 198.12,
+"direnc": 270.55
 },
 {
 "t": "COST",
@@ -7081,7 +7101,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 884.16,
+"direnc": 1105.04
 },
 {
 "t": "MU",
@@ -7113,13 +7135,49 @@
 "medyan": 2.1
 },
 "iv_sira": 0.19,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 594.51,
+"direnc": 1097.22
 }
 ]
 },
 "son_ucuz": {
 "tarih": "2026-12-25",
 "liste": [
+{
+"t": "COST",
+"tur": "ucuz",
+"fiyat": 1051.81,
+"sym": "COST271217C01260000",
+"vade": "2027-12-17",
+"gun": 357,
+"K": 1260.0,
+"bid": 37.35,
+"ask": 40.0,
+"iv": 0.25406248264312753,
+"oi": 4,
+"hacim": 4,
+"pz": 0.2056624999999997,
+"orta": 38.67,
+"prim_pct": 3.7,
+"spread": 6.9,
+"bilanco": "2027-03-04",
+"bilanco_vadede": true,
+"beat": 4,
+"surpriz": 4.7,
+"teknik": true,
+"risk": 9,
+"kar_olasiligi": 21,
+"kar_bs": 17,
+"basabas": 1298.67,
+"kontrat": 4000,
+"yukselis": 23.5,
+"kat3": 1376.03,
+"iv_sira": 0.0,
+"iv_etiket": "ucuz",
+"destek": 884.16,
+"direnc": 1105.04
+},
 {
 "t": "MMM",
 "tur": "ucuz",
@@ -7150,7 +7208,9 @@
 "yukselis": 23.6,
 "kat3": 253.3,
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 159.29,
+"direnc": 193.14
 },
 {
 "t": "CMCSA",
@@ -7182,7 +7242,9 @@
 "yukselis": 25.1,
 "kat3": 37.66,
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 20.66,
+"direnc": 27.36
 },
 {
 "t": "MCD",
@@ -7214,7 +7276,9 @@
 "yukselis": 21.5,
 "kat3": 366.55,
 "iv_sira": 0.59,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 229.28,
+"direnc": 287.52
 },
 {
 "t": "VZ",
@@ -7246,7 +7310,9 @@
 "yukselis": 20.0,
 "kat3": 64.71,
 "iv_sira": 0.52,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 41.65,
+"direnc": 51.29
 },
 {
 "t": "UPS",
@@ -7278,7 +7344,9 @@
 "yukselis": 25.6,
 "kat3": 153.8,
 "iv_sira": 0.48,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 90.94,
+"direnc": 119.13
 },
 {
 "t": "WMT",
@@ -7310,7 +7378,9 @@
 "yukselis": 25.2,
 "kat3": 168.38,
 "iv_sira": 0.5,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 103.71,
+"direnc": 132.87
 },
 {
 "t": "RTX",
@@ -7342,7 +7412,9 @@
 "yukselis": 23.3,
 "kat3": 281.95,
 "iv_sira": 0.47,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 179.58,
+"direnc": 211.38
 },
 {
 "t": "DIS",
@@ -7374,7 +7446,9 @@
 "yukselis": 26.2,
 "kat3": 186.07,
 "iv_sira": 0.43,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 100.55,
+"direnc": 136.27
 },
 {
 "t": "AMGN",
@@ -7406,7 +7480,9 @@
 "yukselis": 28.0,
 "kat3": 669.25,
 "iv_sira": 0.69,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 400.29,
+"direnc": 485.35
 },
 {
 "t": "FDX",
@@ -7438,7 +7514,9 @@
 "yukselis": 25.2,
 "kat3": 430.07,
 "iv_sira": 0.56,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 285.09,
+"direnc": 329.4
 },
 {
 "t": "GE",
@@ -7470,39 +7548,9 @@
 "yukselis": 26.8,
 "kat3": 510.1,
 "iv_sira": 0.43,
-"iv_etiket": "orta"
-},
-{
-"t": "KO",
-"tur": "ucuz",
-"fiyat": 94.07,
-"sym": "KO271217C00115000",
-"vade": "2027-12-17",
-"gun": 357,
-"K": 115.0,
-"bid": 1.85,
-"ask": 2.24,
-"iv": 0.22229781616210934,
-"oi": 209,
-"hacim": 22,
-"pz": 0.13336999999999993,
-"orta": 2.04,
-"prim_pct": 2.2,
-"spread": 19.1,
-"bilanco": "2027-02-09",
-"bilanco_vadede": true,
-"beat": 4,
-"surpriz": 4.0,
-"teknik": false,
-"risk": 9,
-"kar_olasiligi": 13,
-"kar_bs": 13,
-"basabas": 117.05,
-"kontrat": 224,
-"yukselis": 24.4,
-"kat3": 121.14,
-"iv_sira": 0.64,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 285.64,
+"direnc": 360.12
 }
 ]
 },
@@ -7539,7 +7587,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 73.23,
+"direnc": 86.91
 },
 {
 "t": "AAPL",
@@ -7571,7 +7621,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 326.57,
+"direnc": 358.54
 },
 {
 "t": "AMZN",
@@ -7603,7 +7655,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 240.35,
+"direnc": 274.21
 },
 {
 "t": "MSFT",
@@ -7635,7 +7689,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 422.28,
+"direnc": 554.73
 },
 {
 "t": "CMCSA",
@@ -7667,7 +7723,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 20.66,
+"direnc": 27.36
 },
 {
 "t": "NFLX",
@@ -7699,7 +7757,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 56.73,
+"direnc": 72.61
 },
 {
 "t": "PYPL",
@@ -7731,7 +7791,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 52.4,
+"direnc": 60.05
 },
 {
 "t": "META",
@@ -7763,7 +7825,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 560.41,
+"direnc": 761.92
 },
 {
 "t": "GOOGL",
@@ -7795,7 +7859,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 262.57,
+"direnc": 353.51
 },
 {
 "t": "ADBE",
@@ -7827,7 +7893,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.14,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 198.12,
+"direnc": 270.55
 },
 {
 "t": "COST",
@@ -7859,7 +7927,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 884.16,
+"direnc": 1105.04
 },
 {
 "t": "MU",
@@ -7891,7 +7961,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.19,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 594.51,
+"direnc": 1097.22
 },
 {
 "t": "TSLA",
@@ -7923,7 +7995,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 343.69,
+"direnc": 424.76
 },
 {
 "t": "AVGO",
@@ -7955,7 +8029,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.19,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 290.99,
+"direnc": 399.79
 },
 {
 "t": "KO",
@@ -7987,7 +8063,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.64,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 85.18,
+"direnc": 98.93
 },
 {
 "t": "PFE",
@@ -8019,7 +8097,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.33,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 25.5,
+"direnc": 30.35
 },
 {
 "t": "VZ",
@@ -8051,7 +8131,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.52,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 41.65,
+"direnc": 51.29
 },
 {
 "t": "BAC",
@@ -8083,7 +8165,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.3,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 44.21,
+"direnc": 54.59
 },
 {
 "t": "JPM",
@@ -8115,7 +8199,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.46,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 290.41,
+"direnc": 352.11
 },
 {
 "t": "RTX",
@@ -8147,7 +8233,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.47,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 179.58,
+"direnc": 211.38
 },
 {
 "t": "WMT",
@@ -8179,7 +8267,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.5,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 103.71,
+"direnc": 132.87
 },
 {
 "t": "PEP",
@@ -8211,7 +8301,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.57,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 122.42,
+"direnc": 144.88
 },
 {
 "t": "HD",
@@ -8243,7 +8335,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.49,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 279.31,
+"direnc": 359.78
 },
 {
 "t": "ABBV",
@@ -8275,7 +8369,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.62,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 258.34,
+"direnc": 300.28
 },
 {
 "t": "JNJ",
@@ -8307,7 +8403,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.56,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 247.38,
+"direnc": 284.33
 },
 {
 "t": "CVX",
@@ -8339,7 +8437,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.6,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 191.42,
+"direnc": 233.58
 },
 {
 "t": "FDX",
@@ -8371,7 +8471,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.56,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 285.09,
+"direnc": 329.4
 },
 {
 "t": "OXY",
@@ -8403,7 +8505,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.49,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 47.85,
+"direnc": 63.84
 },
 {
 "t": "MCD",
@@ -8435,7 +8539,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.59,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 229.28,
+"direnc": 287.52
 },
 {
 "t": "XOM",
@@ -8467,7 +8573,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.54,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 146.63,
+"direnc": 186.08
 },
 {
 "t": "C",
@@ -8499,7 +8607,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.42,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 104.29,
+"direnc": 131.2
 },
 {
 "t": "DIS",
@@ -8531,7 +8641,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.43,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 100.55,
+"direnc": 136.27
 },
 {
 "t": "GE",
@@ -8563,7 +8675,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.43,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 285.64,
+"direnc": 360.12
 },
 {
 "t": "LMT",
@@ -8595,7 +8709,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.39,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 496.28,
+"direnc": 639.8
 },
 {
 "t": "UNH",
@@ -8627,7 +8743,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.43,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 328.36,
+"direnc": 422.26
 },
 {
 "t": "LLY",
@@ -8659,7 +8777,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.47,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 1141.46,
+"direnc": 1443.5
 },
 {
 "t": "UPS",
@@ -8691,7 +8811,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.48,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 90.94,
+"direnc": 119.13
 },
 {
 "t": "BMY",
@@ -8723,7 +8845,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.35,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 53.46,
+"direnc": 64.88
 },
 {
 "t": "UBER",
@@ -8755,7 +8879,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.53,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 57.61,
+"direnc": 71.51
 },
 {
 "t": "AMGN",
@@ -8787,7 +8913,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.69,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 400.29,
+"direnc": 485.35
 },
 {
 "t": "CAT",
@@ -8819,7 +8947,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.52,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 510.45,
+"direnc": 861.39
 },
 {
 "t": "RCL",
@@ -8851,7 +8981,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.51,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 259.41,
+"direnc": 338.2
 },
 {
 "t": "IBM",
@@ -8883,7 +9015,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.4,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 218.42,
+"direnc": 286.19
 },
 {
 "t": "GS",
@@ -8915,7 +9049,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.5,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 773.76,
+"direnc": 922.53
 },
 {
 "t": "HON",
@@ -8947,7 +9083,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.62,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 205.95,
+"direnc": 237.32
 },
 {
 "t": "SBUX",
@@ -8979,7 +9117,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.44,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 90.22,
+"direnc": 110.01
 },
 {
 "t": "TXN",
@@ -9011,7 +9151,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.57,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 258.44,
+"direnc": 312.49
 },
 {
 "t": "MRNA",
@@ -9043,7 +9185,9 @@
 "medyan": 2.1
 },
 "iv_sira": 0.45,
-"iv_etiket": "orta"
+"iv_etiket": "orta",
+"destek": 187.46,
+"direnc": 269.0
 }
 ]
 },
@@ -9079,7 +9223,9 @@
 "risk": 9,
 "sinanmamis": true,
 "iv_sira": null,
-"iv_etiket": null
+"iv_etiket": null,
+"destek": 1.17,
+"direnc": 3.27
 },
 {
 "t": "NOK",
@@ -9110,7 +9256,9 @@
 "risk": 9,
 "sinanmamis": true,
 "iv_sira": null,
-"iv_etiket": null
+"iv_etiket": null,
+"destek": 6.88,
+"direnc": 10.97
 },
 {
 "t": "HPQ",
@@ -9141,7 +9289,9 @@
 "risk": 9,
 "sinanmamis": true,
 "iv_sira": null,
-"iv_etiket": null
+"iv_etiket": null,
+"destek": 27.34,
+"direnc": 33.75
 },
 {
 "t": "FLNC",
@@ -9172,7 +9322,9 @@
 "risk": 9,
 "sinanmamis": true,
 "iv_sira": null,
-"iv_etiket": null
+"iv_etiket": null,
+"destek": 3.46,
+"direnc": 8.03
 },
 {
 "t": "LOGI",
@@ -9203,7 +9355,9 @@
 "risk": 9,
 "sinanmamis": true,
 "iv_sira": null,
-"iv_etiket": null
+"iv_etiket": null,
+"destek": 88.71,
+"direnc": 112.52
 },
 {
 "t": "CRWV",
@@ -9234,7 +9388,9 @@
 "risk": 9,
 "sinanmamis": true,
 "iv_sira": null,
-"iv_etiket": null
+"iv_etiket": null,
+"destek": 39.51,
+"direnc": 91.72
 },
 {
 "t": "SE",
@@ -9265,7 +9421,9 @@
 "risk": 9,
 "sinanmamis": true,
 "iv_sira": null,
-"iv_etiket": null
+"iv_etiket": null,
+"destek": 62.63,
+"direnc": 98.91
 },
 {
 "t": "AKAM",
@@ -9296,7 +9454,9 @@
 "risk": 9,
 "sinanmamis": true,
 "iv_sira": null,
-"iv_etiket": null
+"iv_etiket": null,
+"destek": 77.84,
+"direnc": 119.34
 },
 {
 "t": "WING",
@@ -9327,7 +9487,9 @@
 "risk": 9,
 "sinanmamis": true,
 "iv_sira": null,
-"iv_etiket": null
+"iv_etiket": null,
+"destek": 101.59,
+"direnc": 176.61
 },
 {
 "t": "GOOGL",
@@ -9358,7 +9520,9 @@
 "risk": 9,
 "sinanmamis": true,
 "iv_sira": 0.0,
-"iv_etiket": "ucuz"
+"iv_etiket": "ucuz",
+"destek": 262.57,
+"direnc": 353.51
 }
 ]
 },
@@ -9399,7 +9563,9 @@
 },
 "kar_olasiligi": 28,
 "hisse_sermaye": "2800.00",
-"risk": 10
+"risk": 10,
+"destek": 17.72,
+"direnc": 28.1
 },
 {
 "t": "CHWY",
@@ -9435,7 +9601,9 @@
 },
 "kar_olasiligi": 23,
 "hisse_sermaye": "3000.00",
-"risk": 10
+"risk": 10,
+"destek": 17.72,
+"direnc": 28.1
 },
 {
 "t": "RPD",
@@ -9471,7 +9639,9 @@
 },
 "kar_olasiligi": 23,
 "hisse_sermaye": "2500.00",
-"risk": 10
+"risk": 10,
+"destek": 11.7,
+"direnc": 21.83
 },
 {
 "t": "RPD",
@@ -9507,7 +9677,9 @@
 },
 "kar_olasiligi": 27,
 "hisse_sermaye": "2200.00",
-"risk": 10
+"risk": 10,
+"destek": 11.7,
+"direnc": 21.83
 },
 {
 "t": "MUU",
@@ -9543,7 +9715,9 @@
 },
 "kar_olasiligi": 20,
 "hisse_sermaye": "1400.00",
-"risk": 10
+"risk": 10,
+"destek": 9.08,
+"direnc": 37.38
 },
 {
 "t": "CSCO",
@@ -9579,7 +9753,9 @@
 },
 "kar_olasiligi": 13,
 "hisse_sermaye": "14500.00",
-"risk": 10
+"risk": 10,
+"destek": 90.64,
+"direnc": 133.23
 },
 {
 "t": "CSCO",
@@ -9615,7 +9791,9 @@
 },
 "kar_olasiligi": 10,
 "hisse_sermaye": "16000.00",
-"risk": 10
+"risk": 10,
+"destek": 90.64,
+"direnc": 133.23
 },
 {
 "t": "WOLF",
@@ -9651,7 +9829,9 @@
 },
 "kar_olasiligi": 20,
 "hisse_sermaye": "3250.00",
-"risk": 10
+"risk": 10,
+"destek": 17.83,
+"direnc": 35.28
 },
 {
 "t": "RPD",
@@ -9687,7 +9867,9 @@
 },
 "kar_olasiligi": 19,
 "hisse_sermaye": "2300.00",
-"risk": 10
+"risk": 10,
+"destek": 11.7,
+"direnc": 21.83
 },
 {
 "t": "CSCO",
@@ -9723,7 +9905,9 @@
 },
 "kar_olasiligi": 14,
 "hisse_sermaye": "15500.00",
-"risk": 10
+"risk": 10,
+"destek": 90.64,
+"direnc": 133.23
 },
 {
 "t": "CSCO",
@@ -9759,7 +9943,9 @@
 },
 "kar_olasiligi": 30,
 "hisse_sermaye": "13500.00",
-"risk": 10
+"risk": 10,
+"destek": 90.64,
+"direnc": 133.23
 },
 {
 "t": "WOLF",
@@ -9795,7 +9981,9 @@
 },
 "kar_olasiligi": 23,
 "hisse_sermaye": "3000.00",
-"risk": 10
+"risk": 10,
+"destek": 17.83,
+"direnc": 35.28
 },
 {
 "t": "CSCO",
@@ -9831,7 +10019,9 @@
 },
 "kar_olasiligi": 22,
 "hisse_sermaye": "14500.00",
-"risk": 10
+"risk": 10,
+"destek": 90.64,
+"direnc": 133.23
 },
 {
 "t": "DLTR",
@@ -9867,7 +10057,9 @@
 },
 "kar_olasiligi": 18,
 "hisse_sermaye": "16000.00",
-"risk": 10
+"risk": 10,
+"destek": 112.16,
+"direnc": 154.65
 }
 ]
 }
