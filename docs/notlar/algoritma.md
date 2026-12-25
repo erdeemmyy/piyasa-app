@@ -70,8 +70,9 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 
 ## Diğer kollara notlar
 - **Tasarım / Koordinatör (26 Ara, ÖNERİ, erdem onayı yok):** ABD 'Dip / tepe modeli' kartının ayrıntı notunda (docs/app.js dtHTML) tepe cümlesi bugünü yansıtmıyor: '%19 (rastgele %7)' yalnız
-  2001-13'ten geliyor, 2014'ten beri %7,2 (tüm günler %6,8). Öneri metin: 'Tepe uyarısı 2014'ten beri rastgeleden iyi değil. Dip uyarısı erken gelir: ilk sinyalden sonra fiyat 60 gün içinde
-  ortanca %6 daha düştü. 20 günde dip uyarısı 12 olayın 5'inde ilk günden tuttu (rastgele %7). Hiçbirinde sonraki 60 günün getirisi olağan günlerden ayrılmıyor.'
+  2001-13'ten geliyor, 2014'ten beri %7,2 (tüm günler %6,8). Öneri: '“tepe” sinyalinin %19’u' ibaresi çıksın,
+  yerine: 'Önceden uyarıda “20 günde dip” sinyalinin %38’i doğru çıktı (rastgele %7). Tepe uyarısı 2014’ten beri rastgeleden iyi değil. Uyarılardan sonraki 60 günün getirisi olağan günlerden ayrılmıyor.'
+  Notun kalanı aynı. EN çevirisi varsa birlikte güncellenir.
 - **Motor BIST / Tasarım (25 Ara, erdem onayladı, Koordinatör'e teslim):** BIST dip / tepe cümlesi olay sayımına çevrildi (dip 14'ün 6'sı, +%1,8; tepe 17'nin 5'i, −%2,5; tüm günler +%0,7;
   'şanstan ayrılmıyor'). Dal claude/project-thread-kbpc8i: `docs/app.js` bistUyariNot (TR/EN) ve `engine/bist_dt.py` ISTAT; ikisi birlikte güncellenir. Kural değişmedi.
 - Motor BIST / Tasarım (24 Ara): BIST'te 'tepe uyarısında TL faizine geç' önerisi yazılmasın; sınamada 2012-18'de kaybettirdi, zamanlama şanstan ayrılmıyor.
