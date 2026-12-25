@@ -195,7 +195,9 @@ setInterval(()=>{if(!dirty)return;const ae=document.activeElement;if(ae&&/INPUT|
 // ---------- 5 dakikalık fiyat dosyası (Finnhub anahtarı olmadan, tüm hisseler) ----------
 // Ayrı bir iş akışı (fiyat.yml) fiyatları deponun "fiyat" dalına yazar; buradan dakikada bir okunur. Finnhub'dan daha yeni fiyat varsa o korunur.
 const QURL='https://raw.githubusercontent.com/'+REPO+'/fiyat/';let QTS=0,Q2=null,Q2T=0;
-function qBadge(){const b=$('#livebadge');if(!b)return;if(MK==='kripto'){const ok=Date.now()-BINT<15000;b.textContent=ok?'● canlı':'● bağlanıyor';b.classList.toggle('on',ok);return}if(key()&&MK!=='bist')return;const ok=QTS&&Date.now()/1000-QTS<1800,EN=(typeof LANG!=='undefined'&&LANG==='en');b.textContent=ok?(MK==='bist'?(EN?'● ~15 min':'● ~15 dk'):(EN?'● ~5 min':'● ~5 dk')):(EN?'● live off':'● canlı kapalı');b.classList.toggle('on',!!ok)}
+function qBadge(){const b=$('#livebadge');if(!b)return;if(MK==='kripto'){const ok=Date.now()-BINT<15000;b.textContent=ok?'● canlı':'● bağlanıyor';b.classList.toggle('on',ok);return}if(key()&&MK!=='bist')return;const EN=(typeof LANG!=='undefined'&&LANG==='en'),m=QTS?Math.max(0,Math.round((Date.now()/1000-QTS)/60)):null,ok=m!=null&&m<=30;   /* 25 Ara (fiyat botu): ABD/Genel'de fiyat dosyasının gerçek yaşı; BIST'te kaynak zaten ~15 dk gecikmeli */
+  b.classList.remove('gec');if(MK==='bist'){b.textContent=ok?(EN?'● ~15 min':'● ~15 dk'):(EN?'● live off':'● canlı kapalı');b.classList.toggle('on',ok);return}
+  b.textContent=ok?(EN?`● ${m} min ago`:`● ${m} dk önce`):mktPhase()!=='acik'?(EN?'● market closed':'● seans kapalı'):(EN?'● live off':'● canlı kapalı');b.classList.toggle('on',ok&&m<=7);b.classList.toggle('gec',ok&&m>7)}
 function qApply(t,v){if(!v||!v[0])return;const ts=(v[2]||0)*1000,cur=LIVE[t];if(!(cur&&cur.ts&&cur.ts>=ts))tick(t,v[0],ts,v[1]??undefined,'q');const L=LIVE[t];if(!L)return;L.qf=1;const xts=(v[4]||0)*1000;
   if(v[3]&&xts&&xts>L.ts&&Date.now()-xts<4*86400e3){if(xts>=(L.xts||0)&&L.xp!==v[3]){L.xp=v[3];L.xts=xts;xpDirty=true;if(detail&&detail.t===t)head()}}else if(L.xp&&mktPhase(t)==='acik'){L.xp=L.xts=null;xpDirty=true;if(detail&&detail.t===t)head()}}
 // seans dışı fiyat: piyasa kapalıyken kapanışın yanında, hangi döngüdeyse o adla gösterilir; piyasa açıkken hiç gösterilmez
@@ -446,7 +448,7 @@ function pkSeri(M,k){if(!M)return[];if(k==='1g'){const b=M.m15||[];if(!b.length)
   if(k==='1h')return (M.h1||[]).slice(-35);return (M.d||[]).slice(k==='1a'?-22:-252)}
 // Canlı (erdem 24 Ara "seansta canlı hareket etsin"): uygulamanın canlı fiyat yolu (LIVE: Finnhub anahtarı varsa anlık, yoksa 5 dakikalık fiyat dosyası). Yalnız seans açıkken; gün içi çizgi uygulama açıkken toplanır.
 const PKL={};function pkCanli(t){const L=LIVE[t];if(!L||!(L.p>0)||!L.ts||mktPhase(t)!=='acik'||Date.now()-L.ts>20*60e3)return null;/* 20 dk'dan eski fiyat canlı sayılmaz (24 Ara: fiyat dosyasında BTC-USD fiyatı 22 Ara 21:00 damgalı kalmıştı → +%6,67) */const a=PKL[t]=PKL[t]||[];if(!a.length||a.at(-1)[0]!==L.ts){a.push([L.ts,L.p]);if(a.length>600)a.shift()}return L}
-function pkSaat(L){const hm=new Date(L.ts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}),ws=MK==='kripto'||(typeof key==='function'&&key());return ws?LN('canlı · '+hm,'live · '+hm):LN('fiyat saati '+hm+' · ~5 dk gecikmeli','price at '+hm+' · ~5 min delayed')}
+function pkSaat(L){const hm=new Date(L.ts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}),ws=MK==='kripto'||(typeof key==='function'&&key());return ws?LN('canlı · '+hm,'live · '+hm):LN('fiyat saati '+hm,'price at '+hm)}
 function pkNabiz(){const t=pkEnd(),M=PKM[t],mc=(S.macro||[]).find(m=>m.t===t)||{},CL=pkCanli(t),ad=t==='SPY'?'S&amp;P 500 · SPY':t==='XU100.IS'?'BIST 100':'Bitcoin';
   let ar=store.get('fkAr','1a'),B=pkSeri(M,ar);if(B.length<2&&M){ar='1a';B=pkSeri(M,ar)}
   if(CL&&M){const pc=CL.pc||((M.d||[]).at(-1)||[])[4],gun=x=>new Date(x).toDateString(),lg=B.length?B.at(-1)[0]*1000:0;
