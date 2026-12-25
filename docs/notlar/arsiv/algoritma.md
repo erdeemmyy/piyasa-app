@@ -384,3 +384,23 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
   XBANK'ta 1. yarı −0,21. 14 trend ayarının hiçbiri tüm dönemde al-tutu (0,30) geçmiyor. %15 stopaj, faiz +3/+6 puan ve temettü eklemek 1. yarıyı düzeltmiyor.
 - Faiz sıralamayı yıl yıl değiştiriyor: 2024-26'da TL faizi (%59/%51/%41) XU100'ü (%32/%15/−%2) her yıl geçti, ama bunu önceden söyleyen bir kural bulunmadı.
 - Ayrıntı kaydı: ana kural 2. yarıda güçlü (%42,2 vs %37,2), bu tek başına kanıt değil. Karar: motor değişmedi.
+
+## Gece 25 Ara: BIST ekranındaki tepe / dip uyarısı sonraki 60 gün için bilgi taşıyor mu — GÖSTERİLEMEDİ (`bist_uyari60.py`, `sonuclar/bist_uyari60_*`)
+- İzleme (ABD verisi 24 Ara, BIST skoru 23 Ara; işsizlik FRED kapalı → önbellek piyasa_yonu/data/fred.csv): ABD'de kötüleşme yok, İÇERİDE KAL.
+  3y Sharpe kural 0,88 / al-tut 1,02 (fark 0,14); 1y %5,4 vs %7,5. BIST'te KÖTÜLEŞME sürüyor (bist_kod + anahtar 3y −1,03, al-tut −0,15); bu politika
+  motorda bağlı değil, yalnız izleniyor. Bu yüzden uyarının kendisi sınandı.
+- Ölçütler sonuçtan önce yazıldı (012b18c). XU100 USD, 2012-2026. Olay = 60 gün sessizlikten sonraki ilk sinyal; getiri t+1 → t+61.
+| Uyarı | dönem | olay | 60g ort. | artıda | tüm günler | fark | sinyal günleri farkı |
+|---|---|---|---|---|---|---|---|
+| Dip | tümü | 14 | %1,8 (medyan −%2,4) | 6/14 | %0,7 | +1,2 | +7,0 |
+| Dip | 2012-18 | 5 | −%12,5 | 1/5 | −%1,1 | **−11,4** | −2,6 |
+| Dip | 2019-26 | 9 | %9,8 | 5/9 | %2,0 | +7,8 | +12,6 |
+| Tepe | tümü | 17 | −%2,5 | 5/17 | %0,7 | −3,1 | −3,1 |
+| Tepe | 2012-18 | 8 | −%4,6 | 2/8 | −%1,1 | −3,4 | **+1,6** |
+| Tepe | 2019-26 | 8 | −%0,6 | 3/8 | %2,0 | −2,5 | −8,4 |
+- Kaydırma p: dip 0,42, tepe 0,17 (Holm 0,42 / 0,34). Dip 5 ölçütün 1'ini (XBANK), tepe 3'ünü geçti (p ve gün ortalaması kaldı).
+- Ekrandaki '%6,9' (sinyal günü ortalaması; burada %7,7) neredeyse tek olaydan geliyor: Haziran 2022, 15 gün, ort. +%39,8. Onsuz %1,75.
+- Tepe tarafı daha tutarlı (olay farkı iki yarıda da eksi, tek olay çıkarınca dönmüyor), ama 17 olayla şanstan ayrılmıyor; %90 ve %97,5 eşikte 2. yarıda işaret dönüyor.
+- Sınır: kaydırmada olay ortalamasının sapması ~3,4 puan; ~6 puandan küçük gerçek bir etki bu örneklemde görülemez. Yani 'işe yaramıyor' kanıtı değil, 'yarıyor' kanıtı yok.
+- Karar: motor değişmedi. Yeni: `bist_tazele.py` BIST skorunu tek komutla tazeler (yalnız yeni gün ekler; 23 Ara eklendi). gece.py BIST uyarısına 'motorda bağlı değil' yazar.
+- Önceki gece (24 Ara, nakde TL faizi, RED) arşivde.

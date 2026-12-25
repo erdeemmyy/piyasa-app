@@ -21,6 +21,8 @@
 - Karar: geçse bile bu gece motora kural bağlanmaz (uyarı etiketi ağırlığı değiştirmiyor; piyasa ağırlığı büyüme-trend). Geçmezse ekran cümlesi için
   düzeltme önerilir, erdem onayı olmadan ekrana girmez.
 - Bilgi (ölçüt değil): benzer düşüş derinliği kıyası; ufuk 20 / 120; olay arası 20; eşik %90 / %97,5; 60 günlük uyarılar; tek olayın gün sayımındaki payı.
+- Sonuçtan SONRA eklenen tek şey (bilgi, ölçüt değil): SORU A ilk günü sayar, oysa dip bölgesi sinyali erken gelir; bu yüzden 'aynı olayın herhangi bir
+  gününde ya da ilk 60 günde hedef tuttu mu' ve ilk sinyalden sonraki 60 günde en derin kapanış da yazılır.
 Motor dosyası değiştirilmez."""
 import os, sys
 import numpy as np, pandas as pd
@@ -94,6 +96,9 @@ def main():
         olay += [dict(uyari=h, tarih=str(idx[i].date()), getiri60=round(y[i], 1), isabet=L[h].values[i]) for i in ev]
         g = np.flatnonzero(s & don(idx, BAS, None) & L[h].notna().values); k = pd.Series(L[h].values[g]).groupby([str(idx[ev[i]].date()) for i in np.searchsorted(ev, g, side="right") - 1]).agg(["size", "sum"])
         u = k["sum"].idxmax(); print(f"        isabetli gün {int(k['sum'].sum())}/{len(g)}; en etkili olay {u}: {int(k['sum'][u])}/{k['size'][u]}; onsuz %{100*(k['sum'].sum()-k['sum'][u])/(len(g)-k['size'][u]):.1f}")
+        E = ev[(ev >= np.searchsorted(idx, BAS)) & (ev + 61 < len(c))]; der = np.array([100 * (c[i:i + 61].min() / c[i] - 1) for i in E]); gun = np.array([c[i:i + 61].argmin() for i in E])
+        r = np.array([100 * (c[i:i + 61].min() / c[i] - 1) for i in np.flatnonzero(m)]); her = [np.nansum(L[h].values[i:i + 61] * s[i:i + 61]) > 0 for i in E]
+        print(f"        (sonradan) ilk 60 günde en az bir isabetli sinyal günü {sum(her)}/{len(E)}, 2014+ {sum(x for x, i in zip(her, E) if idx[i] >= BOLME)}/{sum(idx[E] >= BOLME)} | ilk sinyalden 60 gün içindeki en derin kapanış medyan %{np.median(der):.1f}, en kötü %{der.min():.1f}, medyan {np.median(gun):.0f}. gün (tüm günler medyan %{np.median(r):.1f})")
     print("Holm B:", holm({k: PB[k] for k in ANA})); O = pd.DataFrame(olay); O.to_csv(os.path.join(SON, "abd_uyari60_olay.csv"), index=False); print(O.to_string(index=False))
 
 
