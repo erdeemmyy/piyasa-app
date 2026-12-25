@@ -9,6 +9,7 @@ import wl_chart, ts_feat, wl_status as WS
 from wl_engine import ind
 from wl_fund import fscore, ETF
 from etf_map import ETF_UNIV
+from wl_list import sektor as _sektor   # 25 Ara: boş sektöre gösterim etiketi (Motor ABD); kural anahtarları R['sector']'ı kullanır, değişmedi
 import trade_engine as TE, longterm, hb_ta, patterns2, claude_pf, key_pf, funds, yon
 _pp=wl_chart.pick_pats
 import pat_fix
@@ -56,7 +57,7 @@ for t,r in R.items():
     d=r['fd']; q=r['pattern']; up=(max([x for x,_ in r['sells']]+[r['price']])/r['price']-1)*100 if r['sells'] else 0
     bear=any(p.get('bull') is False for p in r['pats']); bullset=r['cls'] in LONGCATS or any(p.get('bull') is True for p in r['pats'])
     risk=bool(r['src'] not in ('etf','makro') and t not in ETF and not bear and bullset and (r['atrp']>=4 or (pd.notna(d.get('mcap',np.nan)) and d['mcap']<25e9)) and pd.notna(d.get('yoy',np.nan)) and d['yoy']>=25 and up>=30)
-    row=dict(t=t,src=r['src'],sector=r.get('sector',''),under=r.get('under',''),cls=r['cls'],puan=puan,mtf=r['ts']['mtf'],tscore=tech,fs=r['fs'],fs2=r.get('fs2'),
+    row=dict(t=t,src=r['src'],sector=r.get('sector','') or _sektor(t),under=r.get('under',''),cls=r['cls'],puan=puan,mtf=r['ts']['mtf'],tscore=tech,fs=r['fs'],fs2=r.get('fs2'),
              close=r['price'],chg1=r['chg1'],chg5=r['chg5'],rsi=r['rsi'],wtrend=r['wtrend'],risk=risk,
              pattern=dict(name=q['name'],bull=q.get('bull'),trigger=q.get('trigger'),target=q.get('target'),stop=q.get('stop')) if q else None,
              swing=r['swing'],buys=r['buys'],sells=r['sells'],stop=r['stop'],poc=(r['ts']['vp'] or {}).get('poc'),
@@ -83,7 +84,7 @@ for t,r in R.items():
         indc={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','SMA50','SMA200','RSI','MACD','SIG','HIST') if c in v}
         f=F.get(t) or {}; Q=f.get('Q')
         nw=NEWS.get(t) or {}
-        det=dict(t=t,hb=((p2 or {}).get('texts') or [])+((hb or {}).get('texts') or []),p2=p2 and p2['pats'],hbi=hb and hb['info'],news=nw.get('news'),an=nw.get('an'),sector=r.get('sector',''),bars=bars,ind=indc,spec=spec,texts=ts_feat.texts(r['ts'],r['price']),
+        det=dict(t=t,hb=((p2 or {}).get('texts') or [])+((hb or {}).get('texts') or []),p2=p2 and p2['pats'],hbi=hb and hb['info'],news=nw.get('news'),an=nw.get('an'),sector=r.get('sector','') or _sektor(t),bars=bars,ind=indc,spec=spec,texts=ts_feat.texts(r['ts'],r['price']),
                  info=dict(s50=r['s50'],s200=r['s200'],d200=r['d200'],dhi=r['dhi'],atrp=r['atrp'],rs3=r['rs3'],macd_up=r.get('macd_up'),up=r['up'] and r['up']['now'],dn=r['dn'] and r['dn']['now'],pats=[dict(name=p['name'],bull=p.get('bull'),trigger=p.get('trigger'),target=p.get('target')) for p in r['pats'][:3]]),
                  fund=dict(src=f.get('src'),Y=f.get('Y') or [],Q=Q.to_dict('records') if isinstance(Q,pd.DataFrame) else [],fd=d,ext=EXT.get(t),fcf_ttm=f.get('fcf_ttm')))
         try:                                   # 19 Ara (erdem: "hepsine uygula"): ETF ve makro grafiklerinde de çizim; Formasyon listesine (TSL) yalnız hisseler girer
@@ -168,7 +169,7 @@ for t,r in R.items():
                 if r['atrp']<MIN_ATR or not ((bt is not None and bt>=MIN_BETA) or r['atrp']>=HIZLI_ATR): continue
             s_['tp']=float(tp); s_['beta']=bt
             rk=riskp(t,r)
-            s_.update(t=t,src=r['src'],under=r.get('under',''),sector=r.get('sector',''),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=bool(rk),rk=rk)
+            s_.update(t=t,src=r['src'],under=r.get('under',''),sector=r.get('sector','') or _sektor(t),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=bool(rk),rk=rk)
             s_.update(risk_etiketi(s_,r['src'],rk,t))   # risk etiketi (abd_liste, Motor-ABD 15 Ara)
             s_['hacim_kat']=hacim_kat(dd)                 # sıralama ölçüsü (abd_liste.sira, topn_sinama)
             if swing_kural and r['src'] in ('izleme','tarama') and s_['side']=='LONG':

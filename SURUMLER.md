@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 267 · Sektör Etiketi (26 Ara 2026)
+- Sektörü boş gelen ABD hisselerine yalnız gösterim için sektör etiketi (wl_list.SECTOR_EK, 78 hissenin 70'i; MIR Sanayi gibi). İşlem/uzun vade seçimi ve sektör sınırı eski anahtarla, değişmedi; takip defterinde boş sektörler bir kez dolar (Motor ABD 16d860d/f3c5d14, yalnız sektör satırları alındı). Yeni sektör adlarının İngilizcesi (Tasarım 90aca88). Etiketler sonraki analizle görünür.
+
 ## 266 · Gizli Çizgi (25 Ara 2026, yalnız motor)
 - Teknik analiz: "Çizgi altı" stop seviyesi motordan kaldırıldı; Detaylı açılınca fazladan kırmızı kesik çizgi çıkmayacak. Ok ve metin aynı (Teknik analiz a6ef020).
 
