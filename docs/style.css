@@ -582,3 +582,5 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 #pkn{padding-top:8px;padding-bottom:8px;margin:0 6px;flex-basis:calc(100% - 12px)}
 .fk-px.up{color:var(--g)}.fk-px.dn{color:var(--r)}
 .fk-saat{font-size:11px;color:var(--mute);margin-top:1px;font-variant-numeric:tabular-nums}
+
+.live.gec{color:var(--o);border-color:var(--o)}   /* fiyat 7-30 dk önce */
