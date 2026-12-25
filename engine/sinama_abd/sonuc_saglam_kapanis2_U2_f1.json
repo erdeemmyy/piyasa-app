@@ -1,0 +1,1420 @@
+{
+ "tarih": "2026-12-25",
+ "aciklama": "Sınama 53: teknik analiz el kitabından üç aday (erdem 25 Ara, \"Technical Analysis Handbook\" PDF; Genel Müdür isteği). Yalnız rapor; kural ve yayın değişmez.",
+ "evren_adi": "U2",
+ "pencere": {
+  "ANA_2010_2026": [
+   "2010-01-01",
+   "2026-12-31"
+  ],
+  "YAKIN_2017_2026": [
+   "2017-01-01",
+   "2026-12-31"
+  ],
+  "ESKI_1996_2009": [
+   "1996-01-01",
+   "2009-12-31"
+  ]
+ },
+ "plasebo": 10,
+ "gercek_fiyat_yok": [
+  "BF.B",
+  "BRK.B"
+ ],
+ "evren": {
+  "faz1": {
+   "kurulum_once": 23356,
+   "fiyat_eler": 154,
+   "tutar_eler": 906,
+   "veri_yok": 9,
+   "kurulum": 22331,
+   "formasyon_pay": 0.756,
+   "vix30": 40059,
+   "rt": 1245,
+   "bayrak": {
+    "rsi_poz": 1093,
+    "rsi_neg": 173,
+    "vah": 2434,
+    "trend_karsi": 2440,
+    "rek20": 1555,
+    "s1_yari": 11661,
+    "s1_ucte": 7528,
+    "d52": 1981,
+    "dus20": 416,
+    "rs_ust": 10416,
+    "atr_ust": 12054,
+    "dartis": 615
+   },
+   "el_kitabi": {
+    "yildiz": 479,
+    "yildiz_pay": 0.0207,
+    "onayli": 172,
+    "sikis_pay": 0.4038,
+    "c1_pay": 0.178,
+    "kama": 5462,
+    "kama_sure": {
+     "medyan": 73.0,
+     "p10": 36.0,
+     "p90": 199.0,
+     "ge63": 0.594,
+     "ge126": 0.271
+    },
+    "kama_trend_bas": 0.633,
+    "formasyon_tur": {
+     "Daralan üçgen": 7179,
+     "Düşen kama": 5462,
+     "Alçalan üçgen": 4095
+    }
+   }
+  }
+ },
+ "sonuc": {
+  "faz1": {
+   "2h · taban": {
+    "ANA_2010_2026": {
+     "cagr": 2.4,
+     "dd": -28.2,
+     "islem": 2220
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 2.3,
+     "dd": -24.8,
+     "islem": 1376
+    },
+    "ESKI_1996_2009": {
+     "cagr": 5.2,
+     "dd": -27.0,
+     "islem": 1624
+    }
+   },
+   "2a · taban": {
+    "ANA_2010_2026": {
+     "cagr": 6.9,
+     "dd": -30.6,
+     "islem": 288
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 7.0,
+     "dd": -29.0,
+     "islem": 182
+    },
+    "ESKI_1996_2009": {
+     "cagr": 5.3,
+     "dd": -48.5,
+     "islem": 262
+    }
+   },
+   "2h · B1 düşen kama yalnız yükseliş trendinde · 2h": {
+    "ANA_2010_2026": {
+     "cagr": 2.5,
+     "dd": -30.8,
+     "taban": [
+      2.4,
+      -28.2
+     ],
+     "fark": 0.1,
+     "t": 0.19,
+     "islem": 2181,
+     "degisen_islem": 152,
+     "plasebo": {
+      "n": 10,
+      "min": 1.0,
+      "medyan": 2.4,
+      "max": 3.6,
+      "adaydan_iyi": 4
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 3.2,
+     "dd": -23.0,
+     "taban": [
+      2.3,
+      -24.8
+     ],
+     "fark": 0.9,
+     "t": 0.96,
+     "islem": 1350,
+     "degisen_islem": 100,
+     "plasebo": {
+      "n": 10,
+      "min": 1.8,
+      "medyan": 3.0,
+      "max": 5.6,
+      "adaydan_iyi": 5
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 4.6,
+     "dd": -30.1,
+     "taban": [
+      5.2,
+      -27.0
+     ],
+     "fark": -0.6,
+     "t": -0.74,
+     "islem": 1593,
+     "degisen_islem": 88,
+     "plasebo": {
+      "n": 10,
+      "min": 4.6,
+      "medyan": 5.15,
+      "max": 6.4,
+      "adaydan_iyi": 10
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      13.3,
+      14.0
+     ],
+     "2000-2009": [
+      1.5,
+      2.0
+     ],
+     "2010-2019": [
+      2.3,
+      2.2
+     ],
+     "2020-2026": [
+      2.8,
+      2.5
+     ]
+    },
+    "karar": "geçmedi",
+    "uc_sart": {
+     "s1_maliyet2x": {
+      "cagr": -0.4,
+      "taban": -0.3,
+      "gecti": false
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.543,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.565,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "uc_sart_taban": {
+     "s1_maliyet2x": {
+      "cagr": -0.3,
+      "taban": -0.3,
+      "gecti": false
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.5,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.58,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "karar_uc_sartla": "geçmedi"
+   },
+   "2h · B2a düşen kama süre ≥ 63 gün · 2h": {
+    "ANA_2010_2026": {
+     "cagr": 3.7,
+     "dd": -30.6,
+     "taban": [
+      2.4,
+      -28.2
+     ],
+     "fark": 1.3,
+     "t": 1.21,
+     "islem": 2175,
+     "degisen_islem": 265,
+     "plasebo": {
+      "n": 10,
+      "min": -0.3,
+      "medyan": 2.5,
+      "max": 4.9,
+      "adaydan_iyi": 3
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 4.8,
+     "dd": -20.5,
+     "taban": [
+      2.3,
+      -24.8
+     ],
+     "fark": 2.5,
+     "t": 1.69,
+     "islem": 1353,
+     "degisen_islem": 160,
+     "plasebo": {
+      "n": 10,
+      "min": 0.3,
+      "medyan": 1.9,
+      "max": 5.0,
+      "adaydan_iyi": 1
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 6.8,
+     "dd": -26.5,
+     "taban": [
+      5.2,
+      -27.0
+     ],
+     "fark": 1.6,
+     "t": 1.52,
+     "islem": 1572,
+     "degisen_islem": 129,
+     "plasebo": {
+      "n": 10,
+      "min": 4.9,
+      "medyan": 5.95,
+      "max": 6.7,
+      "adaydan_iyi": 0
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      19.4,
+      14.0
+     ],
+     "2000-2009": [
+      2.2,
+      2.0
+     ],
+     "2010-2019": [
+      2.2,
+      2.2
+     ],
+     "2020-2026": [
+      5.8,
+      2.5
+     ]
+    },
+    "karar": "geçmedi",
+    "uc_sart": {
+     "s1_maliyet2x": {
+      "cagr": 1.1,
+      "taban": -0.3,
+      "gecti": true
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.543,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.576,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "uc_sart_taban": {
+     "s1_maliyet2x": {
+      "cagr": -0.3,
+      "taban": -0.3,
+      "gecti": false
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.5,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.58,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "karar_uc_sartla": "geçmedi"
+   },
+   "2h · B2b düşen kama süre < 63 gün · 2h": {
+    "ANA_2010_2026": {
+     "cagr": 2.1,
+     "dd": -26.8,
+     "taban": [
+      2.4,
+      -28.2
+     ],
+     "fark": -0.3,
+     "t": -0.27,
+     "islem": 2153,
+     "degisen_islem": 341,
+     "plasebo": {
+      "n": 10,
+      "min": 0.3,
+      "medyan": 2.0,
+      "max": 3.0,
+      "adaydan_iyi": 4
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 3.0,
+     "dd": -23.7,
+     "taban": [
+      2.3,
+      -24.8
+     ],
+     "fark": 0.7,
+     "t": 0.24,
+     "islem": 1335,
+     "degisen_islem": 225,
+     "plasebo": {
+      "n": 10,
+      "min": -0.5,
+      "medyan": 2.7,
+      "max": 3.3,
+      "adaydan_iyi": 4
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 4.8,
+     "dd": -26.8,
+     "taban": [
+      5.2,
+      -27.0
+     ],
+     "fark": -0.4,
+     "t": -0.3,
+     "islem": 1552,
+     "degisen_islem": 165,
+     "plasebo": {
+      "n": 10,
+      "min": 4.3,
+      "medyan": 5.5,
+      "max": 6.7,
+      "adaydan_iyi": 6
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      11.2,
+      14.0
+     ],
+     "2000-2009": [
+      2.4,
+      2.0
+     ],
+     "2010-2019": [
+      1.8,
+      2.2
+     ],
+     "2020-2026": [
+      2.5,
+      2.5
+     ]
+    },
+    "karar": "geçmedi",
+    "uc_sart": {
+     "s1_maliyet2x": {
+      "cagr": -0.9,
+      "taban": -0.3,
+      "gecti": false
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.521,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.61,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "uc_sart_taban": {
+     "s1_maliyet2x": {
+      "cagr": -0.3,
+      "taban": -0.3,
+      "gecti": false
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.5,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.58,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "karar_uc_sartla": "geçmedi"
+   },
+   "2h · B3a shooting star → AL yok · 2h": {
+    "ANA_2010_2026": {
+     "cagr": 2.8,
+     "dd": -31.0,
+     "taban": [
+      2.4,
+      -28.2
+     ],
+     "fark": 0.4,
+     "t": 0.76,
+     "islem": 2212,
+     "degisen_islem": 106,
+     "plasebo": {
+      "n": 10,
+      "min": 1.6,
+      "medyan": 2.4,
+      "max": 2.9,
+      "adaydan_iyi": 2
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 3.2,
+     "dd": -24.3,
+     "taban": [
+      2.3,
+      -24.8
+     ],
+     "fark": 0.9,
+     "t": 1.18,
+     "islem": 1373,
+     "degisen_islem": 66,
+     "plasebo": {
+      "n": 10,
+      "min": 1.2,
+      "medyan": 1.8,
+      "max": 3.2,
+      "adaydan_iyi": 1
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 5.2,
+     "dd": -27.3,
+     "taban": [
+      5.2,
+      -27.0
+     ],
+     "fark": 0.0,
+     "t": 0.01,
+     "islem": 1614,
+     "degisen_islem": 62,
+     "plasebo": {
+      "n": 10,
+      "min": 4.5,
+      "medyan": 5.699999999999999,
+      "max": 6.5,
+      "adaydan_iyi": 8
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      14.8,
+      14.0
+     ],
+     "2000-2009": [
+      1.7,
+      2.0
+     ],
+     "2010-2019": [
+      2.3,
+      2.2
+     ],
+     "2020-2026": [
+      3.3,
+      2.5
+     ]
+    },
+    "karar": "sınırda",
+    "uc_sart": {
+     "s1_maliyet2x": {
+      "cagr": 0.3,
+      "taban": -0.3,
+      "gecti": true
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.511,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.595,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "uc_sart_taban": {
+     "s1_maliyet2x": {
+      "cagr": -0.3,
+      "taban": -0.3,
+      "gecti": false
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.5,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.58,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "karar_uc_sartla": "sınırda"
+   },
+   "2a · B3a shooting star → AL yok · 2a": {
+    "ANA_2010_2026": {
+     "cagr": 6.2,
+     "dd": -30.6,
+     "taban": [
+      6.9,
+      -30.6
+     ],
+     "fark": -0.7,
+     "t": -0.54,
+     "islem": 291,
+     "degisen_islem": 25,
+     "plasebo": {
+      "n": 10,
+      "min": 5.8,
+      "medyan": 6.6,
+      "max": 11.2,
+      "adaydan_iyi": 7
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 6.9,
+     "dd": -29.0,
+     "taban": [
+      7.0,
+      -29.0
+     ],
+     "fark": -0.1,
+     "t": -0.1,
+     "islem": 184,
+     "degisen_islem": 10,
+     "plasebo": {
+      "n": 10,
+      "min": 5.1,
+      "medyan": 6.9,
+      "max": 14.1,
+      "adaydan_iyi": 6
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 6.9,
+     "dd": -46.6,
+     "taban": [
+      5.3,
+      -48.5
+     ],
+     "fark": 1.6,
+     "t": 1.9,
+     "islem": 257,
+     "degisen_islem": 8,
+     "plasebo": {
+      "n": 10,
+      "min": 5.0,
+      "medyan": 6.949999999999999,
+      "max": 9.2,
+      "adaydan_iyi": 5
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      11.8,
+      7.5
+     ],
+     "2000-2009": [
+      4.8,
+      4.3
+     ],
+     "2010-2019": [
+      4.5,
+      5.2
+     ],
+     "2020-2026": [
+      8.6,
+      9.2
+     ]
+    },
+    "karar": "geçmedi",
+    "uc_sart": {
+     "s1_maliyet2x": {
+      "cagr": 5.8,
+      "taban": 7.0,
+      "gecti": false
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.574,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.552,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "uc_sart_taban": {
+     "s1_maliyet2x": {
+      "cagr": 7.0,
+      "taban": 7.0,
+      "gecti": true
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.585,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.58,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "karar_uc_sartla": "geçmedi"
+   },
+   "2h · B3b shooting star → tepesi aşılınca AL · 2h": {
+    "ANA_2010_2026": {
+     "cagr": 3.1,
+     "dd": -32.1,
+     "taban": [
+      2.4,
+      -28.2
+     ],
+     "fark": 0.7,
+     "t": 0.92,
+     "islem": 2229,
+     "degisen_islem": 174,
+     "plasebo": {
+      "n": 10,
+      "min": 2.1,
+      "medyan": 3.0,
+      "max": 4.2,
+      "adaydan_iyi": 4
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 3.5,
+     "dd": -24.5,
+     "taban": [
+      2.3,
+      -24.8
+     ],
+     "fark": 1.2,
+     "t": 1.03,
+     "islem": 1387,
+     "degisen_islem": 105,
+     "plasebo": {
+      "n": 10,
+      "min": 1.8,
+      "medyan": 2.8,
+      "max": 4.3,
+      "adaydan_iyi": 4
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 4.9,
+     "dd": -27.2,
+     "taban": [
+      5.2,
+      -27.0
+     ],
+     "fark": -0.3,
+     "t": -0.44,
+     "islem": 1634,
+     "degisen_islem": 105,
+     "plasebo": {
+      "n": 10,
+      "min": 5.0,
+      "medyan": 5.5,
+      "max": 6.3,
+      "adaydan_iyi": 10
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      13.5,
+      14.0
+     ],
+     "2000-2009": [
+      1.8,
+      2.0
+     ],
+     "2010-2019": [
+      2.8,
+      2.2
+     ],
+     "2020-2026": [
+      3.4,
+      2.5
+     ]
+    },
+    "karar": "geçmedi",
+    "uc_sart": {
+     "s1_maliyet2x": {
+      "cagr": 0.3,
+      "taban": -0.3,
+      "gecti": true
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.553,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.597,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "uc_sart_taban": {
+     "s1_maliyet2x": {
+      "cagr": -0.3,
+      "taban": -0.3,
+      "gecti": false
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.5,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.58,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "karar_uc_sartla": "geçmedi"
+   },
+   "2a · B3b shooting star → tepesi aşılınca AL · 2a": {
+    "ANA_2010_2026": {
+     "cagr": 5.8,
+     "dd": -30.6,
+     "taban": [
+      6.9,
+      -30.6
+     ],
+     "fark": -1.1,
+     "t": -0.77,
+     "islem": 289,
+     "degisen_islem": 35,
+     "plasebo": {
+      "n": 10,
+      "min": 5.2,
+      "medyan": 6.9,
+      "max": 8.6,
+      "adaydan_iyi": 7
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 6.2,
+     "dd": -29.0,
+     "taban": [
+      7.0,
+      -29.0
+     ],
+     "fark": -0.8,
+     "t": -0.52,
+     "islem": 182,
+     "degisen_islem": 20,
+     "plasebo": {
+      "n": 10,
+      "min": 4.7,
+      "medyan": 7.35,
+      "max": 8.7,
+      "adaydan_iyi": 8
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 5.8,
+     "dd": -46.5,
+     "taban": [
+      5.3,
+      -48.5
+     ],
+     "fark": 0.5,
+     "t": 0.81,
+     "islem": 257,
+     "degisen_islem": 9,
+     "plasebo": {
+      "n": 10,
+      "min": 4.6,
+      "medyan": 7.65,
+      "max": 12.2,
+      "adaydan_iyi": 7
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      8.1,
+      7.5
+     ],
+     "2000-2009": [
+      4.7,
+      4.3
+     ],
+     "2010-2019": [
+      4.5,
+      5.2
+     ],
+     "2020-2026": [
+      7.6,
+      9.2
+     ]
+    },
+    "karar": "geçmedi",
+    "uc_sart": {
+     "s1_maliyet2x": {
+      "cagr": 5.4,
+      "taban": 7.0,
+      "gecti": false
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.564,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.554,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "uc_sart_taban": {
+     "s1_maliyet2x": {
+      "cagr": 7.0,
+      "taban": 7.0,
+      "gecti": true
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.585,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.58,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "karar_uc_sartla": "geçmedi"
+   },
+   "2h · C1 Bollinger daralması + hacimli kırılım · 2h": {
+    "ANA_2010_2026": {
+     "cagr": 3.2,
+     "dd": -29.4,
+     "taban": [
+      2.4,
+      -28.2
+     ],
+     "fark": 0.8,
+     "t": 0.1,
+     "islem": 1157,
+     "degisen_islem": 475,
+     "plasebo": {
+      "n": 10,
+      "min": -1.4,
+      "medyan": 1.3,
+      "max": 3.7,
+      "adaydan_iyi": 1
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 4.9,
+     "dd": -15.4,
+     "taban": [
+      2.3,
+      -24.8
+     ],
+     "fark": 2.6,
+     "t": 0.53,
+     "islem": 731,
+     "degisen_islem": 308,
+     "plasebo": {
+      "n": 10,
+      "min": 0.4,
+      "medyan": 1.95,
+      "max": 6.1,
+      "adaydan_iyi": 1
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 4.3,
+     "dd": -19.4,
+     "taban": [
+      5.2,
+      -27.0
+     ],
+     "fark": -0.9,
+     "t": -0.64,
+     "islem": 736,
+     "degisen_islem": 230,
+     "plasebo": {
+      "n": 10,
+      "min": 0.7,
+      "medyan": 3.75,
+      "max": 6.0,
+      "adaydan_iyi": 3
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      6.5,
+      14.0
+     ],
+     "2000-2009": [
+      3.5,
+      2.0
+     ],
+     "2010-2019": [
+      2.9,
+      2.2
+     ],
+     "2020-2026": [
+      3.5,
+      2.5
+     ]
+    },
+    "karar": "sınırda",
+    "uc_sart": {
+     "s1_maliyet2x": {
+      "cagr": 1.6,
+      "taban": -0.3,
+      "gecti": true
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.628,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.493,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "uc_sart_taban": {
+     "s1_maliyet2x": {
+      "cagr": -0.3,
+      "taban": -0.3,
+      "gecti": false
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.5,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.58,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "karar_uc_sartla": "sınırda"
+   },
+   "2a · C1 Bollinger daralması + hacimli kırılım · 2a": {
+    "ANA_2010_2026": {
+     "cagr": 8.5,
+     "dd": -29.6,
+     "taban": [
+      6.9,
+      -30.6
+     ],
+     "fark": 1.6,
+     "t": 0.19,
+     "islem": 234,
+     "degisen_islem": 158,
+     "plasebo": {
+      "n": 10,
+      "min": 5.1,
+      "medyan": 7.3,
+      "max": 11.4,
+      "adaydan_iyi": 3
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 11.9,
+     "dd": -18.0,
+     "taban": [
+      7.0,
+      -29.0
+     ],
+     "fark": 4.9,
+     "t": 0.73,
+     "islem": 145,
+     "degisen_islem": 108,
+     "plasebo": {
+      "n": 10,
+      "min": 1.3,
+      "medyan": 6.65,
+      "max": 12.9,
+      "adaydan_iyi": 1
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 5.0,
+     "dd": -36.0,
+     "taban": [
+      5.3,
+      -48.5
+     ],
+     "fark": -0.3,
+     "t": -0.02,
+     "islem": 207,
+     "degisen_islem": 114,
+     "plasebo": {
+      "n": 10,
+      "min": 2.4,
+      "medyan": 7.199999999999999,
+      "max": 8.4,
+      "adaydan_iyi": 7
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      13.5,
+      7.5
+     ],
+     "2000-2009": [
+      2.0,
+      4.3
+     ],
+     "2010-2019": [
+      6.4,
+      5.2
+     ],
+     "2020-2026": [
+      11.2,
+      9.2
+     ]
+    },
+    "karar": "geçmedi",
+    "uc_sart": {
+     "s1_maliyet2x": {
+      "cagr": 7.9,
+      "taban": 7.0,
+      "gecti": true
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.585,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.416,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "uc_sart_taban": {
+     "s1_maliyet2x": {
+      "cagr": 7.0,
+      "taban": 7.0,
+      "gecti": true
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.585,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.58,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "karar_uc_sartla": "geçmedi"
+   },
+   "2h · C2 C1 + MACD teyidi · 2h": {
+    "ANA_2010_2026": {
+     "cagr": 1.9,
+     "dd": -29.3,
+     "taban": [
+      2.4,
+      -28.2
+     ],
+     "fark": -0.5,
+     "t": -0.47,
+     "islem": 1043,
+     "degisen_islem": 456,
+     "plasebo": {
+      "n": 10,
+      "min": -0.2,
+      "medyan": 1.1,
+      "max": 2.6,
+      "adaydan_iyi": 4
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 2.8,
+     "dd": -12.9,
+     "taban": [
+      2.3,
+      -24.8
+     ],
+     "fark": 0.5,
+     "t": -0.16,
+     "islem": 655,
+     "degisen_islem": 295,
+     "plasebo": {
+      "n": 10,
+      "min": -0.7,
+      "medyan": 1.4,
+      "max": 3.9,
+      "adaydan_iyi": 2
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 4.8,
+     "dd": -14.3,
+     "taban": [
+      5.2,
+      -27.0
+     ],
+     "fark": -0.4,
+     "t": -0.46,
+     "islem": 667,
+     "degisen_islem": 223,
+     "plasebo": {
+      "n": 10,
+      "min": 2.2,
+      "medyan": 3.6,
+      "max": 5.6,
+      "adaydan_iyi": 2
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      6.6,
+      14.0
+     ],
+     "2000-2009": [
+      4.1,
+      2.0
+     ],
+     "2010-2019": [
+      1.6,
+      2.2
+     ],
+     "2020-2026": [
+      2.2,
+      2.5
+     ]
+    },
+    "karar": "geçmedi",
+    "uc_sart": {
+     "s1_maliyet2x": {
+      "cagr": 0.4,
+      "taban": -0.3,
+      "gecti": true
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.596,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.478,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "uc_sart_taban": {
+     "s1_maliyet2x": {
+      "cagr": -0.3,
+      "taban": -0.3,
+      "gecti": false
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.5,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.58,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "karar_uc_sartla": "geçmedi"
+   },
+   "2a · C2 C1 + MACD teyidi · 2a": {
+    "ANA_2010_2026": {
+     "cagr": 7.6,
+     "dd": -28.8,
+     "taban": [
+      6.9,
+      -30.6
+     ],
+     "fark": 0.7,
+     "t": 0.04,
+     "islem": 222,
+     "degisen_islem": 153,
+     "plasebo": {
+      "n": 10,
+      "min": 3.2,
+      "medyan": 5.85,
+      "max": 11.4,
+      "adaydan_iyi": 3
+     }
+    },
+    "YAKIN_2017_2026": {
+     "cagr": 9.8,
+     "dd": -28.8,
+     "taban": [
+      7.0,
+      -29.0
+     ],
+     "fark": 2.8,
+     "t": 0.25,
+     "islem": 136,
+     "degisen_islem": 106,
+     "plasebo": {
+      "n": 10,
+      "min": -0.2,
+      "medyan": 6.5,
+      "max": 11.5,
+      "adaydan_iyi": 1
+     }
+    },
+    "ESKI_1996_2009": {
+     "cagr": 5.9,
+     "dd": -35.0,
+     "taban": [
+      5.3,
+      -48.5
+     ],
+     "fark": 0.6,
+     "t": 0.18,
+     "islem": 199,
+     "degisen_islem": 113,
+     "plasebo": {
+      "n": 10,
+      "min": 2.8,
+      "medyan": 6.65,
+      "max": 9.6,
+      "adaydan_iyi": 7
+     }
+    },
+    "on_yil": {
+     "1996-1999": [
+      14.5,
+      7.5
+     ],
+     "2000-2009": [
+      2.9,
+      4.3
+     ],
+     "2010-2019": [
+      7.8,
+      5.2
+     ],
+     "2020-2026": [
+      7.1,
+      9.2
+     ]
+    },
+    "karar": "geçmedi",
+    "uc_sart": {
+     "s1_maliyet2x": {
+      "cagr": 6.6,
+      "taban": 7.0,
+      "gecti": false
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.596,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.438,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "uc_sart_taban": {
+     "s1_maliyet2x": {
+      "cagr": 7.0,
+      "taban": 7.0,
+      "gecti": true
+     },
+     "s2_45gun": {
+      "donem": 94,
+      "artida": 0.585,
+      "gecti": false
+     },
+     "s3_kopya": {
+      "korelasyon": 0.58,
+      "esik": 0.7,
+      "gecti": true
+     },
+     "ucu_gecti": false
+    },
+    "karar_uc_sartla": "geçmedi"
+   }
+  }
+ },
+ "ozet": {
+  "2h · B1 düşen kama yalnız yükseliş trendinde · 2h": {
+   "faz1": "geçmedi",
+   "uc_gunde_gecti": null
+  },
+  "2h · B2a düşen kama süre ≥ 63 gün · 2h": {
+   "faz1": "geçmedi",
+   "uc_gunde_gecti": null
+  },
+  "2h · B2b düşen kama süre < 63 gün · 2h": {
+   "faz1": "geçmedi",
+   "uc_gunde_gecti": null
+  },
+  "2h · B3a shooting star → AL yok · 2h": {
+   "faz1": "sınırda",
+   "uc_gunde_gecti": null
+  },
+  "2a · B3a shooting star → AL yok · 2a": {
+   "faz1": "geçmedi",
+   "uc_gunde_gecti": null
+  },
+  "2h · B3b shooting star → tepesi aşılınca AL · 2h": {
+   "faz1": "geçmedi",
+   "uc_gunde_gecti": null
+  },
+  "2a · B3b shooting star → tepesi aşılınca AL · 2a": {
+   "faz1": "geçmedi",
+   "uc_gunde_gecti": null
+  },
+  "2h · C1 Bollinger daralması + hacimli kırılım · 2h": {
+   "faz1": "sınırda",
+   "uc_gunde_gecti": null
+  },
+  "2a · C1 Bollinger daralması + hacimli kırılım · 2a": {
+   "faz1": "geçmedi",
+   "uc_gunde_gecti": null
+  },
+  "2h · C2 C1 + MACD teyidi · 2h": {
+   "faz1": "geçmedi",
+   "uc_gunde_gecti": null
+  },
+  "2a · C2 C1 + MACD teyidi · 2a": {
+   "faz1": "geçmedi",
+   "uc_gunde_gecti": null
+  }
+ }
+}
