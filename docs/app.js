@@ -1,7 +1,7 @@
 const kp=(s,v)=>s.entry&&v!=null?(s.side==='SHORT'?(1-v/s.entry):(v/s.entry-1))*100:null,kpS=(s,v)=>{const x=kp(s,v);return x==null?'':` <small class="${x>=0?'up':'dn'}">${pct(x,1)}</small>`};
 const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 // Key – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='259',APPN='Taze Fiyat';
+const APPV='260',APPN='Beş Dakika';
 // Yalnız bu uygulamanın SW kaydı (kapsam = uygulamanın klasörü) ve pf- önbellekleri silinir; aynı alan adındaki başka uygulamalara dokunulmaz (denetim #3)
 const APP_SC=new URL('./',location.href).href;
 // Key'in önbelleği: adı pf-vNNN ya da pf-data VE içinde en az bir kayıt bu uygulamanın klasöründe (APP_SC). sw.js activate aynı kuralı kullanır (Koordinatör).
@@ -910,9 +910,14 @@ const pfBas=(ad,G)=>`<span class="pfbas">${esc(ad)}<small>${G.map(m=>esc(m.t)).j
 const PFT=['ag','tema'];
 function pfTab(){return store.get('pfTab','ag')==='tema'?'tema':'ag'}
 function pfTabSec(k,d){if(!PFT.includes(k)||k===pfTab())return;store.set('pfTab',k);render();if(d)gecis(d>0?'sl':'sr')}
+// Tema ile Agresif benzerliği (erdem, 25 Ara): bağıntı pay dağıtımı sınamasından (günlük getiri, 2017-2026), listeler çok değişirse yeniden ölçülür; ortak hisse o günkü listelerden sayılır
+const PF_BENZER=0.89;
+function pfBenzerHTML(){const A=(S.agresif_pf||{}).uye||[],T=new Set(((S.claude_pf||{}).members||[]).map(m=>m.t));if(!A.length||!T.size)return'';
+  const n=new Set(A.map(m=>m.t).filter(t=>T.has(t))).size,b=PF_BENZER.toLocaleString(LOC);
+  return `<p class="note" data-pfbenzer style="margin:8px 4px">${LN(`Tema ve Agresif birlikte inip çıkıyor (günlük benzerlik ${b}; 1 = aynı, 2017–2026)${n?`, ${n} hisse ikisinde de var`:''}. İkisini birden almak riski pek dağıtmaz.`,`Theme and Aggressive rise and fall together (daily correlation ${b}; 1 = identical, 2017–2026)${n?`; ${n} ${n===1?'stock is':'stocks are'} in both`:''}. Holding both spreads the risk very little.`)}</p>`}
 function cpfHTML(){const ag=typeof agPfHTML==='function'?agPfHTML():'';if(!ag)return pfsub()+temaHTML();
   const n={ag:((S.agresif_pf||{}).uye||[]).length,tema:((S.claude_pf||{}).members||[]).length},ad={ag:LN('Agresif','Aggressive'),tema:LN('Tema','Theme')},sec=pfTab();
-  return `${pfsub()}<div class="subtabs">${PFT.map(k=>`<button data-pftab="${k}" class="${k===sec?'on':''}">${ad[k]}<small>${n[k]}</small></button>`).join('')}</div>${typeof agParaHTML==='function'?agParaHTML():''}${sec==='ag'?ag:temaHTML()}`}
+  return `${pfsub()}<div class="subtabs">${PFT.map(k=>`<button data-pftab="${k}" class="${k===sec?'on':''}">${ad[k]}<small>${n[k]}</small></button>`).join('')}</div>${typeof agParaHTML==='function'?agParaHTML():''}${pfBenzerHTML()}${sec==='ag'?ag:temaHTML()}`}
 function temaHTML(){const C=S.claude_pf;
   if(!C||!C.members||!C.members.length)return '<div class="empty">'+LN('Tema portföyü bir sonraki analizde oluşturulacak.','The theme portfolio will be built in the next analysis.')+'</div>';
   const L=C.members,f=(x,d=1)=>x==null||isNaN(x)?'—':Number(x).toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:d});

@@ -122,6 +122,11 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
   await pg.evaluate(()=>{const d=document.querySelector('[data-katla^="th_"]');d.open=true});await pg.waitForTimeout(100);await pg.evaluate(()=>render(true));const e3=await ek();
   ok(ad+'fiyat yenilenince sekme ve açık bölüm korunur',e3.on==='tema'&&e3.acik===1,e3.on+e3.acik);
   if(RESIM)await pg.screenshot({path:path.join(RESIM,`sekme-tema-acik-${dil}.png`)});
+  const bz=await pg.evaluate(()=>{const g=()=>[...document.querySelectorAll('#view [data-pfbenzer]')].map(e=>e.textContent).join('|'),o=[],A=S.agresif_pf.uye,C=S.claude_pf,sec=store.get('pfTab','ag');
+    for(const k of ['ag','tema']){store.set('pfTab',k);render();o.push(g())}store.set('pfTab',sec);
+    const T=new Set(C.members.map(m=>m.t)),ort=A.filter(m=>T.has(m.t));S.agresif_pf.uye=A.filter(m=>m!==ort[0]);render();o.push(g());S.agresif_pf.uye=A.filter(m=>!T.has(m.t));render();o.push(g());S.agresif_pf.uye=A;S.claude_pf=null;render();o.push(g());S.claude_pf=C;render();return{o,n:ort.length}});
+  const say=t=>Number((t.match(dil==='en'?/; (\d+) stocks? (?:is|are) in both/:/, (\d+) hisse ikisinde/)||[])[1]||0);
+  ok(ad+'benzerlik satırı iki sekmede bir kez; ortak hisse listeden sayılır, ortak yoksa sayı, Tema yoksa satır yazılmaz',bz.n>1&&bz.o[0]===bz.o[1]&&!bz.o[0].includes('|')&&bz.o[0].includes(dil==='en'?'0.89':'0,89')&&say(bz.o[0])===bz.n&&say(bz.o[2])===bz.n-1&&bz.o[3]&&!say(bz.o[3])&&bz.o[4]==='',JSON.stringify(bz));
   await cek(100,300);const k1=(await ek()).on;await cek(100,300);const k2=(await ek()).on;await cek(300,100);const k3=(await ek()).on;await cek(300,100);const k4=(await ek()).on;
   ok(ad+'kaydırınca sekme değişir, uçta kalır',[k1,k2,k3,k4].join()==='ag,ag,tema,tema',[k1,k2,k3,k4].join());
   await pg.evaluate(()=>{go('kilavuz');go('cpf')});ok(ad+'ekrana dönünce son sekme açık',(await ek()).on==='tema');
