@@ -9,7 +9,9 @@ HERE=os.path.dirname(os.path.abspath(__file__)); KOD=os.path.join(HERE,'bist_kod
 os.environ.setdefault('OMP_NUM_THREADS','1'); os.environ['PF_PIYASA_DIR']=os.path.join(HERE,'piyasa_yonu'); os.environ.setdefault('BIST_DATA',os.path.join(KOD,'data'))
 sys.path.insert(0,KOD)
 import numpy as np, pandas as pd
-ISTAT=dict(tepe=dict(ad='Tepe bölgesi',auc=0.82,yak='11/25',s60=-2.5,arti=38),odip20=dict(ad='20 gün içinde dip',auc=0.72,yak='11/25',s60=6.9,arti=59),tum60=0.8,tum_arti=51,donem='2010–2026, 25 dip / 25 tepe')
+# s60 / arti: her uyarı bir kez sayılır (60 gün sessizlikten sonraki ilk sinyal), 2012-2026 USD; sinyal günü ortalaması (+6,9) tek olaya dayandığından kaldırıldı (kol/algoritma bist_uyari60.py).
+# Ekran metni docs/app.js bistUyariNot'ta; iki yer birlikte güncellenir.
+ISTAT=dict(tepe=dict(ad='Tepe bölgesi',auc=0.82,yak='11/25',s60=-2.5,arti=29,olay=17),odip20=dict(ad='20 gün içinde dip',auc=0.72,yak='11/25',s60=1.8,arti=43,olay=14),tum60=0.7,tum_arti=50,donem='2012–2026, 14 dip / 17 tepe uyarısı')
 def fred():
     import urllib.request
     for sid in ('IRSTCI01TRM156N','CPALTT01TRM659N'):
