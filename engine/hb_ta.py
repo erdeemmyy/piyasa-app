@@ -229,7 +229,7 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
             else: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgi direnç; fiyat altında kaldıkça alım yok. Fiyat çizginin %{abs(dist):.1f} altında.")
             if U and c>=tl['now'] and abs(c-tl['now'])<=0.8*atr:   # ok metinle aynı tarafta (17/18 Ara çelişki düzeltmesi)
                 mk.append(dict(time=d(n-1),position='belowBar',shape='arrowUp',color=col,text='Çizgi teması'))   # 25 Ara: 'Alım fırsatı' yazısı kaldırıldı (18 Ara sınaması: avantaj yok)
-                levels.append(dict(price=float(tl['now']-0.5*atr),color=RESC,title='Çizgi altı'))
+                # 25 Ara: 'Stop (çizgi altı)' seviyesi kaldırıldı (app.js zaten hiç göstermiyordu; yeni adla Detaylı'da görünmeye başlayacaktı)
             # 19 Ara (erdem): 'Satış fırsatı' oku kaldırıldı (sınamada avantaj yok, açığa satış yok)
         ch=channel(df,tl,atr) if tl is main else None
         if ch and not tl['broken']:

@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 266 · Gizli Çizgi (25 Ara 2026, yalnız motor)
+- Teknik analiz: "Çizgi altı" stop seviyesi motordan kaldırıldı; Detaylı açılınca fazladan kırmızı kesik çizgi çıkmayacak. Ok ve metin aynı (Teknik analiz a6ef020).
+
 ## 265 · Diğer Sonda (25 Ara 2026)
 - İşlemler: sektörü bilinmeyen sağlam AL'lar artık "Diğer" başlığıyla en sonda; öteki sektör grupları hacim sırasıyla (Tasarım f4eec01).
 
