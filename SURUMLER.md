@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 264 · Sektöre Göre AL (26 Ara 2026)
+- erdem: "trade de sektörlere göre ayır ... çok doldurma", "Sektör başı 2 al değil senin iyi seçtiklerini sektörüne göre sınıflandır". İşlemler'in açık bölümündeki hacimli AL'lar sektör başlıkları altında gruplu; sektör sınırı yok, toplam en çok 12, seçim ölçütü ve AL-SAT kuralı aynı. (Tasarım 359c7dc, 44e9e4d)
+
 ## 263 · Şirket İlişkileri (26 Ara 2026)
 erdem: "Yayınla her şeyi" (ilişki ağı görüntüsü sorulduktan sonra), "trade de al da 40 tane hisse var ... hacimli olanları seç", "Özetteki makro ... piyasa olumsuzun altında".
 - Özet'teki Piyasa kartına 3. bölme "Şirket ilişkileri" (yalnız ABD/Genel): şirketler arası ilişki ağı, şirkete dokununca bağlantıları ve SEC kaynakları (docs/iliski.json). (Tasarım c8650d7)
