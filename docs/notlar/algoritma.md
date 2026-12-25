@@ -68,8 +68,8 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - BIST: bist_kod ileriye dönük kayıt, sektör/XU030.
 
 ## Diğer kollara notlar
-- **Motor BIST / Tasarım (25 Ara, öneri, onaysız ekrana girmez):** `bist_dt.py` ISTAT ve ekrandaki 'Sinyal sonrası 60 günde ortalama %6,9 (%59 artıda)' cümlesi yanıltıyor
-  (tek olaya dayanıyor). Önerilen: dip '14 ayrı uyarıdan 60 gün sonra 6'sı artıda, ortalama %1,8'; tepe '17 ayrı uyarıdan 5'i artıda, ortalama −%2,5'; ikisine 'tüm günler %0,7; fark şanstan ayrılmıyor' (2012-2026, USD).
+- **Motor BIST / Tasarım (25 Ara, erdem onayladı, Koordinatör'e teslim):** BIST dip / tepe cümlesi olay sayımına çevrildi (dip 14'ün 6'sı, +%1,8; tepe 17'nin 5'i, −%2,5; tüm günler +%0,7;
+  'şanstan ayrılmıyor'). Dal claude/project-thread-kbpc8i: `docs/app.js` bistUyariNot (TR/EN) ve `engine/bist_dt.py` ISTAT; ikisi birlikte güncellenir. Kural değişmedi.
 - Motor BIST / Tasarım (24 Ara): BIST'te 'tepe uyarısında TL faizine geç' önerisi yazılmasın; sınamada 2012-18'de kaybettirdi, zamanlama şanstan ayrılmıyor.
 - **Koordinatör/Tasarım (20 Ara, erdem onayı "Yayınla hepsini önerileni yap"):** dt_poz.adim artık azalt60/artti döndürüyor (ağırlık ve kod AYNI, 1961-2026 bayt bayt sınandı). yon.py poz() → piyasa_poz/poz = [w, kod, azalt60, artti]; buyume_trend.json son_azalt_tarih (canlı başlangıç). dt_poz.py docstring '%70 üst sınır' düzeltildi. Ekran metni Tasarım'da.
 - **Direktör/Motor-ABD (15 Ara):** v2 bir süre dalda etkindi (d6c4b5d), erdem kararıyla geri alındı: etkin kural v1, `yon.py` 13 Ara hâliyle aynı.
