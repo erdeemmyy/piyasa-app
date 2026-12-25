@@ -14,6 +14,22 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 264 · Sektöre Göre AL (26 Ara 2026)
+- erdem: "trade de sektörlere göre ayır ... çok doldurma", "Sektör başı 2 al değil senin iyi seçtiklerini sektörüne göre sınıflandır". İşlemler'in açık bölümündeki hacimli AL'lar sektör başlıkları altında gruplu; sektör sınırı yok, toplam en çok 12, seçim ölçütü ve AL-SAT kuralı aynı. (Tasarım 359c7dc, 44e9e4d)
+
+## 263 · Şirket İlişkileri (26 Ara 2026)
+erdem: "Yayınla her şeyi" (ilişki ağı görüntüsü sorulduktan sonra), "trade de al da 40 tane hisse var ... hacimli olanları seç", "Özetteki makro ... piyasa olumsuzun altında".
+- Özet'teki Piyasa kartına 3. bölme "Şirket ilişkileri" (yalnız ABD/Genel): şirketler arası ilişki ağı, şirkete dokununca bağlantıları ve SEC kaynakları (docs/iliski.json). (Tasarım c8650d7)
+- İşlemler 2 hafta / 2 ay / Riskli: açıkta yalnız hacimli AL'lar (kırılım günü hacmi ≥1,3× ve fiyat girişin üstünde, hacme göre, en çok 12); kalanlar "Diğer N AL · takip sürüyor" katlısında. AL-SAT kuralı değişmedi. Takip kaydına kırılım günü hacim katı (hacim_kat) eklendi; eski kayıtlar ilk analizde doldurulur. (Tasarım c8650d7, 1ce7133; Motor ABD fa45abe)
+- Özet'te Makro bölümü piyasa yönü kartının hemen altında. (Tasarım c8650d7)
+
+## 262 · Net Etiket (25 Ara 2026)
+erdem onayı: 25 Ara 00:04 TR "Yayınla her şeyi" (Genel Müdür'ün sorduğu açık yayınlar).
+- İşlemlerde yalnız AL / BEKLE / SAT: takipteki AL stop, hedef ya da süre sonuna kadar AL kalır; bugün çıkan SAT görünür; İZLEME → BEKLE; TUT yalnız portföyde (Varlıklarım). AL-SAT kuralı değişmedi. (Tasarım 1295e88)
+- Riskli sekmesi kısaldı: her pencerede en yeni 5 AL açık, kalanı katlı. (Tasarım 850ef3a)
+- Teknik analiz yeni çizimleri: ikili/üçlü dip-tepe ve boğa flaması (yalnız çizim), "Alım fırsatı" yazıları sınamaya göre düzeltildi, İngilizce metinler. Çizimler analizden sonra görünür. (Teknik analiz 13e3ad3, Tasarım f3e56fe)
+- Opsiyon kartlarına iki bilgi satırı: 3 aylık destek/direnç ve çıkış planı (bilgi, kural değişmedi). (Opsiyon 7eb6164)
+
 ## 261 · Sade Özet (25 Ara 2026)
 - erdem: "En iyi kurunmlar yüksek risk getiri özetten tamamen çıksın". Özet'ten "En iyi kurulumlar" ve "Yüksek risk / yüksek getiri" kalktı. Kurulumlar zaten İşlemler > 2 hafta / 2 ay'da; riskli listenin başka yerde olmayan hisseleri kaybolmasın diye İşlemler > Riskli altına katlanır "Kurulumu olmayan riskli hisseler" bölümü. Yeni sekme yok; Basit görünüm aynı. (Tasarım e6db4d9)
 

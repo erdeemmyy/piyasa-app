@@ -318,6 +318,23 @@ def iv_sira():
 def iv_etiket(r):
     return None if r is None else 'ucuz' if r<=0.2 else 'pahali' if r>=0.8 else 'orta'
 
+def seviye_ekle(C,L,gun=63):
+    """Bilgi (sınanmamış, seçimi değiştirmez): son ~3 ayın (63 işlem günü) en düşük/en yüksek kapanışı = destek/direnç.
+    Fidelity "Technical Analysis for Options Trading" s.17/21: seviyeleri opsiyonun süresine uygun dönemden al. 25 Ara."""
+    eks=sorted({o['t'] for o in L if o.get('t') and o['t'] not in C.columns})
+    D=pd.DataFrame()
+    if eks:
+        try:
+            D=yf.download(eks,period='6mo',auto_adjust=True,progress=False,threads=True)['Close']
+            if isinstance(D,pd.Series): D=D.to_frame(eks[0])
+        except Exception as e: print('seviye',repr(e)[:80])
+    for o in L:
+        t=o.get('t'); s=C[t] if t in C.columns else (D[t] if t in D.columns else None)
+        if s is None: continue
+        s=s.dropna().tail(gun)
+        if len(s)<40: continue
+        o['destek']=round(float(s.min()),2); o['direnc']=round(float(s.max()),2)
+
 def son_fiyat(C,t):
     """Son geçerli kapanış; sütun yoksa ya da tamamen boşsa (ör. borsadan çıkmış hisse) None."""
     if t not in C: return None
@@ -379,6 +396,8 @@ def main():
     IVR=iv_sira()
     for o in oneriler+U+B+H: o['iv_sira']=IVR.get(o['t']); o['iv_etiket']=iv_etiket(o['iv_sira'])
     print('iv sırası',len(IVR),'hisse; ucuz',sum(v<=0.2 for v in IVR.values()))
+    try: seviye_ekle(C,oneriler+U+B+H+KB)
+    except Exception as e: print('seviye',repr(e)[:120])
     oneriler.sort(key=lambda x:(x.get('iv_etiket')!='ucuz',x['risk'],-x['kar_olasiligi']))   # ucuzlar öne (sınırda bulgu, erdem onayı 19 Ara)
     U.sort(key=lambda x:(x.get('iv_etiket')!='ucuz',not x['teknik'],x['prim_pct']))
     havuz=[]; say_ar={}
