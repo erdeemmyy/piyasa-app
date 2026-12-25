@@ -52,7 +52,7 @@ Kırılımlarda kapatma süresi ve açık pozisyon değişimi de ölçütü geç
 - FINRA düzeltilmiş kayıtları (satırların %2'si) son hâliyle veriyor; o gün bilinen sayı biraz farklı olabilir.
 
 ## Haber etiketi düzeltmesi
-`haber_etiketi.patch` (engine/market_news.py; dosyaya dokunulmadı). Kelime parçası yerine tam kelime eşleşir. 3.280 metinde 92 etiket değişiyor. Yalnız örneklerle denendi; etiketlerin genel doğruluğu ölçülmedi.
+`haber_etiketi.patch` (engine/market_news.py; dosyaya dokunulmadı). Kelime parçası yerine tam kelime eşleşir. 3.280 metinde 90 etiket değişiyor. Yalnız örneklerle denendi; etiketlerin genel doğruluğu ölçülmedi.
 
 ## Yeniden çalıştırma
 `indir.py` → `sina.py` → `kirilim.py` (kullanım dosya başlarında).
