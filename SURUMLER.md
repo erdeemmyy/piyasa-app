@@ -14,6 +14,15 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 260 · Beş Dakika (25 Ara 2026)
+erdem onayı: 25 Ara 22:43 TR "6-7 yi geç diğerleri yayınla" (Genel Müdür listesinin 1-5. maddeleri).
+- Fiyat botu: ABD seansı boyunca tek iş açık kalır, 5 dakikada bir fiyat yazar (.github/workflows/fiyat-seans.yml; zamanlanmış */5 işler gerçekte 35-55 dk'da bir çalışıyordu). fiyat.yml seans saatleri dışına çekildi. Kripto 7/24: BTC-USD artık eski "resmi kapanışta" kalmaz; kripto fiyat dosyası 144/726 yerine 726/726 (BTC'de kesiliyordu). (engine/fiyat.py, Motor ABD dosyası, Koordinatör yaması)
+- Üst rozet gerçek fiyat yaşını yazar: "● 3 dk önce" (yeşil), 7-30 dk sarı, sonra "seans kapalı"/"canlı kapalı"; nabızda "~5 dk gecikmeli" kalktı. (Tasarım edb7f9d)
+- Uzun vade Agresif: +SNDA (Sonida Senior Living, küçük), LEGN tahmini rakip onayıyla düşürüldü. (Uzun vade 75848a7)
+- Açığa satış düşüş uyarısı: FINRA raporunda açığa satılan pay %20'yi geçen ABD hissesinin sayfasında Plan altında uyarı (yalnız bilgi, AL-SAT ve puan aynı); haber etiketi artık kelime parçasına bakmıyor. (claude/project-thread-hencpc d93c5a7 + aciga-kanca.patch)
+- BIST dip/tepe uyarısı metni: her uyarı bir kez sayılır (dip 14 uyarının 6'sı artıda, ort. +%1,8; tepe 17'nin 5'i, −%2,5), "şanstan ayrılmıyor" notu; kural aynı. (claude/project-thread-kbpc8i 6a0c9a4)
+- Portföy ekranı: "Tema ve Agresif birlikte inip çıkıyor" notu (günlük benzerlik 0,89, ortak hisse sayısı). (Agresif portföy 9f6eb13)
+
 ## 259 · Taze Fiyat (24 Ara 2026)
 - 258 düzeltmesi: Piyasa nabzı 20 dakikadan eski fiyatı canlı saymaz, analiz değerini gösterir (fiyat dosyasında BTC-USD 22 Ara damgalı kalmıştı, çip +%6,67 gösteriyordu). (Tasarım cc5b89e)
 
