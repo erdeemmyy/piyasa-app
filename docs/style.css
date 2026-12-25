@@ -607,3 +607,4 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 .pkr .alt{font:500 11px/1.45 var(--ui);color:var(--mute);margin:6px 0 4px}
 .pkr .kay .ilstk,.pkr .kay .ilsk{color:var(--mute);font-weight:500;font-size:11px;width:auto}.pkr .kay .ilsa{font-weight:700;font-size:11.5px}.pkr .kay .ilb>b.up,.pkr .kay .ilb>b.dn,.pkr .kay .ilb>b.mt{font-size:12.5px}
 .pkr .kay .ilb>*{flex:0 0 auto;overflow:visible;min-width:auto}.pkr .kay .ilb>.ilgit{margin-left:auto}
+.alsek{font:700 10.5px var(--ui);color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:10px 4px 4px}.alsek small{font-weight:500;margin-left:4px}
