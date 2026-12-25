@@ -1,0 +1,44 @@
+name: Fiyat seans
+# ÖNERİ (yayınlanmadı). ABD normal seansı boyunca tek iş açık kalır ve 5 dakikada bir engine/fiyat.py çalıştırıp "fiyat" dalına yazar.
+# Neden: zamanlanmış "*/5" işler GitHub'da gerçekte 35-55 dakikada bir başlıyor (24 Ara: 09:43, 10:37 UTC). Fiyat BIST (fiyat-bist.yml) aynı düzenle çalışıyor.
+# İş süresi sınırı 6 saat (360 dk), seans 6,5 saat: iki başlangıç. İlki 13:20 UTC'de başlar ve en çok 340 dk döner (~19:00). İkincisi 18:30 UTC'de kuyruğa girer, ilki bitince başlar ve 20:20 UTC'ye kadar döner.
+# Yaz saatinde (Mart-Kasım) seans 13:30-20:00 UTC, kışın 14:30-21:00 UTC: bitiş NY saatine göre hesaplanır (16:20 ET).
+on:
+  schedule:
+    - cron: '20 13 * * 1-5'   # 1. başlangıç (kışın seans öncesini de kapsar)
+    - cron: '30 18 * * 1-5'   # 2. başlangıç (ilki bitince devralır)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fiyat-seans          # fiyat.yml'den ayrı grup: onun kuyruktaki işi bu başlangıcı iptal etmesin
+  cancel-in-progress: false
+jobs:
+  fiyat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q yfinance pandas
+      - name: Seans boyunca 5 dakikada bir yaz
+        env:
+          HEDEF: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          T0=$(date +%s); mkdir -p out
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/fiyat/durum.json" -o /tmp/onceki.json || true
+          bitis=$(TZ=America/New_York date -d '16:20' +%s); sinir=$((T0+340*60)); [ $bitis -gt $sinir ] && bitis=$sinir
+          n=0; h=0
+          while [ $(date +%s) -lt $bitis ]; do
+            t=$(date +%s)
+            if (cd engine && FIYAT_SURE=170 FIYAT_ONCEKI=/tmp/onceki.json timeout 240 python fiyat.py ../out >/tmp/f.log 2>&1); then
+              cp out/durum.json /tmp/onceki.json
+              (cd out && rm -rf .git && git init -q -b fiyat && git config user.name piyasa-bot && git config user.email piyasa-bot@users.noreply.github.com \
+                 && git add -A && git commit -qm "fiyat $(date -u +%FT%TZ)" && git push -qf "$HEDEF" fiyat) && n=$((n+1)) || { echo "push olmadı"; h=$((h+1)); }
+            else tail -2 /tmp/f.log; h=$((h+1)); fi
+            s=$((300-($(date +%s)-t))); [ $s -gt 0 ] && sleep $s
+          done
+          echo "yazılan tur: $n · hatalı tur: $h"
+# fiyat.yml'de değişiklik: seans saatlerinde çalışmasın (iki iş aynı dala yazmasın). Yaz saati için örnek:
+#   - cron: '*/5 9-12 * * 1-5'  ve  '*/5 20-23 * * 1-5'  (seans öncesi / sonrası), '*/5 0-1 * * 2-6' aynen.

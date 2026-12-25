@@ -14,6 +14,27 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 260 · Beş Dakika (25 Ara 2026)
+erdem onayı: 25 Ara 22:43 TR "6-7 yi geç diğerleri yayınla" (Genel Müdür listesinin 1-5. maddeleri).
+- Fiyat botu: ABD seansı boyunca tek iş açık kalır, 5 dakikada bir fiyat yazar (.github/workflows/fiyat-seans.yml; zamanlanmış */5 işler gerçekte 35-55 dk'da bir çalışıyordu). fiyat.yml seans saatleri dışına çekildi. Kripto 7/24: BTC-USD artık eski "resmi kapanışta" kalmaz; kripto fiyat dosyası 144/726 yerine 726/726 (BTC'de kesiliyordu). (engine/fiyat.py, Motor ABD dosyası, Koordinatör yaması)
+- Üst rozet gerçek fiyat yaşını yazar: "● 3 dk önce" (yeşil), 7-30 dk sarı, sonra "seans kapalı"/"canlı kapalı"; nabızda "~5 dk gecikmeli" kalktı. (Tasarım edb7f9d)
+- Uzun vade Agresif: +SNDA (Sonida Senior Living, küçük), LEGN tahmini rakip onayıyla düşürüldü. (Uzun vade 75848a7)
+- Açığa satış düşüş uyarısı: FINRA raporunda açığa satılan pay %20'yi geçen ABD hissesinin sayfasında Plan altında uyarı (yalnız bilgi, AL-SAT ve puan aynı); haber etiketi artık kelime parçasına bakmıyor. (claude/project-thread-hencpc d93c5a7 + aciga-kanca.patch)
+- BIST dip/tepe uyarısı metni: her uyarı bir kez sayılır (dip 14 uyarının 6'sı artıda, ort. +%1,8; tepe 17'nin 5'i, −%2,5), "şanstan ayrılmıyor" notu; kural aynı. (claude/project-thread-kbpc8i 6a0c9a4)
+- Portföy ekranı: "Tema ve Agresif birlikte inip çıkıyor" notu (günlük benzerlik 0,89, ortak hisse sayısı). (Agresif portföy 9f6eb13)
+
+## 259 · Taze Fiyat (24 Ara 2026)
+- 258 düzeltmesi: Piyasa nabzı 20 dakikadan eski fiyatı canlı saymaz, analiz değerini gösterir (fiyat dosyasında BTC-USD 22 Ara damgalı kalmıştı, çip +%6,67 gösteriyordu). (Tasarım cc5b89e)
+
+## 258 · Canlı Nabız (24 Ara 2026)
+- erdem: "Piyasa nabzı kısmını yeşil ve kırmızı yapar mısın bir de piyasa nabzı ve spy canlı hareket etsin seansta". Nabız bölmesi ve büyük fiyat seçili dönemde yükselişte yeşil, düşüşte kırmızı. Seans açıkken SPY fiyatı, yüzdesi, çizginin ucu ve QQQ/GLD/BTC çipleri uygulamanın mevcut canlı fiyat yoluyla güncellenir (yeni dış adres yok); fiyatın altında "fiyat saati HH:MM · ~5 dk gecikmeli" ya da Finnhub anahtarı varsa "canlı · HH:MM", seans kapalıyken "seans kapalı · son kapanış". Yükselen/düşen sayısı son kapanıştan. (Tasarım 553d1f8)
+
+## 257 · Çelişkisiz Nabız (24 Ara 2026)
+- 256 düzeltmesi: Piyasa nabzı kartında "Piyasa: Olumlu" yerine "AL kuralı: AL var · tam risk / AL var · 2 ayda yarım risk / yeni AL yok" (yalnız ABD/Genel). Üstteki "Piyasa:" kartı yön modelidir; iki kart artık zıt söylemiyor. (Tasarım 2cd9415)
+
+## 256 · Piyasa Nabzı (24 Ara 2026)
+- erdem: "Piyasa nabzı ve sektör ısı haritası eklensin" (24 Ara 12:43 TR). Özet'te "Piyasa:" kartının altında tek kart, iki bölme yana kaydırılır: Piyasa nabzı (endeks çizgisi 1G/1H/1A/1Y, yükselen/düşen çubuğu, yan çipler) ve Sektör ısı haritası (kutu = hisse sayısı, renk = ortalama günlük değişim; küçük sektörler tek kutuda, kutuya dokununca ayrıntı). Yalnız gerçek veri; veri yoksa yazar. Basit görünümde yok. (Tasarım fd7eed1)
+
 ## 255 · Tek SPY Cümlesi (24 Ara 2026)
 - ABD 'Piyasa rejimi' satırı ve 2 hafta / 2 ay notu artık listelerin kullandığı SPY 200/50 kuralından yazılır (normal / AL var, 2 aylıkta yarım risk / yeni AL yok); piyasa yön modeli yalnız bilgi satırı. AL-SAT davranışı değişmedi. EN karşılıkları eklendi. (Motor ABD ea8d619 engine/swing_kural.py, Tasarım 0b9c1af; Çelişki bulgusu)
 - Uzun vade Yüksek potansiyel (Agresif) listesine ANGX (Angel Studios, küçük şirket) eklendi. (Uzun vade 263aab3, günlük tarama 24 Ara)
