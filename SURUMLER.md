@@ -15,7 +15,7 @@ Yatırım tavsiyesi değildir.
 
 
 ## 268 · Sabit Sürüm (26 Ara 2026, yalnız iş akışı)
-- Fiyat iş akışları (fiyat, fiyat-seans, fiyat-bist) paketleri engine/requirements.txt ile aynı sabit sürümlerle kuruyor: yfinance 1.9.0, pandas 3.1.2, requests 2.34.2 (Güvenlik bulgusu).
+- Fiyat iş akışları (fiyat, fiyat-seans, fiyat-gece, fiyat-bist) paketleri engine/requirements.txt ile aynı sabit sürümlerle kuruyor: yfinance 1.9.0, pandas 3.1.2, requests 2.34.2 (Güvenlik bulgusu).
 
 ## 267 · Sektör Etiketi (26 Ara 2026)
 - Sektörü boş gelen ABD hisselerine yalnız gösterim için sektör etiketi (wl_list.SECTOR_EK, 78 hissenin 70'i; MIR Sanayi gibi). İşlem/uzun vade seçimi ve sektör sınırı eski anahtarla, değişmedi; takip defterinde boş sektörler bir kez dolar (Motor ABD 16d860d/f3c5d14, yalnız sektör satırları alındı). Yeni sektör adlarının İngilizcesi (Tasarım 90aca88). Etiketler sonraki analizle görünür.
