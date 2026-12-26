@@ -10,7 +10,7 @@ function ago(ts){const m=Math.max(1,Math.round((Date.now()/1000-ts)/60));return 
 const SENT_P=/beat|surge|soar|jump|rall|record|upgrade|raise|boost|tops|strong|wins|contract|partnership|approv|bullish|outperform|expands|gain/i,
       SENT_N=/miss|plunge|tumble|slump|drop|fall|sink|downgrade|cut|lawsuit|probe|investigat|recall|weak|warn|bearish|underperform|halt|delay|loss|decline|layoff|fraud|offering/i;
 function newsItem(x,t){const ttl=x.tr||x.en||'',sm=x.str||x.sen||'',s=x.s||0;
-  return `<a class="news" href="${esc(x.url)}" target="_blank" rel="noopener"><div class="nh"><span class="sd ${s>0?'p':s<0?'n':''}" title="${s>0?'olumlu':s<0?'olumsuz':'nötr'}"></span><b>${esc(ttl)}</b></div>
+  return `<a class="news" href="${esc(typeof safeU=='function'?safeU(x.url):(/^https?:\/\//i.test(x.url||'')?x.url:'#'))}" target="_blank" rel="noopener"><div class="nh"><span class="sd ${s>0?'p':s<0?'n':''}" title="${s>0?'olumlu':s<0?'olumsuz':'nötr'}"></span><b>${esc(ttl)}</b></div>
   ${sm?`<div class="ns">${esc(sm)}</div>`:''}<div class="nm">${t?`<span class="ntk" data-nt="${esc(t)}">${esc(t)}</span>`:''}${esc(x.src||'')} · ${ago(x.ts)}${!x.tr&&x.en?' · <i>EN</i>':''}${s?` · <span class="${s>0?'up':'dn'}">${s>0?'olumlu':'olumsuz'}</span>`:''}</div></a>`}
 function stockNews(t){return (MK&&MK.news.stocks[t])||FHN[t]||null}
 async function fhNews(t){if(FHN[t]||!key())return;FHN[t]=[];const to=new Date(),fr=new Date(Date.now()-7*864e5),d=x=>x.toISOString().slice(0,10);

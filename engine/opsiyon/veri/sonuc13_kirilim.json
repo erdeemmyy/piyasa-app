@@ -1,0 +1,622 @@
+{
+ "A|ATM|r20|rastgele": {
+  "n": 2874,
+  "ort": 5.5,
+  "medyan": -9.9,
+  "karda": 44,
+  "ilk_yari": 1.4,
+  "son_yari": 9.3
+ },
+ "A|ATM|r20|kirilim": {
+  "n": 2378,
+  "ort": 6.3,
+  "medyan": -11.0,
+  "karda": 44,
+  "ilk_yari": 1.6,
+  "son_yari": 10.5
+ },
+ "A|ATM|r20|kirilim+boga": {
+  "n": 2226,
+  "ort": 7.2,
+  "medyan": -9.4,
+  "karda": 45,
+  "ilk_yari": 2.5,
+  "son_yari": 11.0
+ },
+ "A|ATM|r20|kirilim+ucuz": {
+  "n": 1223,
+  "ort": 11.4,
+  "medyan": -6.1,
+  "karda": 47,
+  "ilk_yari": 4.7,
+  "son_yari": 16.5
+ },
+ "A|ATM|r20|kirilim+dusuk_fiyat": {
+  "n": 133,
+  "ort": 11.7,
+  "medyan": -11.3,
+  "karda": 47,
+  "ilk_yari": 8.9,
+  "son_yari": 15.2
+ },
+ "A|ATM|r20|kirilim+dusuk_fiyat+ucuz": {
+  "n": 72,
+  "ort": 14.6,
+  "medyan": -12.2,
+  "karda": 44,
+  "ilk_yari": 13.4,
+  "son_yari": 16.4
+ },
+ "A|ATM|r20|kirilim+bilanco": {
+  "n": 1080,
+  "ort": 10.4,
+  "medyan": -6.1,
+  "karda": 47,
+  "ilk_yari": 2.0,
+  "son_yari": 16.9
+ },
+ "A|ATM|r20|kirilim+boga+ucuz+bilanco": {
+  "n": 396,
+  "ort": 19.4,
+  "medyan": 4.8,
+  "karda": 53,
+  "ilk_yari": -1.0,
+  "son_yari": 31.6
+ },
+ "A|ATM|r20|kirilim+boga+dusuk_fiyat+ucuz": {
+  "n": 71,
+  "ort": 14.9,
+  "medyan": -12.7,
+  "karda": 45,
+  "ilk_yari": 14.0,
+  "son_yari": 16.4
+ },
+ "A|ATM|r20|rastgele+boga+ucuz": {
+  "n": 1148,
+  "ort": 9.4,
+  "medyan": -6.7,
+  "karda": 46,
+  "ilk_yari": 2.3,
+  "son_yari": 14.8
+ },
+ "A|ATM|r40|rastgele": {
+  "n": 2874,
+  "ort": 10.8,
+  "medyan": -13.6,
+  "karda": 47,
+  "ilk_yari": 6.1,
+  "son_yari": 15.2
+ },
+ "A|ATM|r40|kirilim": {
+  "n": 2378,
+  "ort": 9.9,
+  "medyan": -16.6,
+  "karda": 46,
+  "ilk_yari": 5.2,
+  "son_yari": 14.1
+ },
+ "A|ATM|r40|kirilim+boga": {
+  "n": 2226,
+  "ort": 10.6,
+  "medyan": -15.1,
+  "karda": 47,
+  "ilk_yari": 5.2,
+  "son_yari": 14.9
+ },
+ "A|ATM|r40|kirilim+ucuz": {
+  "n": 1223,
+  "ort": 15.6,
+  "medyan": -6.0,
+  "karda": 49,
+  "ilk_yari": 9.6,
+  "son_yari": 20.2
+ },
+ "A|ATM|r40|kirilim+dusuk_fiyat": {
+  "n": 133,
+  "ort": 19.7,
+  "medyan": 25.8,
+  "karda": 55,
+  "ilk_yari": 27.8,
+  "son_yari": 9.8
+ },
+ "A|ATM|r40|kirilim+dusuk_fiyat+ucuz": {
+  "n": 72,
+  "ort": 22.0,
+  "medyan": 28.1,
+  "karda": 56,
+  "ilk_yari": 32.0,
+  "son_yari": 6.2
+ },
+ "A|ATM|r40|kirilim+bilanco": {
+  "n": 1080,
+  "ort": 13.4,
+  "medyan": -12.8,
+  "karda": 48,
+  "ilk_yari": 8.1,
+  "son_yari": 17.4
+ },
+ "A|ATM|r40|kirilim+boga+ucuz+bilanco": {
+  "n": 396,
+  "ort": 23.2,
+  "medyan": 15.4,
+  "karda": 53,
+  "ilk_yari": 4.9,
+  "son_yari": 34.1
+ },
+ "A|ATM|r40|kirilim+boga+dusuk_fiyat+ucuz": {
+  "n": 71,
+  "ort": 21.4,
+  "medyan": 25.8,
+  "karda": 55,
+  "ilk_yari": 31.2,
+  "son_yari": 6.2
+ },
+ "A|ATM|r40|rastgele+boga+ucuz": {
+  "n": 1148,
+  "ort": 14.8,
+  "medyan": -4.7,
+  "karda": 49,
+  "ilk_yari": 7.7,
+  "son_yari": 20.2
+ },
+ "A|OTM10|r20|rastgele": {
+  "n": 2874,
+  "ort": 9.2,
+  "medyan": -21.4,
+  "karda": 43,
+  "ilk_yari": 4.6,
+  "son_yari": 13.5
+ },
+ "A|OTM10|r20|kirilim": {
+  "n": 2377,
+  "ort": 10.0,
+  "medyan": -23.1,
+  "karda": 43,
+  "ilk_yari": 2.7,
+  "son_yari": 16.5
+ },
+ "A|OTM10|r20|kirilim+boga": {
+  "n": 2225,
+  "ort": 11.6,
+  "medyan": -21.0,
+  "karda": 43,
+  "ilk_yari": 4.7,
+  "son_yari": 17.1
+ },
+ "A|OTM10|r20|kirilim+ucuz": {
+  "n": 1223,
+  "ort": 18.5,
+  "medyan": -12.9,
+  "karda": 46,
+  "ilk_yari": 8.8,
+  "son_yari": 25.9
+ },
+ "A|OTM10|r20|kirilim+dusuk_fiyat": {
+  "n": 133,
+  "ort": 18.1,
+  "medyan": -12.3,
+  "karda": 45,
+  "ilk_yari": 17.0,
+  "son_yari": 19.3
+ },
+ "A|OTM10|r20|kirilim+dusuk_fiyat+ucuz": {
+  "n": 72,
+  "ort": 25.3,
+  "medyan": -10.6,
+  "karda": 46,
+  "ilk_yari": 25.9,
+  "son_yari": 24.4
+ },
+ "A|OTM10|r20|kirilim+bilanco": {
+  "n": 1080,
+  "ort": 18.5,
+  "medyan": -10.6,
+  "karda": 47,
+  "ilk_yari": 3.1,
+  "son_yari": 30.3
+ },
+ "A|OTM10|r20|kirilim+boga+ucuz+bilanco": {
+  "n": 396,
+  "ort": 35.8,
+  "medyan": 22.5,
+  "karda": 54,
+  "ilk_yari": 4.8,
+  "son_yari": 54.4
+ },
+ "A|OTM10|r20|kirilim+boga+dusuk_fiyat+ucuz": {
+  "n": 71,
+  "ort": 25.9,
+  "medyan": -6.6,
+  "karda": 46,
+  "ilk_yari": 26.9,
+  "son_yari": 24.4
+ },
+ "A|OTM10|r20|rastgele+boga+ucuz": {
+  "n": 1148,
+  "ort": 17.6,
+  "medyan": -14.2,
+  "karda": 45,
+  "ilk_yari": 9.9,
+  "son_yari": 23.4
+ },
+ "A|OTM10|r40|rastgele": {
+  "n": 2874,
+  "ort": 14.7,
+  "medyan": -32.4,
+  "karda": 46,
+  "ilk_yari": 9.2,
+  "son_yari": 19.8
+ },
+ "A|OTM10|r40|kirilim": {
+  "n": 2377,
+  "ort": 13.8,
+  "medyan": -30.1,
+  "karda": 46,
+  "ilk_yari": 6.1,
+  "son_yari": 20.7
+ },
+ "A|OTM10|r40|kirilim+boga": {
+  "n": 2225,
+  "ort": 15.0,
+  "medyan": -28.0,
+  "karda": 46,
+  "ilk_yari": 7.0,
+  "son_yari": 21.6
+ },
+ "A|OTM10|r40|kirilim+ucuz": {
+  "n": 1223,
+  "ort": 23.1,
+  "medyan": -5.2,
+  "karda": 49,
+  "ilk_yari": 12.3,
+  "son_yari": 31.3
+ },
+ "A|OTM10|r40|kirilim+dusuk_fiyat": {
+  "n": 133,
+  "ort": 21.3,
+  "medyan": 26.4,
+  "karda": 56,
+  "ilk_yari": 31.3,
+  "son_yari": 9.1
+ },
+ "A|OTM10|r40|kirilim+dusuk_fiyat+ucuz": {
+  "n": 72,
+  "ort": 29.8,
+  "medyan": 28.9,
+  "karda": 60,
+  "ilk_yari": 41.6,
+  "son_yari": 11.3
+ },
+ "A|OTM10|r40|kirilim+bilanco": {
+  "n": 1080,
+  "ort": 21.0,
+  "medyan": -10.7,
+  "karda": 48,
+  "ilk_yari": 8.0,
+  "son_yari": 31.1
+ },
+ "A|OTM10|r40|kirilim+boga+ucuz+bilanco": {
+  "n": 396,
+  "ort": 38.9,
+  "medyan": 100.7,
+  "karda": 55,
+  "ilk_yari": 5.6,
+  "son_yari": 58.8
+ },
+ "A|OTM10|r40|kirilim+boga+dusuk_fiyat+ucuz": {
+  "n": 71,
+  "ort": 29.9,
+  "medyan": 30.6,
+  "karda": 59,
+  "ilk_yari": 42.1,
+  "son_yari": 11.3
+ },
+ "A|OTM10|r40|rastgele+boga+ucuz": {
+  "n": 1148,
+  "ort": 23.8,
+  "medyan": -7.8,
+  "karda": 49,
+  "ilk_yari": 14.7,
+  "son_yari": 30.7
+ },
+ "B|ATM|r20|rastgele": {
+  "n": 34833,
+  "ort": 6.9,
+  "medyan": -14.2,
+  "karda": 43,
+  "ilk_yari": 6.7,
+  "son_yari": 7.0
+ },
+ "B|ATM|r20|kirilim": {
+  "n": 37873,
+  "ort": 5.9,
+  "medyan": -19.4,
+  "karda": 40,
+  "ilk_yari": 0.8,
+  "son_yari": 9.2
+ },
+ "B|ATM|r20|kirilim+boga": {
+  "n": 34966,
+  "ort": 6.2,
+  "medyan": -18.9,
+  "karda": 41,
+  "ilk_yari": 2.1,
+  "son_yari": 8.8
+ },
+ "B|ATM|r20|kirilim+ucuz": {
+  "n": 243,
+  "ort": 12.7,
+  "medyan": -13.8,
+  "karda": 42,
+  "ilk_yari": 4.4,
+  "son_yari": 18.0
+ },
+ "B|ATM|r20|kirilim+dusuk_fiyat": {
+  "n": 16684,
+  "ort": 9.7,
+  "medyan": -17.6,
+  "karda": 42,
+  "ilk_yari": 2.9,
+  "son_yari": 15.7
+ },
+ "B|ATM|r20|kirilim+dusuk_fiyat+ucuz": {
+  "n": 100,
+  "ort": 4.3,
+  "medyan": -21.0,
+  "karda": 34,
+  "ilk_yari": -5.1,
+  "son_yari": 14.8
+ },
+ "B|ATM|r20|kirilim+bilanco": {
+  "n": 1254,
+  "ort": 18.3,
+  "medyan": -2.2,
+  "karda": 49,
+  "ilk_yari": 16.4,
+  "son_yari": 19.9
+ },
+ "B|ATM|r20|kirilim+boga+ucuz+bilanco": {
+  "n": 6
+ },
+ "B|ATM|r20|kirilim+boga+dusuk_fiyat+ucuz": {
+  "n": 93,
+  "ort": 1.2,
+  "medyan": -21.7,
+  "karda": 34,
+  "ilk_yari": -11.2,
+  "son_yari": 15.0
+ },
+ "B|ATM|r20|rastgele+boga+ucuz": {
+  "n": 228,
+  "ort": 6.8,
+  "medyan": -15.9,
+  "karda": 42,
+  "ilk_yari": 5.4,
+  "son_yari": 7.6
+ },
+ "B|ATM|r40|rastgele": {
+  "n": 34833,
+  "ort": 14.4,
+  "medyan": -16.1,
+  "karda": 46,
+  "ilk_yari": 14.1,
+  "son_yari": 14.6
+ },
+ "B|ATM|r40|kirilim": {
+  "n": 37873,
+  "ort": 11.3,
+  "medyan": -25.2,
+  "karda": 43,
+  "ilk_yari": 6.7,
+  "son_yari": 14.1
+ },
+ "B|ATM|r40|kirilim+boga": {
+  "n": 34966,
+  "ort": 12.1,
+  "medyan": -23.3,
+  "karda": 44,
+  "ilk_yari": 8.9,
+  "son_yari": 14.1
+ },
+ "B|ATM|r40|kirilim+ucuz": {
+  "n": 243,
+  "ort": 25.7,
+  "medyan": -14.7,
+  "karda": 49,
+  "ilk_yari": 23.4,
+  "son_yari": 27.2
+ },
+ "B|ATM|r40|kirilim+dusuk_fiyat": {
+  "n": 16684,
+  "ort": 15.4,
+  "medyan": -21.0,
+  "karda": 45,
+  "ilk_yari": 8.7,
+  "son_yari": 21.5
+ },
+ "B|ATM|r40|kirilim+dusuk_fiyat+ucuz": {
+  "n": 100,
+  "ort": 28.7,
+  "medyan": -24.0,
+  "karda": 45,
+  "ilk_yari": 25.9,
+  "son_yari": 31.9
+ },
+ "B|ATM|r40|kirilim+bilanco": {
+  "n": 1254,
+  "ort": 25.5,
+  "medyan": -1.5,
+  "karda": 50,
+  "ilk_yari": 23.7,
+  "son_yari": 27.0
+ },
+ "B|ATM|r40|kirilim+boga+ucuz+bilanco": {
+  "n": 6
+ },
+ "B|ATM|r40|kirilim+boga+dusuk_fiyat+ucuz": {
+  "n": 93,
+  "ort": 29.8,
+  "medyan": -16.6,
+  "karda": 46,
+  "ilk_yari": 24.8,
+  "son_yari": 35.4
+ },
+ "B|ATM|r40|rastgele+boga+ucuz": {
+  "n": 228,
+  "ort": 12.3,
+  "medyan": -12.5,
+  "karda": 46,
+  "ilk_yari": 13.9,
+  "son_yari": 11.3
+ },
+ "B|OTM10|r20|rastgele": {
+  "n": 34435,
+  "ort": 22.3,
+  "medyan": -26.7,
+  "karda": 41,
+  "ilk_yari": 23.0,
+  "son_yari": 21.9
+ },
+ "B|OTM10|r20|kirilim": {
+  "n": 37419,
+  "ort": 17.1,
+  "medyan": -32.8,
+  "karda": 39,
+  "ilk_yari": 13.2,
+  "son_yari": 19.5
+ },
+ "B|OTM10|r20|kirilim+boga": {
+  "n": 34613,
+  "ort": 18.7,
+  "medyan": -32.2,
+  "karda": 39,
+  "ilk_yari": 15.7,
+  "son_yari": 20.7
+ },
+ "B|OTM10|r20|kirilim+ucuz": {
+  "n": 241,
+  "ort": 23.6,
+  "medyan": -26.2,
+  "karda": 41,
+  "ilk_yari": 20.6,
+  "son_yari": 25.6
+ },
+ "B|OTM10|r20|kirilim+dusuk_fiyat": {
+  "n": 16448,
+  "ort": 18.3,
+  "medyan": -28.9,
+  "karda": 40,
+  "ilk_yari": 13.7,
+  "son_yari": 22.5
+ },
+ "B|OTM10|r20|kirilim+dusuk_fiyat+ucuz": {
+  "n": 99,
+  "ort": 10.7,
+  "medyan": -31.7,
+  "karda": 34,
+  "ilk_yari": 0.0,
+  "son_yari": 22.9
+ },
+ "B|OTM10|r20|kirilim+bilanco": {
+  "n": 1252,
+  "ort": 40.1,
+  "medyan": -4.5,
+  "karda": 48,
+  "ilk_yari": 35.6,
+  "son_yari": 44.0
+ },
+ "B|OTM10|r20|kirilim+boga+ucuz+bilanco": {
+  "n": 6
+ },
+ "B|OTM10|r20|kirilim+boga+dusuk_fiyat+ucuz": {
+  "n": 92,
+  "ort": 7.5,
+  "medyan": -32.3,
+  "karda": 35,
+  "ilk_yari": -6.6,
+  "son_yari": 23.5
+ },
+ "B|OTM10|r20|rastgele+boga+ucuz": {
+  "n": 227,
+  "ort": 20.3,
+  "medyan": -29.8,
+  "karda": 40,
+  "ilk_yari": 11.5,
+  "son_yari": 25.1
+ },
+ "B|OTM10|r40|rastgele": {
+  "n": 34435,
+  "ort": 35.4,
+  "medyan": -28.5,
+  "karda": 46,
+  "ilk_yari": 35.2,
+  "son_yari": 35.6
+ },
+ "B|OTM10|r40|kirilim": {
+  "n": 37419,
+  "ort": 26.9,
+  "medyan": -41.6,
+  "karda": 43,
+  "ilk_yari": 23.0,
+  "son_yari": 29.4
+ },
+ "B|OTM10|r40|kirilim+boga": {
+  "n": 34613,
+  "ort": 29.5,
+  "medyan": -38.2,
+  "karda": 44,
+  "ilk_yari": 26.4,
+  "son_yari": 31.4
+ },
+ "B|OTM10|r40|kirilim+ucuz": {
+  "n": 241,
+  "ort": 43.3,
+  "medyan": 8.2,
+  "karda": 51,
+  "ilk_yari": 42.8,
+  "son_yari": 43.7
+ },
+ "B|OTM10|r40|kirilim+dusuk_fiyat": {
+  "n": 16448,
+  "ort": 26.6,
+  "medyan": -34.8,
+  "karda": 45,
+  "ilk_yari": 22.0,
+  "son_yari": 30.8
+ },
+ "B|OTM10|r40|kirilim+dusuk_fiyat+ucuz": {
+  "n": 99,
+  "ort": 40.9,
+  "medyan": -32.7,
+  "karda": 46,
+  "ilk_yari": 34.9,
+  "son_yari": 47.7
+ },
+ "B|OTM10|r40|kirilim+bilanco": {
+  "n": 1252,
+  "ort": 54.4,
+  "medyan": 77.2,
+  "karda": 54,
+  "ilk_yari": 46.6,
+  "son_yari": 61.0
+ },
+ "B|OTM10|r40|kirilim+boga+ucuz+bilanco": {
+  "n": 6
+ },
+ "B|OTM10|r40|kirilim+boga+dusuk_fiyat+ucuz": {
+  "n": 92,
+  "ort": 42.7,
+  "medyan": -24.6,
+  "karda": 48,
+  "ilk_yari": 34.4,
+  "son_yari": 52.1
+ },
+ "B|OTM10|r40|rastgele+boga+ucuz": {
+  "n": 227,
+  "ort": 31.9,
+  "medyan": -21.0,
+  "karda": 44,
+  "ilk_yari": 28.5,
+  "son_yari": 33.7
+ }
+}

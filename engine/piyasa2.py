@@ -2,7 +2,7 @@
 ABD için kurulu hat ile aynı çıktıyı üretir (uygulama aynı ekranlarla okur), <docs/data>/<piyasa>/ altına yazar:
   summary.json (satırlar, işlem pencereleri, takip, rejim) · all.json (seçici) · t/<T>.json (detay) · mtf/<T>.json (15dk…aylık mumlar + analiz) · tf/<pencere>_<T>.json
 Kullanılanlar: aynı teknik analiz (wl_analyze + el kitabı + formasyonlar + zaman dilimi analizi), aynı kurulum motoru (trade_engine), aynı takip defteri.
-Olmayanlar: temel analiz (BIST için kaynak yok; kriptoda istenmiyor), haber, uzun vade listesi, piyasa yönü kartı.
+Kriptoda olmayanlar: temel analiz, haber (istenmiyor), uzun vade listesi. BIST'te haber = KAP bildirimleri + Google Haberler.
 Not: işlem puanı kurulum motorunun ham puanıdır; ABD hisselerinde sınanıp ayarlanan beklenti puanı bu piyasalarda sınanmadı."""
 import sys, os, json, time, math, warnings, datetime as dt
 warnings.filterwarnings('ignore')
@@ -12,6 +12,8 @@ DK=float(sys.argv[4]) if len(sys.argv)>4 else float(os.environ.get('PZ_DK','8'))
 OUT=os.path.join(os.path.abspath(KOK),PZ); T0=time.time(); SON=T0+60*DK
 HERE=os.path.dirname(os.path.abspath(__file__))
 os.environ['TAKIP_DOSYA']=os.path.join(HERE,f'takip_{PZ}.json')
+os.environ.setdefault('TAKIP_KURAL','tek')      # tek takip kuralı (ABD ile aynı): BIST/kripto sınaması arastirma/bk_takip_sinama.py, 14 Ara 2026 — bozulma çıkışı kalktı
+os.environ['SAATLIK_DOSYA']=os.path.join(HERE,f'saatlik_{PZ}.json')      # ABD'nin seans içi saatlik AL kayıtları (saatlik.json) BIST/kripto defterine karışmasın; bu pazarlarda saatlik tarama yok
 for d in ('t','mtf','tf'): os.makedirs(os.path.join(OUT,d),exist_ok=True)
 sys.argv=[sys.argv[0],OUT,CUT]
 import numpy as np, pandas as pd
@@ -66,16 +68,17 @@ if __name__=='__main__':
     D=A.indir(T,T0+0.35*(SON-T0)); D={t:d for t,d in D.items() if HAC(d)>=P['min_hacim']}
     if PZ=='kripto':      # tokenleştirilmiş ABD hisseleri (TSLAX, NVDAON …) kripto listesine girmesin
         US={}
-        try:
-            for x in json.load(open(os.path.join(os.path.abspath(KOK),'all.json')))['list']: US[x[0]]=x[2]
-            for x in json.load(open(os.path.join(os.path.abspath(KOK),'summary.json')))['rows']: US[x['t']]=x.get('close')
-        except Exception as ex: print('  ABD fiyatları okunamadı (kopya eleği yalnız ada bakar):',type(ex).__name__)
-        kop={t for t,d in D.items() if t not in ENDEKSLER and pazar.hisse_kopyasi(t,float(d.Close.iloc[-1]),US,ADLAR.get(t,''))}
+        for fn_,al_ in (('all.json',lambda J:[(x[0],x[2]) for x in J['list']]),('summary.json',lambda J:[(x['t'],x.get('close')) for x in J['rows']])):
+            try: US.update(al_(json.load(open(os.path.join(os.path.abspath(KOK),fn_)))))      # all.json tüm piyasa taramasından sonra yazılır; bu aşamada genelde yok
+            except Exception as ex: print('  ABD fiyatları okunamadı:',fn_,type(ex).__name__)
+        print('  kopya eleği için ABD fiyatı:',len(US))
+        ABD=pazar.abd_dizini(HERE); print('  ABD sembol dizini (kopya eleği):',len(ABD))
+        kop={t for t,d in D.items() if t not in ENDEKSLER and pazar.hisse_kopyasi(t,float(d.Close.iloc[-1]),US,ADLAR.get(t,''),ABD,P['evren'])}
         if kop: print('  hisse kopyası elendi:',len(kop),sorted(kop)[:12])
         D={t:d for t,d in D.items() if t not in kop}
         try:      # takip defterinde kalmış kopyalar da silinir
             tf_=os.environ['TAKIP_DOSYA']; K=json.load(open(tf_)); n0=len(K.get('kayit',[]))
-            K['kayit']=[k for k in K.get('kayit',[]) if k['t'] in D or k['t'] in EV or not pazar.hisse_kopyasi(k['t'],k.get('son') or k.get('entry'),US)]
+            K['kayit']=[k for k in K.get('kayit',[]) if k['t'] in D or k['t'] in EV or not pazar.hisse_kopyasi(k['t'],k.get('son') or k.get('entry'),US,'',ABD,P['evren'])]
             if len(K['kayit'])<n0: json.dump(K,open(tf_,'w'),ensure_ascii=False); print('  takipten silinen kopya:',n0-len(K['kayit']))
         except Exception: pass
     try:
@@ -107,7 +110,8 @@ if __name__=='__main__':
     nf=nt=0
     if PZ=='bist':
         try:
-            import bist_fund; nf,nt=bist_fund.yenile([t for t in ordr if t not in ENDEKSLER],time.time()+min(300,0.2*(SON-time.time())),azami=int(os.environ.get('BIST_FUND_N','160')))
+            import bist_fund; nf,nt=bist_fund.yenile([t for t in ordr if t not in ENDEKSLER],time.time()+min(480,0.25*(SON-time.time())),azami=int(os.environ.get('BIST_FUND_N','700')))      # bütün evren; süre sınırı korur
+            bist_fund.tv_duzelt()      # hisse sayısı + dolar/avro raporlayanların TL'ye çevrilmesi (Yahoo .info Actions'ta çalışmıyor)
         except Exception as ex: print('  BIST temel veri yenilenemedi:',type(ex).__name__,ex)
     # ---- hisse / coin başına analiz (ABD 2. kademe ile aynı işlev) ----
     import multiprocessing as mp
@@ -137,6 +141,10 @@ if __name__=='__main__':
                     a=tf_an.analiz(df,tf)
                     if a: m.setdefault('an',{})[tf]=clean(a)
                 except Exception: pass
+                try:                           # 19 Ara (erdem: "hepsine uygula"): gün içi grafikte formasyon çizimleri (sınanmamış bilgi)
+                    import ts_formasyon; x=ts_formasyon.uygulama_i(t,df.dropna(subset=['Close']).iloc[-n:])
+                    if x: m['ts_'+tf]=clean(x)
+                except Exception: pass
             if t in M15: ek('m15',M15[t],400)
             if t in H1:
                 ek('h1',H1[t],500)
@@ -147,7 +155,7 @@ if __name__=='__main__':
             if os.environ.get('TUM_HATA'): print('  satır hatası',t,type(ex).__name__,ex)
     RW={r['t']:r for r in rows}
     # ---- işlem pencereleri (aynı kurulum motoru; yalnızca LONG) ----
-    MIN_HEDEF={'gunluk':0.05,'haftalik':0.10,'aylik':0.10}; W={'gunluk':[],'haftalik':[],'aylik':[]}; ET={'gunluk':'1 saatlik','haftalik':'4 saatlik','aylik':'günlük'}
+    MIN_HEDEF={'gunluk':0.10,'haftalik':0.10,'aylik':0.10}; W={'gunluk':[],'haftalik':[],'aylik':[]}; ET={'gunluk':'1 saatlik','haftalik':'günlük','aylik':'günlük'}
     for t,r in RW.items():
         if t in ENDEKSLER and PZ=='bist': continue
         if HAC(D[t])<LIKIT: continue      # işlem önerileri yalnızca sınamanın yapıldığı likit evrenden; az işlem görenler listede ve analizde kalır
@@ -156,12 +164,15 @@ if __name__=='__main__':
             h1=TE.ind(H1[t]) if t in H1 else None; h4=TE.ind(H1[t].resample('4h').agg(AG).dropna(subset=['Close'])) if t in H1 else None
             if h4 is not None and len(h4)<80: h4=None
             tr_d,tr_w=TE.trend(dd),TE.trend(wk); tr_4=TE.trend(h4) if h4 is not None else 0; cand=[]
-            if h1 is not None: cand+=[('gunluk',s,h1,True) for s in TE.setup(h1,tr_4,1.5,'1 saatlik')]
-            if h4 is not None: cand+=[('haftalik',s,h4,True) for s in TE.setup(h4,tr_d,1.8,'4 saatlik')]
+            # 15 Ara 2026, erdem: "günlük kısmı kapansın haftalık ve aylık gelsin". ABD ile aynı yapı (Motor ABD 81a3f9b): 1 saatlik (eski günlük) ve 4 saatlik kaldırıldı;
+            # kısa vade = 'haftalik' anahtarı, GÜNLÜK MUM (yön haftalık), 10 iş günü, kırılım kapanışında AL (takip.HEMEN, kv kaydı); 'gunluk' boş.
+            # Sınama (arastirma/bk_tf_sinama.py, son 2 yıl, takip.degerlendir): BIST 4 saatlik +0,12R / işlem başı %+0,49 → günlük mum +0,14R / %+1,88;
+            # kripto 4 saatlik −0,06R → günlük mum +0,01R (ikisi de zayıf, günlük mum daha kötü değil). Açık eski takip kayıtları süreleri dolana kadar sürer.
+            cand+=[('haftalik',s,dd,False) for s in TE.setup(dd,tr_w,2.0,'günlük')]
             cand+=[('aylik',s,dd,False) for s in TE.setup(dd,tr_w,2.0,'günlük')]
             for win,s,df,intra in cand:
                 if s['side']!='LONG' or s.get('t1') is None or s.get('t2') is None: continue
-                if win=='aylik' and s.get('type') in P.get('cikar',()): continue      # sınamada her yıl zarar eden kurulum türü
+                if win in ('aylik','haftalik') and s.get('type') in P.get('cikar',()): continue      # sınamada her yıl zarar eden kurulum türü
                 if s['t2']<s['t1']: s['t1'],s['t2']=s['t2'],s['t1']
                 tp=abs(s['t2']/s['entry']-1)
                 if tp<MIN_HEDEF[win]: continue
@@ -174,6 +185,8 @@ if __name__=='__main__':
                     s['score']+=max(-5,min(5,hb['info']['score']/4))
                     if hb['info']['adx']>=25: s['why']+=f" · ADX {hb['info']['adx']:.0f} güçlü trend"
                 s.update(t=t,src='piyasa',under='',sector=r.get('sector',''),name=pazar.ad(t),cls=r.get('cls'),close=float(df.Close.iloc[-1]),mtf=r.get('mtf'),risk=False,rk='',tp=float(tp),pz=PZ)
+                try: s['hacim_kat']=round(float(df.Volume.iloc[-1])/float(df.VMA.iloc[-1]),2) if float(df.VMA.iloc[-1])>0 else None      # kırılım günü hacmi / 20g ort. (sıralama ölçüsü)
+                except Exception: s['hacim_kat']=None
                 W[win].append(s)
                 bj=bars_json(df,intra)
                 if hb:
@@ -182,11 +195,20 @@ if __name__=='__main__':
                 json.dump(clean(bj),open(f"{OUT}/tf/{win}_{t}.json",'w'),separators=(',',':'))
         except Exception as ex:
             if os.environ.get('TUM_HATA'): print('  kurulum hatası',t,type(ex).__name__,ex)
+    # ---- kripto: BTC rejim kapısı + coin trendi (kripto_kural.py, sınama arastirma/kripto_algoritma) ----
+    KTR=None
+    if PZ=='kripto':
+        try:
+            import kripto_kural
+            KTR=kripto_kural.ozet(D,CUT,P['endeks'])
+            for t_,r_ in RW.items(): r_['trend50']=kripto_kural.trend(D[t_].Close[D[t_].index<CUT])
+            print('  kripto rejim kapısı:','KAPALI' if KTR['rejim_kapali'] else 'açık','· riskli işaretlenen kurulum:',kripto_kural.kapi(W,KTR),'·',{k:v['durum'] for k,v in KTR['coin'].items()})
+        except Exception as ex: print('  kripto kuralı uygulanamadı:',type(ex).__name__,ex)
     # ---- piyasa yönü kartı (yon2): merkez bankası faizi + trend + kur / küresel parametreler, dinamik ağırlık ----
     YON2=None
     try:
         import yon2
-        ust=[float(d.Close.iloc[-1]>d.Close.iloc[-200:].mean()) for t,d in D.items() if len(d)>=200 and t not in ENDEKSLER]
+        ust=[float(d.Close.iloc[-1]>d.Close.iloc[-200:].mean()) for t,d in D.items() if len(d)>=200 and t not in ENDEKSLER and (PZ!='kripto' or HAC(d)>=LIKIT)]      # kriptoda genişlik yalnız likit coinlerden (çöp coinler ölçüyü bozmasın)
         YON2=yon2.kart(PZ,genislik=100*float(np.mean(ust)) if ust else None)
     except Exception as ex: print('  yön kartı hesaplanamadı:',type(ex).__name__,ex)
     # ---- swing kuralları (ABD ile aynı katman; ölçüt endeks BIST 100): kural uyumu, piyango elemesi → Riskli, pozisyon boyutu ----
@@ -202,6 +224,14 @@ if __name__=='__main__':
                         if s['kural']['piyango']: s['risk']=True; s['rk']='piyango profili: '+s['kural']['neden']
                     except Exception: pass
         except Exception as ex: print('  swing kuralları hesaplanamadı:',type(ex).__name__,ex)
+    # ---- genel karar ↔ kurulum tutarlılığı (Çelişki 101, ARTMS): hissenin genel kararı ALMA (haftalık trend aşağı / swing short) ya da üç zaman diliminde düşüş (↓↓↓)
+    # ise kurulum "En iyi kurulumlar"da gösterilmez, nedeniyle Riskli'ye iner. Sınama (arastirma/bist_kurulum_sinama.py, 2016–2025, 4.667 BIST günlük kurulumu):
+    # bu tür kurulumlar seyrek (%0,7) ve çıkarılınca ortalama sonuç değişmiyor (%3,89 → %3,89) → kazanç kaybı yok, çelişki kalkar.
+    for L in W.values():
+        for s in L:
+            ms=(s.get('mtf') or {}).get('score')
+            if not s.get('risk') and (s.get('cls') in ('ZAYIF / BEKLE','SWING SHORT') or ms==-3):
+                s['risk']=True; s['rk']='genel görünüm ALMA: '+('üç zaman diliminde düşüş (↓↓↓)' if ms==-3 else 'haftalık trend aşağı')+'; kurulum trende karşı'
     def cesitli(L,n):
         sec={}; o=[]
         for s in L:
@@ -211,7 +241,9 @@ if __name__=='__main__':
         return o
     TR={}
     for win,L in W.items():
-        L.sort(key=lambda s:(-s['score'],-s['rr']))
+        # sıralama: kırılım günü hacmi / 20 gün ort. (ABD 138 ile aynı). Sınama (arastirma/bk_sira_sinama.py, 2017–2026, her gün ilk 3/5, işlem başı % getiri):
+        # eski puanın sıralama gücü yok (BIST aylık ilk 3: %+4,69, sırasız %+5,60); hacim sırası 8 karşılaştırmanın 8'inde eski puandan önde (BIST aylık ilk 3 %+5,50, kripto aylık %+10,89 ↔ %+9,35).
+        L.sort(key=lambda s:(-(s.get('hacim_kat') or 0),-s['rr']))
         TR[win]=dict(long=cesitli([s for s in L if not s.get('risk')],15),short=[],etf=[],risk=cesitli([s for s in L if s.get('risk')],12))
     if REJ:      # bilanço tarihi: yalnızca listeye giren hisseler (az sayıda istek)
         try:
@@ -227,7 +259,7 @@ if __name__=='__main__':
         if fn not in keep: os.remove(os.path.join(OUT,'tf',fn))
     try: TAKIP=takip.guncelle(TR,D,CUT,RES)
     except Exception as ex: print('  takip yazılamadı',type(ex).__name__,ex); TAKIP={}
-    # ---- haberler (yalnızca BIST): Google Haberler akışı, güvenilir yayıncılarla sınırlı ----
+    # ---- haberler (yalnızca BIST): KAP bildirimleri (tüm hisseler) + Google Haberler (kod ve kısa şirket adıyla, güvenilir yayıncılarla sınırlı) ----
     NEWS=dict(market=[],stocks=[])
     if PZ=='bist' and time.time()<SON-40:
         try:
@@ -238,38 +270,68 @@ if __name__=='__main__':
             try: NEWS['market']=sorted(G('"Borsa İstanbul" OR "BIST 100" OR TCMB',60),key=lambda x:-(x.get('ts') or 0))[:40]
             except Exception as ex: print('  piyasa haberi alınamadı:',type(ex).__name__)
             hedef=[t for t in ordr if t in RW and t not in ENDEKSLER][:int(os.environ.get('BIST_HABER_N','120'))]
+            KAPB={}
+            try:
+                import bist_kaynak; KAPB=bist_kaynak.kap_bildirim(int(os.environ.get('KAP_GUN','7')))      # şirket açıklamaları: tek istekte tüm hisseler
+            except Exception as ex: print('  KAP bildirimleri alınamadı:',type(ex).__name__)
+            def sorgu(t):      # kod + kısa şirket adı (ad keşiften gelir; yoksa yalnız kod)
+                try: ka=bist_kaynak.kisa_ad(ADLAR.get(t,''))
+                except Exception: ka=''
+                k=pazar.ad(t); return ('("%s" OR "%s") (hisse OR borsa)'%(k,ka)) if ka else '"%s" hisse'%k
             def hb1(t):
                 if time.time()>SON-30: return t,[]
-                try: return t,G('"%s" hisse'%pazar.ad(t),10)[:6]
+                try: return t,G(sorgu(t),12)[:6]
                 except Exception: return t,[]
-            lim=dt.datetime.utcnow().timestamp()-4*86400
-            with ThreadPoolExecutor(8) as ex_:
-                for t,L in ex_.map(hb1,hedef):
-                    if not L: continue
-                    try:
-                        fn=f'{OUT}/t/{t}.json'; j=json.load(open(fn)); j['news']=L; json.dump(j,open(fn,'w'),ensure_ascii=False,separators=(',',':'))
-                    except Exception: pass
-                    NEWS['stocks']+=[dict(t=t,**x) for x in L[:2] if (x.get('ts') or 0)>lim]
+            lim=dt.datetime.utcnow().timestamp()-7*86400
+            with ThreadPoolExecutor(8) as ex_: GN=dict(ex_.map(hb1,hedef))
+            for t in [x for x in ordr if x in RW and x not in ENDEKSLER]:
+                K_=KAPB.get(pazar.ad(t),[]); L=GN.get(t,[])
+                if not K_ and not L: continue
+                L=sorted(K_+L,key=lambda x:-(x.get('ts') or 0))[:8]      # KAP + haber, yeniden eskiye
+                try:
+                    fn=f'{OUT}/t/{t}.json'; j=json.load(open(fn)); j['news']=L; json.dump(j,open(fn,'w'),ensure_ascii=False,separators=(',',':'))
+                except Exception: pass
+                NEWS['stocks']+=[dict(t=t,**x) for x in (K_[:1]+GN.get(t,[])[:2]) if (x.get('ts') or 0)>lim]
+            print('  BIST haber: KAP',sum(1 for t in RW if KAPB.get(pazar.ad(t))),'hisse · Google',sum(1 for v in GN.values() if v),'hisse')
             NEWS['stocks']=sorted(NEWS['stocks'],key=lambda x:-x['ts'])[:120]
         except Exception as ex: print('  haber alınamadı:',type(ex).__name__,ex)
-    # ---- uzun vade alım listesi (yalnızca BIST; temel veri gerekir) — ABD listesiyle aynı kurallar, ayrı kayıt dosyası ----
+    if PZ=='kripto' and time.time()<SON-40:      # kripto haberleri: güvenilir yayıncılar + scam süzgeci (kripto_haber.py)
+        try:
+            import kripto_haber as KH
+            sira=[s['t'] for d in TR.values() for k in ('long','risk') for s in d[k]]+[t for t in ordr if t in RW and t not in ENDEKSLER and HAC(D[t])>=LIKIT]
+            sira=list(dict.fromkeys(sira)); lim=dt.datetime.utcnow().timestamp()-7*86400
+            NEWS['market'],KC=KH.topla(sira,ADLAR,pazar.ad,SON,int(os.environ.get('KRIPTO_HABER_N','40')))
+            for t,L in KC.items():
+                try:
+                    fn=f'{OUT}/t/{t}.json'; j=json.load(open(fn)); j['news']=L; json.dump(j,open(fn,'w'),ensure_ascii=False,separators=(',',':'))
+                except Exception: pass
+                NEWS['stocks']+=[dict(t=t,**x) for x in L[:2] if (x.get('ts') or 0)>lim]
+            NEWS['stocks']=sorted(NEWS['stocks'],key=lambda x:-x['ts'])[:120]
+            print('  kripto haber: piyasa',len(NEWS['market']),'· coin',len(KC))
+        except Exception as ex: print('  kripto haberi alınamadı:',type(ex).__name__,ex)
+    # ---- uzun vade alım listesi (yalnızca BIST): kalite skoru, kademe şartı yok (longterm_bist.py; 17 yıllık sınama, 13 Ara 2026) ----
     LTM=dict(members=[],log=[],last_eval='')
     if PZ=='bist':
         try:
-            import longterm
-            longterm.P=os.path.join(HERE,'longterm_bist.json'); Rl={}
+            import longterm_bist as LB
+            LB.P=os.path.join(HERE,'longterm_bist.json'); Rl={}; FY={}
             for t,r in RW.items():
                 if t in ENDEKSLER or r.get('close') is None or HAC(D[t])<LIKIT: continue
                 c=D[t].Close; c=c[c.index<CUT]; q=r.get('pattern')
-                Rl[t]=dict(src='tarama',price=float(r['close']),fs=r.get('fs'),fd=dict(yoy=r.get('yoy')),s200=float(c.iloc[-200:].mean()) if len(c)>=200 else float('nan'),pats=[q] if q else [],
+                Rl[t]=dict(price=float(r['close']),fs=r.get('fs'),s200=float(c.iloc[-200:].mean()) if len(c)>=200 else float('nan'),pats=[q] if q else [],
                            buys=[tuple(x) for x in (r.get('buys') or [])],sells=[tuple(x) for x in (r.get('sells') or [])],cls=r.get('cls'),tscore=r.get('tscore') or 0,stop=r.get('stop') or 0,pattern=q)
-            LT=longterm.update(Rl,{},today=CUT,force=os.environ.get('LT_FORCE')=='1'); mem=[]
+                try:
+                    f=json.load(open(os.path.join(HERE,'fundcache_bist',t+'.json')))
+                    if f.get('Y'): FY[t]=f['Y'][0]
+                except Exception: pass
+            LT,KAL=LB.update(Rl,FY,today=CUT,force=os.environ.get('LT_FORCE')=='1',ADLAR=ADLAR); mem=[]
             for t,m in LT['members'].items():
                 r=RW.get(t)
                 if not r: continue
-                mem.append(dict(t=t,src='piyasa',cls=r.get('cls'),close=r['close'],added=m['added'],price_add=m['price_add'],zones=m['zones'],targets=m['targets'],stop=m['stop'],why=m['why'],fs=r.get('fs'),tscore=r.get('tscore'),
+                mem.append(dict(t=t,src='piyasa',cls=r.get('cls'),close=r['close'],added=m['added'],price_add=m['price_add'],zones=m['zones'],targets=m['targets'],stop=m['stop'],why=m['why'],fs=r.get('fs'),kal=(KAL.get(t) or (m.get('kal'),))[0],tscore=r.get('tscore'),
                                 mtf=r.get('mtf'),yoy=r.get('yoy'),om=None,gm=None,pe=None,ps=None,pfcf=None,mcap=r.get('mcap'),fpe=None,pt=None,cons=None,n=None,fsrc='Yahoo'))
-            mem.sort(key=lambda x:-(x['fs'] or 0)); LTM=dict(members=mem,log=LT['log'][:40],last_eval=LT['last_eval'])
+            mem.sort(key=lambda x:-(x['kal'] or 0)); LTM=dict(members=mem,log=LT['log'][:40],last_eval=LT['last_eval'],kural='kalite')
+            print('  BIST uzun vade (kalite):',len(mem),'hisse · kalite hesaplanan',len(KAL))
         except Exception as ex: print('  uzun vade listesi yazılamadı:',type(ex).__name__,ex)
     regime=None; macro=[]
     if en is not None:
@@ -297,7 +359,7 @@ if __name__=='__main__':
             except Exception: pass
         RISKL=sorted(RISKL,key=lambda r:-(r.get('yoy') or 0))[:12]
     summ=dict(mkt=dict(id=PZ,ad=P['ad'],endeks=P['endeks'],endeks_ad=P['endeks_ad'],para=P['para']),takip=TAKIP,appver=None,trade_test=dict(pencere=P['test']) if P.get('test') else None,yon=None,yon2=YON2,gurus=None,claude_pf=None,news=NEWS,
-              built=built,close_date=str(max(d.index[-1] for d in D.values()).date()),regime=regime,macro=macro,rows=liste,trades=TR,longterm=LTM,risk=RISKL,swing=REJ or None,bmom=BMOM)
+              built=built,close_date=str(max(d.index[-1] for d in D.values()).date()),regime=regime,macro=macro,rows=liste,trades=TR,longterm=LTM,risk=RISKL,swing=REJ or None,bmom=BMOM,ktrend=KTR)
     json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
     json.dump(dict(built=built,n=len(rows),not_='',list=clean([[r['t'],r['name'],r['close'],r.get('chg1'),r.get('cls'),r.get('sector',''),2] for r in rows])),open(f'{OUT}/all.json','w'),ensure_ascii=False,separators=(',',':'))
     json.dump(sorted(RW),open(os.path.join(HERE,f'{PZ}_syms.json'),'w'))

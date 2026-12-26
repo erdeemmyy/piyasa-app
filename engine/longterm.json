@@ -1,665 +1,1093 @@
 {
  "members": {
-  "ASND": {
-   "added": "2026-12-08",
-   "price_add": 279.4700012207031,
+  "ET": {
+   "added": "2026-12-15",
+   "price_add": 18.729999542236328,
    "zones": [
     [
-     272.47,
-     "önceki dip"
+     18.41,
+     "yükselen TL (4 temas) + destek (4 temas) + Fib %50"
     ],
     [
-     258.55,
-     "önceki dip"
+     17.5,
+     "destek (2 temas) + Fib %61,8 + destek (2 temas)"
     ],
     [
-     244.25,
-     "SMA50 + destek (6 temas) + Fib %38,2 + SMA200 + önceki dip"
+     15.95,
+     "önceki dip"
     ]
    ],
    "targets": [
-    337.6
+    19.59,
+    19.95,
+    20.44
    ],
-   "stop": 236.63,
-   "fs_add": 90,
-   "score": 87.1,
-   "why": "temel skor 90, sınıf SWING LONG, fiyat alım kademesinde"
+   "stop": 15.57,
+   "fs_add": 80,
+   "fs2_add": 90.2,
+   "score": 68.0,
+   "why": "temel skor v2 90 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "grup": [
+    "G3"
+   ],
+   "neden": "Değerinin altında, temeli sağlam: son 4 çeyrek gelir büyümesi %56, net marj %4, serbest nakit marjı %5, net borç, Fiyat/Satış oranı evrenin en ucuz %3 diliminde, son 2 yılda piyasa düşerken endeksin %24'i kadar düştü, temel skor v2 90. Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70'inde artıdaydı.",
+   "neden_en": "Undervalued, solid fundamentals: trailing 4-quarter revenue growth 56%, net margin 4%, free cash flow margin 5%, net debt, price/sales in the cheapest 3% of the universe, in the last 2 years fell 24% as much as the index on down days, fundamental score v2 90. Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.",
+   "aciklama": "Energy Transfer LP, bağlı ortaklıklarıyla birlikte Amerika Birleşik Devletleri'nde enerji ile ilgili hizmetler sunmaktadır. Eyaletler Arası Taşıma ve Depolama yoluyla faaliyet göstermektedir; Eyaletler Arası Taşıma ve Depolama; Orta akış; Doğal Gaz Sıvı (NGL) ve Rafine Edilmiş Ürün Taşıma ve Hizmetleri; Ham Petrol Taşımacılığı ve Hizmetleri; Sunoco LP'ye yatırım; ABD Sıkıştırma Ortaklarına Yatırım, LP (USAC); ve Diğer Tüm segmentler.",
+   "aciklama_en": "Energy Transfer LP, together with its subsidiaries, provides energy-related services in the United States. It operates through Intrastate Transportation and Storage; Interstate Transportation and Storage; Midstream; Natural Gas Liquid (NGL) and Refined Products Transportation and Services; Crude Oil Transportation and Services; Investment in Sunoco LP; Investment in USA Compression Partners, LP (USAC); and All Other segments.",
+   "dusus": null,
+   "dusus_en": null
   },
-  "ABNB": {
-   "added": "2026-12-08",
-   "price_add": 184.17999267578125,
+  "HPE": {
+   "added": "2026-12-15",
+   "price_add": 41.45000076293945,
    "zones": [
     [
-     179.6,
+     40.24,
+     "destek (2 temas) + Fib %61,8"
+    ],
+    [
+     36.91,
+     "önceki dip"
+    ]
+   ],
+   "targets": [
+    47.2,
+    51.8,
+    66.3,
+    73.29
+   ],
+   "stop": 33.57,
+   "fs_add": 85,
+   "fs2_add": 83.3,
+   "score": 63.0,
+   "why": "temel skor v2 83 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "grup": [
+    "G3"
+   ],
+   "neden": "Değerinin altında, temeli sağlam: son 4 çeyrek gelir büyümesi %36, net marj %9, serbest nakit marjı %8, net borç, Fiyat/Satış oranı evrenin en ucuz %14 diliminde, son 2 yılda piyasa düşerken endeksin %183'i kadar düştü, temel skor v2 82. Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70'inde artıdaydı.",
+   "neden_en": "Undervalued, solid fundamentals: trailing 4-quarter revenue growth 36%, net margin 9%, free cash flow margin 8%, net debt, price/sales in the cheapest 14% of the universe, in the last 2 years fell 183% as much as the index on down days, fundamental score v2 82. Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.",
+   "aciklama": "Hewlett Packard Enterprise Company, yan kuruluşlarıyla birlikte Amerika Birleşik Devletleri, Amerika Kıtası, Avrupa, Orta Doğu, Afrika, Asya Pasifik, Japonya ve uluslararası alanda akıllı çözümler geliştirmektedir. Beş segmentte faaliyet göstermektedir: Sunucu, Hibrit Bulut, Ağ İletişimi, Finansal Hizmetler ve Kurumsal Yatırımlar ve Diğer.",
+   "aciklama_en": "Hewlett Packard Enterprise Company, together with its subsidiaries, develops intelligent solutions in the United States, the Americas, Europe, the Middle East, Africa, the Asia Pacific, Japan, and internationally. It operates in five segments: Server, Hybrid Cloud, Networking, Financial Services, and Corporate Investments and Other.",
+   "dusus": "25.11 civarında 2 günde −%15 düştü (bilanço dönemi). Son çeyrek gelir büyümesi %50. Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).",
+   "dusus_en": "Fell 15% in 2 days around 25 Nov (earnings season). Latest-quarter revenue growth 50%. Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months)."
+  },
+  "CVX": {
+   "added": "2026-12-15",
+   "price_add": 196.8800048828125,
+   "zones": [
+    [
+     195.72,
+     "yükselen TL (3 temas) + SMA200 + destek (5 temas)"
+    ],
+    [
+     188.71,
+     "destek (3 temas) + Fib %50"
+    ],
+    [
+     183.17,
+     "destek (2 temas)"
+    ]
+   ],
+   "targets": [
+    207.41,
+    216.12
+   ],
+   "stop": 178.56,
+   "fs_add": 69,
+   "fs2_add": 77.3,
+   "score": 60.7,
+   "why": "temel skor v2 77 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "grup": [
+    "G1",
+    "G3"
+   ],
+   "neden": "Sağlam, düşüşte az düşen · Değerinin altında, temeli sağlam: son 4 çeyrek gelir büyümesi %21, net marj %12, serbest nakit marjı %15, net borç, Fiyat/Satış oranı evrenin en ucuz %18 diliminde, son 2 yılda piyasa düşerken endeksin −%28'i kadar düştü, temel skor v2 76. Geçmişte bu gruptaki hisseler 2018, 2020, 2022 ve 2025 düşüşlerinin dördünde de endeksten az düştü; sonraki toparlanmada geride kalabilir. Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70'inde artıdaydı.",
+   "neden_en": "Resilient, falls less in sell-offs · Undervalued, solid fundamentals: trailing 4-quarter revenue growth 21%, net margin 12%, free cash flow margin 15%, net debt, price/sales in the cheapest 18% of the universe, in the last 2 years fell -28% as much as the index on down days, fundamental score v2 76. Historically, stocks in this group fell less than the index in all four sell-offs (2018, 2020, 2022, 2025); they may lag in the recovery. Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.",
+   "aciklama": "Chevron Corporation, bağlı ortaklıkları aracılığıyla entegre enerji ve kimyasal operasyonları yürütmektedir. Upstream ve Downstream segmentleri aracılığıyla çalışır.",
+   "aciklama_en": "Chevron Corporation, through its subsidiaries, engages in the integrated energy and chemicals operations. It operates through Upstream and Downstream segments.",
+   "dusus": null,
+   "dusus_en": null
+  },
+  "EOG": {
+   "added": "2026-12-16",
+   "price_add": 138.49000549316406,
+   "zones": [
+    [
+     138.11,
+     "yükselen TL (3 temas) + destek (3 temas)"
+    ],
+    [
+     131.59,
+     "Fib %50 + destek (3 temas)"
+    ],
+    [
+     123.91,
+     "destek (2 temas) + Fib %61,8 + önceki dip"
+    ]
+   ],
+   "targets": [
+    142.65,
+    148.14,
+    152.41
+   ],
+   "stop": 119.94,
+   "fs_add": 95,
+   "fs2_add": 75.7,
+   "score": null,
+   "why": "sağlam hisse: kârlı, büyüyen, makul fiyatlı ve son 2 yılda piyasa düşerken az düştü",
+   "grup": [
+    "G1",
+    "G3"
+   ],
+   "neden": "Sağlam, düşüşte az düşen · Değerinin altında, temeli sağlam: son 4 çeyrek gelir büyümesi %32, net marj %28, serbest nakit marjı %25, net borç, Fiyat/Satış oranı evrenin en ucuz %28 diliminde, son 2 yılda piyasa düşerken endeksin −%21'i kadar düştü, temel skor v2 74. Geçmişte bu gruptaki hisseler 2018, 2020, 2022 ve 2025 düşüşlerinin dördünde de endeksten az düştü; sonraki toparlanmada geride kalabilir. Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70'inde artıdaydı.",
+   "neden_en": "Resilient, falls less in sell-offs · Undervalued, solid fundamentals: trailing 4-quarter revenue growth 32%, net margin 28%, free cash flow margin 25%, net debt, price/sales in the cheapest 28% of the universe, in the last 2 years fell -21% as much as the index on down days, fundamental score v2 74. Historically, stocks in this group fell less than the index in all four sell-offs (2018, 2020, 2022, 2025); they may lag in the recovery. Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.",
+   "aciklama": "EOG Resources, Inc., bağlı ortaklıklarıyla birlikte, Amerika Birleşik Devletleri, Trinidad ve Tobago Cumhuriyeti'ndeki ve uluslararası üretim havzalarında ham petrol, doğal gaz sıvıları ve doğal gaz araştırır, geliştirir, üretir ve pazarlar. Şirket ayrıca ham petrol ve kondensat ile toplama, işleme ve pazarlama hizmetleri de sunmaktadır.",
+   "aciklama_en": "EOG Resources, Inc., together with its subsidiaries, explores for, develops, produces, and markets crude oil, natural gas liquids, and natural gas in producing basins in the United States, the Republic of Trinidad and Tobago, and internationally. The company also offers crude oil and condensate, and gathering, processing and marketing.",
+   "dusus": null,
+   "dusus_en": null
+  },
+  "AR": {
+   "added": "2026-12-16",
+   "price_add": 33.119998931884766,
+   "zones": [
+    [
+     33.06,
+     "yükselen TL (5 temas)"
+    ],
+    [
+     30.72,
+     "önceki dip + önceki dip"
+    ],
+    [
+     29.1,
+     "önceki dip"
+    ]
+   ],
+   "targets": [
+    34.83,
+    37.63,
+    39.25
+   ],
+   "stop": 27.79,
+   "fs_add": 89,
+   "fs2_add": 74.1,
+   "score": null,
+   "why": "sağlam hisse: kârlı, büyüyen, makul fiyatlı ve son 2 yılda piyasa düşerken az düştü",
+   "grup": [
+    "G1",
+    "G3"
+   ],
+   "neden": "Sağlam, düşüşte az düşen · Değerinin altında, temeli sağlam: son 4 çeyrek gelir büyümesi %29, net marj %22, serbest nakit marjı %29, net borç, Fiyat/Satış oranı evrenin en ucuz %15 diliminde, son 2 yılda piyasa düşerken endeksin %16'i kadar düştü, temel skor v2 73. Geçmişte bu gruptaki hisseler 2018, 2020, 2022 ve 2025 düşüşlerinin dördünde de endeksten az düştü; sonraki toparlanmada geride kalabilir. Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70'inde artıdaydı.",
+   "neden_en": "Resilient, falls less in sell-offs · Undervalued, solid fundamentals: trailing 4-quarter revenue growth 29%, net margin 22%, free cash flow margin 29%, net debt, price/sales in the cheapest 15% of the universe, in the last 2 years fell 16% as much as the index on down days, fundamental score v2 73. Historically, stocks in this group fell less than the index in all four sell-offs (2018, 2020, 2022, 2025); they may lag in the recovery. Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.",
+   "aciklama": "Bağımsız bir petrol ve doğal gaz şirketi olan Antero Resources Corporation, Amerika Birleşik Devletleri'nde doğal gaz, doğal gaz sıvıları (NGL'ler) ve petrol mülklerinin geliştirilmesi, üretimi, araştırılması ve satın alınmasıyla ilgilenmektedir. Üç bölümde faaliyet göstermektedir: Arama ve Üretim; Pazarlama; ve Antero Midstream'de Özsermaye Yöntemi Yatırımı.",
+   "aciklama_en": "Antero Resources Corporation, an independent oil and natural gas company, engages in the development, production, exploration, and acquisition of natural gas, natural gas liquids (NGLs), and oil properties in the United States. It operates in three segments: Exploration and Production; Marketing; and Equity Method Investment in Antero Midstream.",
+   "dusus": null,
+   "dusus_en": null
+  },
+  "ACAD": {
+   "added": "2026-12-16",
+   "price_add": 19.0,
+   "zones": [
+    [
+     18.39,
+     "önceki dip"
+    ],
+    [
+     17.05,
+     "önceki dip"
+    ],
+    [
+     15.86,
+     "önceki dip"
+    ]
+   ],
+   "targets": [
+    20.09,
+    21.73
+   ],
+   "stop": 15.04,
+   "fs_add": 84,
+   "fs2_add": 70.9,
+   "score": null,
+   "why": "sağlam hisse: kârlı, büyüyen, makul fiyatlı ve son 2 yılda piyasa düşerken az düştü",
+   "grup": [
+    "G1",
+    "G3"
+   ],
+   "neden": "Sağlam, düşüşte az düşen · Değerinin altında, temeli sağlam: son 4 çeyrek gelir büyümesi %15, net marj %30, serbest nakit marjı %7, net nakit, Fiyat/Satış oranı evrenin en ucuz %29 diliminde, son 2 yılda piyasa düşerken endeksin %78'i kadar düştü, temel skor v2 71. Geçmişte bu gruptaki hisseler 2018, 2020, 2022 ve 2025 düşüşlerinin dördünde de endeksten az düştü; sonraki toparlanmada geride kalabilir. Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70'inde artıdaydı.",
+   "neden_en": "Resilient, falls less in sell-offs · Undervalued, solid fundamentals: trailing 4-quarter revenue growth 15%, net margin 30%, free cash flow margin 7%, net cash, price/sales in the cheapest 29% of the universe, in the last 2 years fell 78% as much as the index on down days, fundamental score v2 71. Historically, stocks in this group fell less than the index in all four sell-offs (2018, 2020, 2022, 2025); they may lag in the recovery. Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.",
+   "dusus": null,
+   "dusus_en": null,
+   "aciklama": "Acadia Pharmaceuticals: beyin ve sinir sistemi hastalıkları için ilaçlar; Parkinson psikozu ilacı Nuplazid ve Rett sendromu ilacı Daybue.",
+   "aciklama_en": "Acadia Pharmaceuticals: drugs for brain and nervous system disorders; Nuplazid for Parkinson's psychosis and Daybue for Rett syndrome."
+  },
+  "TEM": {
+   "added": "2026-12-16",
+   "price_add": 54.81999969482422,
+   "zones": [
+    [
+     51.41,
+     "yükselen TL (3 temas) + önceki dip + destek (2 temas)"
+    ],
+    [
+     41.71,
+     "destek (3 temas)"
+    ]
+   ],
+   "targets": [
+    58.02,
+    66.18,
+    72.96,
+    89.56
+   ],
+   "stop": 36.75,
+   "fs_add": 49,
+   "fs2_add": 81.2,
+   "score": null,
+   "why": "ucuz yenilikçi: yenilikçi sektörde, satışlarına göre ucuz ve son çeyrekte hızlı büyüyor",
+   "grup": [
+    "G4"
+   ],
+   "neden": "Ucuz yenilikçi: son 4 çeyrek gelir büyümesi %37, son çeyrek büyümesi %23, net marj −%13, serbest nakit marjı −%9, net nakit, Fiyat/Satış oranı evrenin en ucuz %1 diliminde, son 2 yılda piyasa düşerken endeksin %294'i kadar düştü, temel skor v2 80. Yenilikçi sektörde (biyoteknoloji, robotik, uzay, yapay zekâ, enerji) fiyatı satışlarına göre ucuz ve son çeyrekte hızlı büyüyen hisse. Geçmişte (2011–2026) bu hisseler sonraki 12 ayda evren medyanını ortalama 5,7 puan geçti (ayların %62'si); her yükselen hisse SanDisk gibi olmaz.",
+   "neden_en": "Cheap innovator: trailing 4-quarter revenue growth 37%, latest-quarter growth 23%, net margin -13%, free cash flow margin -9%, net cash, price/sales in the cheapest 1% of the universe, in the last 2 years fell 294% as much as the index on down days, fundamental score v2 80. An innovative-sector stock (biotech, robotics, space, AI, energy) that is cheap relative to sales and growing fast in the latest quarter. Historically (2011–2026) these beat the universe median by 5.7 points on average over 12 months (62% of months); not every one will rise like SanDisk.",
+   "aciklama": "Tempus AI: kanser genetik testleri ve bu testlerden oluşan dev klinik veri tabanını ilaç şirketlerine lisanslayan yapay zekâ platformu.",
+   "aciklama_en": "Tempus AI, Inc. operates as a healthcare technology company in the United States.",
+   "dusus": "20.11 civarında 2 günde −%15 düştü (bilanço dönemi). Son çeyrek gelir büyümesi %23. Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).",
+   "dusus_en": "Fell 15% in 2 days around 20 Nov (earnings season). Latest-quarter revenue growth 23%. Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months)."
+  },
+  "KTOS": {
+   "added": "2026-12-16",
+   "price_add": 32.59000015258789,
+   "zones": [
+    [
+     31.57,
+     "önceki dip"
+    ],
+    [
+     26.6,
+     "önceki dip"
+    ]
+   ],
+   "targets": [
+    33.58,
+    36.12,
+    38.13,
+    73.69
+   ],
+   "stop": 24.82,
+   "fs_add": 49,
+   "fs2_add": 69.9,
+   "score": null,
+   "why": "ucuz yenilikçi: yenilikçi sektörde, satışlarına göre ucuz ve son çeyrekte hızlı büyüyor",
+   "grup": [
+    "G4"
+   ],
+   "neden": "Ucuz yenilikçi: son 4 çeyrek gelir büyümesi %28, son çeyrek büyümesi %36, net marj %1, serbest nakit marjı −%7, net nakit, Fiyat/Satış oranı evrenin en ucuz %41 diliminde, son 2 yılda piyasa düşerken endeksin %166'i kadar düştü, temel skor v2 69. Yenilikçi sektörde (biyoteknoloji, robotik, uzay, yapay zekâ, enerji) fiyatı satışlarına göre ucuz ve son çeyrekte hızlı büyüyen hisse. Geçmişte (2011–2026) bu hisseler sonraki 12 ayda evren medyanını ortalama 5,7 puan geçti (ayların %62'si); her yükselen hisse SanDisk gibi olmaz.",
+   "neden_en": "Cheap innovator: trailing 4-quarter revenue growth 28%, latest-quarter growth 36%, net margin 1%, free cash flow margin -7%, net cash, price/sales in the cheapest 41% of the universe, in the last 2 years fell 166% as much as the index on down days, fundamental score v2 69. An innovative-sector stock (biotech, robotics, space, AI, energy) that is cheap relative to sales and growing fast in the latest quarter. Historically (2011–2026) these beat the universe median by 5.7 points on average over 12 months (62% of months); not every one will rise like SanDisk.",
+   "aciklama": "Kratos: insansız savaş uçağı (Valkyrie), hedef dronlar, hipersonik test sistemleri ve uydu haberleşme donanımı.",
+   "aciklama_en": "Kratos Defense & Security Solutions, Inc., a technology company, provides technology, hardware, products, system, and software for the defense, national security, and commercial markets in the United States, other North America, the Asia Pacific, the Middle East, Europe, and Internationally. The company operates through Kratos Government Solutions and Unmanned Systems segments.",
+   "dusus": "20.11 civarında 2 günde −%11 düştü (bilanço dönemi). Son çeyrek gelir büyümesi %36. Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).",
+   "dusus_en": "Fell 11% in 2 days around 20 Nov (earnings season). Latest-quarter revenue growth 36%. Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months)."
+  },
+  "LUNR": {
+   "added": "2026-12-16",
+   "price_add": 9.069999694824219,
+   "zones": [
+    [
+     8.01,
+     "destek (3 temas)"
+    ]
+   ],
+   "targets": [
+    11.17,
+    13.4,
+    14.87
+   ],
+   "stop": 7.07,
+   "fs_add": 55,
+   "fs2_add": 87.7,
+   "score": null,
+   "why": "ucuz yenilikçi: yenilikçi sektörde, satışlarına göre ucuz ve son çeyrekte hızlı büyüyor",
+   "grup": [
+    "G4"
+   ],
+   "neden": "Ucuz yenilikçi: son 4 çeyrek gelir büyümesi %220, son çeyrek büyümesi %428, net marj −%18, serbest nakit marjı −%19, net nakit, Fiyat/Satış oranı evrenin en ucuz %27 diliminde, son 2 yılda piyasa düşerken endeksin %367'i kadar düştü, temel skor v2 86. Yenilikçi sektörde (biyoteknoloji, robotik, uzay, yapay zekâ, enerji) fiyatı satışlarına göre ucuz ve son çeyrekte hızlı büyüyen hisse. Geçmişte (2011–2026) bu hisseler sonraki 12 ayda evren medyanını ortalama 5,7 puan geçti (ayların %62'si); her yükselen hisse SanDisk gibi olmaz.",
+   "neden_en": "Cheap innovator: trailing 4-quarter revenue growth 220%, latest-quarter growth 428%, net margin -18%, free cash flow margin -19%, net cash, price/sales in the cheapest 27% of the universe, in the last 2 years fell 367% as much as the index on down days, fundamental score v2 86. An innovative-sector stock (biotech, robotics, space, AI, energy) that is cheap relative to sales and growing fast in the latest quarter. Historically (2011–2026) these beat the universe median by 5.7 points on average over 12 months (62% of months); not every one will rise like SanDisk.",
+   "aciklama": "Intuitive Machines, Inc., Amerika Birleşik Devletleri'nde bir uzay altyapısı ve hizmetleri şirketi olarak faaliyet göstermektedir.",
+   "aciklama_en": "Intuitive Machines, Inc. operates as a space infrastructure and services company in the United States.",
+   "dusus": "17.11 civarında 2 günde −%15 düştü (bilanço dönemi). Son çeyrek gelir büyümesi %428. Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).",
+   "dusus_en": "Fell 15% in 2 days around 17 Nov (earnings season). Latest-quarter revenue growth 428%. Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months)."
+  },
+  "GEV": {
+   "added": "2026-12-16",
+   "price_add": 703.5800170898438,
+   "zones": [
+    [
+     672.13,
+     "destek (3 temas)"
+    ],
+    [
+     619.04,
      "destek (2 temas)"
     ],
     [
-     166.86,
-     "SMA50 + yükselen TL (4 temas) + Fib %38,2 + destek (3 temas)"
+     530.15,
+     "destek (2 temas)"
+    ]
+   ],
+   "targets": [
+    729.22,
+    818.25,
+    880.7,
+    1126.8
+   ],
+   "stop": 484.29,
+   "fs_add": 89,
+   "fs2_add": 61.4,
+   "score": null,
+   "why": "ucuz yenilikçi: yenilikçi sektörde, satışlarına göre ucuz ve son çeyrekte hızlı büyüyor",
+   "grup": [
+    "G4"
+   ],
+   "neden": "Ucuz yenilikçi: son 4 çeyrek gelir büyümesi %17, son çeyrek büyümesi %27, net marj %24, serbest nakit marjı %39, net nakit, Fiyat/Satış oranı evrenin en ucuz %50 diliminde, son 2 yılda piyasa düşerken endeksin %193'i kadar düştü, temel skor v2 58. Yenilikçi sektörde (biyoteknoloji, robotik, uzay, yapay zekâ, enerji) fiyatı satışlarına göre ucuz ve son çeyrekte hızlı büyüyen hisse. Geçmişte (2011–2026) bu hisseler sonraki 12 ayda evren medyanını ortalama 5,7 puan geçti (ayların %62'si); her yükselen hisse SanDisk gibi olmaz.",
+   "neden_en": "Cheap innovator: trailing 4-quarter revenue growth 17%, latest-quarter growth 27%, net margin 24%, free cash flow margin 39%, net cash, price/sales in the cheapest 50% of the universe, in the last 2 years fell 193% as much as the index on down days, fundamental score v2 58. An innovative-sector stock (biotech, robotics, space, AI, energy) that is cheap relative to sales and growing fast in the latest quarter. Historically (2011–2026) these beat the universe median by 5.7 points on average over 12 months (62% of months); not every one will rise like SanDisk.",
+   "aciklama": "GE Vernova: gaz türbinleri, şebeke ekipmanı ve rüzgâr türbinleri.",
+   "aciklama_en": "GE Vernova Inc., an energy company, engages in the provision of various products and services that generate, transfer, orchestrate, convert, and store electricity in the United States, Europe, Asia, the Middle East, and Africa. The company operates through three segments: Power, Wind, and Electrification.",
+   "dusus": "07.12 civarında 2 günde −%13 düştü (bilanço dönemi). Son çeyrek gelir büyümesi %27. Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).",
+   "dusus_en": "Fell 13% in 2 days around 07 Dec (earnings season). Latest-quarter revenue growth 27%. Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months)."
+  },
+  "RKLB": {
+   "added": "2026-12-16",
+   "price_add": 56.91999816894531,
+   "zones": [
+    [
+     50.97,
+     "önceki dip + önceki dip"
     ],
     [
-     154.44,
+     44.66,
+     "önceki dip + destek (2 temas)"
+    ]
+   ],
+   "targets": [
+    59.37,
+    66.42,
+    75.23,
+    93.1
+   ],
+   "stop": 40.4,
+   "fs_add": 40,
+   "fs2_add": 46.9,
+   "score": null,
+   "why": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "grup": [
+    "G2"
+   ],
+   "neden": "Geleceğe dönük seçim: SpaceX’ten sonraki ikinci ciddi fırlatma şirketi. Q2 2026 geliri %62 arttı, sipariş defteri %137 artışla 2,36 milyar $ (rekor), kasada ~2,1 milyar $. Tahmin: Neutron roketinin uçması ve orta sınıf fırlatma pazarına girmesi olasılığı %70. Olursa 3–5 yılda fiyat ~3 kat, olmazsa ~%50 düşüş; beklenen ~2,2 kat. Başlıca risk: Neutron defalarca ertelendi (2026 1. çeyrek → 2027); ilk uçuş başarısız olabilir. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
+   "neden_en": "Forward-looking pick: It is the second serious launch company after SpaceX. Q2 2026 revenue up 62%, order book up 137% to $2.36B (record), ~$2.1B in cash. Estimate: probability of the Neutron rocket flying and entering the medium-lift launch market: 70%. If it happens, price ~3x in 3–5 years; if not, ~50% drop; expected ~2.2x. Main risk: Neutron has been repeatedly delayed (Q1 2026 → 2027); first flight may fail. Based on a forward-looking thesis, not a backtest. If the thesis works the return can be very high; if not, the stock can fall by more than half.",
+   "aciklama": "Rocket Lab: küçük uydu fırlatma (Electron) ve uydu/bileşen üretimi; orta sınıf Neutron roketini geliştiriyor.",
+   "aciklama_en": "Rocket Lab Corporation, a space company, provides launch services and space systems solutions in the United States, Canada, Japan, and internationally. The company operates through launch services and space systems segments.",
+   "dusus": "20.11 civarında 2 günde −%14 düştü (bilanço dönemi). Son çeyrek gelir büyümesi %73. Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).",
+   "dusus_en": "Fell 14% in 2 days around 20 Nov (earnings season). Latest-quarter revenue growth 73%. Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months)."
+  },
+  "ASTS": {
+   "added": "2026-12-16",
+   "price_add": 23.43000030517578,
+   "zones": [
+    [
+     22.64,
+     "destek (2 temas)"
+    ]
+   ],
+   "targets": [
+    27.58,
+    31.35,
+    37.15
+   ],
+   "stop": 19.79,
+   "fs_add": 40,
+   "fs2_add": 49.8,
+   "score": null,
+   "why": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "grup": [
+    "G2"
+   ],
+   "neden": "Geleceğe dönük seçim: Kapsama alanı olmayan yerde telefonu uyduya bağlayan ağ. Q3 2026 geliri 42,3 M$, 2026 hedefi 150–200 M$; kasada 3,2 milyar $+. Tahmin: uydudan doğrudan telefona ağın kurulup operatör gelirine dönmesi olasılığı %50. Olursa 3–5 yılda fiyat ~4 kat, olmazsa ~%75 düşüş; beklenen ~2,1 kat. Başlıca risk: Fırlatma takvimi SpaceX ve Blue Origin’e bağlı; daha önce defalarca kaydı. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
+   "neden_en": "Forward-looking pick: The network that connects the phone to the satellite in places where there is no coverage. Q3 2026 revenue $42.3M, 2026 target $150–200M; $3.2 billion+ in the coffers. Estimate: probability of its direct-to-phone satellite network being built and turning into carrier revenue: 50%. If it happens, price ~4x in 3–5 years; if not, ~75% drop; expected ~2.1x. Main risk: The launch schedule depends on SpaceX and Blue Origin; recorded many times before. Based on a forward-looking thesis, not a backtest. If the thesis works the return can be very high; if not, the stock can fall by more than half.",
+   "aciklama": "AST SpaceMobile: sıradan cep telefonlarına doğrudan uydudan geniş bant bağlantı (AT&T, Rakuten vb. operatör ortaklarıyla).",
+   "aciklama_en": "AST SpaceMobile, Inc., together with its subsidiaries, designs and develops the constellation of BlueBird satellites in the United States. The company provides a cellular broadband network in space to be accessible directly by smartphones for commercial use and other applications, as well as for government use.",
+   "dusus": "16.11 civarında 2 günde −%17 düştü (bilanço dönemi). Son çeyrek gelir büyümesi %187. Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).",
+   "dusus_en": "Fell 17% in 2 days around 16 Nov (earnings season). Latest-quarter revenue growth 187%. Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months)."
+  },
+  "OUST": {
+   "added": "2026-12-16",
+   "price_add": 25.729999542236328,
+   "zones": [
+    [
+     25.32,
+     "destek (2 temas)"
+    ],
+    [
+     22.25,
+     "önceki dip"
+    ],
+    [
+     17.68,
+     "önceki dip + destek (2 temas)"
+    ]
+   ],
+   "targets": [
+    27.58,
+    34.06,
+    50.83
+   ],
+   "stop": 14.91,
+   "fs_add": 50,
+   "fs2_add": 58.6,
+   "score": null,
+   "why": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "grup": [
+    "G2"
+   ],
+   "neden": "Geleceğe dönük seçim: Fiziksel yapay zekânın “gözleri”: robot hangi markadan olursa olsun sensöre ihtiyaç duyuyor. Q3 2026 geliri 59,3 M$ (+%50), rekor 27 binden fazla sensör sevkiyatı (Stereolabs kamera alımıyla), düzeltilmiş FAVÖK zararı 8,4 M$’dan 3,4 M$’a indi, kasada 421 M$ (borç yükü yok). Tahmin: robot ve otomasyonda sensör standardı olup kâra geçmesi olasılığı %45. Olursa 3–5 yılda fiyat ~4 kat, olmazsa ~%70 düşüş; beklenen ~2 kat. Başlıca risk: Henüz zararda; 9 ayda 49 M$ nakit kullandı. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
+   "neden_en": "Forward-looking pick: The “eyes” of physical artificial intelligence: the robot needs sensors, no matter what brand it is. Q3 2026 revenue $59.3M (+50%), record 27k+ sensor shipments (with Stereolabs camera acquisition), adjusted EBITDA loss narrowed from $8.4M to $3.4M, $421M in cash (no debt burden). Estimate: probability of becoming the standard sensor in robotics and automation and turning profitable: 45%. If it happens, price ~4x in 3–5 years; if not, ~70% drop; expected ~2x. Main risk: It is still at a loss; Used $49 M in cash in 9 months. Based on a forward-looking thesis, not a backtest. If the thesis works the return can be very high; if not, the stock can fall by more than half.",
+   "aciklama": "Ouster: robotlar, depo otomasyonu, akıllı altyapı ve savunma için lidar sensörleri, kameralar ve algılama yazılımı.",
+   "aciklama_en": "Ouster, Inc. engages in the production and sale of lidar sensor kits for the automotive, industrial, robotics, and smart infrastructure industries in the Americas, the Asia-Pacific, Europe, the Middle East, and Africa.",
+   "dusus": "20.11 civarında 2 günde −%19 düştü (bilanço dönemi). Son çeyrek gelir büyümesi %50. Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).",
+   "dusus_en": "Fell 19% in 2 days around 20 Nov (earnings season). Latest-quarter revenue growth 50%. Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months)."
+  },
+  "SEI": {
+   "added": "2026-12-17",
+   "price_add": 64.44000244140625,
+   "zones": [
+    [
+     63.42,
+     "destek (4 temas) + Fib %50"
+    ],
+    [
+     55.8,
+     "Fib %61,8 + destek (7 temas) + yükselen TL (5 temas)"
+    ],
+    [
+     50.51,
+     "destek (5 temas)"
+    ]
+   ],
+   "targets": [
+    66.97,
+    75.38,
+    80.46
+   ],
+   "stop": 45.17,
+   "fs_add": 65,
+   "fs2_add": 84.0,
+   "score": 68.0,
+   "why": "temel skor v2 84 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "grup": [
+    "G3"
+   ],
+   "neden": "Değerinin altında, temeli sağlam: son 4 çeyrek gelir büyümesi %74, net marj %8, serbest nakit marjı −%114, net borç, Fiyat/Satış oranı evrenin en ucuz %6 diliminde, son 2 yılda piyasa düşerken endeksin %234'i kadar düştü, temel skor v2 84. Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70'inde artıdaydı.",
+   "neden_en": "Undervalued, solid fundamentals: trailing 4-quarter revenue growth 74%, net margin 8%, free cash flow margin -114%, net debt, price/sales in the cheapest 6% of the universe, in the last 2 years fell 234% as much as the index on down days, fundamental score v2 84. Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.",
+   "aciklama": "Solaris Energy Infrastructure: veri merkezlerine sahada elektrik üreten modüler santral kiralama (eskiden petrol sahası ekipmanı).",
+   "aciklama_en": "Solaris Energy Infrastructure: rents modular on-site power plants to data centers (formerly oilfield equipment).",
+   "dusus": "20.11 civarında 2 günde −%13 düştü (bilanço dönemi). Son çeyrek gelir büyümesi %104. Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).",
+   "dusus_en": "Fell 13% in 2 days around 20 Nov (earnings season). Latest-quarter revenue growth 104%. Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months)."
+  },
+  "HHH": {
+   "added": "2026-12-17",
+   "price_add": 68.0999984741211,
+   "zones": [
+    [
+     66.63,
+     "destek (2 temas)"
+    ],
+    [
+     63.5,
+     "önceki dip"
+    ],
+    [
+     60.81,
+     "destek (3 temas)"
+    ]
+   ],
+   "targets": [
+    76.48,
+    80.89,
+    107.38
+   ],
+   "stop": 58.26,
+   "fs_add": 90,
+   "fs2_add": 79.0,
+   "score": 62.2,
+   "why": "temel skor v2 79 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "grup": [
+    "G3"
+   ],
+   "neden": "Değerinin altında, temeli sağlam: son 4 çeyrek gelir büyümesi %43, net marj %7, serbest nakit marjı %35, net borç, Fiyat/Satış oranı evrenin en ucuz %16 diliminde, son 2 yılda piyasa düşerken endeksin %70'i kadar düştü, temel skor v2 79. Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70'inde artıdaydı.",
+   "neden_en": "Undervalued, solid fundamentals: trailing 4-quarter revenue growth 43%, net margin 7%, free cash flow margin 35%, net debt, price/sales in the cheapest 16% of the universe, in the last 2 years fell 70% as much as the index on down days, fundamental score v2 79. Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.",
+   "aciklama": "Howard Hughes Holdings: Bill Ackman kontrolünde; planlı şehir arazileri, sigorta şirketi alımıyla \"küçük Berkshire\" dönüşümü.",
+   "aciklama_en": "Howard Hughes Holdings: controlled by Bill Ackman; master-planned land, becoming a \"mini Berkshire\" via an insurance acquisition.",
+   "dusus": null,
+   "dusus_en": null
+  },
+  "TER": {
+   "added": "2026-12-17",
+   "price_add": 237.69000244140625,
+   "zones": [
+    [
+     202.49,
+     "yükselen TL (3 temas) + destek (2 temas) + destek (3 temas)"
+    ],
+    [
+     151.13,
+     "önceki dip"
+    ]
+   ],
+   "targets": [
+    270.17,
+    301.91
+   ],
+   "stop": 132.62,
+   "fs_add": 95,
+   "fs2_add": 59.0,
+   "score": null,
+   "why": "robotik: yapay zekâ ajanlarının robot filolarını yönetmesinden fayda görmesi beklenen hisse (tahmin, sınanmadı)",
+   "grup": [
+    "G5"
+   ],
+   "neden": "Robotik: Tahmin: Universal Robots kollarının yapay zekâ ajanlarıyla yönetilmesi (Anthropic Model Hardware Standard ortağı, 16 Ara 2026) ve çip testi büyümesinin sürmesi olasılığı %70. Olursa 3–5 yılda fiyat ~2,2 kat, olmazsa ~%40 düşüş; beklenen ~1,7 kat. Robotik yeri: yapay zekâ ajanlarının robot filolarını yönetmeye başlaması (ör. Aralık 2026 Anthropic–Arm haberi) robot, sensör ve çip tedarikçilerine talep getirebilir. Seçim geleceğe dönük tahmine dayanır, geçmişte sınanmadı.",
+   "neden_en": "Robotics: Estimate: probability of Universal Robots arms being run by AI agents (Anthropic Model Hardware Standard partner, Dec 16 2026) and chip-test growth continuing: 70%. If it happens, price ~2.2x in 3–5 years; if not, ~40% drop; expected ~1.7x. Robotics slot: AI agents starting to run robot fleets (e.g. the December 2026 Anthropic–Arm news) could lift demand for robot, sensor and chip suppliers. Picked by forward-looking estimate, not backtested.",
+   "aciklama": "Teradyne: çip test ekipmanı ve iş birlikçi robotlar (Universal Robots, MiR).",
+   "aciklama_en": "Teradyne, Inc. engages in the design, development, manufacture, and sale of automated test systems and robotics products in the United States, Asia Pacific, Europe, the Middle East, and Africa.",
+   "dusus": "07.12 civarında 2 günde −%13 düştü (bilanço dönemi). Son çeyrek gelir büyümesi %70. Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).",
+   "dusus_en": "Fell 13% in 2 days around 07 Dec (earnings season). Latest-quarter revenue growth 70%. Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months)."
+  },
+  "CDW": {
+   "added": "2026-12-24",
+   "price_add": 184.8699951171875,
+   "zones": [
+    [
+     166.95,
+     "önceki dip + yükselen TL (4 temas) + SMA50 + destek (2 temas)"
+    ],
+    [
+     153.72,
+     "destek (2 temas) + Fib %38,2 + destek (4 temas)"
+    ],
+    [
+     141.71,
      "Fib %50 + SMA200"
     ]
    ],
    "targets": [
-    196.77
+    190.73,
+    208.28
    ],
-   "stop": 148.32,
-   "fs_add": 76,
-   "score": 78.0,
-   "why": "temel skor 76, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "APH": {
-   "added": "2026-12-08",
-   "price_add": 76.1500015258789,
-   "zones": [
-    [
-     75.08,
-     "SMA200 + Fib %50"
-    ],
-    [
-     69.43,
-     "Fib %61,8 + destek (7 temas) + yükselen TL (3 temas)"
-    ],
-    [
-     62.88,
-     "destek (3 temas)"
-    ]
-   ],
-   "targets": [
-    78.48,
-    84.41,
-    89.48,
-    105.79
-   ],
-   "stop": 58.72,
-   "fs_add": 90,
-   "score": 77.9,
-   "why": "temel skor 90, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "MNST": {
-   "added": "2026-12-08",
-   "price_add": 45.189998626708984,
-   "zones": [
-    [
-     43.97,
-     "destek (2 temas) + SMA50 + Fib %38,2 + destek (3 temas) + SMA200"
-    ],
-    [
-     41.43,
-     "Fib %50 + önceki dip + yükselen TL (3 temas) + destek (3 temas) + Fib %61,8"
-    ]
-   ],
-   "targets": [
-    47.33,
-    49.98,
-    50.25
-   ],
-   "stop": 40.28,
-   "fs_add": 76,
-   "score": 77.8,
-   "why": "temel skor 76, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "MPWR": {
-   "added": "2026-12-08",
-   "price_add": 1307.280029296875,
-   "zones": [
-    [
-     1225.17,
-     "SMA50 + Fib %50 + destek (2 temas) + Fib %61,8"
-    ],
-    [
-     1127.18,
-     "yükselen TL (5 temas) + destek (6 temas)"
-    ],
-    [
-     983.07,
-     "önceki dip"
-    ]
-   ],
-   "targets": [
-    1352.12,
-    1475.01,
-    1565.9,
-    1831.36
-   ],
-   "stop": 883.96,
-   "fs_add": 85,
-   "score": 77.7,
-   "why": "temel skor 85, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "NXPI": {
-   "added": "2026-12-08",
-   "price_add": 258.260009765625,
-   "zones": [
-    [
-     244.31,
-     "önceki dip + SMA200 + SMA50 + önceki dip + Fib %61,8"
-    ],
-    [
-     222.42,
-     "destek (2 temas) + önceki dip"
-    ]
-   ],
-   "targets": [
-    284.09,
-    305.28,
-    334.19
-   ],
-   "stop": 207.98,
-   "fs_add": 81,
-   "score": 75.8,
-   "why": "temel skor 81, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "ZETA": {
-   "added": "2026-12-08",
-   "price_add": 33.540000915527344,
-   "zones": [
-    [
-     32.99,
-     "SMA50 + önceki dip"
-    ],
-    [
-     29.18,
-     "Fib %38,2 + destek (3 temas)"
-    ],
-    [
-     23.41,
-     "Fib %50 + destek (2 temas) + yükselen TL (4 temas) + SMA200 + Fib %61,8 + destek (3 temas)"
-    ]
-   ],
-   "targets": [
-    35.75,
-    38.76
-   ],
-   "stop": 21.2,
-   "fs_add": 80,
-   "score": 75.0,
-   "why": "temel skor 80, sınıf İZLE, fiyat alım kademesinde"
-  },
-  "PLTR": {
-   "added": "2026-12-08",
-   "price_add": 177.55999755859375,
-   "zones": [
-    [
-     173.82,
-     "önceki dip + Fib %38,2"
-    ],
-    [
-     156.56,
-     "destek (8 temas) + Fib %50 + SMA200 + destek (3 temas)"
-    ],
-    [
-     146.16,
-     "Fib %61,8 + destek (5 temas) + yükselen TL (3 temas)"
-    ]
-   ],
-   "targets": [
-    184.03,
-    196.9,
-    211.59
-   ],
-   "stop": 137.42,
-   "fs_add": 80,
-   "score": 74.1,
-   "why": "temel skor 80, sınıf İZLE, fiyat alım kademesinde"
-  },
-  "DASH": {
-   "added": "2026-12-08",
-   "price_add": 180.58999633789062,
-   "zones": [
-    [
-     179.73,
-     "SMA200 + SMA50"
-    ],
-    [
-     164.0,
-     "destek (8 temas)"
-    ],
-    [
-     149.11,
-     "yükselen TL (6 temas) + önceki dip + destek (5 temas)"
-    ]
-   ],
-   "targets": [
-    195.2,
-    216.5,
-    250.4
-   ],
-   "stop": 141.02,
-   "fs_add": 79,
-   "score": 73.5,
-   "why": "temel skor 79, sınıf İZLE, fiyat alım kademesinde"
-  },
-  "LSCC": {
-   "added": "2026-12-08",
-   "price_add": 139.92999267578125,
-   "zones": [
-    [
-     138.79,
-     "destek (3 temas)"
-    ],
-    [
-     110.92,
-     "önceki dip + Fib %38,2 + SMA200 + destek (2 temas) + SMA50 + Fib %50 + destek (3 temas)"
-    ],
-    [
-     100.48,
-     "Fib %61,8"
-    ]
-   ],
-   "targets": [
-    156.69,
-    164.21
-   ],
-   "stop": 89.45,
-   "fs_add": 65,
-   "score": 72.2,
-   "why": "temel skor 65, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "AAPL": {
-   "added": "2026-12-08",
-   "price_add": 349.4599914550781,
-   "zones": [
-    [
-     340.63,
-     "SMA50 + destek (3 temas) + yükselen TL (4 temas)"
-    ],
-    [
-     327.94,
-     "önceki dip + destek (2 temas)"
-    ],
-    [
-     316.27,
-     "önceki dip + Fib %38,2"
-    ]
-   ],
-   "targets": [
-    360.5,
-    392.55
-   ],
-   "stop": 308.8,
+   "stop": 134.39,
    "fs_add": 66,
-   "score": 71.6,
-   "why": "temel skor 66, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
+   "fs2_add": 71.1,
+   "score": 76.7,
+   "why": "temel skor v2 71 (ucuz + büyüyen), sınıf TEKNİK OLUMLU, trend sağlam; A1–A3 kademeli alım seviyeleri",
+   "grup": [
+    "G3"
+   ],
+   "neden": "Değerinin altında, temeli sağlam: son 4 çeyrek gelir büyümesi %11, net marj %4, serbest nakit marjı %4, net borç, Fiyat/Satış oranı evrenin en ucuz %8 diliminde, son 2 yılda piyasa düşerken endeksin %106'i kadar düştü, temel skor v2 71. Geçmişte (2011–2026) bu koşulları taşıyan hisseler sonraki 12 ayda evren medyanından ortalama 11 puan iyi gitti, ayların %70'inde artıdaydı.",
+   "neden_en": "Undervalued, solid fundamentals: trailing 4-quarter revenue growth 11%, net margin 4%, free cash flow margin 4%, net debt, price/sales in the cheapest 8% of the universe, in the last 2 years fell 106% as much as the index on down days, fundamental score v2 71. Historically (2011–2026), stocks meeting these conditions beat the universe median by 11 points on average over the next 12 months, positive in 70% of months.",
+   "aciklama": "CDW Corporation, Amerika Birleşik Devletleri, Birleşik Krallık ve Kanada'da bilgi teknolojisi (BT) çözümleri sunmaktadır. Üç segmentte faaliyet göstermektedir: Ticari, Devlet ve Eğitim.",
+   "aciklama_en": "CDW Corporation provides information technology (IT) solutions in the United States, the United Kingdom, and Canada. It operates through three segments: Commercial, Government, and Education.",
+   "dusus": null,
+   "dusus_en": null
   },
-  "KDP": {
-   "added": "2026-12-08",
-   "price_add": 34.779998779296875,
+  "SONO": {
+   "added": "2026-12-24",
+   "price_add": 20.100000381469727,
    "zones": [
     [
-     34.37,
-     "önceki dip + SMA50"
+     19.68,
+     "destek (2 temas)"
     ],
     [
-     33.13,
-     "destek (4 temas) + Fib %38,2"
+     17.76,
+     "önceki dip + SMA50 + Fib %38,2 + destek (6 temas)"
     ],
     [
-     30.95,
-     "yükselen TL (3 temas) + önceki dip + Fib %50 + önceki dip + SMA200"
+     16.66,
+     "Fib %50 + destek (5 temas)"
     ]
    ],
    "targets": [
-    35.97,
-    36.95,
-    38.29
+    20.75
    ],
-   "stop": 29.9,
-   "fs_add": 80,
-   "score": 71.6,
-   "why": "temel skor 80, sınıf İZLE, fiyat alım kademesinde"
-  },
-  "TRI": {
-   "added": "2026-12-08",
-   "price_add": 109.87999725341797,
-   "zones": [
-    [
-     107.07,
-     "SMA50 + destek (3 temas)"
-    ],
-    [
-     101.13,
-     "yükselen TL (3 temas) + destek (4 temas)"
-    ],
-    [
-     95.51,
-     "SMA200 + destek (5 temas)"
-    ]
-   ],
-   "targets": [
-    113.3,
-    119.46,
-    123.91
-   ],
-   "stop": 91.28,
-   "fs_add": 68,
-   "score": 70.8,
-   "why": "temel skor 68, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "HON": {
-   "added": "2026-12-08",
-   "price_add": 230.25,
-   "zones": [
-    [
-     226.14,
-     "SMA200 + Fib %50"
-    ],
-    [
-     215.19,
-     "SMA50 + önceki dip + Fib %61,8 + yükselen TL (3 temas) + destek (6 temas)"
-    ],
-    [
-     194.3,
-     "destek (3 temas)"
-    ]
-   ],
-   "targets": [
-    238.56,
-    247.93,
-    253.87,
-    256.52
-   ],
-   "stop": 187.79,
-   "fs_add": 63,
-   "score": 69.0,
-   "why": "temel skor 63, sınıf SWING LONG, fiyat alım kademesinde"
-  },
-  "DAL": {
-   "added": "2026-12-08",
-   "price_add": 80.61000061035156,
-   "zones": [
-    [
-     79.11,
-     "destek (2 temas) + Fib %38,2 + SMA200"
-    ],
-    [
-     75.27,
-     "yükselen TL (4 temas) + Fib %50 + destek (7 temas)"
-    ],
-    [
-     70.97,
-     "destek (2 temas) + Fib %61,8"
-    ]
-   ],
-   "targets": [
-    83.09,
-    85.93,
-    92.26,
-    97.72
-   ],
-   "stop": 68.19,
-   "fs_add": 74,
-   "score": 68.9,
-   "why": "temel skor 74, sınıf SWING LONG, fiyat alım kademesinde"
-  },
-  "CTAS": {
-   "added": "2026-12-08",
-   "price_add": 220.13999938964844,
-   "zones": [
-    [
-     216.2,
-     "destek (3 temas) + SMA50"
-    ],
-    [
-     204.95,
-     "destek (4 temas) + Fib %38,2 + önceki dip"
-    ],
-    [
-     194.48,
-     "Fib %50 + destek (5 temas) + SMA200"
-    ]
-   ],
-   "targets": [
-    227.62,
-    232.93,
-    261.69
-   ],
-   "stop": 189.19,
-   "fs_add": 66,
-   "score": 68.8,
-   "why": "temel skor 66, sınıf SWING LONG, fiyat alım kademesinde"
-  },
-  "FAST": {
-   "added": "2026-12-08",
-   "price_add": 53.040000915527344,
-   "zones": [
-    [
-     51.77,
-     "destek (2 temas) + SMA50 + yükselen TL (3 temas)"
-    ],
-    [
-     50.02,
-     "önceki dip + Fib %38,2"
-    ],
-    [
-     47.65,
-     "destek (3 temas) + SMA200 + destek (6 temas) + Fib %50"
-    ]
-   ],
-   "targets": [
-    54.83,
-    56.27,
-    59.19
-   ],
-   "stop": 46.38,
-   "fs_add": 66,
-   "score": 68.4,
-   "why": "temel skor 66, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "ADSK": {
-   "added": "2026-12-08",
-   "price_add": 237.82000732421875,
-   "zones": [
-    [
-     229.51,
-     "SMA200 + destek (2 temas) + önceki dip"
-    ],
-    [
-     210.85,
-     "destek (3 temas) + önceki dip"
-    ]
-   ],
-   "targets": [
-    247.99,
-    268.24,
-    279.24,
-    307.69
-   ],
-   "stop": 200.46,
-   "fs_add": 76,
-   "score": 67.6,
-   "why": "temel skor 76, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "PAYX": {
-   "added": "2026-12-08",
-   "price_add": 115.91999816894531,
-   "zones": [
-    [
-     114.03,
-     "önceki dip + destek (3 temas)"
-    ],
-    [
-     110.24,
-     "SMA50 + destek (2 temas) + Fib %38,2"
-    ],
-    [
-     104.31,
-     "destek (2 temas) + Fib %50 + yükselen TL (4 temas) + SMA200"
-    ]
-   ],
-   "targets": [
-    123.39,
-    126.69
-   ],
-   "stop": 101.22,
-   "fs_add": 68,
-   "score": 66.9,
-   "why": "temel skor 68, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "MDLZ": {
-   "added": "2026-12-08",
-   "price_add": 66.4000015258789,
-   "zones": [
-    [
-     65.5,
-     "önceki dip + destek (4 temas)"
-    ],
-    [
-     63.55,
-     "SMA50 + destek (3 temas)"
-    ],
-    [
-     61.1,
-     "Fib %38,2 + destek (4 temas) + SMA200"
-    ]
-   ],
-   "targets": [
-    68.69,
-    73.4
-   ],
-   "stop": 59.81,
-   "fs_add": 63,
-   "score": 66.8,
-   "why": "temel skor 63, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "ILMN": {
-   "added": "2026-12-08",
-   "price_add": 212.25,
-   "zones": [
-    [
-     211.0,
-     "Fib %50"
-    ],
-    [
-     188.69,
-     "önceki dip + önceki dip + Fib %61,8 + SMA200"
-    ],
-    [
-     155.53,
-     "önceki dip"
-    ]
-   ],
-   "targets": [
-    226.64,
-    241.54,
-    254.0,
-    256.95
-   ],
-   "stop": 143.54,
-   "fs_add": 68,
-   "score": 66.2,
-   "why": "temel skor 68, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "MSFT": {
-   "added": "2026-12-08",
-   "price_add": 458.57000732421875,
-   "zones": [
-    [
-     447.71,
-     "Fib %50 + önceki dip + SMA200"
-    ],
-    [
-     425.41,
-     "destek (2 temas) + Fib %61,8 + önceki dip"
-    ],
-    [
-     410.59,
-     "önceki dip"
-    ]
-   ],
-   "targets": [
-    479.76,
-    508.63,
-    636.18
-   ],
-   "stop": 395.34,
-   "fs_add": 81,
-   "score": 66.1,
-   "why": "temel skor 81, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "PYPL": {
-   "added": "2026-12-08",
-   "price_add": 57.84000015258789,
-   "zones": [
-    [
-     56.9,
-     "destek (2 temas) + SMA50"
-    ],
-    [
-     53.55,
-     "yükselen TL (3 temas) + önceki dip"
-    ],
-    [
-     51.04,
-     "destek (2 temas) + SMA200 + önceki dip"
-    ]
-   ],
-   "targets": [
-    60.51,
-    62.62,
-    64.94
-   ],
-   "stop": 49.39,
-   "fs_add": 68,
-   "score": 65.9,
-   "why": "temel skor 68, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde"
-  },
-  "ZS": {
-   "added": "2026-12-08",
-   "price_add": 273.8500061035156,
-   "zones": [
-    [
-     267.87,
-     "önceki dip"
-    ],
-    [
-     229.53,
-     "Fib %38,2 + SMA50"
-    ],
-    [
-     212.1,
-     "Fib %50"
-    ]
-   ],
-   "targets": [
-    287.74,
-    309.58,
-    336.99
-   ],
-   "stop": 194.0,
-   "fs_add": 59,
-   "score": 65.8,
-   "why": "temel skor 59, sınıf TEKNİK OLUMLU, fiyat alım kademesinde"
-  },
-  "VRTX": {
-   "added": "2026-12-08",
-   "price_add": 546.0499877929688,
-   "zones": [
-    [
-     530.62,
-     "önceki dip + SMA50"
-    ],
-    [
-     489.82,
-     "Fib %38,2 + yükselen TL (4 temas) + destek (6 temas) + Fib %50 + SMA200 + destek (2 temas)"
-    ],
-    [
-     466.01,
-     "Fib %61,8 + destek (4 temas)"
-    ]
-   ],
-   "targets": [
-    569.32
-   ],
-   "stop": 447.55,
-   "fs_add": 66,
-   "score": 65.5,
-   "why": "temel skor 66, sınıf İZLE, fiyat alım kademesinde"
+   "stop": 15.71,
+   "fs_add": 61,
+   "fs2_add": 71.6,
+   "score": 73.4,
+   "why": "temel skor v2 72 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, trend sağlam; A1–A3 kademeli alım seviyeleri",
+   "grup": [],
+   "neden": "Makul fiyatlı büyüme: son 4 çeyrek gelir büyümesi %7, net marj %6, serbest nakit marjı %8, net nakit, Fiyat/Satış oranı evrenin en ucuz %14 diliminde, son 2 yılda piyasa düşerken endeksin %135'i kadar düştü, temel skor v2 72. Ucuz (EV/Satış) ve büyüyen hisse; temel skor v2 geçmişte getiriyi iki dönemde de sıraladı.",
+   "neden_en": "Growth at a reasonable price: trailing 4-quarter revenue growth 7%, net margin 6%, free cash flow margin 8%, net cash, price/sales in the cheapest 14% of the universe, in the last 2 years fell 135% as much as the index on down days, fundamental score v2 72. Cheap (EV/Sales) and growing; fundamental score v2 ranked returns in both periods historically.",
+   "aciklama": "Sonos, Inc., bağlı ortaklıklarıyla birlikte Amerika, Avrupa, Orta Doğu, Afrika ve Asya Pasifik'te ses ürünleri ve hizmetleri tasarlıyor, geliştiriyor, üretiyor ve satıyor. Şirket kablosuz, taşınabilir, takılabilir ve ev sineması hoparlörleri sunuyor; kulaklıklar, ses çubukları, ses bileşenleri ve aksesuarlar.",
+   "aciklama_en": "Sonos, Inc., together with its subsidiaries, designs, develops, manufactures, and sells audio products and services in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. The company offers wireless, portable, plug-in, and home theater speakers; headphones, soundbars, audio components, and accessories.",
+   "dusus": null,
+   "dusus_en": null
   }
  },
  "log": [
+  {
+   "date": "2026-12-24",
+   "t": "ARM",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 187.1300048828125
+  },
+  {
+   "date": "2026-12-24",
+   "t": "RVMD",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor 40 altına düştü",
+   "price": 175.41000366210938
+  },
+  {
+   "date": "2026-12-24",
+   "t": "ARM",
+   "action": "EKLENDİ",
+   "reason": "robotik: yapay zekâ ajanlarının robot filolarını yönetmesinden fayda görmesi beklenen hisse (tahmin, sınanmadı)",
+   "price": 187.60000610351562
+  },
+  {
+   "date": "2026-12-24",
+   "t": "ASND",
+   "action": "ÇIKARILDI",
+   "reason": "robotik yeri: ARM eklendi",
+   "price": 265.19000244140625
+  },
+  {
+   "date": "2026-12-24",
+   "t": "RVMD",
+   "action": "EKLENDİ",
+   "reason": "geleceğe dönük seçim: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "price": 183.2899932861328
+  },
+  {
+   "date": "2026-12-24",
+   "t": "ELF",
+   "action": "ÇIKARILDI",
+   "reason": "geleceğe dönük seçim yeri: RVMD eklendi",
+   "price": 97.25
+  },
+  {
+   "date": "2026-12-24",
+   "t": "SONO",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 72 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, trend sağlam; A1–A3 kademeli alım seviyeleri",
+   "price": 20.100000381469727
+  },
+  {
+   "date": "2026-12-24",
+   "t": "CDW",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 71 (ucuz + büyüyen), sınıf TEKNİK OLUMLU, trend sağlam; A1–A3 kademeli alım seviyeleri",
+   "price": 184.8699951171875
+  },
+  {
+   "date": "2026-12-17",
+   "t": "ARM",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 170.7899932861328
+  },
+  {
+   "date": "2026-12-17",
+   "t": "RVMD",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor 40 altına düştü",
+   "price": 175.5
+  },
+  {
+   "date": "2026-12-17",
+   "t": "TER",
+   "action": "EKLENDİ",
+   "reason": "robotik: yapay zekâ ajanlarının robot filolarını yönetmesinden fayda görmesi beklenen hisse (tahmin, sınanmadı)",
+   "price": 237.69000244140625
+  },
+  {
+   "date": "2026-12-17",
+   "t": "KDP",
+   "action": "ÇIKARILDI",
+   "reason": "robotik yeri: TER eklendi",
+   "price": 32.33000183105469
+  },
+  {
+   "date": "2026-12-17",
+   "t": "ARM",
+   "action": "EKLENDİ",
+   "reason": "robotik: yapay zekâ ajanlarının robot filolarını yönetmesinden fayda görmesi beklenen hisse (tahmin, sınanmadı)",
+   "price": 170.7899932861328
+  },
+  {
+   "date": "2026-12-17",
+   "t": "OKE",
+   "action": "ÇIKARILDI",
+   "reason": "robotik yeri: ARM eklendi",
+   "price": 85.5199966430664
+  },
+  {
+   "date": "2026-12-17",
+   "t": "RVMD",
+   "action": "EKLENDİ",
+   "reason": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "price": 175.5
+  },
+  {
+   "date": "2026-12-17",
+   "t": "DAL",
+   "action": "ÇIKARILDI",
+   "reason": "araştırma seçimi yeri: RVMD eklendi",
+   "price": 79.4000015258789
+  },
+  {
+   "date": "2026-12-17",
+   "t": "HHH",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 79 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 68.0999984741211
+  },
+  {
+   "date": "2026-12-17",
+   "t": "SEI",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 84 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 64.44000244140625
+  },
+  {
+   "date": "2026-12-17",
+   "t": "RVMD",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor 40 altına düştü",
+   "price": 175.5
+  },
+  {
+   "date": "2026-12-17",
+   "t": "ZETA",
+   "action": "ÇIKARILDI",
+   "reason": "yazılım şirketi: uzun vadede yalnız siber güvenlik yazılımı değerlendiriliyor (erdem kararı, 16 Ara 2026)",
+   "price": 34.31999969482422
+  },
+  {
+   "date": "2026-12-16",
+   "t": "MPC",
+   "action": "ÇIKARILDI",
+   "reason": "liste 20 hisseye indi (en zayıf)",
+   "price": 344.20001220703125
+  },
+  {
+   "date": "2026-12-16",
+   "t": "EPD",
+   "action": "ÇIKARILDI",
+   "reason": "liste 20 hisseye indi (en zayıf)",
+   "price": 36.20000076293945
+  },
+  {
+   "date": "2026-12-16",
+   "t": "VLO",
+   "action": "ÇIKARILDI",
+   "reason": "liste 20 hisseye indi (en zayıf)",
+   "price": 331.0899963378906
+  },
+  {
+   "date": "2026-12-16",
+   "t": "PSX",
+   "action": "ÇIKARILDI",
+   "reason": "liste 20 hisseye indi (en zayıf)",
+   "price": 234.3300018310547
+  },
+  {
+   "date": "2026-12-16",
+   "t": "OUST",
+   "action": "EKLENDİ",
+   "reason": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "price": 25.729999542236328
+  },
+  {
+   "date": "2026-12-16",
+   "t": "LSCC",
+   "action": "ÇIKARILDI",
+   "reason": "araştırma seçimi yeri: OUST eklendi",
+   "price": 153.72000122070312
+  },
+  {
+   "date": "2026-12-16",
+   "t": "RVMD",
+   "action": "EKLENDİ",
+   "reason": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "price": 177.52999877929688
+  },
+  {
+   "date": "2026-12-16",
+   "t": "PLTR",
+   "action": "ÇIKARILDI",
+   "reason": "araştırma seçimi yeri: RVMD eklendi",
+   "price": 175.88999938964844
+  },
+  {
+   "date": "2026-12-16",
+   "t": "ASTS",
+   "action": "EKLENDİ",
+   "reason": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "price": 23.43000030517578
+  },
+  {
+   "date": "2026-12-16",
+   "t": "FAST",
+   "action": "ÇIKARILDI",
+   "reason": "araştırma seçimi yeri: ASTS eklendi",
+   "price": 51.83000183105469
+  },
+  {
+   "date": "2026-12-16",
+   "t": "RKLB",
+   "action": "EKLENDİ",
+   "reason": "araştırma seçimi: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
+   "price": 56.91999816894531
+  },
+  {
+   "date": "2026-12-16",
+   "t": "APH",
+   "action": "ÇIKARILDI",
+   "reason": "araştırma seçimi yeri: RKLB eklendi",
+   "price": 72.75
+  },
+  {
+   "date": "2026-12-16",
+   "t": "GEV",
+   "action": "EKLENDİ",
+   "reason": "ucuz yenilikçi: yenilikçi sektörde, satışlarına göre ucuz ve son çeyrekte hızlı büyüyor",
+   "price": 703.5800170898438
+  },
+  {
+   "date": "2026-12-16",
+   "t": "DASH",
+   "action": "ÇIKARILDI",
+   "reason": "ucuz yenilikçi yeri: GEV eklendi",
+   "price": 172.39999389648438
+  },
+  {
+   "date": "2026-12-16",
+   "t": "LUNR",
+   "action": "EKLENDİ",
+   "reason": "ucuz yenilikçi: yenilikçi sektörde, satışlarına göre ucuz ve son çeyrekte hızlı büyüyor",
+   "price": 9.069999694824219
+  },
+  {
+   "date": "2026-12-16",
+   "t": "ABNB",
+   "action": "ÇIKARILDI",
+   "reason": "ucuz yenilikçi yeri: LUNR eklendi",
+   "price": 185.77999877929688
+  },
+  {
+   "date": "2026-12-16",
+   "t": "KTOS",
+   "action": "EKLENDİ",
+   "reason": "ucuz yenilikçi: yenilikçi sektörde, satışlarına göre ucuz ve son çeyrekte hızlı büyüyor",
+   "price": 32.59000015258789
+  },
+  {
+   "date": "2026-12-16",
+   "t": "MPWR",
+   "action": "ÇIKARILDI",
+   "reason": "ucuz yenilikçi yeri: KTOS eklendi",
+   "price": 1288.300048828125
+  },
+  {
+   "date": "2026-12-16",
+   "t": "TEM",
+   "action": "EKLENDİ",
+   "reason": "ucuz yenilikçi: yenilikçi sektörde, satışlarına göre ucuz ve son çeyrekte hızlı büyüyor",
+   "price": 54.81999969482422
+  },
+  {
+   "date": "2026-12-16",
+   "t": "MDLZ",
+   "action": "ÇIKARILDI",
+   "reason": "ucuz yenilikçi yeri: TEM eklendi",
+   "price": 62.97999954223633
+  },
+  {
+   "date": "2026-12-16",
+   "t": "ACAD",
+   "action": "EKLENDİ",
+   "reason": "sağlam hisse: kârlı, büyüyen, makul fiyatlı ve son 2 yılda piyasa düşerken az düştü",
+   "price": 19.0
+  },
+  {
+   "date": "2026-12-16",
+   "t": "PYPL",
+   "action": "ÇIKARILDI",
+   "reason": "sağlam hisse yeri: ACAD eklendi",
+   "price": 54.38999938964844
+  },
+  {
+   "date": "2026-12-16",
+   "t": "AR",
+   "action": "EKLENDİ",
+   "reason": "sağlam hisse: kârlı, büyüyen, makul fiyatlı ve son 2 yılda piyasa düşerken az düştü",
+   "price": 33.119998931884766
+  },
+  {
+   "date": "2026-12-16",
+   "t": "NXPI",
+   "action": "ÇIKARILDI",
+   "reason": "sağlam hisse yeri: AR eklendi",
+   "price": 240.5500030517578
+  },
+  {
+   "date": "2026-12-16",
+   "t": "EOG",
+   "action": "EKLENDİ",
+   "reason": "sağlam hisse: kârlı, büyüyen, makul fiyatlı ve son 2 yılda piyasa düşerken az düştü",
+   "price": 138.49000549316406
+  },
+  {
+   "date": "2026-12-16",
+   "t": "HON",
+   "action": "ÇIKARILDI",
+   "reason": "sağlam hisse yeri: EOG eklendi",
+   "price": 224.1699981689453
+  },
+  {
+   "date": "2026-12-16",
+   "t": "ADSK",
+   "action": "ÇIKARILDI",
+   "reason": "rotasyon: XOM daha güçlü aday (puan 54 > 30)",
+   "price": 225.80999755859375
+  },
+  {
+   "date": "2026-12-15",
+   "t": "CVX",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 77 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 196.8800048828125
+  },
+  {
+   "date": "2026-12-15",
+   "t": "PSX",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 88 (ucuz + büyüyen), sınıf İZLE, fiyat alım kademesinde",
+   "price": 234.3300018310547
+  },
+  {
+   "date": "2026-12-15",
+   "t": "VLO",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 87 (ucuz + büyüyen), sınıf İZLE, fiyat alım kademesinde",
+   "price": 331.0899963378906
+  },
+  {
+   "date": "2026-12-15",
+   "t": "HPE",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 83 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 41.45000076293945
+  },
+  {
+   "date": "2026-12-15",
+   "t": "ELF",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 70 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 113.05999755859375
+  },
+  {
+   "date": "2026-12-15",
+   "t": "EPD",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 82 (ucuz + büyüyen), sınıf İZLE, fiyat alım kademesinde",
+   "price": 36.20000076293945
+  },
+  {
+   "date": "2026-12-15",
+   "t": "MPC",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 91 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 344.20001220703125
+  },
+  {
+   "date": "2026-12-15",
+   "t": "ET",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 90 (ucuz + büyüyen), sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
+   "price": 18.729999542236328
+  },
+  {
+   "date": "2026-12-15",
+   "t": "OKE",
+   "action": "EKLENDİ",
+   "reason": "temel skor v2 79 (ucuz + büyüyen), sınıf İZLE, fiyat alım kademesinde",
+   "price": 87.81999969482422
+  },
+  {
+   "date": "2026-12-13",
+   "t": "VRTX",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 521.3800048828125
+  },
+  {
+   "date": "2026-12-13",
+   "t": "ZS",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 257.9800109863281
+  },
+  {
+   "date": "2026-12-13",
+   "t": "MSFT",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 439.9100036621094
+  },
+  {
+   "date": "2026-12-13",
+   "t": "ILMN",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 198.64999389648438
+  },
+  {
+   "date": "2026-12-13",
+   "t": "PAYX",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 110.62000274658203
+  },
+  {
+   "date": "2026-12-13",
+   "t": "CTAS",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 223.08999633789062
+  },
+  {
+   "date": "2026-12-13",
+   "t": "TRI",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 105.0
+  },
+  {
+   "date": "2026-12-13",
+   "t": "AAPL",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 338.6499938964844
+  },
+  {
+   "date": "2026-12-13",
+   "t": "MNST",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 42.7400016784668
+  },
   {
    "date": "2026-12-08",
    "t": "VRTX",
@@ -764,77 +1192,7 @@
    "action": "EKLENDİ",
    "reason": "temel skor 66, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
    "price": 349.4599914550781
-  },
-  {
-   "date": "2026-12-08",
-   "t": "LSCC",
-   "action": "EKLENDİ",
-   "reason": "temel skor 65, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
-   "price": 139.92999267578125
-  },
-  {
-   "date": "2026-12-08",
-   "t": "DASH",
-   "action": "EKLENDİ",
-   "reason": "temel skor 79, sınıf İZLE, fiyat alım kademesinde",
-   "price": 180.58999633789062
-  },
-  {
-   "date": "2026-12-08",
-   "t": "PLTR",
-   "action": "EKLENDİ",
-   "reason": "temel skor 80, sınıf İZLE, fiyat alım kademesinde",
-   "price": 177.55999755859375
-  },
-  {
-   "date": "2026-12-08",
-   "t": "ZETA",
-   "action": "EKLENDİ",
-   "reason": "temel skor 80, sınıf İZLE, fiyat alım kademesinde",
-   "price": 33.540000915527344
-  },
-  {
-   "date": "2026-12-08",
-   "t": "NXPI",
-   "action": "EKLENDİ",
-   "reason": "temel skor 81, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
-   "price": 258.260009765625
-  },
-  {
-   "date": "2026-12-08",
-   "t": "MPWR",
-   "action": "EKLENDİ",
-   "reason": "temel skor 85, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
-   "price": 1307.280029296875
-  },
-  {
-   "date": "2026-12-08",
-   "t": "MNST",
-   "action": "EKLENDİ",
-   "reason": "temel skor 76, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
-   "price": 45.189998626708984
-  },
-  {
-   "date": "2026-12-08",
-   "t": "APH",
-   "action": "EKLENDİ",
-   "reason": "temel skor 90, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
-   "price": 76.1500015258789
-  },
-  {
-   "date": "2026-12-08",
-   "t": "ABNB",
-   "action": "EKLENDİ",
-   "reason": "temel skor 76, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
-   "price": 184.17999267578125
-  },
-  {
-   "date": "2026-12-08",
-   "t": "ASND",
-   "action": "EKLENDİ",
-   "reason": "temel skor 90, sınıf SWING LONG, fiyat alım kademesinde",
-   "price": 279.4700012207031
   }
  ],
- "last_eval": "2026-12-08"
+ "last_eval": "2026-12-24"
 }

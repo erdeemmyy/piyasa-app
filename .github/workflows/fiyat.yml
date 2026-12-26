@@ -1,7 +1,7 @@
 name: Fiyat
 on:
   schedule:
-    - cron: '*/5 9-23 * * 1-5'   # ABD seans öncesi 04:00 ET'den itibaren (UTC)
+    - cron: '*/5 9-13,21-23 * * 1-5'   # ABD seans öncesi 04:00 ET'den itibaren ve seans sonrası (UTC); seans içini fiyat-seans.yml yazar (25 Ara)
     - cron: '*/5 0-1 * * 2-6'    # seans sonrası 20:00 ET'ye kadar
   workflow_dispatch:
 permissions:
@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Paketler
-        run: pip install -q yfinance pandas
+        run: pip install -q yfinance==1.9.0 pandas==3.1.2   # sürümler engine/requirements.txt ile aynı (Güvenlik 26 Ara)
       - name: Fiyatları çek ve "fiyat" dalına yaz
         run: |
           mkdir -p out

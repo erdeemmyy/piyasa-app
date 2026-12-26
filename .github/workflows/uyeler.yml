@@ -1,0 +1,36 @@
+name: Uyeler
+# Üye kayıtlarını ntfy önbelleğinden (12 saat) toplar; eskiden alerts.yml içindeydi.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: uyeler
+  cancel-in-progress: false
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+      - name: Üye kayıtlarını topla (şifreli)
+        env:
+          PORTFOLIO: ${{ secrets.PORTFOLIO }}
+        run: |
+          git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+          # Her denemede main'in en son hâli üzerinde yeniden işle (yönetici aynı anda owner.json yazmış olabilir); yazılamazsa iş kırmızı biter.
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python engine/members.py
+            [ -z "$(git status --porcelain docs/members.jsonl docs/owner.json)" ] && exit 0
+            git add docs/members.jsonl docs/owner.json && git commit -qm "Üye kayıtları"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i*5))
+          done
+          echo "::error::Üye kayıtları depoya yazılamadı"; exit 1

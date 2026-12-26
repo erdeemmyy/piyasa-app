@@ -1,0 +1,52 @@
+name: Arayüz
+# Yalnız docs/ değiştiğinde motoru çalıştırmadan yayın yapar (1-2 dk).
+# Veri, son başarılı Piyasa çalışmasının "veri" çıktısından (yoksa Pages çıktısından) alınır.
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: arayuz
+  cancel-in-progress: true
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Son analiz verisini al
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          set -e
+          mkdir -p docs/data /tmp/v
+          RUNS=$(gh api "repos/$R/actions/workflows/piyasa.yml/runs?status=success&per_page=10" --jq '.workflow_runs[].id')
+          for RUN in $RUNS; do
+            A=$(gh api "repos/$R/actions/runs/$RUN/artifacts" --jq '[.artifacts[]|select(.expired==false)]')
+            ID=$(echo "$A" | jq -r '[.[]|select(.name=="veri")][0].id // empty')
+            if [ -n "$ID" ]; then
+              gh api "repos/$R/actions/artifacts/$ID/zip" > /tmp/v/v.zip && unzip -q -o /tmp/v/v.zip -d docs/data && echo "veri: çalışma $RUN" && break
+            fi
+            ID=$(echo "$A" | jq -r '[.[]|select(.name=="github-pages")][0].id // empty')
+            if [ -n "$ID" ]; then
+              gh api "repos/$R/actions/artifacts/$ID/zip" > /tmp/v/p.zip && unzip -q -o /tmp/v/p.zip -d /tmp/v || continue
+              tar xf /tmp/v/artifact.tar -C /tmp/v ./data && cp -r /tmp/v/data/. docs/data/ && echo "veri (Pages çıktısı): çalışma $RUN" && break
+            fi
+          done
+          N=$(find docs/data -type f | wc -l); echo "veri dosyası: $N"
+          [ "$N" -gt 0 ] || { echo "Veri bulunamadı, yayın yapılmadı"; exit 1; }
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4

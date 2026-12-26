@@ -1,0 +1,25 @@
+grup,olcu,deger
+yeni,6 ay sonra büyüme ≥%20,500/856 (%58)
+yeni,"12a akran, maliyet %0,5",ort -0.8 medyan -5.9 t -0.43
+yeni,"12a akran, günlük ≥5 M$",n 695 ort -1.9 medyan -5.1 t -1.07
+yeni,"12a akran, en etkili 3 hariç (ACAD,PLUG,VRT)",ort -3.6 medyan -5.9 t -1.62
+yeni,"12a akran, şirketin ilk sinyali",n 322 ort 1.1 medyan -2.8 poz %47 t -0.24
+yeni,en kötü 3,SDGR 2025-05-08 büyüme %63 → -1936; AXTI 2024-08-12 büyüme %50 → -538; MP 2025-03-03 büyüme %48 → -300
+guclu,6 ay sonra büyüme ≥%20,777/939 (%83)
+guclu,"12a akran, maliyet %0,5",ort 1.6 medyan -7.0 t -0.31
+guclu,"12a akran, günlük ≥5 M$",n 751 ort -0.2 medyan -6.8 t -0.59
+guclu,"12a akran, en etkili 3 hariç (CELH,EXEL,APP)",ort -2.8 medyan -7.0 t -1.07
+guclu,"12a akran, şirketin ilk sinyali",n 286 ort 0.8 medyan -4.7 poz %44 t -0.34
+guclu,en kötü 3,MP 2025-08-11 büyüme %84 → -742; UEC 2013-03-13 büyüme %53 → -626; ENPH 2025-04-23 büyüme %35 → -325
+rozet,6 ay sonra büyüme ≥%20,263/320 (%82)
+rozet,"12a akran, maliyet %0,5",ort -5.4 medyan -7.7 t -0.26
+rozet,"12a akran, günlük ≥5 M$",n 270 ort -5.1 medyan -7.4 t -0.17
+rozet,"12a akran, en etkili 3 hariç (TSLA,MRVL,RBLX)",ort -8.3 medyan -7.4 t -2.68
+rozet,"12a akran, şirketin ilk sinyali",n 149 ort 4.1 medyan -1.5 poz %47 t 0.94
+rozet,en kötü 3,ENPH 2025-04-23 büyüme %35 → -325; UI 2025-05-12 büyüme %35 → -283; ALGN 2017-11-03 büyüme %38 → -192
+baz,6 ay sonra büyüme ≥%20,471/637 (%74)
+baz,"12a akran, maliyet %0,5",ort 2.0 medyan -16.2 t 1.02
+baz,"12a akran, günlük ≥5 M$",n 479 ort -7.4 medyan -17.2 t -2.07
+baz,"12a akran, en etkili 3 hariç (ARWR,TNDM,AAOI)",ort -3.9 medyan -17.0 t -0.22
+baz,"12a akran, şirketin ilk sinyali",n 180 ort 18.0 medyan -6.0 poz %44 t 2.27
+baz,en kötü 3,ADMA 2020-03-16 büyüme %197 → -394; SMR 2025-05-13 büyüme %870 → -345; SPCE 2024-05-08 büyüme %406 → -285

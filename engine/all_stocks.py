@@ -185,6 +185,10 @@ def bir(a):
         det=dict(t=t,row=row,hb=((p2 or {}).get('texts') or [])+((hb or {}).get('texts') or []),p2=p2 and p2['pats'],hbi=hb and hb['info'],news=None,an=None,sector=r['sector'],bars=bars,ind=indc,spec=spec,texts=ts_feat.texts(r['ts'],r['price']),
                  info=dict(s50=r['s50'],s200=r['s200'],d200=r['d200'],dhi=r['dhi'],atrp=r['atrp'],rs3=r['rs3'],macd_up=r.get('macd_up'),up=r['up'] and r['up']['now'],dn=r['dn'] and r['dn']['now'],pats=[dict(name=p['name'],bull=p.get('bull'),trigger=p.get('trigger'),target=p.get('target')) for p in r['pats'][:3]]),
                  fund=dict(src=(f or {}).get('src'),Y=(f or {}).get('Y') or [],Q=Q.to_dict('records') if isinstance(Q,pd.DataFrame) else [],fd=fd,ext=None,fcf_ttm=(f or {}).get('fcf_ttm')))
+        try:                                   # 19 Ara (erdem: "hepsine uygula"): BIST, kripto, ABD 2. kademe ve ETF'lerde de formasyon çizimleri (sınanmamış bilgi)
+            import ts_formasyon; det['ts']=ts_formasyon.uygulama(t,d[d.index<=v.index[-1]])[0]
+        except Exception as e:
+            if os.environ.get('TUM_HATA'): print('  formasyon hatası',t,type(e).__name__)
         json.dump(clean(det),open(f'{OUT}/t/{t}.json','w'),ensure_ascii=False,separators=(',',':'))
         sig=lambda x:float('%.5g'%x) if x<1 else round(float(x),2 if x>=100 else 4)
         m=[[int(pd.Timestamp(i.date()).timestamp()),sig(x[0]),sig(x[1]),sig(x[2]),sig(x[3]),int(x[4]) if x[4]==x[4] else 0] for i,x in zip(d.index,d[['Open','High','Low','Close','Volume']].values)]
@@ -198,6 +202,12 @@ def bir(a):
                 a2=tf_an.analiz(df_,tf)
                 if a2: an[tf]=clean(a2)
             except Exception: pass
+            if tf!='d':                        # haftalık (ts_w) ve aylık (ts_mo) grafik çizimleri, ABD ana listedeki mtf.py ile aynı tarama
+                try:
+                    import ts_formasyon; x=(ts_formasyon.uygulama_h if tf=='w' else ts_formasyon.uygulama_a)(t,df_)
+                    if x: mo_['ts_'+tf]=clean(x)
+                except Exception as e:
+                    if os.environ.get('TUM_HATA'): print('  formasyon hatası',t,tf,type(e).__name__)
         if an: mo_['an']=an
         json.dump(mo_,open(f'{OUT}/mtf/{t}.json','w'),separators=(',',':'))
         return [t,meta.get('name') or '',round(float(r['price']),2),round(float(r['chg1']),2) if r['chg1']==r['chg1'] else None,r['cls'],r['sector'],1]

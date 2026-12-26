@@ -1,0 +1,75 @@
+{
+ "tarih": "2026-12-21",
+ "aciklama": "Sınama 38b: günlük mumdan yaklaşık hacim profili ne kadar güvenilir? (erdem 21 Ara hacim profili isteği; Genel Müdür \"yaklaşık profilin güvenilirliğini açıkça yaz\").",
+ "hisse_istenen": 60,
+ "eksik": [],
+ "A_gunluk_vs_1saat_120g": {
+  "n": 2220,
+  "hisse": 60,
+  "dilim_korelasyon_ortanca": 0.954,
+  "poc_fark_atr": {
+   "ortanca": 0.16,
+   "y90": 2.57
+  },
+  "val_fark_atr": {
+   "ortanca": 0.14,
+   "y90": 1.24
+  },
+  "vah_fark_atr": {
+   "ortanca": 0.22,
+   "y90": 1.48
+  },
+  "konum_uyum": 0.871,
+  "vah_kir_uyum": 0.982,
+  "bosluk_uyum": 0.961,
+  "direnc_uyum": 0.921,
+  "vah_kir": {
+   "gunluk": 75,
+   "gun_ici": 70,
+   "ikisi": 52
+  }
+ },
+ "B_gunluk_vs_5dk_40g": {
+  "n": 1200,
+  "hisse": 60,
+  "dilim_korelasyon_ortanca": 0.883,
+  "poc_fark_atr": {
+   "ortanca": 0.22,
+   "y90": 1.45
+  },
+  "val_fark_atr": {
+   "ortanca": 0.16,
+   "y90": 0.84
+  },
+  "vah_fark_atr": {
+   "ortanca": 0.16,
+   "y90": 0.82
+  },
+  "konum_uyum": 0.83,
+  "vah_kir_uyum": 0.987,
+  "bosluk_uyum": 0.984,
+  "direnc_uyum": 0.873,
+  "vah_kir": {
+   "gunluk": 36,
+   "gun_ici": 38,
+   "ikisi": 29
+  }
+ },
+ "C_1saat_vs_5dk_40g": {
+  "n": 1200,
+  "hisse": 60,
+  "dilim_korelasyon_ortanca": 0.988,
+  "poc_fark_atr": {
+   "ortanca": 0.0,
+   "y90": 0.6
+  },
+  "val_fark_atr": {
+   "ortanca": 0.0,
+   "y90": 0.43
+  },
+  "vah_fark_atr": {
+   "ortanca": 0.0,
+   "y90": 0.37
+  }
+ }
+}

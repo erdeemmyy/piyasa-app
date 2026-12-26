@@ -1,0 +1,519 @@
+{
+ "T0 temel (bugünkü)": {
+  "maliyet_1x": {
+   "n": 13035,
+   "ort_usd": 91.18,
+   "ort_pct": 15.8,
+   "medyan_pct": 27.6,
+   "kazanc_orani": 53.9,
+   "blok_arti_pct": 67.7,
+   "blok_n": 62,
+   "gelistirme_pct": 12.5,
+   "sonra_pct": 18.9,
+   "yil": {
+    "2019": 14.2,
+    "2020": 27.0,
+    "2021": 12.5,
+    "2022": -18.2,
+    "2023": 13.5,
+    "2024": 34.1,
+    "2025": 17.5,
+    "2026": 2.2
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "maliyet_2x": {
+   "n": 13035,
+   "ort_usd": 36.38,
+   "ort_pct": 9.7,
+   "medyan_pct": 8.3,
+   "kazanc_orani": 51.2,
+   "blok_arti_pct": 64.5,
+   "blok_n": 62,
+   "gelistirme_pct": 6.6,
+   "sonra_pct": 12.7,
+   "yil": {
+    "2019": 8.3,
+    "2020": 21.0,
+    "2021": 6.3,
+    "2022": -23.5,
+    "2023": 8.3,
+    "2024": 27.9,
+    "2025": 11.0,
+    "2026": -4.7
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "olcut": false
+ },
+ "T0 temel · vadeye tut": {
+  "maliyet_1x": {
+   "n": 13035,
+   "ort_usd": 229.31,
+   "ort_pct": 35.3,
+   "medyan_pct": -50.5,
+   "kazanc_orani": 42.3,
+   "blok_arti_pct": 67.7,
+   "blok_n": 62,
+   "gelistirme_pct": 27.5,
+   "sonra_pct": 42.6,
+   "yil": {
+    "2019": 24.7,
+    "2020": 58.6,
+    "2021": 25.1,
+    "2022": -21.1,
+    "2023": 55.4,
+    "2024": 54.4,
+    "2025": 40.6,
+    "2026": 12.9
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "maliyet_2x": {
+   "n": 13035,
+   "ort_usd": 191.06,
+   "ort_pct": 30.0,
+   "medyan_pct": -52.5,
+   "kazanc_orani": 41.6,
+   "blok_arti_pct": 67.7,
+   "blok_n": 62,
+   "gelistirme_pct": 22.4,
+   "sonra_pct": 37.1,
+   "yil": {
+    "2019": 19.6,
+    "2020": 52.4,
+    "2021": 20.2,
+    "2022": -24.2,
+    "2023": 49.3,
+    "2024": 48.3,
+    "2025": 35.1,
+    "2026": 8.6
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "olcut": false
+ },
+ "V1 kullanım = direnç": {
+  "maliyet_1x": {
+   "n": 13035,
+   "ort_usd": 65.16,
+   "ort_pct": 15.8,
+   "medyan_pct": 12.2,
+   "kazanc_orani": 51.3,
+   "blok_arti_pct": 64.5,
+   "blok_n": 62,
+   "gelistirme_pct": 10.4,
+   "sonra_pct": 20.9,
+   "yil": {
+    "2019": 12.1,
+    "2020": 27.2,
+    "2021": 8.9,
+    "2022": -21.0,
+    "2023": 14.5,
+    "2024": 37.4,
+    "2025": 18.5,
+    "2026": 4.3
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "maliyet_2x": {
+   "n": 13035,
+   "ort_usd": 6.71,
+   "ort_pct": 7.7,
+   "medyan_pct": -13.6,
+   "kazanc_orani": 47.7,
+   "blok_arti_pct": 59.7,
+   "blok_n": 62,
+   "gelistirme_pct": 2.7,
+   "sonra_pct": 12.4,
+   "yil": {
+    "2019": 5.1,
+    "2020": 19.0,
+    "2021": 1.1,
+    "2022": -28.7,
+    "2023": 7.3,
+    "2024": 29.8,
+    "2025": 9.9,
+    "2026": -6.6
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "olcut": false
+ },
+ "V1s spread ATM→direnç": {
+  "maliyet_1x": {
+   "n": 13035,
+   "ort_usd": -21.81,
+   "ort_pct": -2.6,
+   "medyan_pct": 25.6,
+   "kazanc_orani": 52.3,
+   "blok_arti_pct": 58.1,
+   "blok_n": 62,
+   "gelistirme_pct": -1.4,
+   "sonra_pct": -3.7,
+   "yil": {
+    "2019": 0.0,
+    "2020": 5.6,
+    "2021": 4.0,
+    "2022": -31.2,
+    "2023": -7.3,
+    "2024": 6.8,
+    "2025": -1.9,
+    "2026": -18.8
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "maliyet_2x": {
+   "n": 13035,
+   "ort_usd": -96.4,
+   "ort_pct": -20.4,
+   "medyan_pct": -7.7,
+   "kazanc_orani": 48.5,
+   "blok_arti_pct": 21.0,
+   "blok_n": 62,
+   "gelistirme_pct": -19.6,
+   "sonra_pct": -21.2,
+   "yil": {
+    "2019": -17.0,
+    "2020": -16.1,
+    "2021": -14.7,
+    "2022": -44.0,
+    "2023": -24.4,
+    "2024": -11.8,
+    "2025": -20.1,
+    "2026": -34.0
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "olcut": false
+ },
+ "V2 Bollinger daralması": {
+  "maliyet_1x": {
+   "n": 4187,
+   "ort_usd": 94.7,
+   "ort_pct": 14.6,
+   "medyan_pct": 20.9,
+   "kazanc_orani": 53.1,
+   "blok_arti_pct": 70.5,
+   "blok_n": 61,
+   "gelistirme_pct": 13.8,
+   "sonra_pct": 15.5,
+   "yil": {
+    "2019": 10.9,
+    "2020": 25.9,
+    "2021": 17.4,
+    "2022": -21.2,
+    "2023": 10.1,
+    "2024": 28.2,
+    "2025": 20.8,
+    "2026": -9.9
+   },
+   "temelle_ortak_pct": 35.0
+  },
+  "maliyet_2x": {
+   "n": 4187,
+   "ort_usd": 45.18,
+   "ort_pct": 8.6,
+   "medyan_pct": 5.2,
+   "kazanc_orani": 50.6,
+   "blok_arti_pct": 63.9,
+   "blok_n": 61,
+   "gelistirme_pct": 8.0,
+   "sonra_pct": 9.3,
+   "yil": {
+    "2019": 5.8,
+    "2020": 21.3,
+    "2021": 10.3,
+    "2022": -28.0,
+    "2023": 5.5,
+    "2024": 21.1,
+    "2025": 13.6,
+    "2026": -15.2
+   },
+   "temelle_ortak_pct": 35.0
+  },
+  "olcut": false
+ },
+ "V3 vadeye uygun SMA63": {
+  "maliyet_1x": {
+   "n": 16899,
+   "ort_usd": 83.84,
+   "ort_pct": 14.7,
+   "medyan_pct": 23.5,
+   "kazanc_orani": 53.4,
+   "blok_arti_pct": 67.7,
+   "blok_n": 62,
+   "gelistirme_pct": 11.5,
+   "sonra_pct": 17.8,
+   "yil": {
+    "2019": 13.7,
+    "2020": 24.5,
+    "2021": 14.5,
+    "2022": -16.1,
+    "2023": 15.3,
+    "2024": 29.6,
+    "2025": 19.9,
+    "2026": -0.6
+   },
+   "temelle_ortak_pct": 22.2
+  },
+  "maliyet_2x": {
+   "n": 16899,
+   "ort_usd": 27.48,
+   "ort_pct": 8.4,
+   "medyan_pct": 3.7,
+   "kazanc_orani": 50.5,
+   "blok_arti_pct": 61.3,
+   "blok_n": 62,
+   "gelistirme_pct": 5.2,
+   "sonra_pct": 11.4,
+   "yil": {
+    "2019": 6.8,
+    "2020": 19.2,
+    "2021": 7.7,
+    "2022": -22.1,
+    "2023": 9.5,
+    "2024": 23.3,
+    "2025": 13.3,
+    "2026": -7.1
+   },
+   "temelle_ortak_pct": 22.2
+  },
+  "olcut": false
+ },
+ "V4 üst banda yaslanma": {
+  "maliyet_1x": {
+   "n": 1061,
+   "ort_usd": 116.21,
+   "ort_pct": 17.1,
+   "medyan_pct": 31.6,
+   "kazanc_orani": 56.0,
+   "blok_arti_pct": 67.7,
+   "blok_n": 62,
+   "gelistirme_pct": 13.2,
+   "sonra_pct": 20.5,
+   "yil": {
+    "2019": 13.9,
+    "2020": 20.9,
+    "2021": 6.1,
+    "2022": 18.9,
+    "2023": 31.1,
+    "2024": 28.6,
+    "2025": 12.5,
+    "2026": 6.0
+   },
+   "temelle_ortak_pct": 21.0
+  },
+  "maliyet_2x": {
+   "n": 1061,
+   "ort_usd": 57.34,
+   "ort_pct": 11.2,
+   "medyan_pct": 17.4,
+   "kazanc_orani": 52.5,
+   "blok_arti_pct": 62.9,
+   "blok_n": 62,
+   "gelistirme_pct": 6.8,
+   "sonra_pct": 15.0,
+   "yil": {
+    "2019": 6.9,
+    "2020": 15.5,
+    "2021": -0.3,
+    "2022": 11.9,
+    "2023": 25.6,
+    "2024": 22.6,
+    "2025": 5.3,
+    "2026": 3.3
+   },
+   "temelle_ortak_pct": 21.0
+  },
+  "olcut": false
+ },
+ "V5 çıkış üst bantta": {
+  "maliyet_1x": {
+   "n": 13035,
+   "ort_usd": 11.45,
+   "ort_pct": 4.1,
+   "medyan_pct": 12.9,
+   "kazanc_orani": 60.1,
+   "blok_arti_pct": 58.1,
+   "blok_n": 62,
+   "gelistirme_pct": 2.1,
+   "sonra_pct": 6.0,
+   "yil": {
+    "2019": 8.3,
+    "2020": 4.4,
+    "2021": 3.0,
+    "2022": -15.3,
+    "2023": 0.1,
+    "2024": 16.1,
+    "2025": 5.8,
+    "2026": -3.6
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "maliyet_2x": {
+   "n": 13035,
+   "ort_usd": -67.05,
+   "ort_pct": -4.2,
+   "medyan_pct": 4.0,
+   "kazanc_orani": 53.7,
+   "blok_arti_pct": 45.2,
+   "blok_n": 62,
+   "gelistirme_pct": -6.0,
+   "sonra_pct": -2.4,
+   "yil": {
+    "2019": -0.5,
+    "2020": -3.9,
+    "2021": -5.2,
+    "2022": -21.9,
+    "2023": -7.9,
+    "2024": 7.0,
+    "2025": -2.4,
+    "2026": -11.2
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "olcut": false
+ },
+ "K2 kullanım = üst bant": {
+  "maliyet_1x": {
+   "n": 13035,
+   "ort_usd": 60.06,
+   "ort_pct": 15.8,
+   "medyan_pct": 12.8,
+   "kazanc_orani": 51.3,
+   "blok_arti_pct": 66.1,
+   "blok_n": 62,
+   "gelistirme_pct": 10.7,
+   "sonra_pct": 20.6,
+   "yil": {
+    "2019": 12.4,
+    "2020": 27.8,
+    "2021": 9.1,
+    "2022": -21.3,
+    "2023": 15.4,
+    "2024": 37.5,
+    "2025": 18.3,
+    "2026": 2.1
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "maliyet_2x": {
+   "n": 13035,
+   "ort_usd": 3.33,
+   "ort_pct": 7.7,
+   "medyan_pct": -13.9,
+   "kazanc_orani": 47.9,
+   "blok_arti_pct": 58.1,
+   "blok_n": 62,
+   "gelistirme_pct": 3.0,
+   "sonra_pct": 12.2,
+   "yil": {
+    "2019": 5.3,
+    "2020": 19.7,
+    "2021": 1.3,
+    "2022": -28.7,
+    "2023": 8.4,
+    "2024": 29.6,
+    "2025": 9.9,
+    "2026": -8.5
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "olcut": false
+ },
+ "K3 SMA20 geri çekilme": {
+  "maliyet_1x": {
+   "n": 5611,
+   "ort_usd": 56.23,
+   "ort_pct": 13.5,
+   "medyan_pct": 19.4,
+   "kazanc_orani": 52.6,
+   "blok_arti_pct": 67.7,
+   "blok_n": 62,
+   "gelistirme_pct": 11.5,
+   "sonra_pct": 15.5,
+   "yil": {
+    "2019": 15.8,
+    "2020": 16.5,
+    "2021": 17.4,
+    "2022": -23.8,
+    "2023": 6.5,
+    "2024": 34.7,
+    "2025": 14.2,
+    "2026": -6.2
+   },
+   "temelle_ortak_pct": 31.7
+  },
+  "maliyet_2x": {
+   "n": 5611,
+   "ort_usd": -0.41,
+   "ort_pct": 7.2,
+   "medyan_pct": -1.0,
+   "kazanc_orani": 49.8,
+   "blok_arti_pct": 59.7,
+   "blok_n": 62,
+   "gelistirme_pct": 5.2,
+   "sonra_pct": 9.1,
+   "yil": {
+    "2019": 9.3,
+    "2020": 10.5,
+    "2021": 11.0,
+    "2022": -29.8,
+    "2023": 1.2,
+    "2024": 27.8,
+    "2025": 7.8,
+    "2026": -12.6
+   },
+   "temelle_ortak_pct": 31.7
+  },
+  "olcut": false
+ },
+ "K4 182 gün vade": {
+  "maliyet_1x": {
+   "n": 12558,
+   "ort_usd": 280.93,
+   "ort_pct": 28.2,
+   "medyan_pct": 38.7,
+   "kazanc_orani": 60.5,
+   "blok_arti_pct": 83.3,
+   "blok_n": 60,
+   "gelistirme_pct": 19.6,
+   "sonra_pct": 37.0,
+   "yil": {
+    "2019": 18.6,
+    "2020": 49.2,
+    "2021": 13.1,
+    "2022": -18.5,
+    "2023": 38.6,
+    "2024": 39.1,
+    "2025": 38.8,
+    "2026": 25.3
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "maliyet_2x": {
+   "n": 12558,
+   "ort_usd": 206.61,
+   "ort_pct": 22.0,
+   "medyan_pct": 33.0,
+   "kazanc_orani": 57.3,
+   "blok_arti_pct": 75.0,
+   "blok_n": 60,
+   "gelistirme_pct": 13.1,
+   "sonra_pct": 31.2,
+   "yil": {
+    "2019": 11.4,
+    "2020": 42.6,
+    "2021": 6.9,
+    "2022": -24.7,
+    "2023": 33.1,
+    "2024": 33.1,
+    "2025": 32.9,
+    "2026": 19.8
+   },
+   "temelle_ortak_pct": 100.0
+  },
+  "olcut": true
+ }
+}

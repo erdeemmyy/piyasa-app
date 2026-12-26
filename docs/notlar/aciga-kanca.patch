@@ -1,0 +1,19 @@
+diff --git a/engine/run_all.sh b/engine/run_all.sh
+index 64b2ff91..ee66992f 100755
+--- a/engine/run_all.sh
++++ b/engine/run_all.sh
+@@ -28,6 +28,7 @@ python piyasa2.py bist ../docs/data $CUT 22   # durdurur: pazar verisi olmadan y
+ python piyasa2.py kripto ../docs/data $CUT 16   # durdurur: pazar verisi olmadan yayın yapılırsa sitede bu pazar boş kalır (saglik.py son da denetler)
+ opt "tüm piyasa taraması yapılamadı" python all_stocks.py ../docs/data $CUT
+ opt "şirket profilleri yazılamadı" python profil.py ../docs/data 3
++opt "açığa satış uyarısı yazılamadı" python aciga.py ../docs/data   # erdem 25 Ara: %20 üstü açığa satışta düşüş uyarısı (yalnız bilgi); all_stocks sonrası
+ opt "analist/fon favorileri yazılamadı" python analist.py yaz ../docs/data   # kol/analist: teknik durum için tüm taramalardan sonra
+ opt "portföy aracı verisi yazılamadı" python portfoy_araci/veri.py ../docs/data   # kol/portfoy-araci: ABD ve BIST summary sonrası
+ opt "kâğıt üzerinde işlem defteri yazılamadı" python paper.py ../docs/data $CUT   # 18 Ara: paper trading (takip.json + summary.json sonrası; engine/paper.json kalıcı)
+@@ -35,5 +36,5 @@ opt "izleme yazılamadı" python izleme.py $CUT   # 19 Ara Algoritma sınama 760
+ python saglik.py son ../docs/data   # pazar verisi eksikse dur: yayın yok, durum dosyaları kaydedilmez (D08)
+ if [ -n "$GITHUB_ACTIONS" ]; then   # uzun vade listesi ve temel veri önbelleği kalıcı olsun
+   git config user.name "piyasa-bot"; git config user.email "piyasa-bot@users.noreply.github.com"
+-  git add $(ls -d paper.json ileri_sinama.json izleme.json izleme_kurulum.csv.gz opsiyon/takip.json opsiyon/veri/maxpain.csv.gz uzun_tarama.json uzun_aciklama.json uzun_radar.json profil.json bist_abd_durum.json longterm.json wl_fund.pkl ext_mult.json news.json news_tr.json funds.json cik_all.json claude_pf.json claude_pf2.json key_pf.json yon.json dt_durum.json bilanco.json takip.json takip_bist.json takip_kripto.json portfoy_araci/sektor.json bist_syms.json kripto_syms.json bist_evren.json kripto_evren.json longterm_bist.json gyo_isy.json fundcache_bist putcall.json all_syms.json analist_cache.json fundcache 2>/dev/null) && git commit -qm "Uzun vade listesi / temel veri güncellendi" && (git pull -q --rebase --autostash -X ours || true) && git push -q || echo "::warning::motor durum dosyaları kaydedilmedi (değişiklik yok ya da push olmadı)"
++  git add $(ls -d paper.json aciga.json ileri_sinama.json izleme.json izleme_kurulum.csv.gz opsiyon/takip.json opsiyon/veri/maxpain.csv.gz uzun_tarama.json uzun_aciklama.json uzun_radar.json profil.json bist_abd_durum.json longterm.json wl_fund.pkl ext_mult.json news.json news_tr.json funds.json cik_all.json claude_pf.json claude_pf2.json key_pf.json yon.json dt_durum.json bilanco.json takip.json takip_bist.json takip_kripto.json portfoy_araci/sektor.json bist_syms.json kripto_syms.json bist_evren.json kripto_evren.json longterm_bist.json gyo_isy.json fundcache_bist putcall.json all_syms.json analist_cache.json fundcache 2>/dev/null) && git commit -qm "Uzun vade listesi / temel veri güncellendi" && (git pull -q --rebase --autostash -X ours || true) && git push -q || echo "::warning::motor durum dosyaları kaydedilmedi (değişiklik yok ya da push olmadı)"
+ fi

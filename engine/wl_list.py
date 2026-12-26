@@ -26,6 +26,40 @@ SCAN=list(dict.fromkeys(SCAN_SECTOR))
 
 # KEY portföyü hisseleri: her zaman analiz edilir (likidite filtresinden muaf)
 KEYPF="RKLB SPCX ASTS KRMN KTOS NTRA RVMD MDGL TEM NTLA SYM TER ISRG OUST MU CRDO VRT ALAB GEV CEG BWXT LEU MP IONQ".split()
+# Uzun vade Agresif bölümü hisseleri de likidite filtresinden muaf (kol/uzun-vade, 16 Ara 2026: 25 hissenin 4'ü filtreye takılıyordu)
+try:
+    import uzun_secim as _US
+    import uzun_otuz as _UO
+    KEYPF += [_t for _t in list(_US.AGRESIF) + list(_UO.HIKAYE) if _t not in KEYPF]   # Agresif + Seçilmiş hisseler (likidite muafiyeti, taramaya girer)
+except Exception: pass
+try:
+    import agresif_pf as _AP; KEYPF += [_t for _t in _AP.H if _t not in KEYPF]   # Agresif portföy (23 Ara)
+except Exception: pass
 for _t in KEYPF:
     if _t not in WL and _t not in SCAN_SECTOR: SCAN_SECTOR[_t]=SECTOR.get(_t,'')
 SCAN=list(dict.fromkeys(SCAN_SECTOR))
+
+# 25 Ara (Tasarım, erdem "sektörlere göre ayır"): sektörü boş kalan hisseler (çoğu izleme listesi WL). Yalnız gösterim etiketi:
+# tarama evrenini DEĞİŞTİRMEZ (SCAN yukarıda hesaplandı, bu sözlük ona girmez). Emin olunmayanlar (SHAZ, NASA, AGLT, HAWK, CARL, FRNM,
+# PSQL, DMRA) bilerek boş bırakıldı. Yeni adlar: Finans/Kripto, İnternet/Medya, Sanayi, Malzeme/Madencilik, Gayrimenkul/Altyapı, Ulaşım, Fon/ETF.
+SECTOR_EK = {
+    'META': 'İnternet/Medya', 'GOOGL': 'İnternet/Medya', 'RDDT': 'İnternet/Medya', 'NFLX': 'İnternet/Medya',
+    'SOFI': 'Finans/Kripto', 'MSTR': 'Finans/Kripto', 'HOOD': 'Finans/Kripto', 'COIN': 'Finans/Kripto', 'CRCL': 'Finans/Kripto',
+    'SKHY': 'Bellek/Depolama', 'AXTI': 'Çip/Yarı iletken', 'MXL': 'Çip/Yarı iletken', 'POET': 'Çip/Yarı iletken', 'CBRS': 'Çip/Yarı iletken',
+    'LAES': 'Çip/Yarı iletken', 'AEIS': 'Donanım', 'IONQ': 'Donanım', 'RGTI': 'Donanım', 'NOK': 'Donanım', 'VICR': 'Donanım', 'TTMI': 'Donanım',
+    'LPTH': 'Donanım', 'IBM': 'Yazılım', 'ATEN': 'Yazılım', 'INOD': 'Yazılım', 'NTSK': 'Yazılım', 'OSPN': 'Yazılım',
+    'CAT': 'Sanayi', 'NVT': 'Sanayi', 'POWL': 'Sanayi', 'MIR': 'Sanayi', 'FPS': 'Sanayi',
+    'MP': 'Malzeme/Madencilik', 'USAR': 'Malzeme/Madencilik', 'ALB': 'Malzeme/Madencilik', 'ALM': 'Malzeme/Madencilik',
+    'GE': 'Uzay/Savunma', 'TSAT': 'Uzay/Savunma', 'BETA': 'Uzay/Savunma',
+    'TE': 'Enerji', 'SEI': 'Enerji', 'KGS': 'Enerji', 'BEP': 'Enerji',
+    'DLR': 'Gayrimenkul/Altyapı', 'HHH': 'Gayrimenkul/Altyapı', 'DAL': 'Ulaşım',
+    'SDGR': 'Biyoteknoloji', 'ABCL': 'Biyoteknoloji', 'GMAB': 'Biyoteknoloji', 'KOD': 'Biyoteknoloji', 'CBIO': 'Biyoteknoloji',
+    'NAMS': 'Biyoteknoloji', 'IMTX': 'Biyoteknoloji', 'PEPG': 'Biyoteknoloji', 'KURA': 'Biyoteknoloji', 'RAPP': 'Biyoteknoloji', 'TYRA': 'Biyoteknoloji',
+    'SENS': 'Sağlık', 'DCTH': 'Sağlık', 'AXGN': 'Sağlık', 'GKOS': 'Sağlık', 'QGEN': 'Sağlık', 'VCYT': 'Sağlık', 'GRAL': 'Sağlık', 'SGHT': 'Sağlık', 'CAI': 'Sağlık',
+    'GLD': 'Fon/ETF', 'ARKK': 'Fon/ETF', 'ARKG': 'Fon/ETF', 'DRAM': 'Fon/ETF',
+}
+
+
+def sektor(t):
+    """Gösterim sektörü: tarama sektörü, geniş evren sektörü, ek sözlük; yoksa ''."""
+    return SCAN_SECTOR.get(t) or SECTOR.get(t) or SECTOR_EK.get(t, '')

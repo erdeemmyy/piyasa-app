@@ -1,0 +1,33 @@
+# Motor paketleri, sürümleri sabit (ChatGPT denetimi D05, 19 Ara 2026). piyasa.yml "Paketler" adımı kurar; kurulamazsa analiz başlamaz.
+# Python 3.12 ile çözülen tam liste (bağımlılıklar dahil). Güncellemek için: temiz ortamda kur, pip freeze, bu dosyayı değiştir, elle analizle dene.
+# scikit-learn 1.9.1: dip/tepe modelleri bu sürümle kaydedildi, değiştirme.
+beautifulsoup4==4.15.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+cloudpickle==3.1.3
+curl_cffi==0.17.1
+et_xmlfile==2.0.0
+idna==3.22
+joblib==1.6.0
+lxml==6.2.1
+narwhals==2.31.0
+numpy==2.5.5
+openpyxl==3.1.5
+pandas==3.1.2
+peewee==4.5.3
+platformdirs==4.16.0
+protobuf==7.37.1
+pycparser==3.12
+python-dateutil==4.0.0
+pytz==2026.6
+requests==2.34.2
+scikit-learn==1.9.1
+scipy==1.18.1
+soupsieve==4.1.6
+threadpoolctl==3.8.0
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.1
+websockets==17.4
+yfinance==1.9.0

@@ -1,0 +1,155 @@
+{
+ "tum": {
+  "n": 746,
+  "gercek_ask_model_ask_medyan": 1.211,
+  "ort": 1.253,
+  "p25": 1.149,
+  "p75": 1.291,
+  "gercek_makas_medyan_pct": 11.2
+ },
+ "call": {
+  "n": 373,
+  "gercek_ask_model_ask_medyan": 1.214,
+  "ort": 1.257,
+  "p25": 1.158,
+  "p75": 1.299,
+  "gercek_makas_medyan_pct": 10.5
+ },
+ "put": {
+  "n": 373,
+  "gercek_ask_model_ask_medyan": 1.207,
+  "ort": 1.248,
+  "p25": 1.145,
+  "p75": 1.28,
+  "gercek_makas_medyan_pct": 12.1
+ },
+ "dilim": {
+  "0-25": null,
+  "25-50": {
+   "n": 7,
+   "gercek_ask_model_ask_medyan": 1.269,
+   "ort": 1.271,
+   "p25": 1.253,
+   "p75": 1.315,
+   "gercek_makas_medyan_pct": 8.5
+  },
+  "50-100": {
+   "n": 53,
+   "gercek_ask_model_ask_medyan": 1.174,
+   "ort": 1.175,
+   "p25": 1.116,
+   "p75": 1.216,
+   "gercek_makas_medyan_pct": 9.5
+  },
+  "100-200": {
+   "n": 117,
+   "gercek_ask_model_ask_medyan": 1.189,
+   "ort": 1.243,
+   "p25": 1.122,
+   "p75": 1.276,
+   "gercek_makas_medyan_pct": 11.0
+  },
+  "200-300": {
+   "n": 97,
+   "gercek_ask_model_ask_medyan": 1.226,
+   "ort": 1.3,
+   "p25": 1.174,
+   "p75": 1.31,
+   "gercek_makas_medyan_pct": 11.3
+  },
+  "300-500": {
+   "n": 148,
+   "gercek_ask_model_ask_medyan": 1.221,
+   "ort": 1.291,
+   "p25": 1.17,
+   "p75": 1.333,
+   "gercek_makas_medyan_pct": 12.5
+  },
+  "500-1000000000.0": {
+   "n": 324,
+   "gercek_ask_model_ask_medyan": 1.21,
+   "ort": 1.237,
+   "p25": 1.152,
+   "p75": 1.292,
+   "gercek_makas_medyan_pct": 12.0
+  }
+ },
+ "vade": {
+  "0-6": null,
+  "7-14": {
+   "n": 52,
+   "gercek_ask_model_ask_medyan": 1.208,
+   "ort": 1.218,
+   "p25": 1.145,
+   "p75": 1.285,
+   "gercek_makas_medyan_pct": 8.3
+  },
+  "15-30": {
+   "n": 694,
+   "gercek_ask_model_ask_medyan": 1.211,
+   "ort": 1.255,
+   "p25": 1.15,
+   "p75": 1.292,
+   "gercek_makas_medyan_pct": 11.7
+  },
+  "31-90": null
+ },
+ "yil": {
+  "2020": {
+   "n": 4,
+   "gercek_ask_model_ask_medyan": 1.189,
+   "ort": 1.183,
+   "p25": 1.17,
+   "p75": 1.202,
+   "gercek_makas_medyan_pct": 6.0
+  },
+  "2021": {
+   "n": 4,
+   "gercek_ask_model_ask_medyan": 1.21,
+   "ort": 1.209,
+   "p25": 1.185,
+   "p75": 1.235,
+   "gercek_makas_medyan_pct": 9.5
+  },
+  "2022": {
+   "n": 10,
+   "gercek_ask_model_ask_medyan": 1.05,
+   "ort": 1.068,
+   "p25": 1.03,
+   "p75": 1.07,
+   "gercek_makas_medyan_pct": 6.4
+  },
+  "2023": {
+   "n": 10,
+   "gercek_ask_model_ask_medyan": 1.173,
+   "ort": 1.177,
+   "p25": 1.139,
+   "p75": 1.244,
+   "gercek_makas_medyan_pct": 7.2
+  },
+  "2024": {
+   "n": 72,
+   "gercek_ask_model_ask_medyan": 1.218,
+   "ort": 1.257,
+   "p25": 1.172,
+   "p75": 1.298,
+   "gercek_makas_medyan_pct": 6.7
+  },
+  "2025": {
+   "n": 324,
+   "gercek_ask_model_ask_medyan": 1.209,
+   "ort": 1.247,
+   "p25": 1.146,
+   "p75": 1.282,
+   "gercek_makas_medyan_pct": 9.2
+  },
+  "2026": {
+   "n": 322,
+   "gercek_ask_model_ask_medyan": 1.221,
+   "ort": 1.267,
+   "p25": 1.158,
+   "p75": 1.33,
+   "gercek_makas_medyan_pct": 17.7
+  }
+ }
+}

@@ -45,18 +45,36 @@ def _an(o,tf,df):
         a=tf_an.analiz(df,tf)
         if a: o.setdefault('an',{})[tf]=_cl(a)
     except Exception: pass
+def _tsi(o,k,df,n):                                    # 19 Ara (erdem: "hepsine uygula"): gün içi grafikte de formasyon çizimleri (sınanmamış bilgi)
+    try:
+        import ts_formasyon
+        x=ts_formasyon.uygulama_i(None,df.dropna(subset=['Close']).iloc[-n:])
+        if x: o['ts_'+k]=_cl(x)
+    except Exception as e: print('  gün içi formasyon hatası',k,type(e).__name__)
 n=0
 for t in T:
     o={}
     try:
-        if t in M15: o['m15']=rows(M15[t],True,400); _an(o,'m15',M15[t])
+        if t in M15: o['m15']=rows(M15[t],True,400); _an(o,'m15',M15[t]); _tsi(o,'m15',M15[t],400)
         if t in D1:
-            o['h1']=rows(D1[t],True,500); _an(o,'h1',D1[t])
-            try: h4=TE.to4h(D1[t]); o['h4']=rows(h4,True,300); _an(o,'h4',h4)
+            o['h1']=rows(D1[t],True,500); _an(o,'h1',D1[t]); _tsi(o,'h1',D1[t],500)
+            try: h4=TE.to4h(D1[t]); o['h4']=rows(h4,True,300); _an(o,'h4',h4); _tsi(o,'h4',h4,300)
             except Exception: pass
         if t in D: o['d']=rows(D[t],False,520); _an(o,'d',D[t])
         if t in W: o['w']=rows(W[t],False,530); _an(o,'w',W[t])
+        if t in W:                                         # 19 Ara: haftalık grafikte formasyon çizimleri (sınanmamış bilgi; al-sat kuralı değil)
+            try:
+                import ts_formasyon
+                tw=ts_formasyon.uygulama_h(t,W[t].iloc[-530:])
+                if tw: o['ts_w']=_cl(tw)
+            except Exception as e: print('  haftalık formasyon hatası',t,type(e).__name__)
         if t in MO: o['mo']=rows(MO[t],False,250); _an(o,'mo',MO[t])
+        if t in MO:                                        # 19 Ara: aylık grafikte formasyon çizimleri (sınanmamış bilgi)
+            try:
+                import ts_formasyon
+                ta=ts_formasyon.uygulama_a(t,MO[t].iloc[-250:])
+                if ta: o['ts_mo']=_cl(ta)
+            except Exception as e: print('  aylık formasyon hatası',t,type(e).__name__)
         if o: json.dump(o,open(os.path.join(OUT,t+'.json'),'w'),separators=(',',':')); n+=1
     except Exception as e: print('  mtf hatası',t,type(e).__name__)
 print('çoklu zaman dilimi:',n,'sembol')

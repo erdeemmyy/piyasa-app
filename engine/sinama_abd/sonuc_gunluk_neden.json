@@ -1,0 +1,42 @@
+{
+ "spy_ustu": {
+  "n": 17608,
+  "R": -0.111,
+  "isabet": 0.388,
+  "ort_kazanc": 1.323,
+  "ort_kayip": -1.019,
+  "h2_orani": 0.198,
+  "stop_orani": 0.605,
+  "h1siz_stop": 0.525,
+  "stop_ilk2gun": 0.311,
+  "gece_boslugu_stop_payi": 0.18,
+  "gece_boslugu_R_kaybi": -0.051,
+  "sahte_kirilim": 0.539,
+  "sahte_R": -0.683,
+  "gercek_R": 0.556,
+  "ilk_acilis_bosluk_R": -0.026,
+  "mfe_medyan": 0.86,
+  "hisse_ret": 0.13,
+  "spy_ret": 0.15
+ },
+ "spy_alti": {
+  "n": 1715,
+  "R": 0.12,
+  "isabet": 0.475,
+  "ort_kazanc": 1.432,
+  "ort_kayip": -1.068,
+  "h2_orani": 0.261,
+  "stop_orani": 0.529,
+  "h1siz_stop": 0.448,
+  "stop_ilk2gun": 0.306,
+  "gece_boslugu_stop_payi": 0.26,
+  "gece_boslugu_R_kaybi": -0.07,
+  "sahte_kirilim": 0.511,
+  "sahte_R": -0.466,
+  "gercek_R": 0.734,
+  "ilk_acilis_bosluk_R": -0.092,
+  "mfe_medyan": 1.12,
+  "hisse_ret": 1.82,
+  "spy_ret": 1.5
+ }
+}
