@@ -24,13 +24,14 @@ AYAR = dict(abd=dict(bas="2001-01-01", bolme="2014-01-01", egitim_yil=8), bist=d
 
 
 def bist_taban(idx):
-    """bist_kod modelinin örneklem dışı sinyalleri (dip_tepe_piyasa.degerlendir ile aynı eşik)."""
-    d = os.path.join(os.path.dirname(BURA), "bist_kod", "sonuclar"); out = {}
-    for ad in ("oos_odip20", "oos_tepe"):
-        o = pd.read_csv(os.path.join(d, ad + ".csv"), parse_dates=["tarih"]).set_index("tarih").p
-        th = o.expanding().quantile(0.95).shift(1); th[o.expanding().count() <= 500] = np.nan
-        out[ad] = (o >= th).reindex(idx).fillna(False).values
-    return out["oos_odip20"], out["oos_tepe"]
+    """bist_kod modelinin örneklem dışı sinyalleri (dip_tepe_piyasa.degerlendir ile aynı eşik).
+    Kaynak: sonuclar/bist_oos_tam.csv = bist_yeniden.py ile üretilen, 2010'dan başlayan TAM skor. bist_kod/sonuclar/oos_*.csv ısınma sonrası
+    kısım olduğundan ona 500 gün ısınma uygulamak eşiği kaydırıyordu (denetim #09)."""
+    o = pd.read_csv(os.path.join(SON, "bist_oos_tam.csv"), parse_dates=["tarih"]).set_index("tarih"); out = []
+    for ad in ("odip20", "tepe"):
+        p = o[ad]; th = p.expanding().quantile(0.95).shift(1); th[p.expanding().count() <= 500] = np.nan
+        out.append((p >= th).reindex(idx).fillna(False).values.astype(bool))
+    return tuple(out)
 
 
 def endeks(X, piy, ay):

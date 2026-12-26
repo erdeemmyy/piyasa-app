@@ -43,7 +43,7 @@ def main():
         wb = Hz.anahtar(np.asarray(bt, np.bool_), np.asarray(bd, np.bool_), 0.0); rb = np.r_[0.0, cb[1:] / cb[:-1] - 1]
         a = pencere(T2.getiri(rb, wb), E.index, 3); b = pencere(rb, E.index, 3)
         satir.update(bist_3y_sharpe=a["sharpe"], bist_3y_mdd=a["mdd"], bist_altut_3y_sharpe=b["sharpe"], bist_altut_3y_mdd=b["mdd"])
-        if a["sharpe"] < b["sharpe"] - 0.20: uyar.append("BIST bist_kod+anahtar 3 yılda al-tutun gerisinde")
+        if a["sharpe"] < b["sharpe"] - 0.20: uyar.append("BIST bist_kod+anahtar 3 yılda al-tutun gerisinde (izlenen ipucu, motorda bağlı değil)")
     except Exception as e:
         satir["bist_hata"] = str(e)[:120]
     satir["uyari"] = "KÖTÜLEŞME: " + "; ".join(uyar) if uyar else "yok"

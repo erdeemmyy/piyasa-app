@@ -3,7 +3,7 @@
 Kural: kanıtlanmamış kural motora girmez. erdem: "daha iyi sonuç verenle devam et", "iyi çalışmalar direk entegre edilsin" (açıkça iyi → bağla, sınırda → sor).
 Ayrıntılar ve eski sınamalar: `arsiv/algoritma.md`. Sonuç tabloları: `engine/algoritma/sonuclar/`.
 
-## Durum (21 Ara 2026)
+## Durum (26 Ara 2026)
 - **ABD piyasa kuralı = büyüme-trend v1 (etkin)**: çık = S&P SMA200 altı **ve** işsizlik 12 aylık ortalamasının üstünde (`engine/buyume_trend.py`, `SURUM = 1`).
   **v2 (Sahm tipi: işsizlik 12 ay dibinden ≥0,5 puan yukarıda) kodda var ama KAPALI**: erdem 15 Ara "1990'a kadar sınansın, sonra" dedi; onaysız `SURUM = 2` yapılmaz.
   1990-2026 tablo (4 endeks, al-tut / v1 / v2): `engine/algoritma/sonuclar/bt2_tablo_1990.md`.
@@ -30,23 +30,25 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - Doğrulama betiği `engine/algoritma/denetim10.py`, sonuç `sonuclar/denetim10.txt`. Kural değişmedi.
 - BIST oos_*.csv zaten ısınma sonrası; ikinci 500 gün ısınma 126/192 veriyor, doğrusu 105/305. Eski bist_kod+anahtar bulgusu (%3,3) geçersiz.
 
-## Gece 21 Ara (20 Ara gecesi): BIST'te tf_an + ZAYIF / BEKLE birleşimi — motora girmedi (`tfan_zayif.py`, `sonuclar/tfan_zayif_*`)
-- İzleme (veri 18 Ara kapanışı; işsizlik FRED bu ortamda kapalı → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
-  3y Sharpe kural 0,84 / al-tut 0,99 (fark 0,15); 1y %6,5 vs %8,6. BIST −0,33 / al-tut −0,19 (fark 0,14, eşik 0,20).
-- Yöntem: 15 Ara tf_an ve 20 Ara wl_analyze kayıtları; her wl kaydına aynı hissenin o güne kadarki son tf_an puanı (≤14 gün). Aynı tarihteki evren ortalamasından fark, puan/20g. Eşik ailesi ±5…±25.
-- Örtüşme küçük: tf_an AL'ların yalnız %3'ü ZAYIF (±15). ZAYIF'ların yarısı tf_an ALMA.
-| BIST, puan/20g (t) | 2011-18 | 2019-26 |
-|---|---|---|
-| AL ±15 | 0,00 | +0,34 (1,0) |
-| AL'dan ZAYIF çıkarınca kazanç | +0,05 (1,7) [eski +0,04 (1,3)] | +0,09 (3,3) |
-| ALMA ±15 | −0,86 (−3,3) | −0,12 (−0,1) |
-| ZAYIF / BEKLE | −0,71 (−3,3) [eski −0,69 (−3,2)] | −1,88 (−3,3) |
-| ALMA ve ZAYIF | −0,97 (−2,6) | −1,92 (−2,7); 60g −6,5 |
-| Yeni ayrım (AL∖Z)−(ALMA∪Z) eskiye göre | −0,17 | +1,00 |
-- Denetim #12 (21 Ara): 1. yarı artık yalnız 20g sonucu 2019 öncesi biten kayıtlar (106 ZAYIF kaydı çıktı; 60g sonucu aşanların g60'ı boş). Rakamlar ≤0,05 puan değişti, sonuç aynı. Eskisi `--eski` ile, `sonuclar/tfan_zayif_ozet_eski.csv`. 2. bulgu: sınır artık endeksin GERÇEK 20./60. seansıyla (kayıtta bit20/bit60, `ufuk_ekle.py`); BDay ile sonuç bu kayıtlarda aynı çıktı. Aynı düzeltme wl_sinif.py'de (`--ozet [--eski]`): BIST 1. yarıda ZAYIF −0,69→−0,71, SWING SHORT −1,34→−1,31, tscore ayrımı +0,64→+0,70 (t 2,06); ABD SWING SHORT +1,52→+1,36; sonuçlar aynı. 3. bulgu (g60 maskesi 'tümü'yü de değiştiriyordu) düzeltildi; `test_yari_bolme.py` tümü/2. yarının eski bölmeyle aynı olduğunu sınar.
-- AL tarafına katkı önemsiz (iyileşme 0,04-0,09 puan; 5 eşiğin hepsinde 1. yarıda ≈0). Ayrım iyileşmesi yalnız 2. yarıda → karışık. ABD'de (parametre aynı) hiçbiri çalışmıyor, ALMA ortalamanın üstünde (bilinen hayatta kalma yanlılığı).
-- Kaçınma tarafı tutarlı: BIST'te "ALMA ve ZAYIF" (±5…±20) iki yarıda da eksi; ama ZAYIF tek başına neredeyse aynı (2. yarı −1,88 vs −1,92) → tf_an ALMA bilgi eklemiyor.
-- Karar: motor değişmedi. Öneri (Tasarım/Motor BIST): BIST'te ZAYIF / BEKLE hisse "kaçın" uyarısı olarak gösterilebilir; tf_an AL'a ek süzgeç gerekmez.
+## Gece 26 Ara: ABD ekranındaki S&P 500 dip / tepe uyarısı olay bazında — '20 günde dip' isabeti gerçek, getiri bilgisi YOK, tepe tarafı 2014'ten beri rastgele (`abd_uyari60.py`, `sonuclar/abd_uyari60_*`)
+- İzleme (ABD ve BIST verisi 24 Ara; 25 Ara tatil; işsizlik FRED kapalı → önbellek piyasa_yonu/data/fred.csv): ABD'de kötüleşme yok, İÇERİDE KAL. 3y Sharpe kural 0,88 / al-tut 1,02
+  (fark 0,14, eşik 0,20); 1y %5,4 vs %7,5. BIST'te KÖTÜLEŞME sürüyor (bist_kod + anahtar 3y −1,00, al-tut −0,13); motorda bağlı değil, nedeni 24-25 Ara'da arandı.
+- Eğitim skorları depoda yoktu; `abd_dt_yeniden.py` yürüyen skoru yeniden üretti (yüzdelik korelasyonu ≥0,994). Ekrandaki sayılar yaklaşık tutuyor: dip günü isabeti
+  %33 (ekran %34), 17/22 dip (16/22), 20 günde dip %40 (%38), 20 günde tepe %16 (%19). Ölçütler getiriden önce yazıldı (d22982f). 2001-2026; olay = 60 gün sessizlikten sonraki ilk sinyal.
+| Uyarı | olay ilk gün isabeti | tüm günler | 2001-13 / 2014-26 | gün isabeti 2014-26 (tüm günler) | 60g olay ort. (tüm gün %2,0) | 2001-13 / 2014-26 farkı |
+|---|---|---|---|---|---|---|
+| Dip bölgesi | 1/18 | %2 | 0/8 · 1/10 | %39 (%2) | %0,4 | −5,2 / +1,7 |
+| 20 günde dip | **5/12 (Holm p 0,004)** | %7 | 1/5 · 4/7 | %44 (%6) | %1,4 | −5,4 / +2,7 |
+| Tepe bölgesi | 5/17 | %5 | 5/9 · **0/8** | %6 (%6) | %1,4 | −2,1 / +1,4 |
+| 20 günde tepe | 4/24 | %7 | 3/10 · 1/14 | **%7 (%7)** | %1,7 | −2,2 / +0,9 |
+- SORU A (kendi hedefini tutturuyor mu): yalnız '20 günde dip' geçti. Tepe bölgesinin p'si düşük (Holm 0,006) ama 2014'ten beri 0/8, yarı şartı kaldı.
+- SORU B (sonraki 60 gün): dört uyarının hiçbiri geçmedi (kaydırma p 0,41–0,84, Holm 1). Dip uyarısından sonraki getiri 2001-13'te kötü, 2014-26'da iyi: 'dip' demek 'al, kazandırır' demek değil.
+- Sonradan bakılan bilgi (ölçüt değil): dip bölgesi sinyali ERKEN gelir; ilk sinyalden sonraki 60 günde en derin kapanış medyan −%5,9 (en kötü −%26,9; tüm günler −%3,2),
+  medyan 17. gün. 17 olayın 11'inde 60 gün içinde en az bir sinyal günü gerçek dip bölgesine denk geldi. En etkili olay Ocak 2022 (34/89 isabetli gün); onsuz gün isabeti %27.
+- '60 günde tepe' (yalnız bilgi) sonrası olay farkı −4,1 puan, p 0,03, iki yarıda eksi; altı uyarıdan biri, çoklu sınama düzeltilmeden, eşik %90'da −0,2'ye iniyor → iddia değil.
+- Sınır: 12-24 olay; kaydırma sapması 1,3-1,9 puan, yani ~3 puandan küçük gerçek etki görülemez. Skor yeniden üretimdir; dip eşiği canlıda 0,29, burada 0,19.
+- Karar: motor ve piyasa ağırlığı değişmedi (uyarı etiketi ağırlığı zaten değiştirmiyor). Ekran cümlesi düzeltmesi Koordinatör'e teslim edildi (aşağıda).
+- Önceki gece (25 Ara, BIST uyarısı, GÖSTERİLEMEDİ) arşivde.
 
 - 20 Ara öneri (`adim_oneri.py`, `sonuclar/adim_oneri.txt`): uyarı sürerken dönüşü kapatmak (D1/D2) karışık (1990-2026 %9,24 → %8,82/%9,06; son 3y iyi, 2014-26 kötü) → bağlanmadı. dip/dönüş kodu günlerin %87,5'inde; 'son 60 seansta w<1' koşuluyla %13,3. Karar erdem'de.
 - 20 Ara 2. tur (`denetim10b.py`): pencereler hizalı (önceki 60 seans) etiket %87,5 → %13,5; 'yeniden artırılıyor' yalnız w bugün arttıysa %2,05 → %0,73; birleşik %12,2. RSI adayı (ChatGPT tanımı) 1993-2000 ve 2001-13'te mevcuttan kötü, 1963+ GSPC'de de kötü → önerilmedi.
@@ -57,14 +59,29 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - ABD hisse puanı (tf_an alternatifi): 19 Ara red; batan şirketli veri olmadan yeniden açılmaz.
 - wl_analyze sınıfları: 20 Ara gecesi sınandı; AL tarafı red, BIST ZAYIF/BEKLE çalışıyor.
 - tf_an + ZAYIF/BEKLE birleşimi: 21 Ara gecesi sınandı; AL tarafına katkı yok, kaçınmada ZAYIF tek başına yeterli.
-- SIRADAKİ: formasyon (ikili dip, TOBO) BIST tarafında.
-- BIST: bist_kod ileriye dönük kayıt, TL faizli çerçeve, sektör/XU030.
+- BIST formasyon (ikili dip, TOBO): 22 Ara gecesi sınandı; AL tarafı red, kaçınma tarafı (ikili tepe, OBO) sınırda.
+- BIST ZAYIF / BEKLE + ikili tepe / OBO: 23 Ara gecesi sınandı; sınırda (karıştırma p 0,16, ABD'de yok). Aynı geçmiş veriyle yeniden açılmaz, yalnız yeni veriyle.
+- BIST piyasa kuralında nakde TL faizi: 24 Ara gecesi sınandı, red. Aynı geçmiş veriyle yeniden açılmaz.
+- BIST tepe / dip uyarısının 60 günlük değeri: 25 Ara gecesi sınandı, gösterilemedi. Aynı geçmiş veriyle yeniden açılmaz; yeni olay geldikçe izlenir.
+- İZLE: BIST bist_kod + anahtar 3 yılda al-tutun çok gerisinde; motorda bağlı değil. gece.py'den önce `python algoritma/bist_tazele.py` çalıştır (~3 dk), yoksa yeni BIST sinyali izlemeye girmez.
+- ABD S&P 500 dip / tepe uyarısı: 26 Ara gecesi sınandı; '20 günde dip' hedefini tutturuyor, hiçbirinde getiri bilgisi yok. Aynı geçmiş veriyle yeniden açılmaz.
+- SIRADAKİ: ABD 'Dip göstergeleri' kartı (piyasa genişliği dönüş teyidi, put/call aşırı korunma): ekrandaki '3 ayda ortalama' sayıları da sinyal günü sayımı; aynı olay bazlı yöntemle sına.
+- BIST: bist_kod ileriye dönük kayıt, sektör/XU030.
 
 ## Diğer kollara notlar
+- **Tasarım / Koordinatör (26 Ara, Genel Müdür kararı; Koordinatör'e teslim, dal claude/project-thread-6tev67 d1eab44):** ABD 'Dip / tepe modeli' kartının ayrıntı notunda (docs/app.js dtHTML) tepe cümlesi bugünü yansıtmıyor: '%19 (rastgele %7)' yalnız
+  2001-13'ten geliyor, 2014'ten beri %7,2 (tüm günler %6,8). Öneri: '“tepe” sinyalinin %19’u' ibaresi çıksın,
+  yerine: 'Önceden uyarıda “20 günde dip” sinyalinin %38’i doğru çıktı (rastgele %7). Tepe uyarısı 2014’ten beri rastgeleden iyi değil. Uyarılardan sonraki 60 günün getirisi olağan günlerden ayrılmıyor.'
+  Notun kalanı aynı. EN çevirisi varsa birlikte güncellenir.
+- **Motor BIST / Tasarım (25 Ara, erdem onayladı, Koordinatör'e teslim):** BIST dip / tepe cümlesi olay sayımına çevrildi (dip 14'ün 6'sı, +%1,8; tepe 17'nin 5'i, −%2,5; tüm günler +%0,7;
+  'şanstan ayrılmıyor'). Dal claude/project-thread-kbpc8i: `docs/app.js` bistUyariNot (TR/EN) ve `engine/bist_dt.py` ISTAT; ikisi birlikte güncellenir. Kural değişmedi.
+- Motor BIST / Tasarım (24 Ara): BIST'te 'tepe uyarısında TL faizine geç' önerisi yazılmasın; sınamada 2012-18'de kaybettirdi, zamanlama şanstan ayrılmıyor.
 - **Koordinatör/Tasarım (20 Ara, erdem onayı "Yayınla hepsini önerileni yap"):** dt_poz.adim artık azalt60/artti döndürüyor (ağırlık ve kod AYNI, 1961-2026 bayt bayt sınandı). yon.py poz() → piyasa_poz/poz = [w, kod, azalt60, artti]; buyume_trend.json son_azalt_tarih (canlı başlangıç). dt_poz.py docstring '%70 üst sınır' düzeltildi. Ekran metni Tasarım'da.
 - **Direktör/Motor-ABD (15 Ara):** v2 bir süre dalda etkindi (d6c4b5d), erdem kararıyla geri alındı: etkin kural v1, `yon.py` 13 Ara hâliyle aynı.
   `buyume_trend.py`'ye yalnız `SURUM` anahtarı ve `sinyaller(..., surum=)` parametresi eklendi. Birleştirirken `SURUM = 1` kalmalı. Birleştirmede yon.py piyasa bloğunu koruyun; `dt_durum.json` anahtarı `^GSPC_onceki` (eski model sinyali) duruyor.
 - `engine/algoritma/` yalnız araştırma kodu, run_all.sh'e eklenmez. Okunan motor dosyaları: dt_poz.py, bist_kod/sonuclar/oos_*.csv, wl_list.py, trade_engine.py, yon2.py, tf_an.py.
+- Tasarım / Motor BIST (23 Ara): BIST'te ZAYIF / BEKLE ile ikili tepe / OBO birlikte gelince 'daha güçlü uyarı' yazılmasın; sınama sınırda kaldı.
+- Tasarım / Motor BIST / Teknik analiz (22 Ara): BIST'te ikili dip ve TOBO kırılımı çizim olarak kalabilir, 'al' gerekçesi yapılmasın (2019-26'da ortalamanın altında).
 - Tasarım / Motor BIST (21 Ara): BIST'te ZAYIF / BEKLE 'kaçın' uyarısı sınamada iki yarıda da tutuyor (−0,7 / −1,9 puan/20g); tf_an ALMA eklemek bir şey katmıyor. Öneri, onaysız ekrana girmez.
 - Motor ABD / Tasarım (20 Ara): wl_analyze sınıfları (SWING LONG, ALIM BÖLGESİNDE, TEKNİK OLUMLU) sınamada ortalamayı geçmiyor; getiri sinyali gibi sunulmasın. BIST'te ZAYIF / BEKLE kaçınma olarak doğru.
 - Motor ABD / Tasarım: ABD'de tf_an AL/BEKLE/ALMA etiketi "al sinyali" gibi sunulmamalı (sınamada öngörüsüz); BIST'te çalışıyor.

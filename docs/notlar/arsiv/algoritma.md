@@ -305,3 +305,102 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - **BIST'te ZAYIF / BEKLE çalışıyor** (iki yarıda eksi, t>3; 60g'de −1,5 / −5,3): kaçınma etiketi olarak anlamlı. 1. yarıda seçilen "en iyi" sınıf (TEKNİK OLUMLU) 2. yarıda +0,13 → şans.
 - tscore BIST'te çalışıyor ama tf_an'dan zayıf (iki yarıda da geride). ABD'de hepsi ≈0/ters (bugünkü evren, hayatta kalma yanlılığı; 19 Ara ile aynı engel).
 - Karar: motor değişmedi (mevcut kuralı açıkça geçen bir şey yok). Öneri: sınıf etiketleri getiri sinyali gibi sunulmasın; BIST'te ZAYIF / BEKLE "kaçın" anlamında doğru.
+
+## Gece 21 Ara (20 Ara gecesi): BIST'te tf_an + ZAYIF / BEKLE birleşimi — motora girmedi (`tfan_zayif.py`, `sonuclar/tfan_zayif_*`)
+- İzleme (veri 18 Ara kapanışı; işsizlik FRED bu ortamda kapalı → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+  3y Sharpe kural 0,84 / al-tut 0,99 (fark 0,15); 1y %6,5 vs %8,6. BIST −0,33 / al-tut −0,19 (fark 0,14, eşik 0,20).
+- Yöntem: 15 Ara tf_an ve 20 Ara wl_analyze kayıtları; her wl kaydına aynı hissenin o güne kadarki son tf_an puanı (≤14 gün). Aynı tarihteki evren ortalamasından fark, puan/20g. Eşik ailesi ±5…±25.
+- Örtüşme küçük: tf_an AL'ların yalnız %3'ü ZAYIF (±15). ZAYIF'ların yarısı tf_an ALMA.
+| BIST, puan/20g (t) | 2011-18 | 2019-26 |
+|---|---|---|
+| AL ±15 | 0,00 | +0,34 (1,0) |
+| AL'dan ZAYIF çıkarınca kazanç | +0,05 (1,7) [eski +0,04 (1,3)] | +0,09 (3,3) |
+| ALMA ±15 | −0,86 (−3,3) | −0,12 (−0,1) |
+| ZAYIF / BEKLE | −0,71 (−3,3) [eski −0,69 (−3,2)] | −1,88 (−3,3) |
+| ALMA ve ZAYIF | −0,97 (−2,6) | −1,92 (−2,7); 60g −6,5 |
+| Yeni ayrım (AL∖Z)−(ALMA∪Z) eskiye göre | −0,17 | +1,00 |
+- Denetim #12 (21 Ara): 1. yarı artık yalnız 20g sonucu 2019 öncesi biten kayıtlar (106 ZAYIF kaydı çıktı; 60g sonucu aşanların g60'ı boş). Rakamlar ≤0,05 puan değişti, sonuç aynı. Eskisi `--eski` ile, `sonuclar/tfan_zayif_ozet_eski.csv`. 2. bulgu: sınır artık endeksin GERÇEK 20./60. seansıyla (kayıtta bit20/bit60, `ufuk_ekle.py`); BDay ile sonuç bu kayıtlarda aynı çıktı. Aynı düzeltme wl_sinif.py'de (`--ozet [--eski]`): BIST 1. yarıda ZAYIF −0,69→−0,71, SWING SHORT −1,34→−1,31, tscore ayrımı +0,64→+0,70 (t 2,06); ABD SWING SHORT +1,52→+1,36; sonuçlar aynı. 3. bulgu (g60 maskesi 'tümü'yü de değiştiriyordu) düzeltildi; `test_yari_bolme.py` tümü/2. yarının eski bölmeyle aynı olduğunu sınar.
+- AL tarafına katkı önemsiz (iyileşme 0,04-0,09 puan; 5 eşiğin hepsinde 1. yarıda ≈0). Ayrım iyileşmesi yalnız 2. yarıda → karışık. ABD'de (parametre aynı) hiçbiri çalışmıyor, ALMA ortalamanın üstünde (bilinen hayatta kalma yanlılığı).
+- Kaçınma tarafı tutarlı: BIST'te "ALMA ve ZAYIF" (±5…±20) iki yarıda da eksi; ama ZAYIF tek başına neredeyse aynı (2. yarı −1,88 vs −1,92) → tf_an ALMA bilgi eklemiyor.
+- Karar: motor değişmedi. Öneri (Tasarım/Motor BIST): BIST'te ZAYIF / BEKLE hisse "kaçın" uyarısı olarak gösterilebilir; tf_an AL'a ek süzgeç gerekmez.
+
+## Gece 22 Ara: BIST'te ikili dip ve TOBO kırılımı — motora girmedi (`bist_formasyon.py`, ek `bist_formasyon_ek.py`, `sonuclar/formasyon_*`)
+- İzleme (ABD verisi 21 Ara, BIST 18 Ara; işsizlik FRED kapalı → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+  3y Sharpe kural 0,86 / al-tut 1,00 (fark 0,14); 1y %5,4 vs %7,6. BIST −0,33 / al-tut −0,19 (fark 0,14, eşik 0,20).
+- Yöntem: main'deki formasyon.py fonksiyonları aynen; ölçütler sonuçtan önce yazıldı (7117245). Sinyal = kırılım ve son pivotun zigzag onayı; giriş ertesi açılış.
+  Fark = aynı günkü evren ortalamasından, puan. Eşlenik = aynı gün 20g getirisi ve zirveye uzaklığı en yakın 5 hisseden. İleriye bakış denetimi: BIST ve ABD 200/200 temiz.
+| 20 gün, puan (t) | n | BIST 2011-18 fark / eşlenik | BIST 2019-26 fark / eşlenik | ABD 2003-13 / 2014-26 fark |
+|---|---|---|---|---|
+| İkili dip | 2.204 | +0,65 (1,5) / +0,38 | −0,25 (−0,6) / −0,50 | −0,08 / +0,33 |
+| TOBO | 1.538 | +0,55 (1,2) / +0,31 | −0,07 (−0,1) / −0,48 | 0,00 / −0,44 |
+| İkili tepe | 1.689 | −1,11 (−2,6) / −0,48 | −1,14 (−2,4) / −1,09 | +0,21 / +0,48 |
+| OBO | 1.353 | −0,55 (−1,8) / −0,39 | −1,18 (−2,1) / −0,83 | −0,04 / −0,63 |
+- AL tarafı RED: 27 ikili dip ayarının ortalaması +0,70 → −0,27, 9 TOBO ayarının +0,70 → −0,19; 1. yarıda seçilen en iyi ayarlar 2. yarıda −1,01 ve −1,18.
+  Kırılım hacmi şartı (≥1,5×) düzeltmiyor (2. yarı −0,44 / −0,35).
+- `arastirma/bist/README.md` (main) ile fark: orada ikili dip 60g'de 'küçük, tutarlı fark' (rastgele güne göre +1,7 / +1,0). Burada rastgele güne göre +1,2 / +0,1, aynı güne göre +0,4 / −0,1.
+  Tespit kodu ve dönem sınırı farklı, birebir tekrar değil; ama aynı gün kıyasında üstünlük yok. Aynı README 'short formasyon sonrası hisse kötü gitmiyor' diyor, aşağıdaki sonuç buna da uymuyor.
+- Kaçınma tarafı (ikincil; aile ve örtüşme sınaması sonuçtan sonra eklendi): BIST'te ikili tepe ve OBO sonrası ortalama iki yarıda da eksi, 36 ayarın 35'i / 36'sı eksi.
+  Zayıf yanları: uç değere dayanıklı sıralama ölçüsünde 2. yarı anlamsız (t −1,4 / −1,0), eşlenik 1. yarıda anlamsız, ABD'de tutmuyor. ZAYIF ile örtüşme %22 / %17;
+  ZAYIF olmayanlarda ikili tepe −0,71 / −1,09, OBO −0,44 / −0,54 (anlamsız). Mevcut ZAYIF / BEKLE uyarısından güçlü değil → bağlanmadı, yalnız not.
+- Karar: motor değişmedi. Uyarı: evren bugünün listesi (batan şirket yok).
+
+## Gece 23 Ara: BIST'te ZAYIF / BEKLE + ikili tepe / OBO aynı anda — sınırda, motora girmedi (`zayif_formasyon.py`, `sonuclar/zayif_formasyon_*`)
+- İzleme (ABD verisi 22 Ara, BIST 21 Ara; işsizlik FRED kapalı → önbellek piyasa_yonu/data/fred.csv): KÖTÜLEŞME yok, ABD İÇERİDE KAL.
+  3y Sharpe kural 0,84 / al-tut 0,99 (fark 0,15); 1y %5,0 vs %7,1. BIST −0,30 / al-tut −0,16 (fark 0,14, eşik 0,20).
+- Soru: formasyon, ZAYIF'ın zaten bilinen etkisine bir şey ekliyor mu? Ölçü = aynı gün ZAYIF olup son 20 seansta formasyonu olmayan hisselerden fark.
+  Ölçütler sonuçtan önce yazıldı (773605c). Ön eleme denetimi: 1.500 rastgele hisse-günde kaçan ZAYIF 0. Eşlenik = benzer düşüşteki 3 yalnız-ZAYIF hisse.
+| 20 gün, birlikte − yalnız ZAYIF (t) | n | tümü | 1. yarı | 2. yarı |
+|---|---|---|---|---|
+| BIST getiri farkı, puan | 1.046 | −0,98 (−3,3) | −1,13 (−3,8) | −0,65 (−1,2) |
+| BIST yüzdelik sıra farkı (ana ölçü) | 1.046 | −2,70 (−3,0) | −3,23 (−3,0) | −1,33 (−1,0) |
+| BIST eşlenik, puan | | −1,00 (−2,7) | −0,86 (−2,2) | −1,01 (−1,5) |
+| BIST 60 gün, puan | 1.034 | −2,80 (−4,3) | −1,73 (−2,4) | −4,21 (−4,3) |
+| ABD getiri farkı, puan | 1.549 | −0,30 (−1,1) | −0,58 (−1,8) | −0,18 (−0,5) |
+| ABD yüzdelik sıra farkı | 1.549 | −0,28 (−0,4) | −1,46 (−1,1) | +0,28 (+0,3) |
+- Tutan ölçütler: iki yarıda eksi, tüm dönem t, eşlenik, 144 hücrelik ızgara ortalaması (sıra −2,69 / −2,29).
+- **Tutmayan ölçüt: karıştırma sınaması** (son 20 seansta formasyon, 20 günde bir tarih): fark −0,95 sıra, p = 0,16 (gereken < 0,05). ABD'de de tutmuyor (p = 0,31).
+  Sonradan bakılan N = 5 / 10 / 40 için p = 0,13 / 0,03 / 0,02; dört pencereden seçme olduğu için kanıt sayılmaz.
+- 2. yarıda 20 günlük etki tek başına anlamlı değil; 2022 ve 2024'te ters. 60 gün daha güçlü görünüyor ama karar ölçüsü değildi.
+- wl_analyze ayı formasyonunu görünce puanı zaten 10 düşürüyor; iki ölçü bağımsız değil.
+- Karar: motor değişmedi. ZAYIF tek başına yeterli uyarı olarak kalır; birleşim yalnız ileriye dönük izlenmeye değer. Evren bugünün listesi (batan şirket yok).
+
+## Gece 24 Ara: BIST'te nakit TL faizi kazanırsa çıkış uyarıları al-tutu geçiyor mu — RED, motora girmedi (`bist_tl_faiz.py`, `sonuclar/bist_tl_faiz_*`)
+- İzleme (ABD verisi 23 Ara, BIST 21 Ara; işsizlik FRED kapalı → önbellek piyasa_yonu/data/fred.csv): ABD'de kötüleşme yok, İÇERİDE KAL.
+  3y Sharpe kural 0,86 / al-tut 1,01 (fark 0,14); 1y %5,2 vs %7,3.
+- **BIST izlemesinde KÖTÜLEŞME; nedeni piyasa değil, bizim düzeltilmemiş hatamız.** `tara.bist_taban` 20 Ara'da (denetim #09) bulunan çift ısınma hatasını hâlâ
+  taşıyordu; 13-23 Ara izleme satırlarındaki BIST rakamları (fark 0,12-0,15) yanlış sinyalle hesaplandı. Düzeltildi (tam skor: `sonuclar/bist_oos_tam.csv`).
+  Doğru sinyalle 3y Sharpe (USD) −0,98, al-tut −0,16. Bu politika (bist_kod + anahtar) yalnız izlenen ipucuydu, motorda bağlı değil.
+  Neden: Ağu 2023 - May 2026 nakitte kaldı (endeks USD +%17), 21 May 2026'daki dip uyarısıyla girdi, sonra −%28,5. Motor politikasıyla fark 0,07 (eşik altında).
+- Sınama: ölçütler sonuçtan önce yazıldı (8865009). Faiz = TCMB gecelik borç alma (piyasa faizinin altında, 2023'ün boş ayları eski değerle dolu). Sharpe faiz düşülerek.
+| TL, 2012-2026 | yıllık | düşüş | fazla Sharpe | 2012-18 | 2019-26 |
+|---|---|---|---|---|---|
+| Al-tut | %23,0 | −%34 | 0,30 | 0,14 | 0,41 |
+| Taban: bist_kod + motor politikası | %22,3 | −%32 | 0,28 | 0,18 | 0,35 |
+| **bist_kod + anahtar (ana kural)** | %23,2 | −%28 | 0,34 | **−0,10** | 0,66 |
+| Trend ailesi topluluğu (14 ayar) | %20,2 | −%32 | 0,20 | −0,02 | 0,32 |
+| Trend yürüyen seçim | %19,4 | −%32 | 0,16 | −0,01 | 0,27 |
+| Hep TL faizinde | %17,9 | 0 | – | – | – |
+- Ana kural tüm dönemde al-tuta yakın, 1. yarıda açıkça kötü (%4,8 vs %8,6; sabit karışım %8,8). Kaydırma p = 0,33; trend ailesi p = 0,50. Yani zamanlama şanstan ayrılmıyor.
+  XBANK'ta 1. yarı −0,21. 14 trend ayarının hiçbiri tüm dönemde al-tutu (0,30) geçmiyor. %15 stopaj, faiz +3/+6 puan ve temettü eklemek 1. yarıyı düzeltmiyor.
+- Faiz sıralamayı yıl yıl değiştiriyor: 2024-26'da TL faizi (%59/%51/%41) XU100'ü (%32/%15/−%2) her yıl geçti, ama bunu önceden söyleyen bir kural bulunmadı.
+- Ayrıntı kaydı: ana kural 2. yarıda güçlü (%42,2 vs %37,2), bu tek başına kanıt değil. Karar: motor değişmedi.
+
+## Gece 25 Ara: BIST ekranındaki tepe / dip uyarısı sonraki 60 gün için bilgi taşıyor mu — GÖSTERİLEMEDİ (`bist_uyari60.py`, `sonuclar/bist_uyari60_*`)
+- İzleme (ABD verisi 24 Ara, BIST skoru 23 Ara; işsizlik FRED kapalı → önbellek piyasa_yonu/data/fred.csv): ABD'de kötüleşme yok, İÇERİDE KAL.
+  3y Sharpe kural 0,88 / al-tut 1,02 (fark 0,14); 1y %5,4 vs %7,5. BIST'te KÖTÜLEŞME sürüyor (bist_kod + anahtar 3y −1,03, al-tut −0,15); bu politika
+  motorda bağlı değil, yalnız izleniyor. Bu yüzden uyarının kendisi sınandı.
+- Ölçütler sonuçtan önce yazıldı (012b18c). XU100 USD, 2012-2026. Olay = 60 gün sessizlikten sonraki ilk sinyal; getiri t+1 → t+61.
+| Uyarı | dönem | olay | 60g ort. | artıda | tüm günler | fark | sinyal günleri farkı |
+|---|---|---|---|---|---|---|---|
+| Dip | tümü | 14 | %1,8 (medyan −%2,4) | 6/14 | %0,7 | +1,2 | +7,0 |
+| Dip | 2012-18 | 5 | −%12,5 | 1/5 | −%1,1 | **−11,4** | −2,6 |
+| Dip | 2019-26 | 9 | %9,8 | 5/9 | %2,0 | +7,8 | +12,6 |
+| Tepe | tümü | 17 | −%2,5 | 5/17 | %0,7 | −3,1 | −3,1 |
+| Tepe | 2012-18 | 8 | −%4,6 | 2/8 | −%1,1 | −3,4 | **+1,6** |
+| Tepe | 2019-26 | 8 | −%0,6 | 3/8 | %2,0 | −2,5 | −8,4 |
+- Kaydırma p: dip 0,42, tepe 0,17 (Holm 0,42 / 0,34). Dip 5 ölçütün 1'ini (XBANK), tepe 3'ünü geçti (p ve gün ortalaması kaldı).
+- Ekrandaki '%6,9' (sinyal günü ortalaması; burada %7,7) neredeyse tek olaydan geliyor: Haziran 2022, 15 gün, ort. +%39,8. Onsuz %1,75.
+- Tepe tarafı daha tutarlı (olay farkı iki yarıda da eksi, tek olay çıkarınca dönmüyor), ama 17 olayla şanstan ayrılmıyor; %90 ve %97,5 eşikte 2. yarıda işaret dönüyor.
+- Sınır: kaydırmada olay ortalamasının sapması ~3,4 puan; ~6 puandan küçük gerçek bir etki bu örneklemde görülemez. Yani 'işe yaramıyor' kanıtı değil, 'yarıyor' kanıtı yok.
+- Karar: motor değişmedi. Yeni: `bist_tazele.py` BIST skorunu tek komutla tazeler (yalnız yeni gün ekler; 23 Ara eklendi). gece.py BIST uyarısına 'motorda bağlı değil' yazar.
+- Önceki gece (24 Ara, nakde TL faizi, RED) arşivde.
