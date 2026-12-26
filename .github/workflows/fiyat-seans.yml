@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install -q yfinance pandas
+      - run: pip install -q yfinance==1.9.0 pandas==3.1.2   # sürümler engine/requirements.txt ile aynı (Güvenlik 26 Ara)
       - name: Seans boyunca 5 dakikada bir yaz
         env:
           HEDEF: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git

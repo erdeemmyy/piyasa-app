@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q requests
+      - run: pip install -q requests==2.34.2   # engine/requirements.txt ile aynı (Güvenlik 26 Ara)
       - name: Seans boyunca dakikada bir yaz
         env:
           DAKIKA: ${{ github.event.inputs.dakika }}
