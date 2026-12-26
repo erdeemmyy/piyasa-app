@@ -228,7 +228,7 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
             elif dist>0: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Fiyat çizginin %{dist:.1f} üstünde kapandı: çizgi yukarı kırılıyor (teyit için kapanışların üstünde kalması gerekir).")   # Motor-ABD 17 Ara: fiyat çizginin üstündeyken "açığa satış fırsatı" demesin (IRDM çelişkisi)
             else: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgi direnç; fiyat altında kaldıkça alım yok. Fiyat çizginin %{abs(dist):.1f} altında.")
             if U and c>=tl['now'] and abs(c-tl['now'])<=0.8*atr:   # ok metinle aynı tarafta (17/18 Ara çelişki düzeltmesi)
-                mk.append(dict(time=d(n-1),position='belowBar',shape='arrowUp',color=col,text='Çizgi teması'))   # 25 Ara: 'Alım fırsatı' yazısı kaldırıldı (18 Ara sınaması: avantaj yok)
+                mk.append(dict(time=d(n-1),position='belowBar',shape='arrowUp',color=col,text=''))   # 26 Ara: yalnız ok (son mumdaki yazı sağ kenarda kesiliyordu); 25 Ara: 'Alım fırsatı' yazısı kaldırıldı (18 Ara sınaması: avantaj yok)
                 # 25 Ara: 'Stop (çizgi altı)' seviyesi kaldırıldı (app.js zaten hiç göstermiyordu; yeni adla Detaylı'da görünmeye başlayacaktı)
             # 19 Ara (erdem): 'Satış fırsatı' oku kaldırıldı (sınamada avantaj yok, açığa satış yok)
         ch=channel(df,tl,atr) if tl is main else None
