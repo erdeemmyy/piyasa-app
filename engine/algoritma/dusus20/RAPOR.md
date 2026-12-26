@@ -113,5 +113,12 @@ Görüş: hedef tanımı olarak risk21c doğru. `(q+u)·f = w·(V − 1,5 − 0,
 - İleri oynaklık etiketi = log std(t+1…t+20 günlük getiri, ddof=1); risk21g'nin `rolling(20).std().shift(-20)` tanımıyla aynı.
 - Kalibrasyon (10 dilim, tahmin/gözlenen): VIX en üst dilim 0,337/0,208, dağılım 0,376/0,196. Dağılım sıralamayı iyileştiriyor (AUC) ama üst dilimde daha fazla abartıyor ve ortalama sapması +3,4 puan (VIX +2,1). Brier kaybı kalibrasyondan geliyor. Yıllık sapma büyük ve işaret değiştiriyor (2013 +0,14, 2018 −0,17, 2022 −0,21): sabit bir kesişim düzeltmesi tek başına yetmeyebilir.
 
+### risk21h yeniden kalibrasyon (e67aa271, yorum 8084721027) bağımsız tekrarı
+risk21h bizim hesap500 ile çalıştı ("153 paired ledger checks passed"), rakamlar aynen çıktı. `denetim/yeniden_kalibrasyon_kontrol.py` ayrı kodla yazıldı: tahminler dagilim_kontrol'den, logit(p) üzerinde kendi Newton-Raphson'umuz, ceza yalnız eğimde (C=1) ve cezasız.
+- 2016-25 (2514 gün, olay payı 0,149) Brier: VIX 0,126159 → 0,130324 (cezasız 0,130460), VIX+dağılım 0,127495 → 0,127982 (cezasız 0,127949). Düzeltme sonrası sapma −4,1 / −3,8 puan, AUC 0,50 / 0,55.
+- Olgunlaşma sınırı doğru: 2016 eğitiminin son tahmini 2015-12-02 (t+20 < 2016'nın ilk seansı), 736 gün. Sınamada sonuçları ters çevirince 2021 dahil tahminler değişmiyor (risk21h'nin kendi denetimi de geçiyor).
+- Eğim işareti doğru: 2016'da VIX −1,449, dağılım −0,316; 2017 VIX −0,266, sonra artı (2021 0,457, 2025 0,575). Ceza işareti değiştirmiyor. Kaynak: olgunlaşmış 2013-15 tahminlerinin o dönem içi AUC'si VIX 0,302, dağılım 0,441 (2014 0,462, 2015 0,331); yani o üç yılda yüksek tahmin günleri daha az düşüş getirdi. 
+- Daha büyük sorun taban oranı: eğitim olay payı 2016'da 0,067, 2025'te 0,132, sınama dönemi 0,149. Genişleyen pencere hep geride kalıyor ve düzeltilmiş tahminleri aşağı çekiyor (sapma −4 puan). Sıradaki soru (yıllar arası oran kayması / yıl içi ayrım) bununla tutarlı.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
