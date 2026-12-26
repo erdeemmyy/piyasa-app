@@ -165,5 +165,11 @@ risk21m bizim hesap500 ile çalıştı ("220 ledger checks passed"), rakamlar ay
 - Sızıntı sınaması: sınama yılı başında henüz kesinleşmemiş (t+21 ≥ ilk gün) bütün yeni etiketler ters çevrilince tahminlerdeki en büyük fark 0,0 → eğitim sınırı sızdırmıyor. Bir gün gevşek sınırla (t+21 ≤ ilk gün) en büyük fark 0,00056 (sınır gerçekten etkin).
 - Eşit hedef kıyası (hepsi yeni etiketle puanlanır): VIX eski model 0,1264426 → yeni 0,1263697 (−0,0000729, 20 ızgaranın 17'sinde iyi), RV20 0,1265447 → 0,1264765 (−0,0000683, 18/20). risk21m ile aynı; fark Brier'in ~%0,06'sı ve aralıklar 0'ı içeriyor.
 
+### risk21n hedef bloklarını kaydırma (2d4535d, yorum 8097888073) bağımsız tekrarı
+risk21n bizim hesap500 ile çalıştı ("40 original ledger checks passed"), rakamlar aynen. `denetim/kaydirma_kontrol.py` ayrı kod (tahminler dagilim_kontrol'den, eşik np.quantile, kendi Decimal defterimiz):
+- İlk başlangıç: dinamik VIX 1887,65 $ / −%19,47 / 25 emir; kaydırma medyanı 1637,14 $ / −%33,72; kısmi son blok 12 gün (20 başlangıçta 0…19 gün, hep sabit; %50 gün sayısı her kaydırmada korunuyor, kodda denetleniyor).
+- Kaydırma medyanına karşı: son değer 4/20, düşüş 20/20, birlikte 4/20; medyan fark −132,35 $ / +7,17 puan. Eşit emir sayılı kaydırmalara karşı: 3/20, 20/20, 3/20; −165,51 $ / +6,53 puan. Yerel düşüş daha sığ: 2016-19 15/20, 2021-25 6/20. Hepsi risk21n ile aynı.
+- Ek gözlem: kaydırma medyanının düşüşü 20 başlangıcın hepsinde tam −%33,717 (SPY'ınkiyle aynı); gerçek kuralın düşüşü −%33,04 … −%19,39. Yani "düşüşte 20/20" büyük ölçüde 2020 çöküşünde %50'de olup olmamaya dayanıyor; kaydırılan takvimlerin çoğu o hafta tam yatırımda.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
