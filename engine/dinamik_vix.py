@@ -7,7 +7,7 @@ Ne hesaplar:
            başlamadan bilinen günler (t+20 < yıl başı) kullanılır. Örneklem 2006- (araştırmadaki dagilim_kontrol ile aynı tanım).
   yuksek = p, önceki 252 seansın p değerlerinin %80'lik diliminin üstünde ("dinamik VIX yüksek").
 Araştırma kodu: algoritma/dusus20/denetim/dagilim_kontrol.py (p_vix) ve ayristirma_kontrol.py (sıra bayrağı); bu dosya aynı sayıları verir
-(denetim: test_dinamik_vix.py). Sınama özeti SINAMA sabitinde; rakamlar 500 $ Decimal defterinden (kesirli pay 6 hane, 1,50 $ + %0,1 emir).
+(denetim: engine/test_dinamik_vix.py, araştırmayla karşılaştırma algoritma/dusus20/denetim/dinamik_vix_arastirma_kontrol.py). Sınama özeti SINAMA sabitinde; rakamlar 500 $ Decimal defterinden (kesirli pay 6 hane, 1,50 $ + %0,1 emir).
 """
 import pathlib, sys
 import numpy as np, pandas as pd

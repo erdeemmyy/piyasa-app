@@ -1,4 +1,4 @@
-"""engine/dinamik_vix.py araştırmayla aynı sayıyı veriyor mu. python3 -I test_dinamik_vix.py yahoo.csv (87303024 sürümü)"""
+"""engine/dinamik_vix.py araştırmayla aynı sayıyı veriyor mu. python3 -I dinamik_vix_arastirma_kontrol.py yahoo.csv (87303024 sürümü)"""
 import os, sys, runpy, contextlib, io
 import numpy as np
 BU = os.path.dirname(os.path.abspath(__file__))
