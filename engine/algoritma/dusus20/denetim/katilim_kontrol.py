@@ -126,3 +126,6 @@ print("medyan son/düşüş: katılım", np.median(k_, 0).round(3), "sıra", np.
       "kaydırma", np.median([r["kaydırma"] for r in R], 0).round(3), "; uygun blok", [r["uygun"] for r in R])
 dd = k_[:, 1] - np.array([r["sıra"][1] for r in R])
 print("katılım − sıra düşüş farkı (puan) dağılımı:", " ".join(f"{v:+.2f}" for v in np.sort(dd)), "; >0,1 puan iyi", (dd > .1).sum(), "/20, <−0,1 puan kötü", (dd < -.1).sum(), "/20")
+f_ = np.array([r["fiyat"] for r in R]); df = k_ - f_
+print(f"katılım − fiyat: son yüksek {(df[:, 0] > .005).sum()}, düşük {(df[:, 0] < -.005).sum()}, eşit {(abs(df[:, 0]) <= .005).sum()}; "
+      f"son farkı {df[:, 0].min():+.2f}…{df[:, 0].max():+.2f} $; düşüş farkı {df[:, 1].min():+.2f}…{df[:, 1].max():+.2f} puan")
