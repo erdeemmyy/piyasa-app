@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Paketler
-        run: pip install -q yfinance pandas
+        run: pip install -q yfinance==1.9.0 pandas==3.1.2   # sürümler engine/requirements.txt ile aynı (Güvenlik 26 Ara)
       - name: Fiyatları çek ve "fiyat" dalına yaz
         run: |
           mkdir -p out
