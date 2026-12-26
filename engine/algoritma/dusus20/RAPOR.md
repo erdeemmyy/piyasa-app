@@ -143,5 +143,12 @@ risk21j bizim hesap500 ile çalıştı ("100 ledger checks passed"), rakamlar ay
 - Kendi ek ayrımımız, tekrar eden şok = tepe kapanışı önceki 252 seansın zirvesinin altında (tam toparlanmadan gelen düşüş): 32 düşüşün 19'u tekrar eden, 13'ü ilk şok (benzersiz olay sayısı). Model değerlendirmesi ayrı: ilk şoklarda erken uyarı VIX 1/13 (yalnız 02.09.2020), RV20 1/13 (yalnız 03.01.2022), en az biri 2/13; tekrar edenlerde VIX 13/19, RV20 19/19.
 Yorum: oynaklık tabanlı olasılık, tam toparlanma olmadan gelen bir sonraki %5 düşüşü çoğunlukla önceden işaretliyor, ama 252 seans zirvesinden başlayan 13 ilk şokun yalnız 1'ini (her model için) önceden görüyor. Not: 252 seanslık zirve ayrımı önceki oynaklığın düşük olduğunu tek başına göstermez; burada yalnız fiyatın önceki zirveye dönüp dönmediğini ayırıyor (denetim 8089586037; ilk sürüm iki modelin sayımını toplayıp "26 ilk şok" diyordu, yanlıştı). Bu, 20-63 seans çift uyumunun ≤0,5 çıkmasıyla ve dinamik kuralların al-tutu geçememesiyle tutarlı: kural çoğunlukla düşüş başladıktan sonra yarıya iniyor.
 
+### risk21k toparlanmamış kayıp dönemi (08644a4f, yorum 8090977504) bağımsız tekrarı
+risk21k bizim hesap500 ile çalıştı ("100 ledger checks passed"), rakamlar aynen (sıralı dönem kuralı 1894,32 / −%19,47, dinamik VIX 1887,65; dinamik VIX'e karşı bakiye 15/20, birlikte 5/20). `denetim/donem_kontrol.py` ayrı kod: bayrak döngüyle yalnız o güne kadarki kapanışlarla (2006'dan zirve; ≤%95'te açılır, yeni zirvede kapanır), modeller elle ölçekleme, kendi dairesel blok bootstrap'ımız (60 seans, 20.000, oran tahmincisi, 0,025/16).
+- 2016-25: bayrak açık 1201 / 2514 gün; olay payı kapalı 0,108, açık 0,194.
+- Brier kapalı / açık: VIX 0,099177 / 0,155657; RV20 0,098607 / 0,155971; VIX+vade 0,098086 / 0,157872; VIX+bayrak 0,100273 / 0,154953.
+- Koşullu fark (model − taban, eksi = iyi): vade−VIX kapalı −0,001091 [−0,00497, +0,00357], açık +0,002215 [−0,00445, +0,01078]; bayrak−VIX kapalı +0,001096, açık −0,000704. Nokta değerler risk21k ile aynı; 8 aralığın hepsi sıfırı içeriyor (risk21k'nin 16'sı da).
+Yorum: vade bilgisi sakin dönemde küçük iyileştirme, çalkantıda küçük kötüleşme gösteriyor; dönem bayrağı tersini. Hiçbiri belirsizliğin dışına çıkmıyor ve ilk şoklarda yine yalnız 02.09.2020 yakalanıyor.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
