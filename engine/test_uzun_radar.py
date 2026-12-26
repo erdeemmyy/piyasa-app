@@ -151,6 +151,36 @@ class Radar(unittest.TestCase):
         self.assertEqual((s['T96']['durum'], s['T96']['ilk'], s['T01']['durum']), ('gecici', None, 'devam')); self.assertFalse(os.path.exists(self.yol + '.tmp'))
         r = U.tara({}, self.F, bugun=BUGUN); self.assertEqual((r['gecici'], [x['t'] for x in r['cikan']]), (False, ['T00']))
 
+    def test_yazma_hatasinda_suresi_dolan_olculemedi_kalir(self):
+        self.hepsi(GUCLU); U.tara({}, self.F, bugun=BUGUN); self.yanit = {'T96': GUCLU}
+        U.tara({}, self.F, bugun=BUGUN + dt.timedelta(days=1)); once = self.oku(); gun = BUGUN + dt.timedelta(days=92)
+        with mock.patch.object(U.os, 'replace', side_effect=OSError('disk dolu')): r = U.tara({}, self.F, bugun=gun)
+        self.assertEqual((r['gecici'], r['cikan'], r['cikan_gecici'], [x['t'] for x in r['olculemedi']]), (True, [], [], self.T[:96]))
+        self.assertEqual({(x['listede'], x['neden'], x['cikti'], x['son_gecerli']['g0']) for x in r['olculemedi']}, {(True, 'SEC verisi alınamadı', None, 50.0)})
+        self.assertEqual(self.oku(), once); r = U.tara({}, self.F, bugun=gun)       # yazılabilince çıkış bir kez kesinleşir
+        self.assertEqual((r['gecici'], len(r['cikan']), r['olculemedi']), (False, 96, []))
+
+    def test_bozuk_olcum_kaydi_atlanir(self):
+        self.hepsi(GUCLU); U.tara({}, self.F, bugun=BUGUN)
+        for alan, x in (('kayit', 'metin'), ('kayit', 5), ('kayit', None), ('kayit', dict(son='2026-99-99')), ('kayit', dict(son=20260930)), ('olc', 'dün'), ('olc', 7)):
+            with self.subTest(alan=alan, x=x):
+                d = self.oku(); d[alan]['T00'] = x; self.yaz(d)
+                r = U.tara({}, self.F, bugun=BUGUN + dt.timedelta(days=1))
+                self.assertEqual((r['gecici'], len(r['liste']), {(y['durum'], y['ilk']) for y in r['liste']}), (False, 97, {('devam', '2026-12-01')}))
+                self.assertEqual(self.oku()['kayit']['T00']['g0'], 50.0)            # kayıt yeniden üretildi
+
+    def test_bozuk_tarih_ya_da_veri_yok_kaydi_dosyayi_korur(self):
+        self.hepsi(GUCLU); iyi = dict(ilk='2026-12-01', cikti='2026-12-20', baslangic='2026-09-01', kayit=None)
+        for ad, d in (('ilk', dict(ilk=dict(self.eski['ilk'], T00=5))), ('ilk tarih değil', dict(ilk=dict(self.eski['ilk'], T00='dün'))),
+                      ('liste', dict(liste=self.T + [{'a': 1}])), ('veri_yok metin', dict(liste=self.T[1:], veri_yok=dict(T00='metin'))),
+                      ('veri_yok boş', dict(liste=self.T[1:], veri_yok=dict(T00=None))), ('veri_yok tarih', dict(liste=self.T[1:], veri_yok=dict(T00=dict(iyi, ilk=3))))):
+            with self.subTest(ad):
+                d = dict(self.eski, **d); self.yaz(d); r = U.tara({}, self.F, bugun=BUGUN); s = {x['t']: x for x in r['liste']}
+                self.assertEqual((r['gecici'], len(s), r['cikan'], s['T01']['durum'], s['T01']['ilk']), (True, 97, [], 'devam', '2026-12-01')); self.assertEqual(self.oku(), d)
+                if ad != 'liste': self.assertIsNone(s['T00']['ilk'])                # ilk tarih uydurulmaz
+        self.yaz(dict(self.eski, liste=self.T[1:], veri_yok=dict(T00=dict(iyi, kayit='metin'))))     # yalnız ölçüm kaydı bozuk: hisse ilk tarihiyle döner
+        s = {x['t']: x for x in U.tara({}, self.F, bugun=BUGUN)['liste']}; self.assertEqual((s['T00']['ilk'], s['T00']['veri_donus']), ('2026-12-01', str(BUGUN)))
+
     def test_olculen_zayif_hisse_yine_cikar(self):
         self.hepsi(GUCLU); self.yanit['T00'] = ZAYIF; self.yanit['T01'] = veri([100, 0, 125, 150])
         self.assertEqual([x['t'] for x in U.tara({}, self.F, bugun=BUGUN)['cikan']], ['T00', 'T01'])
