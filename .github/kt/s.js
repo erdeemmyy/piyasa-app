@@ -13,7 +13,7 @@ for(const v of ['haftalik','aylik']){await p.evaluate(v=>go(v),v);await p.waitFo
 if(lang==='en'){await p.evaluate(()=>go('haftalik'));await p.waitForTimeout(2000);const e=await p.$('#view .alsek');if(e){await e.scrollIntoViewIfNeeded();await p.screenshot({path:'../kv/ss/haftalik-en.jpg',type:'jpeg',quality:72})}}
 if(lang==='tr'){await p.evaluate(()=>{detail=null;go('home')});await p.waitForTimeout(800);await p.evaluate(()=>openStock('AXTI'));await p.waitForTimeout(5000);
  const lv=await p.evaluate(()=>JSON.stringify((curD.spec?.levels||[]).map(l=>l.title))+' markers '+JSON.stringify((curD.spec?.markers||[]).map(m=>m.text)));L('AXTI spec: '+lv);
- const btn=await p.$('text=Detaylı');if(btn){await btn.click();await p.waitForTimeout(2500)}
+ await p.evaluate(()=>{const e=[...document.querySelectorAll('button')].find(x=>x.innerText.includes('Detaylı'));if(e)e.click()});await p.waitForTimeout(2500);
  await p.evaluate(()=>{const e=document.querySelector('canvas');if(e)e.scrollIntoView({block:'start'});const v=document.querySelector('#view');if(v)v.scrollTop=Math.max(0,v.scrollTop-60)});await p.waitForTimeout(800);
  await p.screenshot({path:'../kv/ss/axti-detayli.jpg',type:'jpeg',quality:72});}
 L(lang+' JS hata '+errs.length+' '+errs.slice(0,2).join(' / '));await c.close()}
