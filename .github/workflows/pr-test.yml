@@ -32,11 +32,11 @@ jobs:
       - name: Arayüz sözdizimi (node --check)
         run: for f in docs/*.js; do node --check "$f" || exit 1; done
       - name: Motor testleri (pytest)
-        run: python -m pytest -q engine/test_paper.py engine/test_izleme.py engine/test_ileri_sinama.py engine/opsiyon/test_kucuk.py engine/algoritma/denetim19/test_etiket.py
+        run: python -m pytest -q engine   # 26 Ara (ChatGPT issue #1): sabit liste yerine engine/ altındaki tüm test_*.py dosyaları
       - name: Motor betik testleri
         run: |
           python engine/sinama_abd/test_portfoy_mtm.py
-          python tests/alerts_kz.py
+          for t in tests/*.py; do echo "== $t"; python "$t" || exit 1; done   # 26 Ara: tests/ altındaki yeni .py testleri de koşar
       - name: Arayüz testleri (Playwright)
         run: for t in tests/*.cjs; do echo "== $t"; node "$t" || exit 1; done
       - name: pyflakes (değişen Python dosyaları, bilgi)
