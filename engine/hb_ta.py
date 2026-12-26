@@ -224,12 +224,12 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
             dist=(c/tl['now']-1)*100
             v='doğrulanmış' if nt>=3 else 'doğrulama için 3. temas bekleniyor'
             if U and dist<0: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Fiyat çizginin %{abs(dist):.1f} altında kapandı: çizgi aşağı kırılıyor (teyit için kapanışların altında kalması gerekir).")
-            elif U: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgiye geri çekilme alım fırsatı; stop çizginin biraz altı. Fiyat çizginin %{dist:.1f} üstünde.")
+            elif U: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Fiyat çizginin %{dist:.1f} üstünde. El kitabına göre çizgiye geri çekilme alım yeri sayılır; bizim sınamamızda (124 hisse, 2016-2026, 10 gün) bu temasın üstünlüğü çıkmadı.")
             elif dist>0: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Fiyat çizginin %{dist:.1f} üstünde kapandı: çizgi yukarı kırılıyor (teyit için kapanışların üstünde kalması gerekir).")   # Motor-ABD 17 Ara: fiyat çizginin üstündeyken "açığa satış fırsatı" demesin (IRDM çelişkisi)
             else: T.append(f"{nm} {tl['now']:.2f} ({nt} temas, {v}). Çizgi direnç; fiyat altında kaldıkça alım yok. Fiyat çizginin %{abs(dist):.1f} altında.")
             if U and c>=tl['now'] and abs(c-tl['now'])<=0.8*atr:   # ok metinle aynı tarafta (17/18 Ara çelişki düzeltmesi)
-                mk.append(dict(time=d(n-1),position='belowBar',shape='arrowUp',color=col,text='Alım fırsatı'))
-                levels.append(dict(price=float(tl['now']-0.5*atr),color=RESC,title='Stop (çizgi altı)'))
+                mk.append(dict(time=d(n-1),position='belowBar',shape='arrowUp',color=col,text='Çizgi teması'))   # 25 Ara: 'Alım fırsatı' yazısı kaldırıldı (18 Ara sınaması: avantaj yok)
+                # 25 Ara: 'Stop (çizgi altı)' seviyesi kaldırıldı (app.js zaten hiç göstermiyordu; yeni adla Detaylı'da görünmeye başlayacaktı)
             # 19 Ara (erdem): 'Satış fırsatı' oku kaldırıldı (sınamada avantaj yok, açığa satış yok)
         ch=channel(df,tl,atr) if tl is main else None
         if ch and not tl['broken']:
@@ -268,8 +268,8 @@ def analyze(df,tfmt,label='günlük',k=None,look=None):
         elif b: T.append(f"{x_['name']} ({str(df.index[i])[:10]}) {x_['status']}: giriş {x_['hi']:.2f} üstü, stop {x_['lo']:.2f} altı.")
         else: T.append(f"{x_['name']} ({str(df.index[i])[:10]}) {x_['status']}: {x_['lo']:.2f} altına inerse düşüş sürebilir; alım yok.")
     r_=R.iloc[-6:]
-    if (r_.shift(1)<30).any() and r_.iloc[-1]>30 and any(x_['bull'] for x_ in cd): T.append('RSI 30’u aşağıdan yukarı kesti + boğa formasyonu → stoplu alım fırsatı.')
-    if (r_.shift(1)>70).any() and r_.iloc[-1]<70 and any(x_['bull'] is False for x_ in cd): T.append('RSI 70’i yukarıdan aşağı kesti + ayı formasyonu → alım için uygun değil.')
+    if (r_.shift(1)<30).any() and r_.iloc[-1]>30 and any(x_['bull'] for x_ in cd): T.append('RSI 30’u aşağıdan yukarı kesti + teyitli boğa mum formasyonu (el kitabı kuralı; mum formasyonlarında sınamamızda üstünlük çıkmadı).')
+    if (r_.shift(1)>70).any() and r_.iloc[-1]<70 and any(x_['bull'] is False for x_ in cd): T.append('RSI 70’i yukarıdan aşağı kesti + teyitli ayı mum formasyonu (el kitabı kuralı; mum formasyonlarında sınamamızda üstünlük çıkmadı).')
     score=(10 if st=='up' else -10 if st=='dn' else 0)+(5 if up and not up['broken'] else 0)-(5 if dn and not dn['broken'] else 0)+(5 if a_>=25 and p_>m_ else -5 if a_>=25 and m_>p_ else 0)
     info=dict(adx=round(a_,1),pdi=round(p_,1),mdi=round(m_,1),struct=st,
               tl_up=dict(now=up['now'],touch=len(up['touch']),broken=up['broken']) if up else None,

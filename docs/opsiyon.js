@@ -40,11 +40,17 @@ function istKutu(I){if(!I)return'';const s=(o,b)=>o?`${b}: ${L('ortalama','avera
    • ${s(v.kademeli,L('Önerilen takip (kademeli satış)','Suggested follow-up (scaling out)'))}<br>• ${s(v.tut,L('Vadeye kadar tutmak','Holding to expiry'))}<br>• ${s(v.kademeli_al,L('Düşüşte kademeli alımla','With scaling in on dips'))}<br>• ${s(v.hisse,L('Aynı hisseyi almak (karşılaştırma)','Buying the stock instead (comparison)'))}</div></div>`).join('')}
 function sag(o){return `<div style="text-align:right;white-space:nowrap"><div style="font-weight:700;color:${riskRenk(o.risk)}">${RKAT[rk(o.risk)]} ${L('risk','risk')} · ${o.risk}/10</div><div class="mt">${L('Kâr ihtimali','Profit chance')} <b>${yz(o.kar_olasiligi)}</b></div></div>`}
 const ivE=o=>o.iv_etiket==='ucuz'?` · <b style="color:var(--g,#2a9d5c)" title="${L('Örtük oynaklık son 1 yılın en düşük %20’sinde. Sınamada (model fiyatı) bu durumda alınan call’lar ortalamadan iyi; sınırda.','Implied volatility in the lowest 20% of its past year. In the backtest (model prices) calls bought then did better than average; borderline.')}">${L('Opsiyon ucuz (kendi geçmişine göre)','Option cheap (vs its own history)')}</b>`:o.iv_etiket==='pahali'?` · <b style="color:var(--mute,#9AA1AB)" title="${L('Örtük oynaklık son 1 yılın en yüksek %20’sinde.','Implied volatility in the highest 20% of its past year.')}">${L('Opsiyon pahalı (kendi geçmişine göre)','Option expensive (vs its own history)')}</b>`:'';
+// 25 Ara (Fidelity sunumu s.17/21/30): seviyeler ve önceden yazılı çıkış planı; bilgi, seçimi değiştirmez
+const svy=o=>o.destek!=null&&o.direnc!=null?`<div class="note">${L('3 aylık destek','3-month support')} <b>${f2(o.destek)}$</b> (${pc((o.destek/o.fiyat-1)*100)}) · ${L('direnç','resistance')} <b>${f2(o.direnc)}$</b> (${pc((o.direnc/o.fiyat-1)*100)})</div>`:'';
+const PLAN={trend:L('+%50’de yarısını, +%100’de kalanın yarısını sat, kalanı vadeye tut','Sell half at +50%, half the rest at +100%, hold the rest to expiry'),
+ dip:L('+%50’de yarısını, +%100’de kalanın yarısını sat, kalanı vadeye tut','Sell half at +50%, half the rest at +100%, hold the rest to expiry'),
+ kucuk:L('alış fiyatının 2 katında sat; vadeye 7 gün kala kapat','sell at 2× the entry price; close with 7 days to expiry')};
+const plan=o=>PLAN[o.tur]?`<div class="note">${L('Çıkış planı','Exit plan')}: ${PLAN[o.tur]} · ${L('en çok kayıp ödenen prim','max loss is the premium paid')}</div>`:'';
 function kart(o,var_,ek){
   return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b>${es(o.t)}</b> <span class="mt">${TUR[o.tur]||o.tur}</span><br>
    <span class="mt">CALL ${f2(o.K)} · ${es(o.vade)} (${o.gun} ${L('gün','d')})</span></div>${sag(o)}</div>
    <div class="note" style="margin:6px 0 2px"><b>${L('1 kontrat','1 contract')}: ${kUSD(o).toLocaleString(LC)}$</b> · ${L('başabaş','breakeven')} ${f2(o.basabas)}$ (${pc((o.basabas/o.fiyat-1)*100)})${ivE(o)}</div>
-   ${ek?`<div class="note">${ek}</div>`:''}
+   ${ek?`<div class="note">${ek}</div>`:''}${plan(o)}${svy(o)}
    <button class="btn sec" data-opsekle="${es(o.sym)}" ${var_?'disabled':''}>${var_?L('Portföyde','In portfolio'):L('Portföye ekle','Add to portfolio')}</button></div>`}
 function oneriKart(o,K,var_){const g=o.gecmis||{};
   return kart(o,var_,`${L('Geçmişte kârla kapanan','Closed in profit in the past')} ${yz(g.isabet)}${o.bilanco_vadede?` · <span style="color:var(--o,#e09a2b)">${L('vadeden önce bilanço','earnings before expiry')} ${es(o.bilanco)}</span>`:''}`)}
@@ -55,7 +61,7 @@ function kbKart(o,var_){const kp=o.kat_pct||{};
   return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>${es(o.t)}</b> <span class="mt">CALL ${f2(o.K)} · ${es(o.vade)} (${o.gun} ${L('gün','d')})</span></div>
    <div style="text-align:right;white-space:nowrap"><b>${f2(o.maliyet)}$</b><div class="mt">${L('en çok kayıp','max loss')}</div></div></div>
    <div class="note" style="margin:6px 0 2px">${L('Başabaş (komisyonlu)','Breakeven (with fees)')} ${f2(o.basabas)}$ (${pc(o.basabas_pct)}) · ${L('vadede net','net at expiry')} 2× ${pc(kp['2'])}, 3× ${pc(kp['3'])}, 5× ${pc(kp['5'])} ${L('hisse hareketi','stock move')}</div>
-   <div class="note">${L('Piyasa ihtimali (başabaş üstü)','Market-implied chance (above breakeven)')} <b>${yz(o.kar_olasiligi)}</b>${ivE(o)} · ${L('makas','spread')} ${yz(o.makas)} · ${L('açık poz.','OI')} ${Number(o.oi).toLocaleString(LC)} · ${L('son işlem','last trade')} ${es(o.son_islem)}</div>
+   <div class="note">${L('Piyasa ihtimali (başabaş üstü)','Market-implied chance (above breakeven)')} <b>${yz(o.kar_olasiligi)}</b>${ivE(o)} · ${L('makas','spread')} ${yz(o.makas)} · ${L('açık poz.','OI')} ${Number(o.oi).toLocaleString(LC)} · ${L('son işlem','last trade')} ${es(o.son_islem)}</div>${plan(o)}${svy(o)}
    <button class="btn sec" data-opsekle="${es(o.sym)}" ${var_?'disabled':''}>${var_?L('Portföyde','In portfolio'):L('Portföye ekle','Add to portfolio')}</button></div>`}
 function kbBolum(J,var_){const KB=J.kucuk||[],b=st.get('opsButce',null);
   const bt=v=>`<button data-opsbutce="${v}" style="padding:6px 10px;border-radius:14px;border:1px solid var(--line,#333);background:${b===v?'var(--acc,#3A78C9)':'var(--card2,transparent)'};color:${b===v?'#fff':'var(--txt,inherit)'};font-size:13px">${v}$</button>`;

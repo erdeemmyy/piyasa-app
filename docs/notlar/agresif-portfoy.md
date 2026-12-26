@@ -60,3 +60,7 @@
 - Tema'da her tema katlı; adı, payı ve hisseleri kapalıyken görünür (eski çipler ve özet kartının yerine). Takvim, Son değişiklikler ve yöntem notu da katlı. Bilgi silinmedi.
 - Her şey kapalıyken sayfa boyu 390 px telefonda 11.500 px'ten Agresif ~1.470, Tema ~1.340 px'e indi.
 - Tasarım kolunun dosyaları: `docs/app.js` (cpfHTML, temaHTML, pfTab, kaydırma, kılavuz metni), `docs/style.css` (tek satır). Ayrı commit.
+
+## Benzerlik satırı (erdem, 25 Ara 22:43 TR)
+- İki sekmede de para önerisinin altında tek satır: Tema ve Agresif birlikte inip çıkıyor (`pfBenzerHTML`, `docs/app.js`, Tasarım'ın dosyası).
+- Bağıntı 0,89 sabit (`PF_BENZER`): pay dağıtımı sınaması, günlük getiri 2017-2026; 2024'ten beri 0,94. Listeler çok değişirse yeniden ölçülmeli. Ortak hisse sayısı ekranda o günkü listelerden hesaplanır.

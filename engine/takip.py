@@ -55,6 +55,18 @@ OLUMSUZ=('ZAYIF / BEKLE','SWING SHORT'); OLUMLU=('TEKNİK OLUMLU','ALIM BÖLGES�
 
 def _gun(s): return dt.date.fromisoformat(s)
 
+
+def _hacim_kat(df, gun):
+    """Sinyal (kırılım) günü hacmi / o güne kadarki 20 günlük ortalama (abd_liste.hacim_kat ile aynı tanım; VMA = 20 g basit ortalama, o gün dahil).
+    25 Ara (Tasarım, erdem "açıkta yalnız hacimli AL'lar"): takip kaydında kırılım hacmi yoktu; eski kayıtlar için de sinyal tarihinden hesaplanır.
+    Veri yoksa ya da ortalama 0 ise None."""
+    try:
+        v=df.Volume[df.index<=str(gun)].iloc[-20:].astype(float)
+        if len(v)<20 or str(df.index[df.index<=str(gun)][-1].date())!=str(gun): return None
+        m=float(v.mean())
+        return round(float(v.iloc[-1])/m,2) if m>0 else None
+    except Exception: return None
+
 def _ust50(r,df,side):
     """Kayıt açılırken fiyat 50 günlük ortalamanın doğru tarafında mı (LONG: üstünde)."""
     try:
@@ -177,12 +189,18 @@ def guncelle(TR, D, CUT, RES=None):
                     entry=f(s['entry']),stop=f(s['stop']),t1=f(s['t1']),t2=f(s['t2']),rr=f(s.get('rr')),puan=int(round(min(100,s.get('score',0)))),
                     sinyal=str(df.index[-1].date()),acildi=CUT,src=s.get('src'),bitis=_bitis(CUT,w),ref=f(s.get('close') or df.Close.iloc[-1]),durum='bekliyor',
                     neg0=bool((RES.get(s['t']) or {}).get('cls') in (OLUMSUZ if s['side']=='LONG' else OLUMLU)),ust50=_ust50(RES.get(s['t']),df,s['side'])))
+                kay[-1]['hacim_kat']=s.get('hacim_kat') if s.get('hacim_kat') is not None else _hacim_kat(df,kay[-1]['sinyal'])   # 25 Ara: kırılım günü hacmi (Tasarım açık AL süzgeci)
                 if s.get('odak'): kay[-1].update(n=int(s.get('sure_gun') or 60),h1sat=False,odak=True,bitis=_bitis(CUT,w,int(s.get('sure_gun') or 60)))   # 2 aylık odaklı kural
                 if TEK and w=='haftalik': kay[-1]['kv']=True   # kısa vade kuralı (günlük mum); eski 4 saatlik haftalık kayıtlarda yok
                 aktif.add(key)
     KAP=_kapali()
     for k in kay:
         if k.get('arsiv'): continue
+        if 'hacim_kat' not in k and k['t'] in D and k.get('sinyal'): k['hacim_kat']=_hacim_kat(D[k['t']],k['sinyal'])   # eski kayıtlar bir kez doldurulur
+        if not k.get('sector') and not os.environ.get('TAKIP_DOSYA'):   # 25 Ara: boş sektör (eski/saatlik kayıtlar) ABD defterinde wl_list'ten
+            try:
+                from wl_list import sektor as _sk; k['sector']=_sk(k['t'])
+            except Exception: pass
         if not k.get('kilit') and (k['w'],k['t'],k['side'],k.get('sinyal')) in DUZELT:
             k.update(durum='bozuldu',neden=DUZELT_NOT,h1=False,cikis=k.get('giris'),cikis_t=CUT,R=0.0 if k.get('giris') is not None else None,anlik=None)
         elif k['t'] in D and not k.get('kilit'):
