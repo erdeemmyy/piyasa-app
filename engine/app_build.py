@@ -103,7 +103,7 @@ def bars_json(df,intraday):
     return dict(bars=[[tf(i),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()],
                 ind={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','EMA50','RSI','MACD','SIG','HIST')},intraday=intraday)
 W={'gunluk':[],'haftalik':[],'aylik':[]}
-from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT, gunluk_isaretle, risk_etiketi, hacim_kat, sira, odak_isaretle, odak_gunu, ODAK_TEST, formasyon_kurulumu, kurulum_sec, kirilim_isaretle, KIRILIM_TEST, RISK_ORANI, RISK_YARIM, SPY_ALTI_AL, spy_alti_durum, islem_tutari   # ABD liste kuralları (Motor-ABD)
+from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT, gunluk_isaretle, risk_etiketi, hacim_kat, sira, odak_isaretle, odak_gunu, ODAK_TEST, formasyon_kurulumu, kurulum_sec, kirilim_isaretle, KIRILIM_TEST, RISK_ORANI, RISK_YARIM, SPY_ALTI_AL, spy_alti_durum   # ABD liste kuralları (Motor-ABD)
 _spy=D['SPY'].Close.pct_change() if 'SPY' in D else None
 def _beta(t):
     try:
@@ -172,7 +172,6 @@ for t,r in R.items():
             s_.update(t=t,src=r['src'],under=r.get('under',''),sector=r.get('sector','') or _sektor(t),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=bool(rk),rk=rk)
             s_.update(risk_etiketi(s_,r['src'],rk,t))   # risk etiketi (abd_liste, Motor-ABD 15 Ara)
             s_['hacim_kat']=hacim_kat(dd)                 # sıralama ölçüsü (abd_liste.sira, topn_sinama)
-            s_['tutar20']=islem_tutari(dd)                # son 20 g ortalama işlem tutarı $ (abd_liste.MIN_TUTAR, erdem 22 Ara)
             if swing_kural and r['src'] in ('izleme','tarama') and s_['side']=='LONG':
                 try:
                     s_['kural']=swing_kural.degerlendir(s_,SK.get(t),REJ,win,None,CUT)
@@ -227,6 +226,10 @@ for _t,_v in NEWS.items():
 _sn.sort(key=lambda x:-x['ts'])
 NWS=dict(market=(NEWS.get('_market') or {}).get('news',[])[:40],stocks=_sn[:120])
 CPF=key_pf.update(R,F,EXT,NEWS,today=CUT)
+try:
+    import agresif_pf; AGPF=agresif_pf.export(R,D,CUT,[m['t'] for m in CPF['members']])   # Agresif portföy (Tema portföyü ekranında bölüm, erdem 23 Ara)
+except Exception as e: print('agresif_pf yazılamadı',type(e).__name__,e); AGPF=None
+if AGPF: agresif_pf.haftalik_esitle(AGPF,(LT or {}).get('agresif'))   # aynı hisse Haftalık öneriler'de de aynı etiketi taşır
 import re as _re
 try: APPV=_re.search(r"const APPV='([^']+)'",open(os.path.join(os.path.dirname(os.path.abspath(OUT)),'app.js')).read()).group(1)
 except Exception: APPV=None
@@ -235,7 +238,7 @@ try:
     ODAK_SEC=odak_isaretle(TR,REJ,CUT)   # 2 aylık odaklı kural (abd_liste, 18 Ara)
     import takip; takip.GUNLUK_AL=gunluk_isaretle(TR,REJ); TAKIP=takip.guncelle(TR,D,CUT,R)   # günlük AL yalnız SPY<200 (abd_liste, Motor-ABD 14 Ara)
 except Exception as e: print('takip yazılamadı',type(e).__name__,e); TAKIP={}
-summ=dict(swing=REJ,takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval'],agresif=LT.get('agresif')),risk=riskl)
+summ=dict(swing=REJ,takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,agresif_pf=AGPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval'],agresif=LT.get('agresif')),risk=riskl)
 try:
     import takip as _tk; summ['sure_sonu']=dict(metin=_tk.SURE_SONU_METIN,kural='stop_giris_uzat'); summ['gunluk_al']=bool(_tk.GUNLUK_AL); summ['puan_gizli']=True; summ['odak']=dict(acik=True,secilen=ODAK_SEC,secim_gunu=odak_gunu(CUT)[0],sonraki_secim=odak_gunu(CUT)[1],spy200=REJ.get('spy200'),test=ODAK_TEST,risk=0.02,maxpay=0.5,sure=60); _sd=spy_alti_durum(REJ); summ['odak']['risk_alt']=RISK_YARIM['aylik'] if SPY_ALTI_AL else None; summ['kirilim_kurali']=dict(risk=RISK_ORANI,risk_yarim=RISK_YARIM,spy_alti_al=SPY_ALTI_AL,spy50=REJ.get('spy50'),durum=_sd,yarim=_sd=='acik',test=KIRILIM_TEST)   # durum: normal / acik (SPY<200, >50g: AL, 2 ay yarım) / kapali (SPY<200 ve <50g: AL yok) / eski   # 19 Ara: yalnız kırılımda AL, SPY<200 yarım risk (oranlar ondalık metin)   # liste puanı sınamada sıralamadı; kullanıcı kararı 15 Ara: gizle, risk etiketi göster   # portföy kartı ve takip için süre sonu tavsiyesi (Motor-ABD)
 except Exception: pass

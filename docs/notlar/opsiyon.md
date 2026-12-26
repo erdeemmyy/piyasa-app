@@ -219,3 +219,7 @@ Eklenenler:
 ## 20 Ara · Küçük Bütçe düzeltmesi (ChatGPT bulgusu, denetim kolu doğruladı)
 - gerekli_fiyat çıkış komisyonunu iki kez sayıyordu. Yeni: S = K + (kat × fiilen ödenen giriş + 0,65)/100, giriş = ask×100 + 0,65; gösterilen fiyat ROUND_CEILING (K=10, ask=1: tam 11,013, gösterilen 11,02). gerekli_fiyat_tam yuvarlamasız.
 - son_islem(): lastTradeDate satır bazında; NaT/bozuk/ileri tarih → bayat sayılır, hissenin diğer satırları kesilmez. Testler test_kucuk.py (7/7).
+
+## 25 Ara · Fidelity sunumu (erdem "Opsiyon için güncelleme yap") — YAYINDA DEĞİL, erdem görecek
+- oneri.py seviye_ekle(): kartlara 3 aylık destek/direnç (63 gün en düşük/yüksek kapanış, bilgi). opsiyon.js: svy()/plan() satırları (trend/dip ve küçük bütçe kartlarında çıkış planı).
+- sina16_ta.py: sunum fikirleri (direnç kullanım fiyatı, spread, Bollinger daralması/yaslanma/çıkış, SMA63) + K2/K3/K4. Hiçbiri ölçütü geçmedi; K4 182 gün geçti ama model/hayatta kalan yanlılığına şüpheli. Bugünkü trend kuralı da 45 günlük %70 şartını geçmiyor (%64,5). Rapor docs/arastirma/opsiyon-fidelity-degerlendirme.md.

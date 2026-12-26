@@ -27,7 +27,6 @@ def _bitis(d,w,n=None): return bitis_n(d,n) if n else _bitis0(d,w)   # kayda öz
 TEK=(os.environ.get('TAKIP_KURAL')=='tek') or not os.environ.get('TAKIP_DOSYA')   # ABD: tek kural; BIST/kripto: sınanana dek eski kural
 SURE={w:TUTMA[w] for w in ('haftalik','aylik')}   # işlem günü. ABD 'gunluk' (kısa vade, günlük mum, 10 gün) 15 Ara'da 'haftalik' adına taşındı (kullanıcı: Günlük bölümü kapansın)
 BOZULMA=not TEK
-TUTAR_NOT='tetik geldiğinde işlem tutarı düşüktü (son 20 gün ortalaması günde 10 milyon $ altında): AL verilmedi (bekleyen kayıt kapandı)'
 KAPALI_NOT='tetik SPY 200 ve 50 günlük ortalamasının altındayken geldi: AL verilmedi (bekleyen kayıt kapandı)'
 DUZELT={('haftalik','QQQ','LONG','2026-12-18')}   # 20 Ara erdem kararı: makro kaynağın kural dışı AL'ı (hacimsiz, SPY<200&<50g) bir kez kapatılır; AL Cmt verildi, o günden beri işlem olmadı → giriş fiyatından, 0R
 DUZELT_NOT='kural düzeltmesi (20 Ara): bu kurulum hacimli kırılım ve SPY 50 kuralının dışındaydı; işlem görmeden giriş fiyatından kapatıldı'
@@ -37,12 +36,6 @@ def _kapali():
     if os.environ.get('TAKIP_DOSYA'): return False
     try:
         import abd_liste; return abd_liste.SON_DURUM=='kapali'
-    except Exception: return False
-def _dusuk_tutar(df):
-    """ABD defterinde: son 20 seans ortalama işlem tutarı abd_liste.MIN_TUTAR altında mı (erdem 22 Ara). BIST/kripto defterinde hep False."""
-    if os.environ.get('TAKIP_DOSYA'): return False
-    try:
-        import abd_liste; return abd_liste.dusuk_tutar(abd_liste.islem_tutari(df))
     except Exception: return False
 def _hisse(k):
     """Hisse kaydı mı (kaldıraçlı ETF ve makro değil). Yeni kayıtlarda src, eskilerde ETF evreni ile."""
@@ -215,8 +208,6 @@ def guncelle(TR, D, CUT, RES=None):
                 once=k.get('durum'); degerlendir(k,D[k['t']],CUT); r=RES.get(k['t'])
                 if KAP and once=='bekliyor' and k['durum'] not in ('bekliyor',)+BITTI and k['side']=='LONG' and (_hisse(k) or k.get('src')=='makro' or k['t'] in MAKRO):   # 20 Ara: makro da   # 19 Ara: İZLEME kuralıyla çelişen AL (ve bildirimi) çıkmasın
                     k.update(durum='iptal',neden=KAPALI_NOT,giris=None,giris_t=None,h1=False,cikis=None,cikis_t=CUT,R=None,anlik=None)
-                elif once=='bekliyor' and k['durum'] not in ('bekliyor',)+BITTI and k['side']=='LONG' and _dusuk_tutar(D[k['t']][D[k['t']].index<=CUT]):   # 22 Ara: hacimsiz hisseye AL yok
-                    k.update(durum='iptal',neden=TUTAR_NOT,giris=None,giris_t=None,h1=False,cikis=None,cikis_t=CUT,R=None,anlik=None)
                 if BOZULMA and k['durum'] not in BITTI and r:
                     L=k['side']=='LONG'; ned=None; s50=r.get('s50')
                     if r.get('cls') in (OLUMSUZ if L else OLUMLU) and not k.get('neg0'): ned='teknik görünüm “%s” oldu'%str(r.get('cls')).lower()

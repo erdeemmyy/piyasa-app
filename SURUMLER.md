@@ -14,6 +14,124 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 270 · Açılan Satır (26 Ara 2026)
+- Hata düzeltmesi (erdem: "trade kısmında hisselere basınca hisse gelmiyor"): İşlemler'de bugünkü listede olmayan takip satırları da açılıyor; grafik dosyası yoksa günlük mumlarla (Tasarım 9cb3e9e).
+
+## 269 · Yalnız Ok (26 Ara 2026, yalnız motor)
+- Detaylı grafikte trend çizgisi teması artık yazısız ok; son mumdaki "Çizgi teması" yazısı sağ kenarda kesiliyordu (Teknik analiz 60d957e).
+
+## 268 · Sabit Sürüm (26 Ara 2026, yalnız iş akışı)
+- Fiyat iş akışları (fiyat, fiyat-seans, fiyat-gece, fiyat-bist) paketleri engine/requirements.txt ile aynı sabit sürümlerle kuruyor: yfinance 1.9.0, pandas 3.1.2, requests 2.34.2 (Güvenlik bulgusu).
+
+## 267 · Sektör Etiketi (26 Ara 2026)
+- Sektörü boş gelen ABD hisselerine yalnız gösterim için sektör etiketi (wl_list.SECTOR_EK, 78 hissenin 70'i; MIR Sanayi gibi). İşlem/uzun vade seçimi ve sektör sınırı eski anahtarla, değişmedi; takip defterinde boş sektörler bir kez dolar (Motor ABD 16d860d/f3c5d14, yalnız sektör satırları alındı). Yeni sektör adlarının İngilizcesi (Tasarım 90aca88). Etiketler sonraki analizle görünür.
+
+## 266 · Gizli Çizgi (25 Ara 2026, yalnız motor)
+- Teknik analiz: "Çizgi altı" stop seviyesi motordan kaldırıldı; Detaylı açılınca fazladan kırmızı kesik çizgi çıkmayacak. Ok ve metin aynı (Teknik analiz a6ef020).
+
+## 265 · Diğer Sonda (25 Ara 2026)
+- İşlemler: sektörü bilinmeyen sağlam AL'lar artık "Diğer" başlığıyla en sonda; öteki sektör grupları hacim sırasıyla (Tasarım f4eec01).
+
+## 264 · Sektöre Göre AL (26 Ara 2026)
+- erdem: "trade de sektörlere göre ayır ... çok doldurma", "Sektör başı 2 al değil senin iyi seçtiklerini sektörüne göre sınıflandır". İşlemler'in açık bölümündeki hacimli AL'lar sektör başlıkları altında gruplu; sektör sınırı yok, toplam en çok 12, seçim ölçütü ve AL-SAT kuralı aynı. (Tasarım 359c7dc, 44e9e4d)
+
+## 263 · Şirket İlişkileri (26 Ara 2026)
+erdem: "Yayınla her şeyi" (ilişki ağı görüntüsü sorulduktan sonra), "trade de al da 40 tane hisse var ... hacimli olanları seç", "Özetteki makro ... piyasa olumsuzun altında".
+- Özet'teki Piyasa kartına 3. bölme "Şirket ilişkileri" (yalnız ABD/Genel): şirketler arası ilişki ağı, şirkete dokununca bağlantıları ve SEC kaynakları (docs/iliski.json). (Tasarım c8650d7)
+- İşlemler 2 hafta / 2 ay / Riskli: açıkta yalnız hacimli AL'lar (kırılım günü hacmi ≥1,3× ve fiyat girişin üstünde, hacme göre, en çok 12); kalanlar "Diğer N AL · takip sürüyor" katlısında. AL-SAT kuralı değişmedi. Takip kaydına kırılım günü hacim katı (hacim_kat) eklendi; eski kayıtlar ilk analizde doldurulur. (Tasarım c8650d7, 1ce7133; Motor ABD fa45abe)
+- Özet'te Makro bölümü piyasa yönü kartının hemen altında. (Tasarım c8650d7)
+
+## 262 · Net Etiket (25 Ara 2026)
+erdem onayı: 25 Ara 00:04 TR "Yayınla her şeyi" (Genel Müdür'ün sorduğu açık yayınlar).
+- İşlemlerde yalnız AL / BEKLE / SAT: takipteki AL stop, hedef ya da süre sonuna kadar AL kalır; bugün çıkan SAT görünür; İZLEME → BEKLE; TUT yalnız portföyde (Varlıklarım). AL-SAT kuralı değişmedi. (Tasarım 1295e88)
+- Riskli sekmesi kısaldı: her pencerede en yeni 5 AL açık, kalanı katlı. (Tasarım 850ef3a)
+- Teknik analiz yeni çizimleri: ikili/üçlü dip-tepe ve boğa flaması (yalnız çizim), "Alım fırsatı" yazıları sınamaya göre düzeltildi, İngilizce metinler. Çizimler analizden sonra görünür. (Teknik analiz 13e3ad3, Tasarım f3e56fe)
+- Opsiyon kartlarına iki bilgi satırı: 3 aylık destek/direnç ve çıkış planı (bilgi, kural değişmedi). (Opsiyon 7eb6164)
+
+## 261 · Sade Özet (25 Ara 2026)
+- erdem: "En iyi kurunmlar yüksek risk getiri özetten tamamen çıksın". Özet'ten "En iyi kurulumlar" ve "Yüksek risk / yüksek getiri" kalktı. Kurulumlar zaten İşlemler > 2 hafta / 2 ay'da; riskli listenin başka yerde olmayan hisseleri kaybolmasın diye İşlemler > Riskli altına katlanır "Kurulumu olmayan riskli hisseler" bölümü. Yeni sekme yok; Basit görünüm aynı. (Tasarım e6db4d9)
+
+## 260 · Beş Dakika (25 Ara 2026)
+erdem onayı: 25 Ara 22:43 TR "6-7 yi geç diğerleri yayınla" (Genel Müdür listesinin 1-5. maddeleri).
+- Fiyat botu: ABD seansı boyunca tek iş açık kalır, 5 dakikada bir fiyat yazar (.github/workflows/fiyat-seans.yml; zamanlanmış */5 işler gerçekte 35-55 dk'da bir çalışıyordu). fiyat.yml seans saatleri dışına çekildi. Kripto 7/24: BTC-USD artık eski "resmi kapanışta" kalmaz; kripto fiyat dosyası 144/726 yerine 726/726 (BTC'de kesiliyordu). (engine/fiyat.py, Motor ABD dosyası, Koordinatör yaması)
+- Üst rozet gerçek fiyat yaşını yazar: "● 3 dk önce" (yeşil), 7-30 dk sarı, sonra "seans kapalı"/"canlı kapalı"; nabızda "~5 dk gecikmeli" kalktı. (Tasarım edb7f9d)
+- Uzun vade Agresif: +SNDA (Sonida Senior Living, küçük), LEGN tahmini rakip onayıyla düşürüldü. (Uzun vade 75848a7)
+- Açığa satış düşüş uyarısı: FINRA raporunda açığa satılan pay %20'yi geçen ABD hissesinin sayfasında Plan altında uyarı (yalnız bilgi, AL-SAT ve puan aynı); haber etiketi artık kelime parçasına bakmıyor. (claude/project-thread-hencpc d93c5a7 + aciga-kanca.patch)
+- BIST dip/tepe uyarısı metni: her uyarı bir kez sayılır (dip 14 uyarının 6'sı artıda, ort. +%1,8; tepe 17'nin 5'i, −%2,5), "şanstan ayrılmıyor" notu; kural aynı. (claude/project-thread-kbpc8i 6a0c9a4)
+- Portföy ekranı: "Tema ve Agresif birlikte inip çıkıyor" notu (günlük benzerlik 0,89, ortak hisse sayısı). (Agresif portföy 9f6eb13)
+
+## 259 · Taze Fiyat (24 Ara 2026)
+- 258 düzeltmesi: Piyasa nabzı 20 dakikadan eski fiyatı canlı saymaz, analiz değerini gösterir (fiyat dosyasında BTC-USD 22 Ara damgalı kalmıştı, çip +%6,67 gösteriyordu). (Tasarım cc5b89e)
+
+## 258 · Canlı Nabız (24 Ara 2026)
+- erdem: "Piyasa nabzı kısmını yeşil ve kırmızı yapar mısın bir de piyasa nabzı ve spy canlı hareket etsin seansta". Nabız bölmesi ve büyük fiyat seçili dönemde yükselişte yeşil, düşüşte kırmızı. Seans açıkken SPY fiyatı, yüzdesi, çizginin ucu ve QQQ/GLD/BTC çipleri uygulamanın mevcut canlı fiyat yoluyla güncellenir (yeni dış adres yok); fiyatın altında "fiyat saati HH:MM · ~5 dk gecikmeli" ya da Finnhub anahtarı varsa "canlı · HH:MM", seans kapalıyken "seans kapalı · son kapanış". Yükselen/düşen sayısı son kapanıştan. (Tasarım 553d1f8)
+
+## 257 · Çelişkisiz Nabız (24 Ara 2026)
+- 256 düzeltmesi: Piyasa nabzı kartında "Piyasa: Olumlu" yerine "AL kuralı: AL var · tam risk / AL var · 2 ayda yarım risk / yeni AL yok" (yalnız ABD/Genel). Üstteki "Piyasa:" kartı yön modelidir; iki kart artık zıt söylemiyor. (Tasarım 2cd9415)
+
+## 256 · Piyasa Nabzı (24 Ara 2026)
+- erdem: "Piyasa nabzı ve sektör ısı haritası eklensin" (24 Ara 12:43 TR). Özet'te "Piyasa:" kartının altında tek kart, iki bölme yana kaydırılır: Piyasa nabzı (endeks çizgisi 1G/1H/1A/1Y, yükselen/düşen çubuğu, yan çipler) ve Sektör ısı haritası (kutu = hisse sayısı, renk = ortalama günlük değişim; küçük sektörler tek kutuda, kutuya dokununca ayrıntı). Yalnız gerçek veri; veri yoksa yazar. Basit görünümde yok. (Tasarım fd7eed1)
+
+## 255 · Tek SPY Cümlesi (24 Ara 2026)
+- ABD 'Piyasa rejimi' satırı ve 2 hafta / 2 ay notu artık listelerin kullandığı SPY 200/50 kuralından yazılır (normal / AL var, 2 aylıkta yarım risk / yeni AL yok); piyasa yön modeli yalnız bilgi satırı. AL-SAT davranışı değişmedi. EN karşılıkları eklendi. (Motor ABD ea8d619 engine/swing_kural.py, Tasarım 0b9c1af; Çelişki bulgusu)
+- Uzun vade Yüksek potansiyel (Agresif) listesine ANGX (Angel Studios, küçük şirket) eklendi. (Uzun vade 263aab3, günlük tarama 24 Ara)
+- erdem onayı: 24 Ara 11:38 TR "Yayınla".
+
+## 254 · Portföy Sekmeleri (24 Ara 2026)
+- erdem'in isteği ("Agresif ve tema portföyü sekmeler şeklinde yap çok uzun olmuş"): Portföy ekranının üstünde Agresif | Tema sekmeleri; dokunarak ya da sağa-sola kaydırarak geçilir, seçim hatırlanır. Para önerisi iki sekmede ortak ve katlı; Tema bölümleri, karar takvimi, son değişiklikler ve notlar katlı. Bilgi silinmedi, alt menü değişmedi. Sayfa boyu her şey kapalıyken 11.500 px → ~1.470 / 1.340 px. (Agresif portföy kolu aaa68a3, 521a82b; Tasarım dosyaları app.js, style.css)
+
+## 253 · Doğru En Az Tutar (24 Ara 2026)
+- 252 düzeltmesi: ağırlıklı portföyde en az para hesabında artan para hedefin +%20'sini aşan hisseye gitmez; Tema'nın en az tutarı iki katına sıçramaz (canlıda 22.750 $ görünüyordu, doğrusu ~11.410 $). (Portföy aracı dosyası docs/portfoy-araci.js, Agresif portföy kolu e186c28)
+- 200 günlük fiyat geçmişi olmayan hisse BEKLE yerine VERİ YOK yazar; alım listesi başlıkları "Tam adetle / Kesirli adetle alım listesi". (e9c483c)
+
+## 252 · En Az Para Tablosu (23 Ara 2026)
+- Portföy sekmesi: Agresif listeye gen çalışmaları, fiziksel yapay zekâ ve uzaydan 7 küçük şirket eklendi (40 hisse). Agresif ve Tema için en az parayla hangi hisseden kaç adet/ne kadar alınır tablosu (tam ve kesirli adet; tutarlar + artan nakit = toplam, cent cent). Etiketler sınanmamış (Agresif portföy 914d840; erdem "Yayınlayabilirsin").
+
+## 251 · Kâr Zinciri (23 Ara 2026)
+- Portföy sekmesi: kâr zinciri (trade kârı %50 Tema, %30 altın-gümüş, %20 Agresif; Agresif toplamın %20'sini geçince fazlası uzun vade/altına; uzun vade kârı içeride kalır; yüzdeler başlangıç önerisi, sınama sonucu ekranda) ve şirket incelemesiyle 33 hisselik Agresif liste (MU POWL GKOS TER OUST girdi, SYM ABCL UUUU çıktı) (Agresif portföy 7c89c0e; erdem "Olur").
+- BIST/kriptoda alt menüde Portföy düğmesi gizli; ☰ listesi başlığı "Menü" (Tasarım 5c1167c).
+- Tema portföyü SYM metni düzeltildi (10-K: 22,3 milyar $ sipariş defteri, gelirin %87'si Walmart) (909b272).
+
+## 250 · Portföy Sekmesi (23 Ara 2026)
+- Alt menü: Özet · İşlemler · Uzun vade · Portföy (yeni: Agresif portföy + Tema portföyü; alım etiketleri, "Yarının işleri" bölümü, nakit ve tutar önerisi; yalnız ABD/Genel) · Varlıklarım (eski Portföy). "Daha fazla" yerine sol üstte ☰ ile soldan açılan liste (Para planı, Grafik ve çizim, Kılavuz, Haberler, Ayarlar). Uzun vade'deki "Portföy" bölümü "Ana liste" adını aldı. Portföy sekmesindeki etiket değişimi bildirim olarak gelir. Etiketler sınanmamış (Tasarım 8db6bf1 + Agresif portföy a73e379; erdem onayı 23 Ara).
+
+## 249 · Doğru Bilanço (23 Ara 2026, yalnız motor)
+- SEC bilanço verisi düzeltmesi (Motor ABD 9e7508c..da87450e, yalnız sec_fund.py): bölünmeden sonra hisse sayısı doğru (SITM, SNDK), yıllardır güncellenmemiş hisse sayısı yerine seyreltilmiş ortalama (CMCSA, NKE, VICR), güncel borç/yatırım etiketleri (GM, SO, WMB), eski bilanço kalemi yalnız güncel alternatif yoksa düşer. CAPV 4: ilk gece bütün SEC kayıtları yenilenir. Ölçülen etki: 40 hissede temel puan 1 puandan fazla değişir.
+- Uzun vade günlük tarama 23 Ara: HOS (Hornbeck Offshore, küçük şirket) eklendi; AXTI tahmini Çin misilleme riskiyle düşürüldü (Uzun vade 9b73d82). Tahminler sınanmamış.
+- erdem "Yayınla" (23 Ara 16:45 TR); 248 likidite kuralı ve sınama işleri bu sürümde yok.
+
+## 248 · Hacimli Hisseler (22 Ara 2026, yalnız motor)
+- GERİ ALINDI (22 Ara 22:45 TR, erdem: "Hiçbir şey yayınlama hepsi beklesin ChatGPT'yi"): hiç devreye girmeden main'den çıkarıldı; kod kol/motor-abd'de, ChatGPT denetimi bekliyor.
+- ABD 2 haftalık, 2 aylık ve Riskli: son 20 seans ortalama işlem tutarı (kapanış × hacim) günde 10 milyon $ altındaki hisse/ETF AL almaz, İZLEME'de nedeniyle görünür. Açık AL kayıtları etkilenmez; bekleyen kayıt düşük tutarla tetiklenirse AL verilmez, kayıt kapanır. Sınama 43 (2010-2026, bizim havuz): 2 aylık %23,4→%21,7, 2 haftalık %14,9→%9,5 (erdem kararı, bedel bilinerek) (Motor ABD b5fb877).
+
+## 247 · Günlük Tarama 22 Ara (22 Ara 2026, yalnız motor)
+- Uzun vade Yüksek potansiyel: TH (Target Hospitality, küçük şirket) eklendi; VST tahmini Amazon nükleer anlaşmasıyla yenilendi (olasılık 0,60→0,70, başarı katı 2,2→2,0, referans 148,90 $). Tahminler sınanmamış (Uzun vade 233e983). Bir sonraki analizde görünür.
+
+## 246 · Dar Ekran (21 Ara 2026)
+- 360px ve altındaki telefonlarda alt menü etiketleri kesilmeden iki satıra iner; "2 hafta" rozeti tek satırda kalır (Tasarım 44f8e69, 245 bulguları).
+
+## 245 · Sığan Menü (21 Ara 2026)
+- Alt menü etiketleri 10px ve sıkı harf aralığıyla, 360px altındaki ekranlarda 9px; dar telefonda etiketler birbirine değmiyor, taşan yazı "…" ile kesiliyor (Tasarım 542878d, 244 bulgusu).
+
+## 244 · Yeni Görünüm (21 Ara 2026)
+- Stil K (erdem'in taslağı): koyu lacivert zemin, sıcak sarı vurgu, sade kartlar, sistem yazı tipi; alt menünün yeri/adı/simgesi aynı, hiçbir bilgi kalkmadı (Tasarım bb1252b).
+- Uzun vade > Portföy altında katlanır "Bu portföyü kur": en az para ve eldeki paraya göre hisse başına adet/tutar (kuruş bazlı tamsayı, aşağı yuvarlama; ABD'de kesirli adet seçeneği; kriptoda yok) (Tasarım 64419ed + Para planı 47115eb).
+
+## 243 · Tek Uzun Liste (21 Ara 2026)
+- Uzun vade (ABD/Genel): Ana liste ile Haftalık öneriler tek ekranda. Sekme adı "Haftalık öneriler 60"; üstte Portföy · Haftalık öneriler · Henüz yükselmemişler atlama çipleri, önce Portföy (eski Ana liste), sonra son değişiklikler, altta 60'lık liste (portföydekiler "portföy" etiketli). BIST/kripto değişmedi (Tasarım 05ee69f, erdem onayı).
+
+## 242 · Rastgele Kimlik (21 Ara 2026)
+- E-postadan türetilmiş eski üye kimlikleri, telefon kimliğinden türeyen kimliğe bir kez çevrilir (engine/uye_goc.py, uyeler.yml'in ilk çalışmasında; owner.json goc=1). Aynı telefon yeni kimliği kendisi hesaplayıp girer, kimse yeniden kayıt olmaz (Üyelik 80db9ad, erdem kararı #8).
+
+## 241 · Kendi Önbelleği (21 Ara 2026)
+- Yeni sürüme geçerken uygulama artık yalnız Key'in kendi servis çalışanı kaydını ve önbelleklerini siliyor (ad pf-vNNN/pf-data ve içinde Key adresi); aynı adresteki başka uygulamalara dokunmuyor (ChatGPT denetim #3, Tasarım dc30074 + Koordinatör sw.js). Testler: sw_kapsam, hardreload_kapsam.
+
+## 240 · Herkese Güncelleme
+- Uygulama açılışta ve 10 dakikadan uzun arka plandan dönünce sw.js'teki sürüm numarasına bakar; yeni sürüm varsa bir kez yenilenir (tekrar döngüsü yok). BIST/kripto özetinde sürüm bilgisi olmadığı ve iOS servis çalışanı geç güncellendiği için bazı telefonlar eski sürümde kalıyor, örneğin kullanım kılavuzunu görmüyordu. Servis çalışanı kurulumda dosyaları önbellekten değil sunucudan alır (Tasarım 1e50b8e).
+
+## 239 · Günlük Tarama 21 Ara
+- Uzun vade Yüksek potansiyel (agresif) listesine FEIM eklendi, "sınanmamış" etiketiyle (Uzun vade aaab7d1, günlük tarama). Motor değişikliği; bir sonraki analizle görünür.
+
 ## 238 · Seviye Şeridi
 - Basit > Aldıklarım: portföy ve "Önerilerin durumu (takip)" kartlarında dört kutulu şerit: Giriş · Zarar kes · 1. hedef (görüldüyse ✓) · 2. hedef; TUT metni kısaldı (Tasarım e85dcb0).
 - Grafik çizimi: RSI pozitif uyumsuzluğu son dipten 1 mum sonra çizilir (TrendSpider gibi; önceden 2 mum); günlük, haftalık ve gün içi. Yalnız çizim, AL-SAT kuralına bağlı değil (Teknik analiz f036a37).

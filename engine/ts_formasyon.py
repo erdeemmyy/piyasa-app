@@ -20,7 +20,7 @@ CIZ = '#94A3B8'; YUK = '#16A34A'; ASA = '#DC2626'; KUTU = '#3A78C9'
 # Kırılım/temas halkaları (yeşil/kırmızı işaret) sinyaldir, olduğu gibi kalır.
 TUR_RENK = {'trend': '#0891B2', 'kama': '#DB2777', 'ucgen': '#65A30D', 'fincan': '#94A3B8', 'bayrak': '#808000', 'tobo': '#9A6324',
             'bosluk': '#4338CA', 'bant': '#7C2D12', 'kutu': '#7C2D12', 'zirve': '#64748B', 'avwap': '#FACC15', 'evre': '#C026D3',
-            'bb': '#0891B2', 'sikisma': '#0891B2'}
+            'bb': '#0891B2', 'sikisma': '#0891B2', 'cift': '#0D9488'}
 # Açık ve koyu zeminde okunur orta tonlar; yeşil/kırmızı (sinyal, mum) ve uygulamanın ortalama renkleri kullanılmaz. Aynı anda yalnız SEÇİLİ tek çizim
 # gösterilir (app.js tsCiz: i===sec); renk paylaşan çiftler kesik çizgiyle ayrılır: kutu (bant ile aynı fiyat aralığı türü), zirve, Bollinger/sıkışma (trend düz).
 KESIK = ('kutu', 'zirve', 'bb', 'sikisma')
@@ -893,6 +893,94 @@ def tobo2(A):
     return []
 
 
+# ---------------------------------------------------------------- ikili / üçlü dip ve tepe, flama (25 Ara, erdem: el kitabı "eksik olanları ekle")
+def _cift(A, tepe, N=5, en_az=10, en_cok=120, geri=250, onu=60):
+    """İkili/üçlü dip (tepe=True: ikili/üçlü tepe), Elearnmarkets el kitabı 4.2-4.3: fiyat aynı destek (direnç) seviyesini iki ya da üç kez
+    sınar ve geçemez; giriş boyun çizgisinin kırılması. Tanım (bizim sayılarımız, kitap sayı vermiyor):
+    - Dipler: ardışık N-mumluk pivot dipler; hepsi ortalamalarına max(0,75 ATR, %3) yakın; aralarında en az `en_az`, en çok `en_cok` mum.
+    - Aradaki tepeler diplerin en az max(2 ATR, %6) üstünde; dipler arasında seviyenin altına sarkan mum yok.
+    - Kitap: "sürmüş bir trendden sonra" -> ilk dipten önceki `onu` mumda fiyat boyunun en az formasyon yüksekliği kadar üstündeydi.
+    - Boyun: aradaki tepelerin en yükseği (yatay). Kırılım: son 5 mumda kapanış boyun + 0,1 ATR üstüne çıktı; yoksa fiyat dip ile boyun
+      arasında ve boyuna yaklaşmışsa (yüksekliğin üst çeyreği) 'oluşuyor'. Kapanış seviyenin altına indiyse (tepede üstüne çıktıysa) formasyon bozulmuştur, çizilmez.
+    Önce üçlü, sonra ikili denenir. Sınanmamış: yalnız çizim, AL-SAT kuralına bağlı değil."""
+    H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C); at = float(atr[-1])
+    if n < 4 * N + en_az or not at > 0: return []
+    sg = -1.0 if tepe else 1.0
+    lo, hi, cl = (-H, -L, -C) if tepe else (L, H, C)
+    s0 = max(0, n - geri); P = [int(i) for i in _piv(lo, N, False) if s0 <= i <= n - 1 - 2]
+    for k in (3, 2):
+        if len(P) < k: continue
+        D = P[-k:]
+        if any(not (en_az <= b - a <= en_cok) for a, b in zip(D[:-1], D[1:])): continue
+        y = float(np.mean(lo[D])); tol = max(0.75 * at, 0.03 * abs(y))
+        if any(abs(float(lo[d]) - y) > tol for d in D): continue
+        if float(np.min(lo[D[0]:n])) < y - tol: continue                       # seviyenin altına sarkma: destek kırılmış
+        T = [a + int(np.argmax(hi[a:b + 1])) for a, b in zip(D[:-1], D[1:])]
+        K = float(max(hi[t] for t in T)); yuk = max(2 * at, 0.06 * abs(y))
+        if any(float(hi[t]) - y < yuk for t in T): continue
+        b0 = max(0, D[0] - onu)
+        if D[0] - b0 < 5 or float(np.max(hi[b0:D[0]])) < K + (K - y): continue   # önce trend yoktu: ilk dipten önce fiyat en az formasyon yüksekliği kadar yukarıdaydı
+        p0 = b0 + int(np.argmax(hi[b0:D[0]]))
+        if np.any(cl[D[-1]:max(D[-1], n - SON)] > K + 0.1 * at): continue       # boyun çoktan kırılmış: eski formasyon
+        brk = None
+        for j in range(max(D[-1] + 1, n - SON), n):
+            if cl[j] > K + 0.1 * at and cl[j - 1] <= K + 0.1 * at: brk = j; break
+        if brk is None and not (K - 0.25 * (K - y) <= cl[-1] <= K + 0.1 * at): continue   # oluşuyor: yalnız fiyat boyuna yaklaştıysa (yüksekliğin üst çeyreği)
+        if brk is None and n - 1 - D[-1] > en_cok: continue
+        son = brk if brk is not None else n - 1
+        nok = [z for d, t in zip(D, T + [None]) for z in ([(d, lo[d])] + ([(t, hi[t])] if t is not None else []))] + [(son, cl[son])]
+        lines = [dict(p1=(int(a), sg * float(ya)), p2=(int(b), sg * float(yb)), color=CIZ, width=1.8) for (a, ya), (b, yb) in zip(nok[:-1], nok[1:])]
+        uc = min(n - 1, son + 3)
+        lines.append(dict(p1=(int(D[0]), sg * K), p2=(int(uc), sg * K), color=CIZ, width=1.2, dashed=True))
+        mk = [dict(i=int(brk), position='belowBar' if tepe else 'aboveBar', shape='circle', color=ASA if tepe else YUK, size=1.6, halka=True)] if brk is not None else []
+        ad = ('Üçlü' if k == 3 else 'İkili') + (' tepe' if tepe else ' dip')
+        return [dict(tur='cift', ad=ad, yon=-1 if tepe else 1, durum='kırılım' if brk is not None else 'oluşuyor', gun=int(son), seviye=sg * K, bas=int(p0),
+                     cizim=dict(lines=lines, markers=mk, kutular=[]))]
+    return []
+
+
+def cift(A, N=5, en_az=10, en_cok=120, geri=250, onu=60):
+    """İkili/üçlü dip; yoksa ikili/üçlü tepe (ikisi birden çıkarsa dip)."""
+    for tepe in (False, True):
+        try: R = _cift(A, tepe, N, en_az, en_cok, geri, onu)
+        except Exception: R = []
+        if R: return R
+    return []
+
+
+def flama(A):
+    """Boğa flaması (el kitabı 4.5): bayraktaki gibi sert yükselen direk (≤25 mumda en az %15), ardından 4-20 mumluk, birbirine yaklaşan iki
+    çizgi (üstü alçalan, altı yükselen) arasında küçük üçgen. Üst çizgi direğin tepesinden çıkar ve flama mumlarının tepelerinin üstünde kalır;
+    alt çizgi ilk dipten çıkar, diplerin altında kalır. Geri çekilme direğin yarısını aşmaz; flama sonunda genişlik başlangıcın en çok %60'ı.
+    Kırılım: son 5 mumda kapanış üst çizgiyi 0,1 ATR aştı. Kitap: 1-4 hafta ideal, en çok 12 hafta (günlükte 20 mumla sınırlı)."""
+    H, L, C, atr = A['H'], A['L'], A['C'], A['ATR']; n = len(C); at = float(atr[-1])
+    if n < 60 or not at > 0: return []
+    s0 = n - 30; ip = s0 + int(np.argmax(H[s0:n - 4]))
+    g = max(0, ip - 25); ib = g + int(np.argmin(L[g:ip + 1])); direk = H[ip] - L[ib]
+    if ip - ib < 3 or direk / L[ib] < 0.15: return []
+    mu = -np.inf; brk = None; son = n - 1
+    for j in range(ip + 1, n):
+        if j - ip >= 4 and mu > -np.inf and C[j] > H[ip] + mu * (j - ip) + 0.1 * at: brk = j; son = j - 1; break
+        mu = max(mu, (H[j] - H[ip]) / (j - ip))
+    m = son - ip
+    if m < 4 or m > 20 or not mu < -0.02 * at: return []
+    if brk is not None and brk < n - SON: return []
+    q = ip + 1 + int(np.argmin(L[ip + 1:ip + 1 + max(1, m // 2)]))            # alt çizginin çapası: flamanın ilk yarısındaki en düşük dip
+    if son - q < 3: return []
+    ml = min((L[j] - L[q]) / (j - q) for j in range(q + 1, son + 1))
+    if not ml > 0.02 * at: return []
+    fu = lambda x: H[ip] + mu * (x - ip); fl = lambda x: L[q] + ml * (x - q)
+    if (H[ip] - L[ip + 1:son + 1].min()) / direk > 0.5: return []
+    gb, gs = fu(q) - fl(q), fu(son) - fl(son)
+    if not (0 < gs <= 0.6 * gb): return []
+    if brk is None and not (fl(son) - 0.1 * at <= C[-1] <= fu(son) + 0.1 * at): return []
+    uc = min(n - 1, (brk if brk is not None else n - 1) + 2)
+    lines = [dict(p1=(ip, float(H[ip])), p2=(uc, float(fu(uc))), color=CIZ, width=1.8), dict(p1=(q, float(L[q])), p2=(uc, float(fl(uc))), color=CIZ, width=1.8)]
+    mk = [dict(i=brk, position='aboveBar', shape='circle', color=YUK, size=1.6, halka=True)] if brk is not None else []
+    return [dict(tur='bayrak', ad='Boğa flaması', yon=1, durum='kırılım' if brk is not None else 'oluşuyor', gun=int(brk if brk is not None else n - 1),
+                 seviye=float(fu(brk if brk is not None else n - 1)), bas=int(ib), cizim=dict(lines=lines, markers=mk, kutular=[]))]
+
+
 # ---------------------------------------------------------------- doldurulmamış boşluk
 def bosluk(A, geri=60):
     H, L, C, at = A['H'], A['L'], A['C'], A['ATR']; n = len(C); out = []
@@ -1303,7 +1391,7 @@ def tara(df, A=None, cizimli=True):
     df = df.dropna(subset=['Close'])
     if len(df) < 120: return []
     A = A if A is not None else diziler(df); R = []
-    for f in (lambda: kama_ciz(A), lambda: bayrak(A), lambda: fincan(df, A), lambda: tobo(df, A), lambda: bosluk(A), lambda: ortalama(A)):
+    for f in (lambda: kama_ciz(A), lambda: bayrak(A) or flama(A), lambda: fincan(df, A), lambda: tobo(df, A), lambda: cift(A), lambda: bosluk(A), lambda: ortalama(A)):
         try: R += f()
         except Exception: pass
     if not any(r['tur'] in ('kama', 'ucgen') for r in R):        # iki çizgili formasyon yoksa tek düşen trend çizgisi (19 Ara)
@@ -1444,7 +1532,7 @@ def tara_h(df):
     df = df.dropna(subset=['Close'])
     if len(df) < 120: return []
     A = diziler_h(df); R = []
-    for f in (lambda: ortalama_h(A), lambda: ts_fincan(A, W=260, en_az=12, oran=0, N=3, fiyat=0.7, bos_en=0.18, sik=False) or fincan_h(df, A) or u_fincan(A, W=260, en_az=12) or zirve_fincani(A, W=260), lambda: kama_ciz(A), lambda: rsi_uyumsuzluk(A), lambda: evre_h(A), lambda: macd_uyumsuzluk(A),
+    for f in (lambda: ortalama_h(A), lambda: ts_fincan(A, W=260, en_az=12, oran=0, N=3, fiyat=0.7, bos_en=0.18, sik=False) or fincan_h(df, A) or u_fincan(A, W=260, en_az=12) or zirve_fincani(A, W=260), lambda: kama_ciz(A), lambda: cift(A, N=3, en_az=4, en_cok=60, geri=260, onu=30), lambda: rsi_uyumsuzluk(A), lambda: evre_h(A), lambda: macd_uyumsuzluk(A),
               lambda: yukselen_trend(A), lambda: avwap_dip(A), lambda: yatay_kutu(A, 52, 0.35, 400)):
         try: R += f()
         except Exception: pass
@@ -1468,7 +1556,7 @@ def tara_a(df):
     df = df.dropna(subset=['Close'])
     if len(df) < 60: return []
     A = diziler_h(df); R = []
-    for f in (lambda: ts_fincan(A, W=300, en_az=8, en_cok=0.85, log=True, oran=0, N=2, son_k=12, fiyat=0.7, bos_en=0.18, sik=False) or fincan_h(df, A, 'mo') or u_fincan(A, W=200, en_az=8) or zirve_fincani(A), lambda: kama_ciz(A)):
+    for f in (lambda: ts_fincan(A, W=300, en_az=8, en_cok=0.85, log=True, oran=0, N=2, son_k=12, fiyat=0.7, bos_en=0.18, sik=False) or fincan_h(df, A, 'mo') or u_fincan(A, W=200, en_az=8) or zirve_fincani(A), lambda: kama_ciz(A), lambda: cift(A, N=2, en_az=3, en_cok=48, geri=200, onu=24)):
         try: R += f()
         except Exception: pass
     if not any(r['tur'] in ('kama', 'ucgen') for r in R):
@@ -1510,7 +1598,7 @@ def tara_i(df):
     df = df.dropna(subset=['Close'])
     if len(df) < 120: return []
     A = diziler_i(df); R = []
-    for f in (lambda: kama_ciz(A), lambda: bayrak(A), lambda: tobo(df, A), lambda: ortalama(A)):
+    for f in (lambda: kama_ciz(A), lambda: bayrak(A) or flama(A), lambda: tobo(df, A), lambda: cift(A), lambda: ortalama(A)):
         try: R += f()
         except Exception: pass
     if not any(r['tur'] in ('kama', 'ucgen') for r in R):

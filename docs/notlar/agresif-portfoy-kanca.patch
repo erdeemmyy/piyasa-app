@@ -1,0 +1,199 @@
+diff --git a/docs/app.js b/docs/app.js
+index 3adab7dd..27eca6b4 100644
+--- a/docs/app.js
++++ b/docs/app.js
+@@ -124,7 +124,7 @@ function wanted(){const w=new Set([...PF().map(x=>x.t),...PFAL().map(a=>a.t)]);(
+   if(detail)w.add(detail.t);
+   if(WIN[view]){const d=S.trades[view];[...d.long,...d.short,...d.etf].forEach(s=>w.add(s.t))}
+   if(view==='uzun')S.longterm.members.forEach(m=>w.add(m.t));
+-  if(view==='cpf')((S.claude_pf||{}).members||[]).forEach(m=>w.add(m.t));
++  if(view==='cpf'){((S.claude_pf||{}).members||[]).forEach(m=>w.add(m.t));((S.agresif_pf||{}).uye||[]).forEach(m=>w.add(m.t))}
+   if(view==='risk')['gunluk','haftalik','aylik'].forEach(k=>(S.trades[k].risk||[]).forEach(s=>w.add(s.t)));
+   if(view==='home'){const qv=store.get('q','');if(qv)searchHits(qv).forEach(t=>w.add(t))}
+   if(view==='home'){(S.risk||[]).slice(0,10).forEach(r=>w.add(r.t));['gunluk','haftalik','aylik'].forEach(k=>S.trades[k].long.slice(0,3).forEach(s=>w.add(s.t)))}
+@@ -617,6 +617,8 @@ function kilBind(){store.set('kilGor',true);const ds=[...document.querySelectorA
+   document.querySelectorAll('[data-kgit]').forEach(b=>b.onclick=()=>{const d=document.getElementById('kb-'+b.dataset.kgit);if(!d)return;d.open=true;setTimeout(()=>{const v=$('#view'),r=d.getBoundingClientRect(),vr=v.getBoundingClientRect();scTo(scY()+r.top-vr.top-8)},30)})}
+ // ---------- rozetler: bütün al/sat uyarıları 6 sabit rozete indirilir; ayrıntı rozetin altındaki cümlede kalır ----------
+ function rzK(a){const A=String(a||'').toLocaleUpperCase('tr-TR');
++  if(/^KADEMELİ AL$|^BUY IN STAGES$/.test(A))return['al',LN('KADEMELİ AL','BUY IN STAGES')];
++  if(/^TEZ BOZULDU$/.test(A))return['sat',LN('TEZ BOZULDU','THESIS BROKEN')];
+   if(A==='—')return['bekle',LN('VERİ YOK','NO DATA')];   // eksik veride karar yok (ltStatus)
+   if(/^SÜRE DOLDU · STOP/.test(A))return['tut','SÜRE UZADI'];   // portföy durumları (kol/portfoy, takip.py kuralı)
+   if(/^SÜRE DOLDU/.test(A))return['bekle','SÜRE DOLDU'];
+@@ -833,6 +835,7 @@ const ltVar=k=>k==='uzun'||(k==='otuz'?!!((((S.longterm||{}).agresif||{}).otuz||
+ function ltsub(){const a=['agresif','kirilim','cpf','gurus','analist'].filter(ltVar);if(a.includes('kirilim'))kirLoad();if(!a.length)return'';const n=(S.claude_pf||{}).members?.length||0,E=ltEN(),fv=ltVar('gurus')?'gurus':'analist',fvOn=view==='gurus'||view==='analist';
+   return `<div class="subtabs">${[ltVar('otuz')?['uzun',E?'Weekly picks':'Haftalık öneriler',((((S.longterm||{}).agresif||{}).otuz||{}).liste||[]).length]:['uzun',E?'Main list':'Ana liste',S.longterm.members.length],['agresif',E?'High potential':'Yüksek potansiyel',((S.longterm.agresif||{}).liste||[]).length],['cpf',E?'Theme portfolio':'Tema portföyü',n],['kirilim',E?'Breakouts':'Kırılımlar',KIR?KIR.liste.length:'·'],[fv,E?'Funds & analysts':'Fonlar ve analistler','']].filter(([k])=>ltVar(k)).map(([k,l,c])=>`<button data-lsub="${k}" class="${k===view||(k===fv&&fvOn)?'on':''}">${l}<small>${c}</small></button>`).join('')}</div>`+(fvOn&&ltVar('gurus')&&ltVar('analist')?`<div class="seg" style="margin:4px 0 10px">${[['gurus',E?'10 big funds':'10 büyük fon'],['analist',E?'Analyst & fund favorites':'Analist ve fon favorileri']].map(([k,l])=>`<button data-lsub="${k}" class="${k===view?'on':''}">${l}</button>`).join('')}</div>`:'')}
+ function keyAct(m){const p=price(m.t,m.close),a=(m.buys||[]).map(x=>x[0]);
++  {const q=p>m.stop_review&&typeof agEtiket==='function'?agEtiket(m.t):null;if(q)return q}   // Agresif ve Tema portföyünde ortak alım etiketi (agresif-pf.js)
+   if(p<=m.stop_review)return['GÖZDEN GEÇİR',LN(`Alımdan %25 düştü (${fmt(m.stop_review)}): tezi yeniden kontrol et.`,`Down 25% from purchase (${fmt(m.stop_review)}): recheck the thesis.`),R_];
+   if(a.length&&p<=a[0]*1.015)return['KADEMELİ AL',LN(`A1 ${fmt(a[0])} bölgesinde: ikinci 1/3 alınabilir.`,`At A1 ${fmt(a[0])}: the second 1/3 can be bought.`),G];
+   if(!m.above200)return['BEKLE / 1/3 AL',LN(`200 günlük ortalamanın altında; ilk 1/3 ile başla, A1 ${a[0]?fmt(a[0]):'—'} için bekle.`,`Below the 200-day average; start with the first 1/3, wait for A1 ${a[0]?fmt(a[0]):'—'}.`),O];
+@@ -843,6 +846,7 @@ function cpfHTML(){const C=S.claude_pf;if(!C||!C.members||!C.members.length)retu
+   const dstr=d=>d.split('-').reverse().join('.');
+   return `${ltsub()}<h2>${LN('Tema portföyü','Theme portfolio')} <small>${L.length} ${LN('hisse · geleceğin temaları · araştırma destekli','stocks · future themes · research-backed')}</small></h2>
+   <div class="grid2" style="margin-bottom:10px"><div class="kpi"><small>${LN('Portföy','Portfolio')} (${dstr(C.created||'')} → ${LN('bugün','today')})</small><b>${pct(ret,1)}</b></div><div class="kpi"><small>S&P 500 / Nasdaq-100 aynı dönem</small><b style="font-size:16px">${pct(C.bench?.SPY,1)} / ${pct(C.bench?.QQQ,1)}</b></div></div>
++  ${typeof agParaHTML==='function'?agParaHTML():''}${typeof agPfHTML==='function'?agPfHTML():''}${typeof agEnAzHTML==='function'?agEnAzHTML(L):''}
+   <div class="chips">${C.themes.filter(t=>tw[t.key]).map(t=>`<span class="chip" data-jump="th-${t.key}" style="cursor:pointer">${esc(((ltEN()&&t.name_en)||t.name).split(':')[0])}<b>%${f(tw[t.key],0)}</b></span>`).join('')}</div>
+   <div class="card" style="padding:8px 14px">${C.themes.filter(t=>tw[t.key]).map(t=>`<div class="lv" data-jump="th-${t.key}" style="cursor:pointer"><span>${esc(((ltEN()&&t.name_en)||t.name).split(':')[0])} <small class="mt">${L.filter(m=>m.theme===t.key).map(m=>m.t).join(' · ')}</small></span><span><b>%${f(tw[t.key],0)}</b></span></div>`).join('')}</div>
+   ${C.calendar&&C.calendar.length?`<div class="sec">Karar ve onay takvimi</div><div class="card">${C.calendar.slice(0,10).map(c=>`<div class="log"><b>${dstr(c.date)}</b> · <b style="color:${c.inpf?'var(--gold)':'var(--mute)'}">${esc(c.t)}</b> – ${esc((ltEN()&&c.what_en)||c.what)}${c.inpf?'':` <span class="mt">(${ltEN()?'watch':'izleme'})</span>`}</div>`).join('')}</div>`:''}
+diff --git a/docs/index.html b/docs/index.html
+index aa45f607..1a560c8d 100644
+--- a/docs/index.html
++++ b/docs/index.html
+@@ -40,6 +40,7 @@
+ <script src="analist.js" defer></script>
+ <script src="basit.js" defer></script>
+ <script src="portfoy-araci.js" defer></script>
++<script src="agresif-pf.js" defer></script>
+ <script src="app.js" defer></script>
+ <script src="bist-canli.js" defer></script>
+ </body>
+diff --git a/docs/portfoy-araci.js b/docs/portfoy-araci.js
+index 809dfad8..a1a33fcf 100644
+--- a/docs/portfoy-araci.js
++++ b/docs/portfoy-araci.js
+@@ -60,7 +60,7 @@ const paraAlt=(x,pz)=>{const a=(x.paraA||{})[pz];if(Number.isSafeInteger(a)&&a>0
+ const paraA=(v,pz)=>para(altG(v),pz);
+ const pzlar=()=>(MK==='abd'||MK==='bist')?[MK]:['abd','bist'];   // kendim (5 soru) akışı; modlar her piyasada tek sayfa
+ function pzSec(){const a=pzlar();let p=st.get('paPz','abd');if(!a.includes(p))p=a[0];return p}
+-function yukle(){if(PJ||PP)return;PP=fetch('data/portfoy_araci.json?'+(S?S.built:'')).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{PJ=j||{yok:1};PP=null;if(view==='arac'&&!detail)render(true);else if(document.getElementById('uvk'))uvYenile()})}
++function yukle(){if(PJ||PP)return;PP=fetch('data/portfoy_araci.json?'+(S?S.built:'')).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{PJ=j||{yok:1};PP=null;if(view==='arac'&&!detail)render(true);else{if(document.getElementById('uvk'))uvYenile();if(typeof agParaYenile==='function')agParaYenile()}})}
+ 
+ // --- hesap ---
+ // Uzun vade listesinden eşit tutarlı hisse seçimi (tamsayı alt birim: ABD cent, BIST kuruş). tekP: bu paya ayrılan tutar.
+@@ -364,20 +364,29 @@ window.paBind=function(){
+ const UVSAP=20;   // "eşit paya yakın": her hissenin payı eşit payın ±%20'si içinde (en az para hesabı bu tanımla)
+ function uvAday(M,pz){const ok=[],sa=[],yok=[];(M||[]).forEach(m=>{const p=fy(m.t,m.close),s={t:m.t,px:p,stop:m.stop,sek:m.sector||''};
+   const pxA=sayiAlt(p,2);if(!pxA){yok.push(kod(m.t));return}if(m.stop!=null&&stopAlti(s)){sa.push(kod(m.t));return}ok.push({t:m.t,pxA})});return {C:ok,sa,yok}}
+-// T: alt birim tutar; C: [{t,pxA}]. Döner {K:[{t,pxA,nBin,tut}], art}
++// T: alt birim tutar; C: [{t,pxA,w?}], w tamsayı ağırlık, yoksa eşit (1). Döner {K:[{t,pxA,w,nBin,tut}], art}
+ function uvDagit(T,C,kesir){if(!(T>0)||!C.length)return {K:C.map(c=>({t:c.t,pxA:c.pxA,nBin:0,tut:0})),art:T>0?T:0};
+-  const W={};C.forEach((c,i)=>W[i]=1);const P=bolustur(T,W);
+-  const K=C.map((c,i)=>{const pay=P[i];if(kesir){const bin=bolAs(BI(pay)*1000n,c.pxA);return {t:c.t,pxA:c.pxA,nBin:bin,tut:bolAs(BI(bin)*BI(c.pxA),1000)}}const n=bolAs(pay,c.pxA);return {t:c.t,pxA:c.pxA,nBin:n*1000,tut:n*c.pxA}});
++  const W={};C.forEach((c,i)=>W[i]=c.w||1);const P=bolustur(T,W);
++  const K=C.map((c,i)=>{const pay=P[i];if(kesir){const bin=bolAs(BI(pay)*1000n,c.pxA);return {t:c.t,pxA:c.pxA,w:c.w||1,nBin:bin,tut:bolAs(BI(bin)*BI(c.pxA),1000)}}const n=bolAs(pay,c.pxA);return {t:c.t,pxA:c.pxA,w:c.w||1,nBin:n*1000,tut:n*c.pxA}});
+   let art=T-K.reduce((a,k)=>a+k.tut,0);
+-  if(!kesir)for(let i=0;i<20000;i++){let b=null;for(const k of K)if(k.pxA<=art&&(!b||k.tut<b.tut||(k.tut===b.tut&&k.pxA<b.pxA)))b=k;if(!b)break;b.nBin+=1000;b.tut+=b.pxA;art-=b.pxA}
++  if(!kesir)for(let i=0;i<20000;i++){let b=null;for(const k of K)if(k.pxA<=art&&(!b||k.tut*b.w<b.tut*k.w||(k.tut*b.w===b.tut*k.w&&k.pxA<b.pxA)))b=k;if(!b)break;b.nBin+=1000;b.tut+=b.pxA;art-=b.pxA}
+   return {K,art}}
+ // en büyük sapma: her hissenin tutarının eşit paya (harcanabilir T/N) oranı, yüzde puan değil göreli %. Yalnız göstermek için Number.
+-function uvSap(K,T){const N=K.length;if(!N||!(T>0))return null;const e=T/N;return Math.max(...K.map(k=>Math.abs(k.tut-e)/e*100))}
++function uvSap(K,T){const N=K.length;if(!N||!(T>0))return null;const S=K.reduce((a,k)=>a+(k.w||1),0);return Math.max(...K.map(k=>{const e=T*(k.w||1)/S;return Math.abs(k.tut-e)/e*100}))}
+ // en az para: (1) her hisseden 1 adet = fiyatlar toplamı; (2) tam adetle her hisse eşit payın ±UVSAP içinde kalan en küçük tutar (%1 adımlarla taranır, yukarı 10'a yuvarlanır)
+ function uvEnAz(C){if(!C.length)return null;const top=C.reduce((a,c)=>a+c.pxA,0);let T=top,yak=null;
+   for(let i=0;i<800;i++){const r=uvDagit(T,C,false);if(r.K.every(k=>k.nBin>0)&&uvSap(r.K,T)<=UVSAP){yak=T;break}T=Math.max(T+1,bolAs(BI(T)*101n,100))}
+   const yuk=v=>v==null?null:Math.ceil(v/1000)*1000;   // 10 $/₺'ye yukarı (alt birimde 1000)
+   return {bir:top,yak:yuk(yak)}}
++// Ağırlıklı portföyün en az parası (Tema ve Agresif portföy satırı): M [{t,close,weight}], ağırlık % (binde bire yuvarlı tamsayı). Tutarlar cent, yukarı yuvarlı.
++// Döner {n, yak: tam adet ±UVSAP, zor: tutarı en çok yükselten hisse, kes(enAz): en küçük paya en az emir düşen toplam, yok: fiyatı olmayanlar} ya da null
++// Portföy sekmesindeki tutar önerisi (agresif-pf.js) aynı para fonksiyonlarını kullanır; ikinci bir hesap yok.
++window.uvPara={giris:s=>girisAlt(s),kutu:gAlt,tl2usd,kur:KUR,bolustur,bolAs,fiyat:(t,c)=>sayiAlt(fy(t,c),2),dagit:uvDagit,enAz:uvEnAz,kural:()=>{yukle();return PJ&&PJ.kural||null}};
++const uvPE={};
++window.uvPortfoyEnAz=function(M){const yok=[],C=[];(M||[]).forEach(m=>{const pxA=sayiAlt(fy(m.t,m.close),2),w=Math.round(Number(m.weight)*10);if(!pxA||!(w>0)){yok.push(kod(m.t));return}C.push({t:m.t,pxA,w})});
++  if(!C.length)return null;const ad=C.map(c=>c.t).join(),ak=C.map(c=>c.pxA+':'+c.w).join()+'|'+yok.join();if(uvPE[ad]&&uvPE[ad].ak===ak)return uvPE[ad].E;
++  const z=C.reduce((a,c)=>c.pxA*a.w>a.pxA*c.w?c:a,C[0]),T=C.reduce((a,c)=>a+c.w,0),mw=Math.min(...C.map(c=>c.w));
++  const E={n:C.length,yak:uvEnAz(C).yak,zor:kod(z.t),kes:enAz=>Math.ceil(enAz*T/mw),yok};uvPE[ad]={ak,E};return E};
+ const UVK=()=>Object.assign({uvA:{},uvPb:'USD',uvKes:false},ST());
+ let uvM=null,uvPz='abd';
+ function uvKurIc(){const x=UVK(),pz=uvPz,{C,sa,yok}=uvAday(uvM,pz),B=pz==='bist'?'₺':'$',pb=pz==='bist'?'TL':(x.uvPb==='TL'&&KUR()?'TL':'USD'),kes=pz==='abd'&&!!x.uvKes;
+diff --git a/docs/sw.js b/docs/sw.js
+index 92119cf4..3d380cb7 100644
+--- a/docs/sw.js
++++ b/docs/sw.js
+@@ -1,4 +1,4 @@
+-const C='pf-v246',DC='pf-data',SHELL=['./','index.html','style.css','fonts/bricolage-grotesque-latin-wght-normal.woff2','fonts/bricolage-grotesque-latin-ext-wght-normal.woff2','app.js','basit.js','bist-canli.js','opsiyon.js','analist.js','portfoy-araci.js','status.js','seal.js','i18n.js','lw.js','manifest.webmanifest','icon-192.png','mark-dark.png','mark-light.png'];
++const C='pf-v246',DC='pf-data',SHELL=['./','index.html','style.css','fonts/bricolage-grotesque-latin-wght-normal.woff2','fonts/bricolage-grotesque-latin-ext-wght-normal.woff2','app.js','basit.js','bist-canli.js','opsiyon.js','analist.js','portfoy-araci.js','agresif-pf.js','status.js','seal.js','i18n.js','lw.js','manifest.webmanifest','icon-192.png','mark-dark.png','mark-light.png'];
+ self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}));self.skipWaiting()});
+ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^pf-(v\d+|data)$/.test(x)&&x!==C&&x!==DC).map(async x=>{try{const c=await caches.open(x),r=await c.keys();if(r.some(q=>q.url.startsWith(self.registration.scope)))await caches.delete(x)}catch(e){}}))));self.clients.claim()});
+ const put=(name,req,res)=>{if(res&&res.ok){const cp=res.clone();caches.open(name).then(c=>c.put(req,cp)).catch(()=>{})}return res};
+diff --git a/engine/alerts.py b/engine/alerts.py
+index 541c4f38..731fbaf0 100644
+--- a/engine/alerts.py
++++ b/engine/alerts.py
+@@ -108,7 +108,7 @@ def main():
+     cfg = json.loads(raw); topic = cfg.get('topic'); pos = cfg.get('pos') or []; al = cfg.get('al') or []
+     if not topic:
+         print('konu yok'); return 0
+-    st0 = load_state(); kir = kirilim(topic, cfg, st0); save_state(st0)   # gün sonu kırılım bildirimi (pozisyondan bağımsız)
++    st0 = load_state(); kir = kirilim(topic, cfg, st0) + agresif(topic, cfg, st0); save_state(st0)   # gün sonu kırılım bildirimi (pozisyondan bağımsız)
+     if not (pos or al):
+         print(f'pozisyon/alarm yok · kırılım bildirimi {kir}'); return 0
+     now = dt.datetime.now(dt.timezone.utc)
+@@ -228,6 +228,39 @@ def kirilim(topic, cfg, st):
+     return n
+ 
+ 
++AG_TEKRAR_GUN = 30   # Agresif portföy: aynı hisse için bu kadar gün içinde ikinci alım uyarısı gitmez
++
++
++def agresif(topic, cfg, st):
++    """Portföy sekmesi uyarısı (Agresif + Tema, erdem 23 Ara): etiketi BEKLE'den alıma geçen hisse ve tezi bozulan hisse, hisse başına bir kez.
++    Kaynak: yayımlanmış summary.json -> agresif_pf.uye[].et (engine/agresif_pf.py). Dönüş: bildirilen hisse sayısı."""
++    if not cfg.get('kirilim', True) or not os.environ.get('SUMMARY_URL'):
++        return 0
++    A = _json(os.environ['SUMMARY_URL']).get('agresif_pf') or {}; U = A.get('uye') or []
++    U = U + [dict(t=t, et=e) for t, e in (A.get('tema') or {}).items() if t not in {m.get('t') for m in U}]   # Portföy sekmesi: Agresif + Tema
++    elde = {p.get('t') for p in cfg.get('pos') or [] if p.get('side') != 'SHORT' and p.get('kind') not in ('gunluk', 'haftalik', 'aylik')}   # uzun vadeli elindeki hisse TUT: alım uyarısı gitmez
++    seen = st.setdefault('agr', {}); today = dt.date.today()
++    for k in [k for k, v in seen.items() if (today - dt.date.fromisoformat(v)).days > AG_TEKRAR_GUN]:
++        del seen[k]
++    AD = {'AL': 'AL', 'KADEMELI': 'KADEMELİ AL'}; Y = []
++    for m in U:
++        t, E, B = m.get('t'), m.get('et') or {}, m.get('boz')
++        if not t: continue
++        if B:
++            k, satir = h(topic, 'agb', t, B.get('gun')), f"{t} · TEZ BOZULDU · {B.get('tr')}"
++        elif E.get('yeni') and E.get('e') in AD and E.get('px') and t not in elde:
++            k, satir = h(topic, 'aga', t), f"{t} · {AD[E['e']]} · fiyat {fmt(E['px'])}" + (' · 1/3 şimdi, kalan iki parça birer ay arayla' if E['e'] == 'KADEMELI' else f" · 200 günlük ortalama {fmt(E['s200'])}")
++        else: continue
++        if k not in seen: Y.append((k, satir, t))
++    if not Y: return 0
++    title = f'{Y[0][2]} · Portföy uyarısı' if len(Y) == 1 else f'Portföy: {len(Y)} uyarı'
++    msg = '\n'.join(x[1] for x in Y[:10]) + (f'\n+{len(Y) - 10} daha · Portföy sekmesi' if len(Y) > 10 else '')
++    if not send(topic, title, msg, ['shopping_cart'], 4, f'#t={Y[0][2]}&w=uzun' if len(Y) == 1 else '#bildirim'):
++        return 0
++    for k, _, _ in Y: seen[k] = today.isoformat()
++    return len(Y)
++
++
+ from decimal import Decimal, ROUND_HALF_UP
+ def _D(v):
+     """Para hesabı Decimal ile (float yok). Girdi str(sayı) üzerinden çevrilir; geçersiz/≤0 → None."""
+diff --git a/engine/app_build.py b/engine/app_build.py
+index 4216f719..c4262330 100644
+--- a/engine/app_build.py
++++ b/engine/app_build.py
+@@ -225,6 +225,10 @@ for _t,_v in NEWS.items():
+ _sn.sort(key=lambda x:-x['ts'])
+ NWS=dict(market=(NEWS.get('_market') or {}).get('news',[])[:40],stocks=_sn[:120])
+ CPF=key_pf.update(R,F,EXT,NEWS,today=CUT)
++try:
++    import agresif_pf; AGPF=agresif_pf.export(R,D,CUT,[m['t'] for m in CPF['members']])   # Agresif portföy (Tema portföyü ekranında bölüm, erdem 23 Ara)
++except Exception as e: print('agresif_pf yazılamadı',type(e).__name__,e); AGPF=None
++if AGPF: agresif_pf.haftalik_esitle(AGPF,(LT or {}).get('agresif'))   # aynı hisse Haftalık öneriler'de de aynı etiketi taşır
+ import re as _re
+ try: APPV=_re.search(r"const APPV='([^']+)'",open(os.path.join(os.path.dirname(os.path.abspath(OUT)),'app.js')).read()).group(1)
+ except Exception: APPV=None
+@@ -233,7 +237,7 @@ try:
+     ODAK_SEC=odak_isaretle(TR,REJ,CUT)   # 2 aylık odaklı kural (abd_liste, 18 Ara)
+     import takip; takip.GUNLUK_AL=gunluk_isaretle(TR,REJ); TAKIP=takip.guncelle(TR,D,CUT,R)   # günlük AL yalnız SPY<200 (abd_liste, Motor-ABD 14 Ara)
+ except Exception as e: print('takip yazılamadı',type(e).__name__,e); TAKIP={}
+-summ=dict(swing=REJ,takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval'],agresif=LT.get('agresif')),risk=riskl)
++summ=dict(swing=REJ,takip=TAKIP,appver=APPV,trade_test=TRADE_TEST,yon=yon.export(),gurus=funds.export(R),claude_pf=CPF,agresif_pf=AGPF,news=NWS,built=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),close_date=str(qq.index[-1].date()),regime=regime,macro=macro,rows=rows,trades=TR,longterm=dict(members=ltm,log=LT['log'][:40],last_eval=LT['last_eval'],agresif=LT.get('agresif')),risk=riskl)
+ try:
+     import takip as _tk; summ['sure_sonu']=dict(metin=_tk.SURE_SONU_METIN,kural='stop_giris_uzat'); summ['gunluk_al']=bool(_tk.GUNLUK_AL); summ['puan_gizli']=True; summ['odak']=dict(acik=True,secilen=ODAK_SEC,secim_gunu=odak_gunu(CUT)[0],sonraki_secim=odak_gunu(CUT)[1],spy200=REJ.get('spy200'),test=ODAK_TEST,risk=0.02,maxpay=0.5,sure=60); _sd=spy_alti_durum(REJ); summ['odak']['risk_alt']=RISK_YARIM['aylik'] if SPY_ALTI_AL else None; summ['kirilim_kurali']=dict(risk=RISK_ORANI,risk_yarim=RISK_YARIM,spy_alti_al=SPY_ALTI_AL,spy50=REJ.get('spy50'),durum=_sd,yarim=_sd=='acik',test=KIRILIM_TEST)   # durum: normal / acik (SPY<200, >50g: AL, 2 ay yarım) / kapali (SPY<200 ve <50g: AL yok) / eski   # 19 Ara: yalnız kırılımda AL, SPY<200 yarım risk (oranlar ondalık metin)   # liste puanı sınamada sıralamadı; kullanıcı kararı 15 Ara: gizle, risk etiketi göster   # portföy kartı ve takip için süre sonu tavsiyesi (Motor-ABD)
+ except Exception: pass
+diff --git a/engine/wl_list.py b/engine/wl_list.py
+index 6ff56d9c..b2da83aa 100644
+--- a/engine/wl_list.py
++++ b/engine/wl_list.py
+@@ -32,6 +32,9 @@ try:
+     import uzun_otuz as _UO
+     KEYPF += [_t for _t in list(_US.AGRESIF) + list(_UO.HIKAYE) if _t not in KEYPF]   # Agresif + Seçilmiş hisseler (likidite muafiyeti, taramaya girer)
+ except Exception: pass
++try:
++    import agresif_pf as _AP; KEYPF += [_t for _t in _AP.H if _t not in KEYPF]   # Agresif portföy (23 Ara)
++except Exception: pass
+ for _t in KEYPF:
+     if _t not in WL and _t not in SCAN_SECTOR: SCAN_SECTOR[_t]=SECTOR.get(_t,'')
+ SCAN=list(dict.fromkeys(SCAN_SECTOR))

@@ -164,7 +164,7 @@ def odak_isaretle(TR,rej,cut=None):
         s_['odak']=s_ is sec; s_['izleme']=s_ is not sec; s_['h1sat']=False; s_['sure_gun']=ODAK_N
         if s_ is sec: s_['why']=s_.get('why','')+ODAK_NOT+('' if ust else ODAK_ALT_NOT)
         else:
-            s_['izleme_neden']=(TUTAR_IZLEME_NOT if s_.get('tutar_dusuk') else izleme_nedeni(s_) if (s_.get('side')=='LONG' and s_.get('src') in ('izleme','tarama') and not kirilim_mi(s_)) else
+            s_['izleme_neden']=(izleme_nedeni(s_) if (s_.get('side')=='LONG' and s_.get('src') in ('izleme','tarama') and not kirilim_mi(s_)) else
                                'SPY 200 günlük ortalamanın altında: odaklı kuralda yeni AL yok' if _d=='eski' else
                                SPY50_IZLEME_NOT if _d=='kapali' else
                                'odaklı kural 3 işlem gününde bir seçer; sıradaki seçim '+str(sonraki)+' kapanışında' if not gun else
@@ -284,20 +284,6 @@ def kirilim_mi(s_):
     """AL verilebilen kurulum: hacimli kırılım / hacimli tepe kırılımı / formasyon kırılımı (kama-üçgen, 18 Ara)."""
     if s_.get('formasyon') or s_.get('type')=='Formasyon kırılımı': return True
     return s_.get('type') in KIRILIM_TIP and 'hacimli' in (s_.get('why') or '') and not s_.get('pending')
-# 22 Ara erdem: "Trade de hacim önemli belli bir hacim altını işleme alma, hacimlenen şirketler üstünden yap" → kurulum günü son 20 seans ortalama
-# işlem tutarı (kapanış × hacim) MIN_TUTAR altındaysa AL verilmez (İZLEME); 2 hafta, 2 ay ve Riskli (aynı listeler), hisse, makro ve kaldıraçlı ETF.
-# Sınama 43 (sinama_abd/likidite.py, yakin_donem.py; 2010-2026): bizim havuzda ≥10 milyon $ 2 aylık 23,4→21,7, 2 haftalık 14,9→9,5; ≥25 milyon $ 19,4 / 5,6;
-# o günkü S&P 500 üyelerinde ikisi de etkisiz (hepsi likit). 25 milyon $ ek bir koruma getirmeden daha pahalı → eşik 10 milyon $ (18 Ara'da evrende 14 hisse altında).
-# Veri yoksa (hacim boş) engellenmez. Açık AL kayıtları etkilenmez (AL BEKLE'ye dönmez); bekleyen kayıt düşük tutarla tetiklenirse AL verilmez (takip.py).
-MIN_TUTAR=10e6
-TUTAR_IZLEME_NOT='düşük işlem tutarı (son 20 gün ortalaması günde 10 milyon $ altında): AL verilmez'
-def islem_tutari(df,n=20):
-    """Son n seans ortalama işlem tutarı ($): kapanış × hacim. Hesaplanamazsa None."""
-    try:
-        x=(df.Close.astype(float)*df.Volume.astype(float)).iloc[-n:].dropna()
-        return float(x.mean()) if len(x) else None
-    except Exception: return None
-def dusuk_tutar(v): return v is not None and v==v and v<MIN_TUTAR
 SON_DURUM=None
 KURAL_SRC=('izleme','tarama','makro')   # kırılım ve SPY 50 kuralının uygulandığı kaynaklar. Makro ayrıca sınanmadı; kuralsız AL vermemesi için hisseyle aynı (Motor-ABD 20 Ara)
 def kirilim_isaretle(TR,rej):
@@ -310,7 +296,6 @@ def kirilim_isaretle(TR,rej):
             for s_ in L:
                 if s_.get('side')!='LONG': continue
                 yar=(d=='acik' and w=='aylik'); s_['risk_orani']=(RISK_YARIM if yar else RISK_ORANI)[w]; s_['yarim_risk']=yar
-                if dusuk_tutar(s_.get('tutar20')): s_['izleme']=True; s_['tutar_dusuk']=True; s_['izleme_neden']=TUTAR_IZLEME_NOT; continue   # 22 Ara: hacimsiz hisseye AL yok
                 if s_.get('src') not in KURAL_SRC: continue   # 20 Ara: makro (QQQ, SPY, GLD, SLV, BTC) de aynı kurala tabi (canlı 231 çelişkisi: kapali'da QQQ AL)
                 if not kirilim_mi(s_): s_['izleme']=True; s_['izleme_neden']=izleme_nedeni(s_)
                 elif d=='kapali': s_['izleme']=True; s_['izleme_neden']=SPY50_IZLEME_NOT

@@ -108,7 +108,7 @@ def main():
     cfg = json.loads(raw); topic = cfg.get('topic'); pos = cfg.get('pos') or []; al = cfg.get('al') or []
     if not topic:
         print('konu yok'); return 0
-    st0 = load_state(); kir = kirilim(topic, cfg, st0); save_state(st0)   # gün sonu kırılım bildirimi (pozisyondan bağımsız)
+    st0 = load_state(); kir = kirilim(topic, cfg, st0) + agresif(topic, cfg, st0); save_state(st0)   # gün sonu kırılım bildirimi (pozisyondan bağımsız)
     if not (pos or al):
         print(f'pozisyon/alarm yok · kırılım bildirimi {kir}'); return 0
     now = dt.datetime.now(dt.timezone.utc)
@@ -226,6 +226,39 @@ def kirilim(topic, cfg, st):
             n += len(L)
             for k in L: seen[key(k)] = today.isoformat()
     return n
+
+
+AG_TEKRAR_GUN = 30   # Agresif portföy: aynı hisse için bu kadar gün içinde ikinci alım uyarısı gitmez
+
+
+def agresif(topic, cfg, st):
+    """Portföy sekmesi uyarısı (Agresif + Tema, erdem 23 Ara): etiketi BEKLE'den alıma geçen hisse ve tezi bozulan hisse, hisse başına bir kez.
+    Kaynak: yayımlanmış summary.json -> agresif_pf.uye[].et (engine/agresif_pf.py). Dönüş: bildirilen hisse sayısı."""
+    if not cfg.get('kirilim', True) or not os.environ.get('SUMMARY_URL'):
+        return 0
+    A = _json(os.environ['SUMMARY_URL']).get('agresif_pf') or {}; U = A.get('uye') or []
+    U = U + [dict(t=t, et=e) for t, e in (A.get('tema') or {}).items() if t not in {m.get('t') for m in U}]   # Portföy sekmesi: Agresif + Tema
+    elde = {p.get('t') for p in cfg.get('pos') or [] if p.get('side') != 'SHORT' and p.get('kind') not in ('gunluk', 'haftalik', 'aylik')}   # uzun vadeli elindeki hisse TUT: alım uyarısı gitmez
+    seen = st.setdefault('agr', {}); today = dt.date.today()
+    for k in [k for k, v in seen.items() if (today - dt.date.fromisoformat(v)).days > AG_TEKRAR_GUN]:
+        del seen[k]
+    AD = {'AL': 'AL', 'KADEMELI': 'KADEMELİ AL'}; Y = []
+    for m in U:
+        t, E, B = m.get('t'), m.get('et') or {}, m.get('boz')
+        if not t: continue
+        if B:
+            k, satir = h(topic, 'agb', t, B.get('gun')), f"{t} · TEZ BOZULDU · {B.get('tr')}"
+        elif E.get('yeni') and E.get('e') in AD and E.get('px') and t not in elde:
+            k, satir = h(topic, 'aga', t), f"{t} · {AD[E['e']]} · fiyat {fmt(E['px'])}" + (' · 1/3 şimdi, kalan iki parça birer ay arayla' if E['e'] == 'KADEMELI' else f" · 200 günlük ortalama {fmt(E['s200'])}")
+        else: continue
+        if k not in seen: Y.append((k, satir, t))
+    if not Y: return 0
+    title = f'{Y[0][2]} · Portföy uyarısı' if len(Y) == 1 else f'Portföy: {len(Y)} uyarı'
+    msg = '\n'.join(x[1] for x in Y[:10]) + (f'\n+{len(Y) - 10} daha · Portföy sekmesi' if len(Y) > 10 else '')
+    if not send(topic, title, msg, ['shopping_cart'], 4, f'#t={Y[0][2]}&w=uzun' if len(Y) == 1 else '#bildirim'):
+        return 0
+    for k, _, _ in Y: seen[k] = today.isoformat()
+    return len(Y)
 
 
 from decimal import Decimal, ROUND_HALF_UP

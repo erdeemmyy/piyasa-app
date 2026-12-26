@@ -1,0 +1,51 @@
+# PR testleri (erdem 21 Ara #10): ChatGPT'nin ve diğer PR'ların kodu birleşmeden önce otomatik sınanır.
+# Güvenlik: pull_request (pull_request_target DEĞİL) → PR kodu yalnız okuma izniyle çalışır, gizli anahtar kullanılmaz,
+# depo kimliği kaydedilmez (persist-credentials: false). Bu iş hiçbir şeyi main'e yazmaz ve yayın yapmaz.
+name: PR testleri
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pr-test-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Paketler
+        run: |
+          pip install -q -r engine/requirements.txt pytest pyflakes
+          npm i -q --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Arayüz sözdizimi (node --check)
+        run: for f in docs/*.js; do node --check "$f" || exit 1; done
+      - name: Motor testleri (pytest)
+        run: python -m pytest -q engine/test_paper.py engine/test_izleme.py engine/test_ileri_sinama.py engine/opsiyon/test_kucuk.py engine/algoritma/denetim19/test_etiket.py
+      - name: Motor betik testleri
+        run: |
+          python engine/sinama_abd/test_portfoy_mtm.py
+          python tests/alerts_kz.py
+      - name: Arayüz testleri (Playwright)
+        run: for t in tests/*.cjs; do echo "== $t"; node "$t" || exit 1; done
+      - name: pyflakes (değişen Python dosyaları, bilgi)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch -q --depth=1 origin "$BASE" || exit 0
+          f=$(git diff --name-only --diff-filter=AM "$BASE" HEAD -- '*.py')
+          [ -z "$f" ] && { echo "değişen .py yok"; exit 0; }
+          python -m pyflakes $f

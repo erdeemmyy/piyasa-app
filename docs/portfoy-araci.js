@@ -60,7 +60,7 @@ const paraAlt=(x,pz)=>{const a=(x.paraA||{})[pz];if(Number.isSafeInteger(a)&&a>0
 const paraA=(v,pz)=>para(altG(v),pz);
 const pzlar=()=>(MK==='abd'||MK==='bist')?[MK]:['abd','bist'];   // kendim (5 soru) akışı; modlar her piyasada tek sayfa
 function pzSec(){const a=pzlar();let p=st.get('paPz','abd');if(!a.includes(p))p=a[0];return p}
-function yukle(){if(PJ||PP)return;PP=fetch('data/portfoy_araci.json?'+(S?S.built:'')).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{PJ=j||{yok:1};PP=null;if(view==='arac'&&!detail)render(true)})}
+function yukle(){if(PJ||PP)return;PP=fetch('data/portfoy_araci.json?'+(S?S.built:'')).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{PJ=j||{yok:1};PP=null;if(view==='arac'&&!detail)render(true);else{if(document.getElementById('uvk'))uvYenile();if(typeof agParaYenile==='function')agParaYenile()}})}
 
 // --- hesap ---
 // Uzun vade listesinden eşit tutarlı hisse seçimi (tamsayı alt birim: ABD cent, BIST kuruş). tekP: bu paya ayrılan tutar.
@@ -354,4 +354,75 @@ window.paBind=function(){
     if(n){store.set('pf',L0);if(typeof syncPF==='function')syncPF(true)}
     const sx=sa.length?L(`stop seviyesinde ya da altında, eklenmedi: ${sa.join(', ')}`,`at or below stop, not added: ${sa.join(', ')}`):'';
     toast(n?L(`${n} hisse Portföy'e eklendi`,`${n} stocks added`)+(var_.length?L(` · zaten vardı: ${var_.join(', ')}`,` · already there: ${var_.join(', ')}`):'')+(sx?' · '+sx:''):(var_.length?L('Hepsi Portföy’de zaten var','All already in your portfolio')+(sx?' · '+sx:''):(sx||L('Eklenecek hisse yok','Nothing to add'))))};};
+
+// --- Uzun vade portföyünü kur (erdem 21 Ara 2026: "min para miktarı ve elimizdeki para ile ne kadar ne almamız gerekiyor") ---
+// Uzun vade ekranındaki Portföy listesinin altında katlanır kart: window.uvKurHTML(members, pz). Olaylar belge düzeyinde, app.js render'ına bağlı değil.
+// Hedef: listedeki her hisseye eşit tutar (Para planı ile aynı kural). Para alt birimde (cent/kuruş) tamsayı; payların yüzdesi yalnız ekranda.
+// Tam adet: her hisseye taban(pay/fiyat) adet; artan para, o an tutarı en düşük ve fiyatı artana sığan hisseye birer adet eklenerek harcanır (aşağı yuvarlama, eldeki paradan fazlası harcanmaz).
+// Kesirli (yalnız ABD): adet binde bir hassasiyetle aşağı yuvarlanır. BIST'te kesirli yok.
+// Stop'ta ya da altında olan, fiyatı olmayan hisse alınmaz (notta yazılır).
+const UVSAP=20;   // "eşit paya yakın": her hissenin payı eşit payın ±%20'si içinde (en az para hesabı bu tanımla)
+function uvAday(M,pz){const ok=[],sa=[],yok=[];(M||[]).forEach(m=>{const p=fy(m.t,m.close),s={t:m.t,px:p,stop:m.stop,sek:m.sector||''};
+  const pxA=sayiAlt(p,2);if(!pxA){yok.push(kod(m.t));return}if(m.stop!=null&&stopAlti(s)){sa.push(kod(m.t));return}ok.push({t:m.t,pxA})});return {C:ok,sa,yok}}
+// T: alt birim tutar; C: [{t,pxA,w?}], w tamsayı ağırlık, yoksa eşit (1). Döner {K:[{t,pxA,w,nBin,tut}], art}
+function uvDagit(T,C,kesir){if(!(T>0)||!C.length)return {K:C.map(c=>({t:c.t,pxA:c.pxA,nBin:0,tut:0})),art:T>0?T:0};
+  const W={};C.forEach((c,i)=>W[i]=c.w||1);const P=bolustur(T,W);
+  const K=C.map((c,i)=>{const pay=P[i];if(kesir){const bin=bolAs(BI(pay)*1000n,c.pxA);return {t:c.t,pxA:c.pxA,w:c.w||1,nBin:bin,tut:bolAs(BI(bin)*BI(c.pxA),1000)}}const n=bolAs(pay,c.pxA);return {t:c.t,pxA:c.pxA,w:c.w||1,nBin:n*1000,tut:n*c.pxA}});
+  let art=T-K.reduce((a,k)=>a+k.tut,0);
+  // Ağırlıklı portföyde artan para, payı hedefinin +%UVSAP'ını aşacak hisseye verilmez, nakit kalır (yoksa en az tutar küçük fiyat oynamasında ikiye katlanıyordu). Eşit ağırlıkta eski davranış.
+  const S=C.reduce((a,c)=>a+BI(c.w||0),0n),sig=k=>!S||!k.tut||BI(k.tut+k.pxA)*100n*S<=BI(T)*BI(k.w)*BI(100+UVSAP);
+  if(!kesir)for(let i=0;i<20000;i++){let b=null;for(const k of K)if(k.pxA<=art&&sig(k)&&(!b||k.tut*b.w<b.tut*k.w||(k.tut*b.w===b.tut*k.w&&k.pxA<b.pxA)))b=k;if(!b)break;b.nBin+=1000;b.tut+=b.pxA;art-=b.pxA}
+  return {K,art}}
+// en büyük sapma: her hissenin tutarının eşit paya (harcanabilir T/N) oranı, yüzde puan değil göreli %. Yalnız göstermek için Number.
+function uvSap(K,T){const N=K.length;if(!N||!(T>0))return null;const S=K.reduce((a,k)=>a+(k.w||1),0);return Math.max(...K.map(k=>{const e=T*(k.w||1)/S;return Math.abs(k.tut-e)/e*100}))}
+// en az para: (1) her hisseden 1 adet = fiyatlar toplamı; (2) tam adetle her hisse eşit payın ±UVSAP içinde kalan en küçük tutar (%1 adımlarla taranır, yukarı 10'a yuvarlanır)
+function uvEnAz(C){if(!C.length)return null;const top=C.reduce((a,c)=>a+c.pxA,0),agirlikli=C.some(c=>c.w);let T=top,yak=null;
+  for(let i=0;i<800;i++){if(agirlikli)T=Math.ceil(T/1000)*1000;const r=uvDagit(T,C,false);if(r.K.every(k=>k.nBin>0)&&uvSap(r.K,T)<=UVSAP){yak=T;break}T=Math.max(T+1,bolAs(BI(T)*101n,100))}
+  const yuk=v=>v==null?null:Math.ceil(v/1000)*1000;   // 10 $/₺'ye yukarı (alt birimde 1000)
+  return {bir:top,yak:yuk(yak)}}
+// Ağırlıklı portföyün en az parası (Tema ve Agresif portföy satırı): M [{t,close,weight}], ağırlık % (binde bire yuvarlı tamsayı). Tutarlar cent, yukarı yuvarlı.
+// Döner {n, yak: tam adet ±UVSAP, zor: tutarı en çok yükselten hisse, kes(enAz): en küçük paya en az emir düşen toplam, yok: fiyatı olmayanlar} ya da null
+// Portföy sekmesindeki tutar önerisi (agresif-pf.js) aynı para fonksiyonlarını kullanır; ikinci bir hesap yok.
+window.uvPara={giris:s=>girisAlt(s),kutu:gAlt,tl2usd,kur:KUR,bolustur,bolAs,fiyat:(t,c)=>sayiAlt(fy(t,c),2),dagit:uvDagit,enAz:uvEnAz,kural:()=>{yukle();return PJ&&PJ.kural||null}};
+const uvPE={};
+window.uvPortfoyEnAz=function(M){const yok=[],C=[];(M||[]).forEach(m=>{const pxA=sayiAlt(fy(m.t,m.close),2),w=Math.round(Number(m.weight)*10);if(!pxA||!(w>0)){yok.push(kod(m.t));return}C.push({t:m.t,pxA,w})});
+  if(!C.length)return null;const ad=C.map(c=>c.t).join(),ak=C.map(c=>c.pxA+':'+c.w).join()+'|'+yok.join();if(uvPE[ad]&&uvPE[ad].ak===ak)return uvPE[ad].E;
+  const z=C.reduce((a,c)=>c.pxA*a.w>a.pxA*c.w?c:a,C[0]),T=C.reduce((a,c)=>a+c.w,0),mw=Math.min(...C.map(c=>c.w));
+  const E={n:C.length,yak:uvEnAz(C).yak,zor:kod(z.t),kes:enAz=>Math.ceil(enAz*T/mw),yok};uvPE[ad]={ak,E};return E};
+const UVK=()=>Object.assign({uvA:{},uvPb:'USD',uvKes:false},ST());
+let uvM=null,uvPz='abd';
+function uvKurIc(){const x=UVK(),pz=uvPz,{C,sa,yok}=uvAday(uvM,pz),B=pz==='bist'?'₺':'$',pb=pz==='bist'?'TL':(x.uvPb==='TL'&&KUR()?'TL':'USD'),kes=pz==='abd'&&!!x.uvKes;
+  const pr=v=>nf(altG(v),v%100?2:0)+' '+B;
+  if(!C.length)return `<div class="empty">${L('Listede alınabilecek hisse yok.','No buyable stock in the list.')}</div>`;
+  const E=uvEnAz(C),mx=C.reduce((a,c)=>c.pxA>a.pxA?c:a,C[0]),mn=C.reduce((a,c)=>c.pxA<a.pxA?c:a,C[0]);
+  let h=`<div class="lv"><span>${L(`Her hisseden 1 adet (${C.length} hisse)`,`1 share of each (${C.length} stocks)`)}</span><b style="white-space:nowrap">${pr(E.bir)}</b></div>
+  <div class="note" style="margin:0 0 6px">${L(`Paylar eşit olmaz: en pahalı ${kod(mx.t)} ${pr(mx.pxA)}, en ucuz ${kod(mn.t)} ${pr(mn.pxA)}.`,`Weights are not equal: priciest ${kod(mx.t)} ${pr(mx.pxA)}, cheapest ${kod(mn.t)} ${pr(mn.pxA)}.`)}</div>
+  <div class="lv"><span>${L(`Eşit paya yakın, tam adet`,`Near-equal, whole shares`)}</span><b style="white-space:nowrap">${E.yak?pr(E.yak):'—'}</b></div>`+
+  `<div class="note" style="margin:0 0 6px">${L(`Her hissenin tutarı eşit payın ±%${UVSAP}'si içinde kalır.`,`Each stock stays within ±${UVSAP}% of an equal share.`)}</div>`+(pz==='abd'?`<div class="note" style="margin:0 0 6px">${L('Kesirli hisse alınabilen aracı kurumda alt sınırı aracı kurum belirler; hesap her tutarda çalışır.','With a broker that sells fractional shares the minimum is set by the broker; the calculation works for any amount.')}</div>`:'');
+  const v=(x.uvA||{})[pz+pb]||0;
+  h+=`<div style="display:flex;gap:6px;align-items:center;margin-top:8px"><input id="uvk_t" inputmode="decimal" placeholder="${L('Elindeki para','Your amount')}" value="${v?gAlt(v):''}" style="margin:0;flex:1">${pz==='abd'?`<div class="seg" style="margin:0;flex:0 0 96px">${['USD','TL'].map(c=>`<button data-uvpb="${c}" class="${pb===c?'on':''}">${c==='TL'?'₺':'$'}</button>`).join('')}</div>`:''}</div>
+  <div style="display:flex;gap:6px;margin-top:6px">${pz==='abd'?`<button class="chip ${kes?'':'on'}" data-uvkes="0" style="margin:0">${L('Tam adet','Whole shares')}</button><button class="chip ${kes?'on':''}" data-uvkes="1" style="margin:0">${L('Kesirli adet','Fractional')}</button>`:''}<button class="btn" id="uvk_h" style="margin:0 0 0 auto;flex:0 0 110px">${L('Hesapla','Calculate')}</button></div>`;
+  if(pz==='abd'&&x.uvPb==='TL'&&!KUR())h+=`<div class="note">${L('Dolar kuru yüklenemedi; tutarı $ gir.','USD rate not loaded; enter $.')}</div>`;
+  if(v>0){let T=v;if(pb==='TL'&&pz==='abd')T=tl2usd(v);
+    if(!(T>0))h+=`<div class="note">${L('Tutar çevrilemedi.','Amount could not be converted.')}</div>`;
+    else{const r=uvDagit(T,C,kes),har=T-r.art,sp=uvSap(r.K,T),ad=k=>kes?nf(k.nBin/1000,3):String(k.nBin/1000);
+      h+=`<div class="lv" style="margin-top:10px"><span>${L('Hisse · fiyat','Stock · price')}</span><span>${L('adet · tutar · pay','shares · amount · weight')}</span></div>`+
+        r.K.map(k=>`<div class="lv"><span><b>${es(kod(k.t))}</b> <small class="mt">${pr(k.pxA)}</small></span><span>${k.nBin?`${ad(k)} · ${pr(k.tut)} · ${yz(har?k.tut/har*100:0,1)}`:`<small class="mt">${L('alınamadı','not bought')}</small>`}</span></div>`).join('')+
+        `<div class="lv"><span>${L('Harcanan','Spent')}</span><b>${pr(har)}</b></div><div class="lv"><span>${L('Artan nakit','Cash left')}</span><b>${pr(r.art)}</b></div>`+
+        (pb==='TL'&&pz==='abd'?`<div class="note" style="margin:0">${L(`${nf(altG(v),0)} ₺ = ${pr(T)} (1 $ = ${nf(KUR()/10000,4)} ₺, aşağı yuvarlandı)`,`${nf(altG(v),0)} ₺ = ${pr(T)} (1 $ = ${nf(KUR()/10000,4)} ₺, rounded down)`)}</div>`:'')+
+        (r.K.some(k=>!k.nBin)?`<div class="note" style="margin:0">${L(`Bu tutarla ${r.K.filter(k=>!k.nBin).length} hisseye tam adet alınamıyor; en az ${pr(E.bir)} gerekir${pz==='abd'?' ya da kesirli adet seç':''}.`,`${r.K.filter(k=>!k.nBin).length} stocks can't be bought in whole shares; you need at least ${pr(E.bir)}${pz==='abd'?' or pick fractional':''}.`)}</div>`:
+          sp!=null?`<div class="note" style="margin:0">${L(`Eşit paydan en büyük sapma %${nf(sp,0)}.`,`Largest gap from an equal share: ${nf(sp,0)}%.`)}</div>`:'')}}
+  if(sa.length)h+=`<div class="note" style="margin:6px 0 0">${L(`Stop seviyesinde ya da altında olduğu için alınmadı: ${sa.join(', ')}.`,`Not bought, at or below stop: ${sa.join(', ')}.`)}</div>`;
+  if(yok.length)h+=`<div class="note" style="margin:6px 0 0">${L(`Fiyatı olmadığı için alınmadı: ${yok.join(', ')}.`,`Not bought, no price: ${yok.join(', ')}.`)}</div>`;
+  return h+`<div class="note" style="margin:8px 0 0">${L('Eşit tutar, bugünkü fiyat, komisyon hariç. Bu bir tutar hesabıdır; listenin getiri üstünlüğü kanıtlanmadı. Tutar yalnız bu telefonda kalır.','Equal amounts, today\'s price, before commission. This is an amount calculation; the list has no proven return edge. The amount stays on this phone.')}</div>`}
+window.uvKurHTML=function(M,pz){uvM=M||[];uvPz=pz==='bist'?'bist':'abd';if(uvPz==='abd')yukle();return `<div id="uvk">${uvKurIc()}</div>`};
+const uvYenile=()=>{const b=document.getElementById('uvk');if(b)b.innerHTML=uvKurIc()};
+const uvOku=()=>{const e=document.getElementById('uvk_t');if(!e)return;const x=UVK(),pz=uvPz,pb=pz==='bist'?'TL':(x.uvPb==='TL'&&KUR()?'TL':'USD');let v=girisAlt(e.value);if(v<0){toast(L('Tutar çok büyük','Amount too large'));v=0}
+  x.uvA=Object.assign({},x.uvA,{[pz+pb]:v>0?v:0});kaydet(x);uvYenile()};
+if(typeof document!=='undefined'){document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#uvk'))return;
+  if(t.closest('#uvk_h'))return uvOku();
+  const pb=t.closest('[data-uvpb]');if(pb){const x=UVK(),yeni=pb.dataset.uvpb;if(yeni==='TL'&&!KUR()){toast(L('Dolar kuru yok; tutarı $ gir','No USD rate; enter $'));return}x.uvPb=yeni;kaydet(x);return uvYenile()}
+  const ks=t.closest('[data-uvkes]');if(ks){const x=UVK();x.uvKes=ks.dataset.uvkes==='1';kaydet(x);return uvYenile()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='uvk_t')uvOku()});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='uvk_t')uvOku()})}
 })();
