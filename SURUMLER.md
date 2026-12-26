@@ -14,6 +14,10 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 273 · Dinamik VIX (27 Ara 2026, erdem onayı "Yayinla … dinamik vix i" + "Düzeltilsin")
+- Özet > Göstergeler ve Fed takvimi kartında Dinamik VIX (yalnız bilgi): özet satırında yüksek/normal, kart açılınca 20 seansta S&P 500'ün %5 düşme olasılığı ve sınama. AL-SAT ve pozisyon ağırlığı etkilenmez; yalnız ABD (Algoritma 40ff6b5, engine/dinamik_vix.py, yon.py dvix).
+- Dip göstergeleri kartının açıklaması gece sınamasına göre düzeltildi: piyasa genişliği ve put/call işaretleri eskisinden zayıf anlatılıyor, "yalnız bilgi içindir" (Algoritma fb9ae8a, app.js + engine/dip.py). Kural ve sinyal aynı.
+
 ## 272 · Temiz Açılış (27 Ara 2026, erdem onayı "Yayinla çözdüğün sorunları")
 - Hisse/işlem sayfası: geç gelen veri artık sonradan açılan başka sayfanın grafiğine yazılmıyor (ChatGPT #3, Tasarım 9cfb724 + 2571e47, test tests/acilis_sirasi.cjs).
 - S&P 500 dip/tepe kartı notu güncel sınamayla: 20 günde dip sinyalinin %38'i doğru (rastgele %7), tepe uyarısı 2014'ten beri rastgeleden iyi değil (Algoritma d1eab44).
