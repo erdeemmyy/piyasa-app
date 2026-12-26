@@ -1,3 +1,0 @@
-formasyon_program_u2bilgi_f0.py
-formasyon_program_u2bilgi_f1.py
-formasyon_program_u2bilgi_f2.py

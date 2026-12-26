@@ -379,12 +379,18 @@
   "2a · T3 %3 teyit (3 gün) · 2a": {
    "faz2": "sınırda",
    "faz2_uc_sartla": "sınırda",
+   "faz2_s1_maliyet2x": true,
+   "faz2_s2_45gun": false,
+   "faz2_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · G5 ADX ≥ 25 · 2a": {
    "faz2": "geçmedi",
    "faz2_uc_sartla": "geçmedi",
+   "faz2_s1_maliyet2x": true,
+   "faz2_s2_45gun": false,
+   "faz2_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   }
@@ -392,5 +398,6 @@
  "u2_secim": [
   "G5 ADX ≥ 25 · 2a",
   "T3 %3 teyit (3 gün) · 2a"
- ]
+ ],
+ "ozet_duzeltme": "issue #28: fazN = temel karar, fazN_uc_sartla = üç şartla birleşik (ozet_yeniden.py)"
 }
