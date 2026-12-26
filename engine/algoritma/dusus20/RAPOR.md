@@ -150,5 +150,14 @@ risk21k bizim hesap500 ile çalıştı ("100 ledger checks passed"), rakamlar ay
 - Koşullu fark (model − taban, eksi = iyi): vade−VIX kapalı −0,001091 [−0,00497, +0,00357], açık +0,002215 [−0,00445, +0,01078]; bayrak−VIX kapalı +0,001096, açık −0,000704. Nokta değerler risk21k ile aynı; 8 aralığın hepsi sıfırı içeriyor (risk21k'nin 16'sı da).
 Yorum: vade bilgisi sakin dönemde küçük iyileştirme, çalkantıda küçük kötüleşme gösteriyor; dönem bayrağı tersini. Hiçbiri belirsizliğin dışına çıkmıyor ve ilk şoklarda yine yalnız 02.09.2020 yakalanıyor.
 
+### risk21l alarm takvimi ve SKEW (02499ab, yorum 8092993485) bağımsız tekrarı
+risk21l bizim hesap500 ile çalıştı ("100 ledger checks passed"), rakamlar aynen (SKEW sıralı 1463,75 / −%33,92; dinamik VIX'e karşı birlikte 9/20). `denetim/alarm_kontrol.py` ayrı kod: tahminler dagilim_kontrol'den, VIX+SKEW kendi modelimiz (SKEW bir seans gecikmeli, 55 eksik eğitim medyanıyla; Brier 0,126269 aynı), eşik np.quantile ile önceki 252 tahminin %80'i, 19 seans sessizlik 2013'ten taşınıyor.
+| 2016-25 | Alarm | Sinyal kapanışından ≥%5 (plasebo ≥) | İlk uygulanabilir kapanıştan (t+1) ≥%5 (plasebo ≥) | t+1 getiri medyanı | t+1 sonrası en kötü kapanış medyanı |
+|---|---|---|---|---|---|
+| VIX | 51 | 11 = 0,216 (0,117) | 9 = 0,176 (0,339) | +0,40% | −1,39% |
+| RV20 | 33 | 11 = 0,333 (0,018) | 10 = 0,303 (0,029) | +0,04% | −2,39% |
+| VIX+SKEW | 47 | 12 = 0,255 (0,030) | 9 = 0,191 (0,248) | +0,50% | −1,58% |
+Taban oranı iki tanımda da 0,149. Sinyal kapanışı sayıları ve plasebo oranları risk21l ile aynı. Uygulanabilir tanımda (t+1 kapanışında işlem, t+2…t+21'de ≥%5 kayıp) VIX ve SKEW alarmları tabandan ayrılmıyor (plasebo 0,34 / 0,25); yalnız RV20 alarmları ayrılıyor (0,303, plasebo 0,029), ama RV20 her zaman olduğu gibi ilk şokları görmüyor ve 500 $ hesabında al-tutu geçmiyor. Not: plasebo dairesel ve rejim kaymasına duyarlı, kesin çıkarım değil.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
