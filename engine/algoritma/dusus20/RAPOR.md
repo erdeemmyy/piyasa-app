@@ -136,5 +136,12 @@ risk21i bizim hesap500 ile çalıştı ("100 ledger checks passed"), rakamlar ay
 Olay başlangıcı = tam 2013-25 seride 0→1 geçişi, sonra 2016-25'e kesilmiş (tek maske; ilk sürüm kesilmiş dizide 2016-01-04 ve 2022-01-03'ü yanlışlıkla başlangıç sayıyordu, denetim 8087477264). 10 yılda 47 başlangıç (2022'de 119 olay günü, 8 başlangıç); yıl bazlı uyumlar küçük örneklem.
 Yorum: uyum, çiftler arası uzaklıkla artıyor. Tahmin aylar arası rejimi (sakin / gergin dönem) ayırıyor, birkaç hafta içindeki iki günü ayıramıyor (20-63 seansta ≤0,5). Ama takvim etkisi yalnız uzaklıkla açıklanmıyor: denetçinin sınamasında 20-180 seans uzaklık dağılımı ocak sınırına sabitlendiğinde bile sınırı ocaktan hazirana kaydırmak VIX uyumunu 0,457'den 0,592'ye çıkarıyor. Yani hangi olay kümelerinin aynı bloğa düştüğü de sonucu belirliyor.
 
+### risk21j tepe öncesi uyarı (d5fd9de6, yorum 8088846671) bağımsız tekrarı
+risk21j bizim hesap500 ile çalıştı ("100 ledger checks passed"), rakamlar aynen çıktı (zirve şartlı dinamik VIX = al-tut 1986,41 / −%33,72; dinamik VIX 1887,65 / −%19,47). `denetim/tepe_kontrol.py` kendi zigzag kodumuz (tam seri 2006-, %5 düşüş teyidi, %5 toparlanmada yeniden kurulma):
+- 2016-25 tepeli 33 teyitli düşüş, 32'si ≤20 seansta (aynı tarih listesi).
+- Erken uyarı (tepeden önceki 5 seansta p ≥ 0,20) / geç (tepe…teyit−2) / kaçan: VIX 14 / 6 / 12, RV20 20 / 0 / 12. Dairesel kaydırma: VIX 0,782, RV20 0,972 (eşik 0,99375). 2020 ve 2022 hariç: VIX 1/15, RV20 5/15. Hepsi risk21j ile aynı.
+- Kendi ek ayrımımız, tekrar eden şok = tepe kapanışı önceki 252 seansın zirvesinin altında (tam toparlanmadan gelen düşüş): 32 düşüşün 19'u tekrar eden. Erken uyarı ilk şoklarda VIX 1/13, RV20 1/13; tekrar edenlerde 13/19 ve 19/19.
+Yorum: oynaklık tabanlı olasılık, zaten süren bir çalkantıda bir sonraki %5 düşüşü "uyarıyor" ama sakin dönemden gelen ilk şoku neredeyse hiç önceden görmüyor (26 ilk şoktan 2'si). Bu, 20-63 seans çift uyumunun ≤0,5 çıkmasıyla ve dinamik kuralların al-tutu geçememesiyle tutarlı: kural çoğunlukla düşüş başladıktan sonra yarıya iniyor.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
