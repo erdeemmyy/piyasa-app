@@ -103,5 +103,15 @@ Görüş: hedef tanımı olarak risk21c doğru. `(q+u)·f = w·(V − 1,5 − 0,
 | RV20 | 1925,39 / 41 / −23,2 | 2128,55 / 91 / −34,1 | 2006,06 / 91 / −34,7 | |
 20 başlangıçta kırılım eskiyi 18/20 (VIX) ve 16/20 (RV20) geçiyor, koşulsuz dönüşü 0/20 ve 1/20 geçiyor; ortak başarı 0/20. Dönüş kuralları düşüş korumasını tamamen siliyor (al-tutun bile altında). Kırılım yönü bilgi katmıyor. Not (7920501660): kırılım koşulundaki 5 seans beklemesi yalnız serinin başı içindir; döngü içinde %50 kararından bir seans sonra da kırılımla dönülebilir (sentetik örnek: 20. seansta %50, 21. seansta dönüş). Sonuç değişmez.
 
+### risk21g sektör dağılımı (26868606, yorum 8082621456) bağımsız tekrarı
+`denetim/dagilim_kontrol.py` ayrı kodla yazıldı: etiketler döngüyle, ölçekleme elle, doğrusal model numpy lstsq, lojistik C=1. 2013-25 (3270 gün, olay payı 0,1346) rakamları aynen çıktı. risk21g'nin kendisi de bizim hesap500 çapraz denetimiyle çalıştı ("7 Claude ledger comparisons passed"); 500 $ dağılım modeli 2151,09.
+| Model | Brier | Sapma | AUC | log-RV MSE | Sapma | MZ eğim / kesişim |
+|---|---|---|---|---|---|---|
+| VIX | 0,116518 | +0,0206 | 0,598 | 0,143306 | +0,013 | 0,948 / −0,27 |
+| RV20 | 0,117221 | +0,0274 | 0,618 | 0,191934 | +0,060 | 0,779 / −1,12 |
+| VIX + dağılım | 0,116877 | +0,0338 | 0,624 | 0,144946 | +0,032 | 0,936 / −0,34 |
+- İleri oynaklık etiketi = log std(t+1…t+20 günlük getiri, ddof=1); risk21g'nin `rolling(20).std().shift(-20)` tanımıyla aynı.
+- Kalibrasyon (10 dilim, tahmin/gözlenen): VIX en üst dilim 0,337/0,208, dağılım 0,376/0,196. Dağılım sıralamayı iyileştiriyor (AUC) ama üst dilimde daha fazla abartıyor ve ortalama sapması +3,4 puan (VIX +2,1). Brier kaybı kalibrasyondan geliyor. Yıllık sapma büyük ve işaret değiştiriyor (2013 +0,14, 2018 −0,17, 2022 −0,21): sabit bir kesişim düzeltmesi tek başına yetmeyebilir.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
