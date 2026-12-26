@@ -12,7 +12,7 @@ BUGUN = dt.date(2026, 12, 26)
 DON = [('2025-04-01', '2025-06-30'), ('2025-07-01', '2025-09-30'), ('2026-04-01', '2026-06-30'), ('2026-07-01', '2026-09-30')]
 
 
-def veri(gelir):
+def veri(gelir, DON=DON):
     """SEC companyfacts biçiminde dört çeyrek gelir."""
     return dict(facts={'us-gaap': {'Revenues': {'units': {'USD': [
         dict(start=s, end=e, val=v, form='10-Q', filed=str(dt.date.fromisoformat(e) + dt.timedelta(days=35)), accn='0-0-0')
@@ -79,6 +79,39 @@ class Radar(unittest.TestCase):
         r = U.tara({}, self.F, bugun=son + dt.timedelta(days=1))
         self.assertIn('T00', [x['t'] for x in r['cikan']]); self.assertNotIn('T00', self.oku()['ilk'])
         self.assertTrue(all(x['neden_en'] != x['neden'] for x in r['cikan']))
+
+    def donus(self, gun):
+        """Tam veri dönünce 97 hisse de ilk tarihiyle 'devam' etmeli."""
+        self.hepsi(GUCLU); r = U.tara({}, self.F, bugun=gun)
+        self.assertEqual({(x['durum'], x['ilk']) for x in r['liste']}, {('devam', '2026-12-01')}); self.assertEqual(len(r['liste']), 97)
+
+    def test_kismi_yanit_cikis_sayilmaz_ve_donus(self):
+        # sırayla: geçen yılın çeyreği yok, son çeyrek yok, yalnız eski çeyrekler (bayat); hepsinde bir hisse ölçülüyor ki dosya yazılsın
+        eski = veri([100, 100, 110, 100], [('2024-10-01', '2024-12-31'), ('2025-01-01', '2025-03-31'), ('2025-10-01', '2025-12-31'), ('2026-01-01', '2026-03-31')])
+        dort = veri([100, 100, 105, 125], [('2025-01-01', '2025-03-31'), DON[0], ('2026-01-01', '2026-03-31'), DON[2]])
+        for ad, x in (('gecen yil', veri([100, 125, 150], DON[1:])), ('son ceyrek', dort), ('bayat', eski)):
+            with self.subTest(ad):
+                self.yaz(self.eski); self.hepsi(GUCLU); U.tara({}, self.F, bugun=BUGUN)
+                self.hepsi(x); self.yanit['T96'] = GUCLU
+                r = U.tara({}, self.F, bugun=BUGUN + dt.timedelta(days=1))
+                self.assertEqual((len(r['cikan']), len(r['olculemedi']), r['kesinti']), (0, 96, False))
+                self.assertTrue(all(o['neden_en'] != o['neden'] for o in r['olculemedi']))
+                self.assertEqual(self.oku()['ilk'], self.eski['ilk']); self.donus(BUGUN + dt.timedelta(days=2))
+
+    def test_herkeste_gecen_yil_eksikse_dosya_degismez(self):
+        self.hepsi(veri([100, 125, 150], DON[1:])); r = U.tara({}, self.F, bugun=BUGUN)
+        self.assertEqual((r['kesinti'], r['cikan']), (True, [])); self.assertEqual(self.oku(), self.eski); self.donus(BUGUN)
+
+    def test_sure_dolunca_tam_kesinti_eleme_yapmaz(self):
+        self.yanit['T96'] = GUCLU; U.tara({}, self.F, bugun=BUGUN); once = self.oku(); self.assertEqual(len(once['olc']), 96)
+        self.yanit = {}; gun = BUGUN + dt.timedelta(days=U.OLC_GUN + 5)
+        r = U.tara({}, self.F, bugun=gun)
+        self.assertEqual((r['kesinti'], r['cikan'], len(r['olculemedi'])), (True, [], 97)); self.assertEqual(self.oku(), once)
+        self.donus(BUGUN + dt.timedelta(days=60))
+
+    def test_olculen_zayif_hisse_yine_cikar(self):
+        self.hepsi(GUCLU); self.yanit['T00'] = ZAYIF; self.yanit['T01'] = veri([100, 0, 125, 150])
+        self.assertEqual([x['t'] for x in U.tara({}, self.F, bugun=BUGUN)['cikan']], ['T00', 'T01'])
 
     def test_bozuk_dosyanin_ustune_yazilmaz(self):
         with open(self.yol, 'w') as f: f.write('{bozuk')
