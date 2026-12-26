@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 270 · Açılan Satır (26 Ara 2026)
+- Hata düzeltmesi (erdem: "trade kısmında hisselere basınca hisse gelmiyor"): İşlemler'de bugünkü listede olmayan takip satırları da açılıyor; grafik dosyası yoksa günlük mumlarla (Tasarım 9cb3e9e).
+
 ## 269 · Yalnız Ok (26 Ara 2026, yalnız motor)
 - Detaylı grafikte trend çizgisi teması artık yazısız ok; son mumdaki "Çizgi teması" yazısı sağ kenarda kesiliyordu (Teknik analiz 60d957e).
 
