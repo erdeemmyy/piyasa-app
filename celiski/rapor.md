@@ -1,6 +1,4 @@
-# Çelişki taraması 2026-12-25
+# Çelişki taraması 2026-12-26
 
-Toplam 0 bulgu, 0 yeni, 1 düzelmiş.
+Toplam 0 bulgu, 0 yeni, 0 düzelmiş.
 
-## Düzelmiş
-- abd:spy200-metin-ters
