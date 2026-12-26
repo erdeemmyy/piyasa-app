@@ -182,7 +182,8 @@ def _temizle(d):
     bozuk += [t for t, x in y['ilk'].items() if not _gun(x)]; y['ilk'] = {t: x for t, x in y['ilk'].items() if _gun(x)}
     vy = {}
     for t, x in y['veri_yok'].items():
-        if not isinstance(x, dict) or not all(_gun(x.get(a)) for a in ('ilk', 'cikti', 'baslangic')): bozuk.append(t); continue
+        # ilk None olabilir: ilk tarihi bilinmeyen hisse (yazan kod da böyle yazar); alan yoksa ya da tarih değilse bozuk
+        if not isinstance(x, dict) or not all(_gun(x.get(a)) for a in ('cikti', 'baslangic')) or not (_gun(x.get('ilk', '')) or x.get('ilk', '') is None): bozuk.append(t); continue
         if x.get('kayit') is not None and not _kayit_ok(x['kayit']): atla.append(t); x = dict(x, kayit=None)
         vy[t] = x
     y['veri_yok'] = vy; y['liste'] = [t for t in d.get('liste', []) if isinstance(t, str)]
@@ -222,7 +223,7 @@ def tara(R, F, yazilim=None, bugun=None):
     onceki, yazilir = _durum_oku()
     ilk = dict(onceki.get('ilk', {})); eski = set(onceki.get('liste', [])); olc = dict(onceki.get('olc', {})); kayit = dict(onceki.get('kayit', {}))
     vyok = dict(onceki.get('veri_yok', {}))   # süresi dolup veri yokluğundan çıkanlar: {t: {ilk, cikti, baslangic, kayit}}
-    ilk0 = eski | set(vyok); tarihli = set(ilk) | set(vyok); donus0 = {t: (k or {}).get('veri_donus') for t, k in kayit.items()}   # taramadan önce kayıtlı olanlar
+    ilk0 = eski | set(vyok); donus0 = {t: (k or {}).get('veri_donus') for t, k in kayit.items()}   # taramadan önce kayıtlı olanlar
     evren = [t for t, f in F.items() if isinstance(f, dict) and isinstance(f.get('Q'), pd.DataFrame) and len(f['Q']) >= 2 and not (yazilim and yazilim(t))]
     aday = []
     for t in evren:
@@ -251,11 +252,12 @@ def tara(R, F, yazilim=None, bugun=None):
         o = O[t]; r = R.get(t) or {}; fd = r.get('fd') or {}
         vy = vyok.pop(t, None)
         if vy and vy.get('ilk'): ilk[t] = vy['ilk']
-        ilk.setdefault(t, str(bugun)); donus = str(bugun) if vy else (kayit.get(t) or {}).get('veri_donus')
+        if t not in eski and not vy: ilk.setdefault(t, str(bugun))   # eskiden listede olup ilk tarihi bilinmeyene tarih uydurulmaz
+        donus = str(bugun) if vy else (kayit.get(t) or {}).get('veri_donus')
         rozet = o['grup'] == 'guclu' and (o.get('fcfm') or -1) > 0 and o.get('seyrelme') is not None and o['seyrelme'] <= 5
         ac = (o.get('accn') or '').replace('-', '')
         liste.append(dict(t=t, ad=(F.get(t) or {}).get('ad') or t, grup=o['grup'], rozet=bool(rozet), durum='devam' if t in eski or vy else 'yeni', veri_donus=donus,
-                          ilk=ilk[t], son=o['son'], bildirim=o['bildirim'], kaynak=f"https://www.sec.gov/Archives/edgar/data/{o['cik']}/{ac}/" if ac else None,
+                          ilk=ilk.get(t), son=o['son'], bildirim=o['bildirim'], kaynak=f"https://www.sec.gov/Archives/edgar/data/{o['cik']}/{ac}/" if ac else None,
                           egri=o['egri'], g0=o['g0'], g1=o['g1'], ivme=o['ivme'], on_ceyrek=o.get('on_ceyrek'), fcfm=o.get('fcfm'), seyrelme=o.get('seyrelme'),
                           ps=None if fd.get('ps') is None or not np.isfinite(fd['ps']) else round(float(fd['ps']), 1),
                           mcap=None if fd.get('mcap') is None or not np.isfinite(fd['mcap']) else round(float(fd['mcap']) / 1e9, 2),
@@ -290,8 +292,7 @@ def tara(R, F, yazilim=None, bugun=None):
         cikan_gecici, cikan = [x for x in cikan if x['tip'] == 'esik'], []
         olculemedi = sorted(olculemedi + dolan, key=lambda x: x['t'])   # yazma hatasında süre elemesi geri alınır
         for x in liste:
-            if x['t'] not in ilk0: x['durum'] = 'gecici'
-            if x['t'] not in ilk0 or x['t'] not in tarihli: x['ilk'] = None   # ilk tarih uydurulmaz
+            if x['t'] not in ilk0: x.update(durum='gecici', ilk=None)
             if x['veri_donus'] == str(bugun): x['veri_donus'] = donus0.get(x['t'])
     if not yazilacak: print('radar durumu yazılmadı: ' + ('hiçbir hisse ölçülemedi' if kesinti else 'evren boş' if not evren else 'ölçülecek hisse yok' if not O else 'dosya okunamıyor'))
     print(f'büyüme radarı: evren {len(evren)}, ön eleme {len(aday)}, listede {len(liste)} (yeni {sum(x["durum"]=="yeni" for x in liste)}), çıkan {len(cikan)} (veri yok {sum(x["tip"]=="veri_yok" for x in cikan)}), ölçülemeyen {len(olculemedi)}{"" if yazildi else ", geçici"}')

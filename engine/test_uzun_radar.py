@@ -35,6 +35,12 @@ class Radar(unittest.TestCase):
         for p in (mock.patch.object(U, 'DURUM', self.yol), mock.patch.object(U, '_likidite', lambda T: {}),
                   mock.patch.object(U.time, 'sleep', lambda s: None), mock.patch.dict(sys.modules, sec_fund=sf)):
             p.start(); self.addCleanup(p.stop)
+        yaz = U._durum_yaz
+
+        def denetle(d):      # her testte: yazılan durum, okuma denetiminden kayıpsız geçmeli
+            t, ok = U._temizle(json.loads(json.dumps(d))); self.assertTrue(ok); self.assertEqual(t, {k: v for k, v in d.items() if k != 'tarih'})
+            return yaz(d)
+        p = mock.patch.object(U, '_durum_yaz', denetle); p.start(); self.addCleanup(p.stop)
 
     def yaz(self, d):
         with open(self.yol, 'w') as f: json.dump(d, f)
@@ -180,6 +186,19 @@ class Radar(unittest.TestCase):
                 if ad != 'liste': self.assertIsNone(s['T00']['ilk'])                # ilk tarih uydurulmaz
         self.yaz(dict(self.eski, liste=self.T[1:], veri_yok=dict(T00=dict(iyi, kayit='metin'))))     # yalnız ölçüm kaydı bozuk: hisse ilk tarihiyle döner
         s = {x['t']: x for x in U.tara({}, self.F, bugun=BUGUN)['liste']}; self.assertEqual((s['T00']['ilk'], s['T00']['veri_donus']), ('2026-12-01', str(BUGUN)))
+
+    def test_ilk_tarihi_bilinmeyen_hisse_durumu_kilitlemez(self):
+        ilk = dict(self.eski['ilk']); del ilk['T00']; self.yaz(dict(self.eski, ilk=ilk)); g = lambda n: BUGUN + dt.timedelta(days=n)
+        self.hepsi(GUCLU); s = {x['t']: x for x in U.tara({}, self.F, bugun=BUGUN)['liste']}
+        self.assertEqual((s['T00']['durum'], s['T00']['ilk']), ('devam', None))          # tarih uydurulmaz
+        self.yanit.pop('T00'); U.tara({}, self.F, bugun=g(1))
+        r = U.tara({}, self.F, bugun=g(92)); self.assertEqual([(x['t'], x['tip'], x['ilk']) for x in r['cikan']], [('T00', 'veri_yok', None)])
+        self.yanit['T01'] = ZAYIF; r = U.tara({}, self.F, bugun=g(93))                   # başka hissenin gerçek çıkışı kesinleşir
+        self.assertEqual((r['gecici'], [(x['t'], x['tip']) for x in r['cikan']]), (False, [('T01', 'esik')])); self.assertNotIn('T01', self.oku()['liste'])
+        r = U.tara({}, self.F, bugun=g(94)); self.assertEqual((r['gecici'], r['cikan']), (False, []))
+        self.yanit['T00'] = GUCLU; s = {x['t']: x for x in U.tara({}, self.F, bugun=g(95))['liste']}
+        self.assertEqual((s['T00']['durum'], s['T00']['ilk'], s['T00']['veri_donus']), ('devam', None, str(g(95))))
+        r = U.tara({}, self.F, bugun=g(96)); self.assertFalse(r['gecici'])
 
     def test_olculen_zayif_hisse_yine_cikar(self):
         self.hepsi(GUCLU); self.yanit['T00'] = ZAYIF; self.yanit['T01'] = veri([100, 0, 125, 150])
