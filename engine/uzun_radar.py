@@ -7,6 +7,8 @@ Satışı hızlanan ABD şirketleri: son iki çeyreğin her biri bir önceki yı
     önceki büyüme ≥ %20            → "İki çeyrek güçlü" (guclu); son 12 ay serbest nakit marjı > 0 ve yıllık hisse artışı ≤ %5 ise rozet
     son büyüme > %100              → baz etkisi incelemesi (ayrı liste)
   Eksik, bayat (son çeyrek 6 aydan eski) ya da karşılaştırılamayan veri sıfırla doldurulmaz; gerekçesi yazılır.
+Ölçülemeyen hisse (SEC yanıtı yok, kimlik yok, hesap hatası, boş veri) çıkmış sayılmaz: 'olculemedi' listesinde son geçerli kaydıyla
+gösterilir, listedeki yeri ve ilk görülme tarihi korunur; OLC_GUN günden uzun ölçülemezse çıkar. Hiçbir hisse ölçülemezse ya da evren boşsa durum dosyası yazılmaz.
 Otomatik AL YOK. Geriye dönük sınama (engine/sinama_uzun/radar/RAPOR.md): bu gruplar sonraki 12 ayda aynı sektör
 ve büyüklükteki şirketleri geçmedi → ekranda "bilgi, geçmişte üstünlük yok" diye yazılır.
 Veri: SEC companyfacts (ilk bildirilen değerler, bildirim tarihi ve rapor kimliği ile). Ön eleme sec_fund (F) çeyrekleriyle.
@@ -16,6 +18,7 @@ import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DURUM = os.path.join(HERE, 'uzun_radar.json')     # ilk görülme / önceki liste (run_all.sh durum dosyaları arasında)
+OLC_GUN = 90                                       # bu kadar gün üst üste ölçülemeyen hisse listeden çıkar (bir çeyrek)
 D = dt.date.fromisoformat
 REV = ['RevenueFromContractWithCustomerExcludingAssessedTax', 'Revenues', 'SalesRevenueNet', 'RevenueFromContractWithCustomerIncludingAssessedTax', 'Revenue']
 OCF = ['NetCashProvidedByUsedInOperatingActivities', 'NetCashProvidedByUsedInOperatingActivitiesContinuingOperations']
@@ -42,6 +45,7 @@ EN = {   # ekrandaki uyarı/neden metinlerinin İngilizcesi
     'çeyreklik gelir verisi yok': 'no quarterly revenue data', 'SEC kimliği yok': 'no SEC identifier', 'SEC verisi alınamadı': 'SEC data could not be fetched',
     'geçen yılın aynı çeyreği yok (karşılaştırılamıyor)': 'no same quarter last year (not comparable)',
     'geçen yılın geliri sıfır ya da eksi (büyüme hesaplanamaz)': 'last year\'s revenue zero or negative (growth not computable)',
+    f'{OLC_GUN} günden uzun süredir ölçülemiyor': f'could not be measured for more than {OLC_GUN} days',
     'eşiklerin dışına çıktı': 'moved outside the thresholds',
 }
 
@@ -153,14 +157,36 @@ def _likidite(T):
         print('radar likidite alınamadı:', ex); return {}
 
 
-def tara(R, F, yazilim=None):
+def _durum_oku():
+    """(durum, yazılabilir). Dosya varsa ama okunamıyorsa üstüne yazılmaz: ilk görülme tarihleri kaybolmasın."""
+    if not os.path.exists(DURUM): return {}, True
+    try:
+        with open(DURUM, encoding='utf-8') as f: d = json.load(f)
+        if isinstance(d, dict) and isinstance(d.get('liste', []), list) and all(isinstance(d.get(k, {}), dict) for k in ('ilk', 'olc', 'kayit')): return d, True
+        print('radar durumu beklenen biçimde değil, dosya korunuyor')
+    except Exception as ex: print('radar durumu okunamadı, dosya korunuyor:', ex)
+    return {}, False
+
+
+def _durum_yaz(d):
+    """Önce geçici dosyaya yazar, sonra yer değiştirir: yarıda kesilirse eski dosya durur."""
+    gec = DURUM + '.tmp'
+    try:
+        with open(gec, 'w', encoding='utf-8') as f: json.dump(d, f, ensure_ascii=False, indent=0)
+        os.replace(gec, DURUM)
+    except Exception as ex:
+        print('radar durumu yazılamadı:', ex)
+        try: os.remove(gec)
+        except OSError: pass
+
+
+def tara(R, F, yazilim=None, bugun=None):
     """Radar listesi (summary.longterm.agresif.radar). R: analiz satırları, F: sec_fund verisi."""
     import sec_fund as SF
-    bugun = dt.date.today(); onceki = {}
-    try: onceki = json.load(open(DURUM)) if os.path.exists(DURUM) else {}
-    except Exception: onceki = {}
-    ilk = onceki.get('ilk', {}); eski = set(onceki.get('liste', []))
-    evren = [t for t, f in (F or {}).items() if isinstance(f, dict) and isinstance(f.get('Q'), pd.DataFrame) and len(f['Q']) >= 2 and not (yazilim and yazilim(t))]
+    bugun = bugun or dt.date.today(); F = F or {}
+    onceki, yazilir = _durum_oku()
+    ilk = dict(onceki.get('ilk', {})); eski = set(onceki.get('liste', [])); olc = dict(onceki.get('olc', {})); kayit = dict(onceki.get('kayit', {}))
+    evren = [t for t, f in F.items() if isinstance(f, dict) and isinstance(f.get('Q'), pd.DataFrame) and len(f['Q']) >= 2 and not (yazilim and yazilim(t))]
     aday = []
     for t in evren:
         Q = F[t]['Q']
@@ -171,14 +197,16 @@ def tara(R, F, yazilim=None):
     O = {}
     for t in bak:
         c = SF.CIK.get(t)
-        if not c: O[t] = dict(neden='SEC kimliği yok'); continue
+        if not c: O[t] = dict(neden='SEC kimliği yok', olculemedi=True); continue
         time.sleep(0.12); j = SF._get(f'https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json')
-        if not j: O[t] = dict(neden='SEC verisi alınamadı'); continue
-        try: O[t] = olcum(j['facts'].get('us-gaap', {}), bugun); O[t]['cik'] = c
-        except Exception as ex: O[t] = dict(neden=f'hesap hatası ({type(ex).__name__})')
+        if not j: O[t] = dict(neden='SEC verisi alınamadı', olculemedi=True); continue
+        try:
+            O[t] = olcum(j['facts'].get('us-gaap', {}), bugun); O[t]['cik'] = c
+            if not O[t].get('son'): O[t]['olculemedi'] = True   # çeyreklik gelir hiç yok: boş/eksik yanıt
+        except Exception as ex: O[t] = dict(neden=f'hesap hatası ({type(ex).__name__})', olculemedi=True)
     gir = [t for t, o in O.items() if o.get('grup') in ('yeni', 'guclu', 'baz')]
     liq = _likidite(gir)
-    liste, cikan = [], []
+    liste, cikan, olculemedi, korunan = [], [], [], []
     for t in gir:
         o = O[t]; r = R.get(t) or {}; fd = r.get('fd') or {}
         ilk.setdefault(t, str(bugun))
@@ -190,7 +218,15 @@ def tara(R, F, yazilim=None):
                           ps=None if fd.get('ps') is None or not np.isfinite(fd['ps']) else round(float(fd['ps']), 1),
                           mcap=None if fd.get('mcap') is None or not np.isfinite(fd['mcap']) else round(float(fd['mcap']) / 1e9, 2),
                           likidite=liq.get(t), close=r.get('price'), uyari=o.get('uyari', []), uyari_en=[_en(u) for u in o.get('uyari', [])]))
-    for t in sorted(eski - set(gir)):
+        olc.pop(t, None); kayit[t] = dict(liste[-1], tarih=str(bugun))
+    for t in sorted(t for t, o in O.items() if o.get('olculemedi')):
+        bas = olc.get(t) or str(bugun)
+        if t in eski:
+            if (bugun - D(bas)).days > OLC_GUN: O[t] = dict(neden=f'{OLC_GUN} günden uzun süredir ölçülemiyor'); continue   # aşağıda çıkar
+            olc[t] = bas; korunan.append(t)
+        olculemedi.append(dict(t=t, neden=O[t]['neden'], neden_en=_en(O[t]['neden']), listede=t in eski, ilk=ilk.get(t), baslangic=bas,
+                               son_gecerli=kayit.get(t) if t in eski else None))
+    for t in sorted(eski - set(gir) - set(korunan)):
         o = O.get(t) or {}
         if o.get('neden'): nd = o['neden']
         elif o.get('g0') is not None and o['g0'] < 20: nd = f"son çeyrek büyümesi %{o['g0']:.0f} (eşik %20)"
@@ -198,12 +234,13 @@ def tara(R, F, yazilim=None):
         elif o.get('g1') is not None and o['g1'] < 0: nd = f"önceki çeyrek büyümesi eksi (%{o['g1']:.0f})"
         else: nd = 'eşiklerin dışına çıktı'
         cikan.append(dict(t=t, neden=nd, neden_en=_en(nd), son=o.get('son'), g0=o.get('g0'), ivme=o.get('ivme')))
-        ilk.pop(t, None)
+        ilk.pop(t, None); olc.pop(t, None); kayit.pop(t, None)
     sira = {'guclu': 0, 'yeni': 1, 'baz': 2}
     liste.sort(key=lambda x: (sira[x['grup']], not x['rozet'], -(x['ivme'] or 0)))
-    try: json.dump(dict(tarih=str(bugun), liste=sorted(gir), ilk=ilk), open(DURUM, 'w'), ensure_ascii=False, indent=0)
-    except Exception as ex: print('radar durumu yazılamadı:', ex)
-    print(f'büyüme radarı: evren {len(evren)}, ön eleme {len(aday)}, listede {len(liste)} (yeni {sum(x["durum"]=="yeni" for x in liste)}), çıkan {len(cikan)}')
-    return dict(tarih=str(bugun), evren=len(evren), liste=liste, cikan=cikan, gruplar={k: dict(tr=a, en=b) for k, (a, b) in GRUP_AD.items()}, sinama=SINAMA,
+    kesinti = bool(O) and all(o.get('olculemedi') for o in O.values())
+    if yazilir and evren and O and not kesinti: _durum_yaz(dict(tarih=str(bugun), liste=sorted(gir + korunan), ilk=ilk, olc=olc, kayit=kayit))
+    else: print('radar durumu yazılmadı: ' + ('hiçbir hisse ölçülemedi' if kesinti else 'evren boş' if not evren else 'ölçülecek hisse yok' if not O else 'dosya okunamıyor'))
+    print(f'büyüme radarı: evren {len(evren)}, ön eleme {len(aday)}, listede {len(liste)} (yeni {sum(x["durum"]=="yeni" for x in liste)}), çıkan {len(cikan)}, ölçülemeyen {len(olculemedi)}')
+    return dict(tarih=str(bugun), evren=len(evren), liste=liste, cikan=cikan, olculemedi=olculemedi, kesinti=kesinti, gruplar={k: dict(tr=a, en=b) for k, (a, b) in GRUP_AD.items()}, sinama=SINAMA,
                 kapsam=dict(tr=f'Kapsam: uygulamanın ABD temel veri evreni ({len(evren)} hisse, SEC 10-Q/10-K bildirimi olanlar; yabancı/IFRS şirketler ve yazılım şirketleri dışarıda). Değerler ilk bildirilen rakamlardır.',
                             en=f'Coverage: the app\'s US fundamentals universe ({len(evren)} stocks with SEC 10-Q/10-K filings; foreign/IFRS filers and software companies excluded). Values are as first reported.'))
