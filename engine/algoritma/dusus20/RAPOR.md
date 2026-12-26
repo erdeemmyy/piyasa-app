@@ -120,5 +120,20 @@ risk21h bizim hesap500 ile çalıştı ("153 paired ledger checks passed"), raka
 - Eğim işareti doğru: 2016'da VIX −1,449, dağılım −0,316; 2017 VIX −0,266, sonra artı (2021 0,457, 2025 0,575). Ceza işareti değiştirmiyor. Kaynak: olgunlaşmış 2013-15 tahminlerinin o dönem içi AUC'si VIX 0,302, dağılım 0,441 (2014 0,462, 2015 0,331); yani o üç yılda yüksek tahmin günleri daha az düşüş getirdi. 
 - Daha büyük sorun taban oranı: eğitim olay payı 2016'da 0,067, 2025'te 0,132, sınama dönemi 0,149. Genişleyen pencere hep geride kalıyor ve düzeltilmiş tahminleri aşağı çekiyor (sapma −4 puan). Sıradaki soru (yıllar arası oran kayması / yıl içi ayrım) bununla tutarlı.
 
+### risk21i yıl içi eşlenmiş çiftler (6c7282e0, yorum 8086775035) bağımsız tekrarı
+risk21i bizim hesap500 ile çalıştı ("100 ledger checks passed"), rakamlar aynen çıktı (göreli risk VIX 1887,65 / RV20 1507,95, SPY 1986,41; ortak kazanç 7/20 ve 12/20, SPY'a karşı 0/20). `denetim/cift_kontrol.py` çiftleri tek tek döngüyle sayıyor (tahminler dagilim_kontrol'den).
+| 2016-25 | VIX | RV20 |
+|---|---|---|
+| Havuz AUC | 0,615 | 0,639 |
+| Yıl içi, ≥20 seans (60763 çift) | 0,4545 | 0,4627 |
+| Yıl ağırlıksız ortalama | 0,453 | 0,482 |
+| Yıl sınırı 12 kaydırma (en az / medyan / en çok, >0,5) | 0,455 / 0,564 / 0,610, 9/12 | 0,463 / 0,571 / 0,610, 9/12 |
+| Takvimsiz 20-63 seans | 0,492 | 0,458 |
+| Takvimsiz 20-126 | 0,528 | 0,531 |
+| Takvimsiz 20-252 | 0,588 | 0,597 |
+| Takvimsiz 60-252 | 0,608 | 0,627 |
+| Yalnız olay başlangıçları, yıl içi / takvimsiz 20-252 | 0,475 / 0,556 | 0,515 / 0,579 |
+Yorum: uyum, çiftler arası uzaklıkla artıyor. Tahmin aylar arası rejimi (sakin dönem / gergin dönem) ayırıyor, ama birkaç hafta içindeki iki günü ayıramıyor (20-63 seansta ≤0,5). Takvim yılı eşlemesi çoğunlukla yakın çiftleri seçtiği için düşük çıkıyor; ocak sınırı kaydırılınca yükselmesi de bundan. 10 yılda yalnız 49 olay başlangıcı var (2022'de 119 olay günü, 9 başlangıç); yıl bazlı uyumlar küçük örneklem.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
