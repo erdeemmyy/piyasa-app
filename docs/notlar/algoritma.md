@@ -45,7 +45,7 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
   (+%6,2 / +%3,0 / %84); gün sayısı tam tutmuyor (400 / 474), yani neden tahmindir. Put/call sayıları doğru üretildi (+%3,8 / +%2,4 / %80).
 - Beklenmeyen: **dip bölgesine ilk giriş** (oran %30 altı) sonraki 3 ayda 10/12 artıda, 4 endekste ve iki yarıda artı. Ön kayıtta ana sınama DEĞİLDİ; eşik %20-25'te ve olay arası 20 günde 1998-2011 eksiye dönüyor,
   ilk sinyalden sonra −%1 … −%18 daha düştü, evren bugünkü hisseler. İddia değil, sıradaki hipotez.
-- Karar: motor değişmedi. Ekran cümlesi önerisi aşağıda, erdem onayı bekleniyor. Önceki gece (26 Ara, S&P 500 dip / tepe uyarısı) arşivde.
+- Karar: motor değişmedi. Ekran cümlesi erdem onayıyla düzeltildi (aşağıda). Önceki gece (26 Ara, S&P 500 dip / tepe uyarısı) arşivde.
 
 - 20 Ara öneri (`adim_oneri.py`, `sonuclar/adim_oneri.txt`): uyarı sürerken dönüşü kapatmak (D1/D2) karışık (1990-2026 %9,24 → %8,82/%9,06; son 3y iyi, 2014-26 kötü) → bağlanmadı. dip/dönüş kodu günlerin %87,5'inde; 'son 60 seansta w<1' koşuluyla %13,3. Karar erdem'de.
 - 20 Ara 2. tur (`denetim10b.py`): pencereler hizalı (önceki 60 seans) etiket %87,5 → %13,5; 'yeniden artırılıyor' yalnız w bugün arttıysa %2,05 → %0,73; birleşik %12,2. RSI adayı (ChatGPT tanımı) 1993-2000 ve 2001-13'te mevcuttan kötü, 1963+ GSPC'de de kötü → önerilmedi.
@@ -67,7 +67,7 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - BIST: bist_kod ileriye dönük kayıt, sektör/XU030.
 
 ## Diğer kollara notlar
-- **Motor ABD / Tasarım (27 Ara, ÖNERİ, erdem onayı bekleniyor; onaysız ekrana girmez):** 'Dip göstergeleri' kartı açıklaması (docs/app.js `gex`, `pex`; engine/dip.py TEST ve başlık) olay sayımına çevrilsin:
+- **Motor ABD / Tasarım (27 Ara, erdem onayladı; Koordinatör'e teslim, dal claude/project-thread-8zah1p fb9ae8aa):** 'Dip göstergeleri' kartı açıklaması (docs/app.js `gex`, `pex`; engine/dip.py TEST ve başlık) olay sayımına çevrilsin:
   dönüş teyidi '1998'den beri 14 kez; 3 ay sonra 8'inde artıda, ortalama yaklaşık +%2, herhangi bir günle aynı; şanstan ayrılmıyor'; put/call '2003–2019'da 17 kez; 11'inde artıda, ortalama +%1,8 (+%2,0); şanstan ayrılmıyor'.
   '1998–2026, +%6,2 / +%3,1 / %83' satırı 1998 başlangıcıyla üretilemiyor; her durumda düzeltilmeli.
 - **Tasarım / Koordinatör (26 Ara, Genel Müdür kararı; Koordinatör'e teslim, dal claude/project-thread-6tev67 d1eab44):** ABD 'Dip / tepe modeli' kartının ayrıntı notunda (docs/app.js dtHTML) tepe cümlesi bugünü yansıtmıyor: '%19 (rastgele %7)' yalnız
