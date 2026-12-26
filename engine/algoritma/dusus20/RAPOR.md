@@ -159,5 +159,11 @@ risk21l bizim hesap500 ile çalıştı ("100 ledger checks passed"), rakamlar ay
 | VIX+SKEW | 47 | 12 = 0,255 (0,030) | 9 = 0,191 (0,248) | +0,50% | −1,58% |
 Taban oranı iki tanımda da 0,149. Sinyal kapanışı sayıları ve plasebo oranları risk21l ile aynı. Uygulanabilir tanımda (t+1 kapanışında işlem, t+2…t+21'de ≥%5 kayıp) VIX ve SKEW alarmları tabandan ayrılmıyor (plasebo 0,34 / 0,25); yalnız RV20 alarmları ayrılıyor (0,303, plasebo 0,029), ama RV20 her zaman olduğu gibi ilk şokları görmüyor ve 500 $ hesabında al-tutu geçmiyor. Not: plasebo dairesel ve rejim kaymasına duyarlı, kesin çıkarım değil.
 
+### risk21m uygulanabilir hedefe yeniden eğitim (f12f7ea, yorum 8095565167) bağımsız tekrarı
+risk21m bizim hesap500 ile çalıştı ("220 ledger checks passed"), rakamlar aynen (11 aralığın hepsi 0'ı içeriyor; dinamik kurallar eski sürüme göre birlikte 0/0/1/1/0, ilk ızgarada sonuçlar eski sürümle aynı). `denetim/yeni_hedef_kontrol.py` ayrı kod:
+- Yeni hedef döngüyle: min(kapanış t+2…t+21) ≤ 0,95·kapanış t+1. 2016-25: eski 375 olay, yeni 374; 48 kaybolan, 47 eklenen (aynı).
+- Sızıntı sınaması: sınama yılı başında henüz kesinleşmemiş (t+21 ≥ ilk gün) bütün yeni etiketler ters çevrilince tahminlerdeki en büyük fark 0,0 → eğitim sınırı sızdırmıyor. Bir gün gevşek sınırla (t+21 ≤ ilk gün) en büyük fark 0,00056 (sınır gerçekten etkin).
+- Eşit hedef kıyası (hepsi yeni etiketle puanlanır): VIX eski model 0,1264426 → yeni 0,1263697 (−0,0000729, 20 ızgaranın 17'sinde iyi), RV20 0,1265447 → 0,1264765 (−0,0000683, 18/20). risk21m ile aynı; fark Brier'in ~%0,06'sı ve aralıklar 0'ı içeriyor.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
