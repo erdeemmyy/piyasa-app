@@ -33,7 +33,7 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 
 ## Gece 27 Ara: ABD 'Dip göstergeleri' kartı olay bazında — genişlik dönüş teyidi ve put/call aşırı korunma GÖSTERİLEMEDİ (`abd_dipgosterge60.py`, `sonuclar/abd_dipgosterge60_*`)
 - İzleme (ABD verisi 24 Ara, BIST 25 Ara; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,88 / al-tut 1,02 (fark 0,14, eşik 0,20). BIST KÖTÜLEŞME sürüyor (motorda bağlı değil).
-- Ölçütler getiriden önce yazıldı (d20953e). Kural dip.py ile aynı (4 tarihte motorla eşit; put/call 284 gün birebir). ^GSPC, 63 işlem günü; olay = 60 gün sessizlikten sonraki ilk sinyal.
+- Ölçütler getiriden önce yazıldı (d20953e). Kural dip.py ile aynı (5 tarihte motorla karşılaştırıldı, en çok 0,1 puan yuvarlama farkı; put/call 284 gün birebir). ^GSPC, 63 işlem günü; olay = 60 gün sessizlikten sonraki ilk sinyal.
 | Gösterge | olay | artıda | olay ort. (tüm günler) | ilk yarı / ikinci yarı farkı | gün sayımı farkı | kaydırma p (Holm) |
 |---|---|---|---|---|---|---|
 | Dönüş teyidi 1998-2026 | 14 | 8 | %1,97 (%2,05) | +3,3 / −2,9 | +2,3 | 0,55 (1) |
@@ -68,7 +68,7 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 
 ## Diğer kollara notlar
 - **Motor ABD / Tasarım (27 Ara, ÖNERİ, erdem onayı bekleniyor; onaysız ekrana girmez):** 'Dip göstergeleri' kartı açıklaması (docs/app.js `gex`, `pex`; engine/dip.py TEST ve başlık) olay sayımına çevrilsin:
-  dönüş teyidi '1998'den beri 14 kez; 3 ay sonra 8'inde artıda, ortalama +%2,0 (herhangi bir gün +%2,1); şanstan ayrılmıyor'; put/call '2003–2019'da 17 kez; 11'inde artıda, ortalama +%1,8 (+%2,0); şanstan ayrılmıyor'.
+  dönüş teyidi '1998'den beri 14 kez; 3 ay sonra 8'inde artıda, ortalama yaklaşık +%2, herhangi bir günle aynı; şanstan ayrılmıyor'; put/call '2003–2019'da 17 kez; 11'inde artıda, ortalama +%1,8 (+%2,0); şanstan ayrılmıyor'.
   '1998–2026, +%6,2 / +%3,1 / %83' satırı 1998 başlangıcıyla üretilemiyor; her durumda düzeltilmeli.
 - **Tasarım / Koordinatör (26 Ara, Genel Müdür kararı; Koordinatör'e teslim, dal claude/project-thread-6tev67 d1eab44):** ABD 'Dip / tepe modeli' kartının ayrıntı notunda (docs/app.js dtHTML) tepe cümlesi bugünü yansıtmıyor: '%19 (rastgele %7)' yalnız
   2001-13'ten geliyor, 2014'ten beri %7,2 (tüm günler %6,8). Öneri: '“tepe” sinyalinin %19’u' ibaresi çıksın,
