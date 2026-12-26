@@ -4,6 +4,7 @@ Kural: kanıtlanmamış kural motora girmez. erdem: "daha iyi sonuç verenle dev
 Ayrıntılar ve eski sınamalar: `arsiv/algoritma.md`. Sonuç tabloları: `engine/algoritma/sonuclar/`.
 
 ## Durum (26 Ara 2026)
+- **27 Ara dinamik VIX (erdem onayı "Yayınla … dinamik vix i"):** `engine/dinamik_vix.py` (log VIX lojistik, yıllık yeniden kurma, 252 seans %80 sıra bayrağı; araştırmayla fark 0, `denetim/test_dinamik_vix.py`). yon.py `out['dvix']` → summary.yon.dvix. app.js yonHTML 'Göstergeler ve Fed takvimi' kartına özet + 'Dinamik VIX · yalnız bilgi' bölümü (Tasarım/Direktör dosyası, Koordinatör'e not). AL-SAT'a ve pozisyon ağırlığına BAĞLI DEĞİL; sınama: 2016-25 al-tut'un gerisinde (1577 vs 2101 $).
 - **ABD piyasa kuralı = büyüme-trend v1 (etkin)**: çık = S&P SMA200 altı **ve** işsizlik 12 aylık ortalamasının üstünde (`engine/buyume_trend.py`, `SURUM = 1`).
   **v2 (Sahm tipi: işsizlik 12 ay dibinden ≥0,5 puan yukarıda) kodda var ama KAPALI**: erdem 15 Ara "1990'a kadar sınansın, sonra" dedi; onaysız `SURUM = 2` yapılmaz.
   1990-2026 tablo (4 endeks, al-tut / v1 / v2): `engine/algoritma/sonuclar/bt2_tablo_1990.md`.
