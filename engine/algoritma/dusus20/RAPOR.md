@@ -190,5 +190,12 @@ risk21p bizim hesap500 ile çalıştı ("60 external checks passed"), rakamlar a
 
 Düzeltme (üçüncü taraf denetimi): ayristirma_kontrol'deki 20 seans düşüş işareti k<20'de negatif indeksle ilk seansları son seanslarla karşılaştırıyordu (Ocak 2006'da sahte işaret; 2016-25 etkilenmedi, rakamlar aynı). Artık ilk 20 satır NaN, karar günlerinde NaN varsa hata; `test_ayristirma.py` son fiyatlar değişince geçmiş işaretlerin sabit kaldığını sınıyor (4 test). Aynı kalıp denetim/ altında başka yerde yok; tepe_kontrol'deki 5 seanslık geri dilim için tepe ilk 5 seansta ise hata veren koruma eklendi (sonuç değişmedi).
 
+### risk21q sektör katılımıyla kesme iptali (a8883f5, yorum 8105042130) bağımsız tekrarı
+risk21q bizim hesap500 ile çalıştı ("100 external checks passed"), rakamlar aynen. `denetim/katilim_kontrol.py` ayrı kod: katılım ve 5/20 seanslık fiyat farkları döngüyle (ısınma satırları NaN, son fiyat değişince geçmiş sabit denetimi), uygulanabilir etiket döngüyle, kendi Decimal defterimiz.
+- Tahmin (2016-25, uygulanabilir etiket): VIX Brier 0,126370 / ECE10 0,021896; VIX+katılım 0,126538 / 0,022198. Fark +0,000169, dairesel 60 seans blok %95 aralığı [−0,000212; +0,000515], sıfırı içeriyor: katılım tahmini iyileştirmiyor.
+- Örtüşme: düşüş ve sıra bayrağının birlikte olduğu 354 günün 334'ünde iki iptal kuralı aynı kararı veriyor; ikisi de 97 kesmeyi iptal ediyor, 87'si ortak. Farklı 20 günün 10'unu yalnız katılım, 10'unu yalnız SPY 5 seans işareti iptal ediyor. Katılım kuralı pratikte SPY'ın kendi 5 seans yönü.
+- 500 $ (20 başlangıç), sıraya karşı: son 16/20, düşüş 12/20, birlikte 10/20; medyan +89,33 $ ve +0,002 puan. Düşüş kazançlarının 11'i ≤0,07 puan (eşitliğe yakın); 1 başlangıçta +1,72 puan; 7 başlangıçta 0,1 puandan fazla kötü, 3'ünde 7-9 puan kötü. Düşüşte >1 puan iyi ve yüksek son 1/20.
+- SPY 5 seans kuralına karşı: birlikte 5/20, medyan fark 0. Eşit süreli kaydırmaya karşı: son 10/20, düşüş 16/20, birlikte 9/20, medyan +15,59 $. Zamanlama, aynı süreli rastgele yerleşimden ayrışmıyor.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
