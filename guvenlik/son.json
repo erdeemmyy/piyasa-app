@@ -105,6 +105,13 @@
   "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
  },
  {
+  "id": "PIP_SABIT_DEGIL:.github/workflows/fiyat-seans.yml",
+  "kod": "PIP_SABIT_DEGIL",
+  "onem": "DÜŞÜK",
+  "yer": ".github/workflows/fiyat-seans.yml",
+  "ozet": "pip paketleri sürüm sabitlenmeden kuruluyor"
+ },
+ {
   "id": "PIP_SABIT_DEGIL:.github/workflows/fiyat.yml",
   "kod": "PIP_SABIT_DEGIL",
   "onem": "DÜŞÜK",
