@@ -116,7 +116,7 @@ Görüş: hedef tanımı olarak risk21c doğru. `(q+u)·f = w·(V − 1,5 − 0,
 ### risk21h yeniden kalibrasyon (e67aa271, yorum 8084721027) bağımsız tekrarı
 risk21h bizim hesap500 ile çalıştı ("153 paired ledger checks passed"), rakamlar aynen çıktı. `denetim/yeniden_kalibrasyon_kontrol.py` ayrı kodla yazıldı: tahminler dagilim_kontrol'den, logit(p) üzerinde kendi Newton-Raphson'umuz, ceza yalnız eğimde (C=1) ve cezasız.
 - 2016-25 (2514 gün, olay payı 0,149) Brier: VIX 0,126159 → 0,130324 (cezasız 0,130460), VIX+dağılım 0,127495 → 0,127982 (cezasız 0,127949). Düzeltme sonrası sapma −4,1 / −3,8 puan, AUC 0,50 / 0,55.
-- Olgunlaşma sınırı doğru: 2016 eğitiminin son tahmini 2015-12-02 (t+20 < 2016'nın ilk seansı), 736 gün. Sınamada sonuçları ters çevirince 2021 dahil tahminler değişmiyor (risk21h'nin kendi denetimi de geçiyor).
+- Olgunlaşma sınırı doğru: 2016 eğitiminin son tahmini 2015-12-02 (t+20 < 2016'nın ilk seansı), 736 gün. risk21h'nin kendi denetimi (2021 başında bilinmeyen sonuçlar ters çevrilince 2021 dahil tahmin aynı) de geçti; bunu ayrıca tekrarlamadık.
 - Eğim işareti doğru: 2016'da VIX −1,449, dağılım −0,316; 2017 VIX −0,266, sonra artı (2021 0,457, 2025 0,575). Ceza işareti değiştirmiyor. Kaynak: olgunlaşmış 2013-15 tahminlerinin o dönem içi AUC'si VIX 0,302, dağılım 0,441 (2014 0,462, 2015 0,331); yani o üç yılda yüksek tahmin günleri daha az düşüş getirdi. 
 - Daha büyük sorun taban oranı: eğitim olay payı 2016'da 0,067, 2025'te 0,132, sınama dönemi 0,149. Genişleyen pencere hep geride kalıyor ve düzeltilmiş tahminleri aşağı çekiyor (sapma −4 puan). Sıradaki soru (yıllar arası oran kayması / yıl içi ayrım) bununla tutarlı.
 
