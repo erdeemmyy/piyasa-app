@@ -5,6 +5,8 @@ düşüşte en düşük kapanış izlenir; ondan ≥%5 yukarı kapanış = yenid
 Hızlı = teyit tepe+≤20 seans. Geç uyarı = erken yok, tepe…teyit−2 arasında p ≥ 0,20 (ertesi kapanışta, teyitten önce işlem). Erken uyarı = tepeden önceki 5 seansın birinde p ≥ 0,20 (tepe kapanışında işlem mümkün).
 Plasebo: tepe konumlarını 2016-25 içinde dairesel kaydır, erken kapsama sayısı gerçek sayıdan küçük olan kaydırma oranı.
 Tekrar eden şok = tepe kapanışı önceki 252 seansın en yüksek kapanışının altında (tam toparlanma olmadan gelen düşüş).
+Bu ayrım yalnız fiyatın önceki zirveye dönüp dönmediğini gösterir; önceki oynaklığın düşük olduğunu tek başına göstermez.
+İlk şok sayısı olayların sayısıdır (13); her model ayrı değerlendirilir (iki modelin sayımı toplanmaz).
 """
 import os, sys, runpy, contextlib, io
 import numpy as np, pandas as pd
