@@ -127,6 +127,30 @@ class Radar(unittest.TestCase):
         self.assertEqual((s['T02']['veri_donus'], s['T01']['ilk']), (str(g(94)), '2026-12-01'))   # bilgi sonraki günlerde de durur
         self.assertEqual((s['T00']['durum'], s['T00']['ilk']), ('yeni', str(g(95)))); self.assertEqual(self.oku()['veri_yok'], {})
 
+    def test_kaydedilmeyen_tarama_cikis_ve_donus_uretmez(self):
+        ilk_gun = BUGUN - dt.timedelta(days=10); g = lambda n: ilk_gun + dt.timedelta(days=n)     # son çeyrek 98. günde de bayat olmasın
+        self.hepsi(GUCLU); U.tara({}, self.F, bugun=ilk_gun)
+        self.yanit = {'T96': GUCLU}; U.tara({}, self.F, bugun=g(1)); once = self.oku()
+        for n in (92, 93):                                   # boş evren, tek geçerli yanıt: süre dolsa da çıkış üretilmez
+            r = U.tara({}, {}, bugun=g(n))
+            self.assertEqual((r['gecici'], r['kesinti'], r['cikan'], r['cikan_gecici'], len(r['olculemedi'])), (True, False, [], [], 96)); self.assertEqual(self.oku(), once)
+        r = U.tara({}, self.F, bugun=g(94)); self.assertEqual((r['gecici'], len(r['cikan'])), (False, 96))
+        self.assertEqual(U.tara({}, self.F, bugun=g(95))['cikan'], [])      # aynı çıkış ikinci kez üretilmez
+        self.hepsi(GUCLU); r = U.tara({}, {}, bugun=g(96))   # dönüş günü evren boş: tarih verilmez
+        self.assertEqual({(x['durum'], x['ilk'], x['veri_donus']) for x in r['liste']}, {('devam', '2026-12-01', None)}); self.assertTrue(r['gecici'])
+        for n in (97, 98):                                   # kesin dönüş ilk kaydedilen taramada, sonra kaymaz
+            s = {x['t']: x for x in U.tara({}, self.F, bugun=g(n))['liste']}
+            self.assertEqual((s['T00']['durum'], s['T00']['ilk'], s['T00']['veri_donus']), ('devam', '2026-12-01', str(g(97))))
+        self.assertEqual({x['veri_donus'] for x in U.tara({}, {}, bugun=g(97))['liste'] if x['t'] != 'T96'}, {str(g(97))})   # aynı gün boş evren tarihi silmez
+
+    def test_kaydedilmeyen_esik_cikisi_ve_giris_kesin_sayilmaz(self):
+        self.hepsi(GUCLU); self.yanit['T00'] = ZAYIF; self.yaz(dict(self.eski, liste=self.T[:96]))
+        with mock.patch.object(U.os, 'replace', side_effect=OSError('disk dolu')):      # yazma hatası
+            r = U.tara({}, self.F, bugun=BUGUN); s = {x['t']: x for x in r['liste']}
+        self.assertEqual((r['gecici'], r['cikan'], [x['t'] for x in r['cikan_gecici']]), (True, [], ['T00']))
+        self.assertEqual((s['T96']['durum'], s['T96']['ilk'], s['T01']['durum']), ('gecici', None, 'devam')); self.assertFalse(os.path.exists(self.yol + '.tmp'))
+        r = U.tara({}, self.F, bugun=BUGUN); self.assertEqual((r['gecici'], [x['t'] for x in r['cikan']]), (False, ['T00']))
+
     def test_olculen_zayif_hisse_yine_cikar(self):
         self.hepsi(GUCLU); self.yanit['T00'] = ZAYIF; self.yanit['T01'] = veri([100, 0, 125, 150])
         self.assertEqual([x['t'] for x in U.tara({}, self.F, bugun=BUGUN)['cikan']], ['T00', 'T01'])
