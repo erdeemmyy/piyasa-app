@@ -13,12 +13,9 @@ def _uc(a, b, c, ucu=None):
 
 
 def _fonk():
+    import saglam_kapanis as SK          # içe aktarma hatası testi düşürür (sessiz geçiş yok)
     yield OY.birlesik_karar
-    try:
-        import saglam_kapanis as SK
-        yield SK.birlesik_karar
-    except Exception:            # sınama zinciri (veri modülleri) bu ortamda yüklenemezse yalnız kopya sınanır
-        pass
+    yield SK.birlesik_karar
 
 
 def test_hepsi_true():
@@ -50,15 +47,19 @@ def test_temel_gecmedi_aynen():
         assert f('geçmedi', _uc(T, T, T)) == 'geçmedi'
 
 
+T3 = 'T3 %3 teyit (3 gün) · 2a'
+K3 = '2a · ' + T3
+
+
 def _sonuc(karar, uc, kayitli):
-    return dict(sonuc=dict(faz0={'2a · X · 2a': dict(karar=karar, uc_sart=uc, karar_uc_sartla=kayitli), '2a · taban': {}}))
+    return dict(sonuc=dict(faz0={K3: dict(karar=karar, uc_sart=uc, karar_uc_sartla=kayitli), '2a · taban': {}}))
 
 
 def test_ozet_ve_ayrinti_esit():
     d = OY.yeniden(_sonuc('geçti', _uc(T, F, T), 'geçti'))          # eski hatalı ayrıntı alanı
-    o = d['sonuc']['faz0']['2a · X · 2a']
-    assert o['karar_uc_sartla'] == 'geçmedi (üç şart)' == d['ozet']['2a · X · 2a']['faz0_uc_sartla']
-    assert d['ozet']['2a · X · 2a']['faz0'] == 'geçti'
+    o = d['sonuc']['faz0'][K3]
+    assert o['karar_uc_sartla'] == 'geçmedi (üç şart)' == d['ozet'][K3]['faz0_uc_sartla']
+    assert d['ozet'][K3]['faz0'] == 'geçti'
 
 
 def _u0_dosya(tmp, karar, uc):
@@ -68,15 +69,12 @@ def _u0_dosya(tmp, karar, uc):
 
 
 def test_u0_gecen_bos_ve_tek(tmp_path):
-    try:
-        import formasyon_program as FP
-    except Exception:
-        return
+    import formasyon_program as FP       # içe aktarma hatası testi düşürür
     assert isinstance(FP.SECIM, set)
     _u0_dosya(tmp_path, 'geçti', _uc(T, F, T))
     s = FP.u0_gecen(str(tmp_path)); assert s == set()
     FP.SECIM.clear(); FP.SECIM.update(s); assert FP.aday_tanim() == FP.ADAY     # boş seçim = hepsi (U2 sarmalayıcısı boşta koşmaz)
     _u0_dosya(tmp_path, 'geçti', _uc(T, T, T))
-    s = FP.u0_gecen(str(tmp_path)); assert s == {'X · 2a'}
-    FP.SECIM.clear(); FP.SECIM.update(s); assert set(FP.aday_tanim()) <= {'X · 2a'}
+    s = FP.u0_gecen(str(tmp_path)); assert s == {T3}
+    FP.SECIM.clear(); FP.SECIM.update(s); assert set(FP.aday_tanim()) == {T3}
     FP.SECIM.clear()
