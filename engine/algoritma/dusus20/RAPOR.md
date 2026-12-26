@@ -171,5 +171,16 @@ risk21n bizim hesap500 ile çalıştı ("40 original ledger checks passed"), rak
 - Kaydırma medyanına karşı: son değer 4/20, düşüş 20/20, birlikte 4/20; medyan fark −132,35 $ / +7,17 puan. Eşit emir sayılı kaydırmalara karşı: 3/20, 20/20, 3/20; −165,51 $ / +6,53 puan. Yerel düşüş daha sığ: 2016-19 15/20, 2021-25 6/20. Hepsi risk21n ile aynı.
 - Ek gözlem: kaydırma medyanının düşüşü 20 başlangıcın hepsinde tam −%33,717 (SPY'ınkiyle aynı); gerçek kuralın düşüşü −%33,04 … −%19,39. Yani "düşüşte 20/20" büyük ölçüde 2020 çöküşünde %50'de olup olmamaya dayanıyor; kaydırılan takvimlerin çoğu o hafta tam yatırımda.
 
+### risk21o maliyet ayrıştırma ve çoğunluk kuralı (2f31944, yorum 8100400673) bağımsız tekrarı
+risk21o bizim hesap500 ile çalıştı ("60 external checks passed"), rakamlar aynen. `denetim/maliyet_kontrol.py` ayrı kod (tahminler dagilim_kontrol'den, kendi Decimal defterimiz, dört senaryo):
+| Dinamik VIX − SPY (20 başlangıç) | Geçtiği | Medyan fark |
+|---|---|---|
+| Masrafsız | 1/20 | −445,05 $ |
+| Yalnız 1,50 $ | 0/20 | −521,89 $ |
+| Yalnız %0,1 | 0/20 | −465,20 $ |
+| İkisi (net) | 0/20 | −541,66 $ |
+- Sürtünme ortalaması (iki ekleme sırası): sabit 78,01 $, oransal 24,00 $, toplam 102,01 $. Yani net açığın ~%18'i maliyetten, ~%82'si zamanlamadan (nakitte kalınan yükseliş).
+- Çoğunluk kuralı (son 20 seansın ≥11'i): masrafsızda bile SPY'ı 0/20 geçiyor (medyan −373,60 $); sıra kuralına göre daha az emir 20/20, daha yüksek son 13/20, daha sığ düşüş 6/20, üçü birden 6/20. Medyan net son / düşüş: SPY 2101,29 / −%33,72, sıra 1577,02 / −%26,55, çoğunluk 1645,55 / −%33,38. Hepsi risk21o ile aynı.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
