@@ -1,7 +1,7 @@
 const kp=(s,v)=>s.entry&&v!=null?(s.side==='SHORT'?(1-v/s.entry):(v/s.entry-1))*100:null,kpS=(s,v)=>{const x=kp(s,v);return x==null?'':` <small class="${x>=0?'up':'dn'}">${pct(x,1)}</small>`};
 const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 // Key – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='267',APPN='Sektör Etiketi';
+const APPV='270',APPN='Açılan Satır';
 // Yalnız bu uygulamanın SW kaydı (kapsam = uygulamanın klasörü) ve pf- önbellekleri silinir; aynı alan adındaki başka uygulamalara dokunulmaz (denetim #3)
 const APP_SC=new URL('./',location.href).href;
 // Key'in önbelleği: adı pf-vNNN ya da pf-data VE içinde en az bir kayıt bu uygulamanın klasöründe (APP_SC). sw.js activate aynı kuralı kullanır (Koordinatör).
