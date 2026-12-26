@@ -3,7 +3,8 @@
 // Çalıştırma: node tests/acilis_sirasi.cjs
 const fs=require('fs'),path=require('path'),http=require('http');
 let fail=0;const ok=(ad,c,x='')=>{console.log((c?'GEÇTİ ':'KALDI ')+ad+(c?'':' → '+x));if(!c)fail++};
-let chromium;try{({chromium}=require('playwright'))}catch(e){console.log('playwright yok: sınama atlandı');process.exit(0)}
+// Playwright yoksa sonuç GEÇTİ değil ATLANDI'dır; CI'da (CI ortam değişkeni) atlamak hata sayılır, çünkü orada Playwright kurulu olmalı
+let chromium;try{({chromium}=require('playwright'))}catch(e){console.log('ATLANDI: playwright yok, bu sınama çalışmadı (geçti sayılmaz)');process.exit(process.env.CI?1:0)}
 const ROOT=path.join(__dirname,'..','docs');
 const mum=(b0)=>[...Array(90)].map((_,i)=>{const c=b0+i*0.1;return[new Date(Date.UTC(2026,8,1+i)).toISOString().slice(0,10),c-.3,c+.8,c-.9,c,1e6]});
 const TF={haftalik:{bars:mum(40),ind:{},intraday:false,spec:{lines:[],markers:[],levels:[]},hb:[],etiket:'haftalik'},aylik:{bars:mum(80),ind:{},intraday:false,spec:{lines:[],markers:[],levels:[]},hb:[],etiket:'aylik'}};
