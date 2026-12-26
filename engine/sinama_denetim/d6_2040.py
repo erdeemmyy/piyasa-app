@@ -1,6 +1,7 @@
 """20/40 günlük kırılım: ETF ve hisse kohortu ayrı. Sinyal t kapanışında (kapanış > önceki N günün en yükseği), alım t+1 açılışı; çıkış kapanış < önceki M günün en
 düşüğü, satış t+1 açılışı (boşluk olduğu gibi). Okuma A: giriş 40 / çıkış 20. Okuma B: giriş 20 / çıkış 40. Komşular 18/36, 18/38, 22/44.
 Hisse: evren (ATR/beta) + 20 g işlem tutarı ≥ 20 milyon $. 10 eşit parça (ETF ve hisse), maliyet %0,2 gidiş-dönüş, boşta bono; aynı gün fazla sinyal → rastgele (20 tohum)."""
+import os; os.environ.setdefault('NUMBA_CACHE_DIR','/tmp/nb')
 import hizli as h, ortak as o, pandas as pd, numpy as np, sys, os
 from numba import njit
 ETF='SPY QQQ IWM DIA EFA EEM TLT IEF LQD HYG GLD SLV XLK XLF XLE XLV XLI XLY XLP XLU XLB SMH VNQ XBI'.split()
@@ -27,13 +28,9 @@ def islem(D,T,giris,cikis,spy,etf,UY=None):
     return pd.DataFrame(R,columns='t gun giris_t giris_f cikis_t cikis_f cikis_an r sahte gun_say'.split())
 def portf(E,X,yuva=10,tohum=0):
     X=X.assign(u=np.random.default_rng(tohum).random(len(X))).sort_values(['giris_t','u']); 
-    # aynı hissede açık pozisyon varken yeni alım yok: ardışık çakışanları ele
-    son={}; m=[]
-    for k in X[['t','giris_t','cikis_t']].itertuples(): 
-        a=son.get(k.t,pd.Timestamp('1900-01-01')); m.append(k.giris_t>=a); 
-        if m[-1]: son[k.t]=k.cikis_t
-    X=X[m].assign(sira=0,stop=lambda z:z.giris_f*.9,h1_t=pd.NaT,h1_f=np.nan,dur='normal'); X['sira']=X.groupby('giris_t').cumcount()
-    c,a,T=E.pf(X,lambda k:0.01,yuva=yuva); return c,T[T.alindi==1]
+    # aynı hissede tekrar alım kilidi portföyün İÇİNDE (tekil=True): yalnız gerçekten alınan pozisyon kilitler
+    X=X.assign(sira=0,stop=lambda z:z.giris_f*.9,h1_t=pd.NaT,h1_f=np.nan,dur='normal'); X['sira']=X.groupby('giris_t').cumcount()
+    c,a,T=E.pf(X,lambda k:0.01,yuva=yuva,tekil=True); return c,T[T.alindi==1]
 def olcu(c,r,a='2010-01-01',z='2026-12-31'):
     c=c[(c.index>=a)&(c.index<=z)]; g=c.pct_change().dropna(); y=(c.index[-1]-c.index[0]).days/365.25; yil=(c.iloc[-1]/c.iloc[0])**(1/y)-1; dd=c/c.cummax()-1; tp=c.cummax(); su=(dd<0); 
     blok=(~su).cumsum(); top=su.groupby(blok).apply(lambda q:(q.index[-1]-q.index[0]).days if q.any() else 0).max()
@@ -45,7 +42,7 @@ def ozet(E,X,ad,yuva=10,ns=20):
     L=[]
     for s in range(ns):
         c,T=portf(E,X,yuva,s); T=T[T.giris_t>='2010-01-01']; q=olcu(c,T.r); q['sahte%']=100*T.sahte.mean(); q['sahte_ort']=100*T.r[T.sahte].mean(); k=T.groupby('t').kar.sum().sort_values(); q['ilk5_hisse_pay']=100*k[-5:].sum()/k.sum() if k.sum()>0 else np.nan; L.append(q)
-    return pd.Series(pd.DataFrame(L).median(),name=ad)
+    z=pd.DataFrame(L); q=z.median(); q['yillik_05'],q['yillik_95']=z.yillik.quantile([.05,.95]); return pd.Series(q,name=ad)
 if __name__=='__main__':
     if not os.path.exists('etf.pkl'):
         import yfinance as yf

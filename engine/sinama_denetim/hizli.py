@@ -3,7 +3,7 @@ Doğruluğu dogrula() ile Decimal sürüme karşı ölçülür (canlı para hesa
 import ortak as o, numpy as np, pandas as pd
 from numba import njit
 @njit(cache=True)
-def _pf(gd,ge,st,hd,hp,xd,xp,xa,si,rk,KP,ir,d0,mh,maxpay,yuva):
+def _pf(gd,ge,st,hd,hp,xd,xp,xa,si,rk,KP,ir,d0,mh,maxpay,yuva,tekil=False):
     N=KP.shape[0]; n=len(gd); cash=1.0; eqd=1.0; cur=np.ones(N); 
     A=np.zeros((4000,3)); K=np.zeros(4000,np.int64); H=np.zeros(4000,np.int64); m=0; j=0; atl=0; al=np.zeros(n,np.int8); kar=np.zeros(n)
     for d in range(d0,N):
@@ -11,7 +11,12 @@ def _pf(gd,ge,st,hd,hp,xd,xp,xa,si,rk,KP,ir,d0,mh,maxpay,yuva):
         while j<n and gd[j]<d: j+=1
         while j<n and gd[j]==d:
             rp=(ge[j]-st[j])/ge[j]
-            if rp>0:
+            acik=False
+            if tekil:   # aynı hissede GERÇEKTEN açık pozisyon varsa yeni alım yok (aynı gün açılışta satılan sayılmaz)
+                for i in range(m):
+                    k=K[i]
+                    if si[k]==si[j] and not (xd[k]==d and xa[k]==0): acik=True
+            if rp>0 and not acik:
                 if yuva>0: pos=eqd/yuva
                 else: pos=min(rk[j]*eqd/rp,maxpay*eqd)
                 if yuva>0 and m>=yuva: atl+=1
@@ -48,9 +53,9 @@ class Ev:
         T_=T_.sort_values(['giris_t','sira'],kind='stable'); f=lambda c:s.gi.reindex(pd.to_datetime(T_[c])).fillna(-1).to_numpy().astype(np.int64)
         xa=T_.cikis_an.map({'acilis':0,'gun':1,'kapanis':2}).to_numpy().astype(np.int64)
         return T_,(f('giris_t'),T_.giris_f.to_numpy(float),T_.stop.to_numpy(float),f('h1_t'),T_.h1_f.astype(float).fillna(0).to_numpy(),f('cikis_t'),T_.cikis_f.to_numpy(float),xa,T_.t.map(s.ti).to_numpy().astype(np.int64))
-    def pf(s,T_,riskf,mal=0.002,maxpay=.5,yuva=0,faiz=True):
+    def pf(s,T_,riskf,mal=0.002,maxpay=.5,yuva=0,faiz=True,tekil=False):
         T_,a=s.arr(T_); rk=np.array([riskf(k) for k in T_[['dur']].to_dict('records')],float) if callable(riskf) else np.asarray(T_[riskf],float)
-        c,atl,al,kar=_pf(*a,rk,s.KP,s.ir if faiz else np.zeros(len(s.g)),max(int(a[0].min()),0),mal/2,maxpay,yuva)
+        c,atl,al,kar=_pf(*a,rk,s.KP,s.ir if faiz else np.zeros(len(s.g)),max(int(a[0].min()),0),mal/2,maxpay,yuva,tekil)
         return pd.Series(c,index=s.g)[int(a[0].min()):],atl,T_.assign(alindi=al,kar=kar)
 r2h=lambda k:0.01
 r2a=lambda k:0.02 if k['dur']=='normal' else 0.01

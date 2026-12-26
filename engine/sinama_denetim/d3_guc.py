@@ -2,7 +2,7 @@
 bu üstünlüğü yüzde kaç yakalıyor? Yanında olay düzeyi ölçü: aynı gün bayraklı−bayraksız ortalama R, aya kümelenmiş t."""
 import d2_gurultu as d, hizli as h, ortak as o, pandas as pd, numpy as np, sys
 from concurrent.futures import ProcessPoolExecutor
-P=d.P; SUT=d.sut; H0=d.CH[SUT]
+KUME=len(sys.argv)>2 and sys.argv[2]=='kume'; P=d.P; SUT=d.sut; H0=d.CH[SUT]
 OR={}
 for L in ('2h','2a'):
     q=d.OK[L]; risk=(q.giris_f-q.stop); x=np.where(q.h1_f.notna(),(q.h1_f.astype(float)+q.cikis_f)/2,q.cikis_f); OR[L]=((x-q.giris_f)/risk-.002*q.giris_f/risk)
@@ -11,8 +11,17 @@ def calis(Y,L,OKm,key='hk'):
 ay=H0.gun.dt.to_period('M').astype('int64').to_numpy()
 def pla(f,r):
     df=pd.DataFrame(dict(a=ay,u=r.random(len(f)))); k=pd.Series(f).groupby(ay).transform('sum').to_numpy(); return (df.groupby('a').u.rank().to_numpy()<=k)
+_C=None
+def kume(r):
+    """Kümelenmiş işaret: her çeyrekte rastgele bir lider hisse; kurulumların, haftalık getirisi lidere en çok benzeyen %30'u işaretli (sektör/tema gibi birlikte hareket eden grup)."""
+    W=pd.DataFrame(d.E.KP,index=d.E.g,columns=d.E.T).iloc[::5].pct_change(fill_method=None); global _C
+    if _C is None: _C=W.corr(min_periods=100).fillna(0).to_numpy()
+    c=H0.gun.dt.to_period('Q').astype('int64').to_numpy(); si=H0.t.map(d.E.ti).to_numpy(); f=np.zeros(len(H0),bool)
+    for q in np.unique(c):
+        m=np.flatnonzero(c==q); b=_C[r.choice(si[m])][si[m]]; f[m]=pd.Series(b).rank(method='first',pct=True).to_numpy()>.70
+    return f
 def bir(a):
-    L,bic,dl,s=a; r=np.random.default_rng(9000+s); f=r.random(len(H0))<.30; ok=d.OK[L].copy(); fl=pd.Series(f,index=H0.rid).reindex(ok.index).to_numpy()
+    L,bic,dl,s=a; r=np.random.default_rng(9000+s); f=kume(r) if KUME else r.random(len(H0))<.30; ok=d.OK[L].copy(); fl=pd.Series(f,index=H0.rid).reindex(ok.index).to_numpy()
     ok['cikis_f']=np.maximum(ok.cikis_f+dl*(ok.giris_f-ok.stop)*fl*np.where(ok.h1_f.notna(),2,1),ok.cikis_f*.01)
     def aday(ff):
         Y=H0[ff] if bic=='yalniz' else H0.assign(k2=H0.hk+1e6*ff); return calis(Y,L,ok,'hk' if bic=='yalniz' else 'k2')
@@ -24,7 +33,7 @@ def bir(a):
     be=g.a.sum()/g.b.sum(); u=g.a-be*g.b; te=be/(np.sqrt((u**2).sum())/g.b.sum())
     return L,bic,dl,gec,m['ANA'],t,pl,te
 if __name__=='__main__':
-    n=int(sys.argv[1]); J=[(L,b,dl,s) for L in ('2h','2a') for b in ('yalniz','one') for dl in (0,.05,.1,.2,.4) for s in range(n)]
+    n=int(sys.argv[1]); J=[(L,b,dl,s) for L in ('2h','2a') for b in (('yalniz',) if KUME else ('yalniz','one')) for dl in (0,.05,.1,.2,.4) for s in range(n)]
     with ProcessPoolExecutor(4) as ex: R=pd.DataFrame(list(ex.map(bir,J,chunksize=2)),columns=['L','bicim','delta','gecti','fark','t','plasebo_iyi','t_olay'])
-    R.to_pickle('d3.pkl'); R['olay_t2']=R.t_olay>=2; R['t164']=R.t>=1.64
+    R.to_pickle('d3_kume.pkl' if KUME else 'd3.pkl'); R['olay_t2']=R.t_olay>=2; R['t164']=R.t>=1.64
     print(R.groupby(['L','bicim','delta']).agg(n=('t','size'),gecti=('gecti','mean'),t164=('t164','mean'),fark=('fark','mean'),fark_sd=('fark','std'),olay_t2=('olay_t2','mean')).round(2).to_string())

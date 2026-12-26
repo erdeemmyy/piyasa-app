@@ -1,5 +1,5 @@
 import ortak as o, sys, time, concurrent.futures as cf, numpy as np, pandas as pd
-u=sys.argv[1]; fazlar=[int(c) for c in sys.argv[2]]; bas=sys.argv[3]
+u=sys.argv[1]; fazlar=[int(c) for c in sys.argv[2]]; bas=sys.argv[3]; cik=sys.argv[4] if len(sys.argv)>4 else u
 D=o.yukle(u); spy=D['SPY'] if 'SPY' in D else o.yukle('u0')['SPY']; g=spy.index; T=[t for t in D if t not in('SPY','QQQ')]
 if u=='u3':   # ayarda hiç kullanılmamış hisseler: yeterli geçmiş ve o gün likit olabilecekler
     T=[t for t in T if len(D[t])>=700 and (D[t].Close*D[t].Volume).rolling(20).mean().max()>=2e7]
@@ -19,4 +19,4 @@ H=H.merge(pd.concat(ek),on='rid')
 if u=='u2':
     from sp500_vix import uye_maskesi
     DU=pd.read_csv(o.HER+'sp500_fiyat_durum.csv.gz',parse_dates=['bas','bit']); H['uye']=uye_maskesi(H,DU)
-H.to_pickle(f'/tmp/sd/h_{u}.pkl'); print('bitti',len(H),round(time.time()-t0))
+H.to_pickle(f'/tmp/sd/h_{cik}.pkl'); print('bitti',len(H),round(time.time()-t0))
