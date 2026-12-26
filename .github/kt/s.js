@@ -8,7 +8,6 @@ await p.goto('https://erdeemmyy.github.io/piyasa-app/?t='+Date.now(),{waitUntil:
 L(lang+' APPV '+await p.evaluate(()=>APPV)+' built '+await p.evaluate(()=>S.built));
 for(const v of ['haftalik','aylik']){await p.evaluate(v=>go(v),v);await p.waitForTimeout(2500);
  L(lang+' '+v+' gruplar: '+await p.evaluate(()=>[...document.querySelectorAll('#view .alsek')].map(e=>e.innerText).join(' | ')));
- L(lang+' '+v+' MIR sektor: '+await p.evaluate(()=>{const A=[...(S.trades?.haftalik||[]),...(S.trades?.aylik||[])];const m=A.find(s=>s.t==='MIR');return m?m.sector:'listede yok'}));
  if(lang==='tr'){await p.evaluate(()=>{const e=document.querySelector('#view .alsek');if(e)e.scrollIntoView({block:'center'})});await p.waitForTimeout(500);await p.screenshot({path:`../kv/ss/${v}-${lang}.jpg`,type:'jpeg',quality:72});}}
 if(lang==='en'){await p.evaluate(()=>go('haftalik'));await p.waitForTimeout(2000);const e=await p.$('#view .alsek');if(e){await e.scrollIntoViewIfNeeded();await p.screenshot({path:'../kv/ss/haftalik-en.jpg',type:'jpeg',quality:72})}}
 if(lang==='tr'){await p.evaluate(()=>{detail=null;go('home')});await p.waitForTimeout(800);await p.evaluate(()=>openStock('AXTI'));await p.waitForTimeout(5000);
@@ -17,4 +16,4 @@ if(lang==='tr'){await p.evaluate(()=>{detail=null;go('home')});await p.waitForTi
  await p.evaluate(()=>{const e=document.querySelector('canvas');if(e)e.scrollIntoView({block:'start'});const v=document.querySelector('#view');if(v)v.scrollTop=Math.max(0,v.scrollTop-60)});await p.waitForTimeout(800);
  await p.screenshot({path:'../kv/ss/axti-detayli.jpg',type:'jpeg',quality:72});}
 L(lang+' JS hata '+errs.length+' '+errs.slice(0,2).join(' / '));await c.close()}
-await b.close()})().catch(e=>L('HATA '+e.message));
+await b.close()})().catch(e=>L('HATA '+e.message)).finally(()=>process.exit(0));
