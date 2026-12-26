@@ -404,3 +404,23 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - Sınır: kaydırmada olay ortalamasının sapması ~3,4 puan; ~6 puandan küçük gerçek bir etki bu örneklemde görülemez. Yani 'işe yaramıyor' kanıtı değil, 'yarıyor' kanıtı yok.
 - Karar: motor değişmedi. Yeni: `bist_tazele.py` BIST skorunu tek komutla tazeler (yalnız yeni gün ekler; 23 Ara eklendi). gece.py BIST uyarısına 'motorda bağlı değil' yazar.
 - Önceki gece (24 Ara, nakde TL faizi, RED) arşivde.
+
+## Gece 26 Ara: ABD ekranındaki S&P 500 dip / tepe uyarısı olay bazında — '20 günde dip' isabeti gerçek, getiri bilgisi YOK, tepe tarafı 2014'ten beri rastgele (`abd_uyari60.py`, `sonuclar/abd_uyari60_*`)
+- İzleme (ABD ve BIST verisi 24 Ara; 25 Ara tatil; işsizlik FRED kapalı → önbellek piyasa_yonu/data/fred.csv): ABD'de kötüleşme yok, İÇERİDE KAL. 3y Sharpe kural 0,88 / al-tut 1,02
+  (fark 0,14, eşik 0,20); 1y %5,4 vs %7,5. BIST'te KÖTÜLEŞME sürüyor (bist_kod + anahtar 3y −1,00, al-tut −0,13); motorda bağlı değil, nedeni 24-25 Ara'da arandı.
+- Eğitim skorları depoda yoktu; `abd_dt_yeniden.py` yürüyen skoru yeniden üretti (yüzdelik korelasyonu ≥0,994). Ekrandaki sayılar yaklaşık tutuyor: dip günü isabeti
+  %33 (ekran %34), 17/22 dip (16/22), 20 günde dip %40 (%38), 20 günde tepe %16 (%19). Ölçütler getiriden önce yazıldı (d22982f). 2001-2026; olay = 60 gün sessizlikten sonraki ilk sinyal.
+| Uyarı | olay ilk gün isabeti | tüm günler | 2001-13 / 2014-26 | gün isabeti 2014-26 (tüm günler) | 60g olay ort. (tüm gün %2,0) | 2001-13 / 2014-26 farkı |
+|---|---|---|---|---|---|---|
+| Dip bölgesi | 1/18 | %2 | 0/8 · 1/10 | %39 (%2) | %0,4 | −5,2 / +1,7 |
+| 20 günde dip | **5/12 (Holm p 0,004)** | %7 | 1/5 · 4/7 | %44 (%6) | %1,4 | −5,4 / +2,7 |
+| Tepe bölgesi | 5/17 | %5 | 5/9 · **0/8** | %6 (%6) | %1,4 | −2,1 / +1,4 |
+| 20 günde tepe | 4/24 | %7 | 3/10 · 1/14 | **%7 (%7)** | %1,7 | −2,2 / +0,9 |
+- SORU A (kendi hedefini tutturuyor mu): yalnız '20 günde dip' geçti. Tepe bölgesinin p'si düşük (Holm 0,006) ama 2014'ten beri 0/8, yarı şartı kaldı.
+- SORU B (sonraki 60 gün): dört uyarının hiçbiri geçmedi (kaydırma p 0,41–0,84, Holm 1). Dip uyarısından sonraki getiri 2001-13'te kötü, 2014-26'da iyi: 'dip' demek 'al, kazandırır' demek değil.
+- Sonradan bakılan bilgi (ölçüt değil): dip bölgesi sinyali ERKEN gelir; ilk sinyalden sonraki 60 günde en derin kapanış medyan −%5,9 (en kötü −%26,9; tüm günler −%3,2),
+  medyan 17. gün. 17 olayın 11'inde 60 gün içinde en az bir sinyal günü gerçek dip bölgesine denk geldi. En etkili olay Ocak 2022 (34/89 isabetli gün); onsuz gün isabeti %27.
+- '60 günde tepe' (yalnız bilgi) sonrası olay farkı −4,1 puan, p 0,03, iki yarıda eksi; altı uyarıdan biri, çoklu sınama düzeltilmeden, eşik %90'da −0,2'ye iniyor → iddia değil.
+- Sınır: 12-24 olay; kaydırma sapması 1,3-1,9 puan, yani ~3 puandan küçük gerçek etki görülemez. Skor yeniden üretimdir; dip eşiği canlıda 0,29, burada 0,19.
+- Karar: motor ve piyasa ağırlığı değişmedi (uyarı etiketi ağırlığı zaten değiştirmiyor). Ekran cümlesi düzeltmesi Koordinatör'e teslim edildi (aşağıda).
+- Önceki gece (25 Ara, BIST uyarısı, GÖSTERİLEMEDİ) arşivde.

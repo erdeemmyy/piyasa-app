@@ -19,6 +19,7 @@
 - Karar: geçse bile motora kural bağlanmaz (kart yalnız bilgi). Geçmezse ekran cümlesi için olay sayımlı metin önerilir; onaysız ekrana girmez.
 - Bilgi (ölçüt değil): ufuk 21 / 126 / 252; olay arası 20; genişlik eşikleri (25,30,35 × 40,45,50; hayatta kalma yanlılığı oranı yukarı iter, eşik kayması
   bunun kaba ölçüsü); put/call %90 / %97,5; benzer düşüş derinliği kıyası; tek olayın gün sayımındaki payı; Kasım 2025 sonrası yeni put/call kaydı.
+- Sonuçtan SONRA eklenen (--ek, ölçüt değil): ekrandaki sayıların hangi seri / başlangıç yılıyla üretilebildiği; dip bölgesinin eşik ve olay arası duyarlılığı.
 Motor dosyası değiştirilmez."""
 import os, sys
 import numpy as np, pandas as pd
@@ -69,8 +70,24 @@ def sinyaller(idx, b, p, alt=30, ust=45, q=.95):
     d, z = genislik_sinyal(b, idx, alt, ust); return bas(dict(donus=d, putcall=(p >= q).reindex(idx).fillna(False).astype(bool).values, dip=z), idx, p)
 
 
+def ek_bak():
+    """Sonuçtan sonra bakılanlar (bilgi)."""
+    C, E, idx, b, p, _ = yukle(); S = sinyaller(idx, b, p); g = E["^GSPC"].values; spy = veri.abd()["spy"].Close.reindex(idx).values; a0 = G_DON["tümü"][0]
+    for ad, v in (("^GSPC", g), ("SPY temettülü", spy)):
+        for h in (63, 126):
+            y = BU.ileri(v, h)
+            for bas_ in ("1998", "2003", "2009", "2012"):
+                m = ~np.isnan(y) & (idx >= bas_); k = m & S["donus"]; print(f"dönüş {ad} {h}g {bas_}+: tüm {y[m].mean():.2f} sinyal günü {y[k].mean():.2f} artı %{100*(y[k]>0).mean():.0f} ({k.sum()} gün)")
+    y = BU.ileri(spy, 63); m = ~np.isnan(y) & (idx >= P_DON["tümü"][0]) & (idx < P_DON["tümü"][1]); k = m & S["putcall"]; print(f"put/call SPY 63g: tüm {y[m].mean():.2f} sinyal günü {y[k].mean():.2f} artı %{100*(y[k]>0).mean():.0f} ({k.sum()} gün)")
+    BU.DONEM = G_DON
+    for et, z, ara in [(f"eşik {a}", sinyaller(idx, b, p, alt=a)["dip"], 60) for a in (20, 25, 30, 35, 40)] + [(f"olay arası {w}", S["dip"], w) for w in (20, 40, 90, 120)]:
+        r = BU.olc(idx, g, z, h=H, ara=ara); q, _ = BU.kaydirma(idx, g, z, 1, h=H, ara=ara, a=a0); print("dip bölgesi", et, {d: (round(float(x["fark"]), 1), x["olay_n"]) for d, x in r.items()}, "p", round(q, 4))
+    print("dip bölgesi ilk sinyalden sonraki 63 günde en derin kapanış %", [round(float(100 * (g[i:i + 64].min() / g[i] - 1)), 1) for i in BU.olaylar(S["dip"])])
+
+
 def main():
     if "--veri" in sys.argv: return indir()
+    if "--ek" in sys.argv: return ek_bak()
     C, E, idx, b, p, py = yukle(); c = E["^GSPC"].values; S = sinyaller(idx, b, p); pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500)
     if "--denetim" in sys.argv:
         print("oran", b.index[0].date(), b.index[-1].date(), "| hisse sayısı 1998/2008/2026", [int(C.loc[:y].iloc[-1].notna().sum()) for y in ("1998-01-05", "2008-01-04", "2026-12-24")])
@@ -80,9 +97,9 @@ def main():
         for h, s in S.items(): ev = BU.olaylar(s); print(AD[h], "| gün", int(s.sum()), "olay", len(ev), [str(idx[i].date()) for i in ev])
         print("yeni put/call: yüzdelik başlangıcı", py.first_valid_index().date(), "aşırı günler", [str(d.date()) for d in py.index[py >= .95]]); return
     ser = {"S&P 500": c, "Nasdaq": E["^IXIC"].values, "Dow": E["^DJI"].values, "Russell 2000": E["^RUT"].values}; sat = []; P = {}; olay = []
-    def ek(h, seri, durum, v, s, **kw):
-        BU.DONEM = DONEM[h]
-        for d, r in BU.olc(idx, v, s, **{**dict(h=H), **kw}).items(): sat.append(dict(uyari=h, seri=seri, durum=durum, donem=d, **r))
+    def ek(uy, seri, durum, v, s, **kw):
+        BU.DONEM = DONEM[uy]
+        for d, r in BU.olc(idx, v, s, **{**dict(h=H), **kw}).items(): sat.append(dict(uyari=uy, seri=seri, durum=durum, donem=d, **r))
     for h, s in S.items():
         for e, v in ser.items(): ek(h, e, "ana" if e == "S&P 500" else "başka endeks", v, s)
         for u in (21, 126, 252): ek(h, "S&P 500", f"ufuk {u}", c, s, h=u)

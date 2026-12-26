@@ -3,7 +3,7 @@
 Kural: kanıtlanmamış kural motora girmez. erdem: "daha iyi sonuç verenle devam et", "iyi çalışmalar direk entegre edilsin" (açıkça iyi → bağla, sınırda → sor).
 Ayrıntılar ve eski sınamalar: `arsiv/algoritma.md`. Sonuç tabloları: `engine/algoritma/sonuclar/`.
 
-## Durum (26 Ara 2026)
+## Durum (27 Ara 2026)
 - **27 Ara dinamik VIX (erdem onayı "Yayınla … dinamik vix i"):** `engine/dinamik_vix.py` (log VIX lojistik, yıllık yeniden kurma, 252 seans %80 sıra bayrağı; araştırmayla fark 0, `denetim/test_dinamik_vix.py`). yon.py `out['dvix']` → summary.yon.dvix. app.js yonHTML 'Göstergeler ve Fed takvimi' kartına özet + 'Dinamik VIX · yalnız bilgi' bölümü (Tasarım/Direktör dosyası, Koordinatör'e not). AL-SAT'a ve pozisyon ağırlığına BAĞLI DEĞİL; sınama: 2016-25 al-tut'un gerisinde (1577 vs 2101 $).
 - **ABD piyasa kuralı = büyüme-trend v1 (etkin)**: çık = S&P SMA200 altı **ve** işsizlik 12 aylık ortalamasının üstünde (`engine/buyume_trend.py`, `SURUM = 1`).
   **v2 (Sahm tipi: işsizlik 12 ay dibinden ≥0,5 puan yukarıda) kodda var ama KAPALI**: erdem 15 Ara "1990'a kadar sınansın, sonra" dedi; onaysız `SURUM = 2` yapılmaz.
@@ -31,25 +31,21 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - Doğrulama betiği `engine/algoritma/denetim10.py`, sonuç `sonuclar/denetim10.txt`. Kural değişmedi.
 - BIST oos_*.csv zaten ısınma sonrası; ikinci 500 gün ısınma 126/192 veriyor, doğrusu 105/305. Eski bist_kod+anahtar bulgusu (%3,3) geçersiz.
 
-## Gece 26 Ara: ABD ekranındaki S&P 500 dip / tepe uyarısı olay bazında — '20 günde dip' isabeti gerçek, getiri bilgisi YOK, tepe tarafı 2014'ten beri rastgele (`abd_uyari60.py`, `sonuclar/abd_uyari60_*`)
-- İzleme (ABD ve BIST verisi 24 Ara; 25 Ara tatil; işsizlik FRED kapalı → önbellek piyasa_yonu/data/fred.csv): ABD'de kötüleşme yok, İÇERİDE KAL. 3y Sharpe kural 0,88 / al-tut 1,02
-  (fark 0,14, eşik 0,20); 1y %5,4 vs %7,5. BIST'te KÖTÜLEŞME sürüyor (bist_kod + anahtar 3y −1,00, al-tut −0,13); motorda bağlı değil, nedeni 24-25 Ara'da arandı.
-- Eğitim skorları depoda yoktu; `abd_dt_yeniden.py` yürüyen skoru yeniden üretti (yüzdelik korelasyonu ≥0,994). Ekrandaki sayılar yaklaşık tutuyor: dip günü isabeti
-  %33 (ekran %34), 17/22 dip (16/22), 20 günde dip %40 (%38), 20 günde tepe %16 (%19). Ölçütler getiriden önce yazıldı (d22982f). 2001-2026; olay = 60 gün sessizlikten sonraki ilk sinyal.
-| Uyarı | olay ilk gün isabeti | tüm günler | 2001-13 / 2014-26 | gün isabeti 2014-26 (tüm günler) | 60g olay ort. (tüm gün %2,0) | 2001-13 / 2014-26 farkı |
+## Gece 27 Ara: ABD 'Dip göstergeleri' kartı olay bazında — genişlik dönüş teyidi ve put/call aşırı korunma GÖSTERİLEMEDİ (`abd_dipgosterge60.py`, `sonuclar/abd_dipgosterge60_*`)
+- İzleme (ABD verisi 24 Ara, BIST 25 Ara; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,88 / al-tut 1,02 (fark 0,14, eşik 0,20). BIST KÖTÜLEŞME sürüyor (motorda bağlı değil).
+- Ölçütler getiriden önce yazıldı (d20953e). Kural dip.py ile aynı (4 tarihte motorla eşit; put/call 284 gün birebir). ^GSPC, 63 işlem günü; olay = 60 gün sessizlikten sonraki ilk sinyal.
+| Gösterge | olay | artıda | olay ort. (tüm günler) | ilk yarı / ikinci yarı farkı | gün sayımı farkı | kaydırma p (Holm) |
 |---|---|---|---|---|---|---|
-| Dip bölgesi | 1/18 | %2 | 0/8 · 1/10 | %39 (%2) | %0,4 | −5,2 / +1,7 |
-| 20 günde dip | **5/12 (Holm p 0,004)** | %7 | 1/5 · 4/7 | %44 (%6) | %1,4 | −5,4 / +2,7 |
-| Tepe bölgesi | 5/17 | %5 | 5/9 · **0/8** | %6 (%6) | %1,4 | −2,1 / +1,4 |
-| 20 günde tepe | 4/24 | %7 | 3/10 · 1/14 | **%7 (%7)** | %1,7 | −2,2 / +0,9 |
-- SORU A (kendi hedefini tutturuyor mu): yalnız '20 günde dip' geçti. Tepe bölgesinin p'si düşük (Holm 0,006) ama 2014'ten beri 0/8, yarı şartı kaldı.
-- SORU B (sonraki 60 gün): dört uyarının hiçbiri geçmedi (kaydırma p 0,41–0,84, Holm 1). Dip uyarısından sonraki getiri 2001-13'te kötü, 2014-26'da iyi: 'dip' demek 'al, kazandırır' demek değil.
-- Sonradan bakılan bilgi (ölçüt değil): dip bölgesi sinyali ERKEN gelir; ilk sinyalden sonraki 60 günde en derin kapanış medyan −%5,9 (en kötü −%26,9; tüm günler −%3,2),
-  medyan 17. gün. 17 olayın 11'inde 60 gün içinde en az bir sinyal günü gerçek dip bölgesine denk geldi. En etkili olay Ocak 2022 (34/89 isabetli gün); onsuz gün isabeti %27.
-- '60 günde tepe' (yalnız bilgi) sonrası olay farkı −4,1 puan, p 0,03, iki yarıda eksi; altı uyarıdan biri, çoklu sınama düzeltilmeden, eşik %90'da −0,2'ye iniyor → iddia değil.
-- Sınır: 12-24 olay; kaydırma sapması 1,3-1,9 puan, yani ~3 puandan küçük gerçek etki görülemez. Skor yeniden üretimdir; dip eşiği canlıda 0,29, burada 0,19.
-- Karar: motor ve piyasa ağırlığı değişmedi (uyarı etiketi ağırlığı zaten değiştirmiyor). Ekran cümlesi düzeltmesi Koordinatör'e teslim edildi (aşağıda).
-- Önceki gece (25 Ara, BIST uyarısı, GÖSTERİLEMEDİ) arşivde.
+| Dönüş teyidi 1998-2026 | 14 | 8 | %1,97 (%2,05) | +3,3 / −2,9 | +2,3 | 0,55 (1) |
+| Aşırı korunma 2003-2019 | 17 | 11 | %1,78 (%1,97) | +2,0 / −2,1 | +1,3 | 0,59 (1) |
+| (bilgi) Dip bölgesi 1998-2026 | 12 | 10 | %8,31 (%2,05) | +5,2 / +7,5 | +1,1 | 0,001 |
+- İkisi de geçmedi: gün sayımındaki fazlalık uzun süren iyi olaylardan (1998, 2009, 2020, 2025) geliyor; sinyalin ilk günü alan kişi olağan günden fazlasını görmedi. Mart ve Ağustos 2022 teyitleri −%17,8 ve −%8,1.
+  Sapma 2,1 / 1,4 puan: ~3-4 puandan küçük gerçek etki bu örnekle görülemez; 'işe yaramaz' değil, 'gösterilemedi'.
+- **Ekrandaki sayı uyuşmazlığı:** kart '1998–2026: +%6,2 (herhangi bir gün +%3,1), %83 artıda' diyor. 1998'den temettülü SPY ile +%4,8 (+%2,5), %76. Yazan sayılar 2003'ten başlayınca çıkana yakın
+  (+%6,2 / +%3,0 / %84); gün sayısı tam tutmuyor (400 / 474), yani neden tahmindir. Put/call sayıları doğru üretildi (+%3,8 / +%2,4 / %80).
+- Beklenmeyen: **dip bölgesine ilk giriş** (oran %30 altı) sonraki 3 ayda 10/12 artıda, 4 endekste ve iki yarıda artı. Ön kayıtta ana sınama DEĞİLDİ; eşik %20-25'te ve olay arası 20 günde 1998-2011 eksiye dönüyor,
+  ilk sinyalden sonra −%1 … −%18 daha düştü, evren bugünkü hisseler. İddia değil, sıradaki hipotez.
+- Karar: motor değişmedi. Ekran cümlesi önerisi aşağıda, erdem onayı bekleniyor. Önceki gece (26 Ara, S&P 500 dip / tepe uyarısı) arşivde.
 
 - 20 Ara öneri (`adim_oneri.py`, `sonuclar/adim_oneri.txt`): uyarı sürerken dönüşü kapatmak (D1/D2) karışık (1990-2026 %9,24 → %8,82/%9,06; son 3y iyi, 2014-26 kötü) → bağlanmadı. dip/dönüş kodu günlerin %87,5'inde; 'son 60 seansta w<1' koşuluyla %13,3. Karar erdem'de.
 - 20 Ara 2. tur (`denetim10b.py`): pencereler hizalı (önceki 60 seans) etiket %87,5 → %13,5; 'yeniden artırılıyor' yalnız w bugün arttıysa %2,05 → %0,73; birleşik %12,2. RSI adayı (ChatGPT tanımı) 1993-2000 ve 2001-13'te mevcuttan kötü, 1963+ GSPC'de de kötü → önerilmedi.
@@ -66,10 +62,14 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - BIST tepe / dip uyarısının 60 günlük değeri: 25 Ara gecesi sınandı, gösterilemedi. Aynı geçmiş veriyle yeniden açılmaz; yeni olay geldikçe izlenir.
 - İZLE: BIST bist_kod + anahtar 3 yılda al-tutun çok gerisinde; motorda bağlı değil. gece.py'den önce `python algoritma/bist_tazele.py` çalıştır (~3 dk), yoksa yeni BIST sinyali izlemeye girmez.
 - ABD S&P 500 dip / tepe uyarısı: 26 Ara gecesi sınandı; '20 günde dip' hedefini tutturuyor, hiçbirinde getiri bilgisi yok. Aynı geçmiş veriyle yeniden açılmaz.
-- SIRADAKİ: ABD 'Dip göstergeleri' kartı (piyasa genişliği dönüş teyidi, put/call aşırı korunma): ekrandaki '3 ayda ortalama' sayıları da sinyal günü sayımı; aynı olay bazlı yöntemle sına.
+- ABD 'Dip göstergeleri' kartı: 27 Ara gecesi sınandı; dönüş teyidi ve put/call aşırı korunma gösterilemedi. Aynı geçmiş veriyle yeniden açılmaz.
+- SIRADAKİ: genişlik dip bölgesine İLK giriş (oran %30 altı, 60 gün sessizlik, 63 gün) — eşiği değiştirmeden GÖRÜLMEMİŞ veride sına: ABD 1970-1997 (Yahoo'da o yıllara uzanan hisseler) ve başka piyasalar (BIST, Avrupa). ABD 1998-2026 artık kanıt sayılmaz.
 - BIST: bist_kod ileriye dönük kayıt, sektör/XU030.
 
 ## Diğer kollara notlar
+- **Motor ABD / Tasarım (27 Ara, ÖNERİ, erdem onayı bekleniyor; onaysız ekrana girmez):** 'Dip göstergeleri' kartı açıklaması (docs/app.js `gex`, `pex`; engine/dip.py TEST ve başlık) olay sayımına çevrilsin:
+  dönüş teyidi '1998'den beri 14 kez; 3 ay sonra 8'inde artıda, ortalama +%2,0 (herhangi bir gün +%2,1); şanstan ayrılmıyor'; put/call '2003–2019'da 17 kez; 11'inde artıda, ortalama +%1,8 (+%2,0); şanstan ayrılmıyor'.
+  '1998–2026, +%6,2 / +%3,1 / %83' satırı 1998 başlangıcıyla üretilemiyor; her durumda düzeltilmeli.
 - **Tasarım / Koordinatör (26 Ara, Genel Müdür kararı; Koordinatör'e teslim, dal claude/project-thread-6tev67 d1eab44):** ABD 'Dip / tepe modeli' kartının ayrıntı notunda (docs/app.js dtHTML) tepe cümlesi bugünü yansıtmıyor: '%19 (rastgele %7)' yalnız
   2001-13'ten geliyor, 2014'ten beri %7,2 (tüm günler %6,8). Öneri: '“tepe” sinyalinin %19’u' ibaresi çıksın,
   yerine: 'Önceden uyarıda “20 günde dip” sinyalinin %38’i doğru çıktı (rastgele %7). Tepe uyarısı 2014’ten beri rastgeleden iyi değil. Uyarılardan sonraki 60 günün getirisi olağan günlerden ayrılmıyor.'
