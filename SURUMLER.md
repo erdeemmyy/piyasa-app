@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 271 · Kalkan Hisse (26 Ara 2026, yalnız motor)
+- Takip: 5 takvim gününden uzun süredir fiyat gelmeyen (işlemden kalkmış/birleşmiş) hissenin açık kaydı son bilinen fiyattan kapanır, sebebi yazılır (IRDM: Rocket Lab satın alması, ≈0R). Motor ABD f30f62a.
+
 ## 270 · Açılan Satır (26 Ara 2026)
 - Hata düzeltmesi (erdem: "trade kısmında hisselere basınca hisse gelmiyor"): İşlemler'de bugünkü listede olmayan takip satırları da açılıyor; grafik dosyası yoksa günlük mumlarla (Tasarım 9cb3e9e).
 
