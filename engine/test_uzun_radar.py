@@ -109,6 +109,24 @@ class Radar(unittest.TestCase):
         self.assertEqual((r['kesinti'], r['cikan'], len(r['olculemedi'])), (True, [], 97)); self.assertEqual(self.oku(), once)
         self.donus(BUGUN + dt.timedelta(days=60))
 
+    def test_veri_yoklugundan_dusen_ayri_tutulur_ve_doner(self):
+        self.hepsi(GUCLU); U.tara({}, self.F, bugun=BUGUN)
+        self.yanit = {'T96': GUCLU}; g = lambda n: BUGUN + dt.timedelta(days=n)
+        U.tara({}, self.F, bugun=g(1)); r = U.tara({}, self.F, bugun=g(92))          # kısmi ama uzun kesinti: süre doldu
+        self.assertEqual((len(r['cikan']), {(x['tip'], x['ilk']) for x in r['cikan']}), (96, {('veri_yok', '2026-12-01')}))
+        self.assertEqual((self.oku()['liste'], len(self.oku()['veri_yok'])), (['T96'], 96))
+        r = U.tara({}, {t: self.F[t] for t in ('T96',)}, bugun=g(93)); x = r['olculemedi'][0]    # ön elemede olmasa da izlenir
+        self.assertEqual((r['cikan'], len(r['olculemedi'])), ([], 96))
+        self.assertEqual((x['listede'], x['ilk'], x['baslangic'], x['cikti'], x['son_gecerli']['g0']), (False, '2026-12-01', str(g(1)), str(g(92)), 50.0))
+        self.hepsi(GUCLU); self.yanit['T00'] = ZAYIF; self.yanit['T01'] = veri([100, 125, 150], DON[1:])
+        r = U.tara({}, self.F, bugun=g(94)); s = {x['t']: x for x in r['liste']}
+        self.assertEqual({(x['durum'], x['ilk'], x['veri_donus']) for t, x in s.items() if t != 'T96'}, {('devam', '2026-12-01', str(g(94)))})
+        self.assertEqual((len(s), s['T96']['veri_donus']), (95, None)); self.assertEqual([(x['t'], x['tip']) for x in r['cikan']], [('T00', 'esik')])
+        self.assertEqual(list(self.oku()['veri_yok']), ['T01'])
+        self.hepsi(GUCLU); s = {x['t']: x for x in U.tara({}, self.F, bugun=g(95))['liste']}
+        self.assertEqual((s['T02']['veri_donus'], s['T01']['ilk']), (str(g(94)), '2026-12-01'))   # bilgi sonraki günlerde de durur
+        self.assertEqual((s['T00']['durum'], s['T00']['ilk']), ('yeni', str(g(95)))); self.assertEqual(self.oku()['veri_yok'], {})
+
     def test_olculen_zayif_hisse_yine_cikar(self):
         self.hepsi(GUCLU); self.yanit['T00'] = ZAYIF; self.yanit['T01'] = veri([100, 0, 125, 150])
         self.assertEqual([x['t'] for x in U.tara({}, self.F, bugun=BUGUN)['cikan']], ['T00', 'T01'])

@@ -8,7 +8,9 @@ Satışı hızlanan ABD şirketleri: son iki çeyreğin her biri bir önceki yı
     son büyüme > %100              → baz etkisi incelemesi (ayrı liste)
   Eksik, bayat (son çeyrek 6 aydan eski) ya da karşılaştırılamayan veri sıfırla doldurulmaz; gerekçesi yazılır.
 Ölçülemeyen hisse (SEC yanıtı yok, kimlik yok, hesap hatası, boş ya da kısmi veri, bayat çeyrek) çıkmış sayılmaz: 'olculemedi' listesinde son geçerli kaydıyla
-gösterilir, listedeki yeri ve ilk görülme tarihi korunur; OLC_GUN günden uzun ölçülemezse çıkar (tam kesinti günü süre elemesi yapılmaz). Hiçbir hisse ölçülemezse ya da evren boşsa durum dosyası yazılmaz.
+gösterilir, listedeki yeri ve ilk görülme tarihi korunur; OLC_GUN günden uzun ölçülemezse çıkar (tam kesinti günü süre elemesi yapılmaz).
+Böyle çıkan hisse cikan listesinde tip='veri_yok' (gerçek çıkış: tip='esik') ve durumda 'veri_yok' altında saklanır, taranmaya devam eder; verisi
+dönünce ilk görülme tarihiyle 'devam' eder ve veri_donus alanı döndüğü günü gösterir. Hiçbir hisse ölçülemezse ya da evren boşsa durum dosyası yazılmaz.
 Otomatik AL YOK. Geriye dönük sınama (engine/sinama_uzun/radar/RAPOR.md): bu gruplar sonraki 12 ayda aynı sektör
 ve büyüklükteki şirketleri geçmedi → ekranda "bilgi, geçmişte üstünlük yok" diye yazılır.
 Veri: SEC companyfacts (ilk bildirilen değerler, bildirim tarihi ve rapor kimliği ile). Ön eleme sec_fund (F) çeyrekleriyle.
@@ -165,7 +167,7 @@ def _durum_oku():
     if not os.path.exists(DURUM): return {}, True
     try:
         with open(DURUM, encoding='utf-8') as f: d = json.load(f)
-        if isinstance(d, dict) and isinstance(d.get('liste', []), list) and all(isinstance(d.get(k, {}), dict) for k in ('ilk', 'olc', 'kayit')): return d, True
+        if isinstance(d, dict) and isinstance(d.get('liste', []), list) and all(isinstance(d.get(k, {}), dict) for k in ('ilk', 'olc', 'kayit', 'veri_yok')): return d, True
         print('radar durumu beklenen biçimde değil, dosya korunuyor')
     except Exception as ex: print('radar durumu okunamadı, dosya korunuyor:', ex)
     return {}, False
@@ -189,6 +191,7 @@ def tara(R, F, yazilim=None, bugun=None):
     bugun = bugun or dt.date.today(); F = F or {}
     onceki, yazilir = _durum_oku()
     ilk = dict(onceki.get('ilk', {})); eski = set(onceki.get('liste', [])); olc = dict(onceki.get('olc', {})); kayit = dict(onceki.get('kayit', {}))
+    vyok = dict(onceki.get('veri_yok', {}))   # süresi dolup veri yokluğundan çıkanlar: {t: {ilk, cikti, baslangic, kayit}}
     evren = [t for t, f in F.items() if isinstance(f, dict) and isinstance(f.get('Q'), pd.DataFrame) and len(f['Q']) >= 2 and not (yazilim and yazilim(t))]
     aday = []
     for t in evren:
@@ -196,7 +199,7 @@ def tara(R, F, yazilim=None, bugun=None):
         try: g0 = float(Q.iloc[0].yoy); g1 = float(Q.iloc[1].yoy)
         except Exception: continue
         if np.isfinite(g0) and np.isfinite(g1) and g0 >= 18 and g0 - g1 >= 4: aday.append(t)   # ön eleme (kesin hesap SEC bildirimleriyle)
-    bak = list(dict.fromkeys(aday + sorted(eski)))
+    bak = list(dict.fromkeys(aday + sorted(eski) + sorted(vyok)))
     O = {}
     for t in bak:
         c = SF.CIK.get(t)
@@ -205,7 +208,7 @@ def tara(R, F, yazilim=None, bugun=None):
         if not j: O[t] = dict(neden='SEC verisi alınamadı', olculemedi=True); continue
         try:
             O[t] = olcum(j['facts'].get('us-gaap', {}), bugun); O[t]['cik'] = c
-            es = (kayit.get(t) or {}).get('son')
+            es = (kayit.get(t) or (vyok.get(t) or {}).get('kayit') or {}).get('son')
             if es and O[t].get('son') and (D(es) - D(O[t]['son'])).days > 7: O[t] = dict(neden=GERI, olculemedi=True)   # bildirim geri alınmaz: yanıt kısmi
         except Exception as ex: O[t] = dict(neden=f'hesap hatası ({type(ex).__name__})', olculemedi=True)
     kesinti = bool(O) and all(o.get('olculemedi') for o in O.values())   # süre elemesi O'yu değiştirmeden önce
@@ -214,10 +217,12 @@ def tara(R, F, yazilim=None, bugun=None):
     liste, cikan, olculemedi, korunan = [], [], [], []
     for t in gir:
         o = O[t]; r = R.get(t) or {}; fd = r.get('fd') or {}
-        ilk.setdefault(t, str(bugun))
+        vy = vyok.pop(t, None)
+        if vy and vy.get('ilk'): ilk[t] = vy['ilk']
+        ilk.setdefault(t, str(bugun)); donus = str(bugun) if vy else (kayit.get(t) or {}).get('veri_donus')
         rozet = o['grup'] == 'guclu' and (o.get('fcfm') or -1) > 0 and o.get('seyrelme') is not None and o['seyrelme'] <= 5
         ac = (o.get('accn') or '').replace('-', '')
-        liste.append(dict(t=t, ad=(F.get(t) or {}).get('ad') or t, grup=o['grup'], rozet=bool(rozet), durum='devam' if t in eski else 'yeni',
+        liste.append(dict(t=t, ad=(F.get(t) or {}).get('ad') or t, grup=o['grup'], rozet=bool(rozet), durum='devam' if t in eski or vy else 'yeni', veri_donus=donus,
                           ilk=ilk[t], son=o['son'], bildirim=o['bildirim'], kaynak=f"https://www.sec.gov/Archives/edgar/data/{o['cik']}/{ac}/" if ac else None,
                           egri=o['egri'], g0=o['g0'], g1=o['g1'], ivme=o['ivme'], on_ceyrek=o.get('on_ceyrek'), fcfm=o.get('fcfm'), seyrelme=o.get('seyrelme'),
                           ps=None if fd.get('ps') is None or not np.isfinite(fd['ps']) else round(float(fd['ps']), 1),
@@ -225,26 +230,30 @@ def tara(R, F, yazilim=None, bugun=None):
                           likidite=liq.get(t), close=r.get('price'), uyari=o.get('uyari', []), uyari_en=[_en(u) for u in o.get('uyari', [])]))
         olc.pop(t, None); kayit[t] = dict(liste[-1], tarih=str(bugun))
     for t in sorted(t for t, o in O.items() if o.get('olculemedi')):
-        bas = olc.get(t) or str(bugun)
+        vy = vyok.get(t) or {}; bas = olc.get(t) or vy.get('baslangic') or str(bugun)
         if t in eski:
-            if not kesinti and (bugun - D(bas)).days > OLC_GUN: O[t] = dict(neden=f'{OLC_GUN} günden uzun süredir ölçülemiyor'); continue   # aşağıda çıkar
+            if not kesinti and (bugun - D(bas)).days > OLC_GUN:
+                O[t] = dict(neden=f'{OLC_GUN} günden uzun süredir ölçülemiyor', veri_yok=True)   # aşağıda çıkar
+                vyok[t] = dict(ilk=ilk.get(t), cikti=str(bugun), baslangic=bas, kayit=kayit.get(t)); continue
             olc[t] = bas; korunan.append(t)
-        olculemedi.append(dict(t=t, neden=O[t]['neden'], neden_en=_en(O[t]['neden']), listede=t in eski, ilk=ilk.get(t), baslangic=bas,
-                               son_gecerli=kayit.get(t) if t in eski else None))
-    for t in sorted(eski - set(gir) - set(korunan)):
+        olculemedi.append(dict(t=t, neden=O[t]['neden'], neden_en=_en(O[t]['neden']), listede=t in eski, ilk=ilk.get(t) or vy.get('ilk'), baslangic=bas, cikti=vy.get('cikti'),
+                               son_gecerli=kayit.get(t) if t in eski else vy.get('kayit')))
+    olculen = {t for t, o in O.items() if not o.get('olculemedi') and not o.get('veri_yok')}
+    for t in sorted((eski | (set(vyok) & olculen)) - set(gir) - set(korunan)):
         o = O.get(t) or {}
         if o.get('neden'): nd = o['neden']
         elif o.get('g0') is not None and o['g0'] < 20: nd = f"son çeyrek büyümesi %{o['g0']:.0f} (eşik %20)"
         elif o.get('ivme') is not None and o['ivme'] < 5: nd = f"ivme {o['ivme']:+.0f} puan (eşik +5)"
         elif o.get('g1') is not None and o['g1'] < 0: nd = f"önceki çeyrek büyümesi eksi (%{o['g1']:.0f})"
         else: nd = 'eşiklerin dışına çıktı'
-        cikan.append(dict(t=t, neden=nd, neden_en=_en(nd), son=o.get('son'), g0=o.get('g0'), ivme=o.get('ivme')))
+        cikan.append(dict(t=t, tip='veri_yok' if o.get('veri_yok') else 'esik', ilk=ilk.get(t) or (vyok.get(t) or {}).get('ilk'), neden=nd, neden_en=_en(nd), son=o.get('son'), g0=o.get('g0'), ivme=o.get('ivme')))
         ilk.pop(t, None); olc.pop(t, None); kayit.pop(t, None)
+        if not o.get('veri_yok'): vyok.pop(t, None)   # ölçülerek çıktı: geri gelirse yeni sayılır
     sira = {'guclu': 0, 'yeni': 1, 'baz': 2}
     liste.sort(key=lambda x: (sira[x['grup']], not x['rozet'], -(x['ivme'] or 0)))
-    if yazilir and evren and O and not kesinti: _durum_yaz(dict(tarih=str(bugun), liste=sorted(gir + korunan), ilk=ilk, olc=olc, kayit=kayit))
+    if yazilir and evren and O and not kesinti: _durum_yaz(dict(tarih=str(bugun), liste=sorted(gir + korunan), ilk=ilk, olc=olc, kayit=kayit, veri_yok=vyok))
     else: print('radar durumu yazılmadı: ' + ('hiçbir hisse ölçülemedi' if kesinti else 'evren boş' if not evren else 'ölçülecek hisse yok' if not O else 'dosya okunamıyor'))
-    print(f'büyüme radarı: evren {len(evren)}, ön eleme {len(aday)}, listede {len(liste)} (yeni {sum(x["durum"]=="yeni" for x in liste)}), çıkan {len(cikan)}, ölçülemeyen {len(olculemedi)}')
+    print(f'büyüme radarı: evren {len(evren)}, ön eleme {len(aday)}, listede {len(liste)} (yeni {sum(x["durum"]=="yeni" for x in liste)}), çıkan {len(cikan)} (veri yok {sum(x["tip"]=="veri_yok" for x in cikan)}), ölçülemeyen {len(olculemedi)}')
     return dict(tarih=str(bugun), evren=len(evren), liste=liste, cikan=cikan, olculemedi=olculemedi, kesinti=kesinti, gruplar={k: dict(tr=a, en=b) for k, (a, b) in GRUP_AD.items()}, sinama=SINAMA,
                 kapsam=dict(tr=f'Kapsam: uygulamanın ABD temel veri evreni ({len(evren)} hisse, SEC 10-Q/10-K bildirimi olanlar; yabancı/IFRS şirketler ve yazılım şirketleri dışarıda). Değerler ilk bildirilen rakamlardır.',
                             en=f'Coverage: the app\'s US fundamentals universe ({len(evren)} stocks with SEC 10-Q/10-K filings; foreign/IFRS filers and software companies excluded). Values are as first reported.'))
