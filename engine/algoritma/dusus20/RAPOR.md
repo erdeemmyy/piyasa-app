@@ -132,8 +132,9 @@ risk21i bizim hesap500 ile çalıştı ("100 ledger checks passed"), rakamlar ay
 | Takvimsiz 20-126 | 0,528 | 0,531 |
 | Takvimsiz 20-252 | 0,588 | 0,597 |
 | Takvimsiz 60-252 | 0,608 | 0,627 |
-| Yalnız olay başlangıçları, yıl içi / takvimsiz 20-252 | 0,475 / 0,556 | 0,515 / 0,579 |
-Yorum: uyum, çiftler arası uzaklıkla artıyor. Tahmin aylar arası rejimi (sakin dönem / gergin dönem) ayırıyor, ama birkaç hafta içindeki iki günü ayıramıyor (20-63 seansta ≤0,5). Takvim yılı eşlemesi çoğunlukla yakın çiftleri seçtiği için düşük çıkıyor; ocak sınırı kaydırılınca yükselmesi de bundan. 10 yılda yalnız 49 olay başlangıcı var (2022'de 119 olay günü, 9 başlangıç); yıl bazlı uyumlar küçük örneklem.
+| Yalnız olay başlangıçları, yıl içi (8169 çift) / takvimsiz 20-252 (17576) | 0,4625 / 0,552 | 0,5063 / 0,576 |
+Olay başlangıcı = tam 2013-25 seride 0→1 geçişi, sonra 2016-25'e kesilmiş (tek maske; ilk sürüm kesilmiş dizide 2016-01-04 ve 2022-01-03'ü yanlışlıkla başlangıç sayıyordu, denetim 8087477264). 10 yılda 47 başlangıç (2022'de 119 olay günü, 8 başlangıç); yıl bazlı uyumlar küçük örneklem.
+Yorum: uyum, çiftler arası uzaklıkla artıyor. Tahmin aylar arası rejimi (sakin / gergin dönem) ayırıyor, birkaç hafta içindeki iki günü ayıramıyor (20-63 seansta ≤0,5). Ama takvim etkisi yalnız uzaklıkla açıklanmıyor: denetçinin sınamasında 20-180 seans uzaklık dağılımı ocak sınırına sabitlendiğinde bile sınırı ocaktan hazirana kaydırmak VIX uyumunu 0,457'den 0,592'ye çıkarıyor. Yani hangi olay kümelerinin aynı bloğa düştüğü de sonucu belirliyor.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
