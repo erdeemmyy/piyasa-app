@@ -59,3 +59,7 @@ print("rank ortalama sürtünme: sabit", round(R["rank"].sabit.mean(), 4), "oran
 az = R["vote"].emir < R["rank"].emir; yuk = R["vote"].net > R["rank"].net; sig = R["vote"].dus > R["rank"].dus
 print(f"çoğunluk vs sıra: daha az emir {az.sum()}/20, daha yüksek son {yuk.sum()}/20, daha sığ düşüş {sig.sum()}/20, üçü birden {(az & yuk & sig).sum()}/20")
 print("medyan net son / düşüş:", {k: (round(np.median(v.net), 3), round(np.median(v.dus), 2)) for k, v in R.items()})
+ek = (R["rank"].bedava - R["rank"].net) - (R["hold"].bedava - R["hold"].net)
+acik = R["hold"].net - R["rank"].net
+print(f"SPY sürtünmesi ort. {(R['hold'].bedava - R['hold'].net).mean():.4f} $, ek sürtünme ort. {ek.mean():.4f} $, "
+      f"ort. net açık {acik.mean():.4f} $, ek sürtünme payı {ek.mean() / acik.mean():.4f}")

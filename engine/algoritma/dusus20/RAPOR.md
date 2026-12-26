@@ -179,7 +179,7 @@ risk21o bizim hesap500 ile çalıştı ("60 external checks passed"), rakamlar a
 | Yalnız 1,50 $ | 0/20 | −521,89 $ |
 | Yalnız %0,1 | 0/20 | −465,20 $ |
 | İkisi (net) | 0/20 | −541,66 $ |
-- Sürtünme ortalaması (iki ekleme sırası): sabit 78,01 $, oransal 24,00 $, toplam 102,01 $. Yani net açığın ~%18'i maliyetten, ~%82'si zamanlamadan (nakitte kalınan yükseliş).
+- Sürtünme ortalaması (iki ekleme sırası): sabit 78,01 $, oransal 24,00 $, toplam 102,01 $. SPY'ın kendi sürtünmesi 12,01 $ düşülünce ek maliyet 90,00 $; aynı 20 başlangıçta ortalama net açık 497,39 $ → ek maliyet payı %18,1. Kalan %81,9 masrafsız performans farkıdır (daha düşük hisse ağırlığı, kaçan yükselişler ve kaçınılan düşüşler birlikte; ayrıştırılmadı). (Denetim 8101217895: ilk sürüm ortalama sürtünmeyi medyan açıkla bölüp kalanı zamanlamaya bağlıyordu.)
 - Çoğunluk kuralı (son 20 seansın ≥11'i): masrafsızda bile SPY'ı 0/20 geçiyor (medyan −373,60 $); sıra kuralına göre daha az emir 20/20, daha yüksek son 13/20, daha sığ düşüş 6/20, üçü birden 6/20. Medyan net son / düşüş: SPY 2101,29 / −%33,72, sıra 1577,02 / −%26,55, çoğunluk 1645,55 / −%33,38. Hepsi risk21o ile aynı.
 
 ## Dosyalar
