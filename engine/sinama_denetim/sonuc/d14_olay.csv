@@ -7,14 +7,14 @@ dilim,hisse,sinyal,10g_n,10g_fark,10g_t,60g_n,60g_fark,60g_t,trend_n,trend_fark,
 "onarılmış, eleme yok",529,"EMA9 geri çekilme, trendde (Luk tarzı)",3547,0.13,0.49,3547,1.15,1.8,3548,1.41,1.69
 "onarılmış, eleme yok",529,20g kırılım (hacimsiz de),4815,-0.36,-2.4,4815,-0.38,-1.07,4821,-0.56,-2.34
 "onarılmış, eleme yok",529,52 hafta zirvesi kırılımı,1123,0.07,0.13,1123,0.67,0.82,1130,-0.22,-0.31
-o gün bilinenle,492,CANLI kurulum (tümü),18012,-0.23,-1.73,18012,-0.75,-2.36,18035,-0.48,-1.98
-o gün bilinenle,492,"CANLI, günün en hacimli 3ü",8624,-0.36,-1.52,8624,-0.77,-1.86,8644,-0.6,-1.45
-o gün bilinenle,492,Rastgele gün/hisse (negatif kontrol),7496,-0.04,-0.32,7496,0.3,0.93,7505,0.19,1.0
-o gün bilinenle,492,"Momentum 12-1 ay, üst %10",27303,-0.11,-0.48,27303,-0.44,-0.67,27308,0.39,0.43
-o gün bilinenle,492,"RSI2<10, 200g üstü",5576,0.13,0.72,5576,0.05,0.16,5575,0.38,1.74
-o gün bilinenle,492,"EMA9 geri çekilme, trendde (Luk tarzı)",3430,0.1,0.37,3430,0.8,1.43,3431,0.83,1.14
-o gün bilinenle,492,20g kırılım (hacimsiz de),4698,-0.26,-1.84,4698,-0.28,-0.85,4704,-0.32,-1.42
-o gün bilinenle,492,52 hafta zirvesi kırılımı,1093,0.15,0.31,1093,0.77,1.07,1099,0.07,0.12
+o gün bilinenle,490,CANLI kurulum (tümü),18012,-0.23,-1.73,18012,-0.75,-2.36,18035,-0.48,-1.98
+o gün bilinenle,490,"CANLI, günün en hacimli 3ü",8624,-0.36,-1.51,8624,-0.77,-1.86,8644,-0.6,-1.45
+o gün bilinenle,490,Rastgele gün/hisse (negatif kontrol),7496,-0.04,-0.32,7496,0.3,0.93,7505,0.19,0.99
+o gün bilinenle,490,"Momentum 12-1 ay, üst %10",27302,-0.11,-0.48,27302,-0.44,-0.67,27307,0.39,0.43
+o gün bilinenle,490,"RSI2<10, 200g üstü",5576,0.13,0.72,5576,0.05,0.16,5575,0.38,1.74
+o gün bilinenle,490,"EMA9 geri çekilme, trendde (Luk tarzı)",3428,0.09,0.35,3428,0.81,1.45,3429,0.84,1.15
+o gün bilinenle,490,20g kırılım (hacimsiz de),4698,-0.26,-1.84,4698,-0.28,-0.85,4704,-0.33,-1.43
+o gün bilinenle,490,52 hafta zirvesi kırılımı,1092,0.17,0.35,1092,0.78,1.1,1098,0.1,0.16
 "o gün bilinenle, ≥100M$",175,CANLI kurulum (tümü),2711,0.16,0.43,2711,-1.09,-1.65,2717,-0.74,-1.79
 "o gün bilinenle, ≥100M$",175,"CANLI, günün en hacimli 3ü",2403,0.29,0.69,2403,-0.75,-0.98,2409,-0.6,-1.2
 "o gün bilinenle, ≥100M$",175,Rastgele gün/hisse (negatif kontrol),1160,0.18,0.51,1160,0.32,0.49,1159,0.1,0.27

@@ -1,6 +1,6 @@
 # Sınama düzeninin bağımsız denetimi
 
-22 Aralık 2026, düzeltilmiş sürüm 26 Aralık 2026. Yalnız rapor: hiçbir kural, uygulama kodu ya da yayın değişmedi.
+22 Aralık 2026, ikinci düzeltme 26 Aralık 2026. Yalnız rapor: hiçbir kural, uygulama kodu ya da yayın değişmedi.
 
 ## Bu sürümde ne düzeldi
 
@@ -8,6 +8,11 @@ ChatGPT iki yüksek önemde hata buldu, ikisi de doğruydu:
 
 1. **20/40 ölçümünde kilit hatası.** Portföyün hiç almadığı bir hisse, aynı hissenin sonraki sinyalini engelliyordu. Düzeltildi, örnek testi eklendi (`test_kilit.py`).
 2. **Kullanılmamış hisselerde ileriye bakan temizlik.** İleride sıçrayacak hisseler geçmişten de siliniyordu. Artık hiçbiri geçmişten silinmiyor.
+
+İkinci turda iki hata daha bulundu, ikisi de doğruydu:
+
+3. **İlk sıçrama tarihi üç hissede yanlıştı** (SPCB, DFSC, OMSW). Düzeltildi; getiri rakamları değişmedi, yalnız bir düşüş rakamı −57,8 yerine −57,9 oldu.
+4. **Güç ölçümündeki gruplar gelecekteki fiyatları da kullanıyordu.** Gruplar artık çeyrek başlamadan, yalnız geçmiş fiyatla kuruluyor. 2 aylıktaki %0 aynı kaldı; 2 haftalıkta +0,10R'yi geçirme oranı %32'den **%0**'a indi. İki hata için de test eklendi (`test_ileri.py`).
 
 Uyarıları üzerine kümelenmiş sinyali ve üç tarama gününü de ölçtüm. **Ana sonuç değişmedi, ama bazı rakamlar değişti:**
 
@@ -40,7 +45,7 @@ Yıllık %. Maliyet %0,2, alım ertesi açılış. Kural 3 günde bir tarandığ
 | Bizim liste | 19,7 / 8,8 / 10,3 → **12,9** | −50,5 | 6,5 / 3,3 / 2,9 → **4,2** | −43,1 | 21,4 / −39,7 |
 | O günkü S&P 500 üyeleri | 10,8 / 11,7 / 7,7 → **10,1** | −42,0 | 0,4 / 2,7 / 0,9 → **1,3** | −38,4 | 12,8 / −46,2 |
 | Kullanılmamış hisseler, eleme yok | −3,2 / −9,2 / −6,7 → **−6,4** | −83,5 | −5,7 / −7,2 / −5,7 → **−6,2** | −75,8 | −0,7 / −66,4 |
-| Aynısı, o gün bilinenle elenmiş | 0,2 / −3,2 / −4,0 → **−2,3** | −81,9 | −5,2 / −6,2 / −4,9 → **−5,4** | −70,0 | 2,0 / −57,8 |
+| Aynısı, o gün bilinenle elenmiş | 0,2 / −3,2 / −4,0 → **−2,3** | −81,9 | −5,2 / −6,2 / −4,9 → **−5,4** | −70,0 | 2,0 / −57,9 |
 | Aynısı, yalnız sakin olanlar (ATR < %5) | 4,9 / −0,5 / −4,7 → **−0,1** | −67,3 | 1,2 / −4,1 / −1,8 → **−1,6** | −55,3 | 3,8 / −42,0 |
 | SPY al-tut | | | | | 13,6 / −33,7 |
 
@@ -76,14 +81,15 @@ Kurulumların %30'una bilerek gerçek bir üstünlük ekledim ve Sınama 43'ün 
 
 | Eklenen gerçek üstünlük (R = riske edilen tutar) | 2 aylıkta geçme: dağınık / kümelenmiş | 2 haftalıkta geçme: dağınık / kümelenmiş | Aynı gün eşleştirmeli ölçü, kümelenmiş: 2 aylık / 2 haftalık |
 |---|---|---|---|
-| 0 (yanlış alarm) | %0 / %0 | %0 / %0 | %2 / %0 |
-| +0,05R | %0 / %0 | %0-2 / %0 | %33 / %82 |
-| +0,10R | %0-2 / %0 | %68-73 / %32 | %68 / %100 |
-| +0,20R | %7-12 / **%0** | %100 / %100 | %100 / %100 |
-| +0,40R | %62-65 / **%17** | %97-100 / %100 | %100 / %100 |
+| 0 (yanlış alarm) | %0 / %0 | %0 / %0 | %0 / %0 |
+| +0,05R | %0 / %0 | %0-2 / %0 | %5 / %43 |
+| +0,10R | %0-2 / %0 | %68-73 / **%0** | %33 / %100 |
+| +0,20R | %7-12 / **%0** | %100 / %98 | %100 / %100 |
+| +0,40R | %62-65 / **%3** | %97-100 / %100 | %100 / %100 |
 
+- Gruplar her çeyrek başında, yalnız önceki 104 haftanın fiyatıyla kuruldu ve çeyrek boyunca sabit tutuldu. En az 52 hafta geçmişi olmayan yeni hisseler gruba giremediği için bu ölçüm adaya karşı biraz sert olabilir; gerçek güç iki sütunun arasında bir yerde.
 - ChatGPT'nin uyarısı doğruydu: ilk ölçümüm düzeni olduğundan güçlü gösteriyordu. Eşleştirmeli ölçü de biraz zayıflıyor, ama hâlâ açıkça daha iyi görüyor.
-- Hiç üstünlüğü olmayan bir işaret bile hacim sırasını bozduğu için tabandan 4,5 ile 5,4 puan kötü çıkıyor (2 aylıkta kümelenmiş işarette 7,7 puan). Aday yarışa geriden başlıyor.
+- Hiç üstünlüğü olmayan bir işaret bile hacim sırasını bozduğu için tabandan 4,5 ile 5,4 puan kötü çıkıyor (kümelenmiş işarette 2 aylıkta 12,7, 2 haftalıkta 8,4 puan). Aday yarışa geriden başlıyor.
 - 2 aylık liste 3 günde bir tek hisse aldığı için şans payı büyük: kurulumların rastgele %3'ünü silmek yıllık getiriyi 20,6 ile 34,6 arasında oynatıyor.
 - Bizim hacim sıralaması, rastgele sıraya karşı t 1,38 alıyor. **Adaylardan istediğimiz 1,64'ü kendi kuralımız geçemiyor.**
 
@@ -216,5 +222,5 @@ Genel Müdür'ün ilk okumasına düzeltme: sektör tavanı tümden eksik değil
 - Hızlı araştırma hesabı kullandım (ondalıklı sayı yerine hızlı sayı türü); resmi Decimal hesapla farkı yok denecek kadar az (en çok 4×10⁻¹⁴).
 - Yöntemler standart tarifle ve ortak stopla ölçüldü, sahiplerinin tam kuralı değil. 20/40 tablosundaki canlı kural satırları tek başlangıç günüyle.
 - Çok sayıda karşılaştırma var; tek tek t 2 civarı sonuçlar kesin kanıt sayılmamalı.
-- ChatGPT bulguları: GitHub issue #28. Bu düzeltilmiş sürümü henüz incelemedi.
+- ChatGPT bulguları: GitHub issue #28. İkinci düzeltmeyi henüz incelemedi.
 - Kodlar: `engine/sinama_denetim/`, dal `claude/project-thread-o7uqxh`.

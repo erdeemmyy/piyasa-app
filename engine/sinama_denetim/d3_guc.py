@@ -11,14 +11,23 @@ def calis(Y,L,OKm,key='hk'):
 ay=H0.gun.dt.to_period('M').astype('int64').to_numpy()
 def pla(f,r):
     df=pd.DataFrame(dict(a=ay,u=r.random(len(f)))); k=pd.Series(f).groupby(ay).transform('sum').to_numpy(); return (df.groupby('a').u.rank().to_numpy()<=k)
-_C=None
+_G={}
+def gecmis_kor(KP,g,q0,hafta=104,az=52):
+    """Yalnız q0'dan ÖNCEKİ kapanışlarla haftalık getiri korelasyonu; en az `az` hafta geçmişi olmayan hisse gruba giremez."""
+    n=int(np.searchsorted(g.to_numpy(),np.datetime64(q0))); X=KP[:n][::-1][::5][:hafta+1][::-1]
+    if len(X)<az+1: return np.array([],int),None
+    with np.errstate(all='ignore'): R=X[1:]/X[:-1]-1
+    si=np.flatnonzero(np.isfinite(R).sum(0)>=az); R=R[:,si]; R=np.nan_to_num(R-np.nanmean(R,axis=0)); s=np.sqrt((R**2).sum(0)); s[s==0]=np.inf; R=R/s; return si,R.T@R
+def grup(KP,g,q0,r):
+    """Çeyrek başında sabitlenen grup: rastgele lider + geçmişte ona en çok benzeyen hisseler (geçmişi olanların %30'u)."""
+    if q0 not in _G: _G[q0]=gecmis_kor(KP,g,q0)
+    si,C=_G[q0]
+    if len(si)<10: return np.array([],int)
+    return si[np.argsort(-C[r.integers(len(si))],kind='stable')[:int(round(.30*len(si)))]]
 def kume(r):
-    """Kümelenmiş işaret: her çeyrekte rastgele bir lider hisse; kurulumların, haftalık getirisi lidere en çok benzeyen %30'u işaretli (sektör/tema gibi birlikte hareket eden grup)."""
-    W=pd.DataFrame(d.E.KP,index=d.E.g,columns=d.E.T).iloc[::5].pct_change(fill_method=None); global _C
-    if _C is None: _C=W.corr(min_periods=100).fillna(0).to_numpy()
-    c=H0.gun.dt.to_period('Q').astype('int64').to_numpy(); si=H0.t.map(d.E.ti).to_numpy(); f=np.zeros(len(H0),bool)
-    for q in np.unique(c):
-        m=np.flatnonzero(c==q); b=_C[r.choice(si[m])][si[m]]; f[m]=pd.Series(b).rank(method='first',pct=True).to_numpy()>.70
+    """Kümelenmiş işaret: çeyrek başlamadan, yalnız geçmiş fiyatla kurulan grup; o çeyrekte gruptaki hisselerin bütün kurulumları işaretli."""
+    c=H0.gun.dt.to_period('Q'); si=H0.t.map(d.E.ti).to_numpy(); f=np.zeros(len(H0),bool); cv=c.astype('int64').to_numpy()
+    for q in sorted(c.unique()): m=np.flatnonzero(cv==q.ordinal); f[m]=np.isin(si[m],grup(d.E.KP,d.E.g,q.start_time,r))
     return f
 def bir(a):
     L,bic,dl,s=a; r=np.random.default_rng(9000+s); f=kume(r) if KUME else r.random(len(H0))<.30; ok=d.OK[L].copy(); fl=pd.Series(f,index=H0.rid).reindex(ok.index).to_numpy()
