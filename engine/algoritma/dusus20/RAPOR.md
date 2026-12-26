@@ -182,5 +182,11 @@ risk21o bizim hesap500 ile çalıştı ("60 external checks passed"), rakamlar a
 - Sürtünme ortalaması (iki ekleme sırası): sabit 78,01 $, oransal 24,00 $, toplam 102,01 $. SPY'ın kendi sürtünmesi 12,01 $ düşülünce ek maliyet 90,00 $; aynı 20 başlangıçta ortalama net açık 497,39 $ → ek maliyet payı %18,1. Kalan %81,9 masrafsız performans farkıdır (daha düşük hisse ağırlığı, kaçan yükselişler ve kaçınılan düşüşler birlikte; ayrıştırılmadı). (Denetim 8101217895: ilk sürüm ortalama sürtünmeyi medyan açıkla bölüp kalanı zamanlamaya bağlıyordu.)
 - Çoğunluk kuralı (son 20 seansın ≥11'i): masrafsızda bile SPY'ı 0/20 geçiyor (medyan −373,60 $); sıra kuralına göre daha az emir 20/20, daha yüksek son 13/20, daha sığ düşüş 6/20, üçü birden 6/20. Medyan net son / düşüş: SPY 2101,29 / −%33,72, sıra 1577,02 / −%26,55, çoğunluk 1645,55 / −%33,38. Hepsi risk21o ile aynı.
 
+### risk21p kaçan yükseliş / önlenen kayıp (ed9e182, yorum 8102751289) bağımsız tekrarı
+risk21p bizim hesap500 ile çalıştı ("60 external checks passed"), rakamlar aynen. `denetim/ayristirma_kontrol.py` ayrı kod: dönemler döngüyle hedef değişene kadar birleştiriliyor, ayrıştırma vektör çarpımı yerine adım adım ikame (ileri ve geri), masrafsız kesirli pay.
+- 20 başlangıç ortalaması: kaçan yükseliş 505,816 $, önlenen kayıp 98,428 $; net açık 497,391 = 505,816 − 98,428 + yuvarlama 0,004 + ek sürtünme 89,9995. Aynı.
+- 20 seanslık düşüş sonrası başlayan dönemler: kaçan 463,557 (%91,6), önlenen 75,101; yarım gün 8180 / 9480 (%86,3); iki sırada da çoğunluk 20/20. Aynı. Bu dönemler örtüşen ızgaralardan geliyor, bağımsız olay sayısı değil.
+- Düşüşte kesme iptali: sıraya karşı son 19/20, düşüş 0/20, birlikte 0/20; medyan son 1934,49 $. SPY'a karşı birlikte 1/20 (aynı). Not: SPY'a karşı düşüş sayısı (risk21p 7/20, bizde 5/20) eşitlik gürültüsü: 20 başlangıcın 17'sinde iptal kuralının düşüşü SPY'ınkiyle aynı (|fark| < 1e-6 puan, ikisi de 2020 çöküşünü tam yatırımda geçiriyor); kesin olarak daha sığ olan 3/20.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
