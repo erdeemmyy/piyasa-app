@@ -34,6 +34,7 @@ Olay ölçüsü (portföy değil, rapor): sahte kırılım oranı = AL'dan sonra
 gibi aday havuzundan (asıl + o adayın kopyaları) aynı paydaki rastgele seçimdir.
 Aday sayısı: 46 (52: 18, 53: 11 → bu seride toplam 75; çoklu deneme payı raporda yazılır). U2 yalnız U0'da en az bir başlangıç gününde 'geçti' olan adaylarla
 koşulur (formasyon_program.py U2 0 --u0-gecen), süre sınırı yüzünden; bu seçim raporda yazılır.
+DEĞİŞİKLİK 26 Ara (U0 sonucu görüldükten sonra, issue #28): U2 seçimi temel değil üç şartla birleşik karara göre; geçen yoksa U2 koşulmaz.
 Çıktı: sonuc_formasyon_program_<evren>[_f..].json."""
 import os, sys, json, concurrent.futures as cf, warnings; warnings.filterwarnings('ignore')
 import numpy as np, pandas as pd
@@ -59,7 +60,7 @@ ADAY['F1 formasyondan yalnız düşen kama · 2h'] = ('2h', 'suzgec_tut', 'f_kam
 ADAY['F2 formasyondan yalnız üçgenler · 2h'] = ('2h', 'suzgec_tut', 'f_ucgen')
 KTUR = {ad: v[2][2:] for ad, v in ADAY.items() if v[2][2:] in KOPYA}
 BAY = sorted({p for _, _, p in ADAY.values()})
-SECIM = {}                      # U2'de koşulacak aday adları (boş = hepsi)
+SECIM = set()                   # U2'de koşulacak aday adları (boş = hepsi)
 
 
 def _adx(H_, L_, C_, n=14):
@@ -214,14 +215,18 @@ def yaz_json(out, yol):
                    yol.replace('sonuc_esle_aday_', 'sonuc_formasyon_program_').replace('sonuc_saglam_kapanis_', 'sonuc_formasyon_program_'))
 
 
-def u0_gecen():
-    """U0 sonuçlarında en az bir başlangıç gününde 'geçti' olan adaylar (U2 seçimi)."""
+def u0_gecen(yol=HERE):
+    """U2 seçimi: U0'da en az bir başlangıç gününde üç şartla birleşik kararı 'geçti' olan adaylar (küme).
+    Değişiklik 26 Ara (issue #28, yorum 8079975559): ön kayıttaki temel 'geçti' yerine birleşik karar; karar kayıtlı sonuçlardan
+    ozet_yeniden.birlesik_karar ile yeniden hesaplanır (özetteki eski alanlara güvenilmez)."""
+    import ozet_yeniden as OY
     s = set()
     for f in ('', '_f0', '_f1', '_f2'):
-        p = os.path.join(HERE, f'sonuc_formasyon_program_U0{f}.json')
+        p = os.path.join(yol, f'sonuc_formasyon_program_U0{f}.json')
         if not os.path.exists(p): continue
-        for k, v in json.load(open(p)).get('ozet', {}).items():
-            if any(v.get(z) == 'geçti' for z in ('faz0', 'faz1', 'faz2')): s.add(k.split(' · ', 1)[1])
+        for fz, so in json.load(open(p, encoding='utf-8')).get('sonuc', {}).items():
+            for k, o in so.items():
+                if isinstance(o, dict) and ' · ' in k and OY.birlesik_karar(o.get('karar'), o.get('uc_sart')) == 'geçti': s.add(k.split(' · ', 1)[1])
     return s
 
 

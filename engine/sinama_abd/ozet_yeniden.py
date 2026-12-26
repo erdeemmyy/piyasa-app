@@ -19,7 +19,9 @@ def yeniden(d):
     for fz, so in d.get('sonuc', {}).items():
         for k, o in so.items():
             if 'taban' in k.split(' · ')[-1] or not isinstance(o, dict) or 'karar' not in o and 'hata' not in o: continue
-            v = oz.setdefault(k, {}); v[fz] = o.get('karar', 'hata'); v[f'{fz}_uc_sartla'] = birlesik_karar(o.get('karar', 'hata'), o.get('uc_sart'))
+            bk = birlesik_karar(o.get('karar', 'hata'), o.get('uc_sart'))
+            if 'karar' in o: o['karar_uc_sartla'] = bk          # ayrıntıdaki alan da aynı kuralla (issue #28, yorum 8079975559)
+            v = oz.setdefault(k, {}); v[fz] = o.get('karar', 'hata'); v[f'{fz}_uc_sartla'] = bk
     fl = sorted(d.get('sonuc', {}))
     for v in oz.values():
         tam = fl == ['faz0', 'faz1', 'faz2']

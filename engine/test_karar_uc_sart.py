@@ -48,3 +48,35 @@ def test_temel_gecmedi_aynen():
     for f in _fonk():
         assert f('sınırda', _uc(T, T, T)) == 'sınırda'
         assert f('geçmedi', _uc(T, T, T)) == 'geçmedi'
+
+
+def _sonuc(karar, uc, kayitli):
+    return dict(sonuc=dict(faz0={'2a · X · 2a': dict(karar=karar, uc_sart=uc, karar_uc_sartla=kayitli), '2a · taban': {}}))
+
+
+def test_ozet_ve_ayrinti_esit():
+    d = OY.yeniden(_sonuc('geçti', _uc(T, F, T), 'geçti'))          # eski hatalı ayrıntı alanı
+    o = d['sonuc']['faz0']['2a · X · 2a']
+    assert o['karar_uc_sartla'] == 'geçmedi (üç şart)' == d['ozet']['2a · X · 2a']['faz0_uc_sartla']
+    assert d['ozet']['2a · X · 2a']['faz0'] == 'geçti'
+
+
+def _u0_dosya(tmp, karar, uc):
+    import json
+    p = tmp / 'sonuc_formasyon_program_U0_f0.json'
+    p.write_text(json.dumps(_sonuc(karar, uc, None)), encoding='utf-8')
+
+
+def test_u0_gecen_bos_ve_tek(tmp_path):
+    try:
+        import formasyon_program as FP
+    except Exception:
+        return
+    assert isinstance(FP.SECIM, set)
+    _u0_dosya(tmp_path, 'geçti', _uc(T, F, T))
+    s = FP.u0_gecen(str(tmp_path)); assert s == set()
+    FP.SECIM.clear(); FP.SECIM.update(s); assert FP.aday_tanim() == FP.ADAY     # boş seçim = hepsi (U2 sarmalayıcısı boşta koşmaz)
+    _u0_dosya(tmp_path, 'geçti', _uc(T, T, T))
+    s = FP.u0_gecen(str(tmp_path)); assert s == {'X · 2a'}
+    FP.SECIM.clear(); FP.SECIM.update(s); assert set(FP.aday_tanim()) <= {'X · 2a'}
+    FP.SECIM.clear()

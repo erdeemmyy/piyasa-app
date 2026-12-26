@@ -1,3 +1,0 @@
-formasyon_program_u2_f0.py
-formasyon_program_u2_f1.py
-formasyon_program_u2_f2.py
