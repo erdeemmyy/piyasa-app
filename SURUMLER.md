@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 269 · Yalnız Ok (26 Ara 2026, yalnız motor)
+- Detaylı grafikte trend çizgisi teması artık yazısız ok; son mumdaki "Çizgi teması" yazısı sağ kenarda kesiliyordu (Teknik analiz 60d957e).
+
 ## 268 · Sabit Sürüm (26 Ara 2026, yalnız iş akışı)
 - Fiyat iş akışları (fiyat, fiyat-seans, fiyat-gece, fiyat-bist) paketleri engine/requirements.txt ile aynı sabit sürümlerle kuruyor: yfinance 1.9.0, pandas 3.1.2, requests 2.34.2 (Güvenlik bulgusu).
 
