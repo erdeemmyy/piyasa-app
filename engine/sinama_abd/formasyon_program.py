@@ -35,6 +35,8 @@ gibi aday havuzundan (asıl + o adayın kopyaları) aynı paydaki rastgele seçi
 Aday sayısı: 46 (52: 18, 53: 11 → bu seride toplam 75; çoklu deneme payı raporda yazılır). U2 yalnız U0'da en az bir başlangıç gününde 'geçti' olan adaylarla
 koşulur (formasyon_program.py U2 0 --u0-gecen), süre sınırı yüzünden; bu seçim raporda yazılır.
 DEĞİŞİKLİK 26 Ara (U0 sonucu görüldükten sonra, issue #28): U2 seçimi temel değil üç şartla birleşik karara göre; geçen yoksa U2 koşulmaz.
+BİLGİ KOŞUSU 26 Ara (Genel Müdür isteği, karar kuralı değişmez): U2'de 'T3 %3 teyit · 2a' ve 'G5 ADX ≥ 25 · 2a' üç günde koşulur
+(formasyon_program_u2bilgi_f*.py); ikisi de U0'da üç şartla geçmedi, raporda bu etiketle yazılır.
 Çıktı: sonuc_formasyon_program_<evren>[_f..].json."""
 import os, sys, json, concurrent.futures as cf, warnings; warnings.filterwarnings('ignore')
 import numpy as np, pandas as pd
@@ -147,6 +149,8 @@ def hazirla(u, faz, H, D, *a):
         if 'h2p' in K: K['h2p'] = K.t2 / K.entry - 1
         K = K[(K.t1 > K.entry) & (K.stop < K.entry)].copy(); K['dur'] = K.gun.map(dur); K['tp'] = K.gun.map(tpi)
         K = K[K.dur.notna() & K.tp.notna()].drop(columns=['gun_y', 'entry_y', 'stop_y'])
+    gerek = {KTUR[ad] for ad in aday_tanim() if ad in KTUR}          # yalnız koşulacak adayların kopyaları (U2 süre sınırı)
+    if len(K): K = K[K.ktur.isin(gerek)]
     H['kopya'] = False; H['ktur'] = None
     if len(K): K['kopya'] = True
     form = H.kaynak.str.endswith('formasyon')

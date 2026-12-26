@@ -22,6 +22,10 @@ def yeniden(d):
             bk = birlesik_karar(o.get('karar', 'hata'), o.get('uc_sart'))
             if 'karar' in o: o['karar_uc_sartla'] = bk          # ayrıntıdaki alan da aynı kuralla (issue #28, yorum 8079975559)
             v = oz.setdefault(k, {}); v[fz] = o.get('karar', 'hata'); v[f'{fz}_uc_sartla'] = bk
+            uc = o.get('uc_sart') if isinstance(o.get('uc_sart'), dict) else {}
+            for sk, ad in (('s1_maliyet2x', 's1_maliyet2x'), ('s2_45gun', 's2_45gun'), ('s3_kopya', 's3_kopya')):
+                x = uc.get(sk) if isinstance(uc.get(sk), dict) else {}
+                v[f'{fz}_{ad}'] = x.get('gecti')          # üç şart ayrı sütun (True/False/None)
     fl = sorted(d.get('sonuc', {}))
     for v in oz.values():
         tam = fl == ['faz0', 'faz1', 'faz2']

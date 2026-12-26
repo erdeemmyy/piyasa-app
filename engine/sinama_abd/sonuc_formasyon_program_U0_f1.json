@@ -5450,276 +5450,414 @@
   "2h · T1 iki kapanış teyidi · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · T1 iki kapanış teyidi · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · T2 %1 teyit (3 gün) · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · T2 %1 teyit (3 gün) · 2a": {
    "faz1": "sınırda",
    "faz1_uc_sartla": "sınırda",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · T3 %3 teyit (3 gün) · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · T3 %3 teyit (3 gün) · 2a": {
    "faz1": "sınırda",
    "faz1_uc_sartla": "sınırda",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · T4 üç gün tutunma · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · T4 üç gün tutunma · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · P1 kırılım mumu dibinde stop · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · P1 kırılım mumu dibinde stop · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · P2 throwback girişi (10 gün) · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · P2 throwback girişi (10 gün) · 2a": {
    "faz1": "sınırda",
    "faz1_uc_sartla": "sınırda",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · P3 seviye − 0,25 ATR stop · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · P3 seviye − 0,25 ATR stop · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · D1 ertesi gün tepe üstü kapanış · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · D1 ertesi gün tepe üstü kapanış · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · D2 D1 + ertesi gün hacmi ≥ ort. · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · D2 D1 + ertesi gün hacmi ≥ ort. · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · E1 SMA20 uzaklığı ≤ 2 ATR · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · E1 SMA20 uzaklığı ≤ 2 ATR · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · E2 SMA50 uzaklığı ≤ 3 ATR · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · E2 SMA50 uzaklığı ≤ 3 ATR · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · E3 sektör başına en çok 1 · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · E3 sektör başına en çok 1 · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · E4 sektör başına en çok 2 · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · E4 sektör başına en çok 2 · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · E5 sektör içi göreli güç (126 g) · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · E5 sektör içi göreli güç (126 g) · 2a": {
    "faz1": "sınırda",
    "faz1_uc_sartla": "sınırda",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · E6 risk ≤ 2 ATR [kendi] · 2h": {
    "faz1": "sınırda",
    "faz1_uc_sartla": "sınırda",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · E6 risk ≤ 2 ATR [kendi] · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · E7 kırılım öncesi daralma [kendi] · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · E7 kırılım öncesi daralma [kendi] · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · G1 RSI ≥ 50 · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · G1 RSI ≥ 50 · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · G2 RSI ≤ 70 · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · G2 RSI ≤ 70 · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · G3 MACD > sinyal · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · G3 MACD > sinyal · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · G4 ADX ≥ 20 · 2h": {
    "faz1": "sınırda",
    "faz1_uc_sartla": "sınırda",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · G4 ADX ≥ 20 · 2a": {
    "faz1": "sınırda",
    "faz1_uc_sartla": "sınırda",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · G5 ADX ≥ 25 · 2h": {
    "faz1": "sınırda",
    "faz1_uc_sartla": "sınırda",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · G5 ADX ≥ 25 · 2a": {
    "faz1": "sınırda",
    "faz1_uc_sartla": "sınırda",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · G6 OBV 20 g eğimi artı · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2a · G6 OBV 20 g eğimi artı · 2a": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": true,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · F1 formasyondan yalnız düşen kama · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   },
   "2h · F2 formasyondan yalnız üçgenler · 2h": {
    "faz1": "geçmedi",
    "faz1_uc_sartla": "geçmedi",
+   "faz1_s1_maliyet2x": false,
+   "faz1_s2_45gun": false,
+   "faz1_s3_kopya": true,
    "uc_gunde_gecti": null,
    "uc_gunde_gecti_uc_sartla": null
   }
