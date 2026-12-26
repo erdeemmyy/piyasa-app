@@ -159,15 +159,26 @@ def degerlendir(k, df, CUT):
     k.update(durum=durum,giris=g,giris_t=gt,h1=h1,cikis=cikis,cikis_t=ct,R=R,anlik=anlik,son=son,son_t=son_t)
     return k
 
-VERI_YOK_GUN=5      # takvim günü: son değerlendirilen mumdan bu yana veri gelmiyorsa
+VERI_YOK_GUN=5      # takvim günü: son değerlendirilen mumdan bu yana 5 günden uzun veri gelmiyorsa
 VERI_YOK_NOT='hisse için {g} gündür fiyat gelmiyor (işlemden kalkmış ya da birleşmiş olabilir); kayıt son fiyattan kapatıldı'
 
 
+def cikis_R(k, fiyat):
+    """Elle çıkışta (veri kesildi / bozulma) R: degerlendir ile aynı kural, 1. hedefte yarı satış yalnız h1 VE h1sat iken
+    (2 aylık odaklı kural h1sat=False: yarı satış yok). risk = |giriş planı − stop|. (Düzeltme 26 Ara, issue #1 yorum 8088519205.)"""
+    L=k['side']=='LONG'; g=k['giris']; risk=abs(k['entry']-k['stop']) or 1e-9
+    yon=((fiyat-g) if L else (g-fiyat))/risk
+    ys=bool(k.get('h1')) and k.get('h1sat',True)
+    if not ys: return round(yon,2)
+    yarim=0.5*((k['t1']-g) if L else (g-k['t1']))/risk
+    return round(yarim+0.5*yon,2)
+
+
 def _veri_kesik(k, CUT):
-    """Son değerlendirilen mum (son_t, yoksa sinyal) CUT'tan VERI_YOK_GUN takvim gününden eski mi."""
+    """Son değerlendirilen mum (son_t, yoksa sinyal) CUT'tan VERI_YOK_GUN takvim gününden DAHA eski mi (5 gün: kapanmaz, 6 gün: kapanır)."""
     try:
         son=k.get('son_t') or k.get('sinyal')
-        return bool(son) and (dt.date.fromisoformat(str(CUT)[:10])-dt.date.fromisoformat(str(son)[:10])).days>=VERI_YOK_GUN
+        return bool(son) and (dt.date.fromisoformat(str(CUT)[:10])-dt.date.fromisoformat(str(son)[:10])).days>VERI_YOK_GUN
     except Exception:
         return False
 
@@ -178,9 +189,7 @@ def _veri_yok_kapat(k, CUT):
     g_=(dt.date.fromisoformat(str(CUT)[:10])-dt.date.fromisoformat(str(son)[:10])).days
     ned=VERI_YOK_NOT.format(g=g_)
     if k.get('giris') is not None and k.get('son') is not None:
-        L=k['side']=='LONG'; g=k['giris']; risk=abs(k['entry']-k['stop']) or 1e-9; yon=((k['son']-g) if L else (g-k['son']))/risk
-        yarim=0.5*abs(k['t1']-g)/risk if k.get('h1') else 0.0
-        k.update(cikis=k['son'],R=round(yarim+0.5*yon if k.get('h1') else yon,2),anlik=None)
+        k.update(cikis=k['son'],R=cikis_R(k,k['son']),anlik=None)
     else:
         k.update(giris=None,giris_t=None,h1=False,cikis=None,R=None,anlik=None)
     k.update(durum='bozuldu',neden=ned,cikis_t=CUT,veri_yok=True)
@@ -243,9 +252,7 @@ def guncelle(TR, D, CUT, RES=None):
                     elif s50 and k.get('ust50') and ((k['son']<s50) if L else (k['son']>s50)): ned='fiyat 50 günlük ortalamanın %s' % ('altına indi' if L else 'üstüne çıktı')
                     if ned:
                         if k.get('giris') is not None:
-                            g=k['giris']; risk=abs(k['entry']-k['stop']) or 1e-9; yon=((k['son']-g) if L else (g-k['son']))/risk
-                            yarim=0.5*abs(k['t1']-g)/risk if k.get('h1') else 0.0
-                            k.update(cikis=k['son'],R=round(yarim+0.5*yon if k.get('h1') else yon,2),anlik=None)
+                            k.update(cikis=k['son'],R=cikis_R(k,k['son']),anlik=None)
                         k.update(durum='bozuldu',neden=ned,cikis_t=CUT)
             except Exception as e: print('takip hatası',type(e).__name__)
         if k.get('durum') in BITTI and not k.get('kilit'): k['kilit']=True; k['bitti_t']=CUT
