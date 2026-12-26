@@ -18,7 +18,25 @@ pv = P.p_vix.to_numpy(); bay = np.zeros(len(pv), bool)
 for i in range(252, len(pv)):
     bay[i] = pv[i] >= np.quantile(pv[i - 252:i], 0.8)
 spy = d.SPY
-dus = pd.Series([spy.iloc[k] < spy.iloc[k - 20] for k in range(len(spy))], index=spy.index)
+
+
+def dusus_isareti(fiyat, n=20):
+    """Kapanış n seans önceki kapanışın altında mı. İlk n satır NaN (negatif indeksle sondan karşılaştırma yok).
+    Yalnız geçmişe bakar: t günündeki değer yalnız t ve t−n fiyatına bağlıdır."""
+    a = fiyat.to_numpy(dtype=float); o = np.full(len(a), np.nan)
+    for k in range(n, len(a)):
+        o[k] = float(a[k] < a[k - n])
+    return pd.Series(o, index=fiyat.index)
+
+
+dus = dusus_isareti(spy)
+# denetim: sondaki fiyatlar değişince geçmiş işaretler değişmemeli
+_boz = spy.copy(); _boz.iloc[-60:] *= 0.5
+_a, _b = dus.iloc[:-60], dusus_isareti(_boz).iloc[:-60]
+if not (_a.isna().equals(_b.isna()) and (_a.dropna() == _b.dropna()).all()):
+    raise RuntimeError("düşüş işareti geleceğe bakıyor")
+if dus.iloc[:20].notna().any() or dus.iloc[20:].isna().any():
+    raise RuntimeError("ilk 20 satır NaN olmalı")
 bay = pd.Series(bay, index=P.index)
 K = lambda v: v.quantize(D("0.01"), rounding=ROUND_HALF_EVEN)
 
@@ -45,8 +63,10 @@ T = []
 for j in range(20):
     Z = P.loc["2016":].iloc[j:]; fiyat = spy.loc[Z.index].to_numpy()[1:]; n = len(fiyat) - 1
     karar = Z.index[:n:20]
+    if dus.loc[Z.index].isna().any():
+        raise RuntimeError("karar günlerinde düşüş işareti eksik")
     w_rank = np.repeat(np.where(bay.loc[karar].to_numpy(), .5, 1.), 20)[:n]
-    w_veto = np.repeat(np.where(bay.loc[karar].to_numpy() & ~dus.loc[karar].to_numpy(), .5, 1.), 20)[:n]
+    w_veto = np.repeat(np.where(bay.loc[karar].to_numpy() & ~dus.loc[karar].to_numpy().astype(bool), .5, 1.), 20)[:n]
     w_hold = np.ones(n)
     # dönemler (döngüyle)
     donem = []; bas = 0

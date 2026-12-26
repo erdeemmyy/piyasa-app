@@ -42,6 +42,8 @@ Z = P.loc["2016":]
 zi = {t: k for k, t in enumerate(Z.index)}
 for ad in ("vix", "rv"):
     bayrak = (P["p_" + ad] >= 0.20).reindex(gun).fillna(False).to_numpy()
+    if min(a for a, b in hizli) < 5:
+        raise RuntimeError("tepe ilk 5 seans içinde: negatif dilim")
     erken = [bayrak[a - 5:a].any() for a, b in hizli]
     gec = [(not bayrak[a - 5:a].any()) and bayrak[a:b - 1].any() for a, b in hizli]   # tepe … teyitten 2 gün önce (işlem teyitten önce yapılabilsin)
     # plasebo: Z içinde kapsama dizisi

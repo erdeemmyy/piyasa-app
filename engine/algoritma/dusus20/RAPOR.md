@@ -188,5 +188,7 @@ risk21p bizim hesap500 ile çalıştı ("60 external checks passed"), rakamlar a
 - 20 seanslık düşüş sonrası başlayan dönemler: kaçan 463,557 (%91,6), önlenen 75,101; yarım gün 8180 / 9480 (%86,3); iki sırada da çoğunluk 20/20. Aynı. Bu dönemler örtüşen ızgaralardan geliyor, bağımsız olay sayısı değil.
 - Düşüşte kesme iptali: sıraya karşı son 19/20, düşüş 0/20, birlikte 0/20; medyan son 1934,49 $. SPY'a karşı birlikte 1/20 (aynı). Not: SPY'a karşı düşüş sayısı (risk21p 7/20, bizde 5/20) eşitlik gürültüsü: 20 başlangıcın 17'sinde iptal kuralının düşüşü SPY'ınkiyle aynı (|fark| < 1e-6 puan, ikisi de 2020 çöküşünü tam yatırımda geçiriyor); kesin olarak daha sığ olan 3/20.
 
+Düzeltme (üçüncü taraf denetimi): ayristirma_kontrol'deki 20 seans düşüş işareti k<20'de negatif indeksle ilk seansları son seanslarla karşılaştırıyordu (Ocak 2006'da sahte işaret; 2016-25 etkilenmedi, rakamlar aynı). Artık ilk 20 satır NaN, karar günlerinde NaN varsa hata; `test_ayristirma.py` son fiyatlar değişince geçmiş işaretlerin sabit kaldığını sınıyor (4 test). Aynı kalıp denetim/ altında başka yerde yok; tepe_kontrol'deki 5 seanslık geri dilim için tepe ilk 5 seansta ise hata veren koruma eklendi (sonuç değişmedi).
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
