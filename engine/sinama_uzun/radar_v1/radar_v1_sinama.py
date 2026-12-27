@@ -1,6 +1,10 @@
-"""#31 "Geleceğin Şirketleri Radarı v1" sınaması, sürüm 6 (27 Ara; sürüm 5 = 7b7056eb)
+"""#31 "Geleceğin Şirketleri Radarı v1" sınaması, sürüm 7 (27 Ara; sürüm 6 = 421a57a8)
+Sürüm 7: ortak kapsamda kıyas = girişleri pencereyle kısıtlı evren (blok ve aynı dönem sütunları); bilinmeyen payı
+pencereyle sınırlı; Form 4 sonrası açık pozisyon takibi; günlük kıyas serileri dosyalarda.
+
+Sürüm 6 (sürüm 5 = 7b7056eb)
 Sürüm 6: üç değerli mantık (bilinmeyen ≠ yanlış; VE/VEYA bilinmeyeni yayar); her kuralın kapsam başlangıç/sonu;
-ortak kapsam (RPO başlangıcı..Form 4 sonu) tablosu sonuc_v6_ortak_kapsam.csv; eksik veri dönemi kesim_v6.json'da.
+ortak kapsam (RPO başlangıcı..Form 4 sonu) tablosu sonuc_v7_ortak_kapsam.csv; eksik veri dönemi kesim_v7.json'da.
 
 Sürüm 5 (sürüm 4 = b96e0dd9)
 Sürüm 5: portföy getirisi ortak dönemde (2011-02-01..son, nakit=0); ilk işlemden itibaren getiri ayrı sütun
@@ -8,7 +12,7 @@ Sürüm 5: portföy getirisi ortak dönemde (2011-02-01..son, nakit=0); ilk işl
 
 Sürüm 4 (sürüm 3 = 77aa6b6d)
 Sürüm 4: devir işlem öncesi kaymış ağırlıktan (günlük eşit ağırlığa dönüş modeli); blok45 sabit ortak takvim,
-yalnız tam bloklar; günlük net seri + kıyas dosyası (gunluk_v6.csv.gz).
+yalnız tam bloklar; günlük net seri + kıyas dosyası (gunluk_v7.csv.gz).
 
 Sürüm 3 (sürüm 2 = a5c391ef)
 Sürüm 3: kimliği eksik Form 4 hariç, ortak bildirimde tüm kişiler; portföyde nakit günü ve çıkış maliyeti,
@@ -24,7 +28,7 @@ Değişiklikler (sürüm 1 = 11c3a11c):
 - Hem olay ortalaması hem aylık kohort ortalaması (t bunun üstünde) raporlanır.
 
 Girdi (.cache/): panel_birlesik.csv.gz, px_daily.pkl, rpo_pit.pkl; form4_owner.csv.gz yoksa SEC'ten indirilir.
-Çıktı: sonuc_v6.csv (özet), olaylar_v6.csv.gz (anonim olay bazlı akran farkları; kişi adı yok).
+Çıktı: sonuc_v7.csv (özet), olaylar_v7.csv.gz (anonim olay bazlı akran farkları; kişi adı yok).
 Çalıştır: python radar_v1_sinama.py <cache_klasoru> <cikti_klasoru> <cik_all.json>
 """
 import io, json, os, pickle, sys, time, zipfile
@@ -218,8 +222,10 @@ def main():
 
     EV = EVREN[EVREN.index >= bas]
 
-    def port(E, ad, bas_p=bas):
-        """(a) ortak dönem (bas_p..son, nakit=0), (b) ilk işlemden itibaren, (c) evren aynı dönemde."""
+    def port(E, ad, bas_p=bas, kiyas=None):
+        """(a) ortak dönem (bas_p..son, nakit=0), (b) ilk işlemden itibaren, (c) kıyas aynı dönemde.
+        kiyas: evren portföyünün günlük serisi; ortak kapsamda girişleri pencereyle kısıtlı evren (sürüm 7)."""
+        KY = EVREN if kiyas is None else kiyas
         _, _, r = portfoy(E, rd, idx, MALIYET, bas_p)
         GUNLUK[ad] = r
         EVp = EV[EV.index >= bas_p]
@@ -228,20 +234,21 @@ def main():
         ilk = r.index.min()
         rb = r[r.index <= son]
         b_ybg, b_dd = ybg_dd(rb)
-        c_ybg, c_dd = ybg_dd(EV[EV.index >= ilk])
-        oran, nb = blok45(r, EVREN, bas_p, son)
+        KYb = KY.reindex(EVp.index).fillna(0)
+        c_ybg, c_dd = ybg_dd(KYb[KYb.index >= ilk])
+        oran, nb = blok45(r, KYb, bas_p, son)
         return {'ortak_ybg': a_ybg, 'ortak_dd': a_dd, 'ortak_seans': len(rc),
                 'ilk_islem': str(ilk.date()), 'ilkten_seans': len(rb), 'ilkten_ybg': b_ybg, 'ilkten_dd': b_dd,
                 'evren_ayni_donem_ybg': c_ybg, 'evren_ayni_donem_dd': c_dd,
                 'blok45_evreni_gecen': oran, 'blok45_tam_blok': nb}
 
-    def degerlendir(ad, sig, bas_p=bas):
+    def degerlendir(ad, sig, bas_p=bas, kiyas=None, payda=None):
         """sig: 1 = işaret, 0 = işaret yok, NaN = BİLİNMİYOR (olay üretmez, 'yok' da sayılmaz)."""
         bilinen = Z.tarih[sig.notna()]
         E = ilk(sig); o = {'kural': ad, 'olay': len(E),
                            'kapsam_bas': str(bilinen.min().date()) if len(bilinen) else '',
                            'kapsam_son': str(bilinen.max().date()) if len(bilinen) else '',
-                           'bilinmeyen_satir_payi': round(sig.isna().mean() * 100, 1)}
+                           'bilinmeyen_satir_payi': round(sig[payda if payda is not None else slice(None)].isna().mean() * 100, 1)}
         for k, lag in [('f24', 24), ('f36', 36)]:
             e = E.dropna(subset=[k + '_akm'])
             coh = e.groupby('tarih')[k + '_akm'].mean(); m, tv, nm = nw(coh, lag)
@@ -259,7 +266,13 @@ def main():
             o[k + '_gecme'] = round((e[k + '_akd'] > 0).mean() * 100, 0)
             o[k + '_A_olay_ort'] = round(e[e.tarih < BOL][k + '_akm'].mean() * 100, 1)
             o[k + '_B_olay_ort'] = round(e[e.tarih >= BOL][k + '_akm'].mean() * 100, 1)
-        o.update(port(E, ad, bas_p))
+        o.update(port(E, ad, bas_p, kiyas))
+        # Form 4 sonrası (eksik veri dönemi) açık pozisyon takibi
+        acik = E[[idx[d] + 1 <= pxi.searchsorted(np.datetime64(F4_SON), 'right') < idx[d] + 1 + 504 for d in E.tarih]]
+        rr = GUNLUK[ad]; rr = rr[rr.index > F4_SON]
+        o['f4_sonu_acik_poz'] = len(acik)
+        o['f4_sonu_yeni_giris'] = int((E.tarih > F4_SON).sum())
+        o['f4_sonu_donem_getiri'] = round(((1 + rr).prod() - 1) * 100, 2) if len(rr) else np.nan
         E['kural'] = ad
         return o, E[['kural', 't', 'tarih', 'sektor', 'f24n', 'f24_akm', 'f24_akd', 'f36n', 'f36_akm', 'f36_akd']]
 
@@ -291,30 +304,33 @@ def main():
     ORT_BAS, ORT_SON = RPO_BAS, min(F4_SON, Z.tarih[Z.akim.notna()].max())
     bas_ort = pxi[pxi.searchsorted(np.datetime64(ORT_BAS), 'right')]
     pencere = (Z.tarih >= ORT_BAS) & (Z.tarih <= ORT_SON)
+    EVREN_O = portfoy(ilk(pd.Series(1.0, index=Z.index).where(pencere)), rd, idx, MALIYET, bas_ort)[2]
     res, ev, res_o, G1, G2 = [], [], [], {}, {}
     for k, v in S.items():
         o, E = degerlendir(k, v); res.append(o); G1[k] = GUNLUK[k]
         if not k.startswith('evren'):
             ev.append(E)
-        o2, _ = degerlendir(k, v.where(pencere), bas_ort); res_o.append(o2); G2[k] = GUNLUK[k]
+        o2, _ = degerlendir(k, v.where(pencere), bas_ort, EVREN_O, pencere); res_o.append(o2); G2[k] = GUNLUK[k]
     T = pd.DataFrame(res)
     TO = pd.DataFrame(res_o)
-    TO.to_csv(os.path.join(OUT, 'sonuc_v6_ortak_kapsam.csv'), index=False)
+    TO.to_csv(os.path.join(OUT, 'sonuc_v7_ortak_kapsam.csv'), index=False)
+    G2['KIYAS: evren, girişler pencereyle kısıtlı'] = EVREN_O
     pd.DataFrame({k: v.reindex(EVREN.index).fillna(0) for k, v in G2.items()}).rename_axis('tarih').to_csv(
-        os.path.join(OUT, 'gunluk_v6_ortak_kapsam.csv.gz'), float_format='%.7f')
-    T.to_csv(os.path.join(OUT, 'sonuc_v6.csv'), index=False)
-    pd.concat(ev).to_csv(os.path.join(OUT, 'olaylar_v6.csv.gz'), index=False, float_format='%.5f')
+        os.path.join(OUT, 'gunluk_v7_ortak_kapsam.csv.gz'), float_format='%.7f')
+    T.to_csv(os.path.join(OUT, 'sonuc_v7.csv'), index=False)
+    pd.concat(ev).to_csv(os.path.join(OUT, 'olaylar_v7.csv.gz'), index=False, float_format='%.5f')
     # günlük net seriler (maliyet sonrası; nakit = 0) ve kıyas (evren) aynı takvimde
+    G1['KIYAS: evren, tüm geçmiş'] = EVREN
     G = pd.DataFrame({k: v.reindex(EVREN.index).fillna(0) for k, v in G1.items()})
     G.index.name = 'tarih'
-    G.to_csv(os.path.join(OUT, 'gunluk_v6.csv.gz'), float_format='%.7f')
+    G.to_csv(os.path.join(OUT, 'gunluk_v7.csv.gz'), float_format='%.7f')
     kesim = {'ortak_kapsam_giris': [str(ORT_BAS.date()), str(ORT_SON.date())], 'ortak_kapsam_portfoy_bas': str(bas_ort.date()),
              'eksik_veri_donemi': f'{(F4_SON + pd.Timedelta(days=1)).date()}..{pxi.max().date()}: Form 4 yok → A kurallarında yeni giriş yok (bilinmiyor), açık pozisyonlar süresi dolunca kapanır',
              'form4_kimlik_eksik_satir_haric': KIMLIK_EKSIK, 'form4_son_bildirim': str(F4_SON.date()), 'panel_son_ay': str(X.tarih.max().date()),
              'fiyat_son_gun': str(pxi.max().date()),
              'rpo_son_bildirim': max((f for r in R.values() for (v, f) in r.values()), default=''),
              'f24_son_giris': str(pxi[len(pxi) - 505].date()), 'f36_son_giris': str(pxi[len(pxi) - 757].date())}
-    json.dump(kesim, open(os.path.join(OUT, 'kesim_v6.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(kesim, open(os.path.join(OUT, 'kesim_v7.json'), 'w'), ensure_ascii=False, indent=1)
     pd.set_option('display.width', 400)
     print(kesim)
     print(T.to_string()); print(TO.to_string())

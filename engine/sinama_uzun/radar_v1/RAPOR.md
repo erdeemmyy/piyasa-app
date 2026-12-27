@@ -234,7 +234,7 @@ Dosyalar: sonuc_v5.csv, gunluk_v5.csv.gz, kesim_v5.json.
 
 
 ---
-## Sürüm 6 (27 Ara, ChatGPT denetimi 8112710956 sonrası): GEÇERLİ rakamlar
+## Sürüm 6 (27 Ara, ChatGPT denetimi 8112710956 sonrası): ortak kapsam kıyası sürüm 7 ile değişti
 
 **Düzeltmeler**
 - (c) Üç değerli mantık. Bilinmeyen girdi artık "işaret yok" sayılmıyor. VE ile VEYA bilinmeyeni yayıyor: bir girdi bilinmiyorsa sonuç da bilinmiyor ve olay üretmiyor.
@@ -289,3 +289,49 @@ Evrenin aynı dönemdeki getirisi 22,24 (tüm evren portföyü, aynı seanslar).
   - "Listeler arası düşük benzerlik" şartı bu çerçevede ölçülmedi.
 - Değerlendirmem: "A2 veya B" yalnız 2018+ penceresinde, en düşük sınırda geçiyor. Tüm dönemde geçmiyor. Bu yüzden "açıkça iyi" değil, "sınırda".
 - Öneri değişmedi: aylık dondurulan izleme listesi. "A2 veya B" bu listede "öncelikli araştırma" etiketi olarak denenebilir ve ileriye dönük ölçülebilir. Bunun için erdem'in onayı gerekir.
+
+
+---
+## Sürüm 7 (27 Ara, ChatGPT denetimi 8113701363 sonrası): GEÇERLİ rakamlar
+
+**Düzeltmeler**
+1. Ortak kapsam tablosunda kıyas artık girişleri pencereyle kısıtlı evren. Bu kıyas, "evren aynı dönem" ve 45 günlük blok sütunlarının hepsinde kullanılıyor. Evren satırı kendini artık geçmiyor (%0).
+2. Günlük kıyas serileri dosyalarda, iki maliyet için de (sütun adı "KIYAS: ..."):
+   - gunluk_v7.csv.gz, gunluk_v7_ortak_kapsam.csv.gz
+   - *_2kat_maliyet.csv.gz
+3. Bilinmeyen satır payının paydası artık pencereyle sınırlı. Tam bilinen kurallar ortak kapsamda %0 görünüyor; B kuralında %1,7 hacim verisi eksik. RPO kurallarında %73,1 bilinmiyor, çünkü o şirketler RPO bildirmiyor.
+4. Form 4 sonrası (2026-03-31 sonrası) açık pozisyon takibi eklendi: o gün açık pozisyon sayısı, sonrasındaki yeni giriş sayısı ve dönem getirisi.
+
+### Ortak kapsam (girişler 2018-07-31..2026-03-31, 67 tam blok, kıyas = pencere içi evren)
+| kural | YBG / düşüş | kıyas aynı dönem | 45 günlük blok | 2 kat maliyet: YBG / kıyas / blok |
+|---|---|---|---|---|
+| evren (kıyas) | 22,60 / −36,95 | 22,61 | %0 (kendisi) | 21,93 / 21,94 / – |
+| A1 VEKİL | 24,59 / −40,58 | 22,61 | %54 | 23,79 / 21,94 / %54 |
+| A2 VEKİL | 29,82 / −40,58 | 22,61 | %57 | 28,91 / 21,94 / %55 |
+| B | 29,36 / −38,48 | 22,61 | %67 | 28,45 / 21,94 / %67 |
+| A2 ve B | 37,74 / −41,44 | 22,61 | %48 | 36,63 / 21,94 / %48 |
+| **A2 veya B** | 27,62 / −39,20 | 22,61 | **%73 (49/67)** | 26,74 / 21,94 / **%72** |
+| B, risk hariç | 16,25 / −34,71 | 22,61 | %42 | 15,61 / 21,94 / %42 |
+| A2, risk hariç | 18,45 / −39,12 | 22,61 | %43 | 17,80 / 21,94 / %43 |
+| VEKİL RPO ≥%20 | 22,21 / −38,22 | 23,84 | %48 | 21,47 / 23,17 / %46 |
+| VEKİL RPO ve (A2 veya B) | 24,71 / −42,09 | 24,88 | %48 | 23,95 / 24,18 / %48 |
+
+### Form 4 sonrası açık pozisyonlar (2026-04-01..2026-12-14, kendi kapsam tablosu)
+| kural | 31 Mart'ta açık | sonra yeni giriş | dönem getirisi |
+|---|---|---|---|
+| evren | 956 | 270 | +12,68 |
+| A2 VEKİL | 125 | 0 | +11,80 |
+| B | 289 | 75 | +4,64 |
+| A2 ve B | 20 | 0 | −8,05 |
+| A2 veya B | 358 | 0 (bilinmiyor) | +5,44 |
+| VEKİL RPO ≥%20 | 150 | 62 | +21,01 |
+
+Tüm dönem tablosu (sonuc_v7.csv) sürüm 6 ile aynı; orada kıyas tüm geçmiş evren. "A2 veya B" orada %63.
+
+**Okuma (sürüm 7)**
+- "A2 veya B" ortak kapsamda (2018+) %73, 2 kat maliyette %72 ile 45 günlük şartı geçiyor.
+- Ama aynı kural tüm dönemde (2011–2026) %63'te kalıyor.
+- Form 4 sonrası açık pozisyonları evrenin gerisinde kaldı: +5,4'e karşı +12,7.
+- Düşüş evrenden derin. Evren yaşayan hisselerden oluşuyor. Liste benzerliği şartı ölçülmedi.
+
+Değerlendirmem değişmedi: sınırda, yalnız 2018+ penceresinde geçiyor. Öneri: izleme listesinde "öncelikli araştırma" etiketi olarak ileriye dönük denensin, erdem onaylarsa.
