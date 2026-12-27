@@ -175,7 +175,7 @@ Açıkça geçen kural yok. Öneri değişmedi: aylık dondurulan izleme listesi
 
 
 ---
-## Sürüm 4 (27 Ara, ChatGPT denetimi 8110687586 sonrası): portföy ve 45 günlük blok için GEÇERLİ rakamlar
+## Sürüm 4 (27 Ara, ChatGPT denetimi 8110687586 sonrası): portföy YBG sütunu sürüm 5 ile değişti
 
 **Düzeltmeler**
 1. Devir artık işlem öncesi, fiyatla kaymış ağırlıktan hesaplanıyor. Seçilen model: portföy her gün eşit ağırlığa döner; getiriler de bu varsayımla hesaplandı.
@@ -200,3 +200,34 @@ Açıkça geçen kural yok. Öneri değişmedi: aylık dondurulan izleme listesi
 | VEKİL DENEY RPO ≥%20 ve (A2 veya B) | 27,5 / −42,4 | %43 |
 
 **Sonuç değişmedi.** 45 günlük ≥%70 şartını hiçbir kural geçmiyor; en iyisi B, %63. Olay bazlı rakamlar sürüm 3 ile aynı.
+
+
+---
+## Sürüm 5 (27 Ara, ChatGPT denetimi 8111690871 sonrası): portföy için GEÇERLİ rakamlar
+
+**Düzeltme**
+Sürüm 4'te her kuralın yıllık getirisi kendi ilk işlem gününden başlıyordu. Artık:
+- (a) Ana sütun ortak dönem: 2011-02-01'den 2026-12-14'e 3.990 seans, pozisyon yokken nakit (0).
+- (b) İlk işlemden itibaren getiri ayrı sütunda, tarih ve seans sayısıyla.
+- (c) Evrenin aynı dönemdeki getirisi kıyas olarak veriliyor. Böylece RPO gibi 2018'de başlayan verilerde "veri yok" dönemi nakit tercihiyle karışmıyor.
+
+Dosyalar: sonuc_v5.csv, gunluk_v5.csv.gz, kesim_v5.json.
+
+| kural | (a) ortak dönem YBG / düşüş (3.990 seans) | (b) ilk işlem, seans | (b) YBG / düşüş | (c) evren aynı dönem YBG / düşüş | 45 günlük blok (ortak takvim) |
+|---|---|---|---|---|---|
+| evren | 21,48 / −36,84 | 2011-02-02, 3990 | 21,48 / −36,84 | 21,48 / −36,84 | – |
+| A1 VEKİL | 22,72 / −39,99 | 2011-02-02, 3990 | 22,72 / −39,99 | 21,48 / −36,84 | %52 |
+| A2 VEKİL | 26,04 / −40,23 | 2011-03-02, 3971 | 26,18 / −40,23 | 21,53 / −36,84 | %54 |
+| B para akışı | 26,36 / −39,43 | 2011-02-02, 3990 | 26,36 / −39,43 | 21,48 / −36,84 | %63 |
+| A2 ve B | 32,39 / −41,44 | 2011-06-02, 3907 | 33,18 / −41,44 | 21,67 / −36,84 | %52 |
+| A2 veya B | 25,33 / −39,49 | 2011-02-02, 3990 | 25,33 / −39,49 | 21,48 / −36,84 | %61 |
+| B, risk hariç | 19,48 / −34,84 | 2011-04-04, 3948 | 19,71 / −34,84 | 21,50 / −36,84 | %53 |
+| A2, risk hariç | 21,24 / −38,20 | 2011-03-02, 3971 | 21,35 / −38,20 | 21,53 / −36,84 | %50 |
+| VEKİL DENEY RPO ≥%20 | 11,06 / −38,22 | 2018-11-02, 2038 | 22,80 / −38,22 | 23,47 / −36,84 | %39 (ilk işlemden: %51, 65 blok) |
+| VEKİL DENEY RPO ≥%20 ve (A2 veya B) | 12,21 / −42,43 | 2019-06-04, 1894 | 27,47 / −42,43 | 24,38 / −36,84 | %43 (ilk işlemden: %52, 61 blok) |
+
+**Okuma**
+- RPO vekil deneyi, kendi veri döneminde evrenin gerisinde: 22,80'e karşı 23,47.
+- RPO + (A2 veya B) kendi döneminde evreni +3,1 puan geçiyor, ama düşüşü daha derin (−42,4) ve blok oranı %52.
+- Diğer kurallarda değişim ≤0,8 puan.
+- Sonuç değişmedi: 45 günlük ≥%70 şartını hiçbir kural geçmiyor, açıkça geçen kural yok.

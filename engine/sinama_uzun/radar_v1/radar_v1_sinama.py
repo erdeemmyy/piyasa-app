@@ -1,6 +1,10 @@
-"""#31 "Geleceğin Şirketleri Radarı v1" sınaması, sürüm 4 (27 Ara; sürüm 3 = 77aa6b6d)
+"""#31 "Geleceğin Şirketleri Radarı v1" sınaması, sürüm 5 (27 Ara; sürüm 4 = b96e0dd9)
+Sürüm 5: portföy getirisi ortak dönemde (2011-02-01..son, nakit=0); ilk işlemden itibaren getiri ayrı sütun
+(tarih, seans); evren aynı dönemde kıyas.
+
+Sürüm 4 (sürüm 3 = 77aa6b6d)
 Sürüm 4: devir işlem öncesi kaymış ağırlıktan (günlük eşit ağırlığa dönüş modeli); blok45 sabit ortak takvim,
-yalnız tam bloklar; günlük net seri + kıyas dosyası (gunluk_v4.csv.gz).
+yalnız tam bloklar; günlük net seri + kıyas dosyası (gunluk_v5.csv.gz).
 
 Sürüm 3 (sürüm 2 = a5c391ef)
 Sürüm 3: kimliği eksik Form 4 hariç, ortak bildirimde tüm kişiler; portföyde nakit günü ve çıkış maliyeti,
@@ -16,7 +20,7 @@ Değişiklikler (sürüm 1 = 11c3a11c):
 - Hem olay ortalaması hem aylık kohort ortalaması (t bunun üstünde) raporlanır.
 
 Girdi (.cache/): panel_birlesik.csv.gz, px_daily.pkl, rpo_pit.pkl; form4_owner.csv.gz yoksa SEC'ten indirilir.
-Çıktı: sonuc_v4.csv (özet), olaylar_v4.csv.gz (anonim olay bazlı akran farkları; kişi adı yok).
+Çıktı: sonuc_v5.csv (özet), olaylar_v5.csv.gz (anonim olay bazlı akran farkları; kişi adı yok).
 Çalıştır: python radar_v1_sinama.py <cache_klasoru> <cikti_klasoru> <cik_all.json>
 """
 import io, json, os, pickle, sys, time, zipfile
@@ -102,6 +106,13 @@ def portfoy(E, rd, idx, maliyet, bas, h=504):
     v = pd.concat([pd.Series([1.0]), (1 + r).cumprod().reset_index(drop=True)])
     y = len(r) / 252
     return (round((v.iat[-1] ** (1 / y) - 1) * 100, 2), round((v / v.cummax() - 1).min() * 100, 2), r)
+
+
+def ybg_dd(r):
+    """Günlük seriden yıllık getiri % ve başlangıç sermayesi dahil en büyük düşüş %."""
+    v = pd.concat([pd.Series([1.0]), (1 + r).cumprod().reset_index(drop=True)])
+    y = len(r) / 252
+    return round((v.iat[-1] ** (1 / y) - 1) * 100, 2), round((v / v.cummax() - 1).min() * 100, 2)
 
 
 def blok45(r, ref, bas, son):
@@ -201,11 +212,23 @@ def main():
     son = EVREN.index.max()
     GUNLUK = {}
 
+    EV = EVREN[EVREN.index >= bas]
+
     def port(E, ad):
-        ybg, dd, r = portfoy(E, rd, idx, MALIYET, bas)
+        """(a) ortak dönem (bas..son, nakit=0), (b) ilk işlemden itibaren, (c) evren aynı dönemde."""
+        _, _, r = portfoy(E, rd, idx, MALIYET, bas)
         GUNLUK[ad] = r
+        rc = r.reindex(EV.index).fillna(0)
+        a_ybg, a_dd = ybg_dd(rc)
+        ilk = r.index.min()
+        rb = r[r.index <= son]
+        b_ybg, b_dd = ybg_dd(rb)
+        c_ybg, c_dd = ybg_dd(EV[EV.index >= ilk])
         oran, nb = blok45(r, EVREN, bas, son)
-        return ybg, dd, oran, nb
+        return {'ortak_ybg': a_ybg, 'ortak_dd': a_dd, 'ortak_seans': len(rc),
+                'ilk_islem': str(ilk.date()), 'ilkten_seans': len(rb), 'ilkten_ybg': b_ybg, 'ilkten_dd': b_dd,
+                'evren_ayni_donem_ybg': c_ybg, 'evren_ayni_donem_dd': c_dd,
+                'blok45_evreni_gecen': oran, 'blok45_tam_blok': nb}
 
     def degerlendir(ad, sig):
         E = ilk(sig); o = {'kural': ad, 'olay': len(E)}
@@ -226,7 +249,7 @@ def main():
             o[k + '_gecme'] = round((e[k + '_akd'] > 0).mean() * 100, 0)
             o[k + '_A_olay_ort'] = round(e[e.tarih < BOL][k + '_akm'].mean() * 100, 1)
             o[k + '_B_olay_ort'] = round(e[e.tarih >= BOL][k + '_akm'].mean() * 100, 1)
-        o['portfoy_ybg'], o['portfoy_dd'], o['blok45_evreni_gecen'], o['blok45_tam_blok'] = port(E, ad)
+        o.update(port(E, ad))
         E['kural'] = ad
         return o, E[['kural', 't', 'tarih', 'sektor', 'f24n', 'f24_akm', 'f24_akd', 'f36n', 'f36_akm', 'f36_akd']]
 
@@ -248,17 +271,17 @@ def main():
         if not k.startswith('evren'):
             ev.append(E)
     T = pd.DataFrame(res)
-    T.to_csv(os.path.join(OUT, 'sonuc_v4.csv'), index=False)
-    pd.concat(ev).to_csv(os.path.join(OUT, 'olaylar_v4.csv.gz'), index=False, float_format='%.5f')
+    T.to_csv(os.path.join(OUT, 'sonuc_v5.csv'), index=False)
+    pd.concat(ev).to_csv(os.path.join(OUT, 'olaylar_v5.csv.gz'), index=False, float_format='%.5f')
     # günlük net seriler (maliyet sonrası; nakit = 0) ve kıyas (evren) aynı takvimde
     G = pd.DataFrame({k: v.reindex(EVREN.index).fillna(0) for k, v in GUNLUK.items()})
     G.index.name = 'tarih'
-    G.to_csv(os.path.join(OUT, 'gunluk_v4.csv.gz'), float_format='%.7f')
+    G.to_csv(os.path.join(OUT, 'gunluk_v5.csv.gz'), float_format='%.7f')
     kesim = {'form4_kimlik_eksik_satir_haric': KIMLIK_EKSIK, 'form4_son_bildirim': str(F4_SON.date()), 'panel_son_ay': str(X.tarih.max().date()),
              'fiyat_son_gun': str(pxi.max().date()),
              'rpo_son_bildirim': max((f for r in R.values() for (v, f) in r.values()), default=''),
              'f24_son_giris': str(pxi[len(pxi) - 505].date()), 'f36_son_giris': str(pxi[len(pxi) - 757].date())}
-    json.dump(kesim, open(os.path.join(OUT, 'kesim_v4.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(kesim, open(os.path.join(OUT, 'kesim_v5.json'), 'w'), ensure_ascii=False, indent=1)
     pd.set_option('display.width', 400)
     print(kesim)
     print(T.to_string())
