@@ -167,9 +167,9 @@ def defter(fiyat, w, sabit=D("1.50"), oran=D("0.001")):
 
 
 Bf = {**{("A", k): A[k] for k in OZ}, **{("R", k): R[k] for k in OZ}}
-# kesim duyarlılığı (G=20): kesin önce yerine aynı gün de sayılırsa; kümenin en erken ihlali yerine günün kendi ihlali
+# kesim duyarlılığı (G=20): kesin önce yerine aynı gün de sayılırsa; ikinci satır zaman filtresiz kontrol (günün kendi ihlali en erken t+2 olduğundan t+1 < ihlal hep doğru)
 O, nO = olaylar(20); ilk = O.groupby(O).apply(lambda s: min(ihl[t] for t in s.index))
-for ad, f in (("t+1 ≤ ilk ihlal", lambda t: pos[t] + 1 <= ilk[O[t]]), ("t+1 < günün kendi ihlali", lambda t: pos[t] + 1 < ihl[t])):
+for ad, f in (("t+1 ≤ ilk ihlal", lambda t: pos[t] + 1 <= ilk[O[t]]), ("zaman filtresiz kontrol (ihlal en erken t+2, koşul hep doğru)", lambda t: pos[t] + 1 < ihl[t])):
     zam = np.array([f(t) for t in O.index]); sat = []
     for tg, B in (("A", A), ("R", R)):
         for k in OZ5:
