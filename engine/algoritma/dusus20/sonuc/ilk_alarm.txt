@@ -1,0 +1,25 @@
+olay ≤20: 22
+R vix 2016-25: günlük vs pasif 0/20, vs takvim 0/20, kesişim 0/20 → geçmedi
+   gunluk medyan son 1292.155 düşüş -20.842 | emir 67 ücret 127.725 | yarım gün oranı 0.390 | blok 49 (tam 49, ihlalsiz 38, eksik 0, yenileme 16); yükselişle biten tam blok 33 (ihlalsizlerden 28); kapsanan olay 10
+   takvim medyan son 1588.165 düşüş -25.985 | emir 28.5 ücret 57.420 | yarım gün oranı 0.188 | blok 23.5 (tam 23.5, ihlalsiz 21, eksik 0, yenileme 0); yükselişle biten tam blok 16 (ihlalsizlerden 15); kapsanan olay 3
+   pasif  medyan son 2101.285 düşüş -33.717 | emir 2 ücret 5.605 | yarım gün oranı 0.000 | blok 0 (tam 0, ihlalsiz 0, eksik 0, yenileme 0); yükselişle biten tam blok 0 (ihlalsizlerden 0); kapsanan olay 0
+R rv 2016-25: günlük vs pasif 0/20, vs takvim 16/20, kesişim 0/20 → geçmedi
+   gunluk medyan son 1862.370 düşüş -19.393 | emir 33 ücret 69.380 | yarım gün oranı 0.272 | blok 34 (tam 34, ihlalsiz 29, eksik 0, yenileme 18); yükselişle biten tam blok 23 (ihlalsizlerden 22); kapsanan olay 5
+   takvim medyan son 1673.625 düşüş -25.011 | emir 27 ücret 54.360 | yarım gün oranı 0.204 | blok 25.5 (tam 25.5, ihlalsiz 23, eksik 0, yenileme 0); yükselişle biten tam blok 16.5 (ihlalsizlerden 16.5); kapsanan olay 3
+   pasif  medyan son 2101.285 düşüş -33.717 | emir 2 ücret 5.605 | yarım gün oranı 0.000 | blok 0 (tam 0, ihlalsiz 0, eksik 0, yenileme 0); yükselişle biten tam blok 0 (ihlalsizlerden 0); kapsanan olay 0
+R term 2016-25: günlük vs pasif 0/20, vs takvim 3/20, kesişim 0/20 → geçmedi
+   gunluk medyan son 1438.595 düşüş -17.223 | emir 65 ücret 126.680 | yarım gün oranı 0.412 | blok 51.5 (tam 51.5, ihlalsiz 38, eksik 0, yenileme 19); yükselişle biten tam blok 33 (ihlalsizlerden 27); kapsanan olay 13
+   takvim medyan son 1561.315 düşüş -26.631 | emir 29 ücret 59.665 | yarım gün oranı 0.192 | blok 24 (tam 24, ihlalsiz 20, eksik 0, yenileme 0); yükselişle biten tam blok 16.5 (ihlalsizlerden 15.5); kapsanan olay 3.5
+   pasif  medyan son 2101.285 düşüş -33.717 | emir 2 ücret 5.605 | yarım gün oranı 0.000 | blok 0 (tam 0, ihlalsiz 0, eksik 0, yenileme 0); yükselişle biten tam blok 0 (ihlalsizlerden 0); kapsanan olay 0
+A vix 2016-25: günlük vs pasif 0/20, vs takvim 0/20, kesişim 0/20 → geçmedi
+   gunluk medyan son 1279.075 düşüş -21.280 | emir 67 ücret 127.970 | yarım gün oranı 0.398 | blok 50 (tam 50, ihlalsiz 39, eksik 0, yenileme 17); yükselişle biten tam blok 33 (ihlalsizlerden 29); kapsanan olay 10
+   takvim medyan son 1577.015 düşüş -26.546 | emir 29 ücret 57.505 | yarım gün oranı 0.187 | blok 23.5 (tam 23.5, ihlalsiz 20.5, eksik 0, yenileme 0); yükselişle biten tam blok 16.5 (ihlalsizlerden 15.5); kapsanan olay 2.5
+   pasif  medyan son 2101.285 düşüş -33.717 | emir 2 ücret 5.605 | yarım gün oranı 0.000 | blok 0 (tam 0, ihlalsiz 0, eksik 0, yenileme 0); yükselişle biten tam blok 0 (ihlalsizlerden 0); kapsanan olay 0
+R vix 2016-2020: günlük vs pasif 0/20, vs takvim 0/20, kesişim 0/20 → geçmedi
+   gunluk medyan son 767.295 düşüş -17.207 | emir 39 ücret 70.695 | yarım gün oranı 0.430 | blok 27 (tam 27, ihlalsiz 22, eksik 0, yenileme 8); yükselişle biten tam blok 19 (ihlalsizlerden 18); kapsanan olay 4
+   takvim medyan son 941.115 düşüş -23.841 | emir 13 ücret 24.775 | yarım gün oranı 0.193 | blok 12 (tam 12, ihlalsiz 10, eksik 0, yenileme 0); yükselişle biten tam blok 8 (ihlalsizlerden 8); kapsanan olay 2
+   pasif  medyan son 1074.705 düşüş -33.717 | emir 2 ücret 4.580 | yarım gün oranı 0.000 | blok 0 (tam 0, ihlalsiz 0, eksik 0, yenileme 0); yükselişle biten tam blok 0 (ihlalsizlerden 0); kapsanan olay 0
+R vix 2021-2025: günlük vs pasif 0/20, vs takvim 5/20, kesişim 0/20 → geçmedi
+   gunluk medyan son 805.125 düşüş -21.320 | emir 30 ücret 55.335 | yarım gün oranı 0.353 | blok 22 (tam 22, ihlalsiz 16, eksik 0, yenileme 8); yükselişle biten tam blok 14 (ihlalsizlerden 10); kapsanan olay 6
+   takvim medyan son 828.180 düşüş -25.234 | emir 16 ücret 29.760 | yarım gün oranı 0.186 | blok 11.5 (tam 11.5, ihlalsiz 11, eksik 0, yenileme 0); yükselişle biten tam blok 8 (ihlalsizlerden 7.5); kapsanan olay 1
+   pasif  medyan son 958.115 düşüş -24.496 | emir 2 ücret 4.460 | yarım gün oranı 0.000 | blok 0 (tam 0, ihlalsiz 0, eksik 0, yenileme 0); yükselişle biten tam blok 0 (ihlalsizlerden 0); kapsanan olay 0
