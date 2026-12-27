@@ -1,5 +1,6 @@
 """#21 · İlk alarmda 20 seans risk azaltımı (ön kayıt ONKAYIT_ilk_alarm.md, 7d…/5484fdb8). Kendi uygulamamız.
 python3 -I ilk_alarm.py yahoo.csv
+Çalıştır: python3 -I ilk_alarm.py yahoo.csv > sonuc/ilk_alarm.txt (model tanı satırları stderr'e gider; stdout kayıtlı sonuçla birebir aynı olmalı).
 Bayraklar ihlal_takvim_kontrol ile aynı (uzun eğitim, R birincil, A duyarlılık). Kural/kapsama/geçme: ilk_alarm_kural.py.
 """
 import os, sys, runpy, contextlib, io
@@ -83,7 +84,7 @@ for k in OZ:
     r = {a: puan(Pt[(a, k)]) for a in ("L", "S", "C")}
     mad = [100 * (Pt[(a, k)] - Pt[("S", k)]).loc[y.index].abs().mean() for a in ("L", "C")]
     print(f"{k}: " + " | ".join(f"{a} {r[a][0]:.6f}/{r[a][1]:.6f}/{r[a][2]:+.4f}" for a in r) + f" | S'ye uzaklık {mad[0]:.3f} → {mad[1]:.3f} puan; "
-          f"δ 2016-25 {min(dlt[(t, k)] for t in range(2016, 2026)):+.3f}…{max(dlt[(t, k)] for t in range(2016, 2026)):+.3f}")
+          f"δ 2016-25 {min(dlt[(t, k)] for t in range(2016, 2026)):+.3f}…{max(dlt[(t, k)] for t in range(2016, 2026)):+.3f}", file=sys.stderr)   # tanı satırları stderr'e; stdout = sonuc/ilk_alarm.txt
 
 
 def bayrak(p):
