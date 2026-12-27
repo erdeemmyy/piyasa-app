@@ -32,6 +32,17 @@ print(json.dumps(dict(ag=ag,cpf=key_pf.update(R,{},{},{},today='2026-12-23'),kur
 const VERI=JSON.parse(execFileSync('python3',['-c',PY],{cwd:KOK,maxBuffer:1<<26}).toString());
 const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.end(d)})}).listen(PORT);
 ok('etiket 3 kapanışla değişir, 2 ile değişmez, 8. günde artık yeni değil',JSON.stringify(VERI.kural)==='[["BEKLE",false],["BEKLE",false],["AL",true],["AL",false]]'||JSON.stringify(VERI.kural)==='[["BEKLE",false],["BEKLE",false],["KADEMELI",true],["KADEMELI",false]]',JSON.stringify(VERI.kural));
+// geçersiz fiyat (ChatGPT, issue #19, 27 Ara 2026): referans fiyat güncel sayılmaz, hisse `eski` işaretlenir
+const FIY=JSON.parse(execFileSync('python3',['-c',`
+import sys,json
+sys.path.insert(0,'engine')
+import agresif_pf as a
+tam={t:dict(price=float(v[2])) for t,v in a.H.items()}
+def dene(R):
+    m=next(x for x in a.export(R)['uye'] if x['t']=='PLTR'); return [m['close'],m['eski']]
+kotu=[dene({**tam,'PLTR':dict(price=p)}) for p in (None,0,-1,float('nan'),float('inf'),'bozuk','')]+[dene({**tam,'PLTR':{}}),dene({**tam,'PLTR':None}),dene({k:v for k,v in tam.items() if k!='PLTR'}),dene(None)]
+print(json.dumps(dict(kotu=kotu,iyi=[dene({**tam,'PLTR':dict(price=p)}) for p in (250.5,'250.5')],ref=[dene(tam)]),allow_nan=False))`],{cwd:KOK}).toString());
+ok('motor: geçersiz ya da eksik 11 fiyatın hepsi boş ve işaretli; geçerli fiyat aynen geçer',FIY.kotu.length===11&&FIY.kotu.every(x=>x[0]===null&&x[1]===true)&&FIY.iyi.every(x=>x[0]===250.5&&x[1]===false)&&FIY.ref[0][0]===208.16&&!FIY.ref[0][1],JSON.stringify(FIY));
 ok('Haftalık öneriler ortak hissede aynı etiketi alır, diğerine dokunulmaz',VERI.hf.join()==='1,KADEMELİ AL,AL',VERI.hf.join());
 ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',VERI.uyari[0]>0&&VERI.uyari[1]===0&&VERI.uyari[2]===0&&VERI.uyari[3]===1&&!/VST/.test(VERI.uyari[4]),VERI.uyari.join());
 (async()=>{const b=await chromium.launch();
@@ -76,6 +87,15 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
    store.set('agPara',{a:2500000,pb:'USD',kar:'ag',kes:null});cz();o.kutu=document.getElementById('agp').innerText;document.querySelector('[data-agkar="tema"]').click();o.tik=store.get('agPara').kar;store.set('agPara',{});cz();
    // etiket: iki portföyde aynı hisse aynı etiket; elde varsa TUT
    o.spcx=document.querySelector('#view .row.cpf[data-t="SPCX"]').innerText;const R0=S.claude_pf.members.find(x=>x.t==='RKLB');o.ortak=keyAct(R0)[0];store.set('agSeen',{});o.bil=[agBildir(),agBildir()];o.bilOzet=(store.get('bild',[])||[]).length;
+   // fiyatı gelmeyen hisse: getiriye %0 girmez, eksik yazılır, alım tablosuna ve para önerisine girmez, canlı fiyat gelince geri döner
+   {const U=S.agresif_pf.uye,yed=U.map(m=>[m.close,m.eski]),pl=U.find(m=>m.t==='PLTR'),kap=()=>{const d=document.createElement('div');d.innerHTML=agPfHTML();const n=d.querySelector('[data-agkapsam]');return[n?n.textContent:'',d.querySelector('.row.cpf[data-t="PLTR"] .px').textContent]},A0=ALL.PLTR;delete ALL.PLTR;
+     U.forEach(m=>{m.close=m.ref*1.1;m.eski=false});const f={tam:[agGetiri(U).r,...kap()]};
+     pl.close=null;pl.eski=true;const g=agGetiri(U);f.eksik=[g.r,g.n,g.pay,g.yok.join(),...kap()];f.plan=agEnAzPlan(U.map(m=>({t:m.t,close:m.eski?null:m.close,weight:m.w}))).tam.K.some(k=>k.t==='PLTR');const h=agHesap(5000000,'ag',true);f.para=[h.yok.join(),h.K.some(k=>k.t==='PLTR'),h.simdi+h.nakit===h.T];
+     pl.close=pl.ref;f.eskiVeri=agGetiri(U).yok.join();pl.close=null;
+     store.set('pf',[{t:'PLTR',side:'LONG',kind:'uzun',qty:5,entry:100}]);f.zin=agZincir(100000,0,1000000).agYok.join();store.set('pf',[]);
+     LIVE.PLTR={p:pl.ref*1.1,ts:1};f.canli=[agGetiri(U).r,agGetiri(U).yok.length];delete LIVE.PLTR;
+     U.forEach(m=>{m.close=null;m.eski=true});const c0={};U.forEach(m=>{c0[m.t]=ALL[m.t];delete ALL[m.t]});f.hic=[agGetiri(U).r,/NaN|Infinity/.test(agPfHTML())];Object.keys(c0).forEach(t=>{if(c0[t])ALL[t]=c0[t]});
+     U.forEach((m,i)=>{[m.close,m.eski]=yed[i]});if(A0)ALL.PLTR=A0;o.fiy=f}
    const MK0=S.agresif_pf;S.agresif_pf=null;o.yoksa=agPfHTML()+agParaHTML();S.agresif_pf=MK0;V.ag.uye[0].tez='<img src=x onerror=1>';o.xss=agPfHTML().includes('<img');V.ag.uye[0].tez='x';
    return o},[JSON.parse(JSON.stringify(VERI)),dil]);
   const ad=dil.toUpperCase()+'/'+tema+': ';
@@ -91,6 +111,7 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
   if(dil==='tr'&&RESIM)fs.writeFileSync(path.join(RESIM,'plan.json'),JSON.stringify(r.plan));
   ok(ad+'fiyat değişince tutar değişir, metin "canlı" der',r.canli>r.E.yak&&/canlı|live/.test(r.canliMetin),r.canli);
   ok(ad+'fiyatı olmayan hisse yazılır, boş liste null',r.eksik.join()==='YOK'&&r.bos===null);
+  {const f=r.fiy,y10=x=>Math.abs(x-10)<1e-9;ok(ad+'fiyatı gelmeyen hisse getiriye %0 girmez, eksik kapsam yazılır, tabloya girmez, canlı fiyatla döner',y10(f.tam[0])&&f.tam[1]===''&&y10(f.eksik[0])&&f.eksik[1]===47&&f.eksik[2]===98&&f.eksik[3]==='PLTR'&&/47/.test(f.eksik[4])&&/PLTR/.test(f.eksik[4])&&/Fiyat yok|No price/.test(f.eksik[5])&&!f.plan&&f.para.join()==='PLTR,false,true'&&f.eskiVeri==='PLTR'&&f.zin==='PLTR'&&y10(f.canli[0])&&f.canli[1]===0&&f.hic[0]===null&&!f.hic[1],JSON.stringify(f));if(dil==='tr')console.log('BİLGİ',f.eksik[4])}
   ok(ad+'veri yoksa bölüm çizilmez, metin kaçışlı',r.yoksa===''&&!r.xss);
   ok(ad+'390 px taşma yok',r.tasma===0,r.tasma);
   if(dil==='en')ok(ad+'bölümde Türkçe harf kalmadı',!/[ığşİĞŞ]/.test(r.t.slice(r.t.indexOf('Aggressive portfolio'),r.t.indexOf('Hand-picked'))),(r.t.slice(r.t.indexOf('Aggressive portfolio'),r.t.indexOf('Hand-picked')).match(/.{0,30}[ığşİĞŞ].{0,30}/g)||[]).slice(0,3).join(' | '));

@@ -261,12 +261,13 @@ def senaryo():
     return [str((sum(pay[k] * Decimal(SEKTOR[k][4][i]) for k in SEKTOR) / 100).quantize(Decimal('0.01'), ROUND_HALF_EVEN)) for i in range(3)]
 
 
-def _kapanis(r, yedek):
+def _kapanis(r):
+    """Son kapanış; kayıt yoksa ya da fiyat boş, 0, eksi, sonsuz veya bozuksa None. ASOF fiyatı güncel fiyat yerine konmaz (yoksa getiri %0 görünür)."""
     try:
         p = Decimal(str((r or {}).get('price')))
-        return p if p.is_finite() and p > 0 else Decimal(yedek)
-    except (InvalidOperation, TypeError, ValueError):
-        return Decimal(yedek)
+        return p if p.is_finite() and p > 0 else None
+    except (InvalidOperation, AttributeError, TypeError, ValueError):
+        return None
 
 
 # Tezi bozan olay gerçekleşince elle eklenir: hisse: (gün, TR ne oldu, EN ne oldu). Ekranda "TEZ BOZULDU" yazar, bir kez bildirim gider.
@@ -312,15 +313,15 @@ def _etiketler(D, CUT, T):
 
 
 def export(R, D=None, CUT=None, tema=()):
-    """summary.json 'agresif_pf' alanı. R: analiz sonucu {t: {'price': ...}}; hisse R'de yoksa ASOF günü fiyatı kullanılır ve `eski` işaretlenir.
+    """summary.json 'agresif_pf' alanı. R: analiz sonucu {t: {'price': ...}}; geçerli fiyatı olmayan hissede `close` None, `eski` True olur; ekran onu getiriye katmaz ve eksik olduğunu yazar.
     D: günlük mumlar {t: DataFrame(Close)} (alım etiketi için), CUT: bu günden önceki kapanışlar kullanılır.
     tema: Tema portföyü hisseleri; aynı etiket `tema` alanında verilir (iki portföyde aynı hisse aynı etiketi taşır)."""
     denetle()
     E = _etiketler(D, CUT, list(dict.fromkeys([*H, *tema]))) if D is not None else {}
     out = []
     for t, (s, w, px, mc, by, ad, tez, risk, boz, ad_e, tez_e, risk_e, boz_e, src) in H.items():
-        r = (R or {}).get(t)
-        out.append(dict(t=t, s=s, w=w, ref=float(Decimal(px)), close=float(_kapanis(r, px)), eski=not r, mc=mc, bayrak=by.split(), et=E.get(t),
+        p = _kapanis((R or {}).get(t))
+        out.append(dict(t=t, s=s, w=w, ref=float(Decimal(px)), close=None if p is None else float(p), eski=p is None, mc=mc, bayrak=by.split(), et=E.get(t),
                         boz=dict(zip(('gun', 'tr', 'en'), BOZULAN[t])) if t in BOZULAN else None,
                         ad=ad, tez=tez, risk=risk, bozan=boz, ad_en=ad_e, tez_en=tez_e, risk_en=risk_e, bozan_en=boz_e, src=src,
                         inc=INCELE[t][0], mus=INCELE[t][1], mus_en=INCELE[t][2],

@@ -86,12 +86,19 @@ window.agBildir=function(){try{
 if(typeof document!=='undefined'){setInterval(()=>{if(!document.hidden)agBildir()},15*60e3);setTimeout(()=>agBildir(),9000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)agBildir()})}
 
+// Hissenin güncel fiyatı: canlı, yoksa son kapanış; geçerli fiyat yoksa null (referans fiyat güncel sayılmaz).
+const agFiyat=m=>{const p=Number(price(m.t,m.eski?null:m.close));return Number.isFinite(p)&&p>0?p:null};
+// Liste gününden bugüne getiri, yalnız fiyatı olan hisselerin payıyla. r: % ya da null, n: fiyatı olan, pay: onların toplam payı, yok: fiyatı olmayanlar.
+function agGetiri(U){
+  let pay=0,top=0,n=0;const yok=[];U.forEach(m=>{const p=agFiyat(m);if(p==null||!(m.ref>0)){yok.push(m.t);return}n++;pay+=m.w;top+=m.w*(p/m.ref-1)});
+  return{r:pay>0?top/pay*100:null,n,pay,yok}}
+window.agGetiri=agGetiri;
 function satir(m){
-  const p=price(m.t,m.close),d=durum(m),e=k=>esc(L(m[k],m[k+'_en']));
+  const p=agFiyat(m),d=durum(m),e=k=>esc(L(m[k],m[k+'_en']));
   return `<div class="row cpf" data-t="${esc(m.t)}"><div class="puan" style="color:var(--gold);font-size:11.5px">${yz(m.w)}</div>
     <div class="tk"><b>${esc(m.t)}</b></div>
     <div class="mid"><div class="act" style="color:var(${d.r})">${d.ad}</div></div>
-    <div class="px"><b>${fmt(p)}</b><small>${pct((p/m.ref-1)*100,1)}</small></div>
+    <div class="px"><b>${fmt(p)}</b><small>${p==null?`<span style="color:var(--gold)">${L('Fiyat yok','No price')}</span>`:pct((p/m.ref-1)*100,1)}</small></div>
     <div class="lvls full" style="color:var(--txt)"><span>${esc(d.c)}</span></div>
     ${m.bayrak.length?`<div class="lvls full" style="color:var(--r)">${m.bayrak.filter(b=>BAYRAK[b]).map(b=>`<span>⚠ ${L(...BAYRAK[b])}</span>`).join('')}</div>`:''}
     <div class="lvls full" style="color:var(--txt)"><b>${e('ad')}</b></div>
@@ -110,7 +117,7 @@ const p2=c=>L('','$')+(c/100).toLocaleString(L('tr-TR','en-US'),{minimumFraction
 function agListe(kar){
   const A=S.agresif_pf,U=A.uye||[],TM=(S.claude_pf||{}).members||[],W={},yok=[];
   const ekle=(t,c,w)=>{const x=Math.round(Number(w)*10);if(!(x>0))return;if(W[t]){W[t].w+=x;return}const pxA=uvPara.fiyat(t,c);if(!pxA){yok.push(t);return}W[t]={t,pxA,w:x}};
-  if(kar!=='tema')U.forEach(m=>ekle(m.t,m.close,m.w));
+  if(kar!=='tema')U.forEach(m=>ekle(m.t,m.eski?null:m.close,m.w));
   if(kar!=='ag')TM.forEach(m=>ekle(m.t,m.close,m.weight));
   return{C:Object.values(W),yok}}
 // Alım izni: AL, KADEMELI ya da neden alınmadığı (BEKLE, YOK = 200 günlük geçmiş yok, DUSTU = bugün iki ortalamanın altına indi, BOZUK)
@@ -138,15 +145,15 @@ window.agZincirAyar=ZINCIR;
 const yuzdeTam=o=>Object.values(o).reduce((a,x)=>a+x,0);
 // Agresif portföyün bugünkü değeri (cent). İki portföyde de olan hisse, ağırlıkları oranında bölünür.
 function agDeger(){
-  const wT={};((S.claude_pf||{}).members||[]).forEach(m=>wT[m.t]=Math.round(m.weight*10));let v=0;
-  ((S.agresif_pf||{}).uye||[]).forEach(m=>{const q=PF().filter(x=>x.t===m.t&&uzunMu(x)).reduce((a,x)=>a+Math.max(0,Math.round(Number(x.qty)*1000)||0),0),p=q?uvPara.fiyat(m.t,m.close):0;
+  const wT={},yok=[];((S.claude_pf||{}).members||[]).forEach(m=>wT[m.t]=Math.round(m.weight*10));let v=0;
+  ((S.agresif_pf||{}).uye||[]).forEach(m=>{const q=PF().filter(x=>x.t===m.t&&uzunMu(x)).reduce((a,x)=>a+Math.max(0,Math.round(Number(x.qty)*1000)||0),0),p=q&&agFiyat(m)!=null?uvPara.fiyat(m.t,agFiyat(m)):0;if(q&&!p)yok.push(m.t);
     if(q&&p){const d=uvPara.bolAs(BigInt(q)*BigInt(p),1000),w=Math.round(m.w*10);v+=wT[m.t]?uvPara.bolustur(d,{a:w,t:wT[m.t]}).a:d}});
-  return v}
+  return{v,yok}}
 // P: trade kârı, U: satılmış uzun vade kârı, T: bütün birikim (cent). Çıkan tutarların toplamı P+U.
 function agZincir(P,U,T,Z=ZINCIR){
   P=P>0?P:0;U=U>0&&yuzdeTam(Z.uzun)?U:0;const N=P+U,o={N,uzun:0,metal:0,ag:0,tasan:0};if(!N)return null;
   for(const[kaynak,m]of[[Z.trade,P],[Z.uzun,U]])if(m){if(yuzdeTam(kaynak)!==100)throw new Error('ZINCIR toplamı 100 değil');const b=uvPara.bolustur(m,kaynak);Object.keys(b).forEach(k=>o[k]+=b[k])}
-  o.agVar=agDeger();o.top=Math.max(T>0?T:0,o.agVar)+N;
+  const D=agDeger();o.agVar=D.v;o.agYok=D.yok;o.top=Math.max(T>0?T:0,o.agVar)+N;
   const yer=Math.max(0,uvPara.bolAs(o.top*Z.sinir,100)-o.agVar);
   if(o.ag>yer){o.tasan=o.ag-yer;o.ag=yer;const b=uvPara.bolustur(o.tasan,Z.tasma);Object.keys(b).forEach(k=>o[k]+=b[k])}
   // Sınırı zaten aşmışsa: aşan kısım satılıp aynı oranla uzun vade ve metale geçer. Bütün birikim yazılmadıysa hesaplanmaz.
@@ -179,6 +186,7 @@ function zincirIc(x,pb){
   h+=yon.map(([k,ad],i)=>satir(`${i+1}. ${ad} <small class="mt">${yz(Z.trade[k]||0)}</small>`,o[k],1)+(k==='metal'?satir(L('· Altın','· Gold'),o.altin)+satir(L('· Gümüş','· Silver'),o.gumus):o[k]?satir(L('· Şimdi hisse al','· Buy stocks now'),al(E[k]))+satir(L('· Alım zamanını bekle (nakit)','· Wait for buy alerts (cash)'),o[k]-al(E[k])):'')).join('');
   if(o.tasan)h+=`<div class="note" style="color:var(--gold)">${L(`Agresif sınırı doldu: ${p2(o.tasan)} Tema portföyüne ve altın/gümüşe aktarıldı.`,`Aggressive limit reached: ${p2(o.tasan)} went to the Theme portfolio and gold/silver.`)}</div>`;
   if(o.sat)h+=`<div class="lv"><span><b>${L('Agresiften satıp aktar','Sell from Aggressive and move')}</b><br><small class="mt">${L(`sınırı aşan kısım: ${p2(o.satB.uzun||0)} Tema’ya, ${p2(o.satB.metal||0)} altın ve gümüşe`,`above the limit: ${p2(o.satB.uzun||0)} to Theme, ${p2(o.satB.metal||0)} to gold and silver`)}</small></span><b style="white-space:nowrap">${p2(o.sat)}</b></div>`;
+  if(o.agYok.length)h+=`<div class="note" style="color:var(--gold)">${L(`Fiyatı olmadığı için elindeki şu Agresif hisseler sayılmadı, sınır gerçekte daha dolu olabilir: ${esc(o.agYok.join(', '))}.`,`These Aggressive stocks you hold have no price and were not counted, so the limit may be fuller than shown: ${esc(o.agYok.join(', '))}.`)}</div>`;
   if(!orn&&!(T>=o.agVar&&T>0))h+=`<div class="note" style="color:var(--gold)">${L('Bütün birikimini yaz; yoksa agresif sınırı olduğundan dar hesaplanır.','Enter all your savings; otherwise the aggressive limit is computed too tight.')}</div>`;
   h+=`<div class="note" style="margin:4px 0">${L(`Agresif portföyün üst sınırı bütün birikimin ${yz(Z.sinir)}’si; şu an elinde ${p2(o.agVar)}. Benzer fon ARKK gibi %81 düşerse toplam kaybın ~${yz(Math.round(Z.sinir*.81))} olur.`,`The aggressive portfolio is capped at ${yz(Z.sinir)} of all savings; you hold ${p2(o.agVar)} now. If it fell 81% like the similar fund ARKK, you would lose ~${yz(Math.round(Z.sinir*.81))} in total.`)}${uz?'':' '+L('Uzun vade kârı satılmaz; yalnız satma nedeni oluşan hisse satılır, parası uzun vadede kalır. Sınama (2011–2026): üstünlüğü kanıtlı değil. S&P 500 üyeleriyle yılda %8,5 kazandırdı; baştan SPY (S&P 500 fonu) almak %14,2.','Long-term profits are not sold; only a stock with a sell reason is sold, and that money stays in long term. Backtest (2011–2026): no proven edge. With S&P 500 members it made 8.5% a year; buying SPY (an S&P 500 fund) from the start made 14.2%.')}</div>`;
   const K=birlestir([...(E.uzun?E.uzun.K:[]),...(E.ag?E.ag.K:[])]),ad=n=>(n/1000).toLocaleString(L('tr-TR','en-US'),{maximumFractionDigits:3});
@@ -226,9 +234,9 @@ document.addEventListener('change',e=>{if(e.target&&/^agp_(t|u|top)$/.test(e.tar
 window.agPfHTML=function(){
   const A=S&&S.agresif_pf,U=(A&&A.uye)||[];if(!U.length||!ABD())return'';
   const gun=String(A.asof||'').split('-').reverse().join('.'),sn=A.senaryo||[],DU=U.map(durum),say=k=>DU.filter(d=>d.k===k).length;
-  const ret=U.reduce((a,m)=>a+m.w/100*(price(m.t,m.close)/m.ref-1),0)*100;
-  return `<h2>${L('Agresif portföy','Aggressive portfolio')} <small>${U.length} ${L('hisse · yüksek risk','stocks · high risk')}</small></h2>${window.agEnAzHTML(U.map(m=>({t:m.t,close:m.close,weight:m.w})),'ag')}
-  <div class="card" style="padding:10px 14px"><div class="lv"><span>${esc(gun)} ${L('fiyatından bugüne','price to today')}</span><b>${pct(ret,1)}</b></div>
+  const G=agGetiri(U);
+  return `<h2>${L('Agresif portföy','Aggressive portfolio')} <small>${U.length} ${L('hisse · yüksek risk','stocks · high risk')}</small></h2>${window.agEnAzHTML(U.map(m=>({t:m.t,close:m.eski?null:m.close,weight:m.w})),'ag')}
+  <div class="card" style="padding:10px 14px"><div class="lv"><span>${esc(gun)} ${L('fiyatından bugüne','price to today')}</span><b>${G.r==null?L('Fiyat yok','No price'):pct(G.r,1)}</b></div>${G.yok.length?`<div class="note" style="margin:0;color:var(--gold)" data-agkapsam>${L(`⚠ Eksik: fiyatı olan ${G.n}/${U.length} hisse, toplam pay ${yz(G.pay)}. Getiriye girmeyen: ${esc(G.yok.join(', '))}.`,`⚠ Incomplete: ${G.n} of ${U.length} stocks have a price (${yz(G.pay)} of weight). Not in the return: ${esc(G.yok.join(', '))}.`)}</div>`:''}
   <div class="lv"><span>${L('Bugünkü etiketler','Labels today')}</span><b style="text-align:right">${[['AL',...AD.AL],['KADEMELI',...AD.KADEMELI],['TUT','TUT','HOLD'],['BEKLE',...AD.BEKLE],['YOK',...YOKAD],['BOZUK','TEZ BOZULDU','THESIS BROKEN']].filter(x=>say(x[0])).map(x=>`${L(x[1],x[2])} ${say(x[0])}`).join(' · ')}</b></div>
   <div class="note" style="margin:0">${L('BEKLE’den alıma geçince bir kez bildirim gelir. Etiketler sınamada üstünlük göstermedi: AL etiketliler 12 ayda ortalamanın 2,2 puan gerisinde kaldı.','You get one alert when WAIT turns into a buy. The labels showed no edge in testing: BUY stocks trailed the average by 2.2 points over 12 months.')}</div>
   ${sn.length===3?`<div class="lv"><span>${L('3 yıl sonra: kötü / orta / iyi','In 3 years: bad / mid / good')}</span><b style="white-space:nowrap">${sn.map(kat).join(' / ')} ${L('kat','x')}</b></div><div class="note" style="margin:0">${L('Bu katlar varsayımdır, tahmin ya da söz değildir. Portföy sınanmadı; benzer fon ARKK 2021–2022’de %81 düştü.','These multiples are assumptions, not a forecast or promise. The portfolio is untested; a similar fund, ARKK, fell 81% in 2021–2022.')}</div>`:''}</div>

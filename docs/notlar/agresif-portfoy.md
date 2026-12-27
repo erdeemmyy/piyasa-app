@@ -74,3 +74,8 @@
 - Fiyatlar ve `ASOF` 24 Ara kapanışına alındı; "o günden bugüne" getirisi buradan yeniden başlar.
 - Tema ile günlük benzerlik (bugünkü paylar geriye sabit): 2017–26 0,894→0,890, 2024'ten beri 0,950→0,943. `PF_BENZER` 0,89 kaldı. Ortak hisse 8, Agresif'teki payları %26→%17.
 - En az tam adet 24 Ara kapanışıyla ~25.010 $ (önce 16.670 $): hisse sayısı ve 280–300 $'lık hisseler artırdı. MU %4'te kalsa ~31.780 $ oluyordu ve fiyat oynayınca 18.700–33.000 $ arası zıplıyordu; %3'te 24.000–26.000 $.
+
+## Fiyatı gelmeyen hisse (ChatGPT bulgusu, issue #19, 27 Ara 2026; doğrulandı)
+- Hata: fiyat boş ya da bozuk gelince motor ASOF fiyatını güncel fiyat yerine koyuyordu; hisse getiride %0 görünüyor, `eski` da işaretlenmiyordu (ekran `eski`yi zaten okumuyordu).
+- Düzeltme: geçerli fiyat yoksa `close` None, `eski` True. Ekran satırda "Fiyat yok", getiri satırının altında "Eksik: fiyatı olan 47/48 hisse, toplam pay %98" yazar; getiri yalnız fiyatı olanların payıyla hesaplanır. O hisse alım tablosuna ve para önerisine girmez; elinde varsa kâr zinciri sınırında sayılmadığı yazılır. Canlı fiyat gelince geri döner.
+- Yayın erdem'in onayını bekliyor.
