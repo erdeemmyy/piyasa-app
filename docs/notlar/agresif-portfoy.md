@@ -79,3 +79,10 @@
 - Hata: fiyat boş ya da bozuk gelince motor ASOF fiyatını güncel fiyat yerine koyuyordu; hisse getiride %0 görünüyor, `eski` da işaretlenmiyordu (ekran `eski`yi zaten okumuyordu).
 - Düzeltme: geçerli fiyat yoksa `close` None, `eski` True. Ekran satırda "Fiyat yok", getiri satırının altında "Eksik: fiyatı olan 47/48 hisse, toplam pay %98" yazar; getiri yalnız fiyatı olanların payıyla hesaplanır. O hisse alım tablosuna ve para önerisine girmez; elinde varsa kâr zinciri sınırında sayılmadığı yazılır. Canlı fiyat gelince geri döner.
 - Yayın erdem'in onayını bekliyor.
+
+## Geniş taramadan 6 hisse (erdem 27 Ara 2026 23:11 TR "Ekle ekle")
+- 1.363 ABD hissesi iki temada tarandı (gerekçe ve elenenler: belge, "Geniş tarama"). Giren: HNGE 2, HTFL 2, CBLL ALMR LIFE PTRN 1. Toplam 54 hisse / 10 bölüm.
+- Birer puan inen: XENE NAMS HALO DCTH BLLN STRL POWL VST. Çıkan yok. Sağlık payı (biyo + tani) %32→%33.
+- PTRN: satışın %83'ü Amazon'un ABD sitesinden; Amazon müşteri değil satış kanalı sayıldı, seviye ORTA, pay %1. LIFE: üç sigorta şirketi ~%88 (2025).
+- ALMR Nisan 2026'da halka açıldı, 200 kapanışı dolana kadar VERİ YOK yazar (~Şubat 2027).
+- Tema benzerliği 2017–26 0,890→0,896; `PF_BENZER` 0,90 yapıldı (docs/app.js, ayrı commit). Ortak hisse 8. En az tam adet ~25.010 $ aynı.
