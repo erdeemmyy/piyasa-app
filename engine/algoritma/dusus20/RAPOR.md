@@ -232,5 +232,11 @@ risk21v bizim hesap500 ile çalıştı ("160 external checks passed"), rakamlar 
 - Yıllık model geçişi etkisi (yeni bulgu): uzun modelde arşiv eşik ile yeniden puanlanmış eşik VIX'te 30, RV'de 15 gün farklı bayrak veriyor. 500 $'da son bakiye farkı VIX −80,41…+116,14 $ (medyan +22,92, 4/20 aynı), RV −75,85…+295,07 $ (medyan 0, 11/20 aynı); düşüş farkı VIX −1,18…+2,71, RV −0,01…+8,62 puan. Yani yalnız eşiğin nasıl hesaplandığı, kıyaslanan kurallar arasındaki farklar kadar sonucu oynatıyor. (Canlı dinamik VIX göstergesi araştırmayla aynı arşiv eşiğini kullanıyor; bilgi göstergesi olduğu için değiştirilmedi.)
 - 500 $ birlikte: C vs L VIX 1/20, RV 0/20; C vs S VIX 2/20, RV 3/20.
 
+### risk21w vade / HYG-IEF / genişlik alarmları (bc8f2c0, yorum 8118132273) bağımsız tekrarı ve olay bazında genişlik
+risk21w bizim hesap500 ile çalıştı ("220 checks passed"), rakamlar aynen. `denetim/alarm_olay_kontrol.py` ayrı kod (uzun eğitim, arşiv (A) ve yeniden puanlanmış (R) eşik).
+- Doğru/yanlış alarm günü (VIX'e göre fark, A sonra R): vade +1/+11 ve +5/+13; HYG/IEF −2/−2 ve −1/−1; genişlik +4/+13 ve −1/+18. VIX kendisi A 119/355, R 128/350. Genişlik Brier/ECE10 0,1266754/0,0238465 (VIX 0,1264059/0,0263912). 500 $ birlikte VIX'e karşı en çok 4/20. Aynı.
+- Olay bazında: 374 pozitif gün 22 ayrı düşüşe ayrılıyor (dip günleri 20 seanstan yakınsa aynı olay). VIX ve genişlik her iki eşikte de aynı 10/22 olayı yakalıyor; yalnız genişliğin yakaladığı olay 0, yalnız VIX'in 0. Yanlış alarm kümeleri de eşit (A 30/30, R 29/29).
+- Genişliğin VIX'e eklediği doğru günler hep VIX'in zaten yakaladığı olaylarda: A'da 9 gün (2016 başı 1, 2021-22 kışı 3, 2022 baharı 1, 2022 yazı 1, 2025 baharı 3), R'de 6 gün. +4'ten −1'e dönüş yeni bir düşüşü yakalama ya da kaçırma değil, aynı olayların içinde birkaç günün yer değiştirmesi; eşik yöntemine bağlı gün sayımı gürültüsü.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
