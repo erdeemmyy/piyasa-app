@@ -2,8 +2,9 @@
 ve genişlikteki yön değişiminin ayrı düşüş olayları bazında sınaması.
 python3 -I alarm_olay_kontrol.py yahoo.csv
 Modeller uzun eğitim (2008-05-08'den). A: eşik önceki 252 günün arşiv tahminleri. R: önceki 252 gün o yılın modeliyle yeniden puanlanır.
-Düşüş olayı: pozitif etiketli her t günü için dip günü = argmin kapanış (t+2…t+21); dip günleri sıralanıp önceki olayın son dibinden
-20 seanstan uzaksa yeni olay. Bir alarm, olayın pozitif günlerinden birinde yanıyorsa olayı "yakalamış" sayılır.
+Düşüş olayı: pozitif etiketli her t günü için dip günü = argmin kapanış (t+2…t+21); dip günleri sıralanır; önceki olayın son dibinden
+en çok G seans sonraki dip aynı olaya katılır (≤ G), daha uzaksa yeni olay. G = 20 (ana), 19 ve 10 (duyarlılık).
+Gecikme: olay başına ilk doğru alarm günü, genişlik − VIX (seans; artı = genişlik daha geç). Bir alarm, olayın pozitif günlerinden birinde yanıyorsa olayı "yakalamış" sayılır.
 Yanlış alarm kümeleri: y=0 alarm günleri, aralarında 20 seanstan az boşluk varsa aynı küme.
 """
 import os, sys, runpy, contextlib, io
@@ -117,17 +118,15 @@ cl = spy.to_numpy(); pos = {t: i for i, t in enumerate(spy.index)}
 dip = []
 for t in gun[yv == 1]:
     i = pos[t]; dip.append((i + 2 + int(np.argmin(cl[i + 2:i + 22])), t))
-dip.sort(); olay = {}; son = -99; no = -1
-for di, t in dip:
-    if di - son > 20: no += 1
-    olay[t] = no; son = max(son, di)
-O = pd.Series(olay).sort_index(); nO = no + 1
-bas = O.groupby(O).apply(lambda s: s.index.min()); dib = pd.Series({k: spy.index[max(di for di, t in dip if olay[t] == k)] for k in range(nO)})
-print(f"\n{len(O)} pozitif gün → {nO} ayrı düşüş olayı")
+dip.sort()
 
 
-def yakalanan(b):
-    return set(O[b.loc[O.index].to_numpy()].unique())
+def olaylar(G):
+    olay = {}; son = -99; no = -1
+    for di, t in dip:
+        if di - son > G: no += 1
+        olay[t] = no; son = max(son, di) if di - son <= G else di
+    return pd.Series(olay).sort_index(), no + 1
 
 
 def yanlis_kume(b):
@@ -135,17 +134,27 @@ def yanlis_kume(b):
     return sum(1 for i, x in enumerate(f) if i == 0 or x - f[i - 1] >= 20)
 
 
-for t, B in (("A", A), ("R", R)):
-    yv_, yg = yakalanan(B["vix"]), yakalanan(B["breadth"])
-    print(f"{t}: VIX {len(yv_)}/{nO} olay, genişlik {len(yg)}/{nO}; yalnız genişlik {sorted(yg - yv_)}, yalnız VIX {sorted(yv_ - yg)}; "
-          f"yanlış alarm kümesi VIX {yanlis_kume(B['vix'])}, genişlik {yanlis_kume(B['breadth'])}")
-    ek = B["breadth"].loc[O.index] & ~B["vix"].loc[O.index]
-    eo = O[ek.to_numpy()]
-    print(f"   genişliğin eklediği doğru günler {len(eo)}: olaylara göre {eo.value_counts().sort_index().to_dict()} "
-          f"(VIX'in zaten yakaladığı olaylarda {int(eo.isin(list(yv_)).sum())} gün)")
-    cik = B["vix"].loc[O.index] & ~B["breadth"].loc[O.index]; co = O[cik.to_numpy()]
-    print(f"   genişliğin kaybettiği doğru günler {len(co)}: olaylara göre {co.value_counts().sort_index().to_dict()}")
-print("olaylar (no: başlangıç → dip):", {k: f"{bas[k].date()}→{dib[k].date()}" for k in range(nO)})
+for G in (20, 19, 10):
+    O, nO = olaylar(G)
+    print(f"\nG={G} (≤{G} seans aynı olay): {len(O)} pozitif gün → {nO} ayrı düşüş olayı")
+    for t, B in (("A", A), ("R", R)):
+        yak = {k: set(O[B[k].loc[O.index].to_numpy()].unique()) for k in ("vix", "breadth")}
+        print(f"  {t}: VIX {len(yak['vix'])}/{nO}, genişlik {len(yak['breadth'])}/{nO}; yalnız genişlik {len(yak['breadth'] - yak['vix'])}, yalnız VIX {len(yak['vix'] - yak['breadth'])}; "
+              f"yanlış alarm kümesi VIX {yanlis_kume(B['vix'])}, genişlik {yanlis_kume(B['breadth'])}")
+        sat = []
+        for e in sorted(yak["vix"] | yak["breadth"]):
+            g = O.index[O.to_numpy() == e]
+            ilk = {k: (g[B[k].loc[g].to_numpy()][0] if B[k].loc[g].any() else None) for k in ("vix", "breadth")}
+            gec = pos[ilk["breadth"]] - pos[ilk["vix"]] if ilk["vix"] is not None and ilk["breadth"] is not None else None
+            sat.append((e, g[0].date(), ilk["vix"].date() if ilk["vix"] is not None else "-", ilk["breadth"].date() if ilk["breadth"] is not None else "-", gec))
+        gl = [x[4] for x in sat if x[4] is not None]
+        print(f"     genişlik daha geç {sum(v > 0 for v in gl)}, aynı {sum(v == 0 for v in gl)}, daha erken {sum(v < 0 for v in gl)} (olay {len(gl)})")
+        if G == 20 or t == "R":
+            for e, b0, iv, ib, gec in sat:
+                print(f"     olay {e:2d} ilk pozitif {b0} | VIX ilk doğru {iv} | genişlik ilk doğru {ib} | gecikme {gec}")
+O, nO = olaylar(20)
+bas = O.groupby(O).apply(lambda s: s.index.min())
+print("G=20 olay başlangıçları:", {k: str(bas[k].date()) for k in range(nO)})
 def defter(fiyat, w, sabit=D("1.50"), oran=D("0.001")):
     nakit, q = D(500), D(0); nav = [500.]; eski = None
     for i in range(len(fiyat)):
