@@ -168,6 +168,11 @@ def build(today=None,download=True):
         fg=data.load(str(DATA))['fg'].dropna()
         out['fg']=dict(v=round(float(fg.iloc[-1]),1),tarih=str(fg.index[-1].date()),w=round(float(fg.iloc[-6]),1),m=round(float(fg.iloc[-22]),1))
     except Exception: out['fg']=None
+    # dinamik VIX (dinamik_vix.py, Algoritma #21): yalnız bilgi; durum, AL-SAT ve pozisyon ağırlığı bundan etkilenmez
+    try:
+        import dinamik_vix
+        out['dvix']=dinamik_vix.hesapla(DATA/'yahoo.csv')
+    except Exception as e: print('  dinamik VIX hesaplanamadı:',type(e).__name__,str(e)[:150]); out['dvix']=None
     t=pd.Timestamp(today or dt.date.today()).normalize()
     out['fomc']=[dict(d=d,days=int((pd.Timestamp(d)-t).days),sep=d in FOMC_SEP) for d in FOMC if pd.Timestamp(d)>=t][:4]
     out['eski_kaynaklar']=bad; out['built']=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ')
