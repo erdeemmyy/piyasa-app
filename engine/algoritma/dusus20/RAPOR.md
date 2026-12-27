@@ -257,5 +257,15 @@ risk21x bizim hesap500 ile çalıştı ("220 checks passed"), rakamlar aynen. `d
 - ≤20 (≤19 aynı), olay yakalama "herhangi / zamanında günlük / takvim medyanı", A sonra R: VIX 10/6/1 ve 10/7/2; RV 10/6/2 ve 10/7/2; vade 11/8/2 ve 11/8/2; kredi 10/6/1 ve 10/7/2; genişlik 10/6/1 ve 10/6/1. Vade iki kıyası birlikte A 2/20, R 1/20; genişlik 1/20 ve 1/20; kredi 0. ≤10: vade 16/14/4 (A, kıyas 0/20), R 16/14/4 (1/20). Aynı.
 - Kesim duyarlılığı (≤20): "kesin önce" yerine "aynı gün de olur" denince günlük sayılar en çok 1 olay artıyor (VIX A 6→7, vade R 8→9), takvim medyanları değişmiyor. Zaman filtresiz kontrol (günün kendi ihlali en erken t+2 olduğundan "t+1 < ihlal" hep doğru; zamanlama sınaması değil): yakalanan olay VIX 10, takvim medyanı 5. Zaman filtreli sayılarla (6-8 / 1-2) farkı, alarmların çoğunun kümenin ilk %5 ihlalinden sonra, düşüş sürerken yandığını gösteriyor; 20 seanslık takvim de zamanında yakalamayı 6-8 olaydan 1-2 olaya indiriyor.
 
+### İlk alarmda 20 seans risk azaltımı (ön kayıt d7236829 + açıklamalar 5484fdb8; sonuç d23578b8) — GEÇMEDİ
+Kendi uygulamamız (`denetim/ilk_alarm.py`, kural/kapsama/ölçüt `ilk_alarm_kural.py`, 4 test) üçüncü tarafın risk21y'sinden (85e06a5) önce hesaplandı; sonra risk21y bizim hesap500 ile çalıştırıldı, bütün ortak sayılar aynı.
+- Birincil (R eşik, VIX), 2016-25, 20 başlangıç medyanı: günlük ilk alarm 1.292,16 $ / −%20,84; takvimli dinamik VIX 1.588,17 $ / −%25,99; al-tut 2.101,29 $ / −%33,72. Günlük kural al-tut'a karşı 0/20, takvime karşı 0/20, kesişim 0/20 → **geçmedi**. Düşüşü azaltıyor, bakiyeyi çok daha fazla düşürüyor.
+- Maliyet ve süre: 67 emir, 127,73 $ ücret (takvim 28,5 emir / 57,42 $); günlerin %39'u yarım pozisyon (takvim %18,8).
+- Bloklar (medyan): 49 blok, hepsi tam (eksik 0), 16'sı yenileme (t+20'de bayrak yine yanık, emir yok); 38'inde hiçbir olayın ilk ihlali yok (yanlış alarm), 33'ü SPY yükselişiyle bitiyor (ihlalsizlerin 28'i). Kapsanan olay 10/22 (takvim 3/22).
+- A eşik (duyarlılık): 1.279,08 $ / −%21,28; 50 blok, 39 ihlalsiz, 10/22 olay; 0/20.
+- İkincil (geçme iddiası yok): RV günlük 1.862,37 $ / −%19,39, 33 emir, 34 blok (29 ihlalsiz), 5/22 olay; kendi takvimine karşı birlikte 16/20, takvimli VIX'e karşı 18/20 (risk21y bu kıyası kullanıyor), al-tut'a karşı 0/20. Vade günlük 1.438,60 $ / −%17,22, 51,5 blok, 13/22 olay; takvimli VIX'e karşı 2/20.
+- Alt dönemler (R VIX günlük, al-tut / takvim kesişimi): 2016-20 767,30 $ / −%17,21 (0/20, takvime karşı 0/20); 2021-25 805,13 $ / −%21,32 (0/20, takvime karşı 5/20). İki yarıda da geçmiyor.
+- Sonuç: Günlük izleme zamanında kapsamayı 3'ten 10 olaya çıkarıyor ama 49 bloğun 38'i boşa; maliyet ve kaçan yükseliş düşüş kazancını aşıyor.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
