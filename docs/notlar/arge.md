@@ -91,3 +91,6 @@ Not: Bazı sayfaları (webrazzi, chartwisehub) bu ortamdan açamadım; o kısım
 - TradingView opsiyon çizimleri (18 Ara): opsiyon pozisyonunun kâr/zararı grafikte ısı haritası olarak.
 - Opsiyon koluna not: önerilen her opsiyon işlemi için grafikte başabaş / en çok kâr / en çok zarar bölgesi gösterilebilir; yalnız arayüz işi, mevcut zincir verisiyle telefonda hesaplanır.
 - Diğerleri (sabitlenebilir taramalar, Pine Tiles) küçük; Midas ve diğerlerinde yeni duyuru yok.
+
+## Haftalık tarama · 2026-12-27
+- Kayda değer yenilik yok. Küçük not (tarihi doğrulanamadı, ikincil kaynak): TradingView portföylerine çok para birimli nakit satırı eklenmiş; Portföy kolu için USD/TL nakit takibi fikri olabilir.
