@@ -16,7 +16,7 @@ eğitim hedefi (2013-15 günlük RV ortalama ağırlık): 0.8892572944
    RV vs geri-gercek(tanı): son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
    ortak (sabit-tut VE yıllık, aynı başlangıç): 1/20 → geçmedi (gereken 15)
    yıl yıl (aynı defter içinde yıl getirisi %, 20 başlangıcın medyanı; RV−yıllık farkı ve RV'nin önde olduğu başlangıç sayısı)
-   yıl    RV       yıllık   sabit-tut  al-tut   RV−yıllık  önde  yıllık@rvgercek  RV−(@rvgercek)
+   yıl    RV       yıllık   sabit-tut  al-tut   RV−yıllık  önde  geri-gercek(tanı)  RV−geri-gercek(tanı)
    2016   +15.41   +17.28    +17.28   +19.47     -2.26   1/20    +16.74     -1.70
    2017   +19.55   +19.00    +19.66   +21.71     +0.55  20/20    +18.40     +1.14
    2018    +0.60    -4.25     -4.21    -4.57     +4.85  20/20     -4.13     +4.73

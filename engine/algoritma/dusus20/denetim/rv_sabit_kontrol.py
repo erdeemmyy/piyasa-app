@@ -101,7 +101,7 @@ def kos(bas, bit, ad, yillik=False):
     print(f"   ortak (sabit-tut VE yıllık, aynı başlangıç): {ort}/20 → {'GEÇTİ' if ort >= 15 else 'geçmedi'} (gereken 15)")
     if yillik:
         print("   yıl yıl (aynı defter içinde yıl getirisi %, 20 başlangıcın medyanı; RV−yıllık farkı ve RV'nin önde olduğu başlangıç sayısı)")
-        print("   yıl    RV       yıllık   sabit-tut  al-tut   RV−yıllık  önde  yıllık@rvgercek  RV−(@rvgercek)")
+        print("   yıl    RV       yıllık   sabit-tut  al-tut   RV−yıllık  önde  geri-gercek(tanı)  RV−geri-gercek(tanı)")
         for y in range(int(Zp.index[0].year), int(Zp.index[-1].year) + 1):
             sat = {nm: [] for nm in ("rv", "yillik", "sabit-tut", "hold", "geri-gercek(tanı)")}
             for o in out:
