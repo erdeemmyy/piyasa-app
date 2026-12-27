@@ -197,5 +197,12 @@ risk21q bizim hesap500 ile çalıştı ("100 external checks passed"), rakamlar 
 - 500 $ (20 başlangıç), sıraya karşı: son 16/20, düşüş 12/20, birlikte 10/20; medyan +89,33 $ ve +0,002 puan. Düşüş kazançlarının 11'i ≤0,07 puan (eşitliğe yakın); 1 başlangıçta +1,72 puan; 7 başlangıçta 0,1 puandan fazla kötü, 3'ünde 7-9 puan kötü. Düşüşte >1 puan iyi ve yüksek son 1/20.
 - SPY 5 seans kuralına karşı: birlikte 5/20, medyan fark 0. Eşit süreli kaydırmaya karşı: son 10/20, düşüş 16/20, birlikte 9/20, medyan +15,59 $. Zamanlama, aynı süreli rastgele yerleşimden ayrışmıyor.
 
+### risk21r SPY etkisi çıkarılmış sektör artığı (f680c41, yorum 8107700748) bağımsız tekrarı
+risk21r bizim hesap500 ile çalıştı ("100 external checks passed"), rakamlar aynen. `denetim/artik_kontrol.py` ayrı kod: her gün ve sektör için döngüyle numpy lstsq.
+- Sızıntı: regresyon t−256…t−5 (252 gün), artık t−4…t; pencereler örtüşmüyor. Denetim: t−4…t getirileri +0,05 kaydırılınca artık tam 5×0,05 değişiyor (katsayılar aynı), t sonrası veri bozulunca değişmiyor. Sızıntı yok.
+- Tahmin (Brier / ECE10): VIX 0,126370 / 0,021896; VIX+SPY5 0,126249 / 0,019156; VIX+SPY5+artık 0,126310 / 0,023212. Artıklının farkı VIX'e −0,000060 [−0,001187; +0,000859], VIX+SPY5'e +0,000061 [−0,000166; +0,000317] (Bonferroni 3, dairesel 60 seans): sıfırı içeriyor.
+- Örtüşme: 354 günün 176'sında artık ve SPY 5 seans kuralı aynı kararı veriyor. Artık kuralı 187 kesmeyi, SPY 5 seans kuralı 97 kesmeyi iptal ediyor, 53'ü ortak; yani artık kuralı neredeyse iki kat daha sık iptal ediyor.
+- 500 $ (20 başlangıç), sıraya karşı: son 17/20, düşüş 8/20, birlikte 8/20; medyan +186,31 $, −0,20 puan. 10 başlangıçta düşüş 0,1 puandan fazla kötü (7'sinde 4,8-11,9 puan); kesin iyi 1. Kaydırmaya karşı birlikte 8/20, medyan −33,25 $. SPY 5 seans kuralına karşı son 14 yüksek / 6 düşük; fark −318,01…+344,38 $, düşüş farkı −11,69…+7,20 puan.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
