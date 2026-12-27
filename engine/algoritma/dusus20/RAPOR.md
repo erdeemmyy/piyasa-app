@@ -277,5 +277,14 @@ Soru: günlük RV kuralı (ilk alarmda 20 seans %50) yalnız ortalama olarak dah
 - Brüt zamanlama katkısı (252 × gün sonu ağırlık ile ertesi gün getirisinin kovaryansı, ücret öncesi): RV +0,816 puan/yıl (2016-20 +1,03, 2021-25 +0,57); pasifler −0,08…−0,10. Bu işlem yapılabilir bir kıyas değil, yalnız ayrıştırma.
 - Sonuç: geriye dönük tanıya göre RV'nin düşüş azaltması ortalama ağırlık düzeyiyle tek başına açıklanmıyor; ama ön tanımlı kesişim ölçütünü geçmiyor ve getiri üstünlüğü ilk yarıya (2018, 2020) dayanıyor. Görülmemiş veri yok (aynı 2016-25 yeniden kullanıldı). Canlıya bağlanmadı.
 
+### RV zamanlama katkısı birkaç güne mi dayanıyor? (risk21aa tekrarı, denetim/zamanlama_kirilganlik_kontrol.py → sonuc/zamanlama_kirilganlik.txt)
+Geriye dönük tanı: gerçekleşmiş ağırlık ve emirler sabit, yeni işlem yok. Zamanlama = 252×100×Cov(w(t−1), r(t)); w(t−1) t−1 kapanışındaki gerçekleşen ağırlık, r(t) t−1→t SPY getirisi; her silmeden sonra kalan çiftlerde yeniden merkezlenir. Üçüncü taraf betiğiyle tüm sayılar 5 haneye kadar aynı.
+- 2016-25 medyan: tam +0,816 puan/yıl; en kötü 10 getiri silinince −1,444 (0/20 artı); en iyi 10 silinince +3,296; ikisi birlikte +1,035 (20/20 artı).
+- Her bitişik 20 getiri tek tek silinince en düşük değer 20 başlangıcın hepsinde 25 Şubat–23 Mart 2020 bloğu: −0,549 (0/20 artı). İşaret çeviren blok sayısı medyan 7 (2-10).
+- RV − yıllık birikimli log servet farkı ×100: tam +3,08; 2020 bloğu hariç −11,95 (0/20); iki kuyruk hariç +2,55.
+- Ayrı 500 $: 2016-20 tam +1,03, blok hariç −1,81 (aynı 2020 bloğu), işaret çeviren 16 blok. 2021-25 tam +0,57, iki kuyruk hariç +0,07, en kötü blok 10 Mart–4 Nisan 2025 hariç −0,44, işaret çeviren 37 blok; servet farkı tam −2,85.
+- Ölçüt (kuyruklar birlikte silinince VE en kötü blok silinince > 0, ≥15/20): 0/20, üç dönemde de GEÇMEDİ.
+- Sonuç: RV'nin zamanlama katkısı geniş tabanlı değil; esasen 2020 çöküşündeki tek 20 seanslık bloğa dayanıyor. Canlıya bağlanmadı.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
