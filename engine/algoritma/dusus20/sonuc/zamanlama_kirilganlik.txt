@@ -1,0 +1,42 @@
+
+== 2016-25: 20 başlangıç ==
+   tam                  medyan   +0.81592   artı 20/20   aralık +0.718 … +1.109
+   kötü10 yok           medyan   -1.44423   artı  0/20   aralık -1.544 … -1.142
+   iyi10 yok            medyan   +3.29556   artı 20/20   aralık +3.197 … +3.582
+   ikisi yok            medyan   +1.03541   artı 20/20   aralık +0.936 … +1.332
+   en kötü blok yok     medyan   -0.54873   artı  0/20   aralık -0.649 … -0.247
+   işaret çeviren blok  medyan   +7.00000   artı 20/20   aralık +2.000 … +10.000
+   servet farkı         medyan   +3.07736   artı 20/20   aralık +2.060 … +6.396
+   o blok yok servet    medyan  -11.94855   artı  0/20   aralık -12.966 … -8.631
+   en düşük servet      medyan  -11.94855   artı  0/20   aralık -12.966 … -8.631
+   ikisi yok servet     medyan   +2.54883   artı 20/20   aralık +1.532 … +5.867
+   en kötü blok(lar): [('2020-02-25', '2020-03-23')]
+   ölçüt (kuyruklar birlikte silinince VE en kötü blok silinince > 0): 0/20 → geçmedi
+
+== 2016-20 ayrı 500 $: 20 başlangıç ==
+   tam                  medyan   +1.02754   artı 20/20   aralık +0.827 … +1.620
+   kötü10 yok           medyan   -3.51143   artı  0/20   aralık -3.718 … -2.881
+   iyi10 yok            medyan   +6.02580   artı 20/20   aralık +5.822 … +6.591
+   ikisi yok            medyan   +1.47666   artı 20/20   aralık +1.270 … +2.083
+   en kötü blok yok     medyan   -1.81151   artı  0/20   aralık -2.019 … -1.180
+   işaret çeviren blok  medyan  +16.00000   artı 20/20   aralık +7.000 … +20.000
+   servet farkı         medyan   +3.96909   artı 20/20   aralık +2.948 … +7.299
+   o blok yok servet    medyan  -11.05683   artı  0/20   aralık -12.078 … -7.727
+   en düşük servet      medyan  -11.05683   artı  0/20   aralık -12.078 … -7.727
+   ikisi yok servet     medyan   +3.93760   artı 20/20   aralık +2.917 … +7.268
+   en kötü blok(lar): [('2020-02-25', '2020-03-23')]
+   ölçüt (kuyruklar birlikte silinince VE en kötü blok silinince > 0): 0/20 → geçmedi
+
+== 2021-25 ayrı 500 $: 20 başlangıç ==
+   tam                  medyan   +0.56757   artı 20/20   aralık +0.535 … +0.659
+   kötü10 yok           medyan   -1.79417   artı  0/20   aralık -1.829 … -1.711
+   iyi10 yok            medyan   +2.43653   artı 20/20   aralık +2.406 … +2.533
+   ikisi yok            medyan   +0.07317   artı 20/20   aralık +0.041 … +0.161
+   en kötü blok yok     medyan   -0.44133   artı  0/20   aralık -0.473 … -0.355
+   işaret çeviren blok  medyan  +37.00000   artı 20/20   aralık +24.000 … +40.000
+   servet farkı         medyan   -2.84983   artı  0/20   aralık -3.031 … -2.572
+   o blok yok servet    medyan   -7.90979   artı  0/20   aralık -8.091 … -7.632
+   en düşük servet      medyan   -7.90979   artı  0/20   aralık -8.091 … -7.632
+   ikisi yok servet     medyan   -5.71590   artı  0/20   aralık -5.894 … -5.446
+   en kötü blok(lar): [('2025-03-10', '2025-04-04')]
+   ölçüt (kuyruklar birlikte silinince VE en kötü blok silinince > 0): 0/20 → geçmedi
