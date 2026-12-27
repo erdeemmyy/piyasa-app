@@ -251,5 +251,11 @@ risk21w bizim hesap500 ile çalıştı ("220 checks passed"), rakamlar aynen. `d
 
 Genişlik hiçbir olayda VIX'ten erken uyarmıyor; farklı olduğu olaylarda hep geç.
 
+### risk21x ilk %5 ihlalinden önce yakalanan olaylar ve 20 seanslık karar takvimi (285d5fd, yorum 8120504841) bağımsız tekrarı
+risk21x bizim hesap500 ile çalıştı ("220 checks passed"), rakamlar aynen. `denetim/ihlal_takvim_kontrol.py` ayrı kod: ilk ihlal her pozitif gün için döngüyle (t+2…t+21'de kapanış ≤ 0,95·kapanış t+1), kümenin en erkeni; takvim, defterin kendi karar dizisinden (Z.iloc[j:], her 20. gün, son iki gün hariç).
+- Kontroller: her pozitif günün ihlali dibinden önce ya da aynı gün; 22/22 (≤10'da 29/29) olayın ilk ihlalden önce en az bir pozitif günü var; defter takvimi risk21x'in gün sırası mod 20 tanımıyla aynı sayıları veriyor.
+- ≤20 (≤19 aynı), olay yakalama "herhangi / zamanında günlük / takvim medyanı", A sonra R: VIX 10/6/1 ve 10/7/2; RV 10/6/2 ve 10/7/2; vade 11/8/2 ve 11/8/2; kredi 10/6/1 ve 10/7/2; genişlik 10/6/1 ve 10/6/1. Vade iki kıyası birlikte A 2/20, R 1/20; genişlik 1/20 ve 1/20; kredi 0. ≤10: vade 16/14/4 (A, kıyas 0/20), R 16/14/4 (1/20). Aynı.
+- Kesim duyarlılığı (≤20): "kesin önce" yerine "aynı gün de olur" denince günlük sayılar en çok 1 olay artıyor (VIX A 6→7, vade R 8→9), takvim medyanları değişmiyor. Kümenin en erken ihlali yerine her günün kendi ihlali kullanılınca yakalanan olayların hepsi zamanında (VIX 10/10) ve takvim medyanı 5'e çıkıyor. Yani alarmların çoğu kümenin ilk %5 ihlalinden sonra, düşüş sürerken yanıyor; 20 seanslık takvim de zamanında yakalamayı 6-8 olaydan 1-2 olaya indiriyor.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
