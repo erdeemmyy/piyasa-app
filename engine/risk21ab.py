@@ -57,7 +57,19 @@ def evaluate(b,s,flags,peaks,hits):
         (yr<yr.shift(fill_value=500)).sum(),n,cost,early.sum(),before.sum(),
         (before & ~early).sum(),(before & early).sum(),100*half[:-2].mean()])
 
+def reaction(flags,down):
+    return flags & down
+
+def test_readonly():
+    a=np.array([True,False,True])
+    a.setflags(write=False)
+    b=np.array([False,True,True])
+    b.setflags(write=False)
+    np.testing.assert_array_equal(reaction(a,b),[False,False,True])
+    np.testing.assert_array_equal(a,[True,False,True])
+
 def main():
+    test_readonly()
     original=sys.argv
     try:
         sys.argv=original[:2]
@@ -127,7 +139,7 @@ def main():
                 continue
             flags=b['pR'+('rv' if k=='react' else k)].eq(1).to_numpy()
             if k=='react':
-                flags &= down[j:]
+                flags=reaction(flags,down[j:])
                 expected=np.zeros(len(b),bool)
                 left=0
                 for i,flag in enumerate(flags[:-2]):
