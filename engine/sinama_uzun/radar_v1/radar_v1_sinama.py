@@ -1,0 +1,217 @@
+"""#31 "Geleceğin Şirketleri Radarı v1" sınaması, sürüm 2 (27 Ara 2026, ChatGPT denetimi sonrası).
+
+Değişiklikler (sürüm 1 = 11c3a11c):
+- Maliyet TOPLAM %0,2 (giriş+çıkış birlikte; olay getirisinde (1+r)*(1-0,002)-1, portföyde yön başına %0,1).
+- İçeriden alım: Form 4 sayısı yerine AYRI KİŞİ (RPTOWNERCIK) sayısı; kişi başına 90 günde alım tutarı > satış tutarı = net alıcı.
+- RPO stok artışı "vekil deney" (net yeni sipariş değildir).
+- Hem olay ortalaması hem aylık kohort ortalaması (t bunun üstünde) raporlanır.
+
+Girdi (.cache/): panel_birlesik.csv.gz, px_daily.pkl, rpo_pit.pkl; form4_owner.csv.gz yoksa SEC'ten indirilir.
+Çıktı: sonuc_v2.csv (özet), olaylar_v2.csv.gz (anonim olay bazlı akran farkları; kişi adı yok).
+Çalıştır: python radar_v1_sinama.py <cache_klasoru> <cikti_klasoru> <cik_all.json>
+"""
+import io, json, os, pickle, sys, time, zipfile
+import numpy as np, pandas as pd, requests
+
+C = sys.argv[1] if len(sys.argv) > 1 else '.cache/'
+OUT = sys.argv[2] if len(sys.argv) > 2 else '.'
+CIK = sys.argv[3] if len(sys.argv) > 3 else 'engine/cik_all.json'
+UA = {'User-Agent': 'Mozilla/5.0 research-bot admin@example.com'}
+MALIYET = 0.002          # toplam (gidiş-dönüş)
+BOL = '2017-01-01'       # A/B bölme
+
+
+def form4_indir(U):
+    fn = C + 'form4_owner.csv.gz'
+    if os.path.exists(fn):
+        return pd.read_csv(fn, dtype=str)
+    ca = json.load(open(CIK))
+    cik2t = {int(v['cik_str']): v['ticker'] for v in ca.values() if v['ticker'] in U}
+    out = []
+    for y in range(2010, 2027):
+        for q in range(1, 5):
+            u = f'https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{y}q{q}_form345.zip'
+            r = None
+            for k in range(4):
+                r = requests.get(u, headers=UA, timeout=180)
+                if r.status_code in (200, 404):
+                    break
+                time.sleep(3 + 3 * k)
+            if r.status_code != 200:
+                continue
+            z = zipfile.ZipFile(io.BytesIO(r.content))
+            S = pd.read_csv(z.open('SUBMISSION.tsv'), sep='\t', dtype=str,
+                            usecols=['ACCESSION_NUMBER', 'FILING_DATE', 'ISSUERCIK', 'DOCUMENT_TYPE'])
+            S = S[S.DOCUMENT_TYPE.isin(['4', '4/A'])]
+            S['cik'] = pd.to_numeric(S.ISSUERCIK, errors='coerce')
+            S = S[S.cik.isin(cik2t)]
+            O = pd.read_csv(z.open('REPORTINGOWNER.tsv'), sep='\t', dtype=str, usecols=['ACCESSION_NUMBER', 'RPTOWNERCIK'])
+            O = O.drop_duplicates('ACCESSION_NUMBER')   # ortak bildirimde ilk kişi
+            N = pd.read_csv(z.open('NONDERIV_TRANS.tsv'), sep='\t', dtype=str,
+                            usecols=['ACCESSION_NUMBER', 'TRANS_DATE', 'TRANS_CODE', 'TRANS_SHARES', 'TRANS_PRICEPERSHARE'])
+            N = N[N.TRANS_CODE.isin(['P', 'S'])].merge(S, on='ACCESSION_NUMBER').merge(O, on='ACCESSION_NUMBER', how='left')
+            N['t'] = N.cik.map(cik2t)
+            out.append(N[['t', 'FILING_DATE', 'TRANS_DATE', 'TRANS_CODE', 'TRANS_SHARES', 'TRANS_PRICEPERSHARE',
+                          'ACCESSION_NUMBER', 'RPTOWNERCIK']])
+            print(y, q, len(N), flush=True)
+            time.sleep(0.5)
+    F = pd.concat(out)
+    F.to_csv(fn, index=False)
+    return F
+
+
+def nw(s, lag):
+    s = pd.Series(s).dropna().values
+    n = len(s)
+    if n < 10:
+        return np.nan, np.nan, n
+    m = s.mean(); e = s - m; v = e @ e / n
+    for k in range(1, min(lag, n - 1) + 1):
+        v += 2 * (1 - k / (lag + 1)) * (e[k:] @ e[:-k]) / n
+    return m, m / np.sqrt(v / n), n
+
+
+def main():
+    X = pd.read_csv(C + 'panel_birlesik.csv.gz'); X['tarih'] = pd.to_datetime(X.tarih)
+    px = pd.read_pickle(C + 'px_daily.pkl'); pxi = px.index
+    F = form4_indir(set(X.t))
+    F['fd'] = pd.to_datetime(F.FILING_DATE, format='%d-%b-%Y', errors='coerce')
+    F['val'] = (pd.to_numeric(F.TRANS_SHARES, errors='coerce') *
+                pd.to_numeric(F.TRANS_PRICEPERSHARE, errors='coerce')).clip(upper=5e9).fillna(0)
+    F = F.dropna(subset=['fd']).drop_duplicates(['ACCESSION_NUMBER', 'TRANS_DATE', 'TRANS_CODE', 'TRANS_SHARES',
+                                                  'TRANS_PRICEPERSHARE', 't'])
+    F['kisi'] = F.RPTOWNERCIK.fillna(F.ACCESSION_NUMBER)
+    F4_SON = F.fd.max()
+    dates = sorted(X.tarih.unique())
+
+    # kişi bazlı net alıcı sayısı (90 gün, bildirim tarihine göre)
+    F['isaretli'] = np.where(F.TRANS_CODE == 'P', F.val, -F.val)
+    rows = []
+    for t, d in F.groupby('t'):
+        d = d.sort_values('fd'); fd = d.fd.values; kisi = d.kisi.values; sv = d.isaretli.values; kod = d.TRANS_CODE.values
+        for dt in dates:
+            d64 = np.datetime64(dt)
+            a, b = np.searchsorted(fd, d64 - np.timedelta64(90, 'D'), 'right'), np.searchsorted(fd, d64, 'right')
+            if b == a:
+                rows.append((t, dt, 0, 0)); continue
+            w = pd.DataFrame({'k': kisi[a:b], 'v': sv[a:b], 'p': kod[a:b] == 'P'})
+            g = w.groupby('k').agg(v=('v', 'sum'), p=('p', 'any'))
+            net = int(((g.v > 0) & g.p).sum())
+            rows.append((t, dt, net, int(len(set(w.k[w.p])))))
+    I = pd.DataFrame(rows, columns=['t', 'tarih', 'net_alici', 'alici'])
+    Z = X.merge(I, on=['t', 'tarih'], how='left').fillna({'net_alici': 0, 'alici': 0})
+    Z = Z[Z.tarih >= '2011-01-31'].copy()
+    son = Z.tarih > F4_SON
+    Z['ic2'] = (Z.net_alici >= 2).astype(float); Z.loc[son, 'ic2'] = np.nan
+    Z['ic1'] = (Z.net_alici >= 1).astype(float); Z.loc[son, 'ic1'] = np.nan
+    Z['akim'] = ((Z.akis_k >= 1.3) & (Z.upv >= 0.55)).astype(float)
+    Z.loc[Z.akis_k.isna() | Z.upv.isna(), 'akim'] = np.nan
+    Z = Z.sort_values(['t', 'tarih'])
+    Z['ret12'] = Z.groupby('t').px.transform(lambda s: s / s.shift(12) - 1)
+    Z['evs_med'] = Z.groupby(['tarih', 'sektor']).evs.transform('median')
+    eksik = Z[['seyrelme', 'fcfm', 'evs']].isna().any(axis=1)
+    Z['risk'] = ((Z.seyrelme > 5) | (Z.fcfm <= 0) | (Z.ret12 > 0.60) | (Z.evs > 2 * Z.evs_med) | eksik).astype(int)
+
+    # RPO vekil (stok artışı, yıllık), ilk bildirilen değer, bildirim ≤ ay sonu
+    R = pickle.load(open(C + 'rpo_pit.pkl', 'rb'))
+    g = np.full(len(Z), np.nan)
+    for i, (t, d) in enumerate(zip(Z.t.values, Z.tarih.values)):
+        r = R.get(t)
+        if not r:
+            continue
+        ds = str(pd.Timestamp(d).date())
+        kn = sorted((e, v) for e, (v, f) in r.items() if f <= ds)
+        if not kn:
+            continue
+        e1, v1 = kn[-1]; e1d = pd.Timestamp(e1)
+        prev = [(e, v) for e, v in kn if 330 <= (e1d - pd.Timestamp(e)).days <= 400]
+        if prev and prev[-1][1] > 0 and (pd.Timestamp(d) - e1d).days <= 200:
+            g[i] = v1 / prev[-1][1] - 1
+    Z['rpo_g'] = g
+
+    idx = {d: pxi.searchsorted(np.datetime64(d), 'right') for d in Z.tarih.unique()}
+    for k, h in {'f24': 504, 'f36': 756}.items():
+        Z[k] = [px[t].iat[idx[d] + h] / px[t].iat[idx[d]] - 1
+                if (t in px.columns and idx[d] + h < len(pxi) and px[t].iat[idx[d]] > 0) else np.nan
+                for t, d in zip(Z.t, Z.tarih)]
+        Z[k + 'n'] = (1 + Z[k]) * (1 - MALIYET) - 1
+        grp = Z.groupby(['tarih', 'sektor'])[k + 'n']
+        Z[k + '_akm'] = Z[k + 'n'] - grp.transform('mean')     # ortalama akrana göre (t için)
+        Z[k + '_akd'] = Z[k + 'n'] - grp.transform('median')   # medyan akrana göre (geçme / medyan fark)
+
+    rd = px.pct_change().fillna(0)
+
+    def ilk(sig):
+        Zs = Z[sig == 1][['t', 'tarih']].sort_values(['t', 'tarih'])
+        keep, last = [], {}
+        for t, d in zip(Zs.t, Zs.tarih):
+            if t not in last or (d - last[t]).days > 365:
+                keep.append((t, d)); last[t] = d
+        return pd.DataFrame(keep, columns=['t', 'tarih']).merge(Z, on=['t', 'tarih'])
+
+    def port(E, h=504):
+        w = pd.DataFrame(0.0, index=pxi, columns=px.columns)
+        for t, d in zip(E.t, E.tarih):
+            j = idx[d]; w.iloc[j + 1:j + 1 + h, w.columns.get_loc(t)] += 1
+        n = w.sum(axis=1)
+        r = (rd * w).sum(axis=1) / n.replace(0, np.nan)
+        dn = w.diff().abs().sum(axis=1) / n.replace(0, np.nan)
+        r = (r - MALIYET / 2 * dn.fillna(0))[(n > 0) & (pxi >= pd.Timestamp('2011-02-01'))]
+        v = (1 + r).cumprod(); y = len(r) / 252
+        return round((v.iat[-1] ** (1 / y) - 1) * 100, 1), round((v / v.cummax() - 1).min() * 100, 1)
+
+    def degerlendir(ad, sig):
+        E = ilk(sig); o = {'kural': ad, 'olay': len(E)}
+        for k, lag in [('f24', 24), ('f36', 36)]:
+            e = E.dropna(subset=[k + '_akm'])
+            coh = e.groupby('tarih')[k + '_akm'].mean(); m, tv, nm = nw(coh, lag)
+            # olay ağırlıklı: aylık toplam / ortalama olay sayısı (ortalaması = olay ortalaması), NW t
+            sm = e.groupby('tarih')[k + '_akm'].agg(['sum', 'size'])
+            _, tw, _ = nw(sm['sum'] / sm['size'].mean(), lag)
+            o[k + '_olay'] = len(e)
+            o[k + '_net_ort'] = round(e[k + 'n'].mean() * 100, 1)
+            o[k + '_fark_olay_ort'] = round(e[k + '_akm'].mean() * 100, 1)
+            o[k + '_fark_kohort_ort'] = round(m * 100, 1)
+            o[k + '_t_kohort'] = round(tv, 2)
+            o[k + '_t_olay_agirlikli'] = round(tw, 2)
+            o[k + '_kohort_ay'] = nm
+            o[k + '_medyan_fark'] = round(e[k + '_akd'].median() * 100, 1)
+            o[k + '_gecme'] = round((e[k + '_akd'] > 0).mean() * 100, 0)
+            o[k + '_A_olay_ort'] = round(e[e.tarih < BOL][k + '_akm'].mean() * 100, 1)
+            o[k + '_B_olay_ort'] = round(e[e.tarih >= BOL][k + '_akm'].mean() * 100, 1)
+        o['portfoy_ybg'], o['portfoy_dd'] = port(E)
+        E['kural'] = ad
+        return o, E[['kural', 't', 'tarih', 'sektor', 'f24n', 'f24_akm', 'f24_akd', 'f36n', 'f36_akm', 'f36_akd']]
+
+    S = {
+        'evren (tüm hisseler, kıyas)': pd.Series(1, index=Z.index),
+        'A1 içeriden: ≥1 ayrı net alıcı (90g)': Z.ic1.fillna(0),
+        'A2 içeriden: ≥2 ayrı net alıcı (90g)': Z.ic2.fillna(0),
+        'B para akışı (hacim 63/189 ≥1,3, yükselen gün payı ≥%55)': Z.akim.fillna(0),
+        'A2 ve B': ((Z.ic2 == 1) & (Z.akim == 1)).astype(int),
+        'A2 veya B': ((Z.ic2 == 1) | (Z.akim == 1)).astype(int),
+        'B, risk incelemesine düşenler hariç': ((Z.akim == 1) & (Z.risk == 0)).astype(int),
+        'A2, risk hariç': ((Z.ic2 == 1) & (Z.risk == 0)).astype(int),
+        'VEKİL DENEY: RPO stok artışı yıllık ≥%20 (2018+, net yeni sipariş değil)': (Z.rpo_g >= 0.20).astype(int),
+        'VEKİL DENEY: RPO ≥%20 ve (A2 veya B)': ((Z.rpo_g >= 0.20) & ((Z.ic2 == 1) | (Z.akim == 1))).astype(int),
+    }
+    res, ev = [], []
+    for k, v in S.items():
+        o, E = degerlendir(k, v); res.append(o)
+        if not k.startswith('evren'):
+            ev.append(E)
+    T = pd.DataFrame(res)
+    T.to_csv(os.path.join(OUT, 'sonuc_v2.csv'), index=False)
+    pd.concat(ev).to_csv(os.path.join(OUT, 'olaylar_v2.csv.gz'), index=False, float_format='%.5f')
+    kesim = {'form4_son_bildirim': str(F4_SON.date()), 'panel_son_ay': str(X.tarih.max().date()),
+             'fiyat_son_gun': str(pxi.max().date()),
+             'rpo_son_bildirim': max((f for r in R.values() for (v, f) in r.values()), default=''),
+             'f24_son_giris': str(pxi[len(pxi) - 505].date()), 'f36_son_giris': str(pxi[len(pxi) - 757].date())}
+    json.dump(kesim, open(os.path.join(OUT, 'kesim_v2.json'), 'w'), ensure_ascii=False, indent=1)
+    pd.set_option('display.width', 400)
+    print(kesim)
+    print(T.to_string())
+
+
+if __name__ == '__main__':
+    main()

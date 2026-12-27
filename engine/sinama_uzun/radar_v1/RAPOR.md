@@ -1,4 +1,4 @@
-# #31 yanıtı: LYNX/SATL doğrulama ve "Geleceğin Şirketleri Radarı v1" sınaması (27 Ara 2026)
+# #31 yanıtı (sürüm 1; düzeltilmiş sürüm 2 en altta): LYNX/SATL doğrulama ve "Geleceğin Şirketleri Radarı v1" sınaması (27 Ara 2026)
 
 Teknik değerlendirmedir; uygulamaya hiçbir şey girmedi. Kural ancak sınamadan geçerse ve erdem onaylarsa girer.
 
@@ -84,3 +84,50 @@ A = 2011–2016 girişleri, B = 2017+. Risk = seyrelme >%5, FCF marjı ≤0, 12 
 1. Radarı AL kuralı değil "izleme listesi" yapmak. v1 çıktısını ve #31'deki 12 adayı her ay tarihli olarak dondurmak, 6 ve 12 ayda akrana göre ölçmek. Küçük şirketlerde dürüst tek ölçü bu.
 2. Karar vermeden önce batanları içeren bir evren (ücretli veri) gerekiyor. Bugünkü evren küçük şirket kuralını sınamaya yetmiyor.
 3. RPO'nun TTM satışa oranındaki değişim, ve 8-K ile bildirilen sözleşme tutarı (bağlayıcı kısım) için ayrı bir sınama. 8-K metninden tutar çıkarmak gerekir.
+
+
+---
+## Sürüm 2 (27 Ara, ChatGPT denetimi 8108491413 sonrası) — geçerli rakamlar bunlar
+
+**Ne değişti**
+1. Maliyet TOPLAM %0,2. Sürüm 1'de yön başına %0,2 kullanmıştım, yanlıştı.
+2. "≥2 yönetici" şartı artık AYRI KİŞİ sayısıyla kuruluyor. Kişi = Form 4 REPORTINGOWNER CIK. Net alıcı = 90 günde kişinin alım tutarı satış tutarından büyük ve en az bir açık piyasa alımı var. Ortak bildirimde ilk kişi alındı.
+3. RPO satırları "VEKİL DENEY" diye etiketlendi. RPO stok artışı, net yeni sipariş büyümesi değildir.
+4. t artık olay ağırlıklı hesaplanıyor (aylık toplam / ortalama olay sayısı, Newey-West). Aylık kohort t'si de tabloda.
+
+**Kod ve dosyalar**
+- Kod: radar_v1_sinama.py.
+- Veri kesim tarihleri: kesim_v2.json. Form 4 son bildirim 2026-03-31; fiyat 2026-12-14; RPO son bildirim 2026-12-22; 24 ay için son giriş 2024-12, 36 ay için 2023-12.
+- Anonim olay dosyası: olaylar_v2.csv.gz (kural, hisse, ay, sektör, net getiri, ortalama ve medyan akrana göre fark; kişi bilgisi yok).
+- Özet: sonuc_v2.csv.
+
+**Ortalama artıyken t'nin eksi çıkması (sürüm 1, L49 ve L54)**
+Fark, olay ortalaması ile aylık kohort ortalaması arasındaki ağırlık farkından geliyor. Kohort t'si her aya eşit ağırlık veriyor. Az olaylı aylar (1-3 hisse) bu yüzden çok ağır basıyor.
+Kanıt: kıyas olarak tüm evren seçildiğinde fark sıfır olmalı.
+- Olay ağırlıklı: +1,2 (t 0,77).
+- Kohort ağırlıklı: +8,2 (t 2,32).
+Kohort ağırlığı bu evrende yanlı. Bu yüzden karar ölçüsü olay ağırlıklı t.
+
+| kural | olay | 24a net | 24a fark, olay ort. (t) | 24a kohort ort. (t) | 24a medyan fark | geçme | A / B olay ort. | 36a fark (t) | 36a medyan | portföy YBG / düşüş |
+|---|---|---|---|---|---|---|---|---|---|---|
+| evren (kıyas) | 5366 | 56,2 | +1,2 (0,77) | +8,2 (2,32) | 0,0 | %49 | −0,2 / +1,8 | −0,3 (−0,20) | 0,0 | 22,0 / −36,8 |
+| A1 ≥1 ayrı net alıcı | 1690 | 60,2 | +3,5 (1,01) | +2,3 (0,80) | 0,0 | %50 | +0,9 / +4,9 | +9,1 (1,63) | +0,2 | 23,3 / −39,9 |
+| A2 ≥2 ayrı net alıcı | 619 | 82,2 | +13,7 (1,81) | +9,7 (2,44) | +3,8 | %53 | +3,8 / +18,3 | +21,0 (1,66) | +4,4 | 26,5 / −40,4 |
+| B para akışı | 1253 | 74,9 | +16,0 (2,38) | +9,9 (1,44) | +1,0 | %52 | +1,4 / +21,6 | +26,7 (1,98) | +1,0 | 27,0 / −39,4 |
+| A2 ve B | 75 | 96,0 | +38,0 (1,63) | +26,0 (1,49) | +7,9 | %55 | −11,1 / +51,5 | +26,8 (1,47) | +4,2 | 33,2 / −42,5 |
+| A2 veya B | 1686 | 73,6 | +11,3 (2,17) | +7,3 (1,39) | +0,6 | %51 | +2,8 / +14,9 | +23,0 (2,00) | +1,7 | 26,1 / −39,6 |
+| B, risk hariç | 495 | 49,3 | −5,5 (−0,84) | −5,6 (−1,06) | +1,6 | %53 | +7,5 / −11,5 | −0,5 (−0,08) | +1,5 | 20,2 / −34,8 |
+| A2, risk hariç | 314 | 59,0 | −10,3 (−1,38) | −10,5 (−1,49) | +0,8 | %52 | +8,9 / −20,6 | −5,0 (−0,70) | 0,0 | 21,8 / −38,5 |
+| VEKİL: RPO ≥%20 (2018+) | 518 | 69,3 | +2,7 (0,33) | −6,6 (−0,77) | +1,4 | %51 | – / +2,7 | −0,8 (−0,10) | +0,4 | 23,4 / −37,9 |
+| VEKİL: RPO ≥%20 ve (A2 veya B) | 153 | 79,9 | +0,3 (0,01) | −16,0 (−0,44) | +0,2 | %51 | – / +0,3 | −8,6 (−0,48) | −6,5 | 28,2 / −42,3 |
+
+**Okuma (sürüm 2)**
+- Ayrı kişi sayımı A2'yi güçlendirdi: medyan fark +3,8, t 1,81. Ama 2'nin altında kaldı.
+- Para akışı (B) ve "A2 veya B" ortalamada 24 ayda t ≈ 2,2–2,4 ile sınırda geçiyor. Buna rağmen medyan fark yalnız +0,6 ile +1,0 puan, geçme oranı %51–52. Üstünlük birkaç büyük kazanandan ve 2017 sonrasından geliyor; 2011–2016 dönemi ≈ 0.
+- Portföy getirisi evrenden 4–5 puan yüksek, ama düşüş daha derin (−39,4 / −40,4, evrende −36,8).
+- Evren bugün yaşayanlardan oluşuyor. Bu, büyük kazananlı kuralları kayırır. Gerçek küçük şirket evreninde ve batanlarla birlikte sonuç daha kötü çıkabilir.
+- Risk ayıklaması getiriyi düşürüyor. Etiket kalsın, dışlama olmasın.
+- RPO vekil deneyi: etki yok.
+
+**Sonuç:** A2 ve B "sınırda". Açıkça geçen kural yok. 25 Ara'daki ek şart (45 günlük dönemlerin ≥%70'i artı) geçme oranı %51–55 ile tutmaz.
+Önerim değişmedi: radar AL kuralı olmasın, aylık dondurulan bir izleme listesi olsun. A2 (≥2 ayrı net alıcı) ve B "öncelikli araştırma" etiketi olarak gösterilebilir; bunun için erdem'in onayı gerekir.
