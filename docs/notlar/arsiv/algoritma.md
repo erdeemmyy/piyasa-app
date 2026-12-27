@@ -424,3 +424,19 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - Sınır: 12-24 olay; kaydırma sapması 1,3-1,9 puan, yani ~3 puandan küçük gerçek etki görülemez. Skor yeniden üretimdir; dip eşiği canlıda 0,29, burada 0,19.
 - Karar: motor ve piyasa ağırlığı değişmedi (uyarı etiketi ağırlığı zaten değiştirmiyor). Ekran cümlesi düzeltmesi Koordinatör'e teslim edildi (aşağıda).
 - Önceki gece (25 Ara, BIST uyarısı, GÖSTERİLEMEDİ) arşivde.
+
+## Gece 27 Ara: ABD 'Dip göstergeleri' kartı olay bazında — genişlik dönüş teyidi ve put/call aşırı korunma GÖSTERİLEMEDİ (`abd_dipgosterge60.py`, `sonuclar/abd_dipgosterge60_*`)
+- İzleme (ABD verisi 24 Ara, BIST 25 Ara; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,88 / al-tut 1,02 (fark 0,14, eşik 0,20). BIST KÖTÜLEŞME sürüyor (motorda bağlı değil).
+- Ölçütler getiriden önce yazıldı (d20953e). Kural dip.py ile aynı (5 tarihte motorla karşılaştırıldı, en çok 0,1 puan yuvarlama farkı; put/call 284 gün birebir). ^GSPC, 63 işlem günü; olay = 60 gün sessizlikten sonraki ilk sinyal.
+| Gösterge | olay | artıda | olay ort. (tüm günler) | ilk yarı / ikinci yarı farkı | gün sayımı farkı | kaydırma p (Holm) |
+|---|---|---|---|---|---|---|
+| Dönüş teyidi 1998-2026 | 14 | 8 | %1,97 (%2,05) | +3,3 / −2,9 | +2,3 | 0,55 (1) |
+| Aşırı korunma 2003-2019 | 17 | 11 | %1,78 (%1,97) | +2,0 / −2,1 | +1,3 | 0,59 (1) |
+| (bilgi) Dip bölgesi 1998-2026 | 12 | 10 | %8,31 (%2,05) | +5,2 / +7,5 | +1,1 | 0,001 |
+- İkisi de geçmedi: gün sayımındaki fazlalık uzun süren iyi olaylardan (1998, 2009, 2020, 2025) geliyor; sinyalin ilk günü alan kişi olağan günden fazlasını görmedi. Mart ve Ağustos 2022 teyitleri −%17,8 ve −%8,1.
+  Sapma 2,1 / 1,4 puan: ~3-4 puandan küçük gerçek etki bu örnekle görülemez; 'işe yaramaz' değil, 'gösterilemedi'.
+- **Ekrandaki sayı uyuşmazlığı:** kart '1998–2026: +%6,2 (herhangi bir gün +%3,1), %83 artıda' diyor. 1998'den temettülü SPY ile +%4,8 (+%2,5), %76. Yazan sayılar 2003'ten başlayınca çıkana yakın
+  (+%6,2 / +%3,0 / %84); gün sayısı tam tutmuyor (400 / 474), yani neden tahmindir. Put/call sayıları doğru üretildi (+%3,8 / +%2,4 / %80).
+- Beklenmeyen: **dip bölgesine ilk giriş** (oran %30 altı) sonraki 3 ayda 10/12 artıda, 4 endekste ve iki yarıda artı. Ön kayıtta ana sınama DEĞİLDİ; eşik %20-25'te ve olay arası 20 günde 1998-2011 eksiye dönüyor,
+  ilk sinyalden sonra −%1 … −%18 daha düştü, evren bugünkü hisseler. İddia değil, sıradaki hipotez.
+- Karar: motor değişmedi. Ekran cümlesi erdem onayıyla düzeltildi (aşağıda). Önceki gece (26 Ara, S&P 500 dip / tepe uyarısı) arşivde.
