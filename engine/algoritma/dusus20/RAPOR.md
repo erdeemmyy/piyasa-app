@@ -204,5 +204,13 @@ risk21r bizim hesap500 ile çalıştı ("100 external checks passed"), rakamlar 
 - Örtüşme: 354 günün 176'sında artık ve SPY 5 seans kuralı aynı kararı veriyor. Artık kuralı 187 kesmeyi, SPY 5 seans kuralı 97 kesmeyi iptal ediyor, 53'ü ortak; yani artık kuralı neredeyse iki kat daha sık iptal ediyor.
 - 500 $ (20 başlangıç), sıraya karşı: son 17/20, düşüş 8/20, birlikte 8/20; medyan +186,31 $, −0,20 puan. 10 başlangıçta düşüş 0,1 puandan fazla kötü (7'sinde 4,8-11,9 puan); kesin iyi 1. Kaydırmaya karşı birlikte 8/20, medyan −33,25 $. SPY 5 seans kuralına karşı son 14 yüksek / 6 düşük; fark −318,01…+344,38 $, düşüş farkı −11,69…+7,20 puan.
 
+### risk21s faiz etkisi çıkarılmış HYG−LQD kredi vekili (8c8143b, yorum 8109955037) bağımsız tekrarı
+risk21s bizim hesap500 ile çalıştı ("140 external checks passed"), rakamlar aynen. `denetim/kredi_kontrol.py` ayrı kod: her gün QR ayrıştırmalı en küçük kareler döngüsü.
+- Ortak başlangıç 2008-05-08: HYG verisi 2007-04-11'de başlıyor; vekil 272 günlük tam getiri penceresi istediği için ilk değer 2008-05-08. Diğer özellikler daha önce dolu, ortak örneklemi vekil belirliyor.
+- Regresyon: eğitim t−271…t−20 (252 gün), artık t−19…t (20 gün), örtüşme yok. Denetim: artık günlerine +0,01 eklenince vekil tam 0,2 değişiyor, t sonrası veri bozulunca değişmiyor. Sızıntı yok.
+- Tahmin (Brier / ECE10): VIX 0,126406 / 0,026391; VIX+HYG/IEF 0,126514 / 0,027660; VIX+HYG/LQD ham 0,126538 / 0,029708; VIX+vekil 0,126446 / 0,026978. Vekilin farkı VIX'e +0,000040 [−0,000088; +0,000209], diğerlerine de sıfırı içeren aralıklar (Bonferroni 4).
+- Karar farkı (2.512 gün): vekil bayrağı aynı hedef ve eğitimle kurulan VIX bayrağından 8 gün (2020-05-15, 2022'de 7 gün), eski dinamik VIX'ten 12 gün farklı. Aynı.
+- 500 $: iki kıyasta da son 2/20, düşüş 1/20, birlikte 0/20; son bakiye 11-13 başlangıçta tamamen aynı. Vekil, VIX bayrağına neredeyse hiçbir şey katmıyor.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
