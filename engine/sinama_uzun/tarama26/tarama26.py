@@ -53,5 +53,6 @@ if __name__ == '__main__':
     Z = K.merge(I, on='t'); yaz = Z.industry.fillna('').str.startswith('Software'); siber = Z.ozet.str.contains('cyber|security', case=False)
     Z = Z[Z.industry.isin(TEMA) & (~yaz | siber)].sort_values('puan', ascending=False)
     Z.to_csv('tarama26_Z.csv', index=False)
-    json.dump({t: haber(t) for t in Z.t.head(20)}, open('tarama26_haber.json', 'w'), ensure_ascii=False)
+    # Ham başlıklar kişi adı içerebilir; depo herkese açık olduğu için depoya yazılmaz (.gitignore değil, elle dışarıda tutulur)
+    json.dump({t: haber(t) for t in Z.t.head(20)}, open('/tmp/tarama26_haber.json', 'w'), ensure_ascii=False)
     print(len(S), len(K), len(Z))
