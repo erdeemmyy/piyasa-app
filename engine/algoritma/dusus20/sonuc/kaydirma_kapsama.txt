@@ -1,0 +1,12 @@
+medyanlar (20 başlangıç): olay sayısı, gerçek, kaydırma ort., %95 dilim, ≥gerçek payı | fark(−VIX) gerçek, ort., %95, ≥ payı | geçen
+   dairesel  vix      olay  19  gerçek    9  ort  7.4139  q95  11  pay 31.223%  | fark  +0  ort +0.0000  q95  +0  pay 100.000%  | 0/20
+   dairesel  rv       olay  19  gerçek    4  ort  5.1628  q95   8  pay 82.427%  | fark  -5  ort -2.2696  q95  +1  pay 94.185%  | 0/20
+   dairesel  term     olay  19  gerçek   11  ort  7.8200  q95  11  pay  9.129%  | fark  +2  ort +0.4554  q95  +2  pay 13.489%  | 0/20
+   dairesel  credit   olay  19  gerçek    9  ort  7.4139  q95  11  pay 31.223%  | fark  +0  ort +0.0000  q95  +0  pay 100.000%  | 0/20
+   dairesel  breadth  olay  19  gerçek    9  ort  7.5163  q95  11  pay 32.986%  | fark  +0  ort +0.1518  q95  +1  pay 85.800%  | 0/20
+   yerel ±63 vix      olay  18  gerçek    8  ort  7.6772  q95  12  pay 54.331%  | fark  +0  ort +0.0000  q95  +0  pay 100.000%  | 0/20
+   yerel ±63 rv       olay  18  gerçek    4  ort  6.4016  q95  10  pay 88.189%  | fark  -4  ort -1.2756  q95  +2  pay 90.551%  | 0/20
+   yerel ±63 term     olay  18  gerçek   10  ort  8.0551  q95  13  pay 34.646%  | fark  +2  ort +0.3780  q95  +2  pay  7.087%  | 0/20
+   yerel ±63 credit   olay  18  gerçek    8  ort  7.6772  q95  12  pay 54.331%  | fark  +0  ort +0.0000  q95  +0  pay 100.000%  | 0/20
+   yerel ±63 breadth  olay  18  gerçek    8  ort  8.1417  q95  12  pay 58.268%  | fark  +0  ort +0.4646  q95  +1  pay 96.850%  | 0/20
+vade ortak (iki tasarımda düzey ve fark %95 üstü): 0/20 → geçmedi
