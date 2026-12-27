@@ -5,7 +5,7 @@ Teknik değerlendirmedir; uygulamaya hiçbir şey girmedi. Kural ancak sınamada
 ## 1) LYNX ve SATL doğrulaması (kaynak: SEC EDGAR Form 4 XML, 10-Q, 8-K; Yahoo 13F özeti)
 
 ### LYNX (Lyntris Inc., halka arz 20 Ağu 2026, 17,50 $)
-- **Açık piyasa alımı:** yalnız CEO Brian Morrison, 12 Kas 2026, 1.705 hisse × 14,55 $ (~25 bin $). Son 90 günde ≥2 yönetici şartı TUTMUYOR.
+- **Açık piyasa alımı:** yalnız CEO, 12 Kas 2026, 1.705 hisse × 14,55 $ (~25 bin $). Son 90 günde ≥2 yönetici şartı TUTMUYOR.
 - **20 Ağu satışları açık piyasa değil.** Trive Capital 8,33 milyon hisseyi 17,50 $'dan sattı. CEO, başkan, CFO ve bir yönetim kurulu üyesi halka arzda "selling stockholder" olarak halka arz fiyatından sattı (dipnotlar böyle diyor).
 - **13F:** ilk dönem 2026 3Ç; önceki dönem yok. İlk 10 kurumun hepsi "yeni pozisyon" (halka arz tahsisi), aktif artırım sayılmaz. Kurum payı %38,7, 82 kurum. Son iki dönem şartı için veri EKSİK.
 - **Sipariş:** 10-Q'ya göre 30 Eyl 2026 kalan edim yükümlülüğü (RPO) 53,2 milyon $. FAR "keyfi fesih" maddeli sözleşmeler RPO'ya dahil değil, yani bağlayıcı birikmiş sipariş eksik görünüyor. Fonlanmış / tavan ayrımı 10-Q'da bulunamadı.
@@ -14,8 +14,8 @@ Teknik değerlendirmedir; uygulamaya hiçbir şey girmedi. Kural ancak sınamada
 
 ### SATL (Satellogic)
 - **Açık piyasa alımları (2026):**
-  - CFO Rick Dunn: 27 Mar 16.695 × 5,91 $ ve 30 Mar 19.050 × 5,17 $.
-  - Geçici CFO Dustin Greer: 17 Ara 20.000 × 2,18 $. 8-K'ya göre görevi 28 Ara'da Kevin McDonnell'e (eski AeroVironment CFO'su) devrediyor.
+  - CFO: 27 Mar 16.695 × 5,91 $ ve 30 Mar 19.050 × 5,17 $.
+  - Geçici CFO: 17 Ara 20.000 × 2,18 $. 8-K'ya göre görevi 28 Ara'da yeni CFO.ya devrediyor.
 - **Satışlar:**
   - Liberty 77 (yönetim kurulu / %10 sahip): 26 May 10 milyon × 9,77 $.
   - CTO: 14 May 87.091 × 8,35 $.
