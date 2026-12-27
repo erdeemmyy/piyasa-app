@@ -6,20 +6,19 @@ Genişlik: taranan hisselerin yüzde kaçı 200 (ve 50) günlük ortalamasının
 Put/call: CBOE toplam put/call oranının 10 günlük ortalaması, son bir yıldaki değerlerinin en yüksek %5'indeyse AŞIRI KORUNMA.
   Günlük değerler cboe.com günlük istatistik sayfasından okunur ve putcall.json'da biriktirilir.
 
-Sınama (9 Ara 2026, S&P 500 sonraki getirileri; parantez içi herhangi bir gün):
-  Genişlik dönüş teyidi, 1998–2026, 474 gün: 3 ay +%6,2 (+%3,1), %83 artı; 6 ay +%9,6 (+%6,2), %93 artı. 2012 öncesi ve sonrasında aynı yönde.
-  Genişlik dip bölgesi, 601 gün: 12 ay +%17,7 (+%12,4) ama 1–3 ayda 2012 öncesi ortalamanın altında -> tek başına erken çalar.
-  Put/call aşırı korunma, 2003–2019, 284 gün: 3 ay +%4,0 (+%2,5), %79 artı; 6 ay +%8,0 (+%4,8), %84 artı. 2011 öncesi ve sonrasında aynı yönde.
+Sınama (27 Ara 2026, engine/algoritma/abd_dipgosterge60.py, kol/algoritma): S&P 500, 63 işlem günü; aynı olayın ardışık günleri bir kez sayılır.
+  Genişlik dönüş teyidi, 1998–2026: 14 olay, 8'i artıda, ortalama +%1,97 (herhangi bir gün +%2,05), p 0,55 -> şanstan ayrılmıyor.
+  Put/call aşırı korunma, 2003–2019: 17 olay, 11'i artıda, ortalama +%1,78 (herhangi bir gün +%1,97), p 0,59 -> şanstan ayrılmıyor.
+  9 Ara'daki gün sayımı (dönüş +%6,2 / +%3,1) 1998 başlangıcıyla yeniden üretilemedi; kaldırıldı. Ekran metni docs/app.js gex / pex: TEST ile birlikte güncellenir.
   Kısıtlar: genişlik bugünkü hisse listesiyle hesaplandı (aradan çıkan şirketler yok -> iyimser yanlılık); eşikler veriye bakılarak seçildi;
   put/call geçmişi 2019'da bitiyor."""
 import os, re, json, time, datetime as dt
 import numpy as np, pandas as pd
 HERE=os.path.dirname(os.path.abspath(__file__)); PC=os.path.join(HERE,'putcall.json')
 UA={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'}
-TEST=dict(tarih='2026-12-09',
-    donus=dict(n=474,donem='1998–2026',a3=0.062,b3=0.031,p3=0.83,a6=0.096,b6=0.062,p6=0.93),
-    dip=dict(n=601,donem='1998–2026',a12=0.177,b12=0.124,p12=0.79),
-    putcall=dict(n=284,donem='2003–2019',a3=0.040,b3=0.025,p3=0.79,a6=0.080,b6=0.048,p6=0.84))
+TEST=dict(tarih='2026-12-27',
+    donus=dict(olay=14,arti=8,donem='1998–2026',a3=0.0197,b3=0.0205),
+    putcall=dict(olay=17,arti=11,donem='2003–2019',a3=0.0178,b3=0.0197))
 
 def genislik(D,syms=None):
     C=pd.DataFrame({t:d['Close'] for t,d in D.items() if (syms is None or t in syms) and len(d)>=210})

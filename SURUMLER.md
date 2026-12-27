@@ -14,6 +14,37 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 273 · Dinamik VIX (27 Ara 2026, erdem onayı "Yayinla … dinamik vix i" + "Düzeltilsin")
+- Özet > Göstergeler ve Fed takvimi kartında Dinamik VIX (yalnız bilgi): özet satırında yüksek/normal, kart açılınca 20 seansta S&P 500'ün %5 düşme olasılığı ve sınama. AL-SAT ve pozisyon ağırlığı etkilenmez; yalnız ABD (Algoritma 40ff6b5, engine/dinamik_vix.py, yon.py dvix).
+- Dip göstergeleri kartının açıklaması gece sınamasına göre düzeltildi: piyasa genişliği ve put/call işaretleri eskisinden zayıf anlatılıyor, "yalnız bilgi içindir" (Algoritma fb9ae8a, app.js + engine/dip.py). Kural ve sinyal aynı.
+
+## 272 · Temiz Açılış (27 Ara 2026, erdem onayı "Yayinla çözdüğün sorunları")
+- Hisse/işlem sayfası: geç gelen veri artık sonradan açılan başka sayfanın grafiğine yazılmıyor (ChatGPT #3, Tasarım 9cfb724 + 2571e47, test tests/acilis_sirasi.cjs).
+- S&P 500 dip/tepe kartı notu güncel sınamayla: 20 günde dip sinyalinin %38'i doğru (rastgele %7), tepe uyarısı 2014'ten beri rastgeleden iyi değil (Algoritma d1eab44).
+- Büyüme Radarı: SEC verisi gelmeyen gün liste silinmiyor, ölçülemeyen hisse yerini koruyor, veri yokluğu ile gerçek çıkış ayrı (Uzun vade 331bbef, ChatGPT denetimi temiz; ekran değişmedi).
+- PR testleri engine/ altındaki tüm pytest dosyalarını ve tests/*.py'yi kendiliğinden çalıştırıyor (ChatGPT #1).
+
+## 271 · Kalkan Hisse (26 Ara 2026, yalnız motor)
+- Takip: 5 takvim gününden uzun süredir fiyat gelmeyen (işlemden kalkmış/birleşmiş) hissenin açık kaydı son bilinen fiyattan kapanır, sebebi yazılır (IRDM: Rocket Lab satın alması, ≈0R). Motor ABD f30f62a.
+
+## 270 · Açılan Satır (26 Ara 2026)
+- Hata düzeltmesi (erdem: "trade kısmında hisselere basınca hisse gelmiyor"): İşlemler'de bugünkü listede olmayan takip satırları da açılıyor; grafik dosyası yoksa günlük mumlarla (Tasarım 9cb3e9e).
+
+## 269 · Yalnız Ok (26 Ara 2026, yalnız motor)
+- Detaylı grafikte trend çizgisi teması artık yazısız ok; son mumdaki "Çizgi teması" yazısı sağ kenarda kesiliyordu (Teknik analiz 60d957e).
+
+## 268 · Sabit Sürüm (26 Ara 2026, yalnız iş akışı)
+- Fiyat iş akışları (fiyat, fiyat-seans, fiyat-gece, fiyat-bist) paketleri engine/requirements.txt ile aynı sabit sürümlerle kuruyor: yfinance 1.9.0, pandas 3.1.2, requests 2.34.2 (Güvenlik bulgusu).
+
+## 267 · Sektör Etiketi (26 Ara 2026)
+- Sektörü boş gelen ABD hisselerine yalnız gösterim için sektör etiketi (wl_list.SECTOR_EK, 78 hissenin 70'i; MIR Sanayi gibi). İşlem/uzun vade seçimi ve sektör sınırı eski anahtarla, değişmedi; takip defterinde boş sektörler bir kez dolar (Motor ABD 16d860d/f3c5d14, yalnız sektör satırları alındı). Yeni sektör adlarının İngilizcesi (Tasarım 90aca88). Etiketler sonraki analizle görünür.
+
+## 266 · Gizli Çizgi (25 Ara 2026, yalnız motor)
+- Teknik analiz: "Çizgi altı" stop seviyesi motordan kaldırıldı; Detaylı açılınca fazladan kırmızı kesik çizgi çıkmayacak. Ok ve metin aynı (Teknik analiz a6ef020).
+
+## 265 · Diğer Sonda (25 Ara 2026)
+- İşlemler: sektörü bilinmeyen sağlam AL'lar artık "Diğer" başlığıyla en sonda; öteki sektör grupları hacim sırasıyla (Tasarım f4eec01).
+
 ## 264 · Sektöre Göre AL (26 Ara 2026)
 - erdem: "trade de sektörlere göre ayır ... çok doldurma", "Sektör başı 2 al değil senin iyi seçtiklerini sektörüne göre sınıflandır". İşlemler'in açık bölümündeki hacimli AL'lar sektör başlıkları altında gruplu; sektör sınırı yok, toplam en çok 12, seçim ölçütü ve AL-SAT kuralı aynı. (Tasarım 359c7dc, 44e9e4d)
 

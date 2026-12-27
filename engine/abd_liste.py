@@ -54,10 +54,18 @@ def hacim_kat(df):
     except Exception: return None
 def sira(s_): return (0 if (s_.get('src') not in ('izleme','tarama') or s_.get('side')!='LONG' or kirilim_mi(s_)) else 1,-(s_.get('hacim_kat') or 0),-s_.get('rr',0))   # 19 Ara: kırılım olmayan (İZLEME) kurulumlar sonda
 
+def _sk_eski(s_):
+    """Sektör sınırı anahtarı, 25 Ara öncesiyle aynı: yalnız tarama/geniş evren sektörü, yoksa hisse kodu.
+    wl_list.SECTOR_EK gösterim etiketidir; sınıra girmez (kural değişikliği sayılır, sınanmadı)."""
+    try:
+        from wl_list import SCAN_SECTOR, SECTOR
+        return SCAN_SECTOR.get(s_['t']) or SECTOR.get(s_['t']) or s_['t']
+    except Exception:
+        return s_.get('sector') or s_['t']
 def _cesitli(L,n,sinir=SEKTOR_SINIR):
     out=[]; say={}
     for s_ in L:
-        k=s_.get('sector') or s_['t']
+        k=_sk_eski(s_)
         if say.get(k,0)>=sinir: continue
         say[k]=say.get(k,0)+1; out.append(s_)
         if len(out)>=n: break
