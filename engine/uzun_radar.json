@@ -1,5 +1,5 @@
 {
-"tarih": "2026-12-26",
+"tarih": "2026-12-27",
 "liste": [
 "AAOI",
 "ACAD",
@@ -197,5 +197,4380 @@
 "CARL": "2026-12-20",
 "STRL": "2026-12-23",
 "ANGX": "2026-12-24"
+},
+"olc": {},
+"kayit": {
+"DELL": {
+"t": "DELL",
+"ad": "Dell Technologies Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-30",
+"bildirim": "2026-12-08",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000054/",
+"egri": [
+[
+"2026-01",
+33379000000
+],
+[
+"2026-05",
+43842000000
+],
+[
+"2026-07",
+46971000000
+],
+[
+"2026-10",
+54937000000
+]
+],
+"g0": 103.4,
+"g1": 57.7,
+"ivme": 45.7,
+"on_ceyrek": "2026-07",
+"fcfm": 6.4,
+"seyrelme": -5.4,
+"ps": 1.3,
+"mcap": 237.72,
+"likidite": 2376.0,
+"close": 369.7099914550781,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"AAOI": {
+"t": "AAOI",
+"ad": "APPLIED OPTOELECTRONICS, INC.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-05",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1158114/000143774926035282/",
+"egri": [
+[
+"2025-12",
+134274000
+],
+[
+"2026-03",
+151144000
+],
+[
+"2026-06",
+191922000
+],
+[
+"2026-09",
+269875000
+]
+],
+"g0": 127.5,
+"g1": 86.4,
+"ivme": 41.1,
+"on_ceyrek": "2026-06",
+"fcfm": -118.2,
+"seyrelme": 38.7,
+"ps": 3.9,
+"mcap": 2.92,
+"likidite": 306.9,
+"close": 32.189998626708984,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"ONDS": {
+"t": "ONDS",
+"ad": "Ondas Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-12",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1646188/000119312526458517/",
+"egri": [
+[
+"2025-12",
+30111120
+],
+[
+"2026-03",
+50122000
+],
+[
+"2026-06",
+83772000
+],
+[
+"2026-09",
+167489000
+]
+],
+"g0": 1558.6,
+"g1": 1235.4,
+"ivme": 323.2,
+"on_ceyrek": "2026-06",
+"fcfm": -94.0,
+"seyrelme": null,
+"ps": 8.9,
+"mcap": 2.95,
+"likidite": 141.6,
+"close": 5.170000076293945,
+"uyari": [
+"hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı",
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"share count changed sharply in a year (possible split): dilution not computed",
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"SPCX": {
+"t": "SPCX",
+"ad": "SPACE EXPLORATION TECHNOLOGIES CORP",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-22",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/",
+"egri": [
+[
+"2025-06",
+4071000000
+],
+[
+"2025-09",
+5576000000
+],
+[
+"2026-06",
+7814000000
+],
+[
+"2026-09",
+14575000000
+]
+],
+"g0": 161.4,
+"g1": 91.9,
+"ivme": 69.4,
+"on_ceyrek": "2026-06",
+"fcfm": null,
+"seyrelme": null,
+"ps": 60.4,
+"mcap": 1935.5,
+"likidite": 13109.7,
+"close": 155.14999389648438,
+"uyari": [
+"hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı",
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"share count changed sharply in a year (possible split): dilution not computed",
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"RKLB": {
+"t": "RKLB",
+"ad": "Rocket Lab Corp",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-09",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000074/",
+"egri": [
+[
+"2025-12",
+179652000
+],
+[
+"2026-03",
+200348000
+],
+[
+"2026-06",
+234066000
+],
+[
+"2026-09",
+267834000
+]
+],
+"g0": 72.7,
+"g1": 62.0,
+"ivme": 10.7,
+"on_ceyrek": "2026-06",
+"fcfm": -36.9,
+"seyrelme": 23.4,
+"ps": 40.4,
+"mcap": 35.67,
+"likidite": 765.2,
+"close": 56.439998626708984,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"SNDK": {
+"t": "SNDK",
+"ad": "Sandisk Corp",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-02",
+"bildirim": "2026-10-30",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/",
+"egri": [
+[
+"2026-01",
+3025000000
+],
+[
+"2026-04",
+5950000000
+],
+[
+"2026-07",
+8965000000
+],
+[
+"2026-10",
+11031000000
+]
+],
+"g0": 377.9,
+"g1": 371.6,
+"ivme": 6.4,
+"on_ceyrek": "2026-07",
+"fcfm": 59.9,
+"seyrelme": 3.4,
+"ps": 3.4,
+"mcap": 99.56,
+"likidite": 9333.6,
+"close": 87.45999908447266,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"HPE": {
+"t": "HPE",
+"ad": "Hewlett Packard Enterprise Co",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-31",
+"bildirim": "2026-12-14",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000100/",
+"egri": [
+[
+"2026-01",
+9301000000
+],
+[
+"2026-04",
+10678000000
+],
+[
+"2026-07",
+12213000000
+],
+[
+"2026-10",
+14547000000
+]
+],
+"g0": 50.3,
+"g1": 33.7,
+"ivme": 16.6,
+"on_ceyrek": "2026-07",
+"fcfm": 8.3,
+"seyrelme": null,
+"ps": 1.4,
+"mcap": 66.89,
+"likidite": 845.9,
+"close": 50.91999816894531,
+"uyari": [
+"hisse sayısı verisi eksik"
+],
+"uyari_en": [
+"share count data missing"
+],
+"tarih": "2026-12-27"
+},
+"KLAC": {
+"t": "KLAC",
+"ad": "KLA CORP",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-29",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/319201/000031920126000034/",
+"egri": [
+[
+"2025-12",
+3297146000
+],
+[
+"2026-03",
+3415078000
+],
+[
+"2026-06",
+3657556000
+],
+[
+"2026-09",
+4136015000
+]
+],
+"g0": 28.9,
+"g1": 15.2,
+"ivme": 13.7,
+"on_ceyrek": "2026-06",
+"fcfm": 27.8,
+"seyrelme": null,
+"ps": 12.4,
+"mcap": 180.59,
+"likidite": 1487.9,
+"close": 138.60000610351562,
+"uyari": [
+"hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı"
+],
+"uyari_en": [
+"share count changed sharply in a year (possible split): dilution not computed"
+],
+"tarih": "2026-12-27"
+},
+"ALAB": {
+"t": "ALAB",
+"ad": "Astera Labs, Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-04",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000045/",
+"egri": [
+[
+"2025-12",
+270583000
+],
+[
+"2026-03",
+308361000
+],
+[
+"2026-06",
+392400000
+],
+[
+"2026-09",
+584899000
+]
+],
+"g0": 153.7,
+"g1": 104.5,
+"ivme": 49.2,
+"on_ceyrek": "2026-06",
+"fcfm": 22.1,
+"seyrelme": 1.9,
+"ps": 23.3,
+"mcap": 36.19,
+"likidite": 887.4,
+"close": 207.0500030517578,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"SHAZ": {
+"t": "SHAZ",
+"ad": "SharonAI Holdings Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-16",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/2068385/000149315226052382/",
+"egri": [
+[
+"2025-12",
+357807
+],
+[
+"2026-03",
+294014
+],
+[
+"2026-06",
+1931381
+],
+[
+"2026-09",
+9930669
+]
+],
+"g0": 1859.7,
+"g1": 412.3,
+"ivme": 1447.4,
+"on_ceyrek": "2026-06",
+"fcfm": -600.1,
+"seyrelme": null,
+"ps": 97.6,
+"mcap": 1.22,
+"likidite": 72.7,
+"close": 31.729999542236328,
+"uyari": [
+"hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı",
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"share count changed sharply in a year (possible split): dilution not computed",
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"KTOS": {
+"t": "KTOS",
+"ad": "KRATOS DEFENSE & SECURITY SOLUTIONS, INC.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-27",
+"bildirim": "2026-11-05",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/",
+"egri": [
+[
+"2025-12",
+345100000
+],
+[
+"2026-03",
+371000000
+],
+[
+"2026-06",
+458800000
+],
+[
+"2026-09",
+471800000
+]
+],
+"g0": 35.7,
+"g1": 30.5,
+"ivme": 5.2,
+"on_ceyrek": "2026-06",
+"fcfm": -7.5,
+"seyrelme": 9.2,
+"ps": 3.8,
+"mcap": 6.33,
+"likidite": 109.9,
+"close": 33.61000061035156,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"LUNR": {
+"t": "LUNR",
+"ad": "Intuitive Machines, Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-13",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073512/",
+"egri": [
+[
+"2025-12",
+43308000
+],
+[
+"2026-03",
+183630000
+],
+[
+"2026-06",
+203412000
+],
+[
+"2026-09",
+269256000
+]
+],
+"g0": 428.1,
+"g1": 304.3,
+"ivme": 123.8,
+"on_ceyrek": "2026-06",
+"fcfm": -19.3,
+"seyrelme": 47.2,
+"ps": 2.5,
+"mcap": 1.75,
+"likidite": 70.1,
+"close": 10.079999923706055,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"VST": {
+"t": "VST",
+"ad": "Vistra Corp.",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-09",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000025/",
+"egri": [
+[
+"2025-12",
+4805000000
+],
+[
+"2026-03",
+5001000000
+],
+[
+"2026-06",
+4401000000
+],
+[
+"2026-09",
+5992000000
+]
+],
+"g0": 25.4,
+"g1": 17.3,
+"ivme": 8.1,
+"on_ceyrek": "2026-06",
+"fcfm": 12.9,
+"seyrelme": -2.1,
+"ps": 2.5,
+"mcap": 50.48,
+"likidite": 586.5,
+"close": 148.74000549316406,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"AVGO": {
+"t": "AVGO",
+"ad": "Broadcom Inc.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-11-01",
+"bildirim": "2026-12-16",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/",
+"egri": [
+[
+"2026-02",
+19311000000
+],
+[
+"2026-05",
+22187000000
+],
+[
+"2026-08",
+29591000000
+],
+[
+"2026-11",
+35442000000
+]
+],
+"g0": 96.7,
+"g1": 85.5,
+"ivme": 11.2,
+"on_ceyrek": "2026-08",
+"fcfm": 42.5,
+"seyrelme": null,
+"ps": 17.9,
+"mcap": 1905.84,
+"likidite": 10770.5,
+"close": 398.3800048828125,
+"uyari": [
+"hisse sayısı verisi eksik"
+],
+"uyari_en": [
+"share count data missing"
+],
+"tarih": "2026-12-27"
+},
+"PENG": {
+"t": "PENG",
+"ad": "Penguin Solutions, Inc.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-08-28",
+"bildirim": "2026-10-20",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1616533/000161653326000050/",
+"egri": [
+[
+"2025-11",
+343071000
+],
+[
+"2026-02",
+342999000
+],
+[
+"2026-05",
+478713000
+],
+[
+"2026-08",
+566685000
+]
+],
+"g0": 67.7,
+"g1": 47.6,
+"ivme": 20.1,
+"on_ceyrek": "2026-05",
+"fcfm": -9.4,
+"seyrelme": 17.8,
+"ps": 1.4,
+"mcap": 2.4,
+"likidite": 67.3,
+"close": 39.880001068115234,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"ANET": {
+"t": "ANET",
+"ad": "Arista Networks, Inc.",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-04",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000254/",
+"egri": [
+[
+"2025-12",
+2487800000
+],
+[
+"2026-03",
+2709000000
+],
+[
+"2026-06",
+3035700000
+],
+[
+"2026-09",
+3657600000
+]
+],
+"g0": 58.5,
+"g1": 37.7,
+"ivme": 20.8,
+"on_ceyrek": "2026-06",
+"fcfm": 42.2,
+"seyrelme": 0.1,
+"ps": 24.9,
+"mcap": 296.32,
+"likidite": 1499.0,
+"close": 234.5399932861328,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"CSCO": {
+"t": "CSCO",
+"ad": "CISCO SYSTEMS, INC.",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-24",
+"bildirim": "2026-11-17",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000185/",
+"egri": [
+[
+"2026-01",
+15349000000
+],
+[
+"2026-04",
+15841000000
+],
+[
+"2026-07",
+17252000000
+],
+[
+"2026-10",
+18517000000
+]
+],
+"g0": 24.4,
+"g1": 17.6,
+"ivme": 6.8,
+"on_ceyrek": "2026-07",
+"fcfm": 20.5,
+"seyrelme": -0.4,
+"ps": 7.8,
+"mcap": 525.25,
+"likidite": 3561.8,
+"close": 133.22999572753906,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"MRVL": {
+"t": "MRVL",
+"ad": "Marvell Technology, Inc.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-31",
+"bildirim": "2026-12-01",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000034/",
+"egri": [
+[
+"2026-01",
+2218700000
+],
+[
+"2026-05",
+2417800000
+],
+[
+"2026-08",
+2739300000
+],
+[
+"2026-10",
+3155200000
+]
+],
+"g0": 52.1,
+"g1": 36.5,
+"ivme": 15.5,
+"on_ceyrek": "2026-08",
+"fcfm": 17.2,
+"seyrelme": 6.8,
+"ps": 13.4,
+"mcap": 141.05,
+"likidite": 3366.1,
+"close": 160.61000061035156,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"SMCI": {
+"t": "SMCI",
+"ad": "Super Micro Computer, Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-06",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/",
+"egri": [
+[
+"2025-12",
+12682491000
+],
+[
+"2026-03",
+10243014000
+],
+[
+"2026-06",
+11119777000
+],
+[
+"2026-09",
+19945832000
+]
+],
+"g0": 297.5,
+"g1": 93.2,
+"ivme": 204.3,
+"on_ceyrek": "2026-06",
+"fcfm": -12.0,
+"seyrelme": 13.0,
+"ps": 0.3,
+"mcap": 18.25,
+"likidite": 721.2,
+"close": 27.68000030517578,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"IONQ": {
+"t": "IONQ",
+"ad": "IonQ, Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-05",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526449829/",
+"egri": [
+[
+"2025-12",
+61890000
+],
+[
+"2026-03",
+64668000
+],
+[
+"2026-06",
+80050000
+],
+[
+"2026-09",
+173831000
+]
+],
+"g0": 336.0,
+"g1": 286.8,
+"ivme": 49.2,
+"on_ceyrek": "2026-06",
+"fcfm": -181.0,
+"seyrelme": 36.1,
+"ps": 35.3,
+"mcap": 13.41,
+"likidite": 778.4,
+"close": 31.020000457763672,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"CRCL": {
+"t": "CRCL",
+"ad": "Circle Internet Group, Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-04",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000311/",
+"egri": [
+[
+"2025-12",
+36836000
+],
+[
+"2026-03",
+41625000
+],
+[
+"2026-06",
+33582000
+],
+[
+"2026-09",
+207264000
+]
+],
+"g0": 626.8,
+"g1": 41.1,
+"ivme": 585.7,
+"on_ceyrek": "2026-06",
+"fcfm": 232.0,
+"seyrelme": 0.4,
+"ps": 40.2,
+"mcap": 12.83,
+"likidite": 451.9,
+"close": 47.90999984741211,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"LITE": {
+"t": "LITE",
+"ad": "Lumentum Holdings Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-26",
+"bildirim": "2026-11-03",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1633978/000162828026069615/",
+"egri": [
+[
+"2025-12",
+665500000
+],
+[
+"2026-03",
+808400000
+],
+[
+"2026-06",
+1006300000
+],
+[
+"2026-09",
+1262600000
+]
+],
+"g0": 136.5,
+"g1": 109.3,
+"ivme": 27.2,
+"on_ceyrek": "2026-06",
+"fcfm": 9.5,
+"seyrelme": 29.9,
+"ps": 15.3,
+"mcap": 57.35,
+"likidite": 2236.1,
+"close": 632.3300170898438,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"AMAT": {
+"t": "AMAT",
+"ad": "APPLIED MATERIALS INC /DE",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-25",
+"bildirim": "2026-12-11",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/",
+"egri": [
+[
+"2026-01",
+7012000000
+],
+[
+"2026-04",
+7910000000
+],
+[
+"2026-07",
+9115000000
+],
+[
+"2026-10",
+10409000000
+]
+],
+"g0": 53.1,
+"g1": 24.8,
+"ivme": 28.2,
+"on_ceyrek": "2026-07",
+"fcfm": 18.0,
+"seyrelme": null,
+"ps": 6.8,
+"mcap": 234.19,
+"likidite": 2208.7,
+"close": 297.5199890136719,
+"uyari": [
+"hisse sayısı verisi eksik"
+],
+"uyari_en": [
+"share count data missing"
+],
+"tarih": "2026-12-27"
+},
+"MRNA": {
+"t": "MRNA",
+"ad": "Moderna, Inc.",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-06",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000197/",
+"egri": [
+[
+"2025-12",
+678000000
+],
+[
+"2026-03",
+389000000
+],
+[
+"2026-06",
+145000000
+],
+[
+"2026-09",
+1313000000
+]
+],
+"g0": 29.2,
+"g1": 2.1,
+"ivme": 27.1,
+"on_ceyrek": "2026-06",
+"fcfm": -78.0,
+"seyrelme": 10.3,
+"ps": 40.2,
+"mcap": 101.5,
+"likidite": 1711.1,
+"close": 250.86000061035156,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"MP": {
+"t": "MP",
+"ad": "MP Materials Corp. / DE",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-06",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1801368/000180136826000057/",
+"egri": [
+[
+"2025-12",
+52685000
+],
+[
+"2026-03",
+90649000
+],
+[
+"2026-06",
+108490000
+],
+[
+"2026-09",
+147655000
+]
+],
+"g0": 175.7,
+"g1": 89.0,
+"ivme": 86.7,
+"on_ceyrek": "2026-06",
+"fcfm": -134.5,
+"seyrelme": 2.0,
+"ps": 18.5,
+"mcap": 7.41,
+"likidite": 268.5,
+"close": 41.560001373291016,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"COHR": {
+"t": "COHR",
+"ad": "COHERENT CORP.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-04",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/820318/000082031826000023/",
+"egri": [
+[
+"2025-12",
+1685629000
+],
+[
+"2026-03",
+1805641000
+],
+[
+"2026-06",
+2045533000
+],
+[
+"2026-09",
+2370324000
+]
+],
+"g0": 49.9,
+"g1": 33.7,
+"ivme": 16.1,
+"on_ceyrek": "2026-06",
+"fcfm": -23.2,
+"seyrelme": 5.9,
+"ps": 6.4,
+"mcap": 50.7,
+"likidite": 1711.7,
+"close": 257.3999938964844,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"MXL": {
+"t": "MXL",
+"ad": "MAXLINEAR, INC",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-22",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1288469/000128846926000061/",
+"egri": [
+[
+"2025-12",
+136436000
+],
+[
+"2026-03",
+137188000
+],
+[
+"2026-06",
+168847000
+],
+[
+"2026-09",
+218057000
+]
+],
+"g0": 72.4,
+"g1": 55.2,
+"ivme": 17.3,
+"on_ceyrek": "2026-06",
+"fcfm": -3.1,
+"seyrelme": 12.1,
+"ps": 6.5,
+"mcap": 4.3,
+"likidite": 69.4,
+"close": 47.25,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"VICR": {
+"t": "VICR",
+"ad": "VICOR CORP",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-26",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/751978/000119312526431231/",
+"egri": [
+[
+"2025-12",
+107264000
+],
+[
+"2026-03",
+112969000
+],
+[
+"2026-06",
+143352000
+],
+[
+"2026-09",
+197114000
+]
+],
+"g0": 78.5,
+"g1": 49.3,
+"ivme": 29.3,
+"on_ceyrek": "2026-06",
+"fcfm": 9.1,
+"seyrelme": 6.0,
+"ps": 11.1,
+"mcap": 6.22,
+"likidite": 91.4,
+"close": 130.57000732421875,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"APH": {
+"t": "APH",
+"ad": "AMPHENOL CORP /DE/",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-30",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/820313/000110465926120646/",
+"egri": [
+[
+"2025-12",
+6439000000
+],
+[
+"2026-03",
+7620100000
+],
+[
+"2026-06",
+8758100000
+],
+[
+"2026-09",
+10229700000
+]
+],
+"g0": 65.1,
+"g1": 55.0,
+"ivme": 10.1,
+"on_ceyrek": "2026-06",
+"fcfm": 15.5,
+"seyrelme": null,
+"ps": 5.9,
+"mcap": 193.76,
+"likidite": 1047.5,
+"close": 78.47000122070312,
+"uyari": [
+"hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı"
+],
+"uyari_en": [
+"share count changed sharply in a year (possible split): dilution not computed"
+],
+"tarih": "2026-12-27"
+},
+"LRCX": {
+"t": "LRCX",
+"ad": "LAM RESEARCH CORP",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-27",
+"bildirim": "2026-10-22",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/707549/000070754926000054/",
+"egri": [
+[
+"2025-12",
+5344791000
+],
+[
+"2026-03",
+5841488000
+],
+[
+"2026-06",
+6722238000
+],
+[
+"2026-09",
+8219418000
+]
+],
+"g0": 54.4,
+"g1": 30.0,
+"ivme": 24.4,
+"on_ceyrek": "2026-06",
+"fcfm": 25.0,
+"seyrelme": -1.1,
+"ps": 8.6,
+"mcap": 223.66,
+"likidite": 2243.2,
+"close": 179.0500030517578,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"REGN": {
+"t": "REGN",
+"ad": "REGENERON PHARMACEUTICALS, INC.",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-30",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/872589/000087258926000034/",
+"egri": [
+[
+"2025-12",
+3884300000
+],
+[
+"2026-03",
+3605400000
+],
+[
+"2026-06",
+4290700000
+],
+[
+"2026-09",
+5115800000
+]
+],
+"g0": 36.3,
+"g1": 16.7,
+"ivme": 19.5,
+"on_ceyrek": "2026-06",
+"fcfm": 22.6,
+"seyrelme": -1.5,
+"ps": 6.6,
+"mcap": 110.83,
+"likidite": 787.2,
+"close": 1049.510009765625,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"FN": {
+"t": "FN",
+"ad": "Fabrinet",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-25",
+"bildirim": "2026-11-03",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1408710/000140871026000041/",
+"egri": [
+[
+"2025-12",
+1132888000
+],
+[
+"2026-03",
+1214293000
+],
+[
+"2026-06",
+1315788000
+],
+[
+"2026-09",
+1474459000
+]
+],
+"g0": 50.7,
+"g1": 44.6,
+"ivme": 6.1,
+"on_ceyrek": "2026-06",
+"fcfm": -3.7,
+"seyrelme": 0.4,
+"ps": 2.4,
+"mcap": 12.45,
+"likidite": 240.7,
+"close": 348.4700012207031,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"MPWR": {
+"t": "MPWR",
+"ad": "MONOLITHIC POWER SYSTEMS, INC.",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-03",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1280452/000162828026069440/",
+"egri": [
+[
+"2025-12",
+751155000
+],
+[
+"2026-03",
+804185000
+],
+[
+"2026-06",
+980642000
+],
+[
+"2026-09",
+1202409000
+]
+],
+"g0": 63.1,
+"g1": 47.6,
+"ivme": 15.6,
+"on_ceyrek": "2026-06",
+"fcfm": 16.3,
+"seyrelme": 2.4,
+"ps": 18.7,
+"mcap": 70.0,
+"likidite": 1037.7,
+"close": 1435.27001953125,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"ENTG": {
+"t": "ENTG",
+"ad": "ENTEGRIS INC",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-26",
+"bildirim": "2026-10-29",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1101302/000110130226000162/",
+"egri": [
+[
+"2025-12",
+823900000
+],
+[
+"2026-03",
+811900000
+],
+[
+"2026-06",
+883200000
+],
+[
+"2026-09",
+1005700000
+]
+],
+"g0": 24.6,
+"g1": 11.5,
+"ivme": 13.1,
+"on_ceyrek": "2026-06",
+"fcfm": 17.5,
+"seyrelme": 1.1,
+"ps": 6.2,
+"mcap": 21.99,
+"likidite": 421.1,
+"close": 143.92999267578125,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"ONTO": {
+"t": "ONTO",
+"ad": "ONTO INNOVATION INC.",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-09",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/704532/000119312526453859/",
+"egri": [
+[
+"2026-01",
+266866000
+],
+[
+"2026-03",
+291949000
+],
+[
+"2026-06",
+343129000
+],
+[
+"2026-09",
+409748000
+]
+],
+"g0": 87.8,
+"g1": 35.3,
+"ivme": 52.5,
+"on_ceyrek": "2026-06",
+"fcfm": 18.9,
+"seyrelme": 0.3,
+"ps": 6.3,
+"mcap": 8.28,
+"likidite": 125.9,
+"close": 168.72000122070312,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"FORM": {
+"t": "FORM",
+"ad": "FORMFACTOR INC",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-26",
+"bildirim": "2026-11-03",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1039399/000103939926000043/",
+"egri": [
+[
+"2025-12",
+215163000
+],
+[
+"2026-03",
+226144000
+],
+[
+"2026-06",
+258242000
+],
+[
+"2026-09",
+280547000
+]
+],
+"g0": 38.4,
+"g1": 31.9,
+"ivme": 6.5,
+"on_ceyrek": "2026-06",
+"fcfm": 18.5,
+"seyrelme": 2.2,
+"ps": 5.9,
+"mcap": 5.75,
+"likidite": 71.2,
+"close": 73.4000015258789,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"MTSI": {
+"t": "MTSI",
+"ad": "MACOM Technology Solutions Holdings, Inc.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-02",
+"bildirim": "2026-11-12",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1493594/000149359426000044/",
+"egri": [
+[
+"2026-01",
+271612000
+],
+[
+"2026-04",
+288955000
+],
+[
+"2026-07",
+342237000
+],
+[
+"2026-10",
+424819000
+]
+],
+"g0": 62.7,
+"g1": 35.8,
+"ivme": 26.9,
+"on_ceyrek": "2026-07",
+"fcfm": 22.0,
+"seyrelme": null,
+"ps": 14.2,
+"mcap": 18.84,
+"likidite": 307.1,
+"close": 245.41000366210938,
+"uyari": [
+"hisse sayısı verisi eksik"
+],
+"uyari_en": [
+"share count data missing"
+],
+"tarih": "2026-12-27"
+},
+"SITM": {
+"t": "SITM",
+"ad": "SITIME Corp",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-05",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1451809/000145180926000077/",
+"egri": [
+[
+"2025-12",
+113285000
+],
+[
+"2026-03",
+113567000
+],
+[
+"2026-06",
+157432000
+],
+[
+"2026-09",
+298671000
+]
+],
+"g0": 257.4,
+"g1": 126.5,
+"ivme": 130.9,
+"on_ceyrek": "2026-06",
+"fcfm": 6.1,
+"seyrelme": 19.7,
+"ps": 21.0,
+"mcap": 14.35,
+"likidite": 185.1,
+"close": 158.38999938964844,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"WDC": {
+"t": "WDC",
+"ad": "WESTERN DIGITAL CORP",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-02",
+"bildirim": "2026-10-23",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/106040/000162828026066933/",
+"egri": [
+[
+"2026-01",
+3017000000
+],
+[
+"2026-04",
+3337000000
+],
+[
+"2026-07",
+3747000000
+],
+[
+"2026-10",
+4381000000
+]
+],
+"g0": 55.5,
+"g1": 43.8,
+"ivme": 11.6,
+"on_ceyrek": "2026-07",
+"fcfm": 29.6,
+"seyrelme": 2.1,
+"ps": 9.3,
+"mcap": 134.67,
+"likidite": 1683.3,
+"close": 359.7699890136719,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"STX": {
+"t": "STX",
+"ad": "Seagate Technology Holdings plc",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-02",
+"bildirim": "2026-10-29",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1137789/000113778926000309/",
+"egri": [
+[
+"2026-01",
+2825000000
+],
+[
+"2026-04",
+3112000000
+],
+[
+"2026-07",
+3629000000
+],
+[
+"2026-10",
+4233000000
+]
+],
+"g0": 61.0,
+"g1": 48.5,
+"ivme": 12.5,
+"on_ceyrek": "2026-07",
+"fcfm": 30.1,
+"seyrelme": 2.7,
+"ps": 10.0,
+"mcap": 137.97,
+"likidite": 2031.3,
+"close": 601.030029296875,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"VRT": {
+"t": "VRT",
+"ad": "Vertiv Holdings Co",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-28",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/",
+"egri": [
+[
+"2025-12",
+2880000000
+],
+[
+"2026-03",
+2649500000
+],
+[
+"2026-06",
+3274300000
+],
+[
+"2026-09",
+4312800000
+]
+],
+"g0": 61.2,
+"g1": 24.1,
+"ivme": 37.1,
+"on_ceyrek": "2026-06",
+"fcfm": 23.8,
+"seyrelme": 0.4,
+"ps": 5.4,
+"mcap": 71.45,
+"likidite": 899.1,
+"close": 185.5500030517578,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"CLS": {
+"t": "CLS",
+"ad": "CELESTICA INC",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-26",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1030894/000103089426000050/",
+"egri": [
+[
+"2025-12",
+3654900000
+],
+[
+"2026-03",
+4047000000
+],
+[
+"2026-06",
+4698600000
+],
+[
+"2026-09",
+5829700000
+]
+],
+"g0": 82.5,
+"g1": 62.4,
+"ivme": 20.1,
+"on_ceyrek": "2026-06",
+"fcfm": 3.0,
+"seyrelme": 5.1,
+"ps": 1.6,
+"mcap": 28.88,
+"likidite": 519.1,
+"close": 228.99000549316406,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"JBL": {
+"t": "JBL",
+"ad": "JABIL INC",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-08-31",
+"bildirim": "2026-10-23",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/898293/000162828026067038/",
+"egri": [
+[
+"2025-11",
+8305000000
+],
+[
+"2026-02",
+8282000000
+],
+[
+"2026-05",
+8751000000
+],
+[
+"2026-08",
+10616000000
+]
+],
+"g0": 28.6,
+"g1": 11.8,
+"ivme": 16.9,
+"on_ceyrek": "2026-05",
+"fcfm": 3.8,
+"seyrelme": null,
+"ps": 0.9,
+"mcap": 30.99,
+"likidite": 299.8,
+"close": 300.94000244140625,
+"uyari": [
+"hisse sayısı verisi eksik"
+],
+"uyari_en": [
+"share count data missing"
+],
+"tarih": "2026-12-27"
+},
+"LSCC": {
+"t": "LSCC",
+"ad": "LATTICE SEMICONDUCTOR CORP",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-03",
+"bildirim": "2026-11-03",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/855658/000119312526445613/",
+"egri": [
+[
+"2026-01",
+145792000
+],
+[
+"2026-04",
+170897000
+],
+[
+"2026-07",
+201079000
+],
+[
+"2026-10",
+291035000
+]
+],
+"g0": 118.3,
+"g1": 62.2,
+"ivme": 56.1,
+"on_ceyrek": "2026-07",
+"fcfm": 30.0,
+"seyrelme": 4.1,
+"ps": 32.6,
+"mcap": 26.37,
+"likidite": 729.1,
+"close": 185.39999389648438,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"UCTT": {
+"t": "UCTT",
+"ad": "Ultra Clean Holdings, Inc.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-25",
+"bildirim": "2026-10-28",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1275014/000162828026067880/",
+"egri": [
+[
+"2025-12",
+506700000
+],
+[
+"2026-03",
+533700000
+],
+[
+"2026-06",
+644900000
+],
+[
+"2026-09",
+759000000
+]
+],
+"g0": 48.8,
+"g1": 24.3,
+"ivme": 24.5,
+"on_ceyrek": "2026-06",
+"fcfm": -6.7,
+"seyrelme": 1.8,
+"ps": 0.7,
+"mcap": 1.73,
+"likidite": 31.6,
+"close": 36.0099983215332,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"ICHR": {
+"t": "ICHR",
+"ad": "ICHOR HOLDINGS, LTD.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-25",
+"bildirim": "2026-11-03",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1652535/000165253526000078/",
+"egri": [
+[
+"2025-12",
+223606000
+],
+[
+"2026-03",
+256068000
+],
+[
+"2026-06",
+294784000
+],
+[
+"2026-09",
+328699000
+]
+],
+"g0": 37.4,
+"g1": 22.7,
+"ivme": 14.7,
+"on_ceyrek": "2026-06",
+"fcfm": -6.1,
+"seyrelme": 11.1,
+"ps": 1.0,
+"mcap": 1.06,
+"likidite": 26.3,
+"close": 28.329999923706055,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"ETN": {
+"t": "ETN",
+"ad": "Eaton Corp plc",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-03",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1551182/000155118226000040/",
+"egri": [
+[
+"2025-12",
+7055000000
+],
+[
+"2026-03",
+7451000000
+],
+[
+"2026-06",
+8531000000
+],
+[
+"2026-09",
+8947000000
+]
+],
+"g0": 28.0,
+"g1": 21.4,
+"ivme": 6.6,
+"on_ceyrek": "2026-06",
+"fcfm": 11.9,
+"seyrelme": -0.1,
+"ps": 4.1,
+"mcap": 130.26,
+"likidite": 883.7,
+"close": 335.2799987792969,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"TLN": {
+"t": "TLN",
+"ad": "Talen Energy Corp",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-03",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000086/",
+"egri": [
+[
+"2025-12",
+758000000
+],
+[
+"2026-03",
+1568000000
+],
+[
+"2026-06",
+894000000
+],
+[
+"2026-09",
+1663000000
+]
+],
+"g0": 138.6,
+"g1": 118.6,
+"ivme": 20.0,
+"on_ceyrek": "2026-06",
+"fcfm": 8.1,
+"seyrelme": -1.3,
+"ps": 3.9,
+"mcap": 19.11,
+"likidite": 349.5,
+"close": 439.32000732421875,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"NOVT": {
+"t": "NOVT",
+"ad": "NOVANTA INC",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-02",
+"bildirim": "2026-11-09",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1076930/000119312526453802/",
+"egri": [
+[
+"2025-12",
+258349000
+],
+[
+"2026-04",
+257707000
+],
+[
+"2026-07",
+265807000
+],
+[
+"2026-10",
+305008000
+]
+],
+"g0": 23.1,
+"g1": 10.3,
+"ivme": 12.8,
+"on_ceyrek": "2026-07",
+"fcfm": 12.9,
+"seyrelme": 18.5,
+"ps": 4.9,
+"mcap": 5.38,
+"likidite": 57.2,
+"close": 142.19000244140625,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"AUR": {
+"t": "AUR",
+"ad": "Aurora Innovation, Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-28",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1828108/000182810826000094/",
+"egri": [
+[
+"2025-12",
+1000000
+],
+[
+"2026-03",
+1000000
+],
+[
+"2026-06",
+2000000
+],
+[
+"2026-09",
+3000000
+]
+],
+"g0": 200.0,
+"g1": 100.0,
+"ivme": 100.0,
+"on_ceyrek": "2026-06",
+"fcfm": -11428.6,
+"seyrelme": 6.0,
+"ps": 1002.0,
+"mcap": 7.01,
+"likidite": 82.6,
+"close": 3.5,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"BMRN": {
+"t": "BMRN",
+"ad": "BIOMARIN PHARMACEUTICAL INC",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-03",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1048477/000104847726000023/",
+"egri": [
+[
+"2025-12",
+874565000
+],
+[
+"2026-03",
+766208000
+],
+[
+"2026-06",
+989708000
+],
+[
+"2026-09",
+1024646000
+]
+],
+"g0": 32.0,
+"g1": 19.9,
+"ivme": 12.1,
+"on_ceyrek": "2026-06",
+"fcfm": 15.3,
+"seyrelme": 0.8,
+"ps": 3.4,
+"mcap": 12.33,
+"likidite": 143.4,
+"close": 63.650001525878906,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"CRSP": {
+"t": "CRSP",
+"ad": "CRISPR Therapeutics AG",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-02",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1674416/000119312526443665/",
+"egri": [
+[
+"2025-12",
+864000
+],
+[
+"2026-03",
+1458000
+],
+[
+"2026-06",
+10181000
+],
+[
+"2026-09",
+12669000
+]
+],
+"g0": 1325.1,
+"g1": 1041.4,
+"ivme": 283.7,
+"on_ceyrek": "2026-06",
+"fcfm": -1496.6,
+"seyrelme": 6.0,
+"ps": 155.0,
+"mcap": 3.9,
+"likidite": 64.6,
+"close": 40.209999084472656,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"AXSM": {
+"t": "AXSM",
+"ad": "Axsome Therapeutics, Inc.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-02",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1579428/000119312526443752/",
+"egri": [
+[
+"2025-12",
+195999000
+],
+[
+"2026-03",
+191203000
+],
+[
+"2026-06",
+218375000
+],
+[
+"2026-09",
+259691000
+]
+],
+"g0": 51.9,
+"g1": 45.5,
+"ivme": 6.3,
+"on_ceyrek": "2026-06",
+"fcfm": -9.5,
+"seyrelme": 4.8,
+"ps": 8.7,
+"mcap": 7.54,
+"likidite": 101.3,
+"close": 143.3300018310547,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"CYTK": {
+"t": "CYTK",
+"ad": "CYTOKINETICS INC",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-04",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1061983/000119312526447408/",
+"egri": [
+[
+"2025-12",
+17755000
+],
+[
+"2026-03",
+19355000
+],
+[
+"2026-06",
+28624000
+],
+[
+"2026-09",
+47557000
+]
+],
+"g0": 2356.5,
+"g1": -57.1,
+"ivme": 2413.6,
+"on_ceyrek": "2026-06",
+"fcfm": -519.5,
+"seyrelme": 15.9,
+"ps": 0.1,
+"mcap": 0.01,
+"likidite": 108.1,
+"close": 50.459999084472656,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"KRYS": {
+"t": "KRYS",
+"ad": "Krystal Biotech, Inc.",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-02",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1711279/000171127926000071/",
+"egri": [
+[
+"2025-12",
+107105000
+],
+[
+"2026-03",
+116357000
+],
+[
+"2026-06",
+119222000
+],
+[
+"2026-09",
+127341000
+]
+],
+"g0": 30.2,
+"g1": 24.1,
+"ivme": 6.1,
+"on_ceyrek": "2026-06",
+"fcfm": 66.0,
+"seyrelme": 3.4,
+"ps": 22.3,
+"mcap": 10.46,
+"likidite": 72.5,
+"close": 353.0050048828125,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"ACAD": {
+"t": "ACAD",
+"ad": "ACADIA PHARMACEUTICALS INC",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-05",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1070494/000119312526447794/",
+"egri": [
+[
+"2025-12",
+283989000
+],
+[
+"2026-03",
+268062000
+],
+[
+"2026-06",
+307959000
+],
+[
+"2026-09",
+342291000
+]
+],
+"g0": 22.8,
+"g1": 16.4,
+"ivme": 6.4,
+"on_ceyrek": "2026-06",
+"fcfm": 6.8,
+"seyrelme": 2.8,
+"ps": 2.7,
+"mcap": 3.25,
+"likidite": 32.0,
+"close": 18.799999237060547,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"RYTM": {
+"t": "RYTM",
+"ad": "RHYTHM PHARMACEUTICALS, INC.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-03",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1649904/000162828026069485/",
+"egri": [
+[
+"2025-12",
+57253000
+],
+[
+"2026-03",
+60112000
+],
+[
+"2026-06",
+71255000
+],
+[
+"2026-09",
+92128000
+]
+],
+"g0": 79.6,
+"g1": 46.9,
+"ivme": 32.7,
+"on_ceyrek": "2026-06",
+"fcfm": null,
+"seyrelme": 4.2,
+"ps": 31.5,
+"mcap": 8.84,
+"likidite": 119.2,
+"close": 127.55000305175781,
+"uyari": [
+"yatırım harcaması verisi eksik: nakit marjı hesaplanmadı"
+],
+"uyari_en": [
+"capital spending data missing: cash margin not computed"
+],
+"tarih": "2026-12-27"
+},
+"BKSY": {
+"t": "BKSY",
+"ad": "BlackSky Technology Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-05",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/",
+"egri": [
+[
+"2025-12",
+35214000
+],
+[
+"2026-03",
+20774000
+],
+[
+"2026-06",
+33316000
+],
+[
+"2026-09",
+42844000
+]
+],
+"g0": 118.4,
+"g1": 50.1,
+"ivme": 68.3,
+"on_ceyrek": "2026-06",
+"fcfm": -20.2,
+"seyrelme": 23.0,
+"ps": 5.6,
+"mcap": 0.74,
+"likidite": 17.1,
+"close": 17.799999237060547,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"KRMN": {
+"t": "KRMN",
+"ad": "Karman Holdings Inc.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-06",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/2040127/000119312526450476/",
+"egri": [
+[
+"2025-12",
+134492000
+],
+[
+"2026-03",
+151210000
+],
+[
+"2026-06",
+182063000
+],
+[
+"2026-09",
+201623000
+]
+],
+"g0": 65.6,
+"g1": 58.2,
+"ivme": 7.4,
+"on_ceyrek": "2026-06",
+"fcfm": -1.1,
+"seyrelme": 0.2,
+"ps": 7.5,
+"mcap": 5.03,
+"likidite": 84.7,
+"close": 37.9900016784668,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"VOYG": {
+"t": "VOYG",
+"ad": "Voyager Technologies, Inc./TX",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-03",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1788060/000162828026069548/",
+"egri": [
+[
+"2025-12",
+46651000
+],
+[
+"2026-03",
+35246000
+],
+[
+"2026-06",
+52746000
+],
+[
+"2026-09",
+88715000
+]
+],
+"g0": 124.1,
+"g1": 15.5,
+"ivme": 108.6,
+"on_ceyrek": "2026-06",
+"fcfm": -130.6,
+"seyrelme": 4.5,
+"ps": 6.3,
+"mcap": 1.41,
+"likidite": 34.5,
+"close": 23.049999237060547,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"IOVA": {
+"t": "IOVA",
+"ad": "IOVANCE BIOTHERAPEUTICS, INC.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-05",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1425205/000119312526448809/",
+"egri": [
+[
+"2025-12",
+86771000
+],
+[
+"2026-03",
+71430000
+],
+[
+"2026-06",
+99313000
+],
+[
+"2026-09",
+121469000
+]
+],
+"g0": 80.1,
+"g1": 65.7,
+"ivme": 14.4,
+"on_ceyrek": "2026-06",
+"fcfm": -57.0,
+"seyrelme": null,
+"ps": 7.6,
+"mcap": 2.89,
+"likidite": 52.2,
+"close": 6.25,
+"uyari": [
+"hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı"
+],
+"uyari_en": [
+"share count changed sharply in a year (possible split): dilution not computed"
+],
+"tarih": "2026-12-27"
+},
+"ROIV": {
+"t": "ROIV",
+"ad": "Roivant Sciences Ltd.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-09",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1635088/000163508826000132/",
+"egri": [
+[
+"2025-12",
+1999000
+],
+[
+"2026-03",
+2520000
+],
+[
+"2026-06",
+1442000
+],
+[
+"2026-09",
+35121000
+]
+],
+"g0": 2135.6,
+"g1": -33.5,
+"ivme": 2169.1,
+"on_ceyrek": "2026-06",
+"fcfm": -81.2,
+"seyrelme": 6.1,
+"ps": 769.3,
+"mcap": 31.61,
+"likidite": 368.2,
+"close": 43.619998931884766,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"PTGX": {
+"t": "PTGX",
+"ad": "Protagonist Therapeutics, Inc",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-06",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1377121/000110465926123620/",
+"egri": [
+[
+"2025-12",
+7437000
+],
+[
+"2026-03",
+56368000
+],
+[
+"2026-06",
+213475000
+],
+[
+"2026-09",
+274410000
+]
+],
+"g0": 5723.6,
+"g1": 3749.2,
+"ivme": 1974.5,
+"on_ceyrek": "2026-06",
+"fcfm": 19.8,
+"seyrelme": 12.5,
+"ps": 20.0,
+"mcap": 9.95,
+"likidite": 108.3,
+"close": 152.44000244140625,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"BBIO": {
+"t": "BBIO",
+"ad": "BridgeBio Pharma, Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-29",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/",
+"egri": [
+[
+"2025-12",
+154178000
+],
+[
+"2026-03",
+194515000
+],
+[
+"2026-06",
+243676000
+],
+[
+"2026-09",
+353171000
+]
+],
+"g0": 192.6,
+"g1": 120.4,
+"ivme": 72.2,
+"on_ceyrek": "2026-06",
+"fcfm": -39.1,
+"seyrelme": 2.2,
+"ps": 18.4,
+"mcap": 17.42,
+"likidite": 193.5,
+"close": 89.44999694824219,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"AGIO": {
+"t": "AGIO",
+"ad": "AGIOS PHARMACEUTICALS, INC.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-05",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1439222/000143922226000131/",
+"egri": [
+[
+"2025-12",
+19967000
+],
+[
+"2026-03",
+20746000
+],
+[
+"2026-06",
+44745000
+],
+[
+"2026-09",
+55385000
+]
+],
+"g0": 330.0,
+"g1": 259.3,
+"ivme": 70.8,
+"on_ceyrek": "2026-06",
+"fcfm": -238.5,
+"seyrelme": 2.7,
+"ps": 12.7,
+"mcap": 1.79,
+"likidite": 23.9,
+"close": 29.940000534057617,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"SANM": {
+"t": "SANM",
+"ad": "SANMINA CORP",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-03",
+"bildirim": "2026-11-17",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/897723/000089772326000048/",
+"egri": [
+[
+"2025-12",
+3189693000
+],
+[
+"2026-03",
+4013271000
+],
+[
+"2026-06",
+3464016000
+],
+[
+"2026-10",
+3858022000
+]
+],
+"g0": 84.0,
+"g1": 69.7,
+"ivme": 14.4,
+"on_ceyrek": "2026-06",
+"fcfm": 3.7,
+"seyrelme": null,
+"ps": 0.6,
+"mcap": 9.24,
+"likidite": 125.0,
+"close": 175.00999450683594,
+"uyari": [
+"hisse sayısı verisi eksik"
+],
+"uyari_en": [
+"share count data missing"
+],
+"tarih": "2026-12-27"
+},
+"UI": {
+"t": "UI",
+"ad": "Ubiquiti Inc.",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-06",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1511737/000151173726000074/",
+"egri": [
+[
+"2025-12",
+814867000
+],
+[
+"2026-03",
+788199000
+],
+[
+"2026-06",
+937323000
+],
+[
+"2026-09",
+1026248000
+]
+],
+"g0": 39.9,
+"g1": 23.5,
+"ivme": 16.4,
+"on_ceyrek": "2026-06",
+"fcfm": 28.8,
+"seyrelme": 0.0,
+"ps": 14.3,
+"mcap": 50.93,
+"likidite": 55.3,
+"close": 842.1500244140625,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"DIOD": {
+"t": "DIOD",
+"ad": "DIODES INC /DEL/",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-05",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/29002/000119312526450082/",
+"egri": [
+[
+"2025-12",
+391578000
+],
+[
+"2026-03",
+405467000
+],
+[
+"2026-06",
+445529000
+],
+[
+"2026-09",
+532587000
+]
+],
+"g0": 35.8,
+"g1": 21.7,
+"ivme": 14.1,
+"on_ceyrek": "2026-06",
+"fcfm": 7.0,
+"seyrelme": -0.4,
+"ps": 2.1,
+"mcap": 3.68,
+"likidite": 32.4,
+"close": 80.45999908447266,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"VSH": {
+"t": "VSH",
+"ad": "VISHAY INTERTECHNOLOGY INC",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-03",
+"bildirim": "2026-11-04",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/103730/000010373026000080/",
+"egri": [
+[
+"2025-12",
+800922000
+],
+[
+"2026-04",
+839242000
+],
+[
+"2026-07",
+888575000
+],
+[
+"2026-10",
+978939000
+]
+],
+"g0": 23.8,
+"g1": 16.6,
+"ivme": 7.2,
+"on_ceyrek": "2026-07",
+"fcfm": 3.3,
+"seyrelme": 18.5,
+"ps": 1.2,
+"mcap": 4.15,
+"likidite": 57.7,
+"close": 25.780000686645508,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"KLIC": {
+"t": "KLIC",
+"ad": "KULICKE & SOFFA INDUSTRIES INC",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-03",
+"bildirim": "2026-11-19",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/56978/000005697826000040/",
+"egri": [
+[
+"2026-01",
+199625000
+],
+[
+"2026-04",
+242621000
+],
+[
+"2026-07",
+330409000
+],
+[
+"2026-10",
+410281000
+]
+],
+"g0": 131.1,
+"g1": 122.6,
+"ivme": 8.4,
+"on_ceyrek": "2026-07",
+"fcfm": 4.2,
+"seyrelme": null,
+"ps": 2.5,
+"mcap": 2.97,
+"likidite": 29.3,
+"close": 56.209999084472656,
+"uyari": [
+"hisse sayısı verisi eksik",
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"share count data missing",
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"MPC": {
+"t": "MPC",
+"ad": "Marathon Petroleum Corp",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-03",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000071/",
+"egri": [
+[
+"2025-12",
+32574000000
+],
+[
+"2026-03",
+34200000000
+],
+[
+"2026-06",
+51994000000
+],
+[
+"2026-09",
+56032000000
+]
+],
+"g0": 61.0,
+"g1": 53.8,
+"ivme": 7.1,
+"on_ceyrek": "2026-06",
+"fcfm": 11.9,
+"seyrelme": -7.9,
+"ps": 0.6,
+"mcap": 99.69,
+"likidite": 799.5,
+"close": 366.1400146484375,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"DVN": {
+"t": "DVN",
+"ad": "DEVON ENERGY CORP/DE",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-06",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526451216/",
+"egri": [
+[
+"2025-12",
+3937000000
+],
+[
+"2026-03",
+4508000000
+],
+[
+"2026-06",
+7003000000
+],
+[
+"2026-09",
+7774000000
+]
+],
+"g0": 82.9,
+"g1": 73.0,
+"ivme": 9.9,
+"on_ceyrek": "2026-06",
+"fcfm": 22.5,
+"seyrelme": null,
+"ps": 2.1,
+"mcap": 49.68,
+"likidite": 491.9,
+"close": 43.59000015258789,
+"uyari": [
+"hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı"
+],
+"uyari_en": [
+"share count changed sharply in a year (possible split): dilution not computed"
+],
+"tarih": "2026-12-27"
+},
+"AR": {
+"t": "AR",
+"ad": "ANTERO RESOURCES Corp",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-28",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1433270/000110465926119637/",
+"egri": [
+[
+"2025-12",
+1411629000
+],
+[
+"2026-03",
+1945126000
+],
+[
+"2026-06",
+1559842000
+],
+[
+"2026-09",
+1562837000
+]
+],
+"g0": 28.7,
+"g1": 20.2,
+"ivme": 8.5,
+"on_ceyrek": "2026-06",
+"fcfm": 29.5,
+"seyrelme": -0.8,
+"ps": 1.6,
+"mcap": 10.51,
+"likidite": 125.9,
+"close": 34.220001220703125,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"LNG": {
+"t": "LNG",
+"ad": "Cheniere Energy, Inc.",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-29",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/3570/000000357026000038/",
+"egri": [
+[
+"2025-12",
+5375000000
+],
+[
+"2026-03",
+6587000000
+],
+[
+"2026-06",
+5677000000
+],
+[
+"2026-09",
+6097000000
+]
+],
+"g0": 42.0,
+"g1": 26.0,
+"ivme": 16.1,
+"on_ceyrek": "2026-06",
+"fcfm": 16.0,
+"seyrelme": -5.9,
+"ps": 2.7,
+"mcap": 64.24,
+"likidite": 944.1,
+"close": 314.6000061035156,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"ET": {
+"t": "ET",
+"ad": "Energy Transfer LP",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-05",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1276187/000127618726000070/",
+"egri": [
+[
+"2025-12",
+25320000000
+],
+[
+"2026-03",
+27771000000
+],
+[
+"2026-06",
+34334000000
+],
+[
+"2026-09",
+37103000000
+]
+],
+"g0": 85.9,
+"g1": 78.4,
+"ivme": 7.5,
+"on_ceyrek": "2026-06",
+"fcfm": 4.9,
+"seyrelme": null,
+"ps": 0.5,
+"mcap": 67.61,
+"likidite": 153.1,
+"close": 19.6299991607666,
+"uyari": [
+"hisse sayısı verisi eksik"
+],
+"uyari_en": [
+"share count data missing"
+],
+"tarih": "2026-12-27"
+},
+"NRG": {
+"t": "NRG",
+"ad": "NRG ENERGY, INC.",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-09",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000025/",
+"egri": [
+[
+"2025-12",
+7682000000
+],
+[
+"2026-03",
+10136000000
+],
+[
+"2026-06",
+7319000000
+],
+[
+"2026-09",
+9343000000
+]
+],
+"g0": 24.5,
+"g1": 9.7,
+"ivme": 14.8,
+"on_ceyrek": "2026-06",
+"fcfm": 2.0,
+"seyrelme": 7.7,
+"ps": 0.7,
+"mcap": 22.99,
+"likidite": 367.4,
+"close": 109.44999694824219,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"NXT": {
+"t": "NXT",
+"ad": "Nextpower Inc.",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-02",
+"bildirim": "2026-11-02",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1852131/000185213126000058/",
+"egri": [
+[
+"2025-12",
+909352000
+],
+[
+"2026-03",
+880517000
+],
+[
+"2026-07",
+935170000
+],
+[
+"2026-10",
+1109276000
+]
+],
+"g0": 22.5,
+"g1": 8.2,
+"ivme": 14.3,
+"on_ceyrek": "2026-07",
+"fcfm": 13.4,
+"seyrelme": 1.2,
+"ps": 2.9,
+"mcap": 11.29,
+"likidite": 137.9,
+"close": 74.9749984741211,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"RIVN": {
+"t": "RIVN",
+"ad": "Rivian Automotive, Inc. / DE",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-29",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1874178/000187417826000066/",
+"egri": [
+[
+"2025-12",
+1286000000
+],
+[
+"2026-03",
+1381000000
+],
+[
+"2026-06",
+1658000000
+],
+[
+"2026-09",
+2155000000
+]
+],
+"g0": 38.3,
+"g1": 27.2,
+"ivme": 11.1,
+"on_ceyrek": "2026-06",
+"fcfm": -64.7,
+"seyrelme": 18.5,
+"ps": 2.9,
+"mcap": 19.01,
+"likidite": 356.7,
+"close": 13.149999618530273,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"ELF": {
+"t": "ELF",
+"ad": "e.l.f. Beauty, Inc.",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-05",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1600033/000160003326000050/",
+"egri": [
+[
+"2025-12",
+489505000
+],
+[
+"2026-03",
+449292000
+],
+[
+"2026-06",
+479373000
+],
+[
+"2026-09",
+520816000
+]
+],
+"g0": 51.4,
+"g1": 35.5,
+"ivme": 15.9,
+"on_ceyrek": "2026-06",
+"fcfm": 14.2,
+"seyrelme": 0.8,
+"ps": 2.9,
+"mcap": 5.69,
+"likidite": 151.3,
+"close": 96.13999938964844,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"HIMS": {
+"t": "HIMS",
+"ad": "Hims & Hers Health, Inc.",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-09",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1773751/000177375126000246/",
+"egri": [
+[
+"2025-12",
+617818000
+],
+[
+"2026-03",
+608104000
+],
+[
+"2026-06",
+753214000
+],
+[
+"2026-09",
+890373000
+]
+],
+"g0": 48.6,
+"g1": 38.2,
+"ivme": 10.4,
+"on_ceyrek": "2026-06",
+"fcfm": 0.3,
+"seyrelme": -6.0,
+"ps": 1.1,
+"mcap": 3.1,
+"likidite": 129.3,
+"close": 13.260000228881836,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"ALHC": {
+"t": "ALHC",
+"ad": "Alignment Healthcare, Inc.",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-29",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1832466/000162828026068247/",
+"egri": [
+[
+"2025-12",
+1012804000
+],
+[
+"2026-03",
+1235197000
+],
+[
+"2026-06",
+1335633000
+],
+[
+"2026-09",
+1358290000
+]
+],
+"g0": 36.7,
+"g1": 31.6,
+"ivme": 5.1,
+"on_ceyrek": "2026-06",
+"fcfm": 1.6,
+"seyrelme": -0.2,
+"ps": 0.3,
+"mcap": 1.48,
+"likidite": 24.2,
+"close": 7.070000171661377,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"WAT": {
+"t": "WAT",
+"ad": "WATERS CORP /DE/",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-10-03",
+"bildirim": "2026-11-10",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1000697/000119312526455594/",
+"egri": [
+[
+"2025-12",
+932362000
+],
+[
+"2026-04",
+1267000000
+],
+[
+"2026-07",
+1645000000
+],
+[
+"2026-10",
+1767000000
+]
+],
+"g0": 120.9,
+"g1": 113.3,
+"ivme": 7.6,
+"on_ceyrek": "2026-07",
+"fcfm": 5.2,
+"seyrelme": 66.0,
+"ps": 8.5,
+"mcap": 47.78,
+"likidite": 364.4,
+"close": 486.1199951171875,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"XNCR": {
+"t": "XNCR",
+"ad": "Xencor Inc",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-04",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1326732/000132673226000063/",
+"egri": [
+[
+"2025-12",
+28237000
+],
+[
+"2026-03",
+4516000
+],
+[
+"2026-06",
+51221000
+],
+[
+"2026-09",
+116520000
+]
+],
+"g0": 454.9,
+"g1": 17.5,
+"ivme": 437.4,
+"on_ceyrek": "2026-06",
+"fcfm": -88.0,
+"seyrelme": 5.3,
+"ps": 13.7,
+"mcap": 2.76,
+"likidite": 45.9,
+"close": 36.720001220703125,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"RXRX": {
+"t": "RXRX",
+"ad": "RECURSION PHARMACEUTICALS, INC.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-02",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000145/",
+"egri": [
+[
+"2025-12",
+35538000
+],
+[
+"2026-03",
+6472000
+],
+[
+"2026-06",
+7670000
+],
+[
+"2026-09",
+18552000
+]
+],
+"g0": 258.5,
+"g1": -60.1,
+"ivme": 318.6,
+"on_ceyrek": "2026-06",
+"fcfm": -458.0,
+"seyrelme": 21.5,
+"ps": 26.8,
+"mcap": 1.83,
+"likidite": 51.4,
+"close": 2.940000057220459,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"ATEN": {
+"t": "ATEN",
+"ad": "A10 Networks, Inc.",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-06",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1580808/000162828026071687/",
+"egri": [
+[
+"2025-12",
+80355000
+],
+[
+"2026-03",
+75000000
+],
+[
+"2026-06",
+80137000
+],
+[
+"2026-09",
+91545000
+]
+],
+"g0": 22.6,
+"g1": 15.5,
+"ivme": 7.1,
+"on_ceyrek": "2026-06",
+"fcfm": 22.5,
+"seyrelme": 3.6,
+"ps": 10.1,
+"mcap": 3.32,
+"likidite": 68.5,
+"close": 46.04999923706055,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"TTMI": {
+"t": "TTMI",
+"ad": "TTM TECHNOLOGIES INC",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-28",
+"bildirim": "2026-10-28",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1116942/000119312526435875/",
+"egri": [
+[
+"2025-12",
+774320000
+],
+[
+"2026-03",
+845976000
+],
+[
+"2026-06",
+1004054000
+],
+[
+"2026-09",
+1203855000
+]
+],
+"g0": 59.9,
+"g1": 37.4,
+"ivme": 22.5,
+"on_ceyrek": "2026-06",
+"fcfm": 0.4,
+"seyrelme": 1.8,
+"ps": 1.9,
+"mcap": 7.24,
+"likidite": 164.2,
+"close": 68.73999786376953,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"SEI": {
+"t": "SEI",
+"ad": "Solaris Energy Infrastructure, Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-06",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1697500/000162828026071604/",
+"egri": [
+[
+"2025-12",
+179702000
+],
+[
+"2026-03",
+90875000
+],
+[
+"2026-06",
+113682000
+],
+[
+"2026-09",
+341089000
+]
+],
+"g0": 104.4,
+"g1": -23.9,
+"ivme": 128.3,
+"on_ceyrek": "2026-06",
+"fcfm": -146.5,
+"seyrelme": null,
+"ps": 0.8,
+"mcap": 0.75,
+"likidite": 137.2,
+"close": 71.05000305175781,
+"uyari": [
+"hisse sayısı verisi eksik",
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"share count data missing",
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"SENS": {
+"t": "SENS",
+"ad": "Senseonics Holdings, Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-09",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1616543/000110465926124515/",
+"egri": [
+[
+"2025-12",
+14256000
+],
+[
+"2026-03",
+11711000
+],
+[
+"2026-06",
+14483000
+],
+[
+"2026-09",
+19561000
+]
+],
+"g0": 141.6,
+"g1": 117.8,
+"ivme": 23.8,
+"on_ceyrek": "2026-06",
+"fcfm": -190.0,
+"seyrelme": 46.2,
+"ps": 10.3,
+"mcap": 0.62,
+"likidite": 6.6,
+"close": 11.319999694824219,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"GKOS": {
+"t": "GKOS",
+"ad": "GLAUKOS Corp",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-10-28",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1192448/000119312526436400/",
+"egri": [
+[
+"2025-12",
+143121000
+],
+[
+"2026-03",
+150571000
+],
+[
+"2026-06",
+185610000
+],
+[
+"2026-09",
+211030000
+]
+],
+"g0": 58.0,
+"g1": 49.5,
+"ivme": 8.5,
+"on_ceyrek": "2026-06",
+"fcfm": 5.2,
+"seyrelme": 6.6,
+"ps": 23.9,
+"mcap": 16.53,
+"likidite": 239.6,
+"close": 279.2200012207031,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"NAMS": {
+"t": "NAMS",
+"ad": "NewAmsterdam Pharma Co N.V.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-04",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1936258/000119312526446228/",
+"egri": [
+[
+"2025-12",
+32000
+],
+[
+"2026-03",
+3040000
+],
+[
+"2026-06",
+3701000
+],
+[
+"2026-09",
+19164000
+]
+],
+"g0": 5406.9,
+"g1": -80.7,
+"ivme": 5487.6,
+"on_ceyrek": "2026-06",
+"fcfm": -581.6,
+"seyrelme": 4.3,
+"ps": 107.0,
+"mcap": 2.78,
+"likidite": 27.3,
+"close": 23.149999618530273,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"SGHT": {
+"t": "SGHT",
+"ad": "Sight Sciences, Inc.",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-04",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1531177/000119312526447317/",
+"egri": [
+[
+"2025-12",
+20385000
+],
+[
+"2026-03",
+19698000
+],
+[
+"2026-06",
+23388000
+],
+[
+"2026-09",
+24923000
+]
+],
+"g0": 25.2,
+"g1": 19.5,
+"ivme": 5.7,
+"on_ceyrek": "2026-06",
+"fcfm": -19.1,
+"seyrelme": 5.2,
+"ps": 9.2,
+"mcap": 0.81,
+"likidite": 8.0,
+"close": 14.619999885559082,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"DCTH": {
+"t": "DCTH",
+"ad": "DELCATH SYSTEMS, INC.",
+"grup": "guclu",
+"rozet": true,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-09",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/872912/000162828026071915/",
+"egri": [
+[
+"2025-12",
+20728000
+],
+[
+"2026-03",
+24994000
+],
+[
+"2026-06",
+29133000
+],
+[
+"2026-09",
+35102000
+]
+],
+"g0": 70.7,
+"g1": 20.6,
+"ivme": 50.1,
+"on_ceyrek": "2026-06",
+"fcfm": 18.3,
+"seyrelme": 2.4,
+"ps": 6.4,
+"mcap": 0.7,
+"likidite": 10.9,
+"close": 20.219999313354492,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"AEIS": {
+"t": "AEIS",
+"ad": "ADVANCED ENERGY INDUSTRIES INC",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-02",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/927003/000092700326000039/",
+"egri": [
+[
+"2025-12",
+489400000
+],
+[
+"2026-03",
+511000000
+],
+[
+"2026-06",
+574100000
+],
+[
+"2026-09",
+696400000
+]
+],
+"g0": 50.3,
+"g1": 30.0,
+"ivme": 20.3,
+"on_ceyrek": "2026-06",
+"fcfm": 3.1,
+"seyrelme": 7.5,
+"ps": 3.9,
+"mcap": 8.86,
+"likidite": 111.0,
+"close": 218.75999450683594,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"POWL": {
+"t": "POWL",
+"ad": "POWELL INDUSTRIES INC",
+"grup": "yeni",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-17",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000143/",
+"egri": [
+[
+"2025-12",
+251184000
+],
+[
+"2026-03",
+296615000
+],
+[
+"2026-06",
+311740000
+],
+[
+"2026-09",
+396707000
+]
+],
+"g0": 33.1,
+"g1": 8.9,
+"ivme": 24.2,
+"on_ceyrek": "2026-06",
+"fcfm": 33.1,
+"seyrelme": null,
+"ps": 4.8,
+"mcap": 6.07,
+"likidite": 100.8,
+"close": 166.4199981689453,
+"uyari": [
+"hisse sayısı verisi eksik"
+],
+"uyari_en": [
+"share count data missing"
+],
+"tarih": "2026-12-27"
+},
+"CARL": {
+"t": "CARL",
+"ad": "CARLSMED, INC.",
+"grup": "guclu",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-20",
+"son": "2026-09-30",
+"bildirim": "2026-11-10",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1794546/000179454626000026/",
+"egri": [
+[
+"2025-12",
+15165000
+],
+[
+"2026-03",
+16116000
+],
+[
+"2026-06",
+18940000
+],
+[
+"2026-09",
+21554000
+]
+],
+"g0": 64.9,
+"g1": 56.7,
+"ivme": 8.1,
+"on_ceyrek": "2026-06",
+"fcfm": -48.6,
+"seyrelme": 29.5,
+"ps": 10.1,
+"mcap": 0.73,
+"likidite": 5.9,
+"close": 26.559999465942383,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"STRL": {
+"t": "STRL",
+"ad": "STERLING INFRASTRUCTURE, INC.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-23",
+"son": "2026-09-30",
+"bildirim": "2026-10-29",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/874238/000087423826000125/",
+"egri": [
+[
+"2025-12",
+755613000
+],
+[
+"2026-03",
+825675000
+],
+[
+"2026-06",
+1168179000
+],
+[
+"2026-09",
+1563927000
+]
+],
+"g0": 127.0,
+"g1": 90.1,
+"ivme": 36.9,
+"on_ceyrek": "2026-06",
+"fcfm": 10.9,
+"seyrelme": 0.4,
+"ps": 2.1,
+"mcap": 8.93,
+"likidite": 201.9,
+"close": 292.80999755859375,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"ANGX": {
+"t": "ANGX",
+"ad": "Angel Studios, Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "devam",
+"veri_donus": null,
+"ilk": "2026-12-24",
+"son": "2026-09-30",
+"bildirim": "2026-11-10",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1865200/000186520026000100/",
+"egri": [
+[
+"2025-12",
+109933768
+],
+[
+"2026-03",
+115105066
+],
+[
+"2026-06",
+111705930
+],
+[
+"2026-09",
+159015551
+]
+],
+"g0": 107.7,
+"g1": 27.5,
+"ivme": 80.3,
+"on_ceyrek": "2026-06",
+"fcfm": null,
+"seyrelme": 20.8,
+"ps": 2.0,
+"mcap": 0.97,
+"likidite": 11.0,
+"close": 5.130000114440918,
+"uyari": [
+"yatırım harcaması verisi eksik: nakit marjı hesaplanmadı",
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
+"capital spending data missing: cash margin not computed",
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
 }
+},
+"veri_yok": {}
 }
