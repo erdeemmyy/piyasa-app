@@ -35,6 +35,11 @@ Günlük izleyip alarmın ilk gününde riski 20 seanslığına azaltmak, takvim
 - Ayrıca raporlanır (geçme ölçütü değil): emir sayısı, piyasadan yarım kalınan gün oranı, yanlış alarm sayısı (yarım dönemde ≤20 olay tanımıyla hiçbir olayın ilk ihlali olmayan dönemler), ≤20 olay tanımıyla ilk ihlalden önce yarıya inilen olay sayısı, A eşiği ile aynı sayılar, 2016-20 / 2021-25 alt dönemleri.
 - Olay tanımı: dip günleri sıralanır; önceki olayın son dibinden en çok 20 seans sonra gelen dip aynı olay (≤20). İlk ihlal: kümedeki pozitif günlerin t+2…t+21 içindeki ilk 0,95·kapanış(t+1) altı kapanışlarının en erkeni. Zamanında = işlem günü (t+1) < ilk ihlal.
 
+## Açıklamalar (27 Ara, sonuç hesaplanmadan, denetim kanalı incelemesi üzerine; `denetim/ilk_alarm_kural.py` + `denetim/test_ilk_alarm.py` ile sabit)
+- **Geçme ölçütü kesişimle sayılır**: iki kıyası (SPY al-tut ve takvimli dinamik VIX) hem bakiyede hem düşüşte aynı anda geçen ortak başlangıç sayısı ≥ 15 olmalı. Ayrı ayrı 15/20 ama ortak 10/20 → geçmez (`gecer`).
+- **Kapsama**: t günü verilen ve t+1 kapanışında uygulanan azaltım t+2…t+21 kapanışlarını (getirilerini) kapsar. İlk ihlal t+1'de ise kapsanmaz, t+21'de ise kapsanır. Yenilemede (ardışık bloklar) aynı olayın ihlali bir kez sayılır (olay kümesi). Dönem sonunda 20 seansı tamamlanmayan blok yanlış alarm sayılmaz, "eksik blok" olarak ayrı raporlanır (`kapsama`).
+- Kural ağırlığı (`kural_agirlik`): i = 0'dan; bayrak[i] yanıyorsa w[i…i+19] = %50 ve i += 20; yanmıyorsa w[i] = %100, i += 1. (w[i] i. gün kararı, i+1 kapanışında uygulanır; t+20 günü bayrak yanıyorsa yenileme, emir yok.)
+
 ## Bilinen sınırlar
 - 2016-25 önceki 20+ deneyde kullanıldı; bağımsız sınama değil. Başlangıçlar ve günler bağımlı.
 - Geçse bile canlıya bağlanması için erdem onayı ve ayrı ileri sınama gerekir.
