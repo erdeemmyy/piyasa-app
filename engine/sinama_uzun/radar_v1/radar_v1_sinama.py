@@ -1,10 +1,14 @@
-"""#31 "Geleceğin Şirketleri Radarı v1" sınaması, sürüm 7 (27 Ara; sürüm 6 = 421a57a8)
+"""#31 "Geleceğin Şirketleri Radarı v1" sınaması, sürüm 8 (27 Ara; sürüm 7 = da85d882)
+Sürüm 8: Form 4 sonrası yeni sinyal / gerçekleşen giriş ayrı; 31 Mart sepetinin getirisi ayrı; 45 günlük blok
+takvim duyarlılığı (başlangıç 0-44 gün kaydırma).
+
+Sürüm 7 (sürüm 6 = 421a57a8)
 Sürüm 7: ortak kapsamda kıyas = girişleri pencereyle kısıtlı evren (blok ve aynı dönem sütunları); bilinmeyen payı
 pencereyle sınırlı; Form 4 sonrası açık pozisyon takibi; günlük kıyas serileri dosyalarda.
 
 Sürüm 6 (sürüm 5 = 7b7056eb)
 Sürüm 6: üç değerli mantık (bilinmeyen ≠ yanlış; VE/VEYA bilinmeyeni yayar); her kuralın kapsam başlangıç/sonu;
-ortak kapsam (RPO başlangıcı..Form 4 sonu) tablosu sonuc_v7_ortak_kapsam.csv; eksik veri dönemi kesim_v7.json'da.
+ortak kapsam (RPO başlangıcı..Form 4 sonu) tablosu sonuc_v8_ortak_kapsam.csv; eksik veri dönemi kesim_v8.json'da.
 
 Sürüm 5 (sürüm 4 = b96e0dd9)
 Sürüm 5: portföy getirisi ortak dönemde (2011-02-01..son, nakit=0); ilk işlemden itibaren getiri ayrı sütun
@@ -12,7 +16,7 @@ Sürüm 5: portföy getirisi ortak dönemde (2011-02-01..son, nakit=0); ilk işl
 
 Sürüm 4 (sürüm 3 = 77aa6b6d)
 Sürüm 4: devir işlem öncesi kaymış ağırlıktan (günlük eşit ağırlığa dönüş modeli); blok45 sabit ortak takvim,
-yalnız tam bloklar; günlük net seri + kıyas dosyası (gunluk_v7.csv.gz).
+yalnız tam bloklar; günlük net seri + kıyas dosyası (gunluk_v8.csv.gz).
 
 Sürüm 3 (sürüm 2 = a5c391ef)
 Sürüm 3: kimliği eksik Form 4 hariç, ortak bildirimde tüm kişiler; portföyde nakit günü ve çıkış maliyeti,
@@ -28,7 +32,7 @@ Değişiklikler (sürüm 1 = 11c3a11c):
 - Hem olay ortalaması hem aylık kohort ortalaması (t bunun üstünde) raporlanır.
 
 Girdi (.cache/): panel_birlesik.csv.gz, px_daily.pkl, rpo_pit.pkl; form4_owner.csv.gz yoksa SEC'ten indirilir.
-Çıktı: sonuc_v7.csv (özet), olaylar_v7.csv.gz (anonim olay bazlı akran farkları; kişi adı yok).
+Çıktı: sonuc_v8.csv (özet), olaylar_v8.csv.gz (anonim olay bazlı akran farkları; kişi adı yok).
 Çalıştır: python radar_v1_sinama.py <cache_klasoru> <cikti_klasoru> <cik_all.json>
 """
 import io, json, os, pickle, sys, time, zipfile
@@ -237,10 +241,14 @@ def main():
         KYb = KY.reindex(EVp.index).fillna(0)
         c_ybg, c_dd = ybg_dd(KYb[KYb.index >= ilk])
         oran, nb = blok45(r, KYb, bas_p, son)
+        # takvim duyarlılığı: blok başlangıcı 0-44 gün kaydırılır
+        kay = [blok45(r, KYb, bas_p + pd.Timedelta(days=g), son)[0] for g in range(45)]
         return {'ortak_ybg': a_ybg, 'ortak_dd': a_dd, 'ortak_seans': len(rc),
                 'ilk_islem': str(ilk.date()), 'ilkten_seans': len(rb), 'ilkten_ybg': b_ybg, 'ilkten_dd': b_dd,
                 'evren_ayni_donem_ybg': c_ybg, 'evren_ayni_donem_dd': c_dd,
-                'blok45_evreni_gecen': oran, 'blok45_tam_blok': nb}
+                'blok45_evreni_gecen': oran, 'blok45_tam_blok': nb,
+                'blok45_kaydirma_70_ustu': int(sum(x >= 70 for x in kay)), 'blok45_kaydirma_min': min(kay),
+                'blok45_kaydirma_max': max(kay)}
 
     def degerlendir(ad, sig, bas_p=bas, kiyas=None, payda=None):
         """sig: 1 = işaret, 0 = işaret yok, NaN = BİLİNMİYOR (olay üretmez, 'yok' da sayılmaz)."""
@@ -268,11 +276,20 @@ def main():
             o[k + '_B_olay_ort'] = round(e[e.tarih >= BOL][k + '_akm'].mean() * 100, 1)
         o.update(port(E, ad, bas_p, kiyas))
         # Form 4 sonrası (eksik veri dönemi) açık pozisyon takibi
-        acik = E[[idx[d] + 1 <= pxi.searchsorted(np.datetime64(F4_SON), 'right') < idx[d] + 1 + 504 for d in E.tarih]]
-        rr = GUNLUK[ad]; rr = rr[rr.index > F4_SON]
-        o['f4_sonu_acik_poz'] = len(acik)
-        o['f4_sonu_yeni_giris'] = int((E.tarih > F4_SON).sum())
-        o['f4_sonu_donem_getiri'] = round(((1 + rr).prod() - 1) * 100, 2) if len(rr) else np.nan
+        # j0 = Form 4 sonrası ilk seans. Pozisyon j+1..j+504 seanslarında tutulur (j = sinyal günü).
+        j0 = pxi.searchsorted(np.datetime64(F4_SON), 'right')
+        jj = np.array([idx[d] for d in E.tarih])
+        acik = E[(jj + 1 <= j0 - 1) & (j0 - 1 < jj + 1 + 504)] if len(E) else E
+        rr = GUNLUK[ad]; rr = rr[rr.index >= pxi[j0]]
+        o['f4_sonu_31mart_acik_poz'] = len(acik)
+        o['f4_sonu_yeni_sinyal'] = int((E.tarih > F4_SON).sum())
+        o['f4_sonu_gerceklesen_giris'] = int((jj + 1 >= j0).sum()) if len(E) else 0
+        o['f4_sonu_tum_portfoy_getiri'] = round(((1 + rr).prod() - 1) * 100, 2) if len(rr) else np.nan
+        if len(acik):
+            ra = portfoy(acik, rd, idx, MALIYET, bas)[2]; ra = ra[ra.index >= pxi[j0]]
+            o['f4_sonu_31mart_sepet_getiri'] = round(((1 + ra).prod() - 1) * 100, 2)
+        else:
+            o['f4_sonu_31mart_sepet_getiri'] = np.nan
         E['kural'] = ad
         return o, E[['kural', 't', 'tarih', 'sektor', 'f24n', 'f24_akm', 'f24_akd', 'f36n', 'f36_akm', 'f36_akd']]
 
@@ -313,24 +330,24 @@ def main():
         o2, _ = degerlendir(k, v.where(pencere), bas_ort, EVREN_O, pencere); res_o.append(o2); G2[k] = GUNLUK[k]
     T = pd.DataFrame(res)
     TO = pd.DataFrame(res_o)
-    TO.to_csv(os.path.join(OUT, 'sonuc_v7_ortak_kapsam.csv'), index=False)
+    TO.to_csv(os.path.join(OUT, 'sonuc_v8_ortak_kapsam.csv'), index=False)
     G2['KIYAS: evren, girişler pencereyle kısıtlı'] = EVREN_O
     pd.DataFrame({k: v.reindex(EVREN.index).fillna(0) for k, v in G2.items()}).rename_axis('tarih').to_csv(
-        os.path.join(OUT, 'gunluk_v7_ortak_kapsam.csv.gz'), float_format='%.7f')
-    T.to_csv(os.path.join(OUT, 'sonuc_v7.csv'), index=False)
-    pd.concat(ev).to_csv(os.path.join(OUT, 'olaylar_v7.csv.gz'), index=False, float_format='%.5f')
+        os.path.join(OUT, 'gunluk_v8_ortak_kapsam.csv.gz'), float_format='%.7f')
+    T.to_csv(os.path.join(OUT, 'sonuc_v8.csv'), index=False)
+    pd.concat(ev).to_csv(os.path.join(OUT, 'olaylar_v8.csv.gz'), index=False, float_format='%.5f')
     # günlük net seriler (maliyet sonrası; nakit = 0) ve kıyas (evren) aynı takvimde
     G1['KIYAS: evren, tüm geçmiş'] = EVREN
     G = pd.DataFrame({k: v.reindex(EVREN.index).fillna(0) for k, v in G1.items()})
     G.index.name = 'tarih'
-    G.to_csv(os.path.join(OUT, 'gunluk_v7.csv.gz'), float_format='%.7f')
+    G.to_csv(os.path.join(OUT, 'gunluk_v8.csv.gz'), float_format='%.7f')
     kesim = {'ortak_kapsam_giris': [str(ORT_BAS.date()), str(ORT_SON.date())], 'ortak_kapsam_portfoy_bas': str(bas_ort.date()),
              'eksik_veri_donemi': f'{(F4_SON + pd.Timedelta(days=1)).date()}..{pxi.max().date()}: Form 4 yok → A kurallarında yeni giriş yok (bilinmiyor), açık pozisyonlar süresi dolunca kapanır',
              'form4_kimlik_eksik_satir_haric': KIMLIK_EKSIK, 'form4_son_bildirim': str(F4_SON.date()), 'panel_son_ay': str(X.tarih.max().date()),
              'fiyat_son_gun': str(pxi.max().date()),
              'rpo_son_bildirim': max((f for r in R.values() for (v, f) in r.values()), default=''),
              'f24_son_giris': str(pxi[len(pxi) - 505].date()), 'f36_son_giris': str(pxi[len(pxi) - 757].date())}
-    json.dump(kesim, open(os.path.join(OUT, 'kesim_v7.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(kesim, open(os.path.join(OUT, 'kesim_v8.json'), 'w'), ensure_ascii=False, indent=1)
     pd.set_option('display.width', 400)
     print(kesim)
     print(T.to_string()); print(TO.to_string())

@@ -292,7 +292,7 @@ Evrenin aynı dönemdeki getirisi 22,24 (tüm evren portföyü, aynı seanslar).
 
 
 ---
-## Sürüm 7 (27 Ara, ChatGPT denetimi 8113701363 sonrası): GEÇERLİ rakamlar
+## Sürüm 7 (27 Ara, ChatGPT denetimi 8113701363 sonrası): Form 4 sonrası tablosu sürüm 8 ile düzeltildi
 
 **Düzeltmeler**
 1. Ortak kapsam tablosunda kıyas artık girişleri pencereyle kısıtlı evren. Bu kıyas, "evren aynı dönem" ve 45 günlük blok sütunlarının hepsinde kullanılıyor. Evren satırı kendini artık geçmiyor (%0).
@@ -335,3 +335,48 @@ Tüm dönem tablosu (sonuc_v7.csv) sürüm 6 ile aynı; orada kıyas tüm geçmi
 - Düşüş evrenden derin. Evren yaşayan hisselerden oluşuyor. Liste benzerliği şartı ölçülmedi.
 
 Değerlendirmem değişmedi: sınırda, yalnız 2018+ penceresinde geçiyor. Öneri: izleme listesinde "öncelikli araştırma" etiketi olarak ileriye dönük denensin, erdem onaylarsa.
+
+
+---
+## Sürüm 8 (27 Ara, ChatGPT denetimi 8114708281 sonrası): GEÇERLİ rakamlar
+
+**Düzeltmeler**
+1. Sürüm 7 hatası: Form 4 sonrası "yeni giriş" sütunu sinyal gününü sayıyordu. Oysa işlem bir sonraki seansta (j+1) başlıyor. Bu yüzden 31 Mart tarihli sinyaller 1 Nisan'da işleme girdiği halde tabloda 0 görünüyordu.
+   Artık üç sayı ayrı:
+   - 31 Mart'ta açık pozisyon
+   - 31 Mart sonrası yeni sinyal
+   - 1 Nisan ve sonrasında gerçekleşen giriş
+
+   İki getiri de ayrı: tüm portföyün getirisi ve yalnız 31 Mart'ta açık sepetin getirisi. Sepet, yeni giriş almadan kendi 504 seanslık süresiyle tutuluyor.
+2. Takvim duyarlılığı: 45 günlük blok başlangıcı 0 ile 44 gün arasında kaydırıldı (45 başlangıç).
+
+### Takvim duyarlılığı (ortak kapsam, kıyas = pencere içi evren)
+| kural | sabit takvim | 45 başlangıçtan ≥%70 olan | aralık | 2 kat maliyet |
+|---|---|---|---|---|
+| **A2 veya B** | %73 | **12/45** | %58–78 | %72; 12/45; %58–78 |
+| B | %67 | 12/45 | %61–75 | %67; 12/45 |
+| A2 | %57 | 0/45 | %52–63 | %55; 0/45 |
+| A1 | %54 | 0/45 | %45–61 | – |
+| A2 ve B | %48 | 0/45 | %46–60 | – |
+
+Tüm dönem tablosunda hiçbir kural hiçbir başlangıçta %70'e ulaşmıyor. En iyisi B, en çok %69.
+
+ChatGPT'nin hesabı (12/45, %58,2–77,6) aynen çıktı. **Sonuç takvime duyarlı.** "A2 veya B"nin %70'i geçmesi, 45 başlangıcın yalnız 12'sinde oluyor. Bu "sınırda" değerlendirmesini destekliyor.
+
+### Form 4 sonrası (2026-04-01..2026-12-14, ortak kapsam)
+| kural | 31 Mart'ta açık | yeni sinyal | gerçekleşen giriş | tüm portföy | yalnız 31 Mart sepeti |
+|---|---|---|---|---|---|
+| evren | 975 | 0 | 0 | +14,66 | +14,66 |
+| A2 VEKİL | 125 | 0 | 3 | +11,80 | +12,80 |
+| B | 289 | 0 | 14 | +1,90 | +2,08 |
+| A2 ve B | 20 | 0 | 0 | −8,05 | −8,05 |
+| **A2 veya B** | 358 | 0 | 17 | +5,44 | +5,23 |
+| VEKİL RPO ≥%20 | 150 | 0 | 6 | +22,67 | +23,92 |
+
+Ortak kapsamda yeni sinyal 0, çünkü girişler 31 Mart ile sınırlı. Gerçekleşen girişler, 31 Mart tarihli sinyallerin 1 Nisan'daki girişleri.
+
+Tüm dönem tablosunda (sonuc_v8.csv) evrende 270 yeni sinyal ve 270 gerçekleşen giriş var. B kuralında 75 yeni sinyal ve 89 giriş var; aradaki 14, 31 Mart tarihli sinyallerden.
+
+**Okuma:** 31 Mart'ta açık "A2 veya B" sepeti, evrenin açık sepetinin gerisinde kaldı: +5,2'ye karşı +14,7. Sürüm 7'deki yorum değişmedi. Artık sayı yalnız 31 Mart'ta açık sepete ait.
+
+**Değerlendirme (sürüm 8):** sınırda, takvime duyarlı. Yalnız 2018+ penceresinde ve 45 başlangıcın 12'sinde geçiyor. Form 4 sonrasında da evrenin gerisinde kaldı. Bağlanmadı.
