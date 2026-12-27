@@ -982,9 +982,9 @@ const PFT=['ag','tema'];
 function pfTab(){return store.get('pfTab','ag')==='tema'?'tema':'ag'}
 function pfTabSec(k,d){if(!PFT.includes(k)||k===pfTab())return;store.set('pfTab',k);render();if(d)gecis(d>0?'sl':'sr')}
 // Tema ile Agresif benzerliği (erdem, 25 Ara): bağıntı pay dağıtımı sınamasından (günlük getiri, 2017-2026), listeler çok değişirse yeniden ölçülür; ortak hisse o günkü listelerden sayılır
-const PF_BENZER=0.89;
+const PF_BENZER=0.90;
 function pfBenzerHTML(){const A=(S.agresif_pf||{}).uye||[],T=new Set(((S.claude_pf||{}).members||[]).map(m=>m.t));if(!A.length||!T.size)return'';
-  const n=new Set(A.map(m=>m.t).filter(t=>T.has(t))).size,b=PF_BENZER.toLocaleString(LOC);
+  const n=new Set(A.map(m=>m.t).filter(t=>T.has(t))).size,b=PF_BENZER.toLocaleString(LOC,{minimumFractionDigits:2});
   return `<p class="note" data-pfbenzer style="margin:8px 4px">${LN(`Tema ve Agresif birlikte inip çıkıyor (günlük benzerlik ${b}; 1 = aynı, 2017–2026)${n?`, ${n} hisse ikisinde de var`:''}. İkisini birden almak riski pek dağıtmaz.`,`Theme and Aggressive rise and fall together (daily correlation ${b}; 1 = identical, 2017–2026)${n?`; ${n} ${n===1?'stock is':'stocks are'} in both`:''}. Holding both spreads the risk very little.`)}</p>`}
 function cpfHTML(){const ag=typeof agPfHTML==='function'?agPfHTML():'';if(!ag)return pfsub()+temaHTML();
   const n={ag:((S.agresif_pf||{}).uye||[]).length,tema:((S.claude_pf||{}).members||[]).length},ad={ag:LN('Agresif','Aggressive'),tema:LN('Tema','Theme')},sec=pfTab();
