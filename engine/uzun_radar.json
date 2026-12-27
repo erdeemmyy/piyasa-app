@@ -39,6 +39,7 @@
 "GKOS",
 "HIMS",
 "HPE",
+"HTFL",
 "ICHR",
 "IONQ",
 "IOVA",
@@ -48,6 +49,7 @@
 "KRMN",
 "KRYS",
 "KTOS",
+"LIFE",
 "LITE",
 "LNG",
 "LRCX",
@@ -196,7 +198,9 @@
 "POWL": "2026-12-20",
 "CARL": "2026-12-20",
 "STRL": "2026-12-23",
-"ANGX": "2026-12-24"
+"ANGX": "2026-12-24",
+"HTFL": "2026-12-27",
+"LIFE": "2026-12-27"
 },
 "olc": {},
 "kayit": {
@@ -4567,6 +4571,96 @@
 ],
 "uyari_en": [
 "capital spending data missing: cash margin not computed",
+"growth above 100%: may be a low-base effect"
+],
+"tarih": "2026-12-27"
+},
+"HTFL": {
+"t": "HTFL",
+"ad": "Heartflow, Inc.",
+"grup": "guclu",
+"rozet": false,
+"durum": "yeni",
+"veri_donus": null,
+"ilk": "2026-12-27",
+"son": "2026-09-30",
+"bildirim": "2026-11-12",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/",
+"egri": [
+[
+"2025-12",
+49130000
+],
+[
+"2026-03",
+52587000
+],
+[
+"2026-06",
+64082000
+],
+[
+"2026-09",
+72857000
+]
+],
+"g0": 57.4,
+"g1": 47.6,
+"ivme": 9.9,
+"on_ceyrek": "2026-06",
+"fcfm": -23.5,
+"seyrelme": 77.7,
+"ps": 16.3,
+"mcap": 3.89,
+"likidite": 47.4,
+"close": 44.220001220703125,
+"uyari": [],
+"uyari_en": [],
+"tarih": "2026-12-27"
+},
+"LIFE": {
+"t": "LIFE",
+"ad": "Ethos Technologies Inc.",
+"grup": "baz",
+"rozet": false,
+"durum": "yeni",
+"veri_donus": null,
+"ilk": "2026-12-27",
+"son": "2026-09-30",
+"bildirim": "2026-11-04",
+"kaynak": "https://www.sec.gov/Archives/edgar/data/1788451/000119312526447279/",
+"egri": [
+[
+"2025-12",
+110077000
+],
+[
+"2026-03",
+193099000
+],
+[
+"2026-06",
+189562000
+],
+[
+"2026-09",
+235215000
+]
+],
+"g0": 150.8,
+"g1": 113.4,
+"ivme": 37.4,
+"on_ceyrek": "2026-06",
+"fcfm": 15.2,
+"seyrelme": 18.9,
+"ps": 4.4,
+"mcap": 3.21,
+"likidite": 72.1,
+"close": 46.43000030517578,
+"uyari": [
+"büyüme %100 üstü: düşük baz etkisi olabilir"
+],
+"uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
 "tarih": "2026-12-27"
