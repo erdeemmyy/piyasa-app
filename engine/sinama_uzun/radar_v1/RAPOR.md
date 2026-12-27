@@ -87,7 +87,7 @@ A = 2011–2016 girişleri, B = 2017+. Risk = seyrelme >%5, FCF marjı ≤0, 12 
 
 
 ---
-## Sürüm 2 (27 Ara, ChatGPT denetimi 8108491413 sonrası) — geçerli rakamlar bunlar
+## Sürüm 2 (27 Ara, ChatGPT denetimi 8108491413 sonrası) — sürüm 3 ile değişti
 
 **Ne değişti**
 1. Maliyet TOPLAM %0,2. Sürüm 1'de yön başına %0,2 kullanmıştım, yanlıştı.
@@ -131,3 +131,44 @@ Kohort ağırlığı bu evrende yanlı. Bu yüzden karar ölçüsü olay ağırl
 
 **Sonuç:** A2 ve B "sınırda". Açıkça geçen kural yok. 25 Ara'daki ek şart (45 günlük dönemlerin ≥%70'i artı) geçme oranı %51–55 ile tutmaz.
 Önerim değişmedi: radar AL kuralı olmasın, aylık dondurulan bir izleme listesi olsun. A2 (≥2 ayrı net alıcı) ve B "öncelikli araştırma" etiketi olarak gösterilebilir; bunun için erdem'in onayı gerekir.
+
+
+---
+## Sürüm 3 (27 Ara, ChatGPT denetimi 8109661269 sonrası) — GEÇERLİ rakamlar bunlar
+
+**Düzeltmeler**
+1. Kimliği (RPTOWNERCIK) eksik Form 4 artık kişi sayılmıyor, hariç tutuluyor. Bu veride eksik satır sayısı 0. Yani sürüm 2'deki fillna hatası sonucu etkilemedi.
+2. Ortak bildirimlerde artık tüm kişiler sayılıyor; sürüm 2 yalnız ilk kişiyi alıyordu. Bunun etkisiyle A2 olay sayısı 619'dan 651'e çıktı.
+3. A1 ve A2 VEKİL olarak etiketlendi. Yönetici rolü (CEO/CFO/yönetim kurulu/%10 sahip) ayrılmadı. Açık piyasa ile özel yerleştirme ayrımı da doğrulanmadı; yalnız Form 4 işlem kodu P kullanıldı.
+4. Portföy hesabı düzeltildi:
+   - Nakit günleri seride kalıyor, çıkış günü maliyeti düşüyor.
+   - Düşüş, başlangıç sermayesi (1,0) dahil zirveye göre ölçülüyor.
+   - Ağırlıklar her gün 1/n; devir maliyeti yön başına %0,1.
+   - Sentetik test eklendi (test_portfoy.py). Tek pozisyon, düz fiyat, 252 seans, sonra nakit: toplam −%0,2, düşüş −%0,2. Yıllık −%0,17 çıkıyor, çünkü seri ~1,2 yıl.
+5. 45 günlük şart artık ayrı ölçülüyor: örtüşmeyen 45 takvim günlük bloklarda kural portföyü evren portföyünü geçti mi. Şart ≥%70.
+
+**Dosyalar:** sonuc_v3.csv, olaylar_v3.csv.gz, kesim_v3.json, radar_v1_sinama.py, test_portfoy.py.
+
+| kural | olay | 24a fark, olay ort. (t) | 24a medyan | geçme | A / B olay ort. | 36a fark (t) | 36a medyan | portföy YBG / düşüş | 45 günlük blokta evreni geçen |
+|---|---|---|---|---|---|---|---|---|---|
+| evren (kıyas) | 5366 | +1,2 (0,77) | 0,0 | %49 | −0,2 / +1,8 | −0,3 (−0,20) | 0,0 | 21,9 / −36,8 | – |
+| A1 VEKİL ≥1 ayrı net alıcı | 1690 | +3,5 (1,01) | 0,0 | %50 | +0,9 / +4,9 | +9,1 (1,63) | +0,2 | 23,2 / −40,0 | %55 |
+| A2 VEKİL ≥2 ayrı net alıcı | 651 | +12,7 (1,62) | +3,1 | %53 | +2,9 / +17,0 | +22,4 (1,65) | +3,4 | 26,7 / −40,2 | %53 |
+| B para akışı | 1253 | +16,0 (2,38) | +1,0 | %52 | +1,4 / +21,6 | +26,7 (1,98) | +1,0 | 26,9 / −39,4 | %63 |
+| A2 ve B | 93 | +34,5 (2,31) | +11,0 | %59 | −9,6 / +45,6 | +28,8 (2,20) | +4,2 | 33,9 / −41,4 | %48 |
+| A2 veya B | 1699 | +10,8 (2,08) | +0,4 | %51 | +2,6 / +14,2 | +23,2 (1,99) | +1,4 | 25,9 / −39,5 | %57 |
+| B, risk hariç | 495 | −5,5 (−0,84) | +1,6 | %53 | +7,5 / −11,5 | −0,5 (−0,08) | +1,5 | 20,1 / −34,8 | %51 |
+| A2, risk hariç | 325 | −10,2 (−1,48) | +0,7 | %52 | +8,3 / −19,9 | −4,6 (−0,73) | 0,0 | 21,7 / −38,1 | %50 |
+| VEKİL DENEY RPO ≥%20 | 518 | +2,7 (0,33) | +1,4 | %51 | – / +2,7 | −0,8 (−0,10) | +0,4 | 23,3 / −38,0 | %52 |
+| VEKİL DENEY RPO ≥%20 ve (A2 veya B) | 153 | +0,3 (0,01) | +0,2 | %51 | – / +0,3 | −8,6 (−0,48) | −6,5 | 28,1 / −42,3 | %52 |
+
+**Sonuç (sürüm 3)**
+- 45 günlük şartı hiçbir kural geçmiyor: en iyisi B, %63.
+- B, "A2 ve B" ve "A2 veya B" ortalamada t ≈ 2,1–2,4 ile sınırda. Ancak:
+  - A2 ve B'nin 2011–16 dönemi eksi (−9,6), olay sayısı yalnız 93.
+  - B ve "A2 veya B"de medyan fark +0,4 ile +1,0, geçme %51–52.
+  - Üstünlük 2017 sonrasından ve birkaç büyük kazanandan geliyor.
+  - Portföy düşüşü evrenden derin.
+- Hayatta kalma yanlılığı bu tür kuralları kayırır.
+
+Açıkça geçen kural yok. Öneri değişmedi: aylık dondurulan izleme listesi olsun. Etiket kullanılacaksa erdem'in onayı gerekir.

@@ -1,4 +1,9 @@
-"""#31 "Geleceğin Şirketleri Radarı v1" sınaması, sürüm 2 (27 Ara 2026, ChatGPT denetimi sonrası).
+"""#31 "Geleceğin Şirketleri Radarı v1" sınaması, sürüm 3 (27 Ara; sürüm 2 = a5c391ef)
+Sürüm 3: kimliği eksik Form 4 hariç, ortak bildirimde tüm kişiler; portföyde nakit günü ve çıkış maliyeti,
+başlangıç sermayesi zirvede; 45 günlük blok testi (evren portföyüne karşı). İçeriden alım VEKİLdir:
+yönetici rolü ve açık piyasa/özel yerleştirme ayrımı doğrulanmadı.
+
+Sürüm 2 (27 Ara 2026, ChatGPT denetimi sonrası).
 
 Değişiklikler (sürüm 1 = 11c3a11c):
 - Maliyet TOPLAM %0,2 (giriş+çıkış birlikte; olay getirisinde (1+r)*(1-0,002)-1, portföyde yön başına %0,1).
@@ -7,7 +12,7 @@ Değişiklikler (sürüm 1 = 11c3a11c):
 - Hem olay ortalaması hem aylık kohort ortalaması (t bunun üstünde) raporlanır.
 
 Girdi (.cache/): panel_birlesik.csv.gz, px_daily.pkl, rpo_pit.pkl; form4_owner.csv.gz yoksa SEC'ten indirilir.
-Çıktı: sonuc_v2.csv (özet), olaylar_v2.csv.gz (anonim olay bazlı akran farkları; kişi adı yok).
+Çıktı: sonuc_v3.csv (özet), olaylar_v3.csv.gz (anonim olay bazlı akran farkları; kişi adı yok).
 Çalıştır: python radar_v1_sinama.py <cache_klasoru> <cikti_klasoru> <cik_all.json>
 """
 import io, json, os, pickle, sys, time, zipfile
@@ -22,7 +27,7 @@ BOL = '2017-01-01'       # A/B bölme
 
 
 def form4_indir(U):
-    fn = C + 'form4_owner.csv.gz'
+    fn = C + 'form4_owner2.csv.gz'   # sürüm 3: ortak bildirimde TÜM kişiler
     if os.path.exists(fn):
         return pd.read_csv(fn, dtype=str)
     ca = json.load(open(CIK))
@@ -46,7 +51,6 @@ def form4_indir(U):
             S['cik'] = pd.to_numeric(S.ISSUERCIK, errors='coerce')
             S = S[S.cik.isin(cik2t)]
             O = pd.read_csv(z.open('REPORTINGOWNER.tsv'), sep='\t', dtype=str, usecols=['ACCESSION_NUMBER', 'RPTOWNERCIK'])
-            O = O.drop_duplicates('ACCESSION_NUMBER')   # ortak bildirimde ilk kişi
             N = pd.read_csv(z.open('NONDERIV_TRANS.tsv'), sep='\t', dtype=str,
                             usecols=['ACCESSION_NUMBER', 'TRANS_DATE', 'TRANS_CODE', 'TRANS_SHARES', 'TRANS_PRICEPERSHARE'])
             N = N[N.TRANS_CODE.isin(['P', 'S'])].merge(S, on='ACCESSION_NUMBER').merge(O, on='ACCESSION_NUMBER', how='left')
@@ -71,6 +75,37 @@ def nw(s, lag):
     return m, m / np.sqrt(v / n), n
 
 
+def portfoy(E, rd, idx, maliyet, bas, h=504):
+    """Her olay ertesi seanstan h seans eşit ağırlıkla tutulur. Maliyet: ağırlık değişimi başına maliyet/2
+    (giriş+çıkış = maliyet). Nakit günleri seride kalır (getiri 0, çıkış maliyeti o gün düşer).
+    Düşüş başlangıç sermayesi (1,0) dahil zirveye göre. Dönüş: YBG %, en büyük düşüş %, günlük seri."""
+    pxi = rd.index
+    w = pd.DataFrame(0.0, index=pxi, columns=rd.columns)
+    for t, d in zip(E.t, E.tarih):
+        j = idx[d]; w.iloc[j + 1:j + 1 + h, w.columns.get_loc(t)] += 1
+    n = w.sum(axis=1)
+    wn = w.div(n.replace(0, np.nan), axis=0).fillna(0)
+    brut = (rd * wn).sum(axis=1)
+    devir = wn.diff().abs().sum(axis=1)
+    devir.iloc[0] = wn.iloc[0].abs().sum()
+    r = brut - maliyet / 2 * devir
+    aktif = n > 0
+    ilk_gun = max(aktif.idxmax(), bas) if aktif.any() else pxi[0]
+    r = r[r.index >= ilk_gun]
+    v = pd.concat([pd.Series([1.0]), (1 + r).cumprod().reset_index(drop=True)])
+    y = len(r) / 252
+    return (round((v.iat[-1] ** (1 / y) - 1) * 100, 2), round((v / v.cummax() - 1).min() * 100, 2), r)
+
+
+def blok45(r, ref):
+    """Örtüşmeyen 45 takvim günlük bloklarda kuralın getirisi evren portföyünü geçti mi (pay, %)."""
+    ortak = r.index.intersection(ref.index)
+    a, b = r[ortak], ref[ortak]
+    k = (ortak - ortak[0]).days // 45
+    ga = (1 + a).groupby(k).prod(); gb = (1 + b).groupby(k).prod()
+    return round(((ga - gb) > 0).mean() * 100, 0)
+
+
 def main():
     X = pd.read_csv(C + 'panel_birlesik.csv.gz'); X['tarih'] = pd.to_datetime(X.tarih)
     px = pd.read_pickle(C + 'px_daily.pkl'); pxi = px.index
@@ -79,8 +114,10 @@ def main():
     F['val'] = (pd.to_numeric(F.TRANS_SHARES, errors='coerce') *
                 pd.to_numeric(F.TRANS_PRICEPERSHARE, errors='coerce')).clip(upper=5e9).fillna(0)
     F = F.dropna(subset=['fd']).drop_duplicates(['ACCESSION_NUMBER', 'TRANS_DATE', 'TRANS_CODE', 'TRANS_SHARES',
-                                                  'TRANS_PRICEPERSHARE', 't'])
-    F['kisi'] = F.RPTOWNERCIK.fillna(F.ACCESSION_NUMBER)
+                                                  'TRANS_PRICEPERSHARE', 't', 'RPTOWNERCIK'])
+    KIMLIK_EKSIK = int(F.RPTOWNERCIK.isna().sum())
+    F = F.dropna(subset=['RPTOWNERCIK'])          # sürüm 3: kimliği eksik bildirim kişi sayılmaz
+    F['kisi'] = F.RPTOWNERCIK
     F4_SON = F.fd.max()
     dates = sorted(X.tarih.unique())
 
@@ -149,16 +186,12 @@ def main():
                 keep.append((t, d)); last[t] = d
         return pd.DataFrame(keep, columns=['t', 'tarih']).merge(Z, on=['t', 'tarih'])
 
-    def port(E, h=504):
-        w = pd.DataFrame(0.0, index=pxi, columns=px.columns)
-        for t, d in zip(E.t, E.tarih):
-            j = idx[d]; w.iloc[j + 1:j + 1 + h, w.columns.get_loc(t)] += 1
-        n = w.sum(axis=1)
-        r = (rd * w).sum(axis=1) / n.replace(0, np.nan)
-        dn = w.diff().abs().sum(axis=1) / n.replace(0, np.nan)
-        r = (r - MALIYET / 2 * dn.fillna(0))[(n > 0) & (pxi >= pd.Timestamp('2011-02-01'))]
-        v = (1 + r).cumprod(); y = len(r) / 252
-        return round((v.iat[-1] ** (1 / y) - 1) * 100, 1), round((v / v.cummax() - 1).min() * 100, 1)
+    bas = pd.Timestamp('2011-02-01')
+    EVREN = portfoy(ilk(pd.Series(1, index=Z.index)), rd, idx, MALIYET, bas)[2]
+
+    def port(E):
+        ybg, dd, r = portfoy(E, rd, idx, MALIYET, bas)
+        return ybg, dd, blok45(r, EVREN)
 
     def degerlendir(ad, sig):
         E = ilk(sig); o = {'kural': ad, 'olay': len(E)}
@@ -179,14 +212,14 @@ def main():
             o[k + '_gecme'] = round((e[k + '_akd'] > 0).mean() * 100, 0)
             o[k + '_A_olay_ort'] = round(e[e.tarih < BOL][k + '_akm'].mean() * 100, 1)
             o[k + '_B_olay_ort'] = round(e[e.tarih >= BOL][k + '_akm'].mean() * 100, 1)
-        o['portfoy_ybg'], o['portfoy_dd'] = port(E)
+        o['portfoy_ybg'], o['portfoy_dd'], o['blok45_evreni_gecen'] = port(E)
         E['kural'] = ad
         return o, E[['kural', 't', 'tarih', 'sektor', 'f24n', 'f24_akm', 'f24_akd', 'f36n', 'f36_akm', 'f36_akd']]
 
     S = {
         'evren (tüm hisseler, kıyas)': pd.Series(1, index=Z.index),
-        'A1 içeriden: ≥1 ayrı net alıcı (90g)': Z.ic1.fillna(0),
-        'A2 içeriden: ≥2 ayrı net alıcı (90g)': Z.ic2.fillna(0),
+        'A1 VEKİL içeriden: ≥1 ayrı net alıcı (90g)': Z.ic1.fillna(0),
+        'A2 VEKİL içeriden: ≥2 ayrı net alıcı (90g)': Z.ic2.fillna(0),
         'B para akışı (hacim 63/189 ≥1,3, yükselen gün payı ≥%55)': Z.akim.fillna(0),
         'A2 ve B': ((Z.ic2 == 1) & (Z.akim == 1)).astype(int),
         'A2 veya B': ((Z.ic2 == 1) | (Z.akim == 1)).astype(int),
@@ -201,13 +234,13 @@ def main():
         if not k.startswith('evren'):
             ev.append(E)
     T = pd.DataFrame(res)
-    T.to_csv(os.path.join(OUT, 'sonuc_v2.csv'), index=False)
-    pd.concat(ev).to_csv(os.path.join(OUT, 'olaylar_v2.csv.gz'), index=False, float_format='%.5f')
-    kesim = {'form4_son_bildirim': str(F4_SON.date()), 'panel_son_ay': str(X.tarih.max().date()),
+    T.to_csv(os.path.join(OUT, 'sonuc_v3.csv'), index=False)
+    pd.concat(ev).to_csv(os.path.join(OUT, 'olaylar_v3.csv.gz'), index=False, float_format='%.5f')
+    kesim = {'form4_kimlik_eksik_satir_haric': KIMLIK_EKSIK, 'form4_son_bildirim': str(F4_SON.date()), 'panel_son_ay': str(X.tarih.max().date()),
              'fiyat_son_gun': str(pxi.max().date()),
              'rpo_son_bildirim': max((f for r in R.values() for (v, f) in r.values()), default=''),
              'f24_son_giris': str(pxi[len(pxi) - 505].date()), 'f36_son_giris': str(pxi[len(pxi) - 757].date())}
-    json.dump(kesim, open(os.path.join(OUT, 'kesim_v2.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(kesim, open(os.path.join(OUT, 'kesim_v3.json'), 'w'), ensure_ascii=False, indent=1)
     pd.set_option('display.width', 400)
     print(kesim)
     print(T.to_string())
