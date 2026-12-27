@@ -79,6 +79,7 @@
 - Hata: fiyat boş ya da bozuk gelince motor ASOF fiyatını güncel fiyat yerine koyuyordu; hisse getiride %0 görünüyor, `eski` da işaretlenmiyordu (ekran `eski`yi zaten okumuyordu).
 - Düzeltme: geçerli fiyat yoksa `close` None, `eski` True. Ekran satırda "Fiyat yok", getiri satırının altında "Eksik: fiyatı olan 47/48 hisse, toplam pay %98" yazar; getiri yalnız fiyatı olanların payıyla hesaplanır. O hisse alım tablosuna ve para önerisine girmez; elinde varsa kâr zinciri sınırında sayılmadığı yazılır. Canlı fiyat gelince geri döner.
 - Sürüm geçişi (ChatGPT, doğrulandı): motor çıktısına `surum=2` eklendi. Alan yoksa (eski veri) ekran getiriyi vermez, "bir sonraki analizden sonra gösterilir" yazar. Yeni motor + eski ekran: getiri boş kalır, ekran bozulmaz.
+- Eski veride tutar hesabı (ChatGPT, doğrulandı): kapanış artık tek yerden (`agKapanis`) okunur. Sürümsüz veride referansa eşit kapanış, canlı fiyat ya da analiz satırı yoksa boş sayılır; para önerisi, üstüne ekleme, en az tutar, alım tabloları, zincir ve satır aynı kuralı kullanır.
 - Yayın erdem'in onayını bekliyor.
 
 ## Geniş taramadan 6 hisse (erdem 27 Ara 2026 23:11 TR "Ekle ekle")

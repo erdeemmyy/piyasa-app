@@ -86,8 +86,10 @@ window.agBildir=function(){try{
 if(typeof document!=='undefined'){setInterval(()=>{if(!document.hidden)agBildir()},15*60e3);setTimeout(()=>agBildir(),9000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)agBildir()})}
 
-// Hissenin güncel fiyatı: canlı, yoksa son kapanış; geçerli fiyat yoksa null (referans fiyat güncel sayılmaz).
-const agFiyat=m=>{const p=Number(price(m.t,m.eski?null:m.close));return Number.isFinite(p)&&p>0?p:null};
+// Hissenin güncel fiyatı (agFiyat): canlı, yoksa son kapanış; geçerli fiyat yoksa null (referans fiyat güncel sayılmaz).
+// Kapanış YALNIZ buradan okunur (getiri, satır, alım tablosu, en az tutar, para önerisi, zincir). Sürümsüz eski veride referansa eşit kapanış doğrulanamaz: boş sayılır, canlı fiyat ya da analiz satırı varsa o kullanılır.
+const agKapanis=m=>m.eski||(!agSurum()&&Number(m.close)===Number(m.ref))?null:m.close;
+const agFiyat=m=>{const p=Number(price(m.t,agKapanis(m)));return Number.isFinite(p)&&p>0?p:null};
 // Veri biçimi 2'den önce motor, fiyatı olmayan hisseye referans fiyatı koyuyordu ve bu ayırt edilemiyor: o veride getiri gösterilmez (yeni analizle gelir).
 const agSurum=()=>Number(((S&&S.agresif_pf)||{}).surum)>=2;
 // Liste gününden bugüne getiri, yalnız fiyatı olan hisselerin payıyla. r: % ya da null, n: fiyatı olan, pay: onların toplam payı, yok: fiyatı olmayanlar.
@@ -120,7 +122,7 @@ const p2=c=>L('','$')+(c/100).toLocaleString(L('tr-TR','en-US'),{minimumFraction
 function agListe(kar){
   const A=S.agresif_pf,U=A.uye||[],TM=(S.claude_pf||{}).members||[],W={},yok=[];
   const ekle=(t,c,w)=>{const x=Math.round(Number(w)*10);if(!(x>0))return;if(W[t]){W[t].w+=x;return}const pxA=uvPara.fiyat(t,c);if(!pxA){yok.push(t);return}W[t]={t,pxA,w:x}};
-  if(kar!=='tema')U.forEach(m=>ekle(m.t,m.eski?null:m.close,m.w));
+  if(kar!=='tema')U.forEach(m=>ekle(m.t,agKapanis(m),m.w));
   if(kar!=='ag')TM.forEach(m=>ekle(m.t,m.close,m.weight));
   return{C:Object.values(W),yok}}
 // Alım izni: AL, KADEMELI ya da neden alınmadığı (BEKLE, YOK = 200 günlük geçmiş yok, DUSTU = bugün iki ortalamanın altına indi, BOZUK)
@@ -238,7 +240,7 @@ window.agPfHTML=function(){
   const A=S&&S.agresif_pf,U=(A&&A.uye)||[];if(!U.length||!ABD())return'';
   const gun=String(A.asof||'').split('-').reverse().join('.'),sn=A.senaryo||[],DU=U.map(durum),say=k=>DU.filter(d=>d.k===k).length;
   const G=agGetiri(U);
-  return `<h2>${L('Agresif portföy','Aggressive portfolio')} <small>${U.length} ${L('hisse · yüksek risk','stocks · high risk')}</small></h2>${window.agEnAzHTML(U.map(m=>({t:m.t,close:m.eski?null:m.close,weight:m.w})),'ag')}
+  return `<h2>${L('Agresif portföy','Aggressive portfolio')} <small>${U.length} ${L('hisse · yüksek risk','stocks · high risk')}</small></h2>${window.agEnAzHTML(U.map(m=>({t:m.t,close:agKapanis(m),weight:m.w})),'ag')}
   <div class="card" style="padding:10px 14px"><div class="lv"><span>${esc(gun)} ${L('fiyatından bugüne','price to today')}</span><b>${G.eskiVeri?'—':G.r==null?L('Fiyat yok','No price'):pct(G.r,1)}</b></div>${G.eskiVeri?`<div class="note" style="margin:0" data-ageski>${L('Getiri bir sonraki analizden sonra gösterilir.','The return appears after the next analysis.')}</div>`:''}${G.yok.length?`<div class="note" style="margin:0;color:var(--gold)" data-agkapsam>${L(`⚠ Eksik: fiyatı olan ${G.n}/${U.length} hisse, toplam pay ${yz(G.pay)}. Getiriye girmeyen: ${esc(G.yok.join(', '))}.`,`⚠ Incomplete: ${G.n} of ${U.length} stocks have a price (${yz(G.pay)} of weight). Not in the return: ${esc(G.yok.join(', '))}.`)}</div>`:''}
   <div class="lv"><span>${L('Bugünkü etiketler','Labels today')}</span><b style="text-align:right">${[['AL',...AD.AL],['KADEMELI',...AD.KADEMELI],['TUT','TUT','HOLD'],['BEKLE',...AD.BEKLE],['YOK',...YOKAD],['BOZUK','TEZ BOZULDU','THESIS BROKEN']].filter(x=>say(x[0])).map(x=>`${L(x[1],x[2])} ${say(x[0])}`).join(' · ')}</b></div>
   <div class="note" style="margin:0">${L('BEKLE’den alıma geçince bir kez bildirim gelir. Etiketler sınamada üstünlük göstermedi: AL etiketliler 12 ayda ortalamanın 2,2 puan gerisinde kaldı.','You get one alert when WAIT turns into a buy. The labels showed no edge in testing: BUY stocks trailed the average by 2.2 points over 12 months.')}</div>
