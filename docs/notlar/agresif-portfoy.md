@@ -78,6 +78,7 @@
 ## Fiyatı gelmeyen hisse (ChatGPT bulgusu, issue #19, 27 Ara 2026; doğrulandı)
 - Hata: fiyat boş ya da bozuk gelince motor ASOF fiyatını güncel fiyat yerine koyuyordu; hisse getiride %0 görünüyor, `eski` da işaretlenmiyordu (ekran `eski`yi zaten okumuyordu).
 - Düzeltme: geçerli fiyat yoksa `close` None, `eski` True. Ekran satırda "Fiyat yok", getiri satırının altında "Eksik: fiyatı olan 47/48 hisse, toplam pay %98" yazar; getiri yalnız fiyatı olanların payıyla hesaplanır. O hisse alım tablosuna ve para önerisine girmez; elinde varsa kâr zinciri sınırında sayılmadığı yazılır. Canlı fiyat gelince geri döner.
+- Sürüm geçişi (ChatGPT, doğrulandı): motor çıktısına `surum=2` eklendi. Alan yoksa (eski veri) ekran getiriyi vermez, "bir sonraki analizden sonra gösterilir" yazar. Yeni motor + eski ekran: getiri boş kalır, ekran bozulmaz.
 - Yayın erdem'in onayını bekliyor.
 
 ## Geniş taramadan 6 hisse (erdem 27 Ara 2026 23:11 TR "Ekle ekle")

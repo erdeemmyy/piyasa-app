@@ -95,6 +95,9 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
      store.set('pf',[{t:'PLTR',side:'LONG',kind:'uzun',qty:5,entry:100}]);f.zin=agZincir(100000,0,1000000).agYok.join();store.set('pf',[]);
      LIVE.PLTR={p:pl.ref*1.1,ts:1};f.canli=[agGetiri(U).r,agGetiri(U).yok.length];delete LIVE.PLTR;
      U.forEach(m=>{m.close=null;m.eski=true});const c0={};U.forEach(m=>{c0[m.t]=ALL[m.t];delete ALL[m.t]});f.hic=[agGetiri(U).r,/NaN|Infinity/.test(agPfHTML())];Object.keys(c0).forEach(t=>{if(c0[t])ALL[t]=c0[t]});
+     // eski motor çıktısı (surum yok, close=ref, eski=False) + yeni ekran: getiri yüzdesi verilmez; canlı fiyatı olan satır yüzdesini gösterir
+     {const A=S.agresif_pf,s0=A.surum;U.forEach(m=>{m.close=m.ref*1.1;m.eski=false});pl.close=pl.ref;const say=()=>{const d=document.createElement('div');d.innerHTML=agPfHTML();return[!!d.querySelector('[data-ageski]'),[...d.querySelectorAll('.row.cpf .px small')].filter(x=>/%/.test(x.textContent)).length,/9[.,]8/.test(d.querySelector('[data-ageski]')?.previousElementSibling.textContent||'')]};
+      delete A.surum;f.gecis=[s0,agGetiri(U).r,...say()];LIVE.PLTR={p:pl.ref*1.1,ts:1};f.gecis.push(say()[1]);delete LIVE.PLTR;A.surum=s0;f.gecis.push(say()[0],agGetiri(U).r!=null)}
      U.forEach((m,i)=>{[m.close,m.eski]=yed[i]});if(A0)ALL.PLTR=A0;o.fiy=f}
    const MK0=S.agresif_pf;S.agresif_pf=null;o.yoksa=agPfHTML()+agParaHTML();S.agresif_pf=MK0;V.ag.uye[0].tez='<img src=x onerror=1>';o.xss=agPfHTML().includes('<img');V.ag.uye[0].tez='x';
    return o},[JSON.parse(JSON.stringify(VERI)),dil]);
@@ -112,6 +115,7 @@ ok('telefon uyarısı bir kez gider, eldeki hisse ve kapalı ayar gönderilmez',
   ok(ad+'fiyat değişince tutar değişir, metin "canlı" der',r.canli>r.E.yak&&/canlı|live/.test(r.canliMetin),r.canli);
   ok(ad+'fiyatı olmayan hisse yazılır, boş liste null',r.eksik.join()==='YOK'&&r.bos===null);
   {const f=r.fiy,y10=x=>Math.abs(x-10)<1e-9;ok(ad+'fiyatı gelmeyen hisse getiriye %0 girmez, eksik kapsam yazılır, tabloya girmez, canlı fiyatla döner',y10(f.tam[0])&&f.tam[1]===''&&y10(f.eksik[0])&&f.eksik[1]===53&&f.eksik[2]===98&&f.eksik[3]==='PLTR'&&/53/.test(f.eksik[4])&&/PLTR/.test(f.eksik[4])&&/Fiyat yok|No price/.test(f.eksik[5])&&!f.plan&&f.para.join()==='PLTR,false,true'&&f.eskiVeri==='PLTR'&&f.zin==='PLTR'&&y10(f.canli[0])&&f.canli[1]===0&&f.hic[0]===null&&!f.hic[1],JSON.stringify(f));if(dil==='tr')console.log('BİLGİ',f.eksik[4])}
+  ok(ad+'eski motor verisi + yeni ekran: getiri gösterilmez, yeni veriyle gelir',JSON.stringify(r.fiy.gecis)==='[2,null,true,0,false,1,false,true]',JSON.stringify(r.fiy.gecis));
   ok(ad+'veri yoksa bölüm çizilmez, metin kaçışlı',r.yoksa===''&&!r.xss);
   ok(ad+'390 px taşma yok',r.tasma===0,r.tasma);
   if(dil==='en')ok(ad+'bölümde Türkçe harf kalmadı',!/[ığşİĞŞ]/.test(r.t.slice(r.t.indexOf('Aggressive portfolio'),r.t.indexOf('Hand-picked'))),(r.t.slice(r.t.indexOf('Aggressive portfolio'),r.t.indexOf('Hand-picked')).match(/.{0,30}[ığşİĞŞ].{0,30}/g)||[]).slice(0,3).join(' | '));

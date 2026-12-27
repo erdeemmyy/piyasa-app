@@ -297,6 +297,7 @@ def _kapanis(r):
 # Tezi bozan olay gerçekleşince elle eklenir: hisse: (gün, TR ne oldu, EN ne oldu). Ekranda "TEZ BOZULDU" yazar, bir kez bildirim gider.
 # Kod bu olayları kendisi anlayamaz; günlük/haftalık haber taraması yapan kol girer.
 BOZULAN = {}
+SURUM = 2        # veri biçimi. 2: fiyatı olmayan hissede close None, eski True. Önceki çıktıda (alan yok) close=ref konuyordu; ekran o veride getiri göstermez.
 TEYIT = 3        # etiket ancak bu kadar kapanış üst üste farklı çıkarsa değişir (gün gün gidip gelmesin)
 PENCERE = 130    # teyitli etiketin geriye dönük hesaplandığı işlem günü sayısı (durum dosyası gerekmez)
 OLAY_GUN = 3     # son bu kadar işlem gününde BEKLE'den alıma geçenler bildirim listesine girer
@@ -350,7 +351,7 @@ def export(R, D=None, CUT=None, tema=()):
                         ad=ad, tez=tez, risk=risk, bozan=boz, ad_en=ad_e, tez_en=tez_e, risk_en=risk_e, bozan_en=boz_e, src=src,
                         inc=INCELE[t][0], mus=INCELE[t][1], mus_en=INCELE[t][2],
                         gerek=GEREK.get(t, ('', ''))[0], gerek_en=GEREK.get(t, ('', ''))[1]))
-    return dict(asof=ASOF, uye=out, sektor=[dict(k=k, ad=v[0], ad_en=v[1], ned=v[2], ned_en=v[3]) for k, v in SEKTOR.items()], senaryo=senaryo(), risk=RISK, tema={t: E.get(t) for t in tema})
+    return dict(surum=SURUM, asof=ASOF, uye=out, sektor=[dict(k=k, ad=v[0], ad_en=v[1], ned=v[2], ned_en=v[3]) for k, v in SEKTOR.items()], senaryo=senaryo(), risk=RISK, tema={t: E.get(t) for t in tema})
 
 
 def haftalik_esitle(ag, agresif):

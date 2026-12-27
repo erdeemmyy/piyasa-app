@@ -88,8 +88,11 @@ if(typeof document!=='undefined'){setInterval(()=>{if(!document.hidden)agBildir(
 
 // Hissenin güncel fiyatı: canlı, yoksa son kapanış; geçerli fiyat yoksa null (referans fiyat güncel sayılmaz).
 const agFiyat=m=>{const p=Number(price(m.t,m.eski?null:m.close));return Number.isFinite(p)&&p>0?p:null};
+// Veri biçimi 2'den önce motor, fiyatı olmayan hisseye referans fiyatı koyuyordu ve bu ayırt edilemiyor: o veride getiri gösterilmez (yeni analizle gelir).
+const agSurum=()=>Number(((S&&S.agresif_pf)||{}).surum)>=2;
 // Liste gününden bugüne getiri, yalnız fiyatı olan hisselerin payıyla. r: % ya da null, n: fiyatı olan, pay: onların toplam payı, yok: fiyatı olmayanlar.
 function agGetiri(U){
+  if(!agSurum())return{r:null,n:0,pay:0,yok:[],eskiVeri:true};
   let pay=0,top=0,n=0;const yok=[];U.forEach(m=>{const p=agFiyat(m);if(p==null||!(m.ref>0)){yok.push(m.t);return}n++;pay+=m.w;top+=m.w*(p/m.ref-1)});
   return{r:pay>0?top/pay*100:null,n,pay,yok}}
 window.agGetiri=agGetiri;
@@ -98,7 +101,7 @@ function satir(m){
   return `<div class="row cpf" data-t="${esc(m.t)}"><div class="puan" style="color:var(--gold);font-size:11.5px">${yz(m.w)}</div>
     <div class="tk"><b>${esc(m.t)}</b></div>
     <div class="mid"><div class="act" style="color:var(${d.r})">${d.ad}</div></div>
-    <div class="px"><b>${fmt(p)}</b><small>${p==null?`<span style="color:var(--gold)">${L('Fiyat yok','No price')}</span>`:pct((p/m.ref-1)*100,1)}</small></div>
+    <div class="px"><b>${fmt(p)}</b><small>${p==null?`<span style="color:var(--gold)">${L('Fiyat yok','No price')}</span>`:agSurum()||(LIVE[m.t]&&LIVE[m.t].p>0)?pct((p/m.ref-1)*100,1):'—'}</small></div>
     <div class="lvls full" style="color:var(--txt)"><span>${esc(d.c)}</span></div>
     ${m.bayrak.length?`<div class="lvls full" style="color:var(--r)">${m.bayrak.filter(b=>BAYRAK[b]).map(b=>`<span>⚠ ${L(...BAYRAK[b])}</span>`).join('')}</div>`:''}
     <div class="lvls full" style="color:var(--txt)"><b>${e('ad')}</b></div>
@@ -236,7 +239,7 @@ window.agPfHTML=function(){
   const gun=String(A.asof||'').split('-').reverse().join('.'),sn=A.senaryo||[],DU=U.map(durum),say=k=>DU.filter(d=>d.k===k).length;
   const G=agGetiri(U);
   return `<h2>${L('Agresif portföy','Aggressive portfolio')} <small>${U.length} ${L('hisse · yüksek risk','stocks · high risk')}</small></h2>${window.agEnAzHTML(U.map(m=>({t:m.t,close:m.eski?null:m.close,weight:m.w})),'ag')}
-  <div class="card" style="padding:10px 14px"><div class="lv"><span>${esc(gun)} ${L('fiyatından bugüne','price to today')}</span><b>${G.r==null?L('Fiyat yok','No price'):pct(G.r,1)}</b></div>${G.yok.length?`<div class="note" style="margin:0;color:var(--gold)" data-agkapsam>${L(`⚠ Eksik: fiyatı olan ${G.n}/${U.length} hisse, toplam pay ${yz(G.pay)}. Getiriye girmeyen: ${esc(G.yok.join(', '))}.`,`⚠ Incomplete: ${G.n} of ${U.length} stocks have a price (${yz(G.pay)} of weight). Not in the return: ${esc(G.yok.join(', '))}.`)}</div>`:''}
+  <div class="card" style="padding:10px 14px"><div class="lv"><span>${esc(gun)} ${L('fiyatından bugüne','price to today')}</span><b>${G.eskiVeri?'—':G.r==null?L('Fiyat yok','No price'):pct(G.r,1)}</b></div>${G.eskiVeri?`<div class="note" style="margin:0" data-ageski>${L('Getiri bir sonraki analizden sonra gösterilir.','The return appears after the next analysis.')}</div>`:''}${G.yok.length?`<div class="note" style="margin:0;color:var(--gold)" data-agkapsam>${L(`⚠ Eksik: fiyatı olan ${G.n}/${U.length} hisse, toplam pay ${yz(G.pay)}. Getiriye girmeyen: ${esc(G.yok.join(', '))}.`,`⚠ Incomplete: ${G.n} of ${U.length} stocks have a price (${yz(G.pay)} of weight). Not in the return: ${esc(G.yok.join(', '))}.`)}</div>`:''}
   <div class="lv"><span>${L('Bugünkü etiketler','Labels today')}</span><b style="text-align:right">${[['AL',...AD.AL],['KADEMELI',...AD.KADEMELI],['TUT','TUT','HOLD'],['BEKLE',...AD.BEKLE],['YOK',...YOKAD],['BOZUK','TEZ BOZULDU','THESIS BROKEN']].filter(x=>say(x[0])).map(x=>`${L(x[1],x[2])} ${say(x[0])}`).join(' · ')}</b></div>
   <div class="note" style="margin:0">${L('BEKLE’den alıma geçince bir kez bildirim gelir. Etiketler sınamada üstünlük göstermedi: AL etiketliler 12 ayda ortalamanın 2,2 puan gerisinde kaldı.','You get one alert when WAIT turns into a buy. The labels showed no edge in testing: BUY stocks trailed the average by 2.2 points over 12 months.')}</div>
   ${sn.length===3?`<div class="lv"><span>${L('3 yıl sonra: kötü / orta / iyi','In 3 years: bad / mid / good')}</span><b style="white-space:nowrap">${sn.map(kat).join(' / ')} ${L('kat','x')}</b></div><div class="note" style="margin:0">${L('Bu katlar varsayımdır, tahmin ya da söz değildir. Portföy sınanmadı; benzer fon ARKK 2021–2022’de %81 düştü.','These multiples are assumptions, not a forecast or promise. The portfolio is untested; a similar fund, ARKK, fell 81% in 2021–2022.')}</div>`:''}</div>
