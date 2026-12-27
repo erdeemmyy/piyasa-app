@@ -294,8 +294,15 @@ Olay (üçüncü taraf tanımı, eski 22 dip kümesinden farklı): kapanış ≤
 - RV erken kapsama (zirvede yarım ≥ olayların yarısı): 0/20, GEÇMEDİ.
 - Tepki kuralı (RV alarmı yalnız o gün %5 ihlal varken): 1.927,19 $ / −%23,39 (RV 1.862,37 / −%19,39). RV'ye karşı son 19/20, düşüş 0/20; takvim VIX'e karşı 17/20 ikisi birden; ortak 0/20, GEÇMEDİ.
 
+### Vade alarmının ihlal öncesi kapsaması kaydırmaya karşı (risk21ac tekrarı, denetim/kaydirma_kapsama_kontrol.py → sonuc/kaydirma_kapsama.txt)
+Tanımlayıcı; işlem yok. İlk alarm yarım pozisyon yolu sabit, olay yeri = ihlal − 2; sayım her kaydırmada yeniden; fark = özellik − VIX aynı kaydırmada. Üçüncü taraf betiğiyle tüm sayılar aynı. (risk21ab'nin d302c0d7 düzeltmesi pandas 3.0.5'te yamasız çalıştı, çıktı önceki çıktıyla aynı.)
+- Dairesel (19 olay): vade 11, kaydırma ortalaması 7,82, %95 dilim 11, ≥11 payı %9,13; vade−VIX +2, ortalama +0,455, %95 dilim +2, pay %13,49.
+- Yerel ±63 seans (18 iç olay): vade 10, ortalama 8,055, %95 dilim 13, pay %34,65; fark +2, %95 dilim +2, pay %7,09.
+- Ölçüt (düzey ve fark iki tasarımda %95 diliminden kesin büyük, ≥15/20): 0/20, GEÇMEDİ. VIX, RV, kredi, genişlik de hiçbir başlangıçta geçmiyor.
+- Sonuç: vadenin VIX'ten 2 olay fazla kapsaması rastgele zaman kaydırmasıyla sık görülen düzeyde.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 34 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ab (27 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 34 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 35 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ac (28 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 35 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
