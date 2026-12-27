@@ -267,5 +267,15 @@ Kendi uygulamamız (`denetim/ilk_alarm.py`, kural/kapsama/ölçüt `ilk_alarm_ku
 - Alt dönemler (R VIX günlük, al-tut / takvim kesişimi): 2016-20 767,30 $ / −%17,21 (0/20, takvime karşı 0/20); 2021-25 805,13 $ / −%21,32 (0/20, takvime karşı 5/20). İki yarıda da geçmiyor.
 - Sonuç: Günlük izleme zamanında kapsamayı 3'ten 10 olaya çıkarıyor ama 49 bloğun 38'i boşa; maliyet ve kaçan yükseliş düşüş kazancını aşıyor.
 
+### Günlük RV kuralı ile eğitimde sabitlenmiş ortalama ağırlık (risk21z tekrarı, denetim/rv_sabit_kontrol.py → sonuc/rv_sabit.txt)
+Soru: günlük RV kuralı (ilk alarmda 20 seans %50) yalnız ortalama olarak daha az hisse tuttuğu için mi düşüşü azaltıyor? Kıyas: 2013-15'teki günlük RV kuralının ortalama ağırlığı (%88,9257, 2016 öncesi sabitlendi) ile (a) başta bir kez alıp tutmak, (b) her yılın ilk kapanışında bu ağırlığa dengelemek. 500 $ Decimal defter, 20 başlangıç; bizim defter ilk_alarm.defter2 ile bayt bayt aynı, üçüncü taraf betiği aynı sayıları verdi.
+- 2016-25 medyan: RV 1.862,37 $ / −%19,39 / Sharpe0 1,090; yıllık 1.800,19 / −%30,12 / 0,894; sabit-tut 1.923,79 / −%31,67 / 0,891; al-tut 2.101,29 / −%33,72 / 0,896. Gerçekleşen ortalama ağırlık %86,21 / 89,54 / 93,92.
+- Ölçüt (üç ölçüt birden, iki kıyasa karşı aynı başlangıçlarda ≥15/20): yıllığa karşı 20/20, sabit-tut'a karşı 1/20 (son bakiyede geride) → ortak 1/20, GEÇMEDİ.
+- Ayrı 500 $ ile: 2016-20 ortak 20/20 (RV 1.029,70 vs 986,45 / 1.010,80); 2021-25 0/20 (RV 867,23 vs 892,30 / 907,10; düşüş farkı yalnız −19,4 vs −21,9).
+- Yıl yıl (aynı defterde yıl getirisi, RV − yıllık, medyan; önde olduğu başlangıç): 2016 −2,26 (1/20), 2017 +0,55 (20), 2018 +4,85 (20), 2019 −4,20 (0), 2020 +4,55 (20), 2021 +2,02 (20), 2022 +2,09 (20), 2023 +3,06 (20), 2024 −6,33 (0), 2025 −2,38 (0). Kazancın büyüğü 2018 ve 2020'den; 2024-25'te sürekli geride.
+- Ağırlık kayması: RV'nin karar ağırlığı 2016-25'te ortalama %86,41 (eğitimde %88,93), gerçekleşen %86,21. Yıllık dengelemeyi RV'nin kendi gerçekleşen ağırlığıyla kurunca 1.737,28 $ / −%29,23 (hedef %88,93 ile 1.800,19). Yani daha düşük ortalama ağırlık yıllık kıyasa göre yaklaşık −63 $; aynı ortalama ağırlıktaki yıllığa göre RV +125 $ ve düşüşü 10 puan hafif (20/20). 2021-25'te eşit ağırlıklı yıllığa karşı da son bakiyede 0/20 (867,23 vs 874,54).
+- Brüt zamanlama katkısı (252 × gün sonu ağırlık ile ertesi gün getirisinin kovaryansı, ücret öncesi): RV +0,816 puan/yıl (2016-20 +1,03, 2021-25 +0,57); pasifler −0,08…−0,10. Bu işlem yapılabilir bir kıyas değil, yalnız ayrıştırma.
+- Sonuç: RV düşüşü ortalama ağırlıktan fazlasıyla azaltıyor (eşit ağırlıklı pasiften 10 puan hafif, 20/20), ama ön tanımlı kesişim ölçütünü geçmiyor ve getiri üstünlüğü ilk yarıya (2018, 2020) dayanıyor. Görülmemiş veri yok (aynı 2016-25 yeniden kullanıldı). Canlıya bağlanmadı.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
