@@ -1,0 +1,40 @@
+olay sayısı 19: 2016-06-08→2016-06-27, 2018-01-26→2018-02-05, 2018-09-20→2018-10-11, 2019-05-03→2019-05-29, 2019-07-26→2019-08-05, 2020-02-19→2020-02-25, 2020-06-08→2020-06-11, 2020-09-02→2020-09-08, 2021-09-02→2021-09-30, 2022-01-03→2022-01-19, 2022-03-29→2022-04-12, 2022-08-16→2022-08-26, 2022-11-30→2022-12-16, 2023-02-02→2023-03-01, 2023-09-01→2023-09-26, 2024-03-27→2024-04-19, 2024-07-16→2024-08-02, 2025-02-19→2025-03-04, 2025-10-29→2025-11-20
+
+2016-25, 20 başlangıç medyanı (zirvede/ihlal öncesi yarım: 19 olaydan kaçı)
+   kural        son $      düşüş %  emir  ücret $   zirvede  ihlal öncesi  geç(yalnız öncesi)  ikisi  yarım gün %
+   vix          1292.155   -20.842    67  127.725       5         9             4          5    39.021
+   rv           1862.370   -19.393    33   69.380       3         4             3          1    27.173
+   term         1438.595   -17.223    65  126.680       5        11             6          5    41.158
+   credit       1292.155   -20.842    67  127.725       5         9             4          5    39.021
+   breadth      1271.315   -19.719    67  128.280       5         9             4          5    39.559
+   tepki        1927.190   -23.393    29   59.240       1         0             0          0    15.234
+   takvim-vix   1588.165   -25.985  28.5   57.420       2         2             1          1    18.773
+   al-tut       2101.285   -33.717     2    5.605       0         0             0          0     0.000
+   kredi ve VIX ağırlık yolu aynı olan başlangıç: 20/20 (bayrak günü farkı 8)
+   RV erken kapsama (zirvede yarım ≥ olayların yarısı): 0/20 → geçmedi
+
+olay başına (başlangıç 0): zirvede / ihlal öncesi yarım mı, ve en yakın RV blok başlangıcı
+   2016-06-08 → 2016-06-27: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2016-02-02  | VIX T/T  vade T/Y
+   2018-01-26 → 2018-02-05: RV zirvede tam   ihlal öncesi yarım  son blok kararı ≤ ihlal−2: 2018-01-30  | VIX Y/Y  vade Y/Y
+   2018-09-20 → 2018-10-11: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2018-04-26  | VIX T/T  vade T/Y
+   2019-05-03 → 2019-05-29: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2019-01-10  | VIX T/Y  vade T/Y
+   2019-07-26 → 2019-08-05: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2019-01-10  | VIX T/T  vade T/T
+   2020-02-19 → 2020-02-25: RV zirvede tam   ihlal öncesi yarım  son blok kararı ≤ ihlal−2: 2020-02-21  | VIX Y/Y  vade Y/Y
+   2020-06-08 → 2020-06-11: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2020-04-20  | VIX T/T  vade T/T
+   2020-09-02 → 2020-09-08: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2020-06-11  | VIX T/T  vade T/T
+   2021-09-02 → 2021-09-30: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2020-06-11  | VIX T/Y  vade T/Y
+   2022-01-03 → 2022-01-19: RV zirvede yarım  ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2021-12-06  | VIX T/T  vade T/T
+   2022-03-29 → 2022-04-12: RV zirvede yarım  ihlal öncesi yarım  son blok kararı ≤ ihlal−2: 2022-03-28  | VIX Y/Y  vade Y/Y
+   2022-08-16 → 2022-08-26: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2022-06-23  | VIX T/T  vade T/T
+   2022-11-30 → 2022-12-16: RV zirvede yarım  ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2022-11-10  | VIX T/T  vade T/T
+   2023-02-02 → 2023-03-01: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2022-11-10  | VIX T/T  vade T/T
+   2023-09-01 → 2023-09-26: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2022-11-10  | VIX T/T  vade T/T
+   2024-03-27 → 2024-04-19: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2022-11-10  | VIX T/Y  vade T/Y
+   2024-07-16 → 2024-08-02: RV zirvede tam   ihlal öncesi yarım  son blok kararı ≤ ihlal−2: 2024-07-24  | VIX T/Y  vade T/Y
+   2025-02-19 → 2025-03-04: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2024-12-27  | VIX Y/Y  vade Y/Y
+   2025-10-29 → 2025-11-20: RV zirvede tam   ihlal öncesi tam   son blok kararı ≤ ihlal−2: 2025-05-01  | VIX Y/Y  vade Y/Y
+
+tepki kuralı (ölçüt: son bakiye > +0,005 $ VE düşüş daha hafif, RV ve takvim VIX'e karşı aynı başlangıçlarda ≥15/20)
+   vs rv        : son 19/20, düşüş 0/20, ikisi 0/20
+   vs takvim-vix: son 18/20, düşüş 17/20, ikisi 17/20
+   ortak 0/20 → geçmedi
