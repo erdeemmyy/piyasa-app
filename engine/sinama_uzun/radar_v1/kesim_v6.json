@@ -1,0 +1,15 @@
+{
+ "ortak_kapsam_giris": [
+  "2018-07-31",
+  "2026-03-31"
+ ],
+ "ortak_kapsam_portfoy_bas": "2018-08-01",
+ "eksik_veri_donemi": "2026-04-01..2026-12-14: Form 4 yok → A kurallarında yeni giriş yok (bilinmiyor), açık pozisyonlar süresi dolunca kapanır",
+ "form4_kimlik_eksik_satir_haric": 0,
+ "form4_son_bildirim": "2026-03-31",
+ "panel_son_ay": "2026-11-30",
+ "fiyat_son_gun": "2026-12-14",
+ "rpo_son_bildirim": "2026-12-22",
+ "f24_son_giris": "2024-12-09",
+ "f36_son_giris": "2023-12-07"
+}

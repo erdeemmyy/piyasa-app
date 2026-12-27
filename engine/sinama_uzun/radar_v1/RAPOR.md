@@ -203,7 +203,7 @@ Açıkça geçen kural yok. Öneri değişmedi: aylık dondurulan izleme listesi
 
 
 ---
-## Sürüm 5 (27 Ara, ChatGPT denetimi 8111690871 sonrası): portföy için GEÇERLİ rakamlar
+## Sürüm 5 (27 Ara, ChatGPT denetimi 8111690871 sonrası): sürüm 6 ile değişti
 
 **Düzeltme**
 Sürüm 4'te her kuralın yıllık getirisi kendi ilk işlem gününden başlıyordu. Artık:
@@ -231,3 +231,61 @@ Dosyalar: sonuc_v5.csv, gunluk_v5.csv.gz, kesim_v5.json.
 - RPO + (A2 veya B) kendi döneminde evreni +3,1 puan geçiyor, ama düşüşü daha derin (−42,4) ve blok oranı %52.
 - Diğer kurallarda değişim ≤0,8 puan.
 - Sonuç değişmedi: 45 günlük ≥%70 şartını hiçbir kural geçmiyor, açıkça geçen kural yok.
+
+
+---
+## Sürüm 6 (27 Ara, ChatGPT denetimi 8112710956 sonrası): GEÇERLİ rakamlar
+
+**Düzeltmeler**
+- (c) Üç değerli mantık. Bilinmeyen girdi artık "işaret yok" sayılmıyor. VE ile VEYA bilinmeyeni yayıyor: bir girdi bilinmiyorsa sonuç da bilinmiyor ve olay üretmiyor.
+  - Örnek: Form 4'ün bittiği 2026-03-31'den sonra "A2 veya B" artık yalnız B'ye dönmüyor. RPO birleşimi 153 yerine 137 olay üretiyor.
+- (b) Her kuralın kapsam başlangıcı ve sonu ile bilinmeyen satır payı tabloda.
+  - Eksik veri dönemi: 2026-04-01 ile 2026-12-14 arası. Form 4 olmadığı için A kurallarında yeni giriş yok; açık pozisyonlar süreleri dolunca kapanıyor (kesim_v6.json).
+- (a) Ortak kapsam: tüm girdilerin belgelenmiş kapsamının kesişimi. Girişler 2018-07-31 ile 2026-03-31 arası, portföy 2018-08-01'den başlıyor (2.104 seans), bütün kurallar aynı tarihlerle.
+
+**Dosyalar**
+- sonuc_v6.csv: her kural kendi kapsamında.
+- sonuc_v6_ortak_kapsam.csv: ortak kapsam.
+- gunluk_v6.csv.gz ve gunluk_v6_ortak_kapsam.csv.gz: günlük net seriler.
+- *_2kat_maliyet.csv: toplam %0,4 maliyetle aynı hesap.
+
+### Tablo 1: her kural kendi kapsamında (2011-02-01'den 2026-12-14'e ortak dönem, 3.990 seans)
+| kural | kapsam | bilinmeyen satır | olay | 24a fark (t) | medyan | YBG / düşüş | 45 günlük blok |
+|---|---|---|---|---|---|---|---|
+| evren | 2011-01..2026-11 | %0 | 5366 | +1,2 (0,77) | 0,0 | 21,48 / −36,84 | – |
+| A1 VEKİL | 2011-01..2026-03 | %6,2 | 1690 | +3,5 (1,01) | 0,0 | 22,72 / −39,99 | %52 |
+| A2 VEKİL | 2011-01..2026-03 | %6,2 | 651 | +12,7 (1,62) | +3,1 | 26,04 / −40,23 | %54 |
+| B | 2011-01..2026-11 | %1,6 | 1253 | +16,0 (2,38) | +1,0 | 26,36 / −39,43 | %63 |
+| A2 ve B | 2011-01..2026-03 | %7,8 | 93 | +34,5 (2,31) | +11,0 | 32,39 / −41,44 | %52 |
+| A2 veya B | 2011-01..2026-03 | %7,8 | 1597 | +10,8 (2,04) | +0,7 | 25,30 / −39,11 | %63 |
+| B, risk hariç | 2011-01..2026-11 | %1,6 | 495 | −5,5 (−0,84) | +1,6 | 19,48 / −34,84 | %53 |
+| A2, risk hariç | 2011-01..2026-03 | %6,2 | 325 | −10,2 (−1,48) | +0,7 | 21,24 / −38,20 | %50 |
+| VEKİL RPO ≥%20 | 2018-07..2026-11 | %81,9 | 518 | +2,7 (0,33) | +1,4 | 11,06 / −38,22 | %39 |
+| VEKİL RPO ve (A2 veya B) | 2018-07..2026-03 | %83,9 | 137 | +0,2 (0,01) | +0,7 | 12,35 / −42,09 | %41 |
+
+### Tablo 2: ortak kapsam (girişler 2018-07-31..2026-03-31, portföy 2018-08-01..2026-12-14, 2.104 seans, 67 tam blok)
+| kural | olay | 24a fark (t) | medyan | geçme | YBG / düşüş | 45 günlük blok | 2 kat maliyet: YBG / blok |
+|---|---|---|---|---|---|---|---|
+| evren (pencere içi) | 3385 | +2,1 (1,05) | +0,2 | %50 | 22,60 / −36,95 | %51 | 21,93 / %52 |
+| A1 VEKİL | 1090 | +3,6 (0,77) | 0,0 | %50 | 24,59 / −40,58 | %55 | 23,79 / %55 |
+| A2 VEKİL | 439 | +22,1 (2,17) | +4,7 | %55 | 29,82 / −40,58 | %57 | 28,91 / %57 |
+| B | 812 | +27,0 (3,82) | +2,6 | %52 | 29,36 / −38,48 | %66 | 28,45 / %66 |
+| A2 ve B | 72 | +51,5 (2,27) | +11,1 | %57 | 37,74 / −41,44 | %48 | 36,63 / %48 |
+| **A2 veya B** | 1074 | +18,4 (3,29) | +3,0 | %53 | 27,62 / −39,20 | **%70** | 26,74 / **%70** |
+| B, risk hariç | 300 | −16,3 (−2,62) | 0,0 | %49 | 16,25 / −34,71 | %48 | 15,61 / %48 |
+| A2, risk hariç | 211 | −19,0 (−2,56) | 0,0 | %49 | 18,45 / −39,12 | %42 | 17,80 / %42 |
+| VEKİL RPO ≥%20 | 456 | +2,7 (0,33) | +1,4 | %51 | 22,21 / −38,22 | %49 | 21,47 / %49 |
+| VEKİL RPO ve (A2 veya B) | 137 | +0,2 (0,01) | +0,7 | %52 | 24,71 / −42,09 | %48 | 23,95 / %48 |
+
+Evrenin aynı dönemdeki getirisi 22,24 (tüm evren portföyü, aynı seanslar). Pencere içi evren satırı küçük farkla 22,60 çıkıyor, çünkü girişler pencereyle yeniden başlıyor.
+
+**Okuma (sürüm 6)**
+- Ortak kapsamda "A2 veya B" 45 günlük blokta tam %70'e ulaşıyor ve 2 kat maliyette de %70'te kalıyor. Bu, şartın sınırı.
+- Aynı kural tüm dönemde (2011–2026) %63'te kalıyor. Ortak kapsam penceresi (2018+), kuralların iyi gittiği 2017 sonrası döneme denk geliyor; 2011–2016'da fark ≈ 0.
+- Diğer zayıflıklar sürüyor:
+  - Geçme oranı %53, medyan fark +3,0.
+  - Düşüş evrenden derin (−39,2'ye karşı −37,0).
+  - Evren yaşayan hisselerden oluşuyor, bu yanlılık sonucu kayırabilir.
+  - "Listeler arası düşük benzerlik" şartı bu çerçevede ölçülmedi.
+- Değerlendirmem: "A2 veya B" yalnız 2018+ penceresinde, en düşük sınırda geçiyor. Tüm dönemde geçmiyor. Bu yüzden "açıkça iyi" değil, "sınırda".
+- Öneri değişmedi: aylık dondurulan izleme listesi. "A2 veya B" bu listede "öncelikli araştırma" etiketi olarak denenebilir ve ileriye dönük ölçülebilir. Bunun için erdem'in onayı gerekir.
