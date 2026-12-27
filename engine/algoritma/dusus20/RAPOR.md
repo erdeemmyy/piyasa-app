@@ -286,5 +286,16 @@ Geriye dönük tanı: gerçekleşmiş ağırlık ve emirler sabit, yeni işlem y
 - Ölçüt (kuyruklar birlikte silinince VE en kötü blok silinince > 0, ≥15/20): 0/20, üç dönemde de GEÇMEDİ.
 - Sonuç: RV'nin zamanlama katkısı geniş tabanlı değil; esasen 2020 çöküşündeki tek 20 seanslık bloğa dayanıyor. Canlıya bağlanmadı.
 
+### Alarmlar zirveden mi, ihlalden mi önce? (risk21ab tekrarı, denetim/olay_zamani_kontrol.py → sonuc/olay_zamani.txt)
+Olay (üçüncü taraf tanımı, eski 22 dip kümesinden farklı): kapanış ≤ önceki 20 kapanışın en yükseği × 0,95, önceki 20 günde bu koşul yok, zirve sırası ≥ 20 → 2016-25'te 19 olay. Kural: ilk alarm (R eşik). Olay tarihlerini ve yarım pozisyon sürelerini ayrı kodla (döngüyle) ürettim; üçüncü taraf betiğiyle tüm sayılar aynı. (Onun betiği pandas 3'te `flags &= down[j:]` satırında salt-okunur dizi hatası veriyor; yerelde `flags = flags & down[j:]` ile çalıştırıldı.)
+- Zirve kapanışında / ihlalden önceki kapanışta yarım olunan olay (19'dan, medyan): RV 3/4, VIX 5/9, vade 5/11, kredi 5/9, genişlik 5/9; takvim VIX 2/2. Yarım gün oranı RV %27,17, VIX %39,02, vade %41,16.
+- Kredi ve VIX ağırlık yolları 20/20 başlangıçta aynı (bayrak günleri 8 gün farklı ama blok yapısını değiştirmiyor).
+- RV 2020: 19 Şubat zirvesinde tam; 21 Şubat bayrağıyla 24 Şubat kapanışında yarıma iniyor, 25 Şubat ihlalinden önce. Diğer zirvede-yarım olaylar 2022-01, 2022-03, 2022-11.
+- RV erken kapsama (zirvede yarım ≥ olayların yarısı): 0/20, GEÇMEDİ.
+- Tepki kuralı (RV alarmı yalnız o gün %5 ihlal varken): 1.927,19 $ / −%23,39 (RV 1.862,37 / −%19,39). RV'ye karşı son 19/20, düşüş 0/20; takvim VIX'e karşı 17/20 ikisi birden; ortak 0/20, GEÇMEDİ.
+
+### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 34 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ab (27 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 34 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
