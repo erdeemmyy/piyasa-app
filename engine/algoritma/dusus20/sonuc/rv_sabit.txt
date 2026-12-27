@@ -2,18 +2,18 @@ eğitim hedefi (2013-15 günlük RV ortalama ağırlık): 0.8892572944
 
 == 2016-25 (2016-01-04 … 2025-12-31), 20 başlangıcın medyanı ==
    strateji          son $      düşüş %   Sharpe0  ort.ağırlık %  zamanlama(puan/yıl)  emir  ücret $
-   rv                1862.370   -19.393    1.090     86.210      +0.816      33   69.380
-   sabit-tut         1923.785   -31.665    0.891     93.916      -0.103       2    5.310
-   yillik            1800.185   -30.116    0.894     89.537      -0.076      11   18.730
-   hold              2101.285   -33.717    0.896    100.000      +0.000       2    5.605
-   yillik@rvhedef    1741.990   -29.295    0.895     87.147      -0.090      11   18.690
-   yillik@rvgercek   1737.275   -29.228    0.896     86.942      -0.091      11   18.680
+   rv                 1862.370   -19.393    1.090     86.210      +0.816      33   69.380
+   sabit-tut          1923.785   -31.665    0.891     93.916      -0.103       2    5.310
+   yillik             1800.185   -30.116    0.894     89.537      -0.076      11   18.730
+   hold               2101.285   -33.717    0.896    100.000      +0.000       2    5.605
+   geri-hedef(tanı)   1741.990   -29.295    0.895     87.147      -0.090      11   18.690
+   geri-gercek(tanı)  1737.275   -29.228    0.896     86.942      -0.091      11   18.680
    RV karar ağırlığı ortalaması (hedef) medyanı 86.414 % (eğitim 88.926 %)
-   RV vs sabit-tut       : son  1/20, düşüş 20/20, Sharpe0 20/20, üçü birden  1/20
-   RV vs yillik          : son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
-   RV vs hold            : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
-   RV vs yillik@rvhedef  : son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
-   RV vs yillik@rvgercek : son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
+   RV vs sabit-tut        : son  1/20, düşüş 20/20, Sharpe0 20/20, üçü birden  1/20
+   RV vs yillik           : son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
+   RV vs hold             : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
+   RV vs geri-hedef(tanı) : son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
+   RV vs geri-gercek(tanı): son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
    ortak (sabit-tut VE yıllık, aynı başlangıç): 1/20 → geçmedi (gereken 15)
    yıl yıl (aynı defter içinde yıl getirisi %, 20 başlangıcın medyanı; RV−yıllık farkı ve RV'nin önde olduğu başlangıç sayısı)
    yıl    RV       yıllık   sabit-tut  al-tut   RV−yıllık  önde  yıllık@rvgercek  RV−(@rvgercek)
@@ -30,32 +30,32 @@ eğitim hedefi (2013-15 günlük RV ortalama ağırlık): 0.8892572944
 
 == 2016-20 (ayrı 500 $) (2016-01-04 … 2020-12-31), 20 başlangıcın medyanı ==
    strateji          son $      düşüş %   Sharpe0  ort.ağırlık %  zamanlama(puan/yıl)  emir  ücret $
-   rv                1029.695   -19.393    1.228     86.910      +1.028      15   28.630
-   sabit-tut         1010.795   -31.665    0.909     92.063      -0.125       2    4.400
-   yillik             986.450   -30.116    0.915     89.607      -0.152       6   10.370
-   hold              1074.705   -33.717    0.919    100.000      +0.000       2    4.580
-   yillik@rvhedef     973.935   -29.544    0.916     87.949      -0.172       6   10.360
-   yillik@rvgercek    972.085   -29.457    0.916     87.677      -0.175       6   10.350
+   rv                 1029.695   -19.393    1.228     86.910      +1.028      15   28.630
+   sabit-tut          1010.795   -31.665    0.909     92.063      -0.125       2    4.400
+   yillik              986.450   -30.116    0.915     89.607      -0.152       6   10.370
+   hold               1074.705   -33.717    0.919    100.000      +0.000       2    4.580
+   geri-hedef(tanı)    973.935   -29.544    0.916     87.949      -0.172       6   10.360
+   geri-gercek(tanı)   972.085   -29.457    0.916     87.677      -0.175       6   10.350
    RV karar ağırlığı ortalaması (hedef) medyanı 87.174 % (eğitim 88.926 %)
-   RV vs sabit-tut       : son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
-   RV vs yillik          : son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
-   RV vs hold            : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
-   RV vs yillik@rvhedef  : son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
-   RV vs yillik@rvgercek : son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
+   RV vs sabit-tut        : son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
+   RV vs yillik           : son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
+   RV vs hold             : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
+   RV vs geri-hedef(tanı) : son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
+   RV vs geri-gercek(tanı): son 20/20, düşüş 20/20, Sharpe0 20/20, üçü birden 20/20
    ortak (sabit-tut VE yıllık, aynı başlangıç): 20/20 → GEÇTİ (gereken 15)
 
 == 2021-25 (ayrı 500 $) (2021-01-04 … 2025-12-31), 20 başlangıcın medyanı ==
    strateji          son $      düşüş %   Sharpe0  ort.ağırlık %  zamanlama(puan/yıl)  emir  ücret $
-   rv                 867.225   -19.437    0.903     85.381      +0.568      20   37.415
-   sabit-tut          907.100   -22.321    0.851     91.167      -0.062       2    4.290
-   yillik             892.295   -21.940    0.847     89.422      -0.003       6   10.300
-   hold               958.115   -24.496    0.852    100.000      +0.000       2    4.460
-   yillik@rvhedef     875.260   -21.113    0.849     86.147      -0.003       6   10.270
-   yillik@rvgercek    874.535   -21.078    0.849     86.008      -0.003       6   10.260
+   rv                  867.225   -19.437    0.903     85.381      +0.568      20   37.415
+   sabit-tut           907.100   -22.321    0.851     91.167      -0.062       2    4.290
+   yillik              892.295   -21.940    0.847     89.422      -0.003       6   10.300
+   hold                958.115   -24.496    0.852    100.000      +0.000       2    4.460
+   geri-hedef(tanı)    875.260   -21.113    0.849     86.147      -0.003       6   10.270
+   geri-gercek(tanı)   874.535   -21.078    0.849     86.008      -0.003       6   10.260
    RV karar ağırlığı ortalaması (hedef) medyanı 85.525 % (eğitim 88.926 %)
-   RV vs sabit-tut       : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
-   RV vs yillik          : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
-   RV vs hold            : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
-   RV vs yillik@rvhedef  : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
-   RV vs yillik@rvgercek : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
+   RV vs sabit-tut        : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
+   RV vs yillik           : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
+   RV vs hold             : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
+   RV vs geri-hedef(tanı) : son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
+   RV vs geri-gercek(tanı): son  0/20, düşüş 20/20, Sharpe0 20/20, üçü birden  0/20
    ortak (sabit-tut VE yıllık, aynı başlangıç): 0/20 → geçmedi (gereken 15)

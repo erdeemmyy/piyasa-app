@@ -2,7 +2,8 @@
 ortalama ağırlığın iki pasif sürümünü karşılaştırır.
   sabit-tut : başta bir kez hedef ağırlıkta al, dönem sonuna kadar dokunma (ağırlık kayar)
   yıllık    : her yılın ilk kapanışında hedef ağırlığa dengele (brüt ≤ ücret ise emir atlanır)
-Ek olarak: yıl yıl getiri ayrışması ve ağırlık kaymasının (gerçekleşen ortalama ağırlık ≠ eğitim hedefi) katkısı.
+Ek olarak: yıl yıl getiri ayrışması ve ağırlık kaymasının katkısı. Kayma için kullanılan geri-hedef / geri-gercek satırları
+sınama dönemi bittikten sonra bilinen RV ortalamasını kullanır: geriye dönük, yalnız tanı amaçlı ayrıştırma, zamanlama kazancı değildir.
 Bayraklar ve olay verisi ilk_alarm.py'den (runpy, çıktısı bastırılır); defter burada ayrı yazıldı (Decimal, kuruş).
 Çalıştır: python3 -I rv_sabit_kontrol.py yahoo.csv > ../sonuc/rv_sabit.txt
 Para: Decimal; adet 6 hane aşağı, brüt ve ücret kuruşa ROUND_HALF_EVEN; ücret 1,50 $ + %0,1; ertesi kapanış; faiz yok.
@@ -78,8 +79,9 @@ def kos(bas, bit, ad, yillik=False):
         for nm, h, dg in (("sabit-tut", HEDEF, hic), ("yillik", HEDEF, yeni), ("hold", 1.0, hic)):
             nav, agr, em, uc = defter(fiyat, np.full(n, h), dg)
             r[nm] = dict(olc(Zj, nav, agr), emir=em, ucret=uc, nav=nav)
-        # kayma katkısı: yıllık dengelemeyi RV'nin kendi ortalama hedefiyle ve gerçekleşen ortalama ağırlığıyla tekrarla
-        for nm, h in (("yillik@rvhedef", wr.mean()), ("yillik@rvgercek", r["rv"]["agr"] / 100)):
+        # TANI AMAÇLI, GERİYE DÖNÜK hedef eşlemesi: RV'nin bu yoldaki ortalama hedefi / gerçekleşen ağırlığı ancak dönem bitince bilinir.
+        # İşlem yapılabilir kıyas değildir; ölçüt yalnız 2013-15'te dondurulan sabit-tut ve yıllık kıyaslarıyla verilir.
+        for nm, h in (("geri-hedef(tanı)", wr.mean()), ("geri-gercek(tanı)", r["rv"]["agr"] / 100)):
             nav, agr, em, uc = defter(fiyat, np.full(n, round(h, 6)), yeni)
             r[nm] = dict(olc(Zj, nav, agr), emir=em, ucret=uc, nav=nav)
         r["_idx"] = Zj.index
@@ -87,21 +89,21 @@ def kos(bas, bit, ad, yillik=False):
     md = lambda nm, k: float(np.median([o[nm][k] for o in out]))
     print(f"\n== {ad} ({Zp.index[0]:%Y-%m-%d} … {Zp.index[-1]:%Y-%m-%d}), 20 başlangıcın medyanı ==")
     print("   strateji          son $      düşüş %   Sharpe0  ort.ağırlık %  zamanlama(puan/yıl)  emir  ücret $")
-    for nm in ("rv", "sabit-tut", "yillik", "hold", "yillik@rvhedef", "yillik@rvgercek"):
-        print(f"   {nm:16s} {md(nm, 'son'):9.3f}  {md(nm, 'dd'):8.3f}  {md(nm, 'sh'):7.3f}  {md(nm, 'agr'):9.3f}  {md(nm, 'zam'):+10.3f}  {md(nm, 'emir'):6g}  {md(nm, 'ucret'):7.3f}")
+    for nm in ("rv", "sabit-tut", "yillik", "hold", "geri-hedef(tanı)", "geri-gercek(tanı)"):
+        print(f"   {nm:17s} {md(nm, 'son'):9.3f}  {md(nm, 'dd'):8.3f}  {md(nm, 'sh'):7.3f}  {md(nm, 'agr'):9.3f}  {md(nm, 'zam'):+10.3f}  {md(nm, 'emir'):6g}  {md(nm, 'ucret'):7.3f}")
     print(f"   RV karar ağırlığı ortalaması (hedef) medyanı {md('rv', 'hedef'):.3f} % (eğitim {100 * HEDEF:.3f} %)")
     kaz = {}
-    for nm in ("sabit-tut", "yillik", "hold", "yillik@rvhedef", "yillik@rvgercek"):
+    for nm in ("sabit-tut", "yillik", "hold", "geri-hedef(tanı)", "geri-gercek(tanı)"):
         w = np.array([[o["rv"]["son"] - o[nm]["son"] > .005, o["rv"]["dd"] - o[nm]["dd"] > 1e-6, o["rv"]["sh"] > o[nm]["sh"]] for o in out])
         kaz[nm] = w.all(1)
-        print(f"   RV vs {nm:16s}: son {w[:, 0].sum():2d}/20, düşüş {w[:, 1].sum():2d}/20, Sharpe0 {w[:, 2].sum():2d}/20, üçü birden {w.all(1).sum():2d}/20")
+        print(f"   RV vs {nm:17s}: son {w[:, 0].sum():2d}/20, düşüş {w[:, 1].sum():2d}/20, Sharpe0 {w[:, 2].sum():2d}/20, üçü birden {w.all(1).sum():2d}/20")
     ort = (kaz["sabit-tut"] & kaz["yillik"]).sum()
     print(f"   ortak (sabit-tut VE yıllık, aynı başlangıç): {ort}/20 → {'GEÇTİ' if ort >= 15 else 'geçmedi'} (gereken 15)")
     if yillik:
         print("   yıl yıl (aynı defter içinde yıl getirisi %, 20 başlangıcın medyanı; RV−yıllık farkı ve RV'nin önde olduğu başlangıç sayısı)")
         print("   yıl    RV       yıllık   sabit-tut  al-tut   RV−yıllık  önde  yıllık@rvgercek  RV−(@rvgercek)")
         for y in range(int(Zp.index[0].year), int(Zp.index[-1].year) + 1):
-            sat = {nm: [] for nm in ("rv", "yillik", "sabit-tut", "hold", "yillik@rvgercek")}
+            sat = {nm: [] for nm in ("rv", "yillik", "sabit-tut", "hold", "geri-gercek(tanı)")}
             for o in out:
                 ix = o["_idx"]; m = np.where(ix.year == y)[0]
                 if len(m) == 0:
@@ -109,10 +111,10 @@ def kos(bas, bit, ad, yillik=False):
                 a, b = max(m[0] - 1, 0), m[-1]                    # önceki yıl sonu → bu yıl sonu
                 for nm in sat:
                     v = o[nm]["nav"]; sat[nm].append(100 * (v[b] / v[a] - 1))
-            d = np.array(sat["rv"]) - np.array(sat["yillik"]); d2 = np.array(sat["rv"]) - np.array(sat["yillik@rvgercek"])
+            d = np.array(sat["rv"]) - np.array(sat["yillik"]); d2 = np.array(sat["rv"]) - np.array(sat["geri-gercek(tanı)"])
             med = {nm: np.median(v) for nm, v in sat.items()}
             print(f"   {y}  {med['rv']:+7.2f}  {med['yillik']:+7.2f}  {med['sabit-tut']:+8.2f}  {med['hold']:+7.2f}  {np.median(d):+8.2f}  {int((d > 0).sum()):2d}/{len(d)}"
-                  f"  {med['yillik@rvgercek']:+8.2f}  {np.median(d2):+8.2f}")
+                  f"  {med['geri-gercek(tanı)']:+8.2f}  {np.median(d2):+8.2f}")
     return out
 
 
