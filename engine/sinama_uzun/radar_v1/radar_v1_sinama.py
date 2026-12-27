@@ -1,4 +1,8 @@
-"""#31 "Geleceğin Şirketleri Radarı v1" sınaması, sürüm 3 (27 Ara; sürüm 2 = a5c391ef)
+"""#31 "Geleceğin Şirketleri Radarı v1" sınaması, sürüm 4 (27 Ara; sürüm 3 = 77aa6b6d)
+Sürüm 4: devir işlem öncesi kaymış ağırlıktan (günlük eşit ağırlığa dönüş modeli); blok45 sabit ortak takvim,
+yalnız tam bloklar; günlük net seri + kıyas dosyası (gunluk_v4.csv.gz).
+
+Sürüm 3 (sürüm 2 = a5c391ef)
 Sürüm 3: kimliği eksik Form 4 hariç, ortak bildirimde tüm kişiler; portföyde nakit günü ve çıkış maliyeti,
 başlangıç sermayesi zirvede; 45 günlük blok testi (evren portföyüne karşı). İçeriden alım VEKİLdir:
 yönetici rolü ve açık piyasa/özel yerleştirme ayrımı doğrulanmadı.
@@ -12,7 +16,7 @@ Değişiklikler (sürüm 1 = 11c3a11c):
 - Hem olay ortalaması hem aylık kohort ortalaması (t bunun üstünde) raporlanır.
 
 Girdi (.cache/): panel_birlesik.csv.gz, px_daily.pkl, rpo_pit.pkl; form4_owner.csv.gz yoksa SEC'ten indirilir.
-Çıktı: sonuc_v3.csv (özet), olaylar_v3.csv.gz (anonim olay bazlı akran farkları; kişi adı yok).
+Çıktı: sonuc_v4.csv (özet), olaylar_v4.csv.gz (anonim olay bazlı akran farkları; kişi adı yok).
 Çalıştır: python radar_v1_sinama.py <cache_klasoru> <cikti_klasoru> <cik_all.json>
 """
 import io, json, os, pickle, sys, time, zipfile
@@ -76,8 +80,9 @@ def nw(s, lag):
 
 
 def portfoy(E, rd, idx, maliyet, bas, h=504):
-    """Her olay ertesi seanstan h seans eşit ağırlıkla tutulur. Maliyet: ağırlık değişimi başına maliyet/2
-    (giriş+çıkış = maliyet). Nakit günleri seride kalır (getiri 0, çıkış maliyeti o gün düşer).
+    """Her olay ertesi seanstan h seans tutulur; portföy HER GÜN eşit ağırlığa yeniden dengelenir (sürüm 4 seçimi).
+    Devir, İŞLEM ÖNCESİ (fiyatla kaymış) ağırlıktan hesaplanır: kayan_t = w_(t-1)·(1+r_(t-1)) / toplam,
+    devir_t = Σ|w_t − kayan_t|; maliyet = devir × maliyet/2 (giriş+çıkış = maliyet). Nakit günleri seride kalır.
     Düşüş başlangıç sermayesi (1,0) dahil zirveye göre. Dönüş: YBG %, en büyük düşüş %, günlük seri."""
     pxi = rd.index
     w = pd.DataFrame(0.0, index=pxi, columns=rd.columns)
@@ -86,8 +91,10 @@ def portfoy(E, rd, idx, maliyet, bas, h=504):
     n = w.sum(axis=1)
     wn = w.div(n.replace(0, np.nan), axis=0).fillna(0)
     brut = (rd * wn).sum(axis=1)
-    devir = wn.diff().abs().sum(axis=1)
-    devir.iloc[0] = wn.iloc[0].abs().sum()
+    kay = wn.shift(1).fillna(0) * (1 + rd.shift(1).fillna(0))
+    ks = kay.sum(axis=1)
+    kay = kay.div(ks.replace(0, np.nan), axis=0).fillna(0)
+    devir = (wn - kay).abs().sum(axis=1)
     r = brut - maliyet / 2 * devir
     aktif = n > 0
     ilk_gun = max(aktif.idxmax(), bas) if aktif.any() else pxi[0]
@@ -97,13 +104,16 @@ def portfoy(E, rd, idx, maliyet, bas, h=504):
     return (round((v.iat[-1] ** (1 / y) - 1) * 100, 2), round((v / v.cummax() - 1).min() * 100, 2), r)
 
 
-def blok45(r, ref):
-    """Örtüşmeyen 45 takvim günlük bloklarda kuralın getirisi evren portföyünü geçti mi (pay, %)."""
-    ortak = r.index.intersection(ref.index)
-    a, b = r[ortak], ref[ortak]
-    k = (ortak - ortak[0]).days // 45
+def blok45(r, ref, bas, son):
+    """Sabit ortak takvim: bas'tan başlayan örtüşmeyen 45 takvim günlük bloklar; yalnız TAM bloklar
+    (bloğun son günü ≤ son). Kural nakitteyse getirisi 0. Kuralın blok getirisi evrenden büyükse 'geçti'. Pay %."""
+    a = r.reindex(ref.index).fillna(0); b = ref
+    a, b = a[(a.index >= bas) & (a.index <= son)], b[(b.index >= bas) & (b.index <= son)]
+    k = (a.index - bas).days // 45
+    tam = int(((son - bas).days + 1) // 45)
     ga = (1 + a).groupby(k).prod(); gb = (1 + b).groupby(k).prod()
-    return round(((ga - gb) > 0).mean() * 100, 0)
+    ga, gb = ga[ga.index < tam], gb[gb.index < tam]
+    return round(((ga - gb) > 0).mean() * 100, 0), len(ga)
 
 
 def main():
@@ -188,10 +198,14 @@ def main():
 
     bas = pd.Timestamp('2011-02-01')
     EVREN = portfoy(ilk(pd.Series(1, index=Z.index)), rd, idx, MALIYET, bas)[2]
+    son = EVREN.index.max()
+    GUNLUK = {}
 
-    def port(E):
+    def port(E, ad):
         ybg, dd, r = portfoy(E, rd, idx, MALIYET, bas)
-        return ybg, dd, blok45(r, EVREN)
+        GUNLUK[ad] = r
+        oran, nb = blok45(r, EVREN, bas, son)
+        return ybg, dd, oran, nb
 
     def degerlendir(ad, sig):
         E = ilk(sig); o = {'kural': ad, 'olay': len(E)}
@@ -212,7 +226,7 @@ def main():
             o[k + '_gecme'] = round((e[k + '_akd'] > 0).mean() * 100, 0)
             o[k + '_A_olay_ort'] = round(e[e.tarih < BOL][k + '_akm'].mean() * 100, 1)
             o[k + '_B_olay_ort'] = round(e[e.tarih >= BOL][k + '_akm'].mean() * 100, 1)
-        o['portfoy_ybg'], o['portfoy_dd'], o['blok45_evreni_gecen'] = port(E)
+        o['portfoy_ybg'], o['portfoy_dd'], o['blok45_evreni_gecen'], o['blok45_tam_blok'] = port(E, ad)
         E['kural'] = ad
         return o, E[['kural', 't', 'tarih', 'sektor', 'f24n', 'f24_akm', 'f24_akd', 'f36n', 'f36_akm', 'f36_akd']]
 
@@ -234,13 +248,17 @@ def main():
         if not k.startswith('evren'):
             ev.append(E)
     T = pd.DataFrame(res)
-    T.to_csv(os.path.join(OUT, 'sonuc_v3.csv'), index=False)
-    pd.concat(ev).to_csv(os.path.join(OUT, 'olaylar_v3.csv.gz'), index=False, float_format='%.5f')
+    T.to_csv(os.path.join(OUT, 'sonuc_v4.csv'), index=False)
+    pd.concat(ev).to_csv(os.path.join(OUT, 'olaylar_v4.csv.gz'), index=False, float_format='%.5f')
+    # günlük net seriler (maliyet sonrası; nakit = 0) ve kıyas (evren) aynı takvimde
+    G = pd.DataFrame({k: v.reindex(EVREN.index).fillna(0) for k, v in GUNLUK.items()})
+    G.index.name = 'tarih'
+    G.to_csv(os.path.join(OUT, 'gunluk_v4.csv.gz'), float_format='%.7f')
     kesim = {'form4_kimlik_eksik_satir_haric': KIMLIK_EKSIK, 'form4_son_bildirim': str(F4_SON.date()), 'panel_son_ay': str(X.tarih.max().date()),
              'fiyat_son_gun': str(pxi.max().date()),
              'rpo_son_bildirim': max((f for r in R.values() for (v, f) in r.values()), default=''),
              'f24_son_giris': str(pxi[len(pxi) - 505].date()), 'f36_son_giris': str(pxi[len(pxi) - 757].date())}
-    json.dump(kesim, open(os.path.join(OUT, 'kesim_v3.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(kesim, open(os.path.join(OUT, 'kesim_v4.json'), 'w'), ensure_ascii=False, indent=1)
     pd.set_option('display.width', 400)
     print(kesim)
     print(T.to_string())

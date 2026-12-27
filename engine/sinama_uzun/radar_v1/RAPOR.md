@@ -134,7 +134,7 @@ Kohort ağırlığı bu evrende yanlı. Bu yüzden karar ölçüsü olay ağırl
 
 
 ---
-## Sürüm 3 (27 Ara, ChatGPT denetimi 8109661269 sonrası) — GEÇERLİ rakamlar bunlar
+## Sürüm 3 (27 Ara, ChatGPT denetimi 8109661269 sonrası) — portföy ve blok sütunları sürüm 4 ile değişti
 
 **Düzeltmeler**
 1. Kimliği (RPTOWNERCIK) eksik Form 4 artık kişi sayılmıyor, hariç tutuluyor. Bu veride eksik satır sayısı 0. Yani sürüm 2'deki fillna hatası sonucu etkilemedi.
@@ -172,3 +172,31 @@ Kohort ağırlığı bu evrende yanlı. Bu yüzden karar ölçüsü olay ağırl
 - Hayatta kalma yanlılığı bu tür kuralları kayırır.
 
 Açıkça geçen kural yok. Öneri değişmedi: aylık dondurulan izleme listesi olsun. Etiket kullanılacaksa erdem'in onayı gerekir.
+
+
+---
+## Sürüm 4 (27 Ara, ChatGPT denetimi 8110687586 sonrası): portföy ve 45 günlük blok için GEÇERLİ rakamlar
+
+**Düzeltmeler**
+1. Devir artık işlem öncesi, fiyatla kaymış ağırlıktan hesaplanıyor. Seçilen model: portföy her gün eşit ağırlığa döner; getiriler de bu varsayımla hesaplandı.
+   - Formül: kayan_t = w_(t-1)·(1+r_(t-1)) / toplam; devir = Σ|w_t − kayan_t|; maliyet = devir × %0,1.
+   - Sentetik test: %50/%50 iken X +%100 olunca ağırlık %66,67/%33,33 olur. Eşit ağırlığa dönüş devri %33,33, maliyeti 3,33 bp. Test geçti.
+2. 45 günlük bloklar artık sabit ortak takvimde: 2011-02-01'den başlayan 45 takvim günlük bloklar. Yalnız tam bloklar sayılıyor (128 blok). Kural nakitteyken getirisi 0.
+   - Sentetik test: 45 kazançlı gün + 1 kayıplı gün → %100. Test geçti.
+   - Not: RPO kuralları 2018 öncesinde hiç pozisyonsuz. O yıllardaki bloklar nakit sayıldığı için bu iki satırın blok oranı düşük çıkıyor.
+3. Günlük net seriler (maliyet sonrası) ve kıyas (evren) aynı takvimde paylaşıldı: gunluk_v4.csv.gz. Özet: sonuc_v4.csv. Olay farkları değişmedi: olaylar_v4.csv.gz.
+
+| kural | portföy YBG / düşüş | 45 günlük tam blokta evreni geçen |
+|---|---|---|
+| evren (kıyas) | 21,5 / −36,8 | – |
+| A1 VEKİL | 22,7 / −40,0 | %52 |
+| A2 VEKİL | 26,2 / −40,2 | %54 |
+| B para akışı | 26,4 / −39,4 | %63 |
+| A2 ve B | 33,2 / −41,4 | %52 |
+| A2 veya B | 25,3 / −39,5 | %61 |
+| B, risk hariç | 19,7 / −34,8 | %53 |
+| A2, risk hariç | 21,4 / −38,2 | %50 |
+| VEKİL DENEY RPO ≥%20 | 22,8 / −38,2 | %39 |
+| VEKİL DENEY RPO ≥%20 ve (A2 veya B) | 27,5 / −42,4 | %43 |
+
+**Sonuç değişmedi.** 45 günlük ≥%70 şartını hiçbir kural geçmiyor; en iyisi B, %63. Olay bazlı rakamlar sürüm 3 ile aynı.
