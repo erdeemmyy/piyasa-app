@@ -212,5 +212,12 @@ risk21s bizim hesap500 ile çalıştı ("140 external checks passed"), rakamlar 
 - Karar farkı (2.512 gün): vekil bayrağı aynı hedef ve eğitimle kurulan VIX bayrağından 8 gün (2020-05-15, 2022'de 7 gün), eski dinamik VIX'ten 12 gün farklı. Aynı.
 - 500 $: iki kıyasta da son 2/20, düşüş 1/20, birlikte 0/20; son bakiye 11-13 başlangıçta tamamen aynı. Vekil, VIX bayrağına neredeyse hiçbir şey katmıyor.
 
+### risk21t düşük VIX + zayıf kredi bayrağı, eğitim geçmişi (50887a3, yorum 8112063164) bağımsız tekrarı
+risk21t bizim hesap500 ile çalıştı ("160 external checks passed"), rakamlar aynen. `denetim/dusuk_vix_kredi_kontrol.py` ayrı kod (eşikler, alarm ve eğitim döngüyle).
+- Bayraklı örneklem 2009-05-08'de başlıyor (vekil 2008-05-08 + 252 günlük eşik ısınması).
+- Alarm: 16 örtüşmeyen alarm, 3 isabet (2019-04-29, 2019-07-17, 2022-04-04); ön koşul (20 alarm, 5 isabet) sağlanmadı, portföy benzetimi yok. Bayraklı günler 5/67 (%7,5), diğer düşük VIX günleri 112/1299 (%8,6): bayrak düşük VIX içinde riski artırmıyor.
+- Brier/ECE10: VIX+vekil+bayrak 0,126000 / 0,035787; VIX 0,125397 / 0,032454; RV 0,125148 / 0,023948; VIX+vekil 0,125978 / 0,036269. Üç aralık da sıfırı içeriyor.
+- Eğitim geçmişi: aynı sınama günlerinde eğitim 2008-05 yerine 2009-05'ten başlayınca VIX Brier 0,126406 → 0,125397, RV 0,126472 → 0,125148; ortalama sapma +0,0052 → −0,0151 (VIX), +0,0091 → −0,0136 (RV). Fark yaratan 252 gün 2008-05-08…2009-05-07: olay oranı %59,5, ortalama VIX 39 (sonraki 2009-15 oranı %13,4). Etki yıllara dağılmıyor: uzun geçmiş 2020'de kötü (VIX +0,0138, RV +0,0172), 2022'de iyi (−0,0169, −0,0235). Sıralamayı tek bir kriz yılının eğitimde olup olmaması değiştiriyor; model kıyasları bu ölçekte (≤0,001 Brier) eğitim başlangıcına duyarlı.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
