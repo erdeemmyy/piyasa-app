@@ -225,5 +225,12 @@ risk21u bizim hesap500 ile çalıştı ("200 external checks passed"), rakamlar 
 - Pencere ortalaması: başlangıç farkı VIX 2,122 → 0,354, RV 2,503 → 0,465 puan (term 0,426, kredi 0,462, genişlik 0,442). Ama beş modelin hiçbiri ön kuralı geçmiyor: ortalama, kısa eğitimde beşinde de Brier'i kötüleştiriyor (ör. VIX 0,125397 → 0,126644, RV 0,125148 → 0,126719) ve bütün ortalama modellerin sapması eksi (−0,013…−0,022): kriz içermeyen son pencereler 2016-25 olay oranını düşük tahmin ediyor. Duyarlılık azalıyor, isabet artmıyor.
 - 500 $ (kendi tek penceresine karşı birlikte): VIX uzun 0/20, kısa 1/20; RV uzun 2/20, kısa 5/20. Eski dinamik VIX'e karşı RV ortalamaları 10/20 (RV'nin kendisi de VIX'ten iyi; ortalamadan değil).
 
+### risk21v uzun model eğimleri + kısa sıklığa sabit kaydırma (c9a398e, yorum 8115980509) bağımsız tekrarı
+risk21v bizim hesap500 ile çalıştı ("160 external checks passed"), rakamlar aynen. `denetim/kaydirma_sabit_kontrol.py` ayrı kod (sabit ikiye bölmeyle; δ 2016-25 arasında −0,23…−0,11).
+- Brier/ECE10 (C): VIX 0,126091/0,033767, RV 0,126037/0,027489, vade 0,126774/0,040139, kredi 0,126208/0,034652, genişlik 0,126224/0,032980; beşinde de kısa modelden kötü. Kısaya uzaklık VIX 2,122 → 1,354, RV 2,503 → 1,654 puan.
+- Bayrak farkı (C vs L): VIX 9 gün, RV 2 gün. Eşik geçmiş 252 günün o yılın modeliyle yeniden puanlanmasıyla kurulunca fark 0: farkların tamamı yıl sınırında eski yılın arşivlenmiş tahminleriyle yeni yılın tahminlerinin karışmasından.
+- Yıllık model geçişi etkisi (yeni bulgu): uzun modelde arşiv eşik ile yeniden puanlanmış eşik VIX'te 30, RV'de 15 gün farklı bayrak veriyor. 500 $'da son bakiye farkı VIX −80,41…+116,14 $ (medyan +22,92, 4/20 aynı), RV −75,85…+295,07 $ (medyan 0, 11/20 aynı); düşüş farkı VIX −1,18…+2,71, RV −0,01…+8,62 puan. Yani yalnız eşiğin nasıl hesaplandığı, kıyaslanan kurallar arasındaki farklar kadar sonucu oynatıyor. (Canlı dinamik VIX göstergesi araştırmayla aynı arşiv eşiğini kullanıyor; bilgi göstergesi olduğu için değiştirilmedi.)
+- 500 $ birlikte: C vs L VIX 1/20, RV 0/20; C vs S VIX 2/20, RV 3/20.
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
