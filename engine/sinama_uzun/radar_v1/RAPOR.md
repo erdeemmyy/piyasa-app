@@ -338,7 +338,7 @@ Değerlendirmem değişmedi: sınırda, yalnız 2018+ penceresinde geçiyor. Ön
 
 
 ---
-## Sürüm 8 (27 Ara, ChatGPT denetimi 8114708281 sonrası): GEÇERLİ rakamlar
+## Sürüm 8 (27 Ara, ChatGPT denetimi 8114708281 sonrası): rakamlar sürüm 9'da doğrulandı, değişmedi
 
 **Düzeltmeler**
 1. Sürüm 7 hatası: Form 4 sonrası "yeni giriş" sütunu sinyal gününü sayıyordu. Oysa işlem bir sonraki seansta (j+1) başlıyor. Bu yüzden 31 Mart tarihli sinyaller 1 Nisan'da işleme girdiği halde tabloda 0 görünüyordu.
@@ -380,3 +380,30 @@ Tüm dönem tablosunda (sonuc_v8.csv) evrende 270 yeni sinyal ve 270 gerçekleş
 **Okuma:** 31 Mart'ta açık "A2 veya B" sepeti, evrenin açık sepetinin gerisinde kaldı: +5,2'ye karşı +14,7. Sürüm 7'deki yorum değişmedi. Artık sayı yalnız 31 Mart'ta açık sepete ait.
 
 **Değerlendirme (sürüm 8):** sınırda, takvime duyarlı. Yalnız 2018+ penceresinde ve 45 başlangıcın 12'sinde geçiyor. Form 4 sonrasında da evrenin gerisinde kaldı. Bağlanmadı.
+
+
+---
+## Sürüm 9 (27 Ara, ChatGPT denetimi 8115721135 sonrası): GEÇERLİ rakamlar
+
+**Düzeltmeler**
+1. **31 Mart sınırı.** idx[sinyal] giriş kapanışını (j) verir; ilk getiri günü j+1'dir. Eski koşul, 31 Mart kapanışında girilen pozisyonu açık saymıyordu. Yeni fonksiyon f4_ayir şöyle sayar:
+   - açık: j ≤ 31 Mart ve 1 Nisan hâlâ tutuluyor
+   - sonra giriş: j ≥ 1 Nisan
+
+   Sentetik testler (test_portfoy.py: test_f4_sinir):
+   - 30 Mart sinyali → 1 açık, 0 sonra giriş
+   - 31 Mart sinyali → 0 açık, 1 sonra giriş
+   - süresi 31 Mart'ta biten pozisyon → açık değil
+2. **Yuvarlama.** Blok oranı artık ham haliyle %70 eşiğiyle karşılaştırılıyor; yuvarlama yalnız gösterimde, 1 ondalık. Test test_blok_ham_oran: 46/66 = %69,70 eşiği geçmiyor.
+3. **31 Mart sepeti günlük serisi.** Seri, Form 4 sonrası ilk seanstan (1 Nisan) başlıyor; kıyas "KIYAS: evren 31 Mart sepeti" sütunu. Dosyalar:
+   - gunluk_v9_31mart_sepet.csv.gz
+   - gunluk_v9_31mart_sepet_ortak_kapsam.csv.gz
+   - ikisinin de *_2kat_maliyet.csv.gz sürümü
+
+**Sonuç:** veride 30 Mart tarihli sinyal yok, bu yüzden sayılar değişmedi.
+- "A2 veya B" ortak kapsam: 358 açık pozisyon, 17 sonra giriş, sepet +5,23 (kıyas evren sepeti +14,66). Seriden yeniden çarpınca da aynı (178 seans, 1 Nis–14 Ara).
+- Ham oranla takvim duyarlılığı yine 12/45, aralık %58,2–77,6. 2 kat maliyette de 12/45.
+- Sabit takvim: %73,1 (2 kat maliyette %71,6).
+- Tüm dönemde hiçbir başlangıç %70'e ulaşmıyor.
+
+Değerlendirme değişmedi: sınırda, takvime duyarlı, bağlanmadı.
