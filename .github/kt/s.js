@@ -6,7 +6,7 @@ const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message)
 await p.goto('https://erdeemmyy.github.io/piyasa-app/?t='+Date.now(),{waitUntil:'networkidle'});await p.waitForTimeout(5000);
 L('APPV '+await p.evaluate(()=>APPV)+' built '+await p.evaluate(()=>S.built));
 L('dvix '+await p.evaluate(()=>JSON.stringify((S.yon||{}).dvix||null).slice(0,300)));
-await p.evaluate(()=>document.querySelectorAll('#view details').forEach(d=>d.open=true));await p.waitForTimeout(800);
+await p.evaluate(()=>document.querySelectorAll('#view details').forEach(d=>d.open=true));for(let k=0;k<3;k++){await p.evaluate(()=>[...document.querySelectorAll('#view *')].filter(x=>x.children.length===0&&/^\s*Aç\s*▾?\s*$/.test(x.textContent)).forEach(x=>x.click()));await p.waitForTimeout(800)}
 const t=await p.evaluate(()=>document.querySelector('#view').innerText);
 const f=k=>{const i=t.indexOf(k);return i<0?'YOK':t.slice(Math.max(0,i-60),i+220)};
 L('ozet satiri: '+f('Dinamik VIX'));L('bolum: '+f('Dinamik VIX · yalnız bilgi'));L('dip karti: '+f('yalnız bilgi içindir'));
