@@ -219,5 +219,11 @@ risk21t bizim hesap500 ile çalıştı ("160 external checks passed"), rakamlar 
 - Brier/ECE10: VIX+vekil+bayrak 0,126000 / 0,035787; VIX 0,125397 / 0,032454; RV 0,125148 / 0,023948; VIX+vekil 0,125978 / 0,036269. Üç aralık da sıfırı içeriyor.
 - Eğitim geçmişi: aynı sınama günlerinde eğitim 2008-05 yerine 2009-05'ten başlayınca VIX Brier 0,126406 → 0,125397, RV 0,126472 → 0,125148; ortalama sapma +0,0052 → −0,0151 (VIX), +0,0091 → −0,0136 (RV). Fark yaratan 252 gün 2008-05-08…2009-05-07: olay oranı %59,5, ortalama VIX 39 (sonraki 2009-15 oranı %13,4). Etki yıllara dağılmıyor: uzun geçmiş 2020'de kötü (VIX +0,0138, RV +0,0172), 2022'de iyi (−0,0169, −0,0235). Sıralamayı tek bir kriz yılının eğitimde olup olmaması değiştiriyor; model kıyasları bu ölçekte (≤0,001 Brier) eğitim başlangıcına duyarlı.
 
+### risk21u eğitim grubu çıkarımı ve pencere ortalaması (4e585a5, yorum 8113884779) bağımsız tekrarı
+risk21u bizim hesap500 ile çalıştı ("200 external checks passed"), rakamlar aynen. `denetim/pencere_kontrol.py` ayrı kod (örneklem 2008-05-08'den, kendi ölçekleme ve lojistik döngüsü).
+- Grup çıkarımı (ortalama mutlak olasılık değişimi, puan): VIX 2,1217 / 0,4491 / 0,6017 / 0,8302 / 0,9073 / 0,6577 / 0,4800; RV 2,5029 / 0,6041 / 0,5203 / 0,8678 / 0,9394 / 0,7550 / 0,4688. İlk grup (2008-05…2009-05) en etkili, diğerleri ≤0,94. İlk grubu çıkarmak kısa eğitimle (S) aynı şey.
+- Pencere ortalaması: başlangıç farkı VIX 2,122 → 0,354, RV 2,503 → 0,465 puan (term 0,426, kredi 0,462, genişlik 0,442). Ama beş modelin hiçbiri ön kuralı geçmiyor: ortalama, kısa eğitimde beşinde de Brier'i kötüleştiriyor (ör. VIX 0,125397 → 0,126644, RV 0,125148 → 0,126719) ve bütün ortalama modellerin sapması eksi (−0,013…−0,022): kriz içermeyen son pencereler 2016-25 olay oranını düşük tahmin ediyor. Duyarlılık azalıyor, isabet artmıyor.
+- 500 $ (kendi tek penceresine karşı birlikte): VIX uzun 0/20, kısa 1/20; RV uzun 2/20, kısa 5/20. Eski dinamik VIX'e karşı RV ortalamaları 10/20 (RV'nin kendisi de VIX'ten iyi; ortalamadan değil).
+
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
