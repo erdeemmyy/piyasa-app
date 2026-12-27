@@ -26,11 +26,11 @@ def takvim_agirlik(bayrak, sure=SURE):
 
 def kapsama(bas, ihlal, son, sure=SURE):
     """bas: blok karar günleri (t); ihlal: {olay: ilk ihlal günü}; son: son geçerli gün sırası.
-    Blok t+2…t+(sure+1) günlerini kapsar. Dönüş: kapsanan olaylar kümesi, tam blok, ihlalsiz tam blok, eksik blok listeleri."""
+    Blok t+2…min(t+(sure+1), son) günlerini kapsar. Dönüş: kapsanan olaylar kümesi, tam blok, ihlalsiz tam blok, eksik blok listeleri."""
     kap, tam, bos, eksik = set(), [], [], []
     for t in bas:
         a, z = t + 2, t + sure + 1
-        icinde = {e for e, g in ihlal.items() if a <= g <= z}
+        icinde = {e for e, g in ihlal.items() if a <= g <= min(z, son)}   # eksik blokta son günden sonrası sayılmaz
         kap |= icinde
         if z > son:
             eksik.append(t)

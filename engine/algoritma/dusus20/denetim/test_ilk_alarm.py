@@ -27,6 +27,9 @@ def test_kapsama_sinirlari():
     # yenilemede aynı olay bir kez; ihlalsiz blok; eksik blok
     kap, tam, bos, eksik = kapsama([10, 30, 70, 90], {"a": 25}, son=100)
     assert kap == {"a"} and tam == [10, 30, 70] and bos == [30, 70] and eksik == [90]
+    # eksik blok: son günden sonraki ihlal kapsanmaz (t=90, son=100 → yalnız 100)
+    kap, tam, bos, eksik = kapsama([90], {"x": 100, "y": 101}, son=100)
+    assert kap == {"x"} and eksik == [90] and tam == []
 
 
 def test_gecer_kesisim():
