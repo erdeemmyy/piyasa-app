@@ -1,0 +1,21 @@
+günlük bakiye eşleşmesi: 100/100 defter, her gün aynı (Decimal'den float'a, tam eşitlik); bileşen toplamı − net log en fazla 5.6e-15
+
+RV − al-tut, döngü dışı (puan, 20 başlangıç): fark < 0 olan 20/20, ağırlık baskın 20/20, ortalama ağırlık farkı medyanı -7.0365 puan
+   ortalama: ağırlık -9.400, zamanlama -5.016, bileşik +0.581, masraf -2.504, yuvarlama -0.001, toplam -16.339
+   medyan  : ağırlık -9.422, zamanlama -5.391, bileşik +0.576, masraf -2.427, yuvarlama -0.001, toplam -16.717
+   kontrol: bileşen toplamı = expm1(fark) her yolda, en büyük sapma 5.6e-13
+
+RV − yıllık, döngü dışı (puan, 20 başlangıç): fark < 0 olan 19/20, ağırlık baskın 0/20, ortalama ağırlık farkı medyanı +2.9065 puan
+   ortalama: ağırlık +4.204, zamanlama -4.899, bileşik -0.194, masraf -1.574, yuvarlama -0.001, toplam -2.463
+   medyan  : ağırlık +4.220, zamanlama -5.292, bileşik -0.191, masraf -1.496, yuvarlama -0.000, toplam -2.808
+   kontrol: bileşen toplamı = expm1(fark) her yolda, en büyük sapma 5.4e-13
+
+RV − sabit-tut, döngü dışı (puan, 20 başlangıç): fark < 0 olan 20/20, ağırlık baskın 0/20, ortalama ağırlık farkı medyanı -0.7417 puan
+   ortalama: ağırlık -0.978, zamanlama -5.248, bileşik +0.115, masraf -2.620, yuvarlama -0.001, toplam -8.733
+   medyan  : ağırlık -1.036, zamanlama -5.600, bileşik +0.122, masraf -2.541, yuvarlama -0.001, toplam -9.113
+   kontrol: bileşen toplamı = expm1(fark) her yolda, en büyük sapma 5.6e-13
+
+RV − vix, döngü dışı (puan, 20 başlangıç): fark < 0 olan 0/20, ağırlık baskın 0/20, ortalama ağırlık farkı medyanı +8.7901 puan
+   ortalama: ağırlık +14.795, zamanlama +15.786, bileşik -0.917, masraf +9.877, yuvarlama +0.000, toplam +39.542
+   medyan  : ağırlık +14.850, zamanlama +16.547, bileşik -0.947, masraf +9.959, yuvarlama +0.001, toplam +40.879
+   kontrol: bileşen toplamı = expm1(fark) her yolda, en büyük sapma 8.2e-13
