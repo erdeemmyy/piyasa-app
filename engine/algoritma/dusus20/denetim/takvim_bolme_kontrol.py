@@ -44,10 +44,10 @@ for j in range(20):
     SE.append([olc(w["rv"], w["vix"], r, (np.arange(len(r)) + i) // 252) for i in range(252)])
 AY, SE = np.array(AY), np.array(SE)
 ad = ["oca", "şub", "mar", "nis", "may", "haz", "tem", "ağu", "eyl", "eki", "kas", "ara"]
-print("ay bölmesi (20 başlangıç medyanı, puan/yıl): RV yıl içi | VIX yıl içi | RV−VIX | en etkili blok çıkınca RV−VIX (>0 başlangıç) | uç bloklar çıkınca RV | ilk/son blok seans")
+print("ay bölmesi (20 başlangıç medyanı, puan/yıl): RV yıl içi | VIX yıl içi | RV−VIX | en etkili blok çıkınca RV−VIX (>0 başlangıç) | uç bloklar çıkınca RV | ilk / son blok seans (20 başlangıçta en az–en çok)")
 for m in range(12):
     x = np.median(AY[:, m], axis=0); k = int((AY[:, m, 3] > 0).sum())
-    print(f"   {ad[m]}  {x[0]:+8.4f} | {x[1]:+8.4f} | {x[2]:+8.4f} | {x[3]:+8.4f} ({k}/20) | {x[4]:+8.4f} | {x[5]:g}/{x[6]:g}")
+    print(f"   {ad[m]}  {x[0]:+8.4f} | {x[1]:+8.4f} | {x[2]:+8.4f} | {x[3]:+8.4f} ({k}/20) | {x[4]:+8.4f} | {AY[:, m, 5].min():g}–{AY[:, m, 5].max():g} / {AY[:, m, 6].min():g}–{AY[:, m, 6].max():g}")
 mA = np.median(AY, axis=0); mS = np.median(SE, axis=0)
 print(f"   RV medyanı eksi olan ay {int((mA[:, 0] < 0).sum())}/12; uç bloklar çıkınca RV artı olan ay {int((mA[:, 4] > 0).sum())}/12; "
       f"en etkili blok çıkınca RV−VIX medyan aralığı {mA[:, 3].min():+.4f} … {mA[:, 3].max():+.4f}; en az başlangıç {int((AY[:, :, 3] > 0).sum(0).min())}/20")

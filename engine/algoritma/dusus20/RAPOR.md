@@ -335,7 +335,13 @@ SONRADAN YAPILMIŞ TANI: aynı 2016-25 verisi, yeni kural seçimi yok; yıl orta
 ### Yıl içi katkının işareti takvime bağlı mı? (risk21ah tekrarı, denetim/takvim_bolme_kontrol.py → sonuc/takvim_bolme.txt)
 SONRADAN TANI: işlemler aynı, yalnız ölçüm yılının sınırı kayıyor. Üçüncü taraf betiği ve bizim kod aynı sayıları verdi.
 - Ay bölmesi (RV yıl içi, 20 başlangıç medyanı): ocak −0,355, şubat +0,038, mart +0,250, nisan +0,431 … aralık +0,184; yalnız ocakta eksi (1/12).
-- Uç bloklar: ocak dışındaki aylarda ilk ve son blok yarım yıl (ör. nisan 49,5 / 190 seans). Uç bloklar çıkınca RV 12/12 ayda artı (ocakta 2016 ve 2025 tam yılları çıkar: +0,025).
+- Uç bloklar = ilk ve son gözlem blokları (uzunluğu başlangıca göre değişir; ilk ölçülen getiri başlangıca göre 6 Ocak – 3 Şubat 2016 arasında). Uç bloklar çıkınca RV 12/12 ayda artı (ocakta +0,025). Uç blok uzunlukları (seans, 20 başlangıçta en az–en çok; ilk / son):
+
+| ay | oca | şub | mar | nis | may | haz | tem | ağu | eyl | eki | kas | ara |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ilk | 231–250 | 1–253 | 18–37 | 40–59 | 61–80 | 82–101 | 104–123 | 124–143 | 147–166 | 168–187 | 189–208 | 210–229 |
+| son | 250 | 230 | 211 | 190 | 169 | 148 | 128 | 106 | 85 | 64 | 41 | 22 |
+
 - 252 seans kaydırması: RV medyanı 40/252'de eksi (−0,301 … +0,435); uç bloklar çıkınca 13/252 eksi.
 - RV − VIX en etkili blok çıkınca: her ayda ve her seans kaydırmasında 20/20 artı; medyan ay bölmesinde +1,023 … +1,535, seans bölmesinde +1,027 … +1,464.
 - Sonuç: RV'nin kendi yıl içi katkısının işareti ölçüm takvimine bağlı, küçük ve sıfıra yakın; RV'nin VIX'ten iyi zamanlaması ise bölmeye duyarlı değil. Bu, RV'yi canlı kural yapmaz (al-tut'u geçmiyor, çoklu deneme).
