@@ -1,0 +1,13 @@
+yavaş defter: rv_sabit_kontrol.defter ile hesap500 sabitli genel döngü son bakiye ve emir sayısı eşit: 20/20
+20 başlangıç medyanı: net son $ / düşüş % / Sharpe0 / ort. ağırlık % / emir / masrafsız son $
+   yavaş                1579.555 /  -31.454 / 0.8262 /  86.070 /  38 /  1696.590
+   yavaş(bugün dahil)   1579.410 /  -31.520 / 0.8260 /  86.066 /  38 /  1696.570
+   rv                   1862.370 /  -19.393 / 1.0897 /  86.210 /  33 /  1991.250
+   sıcak rv             1851.345 /  -19.394 / 1.0864 /  86.182 /  33 /  1979.860
+   al-tut               2101.285 /  -33.717 / 0.8960 / 100.000 /   2 /  2113.335
+   yavaş − rv: son 0/20, düşüş 0/20, Sharpe0 0/20, üçü 0/20 | net fark medyan -273.570 $, masrafsız -284.295 $
+   yavaş(bugün dahil) − rv: son 0/20, düşüş 0/20, Sharpe0 0/20, üçü 0/20 | net fark medyan -273.730 $, masrafsız -284.335 $
+   yavaş − sıcak rv: son 0/20, düşüş 0/20, Sharpe0 0/20, üçü 0/20 | net fark medyan -268.630 $, masrafsız -280.330 $
+   yavaş(bugün dahil) − sıcak rv: son 0/20, düşüş 0/20, Sharpe0 0/20, üçü 0/20 | net fark medyan -269.055 $, masrafsız -280.725 $
+   yavaş − al-tut: son 0/20, düşüş 20/20, Sharpe0 0/20, üçü 0/20 | net fark medyan -518.895 $, masrafsız -412.870 $
+   yavaş(bugün dahil) − al-tut: son 0/20, düşüş 20/20, Sharpe0 0/20, üçü 0/20 | net fark medyan -519.150 $, masrafsız -413.150 $
