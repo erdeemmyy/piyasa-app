@@ -110,3 +110,31 @@ def test_takip_devam_hatasi_kaydi_kapatmaz(monkeypatch, capsys):
 
 def test_h2_cikis_yardimci():
     assert TK._h2_cikis(True, 99.0, 110.0) == 99.0 and TK._h2_cikis(False, 99.0, 110.0) == 110.0
+
+
+def _uzatma_df():
+    ix = pd.bdate_range('2026-11-02', periods=45)
+    o = [100.0] * 45; h = [100.5] * 45; l = [99.5] * 45; c = [100.0] * 45
+    for j in range(31, 45): o[j], h[j], l[j], c[j] = 101.0, 101.5, 100.5, 101.0     # süre sonunda kârda, 1. hedef görülmedi
+    o[38], h[38], l[38], c[38] = 101.0, 111.0, 100.5, 101.0                          # uzatmada 2. hedef
+    return pd.DataFrame({'Open': o, 'High': h, 'Low': l, 'Close': c, 'Volume': [1e6] * 45}, index=ix), ix
+
+
+@pytest.mark.parametrize('yol', ['normal', 'uzatma'])
+def test_devam_hatasi_son_t_ve_veri_kesik_siniri(monkeypatch, yol):
+    import datetime as dt
+    import trade_engine as TE
+
+    def bozuk(df): raise ValueError('deneme')
+    monkeypatch.setattr(TE, 'ind', bozuk)
+    if yol == 'normal':
+        df, ix = _takip_df(99.0); k = _kayit(ix, '2026-12-20'); j = 41
+    else:
+        df, ix = _uzatma_df(); k = dict(_kayit(ix, '2026-12-20'), sinyal=str(ix[30].date()), bitis=str(ix[35].date())); j = 38
+    TK.degerlendir(k, df, '2026-12-31')
+    assert k.get('uzatildi', False) == (yol == 'uzatma')
+    assert k['durum'] not in TK.BITTI and k['devam_hata'].startswith(str(ix[j].date()))
+    assert k['son_t'] == str(ix[j].date()) and k['son'] == float(df.Close.iloc[j])
+    g0 = ix[j].date()
+    assert not TK._veri_kesik(k, str(g0 + dt.timedelta(days=5)))
+    assert TK._veri_kesik(k, str(g0 + dt.timedelta(days=6)))

@@ -133,7 +133,7 @@ def degerlendir(k, df, CUT):
                 h1=True
                 dk=DEVAM and L and TEK and k.get('acildi','')>=DEVAM_T
                 dv=_devam(k,df,CUT,i,float(c),g,t1,st) if dk else None
-                if dv==DEVAM_HATA: durum='h1'; hata=True; break          # hesap hatası kararmış gibi kayda geçmesin: açık kalır
+                if dv==DEVAM_HATA: durum='h1'; hata=d; break          # hesap hatası kararmış gibi kayda geçmesin: açık kalır
                 if dv: durum,cikis,ct,son=dv; break
                 durum='h2'; cikis=_h2_cikis(dk,c,t2); ct=d; break
             if (h>=t1) if L else (l<=t1): h1=True; durum='h1'
@@ -154,7 +154,7 @@ def degerlendir(k, df, CUT):
                     h1=True
                     dk=DEVAM and L and TEK and k.get('acildi','')>=DEVAM_T
                     dv=_devam(k,df,CUT,i,float(c),g,t1,g) if dk else None   # uzatmada da hedefte ivme sürüyorsa devam (sınamayla aynı)
-                    if dv==DEVAM_HATA: h1=True; durum='h1'; break        # hesap hatası: açık kalır (süre sonu kapanışı da yapılmaz)
+                    if dv==DEVAM_HATA: h1=True; durum='h1'; hata=d; break        # hesap hatası: açık kalır (süre sonu kapanışı da yapılmaz)
                     if dv: durum,cikis,ct,son=dv; break
                     durum='h2'; cikis=_h2_cikis(dk,c,t2); ct=d; break
                 if not h1 and ((h>=t1) if L else (l<=t1)): h1=True; durum='h1'
@@ -170,6 +170,7 @@ def degerlendir(k, df, CUT):
     son_t=str(b.index[-1].date()) if len(b) else k['sinyal']
     if durum=='devam' or k.get('devam'):
         bb=df[df.index<CUT]; son_t=str(bb.index[-1].date()) if len(bb) else son_t
+    if hata: son_t=hata        # hesap hatası: son = hatalı günün kapanışı, tarihi de o mumun (_veri_kesik 5 gün sınırı kaymasın; denetim 8154939524)
     k.update(durum=durum,giris=g,giris_t=gt,h1=h1,cikis=cikis,cikis_t=ct,R=R,anlik=anlik,son=son,son_t=son_t)
     return k
 
