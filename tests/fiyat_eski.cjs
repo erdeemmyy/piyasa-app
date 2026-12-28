@@ -1,0 +1,32 @@
+// Eski sembol fiyatı (ChatGPT #19, 8159922714): ilk yüklemede LIVE boşken fiyat dosyasında 24 saatlik XYZ=80 kaydı var, 85 alt alarmı kurulu.
+// Beklenen: seans içinde alarm tetiklenmez, bildirim gitmez, liste fiyatı 80 olmaz; hisse sayfasında "son fiyat kaydı 80 · tarih · eski" görünür.
+// Karşı sınama: aynı kayıt 2 dk önceki zamanla gelirse alarm tetiklenir (kontrol gerçekten çalışıyor). Kripto eşiği 15 dk, ABD 30 dk.
+// Çalıştırma: node tests/fiyat_eski.cjs
+const fs=require('fs'),path=require('path'),http=require('http');
+let fail=0;const ok=(ad,c,x='')=>{console.log((c?'GEÇTİ ':'KALDI ')+ad+(c?'':' → '+x));if(!c)fail++};
+let chromium;try{({chromium}=require('playwright'))}catch(e){console.log('ATLANDI: playwright yok, bu sınama çalışmadı (geçti sayılmaz)');process.exit(process.env.CI?1:0)}
+const ROOT=path.join(__dirname,'..','docs');
+const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]);fs.readFile(path.join(ROOT,u.endsWith('/')?u+'index.html':u),(e,d)=>{if(e){r.writeHead(404);r.end();return}r.end(d)})}).listen(0);
+(async()=>{const b=await chromium.launch(),PORT=srv.address().port;
+  const calis=async(ad,sem,yasDk,beklenAlarm,mk='abd')=>{
+    const c=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844}}),pg=await c.newPage(),errs=[];pg.on('pageerror',e=>errs.push(e.message));
+    await pg.route(u=>u.hostname!=='localhost',r=>r.abort());
+    await pg.addInitScript(([m,t])=>{localStorage.setItem('mkt',JSON.stringify(m));localStorage.setItem('mod','"uzman"');localStorage.setItem('notif','true');
+      localStorage.setItem('pfal',JSON.stringify([{id:'a1',t,p:85,yon:'alt'}]))},[mk,sem]);
+    await pg.goto(`http://localhost:${PORT}/index.html`);await pg.waitForTimeout(1200);
+    const o=await pg.evaluate(([t,yas])=>{const g=document.getElementById('gate');if(g)g.hidden=true;window.__bild=[];notify=(a,m)=>window.__bild.push(a+' '+m);mktPhase=()=>'acik';
+      S=S||{built:'x',rows:[],macro:[],trades:{},takip:{}};for(const k in LIVE)delete LIVE[k];
+      const ts=Math.floor(Date.now()/1000)-yas*60;qApply(t,[80,90,ts]);
+      return {hit:!!(PFAL()[0]||{}).hit,bild:window.__bild.length,fiyat:price(t,100),live:!!LIVE[t],eski:typeof QESKI!=='undefined'&&!!QESKI[t]}},[sem,yasDk]);
+    ok(`${ad}: alarm ${beklenAlarm?'tetiklenir':'tetiklenmez'}`,o.hit===beklenAlarm&&(o.bild>0)===beklenAlarm,JSON.stringify(o));
+    if(!beklenAlarm){ok(`${ad}: liste fiyatı 80 değil, kayıt eski olarak tutuluyor`,o.fiyat!==80&&!o.live&&o.eski,JSON.stringify(o));
+      await pg.evaluate(t=>openStock(t),sem);await pg.waitForTimeout(400);
+      const h=await pg.evaluate(()=>(document.querySelector('#dh .qeski')||{}).textContent||'');
+      ok(`${ad}: hisse sayfasında tarihli "son fiyat kaydı"`,/son fiyat kaydı/.test(h)&&/80/.test(h)&&/eski/.test(h),h)}
+    ok(`${ad}: sayfa hatası yok`,!errs.length,errs.join(' | '));await c.close()};
+  await calis('ABD 24 saatlik kayıt','XYZ',24*60,false);
+  await calis('ABD 31 dk eski','XYZ',31,false);
+  await calis('ABD 2 dk taze (karşı sınama)','XYZ',2,true);
+  await calis('Kripto 16 dk eski','XYZ-USD',16,false,'kripto');
+  await calis('Kripto 10 dk taze','XYZ-USD',10,true,'kripto');
+  await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})();
