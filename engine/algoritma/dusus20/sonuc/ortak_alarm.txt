@@ -1,0 +1,52 @@
+
+#### RSP: 2015-25 yalnız SPY'de olan gün 0, yalnız fonda olan 0; 2016-25 fon fiyatı değişmeyen gün 10 (SPY ile aynı gün 0): 2016-03-31, 2016-11-11, 2017-03-24, 2017-12-27, 2018-10-01, 2019-11-05, 2020-04-16, 2020-08-25, 2021-12-31, 2022-05-20
+== 2016 – 2025 (sıfırdan 500 $): SPY alarmlı yarım günlerin kendi alarmlı yarımla örtüşen payı medyanı %69.1
+            son $      DD %     Sharpe0  gerçekleşen ağırlık %  emir  ücret $   | SPY alarmlı önde: son / DD derin değil / Sharpe0 / üçü
+spy-alarm   1844.175  -21.905   0.8945   93.577    33   70.625
+kendi-ilk   1563.255  -33.385   0.7658   92.794    37   74.065   | 20 / 20 / 20 / 20
+kendi-rv    1279.640  -20.146   0.7839   85.406    37   72.280   | 20 / 0 / 20 / 0
+al-tut      1591.490  -39.041   0.7249  100.000     2    5.095   | 20 / 20 / 20 / 20
+eş-yıllık   1466.865  -36.598   0.7181   93.888    11   18.445   | 20 / 20 / 20 / 20
+eş-tut      1521.480  -37.601   0.7217   96.369     2    4.960   | 20 / 20 / 20 / 20
+== 2016 – 2020 (sıfırdan 500 $): SPY alarmlı yarım günlerin kendi alarmlı yarımla örtüşen payı medyanı %85.0
+            son $      DD %     Sharpe0  gerçekleşen ağırlık %  emir  ücret $   | SPY alarmlı önde: son / DD derin değil / Sharpe0 / üçü
+spy-alarm   1201.265  -21.905   1.1316   94.316    15   28.935
+kendi-ilk    964.595  -33.385   0.8057   92.769    19   35.600   | 20 / 20 / 20 / 20
+kendi-rv     870.720  -20.146   0.9040   85.237    19   35.200   | 20 / 0 / 20 / 0
+al-tut       975.060  -39.041   0.7657  100.000     2    4.480   | 20 / 20 / 20 / 20
+eş-yıllık    934.565  -36.897   0.7597   94.669     6   10.390   | 20 / 20 / 20 / 20
+eş-tut       948.190  -37.781   0.7612   95.953     2    4.390   | 20 / 20 / 20 / 20
+== 2021 – 2025 (sıfırdan 500 $): SPY alarmlı yarım günlerin kendi alarmlı yarımla örtüşen payı medyanı %56.7
+            son $      DD %     Sharpe0  gerçekleşen ağırlık %  emir  ücret $   | SPY alarmlı önde: son / DD derin değil / Sharpe0 / üçü
+spy-alarm    721.090  -20.724   0.5588   92.777    20   36.740
+kendi-ilk    763.830  -22.638   0.6512   92.752    20   36.590   | 0 / 20 / 0 / 0
+kendi-rv     694.350  -17.694   0.5772   85.440    20   36.495   | 20 / 0 / 0 / 0
+al-tut       787.430  -21.384   0.6441  100.000     2    4.290   | 0 / 20 / 0 / 0
+eş-yıllık    756.960  -19.848   0.6301   92.990     6   10.200   | 0 / 0 / 0 / 0
+eş-tut       766.495  -20.148   0.6401   94.106     2    4.190   | 0 / 0 / 0 / 0
+
+#### IWM: 2015-25 yalnız SPY'de olan gün 0, yalnız fonda olan 0; 2016-25 fon fiyatı değişmeyen gün 5 (SPY ile aynı gün 0): 2016-08-19, 2017-09-19, 2019-12-26, 2020-01-30, 2020-09-24
+== 2016 – 2025 (sıfırdan 500 $): SPY alarmlı yarım günlerin kendi alarmlı yarımla örtüşen payı medyanı %64.4
+            son $      DD %     Sharpe0  gerçekleşen ağırlık %  emir  ücret $   | SPY alarmlı önde: son / DD derin değil / Sharpe0 / üçü
+spy-alarm   1723.910  -31.117   0.7058   93.559    33   69.170
+kendi-ilk   1290.675  -33.930   0.5739   92.778    37   74.650   | 20 / 20 / 20 / 20
+kendi-rv    1047.790  -30.651   0.5060   85.965    36   69.405   | 20 / 0 / 20 / 0
+al-tut      1375.640  -41.133   0.5592  100.000     2    4.880   | 20 / 20 / 20 / 20
+eş-yıllık   1281.585  -38.719   0.5510   93.767    11   18.260   | 20 / 20 / 20 / 20
+eş-tut      1319.435  -39.602   0.5538   96.250     2    4.760   | 20 / 20 / 20 / 20
+== 2016 – 2020 (sıfırdan 500 $): SPY alarmlı yarım günlerin kendi alarmlı yarımla örtüşen payı medyanı %62.9
+            son $      DD %     Sharpe0  gerçekleşen ağırlık %  emir  ücret $   | SPY alarmlı önde: son / DD derin değil / Sharpe0 / üçü
+spy-alarm   1283.615  -26.409   1.0635   94.309    15   29.060
+kendi-ilk   1132.430  -26.289   0.9346   95.140    13   24.630   | 20 / 0 / 20 / 0
+kendi-rv     931.710  -26.522   0.8560   87.653    13   24.260   | 20 / 20 / 20 / 20
+al-tut      1029.970  -41.133   0.7502  100.000     2    4.530   | 20 / 20 / 20 / 20
+eş-yıllık    985.610  -39.041   0.7450   94.618     6   10.440   | 20 / 20 / 20 / 20
+eş-tut      1000.005  -39.792   0.7461   96.050     2    4.445   | 20 / 20 / 20 / 20
+== 2021 – 2025 (sıfırdan 500 $): SPY alarmlı yarım günlerin kendi alarmlı yarımla örtüşen payı medyanı %65.6
+            son $      DD %     Sharpe0  gerçekleşen ağırlık %  emir  ücret $   | SPY alarmlı önde: son / DD derin değil / Sharpe0 / üçü
+spy-alarm    598.335  -32.249   0.2769   92.746    20   35.545
+kendi-ilk    501.505  -35.478   0.1058   90.340    26   45.480   | 20 / 20 / 20 / 20
+kendi-rv     499.580  -32.005   0.0953   84.140    25   43.585   | 20 / 0 / 20 / 0
+al-tut       616.635  -31.912   0.3005  100.000     2    4.120   | 0 / 0 / 0 / 0
+eş-yıllık    602.110  -29.968   0.2842   92.712     6   10.050   | 1 / 0 / 0 / 0
+eş-tut       607.970  -29.900   0.2935   92.719     2    4.030   | 0 / 0 / 0 / 0
