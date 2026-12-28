@@ -48,4 +48,25 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
     ok(`${ad}: sayfa hatası yok`,!errs.length,errs.join(' | '));await c.close()};
   await acilis('Açılış, seans açık',true);
   await acilis('Açılış, seans kapalı',false);
+  // 8163107610: pozisyon kaydı (pfsave) seans açıkken maliyetle alarm tetiklememeli; taze fiyat gelince tetiklemeli; seans kapalıyken eski kural.
+  const kayit=async(ad,acik)=>{
+    const c=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844}}),pg=await c.newPage(),errs=[];pg.on('pageerror',e=>errs.push(e.message));
+    await pg.route(u=>u.hostname!=='localhost',r=>r.abort());
+    await pg.addInitScript(()=>{localStorage.setItem('mkt','"abd"');localStorage.setItem('mod','"uzman"');localStorage.setItem('notif','true');
+      localStorage.setItem('pfal',JSON.stringify([{id:'a1',t:'XYZ',p:85,yon:'alt'}]))});
+    await pg.goto(`http://localhost:${PORT}/index.html`);await pg.waitForTimeout(1200);
+    await pg.evaluate(ac=>{const g=document.getElementById('gate');if(g)g.hidden=true;window.__bild=[];notify=(a,m)=>window.__bild.push(a+' '+m);mktPhase=()=>ac?'acik':'kapali';
+      for(const k in LIVE)delete LIVE[k];if(ALL['XYZ'])delete ALL['XYZ'];S=S||{built:'x',rows:[],macro:[],trades:{},takip:{},longterm:{members:[]}};pfEdit={};go('pfedit')},acik);
+    await pg.waitForTimeout(300);
+    await pg.fill('#f_t','XYZ');await pg.fill('#f_entry','80');await pg.fill('#f_qty','1');
+    await pg.evaluate(()=>document.getElementById('pfsave').click());await pg.waitForTimeout(500);
+    const o=await pg.evaluate(()=>{const once={kayit:PF().some(x=>x.t==='XYZ'),hit:!!(PFAL()[0]||{}).hit,bild:window.__bild.filter(x=>/85/.test(x)).length,fiyat:price('XYZ',80)};
+      qApply('XYZ',[80,90,Math.floor(Date.now()/1000)-60]);return {once,sonra:{hit:!!(PFAL()[0]||{}).hit,bild:window.__bild.filter(x=>/85/.test(x)).length}}});
+    ok(`${ad}: pozisyon kaydedildi`,o.once.kayit,JSON.stringify(o));
+    if(acik){ok(`${ad}: kayıtta maliyet 80 alarmı tetiklemez`,!o.once.hit&&!o.once.bild,JSON.stringify(o));
+      ok(`${ad}: taze fiyat gelince değerlendirilir ve tetikler`,o.sonra.hit&&o.sonra.bild>0,JSON.stringify(o))}
+    else ok(`${ad}: seans kapalıyken kayıtta eski kural (maliyetle değerlendirilir)`,o.once.hit&&o.once.bild>0,JSON.stringify(o));
+    ok(`${ad}: sayfa hatası yok`,!errs.length,errs.join(' | '));await c.close()};
+  await kayit('Kayıt, seans açık',true);
+  await kayit('Kayıt, seans kapalı',false);
   await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})();

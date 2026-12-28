@@ -1761,8 +1761,10 @@ function bindBld(){document.querySelectorAll('[data-bld]').forEach(b=>b.onclick=
 function pfStatus(x,p){const g=pfGuide(x,p);return[g.a,g.why,g.c]}
 // #19 (ChatGPT 8161549972): açılış kontrolü. Seans açıkken son kapanış (ALL[t].close) ya da eşikten eski LIVE fiyatı alarm/portföy kontrolüne girmez;
 // o sembol taze fiyat gelince tick() → pfCheck ile değerlendirilir. Seans kapalıyken eski kural (son fiyat) aynı.
-function acilisPf(){const ts=new Set([...PF().map(x=>x.t),...PFAL().map(a=>a.t)].filter(Boolean));ts.forEach(t=>{const L=LIVE[t];
-  if(mktPhase(t)==='acik'){if(L&&L.p&&L.ts&&Date.now()-L.ts<=qEsik(t))pfCheck(t,L.p)}else pfCheck(t,price(t))})}
+// pfKontrol(t,fb): tek kural (açılış + pozisyon kaydı, 8163107610): seans açıkken yalnız taze LIVE; maliyet/son kapanış kullanılmaz. Seans kapalıyken price(t,fb).
+function pfKontrol(t,fb){if(!t)return;const L=LIVE[t];
+  if(mktPhase(t)==='acik'){if(L&&L.p&&L.ts&&Date.now()-L.ts<=qEsik(t))pfCheck(t,L.p)}else pfCheck(t,price(t,fb))}
+function acilisPf(){new Set([...PF().map(x=>x.t),...PFAL().map(a=>a.t)].filter(Boolean)).forEach(t=>pfKontrol(t))}
 function pfCheck(t,p){if(!p)return;const L=PF();let ch=false;
   // Seviye takibi: 1. ve 2. hedef bir kez görülünce kalıcıdır (yarısı satıldı); stop ve alım noktaları %1,5 uzaklaşınca yeniden kurulur.
   L.filter(x=>x.t===t).forEach(x=>{x.hit=x.hit||{};pfLevels(x).forEach(([k,lab,lv,up])=>{const reached=up?p>=lv:p<=lv;
@@ -1842,7 +1844,7 @@ function bindPF(){bindBld();const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f
   on('pfsave',async()=>{const d=pfRead();if(!d.t)return toast('Hisse gir');if(d.entry==null)return toast('Giriş fiyatı gir');
     const L=PF(),i=L.findIndex(p=>p.id===d.id),h1=d.hit&&d.hit.t1;d.hit=h1&&d.t1===(L[i]||{}).t1?{t1:h1}:{};if(d.stop0==null||!d.id)d.stop0=d.stop;if(!d.id){d.id=Date.now().toString(36);L.push(d)}else L[i]=d;store.set('pf',L);pfEdit=null;
     if('Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
-    toast('Kaydedildi · bildirimler açık');go('port');pfCheck(d.t,price(d.t,d.entry));syncPF(true)});
+    toast('Kaydedildi · bildirimler açık');go('port');pfKontrol(d.t,d.entry);syncPF(true)});
   on('pfdel',()=>{if(!pfEdit?.id)return;store.set('pf',PF().filter(p=>p.id!==pfEdit.id));pfEdit=null;toast('Silindi');go('port');syncPF(true)});
   on('pfstock',()=>{const t=pfEdit.t;openStock(t,S.longterm.members.find(m=>m.t===t))});
   const nf=$('#ntfy');if(nf)nf.onchange=()=>{store.set('ntfy',nf.value.trim());syncPF(true)};
