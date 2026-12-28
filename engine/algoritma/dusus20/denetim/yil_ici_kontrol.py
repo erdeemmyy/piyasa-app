@@ -58,17 +58,20 @@ for j in range(20):
         sat[k].append([brut[-1], net[-1], 100 * agr[1:-1].mean(), 100 * w.mean(), top, ic, ara])
     for k2 in ("rv", "rv@vix"):
         a = A[k2][0] - A["vix"][0]; nn = A["vix"][1]; Nt = nn.sum()
-        fark.append((k2, 25200 * a.sum() / Nt, 25200 * ((a.sum() - a) / (Nt - nn)).min(), int((a > 0).sum()), 100 * a))
+        tek = 25200 * (a.sum() - a) / (Nt - nn)                                         # her yıl teker teker çıkınca
+        fark.append((k2, 25200 * a.sum() / Nt, tek.min(), int((a > 0).sum()), 100 * a, tek, int(yy[tek.argmin()])))
 x = {k: np.array(v) for k, v in sat.items()}
 print("20 başlangıç medyanı: brüt son $ / net son $ / ort. brüt ağırlık % / ort. hedef % / toplam / yıl içi / yıllar arası (puan/yıl)")
 for k, v in x.items():
     m = np.median(v, axis=0); print(f"   {k:7s} {m[0]:9.3f} / {m[1]:9.3f} / {m[2]:7.3f} / {m[3]:7.3f} / {m[4]:+8.4f} / {m[5]:+8.4f} / {m[6]:+8.4f}")
 for k2 in ("rv", "rv@vix"):
-    f = [z for z in fark if z[0] == k2]; ic = np.array([z[1] for z in f]); en = np.array([z[2] for z in f]); art = np.array([z[3] for z in f])
+    f = [z for z in fark if z[0] == k2]; ic = np.array([z[1] for z in f]); en = np.array([z[2] for z in f]); tum = np.concatenate([z[5] for z in f]); hy = [z[6] for z in f]; art = np.array([z[3] for z in f])
     yk = np.median(np.array([z[4] for z in f]), axis=0)
     d = x[k2] - x["vix"]; ok = (d[:, 0] > 0) & (d[:, 1] > 0) & (en > 0)
     print(f"\n{k2} − vix: yıl içi fark medyan {np.median(ic):+.4f} puan; en etkili yıl çıkınca medyan {np.median(en):+.4f} (aralık {en.min():+.4f} … {en.max():+.4f}); "
           f"artı yıl {np.median(art):g}/10")
+    print(f"   en küçük farklar (başlangıç başına 1, 20 sonuç) aralığı {en.min():+.4f} … {en.max():+.4f}; yılların teker teker çıktığı tüm {len(tum)} sonucun aralığı "
+          f"{tum.min():+.4f} … {tum.max():+.4f}; en küçük farkı veren çıkarılan yıl: {dict(sorted({y: hy.count(y) for y in set(hy)}.items()))}")
     print(f"   yıl katkıları (Σ, %, medyan) 2016-25: {', '.join(f'{v:+.3f}' for v in yk)}")
     print(f"   brüt fark medyan {np.median(d[:, 0]):+.3f} $, net fark {np.median(d[:, 1]):+.3f} $, kaçınılan masraf {np.median(d[:, 1] - d[:, 0]):+.3f} $; "
           f"ölçüt (yıl çıkınca > 0 VE brüt > 0 VE net > 0): {int(ok.sum())}/20")
