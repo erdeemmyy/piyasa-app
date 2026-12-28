@@ -46,7 +46,7 @@ def yol(k,dd,n,tk,h1sat,acilis=False):
         if not iz and hh>=t2:
             if h1 is None and h1sat: h1=(ix[i],t1)
             if c>E20[i]: iz=True; st=max(st,t1); son=max(son,i+1+n)
-            else: return f(t2,i,'gun')
+            else: return f(c,i,'kapanis')   # devam kararı kapanışa bakıyor → satış o kapanışta (issue #28, Sınama 57 B1; canlı takip._h2_cikis ile aynı)
         elif h1 is None and h1sat and hh>=t1: h1=(ix[i],t1)
         if iz: st=max(st,c-2*A[i])
         i+=1

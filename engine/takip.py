@@ -96,6 +96,12 @@ def _devam(k,df,CUT,i,c,g,t1,st):
     except Exception as e:
         print('devam hatası',type(e).__name__,e); return None
 
+def _h2_cikis(devam_karari, kapanis, t2):
+    """2. hedefte kapanan kaydın çıkış fiyatı. Devam kararı günün kapanışına (EMA20) bakıyorsa satış ancak o kapanışta yapılabilir: çıkış kapanış.
+    Devam kararı yoksa (eski kayıt, short) hedefe dokunulduğu anda satılır: çıkış 2. hedef. (ChatGPT issue #28 yorum 8150009604, Sınama 57 B1;
+    28 Ara 2026 erdem "Hatayı düzelt". Kilitli/kapanmış eski kayıtlar değişmez.)"""
+    return float(kapanis) if devam_karari else float(t2)
+
 def degerlendir(k, df, CUT):
     """k kaydını df (günlük OHLC) ile baştan değerlendirir; kaydı yerinde günceller."""
     L=k['side']=='LONG'; e,st,t1,t2=k['entry'],k['stop'],k['t1'],k['t2']; risk=abs(e-st) or 1e-9
@@ -121,9 +127,10 @@ def degerlendir(k, df, CUT):
             if stopta: durum='h1stop' if h1 else 'stop'; cikis=float(min(o,st) if L else max(o,st)) if TEK else float(st); ct=d; break   # stop boşlukla geçildiyse açılıştan
             if (h>=t2) if L else (l<=t2):
                 h1=True
-                dv=_devam(k,df,CUT,i,float(c),g,t1,st) if (DEVAM and L and TEK and k.get('acildi','')>=DEVAM_T) else None
+                dk=DEVAM and L and TEK and k.get('acildi','')>=DEVAM_T
+                dv=_devam(k,df,CUT,i,float(c),g,t1,st) if dk else None
                 if dv: durum,cikis,ct,son=dv; break
-                durum='h2'; cikis=float(t2); ct=d; break
+                durum='h2'; cikis=_h2_cikis(dk,c,t2); ct=d; break
             if (h>=t1) if L else (l<=t1): h1=True; durum='h1'
         onceki=float(c)
     suredoldu=CUT>k['bitis'] and durum not in ('devam',)
@@ -140,9 +147,10 @@ def degerlendir(k, df, CUT):
                 if (l<=g) if L else (h>=g): durum='h1stop' if h1 else 'stop'; cikis=float(min(o,g) if L else max(o,g)) if TEK else float(g); ct=d; k['basabas']=True; break
                 if (h>=t2) if L else (l<=t2):
                     h1=True
-                    dv=_devam(k,df,CUT,i,float(c),g,t1,g) if (DEVAM and L and TEK and k.get('acildi','')>=DEVAM_T) else None   # uzatmada da hedefte ivme sürüyorsa devam (sınamayla aynı)
+                    dk=DEVAM and L and TEK and k.get('acildi','')>=DEVAM_T
+                    dv=_devam(k,df,CUT,i,float(c),g,t1,g) if dk else None   # uzatmada da hedefte ivme sürüyorsa devam (sınamayla aynı)
                     if dv: durum,cikis,ct,son=dv; break
-                    durum='h2'; cikis=float(t2); ct=d; break
+                    durum='h2'; cikis=_h2_cikis(dk,c,t2); ct=d; break
                 if not h1 and ((h>=t1) if L else (l<=t1)): h1=True; durum='h1'
             else:
                 if CUT>k['bitis2']: cikis=son; ct=k['bitis2']; durum='sure'

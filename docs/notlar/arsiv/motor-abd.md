@@ -173,3 +173,5 @@ Betik: `engine/sinama_abd/uzatma_sinama.py` (kisa_sinama yeniden oynatması, sü
 - 18 Ara (erdem: TrendSpider görselleri, "her gece tarasın, ayrı liste"): `engine/ts_formasyon.py` (yeni, Motor ABD) düşen/yükselen kama, daralan/yükselen/alçalan üçgen, günlük bayrak, fincan–kulp/çanak, ters OBO, doldurulmamış boşluk, yükselen uzun ortalamaya (50g üssel, 200g, 100 hafta üssel) temas. Sade çizim: iki düz çizgi + kırılım dairesi, TOBO'da üç küçük yay, fincan tek yay + iki kısa kulp çizgisi, boşluk kutusu. SINANMAMIŞ BİLGİ: al-sat kurallarına girmez. Sınama `sinama_abd/ts_sinama.py` → `sonuc_ts.json` (1990-2026, 20 g getiri, rastgele güne fark, on yıllar).
 
 - Liste kuralları `engine/abd_liste.py`'de (`elendi`, `short_acik`, `TRADE_TEST`); `app_build.py` yalnız içe aktarır.
+
+- Yayında: orta/zayıf bant ve 1s/4s "tetik bekliyor" elemesi; fırsat rejiminde short yok; kart: günlük −0,002R, haftalık +0,074R, aylık +0,204R.

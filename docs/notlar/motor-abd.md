@@ -6,7 +6,6 @@ Sınamalar Actions "Sinama ABD" iş akışında çalışır (yalnız `kol/motor-
 
 - 25 Ara sektör (Tasarım isteği, 265 · Diğer Sonda): `wl_list.SECTOR_EK` + `sektor(t)` gösterim etiketi (78 boşun 70'i). **Direktör dosyası `app_build.py`: 3 satır** (`row`, `det`, `s_` sector = `r['sector'] or _sektor(t)`). `R['sector']` aynı kaldı → longterm/abd_liste sektör sınırı değişmez (`abd_liste._sk_eski` eski anahtar). takip: ABD kaydında boş sector bir kez doldurulur.
 ## Durum (2026-12-14)
-- Yayında: orta/zayıf bant ve 1s/4s "tetik bekliyor" elemesi; fırsat rejiminde short yok; kart: günlük −0,002R, haftalık +0,074R, aylık +0,204R.
 - Temel skor v2 (`temel2.py`, fs2 = ucuzluk EV/Satış + büyüme): uzun vade listesi ve puan bunu kullanır; eski fscore getiriyi sıralamadı.
 - Uzun vade (`longterm.py`): fs2 ≥ 70 ekle, < 40 çıkar, rotasyon (haftada ≤ 3); alım kademesi şartı yalnız SPY 200 günlük altındayken.
 - Tutma süresi tek tanım `tutma.py` (3/10/40 işlem günü); takip süre sonunda kârdaysa stop girişe, bir süre daha (`takip.UZAT`).
@@ -58,3 +57,5 @@ Sınamalar Actions "Sinama ABD" iş akışında çalışır (yalnız `kol/motor-
 
 - 24 Ara 06:45 UTC SPY rejim metni (GM isteği; yayın erdem onayına bağlı, Koordinatör'e verilmedi): `swing_kural.degerlendir` ABD 'Piyasa rejimi' satırı artık `abd_liste.spy_alti_durum`'dan (normal/acik/kapali/eski) yazılıyor; yön modeli (SPY AYI) yalnız bilgi. Önce mod='ayi' (yön AYI) SPY>200 iken satırı 0 ve 'AL bekliyor' gösteriyordu; liste davranışı zaten doğruydu. BIST satırı, `rejim()`/beta aralığı değişmedi. EN çiftleri Tasarım'a yazıldı.
 - 25 Ara erdem "Olur": yeni kural eklenmeden önce mevcut ölçütlere ek üç şart, her sınamada geçti/kaldı yazılır: (1) maliyet 2 katında da kazandırır, (2) 45 günlük dönemlerin ≥%70'i artı, (3) listeler birbirinin kopyası gibi hareket etmez. Canlı kural değişmedi.
+
+- 28 Ara #28 T2 kaydı (erdem "Hatayı düzelt"): `takip._h2_cikis`: devam kararı kapanışa bakan kayıtta (ABD LONG, acildi ≥ DEVAM_T) 2. hedefte kapanış fiyatı = o günün kapanışı (eskiden gün içi T2); kilitli eski kayıtlar değişmez. `portfoy_mtm.yol` aynı (B1). Sınama 57 (`t2_karar.py`): etki ≈0. Test `engine/test_t2_karar.py`. ChatGPT denetimi + erdem onayı sonrası Koordinatör.

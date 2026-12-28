@@ -1,6 +1,7 @@
 """Sınama 57: 2. hedefe (T2) dokunulan gün "devam" kararının zamanlaması (ChatGPT issue #28 yorum 8150009604; denetim kolu isteği, 28 Ara).
 Yalnız ölçüm; kural değişikliği erdem'in kararı. Taban = canlıyla eşlenmiş kural (esle_aday, U0, 3 başlangıç günü), yalnız T2 anı değişir.
 
+28 Ara sonrası portfoy_mtm.yol = B1 (erdem "Hatayı düzelt"); aşağıdaki "mevcut" düzeltme ÖNCESİ koddur ve sonuc_t2_karar_U0.json o kodla üretildi.
 Mevcut (portfoy_mtm.yol, canlı takip._devam ile aynı): gün içinde yüksek ≥ T2 olunca AYNI GÜNÜN kapanışına bakılır; kapanış > EMA20 ise pozisyon
 tutulur (stop = max(stop, H1), sonra kapanış − 2 ATR izleyen stop, bir tutma süresi daha), değilse T2 fiyatından GÜN İÇİNDE satılmış sayılır.
 Sorun: satış T2'de gün içinde olur ama karar o anda bilinmeyen kapanışa dayanır → iyimser.
