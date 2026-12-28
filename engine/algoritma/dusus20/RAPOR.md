@@ -353,8 +353,14 @@ Kural: ilk alarm hedefleri (1 / 0,5) 2013'ten kesintisiz (sıcak) hesaplanır; Z
 - Hiza duyarlılığı: ortalama karar gününü de içerirse 1.579,41 / −%31,52; sonuç aynı.
 - Sonuç: GEÇMEDİ. Aynı ortalama ağırlığı yavaşça taşımak RV'nin düşüş korumasının büyük kısmını kaybettiriyor (−%31,45 vs −%19,39), ama yavaş aday düşüşte al-tuttan hâlâ 20/20 daha hafif (−%31,45 vs −%33,72). Üçüncü taraf betiğine göre VIX'e karşı net bakiyede 20/20 önde, düşüş ve Sharpe0'da 0/20. Bu testte 252 seanslık ortalama ile 63 seanslık dengeleme birlikte değiştiği için günlük tepkinin zorunlu olup olmadığı buradan ayrıştırılamaz.
 
+### Zirve → dip → eski zirve döngüleri (risk21aj tekrarı, denetim/dongu_kontrol.py → sonuc/dongu.txt)
+SONRADAN SEÇİLMİŞ TARİH, TANI: döngüler sonuç bilinerek seçildi, kurala bilgi girmez. Döngü: ardışık iki tüm zaman kapanış zirvesi arasında en düşük kapanış zirvenin ≤ %90'ı. 2016-25'te beş tamamlanmış döngü: 2018-01-26 → 02-08 → 08-06 (−%10,10); 2018-09-20 → 12-24 → 2019-04-12 (−%19,35); 2020-02-19 → 03-23 → 08-10 (−%33,72); 2022-01-03 → 10-12 → 2023-12-13 (−%24,50); 2025-02-19 → 04-08 → 06-26 (−%18,76). Üçüncü taraf betiği ve bizim kod aynı sayıları verdi.
+- RV − al-tut (eşli medyan, puan; dipte / toparlanmada / tam döngüde): 2018-01 +3,99 / −3,61 / +1,06; 2018-09 +6,40 / −9,27 / −0,11; 2020 +14,32 / −24,42 / +1,97; 2022 +7,51 / −5,78 / +5,28; 2025 +5,97 / −10,89 / −2,12.
+- 2020 çıkınca: RV dipte 4/4, tam döngüde 2/4 önde; çoğunluk ölçütü GEÇMEDİ. VIX de 4/4 ve 2/4.
+- Yorum: kural her büyük düşüşte kaybı azaltıyor, ama toparlanmanın bir kısmını kaçırıyor; tam döngü kazancı döngüye bağlı (2025'te dipte +5,97, tam döngüde −2,12).
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 41 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ai (34 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 41 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 42 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21aj (35 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 42 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
