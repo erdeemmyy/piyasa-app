@@ -1,0 +1,22 @@
+ABD      ana (ön kayıt)  olay 10  getiri artı  8  ort +2.996  tüm günler 2.445  fark +0.551  fark artı  5
+ABD      tam pencere     olay  9  getiri artı  7  ort +3.092  tüm günler 2.445  fark +0.647  fark artı  5
+         penceresi eksik olaylar: ['1973-04-27']
+         1973-04-27  getiri +2.1314  fark -0.3137  tam pencere HAYIR
+         1977-11-03  getiri -2.2712  fark -4.7164  tam pencere evet
+         1978-10-31  getiri +3.2112  fark +0.7660  tam pencere evet
+         1979-10-19  getiri +10.7239  fark +8.2787  tam pencere evet
+         1980-03-06  getiri +5.8934  fark +3.4482  tam pencere evet
+         1981-09-04  getiri +6.1112  fark +3.6660  tam pencere evet
+         1982-01-13  getiri +0.7011  fark -1.7441  tam pencere evet
+         1984-02-09  getiri +1.4012  fark -1.0440  tam pencere evet
+         1987-10-19  getiri +2.4490  fark +0.0039  tam pencere evet
+         1990-08-21  getiri -0.3917  fark -2.8369  tam pencere evet
+Avrupa   ana (ön kayıt)  olay 15  getiri artı 10  ort +1.907  tüm günler 1.019  fark +0.888  fark artı 10
+Avrupa   tam pencere     olay 15  getiri artı 10  ort +1.907  tüm günler 1.019  fark +0.888  fark artı 10
+Japonya  ana (ön kayıt)  olay 18  getiri artı 12  ort +4.164  tüm günler 2.132  fark +2.032  fark artı  9
+Japonya  tam pencere     olay 17  getiri artı 12  ort +4.541  tüm günler 2.132  fark +2.409  fark artı  9
+         penceresi eksik olaylar: ['2001-01-19']
+BIST     ana (ön kayıt)  olay 15  getiri artı  8  ort -0.524  tüm günler 1.349  fark -1.873  fark artı  8
+BIST     tam pencere     olay 15  getiri artı  8  ort -0.524  tüm günler 1.349  fark -1.873  fark artı  8
+HAVUZ ana (ön kayıt)  olay 31  fark artı (yuvarlanmamış) 20  fark = 0 0  ort fark +2.515  en küçük |fark| 0.0039
+HAVUZ tam pencere     olay 30  fark artı (yuvarlanmamış) 20  fark = 0 0  ort fark +2.609  en küçük |fark| 0.0039
