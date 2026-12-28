@@ -18,11 +18,14 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 import portfoy_mtm as PM
 
 _YOL0 = PM.yol
+SECENEK = ('mevcut', 'A1', 'A2', 'B1', 'B2')
 
 
 def yol_v(sec):
-    """sec ∈ mevcut / A1 / A2 / B1 / B2 → portfoy_mtm.yol ile aynı imzalı fonksiyon (yalnız T2 anı farklı)."""
-    if sec == 'mevcut': return _YOL0
+    """sec ∈ mevcut / A1 / A2 / B1 / B2 → portfoy_mtm.yol ile aynı imzalı fonksiyon (yalnız T2 anı farklı).
+    'mevcut' = 28 Ara düzeltmesi ÖNCESİ portfoy_mtm.yol, burada dondurulmuş kopya (kapanış ≤ EMA20 → T2'den gün içi satış; ChatGPT yorum 8153277028).
+    Düzeltilmiş portfoy_mtm.yol = B1."""
+    if sec not in SECENEK: raise ValueError(sec)
 
     def yol(k, dd, n, tk, h1sat, acilis=False):
         g = k['ref']; st = k['stop']; t1 = g + tk * (k['t1'] - g); t2 = g + tk * (k['t2'] - g)
@@ -48,8 +51,9 @@ def yol_v(sec):
                 if sec == 'A2':
                     if i >= 1 and C[i - 1] > E20[i - 1]: iz = True; st = max(st, t1); son = max(son, i + 1 + n)
                     else: return f(t2, i, 'gun')
-                else:                                                            # B1 / B2: karar kapanışta
+                else:                                                            # mevcut / B1 / B2: karar kapanışta
                     if c > E20[i]: iz = True; st = max(st, t1); son = max(son, i + 1 + n)
+                    elif sec == 'mevcut': return f(t2, i, 'gun')                 # eski kod: kapanışa bakıp gün içi T2 fiyatı
                     elif sec == 'B1': return f(c, i, 'kapanis')
                     else:
                         if i + 1 >= len(C): return f(c, i, 'kapanis', True)
@@ -64,9 +68,6 @@ def yol_v(sec):
                 return f(cb, i - 1, 'kapanis')
         return f(C[-1], len(C) - 1, 'kapanis', True)
     return yol
-
-
-SECENEK = ('mevcut', 'A1', 'A2', 'B1', 'B2')
 
 
 def _r(p):

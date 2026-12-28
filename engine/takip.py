@@ -73,10 +73,13 @@ def _ust50(r,df,side):
         s50=float(df.Close.iloc[-50:].mean()); c=float(df.Close.iloc[-1]); return bool(c>=s50) if side=='LONG' else bool(c<=s50)
     except Exception: return False
 
+DEVAM_HATA='devam_hata'   # _devam hesap hatası işareti (kayıt kapanmaz)
+
 def _devam(k,df,CUT,i,c,g,t1,st):
     """2. hedef görüldü ve günün kapanışı 20 günlük üssel ortalamanın üstünde (ivme sürüyor): kapatılmaz. Stop 1. hedefe çekilir, sonra izleyen stop
     (kapanış − 2 ATR); bir tutma süresi daha (tutma.py). sinama_abd/kirilim_sinama.py V1, 15 Ara 2026: kısa vade +0,101 → +0,114R, aylık +0,182 → +0,216R.
-    Döner: (durum, çıkış, çıkış günü, son kapanış) ya da None (ivme yok → H2'de kapat)."""
+    Döner: (durum, çıkış, çıkış günü, son kapanış), None (ivme yok → H2'de kapat) ya da DEVAM_HATA (hesap yapılamadı: kayıt KAPATILMAZ,
+    açık kalır, k['devam_hata'] işaretlenir; sonraki gece baştan yeniden değerlendirilir; ChatGPT issue #28 yorum 8153277028)."""
     try:
         import trade_engine as TE
         x=TE.ind(df[df.index<CUT]); j=x.index.get_loc(i)
@@ -94,7 +97,8 @@ def _devam(k,df,CUT,i,c,g,t1,st):
         if CUT>bit: return 'h2',son,bit,son
         return 'devam',None,ct,son
     except Exception as e:
-        print('devam hatası',type(e).__name__,e); return None
+        k['devam_hata']=f'{str(i.date())}: {type(e).__name__}'
+        print('UYARI devam hesabı yapılamadı, kayıt açık bırakıldı',k.get('w'),k.get('t'),str(i.date()),type(e).__name__); return DEVAM_HATA
 
 def _h2_cikis(devam_karari, kapanis, t2):
     """2. hedefte kapanan kaydın çıkış fiyatı. Devam kararı günün kapanışına (EMA20) bakıyorsa satış ancak o kapanışta yapılabilir: çıkış kapanış.
@@ -107,7 +111,7 @@ def degerlendir(k, df, CUT):
     L=k['side']=='LONG'; e,st,t1,t2=k['entry'],k['stop'],k['t1'],k['t2']; risk=abs(e-st) or 1e-9
     yon=lambda x:(x-g)/risk if L else (g-x)/risk
     b=df[(df.index>k['sinyal'])&(df.index<CUT)&(df.index<=k['bitis'])]
-    g=None; gt=None; h1=False; durum='bekliyor'; cikis=None; ct=None; onceki=k['ref']; son=k['ref']
+    g=None; gt=None; h1=False; durum='bekliyor'; cikis=None; ct=None; onceki=k['ref']; son=k['ref']; hata=False; k.pop('devam_hata',None)
     hemen=k['w'] in HEMEN and k.get('acildi','')>=HEMEN_T and (k['w']!='haftalik' or k.get('kv')); bekle=k.get('tip')=='Tetik bekliyor'
     if hemen and not bekle: g=float(e); gt=k['sinyal']; durum='acik'          # kırılım/geri çekilme: sinyal mumunun kapanışında AL
     for i,(o,h,l,c) in zip(b.index,zip(b.Open.values,b.High.values,b.Low.values,b.Close.values)):
@@ -129,11 +133,12 @@ def degerlendir(k, df, CUT):
                 h1=True
                 dk=DEVAM and L and TEK and k.get('acildi','')>=DEVAM_T
                 dv=_devam(k,df,CUT,i,float(c),g,t1,st) if dk else None
+                if dv==DEVAM_HATA: durum='h1'; hata=True; break          # hesap hatası kararmış gibi kayda geçmesin: açık kalır
                 if dv: durum,cikis,ct,son=dv; break
                 durum='h2'; cikis=_h2_cikis(dk,c,t2); ct=d; break
             if (h>=t1) if L else (l<=t1): h1=True; durum='h1'
         onceki=float(c)
-    suredoldu=CUT>k['bitis'] and durum not in ('devam',)
+    suredoldu=CUT>k['bitis'] and durum not in ('devam',) and not hata
     if durum in ('bekliyor',) and suredoldu: durum='tetiklenmedi'
     if durum in ('acik','h1') and suredoldu:
         kar=(son>g) if L else (son<g)
@@ -149,6 +154,7 @@ def degerlendir(k, df, CUT):
                     h1=True
                     dk=DEVAM and L and TEK and k.get('acildi','')>=DEVAM_T
                     dv=_devam(k,df,CUT,i,float(c),g,t1,g) if dk else None   # uzatmada da hedefte ivme sürüyorsa devam (sınamayla aynı)
+                    if dv==DEVAM_HATA: h1=True; durum='h1'; break        # hesap hatası: açık kalır (süre sonu kapanışı da yapılmaz)
                     if dv: durum,cikis,ct,son=dv; break
                     durum='h2'; cikis=_h2_cikis(dk,c,t2); ct=d; break
                 if not h1 and ((h>=t1) if L else (l<=t1)): h1=True; durum='h1'

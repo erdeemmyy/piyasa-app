@@ -25,10 +25,16 @@ def _cikis(sec, kapanis):
 
 
 @pytest.mark.parametrize('kapanis,beklenen', [(99.0, (99.0, 'kapanis')), (101.0, (103.0, 'acilis'))])
-def test_mevcut_kapanista_karar(kapanis, beklenen):
+def test_portfoy_mtm_duzeltilmis_B1(kapanis, beklenen):
     r = PM.yol(K, _veri(kapanis), 10, 1.0, False)
     assert (r[5], r[6]) == beklenen
-    assert T2K.yol_v('mevcut') is PM.yol or T2K.yol_v('mevcut') is T2K._YOL0
+
+
+@pytest.mark.parametrize('kapanis,beklenen', [(99.0, (110.0, 'gun')), (101.0, (103.0, 'acilis'))])
+def test_eski_taban_dondurulmus(kapanis, beklenen):
+    # Sınama 57'deki "mevcut" = düzeltme öncesi kod: kapanış 99 → 110'dan gün içi (o anda bilinmeyen kapanışa dayanıyordu)
+    assert _cikis('mevcut', kapanis)[:2] == beklenen
+    assert T2K.yol_v('mevcut') is not PM.yol
 
 
 @pytest.mark.parametrize('kapanis', [99.0, 101.0])
@@ -67,7 +73,7 @@ def _takip_df(kapanis):
     o = [100.0] * 45; h = [100.5] * 45; l = [99.5] * 45; c = [100.0] * 45
     o[41], h[41], l[41], c[41] = 100.0, 111.0, 98.0, kapanis      # T2 günü
     o[42], h[42], l[42], c[42] = 103.0, 104.0, 102.0, 103.5
-    return pd.DataFrame({'Open': o, 'High': h, 'Low': l, 'Close': c}, index=ix), ix
+    return pd.DataFrame({'Open': o, 'High': h, 'Low': l, 'Close': c, 'Volume': [1e6] * 45}, index=ix), ix
 
 
 def _kayit(ix, acildi):
@@ -75,12 +81,31 @@ def _kayit(ix, acildi):
                 bitis=str(ix[44].date()), acildi=acildi, tip='Kırılım', kv=True, n=10)
 
 
-@pytest.mark.parametrize('acildi,beklenen', [('2026-12-20', 99.0), ('2026-12-01', 110.0)])
-def test_takip_h2_cikis(acildi, beklenen):
-    df, ix = _takip_df(99.0)
+@pytest.mark.parametrize('acildi,kapanis,beklenen,gun', [('2026-12-20', 99.0, 99.0, 41), ('2026-12-01', 99.0, 110.0, 41),
+                                                          ('2026-12-20', 101.0, 103.0, 42), ('2026-12-01', 101.0, 110.0, 41)])
+def test_takip_h2_cikis(acildi, kapanis, beklenen, gun):
+    # 101: kapanış EMA20 üstü → devam, stop 1. hedefe (105) → ertesi açılış 103 stopun altında → açılıştan çıkış (eski kayıt: devam yok, T2)
+    df, ix = _takip_df(kapanis)
     k = _kayit(ix, acildi)
     TK.degerlendir(k, df, '2026-12-31')
-    assert k['durum'] == 'h2' and k['cikis'] == beklenen and k['cikis_t'] == str(ix[41].date())
+    assert 'devam_hata' not in k
+    assert k['durum'] == 'h2' and k['cikis'] == beklenen and k['cikis_t'] == str(ix[gun].date())
+
+
+def test_takip_devam_hatasi_kaydi_kapatmaz(monkeypatch, capsys):
+    import trade_engine as TE
+
+    def bozuk(df): raise ValueError('deneme')
+    monkeypatch.setattr(TE, 'ind', bozuk)
+    df, ix = _takip_df(99.0)
+    k = _kayit(ix, '2026-12-20')
+    TK.degerlendir(k, df, '2026-12-31')
+    assert k['durum'] not in TK.BITTI and k['cikis'] is None and k['R'] is None
+    assert k['devam_hata'].startswith(str(ix[41].date()))
+    assert 'UYARI' in capsys.readouterr().out
+    monkeypatch.undo()
+    TK.degerlendir(k, df, '2026-12-31')               # sonraki gece hesap yapılabiliyorsa normal kapanır, işaret silinir
+    assert k['durum'] == 'h2' and k['cikis'] == 99.0 and 'devam_hata' not in k
 
 
 def test_h2_cikis_yardimci():
