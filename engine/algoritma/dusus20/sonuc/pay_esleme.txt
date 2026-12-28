@@ -1,0 +1,11 @@
+2016-25: derinlik > 0 gün 1897; baskın 872, yaygın 1025; VIX aralığı 9.14…82.69
+
+eşleme (yaygın − baskın: sonraki 20 seansta %5 ihlali)
+   üçüncü taraf tanımı: çift 292, ihlal baskın 25 / yaygın 47, fark +7.53 puan | yıl çıkınca +5.24 … +9.02 | yıl yıl (yaygın − baskın) {2016: 1, 2017: 0, 2018: 2, 2019: 1, 2020: -1, 2021: 0, 2022: 5, 2023: 8, 2024: -1, 2025: 7} | ort. derinlik farkı 7.80 bp, VIX farkı 0.291, süre farkı 7.52
+      └ ufku örtüşmeyen alt örnek: çift 29, ihlal baskın 3 / yaygın 4, fark +3.45 puan | yıl çıkınca +0.00 … +7.41 | yıl yıl (yaygın − baskın) {2016: 0, 2017: 0, 2018: 1, 2019: 1, 2020: -1, 2021: 0, 2022: -1, 2023: 0, 2024: 0, 2025: 1} | ort. derinlik farkı 3.44 bp, VIX farkı 0.157, süre farkı 9.52
+   süre eşit: çift 42, ihlal baskın 1 / yaygın 5, fark +9.52 puan | yıl çıkınca +7.32 … +12.50 | yıl yıl (yaygın − baskın) {2016: 0, 2017: 0, 2018: 1, 2019: 0, 2020: 0, 2021: 1, 2023: 1, 2024: 1, 2025: 0} | ort. derinlik farkı 12.42 bp, VIX farkı 0.458, süre farkı 0.00
+      └ ufku örtüşmeyen alt örnek: çift 15, ihlal baskın 0 / yaygın 2, fark +13.33 puan | yıl çıkınca +7.14 … +16.67 | yıl yıl (yaygın − baskın) {2016: 0, 2017: 0, 2018: 1, 2019: 0, 2020: 0, 2021: 0, 2023: 1, 2024: 0, 2025: 0} | ort. derinlik farkı 10.15 bp, VIX farkı 0.367, süre farkı 0.00
+   süre farkı ≤ 2: çift 111, ihlal baskın 4 / yaygın 20, fark +14.41 puan | yıl çıkınca +11.65 … +16.84 | yıl yıl (yaygın − baskın) {2016: 0, 2017: 0, 2018: 2, 2019: 2, 2020: 1, 2021: 1, 2022: 2, 2023: 4, 2024: 2, 2025: 2} | ort. derinlik farkı 9.79 bp, VIX farkı 0.389, süre farkı 1.32
+      └ ufku örtüşmeyen alt örnek: çift 22, ihlal baskın 2 / yaygın 3, fark +4.55 puan | yıl çıkınca +0.00 … +10.53 | yıl yıl (yaygın − baskın) {2016: 0, 2017: 0, 2018: -1, 2019: 0, 2020: 0, 2021: 0, 2022: 1, 2023: 1, 2024: 0, 2025: 0} | ort. derinlik farkı 6.16 bp, VIX farkı 0.234, süre farkı 1.23
+
+model baz+pay: Brier/ECE10 0.1252107/0.0261408 (baz 0.1257377/0.0201456); günlük ölçüt hayır; ızgara 7/20; 500 $ 1348.535 / -17.430 (emir 61); ortak 0/20 → geçmedi
