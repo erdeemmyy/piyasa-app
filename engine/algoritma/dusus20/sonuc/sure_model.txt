@@ -1,0 +1,25 @@
+olasılık 2016-25: Brier / ECE10
+   vix       0.1264059 / 0.0263912
+   rv        0.1264723 / 0.0384206
+   baz       0.1257377 / 0.0201456
+   baz+pay   0.1252107 / 0.0261408
+   süre      0.1259912 / 0.0245305
+   süre+pay  0.1254690 / 0.0279616
+   süre+pay, süreden düşük Brier: 8/10 yıl (2016, 2022 hariç)
+
+500 $ (20 başlangıç medyanı): son $ / düşüş % / emir / ücret $ / yarım gün %
+   vix        1292.155 /  -20.842 /  67 /  127.725 / 39.021
+   rv         1862.370 /  -19.393 /  33 /   69.380 / 27.173
+   baz        1385.215 /  -17.200 /  69 /  132.960 / 40.359
+   baz+pay    1348.535 /  -17.430 /  61 /  116.910 / 37.428
+   süre       1419.105 /  -17.193 /  61 /  118.640 / 40.613
+   süre+pay   1358.790 /  -17.575 /  57 /  110.185 / 38.239
+
+ölçütler
+   süre      günlük hayır | ızgara 2/20 | 500 $ son/düşüş: vix 20/20, rv 0/20, baz 19/20 | ortak 0/20 → geçmedi
+   süre+pay  günlük hayır | ızgara 6/20 | 500 $ son/düşüş: vix 20/20, rv 0/20, baz 0/0, süre 0/0 | ortak 0/20 → geçmedi
+
+bakiye farkı ayrıştırması (aynı ağırlık yolları; brüt = ücretsiz defter; ücret payı = net − brüt), 20 başlangıç
+   süre − baz: net medyan  +32.480 $ (artı 19/20) | brüt (ücretsiz)   -1.515 $ (artı 0/20) | ücret payı  +33.985 $ (aralık +27.40 … +40.36) | emir farkı -8, ödenen ücret farkı -14.380 $
+   süre+pay − baz: net medyan  -25.450 $ (artı 0/20) | brüt (ücretsiz)  -80.510 $ (artı 0/20) | ücret payı  +55.035 $ (aralık +48.73 … +61.46) | emir farkı -12, ödenen ücret farkı -22.805 $
+   süre+pay − süre: net medyan  -57.700 $ (artı 0/20) | brüt (ücretsiz)  -78.715 $ (artı 0/20) | ücret payı  +21.070 $ (aralık +20.89 … +23.14) | emir farkı -4, ödenen ücret farkı -8.440 $
