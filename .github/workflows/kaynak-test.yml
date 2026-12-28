@@ -16,18 +16,18 @@ jobs:
         with: {python-version: '3.12'}
       - run: git apply .github/kt/f19.patch && pip install -q -r engine/requirements.txt pytest
       - run: python -m pytest -q engine/test_fiyat.py
-      - name: gercek veri, iki tur (basarisizsa is kirmizi)
+      - name: yedek yol gercek veriyle (toplu uc kullanilmadan)
         run: |
-          cd engine
-          for tur in 1 2; do
-            FIYAT_ONCEKI=/tmp/onceki.json FIYAT_SURE=120 timeout 600 python fiyat.py /tmp/o > /tmp/log.txt 2>&1; grep -E "^(bist|kripto) fiyat" /tmp/log.txt | sed 's/^/ A tur'$tur' /'; cp /tmp/o/durum.json /tmp/onceki.json
-          done
-          python - <<'P'
-          import json,sys,fiyat
+          cd engine && python - <<'P'
+          import json,sys,time,fiyat
           hata=0
-          for f in ('qk.json','qb.json','q1.json','q2.json'):
-              d=json.load(open('/tmp/o/'+f)); q=d['q']; g=fiyat.gecersiz_say(q)
-              print(' A',f,'kayit',len(q),'gecersiz',g,'hata',d.get('hata'),'toplu uc',(d.get('tani') or d.get('gece') or {}).get('hata'),'yedek',(d.get('tani') or {}).get('yedek'))
-              if len(q)==0 or g: hata=1
-          print(' A SONUC','BASARISIZ' if hata else 'GECTI'); sys.exit(hata)
+          for kod in ('bist','kripto'):
+              L=json.load(open(kod+'_syms.json')) if __import__('os').path.exists(kod+'_syms.json') else None
+              if L is None:
+                  import pazar; L=list(pazar.PAZAR[kod]['evren'])+[pazar.PAZAR[kod]['endeks']]
+              Q={}; t=time.time(); n=fiyat.tekli(L,Q,time.time()+240); g=fiyat.gecersiz_say(Q)
+              print(' A yedek',kod,n,'/',len(L),'gecersiz',g,'onceki kapanis olan',sum(1 for v in Q.values() if v[1]),round(time.time()-t),'sn')
+              if n<0.8*len(L) or g: hata=1
+          sys.exit(hata)
           P
+# 1798477087
