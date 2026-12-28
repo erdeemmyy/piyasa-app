@@ -4,7 +4,7 @@ toplamına oranı; bugün zirveyse 0,5. süre(t): zirveden bu yana seans (0 … 
 Eşleme (üçüncü taraf tanımı, GERİYE DÖNÜK TANI, işlemde kullanılmaz): baskın (pay > 0,5) ile yaygın (pay ≤ 0,5) günler, derinlik > 0;
 aynı yıl, derinlik farkı ≤ 25 bp, VIX farkı ≤ 1 puan, aralık ≥ 20 seans; maliyet = derinlik farkı/25 bp + VIX farkı, küçükten büyüğe açgözlü,
 gün tekrarı yok. Ek (istenen): (a) süre de eşit, (b) süre farkı ≤ 2; (c) ufku örtüşmeyen alt örnek: seçilen tüm günlerin [t, t+21]
-pencereleri birbirinden ayrık (maliyet sırasıyla açgözlü). Sonuç = sonraki %5 ihlali (ilk_alarm hedefi, t+2…t+21 vs t+1).
+pencereleri birbirinden ve çift içinde ayrık, yani sıralı tüm seçili günler arası ≥ 22 seans (maliyet sırasıyla açgözlü). Sonuç = sonraki %5 ihlali (ilk_alarm hedefi, t+2…t+21 vs t+1).
 Model kısmı: baz (log VIX + dd) + pay; eğitim / R eşik / ilk alarm / 500 $ dusus_ekli_kontrol ile aynı.
 Çalıştır: python3 -I pay_esleme_kontrol.py yahoo.csv > ../sonuc/pay_esleme.txt"""
 import os, io, sys, runpy, contextlib
@@ -50,8 +50,11 @@ def esle(sure_esik=None):
 def ayrik(cift):
     secili, gun = [], []
     for i, j in cift:                                  # cift maliyet sırasında
-        if all(abs(i - g) > 21 and abs(j - g) > 21 for g in gun):
+        if abs(i - j) > 21 and all(abs(i - g) > 21 and abs(j - g) > 21 for g in gun):   # çift içi de ≥ 22 seans
             secili.append((i, j)); gun += [i, j]
+    sira = np.sort(gun)
+    if len(sira) > 1 and np.diff(sira).min() <= 21:                                     # test: tüm seçili günler sıralı aralıkta ayrık
+        raise RuntimeError("örtüşen ufuk")
     return secili
 
 
