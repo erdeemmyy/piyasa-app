@@ -1,0 +1,36 @@
+
+== 2016 – 2025 (sıfırdan 500 $, 20 başlangıç) ==
+tam blok medyanı: ilk 16, kesintisiz yenileme 18 (artı 12); SPY blok getirisi medyanı ilk +1.199 %, yenileme +2.287 %
+            son $      DD %     Sharpe0  ağırlık %  emir  ücret $
+rv          1862.370  -19.393   1.0897   86.210    33   69.380
+ilk         2340.170  -22.199   1.0693   93.582    33   72.650
+al-tut      2101.285  -33.717   0.8960  100.000     2    5.605
+eş-yıllık   1913.870  -31.642   0.8926   93.945    10   17.390
+eş-tut      1998.665  -32.557   0.8929   96.552     2    5.440
+ilk − rv: son değer önde 20/20 (medyan +481.395 $), DD derin değil 0/20, Sharpe0 önde 0/20, üçü birlikte 0/20 → geçmedi
+ilk − eş-yıllık: son değer önde 20/20 (medyan +420.280 $), DD derin değil 20/20, Sharpe0 önde 20/20, üçü birlikte 20/20 (tanı)
+ilk − eş-tut: son değer önde 20/20 (medyan +336.525 $), DD derin değil 20/20, Sharpe0 önde 20/20, üçü birlikte 20/20 (tanı)
+
+== 2016 – 2020 (sıfırdan 500 $, 20 başlangıç) ==
+tam blok medyanı: ilk 7, kesintisiz yenileme 9 (artı 6); SPY blok getirisi medyanı ilk +1.313 %, yenileme +2.097 %
+            son $      DD %     Sharpe0  ağırlık %  emir  ücret $
+rv          1029.695  -19.393   1.2282   86.910    15   28.630
+ilk         1244.585  -19.596   1.2766   94.335    15   29.190
+al-tut      1074.705  -33.717   0.9195  100.000     2    4.580
+eş-yıllık   1026.455  -31.897   0.9149   94.701     5    8.980
+eş-tut      1042.230  -32.703   0.9143   96.027     2    4.490
+ilk − rv: son değer önde 20/20 (medyan +217.095 $), DD derin değil 0/20, Sharpe0 önde 20/20, üçü birlikte 0/20 → geçmedi
+ilk − eş-yıllık: son değer önde 20/20 (medyan +215.180 $), DD derin değil 20/20, Sharpe0 önde 20/20, üçü birlikte 20/20 (tanı)
+ilk − eş-tut: son değer önde 20/20 (medyan +199.630 $), DD derin değil 20/20, Sharpe0 önde 20/20, üçü birlikte 20/20 (tanı)
+
+== 2021 – 2025 (sıfırdan 500 $, 20 başlangıç) ==
+tam blok medyanı: ilk 9, kesintisiz yenileme 9 (artı 6); SPY blok getirisi medyanı ilk +1.085 %, yenileme +2.476 %
+            son $      DD %     Sharpe0  ağırlık %  emir  ücret $
+rv           867.225  -19.437   0.9031   85.381    20   37.415
+ilk          898.120  -22.554   0.8177   92.769    20   37.305
+al-tut       958.115  -24.496   0.8522  100.000     2    4.460
+eş-yıllık    911.950  -22.875   0.8450   93.092     6   10.360
+eş-tut       924.885  -23.088   0.8514   94.282     2    4.350
+ilk − rv: son değer önde 20/20 (medyan +30.900 $), DD derin değil 0/20, Sharpe0 önde 0/20, üçü birlikte 0/20 → geçmedi
+ilk − eş-yıllık: son değer önde 0/20 (medyan -13.865 $), DD derin değil 20/20, Sharpe0 önde 0/20, üçü birlikte 0/20 (tanı)
+ilk − eş-tut: son değer önde 0/20 (medyan -26.770 $), DD derin değil 20/20, Sharpe0 önde 0/20, üçü birlikte 0/20 (tanı)
