@@ -18,4 +18,19 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
     if(d==='saglam')ok(`${mk} ${dil} sağlam dosya: eski rozet`,!yok.test(o.t)&&o.t.length>0,JSON.stringify(o));
     else ok(`${mk} ${dil} ${d}: "kaynak kullanılamıyor", yeşil değil`,yok.test(o.t)&&!o.on,JSON.stringify(o));
     await c.close()}
+  // Sağlam yanıttan SONRA gelen HTTP hatası, bozuk JSON ve ağ hatası da rozeti söndürür (ChatGPT #19 2. tur)
+  for(const [mk,dil] of [['bist','tr'],['abd','en']])for(const d of ['http','bozuk','ag']){
+    const c=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844}}),pg=await c.newPage();let tur=0;
+    await pg.route(u=>u.hostname!=='localhost',r=>{const u=r.request().url();if(!/raw\.githubusercontent\.com\/.*\/fiyat\/q[1bk2]\.json/.test(u))return r.abort();
+      if(/q2\.json/.test(u)||tur===0)return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(DURUM.saglam())});
+      if(d==='http')return r.fulfill({status:503,body:'x'});if(d==='bozuk')return r.fulfill({status:200,contentType:'application/json',body:'{"ts":1,"q":{'});return r.abort('internetdisconnected')});
+    await pg.addInitScript(([m,l])=>{localStorage.setItem('mkt',JSON.stringify(m));localStorage.setItem('mod','"uzman"');localStorage.setItem('lang',JSON.stringify(l))},[mk,dil]);
+    await pg.goto(`http://localhost:${PORT}/index.html`);await pg.waitForTimeout(1200);
+    await pg.evaluate(()=>{const g=document.getElementById('gate');if(g)g.hidden=true;S=S||{built:'x',rows:[],macro:[],trades:{},takip:{}};window.key=()=>false;return quotePoll()});
+    const o1=await pg.evaluate(()=>document.getElementById('livebadge').textContent);tur=1;
+    await pg.evaluate(()=>quotePoll());await pg.waitForTimeout(200);
+    const o=await pg.evaluate(()=>{const e=document.getElementById('livebadge');return{t:e.textContent,on:e.classList.contains('on'),title:e.title}});
+    const yok=dil==='en'?/source unavailable/:/kaynak kullanılamıyor/,neden={http:/http 503/,bozuk:/ayristirma/,ag:/ag/}[d];
+    ok(`${mk} ${dil} sağlamdan sonra ${d}: "kaynak kullanılamıyor" (${o.title})`,!yok.test(o1)&&yok.test(o.t)&&!o.on&&neden.test(o.title),JSON.stringify({o1,o}));
+    await c.close()}
   await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})();
