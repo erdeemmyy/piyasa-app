@@ -65,3 +65,8 @@ Gönderideki SOXL (Temmuz 2026) ve DUST örneklerine baktım: 2. maddedeki tanı
 "1 ATR uzaklaşma" ve "öncesinde 20 gün üstünde" şartları yok. Stop, çıkış, ödünç ve gruplar aynı. ETF'ler, 3x ETF'ler ve hisselerde ölçülür.
 Aynı ek için 2h: 2g + EMA50 5 gün öncesinden düşük (düşen ortalama).
 Fon verisinde (yalnız kapanış) tepe = dün ve bugünkü kapanışın büyüğü; ilk koşuda günün kapanışı alınmıştı ve sinyal neredeyse hiç çıkmıyordu, düzeltildi.
+
+## Ek 2 (28 Aralık, bağımsız denetimden sonra; ana sonuçlar biliniyordu)
+**Ödünç düzeltmesi:** giriş günü 1 takvim günü, taşınan pozisyonda önceki işlem gününden bu yana geçen gün. R hesabıyla aynı toplam.
+**Ertesi açılış çıkışı (`CIKIS=ertesi`):** kapanıştan üretilen her çıkış (EMA, süre dolması, canlı kuralın süre ve izleme çıkışları, F3) ertesi günün açılışında. Stop ve hedef emirleri aynı. Ertesi günü olmayan işlem son kapanışla açık sayılır.
+Nakit de bir gün geç gelir. F4 yalnız gerçek stop çıkışlarını sayar.

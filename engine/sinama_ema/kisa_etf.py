@@ -87,4 +87,4 @@ if __name__ == '__main__':
     # erimenin kendisi: sürekli tutma
     for a, (uz, te) in KAL.items():
         x = pd.concat([D[a].Close, D[te].Close], axis=1).dropna(); x = x[x.index >= '2011-01-01']; y = (x.index[-1] - x.index[0]).days / 365.25; print('  tutma', a, te, [round(100 * ((x.iloc[-1, k] / x.iloc[0, k]) ** (1 / y) - 1), 1) for k in (0, 1)])
-    pd.to_pickle(C, o.VER + f"/c_kisa_etf{TANIM or ''}.pkl")
+    pd.to_pickle(C, o.VER + f"/c_kisa_etf{TANIM or ''}{o.EKAD}.pkl")

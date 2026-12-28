@@ -1,0 +1,322 @@
+== kisa_etf
+   2a ETF işlem | 362 işlem, kazanan %19, -0.259R, t -3.8 → 362 işlem, kazanan %19, -0.259R, t -3.8 (aynı)
+   2a ETF portföy 0.005 0.002 | -1.0 / -24.1 · 45g %40 → -1.0 / -24.1 · 45g %40 (aynı)
+   2a ETF portföy 0.005 0.004 | -1.8 / -31.5 · 45g %37 → -1.8 / -31.5 · 45g %37 (aynı)
+   2c ETF, SPY<EMA50 işlem | 156 işlem, kazanan %17, -0.318R, t -3.6 → 156 işlem, kazanan %17, -0.318R, t -3.6 (aynı)
+   2c ETF, SPY<EMA50 portföy 0.005 0.002 | 0.1 / -11.6 · 45g %62 → 0.1 / -11.5 · 45g %62 
+   2c ETF, SPY<EMA50 portföy 0.005 0.004 | -0.2 / -14.6 · 45g %61 → -0.2 / -14.6 · 45g %61 (aynı)
+   2a altın/gümüş işlem | 43 işlem, kazanan %26, -0.135R, t -0.7 → 43 işlem, kazanan %26, -0.135R, t -0.7 (aynı)
+   2a altın/gümüş portföy 0.005 0.002 | 1.3 / -3.9 · 45g %79 → 1.3 / -3.9 · 45g %79 (aynı)
+   2a altın/gümüş portföy 0.005 0.004 | 1.2 / -4.5 · 45g %79 → 1.2 / -4.5 · 45g %79 (aynı)
+   2a SMA50 ile işlem | 306 işlem, kazanan %22, -0.226R, t -2.6 → 306 işlem, kazanan %22, -0.226R, t -2.6 (aynı)
+   2a SMA50 ile portföy 0.005 0.002 | -0.4 / -20.3 · 45g %43 → -0.4 / -20.3 · 45g %43 (aynı)
+   2a SMA50 ile portföy 0.005 0.004 | -1.1 / -27.1 · 45g %40 → -1.1 / -27.0 · 45g %40 
+   2e Fidelity sektör fonları işlem | 159 işlem, kazanan %15, -0.438R, t -3.4 → 159 işlem, kazanan %15, -0.438R, t -3.4 (aynı)
+   2e Fidelity sektör fonları portföy 0.005 0.002 | -0.1 / -20.0 · 45g %45 → -0.1 / -20.0 · 45g %45 (aynı)
+   2e Fidelity sektör fonları portföy 0.005 0.004 | -0.6 / -24.2 · 45g %44 → -0.6 / -24.1 · 45g %44 
+   2e SPY<EMA50 işlem | 77 işlem, kazanan %17, -0.366R, t -2.0 → 77 işlem, kazanan %17, -0.366R, t -2.0 (aynı)
+   2e SPY<EMA50 portföy 0.005 0.002 | 0.9 / -9.3 · 45g %73 → 0.9 / -9.3 · 45g %73 (aynı)
+   2e SPY<EMA50 portföy 0.005 0.004 | 0.7 / -11.4 · 45g %73 → 0.7 / -11.4 · 45g %73 (aynı)
+   2d 3x ETF açığa satış işlem | 112 işlem, kazanan %21, -0.294R, t -3.0 → 112 işlem, kazanan %21, -0.294R, t -3.0 (aynı)
+   2d 3x ETF açığa satış portföy 0.005 0.002 | 0.5 / -11.1 · 45g %63 → 0.5 / -11.1 · 45g %63 (aynı)
+   2d 3x ETF açığa satış portföy 0.005 0.004 | 0.4 / -11.9 · 45g %62 → 0.4 / -11.9 · 45g %62 (aynı)
+   2d ters ETF alış işlem | 112 işlem, kazanan %14, -0.466R, t -6.5 → 112 işlem, kazanan %14, -0.466R, t -6.5 (aynı)
+   2d ters ETF alış portföy 0.005 0.002 | -0.1 / -16.1 · 45g %57 → -0.1 / -16.1 · 45g %57 (aynı)
+   2d ters ETF alış portföy 0.005 0.004 | -0.2 / -17.0 · 45g %57 → -0.2 / -17.0 · 45g %57 (aynı)
+   2d aynı sinyal 1x ana ETF işlem | 112 işlem, kazanan %17, -0.408R, t -4.7 → 112 işlem, kazanan %17, -0.408R, t -4.7 (aynı)
+   2d aynı sinyal 1x ana ETF portföy 0.005 0.002 | 0.2 / -13.4 · 45g %59 → 0.2 / -13.3 · 45g %59 
+   2d aynı sinyal 1x ana ETF portföy 0.005 0.004 | -0.1 / -15.3 · 45g %59 → -0.1 / -15.3 · 45g %59 (aynı)
+== kisa_etf_gevsek
+   2a ETF işlem | 1918 işlem, kazanan %19, -0.174R, t -4.7 → 1918 işlem, kazanan %19, -0.174R, t -4.7 (aynı)
+   2a ETF portföy 0.005 0.002 | -6.1 / -68.6 · 45g %36 → -6.1 / -68.5 · 45g %36 
+   2a ETF portföy 0.005 0.004 | -9.1 / -81.2 · 45g %29 → -9.1 / -81.1 · 45g %29 
+   2c ETF, SPY<EMA50 işlem | 671 işlem, kazanan %19, -0.202R, t -3.3 → 671 işlem, kazanan %19, -0.202R, t -3.3 (aynı)
+   2c ETF, SPY<EMA50 portföy 0.005 0.002 | -1.6 / -36.4 · 45g %53 → -1.6 / -36.3 · 45g %53 
+   2c ETF, SPY<EMA50 portföy 0.005 0.004 | -2.6 / -44.2 · 45g %49 → -2.6 / -44.1 · 45g %49 
+   2a altın/gümüş işlem | 331 işlem, kazanan %27, -0.045R, t -0.6 → 331 işlem, kazanan %27, -0.045R, t -0.6 (aynı)
+   2a altın/gümüş portföy 0.005 0.002 | 1.0 / -13.3 · 45g %59 → 1.0 / -13.3 · 45g %59 (aynı)
+   2a altın/gümüş portföy 0.005 0.004 | 0.3 / -17.6 · 45g %56 → 0.3 / -17.5 · 45g %56 
+   2a SMA50 ile işlem | 1662 işlem, kazanan %21, -0.152R, t -3.6 → 1662 işlem, kazanan %21, -0.152R, t -3.6 (aynı)
+   2a SMA50 ile portföy 0.005 0.002 | -4.7 / -61.4 · 45g %33 → -4.7 / -61.2 · 45g %33 
+   2a SMA50 ile portföy 0.005 0.004 | -7.6 / -76.4 · 45g %29 → -7.6 / -76.4 · 45g %29 (aynı)
+   2e Fidelity sektör fonları işlem | 1234 işlem, kazanan %16, -0.267R, t -4.5 → 1234 işlem, kazanan %16, -0.267R, t -4.5 (aynı)
+   2e Fidelity sektör fonları portföy 0.005 0.002 | -5.0 / -62.0 · 45g %29 → -4.9 / -61.6 · 45g %29 
+   2e Fidelity sektör fonları portföy 0.005 0.004 | -7.4 / -74.2 · 45g %19 → -7.4 / -74.2 · 45g %19 (aynı)
+   2e SPY<EMA50 işlem | 506 işlem, kazanan %19, -0.255R, t -2.8 → 506 işlem, kazanan %19, -0.255R, t -2.8 (aynı)
+   2e SPY<EMA50 portföy 0.005 0.002 | -1.1 / -32.7 · 45g %53 → -1.1 / -32.7 · 45g %53 (aynı)
+   2e SPY<EMA50 portföy 0.005 0.004 | -2.0 / -39.5 · 45g %47 → -2.1 / -39.7 · 45g %47 
+   2d 3x ETF açığa satış işlem | 542 işlem, kazanan %21, -0.149R, t -2.8 → 542 işlem, kazanan %21, -0.149R, t -2.8 (aynı)
+   2d 3x ETF açığa satış portföy 0.005 0.002 | -0.9 / -27.9 · 45g %40 → -0.9 / -27.8 · 45g %41 
+   2d 3x ETF açığa satış portföy 0.005 0.004 | -1.3 / -31.0 · 45g %36 → -1.3 / -30.9 · 45g %36 
+   2d ters ETF alış işlem | 542 işlem, kazanan %18, -0.215R, t -3.8 → 542 işlem, kazanan %18, -0.215R, t -3.8 (aynı)
+   2d ters ETF alış portföy 0.005 0.002 | -2.0 / -37.4 · 45g %35 → -2.0 / -37.4 · 45g %35 (aynı)
+   2d ters ETF alış portföy 0.005 0.004 | -2.4 / -40.4 · 45g %32 → -2.4 / -40.4 · 45g %32 (aynı)
+   2d aynı sinyal 1x ana ETF işlem | 542 işlem, kazanan %19, -0.220R, t -4.0 → 542 işlem, kazanan %19, -0.220R, t -4.0 (aynı)
+   2d aynı sinyal 1x ana ETF portföy 0.005 0.002 | -1.9 / -34.8 · 45g %33 → -1.9 / -34.7 · 45g %34 
+   2d aynı sinyal 1x ana ETF portföy 0.005 0.004 | -2.9 / -44.1 · 45g %30 → -2.9 / -44.0 · 45g %30 
+== kisa_etf_dusen
+   2a ETF işlem | 1650 işlem, kazanan %20, -0.185R, t -4.7 → 1650 işlem, kazanan %20, -0.185R, t -4.7 (aynı)
+   2a ETF portföy 0.005 0.002 | -5.6 / -65.6 · 45g %33 → -5.6 / -65.5 · 45g %33 
+   2a ETF portföy 0.005 0.004 | -8.3 / -78.4 · 45g %27 → -8.3 / -78.3 · 45g %27 
+   2c ETF, SPY<EMA50 işlem | 591 işlem, kazanan %19, -0.222R, t -3.4 → 591 işlem, kazanan %19, -0.222R, t -3.4 (aynı)
+   2c ETF, SPY<EMA50 portföy 0.005 0.002 | -1.5 / -35.6 · 45g %51 → -1.5 / -35.5 · 45g %51 
+   2c ETF, SPY<EMA50 portföy 0.005 0.004 | -2.4 / -43.2 · 45g %50 → -2.4 / -43.1 · 45g %50 
+   2a altın/gümüş işlem | 275 işlem, kazanan %28, -0.053R, t -0.6 → 275 işlem, kazanan %28, -0.053R, t -0.6 (aynı)
+   2a altın/gümüş portföy 0.005 0.002 | 1.0 / -12.4 · 45g %61 → 1.0 / -12.4 · 45g %61 (aynı)
+   2a altın/gümüş portföy 0.005 0.004 | 0.4 / -16.7 · 45g %55 → 0.4 / -16.7 · 45g %55 (aynı)
+   2a SMA50 ile işlem | 1070 işlem, kazanan %19, -0.165R, t -3.6 → 1070 işlem, kazanan %19, -0.165R, t -3.6 (aynı)
+   2a SMA50 ile portföy 0.005 0.002 | -3.3 / -48.3 · 45g %36 → -3.3 / -48.2 · 45g %36 
+   2a SMA50 ile portföy 0.005 0.004 | -5.3 / -63.1 · 45g %30 → -5.3 / -63.0 · 45g %30 
+   2e Fidelity sektör fonları işlem | 957 işlem, kazanan %16, -0.318R, t -4.7 → 957 işlem, kazanan %16, -0.318R, t -4.7 (aynı)
+   2e Fidelity sektör fonları portföy 0.005 0.002 | -4.4 / -57.8 · 45g %30 → -4.4 / -57.7 · 45g %30 
+   2e Fidelity sektör fonları portföy 0.005 0.004 | -6.6 / -70.3 · 45g %27 → -6.6 / -70.3 · 45g %27 (aynı)
+   2e SPY<EMA50 işlem | 398 işlem, kazanan %17, -0.332R, t -3.6 → 398 işlem, kazanan %17, -0.332R, t -3.6 (aynı)
+   2e SPY<EMA50 portföy 0.005 0.002 | -1.0 / -36.2 · 45g %53 → -1.0 / -36.1 · 45g %53 
+   2e SPY<EMA50 portföy 0.005 0.004 | -1.8 / -41.3 · 45g %50 → -1.8 / -41.3 · 45g %50 (aynı)
+   2d 3x ETF açığa satış işlem | 461 işlem, kazanan %21, -0.158R, t -2.4 → 461 işlem, kazanan %21, -0.158R, t -2.4 (aynı)
+   2d 3x ETF açığa satış portföy 0.005 0.002 | -0.7 / -26.1 · 45g %45 → -0.7 / -25.9 · 45g %46 
+   2d 3x ETF açığa satış portföy 0.005 0.004 | -1.0 / -28.8 · 45g %41 → -1.0 / -28.7 · 45g %41 
+   2d ters ETF alış işlem | 461 işlem, kazanan %18, -0.236R, t -3.4 → 461 işlem, kazanan %18, -0.236R, t -3.4 (aynı)
+   2d ters ETF alış portföy 0.005 0.002 | -1.8 / -36.9 · 45g %41 → -1.8 / -36.9 · 45g %41 (aynı)
+   2d ters ETF alış portföy 0.005 0.004 | -2.1 / -39.6 · 45g %38 → -2.1 / -39.6 · 45g %38 (aynı)
+   2d aynı sinyal 1x ana ETF işlem | 461 işlem, kazanan %20, -0.233R, t -3.5 → 461 işlem, kazanan %20, -0.233R, t -3.5 (aynı)
+   2d aynı sinyal 1x ana ETF portföy 0.005 0.002 | -1.5 / -31.7 · 45g %39 → -1.5 / -31.6 · 45g %39 
+   2d aynı sinyal 1x ana ETF portföy 0.005 0.004 | -2.4 / -40.2 · 45g %35 → -2.4 / -40.1 · 45g %35 
+== e_kisa_u0
+   u0 2b hisse ilk 3 işlem | 1999 işlem, kazanan %23, -0.150R, t -3.9 → 1999 işlem, kazanan %23, -0.150R, t -3.9 (aynı)
+   u0 2b hisse ilk 3 portföy 0.005 0.002 | -7.6 / -74.9 · 45g %28 → -7.6 / -74.7 · 45g %28 
+   u0 2b hisse ilk 3 portföy 0.005 0.004 | -9.7 / -82.8 · 45g %24 → -9.7 / -82.7 · 45g %24 
+   u0 2c SPY<EMA50 ilk 3 işlem | 660 işlem, kazanan %20, -0.266R, t -6.1 → 660 işlem, kazanan %20, -0.266R, t -6.1 (aynı)
+   u0 2c SPY<EMA50 ilk 3 portföy 0.005 0.002 | -3.7 / -48.9 · 45g %47 → -3.7 / -48.8 · 45g %47 
+   u0 2c SPY<EMA50 ilk 3 portföy 0.005 0.004 | -4.4 / -54.3 · 45g %44 → -4.4 / -54.2 · 45g %44 
+== e_kisa_u0_gevsek
+   u0 2b hisse ilk 3 işlem | 7639 işlem, kazanan %22, -0.122R, t -5.4 → 7639 işlem, kazanan %22, -0.122R, t -5.4 (aynı)
+   u0 2b hisse ilk 3 portföy 0.005 0.002 | -19.4 / -98.0 · 45g %29 → -19.3 / -97.9 · 45g %29 
+   u0 2b hisse ilk 3 portföy 0.005 0.004 | -24.1 / -99.2 · 45g %28 → -24.0 / -99.2 · 45g %28 
+   u0 2c SPY<EMA50 ilk 3 işlem | 1964 işlem, kazanan %21, -0.157R, t -4.2 → 1964 işlem, kazanan %21, -0.157R, t -4.2 (aynı)
+   u0 2c SPY<EMA50 ilk 3 portföy 0.005 0.002 | -6.9 / -75.4 · 45g %36 → -6.9 / -75.4 · 45g %36 (aynı)
+   u0 2c SPY<EMA50 ilk 3 portföy 0.005 0.004 | -8.3 / -80.1 · 45g %32 → -8.3 / -80.1 · 45g %32 (aynı)
+== e_kisa_u2
+   u2 2b hisse ilk 3 işlem | 1651 işlem, kazanan %22, -0.167R, t -3.4 → 1651 işlem, kazanan %22, -0.167R, t -3.4 (aynı)
+   u2 2b hisse ilk 3 portföy 0.005 0.002 | -6.4 / -71.7 · 45g %28 → -6.3 / -71.6 · 45g %28 
+   u2 2b hisse ilk 3 portföy 0.005 0.004 | -8.5 / -79.0 · 45g %26 → -8.4 / -78.8 · 45g %26 
+   u2 2c SPY<EMA50 ilk 3 işlem | 592 işlem, kazanan %19, -0.284R, t -5.5 → 592 işlem, kazanan %19, -0.284R, t -5.5 (aynı)
+   u2 2c SPY<EMA50 ilk 3 portföy 0.005 0.002 | -3.3 / -46.3 · 45g %52 → -3.3 / -46.2 · 45g %52 
+   u2 2c SPY<EMA50 ilk 3 portföy 0.005 0.004 | -4.0 / -50.6 · 45g %51 → -4.0 / -50.5 · 45g %51 
+== e_kisa_u2_gevsek
+   u2 2b hisse ilk 3 işlem | 6813 işlem, kazanan %20, -0.152R, t -6.0 → 6813 işlem, kazanan %20, -0.152R, t -6.0 (aynı)
+   u2 2b hisse ilk 3 portföy 0.005 0.002 | -19.8 / -97.8 · 45g %27 → -19.7 / -97.8 · 45g %27 
+   u2 2b hisse ilk 3 portföy 0.005 0.004 | -24.6 / -99.2 · 45g %26 → -24.5 / -99.2 · 45g %26 
+   u2 2c SPY<EMA50 ilk 3 işlem | 1813 işlem, kazanan %17, -0.234R, t -6.9 → 1813 işlem, kazanan %17, -0.234R, t -6.9 (aynı)
+   u2 2c SPY<EMA50 ilk 3 portföy 0.005 0.002 | -7.9 / -77.9 · 45g %34 → -7.8 / -77.8 · 45g %35 
+   u2 2c SPY<EMA50 ilk 3 portföy 0.005 0.004 | -9.4 / -82.5 · 45g %31 → -9.4 / -82.4 · 45g %31 
+== e_kisa_u3b
+   u3b 2b hisse ilk 3 işlem | 653 işlem, kazanan %24, -0.147R, t -3.0 → 653 işlem, kazanan %24, -0.147R, t -3.0 (aynı)
+   u3b 2b hisse ilk 3 portföy 0.005 0.002 | -1.4 / -25.0 · 45g %38 → -1.4 / -24.8 · 45g %38 
+   u3b 2b hisse ilk 3 portföy 0.005 0.004 | -2.1 / -33.2 · 45g %37 → -2.1 / -33.0 · 45g %37 
+   u3b 2c SPY<EMA50 ilk 3 işlem | 215 işlem, kazanan %15, -0.361R, t -5.1 → 215 işlem, kazanan %15, -0.361R, t -5.1 (aynı)
+   u3b 2c SPY<EMA50 ilk 3 portföy 0.005 0.002 | -0.8 / -16.9 · 45g %56 → -0.8 / -16.8 · 45g %56 
+   u3b 2c SPY<EMA50 ilk 3 portföy 0.005 0.004 | -1.0 / -19.0 · 45g %56 → -1.0 / -19.0 · 45g %56 (aynı)
+== e_kisa_u3b_gevsek
+   u3b 2b hisse ilk 3 işlem | 3986 işlem, kazanan %24, -0.103R, t -3.9 → 3986 işlem, kazanan %24, -0.103R, t -3.9 (aynı)
+   u3b 2b hisse ilk 3 portföy 0.005 0.002 | -9.3 / -82.9 · 45g %37 → -9.2 / -82.8 · 45g %37 
+   u3b 2b hisse ilk 3 portföy 0.005 0.004 | -12.4 / -90.5 · 45g %34 → -12.4 / -90.4 · 45g %34 
+   u3b 2c SPY<EMA50 ilk 3 işlem | 1076 işlem, kazanan %22, -0.138R, t -3.5 → 1076 işlem, kazanan %22, -0.138R, t -3.5 (aynı)
+   u3b 2c SPY<EMA50 ilk 3 portföy 0.005 0.002 | -2.9 / -43.9 · 45g %47 → -2.9 / -43.7 · 45g %47 
+   u3b 2c SPY<EMA50 ilk 3 portföy 0.005 0.004 | -3.8 / -51.5 · 45g %47 → -3.8 / -51.4 · 45g %47 
+== e_uzun_u0
+   u0 1a ilk 3 işlem | 5528 işlem, kazanan %29, +0.014R, t +0.5 → 5528 işlem, kazanan %29, +0.014R, t +0.5 (aynı)
+   u0 1a ilk 3 portföy 0.005 0.002 | 3.9 / -41.3 · 45g %57 → 3.9 / -41.3 · 45g %57 (aynı)
+   u0 1a ilk 3 portföy 0.005 0.004 | -2.5 / -66.4 · 45g %52 → -2.5 / -66.4 · 45g %52 (aynı)
+   u0 1a ilk 5 işlem | 6852 işlem, kazanan %29, +0.004R, t +0.1 → 6852 işlem, kazanan %29, +0.004R, t +0.1 (aynı)
+   u0 1a ilk 5 portföy 0.005 0.002 | 5.0 / -43.0 · 45g %55 → 5.0 / -43.0 · 45g %55 (aynı)
+   u0 1a ilk 3, risk %1 işlem | 5528 işlem, kazanan %29, +0.014R, t +0.5 → 5528 işlem, kazanan %29, +0.014R, t +0.5 (aynı)
+   u0 1a ilk 3, risk %1 portföy 0.01 0.002 | 4.8 / -59.2 · 45g %49 → 4.8 / -59.2 · 45g %49 (aynı)
+== e_uzun_u2
+   u2 1a ilk 3 işlem | 4469 işlem, kazanan %29, -0.048R, t -1.7 → 4469 işlem, kazanan %29, -0.048R, t -1.7 (aynı)
+   u2 1a ilk 3 portföy 0.005 0.002 | -2.5 / -62.9 · 45g %41 → -2.5 / -62.9 · 45g %41 (aynı)
+   u2 1a ilk 3 portföy 0.005 0.004 | -8.3 / -83.8 · 45g %35 → -8.3 / -83.8 · 45g %35 (aynı)
+   u2 1a ilk 5 işlem | 5314 işlem, kazanan %29, -0.043R, t -1.5 → 5314 işlem, kazanan %29, -0.043R, t -1.5 (aynı)
+   u2 1a ilk 5 portföy 0.005 0.002 | -2.7 / -60.3 · 45g %44 → -2.7 / -60.3 · 45g %44 (aynı)
+   u2 1a ilk 3, risk %1 işlem | 4469 işlem, kazanan %29, -0.048R, t -1.7 → 4469 işlem, kazanan %29, -0.048R, t -1.7 (aynı)
+   u2 1a ilk 3, risk %1 portföy 0.01 0.002 | -0.1 / -54.5 · 45g %49 → -0.1 / -54.5 · 45g %49 (aynı)
+== e_uzun_u3b
+   u3b 1a ilk 3 işlem | 2407 işlem, kazanan %27, -0.033R, t -1.0 → 2407 işlem, kazanan %27, -0.033R, t -1.0 (aynı)
+   u3b 1a ilk 3 portföy 0.005 0.002 | -1.0 / -54.8 · 45g %43 → -1.0 / -54.8 · 45g %43 (aynı)
+   u3b 1a ilk 3 portföy 0.005 0.004 | -4.0 / -65.6 · 45g %39 → -4.0 / -65.6 · 45g %39 (aynı)
+   u3b 1a ilk 5 işlem | 2526 işlem, kazanan %27, -0.038R, t -1.2 → 2526 işlem, kazanan %27, -0.038R, t -1.2 (aynı)
+   u3b 1a ilk 5 portföy 0.005 0.002 | -1.6 / -59.4 · 45g %41 → -1.6 / -59.4 · 45g %41 (aynı)
+   u3b 1a ilk 3, risk %1 işlem | 2407 işlem, kazanan %27, -0.033R, t -1.0 → 2407 işlem, kazanan %27, -0.033R, t -1.0 (aynı)
+   u3b 1a ilk 3, risk %1 portföy 0.01 0.002 | -4.8 / -82.2 · 45g %40 → -4.8 / -82.2 · 45g %40 (aynı)
+== e_f1_u0
+   u0 F1 EMA5 işlem | 6892 işlem, kazanan %31, -0.022R, t -1.0 → 6892 işlem, kazanan %31, -0.022R, t -1.0 (aynı)
+   u0 F1 EMA5 portföy 0.005 0.002 | -3.0 / -69.7 · 45g %41 → -3.0 / -69.7 · 45g %41 (aynı)
+   u0 F1 EMA7 işlem | 6210 işlem, kazanan %30, +0.012R, t +0.4 → 6210 işlem, kazanan %30, +0.012R, t +0.4 (aynı)
+   u0 F1 EMA7 portföy 0.005 0.002 | 3.5 / -48.5 · 45g %52 → 3.5 / -48.5 · 45g %52 (aynı)
+   u0 F1 EMA9 işlem | 5528 işlem, kazanan %29, +0.014R, t +0.5 → 5528 işlem, kazanan %29, +0.014R, t +0.5 (aynı)
+   u0 F1 EMA9 portföy 0.005 0.002 | 3.9 / -41.3 · 45g %57 → 3.9 / -41.3 · 45g %57 (aynı)
+   u0 F1 SMA9 işlem | 5247 işlem, kazanan %28, -0.005R, t -0.2 → 5247 işlem, kazanan %28, -0.005R, t -0.2 (aynı)
+   u0 F1 SMA9 portföy 0.005 0.002 | 1.1 / -48.4 · 45g %50 → 1.1 / -48.4 · 45g %50 (aynı)
+   u0 F1 EMA12 işlem | 4730 işlem, kazanan %28, +0.014R, t +0.5 → 4730 işlem, kazanan %28, +0.014R, t +0.5 (aynı)
+   u0 F1 EMA12 portföy 0.005 0.002 | 3.4 / -47.2 · 45g %51 → 3.4 / -47.2 · 45g %51 (aynı)
+   u0 F1 EMA15 işlem | 4063 işlem, kazanan %28, +0.046R, t +1.3 → 4063 işlem, kazanan %28, +0.046R, t +1.3 (aynı)
+   u0 F1 EMA15 portföy 0.005 0.002 | 5.8 / -41.6 · 45g %51 → 5.8 / -41.6 · 45g %51 (aynı)
+   u0 F1 EMA21 işlem | 3437 işlem, kazanan %29, +0.105R, t +2.4 → 3437 işlem, kazanan %29, +0.105R, t +2.4 (aynı)
+   u0 F1 EMA21 portföy 0.005 0.002 | 10.6 / -32.6 · 45g %60 → 10.6 / -32.6 · 45g %60 (aynı)
+== e_f1_u2
+   u2 F1 EMA5 işlem | 5696 işlem, kazanan %30, -0.070R, t -3.5 → 5696 işlem, kazanan %30, -0.070R, t -3.5 (aynı)
+   u2 F1 EMA5 portföy 0.005 0.002 | -7.8 / -78.1 · 45g %33 → -7.8 / -78.1 · 45g %33 (aynı)
+   u2 F1 EMA7 işlem | 5067 işlem, kazanan %29, -0.064R, t -2.6 → 5067 işlem, kazanan %29, -0.064R, t -2.6 (aynı)
+   u2 F1 EMA7 portföy 0.005 0.002 | -3.8 / -63.1 · 45g %40 → -3.8 / -63.1 · 45g %40 (aynı)
+   u2 F1 EMA9 işlem | 4469 işlem, kazanan %29, -0.048R, t -1.7 → 4469 işlem, kazanan %29, -0.048R, t -1.7 (aynı)
+   u2 F1 EMA9 portföy 0.005 0.002 | -2.5 / -62.9 · 45g %41 → -2.5 / -62.9 · 45g %41 (aynı)
+   u2 F1 SMA9 işlem | 4213 işlem, kazanan %28, -0.055R, t -2.1 → 4213 işlem, kazanan %28, -0.055R, t -2.1 (aynı)
+   u2 F1 SMA9 portföy 0.005 0.002 | -2.7 / -59.8 · 45g %38 → -2.7 / -59.8 · 45g %38 (aynı)
+   u2 F1 EMA12 işlem | 3747 işlem, kazanan %29, -0.031R, t -1.0 → 3747 işlem, kazanan %29, -0.031R, t -1.0 (aynı)
+   u2 F1 EMA12 portföy 0.005 0.002 | -1.5 / -49.0 · 45g %47 → -1.5 / -49.0 · 45g %47 (aynı)
+   u2 F1 EMA15 işlem | 3192 işlem, kazanan %28, -0.018R, t -0.5 → 3192 işlem, kazanan %28, -0.018R, t -0.5 (aynı)
+   u2 F1 EMA15 portföy 0.005 0.002 | 0.2 / -31.1 · 45g %47 → 0.2 / -31.1 · 45g %47 (aynı)
+   u2 F1 EMA21 işlem | 2737 işlem, kazanan %28, -0.019R, t -0.5 → 2737 işlem, kazanan %28, -0.019R, t -0.5 (aynı)
+   u2 F1 EMA21 portföy 0.005 0.002 | -0.7 / -33.3 · 45g %46 → -0.7 / -33.3 · 45g %46 (aynı)
+== u0
+ L                                        ad   donem  ort_a  ort_b  dd_a  dd_b  t_a  t_b  ort_2x_a  ort_2x_b  art45_a  art45_b
+2h                                     taban 2010-26    6.9    6.9 -30.9 -30.9  NaN  NaN       3.7       3.7     53.9     53.9
+2h                     1b yalnız EMA9 dönüşü 2010-26    4.2    4.2 -75.8 -75.8 -0.9 -0.9       0.7       0.7     52.1     52.1
+2h       1c-i kırılım yerine ilk EMA9 dönüşü 2010-26    3.4    3.4 -41.7 -41.7 -1.5 -1.5      -0.4      -0.4     49.6     49.6
+2h              1c-ii kırılım + ikinci giriş 2010-26    7.5    7.5 -41.9 -41.9  0.5  0.5       4.3       4.3     52.8     52.8
+2h        1d yalnız EMA9 dönüşü olan kırılım 2010-26    5.0    5.0 -32.1 -32.1 -1.0 -1.0       2.4       2.4     52.5     52.5
+2h                   1e EMA9 dönüşü olan öne 2010-26    6.8    6.8 -40.9 -40.9 -0.0 -0.0       3.6       3.6     55.3     55.3
+2h                         3a SPY kapısı EMA 2010-26    6.1    6.1 -35.7 -35.7 -1.3 -1.3       2.9       2.9     52.1     52.1
+2h                              3b hacim EMA 2010-26    6.9    6.9 -32.4 -32.4  0.0  0.0       4.1       4.1     51.8     51.8
+2h                   3c hisse ortalaması SMA 2010-26    7.5    7.5 -33.9 -33.9  0.8  0.8       4.5       4.5     53.5     53.5
+2h        F2 sektörü EMA50 altındaysa AL yok 2010-26    6.5    6.5 -40.5 -40.5 -0.4 -0.4       3.7       3.7     51.4     51.4
+2h            F3 1R sonrası EMA21 altı çıkış 2010-26    6.8    6.8 -34.0 -34.0 -0.2 -0.2       3.7       3.7     53.2     53.2
+2h F4 stop sonrası EMA9 dönüşünde yeniden al 2010-26    7.2    7.2 -30.1 -30.1  0.9  0.9       4.1       4.1     54.3     54.3
+2h                       2 + ETF açığa satış 2010-26    3.9    3.9 -35.3 -35.3 -3.7 -3.7      -0.0       0.0     47.2     47.2
+2h                     2 + hisse açığa satış 2010-26   -2.0   -2.0 -66.0 -65.9 -4.0 -3.9      -7.0      -7.0     41.8     42.2
+2a                                     taban 2010-26   16.5   16.5 -44.4 -44.4  NaN  NaN      15.8      15.8     62.1     62.1
+2a                     1b yalnız EMA9 dönüşü 2010-26    7.1    7.1 -70.4 -70.4 -1.8 -1.8       5.6       5.6     54.3     54.3
+2a       1c-i kırılım yerine ilk EMA9 dönüşü 2010-26    7.4    7.4 -49.9 -49.9 -2.3 -2.3       6.0       6.0     53.5     53.5
+2a              1c-ii kırılım + ikinci giriş 2010-26   16.8   16.8 -42.7 -42.7  0.1  0.1      17.3      17.3     61.7     61.7
+2a        1d yalnız EMA9 dönüşü olan kırılım 2010-26   13.4   13.4 -40.7 -40.7 -1.0 -1.0      12.7      12.7     59.6     59.6
+2a                   1e EMA9 dönüşü olan öne 2010-26   16.5   16.5 -52.3 -52.3 -0.1 -0.1      16.9      16.9     61.3     61.3
+2a                         3a SPY kapısı EMA 2010-26   13.1   13.1 -49.7 -49.7 -1.5 -1.5      11.7      11.7     58.5     58.5
+2a                              3b hacim EMA 2010-26   15.5   15.5 -49.7 -49.7 -0.7 -0.7      14.1      14.1     59.9     59.9
+2a                   3c hisse ortalaması SMA 2010-26   18.6   18.6 -48.1 -48.1  1.0  1.0      18.5      18.5     61.3     61.3
+2a        F2 sektörü EMA50 altındaysa AL yok 2010-26   17.9   17.9 -46.1 -46.1  0.6  0.6      15.5      15.5     60.3     60.3
+2a            F3 1R sonrası EMA21 altı çıkış 2010-26   18.4   18.4 -41.4 -41.4  0.5  0.5      17.1      17.1     63.1     63.1
+2a F4 stop sonrası EMA9 dönüşünde yeniden al 2010-26   15.9   15.9 -46.2 -46.2 -0.6 -0.6      15.2      15.2     60.3     60.3
+2a                       2 + ETF açığa satış 2010-26   13.1   13.1 -48.6 -48.6 -2.4 -2.4      10.3      10.3     57.8     57.8
+2a                     2 + hisse açığa satış 2010-26    5.5    5.5 -50.1 -49.9 -4.3 -4.3       3.2       3.8     52.8     52.8
+== u2
+ L                                        ad   donem  ort_a  ort_b  dd_a  dd_b  t_a  t_b  ort_2x_a  ort_2x_b  art45_a  art45_b
+2h                                     taban 2010-26    2.1    2.1 -39.7 -39.7  NaN  NaN      -0.7      -0.7     50.4     50.4
+2h                     1b yalnız EMA9 dönüşü 2010-26   -0.0   -0.0 -69.4 -69.4 -1.0 -1.0      -3.2      -3.2     44.0     44.0
+2h       1c-i kırılım yerine ilk EMA9 dönüşü 2010-26    0.4    0.4 -50.0 -50.0 -0.9 -0.9      -2.6      -2.6     44.0     44.0
+2h              1c-ii kırılım + ikinci giriş 2010-26    1.0    1.0 -52.9 -52.9 -1.2 -1.2      -2.3      -2.3     48.6     48.6
+2h        1d yalnız EMA9 dönüşü olan kırılım 2010-26    1.1    1.1 -30.4 -30.4 -0.7 -0.7      -0.9      -0.9     44.0     44.0
+2h                   1e EMA9 dönüşü olan öne 2010-26    0.4    0.4 -48.7 -48.7 -1.4 -1.4      -2.4      -2.4     48.6     48.6
+2h                         3a SPY kapısı EMA 2010-26    1.9    1.9 -39.3 -39.3 -0.2 -0.2      -0.9      -0.9     49.6     49.6
+2h                              3b hacim EMA 2010-26    0.8    0.8 -46.9 -46.9 -2.5 -2.5      -2.2      -2.2     45.7     45.7
+2h                   3c hisse ortalaması SMA 2010-26    1.2    1.2 -36.3 -36.3 -1.6 -1.6      -1.8      -1.8     48.9     48.9
+2h        F2 sektörü EMA50 altındaysa AL yok 2010-26    1.4    1.4 -38.8 -38.8 -0.7 -0.7      -1.2      -1.2     46.8     46.8
+2h            F3 1R sonrası EMA21 altı çıkış 2010-26    1.6    1.6 -44.0 -44.0 -1.4 -1.4      -1.0      -1.0     50.0     50.0
+2h F4 stop sonrası EMA9 dönüşünde yeniden al 2010-26    2.3    2.3 -38.9 -38.9  0.9  0.9      -0.4      -0.4     50.0     50.0
+2h                       2 + ETF açığa satış 2010-26    0.0    0.0 -44.4 -44.3 -2.6 -2.6      -3.4      -3.4     44.3     44.3
+2h                     2 + hisse açığa satış 2010-26   -5.1   -5.1 -72.9 -72.7 -3.2 -3.2      -9.7      -9.7     36.2     36.2
+2a                                     taban 2010-26    6.8    6.8 -45.2 -45.2  NaN  NaN       6.5       6.5     57.4     57.4
+2a                     1b yalnız EMA9 dönüşü 2010-26    2.4    2.4 -69.6 -69.6 -1.3 -1.3       1.0       1.0     50.7     50.7
+2a       1c-i kırılım yerine ilk EMA9 dönüşü 2010-26    1.9    1.9 -38.5 -38.5 -1.9 -1.9       0.9       0.9     48.9     48.9
+2a              1c-ii kırılım + ikinci giriş 2010-26    4.1    4.1 -40.9 -40.9 -1.6 -1.6       3.6       3.6     55.3     55.3
+2a        1d yalnız EMA9 dönüşü olan kırılım 2010-26    5.2    5.2 -34.4 -34.4 -0.8 -0.8       3.9       3.9     52.8     52.8
+2a                   1e EMA9 dönüşü olan öne 2010-26    7.4    7.4 -49.7 -49.7  0.5  0.5       6.8       6.8     57.1     57.1
+2a                         3a SPY kapısı EMA 2010-26    8.0    8.0 -38.5 -38.5  0.9  0.9       7.7       7.7     57.8     57.8
+2a                              3b hacim EMA 2010-26    6.3    6.3 -44.0 -44.0 -0.4 -0.4       6.7       6.7     54.6     54.6
+2a                   3c hisse ortalaması SMA 2010-26    6.0    6.0 -42.6 -42.6 -0.6 -0.6       5.7       5.7     59.6     59.6
+2a        F2 sektörü EMA50 altındaysa AL yok 2010-26    8.6    8.6 -40.9 -40.9  1.3  1.3       8.0       8.0     57.4     57.4
+2a            F3 1R sonrası EMA21 altı çıkış 2010-26    4.7    4.7 -45.7 -45.7 -1.5 -1.5       3.8       3.8     56.7     56.7
+2a F4 stop sonrası EMA9 dönüşünde yeniden al 2010-26    6.8    6.8 -45.2 -45.2  0.3  0.3       6.5       6.5     57.8     57.8
+2a                       2 + ETF açığa satış 2010-26    5.4    5.4 -46.2 -46.2 -1.2 -1.2       3.8       3.8     52.8     52.8
+2a                     2 + hisse açığa satış 2010-26   -0.4   -0.3 -47.1 -46.8 -3.0 -3.0      -3.0      -2.9     46.5     46.5
+== u3b
+ L                                        ad   donem  ort_a  ort_b  dd_a  dd_b  t_a  t_b  ort_2x_a  ort_2x_b  art45_a  art45_b
+2h                                     taban 2010-26   -5.9   -5.9 -76.5 -76.5  NaN  NaN      -8.1      -8.1     44.0     44.0
+2h                     1b yalnız EMA9 dönüşü 2010-26   -1.5   -1.5 -64.0 -64.0  1.4  1.4      -3.4      -3.4     44.3     44.3
+2h       1c-i kırılım yerine ilk EMA9 dönüşü 2010-26    0.4    0.4 -46.1 -46.1  2.3  2.3      -1.6      -1.6     45.4     45.4
+2h              1c-ii kırılım + ikinci giriş 2010-26   -6.1   -6.1 -78.6 -78.6 -0.1 -0.1      -8.6      -8.6     40.1     40.1
+2h        1d yalnız EMA9 dönüşü olan kırılım 2010-26   -0.5   -0.5 -31.8 -31.8  2.1  2.1      -1.4      -1.4     43.3     43.3
+2h                   1e EMA9 dönüşü olan öne 2010-26   -4.3   -4.3 -64.8 -64.8  1.9  1.9      -6.6      -6.6     45.7     45.7
+2h                         3a SPY kapısı EMA 2010-26   -6.3   -6.3 -77.8 -77.8 -0.7 -0.7      -8.4      -8.4     41.1     41.1
+2h                              3b hacim EMA 2010-26   -5.0   -5.0 -73.8 -73.8  1.9  1.9      -7.4      -7.4     44.3     44.3
+2h        F2 sektörü EMA50 altındaysa AL yok 2010-26   -5.0   -5.0 -73.6 -73.6  1.0  1.0      -7.0      -7.0     41.8     41.8
+2h            F3 1R sonrası EMA21 altı çıkış 2010-26   -5.8   -5.8 -74.0 -74.0  0.2  0.2      -8.0      -8.0     44.7     44.7
+2h F4 stop sonrası EMA9 dönüşünde yeniden al 2010-26   -5.9   -5.9 -77.4 -77.4 -0.2 -0.2      -8.1      -8.1     44.3     44.3
+2h                       2 + ETF açığa satış 2010-26   -8.1   -8.1 -83.8 -83.8 -3.0 -3.0     -10.9     -10.9     39.7     39.7
+2h                     2 + hisse açığa satış 2010-26   -8.4   -8.4 -85.3 -85.3 -2.8 -2.8     -11.3     -11.2     39.0     39.0
+2a                                     taban 2010-26    2.6    2.6 -69.9 -69.9  NaN  NaN       2.1       2.1     51.8     51.8
+2a                     1b yalnız EMA9 dönüşü 2010-26   -5.2   -5.2 -90.7 -90.7 -1.8 -1.8      -6.5      -6.5     39.0     39.0
+2a       1c-i kırılım yerine ilk EMA9 dönüşü 2010-26    0.3    0.3 -62.8 -62.8 -0.7 -0.7      -0.6      -0.6     47.5     47.5
+2a              1c-ii kırılım + ikinci giriş 2010-26    1.7    1.7 -70.9 -70.9 -0.4 -0.4       1.0       1.0     50.7     50.7
+2a        1d yalnız EMA9 dönüşü olan kırılım 2010-26    2.8    2.8 -44.7 -44.7 -0.2 -0.2       2.3       2.3     51.1     51.1
+2a                   1e EMA9 dönüşü olan öne 2010-26    3.6    3.6 -60.4 -60.4  0.6  0.6       3.1       3.1     50.7     50.7
+2a                         3a SPY kapısı EMA 2010-26    3.6    3.6 -70.6 -70.6  1.5  1.5       2.9       2.9     51.1     51.1
+2a                              3b hacim EMA 2010-26    2.2    2.2 -65.5 -65.5 -0.4 -0.4       1.8       1.8     48.6     48.6
+2a        F2 sektörü EMA50 altındaysa AL yok 2010-26    4.0    4.0 -52.2 -52.2  0.9  0.9       3.3       3.3     52.5     52.5
+2a            F3 1R sonrası EMA21 altı çıkış 2010-26   -0.7   -0.7 -70.3 -70.3 -2.0 -2.0      -1.6      -1.6     45.0     45.0
+2a F4 stop sonrası EMA9 dönüşünde yeniden al 2010-26    2.0    2.0 -71.4 -71.4 -1.7 -1.7       1.7       1.7     51.4     51.4
+2a                       2 + ETF açığa satış 2010-26    0.1    0.1 -64.2 -64.2 -2.3 -2.3      -1.1      -1.1     45.7     45.7
+2a                     2 + hisse açığa satış 2010-26   -0.7   -0.7 -75.0 -74.9 -2.8 -2.8      -1.9      -1.9     45.7     45.7
+== u0_eski
+ L                                        ad   donem  ort_a  ort_b  dd_a  dd_b  t_a  t_b  ort_2x_a  ort_2x_b  art45_a  art45_b
+2h                                     taban 2010-26    7.2    7.2 -39.0 -39.0  NaN  NaN       4.1       4.1     55.3     55.3
+2h                                     taban 1996-09    6.0    6.0 -42.0 -42.0  NaN  NaN       3.4       3.4     53.8     53.8
+2h                     1b yalnız EMA9 dönüşü 2010-26    4.3    4.3 -75.8 -75.8 -1.0 -1.0       0.8       0.8     52.5     52.5
+2h                     1b yalnız EMA9 dönüşü 1996-09    3.6    3.6 -33.3 -33.3 -0.9 -0.9       1.5       1.5     50.4     50.4
+2h       1c-i kırılım yerine ilk EMA9 dönüşü 2010-26    3.9    3.9 -37.1 -37.1 -1.4 -1.4       0.3       0.3     51.1     51.1
+2h       1c-i kırılım yerine ilk EMA9 dönüşü 1996-09    3.0    3.0 -44.9 -44.9 -1.1 -1.1       0.4       0.4     51.7     51.7
+2h              1c-ii kırılım + ikinci giriş 2010-26    5.6    5.6 -40.4 -40.4 -1.3 -1.3       2.3       2.3     51.8     51.8
+2h              1c-ii kırılım + ikinci giriş 1996-09    6.9    6.9 -40.0 -40.0  0.9  0.9       4.0       4.0     50.9     50.9
+2h        1d yalnız EMA9 dönüşü olan kırılım 2010-26    7.4    7.4 -29.3 -29.3 -0.1 -0.1       4.9       4.9     53.9     53.9
+2h        1d yalnız EMA9 dönüşü olan kırılım 1996-09    4.3    4.3 -35.5 -35.5 -1.0 -1.0       2.8       2.8     49.1     49.1
+2h                   1e EMA9 dönüşü olan öne 2010-26    9.8    9.8 -36.4 -36.4  1.5  1.5       6.7       6.7     55.7     55.7
+2h                   1e EMA9 dönüşü olan öne 1996-09    7.2    7.2 -39.4 -39.4  0.9  0.9       4.5       4.5     53.8     53.8
+2h                         3a SPY kapısı EMA 2010-26    6.6    6.6 -39.3 -39.3 -0.8 -0.8       3.5       3.5     52.5     52.5
+2h                         3a SPY kapısı EMA 1996-09    6.9    6.9 -39.2 -39.2  1.1  1.1       4.3       4.3     54.3     54.3
+2h                              3b hacim EMA 2010-26    7.2    7.2 -37.9 -37.9 -0.2 -0.2       4.4       4.4     52.8     52.8
+2h                              3b hacim EMA 1996-09    5.7    5.7 -36.0 -36.0 -0.6 -0.6       3.1       3.1     53.4     53.4
+2h        F2 sektörü EMA50 altındaysa AL yok 2010-26    7.5    7.5 -34.9 -34.9  0.1  0.1       4.6       4.6     52.8     52.8
+2h        F2 sektörü EMA50 altındaysa AL yok 1996-09    5.7    5.7 -33.7 -33.7 -0.5 -0.5       3.3       3.3     52.1     52.1
+2h            F3 1R sonrası EMA21 altı çıkış 2010-26    6.9    6.9 -38.6 -38.6 -0.7 -0.7       4.0       4.0     53.5     53.5
+2h            F3 1R sonrası EMA21 altı çıkış 1996-09    6.2    6.2 -40.0 -40.0  0.4  0.4       3.8       3.8     53.0     53.0
+2h F4 stop sonrası EMA9 dönüşünde yeniden al 2010-26    8.2    8.2 -34.4 -34.4  2.6  2.6       5.0       5.0     56.7     56.7
+2h F4 stop sonrası EMA9 dönüşünde yeniden al 1996-09    5.9    5.9 -43.1 -43.1 -0.8 -0.8       3.3       3.3     53.4     53.4
+2h                       2 + ETF açığa satış 2010-26    4.8    4.8 -40.8 -40.8 -3.2 -3.2       1.2       1.2     47.9     47.9
+2h                       2 + ETF açığa satış 1996-09    5.6    5.6 -45.9 -45.9 -0.7 -0.7       2.6       2.6     51.7     51.7
+2h                     2 + hisse açığa satış 2010-26   -1.7   -1.7 -63.7 -63.5 -4.1 -4.1      -6.6      -6.6     43.3     43.3
+2h                     2 + hisse açığa satış 1996-09    2.5    2.5 -51.4 -51.3 -2.2 -2.1      -1.1      -1.1     47.4     47.4
+2a                                     taban 2010-26   17.2   17.2 -54.3 -54.3  NaN  NaN      17.0      17.0     61.7     61.7
+2a                                     taban 1996-09   15.7   15.7 -57.7 -57.7  NaN  NaN      15.2      15.2     53.8     53.8
+2a                     1b yalnız EMA9 dönüşü 2010-26    7.4    7.4 -70.4 -70.4 -1.8 -1.8       5.9       5.9     54.6     54.6
+2a                     1b yalnız EMA9 dönüşü 1996-09    6.1    6.1 -46.3 -46.3 -2.2 -2.2       4.9       4.9     47.4     47.4
+2a       1c-i kırılım yerine ilk EMA9 dönüşü 2010-26    7.8    7.8 -53.9 -53.9 -2.4 -2.4       6.0       6.0     53.9     53.9
+2a       1c-i kırılım yerine ilk EMA9 dönüşü 1996-09    7.3    7.3 -38.6 -38.6 -1.7 -1.7       5.9       5.9     56.4     56.4
+2a              1c-ii kırılım + ikinci giriş 2010-26   18.4   18.4 -45.6 -45.6  0.5  0.5      17.2      17.2     61.7     61.7
+2a              1c-ii kırılım + ikinci giriş 1996-09   16.4   16.4 -54.0 -54.0  0.5  0.5      15.4      15.4     54.7     54.7
+2a        1d yalnız EMA9 dönüşü olan kırılım 2010-26   13.3   13.3 -38.2 -38.2 -1.2 -1.2      11.6      11.6     58.9     58.9
+2a        1d yalnız EMA9 dönüşü olan kırılım 1996-09    8.6    8.6 -36.0 -36.0 -2.0 -2.0       8.3       8.3     53.4     53.4
+2a                   1e EMA9 dönüşü olan öne 2010-26   14.8   14.8 -52.4 -52.4 -0.8 -0.8      14.3      14.3     61.3     61.3
+2a                   1e EMA9 dönüşü olan öne 1996-09   12.8   12.8 -42.3 -42.3 -1.1 -1.1      12.2      12.2     52.1     52.1
+2a                         3a SPY kapısı EMA 2010-26   14.1   14.1 -53.4 -53.4 -1.6 -1.6      13.5      13.5     63.1     63.1
+2a                         3a SPY kapısı EMA 1996-09   13.8   13.8 -59.5 -59.5 -1.3 -1.3      13.0      13.0     51.7     51.7
+2a                              3b hacim EMA 2010-26   17.5   17.5 -43.1 -43.1 -0.0 -0.0      16.5      16.5     60.3     60.3
+2a                              3b hacim EMA 1996-09   15.2   15.2 -55.5 -55.5 -0.2 -0.2      15.3      15.3     52.1     52.1
+2a        F2 sektörü EMA50 altındaysa AL yok 2010-26   18.0   18.0 -43.4 -43.4  0.1  0.1      17.2      17.2     59.9     59.9
+2a        F2 sektörü EMA50 altındaysa AL yok 1996-09   13.4   13.4 -50.1 -50.1 -1.1 -1.1      13.1      13.1     51.7     51.7
+2a            F3 1R sonrası EMA21 altı çıkış 2010-26   15.0   15.0 -45.6 -45.6 -1.1 -1.1      14.3      14.3     61.7     61.7
+2a            F3 1R sonrası EMA21 altı çıkış 1996-09   11.3   11.3 -45.5 -45.5 -2.1 -2.1      10.4      10.4     51.7     51.7
+2a F4 stop sonrası EMA9 dönüşünde yeniden al 2010-26   17.6   17.6 -47.7 -47.7  0.6  0.6      16.8      16.8     60.6     60.6
+2a F4 stop sonrası EMA9 dönüşünde yeniden al 1996-09   15.2   15.2 -55.8 -55.8 -0.8 -0.8      15.3      15.3     53.8     53.8
+2a                       2 + ETF açığa satış 2010-26   15.3   15.3 -50.1 -50.1 -1.3 -1.3      11.4      11.4     56.7     56.7
+2a                       2 + ETF açığa satış 1996-09   14.3   14.3 -56.6 -56.6 -1.6 -1.6      14.0      14.1     52.1     52.1
+2a                     2 + hisse açığa satış 2010-26    8.2    8.5 -52.7 -52.6 -3.0 -2.9       4.4       4.5     52.1     52.1
+2a                     2 + hisse açığa satış 1996-09   12.2   12.2 -61.4 -61.4 -1.9 -1.8       9.6       9.6     49.6     50.0

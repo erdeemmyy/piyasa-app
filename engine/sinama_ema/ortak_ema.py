@@ -7,6 +7,7 @@ from decimal import Decimal as Dm, getcontext, ROUND_HALF_EVEN
 import numpy as np, pandas as pd
 from numba import njit
 getcontext().prec = 28; getcontext().rounding = ROUND_HALF_EVEN
+ERTESI = os.environ.get('CIKIS') == 'ertesi'; EKAD = '_ertesi' if ERTESI else ''   # CIKIS=ertesi: kapanıştan üretilen bütün çıkışlar ertesi açılışta
 AN = np.array(['acilis', 'gun', 'kapanis'])
 P = {'1990-09': ('1990-01-01', '2009-12-31'), '2010-26': ('2010-01-01', '2026-12-31'), '2017-26': ('2017-01-01', '2026-12-31')}
 
@@ -19,9 +20,9 @@ def atr(d, n=14):
 
 
 @njit(cache=True)
-def yol(O, H, L, C, E, i0, st, s, maxn, kR):
+def yol(O, H, L, C, E, i0, st, s, maxn, kR, ertesi=False):
     """Açılışta giriş (i0). s=+1 uzun, −1 açığa satış. Çıkış: stop (açılış boşluğunda açılış fiyatı), kapanış E'nin ters yanında, en çok maxn gün;
-    kR>0 ise kR·R'de yarısı ve stop girişe. Aynı gün stop ve hedef varsa stop sayılır. Döner: h1 günü, h1 fiyatı, çıkış günü, fiyatı, anı (0/1/2), veri bitti mi."""
+    kR>0 ise kR·R'de yarısı ve stop girişe. Aynı gün stop ve hedef varsa stop sayılır. ertesi: EMA ve süre çıkışı aynı kapanış yerine ertesi açılışta. Döner: h1 günü, h1 fiyatı, çıkış günü, fiyatı, anı (0/1/2), veri bitti mi."""
     e = O[i0]; r = s * (e - st); hd = e + s * kR * r; hi = -1; hp = np.nan; N = len(C)
     for i in range(i0, N):
         if i > i0 and s * (O[i] - st) <= 0: return hi, hp, i, O[i], 0, False
@@ -30,7 +31,10 @@ def yol(O, H, L, C, E, i0, st, s, maxn, kR):
         ys = st
         if kR > 0 and hi < 0 and s * (y - hd) >= 0:
             hi = i; hp = O[i] if (i > i0 and s * (O[i] - hd) > 0) else hd; ys = max(st, e) if s > 0 else min(st, e)
-        if s * (C[i] - E[i]) < 0 or i - i0 + 1 >= maxn: return hi, hp, i, C[i], 2, False
+        if s * (C[i] - E[i]) < 0 or i - i0 + 1 >= maxn:
+            if not ertesi: return hi, hp, i, C[i], 2, False
+            if i + 1 < N: return hi, hp, i + 1, O[i + 1], 0, False
+            return hi, hp, i, C[i], 2, True
         st = ys
     return hi, hp, N - 1, C[N - 1], 2, True
 
@@ -43,10 +47,20 @@ def islem(t, d, J, stop, s, E, maxn, kR, ek=None, asgari=0.003):
         if i0 >= len(C) or i0 <= son: continue
         e, st = O[i0], stop[q]
         if not (s * (e - st) / e > asgari) or st <= 0: continue
-        hi, hp, xi, xf, an, acik = yol(O, H, L, C, E, i0, st, s, maxn, kR); son = xi if an else xi - 1
+        hi, hp, xi, xf, an, acik = yol(O, H, L, C, E, i0, st, s, maxn, kR, ERTESI); son = xi if an else xi - 1
         out.append(dict(t=t, side=s, gun=ix[j], giris_t=ix[i0], giris_f=e, stop=st, h1_t=ix[hi] if hi >= 0 else None, h1_f=hp if hi >= 0 else None,
                         cikis_t=ix[xi], cikis_f=xf, cikis_an=AN[an], acik=acik, sure=xi - i0 + 1, **({k: v[j] for k, v in ek.items()} if ek else {})))
     return out
+
+
+def ertesi_acilis(T, D):
+    """Canlı kuralın olaylarında (portfoy_mtm.yol) kapanış çıkışlarını ertesi açılışa taşır; veri sonunda açık kalan ve ertesi günü olmayan işlem aynen kalır."""
+    X = T.to_dict('records')
+    for k in X:
+        if k['cikis_an'] != 'kapanis' or k['acik']: continue
+        d = D[k['t']]; i = d.index.get_loc(k['cikis_t']) + 1
+        if i < len(d): k.update(cikis_t=d.index[i], cikis_f=d.Open.iloc[i], cikis_an='acilis')
+    return pd.DataFrame(X, index=T.index, columns=T.columns)
 
 
 def R_ekle(T, mal=0.002, odunc=0.0):
@@ -70,7 +84,7 @@ def Rtab(T, pen=P):
 
 def pf(T, KP, gunler, irx=None, mal='0.002', risk='0.005', maxpay='0.5', maxkisa='1', bas=None, N=Dm):
     """Günlük özsermaye. T sütunları: t side giris_t giris_f stop h1_t h1_f cikis_t cikis_f cikis_an [risk odunc sira]. KP: t -> {gün: kapanış}.
-    Uzun alımlar nakitle sınırlı (kaldıraç yok); açığa satışta satış bedeli kullanılamaz, toplam kısa ≤ maxkisa × özsermaye. Ödünç günlük (365).
+    Uzun alımlar nakitle sınırlı (kaldıraç yok); açığa satışta satış bedeli kullanılamaz, toplam kısa ≤ maxkisa × özsermaye. Ödünç takvim günüyle (365): giriş günü 1 gün, taşınan pozisyon önceki işlem gününden bu yana geçen gün (R_ekle ile aynı toplam).
     Sıra: açılış girişleri (dünkü nakit) → açılış çıkışları → gün içi → kapanış çıkışları → değerleme (portfoy_mtm.portfoy ile aynı)."""
     f = (lambda x: N(repr(float(x)))) if N is Dm else float; Z = f(0); mh = N(mal) / 2; cash = N(1); ac = []; cv = {}; eqd = N(1); atl = 0; y365 = f(365); mp = N(maxpay); mk = N(maxkisa)
     T = T.sort_values(['giris_t', 'sira'] if 'sira' in T else ['giris_t'], kind='stable'); rec = T.to_dict('records'); j = 0; n = len(rec); b = pd.Timestamp(bas) if bas else T.giris_t.min(); al = []; once = None
@@ -90,14 +104,14 @@ def pf(T, KP, gunler, irx=None, mal='0.002', risk='0.005', maxpay='0.5', maxkisa
             else:
                 if sum((p['q'] * p['son'] for p in ac if p['s'] < 0), Z) + pos > mk * eqd: atl += 1; continue
                 cash += pos * (1 - mh)
-            ac.append(dict(k=k, s=k['side'], q=pos / e, e=e, son=e, h=False, od=f(k.get('odunc', 0) or 0))); al.append(k)
+            ac.append(dict(k=k, s=k['side'], q=pos / e, e=e, son=e, h=False, od=f(k.get('odunc', 0) or 0), gt=d)); al.append(k)
         gd = f((d - once).days) if once is not None else f(1); once = d
         def kap(p, x, pay=1):
             nonlocal cash
             q = p['q'] * pay; tut = q * f(x); cash += p['s'] * tut - tut * mh; p['q'] -= q
         for p in list(ac):
             k = p['k']
-            if p['s'] < 0 and p['od']: cash -= p['q'] * p['son'] * p['od'] * gd / y365
+            if p['s'] < 0 and p['od']: cash -= p['q'] * p['son'] * p['od'] * (gd if p['gt'] < d else f(1)) / y365
             if k['cikis_t'] < d or (k['cikis_t'] == d and k['cikis_an'] == 'acilis'): kap(p, k['cikis_f']); ac.remove(p); continue
             if k['h1_t'] is not None and k['h1_t'] == k['h1_t'] and k['h1_t'] <= d and not p['h']: kap(p, k['h1_f'], N('0.5')); p['h'] = True
             if k['cikis_t'] == d: kap(p, k['cikis_f']); ac.remove(p); continue

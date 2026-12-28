@@ -108,7 +108,30 @@ Yönler gruptan gruba değişiyor. 2 aylık sonuç yalnız tarama başlangıç g
 | Stop sonrası EMA9 dönüşünde yeniden al | −0,7 (t −0,6) | +0,1 (t 0,3) | −0,6 (t −1,7) | Yaramıyor |
 
 **Sektör süzgeci neden aday:** Aynı gün kırılım yapan hisselerden sektörü güçlü olanlar, zayıf olanları ilk 10 günde geçiyor: bizim liste +%2,7 (t 3,4), S&P +%0,5 (t 0,8), kullanılmamış +%2,4 (t 2,4).
-**Neden eklenmemeli:** 60 günde fark kayboluyor (t en çok 1,0). Etki çoğunlukla 2018 sonrası sağlık hisselerinden geliyor. 1996-2009'da bizim listede 2 aylık getiriyi 2,2 puan düşürüyor. 2 haftalık listede iki grupta hafif kötüleştiriyor.
+**Neden eklenmemeli:** 60 günde fark kayboluyor (t en çok 1,0). Etki çoğunlukla 2018 sonrası sağlık hisselerinden geliyor. 1996-2009'da bizim listede 2 aylık getiriyi 2,2 puan düşürüyor (ertesi açılışta çıkışla fark 0, bkz. 5. bölüm). 2 haftalık listede iki grupta hafif kötüleştiriyor.
+
+## 5. Denetim sonrası (28 Aralık, issue #28)
+ChatGPT iki nokta buldu, ikisi de doğruydu.
+
+**Ödünç ücreti hatası.** Hafta sonu ya da tatilden sonra açılan kısa pozisyon, portföy hesabında giriş günü 1 yerine 3-4 günlük ücret ödüyordu. Düzeltildi, bütün kısa sonuçlar yeniden koşuldu. Uzun sonuçlar birebir aynı. İşlem başına R rakamları etkilenmiyordu. Kısa portföylerde yıllık getiri en çok 0,1 puan değişti. Canlı listeyle birlikte ana dönemde %0,2 maliyette fark en çok 0,06 puan; 1996'dan başlayan ek koşuda tek başlangıçta 0,4, 2x maliyette 1,1 puan (bir işlemin nakde sığıp sığmaması değiştiği için). Yukarıdaki tabloların hiçbir rakamı değişmedi.
+
+**Çıkış anı.** Kapanışa bakıp aynı kapanışta satmak tam uygulanamaz. Kapanıştan üretilen bütün çıkışlar (EMA kırılması, süre dolması, canlı kuralınkiler dahil) ertesi açılışa alındı. Yıllık getiri, aynı kapanış → ertesi açılış:
+
+| 2010-2026 | Bizim liste | S&P | Kullanılmamış |
+|---|---|---|---|
+| EMA9 dönüşü tek başına | 3,9 → 5,2 | −2,5 → −1,2 | −1,0 → −0,4 |
+| Aynısı, maliyet 2 katı | −2,5 → −0,9 | −8,3 → −6,7 | −4,0 → −3,4 |
+| Hissede açığa satış, işlem başına (dar) | −0,15R → −0,16R | −0,17R → −0,18R | −0,15R → −0,15R |
+| Canlı 2 aylık | 16,5 → 16,4 | 6,8 → 5,4 | 2,6 → 2,2 |
+| Canlı 2 haftalık | 6,9 → 7,5 | 2,1 → 2,2 | −5,9 → −5,7 |
+| Sektör süzgecinin 2 aylığa katkısı (t) | +1,4 (0,6) → +1,3 (0,4) | +1,9 (1,3) → +4,5 (2,8) | +1,4 (0,9) → +1,2 (0,7) |
+
+- ETF'te açığa satış −0,26R → −0,28R, 3x ETF'te −0,29R → −0,30R, ters ETF'te −0,47R → −0,46R. Gevşek tanımda da hepsi zararda.
+- **Kararlar değişmiyor.** EMA9 dönüşü biraz iyileşiyor ama maliyet iki katına çıkınca üç grupta da zararda ve SPY'nin çok altında kalıyor. EMA9 eklerinin hiçbiri bizim listede ve S&P'de 1,64 eşiğini geçmiyor.
+- **Sektör süzgeci S&P'de güçleniyor** (t 2,8), bizim listede güçlenmiyor (t 0,4). Ön kayıttaki şart iki grupta da geçmesiydi, 45 günlük dönemlerin artıda olanı da en çok %59; yine izleme adayı. 1996-2009'daki 2,2 puanlık zarar bu çıkışla sıfıra iniyor, yani o itiraz sağlam değilmiş.
+- 2 aylık canlı listenin bizim hisselerdeki en kötü düşüşü −%44'ten −%61'e çıkıyor. Tek bir tarama başlangıcından geliyor (diğer ikisi −%36 ve −%46): çıkış parası bir gün geç geldiği için başka hisseler alınıyor. Bu düşüş rakamlarının ne kadar şansa bağlı olduğunu gösteriyor.
+
+Tablolar: `sonuc/*_ertesi.*`, yan yana döküm `sonuc/kapanis_ertesi.txt`, düzeltme öncesi/sonrası `sonuc/odunc_once_sonra.txt`.
 
 ## Hesap
 Para hesabı Decimal (28 hane, yarımda çifte yuvarlama), canlı ölçüm motoruyla eşitliği testle doğrulandı. Birlikte ölçülen sayıların hepsi SPY kapısı, likidite şartı ve hacim sırası açıkken alındı.

@@ -68,9 +68,9 @@ if __name__ == '__main__':
         X = [];
         for t, d, ok in EVL:
             J, S, E = donus(d); k = RS[t].reindex(d.index).to_numpy()[J]; m = M63[t].reindex(d.index).to_numpy()[J]; q = ok.to_numpy()[J] & (k >= .8); X.append(pd.DataFrame(dict(t=t, gun=d.index[J[q]], stop=S[q], m63=m[q])))
-        pd.concat(X).to_pickle(f'{o.VER}/sin_{u}.pkl'); X = topla(('uzun', 9, False)); X.to_pickle(f'{o.VER}/uz_{u}.pkl'); yaz('1a ilk 3', ilk(X, 3, 'm63'), '0.005', C); yaz('1a ilk 5', ilk(X, 5, 'm63'), '0.005', C, maliyet=('0.002',)); yaz('1a ilk 3, risk %1', ilk(X, 3, 'm63'), '0.01', C, maliyet=('0.002',))
+        pd.concat(X).to_pickle(f'{o.VER}/sin_{u}.pkl'); X = topla(('uzun', 9, False)); X.to_pickle(f'{o.VER}/uz_{u}{oe.EKAD}.pkl'); yaz('1a ilk 3', ilk(X, 3, 'm63'), '0.005', C); yaz('1a ilk 5', ilk(X, 5, 'm63'), '0.005', C, maliyet=('0.002',)); yaz('1a ilk 3, risk %1', ilk(X, 3, 'm63'), '0.01', C, maliyet=('0.002',))
     if is_ == 'f1':
         for n, s in [x for x in ((5, False), (7, False), (9, False), (9, True), (12, False), (15, False), (21, False)) if len(sys.argv) < 4 or (x[0] % 2 == 1) == (sys.argv[3] == 'tek')]: yaz(f"F1 {'SMA' if s else 'EMA'}{n}", ilk(topla(('uzun', n, s)), 3, 'm63'), '0.005', C, maliyet=('0.002',))
     if is_ == 'kisa':
-        KE.TANIM = sys.argv[3] if len(sys.argv) > 3 else None; X = topla(('kisa',)); X.to_pickle(f"{o.VER}/ks_{u}{KE.TANIM or ''}.pkl"); yaz('2b hisse ilk 3', ilk(X, 3, 'rs'), '0.005', C, .03); y = X[SPYK.reindex(X.gun).to_numpy(bool)]; yaz('2c SPY<EMA50 ilk 3', ilk(y, 3, 'rs'), '0.005', C, .03)
-    pd.to_pickle(C, f"{o.VER}/c_{is_}_{u}{KE.TANIM or ''}.pkl")
+        KE.TANIM = sys.argv[3] if len(sys.argv) > 3 else None; X = topla(('kisa',)); X.to_pickle(f"{o.VER}/ks_{u}{KE.TANIM or ''}{oe.EKAD}.pkl"); yaz('2b hisse ilk 3', ilk(X, 3, 'rs'), '0.005', C, .03); y = X[SPYK.reindex(X.gun).to_numpy(bool)]; yaz('2c SPY<EMA50 ilk 3', ilk(y, 3, 'rs'), '0.005', C, .03)
+    pd.to_pickle(C, f"{o.VER}/c_{is_}_{u}{KE.TANIM or ''}{oe.EKAD}.pkl")

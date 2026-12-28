@@ -41,9 +41,14 @@ def kurul(t, g, st, faz, hk, rid):   # EMA9 dönüşünden kurulum: hedefler 1,5
 def _olay(a): t, R, y = a; HE.yontem(y); return PM.olay((t, D[t], R, {L: v for L, v in CK.items()}))
 
 
+def bitir(Q, K):   # girilemeyenleri at; stop işareti çıkış kaydırılmadan önce konur (F4 kullanır)
+    Q = Q[Q.neden.isna()].drop(columns='neden') if 'neden' in Q else Q; b = K.set_index('rid'); Q = Q.assign(t=b.t.reindex(Q.rid).to_numpy()); Q['stoplu'] = (Q.cikis_an != 'kapanis') & (Q.cikis_f <= b.stop.reindex(Q.rid).to_numpy())
+    return (oe.ertesi_acilis(Q, D) if oe.ERTESI else Q).drop(columns='t')
+
+
 def olaylar(K, y='ema'):
     with ProcessPoolExecutor(NP, mp_context=mp.get_context('fork')) as ex: L = [r for x in ex.map(_olay, [(t, g.to_dict('records'), y) for t, g in K.groupby('t')], chunksize=4) for r in x]
-    Q = pd.DataFrame(L); return Q[Q.neden.isna()].drop(columns='neden') if 'neden' in Q else Q
+    return bitir(pd.DataFrame(L), K)
 
 
 def sec(K, L, key='hk', dur='dur'):
@@ -56,7 +61,10 @@ def ema21_cik(T):   # F3: kapanış kârı bir kez ≥1R olduktan sonra kapanı�
         d = D[k['t']]; a, b = d.index.get_loc(k['giris_t']), d.index.get_loc(k['cikis_t']); C = d.Close.to_numpy()[a:b]; E = E21[k['t']][a:b]; i = np.flatnonzero(C >= 2 * k['giris_f'] - k['stop'])
         if len(i):
             j = np.flatnonzero(C[i[0]:] < E[i[0]:])
-            if len(j): q = i[0] + j[0]; k.update(cikis_t=d.index[a + q], cikis_f=C[q], cikis_an='kapanis')
+            if len(j):
+                q = i[0] + j[0]
+                if oe.ERTESI: k.update(cikis_t=d.index[a + q + 1], cikis_f=d.Open.iloc[a + q + 1], cikis_an='acilis')
+                else: k.update(cikis_t=d.index[a + q], cikis_f=C[q], cikis_an='kapanis')
     return pd.DataFrame(X)
 
 
@@ -97,14 +105,14 @@ if __name__ == '__main__':
             ekle('F2 sektörü EMA50 altındaysa AL yok', L, f, K[~K.sek_alt]); ekle('F3 1R sonrası EMA21 altı çıkış', L, f, K, cik=ema21_cik)
             # F4: seçilen ve stop olan işlemden sonra 10 gün içinde tarama gününe denk gelen ilk dönüş
             R = []
-            for r in B[(B.cikis_an != 'kapanis') & (B.cikis_f <= B.stop)].itertuples():
+            for r in B[B.stoplu].itertuples():
                 g, s = DN[r.t]; i = GI[r.cikis_t]; w = [(q, z) for q, z in zip(g, s) if r.cikis_t < q <= G[min(i + 10, len(G) - 1)] and fz(q) == f]
                 if w: R.append(kurul(r.t, w[0][0], w[0][1], f, r.k_, 0))
-            R = pd.DataFrame(R).drop_duplicates(['t', 'gun']); R['rid'] = np.arange(len(R)) + 4 * 10 ** 8 + 10 ** 6 * f; q = pd.DataFrame([x for t, g in R.groupby('t') for x in PM.olay((t, D[t], g.to_dict('records'), {L: CK[L]}))]); q = q[q.neden.isna()].drop(columns='neden') if 'neden' in q else q
+            R = pd.DataFrame(R).drop_duplicates(['t', 'gun']); R['rid'] = np.arange(len(R)) + 4 * 10 ** 8 + 10 ** 6 * f; q = pd.DataFrame([x for t, g in R.groupby('t') for x in PM.olay((t, D[t], g.to_dict('records'), {L: CK[L]}))]); q = bitir(q, R)
             z = OL[L]; OL[L] = pd.concat([z, q.drop(columns='sec').set_index('rid')]); ekle('F4 stop sonrası EMA9 dönüşünde yeniden al', L, f, pd.concat([K, R])); OL[L] = z
     # 2: açığa satışla birlikte
     import kisa_etf as KE
-    ks = KE.uret(KE.ETF).assign(risk='0.005', odunc=.01, sira=99); hs = pd.read_pickle(f'{o.VER}/ks_{u}.pkl'); hs = hs.sort_values(['gun', 'rs'], ascending=[True, False]); hs = hs[hs.groupby('gun').cumcount() < 3].assign(risk='0.005', odunc=.03, sira=99)
+    ks = KE.uret(KE.ETF).assign(risk='0.005', odunc=.01, sira=99); hs = pd.read_pickle(f'{o.VER}/ks_{u}{oe.EKAD}.pkl'); hs = hs.sort_values(['gun', 'rs'], ascending=[True, False]); hs = hs[hs.groupby('gun').cumcount() < 3].assign(risk='0.005', odunc=.03, sira=99)
     KP |= {t: D[t].Close.to_dict() for t in set(hs.t) - KP.keys()} | {t: EK[t].Close.to_dict() for t in KE.ETF}
     for L in CK:
         for f in range(3):
@@ -119,6 +127,6 @@ if __name__ == '__main__':
                 x = [oe.ist(Z[ad, L, f, '0.002'][0], a, z) for f in range(3)]; x2 = [oe.ist(Z[ad, L, f, '0.004'][0], a, z)[0] for f in range(3)]; fk = (ay(ad, L) - ay('taban', L)).loc[a:z]; dg = '2a' if L == '2h' else '2h'
                 out.append(dict(L=L, ad=ad, donem=p, **{f'f{f}': x[f][0] for f in range(3)}, ort=np.mean([v[0] for v in x]), dd=min(v[1] for v in x), t=oe.nwt(fk) if ad != 'taban' else np.nan, ort_2x=np.mean(x2), art45=np.mean([oe.art45(Z[ad, L, f, '0.004'][0], a, z) for f in range(3)]),
                                 kor_diger=ay(ad, L).loc[a:z].corr(ay('taban', dg).loc[a:z]), kor_ayni=ay(ad, L).loc[a:z].corr(ay('taban', L).loc[a:z]), n=np.mean([((W[ad, L, f].gun >= a) & (W[ad, L, f].gun <= z)).sum() for f in range(3)])))
-    R = pd.DataFrame(out); R.insert(0, 'evren', u); R.round(3).to_csv(f"{os.path.dirname(YOL)}/sonuc/canli_{u}{'_eski' if '--eski' in sys.argv else ''}.csv", index=False); pd.to_pickle({k: v[0] for k, v in Z.items()}, f"{o.VER}/z_{u}{'_eski' if '--eski' in sys.argv else ''}.pkl")
+    R = pd.DataFrame(out); R.insert(0, 'evren', u); R.round(3).to_csv(f"{os.path.dirname(YOL)}/sonuc/canli_{u}{'_eski' if '--eski' in sys.argv else ''}{oe.EKAD}.csv", index=False); pd.to_pickle({k: v[0] for k, v in Z.items()}, f"{o.VER}/z_{u}{'_eski' if '--eski' in sys.argv else ''}{oe.EKAD}.pkl")
     pd.set_option('display.width', 250); print({p: tuple(round(float(v), 1) for v in oe.ist(s, *z)) for p, z in PEN.items()}, 'SPY')
     for p in PEN: print(p); print(R[R.donem == p].drop(columns=['evren', 'donem']).round(2).to_string(index=False))
