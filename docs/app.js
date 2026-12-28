@@ -25,7 +25,7 @@ const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const fmt=v=>v==null||isNaN(v)?'—':(v!==0&&Math.abs(v)<1)?Number(v).toLocaleString(LOC,{maximumSignificantDigits:4}):Number(v).toLocaleString(LOC,{minimumFractionDigits:v>=1000?1:2,maximumFractionDigits:v>=1000?1:2});
 const pct=(v,d=2)=>v==null||isNaN(v)?'':(v=Math.round(v*10**d)/10**d||0,`<span class="${v>0?'up':v<0?'dn':'mt'}">${v>0?'+':''}${v.toLocaleString(LOC,{maximumFractionDigits:d,minimumFractionDigits:d})}%</span>`);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3500)}
-const price=(t,fb)=>LIVE[t]?.p ?? fb ?? ALL[t]?.close;
+const price=(t,fb)=>{const L=LIVE[t];if(L&&L.p!=null&&L.ts&&kapSonra(t,L.ts))return ALL[t].close;return L?.p ?? fb ?? ALL[t]?.close};   // bilinen kapanıştan eski kotasyon kapanışın önüne geçmez (#19 8166162016)
 // ---------- piyasa seçimi: ABD · Kripto · BIST · Genel (üçü birlikte) ----------
 const MKS=[['abd','ABD'],['kripto','Kripto'],['bist','BIST'],['genel','Genel']];
 const MK=(k=>MKS.some(x=>x[0]===k)?k:'abd')(store.get('mkt','abd'));
@@ -42,7 +42,7 @@ if(document.readyState!=='loading')mkBar();else document.addEventListener('DOMCo
 async function genelEk(N){   // Genel: ABD özeti temel alınır; BIST ve kripto satırları, kurulumları ve takibi eklenir
   N.pz=[{id:'abd',ad:'ABD',endeks_ad:'Nasdaq-100 (QQQ)',regime:N.regime,oz:{yon:N.yon,yon2:N.yon2,mkt:{id:'abd'}}}];
   for(const z of ['bist','kripto']){try{const r=await fetch(pzDir(z)+'summary.json?'+Date.now(),{cache:'no-store'});if(!r.ok)continue;const J=await r.json();
-      N.pz.push({id:z,ad:J.mkt.ad,endeks_ad:J.mkt.endeks_ad,regime:J.regime,oz:{yon:J.yon,yon2:J.yon2,ktrend:J.ktrend,mkt:J.mkt}});N.rows=N.rows.concat(J.rows||[]);N.macro=N.macro.concat(J.macro||[]);
+      (N.kapGun=N.kapGun||{abd:N.close_date||null})[z]=J.close_date||null;(N.kapBlt=N.kapBlt||{abd:N.built||null})[z]=J.built||null;N.pz.push({id:z,ad:J.mkt.ad,endeks_ad:J.mkt.endeks_ad,regime:J.regime,oz:{yon:J.yon,yon2:J.yon2,ktrend:J.ktrend,mkt:J.mkt}});N.rows=N.rows.concat(J.rows||[]);N.macro=N.macro.concat(J.macro||[]);
       ['gunluk','haftalik','aylik'].forEach(w=>{const a=N.trades[w],b=(J.trades||{})[w];if(!b)return;a.long=a.long.concat(b.long||[]).sort(srtK);
         const ta=(N.takip=N.takip||{})[w],tb=(J.takip||{})[w];if(tb){if(!ta)N.takip[w]=tb;else{ta.acik=ta.acik.concat(tb.acik||[]);ta.gecmis=ta.gecmis.concat(tb.gecmis||[]);
           const oa=ta.ozet||{},ob=tb.ozet||{},n=(oa.n||0)+(ob.n||0);ta.ozet={n,kazan:n?((oa.kazan||0)*(oa.n||0)+(ob.kazan||0)*(ob.n||0))/n:null,R:n?((oa.R||0)*(oa.n||0)+(ob.R||0)*(ob.n||0))/n:null,iptal:(oa.iptal||0)+(ob.iptal||0),ilk:[oa.ilk,ob.ilk].filter(Boolean).sort()[0]||null}}}})}catch(e){}}
@@ -180,6 +180,8 @@ function tick(t,p,ts,pc,src){if(!p)return;const L0=LIVE[t];
   // Sıra dışı gelen eski fiyat (ağ gecikmesi, iki kaynak) yeni fiyatın üstüne yazılmaz; alarm ve portföy kontrolü de çalışmaz (denetim #19).
   // Zaman damgaları milisaniye: Finnhub REST q.t×1000, Finnhub WS d.t, Binance E, kendi kaynak v[2]×1000. Damgasız gelen = alındığı an.
   const tsN=ts||Date.now();if(L0&&L0.ts&&tsN<L0.ts){L0.rx=Date.now();return}
+  // bilinen son kapanıştan eski kotasyon (ör. IRDM v[2] dosyadan ~12 gün eski) LIVE'a yazılmaz; alarm/hedef/portföy kapanışla kalır, hisse sayfasında tarihli gösterilir (#19 8166162016)
+  if(ts&&kapSonra(t,tsN)){if(!(QESKI[t]&&QESKI[t].ts>=tsN)){QESKI[t]={p,ts:tsN};if(detail&&detail.t===t)head()}return}
   // piyasa kapalıyken gelen daha yeni fiyat ana fiyatın (kapanış) yerine geçmez; ayrı 'seans dışı' fiyat olarak tutulur
   if(src!=='q'&&L0&&L0.qf&&mktPhase(t)!=='acik'&&tsN>L0.ts+60000){L0.rx=Date.now();if(L0.xts&&tsN<L0.xts)return;if(L0.xp!==p){L0.xp=p;L0.xts=ts||Date.now();xpDirty=true;if(detail&&detail.t===t)head()}return}
   const prev=L0?.p;LIVE[t]={p,ts:tsN,pc:pc??L0?.pc,rx:Date.now(),xp:L0?.xp,xts:L0?.xts,qf:L0?.qf};dirty=true;if(prev!=null)alerts(t,prev,p);pfCheck(t,p);if(detail&&detail.t===t&&chartObj&&view!=='draw')liveCandle(p);
@@ -200,6 +202,17 @@ function qBadge(){const b=$('#livebadge');if(!b)return;if(MK==='kripto'){const o
   b.textContent=ok?(EN?`● ${m} min ago`:`● ${m} dk önce`):mktPhase()!=='acik'?(EN?'● market closed':'● seans kapalı'):(EN?'● live off':'● canlı kapalı');b.classList.toggle('on',ok&&m<=7);b.classList.toggle('gec',ok&&m>7)}
 // #19 (ChatGPT 8159922714): fiyat dosyasında sembolün kendi zamanı (v[2]) seans içinde eşikten eskiyse (ABD/BIST 30 dk, kripto 15 dk) fiyat LIVE'a yazılmaz:
 // alarm, hedef, portföy kontrolü ve liste fiyatı çalışmaz; yalnız hisse sayfasında tarihli "son fiyat kaydı" olarak görünür (QESKI). Seans dışında eski kural (kapanış) aynı.
+// #19 (ChatGPT 8166162016): bilinen son kapanışın zamanı. Kotasyon zamanı bundan eskiyse kotasyon yerine kapanış geçerlidir.
+// Kapanış saati: ABD 16:00 New York (yaz/kış saati Intl ile), BIST 18:00 İstanbul (15:00 UTC), kripto günlük mum 24:00 UTC. Tarih: Genel'de pazar başına S.kapGun, tek pazarda S.close_date.
+function kapGun(t){if(!S)return null;const z=pzT(t);return S.kapGun?(S.kapGun[z]||null):(S.close_date||null)}
+function nyOfs(ms){try{const x=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',timeZoneName:'shortOffset'}).formatToParts(new Date(ms)).find(q=>q.type==='timeZoneName');const m=/GMT([+-]\d+)/.exec(x&&x.value||'');return m?parseInt(m[1],10):-5}catch(e){return -5}}
+// Üst sınır: o pazarın özetinin üretildiği an (kripto günlük mumu üretimde henüz kapanmamış olabilir; kapanış fiyatı üretim anından yeni olamaz).
+function kapBlt(t){if(!S)return 0;const b=S.kapBlt?S.kapBlt[pzT(t)]:S.built,x=b?Date.parse(String(b).replace(/Z?$/,'Z').replace(/ZZ$/,'Z')):NaN;return isFinite(x)?x:0}
+var KAPM={};function kapTs(t){const g=kapGun(t),b=kapBlt(t),km=pzT(t)+'|'+g+'|'+b;if(km in KAPM)return KAPM[km];const k=kapTs0(t,g);return KAPM[km]=k&&b?Math.min(k,b):k}
+function kapTs0(t,g){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(g||'');if(!m)return 0;const y=+m[1],a=+m[2]-1,d=+m[3],z=pzT(t);
+  if(z==='kripto')return Date.UTC(y,a,d+1);if(z==='bist')return Date.UTC(y,a,d,15);const o=nyOfs(Date.UTC(y,a,d,12));return Date.UTC(y,a,d,16-o)}
+// Kotasyon (ms) bilinen kapanıştan eski ve kapanış fiyatı varsa true.
+function kapSonra(t,ms){const k=kapTs(t);return !!(ms&&k&&ms<k&&ALL[t]&&ALL[t].close)}
 const QESKI={},qEsik=t=>pzT(t)==='kripto'?15*60e3:30*60e3;
 function qApply(t,v){if(!v||!v[0])return;const ts=(v[2]||0)*1000,cur=LIVE[t];
   if(mktPhase(t)==='acik'&&(!ts||Date.now()-ts>qEsik(t))){if(!(cur&&cur.ts&&cur.ts>=ts)&&!(QESKI[t]&&QESKI[t].ts>=ts)){QESKI[t]={p:v[0],ts};if(detail&&detail.t===t)head()}return}
@@ -1762,10 +1775,10 @@ function pfStatus(x,p){const g=pfGuide(x,p);return[g.a,g.why,g.c]}
 // #19 (ChatGPT 8161549972): açılış kontrolü. Seans açıkken son kapanış (ALL[t].close) ya da eşikten eski LIVE fiyatı alarm/portföy kontrolüne girmez;
 // o sembol taze fiyat gelince tick() → pfCheck ile değerlendirilir. Seans kapalıyken eski kural (son fiyat) aynı.
 // pfKontrol(t): tek kural (açılış + pozisyon kaydı, 8163107610/8164649440). Maliyet hiçbir zaman fiyat yerine kullanılmaz.
-// Seans açık: yalnız eşik içindeki taze LIVE. Seans kapalı: LIVE, yoksa bilinen kapanış (ALL[t].close); ikisi de yoksa kontrol ertelenir (taze fiyat gelince tick→pfCheck).
+// Seans açık: yalnız eşik içindeki taze LIVE. Seans kapalı: LIVE (bilinen kapanıştan yeni ise), yoksa bilinen kapanış (ALL[t].close); ikisi de yoksa kontrol ertelenir (taze fiyat gelince tick→pfCheck).
 function pfKontrol(t){if(!t)return;const L=LIVE[t];
   if(mktPhase(t)==='acik'){if(L&&L.p&&L.ts&&Date.now()-L.ts<=qEsik(t))pfCheck(t,L.p);return}
-  const p=(L&&L.p)||(ALL[t]&&ALL[t].close)||null;if(p)pfCheck(t,p)}
+  const p=(L&&L.p&&!(L.ts&&kapSonra(t,L.ts))?L.p:null)||(ALL[t]&&ALL[t].close)||null;if(p)pfCheck(t,p)}
 function acilisPf(){new Set([...PF().map(x=>x.t),...PFAL().map(a=>a.t)].filter(Boolean)).forEach(t=>pfKontrol(t))}
 function pfCheck(t,p){if(!p)return;const L=PF();let ch=false;
   // Seviye takibi: 1. ve 2. hedef bir kez görülünce kalıcıdır (yarısı satıldı); stop ve alım noktaları %1,5 uzaklaşınca yeniden kurulur.

@@ -71,4 +71,28 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
   await kayit('Kayıt, seans kapalı, kapanış 100',false,100,false);
   await kayit('Kayıt, seans kapalı, kapanış yok (ertelenir)',false,null,false);
   await kayit('Kayıt, seans kapalı, kapanış 80 (karşı sınama)',false,80,true);
+  // 8166162016: bilinen son kapanıştan eski kotasyon (seans kapalı) alarm/hedef/portföyde kullanılmaz, daha yeni kapanış geçerli. Tick ve kayıt yolu.
+  const kapEski=async(ad,yol,yasDk,beklen)=>{
+    const c=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844}}),pg=await c.newPage(),errs=[];pg.on('pageerror',e=>errs.push(e.message));
+    await pg.route(u=>u.hostname!=='localhost',r=>r.abort());
+    await pg.addInitScript(()=>{localStorage.setItem('mkt','"abd"');localStorage.setItem('mod','"uzman"');localStorage.setItem('notif','true');
+      localStorage.setItem('pfal',JSON.stringify([{id:'a1',t:'XYZ',p:85,yon:'alt'}]))});
+    await pg.goto(`http://localhost:${PORT}/index.html`);await pg.waitForTimeout(1200);
+    await pg.evaluate(([yol,yas])=>{const g=document.getElementById('gate');if(g)g.hidden=true;window.__bild=[];notify=(a,m)=>window.__bild.push(a+' '+m);mktPhase=()=>'kapali';
+      S=S||{built:'x',rows:[],macro:[],trades:{},takip:{},longterm:{members:[]}};const now=Date.now();
+      S.close_date=new Date(now-24*3600e3).toISOString().slice(0,10);S.built=new Date(now-3600e3).toISOString().slice(0,16)+'Z';delete S.kapGun;delete S.kapBlt;
+      for(const k in LIVE)delete LIVE[k];for(const k in QESKI)delete QESKI[k];ALL['XYZ']={close:100};
+      if(yol==='kayit'){LIVE['XYZ']={p:80,ts:now-yas*60e3,qf:1};pfEdit={};go('pfedit')}},[yol,yasDk]);
+    let o;
+    if(yol==='kayit'){await pg.waitForTimeout(300);await pg.fill('#f_t','XYZ');await pg.fill('#f_entry','90');await pg.fill('#f_qty','1');
+      await pg.evaluate(()=>document.getElementById('pfsave').click());await pg.waitForTimeout(500)}
+    o=await pg.evaluate(([yol,yas])=>{if(yol==='tick')qApply('XYZ',[80,90,Math.floor(Date.now()/1000)-yas*60]);
+      return {hit:!!(PFAL()[0]||{}).hit,bild:window.__bild.filter(x=>/85/.test(x)).length,fiyat:price('XYZ'),live:LIVE['XYZ']?LIVE['XYZ'].p:null,eski:!!QESKI['XYZ']}},[yol,yasDk]);
+    ok(`${ad}: alarm ${beklen?'tetiklenir':'tetiklenmez'}`,o.hit===beklen&&(o.bild>0)===beklen,JSON.stringify(o));
+    if(!beklen)ok(`${ad}: geçerli fiyat kapanış 100`,o.fiyat===100&&(yol!=='tick'||(o.live==null&&o.eski)),JSON.stringify(o));
+    ok(`${ad}: sayfa hatası yok`,!errs.length,errs.join(' | '));await c.close()};
+  await kapEski('Tick, kotasyon 48 saat eski, kapanış 100','tick',48*60,false);
+  await kapEski('Tick, kotasyon 10 dk önce, kapanıştan yeni (karşı sınama)','tick',10,true);
+  await kapEski('Kayıt, LIVE 48 saat eski 80, kapanış 100','kayit',48*60,false);
+  await kapEski('Kayıt, LIVE 10 dk önce 80 (karşı sınama)','kayit',10,true);
   await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})();
