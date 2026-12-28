@@ -2,8 +2,8 @@
 Modeller: süre = log VIX + dd + süre; süre+pay = log VIX + dd + süre + pay (pay ve süre pay_esleme_kontrol'den, döngüyle).
 Eğitim / R eşik / ilk alarm / 500 $ dusus_ekli_kontrol ile aynı. Ölçüt (üçüncü taraf ön tanımı): günlük Brier ve ECE10 tüm kıyaslardan düşük
 (VIX, RV, baz; süre+pay için ayrıca süre), ızgara ≥15/20, 500 $ son bakiye ve düşüşte tüm kıyaslara karşı ortak ≥15/20.
-Ek (istenen): süre modelinin baz modele göre bakiye farkının ne kadarı daha az emirden (ücretten) geliyor? Aynı ağırlık yolları ücretsiz
-defterde (1,50 $ ve %0,1 = 0) yeniden işlenir: brüt fark = ücretsiz bakiye farkı; ücret payı = net fark − brüt fark.
+Ek (istenen): bakiye farkı masraf durumlarına ayrılır: aynı ağırlık yolları masrafsız, yalnız 1,50 $ sabit ücretle, yalnız %0,1 oransal
+masrafla ve ikisiyle birlikte yeniden işlenir. Toplam masraf etkisi = ikisi birlikte − masrafsız (bileşik; iki katkı toplanır gibi ayrışmaz).
 Çalıştır: python3 -I sure_model_kontrol.py yahoo.csv > ../sonuc/sure_model.txt"""
 import os, io, sys, runpy, contextlib
 import numpy as np, pandas as pd
@@ -51,15 +51,18 @@ for k, ref in (("süre", ("vix", "rv", "baz")), ("süre+pay", ("vix", "rv", "baz
           f"{'GEÇTİ' if gun and izg >= 15 and ort.sum() >= 15 else 'geçmedi'}")
 
 
-def ucretsiz(k, j):
+def masrafli(k, j, sabit, oran):
     Zj = Zg.iloc[j:]; fiyat = spy.loc[Zj.index].to_numpy()[1:]; n = len(fiyat) - 1
     w = kural_agirlik(F[k].loc[Zj.index].to_numpy()[:n])[0]
-    return defter2(fiyat, w, sabit=D_(0), oran=D_(0))[0][-1]
+    return defter2(fiyat, w, sabit=sabit, oran=oran)[0][-1]
 
 
-print("\nbakiye farkı ayrıştırması (aynı ağırlık yolları; brüt = ücretsiz defter; ücret payı = net − brüt), 20 başlangıç")
+DUR = (("masrafsız", D_(0), D_(0)), ("yalnız 1,50 $ sabit", D_("1.50"), D_(0)), ("yalnız %0,1 oransal", D_(0), D_("0.001")), ("ikisi birlikte", D_("1.50"), D_("0.001")))
+print("\nbakiye farkı, masraf durumlarına göre (aynı ağırlık yolları; 20 başlangıç medyanı, artı sayısı). Toplam masraf etkisi = ikisi birlikte − masrafsız")
 for a, b in (("süre", "baz"), ("süre+pay", "baz"), ("süre+pay", "süre")):
-    net = D[a][:, 0] - D[b][:, 0]; brut = np.array([ucretsiz(a, j) - ucretsiz(b, j) for j in range(20)]); uc = net - brut
-    dem = D[a][:, 2] - D[b][:, 2]; dfee = D[a][:, 3] - D[b][:, 3]
-    print(f"   {a} − {b}: net medyan {np.median(net):+8.3f} $ (artı {int((net > 0).sum())}/20) | brüt (ücretsiz) {np.median(brut):+8.3f} $ (artı {int((brut > 0).sum())}/20)"
-          f" | ücret payı {np.median(uc):+8.3f} $ (aralık {uc.min():+.2f} … {uc.max():+.2f}) | emir farkı {np.median(dem):+g}, ödenen ücret farkı {np.median(dfee):+.3f} $")
+    fark = {ad: np.array([masrafli(a, j, sb, orn) - masrafli(b, j, sb, orn) for j in range(20)]) for ad, sb, orn in DUR}
+    if not np.allclose(fark["ikisi birlikte"], D[a][:, 0] - D[b][:, 0]):
+        raise RuntimeError("defter uyuşmuyor")
+    top = fark["ikisi birlikte"] - fark["masrafsız"]
+    print(f"   {a} − {b}: " + " | ".join(f"{ad} {np.median(v):+8.3f} $ ({int((v > 0).sum())}/20)" for ad, v in fark.items())
+          + f" | toplam masraf etkisi {np.median(top):+.3f} $; emir farkı {np.median(D[a][:, 2] - D[b][:, 2]):+g}")

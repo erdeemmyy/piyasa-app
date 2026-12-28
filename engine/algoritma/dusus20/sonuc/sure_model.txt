@@ -19,7 +19,7 @@ olasılık 2016-25: Brier / ECE10
    süre      günlük hayır | ızgara 2/20 | 500 $ son/düşüş: vix 20/20, rv 0/20, baz 19/20 | ortak 0/20 → geçmedi
    süre+pay  günlük hayır | ızgara 6/20 | 500 $ son/düşüş: vix 20/20, rv 0/20, baz 0/0, süre 0/0 | ortak 0/20 → geçmedi
 
-bakiye farkı ayrıştırması (aynı ağırlık yolları; brüt = ücretsiz defter; ücret payı = net − brüt), 20 başlangıç
-   süre − baz: net medyan  +32.480 $ (artı 19/20) | brüt (ücretsiz)   -1.515 $ (artı 0/20) | ücret payı  +33.985 $ (aralık +27.40 … +40.36) | emir farkı -8, ödenen ücret farkı -14.380 $
-   süre+pay − baz: net medyan  -25.450 $ (artı 0/20) | brüt (ücretsiz)  -80.510 $ (artı 0/20) | ücret payı  +55.035 $ (aralık +48.73 … +61.46) | emir farkı -12, ödenen ücret farkı -22.805 $
-   süre+pay − süre: net medyan  -57.700 $ (artı 0/20) | brüt (ücretsiz)  -78.715 $ (artı 0/20) | ücret payı  +21.070 $ (aralık +20.89 … +23.14) | emir farkı -4, ödenen ücret farkı -8.440 $
+bakiye farkı, masraf durumlarına göre (aynı ağırlık yolları; 20 başlangıç medyanı, artı sayısı). Toplam masraf etkisi = ikisi birlikte − masrafsız
+   süre − baz: masrafsız   -1.515 $ (0/20) | yalnız 1,50 $ sabit  +27.060 $ (19/20) | yalnız %0,1 oransal   +4.925 $ (18/20) | ikisi birlikte  +32.480 $ (19/20) | toplam masraf etkisi +33.985 $; emir farkı -8
+   süre+pay − baz: masrafsız  -80.510 $ (0/20) | yalnız 1,50 $ sabit  -35.865 $ (0/20) | yalnız %0,1 oransal  -68.610 $ (0/20) | ikisi birlikte  -25.450 $ (0/20) | toplam masraf etkisi +55.035 $; emir farkı -12
+   süre+pay − süre: masrafsız  -78.715 $ (0/20) | yalnız 1,50 $ sabit  -62.610 $ (0/20) | yalnız %0,1 oransal  -73.320 $ (0/20) | ikisi birlikte  -57.700 $ (0/20) | toplam masraf etkisi +21.070 $; emir farkı -4
