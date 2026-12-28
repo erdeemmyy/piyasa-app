@@ -310,8 +310,16 @@ Baz: log VIX + dd, dd = log(SPY / bugünü de içeren son 20 kapanışın en yü
 - Sonradan tanı: baz, VIX ve RV'nin ikisini 12/20 ızgarada geçiyor; bu ölçüt önceden yazılmadı, kanıt sayılmaz.
 - Sonuç: üç ekleme de GEÇMEDİ; vadenin VIX'e kattığı bilgi büyük ölçüde var olan düşüşte.
 
+### Kayıp tek günde mi, yayılarak mı geldi? (risk21ae tekrarı, denetim/pay_esleme_kontrol.py → sonuc/pay_esleme.txt)
+pay = son 20 kapanıştaki en son zirveden beri en büyük günlük negatif log hareketin negatif hareketler toplamına oranı (zirvede 0,5). Eşleme geriye dönük tanıdır, işlemde kullanılmaz: baskın (pay > 0,5) ile yaygın (≤ 0,5) günler aynı yıl, derinlik farkı ≤ 25 bp, VIX farkı ≤ 1, ≥ 20 seans arayla, açgözlü, gün tekrarı yok. Üçüncü taraf betiği (40 defter eşleşmesi) ve bizim kod aynı sayıları verdi.
+- Üçüncü taraf tanımı: 292 çift; sonraki 20 seansta %5 ihlali baskın 25, yaygın 47 (+7,53 puan); yıl çıkınca +5,24 … +9,02; 22 farkın 20'si 2022, 2023, 2025'ten. Çiftlerde zirveden geçen süre ortalama 7,5 seans farklı.
+- Süre eşit (ek): 42 çift, 1'e karşı 5 (+9,52). Süre farkı ≤ 2: 111 çift, 4'e karşı 20 (+14,41; yıl çıkınca +11,65 … +16,84). Yani fark süre eşlenince kaybolmuyor.
+- Ufku örtüşmeyen alt örnek (seçilen günlerin [t, t+21] pencereleri ayrık): üçüncü taraf tanımı 29 çift, 3'e karşı 4 (+3,45); süre eşit 15 çift, 0'a karşı 2; süre ≤ 2 22 çift, 2'ye karşı 3. Bağımsız örnek çok küçük, fark ayırt edilemiyor.
+- Model (baz + pay): Brier / ECE10 0,125211 / 0,026141 (baz 0,125738 / 0,020146; ECE kötüleşiyor), ızgara 7/20, 500 $ 1.348,54 / −%17,43 (baz 1.385,22 / −%17,20); ortak 0/20, GEÇMEDİ.
+- Sonuç: örtüşen çiftlerde yaygın kayıp sonrası ihlal daha sık görünüyor ve süre eşlemesi bunu silmiyor; ama bağımsız alt örnekte yalnız 5-7 ihlal var ve model ölçütleri geçmiyor. Kanıt sayılmaz; yeni veride sınanacak bir hipotez olarak not edildi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 36 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ad (29 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 36 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 37 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ae (30 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 37 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
