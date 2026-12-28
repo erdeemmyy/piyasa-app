@@ -440,3 +440,19 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - Beklenmeyen: **dip bölgesine ilk giriş** (oran %30 altı) sonraki 3 ayda 10/12 artıda, 4 endekste ve iki yarıda artı. Ön kayıtta ana sınama DEĞİLDİ; eşik %20-25'te ve olay arası 20 günde 1998-2011 eksiye dönüyor,
   ilk sinyalden sonra −%1 … −%18 daha düştü, evren bugünkü hisseler. İddia değil, sıradaki hipotez.
 - Karar: motor değişmedi. Ekran cümlesi erdem onayıyla düzeltildi (aşağıda). Önceki gece (26 Ara, S&P 500 dip / tepe uyarısı) arşivde.
+
+## Gece 28 Ara: genişlik dip bölgesine İLK GİRİŞ görülmemiş veride DOĞRULANMADI (`abd_dipgiris_gorulmemis.py`, `sonuclar/abd_dipgiris_gorulmemis_*`)
+- İzleme (ABD verisi 24 Ara, BIST 25 Ara; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,88 / al-tut 1,02 (fark 0,14, eşik 0,20). BIST KÖTÜLEŞME sürüyor (−1,00 / −0,13; motorda bağlı değil; nedeni 24 Ara'da incelendi, yeni BIST verisi yok).
+- Soru: 27 Ara'da ön kayıtsız bulunan 'SMA200 üstündeki hisse oranı %30 altına ilk inince al' (ABD 1998-2026: 12 olay, 10 artı, +6,3 puan) başka veride de tutuyor mu? Ölçütler getiriden önce yazıldı (7636f87); eşik değişmedi, 63 işlem günü.
+| Piyasa | olay | artıda | olay ort. (tüm günler) | fark | ilk / ikinci yarı farkı | kaydırma p (Holm) |
+|---|---|---|---|---|---|---|
+| **ABD 1973-97** | 10 | 8 | %3,00 (%2,45) | +0,6 | +2,4 / −2,6 (2 olay) | 0,38 (1) |
+| Avrupa 2000-26 | 15 | 10 | %1,91 (%1,02) | +0,9 | −3,7 / +3,8 | 0,36 (1) |
+| Japonya 2001-26 | 18 | 12 | %4,16 (%2,13) | +2,0 | −1,1 / +6,2 | 0,17 (0,68) |
+| BIST 2007-26 (USD) | 15 | 8 | −%0,52 (%1,30) | −1,8 | −5,5 / +0,9 | 0,56 (1) |
+| Bağımsız havuz (ABD 1998+ krizleriyle çakışmayan) | 31 | 20 (ortalamanın üstü) | | +2,5 | tek olay çıkınca +2,0 … +3,3 | 0,13 |
+- Dört ölçütten yalnız (2) geçti (üç piyasanın ikisinde artı). (1) iki yarı ve p, (3) havuz p, (4) benzer düşüş derinliği kıyası (ABD 1973-97 fark −0,05) geçmedi: ABD 1973-97'de genişlik, aynı derinlikte düşmüş endeksi almaktan fazlasını söylemiyor.
+- Uzun ömürlü ayrı bir hisse listesiyle ABD 1998-2026 yine +6,5 puan (15 olay) çıkıyor; yani bulgu hisse seçiminden değil, dönemden. Avrupa ve Japonya'da da kazanç yalnız 2013 sonrasında; 2000-12'de (uzun ayı piyasaları) eksi. Hızlı toparlanan dönemlerin özelliği gibi duruyor (yorum, sınanmadı).
+- Güç sınırı: sapma ABD'de 2,4, havuzda 2,2 puan; ~4 puandan küçük gerçek etki bu örnekle görülemez. 'Gösterilemedi', 'işe yaramaz' değil. Evrenler bugün yaşayan şirketler.
+- Karar: motora kural bağlanmadı, ekran değişmedi (canlı metin zaten 'dip bölgesi tek başına erken çalar' diyor). Önceki gece (27 Ara, Dip göstergeleri kartı) arşivde.
+- Denetim #10 ek duyarlılığı (`abd_dipgiris_duyarlilik.py`, ön kayıt sonucu değişmez): ana çalışma eksik oranı 'sinyal yok' sayıyordu, penceresi eksik 27 Nis 1973 (ve Japonya 19 Oca 2001) olaya girmişti. 60/60 geçerli gözlem şartıyla ABD 1973-97 9 olay, 7 artı, ort %3,09, fark +0,65 (ana: 10 / 8 / %3,00 / +0,55); havuz 30 olay, 20 artı fark, +2,61. Havuzdaki 20/31 yuvarlanmamış işaretle doğru (1987 farkı +0,004). Yeni veri çekiminde BIST tüm-gün ortalaması %1,30 → %1,35 kaydı; ABD sayıları aynı.

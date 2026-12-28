@@ -22,6 +22,7 @@ olayları sayılınca da taban orandan yüksek mi; kural hisse SEÇİYOR mu, yok
 - Güç: 2001-26'da en çok 16 olay var; küçük etkiler görülemez. 'Gösterilemedi', 'işe yaramaz' değildir.
 - Karar: motora kural bağlanmaz (bu bir ekran cümlesi sınaması). Geçmezse metin düzeltmesi önerilir; ekranı bu kol değiştirmez.
 - Bilgi (ölçüt değil): enflasyon > %3 iken olaylar; iki piyasa koşulu ayrı; 63 / 252 gün; olay arası 60; yalnız olayın ilk günü; medyan hisse farkı.
+- SONUÇTAN SONRA eklendi (--ek; ölçüt değil, tanı): dönem ve fon p değerleri, 2019-26 (kural 2001-18'de seçilmişti), olayın kaçıncı gününde alındığı, aynı gün evren oranı, bugünkü durum.
 Motor dosyası değiştirilmez."""
 import os, sys
 import numpy as np, pandas as pd
@@ -118,8 +119,24 @@ def main():
     cik = lambda v: [np.delete(v.values, i).mean() for i in range(len(v))]
     print(f"\nİDDİA: olay artı %{x:.1f} taban %{th:.1f} | kaymış dizilerin ortalaması %{zo:.1f} sapma {zs:.1f} | p {p1:.4f} Holm {h[p1]:.4f} | tek olay çıkınca fark {min(cik(O.arti)) - th:+.1f} … {max(cik(O.arti)) - th:+.1f}")
     print(f"SEÇİM: getiri farkı {O.getiri_fark.mean():+.2f} puan | p {p2:.4f} Holm {h[p2]:.4f} | tek olay çıkınca {min(cik(O.getiri_fark)):+.2f} … {max(cik(O.getiri_fark)):+.2f}")
-    OO = pd.concat([P.olay(k, *DONEM["1994-2000"]), O]).round(2); OO.to_csv(os.path.join(SON, "abd_firsat126_olay.csv"), index=False); print(OO.to_string(index=False))
+    OO = pd.concat([P.olay(k, *DONEM["1994-2000"]), O]); OO.to_csv(os.path.join(SON, "abd_firsat126_olay.csv"), index=False, float_format="%.2f"); print(OO.to_string(index=False, float_format="%.2f"))
+
+
+def ekler():
+    """Sonuçtan sonra eklenen tanılar; ön kayıt ölçütü değildir."""
+    K = piyasa(); idx = K.index; C = pd.read_pickle(PKL); k = K.k.values; P = Panel(C, idx); PF = Panel(pd.read_pickle(PKF), idx)
+    for ad, p in (("hisse", P), ("fon", PF)):
+        for d, (a, b) in {**DONEM, "2019-26": ("2019-01-01", None)}.items():
+            if d == "1994-2000": continue
+            O = p.olay(k, a, b); th, _ = p.taban(p.gecerli(a, b)); q, zo, zs, x = kaydirma(p, k, a, b)
+            print(f"{ad:6s} {d:8s} olay {len(O):2d} artı %{O.arti.mean():.1f} (kayma ist. %{x:.1f}) taban %{th:.1f} fark {O.arti.mean() - th:+.1f} p {q:.4f} | aynı gün evren artı %{O.evren_arti.mean():.1f}, artı farkı {O.arti_fark.mean():+.1f} (ters yönde p {isaret(-O.arti_fark):.4f}) | getiri farkı {O.getiri_fark.mean():+.2f} p {isaret(O.getiri_fark):.4f}")
+    a, b = DONEM["2001-26"]; m = P.gecerli(a, b); ix, no = olaylar(k); th, _ = P.taban(m); sira = np.concatenate([np.arange((no == j).sum()) for j in range(no[-1] + 1)])
+    for lo, hi in ((0, 1), (0, 5), (5, 20), (20, 60), (60, 999)):
+        v = [100 * P.ah[g].sum() / P.a[g].sum() for j in range(no[-1] + 1) if len(g := np.array([i for i in ix[(no == j) & (sira >= lo) & (sira < hi)] if m[i] and P.a[i] > 0], int))]
+        print(f"olayın {lo + 1}.–{hi}. aktif günü: olay {len(v)} artı %{np.mean(v):.1f} taban %{th:.1f}")
+    dd = C.reindex(idx).ffill(limit=5); dd = dd / dd.rolling(252, min_periods=252).max() - 1; s = K.iloc[-1]
+    print("bugün", idx[-1].date(), "piyasa koşulu", bool(s.k), "| koşul1", bool(s.k1), "koşul2", bool(s.k2), "enflasyon>3", bool(s.enf), "| %20+ aşağıda hisse", int((dd.iloc[-1] < -0.20).sum()), "/", int(dd.iloc[-1].notna().sum()))
 
 
 if __name__ == "__main__":
-    indir() if "--veri" in sys.argv else main()
+    indir() if "--veri" in sys.argv else ekler() if "--ek" in sys.argv else main()

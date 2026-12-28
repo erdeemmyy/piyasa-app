@@ -3,7 +3,7 @@
 Kural: kanıtlanmamış kural motora girmez. erdem: "daha iyi sonuç verenle devam et", "iyi çalışmalar direk entegre edilsin" (açıkça iyi → bağla, sınırda → sor).
 Ayrıntılar ve eski sınamalar: `arsiv/algoritma.md`. Sonuç tabloları: `engine/algoritma/sonuclar/`.
 
-## Durum (28 Ara 2026)
+## Durum (29 Ara 2026)
 - **27 Ara dinamik VIX (erdem onayı "Yayınla … dinamik vix i"):** `engine/dinamik_vix.py` (log VIX lojistik, yıllık yeniden kurma, 252 seans %80 sıra bayrağı; araştırmayla fark 0, `denetim/test_dinamik_vix.py`). yon.py `out['dvix']` → summary.yon.dvix. app.js yonHTML 'Göstergeler ve Fed takvimi' kartına özet + 'Dinamik VIX · yalnız bilgi' bölümü (Tasarım/Direktör dosyası, Koordinatör'e not). AL-SAT'a ve pozisyon ağırlığına BAĞLI DEĞİL; sınama: 2016-25 al-tut'un gerisinde (1577 vs 2101 $).
 - **ABD piyasa kuralı = büyüme-trend v1 (etkin)**: çık = S&P SMA200 altı **ve** işsizlik 12 aylık ortalamasının üstünde (`engine/buyume_trend.py`, `SURUM = 1`).
   **v2 (Sahm tipi: işsizlik 12 ay dibinden ≥0,5 puan yukarıda) kodda var ama KAPALI**: erdem 15 Ara "1990'a kadar sınansın, sonra" dedi; onaysız `SURUM = 2` yapılmaz.
@@ -31,21 +31,20 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - Doğrulama betiği `engine/algoritma/denetim10.py`, sonuç `sonuclar/denetim10.txt`. Kural değişmedi.
 - BIST oos_*.csv zaten ısınma sonrası; ikinci 500 gün ısınma 126/192 veriyor, doğrusu 105/305. Eski bist_kod+anahtar bulgusu (%3,3) geçersiz.
 
-## Gece 28 Ara: genişlik dip bölgesine İLK GİRİŞ görülmemiş veride DOĞRULANMADI (`abd_dipgiris_gorulmemis.py`, `sonuclar/abd_dipgiris_gorulmemis_*`)
-- İzleme (ABD verisi 24 Ara, BIST 25 Ara; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,88 / al-tut 1,02 (fark 0,14, eşik 0,20). BIST KÖTÜLEŞME sürüyor (−1,00 / −0,13; motorda bağlı değil; nedeni 24 Ara'da incelendi, yeni BIST verisi yok).
-- Soru: 27 Ara'da ön kayıtsız bulunan 'SMA200 üstündeki hisse oranı %30 altına ilk inince al' (ABD 1998-2026: 12 olay, 10 artı, +6,3 puan) başka veride de tutuyor mu? Ölçütler getiriden önce yazıldı (7636f87); eşik değişmedi, 63 işlem günü.
-| Piyasa | olay | artıda | olay ort. (tüm günler) | fark | ilk / ikinci yarı farkı | kaydırma p (Holm) |
+## Gece 29 Ara: hisse 'Fırsat kuralı' (%77–81) olay sayımında (`abd_firsat126.py`, `sonuclar/abd_firsat126_*`)
+- İzleme (28 Ara verisi; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,86 / al-tut 1,00 (fark 0,14, eşik 0,20). BIST KÖTÜLEŞME sürüyor (−1,00 / −0,13; motorda bağlı değil, nedeni 24 Ara'da incelendi; skor tazelendi).
+- Ölçütler getiriden önce yazıldı (3005674). 365 hisse, 126 işlem günü; piyasa koşulunun kesintisiz dönemi = tek olay, olaylar eşit ağırlıklı.
+| Dönem | olay | hisse-gün sayımı | **olay sayımı** | taban | aynı gün bütün hisseler | getiri farkı (aynı gün evrene göre) |
 |---|---|---|---|---|---|---|
-| **ABD 1973-97** | 10 | 8 | %3,00 (%2,45) | +0,6 | +2,4 / −2,6 (2 olay) | 0,38 (1) |
-| Avrupa 2000-26 | 15 | 10 | %1,91 (%1,02) | +0,9 | −3,7 / +3,8 | 0,36 (1) |
-| Japonya 2001-26 | 18 | 12 | %4,16 (%2,13) | +2,0 | −1,1 / +6,2 | 0,17 (0,68) |
-| BIST 2007-26 (USD) | 15 | 8 | −%0,52 (%1,30) | −1,8 | −5,5 / +0,9 | 0,56 (1) |
-| Bağımsız havuz (ABD 1998+ krizleriyle çakışmayan) | 31 | 20 (ortalamanın üstü) | | +2,5 | tek olay çıkınca +2,0 … +3,3 | 0,13 |
-- Dört ölçütten yalnız (2) geçti (üç piyasanın ikisinde artı). (1) iki yarı ve p, (3) havuz p, (4) benzer düşüş derinliği kıyası (ABD 1973-97 fark −0,05) geçmedi: ABD 1973-97'de genişlik, aynı derinlikte düşmüş endeksi almaktan fazlasını söylemiyor.
-- Uzun ömürlü ayrı bir hisse listesiyle ABD 1998-2026 yine +6,5 puan (15 olay) çıkıyor; yani bulgu hisse seçiminden değil, dönemden. Avrupa ve Japonya'da da kazanç yalnız 2013 sonrasında; 2000-12'de (uzun ayı piyasaları) eksi. Hızlı toparlanan dönemlerin özelliği gibi duruyor (yorum, sınanmadı).
-- Güç sınırı: sapma ABD'de 2,4, havuzda 2,2 puan; ~4 puandan küçük gerçek etki bu örnekle görülemez. 'Gösterilemedi', 'işe yaramaz' değil. Evrenler bugün yaşayan şirketler.
-- Karar: motora kural bağlanmadı, ekran değişmedi (canlı metin zaten 'dip bölgesi tek başına erken çalar' diyor). Önceki gece (27 Ara, Dip göstergeleri kartı) arşivde.
-- Denetim #10 ek duyarlılığı (`abd_dipgiris_duyarlilik.py`, ön kayıt sonucu değişmez): ana çalışma eksik oranı 'sinyal yok' sayıyordu, penceresi eksik 27 Nis 1973 (ve Japonya 19 Oca 2001) olaya girmişti. 60/60 geçerli gözlem şartıyla ABD 1973-97 9 olay, 7 artı, ort %3,09, fark +0,65 (ana: 10 / 8 / %3,00 / +0,55); havuz 30 olay, 20 artı fark, +2,61. Havuzdaki 20/31 yuvarlanmamış işaretle doğru (1987 farkı +0,004). Yeni veri çekiminde BIST tüm-gün ortalaması %1,30 → %1,35 kaydı; ABD sayıları aynı.
+| 2001-26 | 17 | %80,8 | **%74,2** | %65,3 | %76,9 | +2,7 puan |
+| 2001-13 | 9 | %82,9 | %78,3 | %65,9 | %80,1 | +3,7 |
+| 2014-26 | 8 | %78,0 | %69,5 | %64,1 | %73,3 | +1,6 |
+| 1994-2000 | 3 | %69,8 | %73,1 | %67,9 | | +3,8 |
+- **Ön kayıtlı iki ölçüt de GEÇTİ:** oran tabanın üstünde (Holm p 0,001; iki yarı artı; tek olay çıkınca +7,6 … +12,0), getiri farkı artı (Holm p 0,007; iki alt evren ve fonlar artı).
+- Ama ekrandaki %77–81 hisse-günü sayımıdır; uzun krizler (2002-03, 2008-09, 2020) günlerin üçte ikisini oluşturuyor. Olay başına doğru sayı %74.
+- Oranı yükselten **piyasa**, hisse koşulu değil: aynı günlerde bütün hisselerin %76,9'u artıda, kurala uyanların %74,2'si (−2,7 puan). Getiri farkı bugün yaşayan şirketlerle yukarı şişer; fonlarda +0,95 puan ve şanstan ayrılmıyor (p 0,36).
+- Sonradan bakılan tanılar (`--ek`, ölçüt değil): kuralın yandığı İLK gün alanda oran %61,7, yani tabanın altında; olayın 60. gününden sonra %81,6 (7 olay). Kuralın seçildiği yıllardan sonraki 2019-26'da 5 olay, %67,6 / taban %62,9, p 0,09. 2022 olayı %24.
+- Karar: motora bir şey bağlanmadı, ekran değişmedi. Hisse kartı cümlesi için düzeltme önerildi (aşağıda); karar erdem'de. 28 Ara bölümü arşive taşındı.
 
 - 20 Ara öneri (`adim_oneri.py`, `sonuclar/adim_oneri.txt`): uyarı sürerken dönüşü kapatmak (D1/D2) karışık (1990-2026 %9,24 → %8,82/%9,06; son 3y iyi, 2014-26 kötü) → bağlanmadı. dip/dönüş kodu günlerin %87,5'inde; 'son 60 seansta w<1' koşuluyla %13,3. Karar erdem'de.
 - 20 Ara 2. tur (`denetim10b.py`): pencereler hizalı (önceki 60 seans) etiket %87,5 → %13,5; 'yeniden artırılıyor' yalnız w bugün arttıysa %2,05 → %0,73; birleşik %12,2. RSI adayı (ChatGPT tanımı) 1993-2000 ve 2001-13'te mevcuttan kötü, 1963+ GSPC'de de kötü → önerilmedi.
@@ -64,10 +63,13 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - ABD S&P 500 dip / tepe uyarısı: 26 Ara gecesi sınandı; '20 günde dip' hedefini tutturuyor, hiçbirinde getiri bilgisi yok. Aynı geçmiş veriyle yeniden açılmaz.
 - ABD 'Dip göstergeleri' kartı: 27 Ara gecesi sınandı; dönüş teyidi ve put/call aşırı korunma gösterilemedi. Aynı geçmiş veriyle yeniden açılmaz.
 - Genişlik dip bölgesine ilk giriş: 28 Ara gecesi görülmemiş veride sınandı (ABD 1973-97, Avrupa, Japonya, BIST); doğrulanmadı. Aynı geçmiş veriyle yeniden açılmaz; yeni olay geldikçe izlenir.
-- SIRADAKİ: hisse kartındaki 'Hisse fırsat kuralı' cümlesi ('6 ay sonra artıda olma oranı %77–81'): gün sayımı mı, piyasa olayı sayımı mı? Aynı krizde sinyal veren hisseler tek olay sayılarak, aynı gün evren ortalamasına göre sına.
+- Hisse 'Fırsat kuralı' cümlesi: 29 Ara gecesi sınandı; oran tabandan yüksek ama %77–81 değil %74, kaynağı piyasa toparlanması. Aynı geçmiş veriyle yeniden açılmaz.
+- SIRADAKİ: aynı karttaki 'Hisse dip sinyalinin geçmişte %30’u gerçek dip bölgesiydi' cümlesi: olay başına say, aynı gün evrenle karşılaştır, dip sinyalinden sonraki 60 günlük getiriye bak.
 - BIST: bist_kod ileriye dönük kayıt, sektör/XU030.
 
 ## Diğer kollara notlar
+- **Motor ABD / Tasarım (29 Ara, erdem kararı BEKLENİYOR; onaysız ekrana girmez):** hisse kartı ayrıntı notunda (docs/app.js dtStock) 'Fırsat kuralı 6 ay sonra … %23–37’ye düştü' cümlesi yerine:
+  'Fırsat kuralı 2001’den beri 17 ayrı dönemde yandı; 6 ay sonra bu hisselerin ortalama %74’ü artıdaydı (herhangi bir gün %65). Aynı günlerde tüm hisselerde oran %77 idi: kazanç hisseden değil, piyasanın toparlanmasından. İlk yandığı gün alanda oran %62; 2022’de %24.' EN çevirisi varsa birlikte güncellenir.
 - Motor ABD / Tasarım (28 Ara): 'dip bölgesine ilk girişte al' diye bir öneri yazılmasın; görülmemiş veride doğrulanmadı.
 - **Motor ABD / Tasarım (27 Ara, erdem onayladı; YAYINDA, main'de doğrulandı):** 'Dip göstergeleri' kartı açıklaması (docs/app.js `gex`, `pex`; engine/dip.py TEST ve başlık) olay sayımına çevrilsin:
   dönüş teyidi '1998'den beri 14 kez; 3 ay sonra 8'inde artıda, ortalama yaklaşık +%2, herhangi bir günle aynı; şanstan ayrılmıyor'; put/call '2003–2019'da 17 kez; 11'inde artıda, ortalama +%1,8 (+%2,0); şanstan ayrılmıyor'.
