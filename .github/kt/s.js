@@ -5,9 +5,9 @@ await c.addInitScript(()=>{const s=(k,v)=>{if(localStorage.getItem(k)==null)loca
 const p=await c.newPage();const err=[];p.on('pageerror',e=>err.push(String(e).slice(0,120)));
 await p.goto(U+'?t='+Date.now(),{waitUntil:'networkidle'});await p.addStyleTag({content:'#gate{display:none!important}'});
 console.log(' A APPV',await p.evaluate(()=>typeof APPV!=='undefined'?APPV:'?'));
-const al=async(n)=>{await p.evaluate(()=>{try{go('ozet')}catch(e){}});await p.waitForTimeout(4000);
+const al=async(n)=>{await p.evaluate(()=>{try{go('home')}catch(e){}});await p.waitForTimeout(4000);
  const r=await p.evaluate(()=>{const b=document.querySelector('#livebadge');const tx=document.body.innerText;const fs=(tx.match(/fiyat saati \d\d:\d\d|canlı · \d\d:\d\d/)||[''])[0];
-  const i=tx.indexOf('S&P 500');const nab=i>=0?tx.slice(i,i+160).replace(/\s+/g,' '):'';const cip=['QQQ','GLD','BTC'].map(k=>{const j=tx.indexOf(k);return j>=0?tx.slice(j,j+28).replace(/\s+/g,' '):k+' YOK'});
+  const pn=document.querySelector('#pkn');const nab=pn?pn.innerText.replace(/\s+/g,' ').slice(0,200):'';const cip=['QQQ','GLD','BTC'].map(k=>{const j=tx.indexOf(k);return j>=0?tx.slice(j,j+28).replace(/\s+/g,' '):k+' YOK'});
   return {rozet:b?b.textContent:'YOK',sinif:b?b.className:'',fs,nab,cip,qts:typeof QTS!=='undefined'?QTS:0,simdi:new Date().toISOString().slice(11,16)}});
  console.log(' A',n,JSON.stringify(r));await p.screenshot({path:'../kv/ss/ozet-'+n+'.jpg',type:'jpeg',quality:80});return r};
 const r1=await al(1);await p.waitForTimeout(330000);await p.reload({waitUntil:'networkidle'});await p.addStyleTag({content:'#gate{display:none!important}'});const r2=await al(2);
