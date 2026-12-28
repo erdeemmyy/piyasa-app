@@ -1,0 +1,22 @@
+dondurulmuş ağırlık 0.8892572944; döngüler 5, en derin 2020-02
+rv: son değer medyanı 1862.370 $, emir 33, ücret 69.380 $
+yıllık: son değer medyanı 1800.185 $, emir 11, ücret 18.730 $
+sabit-tut: son değer medyanı 1923.785 $, emir 2, ücret 5.310 $
+al-tut: son değer medyanı 2101.285 $, emir 2, ücret 5.605 $
+vix: son değer medyanı 1292.155 $, emir 67, ücret 127.725 $
+iç küme getiri sayısı (başlangıç 0): 969
+RV/VIX emirlerinden döngü sınırına (zirve/dönüş günü ya da ertesi) düşenler, 20 başlangıç: 0 emir; yok
+
+RV − yıllık: dipte / dönüşte (puan) 2018-01 +2.9368/+1.0803 | 2018-09 +4.4303/+0.0660 | 2020-02 +10.7225/+1.9907 | 2022-01 +4.8020/+5.0920 | 2025-02 +3.9787/-2.0775
+   göreli servet ana sınır: iç +6.0947 % (20/20), dış -2.8079 % (1/20) ; bir gün kaydırılmış: iç +6.2808 % (20/20), dış -2.9781 % (1/20)
+
+RV − sabit-tut: dipte / dönüşte (puan) 2018-01 +3.2493/+1.0751 | 2018-09 +5.0128/-0.0904 | 2020-02 +12.2709/+1.9814 | 2022-01 +6.4696/+5.3275 | 2025-02 +5.3671/-2.1088
+   göreli servet ana sınır: iç +6.1268 % (20/20), dış -9.1134 % (0/20) ; bir gün kaydırılmış: iç +6.2094 % (20/20), dış -9.1830 % (0/20)
+
+RV − al-tut: dipte / dönüşte (puan) 2018-01 +3.9933/+1.0626 | 2018-09 +6.3956/-0.1120 | 2020-02 +14.3238/+1.9690 | 2022-01 +7.5148/+5.2762 | 2025-02 +5.9700/-2.1224
+   göreli servet ana sınır: iç +6.0093 % (20/20), dış -16.7167 % (0/20) ; bir gün kaydırılmış: iç +5.9917 % (20/20), dış -16.7029 % (0/20)
+
+RV − vix: dipte / dönüşte (puan) 2018-01 -0.9913/+1.8077 | 2018-09 +2.2282/+3.1952 | 2020-02 -2.2447/-2.0517 | 2022-01 +3.8069/+3.7194 | 2025-02 -3.3215/-3.7693
+   göreli servet ana sınır: iç +2.8919 % (20/20), dış +40.8789 % (20/20) ; bir gün kaydırılmış: iç +3.6370 % (20/20), dış +39.8661 % (20/20)
+
+en derin döngü çıkınca iki tabanı birden geçen: dipte 4/4, dönüşte 2/4, ikisi 2/4 → geçmedi
