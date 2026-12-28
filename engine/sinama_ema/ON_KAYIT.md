@@ -58,3 +58,10 @@ Canlı kuralın tamamı aynı, yalnız ortalama türü değişir: (a) SPY kapıs
 - F4 stop sonrası geri dönüş: canlı AL'dan stop olmuş hisse 10 gün içinde EMA9 dönüşü verirse yeniden al.
 
 Deneme sayısı raporda toplam olarak yazılır. Tek başına t ≈ 2 kanıt sayılmaz.
+
+## Ek (sonuçların bir kısmı görüldükten SONRA, bu ek tanımın sonucu görülmeden yazıldı)
+Gönderideki SOXL (Temmuz 2026) ve DUST örneklerine baktım: 2. maddedeki tanımım SMH ve GDX'te 2026'da hiç sinyal vermiyor, yani onun yaptığını tam temsil etmiyor.
+**2g gevşek tanım:** son 10 kapanışın en az 5'i EMA50 altında, bugün tepe ≥ EMA50 − 0,25 ATR, kapanış < EMA50, kapanış < dünkü kapanış; son 5 günde sinyal yok.
+"1 ATR uzaklaşma" ve "öncesinde 20 gün üstünde" şartları yok. Stop, çıkış, ödünç ve gruplar aynı. ETF'ler, 3x ETF'ler ve hisselerde ölçülür.
+Aynı ek için 2h: 2g + EMA50 5 gün öncesinden düşük (düşen ortalama).
+Fon verisinde (yalnız kapanış) tepe = dün ve bugünkü kapanışın büyüğü; ilk koşuda günün kapanışı alınmıştı ve sinyal neredeyse hiç çıkmıyordu, düzeltildi.

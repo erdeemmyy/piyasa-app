@@ -1,0 +1,71 @@
+yalnız bono {'1990-09': 3.5, '2010-26': 1.5, '2017-26': 2.5}
+## 2a ETF
+   1990-09 705 işlem, kazanan %19, -0.141R, t -1.9
+   2010-26 1650 işlem, kazanan %20, -0.185R, t -4.7
+   2017-26 1053 işlem, kazanan %20, -0.196R, t -4.2
+   10 gün: {'1990-09': 'ham +0.42% (t +1.0), gruba göre +0.10% (t +0.7)', '2010-26': 'ham +0.13% (t +0.5), gruba göre -0.14% (t -1.3)', '2017-26': 'ham +0.02% (t +0.1), gruba göre -0.19% (t -1.5)'}
+   portföy risk 0.005 maliyet 0.002: {'1990-09': (-2.1, -35.0), '2010-26': (-5.6, -65.6), '2017-26': (-6.0, -50.4)} n 2137 atlanan 218 45g artı % 33
+   portföy risk 0.005 maliyet 0.004: {'1990-09': (-4.1, -43.4), '2010-26': (-8.3, -78.4), '2017-26': (-8.9, -62.7)} n 2137 atlanan 218 45g artı % 27
+## 2c ETF, SPY<EMA50
+   1990-09 432 işlem, kazanan %19, -0.090R, t -0.9
+   2010-26 591 işlem, kazanan %19, -0.222R, t -3.4
+   2017-26 335 işlem, kazanan %21, -0.199R, t -2.2
+   10 gün: {'1990-09': 'ham +0.36% (t +0.6), gruba göre +0.24% (t +1.2)', '2010-26': 'ham +0.03% (t +0.0), gruba göre -0.03% (t -0.2)', '2017-26': 'ham -0.24% (t -0.3), gruba göre -0.00% (t -0.0)'}
+   portföy risk 0.005 maliyet 0.002: {'1990-09': (0.4, -21.4), '2010-26': (-1.5, -35.6), '2017-26': (0.0, -15.1)} n 944 atlanan 79 45g artı % 51
+   portföy risk 0.005 maliyet 0.004: {'1990-09': (-0.7, -26.8), '2010-26': (-2.4, -43.2), '2017-26': (-0.8, -20.4)} n 944 atlanan 79 45g artı % 50
+## 2a altın/gümüş
+   1990-09 48 işlem, kazanan %25, -0.042R, t -0.2
+   2010-26 275 işlem, kazanan %28, -0.053R, t -0.6
+   2017-26 165 işlem, kazanan %23, -0.234R, t -2.8
+   portföy risk 0.005 maliyet 0.002: {'1990-09': (2.8, -2.6), '2010-26': (1.0, -12.4), '2017-26': (0.6, -12.4)} n 323 atlanan 0 45g artı % 61
+   portföy risk 0.005 maliyet 0.004: {'1990-09': (2.5, -2.8), '2010-26': (0.4, -16.7), '2017-26': (-0.1, -16.3)} n 323 atlanan 0 45g artı % 55
+## 2a SMA50 ile
+   1990-09 502 işlem, kazanan %20, -0.149R, t -1.8
+   2010-26 1070 işlem, kazanan %19, -0.165R, t -3.6
+   2017-26 678 işlem, kazanan %21, -0.155R, t -2.9
+   10 gün: {'1990-09': 'ham +0.23% (t +0.4), gruba göre +0.12% (t +0.7)', '2010-26': 'ham +0.40% (t +1.3), gruba göre -0.12% (t -0.7)', '2017-26': 'ham +0.21% (t +0.5), gruba göre -0.35% (t -1.7)'}
+   portföy risk 0.005 maliyet 0.002: {'1990-09': (-0.8, -24.5), '2010-26': (-3.3, -48.3), '2017-26': (-2.1, -26.0)} n 1499 atlanan 73 45g artı % 36
+   portföy risk 0.005 maliyet 0.004: {'1990-09': (-2.3, -33.3), '2010-26': (-5.3, -63.1), '2017-26': (-4.3, -37.1)} n 1499 atlanan 73 45g artı % 30
+## 2e Fidelity sektör fonları
+   1990-09 936 işlem, kazanan %23, -0.091R, t -1.1
+   2010-26 957 işlem, kazanan %16, -0.318R, t -4.7
+   2017-26 622 işlem, kazanan %17, -0.312R, t -3.9
+   10 gün: {'1990-09': 'ham +0.09% (t +0.3), gruba göre -0.25% (t -2.2)', '2010-26': 'ham +0.49% (t +2.0), gruba göre +0.09% (t +1.0)', '2017-26': 'ham +0.36% (t +1.2), gruba göre +0.09% (t +0.9)'}
+   portföy risk 0.005 maliyet 0.002: {'1990-09': (2.2, -24.3), '2010-26': (-4.4, -57.8), '2017-26': (-3.1, -34.9)} n 1510 atlanan 280 45g artı % 30
+   portföy risk 0.005 maliyet 0.004: {'1990-09': (0.1, -33.6), '2010-26': (-6.6, -70.3), '2017-26': (-5.6, -48.0)} n 1510 atlanan 280 45g artı % 27
+## 2e SPY<EMA50
+   1990-09 436 işlem, kazanan %23, -0.040R, t -0.3
+   2010-26 398 işlem, kazanan %17, -0.332R, t -3.6
+   2017-26 236 işlem, kazanan %20, -0.198R, t -1.4
+   10 gün: {'1990-09': 'ham -0.00% (t -0.0), gruba göre -0.24% (t -1.3)', '2010-26': 'ham +0.33% (t +0.7), gruba göre +0.15% (t +1.3)', '2017-26': 'ham -0.18% (t -0.3), gruba göre +0.18% (t +1.3)'}
+   portföy risk 0.005 maliyet 0.002: {'1990-09': (2.6, -16.2), '2010-26': (-1.0, -36.2), '2017-26': (1.8, -10.3)} n 707 atlanan 127 45g artı % 53
+   portföy risk 0.005 maliyet 0.004: {'1990-09': (1.6, -20.6), '2010-26': (-1.8, -41.3), '2017-26': (1.0, -12.9)} n 707 atlanan 127 45g artı % 50
+## 2d 3x ETF açığa satış
+   1990-09 13 işlem
+   2010-26 461 işlem, kazanan %21, -0.158R, t -2.4
+   2017-26 294 işlem, kazanan %21, -0.178R, t -2.6
+   portföy risk 0.005 maliyet 0.002: {'1990-09': (0.3, -1.9), '2010-26': (-0.7, -26.1), '2017-26': (-0.2, -15.1)} n 474 atlanan 0 45g artı % 45
+   portföy risk 0.005 maliyet 0.004: {'1990-09': (0.2, -2.0), '2010-26': (-1.0, -28.8), '2017-26': (-0.6, -16.5)} n 474 atlanan 0 45g artı % 41
+   işlem başına brüt: kat×ana hareket -1.21 % gerçek -0.79 % · ETF bazında {'ERX': {'size': 69, 'mean': -0.02}, 'FAS': {'size': 55, 'mean': -0.012}, 'LABU': {'size': 60, 'mean': -0.017}, 'NUGT': {'size': 70, 'mean': 0.012}, 'SOXL': {'size': 46, 'mean': -0.027}, 'TECL': {'size': 57, 'mean': -0.007}, 'TNA': {'size': 62, 'mean': -0.005}, 'TQQQ': {'size': 55, 'mean': -0.02}}
+## 2d ters ETF alış
+   1990-09 13 işlem
+   2010-26 461 işlem, kazanan %18, -0.236R, t -3.4
+   2017-26 294 işlem, kazanan %18, -0.254R, t -3.9
+   portföy risk 0.005 maliyet 0.002: {'1990-09': (0.2, -4.2), '2010-26': (-1.8, -36.9), '2017-26': (-1.4, -22.8)} n 474 atlanan 0 45g artı % 41
+   portföy risk 0.005 maliyet 0.004: {'1990-09': (0.1, -4.2), '2010-26': (-2.1, -39.6), '2017-26': (-1.8, -24.5)} n 474 atlanan 0 45g artı % 38
+   işlem başına brüt: kat×ana hareket -1.21 % gerçek -2.02 % · ETF bazında {'DUST': {'size': 70, 'mean': -0.0}, 'ERY': {'size': 69, 'mean': -0.027}, 'FAZ': {'size': 55, 'mean': -0.017}, 'LABD': {'size': 60, 'mean': -0.037}, 'SOXS': {'size': 46, 'mean': -0.033}, 'SQQQ': {'size': 55, 'mean': -0.036}, 'TECS': {'size': 57, 'mean': -0.028}, 'TZA': {'size': 62, 'mean': -0.006}}
+## 2d aynı sinyal 1x ana ETF
+   1990-09 13 işlem
+   2010-26 461 işlem, kazanan %20, -0.233R, t -3.5
+   2017-26 294 işlem, kazanan %20, -0.252R, t -3.8
+   portföy risk 0.005 maliyet 0.002: {'1990-09': (-0.0, -2.8), '2010-26': (-1.5, -31.7), '2017-26': (-1.3, -19.5)} n 467 atlanan 7 45g artı % 39
+   portföy risk 0.005 maliyet 0.004: {'1990-09': (-0.4, -3.1), '2010-26': (-2.4, -40.2), '2017-26': (-2.3, -25.7)} n 467 atlanan 7 45g artı % 35
+   işlem başına brüt: kat×ana hareket -0.44 % gerçek -0.44 % · ETF bazında {'GDX': {'size': 70, 'mean': -0.0}, 'IWM': {'size': 62, 'mean': -0.003}, 'QQQ': {'size': 55, 'mean': -0.01}, 'SMH': {'size': 46, 'mean': -0.01}, 'XBI': {'size': 60, 'mean': -0.009}, 'XLE': {'size': 69, 'mean': -0.011}, 'XLF': {'size': 55, 'mean': -0.005}, 'XLK': {'size': 57, 'mean': -0.006}}
+  tutma SMH SOXS [np.float64(24.7), np.float64(-71.0)]
+  tutma GDX DUST [np.float64(2.4), np.float64(-49.0)]
+  tutma XLF FAZ [np.float64(11.3), np.float64(-42.4)]
+  tutma XLK TECS [np.float64(19.1), np.float64(-54.7)]
+  tutma QQQ SQQQ [np.float64(18.0), np.float64(-51.1)]
+  tutma IWM TZA [np.float64(9.3), np.float64(-41.1)]
+  tutma XBI LABD [np.float64(6.4), np.float64(-55.5)]
+  tutma XLE ERY [np.float64(7.0), np.float64(-32.9)]

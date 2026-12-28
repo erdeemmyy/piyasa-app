@@ -1,0 +1,115 @@
+# EMA kuralları sınaması (Martin Luk gönderisi) · Sınama 56
+
+28 Aralık 2026. Yalnız ölçüm: kural, motor ve ekran değişmedi. Tanımlar sonuçtan önce yazıldı (`ON_KAYIT.md`); sonradan eklenenler aşağıda işaretli.
+
+## Sonuç
+**Hiçbirini eklemeyi önermiyorum.**
+
+| Soru | Cevap |
+|---|---|
+| 9 günlük EMA dönüşünde alım | Yaramıyor. Maliyet iki katına çıkınca üç hisse grubunda da zarar |
+| Canlı AL'a ek ikinci giriş, süzgeç ya da sıralama | Güvenilir katkı yok |
+| 50 EMA'ya tepkide açığa satış | Zarar. ETF, hisse, SOXL ve DUST tarzı işlem, hepsi |
+| SMA yerine EMA | Fark şans sınırında. Hisse tarafında kurallarımız zaten EMA kullanıyor |
+| Kendi fikirlerim | Bir izleme adayı var: sektörü zayıf hissede kırılımdan uzak durmak. Kural olacak kadar kanıtlı değil |
+
+## Gönderi hakkında
+- Luk'un başarısı gerçek: 2025 ABD Yatırım Şampiyonası'nın 20.000 $ - 1 milyon $ hisse bölümünü %969,8 ile kazandı, 2024'te %283,1 yaptı ([yarışma duyurusu](https://www.businesswire.com/news/home/20260202090143/en/)). Aynı duyuruda 579 yarışmacı var; biz kazananı görüyoruz.
+- Gönderi yalnız kazandıran işlemleri sayıyor. Benim tanımlarım da 2026'da o hisselerde benzer kazançlar buluyor (onun gerçek işlem tarihlerini bilmiyorum): DELL 30 Nisan +%13, MRVL 19 Mayıs +%38, altın madencileri (GDX) 17 Haziran açığa satış +%16. Aynı kurallar bütün hisselerde ve yıllarda uygulanınca kazanç kalmıyor.
+- **Ölçemediğim:** gün içi giriş, dar stop, kendi hisse seçimi, kaldıraç. "Luk'un yaptığı işe yaramıyor" demiyorum; "kuralın günlük veriyle uygulanabilen hali işe yaramıyor" diyorum.
+
+## Nasıl okunmalı
+- Yıllık getiri / en büyük düşüş, 2010-2026, ertesi açılışta alım, gidiş-dönüş maliyet %0,2. Boştaki para hazine bonosunda.
+- **SPY al-tut aynı dönemde %13,6 / −%34.** 1996-2009'da %6,0 / −%55.
+- **Bizim liste:** bugünkü hisseler, batanlar yok, sayılar yukarı şişik. **S&P:** o günkü üyeler, çıkanların çoğunun fiyatı yok, biraz iyimser. **Kullanılmamış:** kurallarımızı ayarlarken hiç bakılmamış 585 hisse, onda da batanlar yok.
+- R = bir işlemde göze alınan para. t değeri 2'nin altındaysa sonuç şanstan ayırt edilemez.
+- Yaklaşık 65 tanım denendi. Bu kadar denemede birkaç tanesinin t 2 vermesi beklenir.
+
+## 1. 9 EMA dönüşünde alım
+Tanım: yükselen trenddeki, son 3 ayda en çok yükselen %20'lik dilimdeki hisse; 2-7 günlük geri çekilmede 9 EMA'ya değip üstünde kapanıyor. Günde en güçlü 3 hisse, işlem başına %0,5 risk.
+
+| | Bizim liste | S&P | Kullanılmamış |
+|---|---|---|---|
+| Yıllık / düşüş | 3,9 / −41 | −2,5 / −63 | −1,0 / −55 |
+| Maliyet 2 katı | −2,5 / −66 | −8,3 / −84 | −4,0 / −66 |
+| 45 günlük dönemlerin artıda olanı (2x maliyet; şart %70) | %52 | %35 | %39 |
+| İşlem başına (t) | +0,01R (0,5) | −0,05R (−1,7) | −0,03R (−1,0) |
+| Aynı gün aynı güçteki hisselere göre 10 gün (t) | +%0,15 (1,1) | −%0,06 (−0,6) | −%0,11 (−0,3) |
+
+- Kazanan işlem oranı %27-29. Günde 5 hisse almak ya da riski %1 yapmak sonucu değiştirmiyor.
+- 1990-2009: bizim liste 2,2 / −47, S&P −2,3 / −65 (S&P üyelikleri 1996'da başlar).
+- 22 Aralık'taki sınamada S&P %0,7 / −27 çıkmıştı; orada hisse şartı daha dardı (en güçlü %10, günlük oynaklık ≥ %4). İki tanımda da SPY'nin çok altında.
+- **9'un özelliği yok.** 5, 7, 12, 15, 21 günlük EMA ve 9 günlük SMA da denendi. Bizim listede uzadıkça iyileşiyor (21 gün: 10,6 / −33) ama S&P'de 21 gün −0,7 / −33.
+
+### Canlı AL kuralıyla birlikte
+Taban, uygulamadaki kural (yalnız hacimli kırılımda AL). Üç tarama başlangıcının ortalaması; parantezde en kötü düşüş.
+
+| 2 aylık liste | Bizim liste | S&P | Kullanılmamış |
+|---|---|---|---|
+| **Canlı kural** | **16,5 (−44)** | **6,8 (−45)** | **2,6 (−70)** |
+| Yerine EMA9 dönüşü | 7,1 (−70) | 2,4 (−70) | −5,3 (−91) |
+| Kırılımı bekle, ilk EMA9 dönüşünde al | 7,4 (−50) | 1,9 (−38) | 0,4 (−63) |
+| Kırılımda al + dönüşte ikinci giriş | 16,8 (−43) | 4,1 (−41) | 1,7 (−71) |
+| Yalnız yakında EMA9 dönüşü olan kırılım | 13,4 (−41) | 5,2 (−34) | 2,8 (−45) |
+| EMA9 dönüşü olan öne | 16,5 (−52) | 7,4 (−50) | 3,6 (−60) |
+
+| 2 haftalık liste | Bizim liste | S&P | Kullanılmamış |
+|---|---|---|---|
+| **Canlı kural** | **6,9 (−31)** | **2,1 (−40)** | **−5,9 (−77)** |
+| Yerine EMA9 dönüşü | 4,2 (−76) | −0,1 (−69) | −1,5 (−64) |
+| Kırılımı bekle, ilk EMA9 dönüşünde al | 3,4 (−42) | 0,4 (−50) | 0,4 (−46) |
+| Kırılımda al + dönüşte ikinci giriş | 7,5 (−42) | 1,0 (−53) | −6,1 (−79) |
+| Yalnız yakında EMA9 dönüşü olan kırılım | 5,0 (−32) | 1,1 (−30) | −0,5 (−32) |
+| EMA9 dönüşü olan öne | 6,8 (−41) | 0,4 (−49) | −4,3 (−65) |
+
+- Bizim listede ve S&P'de tabana göre hiçbir iyileşme t 1,64 eşiğini geçmiyor.
+- Kullanılmamış hisselerde 2 haftalıkta bazıları geçiyor (t 1,9-2,3), ama orada canlı kural zaten çok zarar ediyor; bu değişiklikler kazandırmıyor, zararı azaltıyor.
+- "Yalnız yakında dönüşü olan kırılım" 2 aylıkta düşüşü üç grupta da küçültüyor, getiriyi iki grupta düşürüyor. "Daha çok kazandıranı seç" ölçütüne uymuyor.
+- **Canlı kural için de kötü haber:** o da bu düzende S&P'de ve kullanılmamış hisselerde SPY'nin çok gerisinde ve %70 şartını kendisi de geçmiyor (en iyi %62). Bu yeni değil, 22-26 Aralık denetimi de aynısını göstermişti.
+
+## 2. 50 EMA'ya tepkide açığa satış
+İki tanım ölçtüm. **Dar:** 50 EMA'yı kaybetmiş, 1 ATR uzaklaşmış, ilk tepkide 50 EMA'ya değip dönmüş. **Gevşek (sonradan eklendi):** dar tanım gönderideki SOXL ve DUST örneklerini yakalamadığı için "50 EMA altındaki her tepki dönüşü". Gevşek tanım DUST örneğine benzeyen işlemi buluyor, Temmuz SOXL işlemini yine bulmuyor.
+İşlem başına sonuç, 2010-2026, varsayılan ödünç maliyeti dahil:
+
+| | Dar tanım | Gevşek tanım |
+|---|---|---|
+| 27 sektör ve tema ETF'i | −0,26R (t −3,8), 362 işlem | −0,17R (t −4,7), 1.918 işlem |
+| Aynısı, yalnız SPY 50 EMA altındayken | −0,32R (t −3,6) | −0,20R (t −3,3) |
+| 3x ETF'i açığa satmak (SOXL, NUGT, FAS...) | −0,29R (t −3,0) | −0,15R (t −2,8) |
+| Ters ETF almak (SOXS, DUST, FAZ...) | −0,47R (t −6,5) | −0,22R (t −3,8) |
+| Hisseler: bizim liste | −0,15R (t −3,9) | −0,12R (t −5,4) |
+| Hisseler: S&P | −0,17R (t −3,4) | −0,15R (t −6,0) |
+| Hisseler: kullanılmamış | −0,15R (t −3,0) | −0,10R (t −3,9) |
+
+Gevşek tanıma "50 EMA düşüyor olsun" şartı eklemek de kurtarmıyor (27 ETF'te −0,19R, t −4,7).
+
+- Sebep çıkış kuralı değil: ETF'lerde sinyalden sonraki 10 günde fiyat düşmüyor, ortalama +%0,24. Sinyal düşüşü haber vermiyor.
+- 1990-2009 daha az kötü (sektör fonlarında 1989'dan beri dar tanım +0,01R, t 0,0) ama kazanç yok.
+- **Erime:** dar tanımda ana ETF hareketinin 2-3 katı işlem başına −%2,6 iken ters ETF'te gerçek sonuç −%4,0, 3x ETF'i açığa satınca −%1,9. Farkın bir kısmı erime, bir kısmı stopun kaldıraçlı ETF'te gün sonunda uygulanması. Sürekli tutulan SOXS 2011'den beri yılda −%71, DUST −%49.
+- Canlı listelere eklenince (dar tanım, %0,5 risk) ETF açığa satışı 2 aylığı 16,5'ten 13,1'e, hisse açığa satışı 5,5'e indiriyor. Üç grupta da düşüş yönünde.
+- Güvenilirlik: ödünç faizi varsayım (ETF %1, hisse %3, 3x ETF %5). Batan şirketler listede olmadığı için hisse sonucu olduğundan biraz kötü olabilir; ETF sonucunda bu sorun küçük.
+
+## 3. EMA mı SMA mı
+Hisse kurulumlarımız zaten EMA20 ve EMA50 ile çalışıyor. SMA olan iki yer var: SPY'nin 200/50 günlük kapısı ve hacim ortalaması. 2 aylık / 2 haftalık yıllık getiri farkı, puan:
+
+| Değişiklik | Bizim liste | S&P | Kullanılmamış |
+|---|---|---|---|
+| SPY kapısı EMA olsun | −3,4 / −0,8 | +1,2 / −0,2 | +1,1 / −0,4 |
+| Hacim ortalaması EMA olsun | −1,1 / +0,1 | −0,5 / −1,3 | −0,3 / +0,9 |
+| Ters yön: hisse ortalamaları SMA olsun | +2,1 / +0,7 | −0,8 / −0,9 | ölçülmedi |
+
+Yönler gruptan gruba değişiyor. 2 aylık sonuç yalnız tarama başlangıç gününe göre bizim listede 12,9 ile 18,7 arasında oynuyor; bu farklar onun içinde. İki kapı günlerin yalnız %3,9'unda farklı karar veriyor. Değiştirmek için sebep yok.
+
+## 4. Kendi aday fikirlerim (gönderide yok)
+| Fikir (2 aylık, yıllık puan farkı) | Bizim liste | S&P | Kullanılmamış | Karar |
+|---|---|---|---|---|
+| Sektör ETF'i 50 EMA altındaysa AL verme | +1,4 (t 0,6) | +1,9 (t 1,3) | +1,4 (t 1,0) | İzlenmeli, eklenmemeli |
+| 1R kârdan sonra 21 EMA altı kapanışta sat | +1,9 (t 0,5) | −2,0 (t −1,5) | −3,3 (t −2,0) | Yaramıyor |
+| Stop sonrası EMA9 dönüşünde yeniden al | −0,7 (t −0,6) | +0,1 (t 0,3) | −0,6 (t −1,7) | Yaramıyor |
+
+**Sektör süzgeci neden aday:** Aynı gün kırılım yapan hisselerden sektörü güçlü olanlar, zayıf olanları ilk 10 günde geçiyor: bizim liste +%2,7 (t 3,4), S&P +%0,5 (t 0,8), kullanılmamış +%2,4 (t 2,4).
+**Neden eklenmemeli:** 60 günde fark kayboluyor (t en çok 1,0). Etki çoğunlukla 2018 sonrası sağlık hisselerinden geliyor. 1996-2009'da bizim listede 2 aylık getiriyi 2,2 puan düşürüyor. 2 haftalık listede iki grupta hafif kötüleştiriyor.
+
+## Hesap
+Para hesabı Decimal (28 hane, yarımda çifte yuvarlama), canlı ölçüm motoruyla eşitliği testle doğrulandı. Birlikte ölçülen sayıların hepsi SPY kapısı, likidite şartı ve hacim sırası açıkken alındı.
+Kod: `engine/sinama_ema/`, dal `claude/project-thread-lt6tsn`. Tablolar: `sonuc/`.
