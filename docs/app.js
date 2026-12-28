@@ -194,9 +194,9 @@ function paint(){paintR=0;paintQ.forEach(([prev,p],t)=>{const up=prev==null||p>=
 setInterval(()=>{if(!dirty)return;const ae=document.activeElement;if(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&ae.id!=='q')return;dirty=false;if(detail)head();else if(view!=='settings'&&view!=='pfedit'&&view!=='news'&&view!=='draw')render(true)},5000);
 // ---------- 5 dakikalık fiyat dosyası (Finnhub anahtarı olmadan, tüm hisseler) ----------
 // Ayrı bir iş akışı (fiyat.yml) fiyatları deponun "fiyat" dalına yazar; buradan dakikada bir okunur. Finnhub'dan daha yeni fiyat varsa o korunur.
-const QURL='https://raw.githubusercontent.com/'+REPO+'/fiyat/';let QTS=0,Q2=null,Q2T=0;
+const QURL='https://raw.githubusercontent.com/'+REPO+'/fiyat/';let QTS=0,Q2=null,Q2T=0,QHATA=null;
 function qBadge(){const b=$('#livebadge');if(!b)return;if(MK==='kripto'){const ok=Date.now()-BINT<15000;b.textContent=ok?'● canlı':'● bağlanıyor';b.classList.toggle('on',ok);return}if(key()&&MK!=='bist')return;const EN=(typeof LANG!=='undefined'&&LANG==='en'),m=QTS?Math.max(0,Math.round((Date.now()/1000-QTS)/60)):null,ok=m!=null&&m<=30;   /* 25 Ara (fiyat botu): ABD/Genel'de fiyat dosyasının gerçek yaşı; BIST'te kaynak zaten ~15 dk gecikmeli */
-  b.classList.remove('gec');if(MK==='bist'){b.textContent=ok?(EN?'● ~15 min':'● ~15 dk'):(EN?'● live off':'● canlı kapalı');b.classList.toggle('on',ok);return}
+  b.classList.remove('gec');if(QHATA){b.textContent=EN?'● source unavailable':'● kaynak kullanılamıyor';b.classList.remove('on');b.title=String(QHATA).slice(0,60);return}b.title='';if(MK==='bist'){b.textContent=ok?(EN?'● ~15 min':'● ~15 dk'):(EN?'● live off':'● canlı kapalı');b.classList.toggle('on',ok);return}
   b.textContent=ok?(EN?`● ${m} min ago`:`● ${m} dk önce`):mktPhase()!=='acik'?(EN?'● market closed':'● seans kapalı'):(EN?'● live off':'● canlı kapalı');b.classList.toggle('on',ok&&m<=7);b.classList.toggle('gec',ok&&m>7)}
 function qApply(t,v){if(!v||!v[0])return;const ts=(v[2]||0)*1000,cur=LIVE[t];if(!(cur&&cur.ts&&cur.ts>=ts))tick(t,v[0],ts,v[1]??undefined,'q');const L=LIVE[t];if(!L)return;L.qf=1;const xts=(v[4]||0)*1000;
   if(v[3]&&xts&&xts>L.ts&&Date.now()-xts<4*86400e3){if(xts>=(L.xts||0)&&L.xp!==v[3]){L.xp=v[3];L.xts=xts;xpDirty=true;if(detail&&detail.t===t)head()}}else if(L.xp&&mktPhase(t)==='acik'){L.xp=L.xts=null;xpDirty=true;if(detail&&detail.t===t)head()}}
@@ -208,7 +208,7 @@ function xpAll(){document.querySelectorAll('.row[data-t],.row[data-tr]').forEach
     if(!X){if(e)e.remove();return}const h=`${(k=>LN(k,({'öncesi':'pre','sonrası':'after','gece':'night','seans dışı':'ext.'})[k]||k))(xLab(X.xts).replace('piyasa ','').replace(' piyasası',''))} ${fmt(X.xp)} ${pct((X.xp/X.p-1)*100)}`;if(!e){e=document.createElement('i');e.className='xp';px.appendChild(e)}if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}})}
 setInterval(()=>{if(!document.hidden)xpAll()},1500);
 const QF={abd:['q1.json'],bist:['qb.json'],kripto:['qk.json'],genel:['q1.json','qb.json','qk.json']}[MK];
-async function quotePoll(){if(document.hidden||!S)return;for(const f of QF){try{const r=await fetch(QURL+f+'?'+Math.floor(Date.now()/60000),{cache:'no-store'});if(!r.ok)continue;const j=await r.json();if(!j||!j.q)continue;if(f===QF[0])QTS=j.ts||0;
+async function quotePoll(){if(document.hidden||!S)return;for(const f of QF){try{const r=await fetch(QURL+f+'?'+Math.floor(Date.now()/60000),{cache:'no-store'});if(!r.ok)continue;const j=await r.json();if(f===QF[0])QHATA=!j||j.hata||!j.q||!Object.keys(j.q).length?String((j&&j.hata)||'bos'):null;if(!j||!j.q)continue;if(f===QF[0])QTS=j.ts||0;   // #19: botun hata turu (hata alanı) ya da boş q → rozet 'kaynak kullanılamıyor'
     const now=Date.now()/1000;if(now-(j.ts||0)>6*3600)continue;Object.keys(j.q).forEach(t=>qApply(t,j.q[t]));if(f==='q1.json'){const t=detail?detail.t:(view==='draw'?DW.t:null);if(t&&pzT(t)==='abd'&&!j.q[t])quoteOne(t)}}catch(e){}}qBadge()}
 // Kripto: Binance'in herkese açık akışından anlık fiyat (anahtar gerekmez). Yüzde, son 24 saatin açılışına göredir.
 let BINW=null,BINM=null,BINT=0;
