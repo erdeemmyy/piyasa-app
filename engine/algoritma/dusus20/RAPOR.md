@@ -351,7 +351,7 @@ Kural: ilk alarm hedefleri (1 / 0,5) 2013'ten kesintisiz (sıcak) hesaplanır; Z
 - Medyan: yavaş 1.579,56 $ / −%31,45 / Sharpe0 0,826 / ort. ağırlık %86,07 / 38 emir; RV 1.862,37 / −%19,39 / 1,090 / %86,21 / 33; sıcak RV 1.851,35 / −%19,39; al-tut 2.101,29 / −%33,72.
 - Yavaş − RV: üç ölçütte 0/20; net −273,57 $, masrafsız −284,30 $ (sıcak RV'ye karşı da 0/20).
 - Hiza duyarlılığı: ortalama karar gününü de içerirse 1.579,41 / −%31,52; sonuç aynı.
-- Sonuç: GEÇMEDİ. Aynı ortalama ağırlığı yavaşça taşımak RV'nin düşüş korumasını tamamen siliyor; RV'nin etkisi ortalama düzeyden değil zamanlamadan (bkz. risk21aa: 2020 bloğu).
+- Sonuç: GEÇMEDİ. Aynı ortalama ağırlığı yavaşça taşımak RV'nin düşüş korumasının büyük kısmını kaybettiriyor (−%31,45 vs −%19,39), ama yavaş aday düşüşte al-tuttan hâlâ 20/20 daha hafif (−%31,45 vs −%33,72). Üçüncü taraf betiğine göre VIX'e karşı net bakiyede 20/20 önde, düşüş ve Sharpe0'da 0/20. Bu testte 252 seanslık ortalama ile 63 seanslık dengeleme birlikte değiştiği için günlük tepkinin zorunlu olup olmadığı buradan ayrıştırılamaz.
 
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
 Bu raporda aynı 2016-25 SPY verisi üzerinde en az 41 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ai (34 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 41 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
