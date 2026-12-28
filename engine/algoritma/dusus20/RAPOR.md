@@ -318,8 +318,15 @@ pay = son 20 kapanıştaki en son zirveden beri en büyük günlük negatif log 
 - Model (baz + pay): Brier / ECE10 0,125211 / 0,026141 (baz 0,125738 / 0,020146; ECE kötüleşiyor), ızgara 7/20, 500 $ 1.348,54 / −%17,43 (baz 1.385,22 / −%17,20); ortak 0/20, GEÇMEDİ.
 - Sonuç: örtüşen çiftlerde yaygın kayıp sonrası ihlal daha sık görünüyor ve süre eşlemesi bunu silmiyor; ama bağımsız alt örnekte yalnız 5-7 ihlal var ve model ölçütleri geçmiyor. Kanıt sayılmaz; yeni veride sınanacak bir hipotez olarak not edildi.
 
+### Zirveden geçen süre modele eklenince (risk21af tekrarı, denetim/sure_model_kontrol.py → sonuc/sure_model.txt)
+süre = son 20 kapanışın en son zirvesinden bu yana seans. Modeller: süre (log VIX + dd + süre), süre+pay (+ pay). Üçüncü taraf betiği (80 defter eşleşmesi) ve bizim kod aynı sayıları verdi.
+- Brier / ECE10: süre 0,125991 / 0,024531; süre+pay 0,125469 / 0,027962 (baz 0,125738 / 0,020146). Süre+pay süreden 8/10 yılda düşük Brier (2016, 2022 hariç), ama ECE kötü; ızgara süre 2/20, süre+pay 6/20.
+- 500 $ medyan: süre 1.419,11 / −%17,19 (61 emir); süre+pay 1.358,79 / −%17,57 (57 emir); baz 1.385,22 / −%17,20 (69 emir). Ortak ölçüt ikisinde de 0/20 (RV'ye karşı son bakiyede 0/20), GEÇMEDİ.
+- Ayrıştırma (aynı ağırlık yolları ücretsiz defterde): süre − baz net +32,48 $ (19/20 artı), ama ücretsiz brüt fark −1,52 $ (0/20 artı); ücret payı +33,99 $ (27,40 … 40,36). Yani süre modelinin baza üstünlüğünün tamamı 8 daha az emirden (ödenen ücret −14,38 $, bileşik etkiyle +34 $); zamanlama katkısı yok, hatta hafif eksi. Süre+pay − baz: net −25,45, brüt −80,51, ücret payı +55,04.
+- Sonuç: süre eklemesi tahmin ya da zamanlama getirmiyor; görülen bakiye farkı daha seyrek işlemden.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 37 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ae (30 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 37 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 38 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21af (31 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 38 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
