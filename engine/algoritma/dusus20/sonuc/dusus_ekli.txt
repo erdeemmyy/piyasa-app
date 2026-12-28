@@ -1,0 +1,29 @@
+dd 2016-25: 2514 gün, dd = 0 (bugün yeni 20 günlük zirve) 617 gün. Bugünü dışlayan tanımla (t−20 … t−1) farklı gün 756: bugün zirve olduğu için 613, pencerenin en eski günü (t−20) düştüğü için 143
+
+olasılık (2016-25): Brier / ECE10
+   vix           0.1264059 / 0.0263912
+   rv            0.1264723 / 0.0384206
+   baz           0.1257377 / 0.0201456
+   baz+vade      0.1271558 / 0.0310614
+   baz+kredi     0.1257203 / 0.0218120
+   baz+genişlik  0.1261809 / 0.0215382
+   [sonradan tanı] baz, VIX ve RV'nin ikisinden de düşük Brier: 12/20 ızgara
+
+500 $ (20 başlangıç medyanı): son $ / düşüş % / emir / ücret $ / yarım gün %
+   vix            1292.155 /  -20.842 /  67 /  127.725 / 39.021
+   rv             1862.370 /  -19.393 /  33 /   69.380 / 27.173
+   baz            1385.215 /  -17.200 /  69 /  132.960 / 40.359
+   baz+vade       1388.290 /  -17.605 /  65 /  126.355 / 42.206
+   baz+kredi      1336.035 /  -17.200 /  67 /  129.130 / 39.559
+   baz+genişlik   1323.960 /  -19.719 /  65 /  124.565 / 38.760
+
+aday ölçütleri (kıyas: VIX, RV, baz)
+   baz+vade      günlük Brier+ECE üçünden düşük: hayır | ızgara 3/20 | 500 $ ortak 0/20 → geçmedi
+      vix son 20/düşüş 20/ikisi 20 ; rv son 0/düşüş 20/ikisi 0 ; baz son 15/düşüş 0/ikisi 0
+      tanımlayıcı: Brier farkı bazdan, zirveye %2 yakın (1796 gün) +0.000196, daha aşağıda (718 gün) +0.004475
+   baz+kredi     günlük Brier+ECE üçünden düşük: hayır | ızgara 8/20 | 500 $ ortak 0/20 → geçmedi
+      vix son 20/düşüş 20/ikisi 20 ; rv son 0/düşüş 20/ikisi 0 ; baz son 0/düşüş 5/ikisi 0
+      tanımlayıcı: Brier farkı bazdan, zirveye %2 yakın (1796 gün) -0.000029, daha aşağıda (718 gün) +0.000011
+   baz+genişlik  günlük Brier+ECE üçünden düşük: hayır | ızgara 1/20 | 500 $ ortak 0/20 → geçmedi
+      vix son 20/düşüş 20/ikisi 20 ; rv son 0/düşüş 0/ikisi 0 ; baz son 0/düşüş 0/ikisi 0
+      tanımlayıcı: Brier farkı bazdan, zirveye %2 yakın (1796 gün) +0.000168, daha aşağıda (718 gün) +0.001132
