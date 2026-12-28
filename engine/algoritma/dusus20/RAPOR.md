@@ -371,7 +371,7 @@ SONRADAN SEÇİLMİŞ TARİH, TANI. Decimal defter yeniden oynatıldı (100 deft
 - RV − al-tut: ağırlık −9,40, zamanlama −5,02, bileşik +0,58, masraf −2,50, yuvarlama −0,001; toplam −16,34 (medyan −16,72). Döngü dışında ağırlık farkı −7,04 puan. Ağırlık bileşeni farkın yarısından fazlası: 20/20.
 - RV − yıllık: ağırlık +4,20, zamanlama −4,90, bileşik −0,19, masraf −1,57; toplam −2,46. Döngü dışında RV'nin ağırlığı yıllıktan +2,91 puan YÜKSEK, yani ağırlık baskın 0/20. Yıllığa karşı döngü dışı kayıp zamanlama ve masraftan geliyor.
 - RV − sabit-tut: ağırlık −0,98, zamanlama −5,25, masraf −2,62; toplam −8,73.
-- Yorum: al-tuta karşı döngü dışı kaybın yarıdan fazlası düşük ağırlıktan. Pasif tabanlara karşı ise kaybın çoğu zamanlamadan: kural yükselişlerde yanlış günlerde yarıya iniyor. Bu yalnız bir tanıdır; kurala bilgi girmez.
+- Yorum: al-tuta karşı döngü dışı kaybın yarıdan fazlası düşük ağırlıktan. Pasif tabanlara karşı ise kaybın çoğu zamanlamadan: döngü dışında RV'nin ağırlığı, SPY'nin daha çok yükseldiği günlerde daha düşük. Bu yalnız bir tanıdır; kurala bilgi girmez.
 
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
 Bu raporda aynı 2016-25 SPY verisi üzerinde en az 44 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21al (37 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 44 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
