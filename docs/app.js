@@ -114,7 +114,7 @@ function applyS(again){
   const b=new Date(S.built.replace('Z',':00Z'));
   stampUp();
   if(again){render(true);stampUp();return}
-  render(true); resume(); live(); PF().forEach(x=>pfCheck(x.t,price(x.t)));kirilimKontrol();bldAdres();PFAL().forEach(a=>pfCheck(a.t,price(a.t)));syncPF(true);
+  render(true); resume(); live(); acilisPf();kirilimKontrol();bldAdres();syncPF(true);
   if(S.news)trTitles(S.news.market).then(ok=>{if(ok&&!detail&&(view==='home'||view==='news'))render(true)});
 }
 // ---------- canlı fiyat ----------
@@ -1759,6 +1759,10 @@ function bindBld(){document.querySelectorAll('[data-bld]').forEach(b=>b.onclick=
   document.querySelectorAll('[data-bf]').forEach(b=>b.onclick=()=>{bldF=b.dataset.bf;store.set('bldF',bldF);render(true)});
   document.querySelectorAll('[data-bmore]').forEach(b=>b.onclick=()=>{bldAcik[b.dataset.bmore]=1;render(true)})}
 function pfStatus(x,p){const g=pfGuide(x,p);return[g.a,g.why,g.c]}
+// #19 (ChatGPT 8161549972): açılış kontrolü. Seans açıkken son kapanış (ALL[t].close) ya da eşikten eski LIVE fiyatı alarm/portföy kontrolüne girmez;
+// o sembol taze fiyat gelince tick() → pfCheck ile değerlendirilir. Seans kapalıyken eski kural (son fiyat) aynı.
+function acilisPf(){const ts=new Set([...PF().map(x=>x.t),...PFAL().map(a=>a.t)].filter(Boolean));ts.forEach(t=>{const L=LIVE[t];
+  if(mktPhase(t)==='acik'){if(L&&L.p&&L.ts&&Date.now()-L.ts<=qEsik(t))pfCheck(t,L.p)}else pfCheck(t,price(t))})}
 function pfCheck(t,p){if(!p)return;const L=PF();let ch=false;
   // Seviye takibi: 1. ve 2. hedef bir kez görülünce kalıcıdır (yarısı satıldı); stop ve alım noktaları %1,5 uzaklaşınca yeniden kurulur.
   L.filter(x=>x.t===t).forEach(x=>{x.hit=x.hit||{};pfLevels(x).forEach(([k,lab,lv,up])=>{const reached=up?p>=lv:p<=lv;

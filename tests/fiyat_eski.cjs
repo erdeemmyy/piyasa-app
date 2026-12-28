@@ -29,4 +29,23 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
   await calis('ABD 2 dk taze (karşı sınama)','XYZ',2,true);
   await calis('Kripto 16 dk eski','XYZ-USD',16,false,'kripto');
   await calis('Kripto 10 dk taze','XYZ-USD',10,true,'kripto');
+  // 8161549972: açılış kontrolü son kapanışla alarm tetiklememeli (seans açık), taze fiyat gelince tetiklemeli; seans kapalıyken eski kural.
+  const acilis=async(ad,acik)=>{
+    const c=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844}}),pg=await c.newPage(),errs=[];pg.on('pageerror',e=>errs.push(e.message));
+    await pg.route(u=>u.hostname!=='localhost',r=>r.abort());
+    await pg.addInitScript(()=>{localStorage.setItem('mkt','"abd"');localStorage.setItem('mod','"uzman"');localStorage.setItem('notif','true');
+      localStorage.setItem('pfal',JSON.stringify([{id:'a1',t:'XYZ',p:85,yon:'alt'}]))});
+    await pg.goto(`http://localhost:${PORT}/index.html`);await pg.waitForTimeout(1200);
+    const o=await pg.evaluate(ac=>{const g=document.getElementById('gate');if(g)g.hidden=true;window.__bild=[];notify=(a,m)=>window.__bild.push(a+' '+m);mktPhase=()=>ac?'acik':'kapali';
+      for(const k in LIVE)delete LIVE[k];ALL['XYZ']=Object.assign(ALL['XYZ']||{},{close:80});
+      const al=PFAL();al[0].hit=undefined;delete al[0].hit;store.set('pfal',al);
+      acilisPf();const once={hit:!!(PFAL()[0]||{}).hit,bild:window.__bild.length,kapanis:price('XYZ')};
+      qApply('XYZ',[80,90,Math.floor(Date.now()/1000)-60]);
+      return {once,sonra:{hit:!!(PFAL()[0]||{}).hit,bild:window.__bild.length}}},acik);
+    if(acik){ok(`${ad}: açılışta son kapanış 80 alarmı tetiklemez`,o.once.kapanis===80&&!o.once.hit&&!o.once.bild,JSON.stringify(o));
+      ok(`${ad}: taze fiyat gelince yeniden değerlendirilir ve tetikler`,o.sonra.hit&&o.sonra.bild>0,JSON.stringify(o))}
+    else ok(`${ad}: seans kapalıyken son fiyatla değerlendirilir (eski kural)`,o.once.hit&&o.once.bild>0,JSON.stringify(o));
+    ok(`${ad}: sayfa hatası yok`,!errs.length,errs.join(' | '));await c.close()};
+  await acilis('Açılış, seans açık',true);
+  await acilis('Açılış, seans kapalı',false);
   await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})();
