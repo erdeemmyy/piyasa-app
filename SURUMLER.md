@@ -14,6 +14,22 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 275 · Agresif 54 (27 Ara 2026, erdem onayı "Ekle ekle")
+- Agresif portföy 48 → 54 hisse: geniş taramadan HNGE ve HTFL %2, CBLL, ALMR, LIFE, PTRN %1 (elle seçildi, sınanmadı). Birer puan inen: XENE NAMS HALO DCTH BLLN STRL POWL VST. Tema–Agresif benzerlik notu 0,90 (Agresif portföy kolu 8d65754 + 9813199). Fiyat hatası düzeltmesi (066ac56) onay bekliyor, dahil değil. Liste sonraki analizle görünür.
+
+## 274 · Agresif 48 (27 Ara 2026, yalnız motor, erdem onayı "Yapılsın")
+- Agresif portföy 40 → 48 hisse, 10 bölüm (yeni: Yapay zekâ uygulamaları). Giren: GH, GMAB, PLTR, SNOW, SHOP, DASH, TWST, BLLN; MU 5 → 3 pay, 15 hisse birer puan indi, çıkan yok. Başlangıç fiyatı 24 Ara; en az tutar ~25.010 $ (Agresif portföy kolu d53d771). Sonraki analizle görünür.
+
+## 273 · Dinamik VIX (27 Ara 2026, erdem onayı "Yayinla … dinamik vix i" + "Düzeltilsin")
+- Özet > Göstergeler ve Fed takvimi kartında Dinamik VIX (yalnız bilgi): özet satırında yüksek/normal, kart açılınca 20 seansta S&P 500'ün %5 düşme olasılığı ve sınama. AL-SAT ve pozisyon ağırlığı etkilenmez; yalnız ABD (Algoritma 40ff6b5, engine/dinamik_vix.py, yon.py dvix).
+- Dip göstergeleri kartının açıklaması gece sınamasına göre düzeltildi: piyasa genişliği ve put/call işaretleri eskisinden zayıf anlatılıyor, "yalnız bilgi içindir" (Algoritma fb9ae8a, app.js + engine/dip.py). Kural ve sinyal aynı.
+
+## 272 · Temiz Açılış (27 Ara 2026, erdem onayı "Yayinla çözdüğün sorunları")
+- Hisse/işlem sayfası: geç gelen veri artık sonradan açılan başka sayfanın grafiğine yazılmıyor (ChatGPT #3, Tasarım 9cfb724 + 2571e47, test tests/acilis_sirasi.cjs).
+- S&P 500 dip/tepe kartı notu güncel sınamayla: 20 günde dip sinyalinin %38'i doğru (rastgele %7), tepe uyarısı 2014'ten beri rastgeleden iyi değil (Algoritma d1eab44).
+- Büyüme Radarı: SEC verisi gelmeyen gün liste silinmiyor, ölçülemeyen hisse yerini koruyor, veri yokluğu ile gerçek çıkış ayrı (Uzun vade 331bbef, ChatGPT denetimi temiz; ekran değişmedi).
+- PR testleri engine/ altındaki tüm pytest dosyalarını ve tests/*.py'yi kendiliğinden çalıştırıyor (ChatGPT #1).
+
 ## 271 · Kalkan Hisse (26 Ara 2026, yalnız motor)
 - Takip: 5 takvim gününden uzun süredir fiyat gelmeyen (işlemden kalkmış/birleşmiş) hissenin açık kaydı son bilinen fiyattan kapanır, sebebi yazılır (IRDM: Rocket Lab satın alması, ≈0R). Motor ABD f30f62a.
 
