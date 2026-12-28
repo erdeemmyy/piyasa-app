@@ -1,0 +1,29 @@
+name: kaynak-test
+on:
+  push:
+    branches: [kol/koordinator]
+    paths: ['.github/workflows/kaynak-test.yml']
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q -r engine/requirements.txt pytest
+      - run: python -m pytest -q engine/test_fiyat.py
+      - name: gercek veriyle (yalniz sayilar)
+        run: |
+          cd engine && FIYAT_SURE=60 timeout 600 python fiyat.py /tmp/o > /tmp/log.txt 2>&1; tail -3 /tmp/log.txt | cut -c1-300
+          python - <<'P'
+          import json
+          for f in ('qk.json','qb.json','q1.json','q2.json'):
+              d=json.load(open('/tmp/o/'+f)); q=d['q']
+              sifir=sum(1 for v in q.values() if not v or not v[0] or v[0]<=0)
+              kucuk=sum(1 for v in q.values() if v and v[0] and 0<v[0]<0.0001)
+              print(' A',f,'kayit',len(q),'sifir',sifir,'0.0001 altinda (dogru yazilan kucuk fiyat)',kucuk,'sembol_hata',(d.get('tani') or d.get('gece') or {}).get('sembol_hata'))
+          P
