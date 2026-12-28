@@ -124,7 +124,7 @@ ChatGPT iki nokta buldu, ikisi de doğruydu.
 | Hissede açığa satış, işlem başına (dar) | −0,15R → −0,16R | −0,17R → −0,18R | −0,15R → −0,15R |
 | Canlı 2 aylık | 16,5 → 16,4 | 6,8 → 5,4 | 2,6 → 2,2 |
 | Canlı 2 haftalık | 6,9 → 7,5 | 2,1 → 2,2 | −5,9 → −5,7 |
-| Sektör süzgecinin 2 aylığa katkısı (t) | +1,4 (0,6) → +1,3 (0,4) | +1,9 (1,3) → +4,5 (2,8) | +1,4 (0,9) → +1,2 (0,7) |
+| Sektör süzgecinin 2 aylığa katkısı (t) | +1,4 (0,6) → +1,3 (0,4) | +1,9 (1,3) → +4,5 (2,8) | +1,4 (1,0) → +1,2 (0,7) |
 
 - ETF'te açığa satış −0,26R → −0,28R, 3x ETF'te −0,29R → −0,30R, ters ETF'te −0,47R → −0,46R. Gevşek tanımda da hepsi zararda.
 - **Kararlar değişmiyor.** EMA9 dönüşü biraz iyileşiyor ama maliyet iki katına çıkınca üç grupta da zararda ve SPY'nin çok altında kalıyor. EMA9 eklerinin hiçbiri bizim listede ve S&P'de 1,64 eşiğini geçmiyor.
