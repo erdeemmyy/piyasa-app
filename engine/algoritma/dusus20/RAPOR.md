@@ -404,8 +404,28 @@ Alt dönemler:
 - 2016-20: IWM'de kendi RV'sine karşı 20/20 geçiyor (tek çöküş dönemi); SPY ve RSP'de 0/20.
 - 2021-25: al-tut üç fonda da 20/20 başlangıçta önde (SPY 958,115 vs 898,12; RSP 787,43 vs 763,83; IWM 616,635 vs 501,505).
 
+### SPY alarmıyla RSP/IWM (risk21ao tekrarı, denetim/ortak_alarm_kontrol.py → sonuc/ortak_alarm.txt)
+UYARI: SONRADAN TANI. Fonlar SPY ile yüksek bağıntılı. 2016-25 dönemi en az 46 sorudan sonra yeniden kullanıldı. Bağımsız sınama değildir.
+Kurulum:
+- Kural yalnız ilk blok. Alarm SPY'nin RV bayrağından geliyor; işlem fonun kendi fiyatıyla, ertesi kapanışta.
+- Takvim hizası: 2015-25'te yalnız birinde olan gün 0. Fon fiyatının değişmediği günler: RSP'de 10, IWM'de 5; hiçbiri SPY'nin değişmediği günle çakışmıyor.
+- SPY alarmlı yarım günlerin fonun kendi alarmıyla örtüşen payı (medyan): RSP %69, IWM %64.
+Sonuçlar, 20 başlangıç medyanı (gerçekleşen ağırlık parantezde; üçüncü tarafla aynı):
+- 2016-25, RSP: SPY alarmlı 1844,175 $ / −21,91 (%93,58); kendi ilk 1563,255 / −33,39 (%92,79); al-tut 1591,49.
+  - Ağırlığı eşlenmiş: eş-yıllık 1466,865 / −36,60 (%93,89), eş-tut 1521,48.
+  - Hepsine üç ölçütte 20/20 önde; kendi RV'sine karşı düşüş 0/20.
+- 2016-25, IWM: SPY alarmlı 1723,91 / −31,12 (%93,56); kendi ilk 1290,675 / −33,93; al-tut 1375,64; eş-yıllık 1281,585 / −38,72 (%93,77).
+  - Aynı şekilde 20/20; kendi RV'sine karşı düşüş 0/20.
+- Üçüncü tarafın ölçütü (iki fonda kendi ilk blokuna karşı ≥15/20) 2016-25'te TUTUYOR: 20/20 ve 20/20.
+Alt dönemler, alt dönem farkı:
+- 2016-20: RSP 20/20 önde. IWM'de kendi ilke karşı son değer ve Sharpe 20/20, düşüş 0/20 (−26,41 vs −26,29).
+- 2021-25, RSP: SPY alarmlı 721,09 $; kendi ilk 763,83 $ ile 0/20; al-tut 787,43 $; eş-yıllık 756,96 $ ile 0/20.
+- 2021-25, IWM: SPY alarmlı 598,335 $; kendi ilke 20/20; al-tut 616,635 $; eş-yıllık 602,11 $ ile 1/20.
+- Bütün dönemdeki üstünlük 2016-20'den, yani 2020 çöküşünden geliyor. 2021-25'te SPY alarmı aynı ağırlıktaki pasif karışımı iki fonda da geçmiyor.
+- Yorum: ölçüt tuttu, ama dayandığı tek olay 2020. Görülmemiş veri yok ve aday sayısı 47. Bu yüzden kural önerilmez; yalnız yeni veriyle yeniden sınanabilir.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 46 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21an (39 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 46 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 47 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ao (40 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 47 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
