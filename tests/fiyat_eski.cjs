@@ -82,17 +82,22 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
       S=S||{built:'x',rows:[],macro:[],trades:{},takip:{},longterm:{members:[]}};const now=Date.now();
       S.close_date=new Date(now-24*3600e3).toISOString().slice(0,10);S.built=new Date(now-3600e3).toISOString().slice(0,16)+'Z';delete S.kapGun;delete S.kapBlt;
       for(const k in LIVE)delete LIVE[k];for(const k in QESKI)delete QESKI[k];ALL['XYZ']={close:100};
-      if(yol==='kayit'){LIVE['XYZ']={p:80,ts:now-yas*60e3,qf:1};pfEdit={};go('pfedit')}},[yol,yasDk]);
+      if(yol==='kayit'){if(yas==null)tick('XYZ',80,0,90,'q');else LIVE['XYZ']={p:80,ts:now-yas*60e3,qf:1};pfEdit={};go('pfedit')}},[yol,yasDk]);
     let o;
     if(yol==='kayit'){await pg.waitForTimeout(300);await pg.fill('#f_t','XYZ');await pg.fill('#f_entry','90');await pg.fill('#f_qty','1');
       await pg.evaluate(()=>document.getElementById('pfsave').click());await pg.waitForTimeout(500)}
-    o=await pg.evaluate(([yol,yas])=>{if(yol==='tick')qApply('XYZ',[80,90,Math.floor(Date.now()/1000)-yas*60]);
+    o=await pg.evaluate(([yol,yas])=>{if(yol==='tick')qApply('XYZ',[80,90,yas==null?0:Math.floor(Date.now()/1000)-yas*60]);if(yol==='ws')tick('XYZ',80,undefined);if(yol==='bin')tick('XYZ',80,0,undefined,'b');
       return {hit:!!(PFAL()[0]||{}).hit,bild:window.__bild.filter(x=>/85/.test(x)).length,fiyat:price('XYZ'),live:LIVE['XYZ']?LIVE['XYZ'].p:null,eski:!!QESKI['XYZ']}},[yol,yasDk]);
     ok(`${ad}: alarm ${beklen?'tetiklenir':'tetiklenmez'}`,o.hit===beklen&&(o.bild>0)===beklen,JSON.stringify(o));
-    if(!beklen)ok(`${ad}: geçerli fiyat kapanış 100`,o.fiyat===100&&(yol!=='tick'||(o.live==null&&o.eski)),JSON.stringify(o));
+    if(!beklen)ok(`${ad}: geçerli fiyat kapanış 100`,o.fiyat===100&&(yol==='kayit'||(o.live==null&&o.eski)),JSON.stringify(o));
     ok(`${ad}: sayfa hatası yok`,!errs.length,errs.join(' | '));await c.close()};
   await kapEski('Tick, kotasyon 48 saat eski, kapanış 100','tick',48*60,false);
   await kapEski('Tick, kotasyon 10 dk önce, kapanıştan yeni (karşı sınama)','tick',10,true);
   await kapEski('Kayıt, LIVE 48 saat eski 80, kapanış 100','kayit',48*60,false);
   await kapEski('Kayıt, LIVE 10 dk önce 80 (karşı sınama)','kayit',10,true);
+  // 8167591290: damgasız kotasyon seans kapalıyken kapanışın yerine geçmez (q dosyası v[2] yok, Finnhub WS d.t yok, damgasız kaynak) ve kayıtta da alarm vermez.
+  await kapEski('Tick, damgasız q kaydı 80, kapanış 100','tick',null,false);
+  await kapEski('Tick, damgasız WS fiyatı 80, kapanış 100','ws',null,false);
+  await kapEski('Tick, damgasız Binance fiyatı 80, kapanış 100','bin',null,false);
+  await kapEski('Kayıt, önce damgasız 80 geldi, kapanış 100','kayit',null,false);
   await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})();

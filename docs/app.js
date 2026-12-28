@@ -181,6 +181,8 @@ function tick(t,p,ts,pc,src){if(!p)return;const L0=LIVE[t];
   // Zaman damgaları milisaniye: Finnhub REST q.t×1000, Finnhub WS d.t, Binance E, kendi kaynak v[2]×1000. Damgasız gelen = alındığı an.
   const tsN=ts||Date.now();if(L0&&L0.ts&&tsN<L0.ts){L0.rx=Date.now();return}
   // bilinen son kapanıştan eski kotasyon (ör. IRDM v[2] dosyadan ~12 gün eski) LIVE'a yazılmaz; alarm/hedef/portföy kapanışla kalır, hisse sayfasında tarihli gösterilir (#19 8166162016)
+  // damgasız kotasyon (v[2] yok, Finnhub q.t/WS d.t yok, Binance E yok) seans kapalıyken yaşı bilinemez: LIVE'a yazılmaz, kapanış korunur, alarm/portföy ertelenir (#19 8167591290)
+  if(!ts&&mktPhase(t)!=='acik'){if(!QESKI[t])QESKI[t]={p,ts:0};if(detail&&detail.t===t)head();return}
   if(ts&&kapSonra(t,tsN)){if(!(QESKI[t]&&QESKI[t].ts>=tsN)){QESKI[t]={p,ts:tsN};if(detail&&detail.t===t)head()}return}
   // piyasa kapalıyken gelen daha yeni fiyat ana fiyatın (kapanış) yerine geçmez; ayrı 'seans dışı' fiyat olarak tutulur
   if(src!=='q'&&L0&&L0.qf&&mktPhase(t)!=='acik'&&tsN>L0.ts+60000){L0.rx=Date.now();if(L0.xts&&tsN<L0.xts)return;if(L0.xp!==p){L0.xp=p;L0.xts=ts||Date.now();xpDirty=true;if(detail&&detail.t===t)head()}return}
@@ -232,7 +234,7 @@ async function quotePoll(){if(document.hidden||!S)return;for(const f of QF){cons
 let BINW=null,BINM=null,BINT=0;
 function binLive(){if(BINW||typeof WebSocket==='undefined')return;try{BINW=new WebSocket('wss://stream.binance.com:9443/ws/!miniTicker@arr');
     BINW.onmessage=e=>{let a;try{a=JSON.parse(e.data)}catch(_){return}if(!Array.isArray(a))return;if(!BINM||BINM.n!==Object.keys(ALL).length){BINM={n:Object.keys(ALL).length,m:{}};Object.keys(ALL).forEach(t=>{if(/-USD$/.test(t))BINM.m[t.slice(0,-4).replace(/\d+$/,'')+'USDT']=t})}
-      a.forEach(x=>{const t=BINM.m[x.s];if(t)tick(t,+x.c,x.E||Date.now(),+x.o||undefined,'b')});BINT=Date.now();qBadge()};
+      a.forEach(x=>{const t=BINM.m[x.s];if(t)tick(t,+x.c,+x.E||0,+x.o||undefined,'b')});BINT=Date.now();qBadge()};
     BINW.onclose=()=>{BINW=null;setTimeout(()=>{if(!document.hidden)binLive()},5000)};BINW.onerror=()=>{try{BINW.close()}catch(e){}}}catch(e){BINW=null}}
 async function quoteOne(t){try{if(!Q2||Date.now()-Q2T>180000){const r=await fetch(QURL+'q2.json?'+Math.floor(Date.now()/180000),{cache:'no-store'});if(!r.ok)return;Q2=(await r.json()).q||{};Q2T=Date.now()}if(Q2[t])qApply(t,Q2[t])}catch(e){}}
 setInterval(quotePoll,60000);setTimeout(quotePoll,2500);
