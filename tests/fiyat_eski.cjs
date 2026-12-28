@@ -48,15 +48,15 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
     ok(`${ad}: sayfa hatası yok`,!errs.length,errs.join(' | '));await c.close()};
   await acilis('Açılış, seans açık',true);
   await acilis('Açılış, seans kapalı',false);
-  // 8163107610: pozisyon kaydı (pfsave) seans açıkken maliyetle alarm tetiklememeli; taze fiyat gelince tetiklemeli; seans kapalıyken eski kural.
-  const kayit=async(ad,acik)=>{
+  // 8163107610 + 8164649440: pozisyon kaydında maliyet hiçbir zaman fiyat sayılmaz. Seans açık: taze LIVE beklenir. Seans kapalı: LIVE, yoksa kapanış; ikisi de yoksa ertelenir.
+  const kayit=async(ad,acik,kapanis=null,beklen=false)=>{
     const c=await b.newContext({serviceWorkers:'block',viewport:{width:390,height:844}}),pg=await c.newPage(),errs=[];pg.on('pageerror',e=>errs.push(e.message));
     await pg.route(u=>u.hostname!=='localhost',r=>r.abort());
     await pg.addInitScript(()=>{localStorage.setItem('mkt','"abd"');localStorage.setItem('mod','"uzman"');localStorage.setItem('notif','true');
       localStorage.setItem('pfal',JSON.stringify([{id:'a1',t:'XYZ',p:85,yon:'alt'}]))});
     await pg.goto(`http://localhost:${PORT}/index.html`);await pg.waitForTimeout(1200);
-    await pg.evaluate(ac=>{const g=document.getElementById('gate');if(g)g.hidden=true;window.__bild=[];notify=(a,m)=>window.__bild.push(a+' '+m);mktPhase=()=>ac?'acik':'kapali';
-      for(const k in LIVE)delete LIVE[k];if(ALL['XYZ'])delete ALL['XYZ'];S=S||{built:'x',rows:[],macro:[],trades:{},takip:{},longterm:{members:[]}};pfEdit={};go('pfedit')},acik);
+    await pg.evaluate(([ac,kap])=>{const g=document.getElementById('gate');if(g)g.hidden=true;window.__bild=[];notify=(a,m)=>window.__bild.push(a+' '+m);mktPhase=()=>ac?'acik':'kapali';
+      for(const k in LIVE)delete LIVE[k];if(ALL['XYZ'])delete ALL['XYZ'];if(kap!=null)ALL['XYZ']={close:kap};S=S||{built:'x',rows:[],macro:[],trades:{},takip:{},longterm:{members:[]}};pfEdit={};go('pfedit')},[acik,kapanis]);
     await pg.waitForTimeout(300);
     await pg.fill('#f_t','XYZ');await pg.fill('#f_entry','80');await pg.fill('#f_qty','1');
     await pg.evaluate(()=>document.getElementById('pfsave').click());await pg.waitForTimeout(500);
@@ -65,8 +65,10 @@ const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[
     ok(`${ad}: pozisyon kaydedildi`,o.once.kayit,JSON.stringify(o));
     if(acik){ok(`${ad}: kayıtta maliyet 80 alarmı tetiklemez`,!o.once.hit&&!o.once.bild,JSON.stringify(o));
       ok(`${ad}: taze fiyat gelince değerlendirilir ve tetikler`,o.sonra.hit&&o.sonra.bild>0,JSON.stringify(o))}
-    else ok(`${ad}: seans kapalıyken kayıtta eski kural (maliyetle değerlendirilir)`,o.once.hit&&o.once.bild>0,JSON.stringify(o));
+    else ok(`${ad}: maliyet 80 fiyat sayılmaz; alarm ${beklen?'kapanışla tetiklenir':'tetiklenmez'}`,o.once.hit===beklen&&(o.once.bild>0)===beklen,JSON.stringify(o));
     ok(`${ad}: sayfa hatası yok`,!errs.length,errs.join(' | '));await c.close()};
   await kayit('Kayıt, seans açık',true);
-  await kayit('Kayıt, seans kapalı',false);
+  await kayit('Kayıt, seans kapalı, kapanış 100',false,100,false);
+  await kayit('Kayıt, seans kapalı, kapanış yok (ertelenir)',false,null,false);
+  await kayit('Kayıt, seans kapalı, kapanış 80 (karşı sınama)',false,80,true);
   await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})();
