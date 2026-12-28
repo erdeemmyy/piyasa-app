@@ -34,6 +34,7 @@ KURUS = Decimal('0.01')
 KURAL = {'canli': dict(n=10, tk=1.0, ad='2 haftalık canlı (10 gün, hedef ×1), açılış girişli'),
          'aday': dict(n=20, tk=2.0, ad='2 haftalık · 20 gün, hedef ×2 (ileri sınama)')}
 NW_GECIKME = 20
+T2_KAPANIS = os.environ.get('ILERI_T2_ESKI') != '1'   # True: ileriye bakışsız (2. hedef günü kapanış EMA20 altındaysa kapanıştan sat)
 
 
 def para(x):
@@ -165,10 +166,12 @@ def yol(s, dd, n, tk):
         if not iz and hh >= t2:
             if h1 is None:
                 h1 = (str(ix[i].date()), t1)
+            # Karar günün kapanışına bakıyor; kapanış gün içinde bilinmediği için satış T2'den değil
+            # kapanıştan sayılır (eski hâli t2'den satıyordu = ileriye bakış; ChatGPT #28, 28 Ara 2026).
             if c > E20[i]:
                 iz = True; st = max(st, t1); son = max(son, i + 1 + n)
             else:
-                return f(t2, i, 'gun')
+                return f(c if T2_KAPANIS else t2, i, 'kapanis_t2' if T2_KAPANIS else 'gun')
         elif h1 is None and hh >= t1:
             h1 = (str(ix[i].date()), t1)
         if iz:

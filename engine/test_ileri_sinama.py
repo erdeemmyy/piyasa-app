@@ -43,6 +43,27 @@ class Yol(unittest.TestCase):
         self.assertEqual(yc['h1_f'], 110.0)
         self.assertIsNone(ya['h1_f'])
 
+    def test_t2_kapanis_ileriye_bakissiz(self):
+        # 2. hedefe gün içinde dokunur (yüksek 121), kapanış EMA20 altında (zirveden sert düşüş):
+        # karar kapanışta verildiği için satış 120'den değil kapanıştan sayılmalı (ChatGPT #28).
+        kap = [100] * 30 + [100, 101, 85]
+        yuk = [100] * 30 + [100, 101, 121]
+        dd = seri(kap, yuksek=yuk, dusuk=[min(k, 99.5) for k in kap], bas='2026-11-05')
+        s = dict(SINYAL, gun=str(dd.index[29].date()), stop='80')
+        self.assertLess(dd.Close.iloc[-1], dd.EMA20.iloc[-1])
+        y = I.yol(s, dd, 10, 1.0)
+        self.assertEqual(y['x'], 85.0)
+        self.assertNotEqual(y['x'], 120.0)
+        self.assertEqual(y['h1_f'], 110.0)
+
+    def test_t2_kapanis_ustunde_izler(self):
+        # 2. hedef günü kapanış EMA20 üstündeyse satılmaz, izleyen stopa geçer (kural aynı)
+        kap = [100] * 30 + [100, 121, 122]
+        dd = seri(kap, yuksek=[100] * 30 + [100, 121, 123], bas='2026-11-05')
+        s = dict(SINYAL, gun=str(dd.index[29].date()))
+        y = I.yol(s, dd, 10, 1.0)
+        self.assertTrue(y['acik'])
+
     def test_giris_yok_birinci_hedef_ustunde(self):
         dd = seri([100, 111], acilis=[100, 111])
         self.assertTrue(I.yol(SINYAL, dd, 10, 1.0).get('giris_yok'))
