@@ -1,0 +1,12 @@
+20 başlangıç medyanı: brüt son $ / net son $ / ort. brüt ağırlık % / ort. hedef % / toplam / yıl içi / yıllar arası (puan/yıl)
+   vix      1536.450 /  1292.155 /  80.323 /  80.490 /  -0.8764 /  -1.6892 /  +0.8185
+   rv       1991.250 /  1862.370 /  86.210 /  86.414 /  +0.8159 /  -0.3545 /  +1.1693
+   rv@vix   1835.280 /  1714.975 /  80.765 /  80.490 /  +0.7429 /  -0.3812 /  +1.1230
+
+rv − vix: yıl içi fark medyan +1.4623 puan; en etkili yıl çıkınca medyan +1.0230 (aralık +0.8484 … +1.0230); artı yıl 7/10
+   yıl katkıları (Σ, %, medyan) 2016-25: +5.345, +1.828, +4.389, +0.572, +2.980, +0.831, +2.227, +0.000, -1.371, -2.274
+   brüt fark medyan +455.735 $, net fark +567.990 $, kaçınılan masraf +113.820 $; ölçüt (yıl çıkınca > 0 VE brüt > 0 VE net > 0): 20/20
+
+rv@vix − vix: yıl içi fark medyan +1.4356 puan; en etkili yıl çıkınca medyan +0.9811 (aralık +0.8571 … +0.9840); artı yıl 7/10
+   yıl katkıları (Σ, %, medyan) 2016-25: +5.454, +1.811, +4.106, +0.710, +2.684, +0.783, +2.231, -0.053, -1.271, -2.190
+   brüt fark medyan +301.045 $, net fark +420.490 $, kaçınılan masraf +122.830 $; ölçüt (yıl çıkınca > 0 VE brüt > 0 VE net > 0): 20/20
