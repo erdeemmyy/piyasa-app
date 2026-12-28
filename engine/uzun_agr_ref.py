@@ -1,7 +1,7 @@
 """AGRESIF tahminlerinin referans fiyatı: tahminin yazıldığı gün (git blame) ve o günün Yahoo kapanışı.
 Beklenen kat bu fiyata göredir; fiyat yükselince bugünden beklenen kat düşer (uzun_secim.agresif bek_bugun). Tahmin yenilenince bu satır da yenilenir."""
 AGR_REF = {
-    'AGLT': ('2026-12-16', 10.28),
+    'AGLT': ('2026-12-24', 17.86),
     'AMKR': ('2026-12-16', 30.98),
     'ANGX': ('2026-12-23', 5.37),
     'APLD': ('2026-12-16', 11.0),

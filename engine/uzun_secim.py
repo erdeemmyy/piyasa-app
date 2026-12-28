@@ -71,7 +71,7 @@ def tema_evreni():
 #   t: (kritik iş, başarı olasılığı, başarıda 3-5 yılda fiyat katı, başarısızlıkta fiyat katı)
 # Beklenen kat = p × başarı katı + (1 − p) × başarısızlık katı. Sınanmış değil, tahmindir; araştırma tezi değişince güncellenmeli.
 TAHMIN = {
- 'RKLB': ('Neutron roketinin uçması ve orta sınıf fırlatma pazarına girmesi', 0.70, 3.0, 0.5),
+ 'RKLB': ('Neutron roketinin uçması ve orta sınıf fırlatma pazarına girmesi (ilk uçuş 2027\'ye kaldı: yakıt tankı kubbesinde boşluklar bulundu, testler 2027 ilk çeyrekte bitince tarih verilecek)', 0.65, 3.0, 0.5),
  'ASTS': ('uydudan doğrudan telefona ağın kurulup operatör gelirine dönmesi', 0.50, 4.0, 0.25),
  'RVMD': ('RAS ilacının birinci basamak pankreas ve akciğer kanserine genişlemesi', 0.60, 3.0, 0.7),
  'OUST': ('robot ve otomasyonda sensör standardı olup kâra geçmesi', 0.45, 4.0, 0.3),
@@ -133,7 +133,7 @@ AGRESIF = {
  'AXSM': ('biyotek', 'Axsome: depresyon, Alzheimer ajitasyonu ve uyku bozuklukları için beyin ilaçları.', 'Alzheimer ajitasyonu onayı ve yeni ilaçların satışının hızlanması', 0.55, 2.8, 0.45),
  'SRPT': ('biyotek', 'Sarepta: kas distrofisi (DMD) için gen tedavisi ve RNA ilaçları; güvenlik sorunlarından sonra çok düştü.', 'gen tedavisinde güvenlik sorununun aşılıp satışların toparlanması', 0.35, 3.5, 0.4),
  'AUR': ('robot', 'Aurora Innovation: sürücüsüz kamyon yazılımı ve donanımı; Teksas\'ta ticari sürücüsüz taşımacılık.', 'sürücüsüz kamyon ağının ölçeklenip gelire dönmesi', 0.40, 4.0, 0.25),
- 'AGLT': ('robot', 'Agility Robotics: depo ve fabrikalar için insansı robot Digit; Kasım 2026\'da Nasdaq\'ta işlem görmeye başladı (SPAC).', 'Digit 5 siparişlerinin (300 M$+, 1.000 robot) teslimata ve gelire dönmesi; siparişlerin bir kısmı ilişkili taraftan', 0.30, 5.0, 0.2),
+ 'AGLT': ('robot', "Agility Robotics: depo ve fabrikalar için insansı robot Digit; Kasım 2026'da Nasdaq'ta işlem görmeye başladı (SPAC).", "Digit 5'in 2027 sonunda genel satışa çıkıp 300 M$+ siparişin (1.000 robot, üç yıllık kiralama) gelire dönmesi; sipariş tek müşteriden, ürün ve teslim şartlarına bağlı, alıcıya robotlar devreye girdikçe hisse alma hakkı veriliyor. Gelir çok küçük: 2025'te 1,8 M$ (1,1 M$'ı ilişkili taraf), 2026 ilk yarıda 0,17 M$; aynı yarıda işletme nakdi −86,2 M$. GXO'da iki yeni tesis ve AGCO denemesi 2027'de başlıyor. Kasım'daki birleşmeyle brüt 465 M$ sermaye geldi. Risk: hisse 1 ayda 3,3 katına çıktı (RSI 80), piyasa değeri ~4,3 milyar $; ortak DCVC Aralık'ta ~10 M$ sattı, içeriden alım yok", 0.3, 2.9, 0.12),
  'CGNX': ('robot', 'Cognex: fabrika ve depolarda makine görüşü (endüstriyel kamera ve yapay zekâ yazılımı).', 'yapay zekâ ajanlı robot filolarında görme sistemi tedarikçisi olması', 0.55, 2.5, 0.6),
  'SERV': ('robot', 'Serve Robotics: kaldırımda çalışan otonom teslimat robotları (Uber Eats ortaklığı).', 'robot filosunun binlerce araca ölçeklenip gelire dönmesi', 0.35, 5.0, 0.2),
  'HSAI': ('robot', 'Hesai: robotlar ve otomobiller için lidar sensörleri; dünyanın en büyük lidar üreticilerinden.', 'robotik lidar satışlarının otomotivi geçmesi ve kârın büyümesi', 0.50, 3.0, 0.45),
@@ -193,7 +193,7 @@ AGRESIF_EN = {   # t: (what it does, key milestone)
  'PRCT': ('PROCEPT BioRobotics: water-jet surgical robot for enlarged prostate (Aquablation).', 'the robot becoming standard care in urology and turning profitable'),
  'NOVT': ('Novanta: precision motion, laser and imaging components for robots and medical devices.', 'growth accelerating with humanoid and surgical robot demand'),
  'AUR': ('Aurora Innovation: self-driving truck software and hardware; commercial driverless freight in Texas.', 'the driverless truck network scaling into revenue'),
- 'AGLT': ('Agility Robotics: Digit humanoid robot for warehouses and factories; began trading on Nasdaq in November 2026 (SPAC).', 'Digit 5 orders ($300M+, 1,000 robots) turning into deliveries and revenue; part of the orders are from a related party'),
+ 'AGLT': ('Agility Robotics: Digit humanoid robot for warehouses and factories; began trading on Nasdaq in November 2026 (SPAC).', 'Digit 5 reaching general availability by end-2027 and the $300M+ order (1,000 robots, three-year rental) turning into revenue; the order is from one customer, depends on product and delivery milestones, and the buyer earns warrants as robots are deployed. Revenue is tiny: $1.8M in 2025 ($1.1M from related parties), $0.17M in the first half of 2026, with operating cash flow of −$86.2M in that half. Two new GXO sites and an AGCO pilot start in 2027. The November merger brought $465M gross capital. Risk: the stock is up 3.3x in 1 month (RSI 80), market cap ~$4.3B; holder DCVC sold ~$10M in December, no insider buying'),
  'CGNX': ('Cognex: machine vision for factories and warehouses (industrial cameras and AI software).', 'becoming the vision supplier for AI-agent-run robot fleets'),
  'SERV': ('Serve Robotics: autonomous sidewalk delivery robots (Uber Eats partnership).', 'its robot fleet scaling to thousands of units and turning into revenue'),
  'HSAI': ('Hesai: lidar sensors for robots and cars; one of the largest lidar makers in the world.', 'robotics lidar sales overtaking automotive and profit growing'),
@@ -235,7 +235,7 @@ AGRESIF_EN = {   # t: (what it does, key milestone)
  'HHH': ('Howard Hughes Holdings: controlled by Bill Ackman; master-planned land, becoming a "mini Berkshire" via an insurance acquisition.', 'Ackman\'s holding-company model creating value; a top officer bought $1.6M, volume 1.8x'),
 }
 TAHMIN_EN = {
- 'RKLB': 'the Neutron rocket flying and entering the medium-lift launch market', 'ASTS': 'its direct-to-phone satellite network being built and turning into carrier revenue',
+ 'RKLB': 'the Neutron rocket flying and entering the medium-lift launch market (first flight slipped to 2027: voids found in a propellant tank dome, a date will be set once tests finish in Q1 2027)', 'ASTS': 'its direct-to-phone satellite network being built and turning into carrier revenue',
  'RVMD': 'its RAS drug expanding into first-line pancreatic and lung cancer', 'OUST': 'becoming the standard sensor in robotics and automation and turning profitable',
  'LEU': 'scaling as the only US producer of next-gen reactor fuel (HALEU)', 'MDGL': 'the cirrhosis trial succeeding and the patient pool growing',
  'NTRA': 'blood-based cancer monitoring becoming standard and reimbursement rising', 'NTLA': 'in-body gene editing getting approved and succeeding commercially',
