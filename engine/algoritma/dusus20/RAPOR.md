@@ -346,8 +346,15 @@ SONRADAN TANI: işlemler aynı, yalnız ölçüm yılının sınırı kayıyor. 
 - RV − VIX en etkili blok çıkınca: her ayda ve her seans kaydırmasında 20/20 artı; medyan ay bölmesinde +1,023 … +1,535, seans bölmesinde +1,027 … +1,464.
 - Sonuç: RV'nin kendi yıl içi katkısının işareti ölçüm takvimine bağlı, küçük ve sıfıra yakın; RV'nin VIX'ten iyi zamanlaması ise bölmeye duyarlı değil. Bu, RV'yi canlı kural yapmaz (al-tut'u geçmiyor, çoklu deneme).
 
+### Yavaş RV kuralı: 63 seansta bir geçmiş hedef ortalamasına dengele (risk21ai tekrarı, denetim/yavas_kural_kontrol.py → sonuc/yavas_kural.txt)
+Kural: ilk alarm hedefleri (1 / 0,5) 2013'ten kesintisiz (sıcak) hesaplanır; Zj gün 0, 63, 126 … kapanışında hedef = önceki 252 seansın ortalaması (karar günü hariç), emir ertesi kapanışta; aynı hedefte de dengelenir, brüt ≤ ücret ise atlanır. Üçüncü taraf betiği ve bizim kod aynı sayıları verdi; yavaş defter hesap500 sabit ve yuvarlamalarıyla yazılmış ayrı döngüyle 20/20 aynı son bakiye ve emir sayısı.
+- Medyan: yavaş 1.579,56 $ / −%31,45 / Sharpe0 0,826 / ort. ağırlık %86,07 / 38 emir; RV 1.862,37 / −%19,39 / 1,090 / %86,21 / 33; sıcak RV 1.851,35 / −%19,39; al-tut 2.101,29 / −%33,72.
+- Yavaş − RV: üç ölçütte 0/20; net −273,57 $, masrafsız −284,30 $ (sıcak RV'ye karşı da 0/20).
+- Hiza duyarlılığı: ortalama karar gününü de içerirse 1.579,41 / −%31,52; sonuç aynı.
+- Sonuç: GEÇMEDİ. Aynı ortalama ağırlığı yavaşça taşımak RV'nin düşüş korumasını tamamen siliyor; RV'nin etkisi ortalama düzeyden değil zamanlamadan (bkz. risk21aa: 2020 bloğu).
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 40 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ah (33 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 40 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 41 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ai (34 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 41 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
