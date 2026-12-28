@@ -62,3 +62,32 @@ def test_ertesi_acilis():
     assert o.yol(O, H, L, C, E, 0, 90., 1, 2, 0., True)[2:] == (2, 102., 0, False) and o.yol(O[:3], H[:3], L[:3], C[:3], E[:3], 0, 90., 1, 99, 0., True)[2:] == (2, 98., 2, True)
     g = pd.bdate_range('2021-01-04', periods=5); D = {'A': pd.DataFrame(dict(Open=O, Close=C), g)}; T = pd.DataFrame([dict(t='A', cikis_t=g[2], cikis_f=98., cikis_an='kapanis', acik=False), dict(t='A', cikis_t=g[4], cikis_f=95., cikis_an='kapanis', acik=True), dict(t='A', cikis_t=g[1], cikis_f=90., cikis_an='gun', acik=False)])
     r = o.ertesi_acilis(T, D); assert list(r.cikis_t) == [g[3], g[4], g[1]] and list(r.cikis_f) == [97., 95., 90.] and list(r.cikis_an) == ['acilis', 'kapanis', 'gun']
+
+
+def _t2(karar, c, h1sat=True, ertesi=103.):
+    import t2_karar as K
+    g = pd.bdate_range('2021-01-04', periods=4); d = pd.DataFrame(dict(Open=[100., 100, ertesi, 103], High=[100., 111, 104, 104], Low=[100., 98, 102, 102], Close=[100., c, 103, 103], EMA20=100., ATR=2.), g)
+    k = dict(ref=100., stop=95., t1=105., t2=110., gun=g[0]); return K, k, d, K.yol(k, d, 10, 1.0, h1sat, True, karar)
+
+
+def test_t2_kapanisi_bilmez():
+    # 100/111/98, stop 95, hedefler 105/110: gün içinde olan biten kapanışa (99 / 101) bağlı olamaz
+    ici = lambda r, g: (r[2:4], r[4:7] if r[6] == 'gun' else None)   # yarı satış ve o günkü gün içi çıkış
+    for h in (True, False):
+        for karar in ('sat', 'kapanis'):
+            a, b = (_t2(karar, c, h) for c in (99., 101.)); assert ici(a[3], 0) == ici(b[3], 0), (karar, h)
+        assert _t2('sat', 99., h)[3] == _t2('sat', 101., h)[3] and _t2('sat', 99., h)[3][5:7] == (110., 'gun')
+        r = _t2('kapanis', 99., h)[3]; assert r[5:7] == (99., 'kapanis')   # EMA20 altı: kapanışta; CIKIS=ertesi bunu ertesi açılışa taşır
+        a, b = (_t2('eski', c, h)[3] for c in (99., 101.)); assert ici(a, 0) != ici(b, 0)   # eski kural kapanışı biliyordu
+    K, k, d, r = _t2('kapanis', 99.); T = pd.DataFrame([dict(t='A', cikis_t=r[4], cikis_f=r[5], cikis_an=r[6], acik=r[7])]); x = o.ertesi_acilis(T, {'A': d}).iloc[0]; assert (x.cikis_f, x.cikis_an, x.cikis_t) == (103., 'acilis', d.index[2])
+
+
+def test_t2_kopya_ayni():
+    # 'eski' ayarındaki kopya Motor ABD'nin yol()'u ile birebir aynı
+    import t2_karar as K
+    r = np.random.default_rng(5); say = 0
+    for _ in range(400):
+        c = 100 * np.exp(np.cumsum(r.normal(0, .02, 90))); op = c * (1 + r.normal(0, .005, 90)); d = pd.DataFrame(dict(Open=op, High=np.maximum(op, c) * (1 + abs(r.normal(0, .01, 90))), Low=np.minimum(op, c) * (1 - abs(r.normal(0, .01, 90))), Close=c), pd.bdate_range('2021-01-04', periods=90)); d['EMA20'] = o.ema(d.Close, 20); d['ATR'] = o.atr(d)
+        k = dict(ref=c[30], stop=c[30] * .95, t1=c[30] * 1.04, t2=c[30] * 1.08, gun=d.index[30])
+        for a in ((10, 1.0, True, True), (60, 1.5, False, True), (10, 1.0, True, False)): x = K.ESKI(k, d, *a); assert K.yol(k, d, *a, karar='eski') == x; say += x is not None
+    assert say > 800

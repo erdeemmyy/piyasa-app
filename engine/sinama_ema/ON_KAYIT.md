@@ -70,3 +70,6 @@ Fon verisinde (yalnız kapanış) tepe = dün ve bugünkü kapanışın büyüğ
 **Ödünç düzeltmesi:** giriş günü 1 takvim günü, taşınan pozisyonda önceki işlem gününden bu yana geçen gün. R hesabıyla aynı toplam.
 **Ertesi açılış çıkışı (`CIKIS=ertesi`):** kapanıştan üretilen her çıkış (EMA, süre dolması, canlı kuralın süre ve izleme çıkışları, F3) ertesi günün açılışında. Stop ve hedef emirleri aynı. Ertesi günü olmayan işlem son kapanışla açık sayılır.
 Nakit de bir gün geç gelir. F4 yalnız gerçek stop çıkışlarını sayar.
+
+## Ek 3 (28 Aralık, denetimden sonra; ana sonuçlar biliniyordu)
+**2. hedef kararı (`T2KARAR`):** `sat` = hedefe değince her zaman hedeften sat. `kapanis` = gün kapanışında EMA20 üstündeyse iz sür, değilse o kapanışta (`CIKIS=ertesi` ile ertesi açılışta) sat. İkisi de ölçülür; eski kod kapanışı gün içinde biliyordu.

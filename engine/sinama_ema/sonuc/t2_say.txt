@@ -1,0 +1,6 @@
+u0 2h işlem 58744, 2. hedefe değen 2321 (%4.0), kapanışı EMA20 altında olan 0 (%0.00 işlem), bunlarda kapanış hedefin ortalama %-0.0 altında
+u0 2a işlem 58823, 2. hedefe değen 7725 (%13.1), kapanışı EMA20 altında olan 6 (%0.01 işlem), bunlarda kapanış hedefin ortalama %9.7 altında
+u2 2h işlem 39316, 2. hedefe değen 893 (%2.3), kapanışı EMA20 altında olan 2 (%0.01 işlem), bunlarda kapanış hedefin ortalama %5.1 altında
+u2 2a işlem 39344, 2. hedefe değen 4046 (%10.3), kapanışı EMA20 altında olan 5 (%0.01 işlem), bunlarda kapanış hedefin ortalama %7.8 altında
+u3b 2h işlem 18487, 2. hedefe değen 580 (%3.1), kapanışı EMA20 altında olan 0 (%0.00 işlem), bunlarda kapanış hedefin ortalama %-0.0 altında
+u3b 2a işlem 18520, 2. hedefe değen 1655 (%8.9), kapanışı EMA20 altında olan 1 (%0.01 işlem), bunlarda kapanış hedefin ortalama %14.2 altında

@@ -128,10 +128,37 @@ ChatGPT iki nokta buldu, ikisi de doğruydu.
 
 - ETF'te açığa satış −0,26R → −0,28R, 3x ETF'te −0,29R → −0,30R, ters ETF'te −0,47R → −0,46R. Gevşek tanımda da hepsi zararda.
 - **Kararlar değişmiyor.** EMA9 dönüşü biraz iyileşiyor ama maliyet iki katına çıkınca üç grupta da zararda ve SPY'nin çok altında kalıyor. EMA9 eklerinin hiçbiri bizim listede ve S&P'de 1,64 eşiğini geçmiyor.
-- **Sektör süzgeci S&P'de güçleniyor** (t 2,8), bizim listede güçlenmiyor (t 0,4). Ön kayıttaki şart iki grupta da geçmesiydi, 45 günlük dönemlerin artıda olanı da en çok %59; yine izleme adayı. 1996-2009'daki 2,2 puanlık zarar bu çıkışla sıfıra iniyor, yani o itiraz sağlam değilmiş.
+- **Sektör süzgeci S&P'de güçleniyor** (t 2,8), bizim listede güçlenmiyor (t 0,4). Ön kayıttaki şart iki grupta da geçmesiydi, 45 günlük dönemlerin artıda olanı da en çok %59; yine izleme adayı (6. bölüm: S&P'deki bu güçlenme de sağlam değil). 1996-2009'daki 2,2 puanlık zarar bu çıkışla sıfıra iniyor, yani o itiraz sağlam değilmiş.
 - 2 aylık canlı listenin bizim hisselerdeki en kötü düşüşü −%44'ten −%61'e çıkıyor. Tek bir tarama başlangıcından geliyor (diğer ikisi −%36 ve −%46): çıkış parası bir gün geç geldiği için başka hisseler alınıyor. Bu düşüş rakamlarının ne kadar şansa bağlı olduğunu gösteriyor.
 
 Tablolar: `sonuc/*_ertesi.*`, yan yana döküm `sonuc/kapanis_ertesi.txt`, düzeltme öncesi/sonrası `sonuc/odunc_once_sonra.txt`.
+
+## 6. İkinci hedefte geleceğe bakma (28 Aralık, issue #28)
+ChatGPT üçüncü bir hata buldu, doğruydu. Canlı kuralın sınama kodu, 2. hedefe değildiğinde "hedeften sat" ya da "iz sür" kararını o günün henüz bilinmeyen kapanışına bakarak veriyordu. İki uygulanabilir hal ölçüldü: **(a)** 2. hedefte her zaman sat, **(b)** kapanışı bekle; EMA20 üstündeyse iz sür, altındaysa kapanışta (ya da ertesi açılışta) sat.
+
+**Hata neredeyse hiç devreye girmiyor.** 2010-2026'da canlı havuzdaki bütün adaylarda, iki liste ve üç grup toplam yaklaşık 233 bin işlem yolundan yalnız 14'ünde 2. hedef günü kapanış EMA20 altında kaldı (`sonuc/t2_say.txt`). Kırılımla alınan hisse 2. hedefe değdiğinde neredeyse hep ortalamanın üstünde.
+
+Canlı kural, yıllık getiri, ertesi açılışta çıkış (parantezde aynı kapanışta çıkış):
+
+| | Bizim liste | S&P | Kullanılmamış |
+|---|---|---|---|
+| 2 aylık, eski kod | 16,4 (16,5) | 5,4 (6,8) | 2,2 (2,6) |
+| 2 aylık, (a) hep sat | 16,6 (17,3) | 6,1 (8,4) | 3,1 (2,0) |
+| 2 aylık, (b) kapanışta karar | 16,3 (16,5) | 5,4 (6,8) | 2,2 (2,6) |
+| 2 haftalık, eski kod | 7,5 (6,9) | 2,2 (2,1) | −5,7 (−5,9) |
+| 2 haftalık, (a) hep sat | 7,2 (6,5) | 2,3 (1,9) | −5,6 (−5,9) |
+| 2 haftalık, (b) kapanışta karar | 7,5 (6,9) | 2,2 (2,1) | −5,7 (−5,9) |
+
+- (b) eski sonucu veriyor: hatanın etkisi 0,1 puan. Bizim listenin 2 aylığındaki −%61'lik düşüş (b)'de de var, (a)'da −%43.
+- (a) başka bir çıkış kuralıdır, hata düzeltmesi değil. Farkı karışık yönlü; ondan ders çıkarmıyorum.
+- **EMA kararları aynı.** EMA9 eklerinin hiçbiri iki halde de bizim listede ya da S&P'de 1,64 eşiğini geçmiyor. %70 şartını yine kimse geçmiyor (canlı kuralda en iyi %63).
+- **Sektör süzgecinin S&P'deki t 2,8'i kırılgan:** (b)'de 2,8 kalıyor ama (a)'da 1,2'ye, aynı kapanışta çıkışla −0,3'e iniyor. İzleme kararını desteklemeye yetiyor, kural yapmaya yetmiyor.
+- Bu hata yalnız canlı kuralla birlikte ölçülen tabloları ilgilendiriyor. Tek başına EMA9 ve açığa satış ayrı kod kullanıyor.
+
+Kod: `t2_karar.py` (Motor ABD'nin dosyasına dokunmadan sarmalar). Dökümler: `sonuc/t2_eski_*.txt`.
+
+## 7. Sektör süzgeci izlemede
+erdem 28 Aralık'ta izlemeyi onayladı. Kural ve ekran değişmedi. Ölçütler `izle_sektor.py` başında, sonuç görülmeden yazıldı; defter `izle_sektor.json`, ayda bir güncellenir.
 
 ## Hesap
 Para hesabı Decimal (28 hane, yarımda çifte yuvarlama), canlı ölçüm motoruyla eşitliği testle doğrulandı. Birlikte ölçülen sayıların hepsi SPY kapısı, likidite şartı ve hacim sırası açıkken alındı.

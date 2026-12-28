@@ -6,6 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 import multiprocessing as mp
 from sektor_sinama import sic_etf
 import havuz_ema as HE
+import t2_karar as TK
 from ema9_donus import donus
 from wl_list import WL, KEYPF
 YOL = os.path.join(oe._cwd, os.path.basename(__file__)); u = sys.argv[1]; BAS = '2009-12-31' if u == 'u3b' or '--eski' not in sys.argv else '1995-12-29'
@@ -127,6 +128,6 @@ if __name__ == '__main__':
                 x = [oe.ist(Z[ad, L, f, '0.002'][0], a, z) for f in range(3)]; x2 = [oe.ist(Z[ad, L, f, '0.004'][0], a, z)[0] for f in range(3)]; fk = (ay(ad, L) - ay('taban', L)).loc[a:z]; dg = '2a' if L == '2h' else '2h'
                 out.append(dict(L=L, ad=ad, donem=p, **{f'f{f}': x[f][0] for f in range(3)}, ort=np.mean([v[0] for v in x]), dd=min(v[1] for v in x), t=oe.nwt(fk) if ad != 'taban' else np.nan, ort_2x=np.mean(x2), art45=np.mean([oe.art45(Z[ad, L, f, '0.004'][0], a, z) for f in range(3)]),
                                 kor_diger=ay(ad, L).loc[a:z].corr(ay('taban', dg).loc[a:z]), kor_ayni=ay(ad, L).loc[a:z].corr(ay('taban', L).loc[a:z]), n=np.mean([((W[ad, L, f].gun >= a) & (W[ad, L, f].gun <= z)).sum() for f in range(3)])))
-    R = pd.DataFrame(out); R.insert(0, 'evren', u); R.round(3).to_csv(f"{os.path.dirname(YOL)}/sonuc/canli_{u}{'_eski' if '--eski' in sys.argv else ''}{oe.EKAD}.csv", index=False); pd.to_pickle({k: v[0] for k, v in Z.items()}, f"{o.VER}/z_{u}{'_eski' if '--eski' in sys.argv else ''}{oe.EKAD}.pkl")
+    R = pd.DataFrame(out); R.insert(0, 'evren', u); R.round(3).to_csv(f"{os.path.dirname(YOL)}/sonuc/canli_{u}{'_eski' if '--eski' in sys.argv else ''}{oe.EKAD}{TK.EK}.csv", index=False); pd.to_pickle({k: v[0] for k, v in Z.items()}, f"{o.VER}/z_{u}{'_eski' if '--eski' in sys.argv else ''}{oe.EKAD}{TK.EK}.pkl")
     pd.set_option('display.width', 250); print({p: tuple(round(float(v), 1) for v in oe.ist(s, *z)) for p, z in PEN.items()}, 'SPY')
     for p in PEN: print(p); print(R[R.donem == p].drop(columns=['evren', 'donem']).round(2).to_string(index=False))
