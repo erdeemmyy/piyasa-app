@@ -1,0 +1,33 @@
+name: kaynak-test
+on:
+  push:
+    branches: [kol/koordinator]
+    paths: ['.github/workflows/kaynak-test.yml']
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: git apply .github/kt/f19.patch && pip install -q -r engine/requirements.txt pytest
+      - run: python -m pytest -q engine/test_fiyat.py
+      - name: gercek veri, iki tur (basarisizsa is kirmizi)
+        run: |
+          cd engine
+          for tur in 1 2; do
+            FIYAT_ONCEKI=/tmp/onceki.json FIYAT_SURE=120 timeout 600 python fiyat.py /tmp/o > /tmp/log.txt 2>&1; grep -E "^(bist|kripto) fiyat" /tmp/log.txt | sed 's/^/ A tur'$tur' /'; cp /tmp/o/durum.json /tmp/onceki.json
+          done
+          python - <<'P'
+          import json,sys,fiyat
+          hata=0
+          for f in ('qk.json','qb.json','q1.json','q2.json'):
+              d=json.load(open('/tmp/o/'+f)); q=d['q']; g=fiyat.gecersiz_say(q)
+              print(' A',f,'kayit',len(q),'gecersiz',g,'hata',d.get('hata'),'toplu uc',(d.get('tani') or d.get('gece') or {}).get('hata'),'yedek',(d.get('tani') or {}).get('yedek'))
+              if len(q)==0 or g: hata=1
+          print(' A SONUC','BASARISIZ' if hata else 'GECTI'); sys.exit(hata)
+          P
