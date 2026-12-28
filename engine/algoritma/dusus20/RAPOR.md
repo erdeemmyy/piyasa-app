@@ -373,8 +373,21 @@ SONRADAN SEÇİLMİŞ TARİH, TANI. Decimal defter yeniden oynatıldı (100 deft
 - RV − sabit-tut: ağırlık −0,98, zamanlama −5,25, masraf −2,62; toplam −8,73.
 - Yorum: al-tuta karşı döngü dışı kaybın yarıdan fazlası düşük ağırlıktan. Pasif tabanlara karşı ise kaybın çoğu zamanlamadan: döngü dışında RV'nin ağırlığı, SPY'nin daha çok yükseldiği günlerde daha düşük. Bu yalnız bir tanıdır; kurala bilgi girmez.
 
+### Yalnız ilk alarm bloğu (risk21am tekrarı, denetim/ilk_blok_kontrol.py → sonuc/ilk_blok.txt)
+Kural: takvim aynı. Bayrak günü 20 seanslık blok açılıyor, blok içindeki bayraklar süreyi uzatmıyor. Bir blok, önceki blok biter bitmez ertesi gün açılıyorsa (kesintisiz yenileme) tam SPY tutuluyor. Arada bayraksız en az bir karar günü varsa sonraki blok yeniden ilk alarm sayılıyor. İlk alarm tarihleri RV ile aynı; 20 başlangıcın hepsinde denetlendi. Sayılar 20 başlangıcın medyanı; üçüncü tarafla aynı.
+- 2016-25: yeni kural 2340,17 $ / −%22,20 / Sharpe0 1,069; RV 1862,37 / −19,39 / 1,090; al-tut 2101,285 / −33,72 / 0,896. Ortalama ağırlık %86,21'den %93,58'e çıkıyor.
+  RV'ye karşı son değerde 20/20 önde, düşüşte 0/20, Sharpe0'da 0/20; ortak 0/20 → GEÇMEDİ.
+  Tam blok medyanı: 16 ilk, 18 yenileme. Yenileme bloklarının 12'si artı; SPY blok getirisi medyanı ilkte +%1,20, yenilemede +%2,29.
+- 2016-20, sıfırdan: yeni 1244,585 $ / −19,60 / 1,277; RV 1029,695 / −19,39 / 1,228. Sharpe0 20/20 önde, düşüş 0/20, ortak 0/20.
+- 2021-25, sıfırdan: yeni 898,12 $ / −22,55 / 0,818; RV 867,225 / −19,44 / 0,903; al-tut 958,115 / −24,50 / 0,852.
+- Ağırlığı eşlenmiş kıyas (SONRADAN TANI, hedef kuralın kendi ortalamasından): yeni kuralın ortalama karar ağırlığı sabit hedef yapıldı.
+  - 2016-25: eş-yıllık 1913,87 $ / −31,64 (gerçekleşen ağırlık %93,95), eş-tut 1998,665 / −32,56. Yeni kural ikisine de 20/20 önde (+420 $ / +337 $), düşüşü de daha sığ.
+  - 2016-20: yeni kural eş-yıllığa karşı +215 $, 20/20.
+  - 2021-25: yeni kural eş-yıllığa karşı −13,9 $ (0/20), eş-tuta karşı −26,8 $ (0/20); düşüşte 20/20 daha sığ.
+- Yorum: bakiye artışı RV'ye göre çoğunlukla ağırlığın yükselmesinden. Aynı ağırlıktaki pasif karışıma karşı üstünlük yalnız 2016-20'de var (2020 çöküşü); 2021-25'te yok.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 44 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21al (37 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 44 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 45 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21am (38 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 45 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
