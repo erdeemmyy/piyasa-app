@@ -1,0 +1,51 @@
+{
+ "baslangic": "2026-12-28",
+ "sinyal": {},
+ "sic": {},
+ "ozet": {
+  "tarih": "2026-12-24",
+  "karar": "sürüyor",
+  "sinyal": 0,
+  "guclu_sektor": 0,
+  "zayif_sektor": 0,
+  "sektoru_bilinmeyen": [],
+  "fark_10gun": {
+   "gun": 0,
+   "hisse": 0,
+   "fark_yuzde": null,
+   "t": null
+  },
+  "fark_60gun": {
+   "gun": 0,
+   "hisse": 0,
+   "fark_yuzde": null,
+   "t": null
+  },
+  "kapanan_R": {
+   "haftalik": {
+    "güçlü": {
+     "n": 0,
+     "ort_R": null
+    },
+    "zayıf": {
+     "n": 0,
+     "ort_R": null
+    }
+   },
+   "aylik": {
+    "güçlü": {
+     "n": 0,
+     "ort_R": null
+    },
+    "zayıf": {
+     "n": 0,
+     "ort_R": null
+    }
+   }
+  },
+  "zayif_sektor_simdi": [
+   "XLB",
+   "XLK"
+  ]
+ }
+}
