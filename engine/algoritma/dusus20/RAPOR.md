@@ -330,10 +330,18 @@ SONRADAN YAPILMIŞ TANI: aynı 2016-25 verisi, yeni kural seçimi yok; yıl orta
 - RV: toplam +0,816 = yıl içi −0,355 + yıllar arası +1,169. VIX: toplam −0,876 = yıl içi −1,689 + yıllar arası +0,819.
 - RV − VIX yıl içi farkı +1,462 puan (7/10 yıl artı); en etkili yıl çıkınca medyan +1,023. Başlangıç başına en küçük farkların (20 sonuç) aralığı 0,848 … 1,023; en küçük fark 12 başlangıçta 2016, 8 başlangıçta 2018 çıkınca oluşuyor. Yılların teker teker çıkarıldığı tüm 200 sonucun aralığı 0,848 … 1,937. Brüt son bakiye farkı +455,74 $, net +567,99 $ (VIX'in fazla emirlerinden kaçınılan masraf +113,82 $). Ölçüt 20/20.
 - Ağırlık düzeyi (ek): ort. brüt ağırlık RV %86,21, VIX %80,32. RV hedefleri her başlangıçta VIX'in ortalama hedefine ölçeklenince (ort. %80,77): yıl içi fark +1,436, en etkili yıl çıkınca medyan +0,981 (en küçük farklar 0,857 … 0,984; tüm 200 sonuç 0,857 … 1,876), brüt fark +301,05 $, net +420,49 $; ölçüt yine 20/20. Yani brüt farkın ~155 $'ı (~%34) daha yüksek ortalama ağırlıktan; yıl içi zamanlama farkı düzeyden bağımsız.
-- Yorum: RV, VIX'ten açıkça daha iyi zamanlıyor (VIX'in yıl içi zamanlaması belirgin eksi). Ama RV'nin kendi yıl içi katkısı eksi (−0,355) ve risk21aa'da toplam katkının 2020 bloğuna dayandığı görülmüştü; RV al-tut'u geçmiyor. Bu tanı yeni bir kural önermiyor.
+- Yorum: RV, VIX'ten açıkça daha iyi zamanlıyor (VIX'in yıl içi zamanlaması belirgin eksi). Ama RV'nin kendi yıl içi katkısı ocakta başlayan ölçüm yılında eksi (−0,355); işaret takvime bağlı (aşağıdaki bölüm) ve risk21aa'da toplam katkının 2020 bloğuna dayandığı görülmüştü; RV al-tut'u geçmiyor. Bu tanı yeni bir kural önermiyor.
+
+### Yıl içi katkının işareti takvime bağlı mı? (risk21ah tekrarı, denetim/takvim_bolme_kontrol.py → sonuc/takvim_bolme.txt)
+SONRADAN TANI: işlemler aynı, yalnız ölçüm yılının sınırı kayıyor. Üçüncü taraf betiği ve bizim kod aynı sayıları verdi.
+- Ay bölmesi (RV yıl içi, 20 başlangıç medyanı): ocak −0,355, şubat +0,038, mart +0,250, nisan +0,431 … aralık +0,184; yalnız ocakta eksi (1/12).
+- Uç bloklar: ocak dışındaki aylarda ilk ve son blok yarım yıl (ör. nisan 49,5 / 190 seans). Uç bloklar çıkınca RV 12/12 ayda artı (ocakta 2016 ve 2025 tam yılları çıkar: +0,025).
+- 252 seans kaydırması: RV medyanı 40/252'de eksi (−0,301 … +0,435); uç bloklar çıkınca 13/252 eksi.
+- RV − VIX en etkili blok çıkınca: her ayda ve her seans kaydırmasında 20/20 artı; medyan ay bölmesinde +1,023 … +1,535, seans bölmesinde +1,027 … +1,464.
+- Sonuç: RV'nin kendi yıl içi katkısının işareti ölçüm takvimine bağlı, küçük ve sıfıra yakın; RV'nin VIX'ten iyi zamanlaması ise bölmeye duyarlı değil. Bu, RV'yi canlı kural yapmaz (al-tut'u geçmiyor, çoklu deneme).
 
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 39 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ag (32 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 39 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 40 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ah (33 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 40 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
