@@ -451,7 +451,10 @@ Sonuçlar, 20 başlangıç medyanı; son $ / DD / gerçekleşen ağırlık; üç
 - Ağırlığı eşlenmiş kıyas (tanı): ortalama karar ağırlığı aynı olan sabit karışım (eş-yıllık, gerçekleşen ağırlık %97,27 / %97,21). Kademeli kural bu karışımı RSP'de +129,78 $, IWM'de +162,86 $ farkla, üç ölçütte 20/20 geçiyor. Bu üstünlük de 2020 bloğunu içeriyor.
 
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 49 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21aq (42 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 49 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 49 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21aq (42 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 49 bir alt sınırdır. Durum üç ayrı başlıkta:
+1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
+2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 49 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
