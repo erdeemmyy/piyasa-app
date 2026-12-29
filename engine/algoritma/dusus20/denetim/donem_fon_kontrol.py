@@ -52,3 +52,30 @@ for lo, hi in (("2016", "2019"), ("2021", "2025"), ("2016", "2025")):
               f"Sharpe0 {np.median(A['al-tut'][:, 2]):.4f} / {np.median(A['rv'][:, 2]):.4f} / {np.median(t[:, 2]):.4f}; "
               f"son > al-tut {int((t[:, 0] > A['al-tut'][:, 0]).sum())}/20, > RV {int((t[:, 0] > A['rv'][:, 0]).sum())}/20; ortak {int(gec.sum())}/20; "
               f"ilk gün ağırlığı hesap içi bayrağa göre {sif}/40")
+
+# Geçmişin geçme sonucuna etkisi (2021-25, yalnız yeniden hesap): (a) iki RV kolunda dönemin ilk 252 seansında bayrak kapalı;
+# (b) SPY 20 günlük RV ve 252 günlük eşik yalnız 2021 verisinden (log RV ≥ önceki 252 günün 0,8 yüzdeliği; temiz koşulu tam seriden).
+def gecis(BRx, BTx, lo, hi, fon):
+    Zp = gun[(gun >= pd.Timestamp(lo)) & (gun <= pd.Timestamp(hi + "-12-31"))]; S = {a: [] for a in ("al-tut", "rv", "temiz")}
+    for j in range(20):
+        Zj = pd.DataFrame(index=Zp[j:]); n = len(Zj) - 2
+        for a in S:
+            w = np.ones(n) if a == "al-tut" else kural_agirlik((BRx if a == "rv" else BTx).loc[Zj.index].to_numpy()[:n])[0]
+            S[a].append(olc(fon, Zj, w))
+    A = {a: np.array(v) for a, v in S.items()}; t = A["temiz"]; g = np.ones(20, bool)
+    for ref in ("al-tut", "rv"):
+        g &= (t[:, 0] > A[ref][:, 0]) & (t[:, 2] > A[ref][:, 2]) & (t[:, 1] >= A[ref][:, 1])
+    return int(g.sum()), np.median(t, 0), np.median(A["rv"][:, 0])
+
+
+Zp = gun[gun >= pd.Timestamp("2021")]
+kapa = pd.Series(np.r_[np.zeros(252, bool), np.ones(len(Zp) - 252, bool)], Zp)
+a_rv, a_t = BR.loc[Zp] & kapa, BT.loc[Zp] & kapa
+s21 = d.SPY.loc["2021":]; lr = np.log(s21.pct_change().rolling(20).std())
+b_rv = (lr >= lr.shift().rolling(252).quantile(0.8)).reindex(Zp).fillna(False).astype(bool); b_t = b_rv & temiz.loc[Zp]
+print("\n#### 2021-25 geçmiş duyarlılığı (temiz RV vs al-tut ve RV, ortak /20; temiz medyan son / DD / Sharpe0; RV medyan son)")
+for ad, x, z_ in (("tam geçmiş", BR, BT), ("(a) ilk 252 seans bayrak kapalı", a_rv, a_t), ("(b) RV ve eşik yalnız 2021'den", b_rv, b_t)):
+    for fon in ("RSP", "IWM"):
+        k, m, mr = gecis(x, z_, "2021", "2025", fon)
+        print(f"{ad:34s} {fon}: ortak {k}/20; temiz {m[0]:.3f} / {m[1]:.4f} / {m[2]:.4f}; RV {mr:.3f}")
+print(f"(b) bayrak günleri 2021-25: {int(b_rv.sum())} (tam geçmiş {int(BR.loc[Zp].sum())}); ilk bayrak {b_rv.idxmax():%Y-%m-%d}")
