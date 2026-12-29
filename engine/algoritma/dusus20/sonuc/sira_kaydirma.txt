@@ -1,0 +1,9 @@
+
+#### RSP: kaydırma toplamı 301; son değer medyanı al-tut 1591.490, sabit 1844.175, geç koruma 1647.980, sıralı 1946.655 $
+kaydırma payı medyanı 1.0000 (en az 0.8667, en çok 1.0000); kaydırma son değeri medyanı 1759.73 $
+pay ≥ %75: 20/20; gerçek > geç koruma: 20/20; gerçek > iki komşu kaydırma: 20/20; ikisi birlikte 20/20 → GEÇTİ
+
+#### IWM: kaydırma toplamı 301; son değer medyanı al-tut 1375.640, sabit 1723.910, geç koruma 1519.375, sıralı 1787.610 $
+kaydırma payı medyanı 0.9333 (en az 0.7333, en çok 1.0000); kaydırma son değeri medyanı 1642.92 $
+pay ≥ %75: 14/20; gerçek > geç koruma: 20/20; gerçek > iki komşu kaydırma: 20/20; ikisi birlikte 14/20 → geçmedi
+eşiğin altındaki başlangıçlar: j=4 (2016-01-08) 11/15 = 0.7333; j=6 (2016-01-12) 11/15 = 0.7333; j=7 (2016-01-13) 11/15 = 0.7333; j=8 (2016-01-14) 11/15 = 0.7333; j=10 (2016-01-19) 11/15 = 0.7333; j=11 (2016-01-20) 11/15 = 0.7333
