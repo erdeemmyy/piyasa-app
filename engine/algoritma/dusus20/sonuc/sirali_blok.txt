@@ -1,0 +1,34 @@
+geçmiş ilk alarm günü 7: 2013-06-20, 2014-02-03, 2014-10-08, 2014-12-18, 2015-01-27, 2015-08-21, 2015-12-18
+2020-02-21: geçmiş 12 ilk alarm, ağırlık 0.7307692308 / 0.2692307692
+
+#### RSP: normal defter hesap500_genel ile aynı 80/80
+                 son $      DD %     Sharpe0  gerçekleşen ağırlık %
+al-tut           1591.490  -39.041   0.7249  100.000
+sabit            1844.175  -21.905   0.8945   93.577
+orta             1786.120  -23.032   0.8716   93.602
+sıralı           1946.655  -22.097   0.9208   93.602
+sıralı-atlama    1510.060  -39.041   0.7135   94.014
+sıralı − sabit: son 20/20, Sharpe0 20/20, DD derin değil 0/20, en kötü atlama > al-tut 1/20; dördü 0/20 → geçmedi
+sıralı − orta: son 20/20, Sharpe0 20/20, DD derin değil 20/20, en kötü atlama > al-tut 1/20; dördü 1/20 (tanı)
+2020-02-21: geçmiş 12 ilk alarm, ağırlık 0.7307692308 / 0.2692307692
+
+#### IWM: normal defter hesap500_genel ile aynı 80/80
+                 son $      DD %     Sharpe0  gerçekleşen ağırlık %
+al-tut           1375.640  -41.133   0.5592  100.000
+sabit            1723.910  -31.117   0.7058   93.559
+orta             1665.120  -31.379   0.6873   93.591
+sıralı           1787.610  -31.540   0.7176   93.592
+sıralı-atlama    1368.575  -41.072   0.5681   94.008
+sıralı − sabit: son 19/20, Sharpe0 17/20, DD derin değil 0/20, en kötü atlama > al-tut 12/20; dördü 0/20 → geçmedi
+sıralı − orta: son 20/20, Sharpe0 20/20, DD derin değil 0/20, en kötü atlama > al-tut 12/20; dördü 0/20 (tanı)
+
+kuruş sınırı devreye giren alım (normal + atlama yolları): 8
+   nakit 36.53 $: adet 0.255868 → 0.255867
+   nakit 96.59 $: adet 0.543463 → 0.543462
+   nakit 96.59 $: adet 0.543463 → 0.543462
+   nakit 96.59 $: adet 0.543463 → 0.543462
+   nakit 96.59 $: adet 0.543463 → 0.543462
+   nakit 96.59 $: adet 0.543463 → 0.543462
+   nakit 96.59 $: adet 0.543463 → 0.543462
+   nakit 96.59 $: adet 0.543463 → 0.543462
+normal yollarda kuruş sınırı ya da hesap500_genel uyumsuzluğu: IWM başlangıç 18 sıralı (eşleşme True, sınır 1)
