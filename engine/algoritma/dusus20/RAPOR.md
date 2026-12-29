@@ -484,11 +484,28 @@ Yöntem: alarm tarihleri ve 11. gün dengelemeleri sabit. Blok ağırlık dizisi
 - Ölçüt iki fonda birlikte sağlanmıyor → GEÇMEDİ.
 - Yorum: sıralı kuralın sabit geç korumaya üstünlüğü bir tanı olarak tutarlı, ama bir sınama sayılmaz. risk21ar'daki düşüş ve atlama sorunları da sürüyor.
 
+### Tek blok değişimi (risk21at tekrarı, denetim/tek_blok_degisim_kontrol.py → sonuc/tek_blok_degisim.txt)
+SONRADAN TANI. En kötü değişim sonradan seçiliyor; fonlar bağıntılı, dönem aynı.
+Yöntem:
+- Sıralı 10+10 kuralında her seferinde yalnız bir ilk alarm bloğu kıyas kuralına çevrildi: ya sabit %50 (11. gün dengelemesiz) ya da %75 / %25. Planlı ağırlık aynı kaldı; değişimden önceki bakiye her yolda değişmiyor (denetlendi).
+- Fon başına 642 senaryo. En kötü yollar hesap500_genel ile 40/40 aynı.
+- Sonuçlar üçüncü tarafla aynı.
+Sonuçlar (eşli medyan $, artı olan başlangıç sayısı):
+- RSP, sabite karşı: en kötü tek değişimde +55,67 (18/20), değişimsiz +108,52 (20/20).
+- RSP, geç korumaya karşı: en kötü tek değişimde +211,055 (20/20).
+- RSP'de en kötü değişim 14/20 başlangıçta 2020-06-12'de başlayan blok.
+- IWM, sabite karşı: en kötü tek değişimde −6,06 (9/20), değişimsiz +67,245 (19/20).
+- IWM, geç korumaya karşı: en kötü tek değişimde +134,22 (20/20).
+- IWM'de en kötü değişim 14/20 başlangıçta 2019-08-19 bloğu.
+- Şubat 2020 bloğu (işlem 24 Şub) %50'ye çevrilince sabite karşı fark büyüyor: RSP +113,49, IWM +83,60, ikisi de 20/20. Yani sıralı kuralın üstünlüğü Şubat 2020 bloğundan gelmiyor.
+- Ölçüt (iki kıyas birlikte ≥15/20, iki fonda): RSP 18/20, IWM 9/20 → GEÇMEDİ.
+- Yorum: IWM'de sabite karşı üstünlük tek bir bloğa (2019-08) dayanıyor.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 51 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21as (44 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 51 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 52 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21at (45 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 52 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 51 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 52 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
