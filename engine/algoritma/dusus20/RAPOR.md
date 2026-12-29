@@ -436,8 +436,22 @@ Sonuçlar (al-tuta göre son değer, medyan; üçüncü tarafla aynı):
 - Ölçüt (en kötü atlamada bile ≥15/20) iki fonda da GEÇMEDİ.
 - Yorum: SPY alarmlı kuralın fonlardaki bütün üstünlüğü tek bir yarım bloğa, 2020 çöküşünün ilk ayına dayanıyor.
 
+### Kademeli ilk blok ağırlığı (risk21aq tekrarı, denetim/kademeli_blok_kontrol.py → sonuc/kademeli_blok.txt)
+SONRADAN TANI. Fonlar bağıntılı, dönem aynı.
+Kural: ilk alarm gününde blok ağırlığı = min(1, (önceki 252 günde RV20'si daha yüksek gün sayısı + 0,5) / 51); alarm SPY'den.
+- 2020-02-21 ağırlığı %85,29. 2016-25'te 34 ayrı ilk alarm günü var; ağırlıklar %34,3 ile %99,0 arasında, medyan %65,7. Yani sıralar düzgün dağılmıyor.
+Sonuçlar, 20 başlangıç medyanı; son $ / DD / gerçekleşen ağırlık; üçüncü tarafla aynı. 120 normal defter hesap500 formülüyle aynı.
+- RSP:
+  - Kademeli 1659,48 / −34,19 / %97,15; sabit %50 1844,175 / −21,91 / %93,58; al-tut 1591,49.
+  - En kötü tek blok atlamada kademeli 1534,115, sabit 1430,69.
+- IWM:
+  - Kademeli 1490,72 / −36,61; sabit 1723,91 / −31,12; al-tut 1375,64.
+  - En kötü atlamada kademeli 1369,04, sabit 1312,08.
+- Ölçüt GEÇMEDİ, iki fonda da 0/20. Kademeli atlama sabitin atlamasını 20/20 geçiyor, al-tutu RSP'de 0/20, IWM'de 9/20 geçiyor. Kademeli düşüş sabitten her başlangıçta daha derin.
+- Ağırlığı eşlenmiş kıyas (tanı): ortalama karar ağırlığı aynı olan sabit karışım (eş-yıllık, gerçekleşen ağırlık %97,27 / %97,21). Kademeli kural bu karışımı RSP'de +129,78 $, IWM'de +162,86 $ farkla, üç ölçütte 20/20 geçiyor. Bu üstünlük de 2020 bloğunu içeriyor.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 48 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ap (41 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 48 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 49 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21aq (42 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 49 bir alt sınırdır. Hiçbir aday ön tanımlı ölçütü geçmedi. Geçen bir aday çıksa bile bu kadar denemeden sonra aynı veride geçmesi şansla açıklanabilir; görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
