@@ -1,0 +1,36 @@
+
+#### RSP: hesap500_genel ile aynı 2400/2400 (4 durum × 3 kural × 200 hesap)
+al-tut       son medyanı brüt / oransal / sabit / net: 564.985 / 563.865 / 561.790 / 560.665
+sabit-kural  son medyanı brüt / oransal / sabit / net: 570.705 / 569.000 / 563.930 / 562.245
+sıralı       son medyanı brüt / oransal / sabit / net: 569.670 / 567.480 / 561.275 / 559.095
+yıl   sıralı − al-tut (yıl medyanı $): brüt / oransal / sabit / net
+2016     +0.035 /    +0.040 /    +0.000 /    +0.000   eşit
+2017     -9.005 /   -10.055 /   -13.810 /   -14.830   net eksi
+2018     +5.260 /    +3.860 /    -3.380 /    -4.770   net eksi → brüt artı
+2019     +2.620 /    +1.480 /    -2.230 /    -3.370   net eksi → brüt artı
+2020   +179.240 /  +176.460 /  +165.465 /  +162.715   net artı
+2021     +0.000 /    +0.000 /    -0.300 /    -0.295   net eksi
+2022    +14.315 /   +11.750 /    +1.455 /    -1.120   net eksi → brüt artı
+2023     +0.000 /    +0.000 /    +0.000 /    +0.000   eşit
+2024     -5.750 /    -8.590 /   -19.915 /   -22.535   net eksi
+2025     +9.510 /    +8.845 /    +2.620 /    +1.980   net artı
+al-tutu geçen yıl brüt / oransal / sabit / net: [6, 6, 3, 2]; net eksi yıl 6, brütte artıya dönen 3, eşit (net 0) 2 → yarıdan fazla DEĞİL
+ortalama (200 hesap): brüt fark +19.42865 $, sabit ücret etkisi 6.82755, oransal etki 1.20530, net +11.39580; net eksi hesap 126, bunlardan brütte artı 77
+
+#### IWM: hesap500_genel ile aynı 2400/2400 (4 durum × 3 kural × 200 hesap)
+al-tut       son medyanı brüt / oransal / sabit / net: 563.575 / 562.455 / 560.385 / 559.265
+sabit-kural  son medyanı brüt / oransal / sabit / net: 556.980 / 555.330 / 551.210 / 549.565
+sıralı       son medyanı brüt / oransal / sabit / net: 564.430 / 561.405 / 552.555 / 549.555
+yıl   sıralı − al-tut (yıl medyanı $): brüt / oransal / sabit / net
+2016     +0.050 /    +0.060 /    +0.000 /    +0.000   eşit
+2017    -17.695 /   -18.685 /   -22.475 /   -23.455   net eksi
+2018     +7.430 /    +6.030 /    -1.070 /    -2.440   net eksi → brüt artı
+2019    +11.100 /    +9.975 /    +6.165 /    +5.045   net artı
+2020   +180.575 /  +177.655 /  +165.855 /  +163.005   net artı
+2021     +0.955 /    +0.960 /    +0.000 /    +0.000   eşit
+2022    +15.435 /   +13.035 /    +2.910 /    +0.465   net artı
+2023     +0.000 /    +0.000 /    +0.000 /    +0.000   eşit
+2024     -1.645 /    -4.565 /   -16.020 /   -18.920   net eksi
+2025    +21.190 /   +20.470 /   +13.500 /   +12.815   net artı
+al-tutu geçen yıl brüt / oransal / sabit / net: [7, 7, 4, 4]; net eksi yıl 3, brütte artıya dönen 1, eşit (net 0) 3 → yarıdan fazla DEĞİL
+ortalama (200 hesap): brüt fark +22.09500 $, sabit ücret etkisi 7.00575, oransal etki 1.21275, net +13.87650; net eksi hesap 74, bunlardan brütte artı 28

@@ -515,11 +515,19 @@ Sonuçlar, yıl içi eşli medyanlar:
 - Ölçüt (≥7/10) GEÇMEDİ.
 - 2020 al-tuta karşı: RSP +162,715 $, IWM +163,005 $. Diğer yılların çoğunda fark ya sıfır ya eksi.
 
+### Dört maliyet durumunda yıllık hesaplar (risk21av tekrarı, denetim/yillik_maliyet_kontrol.py → sonuc/yillik_maliyet.txt)
+Aynı 200 yıllık hesap (2016-25, yıl başına ilk 20 başlangıç, 230 seans, 500 $) dört durumda yeniden kuruldu: brüt (ücretsiz), yalnız oransal (%0,1), yalnız sabit (1,50 $), net (ikisi). Her durumda bütün emirler yeniden boyutlanıyor. Üçüncü taraf betiği aynen çalıştı; bağımsız kodla rakamların hepsi aynı çıktı ve 2400/2400 defter her fonda hesap500_genel ile eşleşti. **Uyarı:** yıllar içindeki 20 başlangıç birbiriyle örtüşüyor, fonlar bağıntılı ve dönem aynı 2016-25; bu sonradan yapılmış bir tanı.
+- Al-tutu geçen yıl sayısı (brüt / oransal / sabit / net): RSP 6 / 6 / 3 / 2, IWM 7 / 7 / 4 / 4.
+- Net yıl medyanı eksi olan yıllarda brüt artıya dönen (eşitler hariç): RSP 6 yılın 3'ü (2018, 2019, 2022), IWM 3 yılın 1'i (2018). Ölçüt yarıdan FAZLASIYDI; iki fonda da tutmuyor. Eşit yıllar (net medyan 0): RSP 2016, 2023; IWM 2016, 2021, 2023. Brütte de eksi kalan yıllar: 2017 ve 2024 (iki fonda), RSP 2021.
+- Ortalama ayrışma (sıralı − al-tut, 200 hesap; iki ekleme sırasının ortalaması): RSP brüt +19,43 $ → sabit ücret −6,83, oransal −1,21 → net +11,40; IWM +22,10 → −7,01, −1,21 → +13,88. Maliyetin çoğu sabit 1,50 $ ücretten geliyor. Ortalama 2020'ye dayanıyor (yıl medyanı brüt ~+180 $).
+- Hesap düzeyinde net eksi: RSP 126/200 (77'si brütte artı), IWM 74/200 (28'i brütte artı).
+- Sonuç: maliyet yıllık kayıpların bir bölümünü açıklıyor ama çoğunu değil; brütte de 2017 ve 2024 eksi. Kural değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 53 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21au (46 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 53 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 54 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21av (47 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 54 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 53 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 54 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

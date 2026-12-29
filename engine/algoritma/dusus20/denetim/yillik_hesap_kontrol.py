@@ -57,30 +57,31 @@ print(f"açılışta süren ilk alarm bloğu olan hesap: {len(kalan)}/200; açı
 for y, i, t, k in kalan:
     print(f"   {tarih[i]:%Y-%m-%d}: blok {t:%Y-%m-%d}, kalan {k} karar günü")
 
-for fon in ("RSP", "IWM"):
-    s = veri[fon].dropna(); S = {k: [] for k in ("al-tut", "sabit", "sıralı", "sıfırlı")}; esle = 0; degisen = []
-    for y, i in pencere:
-        fiyat = s.loc[tarih[i:i + L + 2]].to_numpy()[1:]
-        assert len(fiyat) == L + 1
-        hic = np.zeros(L + 1, bool)
-        w, dg = W[i:i + L], np.r_[DG[i:i + L], False]
-        gecmis = [v[t] for t in ILK if t < i]
-        wc, dc, _, _ = plan(B.to_numpy()[i:i + L], v[i:i + L], gecmis)
-        if not (np.array_equal(wc, w) and np.array_equal(dc[:L], dg[:L])):
-            degisen.append(tarih[i])
-        for k, ww, d_ in (("al-tut", np.ones(L), hic), ("sabit", WS[i:i + L], hic), ("sıralı", w, dg), ("sıfırlı", wc, dc)):
-            nav, ag, em, uc = defter(fiyat, ww, d_); nk, ne = h500(fiyat, ww, d_); esle += abs(float(nk) - nav[-1]) < 1e-9 and ne == em
-            o = olc(B.iloc[i:i + L + 2], nav, ag); S[k].append([o["son"], o["dd"]])
-    A = {k: np.array(x) for k, x in S.items()}
-    print(f"\n#### {fon}: hesap500_genel ile aynı {esle}/800; sıfırlamada değişen yol {len(degisen)}/200")
-    print("   " + ", ".join(f"{t:%Y-%m-%d}" for t in degisen))
-    for k, a in A.items():
-        print(f"{k:8s} son medyanı {np.median(a[:, 0]):8.3f} $, DD medyanı {np.median(a[:, 1]):8.3f} %, zararda biten {int((a[:, 0] < 500).sum())}, en kötü son {a[:, 0].min():.2f}, en kötü DD {a[:, 1].min():.3f}")
-    d = np.c_[A["sıralı"][:, 0] - A["sabit"][:, 0], A["sıralı"][:, 0] - A["al-tut"][:, 0], A["sıralı"][:, 1] - A["al-tut"][:, 1], A["sıralı"][:, 0] - A["sıfırlı"][:, 0]]
-    yil = np.median(d.reshape(10, 20, 4), axis=1)
-    print("yıl   sıralı−sabit $  sıralı−al-tut $  DD−al-tut puan  sıralı−sıfırlı $  üçü")
-    for y, r in zip(range(2016, 2026), yil):
-        print(f"{y}  {r[0]:+12.3f}  {r[1]:+14.3f}  {r[2]:+13.3f}  {r[3]:+14.3f}   {'evet' if (r[:3] > 0).all() else '-'}")
-    ok = int((yil[:, :3] > 0).all(1).sum())
-    print(f"artı yıl: sabite {int((yil[:, 0] > 0).sum())}/10, al-tuta {int((yil[:, 1] > 0).sum())}/10, DD {int((yil[:, 2] > 0).sum())}/10, üçü {ok}/10 → {'GEÇTİ' if ok >= 7 else 'geçmedi'}; "
-          f"sıfırlıya göre düşük/eşit/yüksek {[int((np.sign(d[:, 3]) == a).sum()) for a in (-1, 0, 1)]}")
+if __name__ == "__main__":
+    for fon in ("RSP", "IWM"):
+        s = veri[fon].dropna(); S = {k: [] for k in ("al-tut", "sabit", "sıralı", "sıfırlı")}; esle = 0; degisen = []
+        for y, i in pencere:
+            fiyat = s.loc[tarih[i:i + L + 2]].to_numpy()[1:]
+            assert len(fiyat) == L + 1
+            hic = np.zeros(L + 1, bool)
+            w, dg = W[i:i + L], np.r_[DG[i:i + L], False]
+            gecmis = [v[t] for t in ILK if t < i]
+            wc, dc, _, _ = plan(B.to_numpy()[i:i + L], v[i:i + L], gecmis)
+            if not (np.array_equal(wc, w) and np.array_equal(dc[:L], dg[:L])):
+                degisen.append(tarih[i])
+            for k, ww, d_ in (("al-tut", np.ones(L), hic), ("sabit", WS[i:i + L], hic), ("sıralı", w, dg), ("sıfırlı", wc, dc)):
+                nav, ag, em, uc = defter(fiyat, ww, d_); nk, ne = h500(fiyat, ww, d_); esle += abs(float(nk) - nav[-1]) < 1e-9 and ne == em
+                o = olc(B.iloc[i:i + L + 2], nav, ag); S[k].append([o["son"], o["dd"]])
+        A = {k: np.array(x) for k, x in S.items()}
+        print(f"\n#### {fon}: hesap500_genel ile aynı {esle}/800; sıfırlamada değişen yol {len(degisen)}/200")
+        print("   " + ", ".join(f"{t:%Y-%m-%d}" for t in degisen))
+        for k, a in A.items():
+            print(f"{k:8s} son medyanı {np.median(a[:, 0]):8.3f} $, DD medyanı {np.median(a[:, 1]):8.3f} %, zararda biten {int((a[:, 0] < 500).sum())}, en kötü son {a[:, 0].min():.2f}, en kötü DD {a[:, 1].min():.3f}")
+        d = np.c_[A["sıralı"][:, 0] - A["sabit"][:, 0], A["sıralı"][:, 0] - A["al-tut"][:, 0], A["sıralı"][:, 1] - A["al-tut"][:, 1], A["sıralı"][:, 0] - A["sıfırlı"][:, 0]]
+        yil = np.median(d.reshape(10, 20, 4), axis=1)
+        print("yıl   sıralı−sabit $  sıralı−al-tut $  DD−al-tut puan  sıralı−sıfırlı $  üçü")
+        for y, r in zip(range(2016, 2026), yil):
+            print(f"{y}  {r[0]:+12.3f}  {r[1]:+14.3f}  {r[2]:+13.3f}  {r[3]:+14.3f}   {'evet' if (r[:3] > 0).all() else '-'}")
+        ok = int((yil[:, :3] > 0).all(1).sum())
+        print(f"artı yıl: sabite {int((yil[:, 0] > 0).sum())}/10, al-tuta {int((yil[:, 1] > 0).sum())}/10, DD {int((yil[:, 2] > 0).sum())}/10, üçü {ok}/10 → {'GEÇTİ' if ok >= 7 else 'geçmedi'}; "
+              f"sıfırlıya göre düşük/eşit/yüksek {[int((np.sign(d[:, 3]) == a).sum()) for a in (-1, 0, 1)]}")
