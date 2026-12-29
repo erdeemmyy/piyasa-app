@@ -88,7 +88,7 @@ class Panel:
         return pd.DataFrame(out, columns="bas son gun hisse_gun arti getiri arti_fark getiri_fark evren_arti medyan_fark".split())
 
 
-def kaydirma(P, k, a, b, ara=ARA):
+def kaydirma(P, k, a, b, ara=ARA, tum=False):
     """Piyasa koşulunun bütün dairesel kaymaları: olay ortalaması artı oranının tek yanlı p değeri.
     Koşul dönemin geçerli günleri içinde döndürülür, dönem dışı günler yerinde kalır; olaylar her kaymada TAM seride, olay() ile
     aynı tanımla kurulur (dönemden önce başlayan olay sayılmaz). Kayma 0 istatistiği = olay().arti.mean(). Dönüş: p, ort., sapma, ist., kayma sayısı."""
@@ -97,7 +97,8 @@ def kaydirma(P, k, a, b, ara=ARA):
         v = [100 * P.ah[g].sum() / P.a[g].sum() for _, g in P.gunler(q, a, b, ara)]; return np.mean(v) if v else np.nan
     def kay(s):
         q = kf.copy(); q[ii] = np.roll(kf[ii], s); return ist(q)
-    x = ist(kf); z = np.array([kay(s) for s in range(ARA, len(ii) - ARA)]); z = z[~np.isnan(z)]
+    ks = range(1, len(ii)) if tum else range(ARA, len(ii) - ARA)    # tum=True: sıfır dışındaki BÜTÜN kaymalar (ön kayıt metni); varsayılan: uçlardan 126'şar hariç (yayımlanan sonuç)
+    x = ist(kf); z = np.array([kay(s) for s in ks]); z = z[~np.isnan(z)]
     return (1 + (z >= x - 1e-12).sum()) / (len(z) + 1), z.mean(), z.std(), x, len(z)
 
 
@@ -141,8 +142,8 @@ def ekler():
     for ad, p in (("hisse", P), ("fon", PF)):
         for d, (a, b) in {**DONEM, "2019-26": ("2019-01-01", None)}.items():
             if d == "1994-2000": continue
-            O = p.olay(k, a, b); th, _ = p.taban(p.gecerli(a, b)); q, zo, zs, x, nk = kaydirma(p, k, a, b)
-            print(f"{ad:6s} {d:8s} olay {len(O):2d} artı %{O.arti.mean():.1f} (kayma ist. %{x:.1f}, {nk} kayma) taban %{th:.1f} fark {O.arti.mean() - th:+.1f} p {q:.4f} | aynı gün evren artı %{O.evren_arti.mean():.1f}, artı farkı {O.arti_fark.mean():+.1f} (ters yönde p {isaret(-O.arti_fark):.4f}) | getiri farkı {O.getiri_fark.mean():+.2f} p {isaret(O.getiri_fark):.4f}")
+            O = p.olay(k, a, b); th, _ = p.taban(p.gecerli(a, b)); q, zo, zs, x, nk = kaydirma(p, k, a, b); qt, *_, nt = kaydirma(p, k, a, b, tum=True)
+            print(f"{ad:6s} {d:8s} olay {len(O):2d} artı %{O.arti.mean():.1f} (kayma ist. %{x:.1f}, {nk} kayma) taban %{th:.1f} fark {O.arti.mean() - th:+.1f} p {q:.4f} (bütün {nt} kayma p {qt:.4f}) | aynı gün evren artı %{O.evren_arti.mean():.1f}, artı farkı {O.arti_fark.mean():+.1f} (ters yönde p {isaret(-O.arti_fark):.4f}) | getiri farkı {O.getiri_fark.mean():+.2f} p {isaret(O.getiri_fark):.4f}")
     a, b = DONEM["2001-26"]; m = P.gecerli(a, b); ix, no = olaylar(k); th, _ = P.taban(m); sira = np.concatenate([np.arange((no == j).sum()) for j in range(no[-1] + 1)])
     for lo, hi in ((0, 1), (0, 5), (5, 20), (20, 60), (60, 999)):
         v = [100 * P.ah[g].sum() / P.a[g].sum() for j in range(no[-1] + 1) if len(g := np.array([i for i in ix[(no == j) & (sira >= lo) & (sira < hi)] if m[i] and P.a[i] > 0], int))]

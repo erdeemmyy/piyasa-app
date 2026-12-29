@@ -1,11 +1,11 @@
-hisse  2001-26  olay 17 artı %74.2 (kayma ist. %74.2, 6146 kayma) taban %65.3 fark +8.8 p 0.0052 | aynı gün evren artı %76.9, artı farkı -2.7 (ters yönde p 0.0299) | getiri farkı +2.67 p 0.0067
-hisse  2001-13  olay  9 artı %78.3 (kayma ist. %78.3, 2890 kayma) taban %65.9 fark +12.5 p 0.0003 | aynı gün evren artı %80.1, artı farkı -1.8 (ters yönde p 0.1363) | getiri farkı +3.67 p 0.0108
-hisse  2014-26  olay  8 artı %69.5 (kayma ist. %69.5, 2877 kayma) taban %64.1 fark +5.3 p 0.0685 | aynı gün evren artı %73.3, artı farkı -3.8 (ters yönde p 0.0929) | getiri farkı +1.56 p 0.1697
-hisse  2019-26  olay  5 artı %67.6 (kayma ist. %67.6, 1619 kayma) taban %62.9 fark +4.7 p 0.1716 | aynı gün evren artı %68.3, artı farkı -0.7 (ters yönde p 0.4962) | getiri farkı +2.69 p 0.1593
-fon    2001-26  olay 15 artı %73.1 (kayma ist. %73.1, 6146 kayma) taban %67.0 fark +6.1 p 0.4166 | aynı gün evren artı %81.9, artı farkı -8.8 (ters yönde p 0.1500) | getiri farkı +0.95 p 0.3573
-fon    2001-13  olay  7 artı %68.8 (kayma ist. %68.8, 2890 kayma) taban %66.6 fark +2.2 p 0.5493 | aynı gün evren artı %84.5, artı farkı -15.7 (ters yönde p 0.0299) | getiri farkı +1.00 p 0.4758
-fon    2014-26  olay  8 artı %76.9 (kayma ist. %76.9, 2877 kayma) taban %66.3 fark +10.5 p 0.3815 | aynı gün evren artı %79.6, artı farkı -2.7 (ters yönde p 0.4537) | getiri farkı +0.91 p 0.4044
-fon    2019-26  olay  5 artı %67.5 (kayma ist. %67.5, 1619 kayma) taban %70.8 fark -3.3 p 0.6352 | aynı gün evren artı %76.9, artı farkı -9.4 (ters yönde p 0.3430) | getiri farkı +1.61 p 0.4400
+hisse  2001-26  olay 17 artı %74.2 (kayma ist. %74.2, 6146 kayma) taban %65.3 fark +8.8 p 0.0052 (bütün 6397 kayma p 0.0055) | aynı gün evren artı %76.9, artı farkı -2.7 (ters yönde p 0.0299) | getiri farkı +2.67 p 0.0067
+hisse  2001-13  olay  9 artı %78.3 (kayma ist. %78.3, 2890 kayma) taban %65.9 fark +12.5 p 0.0003 (bütün 3141 kayma p 0.0086) | aynı gün evren artı %80.1, artı farkı -1.8 (ters yönde p 0.1363) | getiri farkı +3.67 p 0.0108
+hisse  2014-26  olay  8 artı %69.5 (kayma ist. %69.5, 2877 kayma) taban %64.1 fark +5.3 p 0.0685 (bütün 3128 kayma p 0.0655) | aynı gün evren artı %73.3, artı farkı -3.8 (ters yönde p 0.0929) | getiri farkı +1.56 p 0.1697
+hisse  2019-26  olay  5 artı %67.6 (kayma ist. %67.6, 1619 kayma) taban %62.9 fark +4.7 p 0.1716 (bütün 1870 kayma p 0.1892) | aynı gün evren artı %68.3, artı farkı -0.7 (ters yönde p 0.4962) | getiri farkı +2.69 p 0.1593
+fon    2001-26  olay 15 artı %73.1 (kayma ist. %73.1, 6146 kayma) taban %67.0 fark +6.1 p 0.4166 (bütün 6397 kayma p 0.4248) | aynı gün evren artı %81.9, artı farkı -8.8 (ters yönde p 0.1500) | getiri farkı +0.95 p 0.3573
+fon    2001-13  olay  7 artı %68.8 (kayma ist. %68.8, 2890 kayma) taban %66.6 fark +2.2 p 0.5493 (bütün 3141 kayma p 0.5729) | aynı gün evren artı %84.5, artı farkı -15.7 (ters yönde p 0.0299) | getiri farkı +1.00 p 0.4758
+fon    2014-26  olay  8 artı %76.9 (kayma ist. %76.9, 2877 kayma) taban %66.3 fark +10.5 p 0.3815 (bütün 3128 kayma p 0.3803) | aynı gün evren artı %79.6, artı farkı -2.7 (ters yönde p 0.4537) | getiri farkı +0.91 p 0.4044
+fon    2019-26  olay  5 artı %67.5 (kayma ist. %67.5, 1619 kayma) taban %70.8 fark -3.3 p 0.6352 (bütün 1870 kayma p 0.6355) | aynı gün evren artı %76.9, artı farkı -9.4 (ters yönde p 0.3430) | getiri farkı +1.61 p 0.4400
 olayın 1.–1. aktif günü: olay 17 artı %61.7 taban %65.3
 olayın 1.–5. aktif günü: olay 17 artı %63.3 taban %65.3
 olayın 6.–20. aktif günü: olay 12 artı %67.3 taban %65.3
