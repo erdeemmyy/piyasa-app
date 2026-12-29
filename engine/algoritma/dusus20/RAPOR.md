@@ -552,7 +552,11 @@ Kural: ilk alarm bloğunun ortasında (t+10) ağırlık a'dan 1 − a'ya geçiri
 - Sızıntı: 22/22 karar, yalnız m'den önceki fiyatlarla (p[:m]) ve m'den sonrası bozulmuş fiyatlarla aynı çıkıyor.
 - 2016-25'teki 16 kararda her kararın 2-11 geçmiş örneği var. Ara emri tutulan karar sayısı RSP'de 4/16, IWM'de 1/16. Örnek az ve hesaplar örtüşüyor.
 - 2020 hariç medyan ücret: sıralıda 9,62 / 9,555 $, kapılı kuralda 8,10 / 8,03 $. Yani yaklaşık 1,52 $ tasarruf.
-- 2020 kaybı: 2020-03-06'daki ara satış (pay 0,708 → 0,292) atlandı. Önceki 5 satış yönlü örneğin toplamı −35,01 $'dı. Bu bloğun kendi sonucu ise +39,59 $ çıktı. Yıl içi medyan sıralıya göre −80,245 $ (RSP) ve −77,155 $ (IWM), DD 6,9 / 6,8 puan daha derin.
+- 2020 kaybı iki atlanan karardan geliyor. Eşli medyanlar sıralıya göre (RSP / IWM):
+  - Yalnız 2020-03-06 ara satışı atlanırsa (pay 0,708 → 0,292 yapılmaz): −63,500 / −66,455 $. DD 6,872 / 6,758 puan daha derin. Önceki 5 satış yönlü örneğin toplamı −35,01 $'dı; bu bloğun kendi sonucu +39,59 $.
+  - Yalnız 2020-06-25 ara alımı atlanırsa: −18,575 / −11,955 $. DD değişmiyor.
+  - İkisi birlikte: −80,245 / −77,155 $.
+  - Mart kararı baskın, Haziran kararı da etkili. Ayrı medyanlar toplanamaz: medyan doğrusal değil ve iki karar aynı hesaplarda etkileşiyor (−63,5 − 18,6 ≠ −80,2).
 - 2020 hariç 9 yıl: sıralıyı geçen 4 / 4, al-tutu geçen 1 / 2, DD sıralıdan derin olmayan 7 / 7 yıl. Ortak koşul 0/9 ve 0/9; eşik 6/9'du, tutmuyor.
 - Sonuç: kural değişmedi. Ara emri atlamak masrafı azaltıyor ama tek bir krizde korumayı siliyor.
 

@@ -44,3 +44,7 @@ yıl  medyan kapılı−sıralı $ / kapılı−al-tut $ / DD farkı (puan, + = 
 2025     -2.090 /   +10.725 /    -0.649 /    +0.000 /    +1.630
 2020 hariç: sıralıyı geçen 4/9, al-tutu geçen 2/9, DD sıralıdan derin değil 7/9, ortak 0/9 (eşik 6/9)
 2020 hariç medyan ücret: sıralı 9.555 → kapılı 8.030 $ (fark 1.525)
+
+#### 2020 ayrıştırması (2020'deki 20 hesap, kapılı − sıralı eşli medyan $; DD farkı puan)
+RSP: yalnız 6 Mart satışı -63.500 $ (DD -6.872); yalnız 25 Haziran alımı -18.575 $ (DD +0.000); ikisi -80.245 $ (DD -6.872)
+IWM: yalnız 6 Mart satışı -66.455 $ (DD -6.758); yalnız 25 Haziran alımı -11.955 $ (DD +0.000); ikisi -77.155 $ (DD -6.758)

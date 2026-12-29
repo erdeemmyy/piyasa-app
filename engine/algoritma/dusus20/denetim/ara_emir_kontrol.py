@@ -91,3 +91,24 @@ for fon in ("RSP", "IWM"):
     a1, a2, a3 = v_[:, 0] > 1e-9, v_[:, 1] > 1e-9, v_[:, 2] >= -1e-12
     print(f"2020 hariç: sıralıyı geçen {a1.sum()}/9, al-tutu geçen {a2.sum()}/9, DD sıralıdan derin değil {a3.sum()}/9, ortak {(a1 & a2 & a3).sum()}/9 (eşik 6/9)")
     print(f"2020 hariç medyan ücret: sıralı {np.median(r[dis, 3]):.3f} → kapılı {np.median(g[dis, 3]):.3f} $ (fark {np.median(r[dis, 3]) - np.median(g[dis, 3]):.3f})")
+
+# 2020 ayrıştırması: 2020 hesaplarında yalnız 2020-03-06 (satış) / yalnız 2020-06-25 (alım) / ikisi atlanınca sıralıya göre eşli medyan.
+# Ayrı medyanlar toplanamaz (medyan doğrusal değil, iki karar aynı hesapta etkileşir).
+print("\n#### 2020 ayrıştırması (2020'deki 20 hesap, kapılı − sıralı eşli medyan $; DD farkı puan)")
+G20 = [m for m in (np.flatnonzero(tarih == np.datetime64(d))[0] for d in ("2020-03-06", "2020-06-25"))]
+for fon in ("RSP", "IWM"):
+    s = veri[fon].dropna(); satir = []
+    for ad, sec in (("yalnız 6 Mart satışı", G20[:1]), ("yalnız 25 Haziran alımı", G20[1:]), ("ikisi", G20)):
+        w, dg = W.copy(), DG.copy()
+        for m in sec:
+            w[m:m + 10] = W[m - 10]; dg[m] = False
+        fs, fd = [], []
+        for y, i in pencere:
+            if y != 2020:
+                continue
+            fiyat = s.loc[tarih[i:i + L + 2]].to_numpy()[1:]
+            a = defter(fiyat, w[i:i + L], np.r_[dg[i:i + L], False]); b = defter(fiyat, W[i:i + L], np.r_[DG[i:i + L], False])
+            oa, ob = olc(B.iloc[i:i + L + 2], a[0], a[1]), olc(B.iloc[i:i + L + 2], b[0], b[1])
+            fs.append(oa["son"] - ob["son"]); fd.append(oa["dd"] - ob["dd"])
+        satir.append(f"{ad} {np.median(fs):+.3f} $ (DD {np.median(fd):+.3f})")
+    print(f"{fon}: " + "; ".join(satir))
