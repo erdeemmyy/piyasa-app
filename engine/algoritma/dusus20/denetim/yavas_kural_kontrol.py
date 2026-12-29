@@ -35,6 +35,7 @@ def hesap500_genel(fiyat, w, dengele, kurus=True):
             u = (abs(delta) / (f * (1 + (H.ORAN * h if delta > 0 else -H.ORAN * h)))).quantize(H.PAY, rounding=ROUND_DOWN) * (1 if delta > 0 else -1)
             if son:
                 u = -q
+            u = H.alim_sinirla(nakit, u, f, kurus, H.SAB, H.ORAN)
             brut = H.kr(abs(u) * f, kurus); ucret = H.kr(H.SAB + brut * H.ORAN, kurus)
             if brut > ucret or son:
                 nakit -= (brut if u > 0 else -brut) + ucret; q += u; n += 1

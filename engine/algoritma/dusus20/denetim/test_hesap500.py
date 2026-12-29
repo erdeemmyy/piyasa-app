@@ -3,7 +3,8 @@ import unittest
 import numpy as np, pandas as pd
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hesap500 import hesap, takvim_denetle
+from hesap500 import hesap, takvim_denetle, alim_sinirla, kr, SAB, ORAN, PAY
+from decimal import Decimal as D, ROUND_DOWN
 
 
 def veri(n=90, tohum=21):
@@ -12,6 +13,34 @@ def veri(n=90, tohum=21):
     s = pd.Series(100 * np.cumprod(1 + r.normal(0, .01, n)), index=g).round(6)
     p = pd.DataFrame({"base": r.uniform(0, .4, n), "split": r.uniform(0, .4, n)}, index=g)
     return p, s
+
+
+class TestKurus(unittest.TestCase):
+    def test_16_51_ornegi(self):
+        nakit, f, w = D("16.51"), D("1"), D("1")
+        u = ((w * (nakit - SAB)) / (f * (1 + ORAN * w))).quantize(PAY, rounding=ROUND_DOWN)   # 'sonra' kipi, q = 0
+        br = kr(u * f, True); self.assertEqual((u, br, kr(SAB + ORAN * br, True)), (D("14.995004"), D("15.00"), D("1.52")))
+        self.assertGreater(br + kr(SAB + ORAN * br, True), nakit)                               # düzeltmesiz 1 kuruş açık
+        u2 = alim_sinirla(nakit, u, f); b2 = kr(u2 * f, True); c2 = kr(SAB + ORAN * b2, True)
+        self.assertLessEqual(b2 + c2, nakit)
+        self.assertEqual((u2, b2, c2), (D("14.994999"), D("14.99"), D("1.51")))
+        b3 = kr((u2 + PAY) * f, True); self.assertGreater(b3 + kr(SAB + ORAN * b3, True), nakit)  # en büyük uygun adet
+
+    def test_acik_yoksa_degismez(self):
+        for nakit, u, f in ((D("500"), D("3.1"), D("100")), (D("10"), D("-2"), D("7")), (D("16.52"), D("14.995004"), D("1"))):
+            self.assertEqual(alim_sinirla(nakit, u, f), u)
+
+    def test_rastgele_sinir(self):
+        import random
+        r = random.Random(16)
+        for _ in range(3000):
+            f = D(str(round(r.uniform(0.5, 600), 6))); nakit = D(str(round(r.uniform(2, 3000), 2)))
+            u = ((nakit - SAB) / (f * (1 + ORAN))).quantize(PAY, rounding=ROUND_DOWN)
+            if u <= 0:
+                continue
+            u2 = alim_sinirla(nakit, u, f); b = kr(u2 * f, True)
+            self.assertLessEqual(b + kr(SAB + ORAN * b, True), nakit); self.assertLessEqual(u2, u)
+            self.assertGreaterEqual(u2, u - (D("0.011") / f).quantize(PAY) - PAY)
 
 
 class Test(unittest.TestCase):

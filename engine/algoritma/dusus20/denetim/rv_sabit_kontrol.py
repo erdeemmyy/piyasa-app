@@ -16,6 +16,7 @@ from decimal import Decimal as D, ROUND_DOWN, ROUND_HALF_EVEN
 BURA = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BURA)
 from ilk_alarm_kural import kural_agirlik
+from hesap500 import alim_sinirla
 
 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
     M = runpy.run_path(os.path.join(BURA, "ilk_alarm.py"), run_name="ilk_alarm")
@@ -36,6 +37,7 @@ def defter(fiyat, w, dengele):
             adet = (abs(fk) / (f * (1 + sg * ORAN * h))).quantize(D("0.000001"), rounding=ROUND_DOWN) * sg
             if son:
                 adet = -q
+            adet = alim_sinirla(nakit, adet, f, True, SABIT, ORAN)                       # kuruş sınırı: brüt + ücret ≤ nakit (yalnız alım)
             br = K(abs(adet) * f); u = K(SABIT + ORAN * br)
             if br > u or son:
                 nakit -= sg * br + u; q += adet; emir += 1; ucret += u

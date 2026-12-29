@@ -23,6 +23,26 @@ def kr(x, kurus):
     return x.quantize(KURUS, rounding=ROUND_HALF_EVEN) if kurus else x
 
 
+def alim_sinirla(nakit, u, f, kurus=True, sab=SAB, oran=ORAN):
+    """Alımda (u > 0) brüt ve ücret AYRI AYRI kuruşa yuvarlandığı için toplam nakdi 1 kuruş aşabilir
+    (ör. nakit 16,51 $, brüt 15,00 + ücret 1,52). Aşarsa u, K(u·f) + K(1,50 + 0,001·K(u·f)) ≤ nakit olan EN BÜYÜK
+    1e-6 adede indirilir; aşmıyorsa u aynen döner (önceki sonuçlar değişmez). sab/oran: o defterin ücreti (masrafsız = 0). Yalnız Decimal."""
+    if u <= 0 or not kurus:
+        return u
+    br = kr(u * f, True)
+    if br + kr(sab + oran * br, True) <= nakit:
+        return u
+    B = br
+    while B > 0 and B + kr(sab + oran * B, True) > nakit:
+        B -= KURUS
+    if B <= 0:
+        return D(0)
+    u2 = ((B + KURUS / 2) / f).quantize(PAY, rounding=ROUND_DOWN)
+    while u2 > 0 and kr(u2 * f, True) > B:
+        u2 -= PAY
+    return u2
+
+
 def takvim_denetle(p, s):
     """Tahmin tarihleri sıralı, benzersiz ve fiyat takviminin [ilk, son] aralığıyla birebir aynı olmalı (eksik satır = sinyal kayması)."""
     if len(p) < 3:
@@ -77,6 +97,7 @@ def hesap(p, s, k, mod, kurus):
                 else:
                     bol = f * (1 + ORAN) if delta > 0 else f
                 u = (abs(delta) / bol).quantize(PAY, rounding=ROUND_DOWN) * (1 if delta > 0 else -1)
+                u = alim_sinirla(nakit, u, f, kurus)
                 brut = kr(abs(u) * f, kurus)
                 ucret = kr(SAB + brut * ORAN, kurus)
                 nakit -= (brut if u > 0 else -brut) + ucret
