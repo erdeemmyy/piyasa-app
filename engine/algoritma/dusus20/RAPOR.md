@@ -501,11 +501,25 @@ Sonuçlar (eşli medyan $, artı olan başlangıç sayısı):
 - Ölçüt (iki kıyas birlikte ≥15/20, iki fonda): RSP 18/20, IWM 9/20 → GEÇMEDİ.
 - Yorum: IWM'de sabite karşı üstünlük tek bir bloğa (2019-08) dayanıyor.
 
+### Her yıl ayrı açılan hesaplar (risk21au tekrarı, denetim/yillik_hesap_kontrol.py → sonuc/yillik_hesap.txt)
+SONRADAN TANI. Başlangıçlar örtüşüyor: her yılın ilk 20 karar günü, aynı 230 seanslık pencerenin bir gün kaydırılmış halleri; yani yıl başına 20 hesap bağımsız değil. Fonlar bağıntılı, dönem aynı.
+Kurulum:
+- SPY alarm takvimi ve geçmiş ilk alarm listesi 2013'ten bütün seride kuruluyor (22 ilk alarm), hesap bu planın diliminden alınıyor.
+- Pencere: 229 karar, 230 fiyat, aynı takvim yılı. 800/800 defter hesap500_genel ile aynı. Sonuçlar üçüncü tarafla aynı.
+Taşınan durum:
+- 30/200 hesap açılırken süren bir yarım blokla başlıyor: 2016 başında 2015-12-18 bloğu (11 … 1 gün kalan), 2022-01-03 (1 gün), 2022-01-31 (19 gün), 2025 Ocak'ta 2024-12-27 bloğu (17 … 1 gün).
+- Sıfırlamada (takvim pencerede yeniden kurulur, sıra bilgisi aynı) 55/200 yol değişiyor. Bunların 30'u yukarıdaki hesaplar. Kalan 25'i (2016-01-20 … 02-01 ve 2019 Ocak) açılışta bayrak açık ama taşınan durumda yarım blok yok; sıfırlanınca yeni ilk alarm sayılıyor.
+Sonuçlar, yıl içi eşli medyanlar:
+- RSP: üç koşulu birlikte yalnız 2020 sağlıyor (1/10). Sabite karşı 4/10, al-tuta karşı 2/10.
+- IWM: 2019 ve 2025 (2/10). Sabite karşı 3/10, al-tuta karşı 4/10.
+- Ölçüt (≥7/10) GEÇMEDİ.
+- 2020 al-tuta karşı: RSP +162,715 $, IWM +163,005 $. Diğer yılların çoğunda fark ya sıfır ya eksi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 52 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21at (45 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 52 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 53 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21au (46 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 53 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 52 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 53 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
