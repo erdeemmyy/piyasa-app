@@ -5,7 +5,8 @@ Gerçekleşen ağırlık hedefin yanında fiyat sürüklenmesini (iki emir aras�
   gerçek = Σ log(1 + a·g), ortalama = Σ log(1 + ā·g), zamanlama = gerçek − ortalama,
   yuvarlama = log(brüt son/500) − gerçek (emir günü kuruş yuvarlaması), maliyet = log(net son/500) − log(brüt son/500) (1,50 $ + %0,1).
 Toplam: dört parçanın farkı = log(net kural / net al-tut). Hepsi ×100.
-Hizalama denetimi: emir olmayan her günde nav[k+2] = nav[k+1]·(1 + a[k]·g[k]); bir gün kaydırılmış ağırlıkla aynı denklem tutmamalı.
+Hizalama denetimi: emir olmayan her günde nav[k+2] = nav[k+1]·(1 + a[k]·g[k]) (eşik 1e-12). Negatif kontrol: aynı bakiyeler ve aynı g[k] ile
+  yalnız ağırlık bir gün kaydırılır (a[k-1]); emirsiz günlerin çoğunda tutmaz, iki emir arasında pay sabitse tutar (eşik 1e-9).
 Ölçüt (üçüncü taraf): 2020 hariç 9 yılın ≥6'sında yıl içi medyan zamanlama (sıralı − al-tut) > 0, iki fonda; 0 sayılmaz.
 Çalıştır: python3 -I yillik_zamanlama_kontrol.py yahoo.csv > ../sonuc/yillik_zamanlama.txt"""
 import os, io, sys, runpy, contextlib
@@ -37,7 +38,7 @@ def parcalar(fiyat, w, dg):
     em = emir_gunleri(w, dg)[1:]                                       # em[k]: k+1. fiyatta emir
     tahmin = nav[1:-1] * (1 + a * g); ger = nav[2:]
     sap = np.abs(ger - tahmin) / ger
-    kay = np.abs(ger[1:] - nav[1:-2] * (1 + a[1:] * g[:-1])) / ger[1:]   # bir gün kaydırılmış (yanlış) hizalama
+    kay = np.abs(ger[1:] - nav[2:-1] * (1 + a[:-1] * g[1:])) / ger[1:]   # negatif kontrol, k ≥ 1: nav[k+1] → nav[k+2] ve g[k] aynı, yalnız ağırlık a[k-1]
     hiz = (sap[~em] < 1e-12).all(), int((sap > 1e-12).sum()), int(em.sum()), int((kay[~em[1:]] > 1e-9).sum()), int((~em[1:]).sum())
     gercek = np.log1p(a * g).sum(); ort = np.log1p(a.mean() * g).sum(); brut = np.log(nav[-1] / 500); nt = np.log(net / 500)
     return np.array([ort, gercek - ort, brut - gercek, nt - brut, nt]), net, hiz
@@ -52,7 +53,7 @@ for fon in ("RSP", "IWM"):
     HZ = np.array(HZ)
     print(f"\n#### {fon}")
     print(f"hizalama: emirsiz günlerde nav = önceki nav·(1 + a·g) {int(HZ[:, 0].sum())}/{len(HZ)} defter; sapan gün toplamı {int(HZ[:, 1].sum())} "
-          f"(hepsi emir günü; emir günü toplamı {int(HZ[:, 2].sum())}); bir gün kaydırılmış ağırlıkla tutmayan emirsiz gün {int(HZ[:, 3].sum())}/{int(HZ[:, 4].sum())}")
+          f"(hepsi emir günü; emir günü toplamı {int(HZ[:, 2].sum())}); yalnız ağırlık bir gün kaydırılınca (a[k-1]) tutmayan emirsiz gün {int(HZ[:, 3].sum())}/{int(HZ[:, 4].sum())}")
     yil = np.array([y for y, _ in pencere]); dis = yil != 2020
     for k in ("sabit-kural", "sıralı"):
         x = 100 * (np.array(P[k]) - np.array(P["al-tut"]))

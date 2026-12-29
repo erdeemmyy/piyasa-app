@@ -1,6 +1,6 @@
 
 #### RSP
-hizalama: emirsiz günlerde nav = önceki nav·(1 + a·g) 600/600 defter; sapan gün toplamı 1965 (hepsi emir günü; emir günü toplamı 1965); bir gün kaydırılmış ağırlıkla tutmayan emirsiz gün 134364/134847
+hizalama: emirsiz günlerde nav = önceki nav·(1 + a·g) 600/600 defter; sapan gün toplamı 1965 (hepsi emir günü; emir günü toplamı 1965); yalnız ağırlık bir gün kaydırılınca (a[k-1]) tutmayan emirsiz gün 10567/134847
 
 sabit-kural − al-tut (log ×100). Toplam = log(net/net al-tut): en büyük sapma 2.13e-14; net sütunu aynı 2.13e-14
 yıl   yıl içi medyan: ortalama / zamanlama / yuvarlama / maliyet / net
@@ -37,7 +37,7 @@ yıl   yıl içi medyan: ortalama / zamanlama / yuvarlama / maliyet / net
 yuvarlama: en büyük |fark| 0.00309, ortalama |fark| 0.00087 (log ×100)
 
 #### IWM
-hizalama: emirsiz günlerde nav = önceki nav·(1 + a·g) 600/600 defter; sapan gün toplamı 1965 (hepsi emir günü; emir günü toplamı 1965); bir gün kaydırılmış ağırlıkla tutmayan emirsiz gün 134653/134847
+hizalama: emirsiz günlerde nav = önceki nav·(1 + a·g) 600/600 defter; sapan gün toplamı 1965 (hepsi emir günü; emir günü toplamı 1965); yalnız ağırlık bir gün kaydırılınca (a[k-1]) tutmayan emirsiz gün 10507/134847
 
 sabit-kural − al-tut (log ×100). Toplam = log(net/net al-tut): en büyük sapma 2.84e-14; net sütunu aynı 2.13e-14
 yıl   yıl içi medyan: ortalama / zamanlama / yuvarlama / maliyet / net

@@ -530,7 +530,7 @@ Aynı 200 yıllık hesapta kuralın log getirisi (×100) al-tuta göre dört par
 - Başlangıçlar ve yıllar örtüşüyor. Bu sonradan yapılmış bir tanı.
 
 Denetimler:
-- Hizalama: işlem sonrası pay ertesi işlem fiyatına kadarki getiriyle eşleniyor. Emir olmayan günlerde nav = önceki nav·(1 + pay·getiri) her fonda 600/600 defterde tutuyor. Sapan 1965 günün hepsi emir günü. Bir gün kaydırılmış payla bu eşitlik, emir olmayan günlerin %99,6'sında bozuluyor.
+- Hizalama: işlem sonrası pay ertesi işlem fiyatına kadarki getiriyle eşleniyor. Emir olmayan günlerde nav = önceki nav·(1 + pay·getiri) her fonda 600/600 defterde tutuyor. Sapan 1965 günün hepsi emir günü. Negatif kontrolde başlangıç bakiyesi, bitiş bakiyesi ve getiri aynı kalıyor, yalnız pay bir gün kaydırılıyor. Bu durumda eşitlik emirsiz 134 847 günün RSP'de 10 567'sinde, IWM'de 10 507'sinde bozuluyor (eşik 1e-9). Al-tutta hiç bozulmuyor (0/45 400), çünkü nakit yalnız birkaç kuruş ve pay gün içinde 1e-9'dan az kayıyor. Sabit kural ve sıralıda bozulma oranı yaklaşık %11-12. Kontrol zayıf ama yönü doğru. İlk yazılan %99,6 yanlıştı: o kontrol iki dönem sonraki bakiyeyi tek dönemin getirisiyle karşılaştırıyordu.
 - Toplam: dört parçanın toplamı her hesapta log(net kural / net al-tut) ile en çok 3e-14 farkla aynı.
 - Yuvarlama ayrı bir parça: en büyük |fark| 0,004, ortalaması 0,001 (log ×100). Sonucu etkilemiyor.
 
