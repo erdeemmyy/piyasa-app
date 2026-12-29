@@ -591,7 +591,7 @@ Bu kuralda ilk tahsis ve ara azaltımlar (a > 0,5 → 1 − a) olduğu gibi kal�
   - Ek değişkenlerin hiçbiri hem VIX'ten hem RV'den düşük Brier'i ECE10 kötüleşmeden vermiyor.
 - Sonradan tanı (keşif, 20 başlangıç, SPY):
   - RV ilk alarmı yalnız temiz günlerde başlatılınca medyan son 2367,86 $ / DD −19,70. Sınırsız RV 1862,37 / −19,39, al-tut 2101,285 / −33,72.
-  - Al-tuta göre yıl medyanı göreli fark: 2020'de +%14,85. 2020 çıkarılıp diğer yılların çarpanları çarpılınca eşli medyan −%1,88; 2020 dahil +%12,69. Üstünlüğün tamamı 2020'den geliyor.
+  - Al-tuta göre yıl medyanı göreli fark: 2020'de +%14,85. Tam dönemde filtreli RV al-tutu 20 başlangıcın 20'sinde geçiyor (medyan +%12,69). 2020 çarpanı çıkarılınca yalnız 1/20 başlangıç artıda kalıyor (en iyisi +%0,31, medyan −%1,88). Bu hesap 2020 boyunca taşınan pozisyonları korur; 2020 atlanıp işlemler yeniden benzetilmez.
   - Sınırsız RV'ye göre ise 2020 hariç +%13,32. Bu, temiz olmayan günlerdeki alarmların maliyetini gösteriyor.
   - Kredi bayrağı bu simülasyonda VIX ile aynı sonucu veriyor (1292,155).
 - Sonuç: önerilmiyor. Seçim sonradan yapıldı ve aynı veri kullanıldı.

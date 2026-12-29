@@ -82,3 +82,7 @@ for ref in (("al-tut", False), ("rv", False)):
     print(f"RV yalnız temiz / {ref[0]}{'' if ref[0] == 'al-tut' else ' sınırsız'}: yıl medyanı göreli % "
           + " ".join(f"{v:+.2f}" for v in 100 * (np.median(rel, 0) - 1))
           + f"; 2020 hariç çarpım medyanı {100 * (np.median(np.delete(rel, 4, 1).prod(1)) - 1):+.4f} %; 2020 dahil {100 * (np.median(rel.prod(1)) - 1):+.4f} %")
+rel = Y[("rv", True)] / Y[("al-tut", False)]; tam = rel.prod(1); dis = np.delete(rel, 4, 1).prod(1)
+print(f"başlangıç başına (RV yalnız temiz / al-tut): tam dönem artı {int((tam > 1).sum())}/20 (medyan {100 * (np.median(tam) - 1):+.2f} %); "
+      f"2020 çarpanı çıkarılınca artı {int((dis > 1).sum())}/20 (en iyi {100 * (dis.max() - 1):+.2f} %, medyan {100 * (np.median(dis) - 1):+.2f} %). "
+      "Not: 2020 boyunca taşınan pozisyonlar korunur; 2020 atlanıp işlemler yeniden benzetilmez.")

@@ -67,3 +67,4 @@ sonradan tanı: ilk alarm yalnız temiz günlerde, SPY 500 $, 20 başlangıç; m
    al-tut   sınırsız       2101.285 / -33.7173
 RV yalnız temiz / al-tut: yıl medyanı göreli % +0.00 -1.75 +2.13 -0.00 +14.85 -1.02 +5.60 -0.00 -4.85 -1.68; 2020 hariç çarpım medyanı -1.8835 %; 2020 dahil +12.6898 %
 RV yalnız temiz / rv sınırsız: yıl medyanı göreli % +3.92 +0.02 -3.11 +6.45 +12.64 +0.02 +0.65 +0.00 +2.75 +2.20; 2020 hariç çarpım medyanı +13.3191 %; 2020 dahil +27.6431 %
+başlangıç başına (RV yalnız temiz / al-tut): tam dönem artı 20/20 (medyan +12.69 %); 2020 çarpanı çıkarılınca artı 1/20 (en iyi +0.31 %, medyan -1.88 %). Not: 2020 boyunca taşınan pozisyonlar korunur; 2020 atlanıp işlemler yeniden benzetilmez.
