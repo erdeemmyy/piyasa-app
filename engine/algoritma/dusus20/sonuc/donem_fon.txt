@@ -13,3 +13,12 @@ IWM: medyan son al-tut / RV / temiz 616.635 / 586.605 / 640.485; DD -31.9116 / -
 SPY: medyan son al-tut / RV / temiz 2101.285 / 1862.370 / 2367.860; DD -33.7173 / -19.3935 / -19.7013; Sharpe0 0.8958 / 1.0895 / 1.0589; son > al-tut 20/20, > RV 20/20; ortak 0/20; ilk gün ağırlığı hesap içi bayrağa göre 40/40
 RSP: medyan son al-tut / RV / temiz 1591.490 / 1439.275 / 1812.975; DD -39.0413 / -21.6906 / -21.8922; Sharpe0 0.7248 / 0.8583 / 0.8757; son > al-tut 20/20, > RV 20/20; ortak 0/20; ilk gün ağırlığı hesap içi bayrağa göre 40/40
 IWM: medyan son al-tut / RV / temiz 1375.640 / 1319.690 / 1729.465; DD -41.1333 / -27.8063 / -28.3619; Sharpe0 0.5591 / 0.6338 / 0.7017; son > al-tut 20/20, > RV 20/20; ortak 0/20; ilk gün ağırlığı hesap içi bayrağa göre 40/40
+
+#### 2021-25 geçmiş duyarlılığı (temiz RV vs al-tut ve RV, ortak /20; temiz medyan son / DD / Sharpe0; RV medyan son)
+tam geçmiş                         RSP: ortak 0/20; temiz 743.780 / -19.5180 / 0.5912; RV 704.070
+tam geçmiş                         IWM: ortak 20/20; temiz 640.485 / -28.6981 / 0.3392; RV 586.605
+(a) ilk 252 seans bayrak kapalı    RSP: ortak 0/20; temiz 754.770 / -19.5110 / 0.6079; RV 714.580
+(a) ilk 252 seans bayrak kapalı    IWM: ortak 20/20; temiz 635.730 / -28.7031 / 0.3315; RV 582.230
+(b) RV ve eşik yalnız 2021'den     RSP: ortak 0/20; temiz 754.770 / -19.5110 / 0.6079; RV 715.740
+(b) RV ve eşik yalnız 2021'den     IWM: ortak 20/20; temiz 635.730 / -28.7031 / 0.3315; RV 577.190
+(b) bayrak günleri 2021-25: 244 (tam geçmiş 265); ilk bayrak 2022-02-01

@@ -602,6 +602,11 @@ SPY sinyalleri olduğu gibi kullanıldı: tam seriden RV bayrağı ve temiz gün
 - Geçmiş korunuyor: hesap içindeki bayrak tam seri bayrağıyla aynı. Geçmiş dönem başında kesilseydi ilk 252 günde eşik hesaplanamazdı. Bu durumda kaybolacak bayrak günü sayısı:
   - 2016-19: RV 37, temiz 1
   - 2021-25: RV 19, temiz 19
+  - Bu sayım geçme sonucunu yeniden hesaplamıyordu. 2021-25 IWM için yeniden hesaplandı:
+    - İki RV kolunda ilk 252 seansta bayrak kapatılınca IWM yine 20/20 geçiyor (temiz medyan son 635,73 $, DD −28,70, Sharpe0 0,3315).
+    - RV ve 252 günlük eşik yalnız 2021 verisinden kurulunca da yine 20/20 geçiyor (aynı temiz değerler; bayrak günü 244, tam geçmişte 265).
+    - RSP iki durumda da 0/20.
+    - Sonuç: geçmiş bakiyeyi değiştiriyor, bu örnekte geçme sonucunu değiştirmiyor.
 - Ölçüt: temiz RV, hem al-tutu hem sınırsız RV'yi aynı anda üç ölçüde geçmeli (son > , Sharpe0 > , DD ≥). Bu üçünün birlikte tuttuğu başlangıç sayısı:
   - 2016-19: SPY 0, RSP 0, IWM 0 (her biri /20). Temiz RV'nin DD'si al-tutla aynı; RV'den 6,20 (RSP) ve 7,86 (IWM) puan daha derin.
   - 2021-25: SPY 0, RSP 0, IWM 20 (her biri /20).
