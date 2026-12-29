@@ -466,7 +466,7 @@ Kuruş sınırı:
   - RSP, başlangıç 18, 2018-10-12 bloğu atlanmış yol: 2022-12-12'de 36,53 $ nakit, adet 0,255868 → 0,255867 (35,00 + 1,54 = 36,54 → 34,99 + 1,53).
   - IWM, başlangıç 18, normal sıralı yol: 2022-11-01'de 96,59 $ nakit, adet 0,543463 → 0,543462 (95,00 + 1,60 = 96,60 → 94,99 + 1,59 = 96,58).
   - Aynı IWM olayı altı atlama yolunda da var (atlanan bloklar 2022-11-10, 2024-04-30, 2024-07-24, 2024-11-07, 2024-12-27, 2025-03-05).
-- Üçüncü tarafın küçültmesi farklı: adetten tavana yuvarlanmış 0,01/fiyat kadar düşüyor (IWM'de 0,543405; 94,98 + 1,59 = 96,57, 2 kuruş artıyor). Bizimki koşulu sağlayan en büyük adedi seçiyor, hedefe en yakın olan bu. Son değer, emir ve ücret iki yöntemde aynı (IWM j=18: 1739,52 $, 52 emir, 108,33 $); yalnız ara bakiyeler 1 kuruş farklı.
+- Üçüncü tarafın küçültmesi farklı: adetten tavana yuvarlanmış 0,01/fiyat kadar düşüyor (IWM'de 0,543405; 94,98 + 1,59 = 96,57, 2 kuruş artıyor). Bizimki koşulu sağlayan en büyük adedi seçiyor, hedefe en yakın olan bu. Üçüncü tarafın bildirdiğine göre son değer, emir ve ücret iki yöntemde aynı (IWM j=18: 1739,52 $, 52 emir, 108,33 $), ara bakiyeler kuruş düzeyinde farklı; bunu ayrıca denetlemedim.
 - 160 normal defterin hepsi hesap500_genel ile aynı.
 
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
