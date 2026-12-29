@@ -1,0 +1,10 @@
+
+hisse: göreli beta sinyal 1.23, basit kıyas 1.36 | sinyal ile basit kıyas örtüşmesi %70
+2001-26: yarıyıl 48 | sinyal − basit kıyas getiri -1.20 (p 0.982; ters yönde 0.018), isabet +6.2 (p 0.0000) | beta payı düşülmüş fark +1.06 (p 0.147) | takvim yılı birimi 26 yıl +4.44 (p 0.001) | basit kıyasın evren farkı +4.09 (p 0.004)
+2001-13: yarıyıl 23 | sinyal − basit kıyas getiri -2.36 (p 0.991; ters yönde 0.009), isabet +5.5 (p 0.0000) | beta payı düşülmüş fark +2.07 (p 0.147) | takvim yılı birimi 13 yıl +7.59 (p 0.001) | basit kıyasın evren farkı +6.99 (p 0.010)
+2014-26: yarıyıl 25 | sinyal − basit kıyas getiri -0.14 (p 0.598; ters yönde 0.402), isabet +6.9 (p 0.0000) | beta payı düşülmüş fark +0.13 (p 0.436) | takvim yılı birimi 13 yıl +1.30 (p 0.100) | basit kıyasın evren farkı +1.42 (p 0.142)
+
+fon: göreli beta sinyal 1.16, basit kıyas 1.20 | sinyal ile basit kıyas örtüşmesi %82
+2001-26: yarıyıl 17 | sinyal − basit kıyas getiri +0.37 (p 0.119; ters yönde 0.881), isabet +3.8 (p 0.0058) | beta payı düşülmüş fark +1.06 (p 0.090) | takvim yılı birimi 13 yıl +2.43 (p 0.029) | basit kıyasın evren farkı +1.93 (p 0.030)
+2001-13: yarıyıl 9 | sinyal − basit kıyas getiri +0.51 (p 0.067; ters yönde 0.937), isabet +1.4 (p 0.0514) | beta payı düşülmüş fark +1.88 (p 0.085) | takvim yılı birimi 7 yıl +3.83 (p 0.048) | basit kıyasın evren farkı +3.10 (p 0.044)
+2014-26: yarıyıl 8 | sinyal − basit kıyas getiri +0.20 (p 0.394; ters yönde 0.609), isabet +6.6 (p 0.0607) | beta payı düşülmüş fark +0.13 (p 0.426) | takvim yılı birimi 6 yıl +0.80 (p 0.254) | basit kıyasın evren farkı +0.61 (p 0.270)

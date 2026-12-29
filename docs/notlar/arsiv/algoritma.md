@@ -456,3 +456,18 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - Güç sınırı: sapma ABD'de 2,4, havuzda 2,2 puan; ~4 puandan küçük gerçek etki bu örnekle görülemez. 'Gösterilemedi', 'işe yaramaz' değil. Evrenler bugün yaşayan şirketler.
 - Karar: motora kural bağlanmadı, ekran değişmedi (canlı metin zaten 'dip bölgesi tek başına erken çalar' diyor). Önceki gece (27 Ara, Dip göstergeleri kartı) arşivde.
 - Denetim #10 ek duyarlılığı (`abd_dipgiris_duyarlilik.py`, ön kayıt sonucu değişmez): ana çalışma eksik oranı 'sinyal yok' sayıyordu, penceresi eksik 27 Nis 1973 (ve Japonya 19 Oca 2001) olaya girmişti. 60/60 geçerli gözlem şartıyla ABD 1973-97 9 olay, 7 artı, ort %3,09, fark +0,65 (ana: 10 / 8 / %3,00 / +0,55); havuz 30 olay, 20 artı fark, +2,61. Havuzdaki 20/31 yuvarlanmamış işaretle doğru (1987 farkı +0,004). Yeni veri çekiminde BIST tüm-gün ortalaması %1,30 → %1,35 kaydı; ABD sayıları aynı.
+
+## Gece 29 Ara: hisse 'Fırsat kuralı' (%77–81) olay sayımında (`abd_firsat126.py`, `sonuclar/abd_firsat126_*`)
+- İzleme (28 Ara verisi; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,86 / al-tut 1,00 (fark 0,14, eşik 0,20). BIST KÖTÜLEŞME sürüyor (−1,00 / −0,13; motorda bağlı değil, nedeni 24 Ara'da incelendi; skor tazelendi).
+- Ölçütler getiriden önce yazıldı (3005674). 365 hisse, 126 işlem günü; piyasa koşulunun kesintisiz dönemi = tek olay, olaylar eşit ağırlıklı.
+| Dönem | olay | hisse-gün sayımı | **olay sayımı** | taban | aynı gün bütün hisseler | getiri farkı (aynı gün evrene göre) |
+|---|---|---|---|---|---|---|
+| 2001-26 | 17 | %80,8 | **%74,2** | %65,3 | %76,9 | +2,7 puan |
+| 2001-13 | 9 | %82,9 | %78,3 | %65,9 | %80,1 | +3,7 |
+| 2014-26 | 8 | %78,0 | %69,5 | %64,1 | %73,3 | +1,6 |
+| 1994-2000 | 3 | %69,8 | %73,1 | %67,9 | | +3,8 |
+- **Ön kayıtlı iki ölçüt de GEÇTİ:** oran tabanın üstünde (Holm p 0,010 — 29 Ara düzeltmesi, eski 0,001: kaydırma sınaması olayları kesilmiş seride kuruyordu; iki yarı artı; tek olay çıkınca +7,7 … +12,0), getiri farkı artı (Holm p 0,010; iki alt evren ve fonlar artı).
+- Ama ekrandaki %77–81 hisse-günü sayımıdır; uzun krizler (2002-03, 2008-09, 2020) günlerin üçte ikisini oluşturuyor. Olay başına doğru sayı %74.
+- Oranı yükselten **piyasa**, hisse koşulu değil: aynı günlerde bütün hisselerin %76,9'u artıda, kurala uyanların %74,2'si (−2,7 puan). Getiri farkı bugün yaşayan şirketlerle yukarı şişer; fonlarda +0,95 puan ve şanstan ayrılmıyor (p 0,36).
+- Sonradan bakılan tanılar (`--ek`, ölçüt değil): kuralın yandığı İLK gün alanda oran %61,7, yani tabanın altında; olayın 60. gününden sonra %81,6 (7 olay). Kuralın seçildiği yıllardan sonraki 2019-26'da 5 olay, %67,6 / taban %62,9, p 0,17 (düzeltme: eski 0,09 aynı olay tanımını sınamıyordu, %68,7'yi sınıyordu). 'Yalnız ilk gün' satırının hisse-gün/gün oranı da düzeltildi: 1594 / %63,4 (eski 178.111 / %80,75 bütün günlerdendi). Ön kayıt 'bütün dairesel kaymalar' diyordu, kod uçlardan 126'şar kaymayı dışarıda bırakıyordu; sonuç bu tanımla kaldı, sıfır dışı bütün kaymalarla p ayrıca: hisse 2001-26 0,0055, 2001-13 0,0086 (0,0003 yerine), 2014-26 0,0655, 2019-26 0,1892; fon 2001-26 0,4248, 2001-13 0,5729, 2014-26 0,3803, 2019-26 0,6355. Karar değişmiyor. Veri 28 Ara'da yeniden indi, hisse-gün sayıları ±14 oynadı, oranlar aynı. 2022 olayı %24.
+- Karar: motora bir şey bağlanmadı, ekran değişmedi. Hisse kartı cümlesi için düzeltme önerildi (aşağıda); karar erdem'de. 28 Ara bölümü arşive taşındı.

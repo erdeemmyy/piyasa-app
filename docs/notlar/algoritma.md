@@ -3,7 +3,7 @@
 Kural: kanıtlanmamış kural motora girmez. erdem: "daha iyi sonuç verenle devam et", "iyi çalışmalar direk entegre edilsin" (açıkça iyi → bağla, sınırda → sor).
 Ayrıntılar ve eski sınamalar: `arsiv/algoritma.md`. Sonuç tabloları: `engine/algoritma/sonuclar/`.
 
-## Durum (29 Ara 2026)
+## Durum (30 Ara 2026)
 - **27 Ara dinamik VIX (erdem onayı "Yayınla … dinamik vix i"):** `engine/dinamik_vix.py` (log VIX lojistik, yıllık yeniden kurma, 252 seans %80 sıra bayrağı; araştırmayla fark 0, `denetim/test_dinamik_vix.py`). yon.py `out['dvix']` → summary.yon.dvix. app.js yonHTML 'Göstergeler ve Fed takvimi' kartına özet + 'Dinamik VIX · yalnız bilgi' bölümü (Tasarım/Direktör dosyası, Koordinatör'e not). AL-SAT'a ve pozisyon ağırlığına BAĞLI DEĞİL; sınama: 2016-25 al-tut'un gerisinde (1577 vs 2101 $).
 - **ABD piyasa kuralı = büyüme-trend v1 (etkin)**: çık = S&P SMA200 altı **ve** işsizlik 12 aylık ortalamasının üstünde (`engine/buyume_trend.py`, `SURUM = 1`).
   **v2 (Sahm tipi: işsizlik 12 ay dibinden ≥0,5 puan yukarıda) kodda var ama KAPALI**: erdem 15 Ara "1990'a kadar sınansın, sonra" dedi; onaysız `SURUM = 2` yapılmaz.
@@ -31,20 +31,19 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - Doğrulama betiği `engine/algoritma/denetim10.py`, sonuç `sonuclar/denetim10.txt`. Kural değişmedi.
 - BIST oos_*.csv zaten ısınma sonrası; ikinci 500 gün ısınma 126/192 veriyor, doğrusu 105/305. Eski bist_kod+anahtar bulgusu (%3,3) geçersiz.
 
-## Gece 29 Ara: hisse 'Fırsat kuralı' (%77–81) olay sayımında (`abd_firsat126.py`, `sonuclar/abd_firsat126_*`)
-- İzleme (28 Ara verisi; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,86 / al-tut 1,00 (fark 0,14, eşik 0,20). BIST KÖTÜLEŞME sürüyor (−1,00 / −0,13; motorda bağlı değil, nedeni 24 Ara'da incelendi; skor tazelendi).
-- Ölçütler getiriden önce yazıldı (3005674). 365 hisse, 126 işlem günü; piyasa koşulunun kesintisiz dönemi = tek olay, olaylar eşit ağırlıklı.
-| Dönem | olay | hisse-gün sayımı | **olay sayımı** | taban | aynı gün bütün hisseler | getiri farkı (aynı gün evrene göre) |
-|---|---|---|---|---|---|---|
-| 2001-26 | 17 | %80,8 | **%74,2** | %65,3 | %76,9 | +2,7 puan |
-| 2001-13 | 9 | %82,9 | %78,3 | %65,9 | %80,1 | +3,7 |
-| 2014-26 | 8 | %78,0 | %69,5 | %64,1 | %73,3 | +1,6 |
-| 1994-2000 | 3 | %69,8 | %73,1 | %67,9 | | +3,8 |
-- **Ön kayıtlı iki ölçüt de GEÇTİ:** oran tabanın üstünde (Holm p 0,010 — 29 Ara düzeltmesi, eski 0,001: kaydırma sınaması olayları kesilmiş seride kuruyordu; iki yarı artı; tek olay çıkınca +7,7 … +12,0), getiri farkı artı (Holm p 0,010; iki alt evren ve fonlar artı).
-- Ama ekrandaki %77–81 hisse-günü sayımıdır; uzun krizler (2002-03, 2008-09, 2020) günlerin üçte ikisini oluşturuyor. Olay başına doğru sayı %74.
-- Oranı yükselten **piyasa**, hisse koşulu değil: aynı günlerde bütün hisselerin %76,9'u artıda, kurala uyanların %74,2'si (−2,7 puan). Getiri farkı bugün yaşayan şirketlerle yukarı şişer; fonlarda +0,95 puan ve şanstan ayrılmıyor (p 0,36).
-- Sonradan bakılan tanılar (`--ek`, ölçüt değil): kuralın yandığı İLK gün alanda oran %61,7, yani tabanın altında; olayın 60. gününden sonra %81,6 (7 olay). Kuralın seçildiği yıllardan sonraki 2019-26'da 5 olay, %67,6 / taban %62,9, p 0,17 (düzeltme: eski 0,09 aynı olay tanımını sınamıyordu, %68,7'yi sınıyordu). 'Yalnız ilk gün' satırının hisse-gün/gün oranı da düzeltildi: 1594 / %63,4 (eski 178.111 / %80,75 bütün günlerdendi). Ön kayıt 'bütün dairesel kaymalar' diyordu, kod uçlardan 126'şar kaymayı dışarıda bırakıyordu; sonuç bu tanımla kaldı, sıfır dışı bütün kaymalarla p ayrıca: hisse 2001-26 0,0055, 2001-13 0,0086 (0,0003 yerine), 2014-26 0,0655, 2019-26 0,1892; fon 2001-26 0,4248, 2001-13 0,5729, 2014-26 0,3803, 2019-26 0,6355. Karar değişmiyor. Veri 28 Ara'da yeniden indi, hisse-gün sayıları ±14 oynadı, oranlar aynı. 2022 olayı %24.
-- Karar: motora bir şey bağlanmadı, ekran değişmedi. Hisse kartı cümlesi için düzeltme önerildi (aşağıda); karar erdem'de. 28 Ara bölümü arşive taşındı.
+## Gece 30 Ara: hisse dip sinyali cümlesi ('%30'u gerçek dip') dönem sayımında DOĞRU; getiri üstünlüğü en çok düşen hisseyi almanın üstünlüğünü geçmiyor (`abd_hissedip60.py`, `sonuclar/abd_hissedip60_*`)
+- İzleme (29 Ara verisi; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,86 / al-tut 1,00 (fark 0,14, eşik 0,20). BIST KÖTÜLEŞME sürüyor (−1,01 / −0,10; motorda bağlı değil, nedeni 24 Ara'da incelendi; skor tazelendi).
+- Ölçütler sonuçtan önce yazıldı (b53c9d3). 365 hisse; canlı hisse dip modeli her yıl yalnız geçmişle yeniden eğitildi (skor dağılımı canlıyla 0,9995 korelasyonlu; veri 11 Ara'ya kadar, makro önbelleğin sonu). Birim = takvim yarıyılı, eşit ağırlık; kıyas = aynı gün bütün hisseler.
+| Dönem | yarıyıl | hisse-gün isabeti | yarıyıl isabeti | aynı gün bütün hisseler | 60g getiri / aynı gün evren | fark | artıda olma farkı | 60g en derin düşüş farkı |
+|---|---|---|---|---|---|---|---|---|
+| 2001-26 | 48 | %29,8 | **%32,7** | %6,8 | %9,5 / %6,6 | **+2,9** (p 0,006) | −2,5 puan | −3,3 puan |
+| 2001-13 | 23 | %29,4 | %33,4 | %7,6 | %11,8 / %7,2 | +4,6 (p 0,020) | −3,5 | −4,1 |
+| 2014-26 | 25 | %29,9 | %32,0 | %6,1 | %7,3 / %6,1 | +1,3 (p 0,086) | −1,6 | −2,6 |
+- **Ön kayıtlı üç ölçüt de GEÇTİ** (Holm p: isabet 0,0001, getiri 0,006; iki yarı, iki alt evren ve fonlar artı; tek yarıyıl çıkınca +2,0 … +3,3). Ekrandaki '%30', 'ortalama getiri yükseliyor, artıda kalma oranı değişmiyor, yoldaki düşüş daha derin' cümleleri doğru; metin değişikliği gerekmiyor.
+- Ama getiri üstünlüğü modele ait görünmüyor. Bilgi satırı: her gün aynı sayıda, 60 günlük zirvesinden EN ÇOK DÜŞEN hisseyi almak +4,1 puan verdi, model +2,9 (iki listenin örtüşmesi %70). Model dibi daha iyi buluyor (isabet +6,2 puan), daha çok kazandırmıyor.
+- Sonradan bakılan tanılar (`--ek`, ölçüt değil): sinyalli hisselerin göreli betası 1,23; beta payı düşülünce fark +1,06, şanstan ayrılmıyor (p 0,15; 2014-26 +0,13, p 0,44). Kümenin ilk gününde alanda fark +0,9 (p 0,06).
+- Sınır: evren bugün yaşayan şirketler; düşüp batanlar yok, getiri farkı yukarı şişer. Komşu yarıyılların 60 günlük pencereleri kısmen örtüşür (takvim yılı birimiyle işaret aynı, p 0,001). Fonlarda yalnız 17 yarıyıl var.
+- Karar: motora bir şey bağlanmadı, ekran değişmedi. 29 Ara bölümü arşive taşındı.
 
 - 20 Ara öneri (`adim_oneri.py`, `sonuclar/adim_oneri.txt`): uyarı sürerken dönüşü kapatmak (D1/D2) karışık (1990-2026 %9,24 → %8,82/%9,06; son 3y iyi, 2014-26 kötü) → bağlanmadı. dip/dönüş kodu günlerin %87,5'inde; 'son 60 seansta w<1' koşuluyla %13,3. Karar erdem'de.
 - 20 Ara 2. tur (`denetim10b.py`): pencereler hizalı (önceki 60 seans) etiket %87,5 → %13,5; 'yeniden artırılıyor' yalnız w bugün arttıysa %2,05 → %0,73; birleşik %12,2. RSI adayı (ChatGPT tanımı) 1993-2000 ve 2001-13'te mevcuttan kötü, 1963+ GSPC'de de kötü → önerilmedi.
@@ -64,10 +63,12 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - ABD 'Dip göstergeleri' kartı: 27 Ara gecesi sınandı; dönüş teyidi ve put/call aşırı korunma gösterilemedi. Aynı geçmiş veriyle yeniden açılmaz.
 - Genişlik dip bölgesine ilk giriş: 28 Ara gecesi görülmemiş veride sınandı (ABD 1973-97, Avrupa, Japonya, BIST); doğrulanmadı. Aynı geçmiş veriyle yeniden açılmaz; yeni olay geldikçe izlenir.
 - Hisse 'Fırsat kuralı' cümlesi: 29 Ara gecesi sınandı; oran tabandan yüksek ama %77–81 değil %74, kaynağı piyasa toparlanması. Aynı geçmiş veriyle yeniden açılmaz.
-- SIRADAKİ: aynı karttaki 'Hisse dip sinyalinin geçmişte %30’u gerçek dip bölgesiydi' cümlesi: olay başına say, aynı gün evrenle karşılaştır, dip sinyalinden sonraki 60 günlük getiriye bak.
+- Hisse dip sinyali cümlesi: 30 Ara gecesi sınandı; %30 doğru, getiri farkı 'en çok düşeni al' kıyasını geçmiyor. Aynı geçmiş veriyle yeniden açılmaz.
+- SIRADAKİ: aynı karttaki 'tepe uyarısı satış sinyali değil, büyük hareket riskidir' cümlesi: sinyalden sonraki 60 günde iki yönlü hareket aynı gün evrenden ve yalnız oynaklığa göre seçilmiş hisselerden büyük mü (panel ve yöntem abd_hissedip60.py'de hazır).
 - BIST: bist_kod ileriye dönük kayıt, sektör/XU030.
 
 ## Diğer kollara notlar
+- Motor ABD / Tasarım (30 Ara): hisse dip sinyali cümleleri doğru, değişmesin. Dip sinyali 'al' gerekçesi yapılmasın: getiri farkı en çok düşen hisseleri almaktan iyi değil, artıda kalma oranı ortalamanın altında, yoldaki düşüş daha derin.
 - **Motor ABD / Tasarım (29 Ara, erdem kararı BEKLENİYOR; onaysız ekrana girmez):** hisse kartı ayrıntı notunda (docs/app.js dtStock) 'Fırsat kuralı 6 ay sonra … %23–37’ye düştü' cümlesi yerine:
   'Fırsat kuralı 2001’den beri 17 ayrı dönemde yandı; 6 ay sonra bu hisselerin ortalama %74’ü artıdaydı (herhangi bir gün %65). Aynı günlerde tüm hisselerde oran %77 idi: kazanç hisseden değil, piyasanın toparlanmasından. İlk yandığı gün alanda oran %62; 2022’de %24.' EN çevirisi varsa birlikte güncellenir.
 - Motor ABD / Tasarım (28 Ara): 'dip bölgesine ilk girişte al' diye bir öneri yazılmasın; görülmemiş veride doğrulanmadı.

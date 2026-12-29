@@ -5,6 +5,7 @@ yükseliyor ama artıda kalma oranı değişmiyor' cümleleri, birbirine bağlı
   python algoritma/abd_hissedip60.py --egit      (2001-2026 yıllık ileri yürüyüş → /tmp/hd/oos.pkl, ~10 dk)
   python algoritma/abd_hissedip60.py --denetim   (yalnız sinyal sayıları ve canlı modelle skor dağılımı; isabet ve GETİRİ yazmaz)
   python algoritma/abd_hissedip60.py             (tam çalışma)
+  python algoritma/abd_hissedip60.py --ek        (SONUÇTAN SONRA eklenen tanılar; ölçüt değil: basit kıyasa fark, beta payı, yıl birimi, fonlarda basit kıyas)
 
 ÖN KAYIT (isabet ve getiri hesaplanmadan yazıldı)
 - Model: canlı hisse dip modelinin aynısı (piyasa_yonu/dip_tepe: özellikler tahmin._hisse_X, etiket zigzag %20 / ±10 gün / %6, gbm, leaf 300, negatiflerin %30'u), 365 hisse, 1990+.
@@ -147,5 +148,20 @@ def main():
     J = TB["ana", "dip", "2001-26"].add_prefix("dip_").join(TB["ana", "g60", "2001-26"].add_prefix("g60_"), how="outer"); J.to_csv(os.path.join(SON, "abd_hissedip60_yariyil.csv"), float_format="%.2f"); print(J.round(2).to_string())
 
 
+def ekler():
+    """Sonuçtan sonra eklenen tanılar; ön kayıt ölçütü değildir."""
+    H, F = yukle(); Q = pd.read_pickle(f"{HD}/q.pkl")[["tarih", "ticker"]]; Q["beta"] = np.load(f"{HD}/x.npy", mmap_mode="r")[:, json.load(open(f"{HD}/ad.json")).index("beta120")]
+    for ad, D in (("hisse", H), ("fon", F)):
+        D = D.merge(Q, on=["tarih", "ticker"], how="left", validate="one_to_one"); D = D[D.g60.notna()].copy(); D["dip"] = 100 * D.dip; ev = D.groupby("gun").g60.transform("mean")
+        n = D.groupby("gun").s.transform("sum"); D["b"] = D.groupby("gun").dd60.rank(method="first") <= n; bo = D.beta / D.groupby("gun").beta.transform("mean"); D["bg"] = D.g60 - bo * ev    # beta payı: evren getirisi × göreli beta
+        print(f"\n{ad}: göreli beta sinyal {bo[D.s & (D.tarih >= '2001-01-01')].mean():.2f}, basit kıyas {bo[D.b & (D.tarih >= '2001-01-01')].mean():.2f} | sinyal ile basit kıyas örtüşmesi %{100 * (D.s & D.b).sum() / D.s.sum():.0f}")
+        for d, (a, b) in DONEM.items():
+            Z = D[(D.tarih >= T(a)) & (D.tarih < T(b))]; S, B = Z[Z.s], Z[Z.b]
+            def yy(v, w=None): n = S.groupby("yy").size(); g = S.groupby("yy")[v].mean() - (B.groupby("yy")[w].mean() if w else 0); return g[n >= MIN]
+            k, m, i = yy("g60", "g60"), yy("bg"), yy("dip", "dip"); x = (S.g60 - ev[S.index]).groupby(S.tarih.dt.year).agg(["size", "mean"]); x = x[x["size"] >= MIN]["mean"]; bk = (B.g60 - ev[B.index]).groupby(B.yy).mean().reindex(k.index)
+            print(f"{d}: yarıyıl {len(k)} | sinyal − basit kıyas getiri {k.mean():+.2f} (p {isaret(k):.3f}; ters yönde {isaret(-k):.3f}), isabet {i.mean():+.1f} (p {isaret(i):.4f}) | beta payı düşülmüş fark {m.mean():+.2f} (p {isaret(m):.3f}) | "
+                  f"takvim yılı birimi {len(x)} yıl {x.mean():+.2f} (p {isaret(x):.3f}) | basit kıyasın evren farkı {bk.mean():+.2f} (p {isaret(bk):.3f})")
+
+
 if __name__ == "__main__":
-    veri_hazirla() if "--veri" in sys.argv else egit() if "--egit" in sys.argv else main()
+    ekler() if "--ek" in sys.argv else veri_hazirla() if "--veri" in sys.argv else egit() if "--egit" in sys.argv else main()
