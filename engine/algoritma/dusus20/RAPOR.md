@@ -547,11 +547,20 @@ Yıl sonuçları:
 
 Sonuç: zamanlama 2020 dışında küçük ve artı. Maliyet bunu silip net getiriyi eksiye çeviriyor. Kural değişmedi.
 
+### Ara emri geçmişe göre verme (risk21ax tekrarı, denetim/ara_emir_kontrol.py → sonuc/ara_emir.txt)
+Kural: ilk alarm bloğunun ortasında (t+10) ağırlık a'dan 1 − a'ya geçiriliyor. Bu ara emir ancak geçmişteki aynı yönlü, tamamlanmış bloklarda ara emrin atlamaya göre net kuruş farkı toplamı artıysa veriliyor. Bir örnek bloğu t'den t+22'ye 23 fiyat ve 500 $ ile kuruluyor; etiketi t+22 kapanışında belli oluyor ve yalnız m'den önce biten etiketler kullanılıyor. Üçüncü taraf betiği aynen çalıştı. Bağımsız kodla bütün sayılar aynı çıktı ve 1000/1000 defter her fonda hesap500_genel ile eşleşti.
+- Sızıntı: 22/22 karar, yalnız m'den önceki fiyatlarla (p[:m]) ve m'den sonrası bozulmuş fiyatlarla aynı çıkıyor.
+- 2016-25'teki 16 kararda her kararın 2-11 geçmiş örneği var. Ara emri tutulan karar sayısı RSP'de 4/16, IWM'de 1/16. Örnek az ve hesaplar örtüşüyor.
+- 2020 hariç medyan ücret: sıralıda 9,62 / 9,555 $, kapılı kuralda 8,10 / 8,03 $. Yani yaklaşık 1,52 $ tasarruf.
+- 2020 kaybı: 2020-03-06'daki ara satış (pay 0,708 → 0,292) atlandı. Önceki 5 satış yönlü örneğin toplamı −35,01 $'dı. Bu bloğun kendi sonucu ise +39,59 $ çıktı. Yıl içi medyan sıralıya göre −80,245 $ (RSP) ve −77,155 $ (IWM), DD 6,9 / 6,8 puan daha derin.
+- 2020 hariç 9 yıl: sıralıyı geçen 4 / 4, al-tutu geçen 1 / 2, DD sıralıdan derin olmayan 7 / 7 yıl. Ortak koşul 0/9 ve 0/9; eşik 6/9'du, tutmuyor.
+- Sonuç: kural değişmedi. Ara emri atlamak masrafı azaltıyor ama tek bir krizde korumayı siliyor.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 55 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21aw (48 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 55 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 56 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ax (49 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 56 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 55 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 56 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

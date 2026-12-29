@@ -6,7 +6,8 @@ Gerçekleşen ağırlık hedefin yanında fiyat sürüklenmesini (iki emir aras�
   yuvarlama = log(brüt son/500) − gerçek (emir günü kuruş yuvarlaması), maliyet = log(net son/500) − log(brüt son/500) (1,50 $ + %0,1).
 Toplam: dört parçanın farkı = log(net kural / net al-tut). Hepsi ×100.
 Hizalama denetimi: emir olmayan her günde nav[k+2] = nav[k+1]·(1 + a[k]·g[k]) (eşik 1e-12). Negatif kontrol: aynı bakiyeler ve aynı g[k] ile
-  yalnız ağırlık bir gün kaydırılır (a[k-1]); emirsiz günlerin çoğunda tutmaz, iki emir arasında pay sabitse tutar (eşik 1e-9).
+  yalnız ağırlık bir gün kaydırılır (a[k-1]), eşik 1e-9. ZAYIF KONTROL: emirsiz günlerin yalnız ~%7,8'inde bozulur (RSP 10567, IWM 10507 /
+  134847), çünkü iki emir arasında pay yalnız fiyat sürüklenmesiyle kayar; al-tutta nakit birkaç kuruş olduğundan hiç bozulmaz (0/45400).
 Ölçüt (üçüncü taraf): 2020 hariç 9 yılın ≥6'sında yıl içi medyan zamanlama (sıralı − al-tut) > 0, iki fonda; 0 sayılmaz.
 Çalıştır: python3 -I yillik_zamanlama_kontrol.py yahoo.csv > ../sonuc/yillik_zamanlama.txt"""
 import os, io, sys, runpy, contextlib
