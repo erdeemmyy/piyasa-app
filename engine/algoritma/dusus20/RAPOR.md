@@ -577,11 +577,30 @@ Bu kuralda ilk tahsis ve ara azaltımlar (a > 0,5 → 1 − a) olduğu gibi kal�
   - Artış olumlu RSP'de 4/6, IWM'de 3/6.
 - Sonuç: kural değişmedi.
 
+### Temiz günlerde tahmin ve ilk alarm (risk21az tekrarı, denetim/temiz_gun_kontrol.py → sonuc/temiz_gun.txt)
+"Temiz gün": son 20 seansın hiçbirinde kapanış, önceki 20 kapanışın zirvesinin %95'ine ya da altına inmemiş. Tahminler, R bayrakları, ilk alarm kuralı ve 500 $ defteri ilk_alarm.py'deki ön kayıtlı uygulamamızdan. Üçüncü taraf betiği aynen çalıştı; bağımsız kodla bütün sayılar aynı çıktı.
+- 2016-25'te 2514 sınama günü var, 374'ü pozitif. Temiz gün 1672 (191 pozitif), temiz olmayan 842 (183 pozitif).
+- Gruplar: 374 pozitif gün, ardışık iki pozitif arası 20 sınama gününden kısaysa aynı gruba konuyor. Böyle 21 grup çıkıyor (2-51 gün; en büyükleri 2022 Mart-Haziran 51, 2018 Eylül-Aralık 48, 2025 Şubat-Nisan 41). Gruplar arası en küçük boşluk 23 gün, grup içi en büyük boşluk 18 gün. Sınırlar sonuc/temiz_gun.txt'de.
+- Tek grup silindiğinde Brier farkı (RV − VIX) −0,000825 … +0,001033 arasında kalıyor; tamamında +0,000066. Yani sıralama tek bir düşüş grubuna bağlı.
+- Temiz günlerde Brier / ECE10:
+  - VIX 0,102443 / 0,026698
+  - RV 0,100370 / 0,035482
+  - vade 0,102482 / 0,019309
+  - kredi 0,102510 / 0,026590
+  - genişlik 0,102919 / 0,024969
+  - Ek değişkenlerin hiçbiri hem VIX'ten hem RV'den düşük Brier'i ECE10 kötüleşmeden vermiyor.
+- Sonradan tanı (keşif, 20 başlangıç, SPY):
+  - RV ilk alarmı yalnız temiz günlerde başlatılınca medyan son 2367,86 $ / DD −19,70. Sınırsız RV 1862,37 / −19,39, al-tut 2101,285 / −33,72.
+  - Al-tuta göre yıl medyanı göreli fark: 2020'de +%14,85. 2020 çıkarılıp diğer yılların çarpanları çarpılınca eşli medyan −%1,88; 2020 dahil +%12,69. Üstünlüğün tamamı 2020'den geliyor.
+  - Sınırsız RV'ye göre ise 2020 hariç +%13,32. Bu, temiz olmayan günlerdeki alarmların maliyetini gösteriyor.
+  - Kredi bayrağı bu simülasyonda VIX ile aynı sonucu veriyor (1292,155).
+- Sonuç: önerilmiyor. Seçim sonradan yapıldı ve aynı veri kullanıldı.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 57 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ay (50 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 57 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 58 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21az (51 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 58 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 57 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 58 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

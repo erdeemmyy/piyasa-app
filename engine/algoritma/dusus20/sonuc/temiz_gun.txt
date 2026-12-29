@@ -1,0 +1,69 @@
+sınama günü 2514, pozitif 374; temiz 1672 (pozitif 191), temiz değil 842 (pozitif 183)
+pozitif grup 21; boyut [2, 2, 4, 4, 4, 4, 5, 8, 9, 9, 9, 11, 14, 15, 30, 31, 35, 38, 41, 48, 51]
+   2016-01-04 … 2016-01-29 (4 gün)
+   2016-06-03 … 2016-06-22 (5 gün)
+   2018-01-09 … 2018-03-15 (30 gün)
+   2018-09-12 … 2018-12-18 (48 gün)
+   2019-04-29 … 2019-05-03 (4 gün)
+   2019-07-10 … 2019-07-29 (11 gün)
+   2020-01-28 … 2020-03-27 (38 gün)
+   2020-06-04 … 2020-06-09 (4 gün)
+   2020-08-24 … 2020-09-03 (9 gün)
+   2020-10-07 … 2020-10-22 (9 gün)
+   2021-09-01 … 2021-09-02 (2 gün)
+   2021-12-21 … 2022-02-15 (31 gün)
+   2022-03-23 … 2022-06-09 (51 gün)
+   2022-08-04 … 2022-10-04 (35 gün)
+   2022-11-22 … 2022-12-13 (9 gün)
+   2023-02-01 … 2023-02-16 (8 gün)
+   2023-08-29 … 2023-10-16 (15 gün)
+   2024-03-20 … 2024-03-28 (4 gün)
+   2024-07-05 … 2024-07-30 (14 gün)
+   2025-02-04 … 2025-04-08 (41 gün)
+   2025-10-27 … 2025-10-28 (2 gün)
+gruplar arası en küçük boşluk 23 sınama günü (≥ 20), grup içi en büyük boşluk 18 (< 20)
+
+tüm (2514 gün, 374 pozitif) Brier / ECE10 / sapma:
+   vix      0.126406 / 0.026391 / +0.005244
+   rv       0.126472 / 0.038421 / +0.009149
+   term     0.127141 / 0.032278 / +0.001915
+   credit   0.126514 / 0.027660 / +0.004838
+   breadth  0.126675 / 0.023846 / +0.006832
+
+temiz (1672 gün, 191 pozitif) Brier / ECE10 / sapma:
+   vix      0.102443 / 0.026698 / +0.006277
+   rv       0.100370 / 0.035482 / -0.002993
+   term     0.102482 / 0.019309 / -0.000682
+   credit   0.102510 / 0.026590 / +0.006139
+   breadth  0.102919 / 0.024969 / +0.004652
+
+temiz değil (842 gün, 183 pozitif) Brier / ECE10 / sapma:
+   vix      0.173990 / 0.070053 / +0.003193
+   rv       0.178305 / 0.044256 / +0.033262
+   term     0.176109 / 0.073050 / +0.007073
+   credit   0.174179 / 0.066352 / +0.002255
+   breadth  0.173849 / 0.076345 / +0.011160
+   temiz günlerde term hem VIX hem RV'den düşük Brier ve ECE10 ≤: hayır
+   temiz günlerde credit hem VIX hem RV'den düşük Brier ve ECE10 ≤: hayır
+   temiz günlerde breadth hem VIX hem RV'den düşük Brier ve ECE10 ≤: hayır
+
+tek grup silinince Brier farkı (değişken − VIX), en küçük … en büyük:
+   rv       -0.000825 … +0.001033 (tam +0.000066)
+   term     -0.000500 … +0.001427 (tam +0.000736)
+   credit   -0.000023 … +0.000127 (tam +0.000108)
+   breadth  +0.000085 … +0.000586 (tam +0.000269)
+
+sonradan tanı: ilk alarm yalnız temiz günlerde, SPY 500 $, 20 başlangıç; medyan son / DD
+   vix      sınırsız       1292.155 / -20.8424
+   vix      yalnız temiz   1395.880 / -31.1318
+   rv       sınırsız       1862.370 / -19.3935
+   rv       yalnız temiz   2367.860 / -19.7013
+   term     sınırsız       1438.595 / -17.2231
+   term     yalnız temiz   1536.735 / -31.1138
+   credit   sınırsız       1292.155 / -20.8424
+   credit   yalnız temiz   1395.880 / -31.1318
+   breadth  sınırsız       1271.315 / -19.7194
+   breadth  yalnız temiz   1413.300 / -31.1310
+   al-tut   sınırsız       2101.285 / -33.7173
+RV yalnız temiz / al-tut: yıl medyanı göreli % +0.00 -1.75 +2.13 -0.00 +14.85 -1.02 +5.60 -0.00 -4.85 -1.68; 2020 hariç çarpım medyanı -1.8835 %; 2020 dahil +12.6898 %
+RV yalnız temiz / rv sınırsız: yıl medyanı göreli % +3.92 +0.02 -3.11 +6.45 +12.64 +0.02 +0.65 +0.00 +2.75 +2.20; 2020 hariç çarpım medyanı +13.3191 %; 2020 dahil +27.6431 %
