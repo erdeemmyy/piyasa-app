@@ -23,12 +23,12 @@ sıralı − sabit: son 19/20, Sharpe0 17/20, DD derin değil 0/20, en kötü at
 sıralı − orta: son 20/20, Sharpe0 20/20, DD derin değil 0/20, en kötü atlama > al-tut 12/20; dördü 0/20 (tanı)
 
 kuruş sınırı devreye giren alım (normal + atlama yolları): 8
-   nakit 36.53 $: adet 0.255868 → 0.255867
-   nakit 96.59 $: adet 0.543463 → 0.543462
-   nakit 96.59 $: adet 0.543463 → 0.543462
-   nakit 96.59 $: adet 0.543463 → 0.543462
-   nakit 96.59 $: adet 0.543463 → 0.543462
-   nakit 96.59 $: adet 0.543463 → 0.543462
-   nakit 96.59 $: adet 0.543463 → 0.543462
-   nakit 96.59 $: adet 0.543463 → 0.543462
+   RSP başlangıç 18 sıralı-atlama, atlanan blok 2018-10-12: işlem 2022-12-12 (k=1729), fiyat 136.769745, nakit 36.53 $, adet 0.255868 → 0.255867
+   IWM başlangıç 18 sıralı: işlem 2022-11-01 (k=1701), fiyat 174.795715, nakit 96.59 $, adet 0.543463 → 0.543462
+   IWM başlangıç 18 sıralı-atlama, atlanan blok 2022-11-10: işlem 2022-11-01 (k=1701), fiyat 174.795715, nakit 96.59 $, adet 0.543463 → 0.543462
+   IWM başlangıç 18 sıralı-atlama, atlanan blok 2024-04-30: işlem 2022-11-01 (k=1701), fiyat 174.795715, nakit 96.59 $, adet 0.543463 → 0.543462
+   IWM başlangıç 18 sıralı-atlama, atlanan blok 2024-07-24: işlem 2022-11-01 (k=1701), fiyat 174.795715, nakit 96.59 $, adet 0.543463 → 0.543462
+   IWM başlangıç 18 sıralı-atlama, atlanan blok 2024-11-07: işlem 2022-11-01 (k=1701), fiyat 174.795715, nakit 96.59 $, adet 0.543463 → 0.543462
+   IWM başlangıç 18 sıralı-atlama, atlanan blok 2024-12-27: işlem 2022-11-01 (k=1701), fiyat 174.795715, nakit 96.59 $, adet 0.543463 → 0.543462
+   IWM başlangıç 18 sıralı-atlama, atlanan blok 2025-03-05: işlem 2022-11-01 (k=1701), fiyat 174.795715, nakit 96.59 $, adet 0.543463 → 0.543462
 normal yollarda kuruş sınırı ya da hesap500_genel uyumsuzluğu: IWM başlangıç 18 sıralı (eşleşme True, sınır 1)

@@ -35,14 +35,17 @@ def sira(x, gecmis):
     g = np.array(gecmis); return (int((g > x).sum()) + 0.5 * int((g == x).sum()) + 0.5) / (len(g) + 1)
 
 
-kurus_acik = []
+kurus_acik = []; BAGLAM = {}
 _eski = G["alim_sinirla"]
 
 
 def _izle(nakit, u, f, kurus=True, sab=None, oran=None):
+    """Kuruş sınırı olayını bağlamıyla kaydeder: fon, başlangıç, senaryo, atlanan blok, işlem günü (defterin k'sı → Zj gün k+1)."""
     r = _eski(nakit, u, f, kurus, sab, oran)
     if r != u:
-        kurus_acik.append((nakit, u, r))
+        k = sys._getframe(1).f_locals["k"]; Zj = BAGLAM["Zj"]
+        kurus_acik.append(dict(fon=BAGLAM["fon"], j=BAGLAM["j"], senaryo=BAGLAM["senaryo"], atlanan=BAGLAM.get("atlanan"),
+                               gun=Zj.index[k + 1], k=k, fiyat=f, nakit=nakit, adet=u, yeni=r))
     return r
 
 
@@ -65,8 +68,9 @@ for fon in ("RSP", "IWM"):
         for t in ilkler:
             if t + 10 < n:
                 dgo[t + 10] = True
+        BAGLAM.update(fon=fon, j=j, Zj=Zj, atlanan=None)
         for k, w, d_ in (("al-tut", np.ones(n), hic), ("sabit", ws, hic), ("orta", ws, dgo), ("sıralı", wr, dg)):
-            once = len(kurus_acik); r = defter(fiyat, w, d_); nk, ne = h500(fiyat, w, d_)
+            BAGLAM["senaryo"] = k; once = len(kurus_acik); r = defter(fiyat, w, d_); nk, ne = h500(fiyat, w, d_)
             ok = abs(float(nk) - r[0][-1]) < 1e-9 and ne == r[2]; esle += ok
             if not ok or len(kurus_acik) > once:
                 uyumsuz.append((fon, j, k, ok, len(kurus_acik) - once))
@@ -74,7 +78,7 @@ for fon in ("RSP", "IWM"):
         en = None
         for t in ilkler:
             u = wr.copy(); u[t:t + SURE] = 1.0; z = dg.copy(); z[t:t + SURE] = False
-            r = defter(fiyat, u, z)
+            BAGLAM.update(senaryo="sıralı-atlama", atlanan=Zj.index[t]); r = defter(fiyat, u, z)
             if en is None or r[0][-1] < en[0][-1]:
                 en = r
         S["sıralı-atlama"].append(olc(Zj, en[0], en[1]))
@@ -89,6 +93,7 @@ for fon in ("RSP", "IWM"):
         print(f"sıralı − {ref}: son {int(ok[:, 0].sum())}/20, Sharpe0 {int(ok[:, 1].sum())}/20, DD derin değil {int(ok[:, 2].sum())}/20, "
               f"en kötü atlama > al-tut {int(ok[:, 3].sum())}/20; dördü {int(ok.all(1).sum())}/20" + (" → " + ("GEÇTİ" if ok.all(1).sum() >= 15 else "geçmedi") if ref == "sabit" else " (tanı)"))
 print(f"\nkuruş sınırı devreye giren alım (normal + atlama yolları): {len(kurus_acik)}")
-for nk, u, r in kurus_acik:
-    print(f"   nakit {nk} $: adet {u} → {r}")
+for e in kurus_acik:
+    at = f", atlanan blok {e['atlanan']:%Y-%m-%d}" if e["atlanan"] is not None else ""
+    print(f"   {e['fon']} başlangıç {e['j']} {e['senaryo']}{at}: işlem {e['gun']:%Y-%m-%d} (k={e['k']}), fiyat {e['fiyat']}, nakit {e['nakit']} $, adet {e['adet']} → {e['yeni']}")
 print("normal yollarda kuruş sınırı ya da hesap500_genel uyumsuzluğu: " + ("; ".join(f"{f} başlangıç {j} {k} (eşleşme {o}, sınır {c})" for f, j, k, o, c in uyumsuz) if uyumsuz else "yok"))
