@@ -1,0 +1,29 @@
+ilk alarm karar günleri (20 başlangıcın birleşimi) 34; kademe ağırlığı min 0.3431, medyan 0.6569, max 0.9902
+   2016-01-04 67.65, 2016-01-07 61.76, 2016-01-08 59.80, 2016-01-11 61.76, 2016-01-12 75.49, 2016-01-13 57.84, 2016-01-14 48.04, 2016-01-15 53.92, 2016-01-19 57.84, 2016-01-20 65.69, 2016-01-21 67.65, 2016-01-22 48.04, 2016-01-25 51.96, 2016-01-26 46.08, 2016-01-27 46.08, 2016-01-28 51.96, 2016-01-29 40.20, 2016-02-01 42.16, 2016-03-01 89.22, 2017-08-22 95.10, 2018-01-30 38.24, 2018-10-12 99.02, 2019-08-16 97.06, 2020-02-21 85.29, 2020-06-11 95.10, 2021-12-06 93.14, 2022-01-28 69.61, 2022-10-03 89.22, 2022-11-10 34.31, 2024-04-30 65.69, 2024-07-24 71.57, 2024-11-07 97.06, 2024-12-27 75.49, 2025-03-05 81.37
+2020-02-21 kademe ağırlığı: %85.29
+
+#### RSP: 60 normal defter hesap500 formülüyle aynı (son nakit + emir) 60/60
+                  son $      DD %     Sharpe0  gerçekleşen ağırlık %
+al-tut            1591.490  -39.041   0.7249  100.000
+sabit             1844.175  -21.905   0.8945   93.577
+kademeli          1659.480  -34.189   0.7782   97.146
+sabit-atlama      1430.690  -39.041   0.6883   94.012
+kademeli-atlama   1534.115  -39.041   0.7157   97.283
+eş-yıllık         1524.715  -37.959   0.7184   97.273
+eş-tut            1560.470  -38.406   0.7235   98.394
+kademeli en kötü atlama > al-tut 0/20, > sabit en kötü atlama 20/20; kademeli DD sabitten derin değil 0/20; üçü 0/20 → geçmedi
+kademeli − eş-yıllık (tanı): son değer önde 20/20 (medyan +129.780 $), DD derin değil 20/20, Sharpe0 önde 20/20
+kademeli − eş-tut (tanı): son değer önde 20/20 (medyan +94.520 $), DD derin değil 20/20, Sharpe0 önde 20/20
+
+#### IWM: 60 normal defter hesap500 formülüyle aynı (son nakit + emir) 60/60
+                  son $      DD %     Sharpe0  gerçekleşen ağırlık %
+al-tut            1375.640  -41.133   0.5592  100.000
+sabit             1723.910  -31.117   0.7058   93.559
+kademeli          1490.720  -36.614   0.6103   97.131
+sabit-atlama      1312.080  -42.475   0.5530   94.001
+kademeli-atlama   1369.040  -41.650   0.5639   97.273
+eş-yıllık         1324.305  -40.102   0.5526   97.209
+eş-tut            1350.845  -40.456   0.5569   98.335
+kademeli en kötü atlama > al-tut 9/20, > sabit en kötü atlama 20/20; kademeli DD sabitten derin değil 0/20; üçü 0/20 → geçmedi
+kademeli − eş-yıllık (tanı): son değer önde 20/20 (medyan +162.860 $), DD derin değil 20/20, Sharpe0 önde 20/20
+kademeli − eş-tut (tanı): son değer önde 20/20 (medyan +136.145 $), DD derin değil 20/20, Sharpe0 önde 20/20
