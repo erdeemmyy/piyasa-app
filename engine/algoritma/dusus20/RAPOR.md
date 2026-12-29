@@ -553,18 +553,35 @@ Kural: ilk alarm bloğunun ortasında (t+10) ağırlık a'dan 1 − a'ya geçiri
 - 2016-25'teki 16 kararda her kararın 2-11 geçmiş örneği var. Ara emri tutulan karar sayısı RSP'de 4/16, IWM'de 1/16. Örnek az ve hesaplar örtüşüyor.
 - 2020 hariç medyan ücret: sıralıda 9,62 / 9,555 $, kapılı kuralda 8,10 / 8,03 $. Yani yaklaşık 1,52 $ tasarruf.
 - 2020 kaybı iki atlanan karardan geliyor. Eşli medyanlar sıralıya göre (RSP / IWM):
-  - Yalnız 2020-03-06 ara satışı atlanırsa (pay 0,708 → 0,292 yapılmaz): −63,500 / −66,455 $. DD 6,872 / 6,758 puan daha derin. Önceki 5 satış yönlü örneğin toplamı −35,01 $'dı; bu bloğun kendi sonucu +39,59 $.
+  - Yalnız 2020-03-06 ara satışı atlanırsa (pay 0,708 → 0,292 yapılmaz): −63,500 / −66,455 $. DD 6,872 / 6,758 puan daha derin. Kuralın gördüğü önceki 5 satış yönlü örneğin toplamı RSP'de −36,01 $, IWM'de −53,91 $'dı. Bu bloğun kendi sonucu ise +39,59 / +38,56 $. Toplamlar elle değil betikle basılıyor (sonuc/ara_emir.txt). İlk yazılan −35,01 bir toplama hatasıydı.
   - Yalnız 2020-06-25 ara alımı atlanırsa: −18,575 / −11,955 $. DD değişmiyor.
   - İkisi birlikte: −80,245 / −77,155 $.
   - Mart kararı baskın, Haziran kararı da etkili. Ayrı medyanlar toplanamaz: medyan doğrusal değil ve iki karar aynı hesaplarda etkileşiyor (−63,5 − 18,6 ≠ −80,2).
 - 2020 hariç 9 yıl: sıralıyı geçen 4 / 4, al-tutu geçen 1 / 2, DD sıralıdan derin olmayan 7 / 7 yıl. Ortak koşul 0/9 ve 0/9; eşik 6/9'du, tutmuyor.
 - Sonuç: kural değişmedi. Ara emri atlamak masrafı azaltıyor ama tek bir krizde korumayı siliyor.
 
+### Yalnız ara artışı ertelemek (risk21ay tekrarı, denetim/ara_artis_kontrol.py → sonuc/ara_artis.txt)
+Bu kuralda ilk tahsis ve ara azaltımlar (a > 0,5 → 1 − a) olduğu gibi kalıyor; yalnız ara hedef artışları (a < 0,5 → 1 − a) bloğun sonuna kadar erteleniyor. Bastırma hesabın kendi içinde yapılıyor: ara gün hesabın 1. kararından sonraysa uygulanıyor. Hesap ara günde ya da sonrasında açılıyorsa ilk tahsis 1 − a oluyor. Üçüncü taraf betiği aynen çalıştı. Bağımsız kodla bütün sayılar aynı çıktı ve 1000/1000 defter her fonda hesap500_genel ile eşleşti.
+- 2016-25'te 6 artış ve 10 azaltım olayı var. 2020 dışında artış yalnız 2016, 2019 ve 2022'de görülüyor. Bu yüzden ≥6/9 şartı baştan karşılanamaz.
+- Başlangıç etkisi: 2016-01-05 artışının bloğu 2015-12-18'de başlıyor. Bu artış yalnız 2016-01-04'te açılan hesapta bastırılıyor (j = 1). 2016-01-05…01-19 arasında açılan 10 hesap tahsise doğrudan 1 − a ile başlıyor. Bu yüzden 2016'nın yıl medyanı 0.
+- Artış ertelenince sıralıya göre yıl medyanı (RSP / IWM): 2019'da −24,105 / −34,635 $, 2022'de −13,34 / −10,11 $; diğer 7 yılda eşit. 2020 hariç sıralıyı geçen yıl 0/9, ortak koşul 0/9. 2020'de −18,575 / −11,955 $, DD değişmiyor.
+- Karşılaştırma: azaltımı atlamak 2020 DD'sini 6,872 / 6,758 puan derinleştiriyor.
+- Ortalama katkı (iki sıra ortalaması, 2020 hariç): ara artışı tutmak +3,90 / +4,78 $, ara azaltımı tutmak −2,43 / −3,07 $. 2020'de +17,69 / +11,43 ve +62,67 / +66,47 $.
+- Sonradan tanı (her olayda taze 500 $, blok t…t+22; artış − erteleme, RSP / IWM):
+  - 2016-01-05: −30,60 / −40,12 (blok 2015'te açılıyor)
+  - 2019-08-30: +20,98 / +31,60
+  - 2020-06-25: +13,36 / +8,18
+  - 2022-02-11: −6,96 / −3,53
+  - 2022-10-17: +19,16 / +19,61
+  - 2022-11-25: +2,65 / −4,41
+  - Artış olumlu RSP'de 4/6, IWM'de 3/6.
+- Sonuç: kural değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 56 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ax (49 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 56 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 57 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ay (50 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 57 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 56 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 57 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

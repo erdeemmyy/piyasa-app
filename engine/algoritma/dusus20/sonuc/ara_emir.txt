@@ -47,4 +47,6 @@ yıl  medyan kapılı−sıralı $ / kapılı−al-tut $ / DD farkı (puan, + = 
 
 #### 2020 ayrıştırması (2020'deki 20 hesap, kapılı − sıralı eşli medyan $; DD farkı puan)
 RSP: yalnız 6 Mart satışı -63.500 $ (DD -6.872); yalnız 25 Haziran alımı -18.575 $ (DD +0.000); ikisi -80.245 $ (DD -6.872)
+RSP 2020-03-06 kararı: geçmiş aynı yönlü örnek 5 (-9.38 / -16.97 / -9.52 / +3.26 / -3.40) toplam -36.01 $; bloğun kendi sonucu +39.59 $
 IWM: yalnız 6 Mart satışı -66.455 $ (DD -6.758); yalnız 25 Haziran alımı -11.955 $ (DD +0.000); ikisi -77.155 $ (DD -6.758)
+IWM 2020-03-06 kararı: geçmiş aynı yönlü örnek 5 (-15.03 / -19.94 / -17.13 / +1.05 / -2.86) toplam -53.91 $; bloğun kendi sonucu +38.56 $

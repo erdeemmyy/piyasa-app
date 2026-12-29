@@ -112,3 +112,6 @@ for fon in ("RSP", "IWM"):
             fs.append(oa["son"] - ob["son"]); fd.append(oa["dd"] - ob["dd"])
         satir.append(f"{ad} {np.median(fs):+.3f} $ (DD {np.median(fd):+.3f})")
     print(f"{fon}: " + "; ".join(satir))
+    pf = veri[fon].loc[tarih].to_numpy(); m0 = G20[0]; tab = ornekler(pf)
+    ok = [g for e, y, g in tab if e < m0 and y == int(np.sign(W[m0] - W[m0 - 10]))]; kendi = [g for e, y, g in tab if e == m0 + 12]
+    print(f"{fon} 2020-03-06 kararı: geçmiş aynı yönlü örnek {len(ok)} ({' / '.join(f'{g / 100:+.2f}' for g in ok)}) toplam {sum(ok) / 100:+.2f} $; bloğun kendi sonucu {kendi[0] / 100:+.2f} $")
