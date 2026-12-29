@@ -523,11 +523,35 @@ Aynı 200 yıllık hesap (2016-25, yıl başına ilk 20 başlangıç, 230 seans,
 - Hesap düzeyinde net eksi: RSP 126/200 (77'si brütte artı), IWM 74/200 (28'i brütte artı).
 - Sonuç: maliyet yıllık kayıpların bir bölümünü açıklıyor ama çoğunu değil; brütte de 2017 ve 2024 eksi. Kural değişmedi.
 
+### Yıllık hesaplarda zamanlama ayrıştırması (risk21aw tekrarı, denetim/yillik_zamanlama_kontrol.py → sonuc/yillik_zamanlama.txt)
+Aynı 200 yıllık hesapta kuralın log getirisi (×100) al-tuta göre dört parçaya ayrıldı: ortalama pay, zamanlama, kuruş yuvarlaması, maliyet (1,50 $ + %0,1). Ortalama pay ve zamanlama ücretsiz defterden ölçülüyor. Üçüncü taraf betiği aynen çalıştı; bağımsız kodla bütün sayılar aynı çıktı. **Uyarılar:**
+- Ortalama pay GERİYE DÖNÜK: hesap bittikten sonra gerçekleşen günlük payların ortalaması. Kural bu sayıyı önceden bilemez.
+- Gerçekleşen pay, hedefin yanında iki emir arasındaki fiyat sürüklenmesini ve adet yuvarlamasını da içeriyor.
+- Başlangıçlar ve yıllar örtüşüyor. Bu sonradan yapılmış bir tanı.
+
+Denetimler:
+- Hizalama: işlem sonrası pay ertesi işlem fiyatına kadarki getiriyle eşleniyor. Emir olmayan günlerde nav = önceki nav·(1 + pay·getiri) her fonda 600/600 defterde tutuyor. Sapan 1965 günün hepsi emir günü. Bir gün kaydırılmış payla bu eşitlik, emir olmayan günlerin %99,6'sında bozuluyor.
+- Toplam: dört parçanın toplamı her hesapta log(net kural / net al-tut) ile en çok 3e-14 farkla aynı.
+- Yuvarlama ayrı bir parça: en büyük |fark| 0,004, ortalaması 0,001 (log ×100). Sonucu etkilemiyor.
+
+Sıralı − al-tut, 2020 hariç 180 hesabın ortalaması (ortalama pay / zamanlama / yuvarlama / maliyet / net):
+- RSP: −0,220 / +0,605 / −0,000 / −1,357 / −0,973
+- IWM: −0,072 / +0,947 / +0,000 / −1,379 / −0,504
+
+Yıl sonuçları:
+- 2020'de zamanlama +28,5 (RSP) ve +27,8 (IWM).
+- 2020 hariç zamanlaması artı olan yıl: iki fonda da 7/9. Eşik 6/9'du; tutuyor.
+- Bu yıllardan bazıları sıfıra çok yakın. RSP'de 2016 (+0,013) ve 2021 (+0,013), IWM'de 2016 (+0,017). Bunlar çıkarılınca RSP 5/9, IWM 6/9 kalıyor. 2023'te alarm yok, fark 0.
+- Net üstünlük RSP'de 1/9, IWM'de 3/9. Maliyet 9 yılın hiçbirinde artı değil.
+- Sabit kural (betimleyici): zamanlama 4/9 ve 5/9, net 2/9 ve 3/9.
+
+Sonuç: zamanlama 2020 dışında küçük ve artı. Maliyet bunu silip net getiriyi eksiye çeviriyor. Kural değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 54 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21av (47 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 54 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 55 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21aw (48 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 55 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 54 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 55 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
