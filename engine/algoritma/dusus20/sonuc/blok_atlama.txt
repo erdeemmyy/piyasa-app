@@ -1,0 +1,14 @@
+
+#### RSP: atlama yolu 321; en etkili blok (a) son değere göre {(datetime.date(2020, 2, 24), datetime.date(2020, 3, 23)): 20}; (b) blok içi fon düşüşüne göre {(datetime.date(2020, 2, 24), datetime.date(2020, 3, 23)): 20}; aynı blok 20/20; en kötü yol hesap500 formülüyle aynı (son nakit + emir sayısı) 20/20
+                 son $      DD %     Sharpe0   al-tuta göre % (medyan)  önde
+al-tut           1591.490  -39.041   0.7249    +0.0000   0/20
+kendi-ilk        1563.255  -33.385   0.7658    -2.1385   8/20
+spy-alarm        1844.175  -21.905   0.8945   +15.4459   20/20
+en-kötü-atlama   1430.690  -39.041   0.6883   -10.4351   0/20
+
+#### IWM: atlama yolu 321; en etkili blok (a) son değere göre {(datetime.date(2020, 2, 24), datetime.date(2020, 3, 23)): 20}; (b) blok içi fon düşüşüne göre {(datetime.date(2020, 2, 24), datetime.date(2020, 3, 23)): 20}; aynı blok 20/20; en kötü yol hesap500 formülüyle aynı (son nakit + emir sayısı) 20/20
+                 son $      DD %     Sharpe0   al-tuta göre % (medyan)  önde
+al-tut           1375.640  -41.133   0.5592    +0.0000   0/20
+kendi-ilk        1290.675  -33.930   0.5739    -6.8838   0/20
+spy-alarm        1723.910  -31.117   0.7058   +24.3959   20/20
+en-kötü-atlama   1312.080  -42.475   0.5530    -5.3267   0/20
