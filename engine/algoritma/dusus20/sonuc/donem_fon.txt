@@ -1,0 +1,15 @@
+
+#### 2016-2019: hesap içi bayrak = tam seri bayrağı (geçmiş korunur); geçmiş dönem başında kesilseydi ilk 252 günde eşik olmaz, kaybolacak bayrak günü RV 37, temiz 1. 2016-25 tam takviminde hesap açılışından ÖNCE başlamış ve süren blok (hesaba taşınmaz): RV 19/20, temiz 19/20
+SPY: medyan son al-tut / RV / temiz 907.985 / 853.145 / 911.105; DD -19.3489 / -12.9533 / -19.3489; Sharpe0 1.2604 / 1.4358 / 1.3099; son > al-tut 20/20, > RV 20/20; ortak 0/20; ilk gün ağırlığı hesap içi bayrağa göre 40/40
+RSP: medyan son al-tut / RV / temiz 865.335 / 789.420 / 869.105; DD -19.7844 / -13.5886 / -19.7844; Sharpe0 1.1584 / 1.1852 / 1.1982; son > al-tut 20/20, > RV 20/20; ortak 0/20; ilk gün ağırlığı hesap içi bayrağa göre 40/40
+IWM: medyan son al-tut / RV / temiz 857.835 / 761.965 / 844.180; DD -26.8082 / -18.9440 / -26.8082; Sharpe0 0.9392 / 0.8684 / 0.9274; son > al-tut 1/20, > RV 20/20; ortak 0/20; ilk gün ağırlığı hesap içi bayrağa göre 40/40
+
+#### 2021-2025: hesap içi bayrak = tam seri bayrağı (geçmiş korunur); geçmiş dönem başında kesilseydi ilk 252 günde eşik olmaz, kaybolacak bayrak günü RV 19, temiz 19. 2016-25 tam takviminde hesap açılışından ÖNCE başlamış ve süren blok (hesaba taşınmaz): RV 0/20, temiz 0/20
+SPY: medyan son al-tut / RV / temiz 958.115 / 867.225 / 919.445; DD -24.4964 / -19.4367 / -20.0763; Sharpe0 0.8518 / 0.9027 / 0.8354; son > al-tut 0/20, > RV 20/20; ortak 0/20; ilk gün ağırlığı hesap içi bayrağa göre 40/40
+RSP: medyan son al-tut / RV / temiz 787.430 / 704.070 / 743.780; DD -21.3844 / -18.0293 / -19.5180; Sharpe0 0.6438 / 0.5908 / 0.5912; son > al-tut 0/20, > RV 20/20; ortak 0/20; ilk gün ağırlığı hesap içi bayrağa göre 40/40
+IWM: medyan son al-tut / RV / temiz 616.635 / 586.605 / 640.485; DD -31.9116 / -28.7946 / -28.6981; Sharpe0 0.3004 / 0.2646 / 0.3392; son > al-tut 20/20, > RV 20/20; ortak 20/20; ilk gün ağırlığı hesap içi bayrağa göre 40/40
+
+#### 2016-2025: hesap içi bayrak = tam seri bayrağı (geçmiş korunur); geçmiş dönem başında kesilseydi ilk 252 günde eşik olmaz, kaybolacak bayrak günü RV 37, temiz 1. 2016-25 tam takviminde hesap açılışından ÖNCE başlamış ve süren blok (hesaba taşınmaz): RV 19/20, temiz 19/20
+SPY: medyan son al-tut / RV / temiz 2101.285 / 1862.370 / 2367.860; DD -33.7173 / -19.3935 / -19.7013; Sharpe0 0.8958 / 1.0895 / 1.0589; son > al-tut 20/20, > RV 20/20; ortak 0/20; ilk gün ağırlığı hesap içi bayrağa göre 40/40
+RSP: medyan son al-tut / RV / temiz 1591.490 / 1439.275 / 1812.975; DD -39.0413 / -21.6906 / -21.8922; Sharpe0 0.7248 / 0.8583 / 0.8757; son > al-tut 20/20, > RV 20/20; ortak 0/20; ilk gün ağırlığı hesap içi bayrağa göre 40/40
+IWM: medyan son al-tut / RV / temiz 1375.640 / 1319.690 / 1729.465; DD -41.1333 / -27.8063 / -28.3619; Sharpe0 0.5591 / 0.6338 / 0.7017; son > al-tut 20/20, > RV 20/20; ortak 0/20; ilk gün ağırlığı hesap içi bayrağa göre 40/40

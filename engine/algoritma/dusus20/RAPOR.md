@@ -596,11 +596,25 @@ Bu kuralda ilk tahsis ve ara azaltımlar (a > 0,5 → 1 − a) olduğu gibi kal�
   - Kredi bayrağı bu simülasyonda VIX ile aynı sonucu veriyor (1292,155).
 - Sonuç: önerilmiyor. Seçim sonradan yapıldı ve aynı veri kullanıldı.
 
+### Temiz günlü RV alarmının fonlara ve dönemlere aktarımı (risk21ba tekrarı, denetim/donem_fon_kontrol.py → sonuc/donem_fon.txt)
+SPY sinyalleri olduğu gibi kullanıldı: tam seriden RV bayrağı ve temiz gün koşulu, 2020 dahil bütün geçmişiyle. Yalnız işlem gören fon değiştirildi. Her dönem için ayrı 500 $ hesap açıldı, 20 başlangıçla. Üçüncü taraf betiği aynen çalıştı; ilk_alarm.defter2 aynası 540/540 eşleşti. Bağımsız kodla bütün sayılar aynı çıktı.
+- Sıfırlama: hesap pozisyonsuz açılıyor ve ilk alarm takvimi yalnız hesap içindeki bayraklarla kuruluyor. İlk gün ağırlığı hesap içi bayrağa uyuyor (her dönem ve fonda 40/40). 2016-19'da 20 başlangıcın 19'u, 2016-25 takviminde açılıştan önce başlamış ve süren bir blokun içinde açılıyor (2016-01-04 bloğu). Bu blok hesaba taşınmıyor. 2021-25'te böyle bir blok yok (0/20).
+- Geçmiş korunuyor: hesap içindeki bayrak tam seri bayrağıyla aynı. Geçmiş dönem başında kesilseydi ilk 252 günde eşik hesaplanamazdı. Bu durumda kaybolacak bayrak günü sayısı:
+  - 2016-19: RV 37, temiz 1
+  - 2021-25: RV 19, temiz 19
+- Ölçüt: temiz RV, hem al-tutu hem sınırsız RV'yi aynı anda üç ölçüde geçmeli (son > , Sharpe0 > , DD ≥). Bu üçünün birlikte tuttuğu başlangıç sayısı:
+  - 2016-19: SPY 0, RSP 0, IWM 0 (her biri /20). Temiz RV'nin DD'si al-tutla aynı; RV'den 6,20 (RSP) ve 7,86 (IWM) puan daha derin.
+  - 2021-25: SPY 0, RSP 0, IWM 20 (her biri /20).
+- 2021-25 medyan son değerler (al-tut / RV / temiz):
+  - RSP 787,43 / 704,07 / 743,78
+  - IWM 616,635 / 586,605 / 640,485
+- Sonuç: 4 fon-dönem hücresinin 3'ünde geçmiyor. Geçen tek hücre (IWM 2021-25) yeni bir sınama değil, aynı veriden çıkıyor. Önerilmiyor.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 58 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21az (51 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 58 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 59 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ba (52 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 59 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 58 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 59 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
