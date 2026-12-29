@@ -1,0 +1,16 @@
+
+#### RSP: değişim senaryosu 642; en kötü yol hesap500_genel ile aynı 40/40
+son değer medyanı: sıralı 1946.655 $, sabit 1844.175, geç 1647.980
+sıralı − sabit (eşli medyan, $; artı olan başlangıç): en kötü tek değişim +55.670 (18/20), Şubat 2020 bloğu değişince +113.490 (20/20), değişimsiz +108.520 (20/20)
+   en kötü değişimin işlem başlangıcı: {'2020-06-12': 14, '2016-01-05': 1, '2016-01-26': 1, '2016-01-27': 1, '2016-01-28': 1, '2016-01-29': 1, '2016-02-01': 1}
+sıralı − geç (eşli medyan, $; artı olan başlangıç): en kötü tek değişim +211.055 (20/20), Şubat 2020 bloğu değişince +299.485 (20/20), değişimsiz +298.030 (20/20)
+   en kötü değişimin işlem başlangıcı: {'2020-06-12': 14, '2016-01-05': 1, '2016-01-26': 1, '2016-01-27': 1, '2016-01-28': 1, '2016-01-29': 1, '2016-02-01': 1}
+iki kıyasta birlikte en kötü değişim > 0: 18/20 → GEÇTİ
+
+#### IWM: değişim senaryosu 642; en kötü yol hesap500_genel ile aynı 40/40
+son değer medyanı: sıralı 1787.610 $, sabit 1723.910, geç 1519.375
+sıralı − sabit (eşli medyan, $; artı olan başlangıç): en kötü tek değişim -6.060 (9/20), Şubat 2020 bloğu değişince +83.600 (20/20), değişimsiz +67.245 (19/20)
+   en kötü değişimin işlem başlangıcı: {'2019-08-19': 14, '2016-01-05': 1, '2016-01-26': 1, '2016-01-27': 1, '2016-01-28': 1, '2016-01-29': 1, '2016-02-01': 1}
+sıralı − geç (eşli medyan, $; artı olan başlangıç): en kötü tek değişim +134.220 (20/20), Şubat 2020 bloğu değişince +253.945 (20/20), değişimsiz +253.370 (20/20)
+   en kötü değişimin işlem başlangıcı: {'2019-08-19': 14, '2016-01-05': 1, '2016-01-26': 1, '2016-01-27': 1, '2016-01-28': 1, '2016-01-29': 1, '2016-02-01': 1}
+iki kıyasta birlikte en kötü değişim > 0: 9/20 → geçmedi
