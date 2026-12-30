@@ -1,4 +1,0 @@
-s61_uzun_taban.py
-t3_sevsiz_f0.py
-t3_sevsiz_f1.py
-t3_sevsiz_f2.py
