@@ -64,3 +64,25 @@
 ## Benzerlik satırı (erdem, 25 Ara 22:43 TR)
 - İki sekmede de para önerisinin altında tek satır: Tema ve Agresif birlikte inip çıkıyor (`pfBenzerHTML`, `docs/app.js`, Tasarım'ın dosyası).
 - Bağıntı 0,89 sabit (`PF_BENZER`): pay dağıtımı sınaması, günlük getiri 2017-2026; 2024'ten beri 0,94. Listeler çok değişirse yeniden ölçülmeli. Ortak hisse sayısı ekranda o günkü listelerden hesaplanır.
+
+## Yazıdaki temalardan eklemeler (erdem, 27 Ara 2026 21:58 TR: "Bu yazıyı göz önüne alarak agresiflere hisse ekle"; @Venu_7_ iki X gönderisi)
+- Yazıdan giren: GH 3, GMAB 2, PLTR 2, SNOW 2, SHOP 2, DASH 2. Kolun kendi adayı: TWST 2, BLLN 2. Toplam 48 hisse / 10 bölüm; yeni bölüm `uyg` (katları varsayım).
+- PLTR, SNOW, SHOP yazılım şirketi: erdem 22:03 TR "Yapılsın" dedi. İstisna yalnız bu üçü ve yalnız Agresif; `uzun_secim.yazilim` kuralı değişmedi.
+- Pay inen: MU 5→3; birer puan CLS CRDO ONTO VST FPS RKLB KTOS NTRA DCTH NOVT TER OUST S NTSK MP. Çıkan yok.
+- Alınmayan: TXG (son çeyrek gelir +%1, hisse bir yılda 4,2 kat), XBI (hisse değil, fon). Kendi adaylarımdan RDDT, LMND, RXRX, ABSI, SERV, UPST elendi.
+- Teyit edilemeyen: TWST, BLLN ve SHOP'ta en büyük müşterinin payı. PLTR'de "yeni iş +%6" basından.
+- Fiyatlar ve `ASOF` 24 Ara kapanışına alındı; "o günden bugüne" getirisi buradan yeniden başlar.
+- Tema ile günlük benzerlik (bugünkü paylar geriye sabit): 2017–26 0,894→0,890, 2024'ten beri 0,950→0,943. `PF_BENZER` 0,89 kaldı. Ortak hisse 8, Agresif'teki payları %26→%17.
+- En az tam adet 24 Ara kapanışıyla ~25.010 $ (önce 16.670 $): hisse sayısı ve 280–300 $'lık hisseler artırdı. MU %4'te kalsa ~31.780 $ oluyordu ve fiyat oynayınca 18.700–33.000 $ arası zıplıyordu; %3'te 24.000–26.000 $.
+
+## Fiyatı gelmeyen hisse (ChatGPT bulgusu, issue #19, 27 Ara 2026; doğrulandı)
+- Hata: fiyat boş ya da bozuk gelince motor ASOF fiyatını güncel fiyat yerine koyuyordu; hisse getiride %0 görünüyor, `eski` da işaretlenmiyordu (ekran `eski`yi zaten okumuyordu).
+- Düzeltme: geçerli fiyat yoksa `close` None, `eski` True. Ekran satırda "Fiyat yok", getiri satırının altında "Eksik: fiyatı olan 47/48 hisse, toplam pay %98" yazar; getiri yalnız fiyatı olanların payıyla hesaplanır. O hisse alım tablosuna ve para önerisine girmez; elinde varsa kâr zinciri sınırında sayılmadığı yazılır. Canlı fiyat gelince geri döner.
+- Yayın erdem'in onayını bekliyor.
+
+## Geniş taramadan 6 hisse (erdem 27 Ara 2026 23:11 TR "Ekle ekle")
+- 1.363 ABD hissesi iki temada tarandı (gerekçe ve elenenler: belge, "Geniş tarama"). Giren: HNGE 2, HTFL 2, CBLL ALMR LIFE PTRN 1. Toplam 54 hisse / 10 bölüm.
+- Birer puan inen: XENE NAMS HALO DCTH BLLN STRL POWL VST. Çıkan yok. Sağlık payı (biyo + tani) %32→%33.
+- PTRN: satışın %83'ü Amazon'un ABD sitesinden; Amazon müşteri değil satış kanalı sayıldı, seviye ORTA, pay %1. LIFE: üç sigorta şirketi ~%88 (2025).
+- ALMR Nisan 2026'da halka açıldı, 200 kapanışı dolana kadar VERİ YOK yazar (~Şubat 2027).
+- Tema benzerliği 2017–26 0,890→0,896; `PF_BENZER` 0,90 yapıldı (docs/app.js, ayrı commit). Ortak hisse 8. En az tam adet ~25.010 $ aynı.

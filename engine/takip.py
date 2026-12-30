@@ -159,6 +159,33 @@ def degerlendir(k, df, CUT):
     k.update(durum=durum,giris=g,giris_t=gt,h1=h1,cikis=cikis,cikis_t=ct,R=R,anlik=anlik,son=son,son_t=son_t)
     return k
 
+VERI_YOK_GUN=5      # takvim günü: son değerlendirilen mumdan bu yana veri gelmiyorsa
+VERI_YOK_NOT='hisse için {g} gündür fiyat gelmiyor (işlemden kalkmış ya da birleşmiş olabilir); kayıt son fiyattan kapatıldı'
+
+
+def _veri_kesik(k, CUT):
+    """Son değerlendirilen mum (son_t, yoksa sinyal) CUT'tan VERI_YOK_GUN takvim gününden eski mi."""
+    try:
+        son=k.get('son_t') or k.get('sinyal')
+        return bool(son) and (dt.date.fromisoformat(str(CUT)[:10])-dt.date.fromisoformat(str(son)[:10])).days>=VERI_YOK_GUN
+    except Exception:
+        return False
+
+
+def _veri_yok_kapat(k, CUT):
+    """Açık kayıt son bilinen fiyattan kapanır (R bozulma çıkışıyla aynı hesap); bekleyen kayıt girişsiz kapanır."""
+    son=k.get('son_t') or k.get('sinyal')
+    g_=(dt.date.fromisoformat(str(CUT)[:10])-dt.date.fromisoformat(str(son)[:10])).days
+    ned=VERI_YOK_NOT.format(g=g_)
+    if k.get('giris') is not None and k.get('son') is not None:
+        L=k['side']=='LONG'; g=k['giris']; risk=abs(k['entry']-k['stop']) or 1e-9; yon=((k['son']-g) if L else (g-k['son']))/risk
+        yarim=0.5*abs(k['t1']-g)/risk if k.get('h1') else 0.0
+        k.update(cikis=k['son'],R=round(yarim+0.5*yon if k.get('h1') else yon,2),anlik=None)
+    else:
+        k.update(giris=None,giris_t=None,h1=False,cikis=None,R=None,anlik=None)
+    k.update(durum='bozuldu',neden=ned,cikis_t=CUT,veri_yok=True)
+
+
 def guncelle(TR, D, CUT, RES=None):
     """Yeni kurulumları kaydeder, hepsini değerlendirir, süresi dolanı arşive alır. Uygulamaya gidecek özeti döner."""
     try: K=json.load(open(DOSYA))
@@ -203,6 +230,8 @@ def guncelle(TR, D, CUT, RES=None):
             except Exception: pass
         if not k.get('kilit') and (k['w'],k['t'],k['side'],k.get('sinyal')) in DUZELT:
             k.update(durum='bozuldu',neden=DUZELT_NOT,h1=False,cikis=k.get('giris'),cikis_t=CUT,R=0.0 if k.get('giris') is not None else None,anlik=None)
+        elif k['t'] not in D and not k.get('kilit') and k.get('durum') not in BITTI and _veri_kesik(k,CUT):
+            _veri_yok_kapat(k,CUT)          # 26 Ara: hisse günlerdir veri vermiyor (işlemden kalktı / birleşme) → kayıt kapanır, sonsuza dek açık AL kalmaz
         elif k['t'] in D and not k.get('kilit'):
             try:
                 once=k.get('durum'); degerlendir(k,D[k['t']],CUT); r=RES.get(k['t'])

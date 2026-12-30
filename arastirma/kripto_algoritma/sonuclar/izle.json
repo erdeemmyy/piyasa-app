@@ -1,23 +1,23 @@
 {
- "tarih": "2026-12-20",
- "calisma": "2026-12-20T03:54Z",
+ "tarih": "2026-12-27",
+ "calisma": "2026-12-27T04:05Z",
  "kurulum_12ay": {
   "kapidan_gecen": {
    "n": 66,
    "getiri": 2.07,
-   "rastgele": -0.29,
+   "rastgele": -0.84,
    "kazanan": 40.9
   },
   "kapida_kalan": {
    "n": 11,
    "getiri": -24.56,
-   "rastgele": -1.97,
+   "rastgele": -2.27,
    "kazanan": 0.0
   },
   "hepsi": {
    "n": 77,
    "getiri": -1.73,
-   "rastgele": -0.53,
+   "rastgele": -1.04,
    "kazanan": 35.1
   }
  },
@@ -25,19 +25,19 @@
   "kapidan_gecen": {
    "n": 45,
    "getiri": 4.73,
-   "rastgele": 0.11,
+   "rastgele": -0.54,
    "kazanan": 44.4
   },
   "kapida_kalan": {
    "n": 4,
    "getiri": -34.64,
-   "rastgele": -3.02,
+   "rastgele": -4.48,
    "kazanan": 0.0
   },
   "hepsi": {
    "n": 49,
    "getiri": 1.52,
-   "rastgele": -0.14,
+   "rastgele": -0.86,
    "kazanan": 40.8
   }
  },
@@ -47,7 +47,7 @@
    "dusus": -20.2
   },
   "al_tut": {
-   "getiri": -47.2,
+   "getiri": -44.3,
    "dusus": -57.7
   }
  },
@@ -57,7 +57,7 @@
    "dusus": -8.7
   },
   "al_tut": {
-   "getiri": -19.5,
+   "getiri": -8.7,
    "dusus": -51.2
   }
  },
