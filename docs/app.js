@@ -944,11 +944,45 @@ function alGunHTML(w,g,A,K,rk){const T=(S.takip||{})[w]||{},HER=[...(T.acik||[])
   I.forEach(x=>{const d=alGun(x)||'';if(!G.has(d))G.set(d,[]);G.get(d).push(x)});
   HER.forEach(x=>{const d=alGun(x);if(!d||bugun(x))return;if(!OZ.has(d))OZ.set(d,[]);OZ.get(d).push(x)});
   const gun=[...new Set([...G.keys(),...OZ.keys()])].sort((a,b)=>a===''?1:b===''?-1:b.localeCompare(a));
-  const izl=gun.map((d,i)=>{const L=alSira(G.get(d)||[]),o=alOzet(OZ.get(d)||[]),k='alg_'+w+'_'+g+'_'+(d||'yok'),bas=`${alGunAd(d)} · ${LN(L.length+' açık AL',L.length+' open BUYs')}`;
-    if(!L.length)return `<div class="algun"><span>${bas}</span><small>${alOzMetin(o)}</small></div>`;
-    return `<details class="katla algk" data-katla="${k}" ${store.get('k_'+k,i===0)?'open':''}><summary><span>${bas}</span><small>${alOzMetin(o)}</small></summary><div class="katla-ic">${L.map(f).join('')}</div></details>`}).join('');
-  return `${K.map(x=>satRow(x,w)).join('')}<div class="sec">${LN("Bugünün AL'ları",'Today’s BUYs')} <small>${alSeans(B.length?B:A)} ${LN('seansı','session')} · ${B.length}</small></div>${B.length?B.map(f).join(''):`<div class="empty">${LN('Bu seansta yeni AL yok.','No new BUY in this session.')}</div>`}
-  ${gun.length?`<div class="sec">${LN('İzleme','Watching')} <small>${LN("önceki günlerin açık AL'ları · ilk AL gününe göre, en yeni üstte",'open BUYs of earlier days · by first BUY day, newest first')}</small></div>${izl}`:''}`}
+  const key=[MK,w,g].join('_'),id='alDate_'+key;
+  const dates=['today',...gun],last=alSelectedDay.get(key);
+  const selected=dates.includes(last)?last:'today';
+  const tabs=dates.map((d,i)=>{
+    const on=d===selected,n=i?(G.get(d)||[]).length:B.length;
+    return `<button type="button" role="tab" id="${id}_t${i}" aria-controls="${id}_p${i}" aria-selected="${on}" tabindex="${on?0:-1}" data-day="${esc(d)}">${i?alGunAd(d):LN('Bugün','Today')} <span>${n}</span></button>`
+  }).join('');
+  const panels=dates.map((d,i)=>{
+    const L=i?alSira(G.get(d)||[]):B;
+    const header=i?`<div class="algun"><span>${alGunAd(d)} · ${LN(L.length+' açık AL',L.length+' open BUYs')}</span><small>${alOzMetin(alOzet(OZ.get(d)||[]))}</small></div>`:
+      `<div class="sec">${LN("Bugünün AL'ları",'Today’s BUYs')} <small>${alSeans(B.length?B:A)} ${LN('seansı','session')} · ${B.length}</small></div>`;
+    return `<div class="${i?'algk':'alToday'}" role="tabpanel" tabindex="0" id="${id}_p${i}" aria-labelledby="${id}_t${i}" ${d===selected?'':'hidden'}>${header}${L.map(f).join('')}${!i&&!L.length?`<div class="empty">${LN('Bu seansta yeni AL yok.','No new BUY in this session.')}</div>`:''}</div>`
+  }).join('');
+  return K.map(x=>satRow(x,w)).join('')+`<div class="alDates" data-list="${key}"><div role="tablist" aria-label="${LN('İlk AL günü','First BUY date')}">${tabs}</div>${panels}</div>`
+}
+const alSelectedDay=new Map();
+function bindAlDates(box){
+  const strip=box.firstElementChild,tabs=Array.from(strip.children);
+  function select(index,focus){
+    const tab=tabs[index];
+    alSelectedDay.set(box.dataset.list,tab.dataset.day);
+    tabs.forEach((b,i)=>{
+      b.tabIndex=i===index?0:-1;
+      b.setAttribute('aria-selected',String(i===index));
+      box.children[i+1].hidden=i!==index
+    });
+    if(focus)tab.focus({preventScroll:true});
+    const area=strip.getBoundingClientRect(),r=tab.getBoundingClientRect();
+    if(r.left<area.left||r.right>area.right)strip.scrollLeft+=r.left-area.left-(area.width-r.width)/2
+  }
+  tabs.forEach((tab,i)=>{
+    tab.onclick=()=>select(i,true);
+    tab.onkeydown=e=>{
+      const n=tabs.length,to={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      if(Number.isInteger(to)){e.preventDefault();select(to,true)}
+    }
+  });
+  select(tabs.findIndex(t=>t.tabIndex===0),false)
+}
 function alVadeOz(w){const T=(S.takip||{})[w]||{},o=alOzet([...(T.acik||[]),...(T.gecmis||[])]);
   return `<p class="note alvoz" style="margin:2px 2px 8px"><b>${WIN[w].t} · ${LN('tüm listeler','all lists')}:</b> ${alOzMetin(o,1)}. ${LN("İsabet: H1 ya da H2'ye ulaşmak; sonradan zararla kapanması isabeti silmez; sonucu bilinmeyenler sayılmaz. “AL'dan beri %” ilk AL fiyatından bugüne fiyat değişimidir, kişisel hesap kârı değildir.",'Reaching target 1 or 2 counts as a hit; a later loss does not erase it; open results are not counted. “Since BUY %” is the price change from the first BUY price, not your account profit.')}</p>`}
 function satRow(x,w){const p=x.cikis??x.son,pn=price(x.t,x.son),neden=x.durum==='h2'?'SAT · HEDEF':x.durum==='sure'?'SAT · SÜRE':'SAT · STOP',R=x.R!=null?` · ${tkR(x.R)}`:'';
@@ -1172,6 +1206,7 @@ function bind(){if(view==='home'&&!detail&&typeof pkBind==='function')pkBind();d
   const rl=$('#reload');if(rl)rl.onclick=()=>load();const up=$('#upd');if(up)up.onclick=()=>hardReload(); const bk=$('#bk');if(bk)bk.onclick=()=>go(store.get('view2','home'));
 }
 function bindRows(root){
+  root.querySelectorAll(".alDates").forEach(bindAlDates);
   root.querySelectorAll('[data-tr]').forEach(e=>e.onclick=()=>{const[w,t,sd]=e.dataset.tr.split('|');const s=Object.values(S.trades[w]||{}).flat().find(x=>x.t===t&&x.side===sd)||alBul(w,t,sd);if(s)openTrade(w,s);else openStock(t)});   // 26 Ara (erdem 'trade kısmında hisselere basınca hisse gelmiyor'): İşlemler listesi takip kayıtlarından kurulduğundan bugünkü listede olmayan satırlar burada bulunamıyordu
   root.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>openStock(e.dataset.t));
   root.querySelectorAll('[data-lt]').forEach(e=>e.onclick=()=>openStock(e.dataset.lt,S.longterm.members.find(m=>m.t===e.dataset.lt)));
