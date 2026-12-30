@@ -17,7 +17,7 @@ Yatırım tavsiyesi değildir.
 ## 277 · Sağlam Tarama (30 Ara 2026, erdem onayı "Baktığı aralıklara bakarak haftalık ya da aylığa ekle", "Yayınla o zaman")
 - Motor ABD 7c8f049f + 210173b7: engine/saglam_tarama.py (+4 test), app_build summary.saglam_tarama. Güçlü (126 g göreli güç üst %20), dar bant (5 mum ≤2,5 ATR, 52 h zirvenin %90'ı üstü), EMA20>EMA50, bantta azalan hacim, ADR %3-7. Günlük mum → 2 haftalık, haftalık/aylık mum → 2 aylık; vade başına en çok 8.
 - Ekran (Tasarım dd9e3461 + b4beb28b): İşlemler 2 hafta / 2 ay sayfalarında "Sağlam oluşum · sınanmadı" bölümü (yeni sekme yok); günlük, haftalık, aylık mumda bulunduğu ve 'bugün / bu hafta / bu ay kırdı' durumu.
-- SINANMADI: AL değil; takip, AL listesi, sanal hesap, sayım ve sinyal üretimi değişmez. Veri bu geceki analizden sonra görünür.
+- Sınandı (Motor ABD Sınama 60), al-sat kuralı olarak mevcuttan zayıf: ekranda "bilgi · sınandı, mevcut AL kuralından zayıf", AL değil; takip, AL listesi, sanal hesap, sayım ve sinyal üretimi değişmez. Veri bu geceki analizden sonra görünür.
 
 ## 276 · İlk AL Günü (30 Ara 2026, erdem onayı "32 yi ekle ama uygulamaya", "Yayınla o zaman")
 - İşlemler AL listesi ilk AL gününe göre (issue #32, Tasarım efb6b896): her vadede "Bugünün AL'ları" yalnız o pazarın son seansında ilk kez AL olanlar (seans tarihi yazılı); önceki günlerin açık AL'ları "İzleme"de gün gün, en yeni üstte, açılır/kapanır.
