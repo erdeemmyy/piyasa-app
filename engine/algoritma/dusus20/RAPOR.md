@@ -728,11 +728,35 @@ Bant adayı (yıllık ileri yürüyen, (pozitif+1)/(n+2)):
 
 Sayıların tamamı üçüncü tarafınkiyle aynı. Sonuç: 2022-25'teki artış çoğunlukla aynı VIX düzeyinde daha sık düşüşten geliyor; bu da sabit VIX→olasılık eşlemesinin neden kaydığını açıklıyor. Kurala eklenecek bir şey yok.
 
+### Eğitimi yalnız temiz günlerle kurmak (risk21bg tekrarı, denetim/temiz_egitim_kontrol.py → sonuc/temiz_egitim.txt)
+Aynı 1100 temiz karar günü kullanıldı (2019-21: 514 gün / 57 pozitif; 2022-25: 586 / 90). Yalnız eğitim değişti: son 20 seansta %5 eşiği aşılmış günler çıkarıldı. 2025 için eğitim satırı 4170'ten 2689'a iniyor.
+
+Bağımsız kod ilk_alarm.py'nin X ve fit() parçalarını kullanıyor; temiz tanımı X'in tüm günleri için konumdan yeniden sayıldı. Tüm Brier, ECE10 ve hesap değerleri üçüncü tarafınkiyle aynı.
+
+Puanlar:
+- Havuz Brier 2019-25 toplamı beş modelin beşinde kötüleşiyor.
+- RV ECE10: 0,036284 → 0,025213 (iyileşiyor).
+- RV Brier 2022-25: 0,125491 → 0,127252 (kötüleşiyor).
+- Ölçüt 0/5.
+
+Hesap (temiz günlerde p ≥ 0,20 → 20 seans yarım, 20 başlangıç medyanı):
+- RV, havuz eğitimiyle: 1599,54 $, DD −20,89.
+- RV, temiz eğitimiyle: 1264,205 $, DD −33,72.
+- Al-tut: 1438,77 $, DD −33,72.
+
+Yuvarlama: 1264,205'teki yarım sent defterden gelmiyor. Medyan, 10. ve 11. başlangıcın ortalaması (1259,55 ile 1268,86). Defter Decimal, kuruş ROUND_HALF_EVEN; her başlangıçta nav kuruşa tam iniyor.
+
+RV düşüş farkının kaynağı tek gün:
+- İki modelde de en derin düşüş 2020-02-19 → 2020-03-23 arasında; 20 başlangıcın hepsinde aynı.
+- Havuz RV, 2020-02-24'te 0,2072 veriyor (eşik 0,20). Bu, 20 seanslık yarım bloğu başlatıyor: Şubat-Mart'ta 20 yarım gün.
+- Temiz eğitimli RV aynı gün 0,1902 veriyor. Ertesi gün (2020-02-25) artık temiz değil, bu yüzden hiç yarım blok başlamıyor (0 gün).
+- Neden: temiz eğitim günlerinde log RV ortalaması daha düşük (−5,069, tüm günlerde −4,787). Yani havuz RV'nin 2020 koruması, eşiğin 0,0072 üstündeki tek karara dayanıyor.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 64 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bf (57 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 64 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 65 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bg (58 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 65 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 64 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 65 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
