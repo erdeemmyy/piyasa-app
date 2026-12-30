@@ -672,11 +672,41 @@ Kuruş örneği (üçüncü taraf): 256,75 $ nakit, 254,995 $ fiyat, 1 adet. Br�
 
 Sonuç: 2021-25'te temiz RV takvimi rastgele takvimlerin yaklaşık %91'inden iyi, ama %95 eşiğine ulaşmıyor. 2016-19'da rastgele takvimlerden ayrılmıyor.
 
+### Yıllık ayıklanmış beta kalibrasyonu (risk21be tekrarı, denetim/beta_kalibrasyon_kontrol.py → sonuc/beta_kalibrasyon.txt)
+Hedef risk21az'ınki (t+2…t+21 kapanışlarından biri ≤ 0,95·kapanış(t+1)). Ham olasılıklar ilk_alarm.py'deki beş model. Her yıl, yalnız sonucu tamamlanmış 2016+ tahminlerle iki kalibrasyon kuruluyor:
+- Platt (logit),
+- beta (iki log eğimi, ikisi de ≥ 0, L2).
+
+Bağımsız kod kendi cezalı Newton çözücümüzü kullanıyor; beta için etkin küme ve KKT denetimi var. sklearn ya da scipy optimize kullanılmıyor. Kesit ve hesap sayıları üçüncü tarafınkiyle 6 basamağa kadar aynı. Sınama dönemi 2019-25: 1760 gün, 287 pozitif.
+
+Eğitim kesimi:
+- Eğitim satırı sayısı: 2019'da 733, 2025'te 2243.
+- Test başlangıcından sonra biten etiketler rastgele bozuldu (2019, 2022, 2025). Kalibrasyon birebir aynı kaldı (5 model × 3/3).
+- Kesim bir gün gevşetilirse (bit ≤ başlangıç) her yıl tam 1 satır ekleniyor.
+
+Dönemsel sapma, VIX (gerçekleşen / ham / logit / beta ortalaması):
+- 2019-21: %11,23 / %19,56 / %13,20 / %12,99
+- 2022-25: %20,14 / %16,47 / %14,83 / %14,63
+- Sapmanın çoğu 2022'den geliyor: gerçekleşen %47,0, beta %12,4.
+
+Brier (ham → beta):
+- 2019-21'de beş modelin beşinde iyileşiyor (−0,0037 … −0,0111).
+- 2022-25'te beşinde de kötüleşiyor (+0,0067 … +0,0123).
+- Ölçüt (iki kesitte Brier ve ECE10, hem ham hem logit'ten düşük): 0/5. Ek değişkenler beta VIX ve RV'yi de geçemiyor.
+
+Hesap, p ≥ 0,20 → 20 seans yarım, 20 başlangıç medyanı:
+- VIX beta: 1216,64 $, DD −33,72
+- Ham: 862,49 $, DD −20,90
+- Logit: 1194,55 $, DD −27,30
+- Al-tut: 1438,77 $, DD −33,72
+
+Sonuç: kalibrasyon, kesimin ilk yarısındaki sapmayı düzeltiyor ama ikinci yarıda tersine dönüyor. Kural bağlanmaz.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 62 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bd (55 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 62 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 63 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21be (56 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 63 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 62 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 63 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

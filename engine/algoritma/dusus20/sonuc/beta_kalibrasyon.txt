@@ -1,0 +1,61 @@
+sınama 2019-25: 1760 gün, pozitif 287; kalibrasyon havuzu 2016+ (eğitim satırı 2019: 733, 2025: 2243)
+al-tut: son 1438.77 $, DD -33.72, Sharpe0 0.8701, emir 2, ücret 4.945
+
+## vix  (gevşek kesimde ek satır/yıl: [1, 1, 1, 1, 1, 1, 1]; ayıklama bozma testi 3/3 aynı)
+   19-21 Brier ham/logit/beta 0.108042/0.100642/0.100753  ECE10 0.096004/0.026586/0.018524
+   22-25 Brier ham/logit/beta 0.158091/0.167396/0.169441  ECE10 0.051870/0.062635/0.067919
+   19-25 Brier ham/logit/beta 0.136564/0.138685/0.139897  ECE10 0.024844/0.024302/0.031598
+   yıl: gerçekleşen / ort. ham / logit / beta ; beta eğimleri (ln p, −ln(1−p))
+     2019: 0.0595 / 0.1190 / 0.1096 / 0.1103 ; 0.328, 0.000
+     2020: 0.2372 / 0.2959 / 0.1374 / 0.1346 ; 0.281, 0.000
+     2021: 0.0397 / 0.1717 / 0.1490 / 0.1449 ; 0.341, 0.848
+     2022: 0.4701 / 0.2274 / 0.1354 / 0.1238 ; 0.006, 1.659
+     2023: 0.0920 / 0.1433 / 0.1597 / 0.1622 ; 0.673, 0.018
+     2024: 0.0714 / 0.1260 / 0.1431 / 0.1438 ; 0.614, 0.210
+     2025: 0.1720 / 0.1622 / 0.1550 / 0.1556 ; 0.579, 0.382
+     19-21: 0.112285 / 0.195647 / 0.132010 / 0.129930
+     22-25: 0.201396 / 0.164716 / 0.148305 / 0.146313
+     19-25: 0.163068 / 0.178020 / 0.141296 / 0.139267
+   p≥0,20 ham: son 862.49 $, DD -20.90, Sharpe0 0.7091, emir 48, ücret 89.365
+   p≥0,20 logit: son 1194.55 $, DD -27.30, Sharpe0 0.8107, emir 20, ücret 39.520
+   p≥0,20 beta: son 1216.64 $, DD -33.72, Sharpe0 0.7786, emir 18, ücret 36.065
+
+## rv  (gevşek kesimde ek satır/yıl: [1, 1, 1, 1, 1, 1, 1]; ayıklama bozma testi 3/3 aynı)
+   19-21 Brier ham/logit/beta 0.111103/0.100740/0.099994  ECE10 0.099500/0.022544/0.034571
+   22-25 Brier ham/logit/beta 0.157441/0.168058/0.169716  ECE10 0.044810/0.075300/0.080724
+   19-25 Brier ham/logit/beta 0.137510/0.139104/0.139728  ECE10 0.044594/0.039825/0.040836
+   p≥0,20 ham: son 1058.24 $, DD -20.90, Sharpe0 0.8956, emir 27, ücret 50.805
+   p≥0,20 logit: son 1216.11 $, DD -33.72, Sharpe0 0.7665, emir 10, ücret 20.280
+   p≥0,20 beta: son 1074.56 $, DD -31.67, Sharpe0 0.7014, emir 12, ücret 23.190
+
+## term  (gevşek kesimde ek satır/yıl: [1, 1, 1, 1, 1, 1, 1]; ayıklama bozma testi 3/3 aynı)
+   19-21 Brier ham/logit/beta 0.103085/0.098866/0.099386  ECE10 0.086985/0.035459/0.022568
+   22-25 Brier ham/logit/beta 0.162813/0.168343/0.169509  ECE10 0.056512/0.059731/0.064022
+   19-25 Brier ham/logit/beta 0.137123/0.138460/0.139348  ECE10 0.030873/0.019849/0.026963
+   p≥0,20 ham: son 895.71 $, DD -20.90, Sharpe0 0.7482, emir 57, ücret 105.935
+   p≥0,20 logit: son 1145.86 $, DD -24.81, Sharpe0 0.8323, emir 28, ücret 55.630
+   p≥0,20 beta: son 1054.18 $, DD -27.30, Sharpe0 0.7141, emir 30, ücret 58.360
+
+## credit  (gevşek kesimde ek satır/yıl: [1, 1, 1, 1, 1, 1, 1]; ayıklama bozma testi 3/3 aynı)
+   19-21 Brier ham/logit/beta 0.107960/0.100652/0.100751  ECE10 0.096023/0.020198/0.018722
+   22-25 Brier ham/logit/beta 0.158425/0.167531/0.169537  ECE10 0.048910/0.062435/0.066969
+   19-25 Brier ham/logit/beta 0.136719/0.138765/0.139951  ECE10 0.023675/0.027048/0.031192
+   p≥0,20 ham: son 846.29 $, DD -20.90, Sharpe0 0.6860, emir 48, ücret 89.150
+   p≥0,20 logit: son 1150.46 $, DD -29.75, Sharpe0 0.7642, emir 20, ücret 38.680
+   p≥0,20 beta: son 1216.64 $, DD -33.72, Sharpe0 0.7786, emir 18, ücret 36.065
+
+## breadth  (gevşek kesimde ek satır/yıl: [1, 1, 1, 1, 1, 1, 1]; ayıklama bozma testi 3/3 aynı)
+   19-21 Brier ham/logit/beta 0.106838/0.100581/0.100615  ECE10 0.091586/0.023240/0.022920
+   22-25 Brier ham/logit/beta 0.159436/0.167418/0.169355  ECE10 0.060631/0.065455/0.069431
+   19-25 Brier ham/logit/beta 0.136813/0.138670/0.139789  ECE10 0.026117/0.031122/0.034067
+   p≥0,20 ham: son 822.75 $, DD -21.69, Sharpe0 0.6517, emir 50, ücret 92.060
+   p≥0,20 logit: son 1141.30 $, DD -33.72, Sharpe0 0.7327, emir 22, ücret 43.345
+   p≥0,20 beta: son 1170.64 $, DD -33.72, Sharpe0 0.7504, emir 20, ücret 39.645
+
+ölçüt (beta, iki kesitte Brier ve ECE10 hem ham hem logit'ten düşük; ek değişkenlerde ayrıca beta VIX ve beta RV'den düşük):
+   vix: kendi False, VIX ve RV betasını geçer None
+   rv: kendi False, VIX ve RV betasını geçer None
+   term: kendi False, VIX ve RV betasını geçer False
+   credit: kendi False, VIX ve RV betasını geçer False
+   breadth: kendi False, VIX ve RV betasını geçer False
+Brier ham → beta yön: vix 19-21 -0.007289, 22-25 +0.011350; rv 19-21 -0.011109, 22-25 +0.012275; term 19-21 -0.003698, 22-25 +0.006695; credit 19-21 -0.007209, 22-25 +0.011113; breadth 19-21 -0.006223, 22-25 +0.009920
