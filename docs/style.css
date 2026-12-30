@@ -627,3 +627,4 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 /* Dar ekranda uzun karar rozeti (YARISINI SAT, SAT · STOP) fiyatın üstüne taşmasın: rozet sütunu daralmaz, ad sütunu daralır ve etiketleri alt satıra geçer */
 .row[data-tr]>.mid{flex:0 0 auto;min-width:0}
 .row[data-tr]>.tk{flex:1 1 0;min-width:0;max-width:none}
+.row[data-tr]>.tk>span{display:inline-block;max-width:100%;vertical-align:middle;margin:2px 5px 0 0}.row[data-tr]>.tk>b{margin-right:5px}   /* etiketler arasında satır kırılabilsin: bitişik inline span'lar tek parça kalıp fiyatın/rozetin üstüne taşıyordu */
