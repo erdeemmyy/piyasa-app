@@ -14,6 +14,15 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 280 · Sade AL Kartı (30 Ara 2026, erdem onayı "Bir de 34 ü yayınla", "Yayınla")
+- issue #34 (ChatGPT, deney/chatgpt-sade-al-karti 550a4678; ChatGPT denetim kolu baktı): Bugünün AL'ları ve İzleme kartları mobilde sade: ilk AL → son fiyat, AL'dan beri %, stop, H1, H2; fiyat zamanı ve eski fiyat uyarısı, kişisel pozisyon getirisi, satış uyarıları, detay açma korunur. İzleme'de ilk AL tarihine göre gün seçici (liste içinde, yeni sekme değil). Karar gerekçesi, günlük % ve puan kartta değil ayrıntıda.
+- Sinyal, takip defteri ve işlem kuralları değişmedi. 278 rozet düzeltmesiyle birlikte.
+## 279 · Saat Onarımı (30 Ara 2026, 276 paketinin acil düzeltmesi)
+- 276'daki alBy() seans içinde canlı fiyat saatini yazarken tanımsız hm() çağırıyordu: kripto 2 hafta/2 ay/Riskli sayfaları (7/24 açık) ve ABD/BIST seans içinde İşlemler sayfası JS hatasıyla açılmıyordu (görsel kontrol: "Can't find variable: hm"). Saat artık doğrudan biçimleniyor.
+
+## 278 · Rozet Düzeni (30 Ara 2026, 276-277 paketinin düzeltmesi, Genel Müdür)
+- Tasarım 4b3167f2 (yalnız style.css): işlem satırlarında etiketler (eski kural, LONG, Takip: AL) dar ekranda alt satıra iner; AL rozeti ve fiyatın altına girmez. Canlı ölçüm (277): 2 haftada 29 satırın 28'inde çakışma vardı.
+
 ## 277 · Sağlam Tarama (30 Ara 2026, erdem onayı "Baktığı aralıklara bakarak haftalık ya da aylığa ekle", "Yayınla o zaman")
 - Motor ABD 7c8f049f + 210173b7: engine/saglam_tarama.py (+4 test), app_build summary.saglam_tarama. Güçlü (126 g göreli güç üst %20), dar bant (5 mum ≤2,5 ATR, 52 h zirvenin %90'ı üstü), EMA20>EMA50, bantta azalan hacim, ADR %3-7. Günlük mum → 2 haftalık, haftalık/aylık mum → 2 aylık; vade başına en çok 8.
 - Ekran (Tasarım dd9e3461 + b4beb28b): İşlemler 2 hafta / 2 ay sayfalarında "Sağlam oluşum · sınanmadı" bölümü (yeni sekme yok); günlük, haftalık, aylık mumda bulunduğu ve 'bugün / bu hafta / bu ay kırdı' durumu.

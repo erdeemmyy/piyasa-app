@@ -1,7 +1,7 @@
 const kp=(s,v)=>s.entry&&v!=null?(s.side==='SHORT'?(1-v/s.entry):(v/s.entry-1))*100:null,kpS=(s,v)=>{const x=kp(s,v);return x==null?'':` <small class="${x>=0?'up':'dn'}">${pct(x,1)}</small>`};
 const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 // Key – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='277',APPN='Sağlam Tarama';
+const APPV='280',APPN='Sade AL Kartı';
 // Yalnız bu uygulamanın SW kaydı (kapsam = uygulamanın klasörü) ve pf- önbellekleri silinir; aynı alan adındaki başka uygulamalara dokunulmaz (denetim #3)
 const APP_SC=new URL('./',location.href).href;
 // Key'in önbelleği: adı pf-vNNN ya da pf-data VE içinde en az bir kayıt bu uygulamanın klasöründe (APP_SC). sw.js activate aynı kuralı kullanır (Koordinatör).
@@ -188,7 +188,7 @@ function tick(t,p,ts,pc,src){if(!p)return;const L0=LIVE[t];
 const paintQ=new Map();let paintR=0;
 function flash(el,up){if(!el)return;el.classList.remove('fl-up','fl-dn');void el.offsetWidth;el.classList.add(up?'fl-up':'fl-dn')}
 function paint(){paintR=0;paintQ.forEach(([prev,p],t)=>{const up=prev==null||p>=prev,q=(window.CSS&&CSS.escape)?CSS.escape(t):t;
-    document.querySelectorAll(`.row[data-t="${q}"],.row[data-lt="${q}"],.row[data-tr*="|${q}|"]`).forEach(row=>{const b=row.querySelector('.px b');if(!b)return;b.textContent=fmt(p);if(prev!=null)flash(b,up);
+    document.querySelectorAll(`.row[data-t="${q}"],.row[data-lt="${q}"],.row[data-tr*="|${q}|"]`).forEach(row=>{if(row.classList.contains('alCompact')){const [w,,sd]=row.dataset.tr.split('|'),s=alBul(w,t,sd);if(s)row.innerHTML=alBy(tkSv(s,w),w);return}const b=row.querySelector('.px b');if(!b)return;b.textContent=fmt(p);if(prev!=null)flash(b,up);
       if(!row.dataset.lt){const sm=row.querySelector('.px small'),base=LIVE[t]?.pc||ALL[t]?.close;if(sm&&base)sm.innerHTML=pct((p/base-1)*100)}});
     if(detail&&detail.t===t&&$('#dh')){head();if(prev!=null)flash($('#dh .big'),up)}});paintQ.clear()}
 setInterval(()=>{if(!dirty)return;const ae=document.activeElement;if(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&ae.id!=='q')return;dirty=false;if(detail)head();else if(view!=='settings'&&view!=='pfedit'&&view!=='news'&&view!=='draw')render(true)},5000);
@@ -913,24 +913,76 @@ function alGunAd(d){if(!d)return LN('Tarih bilinmiyor','Date unknown');const x=n
 function alSeans(L){const z=MK==='genel'?['abd','bist','kripto'].filter(p=>S.alKap&&S.alKap[p]&&(!L.length||L.some(x=>pzT(x.t)===p))):[null];
   return z.map(p=>{const g=p?S.alKap[p]:S.close_date;return (p?PZL[p]+' ':'')+alGunAd(g)}).join(' · ')}
 // Satırın "AL'dan beri" bilgisi: ilk AL fiyatı → son geçerli fiyat, işaretli % (SHORT'ta düşüş artı), fiyat zamanı; kişisel hesap kârı değildir. Elde aynı yönde pozisyon varsa onun K/Z'si ayrı.
-function alBy(s){const t=s.t,ref=s.giris??s.entry,d=alGun(s),L=LIVE[t],ac=mktPhase(t)==='acik',kg0=alKapGun(t),taze=!!(L&&L.p&&L.ts&&(!ac||Date.now()-L.ts<=alEsik(t))&&!(kg0&&alTsGun(L.ts)<kg0));   // son kapanış gününden eski canlı fiyat yerine kapanış
+function alBy(s,w){const t=s.t,ref=s.giris??s.entry,d=alGun(s),L=LIVE[t],ac=mktPhase(t)==='acik',kg0=alKapGun(t),taze=!!(L&&L.p&&L.ts&&(!ac||Date.now()-L.ts<=alEsik(t))&&!(kg0&&alTsGun(L.ts)<kg0));   // son kapanış gününden eski canlı fiyat yerine kapanış
   const ac2=ALL[t]&&ALL[t].close,p=taze?L.p:ac2||s.son||null,kg=ac2?kg0:(s.son?String(s.son_t||'').slice(0,10)||null:null);   // canlı (taze) → özet kapanışı → takip kaydının son fiyatı (son_t tarihli)
-  const zam=!p?'':taze?(ac?LN('canlı ','live ')+hm(L.ts):new Date(L.ts).toLocaleString(LOC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):(kg?alGunAd(kg)+LN(' kapanış',' close'):LN('kapanış, tarih bilinmiyor','close, date unknown'));
+  const zam=!p?'':taze?(ac?LN('canlı ','live ')+new Date(L.ts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):new Date(L.ts).toLocaleString(LOC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):(kg?alGunAd(kg)+LN(' kapanış',' close'):LN('kapanış, tarih bilinmiyor','close, date unknown'));
   const uy=p&&!taze&&ac?` <b style="color:var(--o)">⚠ ${LN('canlı fiyat yok, eski fiyat','no live price, stale')}</b>`:'';
   const y=p&&ref?kzYuz(s.side,ref,p):null,P=(PF()||[]).find(x=>x.t===t&&x.side===s.side&&x.entry),my=P&&p?kzYuz(s.side,P.entry,p):null;
   const sek=s.under&&(s.sector||ALL[t]?.sector)?`<span class="alsk">${esc(s.sector||ALL[t].sector)}</span> `:'';   // satır alt yazısı dayanak gösteriyorsa sektör burada (sektör başlıkları kalktı, bilgi satırda kalır)
+  if(w){
+    const action=p?trSt(s,w,p)[0]:null;
+    const level=v=>v!=null?fmt(v):'—';
+    const sector=s.sector||ALL[t]?.sector||s.under||'';
+    const loss=y<0?LN(s.side==='SHORT'?'AL fiyatının üstünde':'AL fiyatının altında',s.side==='SHORT'?'above BUY price':'below BUY price'):'';
+    return `<div class="alby">
+      <div class="alHead"><strong>${esc(t)}</strong>${s.side==='SHORT'?'<b>SHORT</b>':''}${action==='AL'&&d!==kg0?`<span>${LN('Takip','Tracking')}</span>`:action?rz(action):''}
+        <span class="alGain" title="${loss}">${LN("AL'dan beri ",'Since BUY ')}${y==null?'—':pct(y,2)}${loss?`<span class="alSR"> ${loss}</span>`:''}</span>
+      </div>
+      <div class="alLine"><span>${d?LN('İlk AL ','First BUY ')+alGunAd(d):LN('Tarih bilinmiyor','Date unknown')}</span>
+        <span><b>${level(ref)}</b> → <b>${p?fmt(p):'—'}</b> </span></div>
+      <div class="alLevels"><span>Stop <b>${level(s.stop)}</b></span><span>H1 <b>${level(s.t1)}${s.h1?' ✓':''}</b></span><span>H2 <b>${level(s.t2)}</b></span></div>
+      <div class="alLine"><span>${esc(sector)}</span><span>${zam}${uy}</span></div>
+      ${my!=null?`<div>${LN('Senin işlemin','Your trade')} ${pct(my,2)}</div>`:''}
+    </div>`;
+  }
   return `<div class="alby full">${sek}${d?LN('İlk AL ','First BUY ')+alGunAd(d):LN('Tarih bilinmiyor','Date unknown')} · <b>${ref!=null?fmt(ref):'—'}</b> → <b>${p?fmt(p):'—'}</b> · ${LN("AL'dan beri ",'since BUY ')}${y!=null?pct(y,1):'—'}${y!=null&&y<0?` <b style="color:var(--r)">${s.side==='SHORT'?LN('AL fiyatının üstünde','above BUY price'):LN('AL fiyatının altında','below BUY price')}</b>`:''}${p?' · '+zam:''}${uy}${my!=null?` · ${LN('Senin işlemin','Your trade')} ${pct(my,1)}`:''}</div>`}
-function alSatir(s,w,rk){return tradeRow(s,w,rk).replace(/<\/div>$/,alBy(s)+'</div>')}
+function alSatir(s,w,rk){
+  return `<div class="row alCompact ${rk?'rk-'+w:rowCls(s)}" data-tr="${w}|${esc(s.t)}|${s.side}">${alBy(tkSv(s,w),w)}</div>`
+}
 function alGunHTML(w,g,A,K,rk){const T=(S.takip||{})[w]||{},HER=[...(T.acik||[]),...(T.gecmis||[])].filter(x=>x.grp===g),f=s=>alSatir(s,w,rk);
   const bugun=x=>{const d=alGun(x);return !!d&&d===alKapGun(x.t)},B=alSira(A.filter(bugun)),I=A.filter(x=>!bugun(x)),G=new Map(),OZ=new Map();
   I.forEach(x=>{const d=alGun(x)||'';if(!G.has(d))G.set(d,[]);G.get(d).push(x)});
   HER.forEach(x=>{const d=alGun(x);if(!d||bugun(x))return;if(!OZ.has(d))OZ.set(d,[]);OZ.get(d).push(x)});
   const gun=[...new Set([...G.keys(),...OZ.keys()])].sort((a,b)=>a===''?1:b===''?-1:b.localeCompare(a));
-  const izl=gun.map((d,i)=>{const L=alSira(G.get(d)||[]),o=alOzet(OZ.get(d)||[]),k='alg_'+w+'_'+g+'_'+(d||'yok'),bas=`${alGunAd(d)} · ${LN(L.length+' açık AL',L.length+' open BUYs')}`;
-    if(!L.length)return `<div class="algun"><span>${bas}</span><small>${alOzMetin(o)}</small></div>`;
-    return `<details class="katla algk" data-katla="${k}" ${store.get('k_'+k,i===0)?'open':''}><summary><span>${bas}</span><small>${alOzMetin(o)}</small></summary><div class="katla-ic">${L.map(f).join('')}</div></details>`}).join('');
-  return `${K.map(x=>satRow(x,w)).join('')}<div class="sec">${LN("Bugünün AL'ları",'Today’s BUYs')} <small>${alSeans(B.length?B:A)} ${LN('seansı','session')} · ${B.length}</small></div>${B.length?B.map(f).join(''):`<div class="empty">${LN('Bu seansta yeni AL yok.','No new BUY in this session.')}</div>`}
-  ${gun.length?`<div class="sec">${LN('İzleme','Watching')} <small>${LN("önceki günlerin açık AL'ları · ilk AL gününe göre, en yeni üstte",'open BUYs of earlier days · by first BUY day, newest first')}</small></div>${izl}`:''}`}
+  const key=[MK,w,g].join('_'),id='alDate_'+key;
+  const dates=['today',...gun],last=alSelectedDay.get(key);
+  const selected=dates.includes(last)?last:'today';
+  const tabs=dates.map((d,i)=>{
+    const on=d===selected,n=i?(G.get(d)||[]).length:B.length;
+    return `<button type="button" role="tab" id="${id}_t${i}" aria-controls="${id}_p${i}" aria-selected="${on}" tabindex="${on?0:-1}" data-day="${esc(d)}">${i?alGunAd(d):LN('Bugün','Today')} <span>${n}</span></button>`
+  }).join('');
+  const panels=dates.map((d,i)=>{
+    const L=i?alSira(G.get(d)||[]):B;
+    const header=i?`<div class="algun"><span>${alGunAd(d)} · ${LN(L.length+' açık AL',L.length+' open BUYs')}</span><small>${alOzMetin(alOzet(OZ.get(d)||[]))}</small></div>`:
+      `<div class="sec">${LN("Bugünün AL'ları",'Today’s BUYs')} <small>${alSeans(B.length?B:A)} ${LN('seansı','session')} · ${B.length}</small></div>`;
+    return `<div class="${i?'algk':'alToday'}" role="tabpanel" tabindex="0" id="${id}_p${i}" aria-labelledby="${id}_t${i}" ${d===selected?'':'hidden'}>${header}${L.map(f).join('')}${!i&&!L.length?`<div class="empty">${LN('Bu seansta yeni AL yok.','No new BUY in this session.')}</div>`:''}</div>`
+  }).join('');
+  return K.map(x=>satRow(x,w)).join('')+`<div class="alDates" data-list="${key}"><div role="tablist" aria-label="${LN('İlk AL günü','First BUY date')}">${tabs}</div>${panels}</div>`
+}
+const alSelectedDay=new Map();
+function bindAlDates(box){
+  const strip=box.firstElementChild,tabs=Array.from(strip.children);
+  function select(index,focus){
+    const tab=tabs[index];
+    alSelectedDay.set(box.dataset.list,tab.dataset.day);
+    tabs.forEach((b,i)=>{
+      b.tabIndex=i===index?0:-1;
+      b.setAttribute('aria-selected',String(i===index));
+      box.children[i+1].hidden=i!==index
+    });
+    if(focus)tab.focus({preventScroll:true});
+    const area=strip.getBoundingClientRect(),r=tab.getBoundingClientRect();
+    if(r.left<area.left||r.right>area.right)strip.scrollLeft+=r.left-area.left-(area.width-r.width)/2
+  }
+  tabs.forEach((tab,i)=>{
+    tab.onclick=()=>select(i,true);
+    tab.onkeydown=e=>{
+      const n=tabs.length,to={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      if(Number.isInteger(to)){e.preventDefault();select(to,true)}
+    }
+  });
+  select(tabs.findIndex(t=>t.tabIndex===0),false)
+}
 function alVadeOz(w){const T=(S.takip||{})[w]||{},o=alOzet([...(T.acik||[]),...(T.gecmis||[])]);
   return `<p class="note alvoz" style="margin:2px 2px 8px"><b>${WIN[w].t} · ${LN('tüm listeler','all lists')}:</b> ${alOzMetin(o,1)}. ${LN("İsabet: H1 ya da H2'ye ulaşmak; sonradan zararla kapanması isabeti silmez; sonucu bilinmeyenler sayılmaz. “AL'dan beri %” ilk AL fiyatından bugüne fiyat değişimidir, kişisel hesap kârı değildir.",'Reaching target 1 or 2 counts as a hit; a later loss does not erase it; open results are not counted. “Since BUY %” is the price change from the first BUY price, not your account profit.')}</p>`}
 function satRow(x,w){const p=x.cikis??x.son,pn=price(x.t,x.son),neden=x.durum==='h2'?'SAT · HEDEF':x.durum==='sure'?'SAT · SÜRE':'SAT · STOP',R=x.R!=null?` · ${tkR(x.R)}`:'';
@@ -1154,6 +1206,7 @@ function bind(){if(view==='home'&&!detail&&typeof pkBind==='function')pkBind();d
   const rl=$('#reload');if(rl)rl.onclick=()=>load();const up=$('#upd');if(up)up.onclick=()=>hardReload(); const bk=$('#bk');if(bk)bk.onclick=()=>go(store.get('view2','home'));
 }
 function bindRows(root){
+  root.querySelectorAll(".alDates").forEach(bindAlDates);
   root.querySelectorAll('[data-tr]').forEach(e=>e.onclick=()=>{const[w,t,sd]=e.dataset.tr.split('|');const s=Object.values(S.trades[w]||{}).flat().find(x=>x.t===t&&x.side===sd)||alBul(w,t,sd);if(s)openTrade(w,s);else openStock(t)});   // 26 Ara (erdem 'trade kısmında hisselere basınca hisse gelmiyor'): İşlemler listesi takip kayıtlarından kurulduğundan bugünkü listede olmayan satırlar burada bulunamıyordu
   root.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>openStock(e.dataset.t));
   root.querySelectorAll('[data-lt]').forEach(e=>e.onclick=()=>openStock(e.dataset.lt,S.longterm.members.find(m=>m.t===e.dataset.lt)));
