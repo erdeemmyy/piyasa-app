@@ -627,3 +627,18 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 /* Dar ekranda uzun karar rozeti (YARISINI SAT, SAT · STOP) fiyatın üstüne taşmasın: rozet sütunu daralmaz, ad sütunu daralır ve etiketleri alt satıra geçer */
 .row[data-tr]>.mid{flex:0 0 auto;min-width:0}
 .row[data-tr]>.tk{flex:1 1 0;min-width:0;max-width:none}
+
+/* #32 Açık AL kartları. Rozet, getiri ve fiyat aynı alanı paylaşmaz. */
+.alCompact>.alby{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;flex:1 1 100%;min-width:0;padding:0;margin:0;overflow-wrap:anywhere;font-size:12px}
+.alCompact .alHead,.alCompact .alLine{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;justify-content:space-between}
+.alCompact .alHead{justify-content:flex-start}
+.alCompact .alHead strong{font-size:17px;color:var(--txt)}
+.alCompact .rz{max-width:100%;white-space:normal}
+.alCompact .alGain{margin-left:auto;font-weight:600}
+.alCompact .alGain>span:first-child{font-size:16px}
+.alCompact .alLine b,.alCompact .alLevels b{font-size:14px;font-weight:600}
+.alCompact .alLevels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-block:1px solid var(--line);padding:6px 0}
+.alCompact .alLevels b{display:block}
+.alCompact .alLevels span:nth-child(2){text-align:center}
+.alCompact .alLevels span:last-child{text-align:right}
+.alCompact .alSR{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
