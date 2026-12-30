@@ -651,11 +651,32 @@ Temiz RV ağırlığındaki her kesintisiz yarım pay dönemi tek tek kaldırıl
   - Zamanlama piyasa payını değiştiriyor ama hiçbir durumda artığın işaretini çevirmiyor.
 - Sonuç: iki dönem şartı sağlanmıyor. 2021-25'teki artı artık bir tanıdır, alfa tahmini değil: β sabit terimli ve basit getiriyle, SPY vekil, nakit getirisi sıfır.
 
+### Eşlenmiş rastgele takvimlere karşı IWM zamanlaması (risk21bd tekrarı, denetim/eslenik_takvim_kontrol.py → sonuc/eslenik_takvim.txt)
+Temiz RV takvimi, 999 eşlenmiş rastgele takvimle karşılaştırıldı. Rastgele takvimlerde yarım dönem uzunlukları ve sıraları, açılış durumu ve emir sayısı aynı tutuldu; tam günler rastgele bölündü. Hesap: IWM, taze 500 $, iki dönem, 20 başlangıç. Bu bir sonradan tanı, biçimsel anlamlılık testi değil.
+
+Üçüncü taraf betiği aynen çalıştı. Bağımsız kodda iki takvim kümesi kullanıldı:
+- (A) kendi üreticimiz,
+- (B) üçüncü tarafın aynı takvimleri.
+Defterimiz rv_sabit_kontrol.defter (hesap500.alim_sinirla ile).
+
+Sonuçlar (son değer ve Sharpe0 yüzdeliği, medyan):
+- 2016-19: (B) %60,210 / %62,513, üçüncü tarafla birebir aynı; (A) %59,710 / %61,862.
+- 2021-25: (B) %90,591 / %90,791, birebir aynı; (A) %90,891 / %90,691.
+- Ölçüt: son ve Sharpe0 ikisi de > %95 ve DD ≥ al-tut. İki dönemde de 0/20 başlangıçta tutuyor.
+- DD ≥ al-tut tek başına: 14/20 ve 20/20.
+- Medyan son değer (al-tut / temiz RV / rastgele):
+  - 2016-19: 857,835 / 844,18 / 838,535
+  - 2021-25: 616,635 / 640,485 / 581,465
+
+Kuruş örneği (üçüncü taraf): 256,75 $ nakit, 254,995 $ fiyat, 1 adet. Brüt 255,00 + ücret 1,76 = 256,76 $, nakdi 1 sent aşıyor. alim_sinirla adedi 0,999999'a indiriyor: brüt 254,99 + ücret 1,75 = 256,74 $, 1 sent nakit kalıyor. Üçüncü tarafın düzeltmesi de 0,999960 adetle sığıyor. İki yöntem farklı adet seçiyor ama bu deneyde yüzdelikler birebir aynı çıktı.
+
+Sonuç: 2021-25'te temiz RV takvimi rastgele takvimlerin yaklaşık %91'inden iyi, ama %95 eşiğine ulaşmıyor. 2016-19'da rastgele takvimlerden ayrılmıyor.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 61 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bc (54 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 61 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 62 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bd (55 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 62 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 61 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 62 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
