@@ -2097,8 +2097,10 @@ async function loadPFNews(T){const todo=T.filter(t=>!PFN[t]);if(!todo.length)ret
     const seen=new Set();PFN[t]=L.filter(n=>{const q=(n.title||'').slice(0,60).toLowerCase();if(!q||seen.has(q))return false;seen.add(q);return true}).slice(0,8)}));
   const rr=()=>{if(view==='news'&&store.get('nwf','piyasa')==='port')render(true)};rr();if(await trTitles(T.flatMap(t=>PFN[t]||[])))rr()}
 // ---------- kaydırma (swipe) ----------
+// Yatay kayan bir şeridin (gün seçici gibi) içinde başlayan kaydırma pencere değiştirmez; şeridin ucunda da (30 Ara, #34 telefon bulgusu)
+function yatayKay(el){for(let e=el;e&&e.id!=='view'&&e.nodeType===1;e=e.parentElement){if(e.scrollWidth>e.clientWidth+1){const o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return true}}return false}
 (function(){let x0=null,y0=0,t0=0;const V=document.getElementById('view');
-  V.addEventListener('touchstart',e=>{if(detail||e.touches.length>1||e.target.closest('#chart,.chips,input,select,table,.dw,.tfb,.pkkay')){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  V.addEventListener('touchstart',e=>{if(detail||e.touches.length>1||e.target.closest('#chart,.chips,input,select,table,.dw,.tfb,.pkkay,.alDates>[role=tablist]')||yatayKay(e.target)){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
   V.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
     if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*0.6||Date.now()-t0>700)return;const d=dx<0?1:-1;
     if(LTG.includes(view)){const k=LTG.indexOf(view)+d;if(k>=0&&k<LTG.length)go(LTG[k],d)}else if(view==='cpf'&&document.querySelector('#view [data-pftab]')){pfTabSec(PFT[PFT.indexOf(pfTab())+d],d)}else if(PFG.includes(view)){const G=PFG.filter(pfVar),k=G.indexOf(view)+d;if(k>=0&&k<G.length)go(G[k],d)}else if(TRG.includes(view)){const G=trgV(),k=G.indexOf(view)+d;if(k>=0&&k<G.length){store.set('swHint',store.get('swHint',0)+1);go(G[k],d)}}

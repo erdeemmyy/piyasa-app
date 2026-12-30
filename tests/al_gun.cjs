@@ -118,4 +118,25 @@ const TAKIP={haftalik:{acik:[
   ok('Canlı fiyat ve toplam getiri birlikte değişir',/425,85/.test(await card.textContent())&&/-0,01%/.test(await card.textContent()));
   await pg.evaluate(()=>{LIVE.HUM={p:390,ts:Date.now()};paintQ.set('HUM',[425.85,390]);paint()});
   ok('Stop uyarısı korunur',/SAT/.test(await card.textContent()));
+  // #34 telefon bulguları (30 Ara): gün seçicide kaydırma pencere değiştirmez; "AL fiyatının altında" görünür; taze canlı fiyatla (ABD, BIST, kripto) hata yok
+  const cdp=await c.newCDPSession(pg);await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});await pg.setViewportSize({width:375,height:667});
+  await pg.evaluate(TK=>{S.takip=JSON.parse(JSON.stringify(TK));const A=S.takip.haftalik.acik;
+    A.push(Object.assign({},A[0],{t:'THYAO.IS',giris:300,entry:300,stop:270,t1:330,t2:360}),Object.assign({},A[0],{t:'BTC-USD',giris:90000,entry:90000,stop:81000,t1:99000,t2:108000}));
+    ALL['THYAO.IS']={t:'THYAO.IS',close:310};ALL['BTC-USD']={t:'BTC-USD',close:95000};side='long';go('haftalik')},TAKIP);
+  const kaydir=async(sel,dx)=>{const bb=await pg.locator(sel).first().boundingBox();const x=bb.x+bb.width/2,y=bb.y+Math.min(bb.height/2,20);
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});for(let k=1;k<=8;k++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*k/8,y}]});
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await pg.waitForTimeout(350);return pg.evaluate(()=>view)};
+  let v1=await kaydir('#view .alDates>[role=tablist]',-160);v1=v1==='haftalik'?await kaydir('#view .alDates>[role=tablist]',-160):v1;const v2=v1==='haftalik'?await kaydir('#view .alDates>[role=tablist]',160):v1;
+  ok('Gün seçicide sola/sağa kaydırma pencere değiştirmez (ucunda da)',v1==='haftalik'&&v2==='haftalik',v1+' '+v2);
+  const v3=await kaydir('#view .alvoz',-160);
+  ok('Seçici dışında kaydırma yine pencere değiştirir (sınama boş geçmiyor)',v3!=='haftalik',v3);
+  await pg.evaluate(()=>{side='long';go('haftalik');const t=[...document.querySelectorAll('#view .alDates [role=tab]')].find(x=>/24/.test(x.textContent));if(t)t.click()});
+  const sr=await pg.evaluate(()=>{const row=document.querySelector('#view .alCompact[data-tr="haftalik|BBB|LONG"]');const e=row&&row.querySelector('.alSR');if(!e)return 'yok';const q=e.getBoundingClientRect(),r=row.getBoundingClientRect(),st=getComputedStyle(e);
+    return q.width>40&&q.height>8&&q.left>=r.left-.5&&q.right<=r.right+.5&&q.top>=r.top&&q.bottom<=r.bottom&&(st.clipPath==='none'||!st.clipPath)&&st.position!=='absolute'?'tamam':JSON.stringify([q.left,q.right,q.width,r.left,r.right,st.clipPath,st.position])});
+  ok('"AL fiyatının altında" kartın içinde görünür, kesilmez (375px)',sr==='tamam',sr);
+  const tz=await pg.evaluate(()=>{mktPhase=()=>'acik';const n=Date.now();for(const [t,p] of [['AAA',111],['BBB',89],['THYAO.IS',305],['BTC-USD',96000]])LIVE[t]={p,ts:n-30000,pc:ALL[t].close};
+    side='long';go('haftalik');const V=document.getElementById('view');const g=t=>(V.querySelector(`.alCompact[data-tr="haftalik|${t}|LONG"]`)||{}).textContent||'';
+    return {aaa:/canlı/.test(g('AAA'))&&/111/.test(g('AAA')),bist:/canlı/.test(g('THYAO.IS')),kripto:/canlı/.test(g('BTC-USD'))}});
+  ok('Taze canlı fiyatla ABD, BIST ve kripto kartları canlı fiyatı gösterir',tz.aaa&&tz.bist&&tz.kripto,JSON.stringify(tz));
+  ok('#34 sınamasında sayfa hatası yok',!errs.length,errs.join(' | '));
   await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})();

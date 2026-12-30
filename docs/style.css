@@ -642,7 +642,8 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 .alCompact .alLevels b{display:block}
 .alCompact .alLevels span:nth-child(2){text-align:center}
 .alCompact .alLevels span:last-child{text-align:right}
-.alCompact .alSR{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.alCompact .alGain{text-align:right;max-width:100%}
+.alCompact .alSR{display:block;color:var(--r);font-size:12px;font-weight:600;white-space:normal}   /* 30 Ara (#34 telefon bulgusu): "AL fiyatının altında" görünür ve kendi satırında, kesilmez */
 
 .alDates{min-width:0;max-width:100%}
 .alDates>[role=tablist]{display:flex;gap:6px;overflow-x:auto;padding:4px 1px 8px;scrollbar-width:thin}
