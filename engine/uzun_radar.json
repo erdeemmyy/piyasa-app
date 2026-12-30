@@ -1,5 +1,5 @@
 {
-"tarih": "2026-12-27",
+"tarih": "2026-12-30",
 "liste": [
 "AAOI",
 "ACAD",
@@ -240,16 +240,16 @@
 "fcfm": 6.4,
 "seyrelme": -5.4,
 "ps": 1.3,
-"mcap": 237.72,
-"likidite": 2376.0,
-"close": 369.7099914550781,
+"mcap": 229.67,
+"likidite": 2232.5,
+"close": 357.17999267578125,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "AAOI": {
 "t": "AAOI",
@@ -286,17 +286,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -118.2,
 "seyrelme": 38.7,
-"ps": 3.9,
-"mcap": 2.92,
-"likidite": 306.9,
-"close": 32.189998626708984,
+"ps": 3.7,
+"mcap": 2.8,
+"likidite": 286.1,
+"close": 30.81999969482422,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ONDS": {
 "t": "ONDS",
@@ -333,10 +333,10 @@
 "on_ceyrek": "2026-06",
 "fcfm": -94.0,
 "seyrelme": null,
-"ps": 8.9,
-"mcap": 2.95,
-"likidite": 141.6,
-"close": 5.170000076293945,
+"ps": 8.6,
+"mcap": 2.84,
+"likidite": 143.9,
+"close": 4.980000019073486,
 "uyari": [
 "hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı",
 "büyüme %100 üstü: düşük baz etkisi olabilir"
@@ -345,7 +345,7 @@
 "share count changed sharply in a year (possible split): dilution not computed",
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "SPCX": {
 "t": "SPCX",
@@ -382,10 +382,10 @@
 "on_ceyrek": "2026-06",
 "fcfm": null,
 "seyrelme": null,
-"ps": 60.4,
-"mcap": 1935.5,
-"likidite": 13109.7,
-"close": 155.14999389648438,
+"ps": 60.2,
+"mcap": 1927.39,
+"likidite": 13125.8,
+"close": 154.5,
 "uyari": [
 "hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı",
 "büyüme %100 üstü: düşük baz etkisi olabilir"
@@ -394,7 +394,7 @@
 "share count changed sharply in a year (possible split): dilution not computed",
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "RKLB": {
 "t": "RKLB",
@@ -431,13 +431,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": -36.9,
 "seyrelme": 23.4,
-"ps": 40.4,
-"mcap": 35.67,
-"likidite": 765.2,
-"close": 56.439998626708984,
+"ps": 38.5,
+"mcap": 33.92,
+"likidite": 707.3,
+"close": 53.66999816894531,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "SNDK": {
 "t": "SNDK",
@@ -475,16 +475,16 @@
 "fcfm": 59.9,
 "seyrelme": 3.4,
 "ps": 3.4,
-"mcap": 99.56,
-"likidite": 9333.6,
-"close": 87.45999908447266,
+"mcap": 98.49,
+"likidite": 8828.4,
+"close": 86.5199966430664,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "HPE": {
 "t": "HPE",
@@ -522,16 +522,16 @@
 "fcfm": 8.3,
 "seyrelme": null,
 "ps": 1.4,
-"mcap": 66.89,
-"likidite": 845.9,
-"close": 50.91999816894531,
+"mcap": 64.5,
+"likidite": 821.3,
+"close": 49.099998474121094,
 "uyari": [
 "hisse sayısı verisi eksik"
 ],
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "KLAC": {
 "t": "KLAC",
@@ -568,17 +568,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": 27.8,
 "seyrelme": null,
-"ps": 12.4,
-"mcap": 180.59,
-"likidite": 1487.9,
-"close": 138.60000610351562,
+"ps": 12.5,
+"mcap": 181.67,
+"likidite": 1445.4,
+"close": 139.42999267578125,
 "uyari": [
 "hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı"
 ],
 "uyari_en": [
 "share count changed sharply in a year (possible split): dilution not computed"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ALAB": {
 "t": "ALAB",
@@ -615,17 +615,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": 22.1,
 "seyrelme": 1.9,
-"ps": 23.3,
-"mcap": 36.19,
-"likidite": 887.4,
-"close": 207.0500030517578,
+"ps": 22.2,
+"mcap": 34.56,
+"likidite": 790.0,
+"close": 197.75,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "SHAZ": {
 "t": "SHAZ",
@@ -662,10 +662,10 @@
 "on_ceyrek": "2026-06",
 "fcfm": -600.1,
 "seyrelme": null,
-"ps": 97.6,
-"mcap": 1.22,
-"likidite": 72.7,
-"close": 31.729999542236328,
+"ps": 93.8,
+"mcap": 1.17,
+"likidite": 65.2,
+"close": 30.510000228881836,
 "uyari": [
 "hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı",
 "büyüme %100 üstü: düşük baz etkisi olabilir"
@@ -674,7 +674,7 @@
 "share count changed sharply in a year (possible split): dilution not computed",
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "KTOS": {
 "t": "KTOS",
@@ -711,13 +711,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": -7.5,
 "seyrelme": 9.2,
-"ps": 3.8,
-"mcap": 6.33,
+"ps": 3.7,
+"mcap": 6.05,
 "likidite": 109.9,
-"close": 33.61000061035156,
+"close": 32.150001525878906,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "LUNR": {
 "t": "LUNR",
@@ -754,17 +754,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -19.3,
 "seyrelme": 47.2,
-"ps": 2.5,
-"mcap": 1.75,
-"likidite": 70.1,
-"close": 10.079999923706055,
+"ps": 2.3,
+"mcap": 1.62,
+"likidite": 69.4,
+"close": 9.319999694824219,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "VST": {
 "t": "VST",
@@ -802,12 +802,12 @@
 "fcfm": 12.9,
 "seyrelme": -2.1,
 "ps": 2.5,
-"mcap": 50.48,
-"likidite": 586.5,
-"close": 148.74000549316406,
+"mcap": 49.83,
+"likidite": 575.7,
+"close": 146.80999755859375,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "AVGO": {
 "t": "AVGO",
@@ -845,16 +845,16 @@
 "fcfm": 42.5,
 "seyrelme": null,
 "ps": 17.9,
-"mcap": 1905.84,
-"likidite": 10770.5,
-"close": 398.3800048828125,
+"mcap": 1903.93,
+"likidite": 9532.8,
+"close": 397.9800109863281,
 "uyari": [
 "hisse sayısı verisi eksik"
 ],
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "PENG": {
 "t": "PENG",
@@ -891,13 +891,13 @@
 "on_ceyrek": "2026-05",
 "fcfm": -9.4,
 "seyrelme": 17.8,
-"ps": 1.4,
-"mcap": 2.4,
-"likidite": 67.3,
-"close": 39.880001068115234,
+"ps": 1.3,
+"mcap": 2.31,
+"likidite": 64.0,
+"close": 38.369998931884766,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ANET": {
 "t": "ANET",
@@ -934,13 +934,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 42.2,
 "seyrelme": 0.1,
-"ps": 24.9,
-"mcap": 296.32,
-"likidite": 1499.0,
-"close": 234.5399932861328,
+"ps": 24.7,
+"mcap": 294.02,
+"likidite": 1359.6,
+"close": 232.72000122070312,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "CSCO": {
 "t": "CSCO",
@@ -977,13 +977,13 @@
 "on_ceyrek": "2026-07",
 "fcfm": 20.5,
 "seyrelme": -0.4,
-"ps": 7.8,
-"mcap": 525.25,
-"likidite": 3561.8,
-"close": 133.22999572753906,
+"ps": 7.9,
+"mcap": 532.03,
+"likidite": 3512.3,
+"close": 134.9499969482422,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "MRVL": {
 "t": "MRVL",
@@ -1020,13 +1020,13 @@
 "on_ceyrek": "2026-08",
 "fcfm": 17.2,
 "seyrelme": 6.8,
-"ps": 13.4,
-"mcap": 141.05,
-"likidite": 3366.1,
-"close": 160.61000061035156,
+"ps": 13.3,
+"mcap": 140.18,
+"likidite": 3160.9,
+"close": 159.6199951171875,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "SMCI": {
 "t": "SMCI",
@@ -1064,16 +1064,16 @@
 "fcfm": -12.0,
 "seyrelme": 13.0,
 "ps": 0.3,
-"mcap": 18.25,
-"likidite": 721.2,
-"close": 27.68000030517578,
+"mcap": 17.36,
+"likidite": 690.6,
+"close": 26.34000015258789,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "IONQ": {
 "t": "IONQ",
@@ -1110,17 +1110,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -181.0,
 "seyrelme": 36.1,
-"ps": 35.3,
-"mcap": 13.41,
-"likidite": 778.4,
-"close": 31.020000457763672,
+"ps": 36.4,
+"mcap": 13.86,
+"likidite": 832.7,
+"close": 32.04999923706055,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "CRCL": {
 "t": "CRCL",
@@ -1157,17 +1157,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": 232.0,
 "seyrelme": 0.4,
-"ps": 40.2,
-"mcap": 12.83,
-"likidite": 451.9,
-"close": 47.90999984741211,
+"ps": 37.8,
+"mcap": 12.06,
+"likidite": 403.1,
+"close": 45.029998779296875,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "LITE": {
 "t": "LITE",
@@ -1204,17 +1204,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": 9.5,
 "seyrelme": 29.9,
-"ps": 15.3,
-"mcap": 57.35,
-"likidite": 2236.1,
-"close": 632.3300170898438,
+"ps": 15.2,
+"mcap": 56.86,
+"likidite": 2082.3,
+"close": 626.9299926757812,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "AMAT": {
 "t": "AMAT",
@@ -1252,16 +1252,16 @@
 "fcfm": 18.0,
 "seyrelme": null,
 "ps": 6.8,
-"mcap": 234.19,
-"likidite": 2208.7,
-"close": 297.5199890136719,
+"mcap": 234.6,
+"likidite": 2134.7,
+"close": 298.0400085449219,
 "uyari": [
 "hisse sayısı verisi eksik"
 ],
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "MRNA": {
 "t": "MRNA",
@@ -1299,12 +1299,12 @@
 "fcfm": -78.0,
 "seyrelme": 10.3,
 "ps": 40.2,
-"mcap": 101.5,
-"likidite": 1711.1,
-"close": 250.86000061035156,
+"mcap": 101.56,
+"likidite": 1908.3,
+"close": 251.0,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "MP": {
 "t": "MP",
@@ -1341,17 +1341,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -134.5,
 "seyrelme": 2.0,
-"ps": 18.5,
-"mcap": 7.41,
-"likidite": 268.5,
-"close": 41.560001373291016,
+"ps": 19.1,
+"mcap": 7.62,
+"likidite": 281.4,
+"close": 42.77000045776367,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "COHR": {
 "t": "COHR",
@@ -1388,13 +1388,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": -23.2,
 "seyrelme": 5.9,
-"ps": 6.4,
-"mcap": 50.7,
-"likidite": 1711.7,
-"close": 257.3999938964844,
+"ps": 6.2,
+"mcap": 48.89,
+"likidite": 1638.6,
+"close": 248.1999969482422,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "MXL": {
 "t": "MXL",
@@ -1431,13 +1431,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": -3.1,
 "seyrelme": 12.1,
-"ps": 6.5,
-"mcap": 4.3,
-"likidite": 69.4,
-"close": 47.25,
+"ps": 6.2,
+"mcap": 4.1,
+"likidite": 66.2,
+"close": 45.099998474121094,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "VICR": {
 "t": "VICR",
@@ -1474,13 +1474,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 9.1,
 "seyrelme": 6.0,
-"ps": 11.1,
-"mcap": 6.22,
-"likidite": 91.4,
-"close": 130.57000732421875,
+"ps": 10.7,
+"mcap": 5.99,
+"likidite": 88.3,
+"close": 125.80999755859375,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "APH": {
 "t": "APH",
@@ -1518,16 +1518,16 @@
 "fcfm": 15.5,
 "seyrelme": null,
 "ps": 5.9,
-"mcap": 193.76,
-"likidite": 1047.5,
-"close": 78.47000122070312,
+"mcap": 193.54,
+"likidite": 1000.0,
+"close": 78.37999725341797,
 "uyari": [
 "hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı"
 ],
 "uyari_en": [
 "share count changed sharply in a year (possible split): dilution not computed"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "LRCX": {
 "t": "LRCX",
@@ -1564,13 +1564,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 25.0,
 "seyrelme": -1.1,
-"ps": 8.6,
-"mcap": 223.66,
-"likidite": 2243.2,
-"close": 179.0500030517578,
+"ps": 8.7,
+"mcap": 226.37,
+"likidite": 2190.2,
+"close": 181.22000122070312,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "REGN": {
 "t": "REGN",
@@ -1608,12 +1608,12 @@
 "fcfm": 22.6,
 "seyrelme": -1.5,
 "ps": 6.6,
-"mcap": 110.83,
-"likidite": 787.2,
-"close": 1049.510009765625,
+"mcap": 110.67,
+"likidite": 748.3,
+"close": 1048.050048828125,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "FN": {
 "t": "FN",
@@ -1651,12 +1651,12 @@
 "fcfm": -3.7,
 "seyrelme": 0.4,
 "ps": 2.4,
-"mcap": 12.45,
-"likidite": 240.7,
-"close": 348.4700012207031,
+"mcap": 12.16,
+"likidite": 233.7,
+"close": 340.45001220703125,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "MPWR": {
 "t": "MPWR",
@@ -1693,13 +1693,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 16.3,
 "seyrelme": 2.4,
-"ps": 18.7,
-"mcap": 70.0,
-"likidite": 1037.7,
-"close": 1435.27001953125,
+"ps": 18.6,
+"mcap": 69.55,
+"likidite": 989.1,
+"close": 1426.06005859375,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ENTG": {
 "t": "ENTG",
@@ -1737,12 +1737,12 @@
 "fcfm": 17.5,
 "seyrelme": 1.1,
 "ps": 6.2,
-"mcap": 21.99,
-"likidite": 421.1,
-"close": 143.92999267578125,
+"mcap": 21.95,
+"likidite": 389.0,
+"close": 143.66000366210938,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ONTO": {
 "t": "ONTO",
@@ -1780,12 +1780,12 @@
 "fcfm": 18.9,
 "seyrelme": 0.3,
 "ps": 6.3,
-"mcap": 8.28,
+"mcap": 8.21,
 "likidite": 125.9,
-"close": 168.72000122070312,
+"close": 167.19000244140625,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "FORM": {
 "t": "FORM",
@@ -1822,13 +1822,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 18.5,
 "seyrelme": 2.2,
-"ps": 5.9,
-"mcap": 5.75,
-"likidite": 71.2,
-"close": 73.4000015258789,
+"ps": 5.7,
+"mcap": 5.63,
+"likidite": 65.0,
+"close": 71.80999755859375,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "MTSI": {
 "t": "MTSI",
@@ -1865,17 +1865,17 @@
 "on_ceyrek": "2026-07",
 "fcfm": 22.0,
 "seyrelme": null,
-"ps": 14.2,
-"mcap": 18.84,
+"ps": 13.3,
+"mcap": 17.7,
 "likidite": 307.1,
-"close": 245.41000366210938,
+"close": 230.52999877929688,
 "uyari": [
 "hisse sayısı verisi eksik"
 ],
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "SITM": {
 "t": "SITM",
@@ -1912,17 +1912,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": 6.1,
 "seyrelme": 19.7,
-"ps": 21.0,
-"mcap": 14.35,
-"likidite": 185.1,
-"close": 158.38999938964844,
+"ps": 19.9,
+"mcap": 13.58,
+"likidite": 173.4,
+"close": 149.88999938964844,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "WDC": {
 "t": "WDC",
@@ -1959,13 +1959,13 @@
 "on_ceyrek": "2026-07",
 "fcfm": 29.6,
 "seyrelme": 2.1,
-"ps": 9.3,
-"mcap": 134.67,
-"likidite": 1683.3,
-"close": 359.7699890136719,
+"ps": 9.1,
+"mcap": 131.34,
+"likidite": 1635.5,
+"close": 350.8800048828125,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "STX": {
 "t": "STX",
@@ -2003,12 +2003,12 @@
 "fcfm": 30.1,
 "seyrelme": 2.7,
 "ps": 10.0,
-"mcap": 137.97,
-"likidite": 2031.3,
-"close": 601.030029296875,
+"mcap": 138.37,
+"likidite": 2002.2,
+"close": 602.760009765625,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "VRT": {
 "t": "VRT",
@@ -2046,12 +2046,12 @@
 "fcfm": 23.8,
 "seyrelme": 0.4,
 "ps": 5.4,
-"mcap": 71.45,
-"likidite": 899.1,
-"close": 185.5500030517578,
+"mcap": 70.64,
+"likidite": 872.3,
+"close": 183.4499969482422,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "CLS": {
 "t": "CLS",
@@ -2089,12 +2089,12 @@
 "fcfm": 3.0,
 "seyrelme": 5.1,
 "ps": 1.6,
-"mcap": 28.88,
+"mcap": 28.83,
 "likidite": 519.1,
-"close": 228.99000549316406,
+"close": 228.63999938964844,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "JBL": {
 "t": "JBL",
@@ -2131,17 +2131,17 @@
 "on_ceyrek": "2026-05",
 "fcfm": 3.8,
 "seyrelme": null,
-"ps": 0.9,
-"mcap": 30.99,
-"likidite": 299.8,
-"close": 300.94000244140625,
+"ps": 0.8,
+"mcap": 30.48,
+"likidite": 293.8,
+"close": 296.0199890136719,
 "uyari": [
 "hisse sayısı verisi eksik"
 ],
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "LSCC": {
 "t": "LSCC",
@@ -2178,17 +2178,17 @@
 "on_ceyrek": "2026-07",
 "fcfm": 30.0,
 "seyrelme": 4.1,
-"ps": 32.6,
-"mcap": 26.37,
-"likidite": 729.1,
-"close": 185.39999389648438,
+"ps": 31.8,
+"mcap": 25.7,
+"likidite": 767.3,
+"close": 180.6699981689453,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "UCTT": {
 "t": "UCTT",
@@ -2226,12 +2226,12 @@
 "fcfm": -6.7,
 "seyrelme": 1.8,
 "ps": 0.7,
-"mcap": 1.73,
-"likidite": 31.6,
-"close": 36.0099983215332,
+"mcap": 1.7,
+"likidite": 31.3,
+"close": 35.40999984741211,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ICHR": {
 "t": "ICHR",
@@ -2268,13 +2268,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": -6.1,
 "seyrelme": 11.1,
-"ps": 1.0,
-"mcap": 1.06,
-"likidite": 26.3,
-"close": 28.329999923706055,
+"ps": 0.9,
+"mcap": 1.03,
+"likidite": 26.2,
+"close": 27.290000915527344,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ETN": {
 "t": "ETN",
@@ -2311,13 +2311,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 11.9,
 "seyrelme": -0.1,
-"ps": 4.1,
-"mcap": 130.26,
-"likidite": 883.7,
-"close": 335.2799987792969,
+"ps": 4.0,
+"mcap": 129.43,
+"likidite": 843.7,
+"close": 333.1600036621094,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "TLN": {
 "t": "TLN",
@@ -2354,17 +2354,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": 8.1,
 "seyrelme": -1.3,
-"ps": 3.9,
-"mcap": 19.11,
+"ps": 4.0,
+"mcap": 19.36,
 "likidite": 349.5,
-"close": 439.32000732421875,
+"close": 445.0199890136719,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "NOVT": {
 "t": "NOVT",
@@ -2401,13 +2401,13 @@
 "on_ceyrek": "2026-07",
 "fcfm": 12.9,
 "seyrelme": 18.5,
-"ps": 4.9,
-"mcap": 5.38,
-"likidite": 57.2,
-"close": 142.19000244140625,
+"ps": 5.0,
+"mcap": 5.44,
+"likidite": 50.9,
+"close": 143.9199981689453,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "AUR": {
 "t": "AUR",
@@ -2444,17 +2444,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -11428.6,
 "seyrelme": 6.0,
-"ps": 1002.0,
-"mcap": 7.01,
-"likidite": 82.6,
-"close": 3.5,
+"ps": 990.5,
+"mcap": 6.93,
+"likidite": 81.9,
+"close": 3.4600000381469727,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "BMRN": {
 "t": "BMRN",
@@ -2492,12 +2492,12 @@
 "fcfm": 15.3,
 "seyrelme": 0.8,
 "ps": 3.4,
-"mcap": 12.33,
-"likidite": 143.4,
-"close": 63.650001525878906,
+"mcap": 12.44,
+"likidite": 138.7,
+"close": 64.22000122070312,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "CRSP": {
 "t": "CRSP",
@@ -2534,17 +2534,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -1496.6,
 "seyrelme": 6.0,
-"ps": 155.0,
-"mcap": 3.9,
-"likidite": 64.6,
-"close": 40.209999084472656,
+"ps": 153.6,
+"mcap": 3.87,
+"likidite": 59.3,
+"close": 39.86000061035156,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "AXSM": {
 "t": "AXSM",
@@ -2581,13 +2581,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": -9.5,
 "seyrelme": 4.8,
-"ps": 8.7,
-"mcap": 7.54,
-"likidite": 101.3,
-"close": 143.3300018310547,
+"ps": 8.5,
+"mcap": 7.37,
+"likidite": 98.7,
+"close": 140.1199951171875,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "CYTK": {
 "t": "CYTK",
@@ -2626,15 +2626,15 @@
 "seyrelme": 15.9,
 "ps": 0.1,
 "mcap": 0.01,
-"likidite": 108.1,
-"close": 50.459999084472656,
+"likidite": 97.8,
+"close": 49.90999984741211,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "KRYS": {
 "t": "KRYS",
@@ -2671,13 +2671,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 66.0,
 "seyrelme": 3.4,
-"ps": 22.3,
+"ps": 22.2,
 "mcap": 10.46,
-"likidite": 72.5,
-"close": 353.0050048828125,
+"likidite": 72.1,
+"close": 352.8500061035156,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ACAD": {
 "t": "ACAD",
@@ -2714,13 +2714,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 6.8,
 "seyrelme": 2.8,
-"ps": 2.7,
-"mcap": 3.25,
-"likidite": 32.0,
-"close": 18.799999237060547,
+"ps": 2.6,
+"mcap": 3.17,
+"likidite": 31.0,
+"close": 18.360000610351562,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "RYTM": {
 "t": "RYTM",
@@ -2757,17 +2757,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": null,
 "seyrelme": 4.2,
-"ps": 31.5,
-"mcap": 8.84,
-"likidite": 119.2,
-"close": 127.55000305175781,
+"ps": 31.6,
+"mcap": 8.87,
+"likidite": 130.1,
+"close": 127.87999725341797,
 "uyari": [
 "yatırım harcaması verisi eksik: nakit marjı hesaplanmadı"
 ],
 "uyari_en": [
 "capital spending data missing: cash margin not computed"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "BKSY": {
 "t": "BKSY",
@@ -2804,17 +2804,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -20.2,
 "seyrelme": 23.0,
-"ps": 5.6,
-"mcap": 0.74,
+"ps": 5.4,
+"mcap": 0.71,
 "likidite": 17.1,
-"close": 17.799999237060547,
+"close": 17.139999389648438,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "KRMN": {
 "t": "KRMN",
@@ -2851,13 +2851,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": -1.1,
 "seyrelme": 0.2,
-"ps": 7.5,
-"mcap": 5.03,
-"likidite": 84.7,
-"close": 37.9900016784668,
+"ps": 7.3,
+"mcap": 4.91,
+"likidite": 82.5,
+"close": 37.029998779296875,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "VOYG": {
 "t": "VOYG",
@@ -2894,17 +2894,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -130.6,
 "seyrelme": 4.5,
-"ps": 6.3,
-"mcap": 1.41,
-"likidite": 34.5,
-"close": 23.049999237060547,
+"ps": 6.0,
+"mcap": 1.34,
+"likidite": 34.6,
+"close": 22.020000457763672,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "IOVA": {
 "t": "IOVA",
@@ -2941,17 +2941,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -57.0,
 "seyrelme": null,
-"ps": 7.6,
-"mcap": 2.89,
+"ps": 7.5,
+"mcap": 2.86,
 "likidite": 52.2,
-"close": 6.25,
+"close": 6.179999828338623,
 "uyari": [
 "hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı"
 ],
 "uyari_en": [
 "share count changed sharply in a year (possible split): dilution not computed"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ROIV": {
 "t": "ROIV",
@@ -2988,17 +2988,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -81.2,
 "seyrelme": 6.1,
-"ps": 769.3,
-"mcap": 31.61,
-"likidite": 368.2,
-"close": 43.619998931884766,
+"ps": 752.6,
+"mcap": 30.92,
+"likidite": 355.2,
+"close": 42.66999816894531,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "PTGX": {
 "t": "PTGX",
@@ -3035,17 +3035,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": 19.8,
 "seyrelme": 12.5,
-"ps": 20.0,
-"mcap": 9.95,
-"likidite": 108.3,
-"close": 152.44000244140625,
+"ps": 19.7,
+"mcap": 9.8,
+"likidite": 104.5,
+"close": 150.2100067138672,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "BBIO": {
 "t": "BBIO",
@@ -3082,17 +3082,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -39.1,
 "seyrelme": 2.2,
-"ps": 18.4,
-"mcap": 17.42,
-"likidite": 193.5,
-"close": 89.44999694824219,
+"ps": 18.0,
+"mcap": 17.0,
+"likidite": 179.8,
+"close": 87.26000213623047,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "AGIO": {
 "t": "AGIO",
@@ -3129,17 +3129,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -238.5,
 "seyrelme": 2.7,
-"ps": 12.7,
-"mcap": 1.79,
+"ps": 13.1,
+"mcap": 1.85,
 "likidite": 23.9,
-"close": 29.940000534057617,
+"close": 30.940000534057617,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "SANM": {
 "t": "SANM",
@@ -3177,16 +3177,16 @@
 "fcfm": 3.7,
 "seyrelme": null,
 "ps": 0.6,
-"mcap": 9.24,
-"likidite": 125.0,
-"close": 175.00999450683594,
+"mcap": 9.21,
+"likidite": 124.5,
+"close": 174.49000549316406,
 "uyari": [
 "hisse sayısı verisi eksik"
 ],
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "UI": {
 "t": "UI",
@@ -3224,12 +3224,12 @@
 "fcfm": 28.8,
 "seyrelme": 0.0,
 "ps": 14.3,
-"mcap": 50.93,
-"likidite": 55.3,
-"close": 842.1500244140625,
+"mcap": 51.15,
+"likidite": 52.5,
+"close": 845.8099975585938,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "DIOD": {
 "t": "DIOD",
@@ -3267,12 +3267,12 @@
 "fcfm": 7.0,
 "seyrelme": -0.4,
 "ps": 2.1,
-"mcap": 3.68,
-"likidite": 32.4,
-"close": 80.45999908447266,
+"mcap": 3.7,
+"likidite": 31.9,
+"close": 81.0,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "VSH": {
 "t": "VSH",
@@ -3310,12 +3310,12 @@
 "fcfm": 3.3,
 "seyrelme": 18.5,
 "ps": 1.2,
-"mcap": 4.15,
-"likidite": 57.7,
-"close": 25.780000686645508,
+"mcap": 4.17,
+"likidite": 55.5,
+"close": 25.959999084472656,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "KLIC": {
 "t": "KLIC",
@@ -3353,9 +3353,9 @@
 "fcfm": 4.2,
 "seyrelme": null,
 "ps": 2.5,
-"mcap": 2.97,
-"likidite": 29.3,
-"close": 56.209999084472656,
+"mcap": 2.93,
+"likidite": 27.9,
+"close": 55.470001220703125,
 "uyari": [
 "hisse sayısı verisi eksik",
 "büyüme %100 üstü: düşük baz etkisi olabilir"
@@ -3364,7 +3364,7 @@
 "share count data missing",
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "MPC": {
 "t": "MPC",
@@ -3402,12 +3402,12 @@
 "fcfm": 11.9,
 "seyrelme": -7.9,
 "ps": 0.6,
-"mcap": 99.69,
-"likidite": 799.5,
-"close": 366.1400146484375,
+"mcap": 102.53,
+"likidite": 772.8,
+"close": 376.57000732421875,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "DVN": {
 "t": "DVN",
@@ -3444,17 +3444,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": 22.5,
 "seyrelme": null,
-"ps": 2.1,
-"mcap": 49.68,
-"likidite": 491.9,
-"close": 43.59000015258789,
+"ps": 2.2,
+"mcap": 50.28,
+"likidite": 486.6,
+"close": 44.119998931884766,
 "uyari": [
 "hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı"
 ],
 "uyari_en": [
 "share count changed sharply in a year (possible split): dilution not computed"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "AR": {
 "t": "AR",
@@ -3492,12 +3492,12 @@
 "fcfm": 29.5,
 "seyrelme": -0.8,
 "ps": 1.6,
-"mcap": 10.51,
-"likidite": 125.9,
-"close": 34.220001220703125,
+"mcap": 10.3,
+"likidite": 126.8,
+"close": 33.54999923706055,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "LNG": {
 "t": "LNG",
@@ -3535,12 +3535,12 @@
 "fcfm": 16.0,
 "seyrelme": -5.9,
 "ps": 2.7,
-"mcap": 64.24,
-"likidite": 944.1,
-"close": 314.6000061035156,
+"mcap": 64.96,
+"likidite": 887.6,
+"close": 318.1199951171875,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ET": {
 "t": "ET",
@@ -3578,16 +3578,16 @@
 "fcfm": 4.9,
 "seyrelme": null,
 "ps": 0.5,
-"mcap": 67.61,
+"mcap": 67.06,
 "likidite": 153.1,
-"close": 19.6299991607666,
+"close": 19.469999313354492,
 "uyari": [
 "hisse sayısı verisi eksik"
 ],
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "NRG": {
 "t": "NRG",
@@ -3625,12 +3625,12 @@
 "fcfm": 2.0,
 "seyrelme": 7.7,
 "ps": 0.7,
-"mcap": 22.99,
+"mcap": 22.6,
 "likidite": 367.4,
-"close": 109.44999694824219,
+"close": 107.61000061035156,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "NXT": {
 "t": "NXT",
@@ -3667,13 +3667,13 @@
 "on_ceyrek": "2026-07",
 "fcfm": 13.4,
 "seyrelme": 1.2,
-"ps": 2.9,
-"mcap": 11.29,
+"ps": 3.0,
+"mcap": 11.67,
 "likidite": 137.9,
-"close": 74.9749984741211,
+"close": 77.51000213623047,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "RIVN": {
 "t": "RIVN",
@@ -3711,12 +3711,12 @@
 "fcfm": -64.7,
 "seyrelme": 18.5,
 "ps": 2.9,
-"mcap": 19.01,
-"likidite": 356.7,
-"close": 13.149999618530273,
+"mcap": 18.51,
+"likidite": 333.5,
+"close": 12.800000190734863,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ELF": {
 "t": "ELF",
@@ -3753,13 +3753,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 14.2,
 "seyrelme": 0.8,
-"ps": 2.9,
-"mcap": 5.69,
+"ps": 3.0,
+"mcap": 5.88,
 "likidite": 151.3,
-"close": 96.13999938964844,
+"close": 99.47000122070312,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "HIMS": {
 "t": "HIMS",
@@ -3796,13 +3796,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 0.3,
 "seyrelme": -6.0,
-"ps": 1.1,
-"mcap": 3.1,
-"likidite": 129.3,
-"close": 13.260000228881836,
+"ps": 1.0,
+"mcap": 2.95,
+"likidite": 125.2,
+"close": 12.600000381469727,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ALHC": {
 "t": "ALHC",
@@ -3840,12 +3840,12 @@
 "fcfm": 1.6,
 "seyrelme": -0.2,
 "ps": 0.3,
-"mcap": 1.48,
-"likidite": 24.2,
-"close": 7.070000171661377,
+"mcap": 1.46,
+"likidite": 22.2,
+"close": 6.96999979019165,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "WAT": {
 "t": "WAT",
@@ -3883,16 +3883,16 @@
 "fcfm": 5.2,
 "seyrelme": 66.0,
 "ps": 8.5,
-"mcap": 47.78,
-"likidite": 364.4,
-"close": 486.1199951171875,
+"mcap": 47.71,
+"likidite": 355.9,
+"close": 485.4700012207031,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "XNCR": {
 "t": "XNCR",
@@ -3929,17 +3929,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -88.0,
 "seyrelme": 5.3,
-"ps": 13.7,
-"mcap": 2.76,
-"likidite": 45.9,
-"close": 36.720001220703125,
+"ps": 13.2,
+"mcap": 2.66,
+"likidite": 45.2,
+"close": 35.400001525878906,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "RXRX": {
 "t": "RXRX",
@@ -3976,17 +3976,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -458.0,
 "seyrelme": 21.5,
-"ps": 26.8,
-"mcap": 1.83,
-"likidite": 51.4,
-"close": 2.940000057220459,
+"ps": 27.7,
+"mcap": 1.89,
+"likidite": 53.4,
+"close": 3.0299999713897705,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ATEN": {
 "t": "ATEN",
@@ -4023,13 +4023,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 22.5,
 "seyrelme": 3.6,
-"ps": 10.1,
-"mcap": 3.32,
-"likidite": 68.5,
-"close": 46.04999923706055,
+"ps": 10.4,
+"mcap": 3.41,
+"likidite": 68.7,
+"close": 47.290000915527344,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "TTMI": {
 "t": "TTMI",
@@ -4066,13 +4066,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 0.4,
 "seyrelme": 1.8,
-"ps": 1.9,
-"mcap": 7.24,
-"likidite": 164.2,
-"close": 68.73999786376953,
+"ps": 1.8,
+"mcap": 7.08,
+"likidite": 146.1,
+"close": 67.16000366210938,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "SEI": {
 "t": "SEI",
@@ -4110,9 +4110,9 @@
 "fcfm": -146.5,
 "seyrelme": null,
 "ps": 0.8,
-"mcap": 0.75,
-"likidite": 137.2,
-"close": 71.05000305175781,
+"mcap": 0.77,
+"likidite": 137.6,
+"close": 73.05000305175781,
 "uyari": [
 "hisse sayısı verisi eksik",
 "büyüme %100 üstü: düşük baz etkisi olabilir"
@@ -4121,7 +4121,7 @@
 "share count data missing",
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "SENS": {
 "t": "SENS",
@@ -4158,17 +4158,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -190.0,
 "seyrelme": 46.2,
-"ps": 10.3,
-"mcap": 0.62,
-"likidite": 6.6,
-"close": 11.319999694824219,
+"ps": 9.3,
+"mcap": 0.56,
+"likidite": 6.7,
+"close": 10.239999771118164,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "GKOS": {
 "t": "GKOS",
@@ -4205,13 +4205,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 5.2,
 "seyrelme": 6.6,
-"ps": 23.9,
-"mcap": 16.53,
-"likidite": 239.6,
-"close": 279.2200012207031,
+"ps": 23.7,
+"mcap": 16.34,
+"likidite": 228.4,
+"close": 275.9700012207031,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "NAMS": {
 "t": "NAMS",
@@ -4248,17 +4248,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": -581.6,
 "seyrelme": 4.3,
-"ps": 107.0,
-"mcap": 2.78,
-"likidite": 27.3,
-"close": 23.149999618530273,
+"ps": 103.2,
+"mcap": 2.68,
+"likidite": 25.2,
+"close": 22.31999969482422,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "SGHT": {
 "t": "SGHT",
@@ -4295,13 +4295,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": -19.1,
 "seyrelme": 5.2,
-"ps": 9.2,
-"mcap": 0.81,
-"likidite": 8.0,
-"close": 14.619999885559082,
+"ps": 9.7,
+"mcap": 0.86,
+"likidite": 9.0,
+"close": 15.479999542236328,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "DCTH": {
 "t": "DCTH",
@@ -4338,13 +4338,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": 18.3,
 "seyrelme": 2.4,
-"ps": 6.4,
-"mcap": 0.7,
-"likidite": 10.9,
-"close": 20.219999313354492,
+"ps": 6.0,
+"mcap": 0.67,
+"likidite": 10.3,
+"close": 19.1200008392334,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "AEIS": {
 "t": "AEIS",
@@ -4382,12 +4382,12 @@
 "fcfm": 3.1,
 "seyrelme": 7.5,
 "ps": 3.9,
-"mcap": 8.86,
-"likidite": 111.0,
-"close": 218.75999450683594,
+"mcap": 8.82,
+"likidite": 106.6,
+"close": 217.89999389648438,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "POWL": {
 "t": "POWL",
@@ -4424,17 +4424,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": 33.1,
 "seyrelme": null,
-"ps": 4.8,
-"mcap": 6.07,
-"likidite": 100.8,
-"close": 166.4199981689453,
+"ps": 4.7,
+"mcap": 5.89,
+"likidite": 98.0,
+"close": 161.6199951171875,
 "uyari": [
 "hisse sayısı verisi eksik"
 ],
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "CARL": {
 "t": "CARL",
@@ -4471,13 +4471,13 @@
 "on_ceyrek": "2026-06",
 "fcfm": -48.6,
 "seyrelme": 29.5,
-"ps": 10.1,
-"mcap": 0.73,
-"likidite": 5.9,
-"close": 26.559999465942383,
+"ps": 9.5,
+"mcap": 0.68,
+"likidite": 5.7,
+"close": 24.81999969482422,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "STRL": {
 "t": "STRL",
@@ -4514,17 +4514,17 @@
 "on_ceyrek": "2026-06",
 "fcfm": 10.9,
 "seyrelme": 0.4,
-"ps": 2.1,
-"mcap": 8.93,
-"likidite": 201.9,
-"close": 292.80999755859375,
+"ps": 2.0,
+"mcap": 8.62,
+"likidite": 194.4,
+"close": 282.54998779296875,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "ANGX": {
 "t": "ANGX",
@@ -4561,10 +4561,10 @@
 "on_ceyrek": "2026-06",
 "fcfm": null,
 "seyrelme": 20.8,
-"ps": 2.0,
-"mcap": 0.97,
-"likidite": 11.0,
-"close": 5.130000114440918,
+"ps": 2.1,
+"mcap": 1.03,
+"likidite": 11.2,
+"close": 5.420000076293945,
 "uyari": [
 "yatırım harcaması verisi eksik: nakit marjı hesaplanmadı",
 "büyüme %100 üstü: düşük baz etkisi olabilir"
@@ -4573,14 +4573,14 @@
 "capital spending data missing: cash margin not computed",
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "HTFL": {
 "t": "HTFL",
 "ad": "Heartflow, Inc.",
 "grup": "guclu",
 "rozet": false,
-"durum": "yeni",
+"durum": "devam",
 "veri_donus": null,
 "ilk": "2026-12-27",
 "son": "2026-09-30",
@@ -4610,20 +4610,20 @@
 "on_ceyrek": "2026-06",
 "fcfm": -23.5,
 "seyrelme": 77.7,
-"ps": 16.3,
-"mcap": 3.89,
-"likidite": 47.4,
-"close": 44.220001220703125,
+"ps": 16.1,
+"mcap": 3.85,
+"likidite": 46.5,
+"close": 43.810001373291016,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 },
 "LIFE": {
 "t": "LIFE",
 "ad": "Ethos Technologies Inc.",
 "grup": "baz",
 "rozet": false,
-"durum": "yeni",
+"durum": "devam",
 "veri_donus": null,
 "ilk": "2026-12-27",
 "son": "2026-09-30",
@@ -4654,16 +4654,16 @@
 "fcfm": 15.2,
 "seyrelme": 18.9,
 "ps": 4.4,
-"mcap": 3.21,
-"likidite": 72.1,
-"close": 46.43000030517578,
+"mcap": 3.23,
+"likidite": 65.2,
+"close": 46.72999954223633,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
 ],
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-27"
+"tarih": "2026-12-30"
 }
 },
 "veri_yok": {}
