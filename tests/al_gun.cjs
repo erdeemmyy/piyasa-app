@@ -78,4 +78,28 @@ const TAKIP={haftalik:{acik:[
   ok('2 ayda haftalık ve aylık mum satırları (bu ay kırdı) + "2 aydan uzun sürebilir" notu; 2 haftada not yok',g.a.n===2&&/haftalık mum/.test(g.a.t)&&/aylık mum/.test(g.a.t)&&/bu ay kırdı/.test(g.a.t)&&/2 aydan uzun sürebilir/.test(g.a.t)&&!/2 aydan uzun/.test(g.h.t),'');
   ok('Liste boşsa bölüm yok',!/Sağlam oluşum/.test(g.bos),'');
   ok('sayfa hatası yok',!errs.length,errs.join(' | '));
+  // #32 HUM: eski 40 günlük kayıt + seans sonrası fiyat. Kart taşmamalı.
+  await pg.evaluate(TK=>{
+    S.odak={acik:true,sure:60};S.takip=TK;
+    const h=Object.assign({},TK.aylik.acik[0],{t:'HUM',sector:'Sağlık',giris:425.89,entry:425.89,stop:394.41,t1:455.53,t2:504.60,son:442.50,tavsiye:'AL'});
+    TK.aylik.acik=[h];ALL.HUM={t:'HUM',close:442.5};side='long';go('aylik');
+    document.querySelectorAll('#view details').forEach(e=>e.open=true)
+  },TAKIP);
+  const card=pg.locator('#view .alCompact[data-tr="aylik|HUM|LONG"]').first();
+  for(const width of [320,360,375,390,430]){
+    await pg.setViewportSize({width,height:844});
+    const result=await card.evaluate(e=>{
+      const items=[...e.querySelectorAll('.alHead>*,.alLine>*,.alLevels>span')];
+      const rect=items.map(x=>x.getBoundingClientRect());
+      return e.offsetWidth>0&&e.scrollWidth<=e.clientWidth+1&&rect.every((a,i)=>rect.slice(i+1).every(b=>
+        a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top))&&
+        /425,89 → 442,50/.test(e.textContent)&&/\+3,90%/.test(e.textContent)&&
+        !e.querySelector('.why,.px,.puan')&&e.querySelectorAll('.alLevels b').length===3
+    });
+    ok('HUM sade kart '+width+'px',result)
+  }
+  await pg.evaluate(()=>{LIVE.HUM={p:425.85,ts:Date.now()};paintQ.set('HUM',[442.50,425.85]);paint()});
+  ok('Canlı fiyat ve toplam getiri birlikte değişir',/425,85/.test(await card.textContent())&&/-0,01%/.test(await card.textContent()));
+  await pg.evaluate(()=>{LIVE.HUM={p:390,ts:Date.now()};paintQ.set('HUM',[425.85,390]);paint()});
+  ok('Stop uyarısı korunur',/SAT/.test(await card.textContent()));
   await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})();
