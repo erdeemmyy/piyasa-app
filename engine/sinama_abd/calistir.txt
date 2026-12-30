@@ -1,1 +1,1 @@
-s60_adr_darbant.py
+s59_tani.py
