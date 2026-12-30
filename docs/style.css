@@ -619,3 +619,8 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 .alvoz{font-size:12px}
 .sec>small{font-size:12px;font-weight:400;color:var(--mute)}
 .alsk{display:inline-block;font-size:10.5px;padding:1px 6px;border:1px solid var(--line);border-radius:999px;margin-right:4px;color:var(--mute)}
+/* Sağlam oluşum · sınanmadı (AL rozeti değil) */
+.sgl .sgd{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px;border:1px dashed var(--line);color:var(--mute);white-space:nowrap}
+.sgl .sgd.kir{color:var(--txt);border-style:solid}
+.sgl .tk small{display:block}
+.sec.sglb{flex-wrap:wrap;row-gap:2px}
