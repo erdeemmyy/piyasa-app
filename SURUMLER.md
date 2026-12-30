@@ -14,9 +14,14 @@ Yatırım tavsiyesi değildir.
 
 
 
-## 280 · Sade AL Kartı (30 Ara 2026, erdem onayı "Bir de 34 ü yayınla", "Yayınla")
+## 281 · Sade AL Kartı (30 Ara 2026, erdem onayı "Bir de 34 ü yayınla", "Yayınla")
 - issue #34 (ChatGPT, deney/chatgpt-sade-al-karti 550a4678; ChatGPT denetim kolu baktı): Bugünün AL'ları ve İzleme kartları mobilde sade: ilk AL → son fiyat, AL'dan beri %, stop, H1, H2; fiyat zamanı ve eski fiyat uyarısı, kişisel pozisyon getirisi, satış uyarıları, detay açma korunur. İzleme'de ilk AL tarihine göre gün seçici (liste içinde, yeni sekme değil). Karar gerekçesi, günlük % ve puan kartta değil ayrıntıda.
 - Sinyal, takip defteri ve işlem kuralları değişmedi. 278 rozet düzeltmesiyle birlikte.
+## 280 · Venu Çanağı (30 Ara 2026, erdem onayı "Yayınla" — yeni çanak çizimleri)
+- Teknik analiz (claude/project-thread-bqrvor 28e635db, 703b5f8e, 6a996dee, de662a0f, c8feeb1f; yalnız engine/ts_formasyon.py): kırılmamış fincan ve zirveye yakın dar bant; geniş, simetrik yuvarlak yay mumların altından, ince yeşil direnç, sert düşen kulp elenir, bozuk haftalık çizimler (MSFT, FANG) çizilmez; yay rengi koyu temada da görünür.
+- Tasarım 71c211e3 (varsayılan çizim sırası: kırılmamış dar bant / bayrak / fincan eski kırılımların önünde) + 2aaed14e (fincan dolgusu, seçili çanakta zaman ve fiyat ekseni çanağa açılır, sabit çizgiler motorun kalınlığında).
+- Yalnız çizim; AL-SAT kuralı değişmedi. Çizimler bir sonraki analizden sonra görünür.
+
 ## 279 · Saat Onarımı (30 Ara 2026, 276 paketinin acil düzeltmesi)
 - 276'daki alBy() seans içinde canlı fiyat saatini yazarken tanımsız hm() çağırıyordu: kripto 2 hafta/2 ay/Riskli sayfaları (7/24 açık) ve ABD/BIST seans içinde İşlemler sayfası JS hatasıyla açılmıyordu (görsel kontrol: "Can't find variable: hm"). Saat artık doğrudan biçimleniyor.
 
