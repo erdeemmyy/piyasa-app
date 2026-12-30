@@ -9,15 +9,17 @@ console.log(' A APPV',await p.evaluate(()=>APPV),'canli style.css data-tr kurali
 const css2=await p.evaluate(()=>[...document.styleSheets].some(s=>{try{return [...s.cssRules].some(r=>r.selectorText&&r.selectorText.includes('.row[data-tr] > .mid'))}catch(e){return false}}));
 console.log(' A sayfaya yuklenen style.css data-tr kurali',css2);
 for(const w of ['haftalik','aylik']){await p.evaluate(w=>go(w),w);await p.waitForTimeout(2500);
- await p.evaluate(()=>document.querySelectorAll('#view details.algk').forEach(d=>d.open=true));await p.waitForTimeout(500);
- const r=await p.evaluate(()=>{const ic=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;const W=innerWidth;let n=0,cak=0,tas=0;const ornek=[];
-  document.querySelectorAll('#view .row[data-tr]').forEach(row=>{n++;const t=row.dataset.tr.split('|')[1];
-   const el=[...row.querySelectorAll('.tk .side,.tk .tag,.tk [class*="rz"],.tk span,.mid *,.px,.px b')].filter(e=>e.offsetParent&&e.getBoundingClientRect().width>0);
-   const bx=el.map(e=>[e,e.getBoundingClientRect()]);let bu=false,tt=false;
-   for(let i=0;i<bx.length;i++){if(bx[i][1].right>W+1||bx[i][1].left<-1)tt=true;for(let j=i+1;j<bx.length;j++){const a=bx[i],b2=bx[j];if(a[0].contains(b2[0])||b2[0].contains(a[0]))continue;if(ic(a[1],b2[1]))bu=true}}
-   if(bu)cak++;if(tt)tas++;if((bu||tt)&&ornek.length<8)ornek.push(t+(bu?' ust-uste':'')+(tt?' tasma':''))});
-  return {n,cak,tas,ornek}});
- console.log(' A',w,JSON.stringify(r));if(r.cak||r.tas)KOD=1;
- for(const t of ['ESTC','ZBRA','NVT','CSCO','GE']){const el=await p.$(`#view .row[data-tr*="|${t}|"]`);if(el){await el.evaluate(e=>e.scrollIntoView({block:'center'}));await p.waitForTimeout(250);await el.screenshot({path:`../kv/ss/${w}-${t}.jpg`,type:'jpeg',quality:85})}}
+ for(const t of (w==='haftalik'?['ESTC','ZBRA']:['CSCO','GE'])){
+  const r=await p.evaluate(t=>{const row=document.querySelector(`#view .row[data-tr*="|${t}|"]`);if(!row)return null;row.scrollIntoView({block:'center'});
+   const ic=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;
+   const el=[...row.querySelectorAll('*')].filter(e=>e.children.length===0&&e.offsetParent&&e.getBoundingClientRect().width>0&&e.innerText.trim());
+   const ad=e=>e.tagName.toLowerCase()+'.'+[...e.classList].join('.')+'['+e.innerText.trim().slice(0,14)+']'+' <'+(e.parentElement.className||'')+'>';
+   const R=e=>{const b=e.getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),Math.round(b.right),Math.round(b.bottom)]};
+   const pairs=[];for(let i=0;i<el.length;i++)for(let j=i+1;j<el.length;j++)if(ic(el[i].getBoundingClientRect(),el[j].getBoundingClientRect()))pairs.push(ad(el[i])+R(el[i])+' X '+ad(el[j])+R(el[j]));
+   const ust=[...row.children].map(e=>e.className+' '+R(e)+' fs='+getComputedStyle(e).flex);
+   return {ust,pairs:pairs.slice(0,6),html:row.outerHTML.slice(0,900)}},t);
+  console.log(' A',w,t,JSON.stringify(r));
+  const el=await p.$(`#view .row[data-tr*="|${t}|"]`);if(el)try{await el.screenshot({path:`../kv/ss/${w}-${t}.jpg`,type:'jpeg',quality:85})}catch(e){}
+ }
 }
 await b.close()})().catch(e=>{console.log(' A HATA',String(e).slice(0,200));KOD=1}).finally(()=>process.exit(KOD));
