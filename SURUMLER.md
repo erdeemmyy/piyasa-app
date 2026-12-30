@@ -16,7 +16,8 @@ Yatırım tavsiyesi değildir.
 
 ## 281 · Sade AL Kartı (30 Ara 2026, erdem onayı "Bir de 34 ü yayınla", "Yayınla")
 - issue #34 (ChatGPT, deney/chatgpt-sade-al-karti 550a4678; ChatGPT denetim kolu baktı): Bugünün AL'ları ve İzleme kartları mobilde sade: ilk AL → son fiyat, AL'dan beri %, stop, H1, H2; fiyat zamanı ve eski fiyat uyarısı, kişisel pozisyon getirisi, satış uyarıları, detay açma korunur. İzleme'de ilk AL tarihine göre gün seçici (liste içinde, yeni sekme değil). Karar gerekçesi, günlük % ve puan kartta değil ayrıntıda.
-- Sinyal, takip defteri ve işlem kuralları değişmedi. 278 rozet düzeltmesiyle birlikte.
+- Telefon düzeltmesi (Tasarım 787180a2, görsel kontrolde bulundu): gün seçicide yatay kaydırma artık pencere değiştirmiyor; "AL fiyatının altında" kesilmeyen, görünür kırmızı satır.
+- Sinyal, takip defteri ve işlem kuralları değişmedi.
 ## 280 · Venu Çanağı (30 Ara 2026, erdem onayı "Yayınla" — yeni çanak çizimleri)
 - Teknik analiz (claude/project-thread-bqrvor 28e635db, 703b5f8e, 6a996dee, de662a0f, c8feeb1f; yalnız engine/ts_formasyon.py): kırılmamış fincan ve zirveye yakın dar bant; geniş, simetrik yuvarlak yay mumların altından, ince yeşil direnç, sert düşen kulp elenir, bozuk haftalık çizimler (MSFT, FANG) çizilmez; yay rengi koyu temada da görünür.
 - Tasarım 71c211e3 (varsayılan çizim sırası: kırılmamış dar bant / bayrak / fincan eski kırılımların önünde) + 2aaed14e (fincan dolgusu, seçili çanakta zaman ve fiyat ekseni çanağa açılır, sabit çizgiler motorun kalınlığında).
