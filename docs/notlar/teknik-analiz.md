@@ -78,6 +78,6 @@ Almadıklarımız: içeriden alım işaretleri (GME/SOFI/BABA: veri uzun_akis'te
 
 ### 30 Ara (3) · Venu turu 2 (erdem "Daha düzgün çizilmiş" = Venu'nunki)
 - Çizim yayı artık TEK ve SİMETRİK (iki yarı aynı genişlik, dip uçların ortasında), üs 2-3, mumların altından geçer; geçemiyorsa çizilmez. Kulpta (sağ tepe kenara ulaştı, ≥%15 geri çekildi) sağ uç o tepede; kenardan sonra fiyat derinliğin %35'inden fazla düştüyse çizilmez (MSFT, FANG haftalık).
-- Renk: yay ince koyu #4B5563 (1,6), direnç ince yeşil #22AB94 (1,2) yayın sağından biraz öteye; `sabit: True` çizgiler _renk ile boyanmaz.
+- Renk: yay ince gri #8A94A6 (1,6; koyu temada da görünsün diye #4B5563 yerine), direnç ince yeşil #22AB94 (1,2) yayın sağından biraz öteye; `sabit: True` çizgiler _renk ile boyanmaz.
 - 717 (18 Ara): fincan günlük 4→13, haftalık 29→46, aylık 67→71. Negatif kontrol 0/40, yapay 360/360. Venu 5/5.
 - TASARIM ek: (3) fincan seçiliyken fiyat ekseni çanağa göre: priceScale('right').setAutoScale(false) + setVisibleRange({from: max(0, dip − 0,6×derinlik), to: kenar + 0,6×derinlik}); dip = çizgilerin en düşük fiyatı, kenar = seviye. Zaman: from = bas − 0,2×(son−bas). Başka formasyona geçince setAutoScale(true).

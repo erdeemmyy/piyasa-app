@@ -839,7 +839,7 @@ def fincan_olusuyor(A, W=260, en_az=40, der_en=0.12, der_cok=0.50, log=False, si
     if en is None: return []
     _, a, K, yay, ileri, xr = en
     gecmis = yay[:]; gelecek = ([yay[-1]] + ileri) if ileri else []
-    YAY, DIR = '#4B5563', '#22AB94'                                   # Venu: ince koyu yay, ince yeşil direnç (tür rengiyle boyanmaz: sabit)
+    YAY, DIR = '#8A94A6', '#22AB94'                                   # Venu: ince koyu yay, ince yeşil direnç (tür rengiyle boyanmaz: sabit)
     lines = [dict(p1=p1, p2=p2, color=YAY, width=1.6, sabit=True) for p1, p2 in zip(gecmis[:-1], gecmis[1:])]
     lines += [dict(p1=p1, p2=p2, color=YAY, width=1.6, dashed=True, sabit=True) for p1, p2 in zip(gelecek[:-1], gelecek[1:])]   # son mumdan sonrası: kesik
     uc = max(int(xr), n - 1) + max(3, (n - 1 - a) // 12)
