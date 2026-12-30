@@ -750,7 +750,9 @@ RV düşüş farkının kaynağı tek gün:
 - İki modelde de en derin düşüş 2020-02-19 → 2020-03-23 arasında; 20 başlangıcın hepsinde aynı.
 - Havuz RV, 2020-02-24'te 0,2072 veriyor (eşik 0,20). Bu, 20 seanslık yarım bloğu başlatıyor: Şubat-Mart'ta 20 yarım gün.
 - Temiz eğitimli RV aynı gün 0,1902 veriyor. Ertesi gün (2020-02-25) artık temiz değil, bu yüzden hiç yarım blok başlamıyor (0 gün).
-- Neden: temiz eğitim günlerinde log RV ortalaması daha düşük (−5,069, tüm günlerde −4,787). Yani havuz RV'nin 2020 koruması, eşiğin 0,0072 üstündeki tek karara dayanıyor.
+- Neden: yeniden eğitimde dört parça birlikte değişiyor. Havuzdan temize: ortalama −4,787 → −5,069, std 0,559 → 0,366, sabit −1,759 → −1,984, eğim 0,728 → 0,325. Ham ölçekte eğim/std 1,301'den 0,889'a iniyor.
+- Parçalar sırayla değiştirilince 2020-02-24 olasılığı: havuz 0,2072 → yalnız ortalama 0,2739 → + std 0,3635 → + sabit 0,3132 → + eğim 0,1902. Yani düşük ortalama tek başına olasılığı artırıyor; düşüşü eğimin zayıflaması getiriyor. (Önceki metin düşük ortalamayı tek neden gibi gösteriyordu; üçüncü taraf düzeltmesi.)
+- Sonuç: havuz RV'nin 2020 koruması, eşiğin 0,0072 üstündeki tek karara dayanıyor.
 
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
 Bu raporda aynı 2016-25 SPY verisi üzerinde en az 65 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bg (58 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 65 bir alt sınırdır. Durum üç ayrı başlıkta:

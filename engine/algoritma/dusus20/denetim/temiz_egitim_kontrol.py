@@ -69,3 +69,13 @@ print("2020 başı, temiz günlerde RV olasılıkları (havuz / kısıtlı), ≥
 Ft = F[F.temiz]; print(f"   havuz ≥0,20: {[str(t.date()) for t in Ft.index[Ft.prv >= 0.2]]}; kısıtlı ≥0,20: {[str(t.date()) for t in Ft.index[Ft.crv >= 0.2]]}")
 print(f"   en yüksek havuz {Ft.prv.max():.4f} ({Ft.prv.idxmax().date()}), kısıtlı {Ft.crv.max():.4f} ({Ft.crv.idxmax().date()}); ilk temiz olmayan gün {F.index[~F.temiz][0].date()}")
 t0 = Ft.prv.idxmax(); print(f"   {t0.date()}: X.rv (log 20g oynaklık) {X.rv.loc[t0]:.4f}; 2020 eğitiminde rv ortalama tümü {X[X.bit < Z.loc['2020'].index[0]].rv.mean():.4f}, temiz {X[(X.bit < Z.loc['2020'].index[0]) & temiz].rv.mean():.4f}")
+from sklearn.linear_model import LogisticRegression
+def parca(tr):
+    a = tr[["rv"]].to_numpy(); m, sd = a.mean(0), a.std(0); L = LogisticRegression().fit((a - m) / sd, tr.y.to_numpy())
+    return m[0], sd[0], L.intercept_[0], L.coef_[0, 0]
+b0 = Z.loc["2020"].index[0]; H = parca(X[X.bit < b0]); T_ = parca(X[(X.bit < b0) & temiz]); x0 = X.rv.loc[t0]
+f = lambda m, sd, a, b: sig(a + b * (x0 - m) / sd)
+assert abs(f(*H) - Z.prv.loc[t0]) < 1e-12 and abs(f(*T_) - Z.crv.loc[t0]) < 1e-12
+print(f"2020-02-24 ayrıştırma (ortalama, std, sabit, eğim): havuz {tuple(round(float(v), 4) for v in H)}, temiz {tuple(round(float(v), 4) for v in T_)}")
+print(f"   havuz {f(*H):.4f}; yalnız ortalama temize {f(T_[0], *H[1:]):.4f}; + std {f(*T_[:2], *H[2:]):.4f}; + sabit {f(*T_[:3], H[3]):.4f}; + eğim = temiz {f(*T_):.4f}")
+print(f"   yalnız sabit ve eğim temize (ortalama/std havuz): {f(*H[:2], *T_[2:]):.4f}; ham ölçekte (x−m)/sd·b: havuz eğim/sd {H[3] / H[1]:.4f}, temiz {T_[3] / T_[1]:.4f}")

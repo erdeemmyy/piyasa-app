@@ -23,3 +23,6 @@ al-tut: 1438.7700 $, DD -33.7173; en derin düşüş 2020-02-19 → 2020-03-23
    havuz ≥0,20: ['2020-02-24']; kısıtlı ≥0,20: []
    en yüksek havuz 0.2072 (2020-02-24), kısıtlı 0.1902 (2020-02-24); ilk temiz olmayan gün 2020-02-25
    2020-02-24: X.rv (log 20g oynaklık) -4.4664; 2020 eğitiminde rv ortalama tümü -4.7870, temiz -5.0690
+2020-02-24 ayrıştırma (ortalama, std, sabit, eğim): havuz (-4.787, 0.5591, -1.7593, 0.7276), temiz (-5.069, 0.3657, -1.9844, 0.3252)
+   havuz 0.2072; yalnız ortalama temize 0.2739; + std 0.3635; + sabit 0.3132; + eğim = temiz 0.1902
+   yalnız sabit ve eğim temize (ortalama/std havuz): 0.1421; ham ölçekte (x−m)/sd·b: havuz eğim/sd 1.3012, temiz 0.8893
