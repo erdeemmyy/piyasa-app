@@ -702,11 +702,37 @@ Hesap, p ≥ 0,20 → 20 seans yarım, 20 başlangıç medyanı:
 
 Sonuç: kalibrasyon, kesimin ilk yarısındaki sapmayı düzeltiyor ama ikinci yarıda tersine dönüyor. Kural bağlanmaz.
 
+### VIX bantlarıyla Kitagawa ayrıştırması (risk21bf tekrarı, denetim/kitagawa_kontrol.py → sonuc/kitagawa.txt)
+Bantlar 15/20/25 kesimleriyle kuruldu. SPY'de 20 seans içinde −%5 sıklığı 2019-21'de %11,23, 2022-25'te %20,14; fark +8,911 puan. Bu fark iki parçaya ayrılıyor:
+- Dağılım (hangi VIX bandında kaç gün geçtiği): −1,040.
+- Bant içi (aynı VIX bandında olayın daha sık görülmesi): +9,951.
+
+Bağımsız kod: etiket ve bit ilk_alarm.py'den. 2022 sınırı kendi tanımımızla kuruldu: karar günü ya da t+1…t+21 penceresi 2022'ye değiyor mu, konumdan sayıldı. Bu tanım üçüncü tarafın "end < 2022 / 2023+" tanımıyla aynı satırları seçiyor. Çıkarılan karar sayısı: 2019-21'den 21 (2021-12-02'den sonrası), 2022-25'ten 251.
+
+2022'ye değen kararlar çıkarılınca:
+- Fark +0,708 puana iniyor: dağılım −1,272, bant içi +1,980.
+- 2022-25'te yüksek bantlar inceliyor. Bant 2'de 103 gün kalıyor, bant 3'te yalnız 27 gün (oran %11,1).
+
+Sınır duyarlılığı: VIX tam 15/20/25 olan 6 gün var. Kesim ±0,01 kaydırılınca bant içi fark +9,913 … +9,948 (2022'siz +1,960 … +1,974); değişiklik önemsiz.
+
+Faz alt örnekleri (her 20. karar, örtüşmeyen pencereler):
+- 20/20 faz geçerli, 19'u pozitif (medyan +10,24).
+- 2022 çıkarılınca 17 geçerli, 11'i pozitif (medyan +2,78). Fazlar 9, 10 ve 11'de 2022-25 bant 3 boş.
+
+Ölçüt (fark > 0, bant içi ≥ fark/2, 2022'siz bant içi > 0) tutuyor. Ancak 2022'siz kanıt ince bir yüksek-VIX hücresine dayanıyor.
+
+Bant adayı (yıllık ileri yürüyen, (pozitif+1)/(n+2)):
+- Brier / ECE10, 2019-25: 0,137836 / 0,044285. VIX: 0,136564 / 0,024844. RV: 0,137510 / 0,044594.
+- Ölçüt geçmiyor.
+- Hesap: 806,10 $, DD −20,91. VIX: 862,49 $. Al-tut: 1438,77 $.
+
+Sayıların tamamı üçüncü tarafınkiyle aynı. Sonuç: 2022-25'teki artış çoğunlukla aynı VIX düzeyinde daha sık düşüşten geliyor; bu da sabit VIX→olasılık eşlemesinin neden kaydığını açıklıyor. Kurala eklenecek bir şey yok.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 63 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21be (56 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 63 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 64 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bf (57 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 64 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 63 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 64 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
