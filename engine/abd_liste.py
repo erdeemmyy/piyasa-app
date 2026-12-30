@@ -52,7 +52,7 @@ def hacim_kat(df):
         v=float(df.Volume.iloc[-1]); m=float(df.VMA.iloc[-1])
         return round(v/m,2) if m>0 else None
     except Exception: return None
-def sira(s_): return (0 if (s_.get('src') not in ('izleme','tarama') or s_.get('side')!='LONG' or kirilim_mi(s_)) else 1,-(s_.get('hacim_kat') or 0),-s_.get('rr',0))   # 19 Ara: kırılım olmayan (İZLEME) kurulumlar sonda
+def sira(s_): return (0 if (s_.get('src') not in ('izleme','tarama') or s_.get('side')!='LONG' or kirilim_mi(s_)) else 1,-s_.get('olusum_puan',s_.get('hacim_kat') or 0),-s_.get('rr',0))   # 19 Ara: kırılım olmayan (İZLEME) kurulumlar sonda
 
 def _sk_eski(s_):
     """Sektör sınırı anahtarı, 25 Ara öncesiyle aynı: yalnız tarama/geniş evren sektörü, yoksa hisse kodu.
@@ -136,7 +136,7 @@ def risk_etiketi(s_,src,rk,t):
 # Batan şirketler veride yok: gerçek getiri büyük olasılıkla ~%20 dolayı. Liste yine görünür; AL yalnız seçilen tek kurulumda, diğerleri İZLEME.
 ODAK=True; ODAK_N=60; ODAK_TK=1.5; ODAK_RISK=0.02; ODAK_MAXPAY=0.5
 ODAK_TEST=dict(yillik=27.7,dusus=-32,y1993_2009=28.9,y2010_2026=26.6,mc_orta=20.6,mc_dusus=-45,secim='3 işlem gününde bir',kaynak='1993-2026, 564 hisse, portföy: işlem başına %2 risk, tek işlem en çok %50')
-ODAK_NOT=' · 2 aylık odaklı kural: günün en hacimli kırılımı, 60 işlem günü, hedefler 1,5 kat uzak, 1. hedefte satış yok; işlem başına hesabın %2’si risk, tek işlem en çok %50'
+ODAK_NOT=' · 2 aylık odaklı kural: günün en sıkı tabanlı kırılımı, 60 işlem günü, hedefler 1,5 kat uzak, 1. hedefte satış yok; işlem başına hesabın %2’si risk, tek işlem en çok %50'
 ODAK_ALT_NOT=' · SPY 200 altında, 50 günlüğün üstünde: yarım risk (hesabın %1’i)'
 ODAK_ANKOR='2026-12-15'   # seçim günleri: bu günden itibaren 3 işlem gününde bir (sınamayla aynı sıklık)
 def odak_gunu(cut):
@@ -146,7 +146,7 @@ def odak_gunu(cut):
     k=int(np.busday_count(ODAK_ANKOR,cut))%3
     return k==0, str(np.busday_offset(np.datetime64(cut,'D'),(3-k)%3,roll='forward'))
 def odak_isaretle(TR,rej,cut=None):
-    """2 aylık listede AL yalnız günün hacim sırasındaki 1. kırılım kurulumuna; hedefleri 1,5 kat uzatır, diğerlerini İZLEME yapar.
+    """2 aylık listede AL yalnız günün taban sıkışması sırasındaki 1. kırılım kurulumuna; hedefleri 1,5 kat uzatır, diğerlerini İZLEME yapar.
     19 Ara (erdem "Yani ilki olsun"): SPY 200 altında da AL var, yarım riskle (kirilim_isaretle stopu 1 ATR'ye yaklaştırır).
     Döner: seçilen sembol ya da None."""
     d=TR.get('aylik') or {}
@@ -168,9 +168,9 @@ def odak_isaretle(TR,rej,cut=None):
                                'SPY 200 günlük ortalamanın altında: odaklı kuralda yeni AL yok' if _d=='eski' else
                                SPY50_IZLEME_NOT if _d=='kapali' else
                                'odaklı kural 3 işlem gününde bir seçer; sıradaki seçim '+str(sonraki)+' kapanışında' if not gun else
-                               'odaklı kural günün yalnız en hacimli 1. kırılımını alır'+('' if s_ in aday else ' (ETF, tetik bekleyen ve açığa satış kurulumları dışarıda)'))
+                               'odaklı kural günün yalnız en sıkı tabanlı 1. kırılımını alır'+('' if s_ in aday else ' (ETF, tetik bekleyen ve açığa satış kurulumları dışarıda)'))
     return sec['t'] if sec else None
-def sira_anahtar(s_): return ((s_.get('hacim_kat') or 0),s_.get('rr',0))
+def sira_anahtar(s_): return (s_.get('olusum_puan',s_.get('hacim_kat') or 0),s_.get('rr',0))
 
 # ---- Formasyon kırılımı kurulumu (2 hafta listesi) ----
 # erdem 18 Ara: "formasyonları uygunsa trade'e at öneri olarak". sinama_abd/ts_islem_sinama.py (1990-2026, 3 işlem gününde bir tarama, hacim sırasıyla ilk 3,
@@ -299,3 +299,40 @@ def kirilim_isaretle(TR,rej):
                 if s_.get('src') not in KURAL_SRC: continue   # 20 Ara: makro (QQQ, SPY, GLD, SLV, BTC) de aynı kurala tabi (canlı 231 çelişkisi: kapali'da QQQ AL)
                 if not kirilim_mi(s_): s_['izleme']=True; s_['izleme_neden']=izleme_nedeni(s_)
                 elif d=='kapali': s_['izleme']=True; s_['izleme_neden']=SPY50_IZLEME_NOT
+
+def saglam_olusum(dd):
+    """Tamamlanmış günlük mumlar. Bugünkü hacim seçime ve sıraya girmez."""
+    import math
+    if len(dd)<21 or not dd.index.is_monotonic_increasing or not dd.index.is_unique:
+        return []
+    bars=dd.iloc[-21:]
+    prices=bars[['Low','High','Close']]
+    if not all(math.isfinite(x) and x>0 for x in prices.to_numpy().flat):
+        return []
+    if (bars.Low>bars.Close).any() or (bars.High<bars.Close).any():
+        return []
+    base=bars.iloc[:-1]
+    if not all(math.isfinite(x) and x>0 for x in base.Volume):
+        return []
+    entry=float(bars.Close.iloc[-1])
+    level=float(base.High.max())
+    if entry<5 or entry<=level or (base.Volume*base.Close).mean()<20_000_000:
+        return []
+    spread=(base.High-base.Low)/base.Close
+    old,new=spread.iloc[:-5].mean(),spread.iloc[-5:].mean()
+    floor=float(base.Low.iloc[-5:].min())
+    if not 0<new<old or floor<=base.Low.iloc[:-5].min():
+        return []
+    atr=float(bars.ATR.iloc[-1])
+    if not math.isfinite(atr) or atr<=0:
+        return []
+    risk=max(atr,entry-floor+0.1*atr)
+    if risk>3.5*atr or risk>=entry:
+        return []
+    quality=float(100*(1-new/old))
+    return [dict(side='LONG',type='Formasyon kırılımı',entry=entry,stop=entry-risk,
+                 t1=entry+risk,t2=entry+2*risk,rr=2.,score=50.,olusum_puan=quality,
+                 why=f'Daralan taban · aralık %{quality:.1f} daraldı · yükselen dip bölgesi · 20 günlük direnç üstü kapanış',
+                 pending=False,atr=atr,label='günlük',
+                 formasyon=dict(ad='Daralan taban',durum='kırılım',
+                                gun=bars.index[-1].strftime('%Y-%m-%d'),seviye=level))]

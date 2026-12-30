@@ -216,6 +216,7 @@ def guncelle(TR, D, CUT, RES=None):
                     entry=f(s['entry']),stop=f(s['stop']),t1=f(s['t1']),t2=f(s['t2']),rr=f(s.get('rr')),puan=int(round(min(100,s.get('score',0)))),
                     sinyal=str(df.index[-1].date()),acildi=CUT,src=s.get('src'),bitis=_bitis(CUT,w),ref=f(s.get('close') or df.Close.iloc[-1]),durum='bekliyor',
                     neg0=bool((RES.get(s['t']) or {}).get('cls') in (OLUMSUZ if s['side']=='LONG' else OLUMLU)),ust50=_ust50(RES.get(s['t']),df,s['side'])))
+                if 'olusum_puan' in s: kay[-1]['olusum_puan']=s['olusum_puan']
                 kay[-1]['hacim_kat']=s.get('hacim_kat') if s.get('hacim_kat') is not None else _hacim_kat(df,kay[-1]['sinyal'])   # 25 Ara: kırılım günü hacmi (Tasarım açık AL süzgeci)
                 if s.get('odak'): kay[-1].update(n=int(s.get('sure_gun') or 60),h1sat=False,odak=True,bitis=_bitis(CUT,w,int(s.get('sure_gun') or 60)))   # 2 aylık odaklı kural
                 if TEK and w=='haftalik': kay[-1]['kv']=True   # kısa vade kuralı (günlük mum); eski 4 saatlik haftalık kayıtlarda yok
