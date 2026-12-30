@@ -5,14 +5,14 @@ Tanım (sinama_abd/s60_adr_darbant.py'deki 'E tarama tanımı' ile birebir; o s�
   E: EMA20 > EMA50 ve EMA20 5 mumda yükseliyor; bantta hacim önceki 20 mumdan az; günlük ADR %3-7.
 Günlük mumda bulunan → 2 haftalık listeye (vade 'haftalik'); haftalık ve aylık mumda bulunan → 2 aylık listeye (vade 'aylik').
 Aylık mum: wl_daily 2 yıllık olduğundan güçlü adaylar için Yahoo'dan 10 yıllık aylık mum indirilir (indirilemezse aylık atlanır).
-SINANMADI: AL değildir; takip, AL listesi ve sanal hesaba karışmaz (app_build yalnız summary['saglam_tarama'] yazar)."""
+AL DEĞİLDİR (Sınama 60'ta al-sat kuralı olarak mevcut kuraldan kötü çıktı, yalnız bilgi); takip, AL listesi ve sanal hesaba karışmaz (app_build yalnız summary['saglam_tarama'] yazar)."""
 import pandas as pd
 
 ADR_N, ADR_ALT, ADR_UST = 20, 3.0, 7.0
 RS_N, RS_UST = 126, 0.80
 BANT_N, BANT_ATR, ZIRVE = 5, 2.5, 0.90
 EN_COK = 8          # vade başına en çok kayıt (göreli güce göre)
-ETIKET = 'sınanmadı'
+ETIKET = 'sınandı, mevcut kuraldan zayıf · bilgi'   # Sınama 60 (58162d67): al-sat kuralı olarak mevcuttan kötü
 
 
 def adr(dd):
