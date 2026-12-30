@@ -71,7 +71,7 @@ if __name__=='__main__':
 
 # #65 failed 5/5. Claude 212bf657 rerun RV .2072/.1902 confirmed.
 # #66 sklearn 1.8.0 numpy 2.3.5 pandas 2.2.3. 0/5 fail primary.
-# 26 wins / 59 ties / 18 losses in 103 dependent scenarios.
+# 25 wins / 59 ties / 18 losses in 102 dependent scenarios.
 # Secondary exclusion 1/5 fails (credit ties). Crisis stays in price path.
 # Next: execution outage during existing protection, not lost notification.
 # Raw output below, minima can be from distinct dates.
