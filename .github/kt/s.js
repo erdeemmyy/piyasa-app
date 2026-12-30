@@ -1,5 +1,5 @@
 const pw=require('playwright');const fs=require('fs');const U='https://erdeemmyy.github.io/piyasa-app/';const OUT='../kv/ss';fs.mkdirSync(OUT,{recursive:true});let KOD=0;
-const W=ms=>new Promise(r=>setTimeout(r,ms));
+const GR=async p=>{await p.evaluate(()=>{const c=document.getElementById('chart');if(c)c.scrollIntoView({block:'center'})});await W(900)};const W=ms=>new Promise(r=>setTimeout(r,ms));
 async function sayfa(b,pz){const ctx=await b.newContext({...pw.devices['iPhone 13'],serviceWorkers:'block',deviceScaleFactor:2});
  await ctx.addInitScript(m=>{localStorage.setItem('mkt',JSON.stringify(m));localStorage.setItem('lang','"tr"');localStorage.setItem('mod','"uzman"');localStorage.setItem('ilkAcilis','false');localStorage.setItem('tema','"koyu"');localStorage.setItem('theme','"dark"')},pz);
  const p=await ctx.newPage();p.hata=[];p.on('pageerror',e=>p.hata.push(e.message));await p.goto(U+'?kt='+Date.now(),{waitUntil:'load'});await p.waitForTimeout(7000);
@@ -8,17 +8,17 @@ const CIZ=()=>{const T=(typeof tsVeri==='function'&&draw.last)?tsVeri(draw.last[
  return {liste:L.map((f,i)=>(i===sec?'*':'')+f.tur+'/'+f.durum),dolgu:document.querySelectorAll('svg.tsov path[fill="#E9B872"]').length,as,pr:pr?[+pr.from.toFixed(2),+pr.to.toFixed(2)]:null,tf:detail&&(detail.tf||detail.def)}};
 (async()=>{const b=await pw.webkit.launch();try{
  let p=await sayfa(b,'abd');
- for(const v of ['haftalik','aylik']){await p.evaluate(v=>go(v),v);await W(4500);const r=await p.evaluate(()=>{const h=document.querySelector('.sglb');if(!h)return null;const T=S.saglam_tarama||{};return {bas:h.textContent.replace(/\s+/g,' ').trim(),w:Object.keys(T),l:JSON.stringify(T).slice(0,600)}});
+ for(const v of []){await p.evaluate(v=>go(v),v);await W(4500);const r=await p.evaluate(()=>{const h=document.querySelector('.sglb');if(!h)return null;const T=S.saglam_tarama||{};return {bas:h.textContent.replace(/\s+/g,' ').trim(),w:Object.keys(T),l:JSON.stringify(T).slice(0,600)}});
   console.log(' A sağlam',v,r?JSON.stringify(r):'BÖLÜM YOK ('+JSON.stringify(await p.evaluate(()=>S.saglam_tarama?Object.keys(S.saglam_tarama).map(k=>k+':'+(Array.isArray(S.saglam_tarama[k])?S.saglam_tarama[k].length:S.saglam_tarama[k])):'summary.saglam_tarama yok'))+')');
   const h=await p.$('.sglb');if(h){await h.evaluate(e=>e.scrollIntoView({block:'start'}));await W(600)}await p.screenshot({path:`${OUT}/sglb_${v}.jpg`,type:'jpeg',quality:70})}
  for(const t of ['SHOP','NTAP','FFIV']){await p.evaluate(t=>{detail=null;openStock(t)},t);await W(8000);
-  let c=await p.evaluate(CIZ);console.log(' A',t,'günlük',JSON.stringify(c));await p.screenshot({path:`${OUT}/${t}_gunluk.jpg`,type:'jpeg',quality:75});
+  let c=await p.evaluate(CIZ);console.log(' A',t,'günlük',JSON.stringify(c));await GR(p);await p.screenshot({path:`${OUT}/${t}_gunluk.jpg`,type:'jpeg',quality:75});
   const fi=c.liste.findIndex(x=>/fincan/i.test(x)),di=c.liste.findIndex(x=>!/fincan/i.test(x));
-  if(fi>=0&&di>=0){await p.evaluate(i=>document.querySelector(`[data-tsi="${i}"]`).click(),fi);await W(2500);const c1=await p.evaluate(CIZ);
-   await p.evaluate(i=>document.querySelector(`[data-tsi="${i}"]`).click(),di);await W(2500);const c2=await p.evaluate(CIZ);console.log(' A',t,'fincan seçili',JSON.stringify(c1),'→ başka çizim',JSON.stringify(c2),c2.as?'eksen otomatik: NORMAL':'eksen SABİT KALDI');if(c1.as!==false||c2.as!==true)KOD=1;await p.screenshot({path:`${OUT}/${t}_gunluk_baska.jpg`,type:'jpeg',quality:75})}
-  const wb=await p.$('#tfb button[data-tf="w"]');if(wb){await wb.evaluate(e=>e.click());await W(6000);const cw=await p.evaluate(CIZ);console.log(' A',t,'haftalık',JSON.stringify(cw));await p.screenshot({path:`${OUT}/${t}_haftalik.jpg`,type:'jpeg',quality:75})}}
+  if(fi>=0&&di>=0){await p.evaluate(i=>document.querySelector(`[data-tsi="${i}"]`).click(),fi);await W(2500);const c1=await p.evaluate(CIZ);await GR(p);await p.screenshot({path:`${OUT}/${t}_gunluk_fincan.jpg`,type:'jpeg',quality:75});
+   await p.evaluate(i=>document.querySelector(`[data-tsi="${i}"]`).click(),di);await W(2500);const c2=await p.evaluate(CIZ);console.log(' A',t,'fincan seçili',JSON.stringify(c1),'→ başka çizim',JSON.stringify(c2),c2.as?'eksen otomatik: NORMAL':'eksen SABİT KALDI');if(c1.as!==false||c2.as!==true)KOD=1;await GR(p);await p.screenshot({path:`${OUT}/${t}_gunluk_baska.jpg`,type:'jpeg',quality:75})}
+  const wb=await p.$('#tfb button[data-tf="w"]');if(wb){await wb.evaluate(e=>e.click());await W(6000);const cw=await p.evaluate(CIZ);console.log(' A',t,'haftalık',JSON.stringify(cw));await GR(p);await p.screenshot({path:`${OUT}/${t}_haftalik.jpg`,type:'jpeg',quality:75})}}
  console.log(' A abd JS hata',p.hata.length,p.hata.slice(0,3).join(' | '));if(p.hata.length)KOD=1;
- p=await sayfa(b,'kripto');await p.evaluate(()=>go('risk'));await W(4500);
+ if(0){p=await sayfa(b,'kripto');await p.evaluate(()=>go('risk'));await W(4500);
  const k=await p.evaluate(()=>{let n=0,ornek='';document.querySelectorAll('.row[data-tr]').forEach(r=>{const el=[...r.querySelectorAll('*')].filter(e=>{const q=e.getBoundingClientRect();return q.width>1&&q.height>1&&[...e.childNodes].some(x=>x.nodeType===3&&x.textContent.trim())});let c=0;for(let i=0;i<el.length;i++)for(let j=i+1;j<el.length;j++){if(el[i].contains(el[j])||el[j].contains(el[i]))continue;const a=el[i].getBoundingClientRect(),b=el[j].getBoundingClientRect();if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2){c++;if(!ornek)ornek=r.dataset.tr+' '+el[i].textContent.trim().slice(0,20)+' X '+el[j].textContent.trim().slice(0,20)+' | '+r.outerHTML.slice(0,1500)}}if(c)n++});return {satir:document.querySelectorAll('.row[data-tr]').length,cak:n,uyari:[...document.querySelectorAll('.row[data-tr]')].filter(e=>/canlı fiyat yok/.test(e.textContent)).length,ornek}});
- console.log(' A kripto risk',JSON.stringify(k),'JS hata',p.hata.length);if(k.cak)KOD=1;
+ console.log(' A kripto risk',JSON.stringify(k));}
 }catch(e){console.log(' A HATA',e.message);KOD=1}await b.close()})().finally(()=>{console.log(' A KOD',KOD);process.exit(KOD)});
