@@ -631,11 +631,31 @@ Temiz RV ağırlığındaki her kesintisiz yarım pay dönemi tek tek kaldırıl
 - SPY farkı: log(IWM kural / IWM al-tut) − log(SPY aynı ağırlık / SPY al-tut). Bu fark bütün kaldırmalarda ve bütün başlangıçlarda artı. En küçük dönem medyanı +4,74 log puan; kaldırma yokken +7,91. Beta düzeltmesi yapılmadı. Bu fark bir zamanlama becerisi değil, IWM ile SPY'nin o dönemlerdeki göreli hareketini gösteriyor.
 - Sonuç: #59'daki IWM geçişi tek bir 20 günlük korumaya (Nisan-Mayıs 2022) dayanıyor. Sağlam değil.
 
+### IWM − SPY farkından piyasa payını ayırmak (risk21bc tekrarı, denetim/beta_ayristirma_kontrol.py → sonuc/beta_ayristirma.txt)
+#60'taki etkin log farkı şu parçalara ayrıldı:
+- Piyasa payı: Σ(Δa_IWM·β − Δa_SPY)·r_SPY. Δa, kuralın gerçekleşen payı ile al-tutun payı arasındaki fark (işlem sonrası pay, ertesi işlem fiyatına kadarki getiriyle eşleşiyor). β, önceki 252 günün basit getirilerinden sabit terimli OLS ile, t günü hariç tutularak hesaplanıyor.
+- Artık: fark − piyasa payı. Artık da özgül, maliyet ve bileşik parçalarına bölündü.
+
+Üçüncü taraf betiği aynen çalıştı. Bağımsız kodla da bütün sayılar aynı çıktı: kendi Decimal defterimiz pay da veriyor ve nav'ı defter2 ile birebir aynı. Parçaların toplamı 2e-15 farkla tutuyor.
+
+- 2016-19 (61 senaryo; 2016-01-05 dönemi yalnız j=0'da var):
+  - Kaldırmasız medyanlar (fark / piyasa / artık): −1,947 / +0,523 / −2,470.
+  - Artık her senaryoda 0/20.
+- 2021-25 (160 senaryo):
+  - Kaldırmasız medyanlar (fark / piyasa / artık): +7,907 / −0,645 / +8,551.
+  - Artık her tek kaldırmada artı (20/20). En küçük dönem medyanı Temmuz 2024 kaldırıldığında: +4,921.
+- Zamanlama duyarlılığı (kaldırmasız piyasa payı medyanı, 2016-19 / 2021-25):
+  - Doğru zamanlama: +0,523 / −0,645.
+  - β'ya t günü de katılırsa (ileriye bakar): +0,171 / −0,657.
+  - Pay bir gün geç kullanılırsa: +0,446 / −0,287.
+  - Zamanlama piyasa payını değiştiriyor ama hiçbir durumda artığın işaretini çevirmiyor.
+- Sonuç: iki dönem şartı sağlanmıyor. 2021-25'teki artı artık bir tanıdır, alfa tahmini değil: β sabit terimli ve basit getiriyle, SPY vekil, nakit getirisi sıfır.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 60 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bb (53 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 60 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 61 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bc (54 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 61 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 60 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 61 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
