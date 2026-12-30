@@ -2,8 +2,10 @@ kuruş örneği: 1 adet → brüt 255.00 + ücret 1.76 = 256,76 > 256,75; alim_s
 
 #### 2016-2019 IWM, 20 başlangıç × 999 takvim; medyan son al-tut 857.835, temiz RV 844.180, rastgele (kendi) 837.390, rastgele (üçüncü taraf takvimleri) 838.535
    kendi takvimlerimiz: son yüzdeliği min/medyan/maks 56.657/59.710/62.763, Sharpe0 58.759/61.862/64.765; geçen 0/20
-   üçüncü taraf takvimleri, bizim defter: son 58.559/60.210/65.365, Sharpe0 60.160/62.513/66.066; geçen 0/20; DD ≥ al-tut 14/20
+   üçüncü taraf takvimleri, bizim defter: son 58.559/60.210/65.365, Sharpe0 60.160/62.513/66.066; geçen 0/20
+   DD al-tuttan derin değil (tolerans 1e-09) 20/20; toleranssız float 14/20; eşit sayılan farklar: j=2 -1.07e-14, j=3 -1.07e-14, j=5 -1.07e-14, j=10 -1.07e-14, j=14 -1.07e-14, j=16 -1.07e-14
 
 #### 2021-2025 IWM, 20 başlangıç × 999 takvim; medyan son al-tut 616.635, temiz RV 640.485, rastgele (kendi) 581.560, rastgele (üçüncü taraf takvimleri) 581.465
    kendi takvimlerimiz: son yüzdeliği min/medyan/maks 88.388/90.891/92.392, Sharpe0 88.388/90.691/92.492; geçen 0/20
-   üçüncü taraf takvimleri, bizim defter: son 88.689/90.591/92.593, Sharpe0 88.789/90.791/92.392; geçen 0/20; DD ≥ al-tut 20/20
+   üçüncü taraf takvimleri, bizim defter: son 88.689/90.591/92.593, Sharpe0 88.789/90.791/92.392; geçen 0/20
+   DD al-tuttan derin değil (tolerans 1e-09) 20/20; toleranssız float 20/20; eşit sayılan farklar: 

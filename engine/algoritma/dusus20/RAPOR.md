@@ -663,7 +663,7 @@ Sonuçlar (son değer ve Sharpe0 yüzdeliği, medyan):
 - 2016-19: (B) %60,210 / %62,513, üçüncü tarafla birebir aynı; (A) %59,710 / %61,862.
 - 2021-25: (B) %90,591 / %90,791, birebir aynı; (A) %90,891 / %90,691.
 - Ölçüt: son ve Sharpe0 ikisi de > %95 ve DD ≥ al-tut. İki dönemde de 0/20 başlangıçta tutuyor.
-- DD ≥ al-tut tek başına: 14/20 ve 20/20.
+- DD ≥ al-tut tek başına (tolerans 1e-9 puan): 20/20 ve 20/20. Toleranssız float karşılaştırmada 2016-19 14/20 çıkıyordu: 6 başlangıçta fark yalnız −1,07e-14 puan, yani yuvarlama (risk21p dersi). Geçme sonucu değişmiyor.
 - Medyan son değer (al-tut / temiz RV / rastgele):
   - 2016-19: 857,835 / 844,18 / 838,535
   - 2021-25: 616,635 / 640,485 / 581,465
