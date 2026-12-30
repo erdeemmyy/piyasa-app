@@ -625,5 +625,5 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 .sgl .tk small{display:block}
 .sec.sglb{flex-wrap:wrap;row-gap:2px}
 /* Dar ekranda uzun karar rozeti (YARISINI SAT, SAT · STOP) fiyatın üstüne taşmasın: rozet sütunu daralmaz, ad sütunu daralır ve etiketleri alt satıra geçer */
-.row>.mid{flex:0 0 auto;min-width:0}
-.row>.tk{flex:1 1 0;min-width:0;max-width:none}
+.row[data-tr]>.mid{flex:0 0 auto;min-width:0}
+.row[data-tr]>.tk{flex:1 1 0;min-width:0;max-width:none}
