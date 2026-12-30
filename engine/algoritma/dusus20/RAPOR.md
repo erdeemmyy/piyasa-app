@@ -615,11 +615,27 @@ SPY sinyalleri olduğu gibi kullanıldı: tam seriden RV bayrağı ve temiz gün
   - IWM 616,635 / 586,605 / 640,485
 - Sonuç: 4 fon-dönem hücresinin 3'ünde geçmiyor. Geçen tek hücre (IWM 2021-25) yeni bir sınama değil, aynı veriden çıkıyor. Önerilmiyor.
 
+### IWM 2021-25 geçişi tek koruma dönemine mi dayanıyor (risk21bb tekrarı, denetim/donem_tek_koruma_kontrol.py → sonuc/donem_tek_koruma.txt)
+Temiz RV ağırlığındaki her kesintisiz yarım pay dönemi tek tek kaldırıldı. Diğer dönemler ve tarihler aynen kaldı; emir, ücret ve adet defterde yeniden hesaplandı. Üçüncü taraf betiği aynen çalıştı ve 140 yolun hepsi defter2 aynasıyla eşleşti. Bağımsız kodla bütün sayılar aynı çıktı. Sonradan yapılan bir tanıdır.
+- Tarih sınırları: 20 başlangıcın hepsinde aynı 7 dönem var, her biri 20 gün. Satış ve alım tarihleri:
+  - 2021-12-07 → 2022-01-05
+  - 2022-04-12 → 2022-05-11
+  - 2022-11-15 → 2022-12-14
+  - 2024-07-25 → 2024-08-22
+  - 2024-09-11 → 2024-10-09
+  - 2024-11-08 → 2024-12-09
+  - 2024-12-30 → 2025-01-30
+- 2022-04-12…05-11 dönemi kaldırılınca medyan son 640,485 $'dan 597,515 $'a iniyor (al-tut 616,635). 20 başlangıcın 20'si de al-tutun altında kalıyor, DD −31,42.
+- 2024-11-08…12-09 dönemi kaldırılınca DD −29,18'e iniyor ve sınırsız RV'den derin oluyor (0/20). Son değer yine al-tutun üstünde.
+- Ortak ölçüt 140 yolun 100'ünde tutuyor. Bütün kaldırmalarda birden geçen başlangıç 0/20.
+- SPY farkı: log(IWM kural / IWM al-tut) − log(SPY aynı ağırlık / SPY al-tut). Bu fark bütün kaldırmalarda ve bütün başlangıçlarda artı. En küçük dönem medyanı +4,74 log puan; kaldırma yokken +7,91. Beta düzeltmesi yapılmadı. Bu fark bir zamanlama becerisi değil, IWM ile SPY'nin o dönemlerdeki göreli hareketini gösteriyor.
+- Sonuç: #59'daki IWM geçişi tek bir 20 günlük korumaya (Nisan-Mayıs 2022) dayanıyor. Sağlam değil.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 59 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ba (52 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 59 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 60 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bb (53 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 60 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 59 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 60 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

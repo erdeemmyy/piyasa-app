@@ -1,0 +1,10 @@
+IWM 2021-25, 20 başlangıç; temiz RV medyan son 640.485, al-tut 616.635; SPY farkı (kaldırmasız) medyan +7.9066 log puan
+dönem başına: başlangıç sayısı, gün (medyan), medyan son / al-tut farkı / DD / Sharpe0 / ücret, geçen başlangıç, DD ≥ RV, al-tutun üstünde, SPY farkı medyan / en küçük
+  2021-12-07 → 2022-01-05: 20, 20 gün; 635.730 / +19.095 / -28.7031 / 0.3315 / 25.440; geçen 20/20, DD ≥ RV 20/20, al-tut üstü 20/20; SPY farkı +6.3720 / +6.3234
+  2022-04-12 → 2022-05-11: 20, 20 gün; 597.515 / -19.110 / -31.4227 / 0.2738 / 25.295; geçen 0/20, DD ≥ RV 0/20, al-tut üstü 0/20; SPY farkı +6.0812 / +6.0362
+  2022-11-15 → 2022-12-14: 20, 20 gün; 633.550 / +16.915 / -28.7043 / 0.3285 / 25.480; geçen 20/20, DD ≥ RV 20/20, al-tut üstü 20/20; SPY farkı +6.0553 / +6.0078
+  2024-07-25 → 2024-08-22: 20, 20 gün; 633.890 / +17.255 / -28.7045 / 0.3285 / 25.380; geçen 20/20, DD ≥ RV 20/20, al-tut üstü 20/20; SPY farkı +4.7432 / +4.6992
+  2024-09-11 → 2024-10-09: 20, 20 gün; 659.595 / +42.960 / -28.6833 / 0.3660 / 25.480; geçen 20/20, DD ≥ RV 20/20, al-tut üstü 20/20; SPY farkı +8.2074 / +8.1617
+  2024-11-08 → 2024-12-09: 20, 20 gün; 643.690 / +27.055 / -29.1794 / 0.3434 / 25.360; geçen 0/20, DD ≥ RV 0/20, al-tut üstü 20/20; SPY farkı +7.3967 / +7.3490
+  2024-12-30 → 2025-01-30: 20, 20 gün; 655.695 / +39.060 / -27.0086 / 0.3606 / 25.420; geçen 20/20, DD ≥ RV 20/20, al-tut üstü 20/20; SPY farkı +8.3799 / +8.3325
+toplam yol 140, geçen 100; her kaldırmayı geçen başlangıç 0/20; her kaldırmada al-tutun üstünde 0/20; her kaldırmada SPY farkı artı 20/20; dönem medyanları içinde en küçük SPY farkı +4.7432
