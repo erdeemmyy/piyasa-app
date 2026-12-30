@@ -1,0 +1,28 @@
+al-tut 1438.770 $ / -33.7173
+## vix: senaryo günü 23; kesintisiz 1347.380 $ / -20.8906
+   en kötü medyan son / DD — düşür 1179.765 (2020-02-24) / -33.7173 (2020-02-24); telafi 1331.430 (2020-08-25) / -21.0613 (2020-02-24); geçer (ikisi de kesin iyi) True
+   telafi−düşür son: kazanç/eşit/kayıp tam [5, 15, 3], tolerans [5, 15, 3]
+   2020-02-24 senaryosu: düşür 1179.765 $ / -33.7173, telafi 1332.555 $ / -21.0613
+   2020-02-24 hariç en kötü: düşür 1277.830 $ / -23.0736, telafi 1331.430 $ / -20.8906; kesin iyi True; son eşit mi False, DD eşit mi False
+## rv: senaryo günü 11; kesintisiz 1599.540 $ / -20.8906
+   en kötü medyan son / DD — düşür 1407.155 (2020-02-24) / -33.7173 (2020-02-24); telafi 1581.620 (2022-08-05) / -21.0613 (2020-02-24); geçer (ikisi de kesin iyi) True
+   telafi−düşür son: kazanç/eşit/kayıp tam [2, 7, 2], tolerans [2, 7, 2]
+   2020-02-24 senaryosu: düşür 1407.155 $ / -33.7173, telafi 1582.550 $ / -21.0613
+   2020-02-24 hariç en kötü: düşür 1517.250 $ / -22.1087, telafi 1581.620 $ / -20.8906; kesin iyi True; son eşit mi False, DD eşit mi False
+## term: senaryo günü 22; kesintisiz 1206.325 $ / -24.5631
+   en kötü medyan son / DD — düşür 1057.445 (2020-02-24) / -33.7173 (2020-02-24); telafi 1191.170 (2025-02-27) / -25.1822 (2021-11-26); geçer (ikisi de kesin iyi) True
+   telafi−düşür son: kazanç/eşit/kayıp tam [5, 13, 4], tolerans [5, 13, 4]
+   2020-02-24 senaryosu: düşür 1057.445 $ / -33.7173, telafi 1193.140 $ / -24.5647
+   2020-02-24 hariç en kötü: düşür 1182.180 $ / -25.4894, telafi 1191.170 $ / -25.1822; kesin iyi True; son eşit mi False, DD eşit mi False
+## credit: senaryo günü 22; kesintisiz 1277.830 $ / -23.0736
+   en kötü medyan son / DD — düşür 1119.225 (2020-02-24) / -33.7173 (2020-02-24); telafi 1262.735 (2020-08-25) / -23.7000 (2021-11-26); geçer (ikisi de kesin iyi) True
+   telafi−düşür son: kazanç/eşit/kayıp tam [4, 14, 4], tolerans [4, 14, 4]
+   2020-02-24 senaryosu: düşür 1119.225 $ / -33.7173, telafi 1263.820 $ / -23.0750
+   2020-02-24 hariç en kötü: düşür 1262.735 $ / -23.7000, telafi 1262.735 $ / -23.7000; kesin iyi False; son eşit mi True, DD eşit mi True
+## breadth: senaryo günü 24; kesintisiz 1226.980 $ / -20.8998
+   en kötü medyan son / DD — düşür 1074.820 (2020-02-24) / -33.7173 (2020-02-24); telafi 1213.535 (2020-02-24) / -21.1877 (2021-11-26); geçer (ikisi de kesin iyi) True
+   telafi−düşür son: kazanç/eşit/kayıp tam [9, 10, 5], tolerans [9, 10, 5]
+   2020-02-24 senaryosu: düşür 1074.820 $ / -33.7173, telafi 1213.535 $ / -21.0701
+   2020-02-24 hariç en kötü: düşür 1164.505 $ / -24.4987, telafi 1214.065 $ / -21.1877; kesin iyi True; son eşit mi False, DD eşit mi False
+telafi 20 seans yeniden sayım denetimi: 2040 (senaryo × başlangıç) geçti
+toplam 102 senaryo: kazanç/eşit/kayıp tam [25, 59, 18], tolerans [25, 59, 18]

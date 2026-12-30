@@ -754,11 +754,35 @@ RV düşüş farkının kaynağı tek gün:
 - Parçalar sırayla değiştirilince 2020-02-24 olasılığı: havuz 0,2072 → yalnız ortalama 0,2739 → + std 0,3635 → + sabit 0,3132 → + eğim 0,1902. Yani düşük ortalama tek başına olasılığı artırıyor; düşüşü eğimin zayıflaması getiriyor. (Önceki metin düşük ortalamayı tek neden gibi gösteriyordu; üçüncü taraf düzeltmesi.)
 - Sonuç: havuz RV'nin 2020 koruması, eşiğin 0,0072 üstündeki tek karara dayanıyor.
 
+### Kaçırılan tek bildirim (risk21bh tekrarı, denetim/kacan_bildirim_kontrol.py → sonuc/kacan_bildirim.txt)
+Bayrak: temiz gün ve havuz olasılığı ≥ 0,20. Her gerçek blok başlangıcı tek tek kaçırıldı ve iki durum karşılaştırıldı:
+- Düşür: o günün bildirimi işlenmiyor.
+- Telafi: bildirim bir seans sonra işleniyor, kapı kapanmış olsa bile.
+
+Sonuçlar 20 başlangıcın medyanı; en kötü değer senaryolar arasından alındı. Bu bir betimsel stres sınaması, çıkarım değil.
+
+Bağımsız kod kural_agirlik ve defter2 kullanıyor. Tüm sayılar üçüncü tarafınkiyle aynı.
+- Telafide blok ertesi seans başlıyor ve 20 seans oradan yeniden sayılıyor. Bu 2040 senaryo × başlangıç çiftinde denetlendi.
+- Senaryo sayısı 102 (VIX 23, RV 11, vade 22, kredi 22, genişlik 24).
+- Telafi − düşür son değer farkı: 25 kazanç, 59 eşit, 18 kayıp. Eşitlik hem tam hem 1e-9 $ toleransla aynı çıkıyor.
+
+RV:
+- Kesintisiz: 1599,54 $ / −20,89.
+- En kötü düşür, 2020-02-24 senaryosu: 1407,155 $ / −33,72.
+- Aynı senaryoda telafi: 1582,55 $ / −21,06.
+- En kötü telafi son değeri 1581,62 $ (2022-08-05 senaryosu).
+
+Ölçüt (telafi, en kötü son ve DD'de düşür'den kesin iyi) beş modelde de tutuyor. 2020-02-24 senaryosu çıkarılınca:
+- Kredide en kötü değerler birebir eşit: iki durumda da 1262,735 $ / −23,70. Kesin iyi değil.
+- Diğer dört modelde tutuyor.
+
+Sonuç: en büyük zarar yine 2020-02-24 tek kararından geliyor. Kaçırılan bildirimi bir seans sonra işlemek bu zararın hemen hepsini geri alıyor. Kurala eklenecek bir şey yok; bu bildirim işlemesi için bir işletim notu.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 65 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bg (58 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 65 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 66 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bh (59 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 66 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 65 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 66 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
