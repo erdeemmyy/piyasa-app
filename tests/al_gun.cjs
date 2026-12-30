@@ -65,5 +65,17 @@ const TAKIP={haftalik:{acik:[
   ok('SHORT\'ta yükseliş eksi işaretli (−10)',/-10|−10/.test(u.sh),u.sh);
   const v=await pg.evaluate(()=>{delete ALL['AAA'];const a=alBy({t:'AAA',side:'LONG',giris:100,giris_t:'2026-12-28',son:104,son_t:'2026-12-26'});ALL['AAA']={t:'AAA',close:110};return a.replace(/<[^>]+>/g,'')});
   ok('Özette kapanış yoksa takip kaydının son fiyatı kendi tarihiyle',/100,00 → 104,00/.test(v)&&/26 Ara.*kapanış/.test(v),v);
+  // Sağlam oluşum · sınanmadı: AL değil, rozeti yok, sayıma girmez; günlük mum 2 haftada, haftalık mum 2 ayda (uzun hareket notu)
+  const g=await pg.evaluate(()=>{S.saglam_tarama={gun:'2026-12-28',etiket:'sınanmadı',haftalik:[{t:'KKK',vade:'haftalik',aralik:'günlük',durum:'kırılmadı',direnc:52,bant_alti:48,fiyat:50,adr:4.2,etiket:'sınanmadı'},{t:'LLL',vade:'haftalik',aralik:'günlük',durum:'bugün kırdı',direnc:20,bant_alti:18,fiyat:20.5,adr:5,etiket:'sınanmadı'}],aylik:[{t:'MMM',vade:'aylik',aralik:'haftalık',durum:'kırılmadı',direnc:110,bant_alti:95,fiyat:100,adr:3.5,etiket:'sınanmadı'},{t:'NNN',vade:'aylik',aralik:'aylık',durum:'bu ay kırdı',direnc:50,bant_alti:40,fiyat:51,adr:3.1,etiket:'sınanmadı'}]};
+    const txt=()=>document.getElementById('view').textContent,rows=()=>[...document.querySelectorAll('#view .row.sgl')];
+    side='long';go('haftalik');const h={t:txt(),n:rows().length,rz:rows().some(r=>r.querySelector('.rz')),oz:(document.querySelector('#view .alvoz')||{}).textContent,k:(rows()[0]||{}).textContent||''};
+    side='short';render();const sh=rows().length;side='long';go('aylik');const a={t:txt(),n:rows().length};S.saglam_tarama={gun:'2026-12-28',haftalik:[],aylik:[]};go('haftalik');const bos=txt();delete S.saglam_tarama;return {h,sh,a,bos}});
+  ok('2 haftada sağlam oluşum bölümü: 2 satır, "sınanmadı", günlük mum',g.h.n===2&&/Sağlam oluşum · sınanmadı/.test(g.h.t)&&/günlük mum/.test(g.h.k),JSON.stringify(g.h).slice(0,300));
+  ok('Sağlam oluşum satırında AL rozeti yok, durum yazılı (kırılmadı / bugün kırdı)',!g.h.rz&&/kırılmadı/.test(g.h.t)&&/bugün kırdı/.test(g.h.t),'');
+  ok('Satırda direnç, bant altı, ADR',/Direnç\s*52,00/.test(g.h.k)&&/Bant altı\s*48,00/.test(g.h.k)&&/ADR\s*%4,2/.test(g.h.k),g.h.k);
+  ok('Başarı sayımına girmez (vade toplamı aynı: 5 sonuç)',/Bilinen 5 sonuç/.test(g.h.oz),g.h.oz);
+  ok('Short sekmesinde görünmez',g.sh===0,String(g.sh));
+  ok('2 ayda haftalık ve aylık mum satırları (bu ay kırdı) + "2 aydan uzun sürebilir" notu; 2 haftada not yok',g.a.n===2&&/haftalık mum/.test(g.a.t)&&/aylık mum/.test(g.a.t)&&/bu ay kırdı/.test(g.a.t)&&/2 aydan uzun sürebilir/.test(g.a.t)&&!/2 aydan uzun/.test(g.h.t),'');
+  ok('Liste boşsa bölüm yok',!/Sağlam oluşum/.test(g.bos),'');
   ok('sayfa hatası yok',!errs.length,errs.join(' | '));
   await b.close();srv.close();console.log(fail?`${fail} KALDI`:'HEPSİ GEÇTİ');process.exit(fail?1:0)})();
