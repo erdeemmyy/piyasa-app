@@ -1,0 +1,210 @@
+{
+ "evren": "U0 faz0 (vektörel adayların hepsi, ters yön sentetik denetimde 0)",
+ "sayim": {
+  "aynı": 11345,
+  "düşük>kapanış ya da yüksek<kapanış": 86,
+  "tabanda sıfır/eksik hacim": 1
+ },
+ "ornek": [
+  [
+   "ORCL",
+   "2009-04-02",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "QCOM",
+   "1999-06-17",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "QCOM",
+   "1999-06-30",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "QCOM",
+   "2006-09-05",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "GLW",
+   "2004-09-09",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "GLW",
+   "2005-07-11",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "GLW",
+   "2005-07-19",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "INTC",
+   "2007-07-12",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "TSM",
+   "2007-07-03",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "IBM",
+   "2001-11-06",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "ASML",
+   "1999-11-29",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "ASML",
+   "2004-05-26",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "ASML",
+   "2005-11-02",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "NOK",
+   "2010-10-01",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "NOK",
+   "2010-10-06",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "GE",
+   "1997-04-22",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "GE",
+   "1997-04-30",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "GE",
+   "1997-09-16",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "MCHP",
+   "2000-06-02",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "COST",
+   "1999-11-29",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "LIN",
+   "2007-12-10",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "TXN",
+   "1999-09-02",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "TXN",
+   "2002-11-27",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "HON",
+   "2000-04-03",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "HON",
+   "2000-04-11",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "HON",
+   "2003-06-02",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "ADI",
+   "2000-08-31",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "ADI",
+   "2001-11-06",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "ADI",
+   "2007-07-12",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "CTAS",
+   "2005-11-02",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "PCAR",
+   "2008-05-29",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "DXCM",
+   "2016-08-01",
+   "tabanda sıfır/eksik hacim"
+  ],
+  [
+   "STX",
+   "2018-01-23",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "STX",
+   "2018-01-26",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "JBL",
+   "2004-09-09",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "SWKS",
+   "2000-08-31",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "ETN",
+   "2010-09-10",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "RTX",
+   "2002-01-03",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "BA",
+   "1996-05-22",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ],
+  [
+   "BA",
+   "1998-02-11",
+   "düşük>kapanış ya da yüksek<kapanış"
+  ]
+ ]
+}
