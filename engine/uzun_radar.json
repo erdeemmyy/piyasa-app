@@ -1,5 +1,5 @@
 {
-"tarih": "2026-12-29",
+"tarih": "2026-12-30",
 "liste": [
 "AAOI",
 "ACAD",
@@ -249,7 +249,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "AAOI": {
 "t": "AAOI",
@@ -296,7 +296,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ONDS": {
 "t": "ONDS",
@@ -345,7 +345,7 @@
 "share count changed sharply in a year (possible split): dilution not computed",
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "SPCX": {
 "t": "SPCX",
@@ -384,7 +384,7 @@
 "seyrelme": null,
 "ps": 60.2,
 "mcap": 1927.39,
-"likidite": 13116.7,
+"likidite": 13125.8,
 "close": 154.5,
 "uyari": [
 "hisse sayısı bir yılda çok değişti (bölünme olabilir): seyrelme hesaplanmadı",
@@ -394,7 +394,7 @@
 "share count changed sharply in a year (possible split): dilution not computed",
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "RKLB": {
 "t": "RKLB",
@@ -437,7 +437,7 @@
 "close": 53.66999816894531,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "SNDK": {
 "t": "SNDK",
@@ -484,7 +484,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "HPE": {
 "t": "HPE",
@@ -531,7 +531,7 @@
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "KLAC": {
 "t": "KLAC",
@@ -578,7 +578,7 @@
 "uyari_en": [
 "share count changed sharply in a year (possible split): dilution not computed"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ALAB": {
 "t": "ALAB",
@@ -625,7 +625,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "SHAZ": {
 "t": "SHAZ",
@@ -674,7 +674,7 @@
 "share count changed sharply in a year (possible split): dilution not computed",
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "KTOS": {
 "t": "KTOS",
@@ -714,10 +714,10 @@
 "ps": 3.7,
 "mcap": 6.05,
 "likidite": 109.9,
-"close": 32.14500045776367,
+"close": 32.150001525878906,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "LUNR": {
 "t": "LUNR",
@@ -764,7 +764,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "VST": {
 "t": "VST",
@@ -807,7 +807,7 @@
 "close": 146.80999755859375,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "AVGO": {
 "t": "AVGO",
@@ -854,7 +854,7 @@
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "PENG": {
 "t": "PENG",
@@ -897,7 +897,7 @@
 "close": 38.369998931884766,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ANET": {
 "t": "ANET",
@@ -940,7 +940,7 @@
 "close": 232.72000122070312,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "CSCO": {
 "t": "CSCO",
@@ -983,7 +983,7 @@
 "close": 134.9499969482422,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "MRVL": {
 "t": "MRVL",
@@ -1026,7 +1026,7 @@
 "close": 159.6199951171875,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "SMCI": {
 "t": "SMCI",
@@ -1073,7 +1073,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "IONQ": {
 "t": "IONQ",
@@ -1120,7 +1120,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "CRCL": {
 "t": "CRCL",
@@ -1167,7 +1167,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "LITE": {
 "t": "LITE",
@@ -1214,7 +1214,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "AMAT": {
 "t": "AMAT",
@@ -1261,7 +1261,7 @@
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "MRNA": {
 "t": "MRNA",
@@ -1304,7 +1304,7 @@
 "close": 251.0,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "MP": {
 "t": "MP",
@@ -1351,7 +1351,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "COHR": {
 "t": "COHR",
@@ -1394,7 +1394,7 @@
 "close": 248.1999969482422,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "MXL": {
 "t": "MXL",
@@ -1437,7 +1437,7 @@
 "close": 45.099998474121094,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "VICR": {
 "t": "VICR",
@@ -1480,7 +1480,7 @@
 "close": 125.80999755859375,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "APH": {
 "t": "APH",
@@ -1527,7 +1527,7 @@
 "uyari_en": [
 "share count changed sharply in a year (possible split): dilution not computed"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "LRCX": {
 "t": "LRCX",
@@ -1570,7 +1570,7 @@
 "close": 181.22000122070312,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "REGN": {
 "t": "REGN",
@@ -1613,7 +1613,7 @@
 "close": 1048.050048828125,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "FN": {
 "t": "FN",
@@ -1656,7 +1656,7 @@
 "close": 340.45001220703125,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "MPWR": {
 "t": "MPWR",
@@ -1699,7 +1699,7 @@
 "close": 1426.06005859375,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ENTG": {
 "t": "ENTG",
@@ -1742,7 +1742,7 @@
 "close": 143.66000366210938,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ONTO": {
 "t": "ONTO",
@@ -1785,7 +1785,7 @@
 "close": 167.19000244140625,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "FORM": {
 "t": "FORM",
@@ -1828,7 +1828,7 @@
 "close": 71.80999755859375,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "MTSI": {
 "t": "MTSI",
@@ -1875,7 +1875,7 @@
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "SITM": {
 "t": "SITM",
@@ -1922,7 +1922,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "WDC": {
 "t": "WDC",
@@ -1965,7 +1965,7 @@
 "close": 350.8800048828125,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "STX": {
 "t": "STX",
@@ -2008,7 +2008,7 @@
 "close": 602.760009765625,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "VRT": {
 "t": "VRT",
@@ -2051,7 +2051,7 @@
 "close": 183.4499969482422,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "CLS": {
 "t": "CLS",
@@ -2094,7 +2094,7 @@
 "close": 228.63999938964844,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "JBL": {
 "t": "JBL",
@@ -2141,7 +2141,7 @@
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "LSCC": {
 "t": "LSCC",
@@ -2188,7 +2188,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "UCTT": {
 "t": "UCTT",
@@ -2231,7 +2231,7 @@
 "close": 35.40999984741211,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ICHR": {
 "t": "ICHR",
@@ -2274,7 +2274,7 @@
 "close": 27.290000915527344,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ETN": {
 "t": "ETN",
@@ -2317,7 +2317,7 @@
 "close": 333.1600036621094,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "TLN": {
 "t": "TLN",
@@ -2364,7 +2364,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "NOVT": {
 "t": "NOVT",
@@ -2407,7 +2407,7 @@
 "close": 143.9199981689453,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "AUR": {
 "t": "AUR",
@@ -2454,7 +2454,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "BMRN": {
 "t": "BMRN",
@@ -2497,7 +2497,7 @@
 "close": 64.22000122070312,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "CRSP": {
 "t": "CRSP",
@@ -2544,7 +2544,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "AXSM": {
 "t": "AXSM",
@@ -2587,7 +2587,7 @@
 "close": 140.1199951171875,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "CYTK": {
 "t": "CYTK",
@@ -2634,7 +2634,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "KRYS": {
 "t": "KRYS",
@@ -2677,7 +2677,7 @@
 "close": 352.8500061035156,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ACAD": {
 "t": "ACAD",
@@ -2720,7 +2720,7 @@
 "close": 18.360000610351562,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "RYTM": {
 "t": "RYTM",
@@ -2767,7 +2767,7 @@
 "uyari_en": [
 "capital spending data missing: cash margin not computed"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "BKSY": {
 "t": "BKSY",
@@ -2814,7 +2814,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "KRMN": {
 "t": "KRMN",
@@ -2857,7 +2857,7 @@
 "close": 37.029998779296875,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "VOYG": {
 "t": "VOYG",
@@ -2896,7 +2896,7 @@
 "seyrelme": 4.5,
 "ps": 6.0,
 "mcap": 1.34,
-"likidite": 34.5,
+"likidite": 34.6,
 "close": 22.020000457763672,
 "uyari": [
 "büyüme %100 üstü: düşük baz etkisi olabilir"
@@ -2904,7 +2904,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "IOVA": {
 "t": "IOVA",
@@ -2951,7 +2951,7 @@
 "uyari_en": [
 "share count changed sharply in a year (possible split): dilution not computed"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ROIV": {
 "t": "ROIV",
@@ -2998,7 +2998,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "PTGX": {
 "t": "PTGX",
@@ -3045,7 +3045,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "BBIO": {
 "t": "BBIO",
@@ -3092,7 +3092,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "AGIO": {
 "t": "AGIO",
@@ -3139,7 +3139,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "SANM": {
 "t": "SANM",
@@ -3186,7 +3186,7 @@
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "UI": {
 "t": "UI",
@@ -3229,7 +3229,7 @@
 "close": 845.8099975585938,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "DIOD": {
 "t": "DIOD",
@@ -3272,7 +3272,7 @@
 "close": 81.0,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "VSH": {
 "t": "VSH",
@@ -3315,7 +3315,7 @@
 "close": 25.959999084472656,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "KLIC": {
 "t": "KLIC",
@@ -3364,7 +3364,7 @@
 "share count data missing",
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "MPC": {
 "t": "MPC",
@@ -3407,7 +3407,7 @@
 "close": 376.57000732421875,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "DVN": {
 "t": "DVN",
@@ -3454,7 +3454,7 @@
 "uyari_en": [
 "share count changed sharply in a year (possible split): dilution not computed"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "AR": {
 "t": "AR",
@@ -3497,7 +3497,7 @@
 "close": 33.54999923706055,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "LNG": {
 "t": "LNG",
@@ -3540,7 +3540,7 @@
 "close": 318.1199951171875,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ET": {
 "t": "ET",
@@ -3587,7 +3587,7 @@
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "NRG": {
 "t": "NRG",
@@ -3630,7 +3630,7 @@
 "close": 107.61000061035156,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "NXT": {
 "t": "NXT",
@@ -3673,7 +3673,7 @@
 "close": 77.51000213623047,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "RIVN": {
 "t": "RIVN",
@@ -3716,7 +3716,7 @@
 "close": 12.800000190734863,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ELF": {
 "t": "ELF",
@@ -3759,7 +3759,7 @@
 "close": 99.47000122070312,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "HIMS": {
 "t": "HIMS",
@@ -3802,7 +3802,7 @@
 "close": 12.600000381469727,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ALHC": {
 "t": "ALHC",
@@ -3845,7 +3845,7 @@
 "close": 6.96999979019165,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "WAT": {
 "t": "WAT",
@@ -3892,7 +3892,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "XNCR": {
 "t": "XNCR",
@@ -3939,7 +3939,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "RXRX": {
 "t": "RXRX",
@@ -3986,7 +3986,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ATEN": {
 "t": "ATEN",
@@ -4029,7 +4029,7 @@
 "close": 47.290000915527344,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "TTMI": {
 "t": "TTMI",
@@ -4072,7 +4072,7 @@
 "close": 67.16000366210938,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "SEI": {
 "t": "SEI",
@@ -4121,7 +4121,7 @@
 "share count data missing",
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "SENS": {
 "t": "SENS",
@@ -4168,7 +4168,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "GKOS": {
 "t": "GKOS",
@@ -4211,7 +4211,7 @@
 "close": 275.9700012207031,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "NAMS": {
 "t": "NAMS",
@@ -4258,7 +4258,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "SGHT": {
 "t": "SGHT",
@@ -4301,7 +4301,7 @@
 "close": 15.479999542236328,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "DCTH": {
 "t": "DCTH",
@@ -4344,7 +4344,7 @@
 "close": 19.1200008392334,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "AEIS": {
 "t": "AEIS",
@@ -4387,7 +4387,7 @@
 "close": 217.89999389648438,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "POWL": {
 "t": "POWL",
@@ -4434,7 +4434,7 @@
 "uyari_en": [
 "share count data missing"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "CARL": {
 "t": "CARL",
@@ -4477,7 +4477,7 @@
 "close": 24.81999969482422,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "STRL": {
 "t": "STRL",
@@ -4524,7 +4524,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "ANGX": {
 "t": "ANGX",
@@ -4573,7 +4573,7 @@
 "capital spending data missing: cash margin not computed",
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "HTFL": {
 "t": "HTFL",
@@ -4616,7 +4616,7 @@
 "close": 43.810001373291016,
 "uyari": [],
 "uyari_en": [],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 },
 "LIFE": {
 "t": "LIFE",
@@ -4663,7 +4663,7 @@
 "uyari_en": [
 "growth above 100%: may be a low-base effect"
 ],
-"tarih": "2026-12-29"
+"tarih": "2026-12-30"
 }
 },
 "veri_yok": {}
