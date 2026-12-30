@@ -744,6 +744,7 @@ def fincan_olusuyor(A, W=260, en_az=40, der_en=0.12, der_cok=0.50, log=False, si
         seg = L[a:n].astype(float)
         if np.mean(seg <= lo + 0.5 * der) < 0.25 or np.mean(seg <= lo + 0.33 * der) < 0.15: continue   # V (KEYS, VKTX, META: sivri dip)
         if float(tr(C[-1])) - lot < 0.5 * dt: continue
+        if n - 1 - b < 0.5 * (b - a): continue                          # sağ kol henüz kısa (KEYS): dipten bu yana sol yarının en az yarısı kadar mum
         g0 = max(0, a - 60)
         if a - g0 < 10 or K < 1.2 * float(np.min(L[g0:a])): continue
         s1 = max(0, a - w)
@@ -754,7 +755,7 @@ def fincan_olusuyor(A, W=260, en_az=40, der_en=0.12, der_cok=0.50, log=False, si
             d1 = s2 + int(np.argmin(L[s2:a]))                           # (DPZ, CMCSA; negatif kontrol W). Dipten yükselişle gelen kenar (BB, SHOP) W değil.
             s3 = max(0, d1 - 2 * (b - a))
             if abs(float(L[d1]) - lo) <= 0.15 * der and d1 > s3 and float(np.max(H[s3:d1])) >= K - 0.15 * der: continue
-        X = np.arange(a, n).astype(float); LX = Lt[a:n]; k_ = max(2, int(0.08 * len(X))); m_ = max(0.02 * dt, float(tr(lo + 0.2 * at)) - lot)
+        X = np.arange(a, n).astype(float); LX = Lt[a:n]; MX = (Ht[a:n] + Lt[a:n]) / 2.0; k_ = max(2, int(0.08 * len(X))); m_ = max(0.02 * dt, float(tr(lo + 0.2 * at)) - lot)
         ok = None; hedef = float(Lt[-1]) - 0.1 * dt
         for y0 in lot - m_ - dt * np.array((0.0, 0.05, 0.1, 0.15, 0.2)):   # Venu yayı mumlara sarılmaz; dip en çok derinliğin %20'si aşağı
             for dc in np.linspace(-0.1, 0.25, 8):                         # yay dibi en düşük mumun biraz solunda/sağında olabilir
@@ -762,13 +763,13 @@ def fincan_olusuyor(A, W=260, en_az=40, der_en=0.12, der_cok=0.50, log=False, si
                 if hw < en_az // 2: continue
                 for f_ in (1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6):          # sağ yarı sol yarıdan geniş olabilir (Venu SHOP/NTAP: sağ kol son mumun hemen altında yükselir)
                     u = np.where(X <= c, (c - X) / hw, (X - c) / (hw * f_))
-                    for pp in (2.0, 2.25, 2.5, 2.75, 3.0):
+                    for pp in (2.0, 2.5, 3.0):
                         Y = y0 + (Kt - y0) * np.minimum(u, 1.0) ** pp
                         if int(np.sum((Y > LX + 0.05 * dt) & (Y < lot + 0.5 * dt))) > k_: continue
                         if float(Y[-1]) > float(Ht[-1]) + 0.05 * dt: break      # sağ kol son mumun üstünde bitmez
-                        p_ = abs(float(Y[-1]) - hedef) / dt + 0.5 * (lot - y0) / dt + 0.2 * abs(dc) + 0.1 * (f_ - 1)   # sağ kol son mumun hemen altında, dip mumlara yakın
+                        uy_ = float(np.mean(np.abs(MX - Y))) / dt                # yay fiyatın biçimini izlesin (META/KEYS: fiyat dipte uzun kalıyor, p=2 yay sivri V kalıyordu)
+                        p_ = abs(float(Y[-1]) - hedef) / dt + 0.5 * (lot - y0) / dt + 0.2 * abs(dc) + 0.1 * (f_ - 1) + uy_
                         if ok is None or p_ < ok[0]: ok = (p_, pp, Y, c)
-                        break
         if ok is None: continue
         _, pp, Y, c = ok; ci = int(round(c)) - a
         if float(Y[-1]) < float(Lt[-1]) - 0.2 * dt: continue          # sağ kol fiyatın çok altında kalıyor (INSM boşluklu sıçrama, WING kenardan dönüş); ci = int(round(c)) - a
