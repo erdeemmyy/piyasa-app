@@ -20,7 +20,8 @@ yükseliyor ama artıda kalma oranı değişmiyor' cümleleri, birbirine bağlı
 - 'Getiri bilgisi var' için: aynı gün getiri farkı 2001-26'da ve iki yarıda artı, Holm p < 0,05, iki alt evrende artı, FONLARDA (26 sektör / ülke fonu; model hisselerle eğitilir, eşik aynı, parametre değişmez)
   artı, tek yarıyıl çıkınca işaret dönmüyor.
 - Yanlılık: evren bugün yaşayan şirketler; düşüp batanlar yok. Bu, dip sinyalinin isabetini ve getirisini YUKARI iter. Geçmezse sonuç güçlü, geçerse kanıt zayıf sayılır.
-- Bilgi (ölçüt değil): basit kıyas (her gün, sinyal sayısı kadar, 60 günlük zirveden en çok düşen hisse), artıda olma oranı, 60 gündeki en derin düşüş, 20 / 120 gün, sabit eşik, her hissenin sinyal kümesinin ilk günü.
+- Bilgi (ölçüt değil): basit kıyas (her gün, sinyal sayısı kadar, 60 günlük zirveden en çok düşen hisse), artıda olma oranı, 60 gündeki en kötü getiri (girişe göre;
+  30 Ara düzeltme: eski ad mdd60 zirveden düşüş değildi → en_kotu60; zirveden düşüş zdd60 ayrıca), 20 / 120 gün, sabit eşik, her hissenin sinyal kümesinin ilk günü.
 - Karar: motora kural bağlanmaz (ekran cümlesi sınaması). Geçmezse metin düzeltmesi önerilir; ekranı bu kol değiştirmez. Motor dosyası değiştirilmez."""
 import json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor
@@ -49,7 +50,11 @@ def _satir(a):
     L = etiketle(c, 0.20, 10, 0.06); bil = np.array([c.index[int(k)].value if k == k else np.iinfo(np.int64).max for k in L.bilinme])
     q = pd.DataFrame(dict(tarih=c.index, ticker=t, evren=ev, dip=L.dip.values, bil=bil))
     for h in (20, 60, 120): q[f"g{h}"] = (100 * (c.shift(-(h + 1)) / c.shift(-1) - 1)).values
-    q["mdd60"] = (100 * (c[::-1].rolling(60).min()[::-1].shift(-2) / c.shift(-1) - 1)).values
+    q["mdd60"] = (100 * (c[::-1].rolling(60).min()[::-1].shift(-2) / c.shift(-1) - 1)).values      # ADI ESKİ: girişe (t+1) göre en kötü getiri, t+2…t+61; zirveden düşüş DEĞİL
+    cv = c.to_numpy(); zd = np.full(len(cv), np.nan)                                                       # zirveden en derin düşüş: t+1…t+61 yolunda, giriş dahil koşan zirveye göre
+    for i in range(len(cv) - 61):
+        w = cv[i + 1:i + 62]; zd[i] = 100 * (w / np.maximum.accumulate(w) - 1).min()
+    q["zdd60"] = zd
     return q, f.astype("float32"), list(f.columns)
 
 
@@ -135,7 +140,8 @@ def main():
     sat = []; TB = {}
     def ek(ad, D, s, kol, dn=DONEM):
         for d in dn: o, g = ozet(ad, D, s, kol, d); sat.append(o); TB[ad, kol, d] = g
-    for k in ("dip", "g60", "a60", "mdd60"): ek("ana", H, H.s, k)
+    H["en_kotu60"] = H.mdd60; H["zdd60"] = H.zdd60      # mdd60 = girişe göre en kötü getiri (eski ad); zdd60 = zirveden düşüş
+    for k in ("dip", "g60", "a60", "en_kotu60", "zdd60"): ek("ana", H, H.s, k)
     for k in ("dip", "g60"):
         for e in (1, 2): D = H[H.evren == e]; ek(f"evren{e}", D, D.s, k)
         ek("fonlar", F, F.s, k)
@@ -152,8 +158,19 @@ def ekler():
     """Sonuçtan sonra eklenen tanılar; ön kayıt ölçütü değildir."""
     H, F = yukle(); Q = pd.read_pickle(f"{HD}/q.pkl")[["tarih", "ticker"]]; Q["beta"] = np.load(f"{HD}/x.npy", mmap_mode="r")[:, json.load(open(f"{HD}/ad.json")).index("beta120")]
     for ad, D in (("hisse", H), ("fon", F)):
-        D = D.merge(Q, on=["tarih", "ticker"], how="left", validate="one_to_one"); D = D[D.g60.notna()].copy(); D["dip"] = 100 * D.dip; ev = D.groupby("gun").g60.transform("mean")
-        n = D.groupby("gun").s.transform("sum"); D["b"] = D.groupby("gun").dd60.rank(method="first") <= n; bo = D.beta / D.groupby("gun").beta.transform("mean"); D["bg"] = D.g60 - bo * ev    # beta payı: evren getirisi × göreli beta
+        D = D.merge(Q, on=["tarih", "ticker"], how="left", validate="one_to_one")
+        # basit kıyas sonuç bilinmeden kurulur (main ile aynı): sinyal sayısı ve sıra BÜTÜN satırlardan; sonucu eksik olanlar sonra düşer.
+        n0 = D.groupby("gun").s.transform("sum"); D["b"] = D.groupby("gun").dd60.rank(method="first") <= n0
+        E = D[D.g60.notna()]; ne = E.groupby("gun").s.transform("sum"); b_eski = E.groupby("gun").dd60.rank(method="first") <= ne    # eski (ileriye bakan) kurgu, yalnız kıyas için
+        a1 = D.tarih >= "2001-01-01"; eks = D.g60.isna() & a1
+        print(f"\n{ad}: g60 eksik satır {int(eks.sum())} (sinyalli {int((eks & D.s).sum())}, basit kıyas {int((eks & D.b).sum())}); "
+              f"basit kıyas seçimi eski kurguyla farklı olan sonucu bilinen satır {int((E.b != b_eski)[E.tarih >= '2001-01-01'].sum())}")
+        D = E.copy(); D["b_eski"] = b_eski; D["dip"] = 100 * D.dip; ev = D.groupby("gun").g60.transform("mean")
+        bo = D.beta / D.groupby("gun").beta.transform("mean"); D["bg"] = D.g60 - bo * ev    # beta payı: evren getirisi × göreli beta
+        for d, (a, b) in DONEM.items():
+            Z = D[(D.tarih >= T(a)) & (D.tarih < T(b))]; S = Z[Z.s]; nS = S.groupby("yy").size()
+            k1 = (S.groupby("yy").g60.mean() - Z[Z.b].groupby("yy").g60.mean())[nS >= MIN]; k0 = (S.groupby("yy").g60.mean() - Z[Z.b_eski].groupby("yy").g60.mean())[nS >= MIN]
+            print(f"   {d}: sinyal − basit kıyas getiri düzeltilmiş {k1.mean():+.2f} (p {isaret(k1):.3f}; ters {isaret(-k1):.3f}) | eski {k0.mean():+.2f} (p {isaret(k0):.3f}; ters {isaret(-k0):.3f})")
         print(f"\n{ad}: göreli beta sinyal {bo[D.s & (D.tarih >= '2001-01-01')].mean():.2f}, basit kıyas {bo[D.b & (D.tarih >= '2001-01-01')].mean():.2f} | sinyal ile basit kıyas örtüşmesi %{100 * (D.s & D.b).sum() / D.s.sum():.0f}")
         for d, (a, b) in DONEM.items():
             Z = D[(D.tarih >= T(a)) & (D.tarih < T(b))]; S, B = Z[Z.s], Z[Z.b]
