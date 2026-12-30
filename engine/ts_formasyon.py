@@ -714,7 +714,7 @@ def ts_fincan(A, W=260, en_az=40, en_cok=0.65, log=False, oran=150.0, N=5, son_k
                  gun=int(son), seviye=float(K), bas=int(a), uyum=round(uy, 3), bosluk=round(bos, 3), kesme=round(kes, 3), benzerlik=round(ben, 2), cizim=dict(lines=lines, markers=mk, kutular=kut))]
 
 
-def fincan_olusuyor(A, W=260, en_az=40, der_en=0.12, der_cok=0.50, log=False, sik=True, gen_en=80):
+def fincan_olusuyor(A, W=260, en_az=40, der_en=0.12, der_cok=0.50, log=False, sik=True, gen_en=65, cokus=0.6):
     """Kırılmamış fincan (30 Ara, erdem @Venu_7_ grafikleri: "kırılımda önce gösteriyor"; BB, FFIV, SHOP, NTAP, P). ts_fincan sağ tarafın
     derinliğin %75'ini geri almasını bekliyor; Venu fincanı daha erken, fiyat sağ kolu tırmanırken çiziyor. Kural:
     - Sol kenar a: sonrasında fiyatın (H) bir daha üstüne çıkmadığı tepe; kenar K = H[a]. Dip b: a'dan sonraki en düşük mum.
@@ -749,45 +749,92 @@ def fincan_olusuyor(A, W=260, en_az=40, der_en=0.12, der_cok=0.50, log=False, si
         if a - g0 < 10 or K < 1.2 * float(np.min(L[g0:a])): continue
         s1 = max(0, a - w)
         if float(np.max(H[s1:a])) > K * 1.02: continue                  # kenar önceki yükselişin tepesi olmalı (AFRM, RMBS: düşüş içindeki ara tepe)
-        if float(np.max(np.abs(np.diff(L[a:n].astype(float))))) > 0.45 * der: continue      # tek mum çöküşü
+        if float(np.max(np.abs(np.diff(L[a:n].astype(float))))) > cokus * der: continue    # tek mum çöküşü (FFIV ekim boşluğu %49: 0,6 ile çizilir)
         s2 = max(0, a - (b - a))
         if a - s2 > 3:                                                  # W: kenarın solunda aynı seviyede dip VE ondan önce kenar seviyesinde tepe
             d1 = s2 + int(np.argmin(L[s2:a]))                           # (DPZ, CMCSA; negatif kontrol W). Dipten yükselişle gelen kenar (BB, SHOP) W değil.
             s3 = max(0, d1 - 2 * (b - a))
             if abs(float(L[d1]) - lo) <= 0.15 * der and d1 > s3 and float(np.max(H[s3:d1])) >= K - 0.15 * der: continue
-        X = np.arange(a, n).astype(float); LX = Lt[a:n]; MX = (Ht[a:n] + Lt[a:n]) / 2.0; k_ = max(2, int(0.08 * len(X))); m_ = max(0.02 * dt, float(tr(lo + 0.2 * at)) - lot)
-        ok = None; hedef = float(Lt[-1]) - 0.1 * dt
-        for y0 in lot - m_ - dt * np.array((0.0, 0.05, 0.1, 0.15, 0.2)):   # Venu yayı mumlara sarılmaz; dip en çok derinliğin %20'si aşağı
-            for dc in np.linspace(-0.1, 0.25, 8):                         # yay dibi en düşük mumun biraz solunda/sağında olabilir
-                c = b + dc * (b - a); hw = c - a
-                if hw < en_az // 2: continue
-                for f_ in (1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6):          # sağ yarı sol yarıdan geniş olabilir (Venu SHOP/NTAP: sağ kol son mumun hemen altında yükselir)
-                    u = np.where(X <= c, (c - X) / hw, (X - c) / (hw * f_))
-                    for pp in (2.0, 2.5, 3.0):
-                        Y = y0 + (Kt - y0) * np.minimum(u, 1.0) ** pp
-                        if int(np.sum((Y > LX + 0.05 * dt) & (Y < lot + 0.5 * dt))) > k_: continue
-                        if float(Y[-1]) > float(Ht[-1]) + 0.05 * dt: break      # sağ kol son mumun üstünde bitmez
-                        uy_ = float(np.mean(np.abs(MX - Y))) / dt                # yay fiyatın biçimini izlesin (META/KEYS: fiyat dipte uzun kalıyor, p=2 yay sivri V kalıyordu)
-                        p_ = abs(float(Y[-1]) - hedef) / dt + 0.5 * (lot - y0) / dt + 0.2 * abs(dc) + 0.1 * (f_ - 1) + uy_
-                        if ok is None or p_ < ok[0]: ok = (p_, pp, Y, c)
+        # Venu yayı: tepesi direnç seviyesinde, kolları mumların DIŞINDAN geçen tek yumuşak U. Sol kol kenar tepesinin solunda direnci keser,
+        # sağ kol çoğunlukla son mumdan sonra (gelecekte) direnç seviyesine ulaşır. Her yarı için mumları kesmeyen EN DAR genişlik seçilir.
+        m_ = max(0.02 * dt, float(tr(lo + 0.2 * at)) - lot); y0 = lot - m_; ust = lot + 0.85 * dt; tol = 0.02 * dt
+        XX = np.arange(a, n).astype(float); LXX = Lt[a:n]
+        def yarim(c, sol, pp):
+            """Bu yarıda mumları (kenar tepesinden sonra) kesmeyen en dar yarı genişlik ya da None."""
+            m = (XX <= c) if sol else (XX >= c)
+            Xs, Ls = XX[m], LXX[m]
+            if not len(Xs): return None
+            d_ = np.abs(Xs - c)
+            en_k = max(2.0, float(d_.max()) * (1.0 if not sol else 1.0))
+            for hw_ in np.linspace(en_k * 0.6, en_k * 3.0, 49):
+                Y_ = y0 + (Kt - y0) * np.minimum(d_ / hw_, 1.0) ** pp
+                bolge = Y_ < ust
+                if int(np.sum((Y_ > Ls + tol) & bolge)) <= 1: return float(hw_)
+            return None
+        ok = None
+        for dc in np.linspace(-0.15, 0.15, 7):
+            c = b + dc * (n - 1 - a)
+            if not (a < c < n - 1): continue
+            for pp in (2.0, 2.5, 3.0, 3.5):
+                hl = yarim(c, True, pp); hr = yarim(c, False, pp)
+                if hl is None or hr is None: continue
+                hl = max(hl, c - a)                                         # sol kol kenar tepesinde ya da solunda direnci keser
+                hr = max(hr, 0.5 * hl); hl = max(hl, hr / 1.6)              # tek U: iki yarı benzer genişlikte
+                Yn = y0 + (Kt - y0) * min(1.0, (n - 1 - c) / hr) ** pp
+                p_ = hl + hr + 0.5 * abs(hr - hl) + (float(Lt[-1]) - Yn) / dt * (n - 1 - a)   # dar, simetrik, sağ kol son muma yakın
+                if ok is None or p_ < ok[0]: ok = (p_, pp, c, hl, hr)
         if ok is None: continue
-        _, pp, Y, c = ok; ci = int(round(c)) - a
-        if float(Y[-1]) < float(Lt[-1]) - 0.2 * dt: continue          # sağ kol fiyatın çok altında kalıyor (INSM boşluklu sıçrama, WING kenardan dönüş); ci = int(round(c)) - a
-        adim = max(1, len(X) // 60); idx = list(range(0, len(X), adim))
-        if 0 <= ci < len(X) and ci not in idx: idx = sorted(idx + [ci])
-        if idx[-1] != len(X) - 1: idx.append(len(X) - 1)
-        yay = [(int(X[i]), geri(Y[i])) for i in idx]
-        bz = _benzerlik(yay, H, L, log)
+        _, pp, c, hl, hr = ok
+        fy = lambda x: geri(y0 + (Kt - y0) * min(1.0, abs(x - c) / (hl if x <= c else hr)) ** pp)
+        xl = int(np.floor(c - hl)); xr = int(np.ceil(c + hr))
+        if float(tr(fy(n - 1))) < float(Lt[-1]) - 0.40 * dt: continue    # sağ kol fiyatın çok altında (INSM boşluklu sıçrama, WING)
+        if xr - (n - 1) > 1.0 * (n - 1 - a): continue                      # yay geleceğe çok uzuyor
+        adim = max(1, (xr - xl) // 70)
+        xs = sorted(set(list(range(max(0, xl), n, adim)) + [max(0, xl), int(round(c)), n - 1]))
+        yay = [(x, fy(x)) for x in xs if x <= n - 1]
+        if xl < 0: yay[0] = (0, fy(0))
+        pc = min(pp, 2.5)                                                 # şekil sınaması 2,5 üslü yayla (düz tabanlı 3-3,5 yayda yükselen sağ kol "orta tepe" sayılırdı)
+        fc = lambda x: geri(y0 + (Kt - y0) * min(1.0, abs(x - c) / (hl if x <= c else hr)) ** pc)
+        bz = _benzerlik([(x, fc(x)) for x, _ in yay if x >= a], H, L, log)
         if bz['ben'] < 0.6 or bz['v'] > 1.6 or (sik and bz['sap'] > 0.4) or bz['dip'] < 3: continue
         if (b - a) / (der / K) < gen_en or bz['tepe'] > 0.8: continue    # dar ve derin = sivri (VKTX, MTSI; haftalık GD, HEI, TLN, WWD); ortada kenara yakın tepe: W (PG)
+        # Şekil sınaması yukarıdaki dar yayla yapıldı; ÇİZİM Venu gibi geniş: sol kol kenar tepesinin solunda (P 1,8, NTAP 1,4, SHOP 1,2 kat),
+        # sağ kol son mumdan sonra direnci keser. Genişleyen yay yalnız aşağı/dışarı açılır, mumları kesmez.
+        # Sağ taraf kenar seviyesine zaten ulaşıp geri çekildiyse (kulp oluşuyor: FANG, MSFT, PG haftalık) sağ kol o tepede biter, ileri uzamaz;
+        # yoksa yay kulp mumlarının içinden geçerdi.
+        rp = b + int(np.argmax(H[b:n])); kulp = float(H[rp]) >= K - 0.12 * der and rp <= n - 4 and float(np.min(L[rp:n])) < float(H[rp]) - 0.15 * der
+        hl = max(hl, 1.4 * (c - a))
+        hr = max(hr, rp - c) if kulp else max(hr, 1.3 * (n - 1 - c), 0.6 * hl)
+        hl = max(hl, hr / 1.6)
+        # Çizim üssü en çok 2,2 (Venu: yuvarlak tas, köşeli kutu değil). Yuvarlak yay kolları yükseltir; mumları kesmeyene dek iki yarı birlikte genişletilir.
+        pd = min(pp, 2.2); mk = (XX <= rp) if kulp else np.ones(len(XX), bool); kes = True
+        for gk in np.linspace(1.0, 2.0, 21):
+            Yd = y0 + (Kt - y0) * np.minimum(np.abs(XX - c) / np.where(XX <= c, hl * gk, hr * gk), 1.0) ** pd
+            if int(np.sum((Yd > LXX + tol) & (Yd < ust) & mk)) <= 1: kes = False; break
+        if kes: continue                                                  # yuvarlak yay mumları kesmeden çizilemiyor
+        hl, hr, pp = hl * gk, hr * gk, pd
+        if not kulp and c + hr - (n - 1) > 1.0 * (n - 1 - a): hr = max((n - 1 - c) * 1.05, 1.0 * (n - 1 - a) + (n - 1 - c))
+        fy = lambda x: geri(y0 + (Kt - y0) * min(1.0, abs(x - c) / (hl if x <= c else hr)) ** pp)
+        xl = int(np.floor(c - hl)); xr = int(np.ceil(c + hr))
+        adim = max(1, (xr - xl) // 70)
+        xs = sorted(set(list(range(max(0, xl), n, adim)) + [max(0, xl), int(round(c)), n - 1]))
+        yay = [(x, fy(x)) for x in xs if x <= n - 1]
+        if xl < 0: yay[0] = (0, fy(0))
+        ileri = [(x, fy(x)) for x in range(n, xr, adim)] + [(xr, K)] if xr > n - 1 else []
+        if xr <= n - 1: yay = [q for q in yay if q[0] <= xr] + [(xr, K)]
+        a_ = max(0, xl)
         puan = w
-        if en is None or puan > en[0]: en = (puan, a, K, yay)
+        if en is None or puan > en[0]: en = (puan, a_, K, yay, sorted(set(ileri)), xr)
     if en is None: return []
-    _, a, K, yay = en
-    lines = [dict(p1=p1, p2=p2, color=CIZ, width=2.2) for p1, p2 in zip(yay[:-1], yay[1:])]
-    lines.append(dict(p1=(int(a), K), p2=(int(n - 1), K), color=CIZ, width=1.4, dashed=True))   # kırılım seviyesi (kenar): henüz geçilmedi
+    _, a, K, yay, ileri, xr = en
+    gecmis = yay[:]; gelecek = ([yay[-1]] + ileri) if ileri else []
+    lines = [dict(p1=p1, p2=p2, color=CIZ, width=2.2) for p1, p2 in zip(gecmis[:-1], gecmis[1:])]
+    lines += [dict(p1=p1, p2=p2, color=CIZ, width=2.2, dashed=True) for p1, p2 in zip(gelecek[:-1], gelecek[1:])]   # son mumdan sonrası: kesik (henüz olmadı)
+    uc = max(int(xr), n - 1)
+    lines.append(dict(p1=(int(a), K), p2=(uc, K), color=CIZ, width=1.4))   # direnç: tek düz çizgi, sol kenardan yayın sağ ucuna
+    dolgu = dict(pts=[(int(x), float(y)) for x, y in (gecmis + gelecek[1:])], ust=float(K))   # yay ile direnç arası açık renk dolgu (Venu); app.js tsCiz çizer
     return [dict(tur='fincan', ad='Fincan (yuvarlak dip)', yon=1, durum='oluşuyor', gun=int(n - 1), seviye=float(K), bas=int(a),
-                 cizim=dict(lines=lines, markers=[], kutular=[]))]
+                 cizim=dict(lines=lines, markers=[], kutular=[], dolgu=dolgu))]
 
 
 def dar_bant(A, en_az=6, en_cok=25, yuk=0.20, yakin=0.90):
@@ -1539,6 +1586,8 @@ def tarihle(R, df, fmt=lambda i: i.strftime('%Y-%m-%d'), haftalik=False, aylik=F
             z['cizim'] = dict(lines=[dict(l, p1=(d(l['p1'][0]), round(float(l['p1'][1]), 4)), p2=(d(l['p2'][0]), round(float(l['p2'][1]), 4))) for l in c['lines']],
                               markers=[dict({k: v for k, v in m.items() if k != 'i'}, time=d(m['i'])) for m in c['markers']],
                               kutular=[dict(k, i1=d(k['i1']), i2=d(k['i2'])) for k in c['kutular']])
+            if c.get('dolgu'):                                   # fincan yayı dolgusu (30 Ara, Venu): noktalar + üst sınır (direnç)
+                z['cizim']['dolgu'] = dict(c['dolgu'], pts=[(d(x), round(float(y), 4)) for x, y in c['dolgu']['pts']])
         out.append(z)
     return out
 
@@ -1646,7 +1695,7 @@ def tara_h(df):
     df = df.dropna(subset=['Close'])
     if len(df) < 120: return []
     A = diziler_h(df); R = []
-    for f in (lambda: ortalama_h(A), lambda: ts_fincan(A, W=260, en_az=12, oran=0, N=3, fiyat=0.7, bos_en=0.18, sik=False) or fincan_h(df, A) or u_fincan(A, W=260, en_az=12) or zirve_fincani(A, W=260) or fincan_olusuyor(A, W=260, en_az=20, sik=False, gen_en=55), lambda: kama_ciz(A), lambda: cift(A, N=3, en_az=4, en_cok=60, geri=260, onu=30), lambda: rsi_uyumsuzluk(A), lambda: evre_h(A), lambda: macd_uyumsuzluk(A),
+    for f in (lambda: ortalama_h(A), lambda: ts_fincan(A, W=260, en_az=12, oran=0, N=3, fiyat=0.7, bos_en=0.18, sik=False) or fincan_h(df, A) or u_fincan(A, W=260, en_az=12) or zirve_fincani(A, W=260) or fincan_olusuyor(A, W=260, en_az=20, sik=False, gen_en=35), lambda: kama_ciz(A), lambda: cift(A, N=3, en_az=4, en_cok=60, geri=260, onu=30), lambda: rsi_uyumsuzluk(A), lambda: evre_h(A), lambda: macd_uyumsuzluk(A),
               lambda: yukselen_trend(A), lambda: avwap_dip(A), lambda: yatay_kutu(A, 52, 0.35, 400)):
         try: R += f()
         except Exception: pass
@@ -1670,7 +1719,7 @@ def tara_a(df):
     df = df.dropna(subset=['Close'])
     if len(df) < 60: return []
     A = diziler_h(df); R = []
-    for f in (lambda: ts_fincan(A, W=300, en_az=8, en_cok=0.85, log=True, oran=0, N=2, son_k=12, fiyat=0.7, bos_en=0.18, sik=False) or fincan_h(df, A, 'mo') or u_fincan(A, W=200, en_az=8) or zirve_fincani(A), lambda: kama_ciz(A), lambda: cift(A, N=2, en_az=3, en_cok=48, geri=200, onu=24)):
+    for f in (lambda: ts_fincan(A, W=300, en_az=8, en_cok=0.85, log=True, oran=0, N=2, son_k=12, fiyat=0.7, bos_en=0.18, sik=False) or fincan_h(df, A, 'mo') or u_fincan(A, W=200, en_az=8) or zirve_fincani(A) or fincan_olusuyor(A, W=300, en_az=16, der_cok=0.85, log=True, sik=False, gen_en=40), lambda: kama_ciz(A), lambda: cift(A, N=2, en_az=3, en_cok=48, geri=200, onu=24)):
         try: R += f()
         except Exception: pass
     if not any(r['tur'] in ('kama', 'ucgen') for r in R):
