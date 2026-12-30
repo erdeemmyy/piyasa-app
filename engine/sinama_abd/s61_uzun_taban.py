@@ -1,0 +1,192 @@
+"""Motor-ABD sınaması 61 (erdem 30 Ara "bu tarz oluşumlar uzun vade trade olarak verilebilir"; ön kayıt ONKAYIT_s61.md):
+haftalık ve aylık mumda uzun taban / fincan kırılımı, kırılınca al (ertesi seans açılışı), elde tutma 3/6/12 ay; çıkış: süre sonu, tabanın altı, uzun ortalamanın altı.
+Kıyas: aynı giriş/çıkış günlerinde SPY ve aynı günün o günkü üyelerinden rastgele 5 hisse (aynı çıkış kuralıyla). Evren: U2 o günkü S&P 500 (batanlar dahil), U0 canlı havuz.
+Maliyet gidiş-dönüş %0,4 (2×). Portföy: sinyal başına özsermayenin %10'u, en çok 10 pozisyon, Decimal nakit, günlük değerleme. Yalnız ölçüm."""
+import os, sys, json, time, concurrent.futures as cf, warnings; warnings.filterwarnings('ignore')
+from decimal import Decimal as Dm, ROUND_HALF_EVEN
+import numpy as np, pandas as pd
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
+MAL = 0.004
+UFUK = {'3a': 63, '6a': 126, '12a': 252}
+CIKIS = ('sure', 'taban_alti', 'ortalama_alti')
+# aralık → (taban uzunluğu, zirve en az kaç mum önce, derinlik alt-üst, son bölge mum sayısı, uzun ortalama mum sayısı)
+AYAR = {'haftalik': (52, 26, 0.15, 0.50, 13, 40), 'aylik': (24, 12, 0.20, 0.60, 3, 10)}
+FAZ = {'haftalik': ('W-MON', 'W-WED', 'W-FRI'), 'aylik': (0, 10, 20)}
+NRAST = 5; RNG = np.random.default_rng(61)
+
+
+def mumlar(d, aralik, faz):
+    """Günlük → haftalık/aylık mum; mumun son işlem günü indeks (kapanışta bilinir)."""
+    if aralik == 'haftalik':
+        g = d.index.to_series().dt.to_period(faz.replace('W-', 'W-'))   # W-MON: Salı-Pazartesi haftası
+    else:
+        g = (d.index - pd.Timedelta(days=faz)).to_period('M')
+    a = d.groupby(np.asarray(g)).agg(Open=('Open', 'first'), High=('High', 'max'), Low=('Low', 'min'), Close=('Close', 'last'))
+    son = d.index.to_series().groupby(np.asarray(g)).max()
+    a.index = son.reindex(a.index).values
+    return a.iloc[:-1] if len(a) and a.index[-1] == d.index[-1] and aralik == 'aylik' and False else a
+
+
+def olaylar(B, aralik):
+    """B: mumlar. Döner: [(j, tür, taban_alti)]; tür 'taban' ya da 'fincan' (fincan ⊂ taban)."""
+    N, zmin, dl, du, son_n, _ = AYAR[aralik]; H, L, C = B.High.to_numpy(), B.Low.to_numpy(), B.Close.to_numpy(); out = []
+    for j in range(N + 1, len(B)):
+        w = H[j - N:j]; k = int(np.argmax(w)); zirve = w[k]
+        if C[j] <= zirve or C[j - 1] > zirve or N - k < zmin: continue          # ilk kapanış zirve üstü; zirve en az zmin mum önce
+        dip_i = j - N + k + int(np.argmin(L[j - N + k:j])); dip = L[dip_i]; der = 1 - dip / zirve
+        if not (dl <= der <= du): continue
+        tab = float(L[j - son_n:j].min())
+        uz = j - (j - N + k); sol = dip_i - (j - N + k); sag = j - dip_i
+        fincan = sol >= uz / 3 and sag >= uz / 3 and tab > dip + 0.5 * (zirve - dip)   # U biçimi: dip ortada, kulp üst yarıda
+        out.append((j, 'fincan' if fincan else 'taban', tab))
+    return out
+
+
+def cikis(d, gi, ufuk, tur, tab, sma):
+    """d günlük; gi giriş günü indeksi (açılışta). Döner (çıkış indeksi, çıkış fiyatı)."""
+    son = min(gi + ufuk, len(d) - 1); C = d.Close.to_numpy(); O = d.Open.to_numpy()
+    if tur != 'sure':
+        for i in range(gi, son):
+            if (tur == 'taban_alti' and C[i] < tab) or (tur == 'ortalama_alti' and sma is not None and i in sma and C[i] < sma[i]):
+                return i + 1, O[i + 1] if i + 1 < len(d) else C[i]
+    return son, C[son]
+
+
+def bir(args):
+    """Bir hisse, bir aralık, bir faz: olaylar ve getiriler."""
+    t, d, aralik, faz = args; out = []
+    try:
+        d = d[['Open', 'High', 'Low', 'Close']].dropna()
+        if len(d) < 400: return out
+        B = mumlar(d, aralik, faz); _, _, _, _, _, sn = AYAR[aralik]
+        sma_b = B.Close.rolling(sn).mean()
+        # uzun ortalama: mum kapanışında bilinen değer, günlere ileri taşınır (o mumun son gününden itibaren)
+        sma_g = sma_b.reindex(d.index, method='ffill')
+        sma = {i: v for i, v in enumerate(sma_g.to_numpy()) if v == v}
+        Ci = {g: i for i, g in enumerate(d.index)}
+        for j, tur, tab in olaylar(B, aralik):
+            gs = Ci.get(B.index[j]);
+            if gs is None or gs + 1 >= len(d): continue
+            gi = gs + 1; e = d.Open.iloc[gi]
+            r = {}
+            for uk, uf in UFUK.items():
+                for ck in CIKIS:
+                    ci, cf_ = cikis(d, gi, uf, ck, tab, sma); r[f'{uk}_{ck}'] = (float(cf_ / e - 1 - MAL), str(d.index[ci].date()))
+            out.append(dict(t=t, gun=d.index[gs], giris=d.index[gi], tur=tur, tab=tab, e=float(e), r=r))
+    except Exception as ex:
+        print('hata', t, type(ex).__name__, ex, flush=True)
+    return out
+
+
+def rast(args):
+    """Rastgele kıyas: hisse t, giriş günleri listesi → aynı kurallarla getiriler (taban altı: son 13 hafta/3 ay dibi)."""
+    t, d, gunler, aralik = args; out = []
+    try:
+        d = d[['Open', 'High', 'Low', 'Close']].dropna(); Ci = {g: i for i, g in enumerate(d.index)}
+        _, _, _, _, son_n, sn = AYAR[aralik]; gun_n = son_n * (5 if aralik == 'haftalik' else 21)
+        sma_g = d.Close.rolling(sn * (5 if aralik == 'haftalik' else 21)).mean(); sma = {i: v for i, v in enumerate(sma_g.to_numpy()) if v == v}
+        for key, g in gunler:
+            gi = Ci.get(g)
+            if gi is None or gi < gun_n or gi + 1 >= len(d): continue
+            tab = float(d.Low.iloc[gi - gun_n:gi].min()); e = d.Open.iloc[gi]; r = {}
+            for uk, uf in UFUK.items():
+                for ck in CIKIS:
+                    ci, cf_ = cikis(d, gi, uf, ck, tab, sma); r[f'{uk}_{ck}'] = float(cf_ / e - 1 - MAL)
+            out.append((key, r))
+    except Exception as ex:
+        print('hata r', t, type(ex).__name__, flush=True)
+    return out
+
+
+def portfoy(E, kol, kapan, gunler):
+    """Sinyal başına %10, en çok 10 pozisyon; Decimal nakit (ROUND_HALF_EVEN, kuruş); günlük değerleme. Döner (yıllık %, en büyük düşüş %)."""
+    E = E.sort_values('giris'); nakit = Dm('100000'); acik = []; nav = []; q2 = Dm('0.01'); mal = Dm(str(MAL / 2))
+    ev = {}
+    for k in E.itertuples(): ev.setdefault(k.giris, []).append(k)
+    for g in gunler:
+        for p in [p for p in acik if p['cik'] <= g]:
+            px = Dm(repr(p['cf'])); nakit += (p['q'] * px * (1 - mal)).quantize(q2, ROUND_HALF_EVEN); acik.remove(p)
+        deg = sum((p['q'] * Dm(repr(float(kapan[p['t']].get(g, p['son'])))) for p in acik), Dm(0))
+        for p in acik:
+            v = kapan[p['t']].get(g)
+            if v is not None and v == v: p['son'] = float(v)
+        oz = nakit + deg
+        for k in ev.get(g, []):
+            if len(acik) >= 10: break
+            tut = (oz * Dm('0.10')).quantize(q2, ROUND_HALF_EVEN)
+            if tut > nakit or tut <= 0: continue
+            e = Dm(repr(k.e)); q = tut / (e * (1 + mal)); nakit -= tut
+            rr, ct = getattr(k, 'r')[kol]
+            acik.append(dict(t=k.t, q=q, cik=pd.Timestamp(ct), cf=float(k.e * (1 + rr + MAL)), son=k.e))
+        nav.append(float(oz))
+    s = pd.Series(nav, index=gunler); s = s[s.index >= E.giris.min()] if len(E) else s
+    if len(s) < 300: return None, None
+    yil = (s.iloc[-1] / s.iloc[0]) ** (252 / len(s)) - 1
+    return round(100 * yil, 1), round(100 * float((s / s.cummax() - 1).min()), 1)
+
+
+def main():
+    import sp500_yarim as SY
+    from sp500_vix import uye_maskesi
+    from tarihsel_sinama import veri
+    t0 = time.time(); D0 = veri(); spy = D0['SPY']; gunler = spy.index
+    DU = pd.read_csv(os.path.join(HERE, 'sp500_fiyat_durum.csv.gz'), parse_dates=['bas', 'bit'])
+    T2 = sorted(DU[DU.fiyatli].t.unique()); D2 = SY.indir([t for t in T2 if t not in D0]); D = {**D2, **D0}
+    T2 = [t for t in T2 if t in D]; T0 = [t for t in D0 if t != 'SPY']
+    kapan = {t: D[t].Close.to_dict() for t in set(T0) | set(T2)}; spc = spy.Close
+    out = dict(tarih=str(pd.Timestamp.today().date()), aciklama=__doc__.split('\n')[0], sonuc={})
+    for u, T in (('U2', T2), ('U0', T0)):
+        for aralik in ('haftalik', 'aylik'):
+            for fz in FAZ[aralik]:
+                with cf.ProcessPoolExecutor() as ex:
+                    E = pd.DataFrame([r for L_ in ex.map(bir, [(t, D[t], aralik, fz) for t in T], chunksize=4) for r in L_])
+                if not len(E): continue
+                E['gun'] = pd.to_datetime(E.gun); E['giris'] = pd.to_datetime(E.giris)
+                if u == 'U2': E = E[uye_maskesi(E, DU)].reset_index(drop=True)
+                E = E[E.gun >= SY.BAS].reset_index(drop=True); E['key'] = np.arange(len(E))
+                # rastgele: aynı gün o günkü üyelerden 5 hisse
+                uy = DU[DU.fiyatli & DU.t.isin(T)] if u == 'U2' else None
+                isler = {}
+                for k in E.itertuples():
+                    if u == 'U2':
+                        aday = uy[(uy.bas <= k.gun) & ((uy.bit.isna()) | (uy.bit > k.gun))].t.to_numpy()
+                    else:
+                        aday = np.array(T)
+                    for t in RNG.choice(aday, size=min(NRAST, len(aday)), replace=False): isler.setdefault(t, []).append((k.key, k.giris))
+                with cf.ProcessPoolExecutor() as ex:
+                    RR = [x for L_ in ex.map(rast, [(t, D[t], g, aralik) for t, g in isler.items() if t in D], chunksize=4) for x in L_]
+                RD = {}
+                for key, r in RR: RD.setdefault(key, []).append(r)
+                so = {}
+                for tur in ('taban', 'fincan', 'hepsi'):
+                    X = E if tur == 'hepsi' else E[E.tur == tur]
+                    if len(X) < 20: so[tur] = dict(n=int(len(X))); continue
+                    o = dict(n=int(len(X)))
+                    for uk, uf in UFUK.items():
+                        for ck in CIKIS:
+                            kol = f'{uk}_{ck}'; r = X.r.map(lambda z: z[kol][0]).to_numpy()
+                            sp = np.array([float(spc.asof(pd.Timestamp(z[kol][1])) / spc.asof(g) - 1) if spc.asof(g) == spc.asof(g) else np.nan for z, g in zip(X.r, X.giris)])
+                            rnd = np.array([np.mean([q[kol] for q in RD.get(kk, [])]) if RD.get(kk) else np.nan for kk in X.key])
+                            ex_s, ex_r = r - sp, r - rnd
+                            yil = X.giris.dt.year.to_numpy(); yy = pd.Series(ex_r).groupby(yil).mean().dropna()
+                            dek = {f'{10 * (y // 10)}s': round(float(pd.Series(ex_r)[yil // 10 == y // 10].mean()), 4) for y in sorted(set(yil))}
+                            o[kol] = dict(ort=round(float(np.mean(r)), 4), medyan=round(float(np.median(r)), 4), isabet=round(float((r > 0).mean()), 3),
+                                          spy_fark=round(float(np.nanmean(ex_s)), 4), rast_fark=round(float(np.nanmean(ex_r)), 4),
+                                          rast_fark_yil_t=round(float(yy.mean() / (yy.std(ddof=1) / np.sqrt(len(yy)))), 2) if len(yy) > 2 else None,
+                                          on_yil=dek, rast_ort=round(float(np.nanmean(rnd)), 4))
+                    for kol in ('6a_sure', '12a_sure', '12a_ortalama_alti', '12a_taban_alti'):
+                        try: o['portfoy_' + kol] = dict(zip(('yillik', 'dusus'), portfoy(X, kol, kapan, gunler)))
+                        except Exception as ex_: o['portfoy_' + kol] = dict(hata=f'{type(ex_).__name__}: {ex_}')
+                    so[tur] = o
+                    print(u, aralik, fz, tur, 'n', len(X), '| 12a süre', o['12a_sure'], '| 12a ort.altı', o['12a_ortalama_alti']['rast_fark'], o['12a_ortalama_alti']['spy_fark'],
+                          '| 6a süre', o['6a_sure']['rast_fark'], '| pf', o['portfoy_12a_sure'], o['portfoy_12a_ortalama_alti'], flush=True)
+                out['sonuc'][f'{u} {aralik} {fz}'] = so
+                json.dump(out, open(os.path.join(HERE, 'sonuc_s61_uzun_taban.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
+    # SPY al-tut portföy karşılaştırması (aynı dönem)
+    s = spc[spc.index >= SY.BAS]; out['spy_al_tut'] = dict(yillik=round(100 * ((s.iloc[-1] / s.iloc[0]) ** (252 / len(s)) - 1), 1), dusus=round(100 * float((s / s.cummax() - 1).min()), 1))
+    json.dump(out, open(os.path.join(HERE, 'sonuc_s61_uzun_taban.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
+    print('SPY', out['spy_al_tut'], 'süre sn', round(time.time() - t0), flush=True)
+
+
+if __name__ == '__main__':
+    main()
