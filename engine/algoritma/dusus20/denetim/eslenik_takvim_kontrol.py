@@ -16,25 +16,17 @@ sys.path.insert(0, BURA)
 from ilk_alarm_kural import kural_agirlik
 import hesap500 as H5
 
-with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-    T = runpy.run_path(os.path.join(BURA, "donem_fon_kontrol.py"), run_name="donem")
-    Rv = runpy.run_path(os.path.join(BURA, "rv_sabit_kontrol.py"), run_name="rv_sabit")
-BT, gun, d, donem_defter2 = T["BT"], T["gun"], T["d"], T["defter2"]
-defter = Rv["defter"]; G = defter.__globals__; G["SABIT"], G["ORAN"] = D("1.50"), D("0.001")
-
-# kuruş örneği (üçüncü taraf): nakit 256,75 $, fiyat 254,995 $, 1 adet
-u = H5.alim_sinirla(D("256.75"), D("1"), D("254.995"), True, D("1.50"), D("0.001"))
-br = H5.kr(u * D("254.995"), True); uc = H5.kr(D("1.50") + D("0.001") * br, True)
-print(f"kuruş örneği: 1 adet → brüt {H5.kr(D('254.995'), True)} + ücret {H5.kr(D('1.50') + D('0.001') * H5.kr(D('254.995'), True), True)} = 256,76 > 256,75; "
-      f"alim_sinirla → {u} adet, brüt {br} + ücret {uc} = {br + uc} ≤ 256,75; kalan nakit {D('256.75') - br - uc}")
-
-
 TOL = 1e-9    # DD (yüzde puanı) eşitlik toleransı: float yuvarlaması (ör. −1,11e-16) "daha derin" sayılmaz (risk21p dersi)
 
 
 def dd_derin_degil(a, b, tol=TOL):
     """a (kural DD) b'den (al-tut DD) derin değil mi; ikisi de ≤ 0, tolerans içinde eşit = derin değil."""
     return a >= b - tol
+
+
+def dd_satiri(ob_dd, al_dd):
+    """L85'teki DD karşılaştırması: (toleranslı derin değil, toleranssız float, fark)."""
+    return dd_derin_degil(ob_dd, al_dd), ob_dd >= al_dd, ob_dd - al_dd
 
 
 def olc(p, w):
@@ -68,28 +60,43 @@ def onlarinki(n2, boy, acik, rng):
     return alt
 
 
-for lo, hi in (("2016", "2019"), ("2021", "2025")):
-    Zp = gun[(gun >= pd.Timestamp(lo)) & (gun <= pd.Timestamp(hi + "-12-31"))]; R = []; esit = 0; esit_n = 0
-    for j in range(20):
-        idx = Zp[j:]; n = len(idx) - 2; p = d["IWM"].loc[idx].to_numpy()
-        h = kural_agirlik(BT.loc[idx].to_numpy()[:n])[0] == 0.5; boy = [e - a for a, e in donemler(h)]
-        al, ob = olc(p, np.ones(n)), olc(p, 1 - 0.5 * h)
-        assert np.array_equal(ob[3], donem_defter2(p[1:], 1 - 0.5 * h)[0])
-        rg = np.random.default_rng([20261230, int(lo), j]); A = np.array([olc(p, 1 - 0.5 * kendi(n, boy, h[0], rg))[:3] for _ in range(999)])
-        rb = np.random.default_rng([62, int(lo), j]); Bn = []
-        for _ in range(999):
-            hb = onlarinki(n + 2, boy, h[0], rb)[:n]; assert [e - a for a, e in donemler(hb)] == boy
-            Bn.append(olc(p, 1 - 0.5 * hb)[:3])
-        Bn = np.array(Bn)
-        sA = [(A[:, k] < ob[k]).mean() * 100 for k in (0, 2)]; sB = [(Bn[:, k] < ob[k]).mean() * 100 for k in (0, 2)]
-        R.append([*sA, *sB, dd_derin_degil(ob[1], al[1]), np.median(A[:, 0]), np.median(Bn[:, 0]), ob[0], al[0], ob[1] >= al[1], ob[1] - al[1]])
-    R = np.array(R, dtype=float)
-    gA = ((R[:, 0] > 95) & (R[:, 1] > 95) & (R[:, 4] > 0)).sum(); gB = ((R[:, 2] > 95) & (R[:, 3] > 95) & (R[:, 4] > 0)).sum()
-    print(f"\n#### {lo}-{hi} IWM, 20 başlangıç × 999 takvim; medyan son al-tut {np.median(R[:, 8]):.3f}, temiz RV {np.median(R[:, 7]):.3f}, "
-          f"rastgele (kendi) {np.median(R[:, 5]):.3f}, rastgele (üçüncü taraf takvimleri) {np.median(R[:, 6]):.3f}")
-    print(f"   kendi takvimlerimiz: son yüzdeliği min/medyan/maks {R[:, 0].min():.3f}/{np.median(R[:, 0]):.3f}/{R[:, 0].max():.3f}, "
-          f"Sharpe0 {R[:, 1].min():.3f}/{np.median(R[:, 1]):.3f}/{R[:, 1].max():.3f}; geçen {gA}/20")
-    print(f"   üçüncü taraf takvimleri, bizim defter: son {R[:, 2].min():.3f}/{np.median(R[:, 2]):.3f}/{R[:, 2].max():.3f}, "
-          f"Sharpe0 {R[:, 3].min():.3f}/{np.median(R[:, 3]):.3f}/{R[:, 3].max():.3f}; geçen {gB}/20")
-    print(f"   DD al-tuttan derin değil (tolerans {TOL:g}) {int(R[:, 4].sum())}/20; toleranssız float {int(R[:, 9].sum())}/20; "
-          f"eşit sayılan farklar: " + ", ".join(f"j={j} {R[j, 10]:+.2e}" for j in range(20) if R[j, 4] and not R[j, 9]))
+if __name__ == "__main__":
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        T = runpy.run_path(os.path.join(BURA, "donem_fon_kontrol.py"), run_name="donem")
+        Rv = runpy.run_path(os.path.join(BURA, "rv_sabit_kontrol.py"), run_name="rv_sabit")
+    BT, gun, d, donem_defter2 = T["BT"], T["gun"], T["d"], T["defter2"]
+    defter = Rv["defter"]; G = defter.__globals__; G["SABIT"], G["ORAN"] = D("1.50"), D("0.001")
+
+    # kuruş örneği (üçüncü taraf): nakit 256,75 $, fiyat 254,995 $, 1 adet
+    u = H5.alim_sinirla(D("256.75"), D("1"), D("254.995"), True, D("1.50"), D("0.001"))
+    br = H5.kr(u * D("254.995"), True); uc = H5.kr(D("1.50") + D("0.001") * br, True)
+    print(f"kuruş örneği: 1 adet → brüt {H5.kr(D('254.995'), True)} + ücret {H5.kr(D('1.50') + D('0.001') * H5.kr(D('254.995'), True), True)} = 256,76 > 256,75; "
+          f"alim_sinirla → {u} adet, brüt {br} + ücret {uc} = {br + uc} ≤ 256,75; kalan nakit {D('256.75') - br - uc}")
+
+
+    for lo, hi in (("2016", "2019"), ("2021", "2025")):
+        Zp = gun[(gun >= pd.Timestamp(lo)) & (gun <= pd.Timestamp(hi + "-12-31"))]; R = []; esit = 0; esit_n = 0
+        for j in range(20):
+            idx = Zp[j:]; n = len(idx) - 2; p = d["IWM"].loc[idx].to_numpy()
+            h = kural_agirlik(BT.loc[idx].to_numpy()[:n])[0] == 0.5; boy = [e - a for a, e in donemler(h)]
+            al, ob = olc(p, np.ones(n)), olc(p, 1 - 0.5 * h)
+            assert np.array_equal(ob[3], donem_defter2(p[1:], 1 - 0.5 * h)[0])
+            rg = np.random.default_rng([20261230, int(lo), j]); A = np.array([olc(p, 1 - 0.5 * kendi(n, boy, h[0], rg))[:3] for _ in range(999)])
+            rb = np.random.default_rng([62, int(lo), j]); Bn = []
+            for _ in range(999):
+                hb = onlarinki(n + 2, boy, h[0], rb)[:n]; assert [e - a for a, e in donemler(hb)] == boy
+                Bn.append(olc(p, 1 - 0.5 * hb)[:3])
+            Bn = np.array(Bn)
+            sA = [(A[:, k] < ob[k]).mean() * 100 for k in (0, 2)]; sB = [(Bn[:, k] < ob[k]).mean() * 100 for k in (0, 2)]
+            dt, df, fk = dd_satiri(ob[1], al[1])
+            R.append([*sA, *sB, dt, np.median(A[:, 0]), np.median(Bn[:, 0]), ob[0], al[0], df, fk])
+        R = np.array(R, dtype=float)
+        gA = ((R[:, 0] > 95) & (R[:, 1] > 95) & (R[:, 4] > 0)).sum(); gB = ((R[:, 2] > 95) & (R[:, 3] > 95) & (R[:, 4] > 0)).sum()
+        print(f"\n#### {lo}-{hi} IWM, 20 başlangıç × 999 takvim; medyan son al-tut {np.median(R[:, 8]):.3f}, temiz RV {np.median(R[:, 7]):.3f}, "
+              f"rastgele (kendi) {np.median(R[:, 5]):.3f}, rastgele (üçüncü taraf takvimleri) {np.median(R[:, 6]):.3f}")
+        print(f"   kendi takvimlerimiz: son yüzdeliği min/medyan/maks {R[:, 0].min():.3f}/{np.median(R[:, 0]):.3f}/{R[:, 0].max():.3f}, "
+              f"Sharpe0 {R[:, 1].min():.3f}/{np.median(R[:, 1]):.3f}/{R[:, 1].max():.3f}; geçen {gA}/20")
+        print(f"   üçüncü taraf takvimleri, bizim defter: son {R[:, 2].min():.3f}/{np.median(R[:, 2]):.3f}/{R[:, 2].max():.3f}, "
+              f"Sharpe0 {R[:, 3].min():.3f}/{np.median(R[:, 3]):.3f}/{R[:, 3].max():.3f}; geçen {gB}/20")
+        print(f"   DD al-tuttan derin değil (tolerans {TOL:g}) {int(R[:, 4].sum())}/20; toleranssız float {int(R[:, 9].sum())}/20; "
+              f"eşit sayılan farklar: " + ", ".join(f"j={j} {R[j, 10]:+.2e}" for j in range(20) if R[j, 4] and not R[j, 9]))
