@@ -1,7 +1,6 @@
 """Sınama 59 tanı (Genel Müdür 30 Ara): vektörel #33 kopyası ile birebir fonksiyon (saglam_olusum) arasındaki aday farkının nedeni.
 Her hissede TÜM faz-0 günlerinde iki yön denetlenir; fark nedenleri sayılır. Çıktı: sonuc_s59_tani.json."""
 import os, sys, json, concurrent.futures as cf, math
-import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
 import s59_daralan_taban as S
 
