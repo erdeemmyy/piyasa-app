@@ -14,6 +14,12 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 276 · İlk AL Günü (30 Ara 2026, erdem onayı "32 yi ekle ama uygulamaya", "Yayınla o zaman")
+- İşlemler AL listesi ilk AL gününe göre (issue #32, Tasarım efb6b896): her vadede "Bugünün AL'ları" yalnız o pazarın son seansında ilk kez AL olanlar (seans tarihi yazılı); önceki günlerin açık AL'ları "İzleme"de gün gün, en yeni üstte, açılır/kapanır.
+- Her satırda ilk AL günü, AL fiyatı → son fiyat, "AL'dan beri %" (kişisel hesap kârı değil), fiyat zamanı; AL fiyatının altındaysa uyarı; sektör satırda etiket.
+- Kapanan kayıtların tekil satırları ("Listeden çıkanlar") kalktı; yalnız ilk AL günü ve vade bazında toplu sonuç: 1. ya da 2. hedefe ulaşan isabet, H2 sayısı ayrı; sonucu bilinmeyen sayılmaz. Bugün kapanan bir gün SAT satırıyla görünür.
+- Sinyal, portföy, çıkış kuralları değişmedi. Yalnız arayüz.
+
 ## 275 · Agresif 54 (27 Ara 2026, erdem onayı "Ekle ekle")
 - Agresif portföy 48 → 54 hisse: geniş taramadan HNGE ve HTFL %2, CBLL, ALMR, LIFE, PTRN %1 (elle seçildi, sınanmadı). Birer puan inen: XENE NAMS HALO DCTH BLLN STRL POWL VST. Tema–Agresif benzerlik notu 0,90 (Agresif portföy kolu 8d65754 + 9813199). Fiyat hatası düzeltmesi (066ac56) onay bekliyor, dahil değil. Liste sonraki analizle görünür.
 
