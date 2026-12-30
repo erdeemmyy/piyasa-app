@@ -628,3 +628,26 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 .row[data-tr]>.mid{flex:0 0 auto;min-width:0}
 .row[data-tr]>.tk{flex:1 1 0;min-width:0;max-width:none}
 .row[data-tr]>.tk>span{display:inline-block;max-width:100%;vertical-align:middle;margin:2px 5px 0 0}.row[data-tr]>.tk>b{margin-right:5px}   /* etiketler arasında satır kırılabilsin: bitişik inline span'lar tek parça kalıp fiyatın/rozetin üstüne taşıyordu */
+
+/* #32 Açık AL kartları. Rozet, getiri ve fiyat aynı alanı paylaşmaz. */
+.alCompact>.alby{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;flex:1 1 100%;min-width:0;padding:0;margin:0;overflow-wrap:anywhere;font-size:12px}
+.alCompact .alHead,.alCompact .alLine{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;justify-content:space-between}
+.alCompact .alHead{justify-content:flex-start}
+.alCompact .alHead strong{font-size:17px;color:var(--txt)}
+.alCompact .rz{max-width:100%;white-space:normal}
+.alCompact .alGain{margin-left:auto;font-weight:600}
+.alCompact .alGain>span:first-child{font-size:16px}
+.alCompact .alLine b,.alCompact .alLevels b{font-size:14px;font-weight:600}
+.alCompact .alLevels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-block:1px solid var(--line);padding:6px 0}
+.alCompact .alLevels b{display:block}
+.alCompact .alLevels span:nth-child(2){text-align:center}
+.alCompact .alLevels span:last-child{text-align:right}
+.alCompact .alSR{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.alDates{min-width:0;max-width:100%}
+.alDates>[role=tablist]{display:flex;gap:6px;overflow-x:auto;padding:4px 1px 8px;scrollbar-width:thin}
+.alDates [role=tab]{flex:none;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--mute);font:600 13px var(--ui);white-space:nowrap;cursor:pointer}
+.alDates [role=tab] span{font-size:12px;margin-left:4px;font-variant-numeric:tabular-nums}
+.alDates [role=tab][aria-selected=true]{color:var(--txt);background:var(--card2);border-color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+.alDates [role=tab]:focus-visible{outline:2px solid var(--b);outline-offset:-3px}
+.alDates>[role=tabpanel][hidden]{display:none}
