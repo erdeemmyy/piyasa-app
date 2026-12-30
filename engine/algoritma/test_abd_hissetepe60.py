@@ -18,3 +18,9 @@ def test_es_sinyalsiz_en_yakin():
     assert E[0, 0] == 2.0 and E[4, 0] == 2.0            # satır 1 ve 3; sinyalli satırlar birbirine eş olmaz
     assert np.isnan(E[9, 0]) and np.isnan(E[1, 0])       # vol'ü bilinmeyen sinyal ve sinyalsiz satır
     Y2 = Y.copy(); Y2[1] = np.nan; E2, _ = H.es_ortalama(gun, s, vol, Y2, k=2); assert np.isnan(E2[0, 0])   # eksik sonuçlu eş yerine başkası SEÇİLMEZ
+
+
+def test_iki_yanli_ara_deger():
+    gun = np.zeros(4, int); s = np.array([1, 0, 0, 0], bool); vol = np.array([1.0, 0.98, 1.02, 3.0]); Y = np.c_[[9., 2., 4., 50.], vol]
+    E = H.iki_yanli(gun, s, vol, Y); assert np.allclose(E[0], [3.0, 1.0]) and np.isnan(E[1:]).all()
+    assert np.isnan(H.iki_yanli(gun, s, np.array([1.0, 0.90, 1.02, 3.0]), Y)).all()      # alttaki eş %5'ten uzak → eşlenmez

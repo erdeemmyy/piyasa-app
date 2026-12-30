@@ -6,6 +6,7 @@ ve uyarı, hissenin zaten bilinen oynaklığının ötesinde bir şey söylüyor
   python algoritma/abd_hissetepe60.py --egit     (2000-2026 yıllık ileri yürüyüş → /tmp/hd/oos_tepe.pkl, ~7 dk; arka planda)
   python algoritma/abd_hissetepe60.py --denetim  (yalnız sinyal sayısı ve canlı modelle skor dağılımı; SONUÇ yazmaz)
   python algoritma/abd_hissetepe60.py            (tam çalışma)
+  python algoritma/abd_hissetepe60.py --ek       (SONUÇTAN SONRA eklenen tanı, ölçüt değil: eşlerin oynaklığı sinyalliden %5 düşük kaldığı için iki yanlı eşleme)
 
 ÖN KAYIT (hiçbir isabet, getiri ya da hareket sonucu hesaplanmadan yazıldı)
 - Model: canlı hisse_tepe modelinin aynısı (özellikler, zigzag %20 / ±10 gün / %6 tepe etiketi, gbm, leaf 300, negatiflerin %30'u; 365 hisse, 1990+). Canlı modelin örnek-dışı skoru
@@ -133,5 +134,27 @@ def main():
     J = pd.concat({f"{k}_{'ev' if kn == 'evren' else 'es'}": TB["ana", k, kn, "2001-26"].fark for k in OLCU[:4] for kn in ("evren", "oynaklık eşi")}, axis=1); J.to_csv(os.path.join(SON, "abd_hissetepe60_yariyil.csv"), float_format="%.2f"); print(J.round(1).to_string())
 
 
+def iki_yanli(gun, s, vol, Y, tol=0.05):
+    """Sinyalli satırın oynaklığının bir altındaki ve bir üstündeki sinyalsiz hisse (ikisi de ±tol içinde) arasında doğrusal ara değer → eşin oynaklığı sinyallininkine EŞİT."""
+    E = np.full(Y.shape, np.nan); b = np.r_[0, np.flatnonzero(np.diff(gun)) + 1, len(gun)]
+    for i in range(len(b) - 1):
+        r = np.arange(b[i], b[i + 1]); ok = np.isfinite(vol[r]); S = r[s[r] & ok]; C = r[~s[r] & ok]
+        if len(S) == 0 or len(C) < 2: continue
+        C = C[np.argsort(vol[C], kind="stable")]; u = np.searchsorted(vol[C], vol[S], side="right"); z = (u > 0) & (u < len(C)); S, u = S[z], u[z]; A, B = C[u - 1], C[u]
+        z = (vol[A] >= vol[S] * (1 - tol)) & (vol[B] <= vol[S] * (1 + tol)); S, A, B = S[z], A[z], B[z]; w = np.where(vol[B] > vol[A], (vol[S] - vol[A]) / np.where(vol[B] > vol[A], vol[B] - vol[A], 1), 0.5)[:, None]; E[S] = (1 - w) * Y[A] + w * Y[B]
+    return E
+
+
+def ekler():
+    H, F = yukle(); k = ["hareket", "getiri", "yukari", "asagi", "vol60"]
+    for ad, D in (("hisse", H), ("fon", F)):
+        Y = D[k].to_numpy(float); E = iki_yanli(D.gun.values, D.s.values, D.vol60.to_numpy(float), Y); a = D.s.values & (D.tarih.values >= np.datetime64("2001-01-01")) & np.isfinite(Y).all(axis=1)
+        z = a & np.isfinite(E).all(axis=1); print(f"{ad}: iki yanlı eşlenen %{100 * z.sum() / a.sum():.0f} ({z.sum()} / {a.sum()})")
+        x = pd.DataFrame(Y[z] - E[z], columns=k); x["yy"] = D.yy.values[z]; g = x.groupby("yy").agg(["mean", "size"]); g = g[g["hareket"]["size"] >= MIN]
+        for d, (t0, t1) in DONEM.items():
+            q = g[(g.index >= t0[:4]) & (g.index < t1[:4])]
+            for o in k: v = q[o]["mean"].values; lo, hi = aralik(v); print(f"   {d} {o:8s} fark {v.mean():+.2f} [{lo:+.2f}, {hi:+.2f}] artı {int((v > 0).sum())}/{len(v)} p(büyük) {H6.isaret(v):.4f} p(küçük) {H6.isaret(-v):.4f}")
+
+
 if __name__ == "__main__":
-    etiket_hazirla() if "--etiket" in sys.argv else egit() if "--egit" in sys.argv else main()
+    ekler() if "--ek" in sys.argv else etiket_hazirla() if "--etiket" in sys.argv else egit() if "--egit" in sys.argv else main()
