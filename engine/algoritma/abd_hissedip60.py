@@ -128,6 +128,16 @@ def sina(g, ters=False, bas=2):
     return f"{s.mean():+.{bas}f} (p {isaret(s.values):.{4 if bas == 1 else 3}f}{t}; n {len(s)}, dışlanan {dis})"
 
 
+def yfark(S, B, v, w=None):
+    """Yarıyıl farkı: sinyal ortalaması − kıyas ortalaması, indeksler birleşimde HİZALI. Yalnız kıyasta olan (sinyali hiç kalmamış) yarıyıllar sayılır
+    ve düşer; kalanlar nS ≥ MIN ile süzülür. Kıyası olmayan yarıyıl NaN kalır, sina() onu dışlar. Dönüş: (seri, yalnız kıyasta olan yarıyıl sayısı)."""
+    nS = S.groupby("yy").size(); a = S.groupby("yy")[v].mean()
+    kb = B.groupby("yy")[w if w else v].mean() if w else None
+    ix = nS.index.union(kb.index) if w else nS.index; n = nS.reindex(ix, fill_value=0)
+    g = a.reindex(ix) - (kb.reindex(ix) if w else 0)
+    return g[n >= MIN], int((n == 0).sum())
+
+
 def ozet(ad, D, s, kol, d):
     g, x, tb = yariyil(D, s, kol, *DONEM[d]); r = lambda v: round(float(v), 2)
     if len(g) < 2: return dict(durum=ad, olcu=kol, donem=d, yariyil=len(g)), g
@@ -178,16 +188,17 @@ def ekler():
         D = E.copy(); D["b_eski"] = b_eski; D["dip"] = 100 * D.dip; ev = D.groupby("gun").g60.transform("mean")
         bo = D.beta / D.groupby("gun").beta.transform("mean"); D["bg"] = D.g60 - bo * ev    # beta payı: evren getirisi × göreli beta
         for d, (a, b) in DONEM.items():
-            Z = D[(D.tarih >= T(a)) & (D.tarih < T(b))]; S = Z[Z.s]; nS = S.groupby("yy").size()
-            k1 = (S.groupby("yy").g60.mean() - Z[Z.b].groupby("yy").g60.mean())[nS >= MIN]; k0 = (S.groupby("yy").g60.mean() - Z[Z.b_eski].groupby("yy").g60.mean())[nS >= MIN]
-            print(f"   {d}: sinyal − basit kıyas getiri düzeltilmiş {sina(k1, True)} | eski {sina(k0, True)}")
+            Z = D[(D.tarih >= T(a)) & (D.tarih < T(b))]; S = Z[Z.s]
+            (k1, y1), (k0, y0) = yfark(S, Z[Z.b], "g60", "g60"), yfark(S, Z[Z.b_eski], "g60", "g60")
+            print(f"   {d}: sinyal − basit kıyas getiri düzeltilmiş {sina(k1, True)}, yalnız kıyasta olan yarıyıl {y1} | eski {sina(k0, True)}, yalnız kıyasta {y0}")
         print(f"\n{ad}: göreli beta sinyal {bo[D.s & (D.tarih >= '2001-01-01')].mean():.2f}, basit kıyas {bo[D.b & (D.tarih >= '2001-01-01')].mean():.2f} | sinyal ile basit kıyas örtüşmesi %{100 * (D.s & D.b).sum() / D.s.sum():.0f}")
         for d, (a, b) in DONEM.items():
             Z = D[(D.tarih >= T(a)) & (D.tarih < T(b))]; S, B = Z[Z.s], Z[Z.b]
-            def yy(v, w=None): n = S.groupby("yy").size(); g = S.groupby("yy")[v].mean() - (B.groupby("yy")[w].mean() if w else 0); return g[n >= MIN]
+            YOK = {}
+            def yy(v, w=None): g, yk = yfark(S, B, v, w); YOK[v] = yk; return g
             k, m, i = yy("g60", "g60"), yy("bg"), yy("dip", "dip"); x = (S.g60 - ev[S.index]).groupby(S.tarih.dt.year).agg(["size", "mean"]); x = x[x["size"] >= MIN]["mean"]; bk = (B.g60 - ev[B.index]).groupby(B.yy).mean().reindex(k.index)
             print(f"{d}: yarıyıl {len(k)} | sinyal − basit kıyas getiri {sina(k, True)}, isabet {sina(i, bas=1)} | beta payı düşülmüş fark {sina(m)} | "
-                  f"takvim yılı birimi {len(x)} yıl {sina(x)} | basit kıyasın evren farkı {sina(bk)}")
+                  f"takvim yılı birimi {len(x)} yıl {sina(x)} | basit kıyasın evren farkı {sina(bk)} | yalnız kıyasta olan yarıyıl g60 {YOK['g60']}, dip {YOK['dip']}")
 
 
 if __name__ == "__main__":
