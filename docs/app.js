@@ -188,7 +188,7 @@ function tick(t,p,ts,pc,src){if(!p)return;const L0=LIVE[t];
 const paintQ=new Map();let paintR=0;
 function flash(el,up){if(!el)return;el.classList.remove('fl-up','fl-dn');void el.offsetWidth;el.classList.add(up?'fl-up':'fl-dn')}
 function paint(){paintR=0;paintQ.forEach(([prev,p],t)=>{const up=prev==null||p>=prev,q=(window.CSS&&CSS.escape)?CSS.escape(t):t;
-    document.querySelectorAll(`.row[data-t="${q}"],.row[data-lt="${q}"],.row[data-tr*="|${q}|"]`).forEach(row=>{const b=row.querySelector('.px b');if(!b)return;b.textContent=fmt(p);if(prev!=null)flash(b,up);
+    document.querySelectorAll(`.row[data-t="${q}"],.row[data-lt="${q}"],.row[data-tr*="|${q}|"]`).forEach(row=>{if(row.classList.contains('alCompact')){const [w,,sd]=row.dataset.tr.split('|'),s=alBul(w,t,sd);if(s)row.innerHTML=alBy(tkSv(s,w),w);return}const b=row.querySelector('.px b');if(!b)return;b.textContent=fmt(p);if(prev!=null)flash(b,up);
       if(!row.dataset.lt){const sm=row.querySelector('.px small'),base=LIVE[t]?.pc||ALL[t]?.close;if(sm&&base)sm.innerHTML=pct((p/base-1)*100)}});
     if(detail&&detail.t===t&&$('#dh')){head();if(prev!=null)flash($('#dh .big'),up)}});paintQ.clear()}
 setInterval(()=>{if(!dirty)return;const ae=document.activeElement;if(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)&&ae.id!=='q')return;dirty=false;if(detail)head();else if(view!=='settings'&&view!=='pfedit'&&view!=='news'&&view!=='draw')render(true)},5000);
@@ -913,14 +913,32 @@ function alGunAd(d){if(!d)return LN('Tarih bilinmiyor','Date unknown');const x=n
 function alSeans(L){const z=MK==='genel'?['abd','bist','kripto'].filter(p=>S.alKap&&S.alKap[p]&&(!L.length||L.some(x=>pzT(x.t)===p))):[null];
   return z.map(p=>{const g=p?S.alKap[p]:S.close_date;return (p?PZL[p]+' ':'')+alGunAd(g)}).join(' · ')}
 // Satırın "AL'dan beri" bilgisi: ilk AL fiyatı → son geçerli fiyat, işaretli % (SHORT'ta düşüş artı), fiyat zamanı; kişisel hesap kârı değildir. Elde aynı yönde pozisyon varsa onun K/Z'si ayrı.
-function alBy(s){const t=s.t,ref=s.giris??s.entry,d=alGun(s),L=LIVE[t],ac=mktPhase(t)==='acik',kg0=alKapGun(t),taze=!!(L&&L.p&&L.ts&&(!ac||Date.now()-L.ts<=alEsik(t))&&!(kg0&&alTsGun(L.ts)<kg0));   // son kapanış gününden eski canlı fiyat yerine kapanış
+function alBy(s,w){const t=s.t,ref=s.giris??s.entry,d=alGun(s),L=LIVE[t],ac=mktPhase(t)==='acik',kg0=alKapGun(t),taze=!!(L&&L.p&&L.ts&&(!ac||Date.now()-L.ts<=alEsik(t))&&!(kg0&&alTsGun(L.ts)<kg0));   // son kapanış gününden eski canlı fiyat yerine kapanış
   const ac2=ALL[t]&&ALL[t].close,p=taze?L.p:ac2||s.son||null,kg=ac2?kg0:(s.son?String(s.son_t||'').slice(0,10)||null:null);   // canlı (taze) → özet kapanışı → takip kaydının son fiyatı (son_t tarihli)
   const zam=!p?'':taze?(ac?LN('canlı ','live ')+hm(L.ts):new Date(L.ts).toLocaleString(LOC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):(kg?alGunAd(kg)+LN(' kapanış',' close'):LN('kapanış, tarih bilinmiyor','close, date unknown'));
   const uy=p&&!taze&&ac?` <b style="color:var(--o)">⚠ ${LN('canlı fiyat yok, eski fiyat','no live price, stale')}</b>`:'';
   const y=p&&ref?kzYuz(s.side,ref,p):null,P=(PF()||[]).find(x=>x.t===t&&x.side===s.side&&x.entry),my=P&&p?kzYuz(s.side,P.entry,p):null;
   const sek=s.under&&(s.sector||ALL[t]?.sector)?`<span class="alsk">${esc(s.sector||ALL[t].sector)}</span> `:'';   // satır alt yazısı dayanak gösteriyorsa sektör burada (sektör başlıkları kalktı, bilgi satırda kalır)
+  if(w){
+    const action=p?trSt(s,w,p)[0]:null;
+    const level=v=>v!=null?fmt(v):'—';
+    const sector=s.sector||ALL[t]?.sector||s.under||'';
+    const loss=y<0?LN(s.side==='SHORT'?'AL fiyatının üstünde':'AL fiyatının altında',s.side==='SHORT'?'above BUY price':'below BUY price'):'';
+    return `<div class="alby">
+      <div class="alHead"><strong>${esc(t)}</strong>${s.side==='SHORT'?'<b>SHORT</b>':''}${action==='AL'&&d!==kg0?`<span>${LN('Takip','Tracking')}</span>`:action?rz(action):''}
+        <span class="alGain" title="${loss}">${LN("AL'dan beri ",'Since BUY ')}${y==null?'—':pct(y,2)}${loss?`<span class="alSR"> ${loss}</span>`:''}</span>
+      </div>
+      <div class="alLine"><span>${d?LN('İlk AL ','First BUY ')+alGunAd(d):LN('Tarih bilinmiyor','Date unknown')}</span>
+        <span><b>${level(ref)}</b> → <b>${p?fmt(p):'—'}</b> </span></div>
+      <div class="alLevels"><span>Stop <b>${level(s.stop)}</b></span><span>H1 <b>${level(s.t1)}${s.h1?' ✓':''}</b></span><span>H2 <b>${level(s.t2)}</b></span></div>
+      <div class="alLine"><span>${esc(sector)}</span><span>${zam}${uy}</span></div>
+      ${my!=null?`<div>${LN('Senin işlemin','Your trade')} ${pct(my,2)}</div>`:''}
+    </div>`;
+  }
   return `<div class="alby full">${sek}${d?LN('İlk AL ','First BUY ')+alGunAd(d):LN('Tarih bilinmiyor','Date unknown')} · <b>${ref!=null?fmt(ref):'—'}</b> → <b>${p?fmt(p):'—'}</b> · ${LN("AL'dan beri ",'since BUY ')}${y!=null?pct(y,1):'—'}${y!=null&&y<0?` <b style="color:var(--r)">${s.side==='SHORT'?LN('AL fiyatının üstünde','above BUY price'):LN('AL fiyatının altında','below BUY price')}</b>`:''}${p?' · '+zam:''}${uy}${my!=null?` · ${LN('Senin işlemin','Your trade')} ${pct(my,1)}`:''}</div>`}
-function alSatir(s,w,rk){return tradeRow(s,w,rk).replace(/<\/div>$/,alBy(s)+'</div>')}
+function alSatir(s,w,rk){
+  return `<div class="row alCompact ${rk?'rk-'+w:rowCls(s)}" data-tr="${w}|${esc(s.t)}|${s.side}">${alBy(tkSv(s,w),w)}</div>`
+}
 function alGunHTML(w,g,A,K,rk){const T=(S.takip||{})[w]||{},HER=[...(T.acik||[]),...(T.gecmis||[])].filter(x=>x.grp===g),f=s=>alSatir(s,w,rk);
   const bugun=x=>{const d=alGun(x);return !!d&&d===alKapGun(x.t)},B=alSira(A.filter(bugun)),I=A.filter(x=>!bugun(x)),G=new Map(),OZ=new Map();
   I.forEach(x=>{const d=alGun(x)||'';if(!G.has(d))G.set(d,[]);G.get(d).push(x)});
