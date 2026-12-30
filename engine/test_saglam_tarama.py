@@ -25,7 +25,7 @@ def _D():
 def test_dar_bant_bulunur_ve_hacim_sarti():
     D = _D(); R = SG.tara(D, [t for t in D if t != 'SPY'], pd.Timestamp('2100-01-01'), TE.ind, aylik={})
     h = {r['t']: r for r in R['haftalik']}
-    assert 'GUC' in h and h['GUC']['durum'] == 'kırılmadı' and h['GUC']['etiket'] == 'sınanmadı'
+    assert 'GUC' in h and h['GUC']['durum'] == 'kırılmadı' and h['GUC']['etiket'] == SG.ETIKET
     assert 'HACIMLI' not in h                       # bantta hacim azalmıyor
     assert not any(t.startswith('Z') for t in h)    # zayıf hisseler göreli güçte üst dilimde değil
     assert h['GUC']['bant_alti'] < h['GUC']['fiyat'] <= h['GUC']['direnc']
