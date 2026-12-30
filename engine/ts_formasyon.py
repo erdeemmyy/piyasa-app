@@ -40,7 +40,7 @@ def _renk(r, c):
         return dict(c, lines=[dict(l, color=ma(l), dashed=True) if us else dict(l, color=ma(l)) for l in c['lines']], kutular=[dict(k, color=ma(k)) for k in c['kutular']])
     col = TUR_RENK.get(tur)
     if col is None: return c
-    return dict(c, lines=[dict(l, color=col, dashed=True) if tur in KESIK else dict(l, color=col) for l in c['lines']],
+    return dict(c, lines=[l if l.get('sabit') else dict(l, color=col, dashed=True) if tur in KESIK else dict(l, color=col) for l in c['lines']],
                 kutular=[k if k.get('color') == GRI else dict(k, color=col) for k in c['kutular']])
 SON = 5          # kırılım / temas son kaç mumda aranır
 NOT = 'Sınanmamış formasyon taraması: bilgi amaçlıdır, AL önerisi değildir.'
@@ -800,21 +800,32 @@ def fincan_olusuyor(A, W=260, en_az=40, der_en=0.12, der_cok=0.50, log=False, si
         if (b - a) / (der / K) < gen_en or bz['tepe'] > 0.8: continue    # dar ve derin = sivri (VKTX, MTSI; haftalık GD, HEI, TLN, WWD); ortada kenara yakın tepe: W (PG)
         # Şekil sınaması yukarıdaki dar yayla yapıldı; ÇİZİM Venu gibi geniş: sol kol kenar tepesinin solunda (P 1,8, NTAP 1,4, SHOP 1,2 kat),
         # sağ kol son mumdan sonra direnci keser. Genişleyen yay yalnız aşağı/dışarı açılır, mumları kesmez.
-        # Sağ taraf kenar seviyesine zaten ulaşıp geri çekildiyse (kulp oluşuyor: FANG, MSFT, PG haftalık) sağ kol o tepede biter, ileri uzamaz;
-        # yoksa yay kulp mumlarının içinden geçerdi.
+        # Sağ taraf kenar seviyesine zaten ulaşıp geri çekildiyse (kulp oluşuyor) sağ kol o tepede biter, ileri uzamaz.
         rp = b + int(np.argmax(H[b:n])); kulp = float(H[rp]) >= K - 0.12 * der and rp <= n - 4 and float(np.min(L[rp:n])) < float(H[rp]) - 0.15 * der
-        hl = max(hl, 1.4 * (c - a))
-        hr = max(hr, rp - c) if kulp else max(hr, 1.3 * (n - 1 - c), 0.6 * hl)
-        hl = max(hl, hr / 1.6)
-        # Çizim üssü en çok 2,2 (Venu: yuvarlak tas, köşeli kutu değil). Yuvarlak yay kolları yükseltir; mumları kesmeyene dek iki yarı birlikte genişletilir.
-        pd = min(pp, 2.2); mk = (XX <= rp) if kulp else np.ones(len(XX), bool); kes = True
-        for gk in np.linspace(1.0, 2.0, 21):
-            Yd = y0 + (Kt - y0) * np.minimum(np.abs(XX - c) / np.where(XX <= c, hl * gk, hr * gk), 1.0) ** pd
-            if int(np.sum((Yd > LXX + tol) & (Yd < ust) & mk)) <= 1: kes = False; break
-        if kes: continue                                                  # yuvarlak yay mumları kesmeden çizilemiyor
-        hl, hr, pp = hl * gk, hr * gk, pd
-        if not kulp and c + hr - (n - 1) > 1.0 * (n - 1 - a): hr = max((n - 1 - c) * 1.05, 1.0 * (n - 1 - a) + (n - 1 - c))
-        fy = lambda x: geri(y0 + (Kt - y0) * min(1.0, abs(x - c) / (hl if x <= c else hr)) ** pp)
+        if kulp and float(C[-1]) < float(H[rp]) - 0.35 * der: continue   # kenardan sonra sert düşüş: tas değil (MSFT, FANG haftalık)
+        # ÇİZİM Venu gibi: TEK, SİMETRİK, pürüzsüz yay (iki yarı aynı genişlik, dip iki ucun ortasında). Sol uç kenar tepesinde ya da solunda,
+        # sağ uç son mumdan sonra (kulpta sağ tepede). Yay mumların altından geçer; bunun için çok genişlemesi gerekiyorsa çizilmez.
+        sag = rp if kulp else n - 1
+        mk = XX <= sag
+        enx = None
+        for pd in (2.0, 2.3, 2.6, 3.0):
+            for cc in np.linspace(a + 0.25 * (sag - a), a + 0.75 * (sag - a), 21):
+                h0 = max(cc - a, (sag - cc) * (1.0 if kulp else 1.15))
+                for h in h0 * np.linspace(1.0, 2.0, 41):
+                    Yd = y0 + (Kt - y0) * np.minimum(np.abs(XX - cc) / h, 1.0) ** pd
+                    if int(np.sum((Yd > LXX + tol) & (Yd < ust) & mk)) <= 1: break
+                else: continue
+                if cc + h - (n - 1) > 0.8 * (n - 1 - a): continue          # yay geleceğe çok uzuyor
+                Ys = Yd[mk]; alt = Ys < lot + 0.5 * dt
+                if not alt.any(): continue
+                bos = float(np.median((LXX[mk][alt] - Ys[alt]) / dt))       # tabanda mumlar ile yay arası boşluk (derinlik payı)
+                p_ = h / (sag - a) + 2.0 * bos
+                if enx is None or p_ < enx[0]: enx = (p_, cc, h, pd, bos)
+        if enx is None: continue
+        _, c, hh, pp, bos = enx
+        if bos > 0.30: continue                                           # yay mumlardan uzak: tas gibi durmuyor (PG, WWD haftalık)
+        hl = hr = hh
+        fy = lambda x: geri(y0 + (Kt - y0) * min(1.0, abs(x - c) / hh) ** pp)
         xl = int(np.floor(c - hl)); xr = int(np.ceil(c + hr))
         adim = max(1, (xr - xl) // 70)
         xs = sorted(set(list(range(max(0, xl), n, adim)) + [max(0, xl), int(round(c)), n - 1]))
@@ -828,10 +839,11 @@ def fincan_olusuyor(A, W=260, en_az=40, der_en=0.12, der_cok=0.50, log=False, si
     if en is None: return []
     _, a, K, yay, ileri, xr = en
     gecmis = yay[:]; gelecek = ([yay[-1]] + ileri) if ileri else []
-    lines = [dict(p1=p1, p2=p2, color=CIZ, width=2.2) for p1, p2 in zip(gecmis[:-1], gecmis[1:])]
-    lines += [dict(p1=p1, p2=p2, color=CIZ, width=2.2, dashed=True) for p1, p2 in zip(gelecek[:-1], gelecek[1:])]   # son mumdan sonrası: kesik (henüz olmadı)
-    uc = max(int(xr), n - 1)
-    lines.append(dict(p1=(int(a), K), p2=(uc, K), color=CIZ, width=1.4))   # direnç: tek düz çizgi, sol kenardan yayın sağ ucuna
+    YAY, DIR = '#4B5563', '#22AB94'                                   # Venu: ince koyu yay, ince yeşil direnç (tür rengiyle boyanmaz: sabit)
+    lines = [dict(p1=p1, p2=p2, color=YAY, width=1.6, sabit=True) for p1, p2 in zip(gecmis[:-1], gecmis[1:])]
+    lines += [dict(p1=p1, p2=p2, color=YAY, width=1.6, dashed=True, sabit=True) for p1, p2 in zip(gelecek[:-1], gelecek[1:])]   # son mumdan sonrası: kesik
+    uc = max(int(xr), n - 1) + max(3, (n - 1 - a) // 12)
+    lines.append(dict(p1=(int(a), K), p2=(uc, K), color=DIR, width=1.2, sabit=True))   # direnç: tek ince yeşil çizgi, yayın sağından biraz öteye
     dolgu = dict(pts=[(int(x), float(y)) for x, y in (gecmis + gelecek[1:])], ust=float(K))   # yay ile direnç arası açık renk dolgu (Venu); app.js tsCiz çizer
     return [dict(tur='fincan', ad='Fincan (yuvarlak dip)', yon=1, durum='oluşuyor', gun=int(n - 1), seviye=float(K), bas=int(a),
                  cizim=dict(lines=lines, markers=[], kutular=[], dolgu=dolgu))]

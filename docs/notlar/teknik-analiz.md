@@ -75,3 +75,9 @@ Almadıklarımız: içeriden alım işaretleri (GME/SOFI/BABA: veri uzun_akis'te
 - Venu'nun 5 örneği (BB SHOP NTAP P FFIV, 29 Ara verisi) bulunuyor. 717 hisse 18 Ara verisi: fincan günlük 4→14, haftalık 29→51, aylık 67→72 (aylık sayı tüm aylık fincan türleri). Negatif kontrol V/W/düz/yarımU/kutu 0/40, U 35/40; yapay 360/360.
 - Görseller: /mnt/project-files/teknik-analiz/venu/canak-venu-yan-yana.png, canak-haftalik-22.png.
 - TASARIM (app.js tsCiz) gereken iki şey: (1) `c.dolgu` varsa SVG path: direnç y'sinden yay noktalarına ve geri, fill #E9B872 opacity .22 (yay noktaları geleceğe uzayabilir); (2) seçili formasyonda `bas` varsa grafik aralığı: from = bas_index − 0,35×(son−bas_index), to = son + gelecek bar sayısı + 3, rightOffset = gelecek bar + 3. Deneme kodu /tmp/ta/h/yeni.js ve p2.html (geçici) — notta tarif yeterli.
+
+### 30 Ara (3) · Venu turu 2 (erdem "Daha düzgün çizilmiş" = Venu'nunki)
+- Çizim yayı artık TEK ve SİMETRİK (iki yarı aynı genişlik, dip uçların ortasında), üs 2-3, mumların altından geçer; geçemiyorsa çizilmez. Kulpta (sağ tepe kenara ulaştı, ≥%15 geri çekildi) sağ uç o tepede; kenardan sonra fiyat derinliğin %35'inden fazla düştüyse çizilmez (MSFT, FANG haftalık).
+- Renk: yay ince koyu #4B5563 (1,6), direnç ince yeşil #22AB94 (1,2) yayın sağından biraz öteye; `sabit: True` çizgiler _renk ile boyanmaz.
+- 717 (18 Ara): fincan günlük 4→13, haftalık 29→46, aylık 67→71. Negatif kontrol 0/40, yapay 360/360. Venu 5/5.
+- TASARIM ek: (3) fincan seçiliyken fiyat ekseni çanağa göre: priceScale('right').setAutoScale(false) + setVisibleRange({from: max(0, dip − 0,6×derinlik), to: kenar + 0,6×derinlik}); dip = çizgilerin en düşük fiyatı, kenar = seviye. Zaman: from = bas − 0,2×(son−bas). Başka formasyona geçince setAutoScale(true).
