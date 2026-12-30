@@ -15,3 +15,4 @@ const pw=require('playwright');const fs=require('fs');const U='https://erdeemmyy
    console.log(' A ayrıntı',tr,'görünüm',d.view,'puan',d.puan,'günlük %',d.gunluk,'gerekçe',d.neden);console.log(' A ayrıntı metni:',d.bas);if(!d.puan||!d.neden)KOD=1;
    await p.screenshot({path:`${OUT}/haftalik_3_ayrinti.jpg`,type:'jpeg',quality:70});await p.evaluate(()=>document.getElementById('view').scrollTop=600);await p.waitForTimeout(500);await p.screenshot({path:`${OUT}/haftalik_4_ayrinti_alt.jpg`,type:'jpeg',quality:70});await p.evaluate(()=>{detail=null;go('haftalik')});await p.waitForTimeout(2000)}}
  if(hata.length)KOD=1}catch(e){console.log(' A HATA',e.message);KOD=1}await b.close()})().finally(()=>{console.log(' A KOD',KOD);process.exit(KOD)});
+// 2
