@@ -13,3 +13,5 @@ Maliyet gidiş-dönüş %0,4 (2×). Kıyas: aynı giriş/çıkış günlerinde S
 portföy (sinyal başına %10, en çok 10 pozisyon, Decimal nakit): yıllık getiri ve en büyük düşüş; SPY al-tut.
 Karar: rastgele farkı U2'de iki aralıktan en az birinde üç fazın hepsinde artı, yıl t ≥ 2, dört on yılın en az üçünde artı ve portföy SPY al-tut düşüşünden
 kötü değilse "aday"; değilse uzun vade trade olarak önerilmez. Toplam: 2 tür × 3 süre × 3 çıkış × 2 aralık = 36 seçenek (her biri 3 fazda).
+Ek (30 Ara 21:08 UTC, koşu başlamadan önce; erdem "eşiği düşürmek istiyorum", Genel Müdür okuması %60): kural 23 Ş2 eşiği %70 yerine %60, üç fazın ortalaması ≥ %60.
+Portföy eğrisinde 45 günlük dönemlerin artı payı raporlanır; Ş1 (2× maliyet) zaten bu sınamanın maliyeti.

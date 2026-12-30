@@ -99,7 +99,7 @@ def rast(args):
 
 
 def portfoy(E, kol, kapan, gunler):
-    """Sinyal başına %10, en çok 10 pozisyon; Decimal nakit (ROUND_HALF_EVEN, kuruş); günlük değerleme. Döner (yıllık %, en büyük düşüş %)."""
+    """Sinyal başına %10, en çok 10 pozisyon; Decimal nakit (ROUND_HALF_EVEN, kuruş); günlük değerleme. Döner (yıllık %, en büyük düşüş %, 45 g dönemlerin artı payı)."""
     E = E.sort_values('giris'); nakit = Dm('100000'); acik = []; nav = []; q2 = Dm('0.01'); mal = Dm(str(MAL / 2))
     ev = {}
     for k in E.itertuples(): ev.setdefault(k.giris, []).append(k)
@@ -120,9 +120,10 @@ def portfoy(E, kol, kapan, gunler):
             acik.append(dict(t=k.t, q=q, cik=pd.Timestamp(ct), cf=float(k.e * (1 + rr + MAL)), son=k.e))
         nav.append(float(oz))
     s = pd.Series(nav, index=gunler); s = s[s.index >= E.giris.min()] if len(E) else s
-    if len(s) < 300: return None, None
+    if len(s) < 300: return None, None, None
     yil = (s.iloc[-1] / s.iloc[0]) ** (252 / len(s)) - 1
-    return round(100 * yil, 1), round(100 * float((s / s.cummax() - 1).min()), 1)
+    p45 = float((s.iloc[::45].pct_change().dropna() > 0).mean())
+    return round(100 * yil, 1), round(100 * float((s / s.cummax() - 1).min()), 1), round(p45, 3)
 
 
 def main():
@@ -175,7 +176,7 @@ def main():
                                           rast_fark_yil_t=round(float(yy.mean() / (yy.std(ddof=1) / np.sqrt(len(yy)))), 2) if len(yy) > 2 else None,
                                           on_yil=dek, rast_ort=round(float(np.nanmean(rnd)), 4))
                     for kol in ('6a_sure', '12a_sure', '12a_ortalama_alti', '12a_taban_alti'):
-                        try: o['portfoy_' + kol] = dict(zip(('yillik', 'dusus'), portfoy(X, kol, kapan, gunler)))
+                        try: o['portfoy_' + kol] = dict(zip(('yillik', 'dusus', 'donem45_arti'), portfoy(X, kol, kapan, gunler)))
                         except Exception as ex_: o['portfoy_' + kol] = dict(hata=f'{type(ex_).__name__}: {ex_}')
                     so[tur] = o
                     print(u, aralik, fz, tur, 'n', len(X), '| 12a süre', o['12a_sure'], '| 12a ort.altı', o['12a_ortalama_alti']['rast_fark'], o['12a_ortalama_alti']['spy_fark'],
