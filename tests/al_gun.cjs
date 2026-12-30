@@ -70,7 +70,7 @@ const TAKIP={haftalik:{acik:[
     const txt=()=>document.getElementById('view').textContent,rows=()=>[...document.querySelectorAll('#view .row.sgl')];
     side='long';go('haftalik');const h={t:txt(),n:rows().length,rz:rows().some(r=>r.querySelector('.rz')),oz:(document.querySelector('#view .alvoz')||{}).textContent,k:(rows()[0]||{}).textContent||''};
     side='short';render();const sh=rows().length;side='long';go('aylik');const a={t:txt(),n:rows().length};S.saglam_tarama={gun:'2026-12-28',haftalik:[],aylik:[]};go('haftalik');const bos=txt();delete S.saglam_tarama;return {h,sh,a,bos}});
-  ok('2 haftada sağlam oluşum bölümü: 2 satır, "sınanmadı", günlük mum',g.h.n===2&&/Sağlam oluşum · sınanmadı/.test(g.h.t)&&/günlük mum/.test(g.h.k),JSON.stringify(g.h).slice(0,300));
+  ok('2 haftada sağlam oluşum bölümü: 2 satır, "bilgi · sınandı, mevcut kuraldan zayıf · AL değil", günlük mum',g.h.n===2&&/Sağlam oluşum · bilgi/.test(g.h.t)&&/Sınandı, mevcut AL kuralından zayıf/.test(g.h.t)&&/AL değil/.test(g.h.t)&&!/sınanmadı/.test(g.h.t)&&/günlük mum/.test(g.h.k),JSON.stringify(g.h).slice(0,300));
   ok('Sağlam oluşum satırında AL rozeti yok, durum yazılı (kırılmadı / bugün kırdı)',!g.h.rz&&/kırılmadı/.test(g.h.t)&&/bugün kırdı/.test(g.h.t),'');
   ok('Satırda direnç, bant altı, ADR',/Direnç\s*52,00/.test(g.h.k)&&/Bant altı\s*48,00/.test(g.h.k)&&/ADR\s*%4,2/.test(g.h.k),g.h.k);
   ok('Başarı sayımına girmez (vade toplamı aynı: 5 sonuç)',/Bilinen 5 sonuç/.test(g.h.oz),g.h.oz);
