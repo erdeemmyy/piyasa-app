@@ -14,6 +14,9 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 279 · Saat Onarımı (30 Ara 2026, 276 paketinin acil düzeltmesi)
+- 276'daki alBy() seans içinde canlı fiyat saatini yazarken tanımsız hm() çağırıyordu: kripto 2 hafta/2 ay/Riskli sayfaları (7/24 açık) ve ABD/BIST seans içinde İşlemler sayfası JS hatasıyla açılmıyordu (görsel kontrol: "Can't find variable: hm"). Saat artık doğrudan biçimleniyor.
+
 ## 278 · Rozet Düzeni (30 Ara 2026, 276-277 paketinin düzeltmesi, Genel Müdür)
 - Tasarım 4b3167f2 (yalnız style.css): işlem satırlarında etiketler (eski kural, LONG, Takip: AL) dar ekranda alt satıra iner; AL rozeti ve fiyatın altına girmez. Canlı ölçüm (277): 2 haftada 29 satırın 28'inde çakışma vardı.
 

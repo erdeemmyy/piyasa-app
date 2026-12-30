@@ -1,7 +1,7 @@
 const kp=(s,v)=>s.entry&&v!=null?(s.side==='SHORT'?(1-v/s.entry):(v/s.entry-1))*100:null,kpS=(s,v)=>{const x=kp(s,v);return x==null?'':` <small class="${x>=0?'up':'dn'}">${pct(x,1)}</small>`};
 const safeU=u=>/^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 // Key – Günlük / Haftalık / Aylık trade + Uzun vade alım. Canlı fiyat: Finnhub (REST anında + WebSocket akış)
-const APPV='278',APPN='Rozet Düzeni';
+const APPV='279',APPN='Saat Onarımı';
 // Yalnız bu uygulamanın SW kaydı (kapsam = uygulamanın klasörü) ve pf- önbellekleri silinir; aynı alan adındaki başka uygulamalara dokunulmaz (denetim #3)
 const APP_SC=new URL('./',location.href).href;
 // Key'in önbelleği: adı pf-vNNN ya da pf-data VE içinde en az bir kayıt bu uygulamanın klasöründe (APP_SC). sw.js activate aynı kuralı kullanır (Koordinatör).
@@ -915,7 +915,7 @@ function alSeans(L){const z=MK==='genel'?['abd','bist','kripto'].filter(p=>S.alK
 // Satırın "AL'dan beri" bilgisi: ilk AL fiyatı → son geçerli fiyat, işaretli % (SHORT'ta düşüş artı), fiyat zamanı; kişisel hesap kârı değildir. Elde aynı yönde pozisyon varsa onun K/Z'si ayrı.
 function alBy(s){const t=s.t,ref=s.giris??s.entry,d=alGun(s),L=LIVE[t],ac=mktPhase(t)==='acik',kg0=alKapGun(t),taze=!!(L&&L.p&&L.ts&&(!ac||Date.now()-L.ts<=alEsik(t))&&!(kg0&&alTsGun(L.ts)<kg0));   // son kapanış gününden eski canlı fiyat yerine kapanış
   const ac2=ALL[t]&&ALL[t].close,p=taze?L.p:ac2||s.son||null,kg=ac2?kg0:(s.son?String(s.son_t||'').slice(0,10)||null:null);   // canlı (taze) → özet kapanışı → takip kaydının son fiyatı (son_t tarihli)
-  const zam=!p?'':taze?(ac?LN('canlı ','live ')+hm(L.ts):new Date(L.ts).toLocaleString(LOC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):(kg?alGunAd(kg)+LN(' kapanış',' close'):LN('kapanış, tarih bilinmiyor','close, date unknown'));
+  const zam=!p?'':taze?(ac?LN('canlı ','live ')+new Date(L.ts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):new Date(L.ts).toLocaleString(LOC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):(kg?alGunAd(kg)+LN(' kapanış',' close'):LN('kapanış, tarih bilinmiyor','close, date unknown'));
   const uy=p&&!taze&&ac?` <b style="color:var(--o)">⚠ ${LN('canlı fiyat yok, eski fiyat','no live price, stale')}</b>`:'';
   const y=p&&ref?kzYuz(s.side,ref,p):null,P=(PF()||[]).find(x=>x.t===t&&x.side===s.side&&x.entry),my=P&&p?kzYuz(s.side,P.entry,p):null;
   const sek=s.under&&(s.sector||ALL[t]?.sector)?`<span class="alsk">${esc(s.sector||ALL[t].sector)}</span> `:'';   // satır alt yazısı dayanak gösteriyorsa sektör burada (sektör başlıkları kalktı, bilgi satırda kalır)
