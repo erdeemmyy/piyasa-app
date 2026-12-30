@@ -78,12 +78,28 @@ const TAKIP={haftalik:{acik:[
   ok('2 ayda haftalık ve aylık mum satırları (bu ay kırdı) + "2 aydan uzun sürebilir" notu; 2 haftada not yok',g.a.n===2&&/haftalık mum/.test(g.a.t)&&/aylık mum/.test(g.a.t)&&/bu ay kırdı/.test(g.a.t)&&/2 aydan uzun sürebilir/.test(g.a.t)&&!/2 aydan uzun/.test(g.h.t),'');
   ok('Liste boşsa bölüm yok',!/Sağlam oluşum/.test(g.bos),'');
   ok('sayfa hatası yok',!errs.length,errs.join(' | '));
+  const days=await pg.evaluate(()=>{
+    side='long';go('haftalik');
+    const tabs=()=>[...document.querySelectorAll('#view .alDates [role=tab]')];
+    const current=()=>tabs().find(t=>t.tabIndex===0)?.dataset.day;
+    const visible=()=>[...document.querySelectorAll('#view .alDates [role=tabpanel]')].filter(p=>p.offsetWidth>0);
+    const first=current();
+    tabs()[1].click();
+    const previous=visible().length===1&&visible()[0].textContent.includes('BBB')&&!visible()[0].textContent.includes('AAA');
+    render();const redraw=current();
+    go('aylik');const other=current();go('haftalik');const back=current();
+    tabs()[1].dispatchEvent(new KeyboardEvent('keydown',{key:'Home'}));
+    return {first,previous,redraw,other,back,home:current()}
+  });
+  ok('Bugün tek panel, tarih seçimi',days.first==='today'&&days.previous,JSON.stringify(days));
+  ok('Yenileme ve vadeler bağımsız',days.redraw==='2026-12-24'&&days.other==='today'&&days.back===days.redraw,JSON.stringify(days));
+  ok('Home ile bugün',days.home==='today');
   // #32 HUM: eski 40 günlük kayıt + seans sonrası fiyat. Kart taşmamalı.
   await pg.evaluate(TK=>{
     S.odak={acik:true,sure:60};S.takip=TK;
     const h=Object.assign({},TK.aylik.acik[0],{t:'HUM',sector:'Sağlık',giris:425.89,entry:425.89,stop:394.41,t1:455.53,t2:504.60,son:442.50,tavsiye:'AL'});
     TK.aylik.acik=[h];ALL.HUM={t:'HUM',close:442.5};side='long';go('aylik');
-    document.querySelectorAll('#view details').forEach(e=>e.open=true)
+    document.querySelector('#view .alDates [role=tab]:nth-child(2)').click()
   },TAKIP);
   const card=pg.locator('#view .alCompact[data-tr="aylik|HUM|LONG"]').first();
   for(const width of [320,360,375,390,430]){
