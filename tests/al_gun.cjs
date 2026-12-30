@@ -49,7 +49,7 @@ const TAKIP={haftalik:{acik:[
   ok('Kapanıp yeniden AL: FFF yeni kaydı bugünde bir kez, eski kaydı yalnız 18 Ara toplamında',r.listeFFF===0&&bt.filter(t=>t==='FFF').length===1,JSON.stringify(r.izlT));
   ok('18 Ara: açık AL yok, yalnız toplu sonuç; iptal paydada yok: 4 sonuç (FFF stop, HHH H2, III H1→stop, GGG stop) 2 isabet 1 H2',/18 Ara.*0 açık AL.*4 sonuç · 2 isabet \(%50\) · 1 H2/.test(r.gunler[3]),r.gunler[3]);
   ok('Açık ama H1 görmüş DDD isabet sayılır (23 Ara 1 sonuç 1 isabet)',/23 Ara.*1 sonuç · 1 isabet/.test(r.gunler[1]),r.gunler[1]);
-  ok('Vade toplamı: 5 sonuç, 3 isabet, 1 H2',/Bilinen 5 sonuç: isabet 3 \(%60\); 2\. hedefe ulaşan 1/.test(r.oz),r.oz);
+  ok('Vade toplamı: 5 sonuç, 3 isabet, 1 H2',/Bilinen 5 sonuç: isabet 3 \(%60\), H2'ye ulaşan 1/.test(r.oz),r.oz);
   ok('+%10 satırı: AAA 100 → 110 · AL\'dan beri +10',/100,00 → 110,00/.test(r.AAA)&&/\+10/.test(r.AAA)&&/28 Ara Pzt kapanış/.test(r.AAA),r.AAA);
   ok('−%10 satırı: BBB 100 → 90 · −10',/100,00 → 90,00/.test(r.BBB)&&/-10|−10/.test(r.BBB),r.BBB);
   ok('Fiyatı AL fiyatının altına düşen satır bunu açıkça yazar (BBB), üstündeki yazmaz (AAA)',/AL fiyatının altında/.test(r.BBB)&&!/altında/.test(r.AAA),r.BBB+' | '+r.AAA);
