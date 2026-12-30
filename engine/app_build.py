@@ -103,7 +103,7 @@ def bars_json(df,intraday):
     return dict(bars=[[tf(i),round(float(x.Open),4),round(float(x.High),4),round(float(x.Low),4),round(float(x.Close),4),float(x.Volume)] for i,x in v.iterrows()],
                 ind={c:[None if pd.isna(z) else round(float(z),4) for z in v[c]] for c in ('EMA20','EMA50','RSI','MACD','SIG','HIST')},intraday=intraday)
 W={'gunluk':[],'haftalik':[],'aylik':[]}
-from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT, gunluk_isaretle, risk_etiketi, hacim_kat, sira, odak_isaretle, odak_gunu, ODAK_TEST, formasyon_kurulumu, kurulum_sec, kirilim_isaretle, KIRILIM_TEST, RISK_ORANI, RISK_YARIM, SPY_ALTI_AL, spy_alti_durum   # ABD liste kuralları (Motor-ABD)
+from abd_liste import riskp, MIN_HEDEF, MIN_BETA, HIZLI_ATR, MIN_ATR, BEKLENTI0, ETKEN, BANT, TRADE_TEST, MIN_STOP_GUNLUK, _beklenti, SEKTOR_SINIR, _cesitli, elendi, short_acik, etf_elendi, ETF_NOT, gunluk_isaretle, risk_etiketi, hacim_kat, sira, odak_isaretle, odak_gunu, ODAK_TEST, saglam_olusum, kirilim_isaretle, KIRILIM_TEST, RISK_ORANI, RISK_YARIM, SPY_ALTI_AL, spy_alti_durum   # ABD liste kuralları (Motor-ABD)
 _spy=D['SPY'].Close.pct_change() if 'SPY' in D else None
 def _beta(t):
     try:
@@ -124,10 +124,10 @@ for t,r in R.items():
         cand=[]
         # kısa vade (günlük penceresi): günlük mum, 10 işlem günü; haftalık (4s) penceresi kaldırıldı — kullanıcı kararı 15 Ara 2026,
         # sinama_abd/tf_sinama.py: 1s −0,16R, 4s −0,03R, günlük mum +0,10R (10 gün, 6 yarıyılın 5'inde artı). Motor-ABD.
-        _ks=kurulum_sec if r.get('src') in ('izleme','tarama') else TE.setup   # 19 Ara: hisselerde önce hacimli kırılım / tepe kırılımı (abd_liste.kurulum_sec)
-        cand+= [('haftalik',s_,dd,False) for s_ in _ks(dd,tr_w,2.0,'günlük')]
-        if r.get('src') in ('izleme','tarama'): cand+=[('haftalik',s_,dd,False) for s_ in formasyon_kurulumu(dd)]   # formasyon kırılımı (abd_liste, ts_islem_sinama 18 Ara; yalnız 2 hafta). Kısa vade (günlük mum, 10 gün) 15 Ara'dan beri 'Haftalık' adıyla; Günlük bölümü kapalı (kullanıcı kararı, Motor-ABD)
-        for s_ in _ks(dd,tr_w,2.0,'günlük'):
+        hisseler=r.get('src') in ('izleme','tarama')
+        adaylar=saglam_olusum(dd) if hisseler else TE.setup(dd,tr_w,2.0,'günlük')
+        cand.extend(('haftalik',dict(s_),dd,False) for s_ in adaylar)
+        for s_ in adaylar:
             if (s_['side']=='LONG' and tr_4>0) or (s_['side']=='SHORT' and tr_4<0): s_['score']+=5; s_['why']+=' · 4 saatlik teyit'
             elif (s_['side']=='LONG' and tr_4<0) or (s_['side']=='SHORT' and tr_4>0): s_['why']+=' · 4 saatlik henüz ters (zamanlama bekle)'
             cand.append(('aylik',s_,dd,False))
@@ -171,7 +171,7 @@ for t,r in R.items():
             rk=riskp(t,r)
             s_.update(t=t,src=r['src'],under=r.get('under',''),sector=r.get('sector','') or _sektor(t),name=MN.get(t,''),cls=r['cls'],close=float(df.Close.iloc[-1]),mtf=r['ts']['mtf'],risk=bool(rk),rk=rk)
             s_.update(risk_etiketi(s_,r['src'],rk,t))   # risk etiketi (abd_liste, Motor-ABD 15 Ara)
-            s_['hacim_kat']=hacim_kat(dd)                 # sıralama ölçüsü (abd_liste.sira, topn_sinama)
+            s_['hacim_kat']=hacim_kat(dd)                 # hisse için yalnız bilgi
             if swing_kural and r['src'] in ('izleme','tarama') and s_['side']=='LONG':
                 try:
                     s_['kural']=swing_kural.degerlendir(s_,SK.get(t),REJ,win,None,CUT)
@@ -189,7 +189,7 @@ for t,r in R.items():
     except Exception as e: print('trade hatası',t,e)
 TR={}
 for win,L in W.items():
-    L.sort(key=sira)                                   # hacim sırası (abd_liste.sira, Motor-ABD 15 Ara)
+    L.sort(key=sira)                                   # hisse için taban sıkışması
     stock=[s for s in L if s['src'] not in ('etf',) and not s['risk']]; rk=[s for s in L if s['risk']]
     TR[win]=dict(long=_cesitli([s for s in stock if s['side']=='LONG'],15),short=_cesitli([s for s in stock if s['side']=='SHORT'],12) if short_acik(REJ) else [],etf=[s for s in L if s['src']=='etf'][:10],
                  risk=_cesitli([s for s in rk if s['side']=='LONG'],12)+_cesitli([s for s in rk if s['side']=='SHORT'],6))
