@@ -3,7 +3,8 @@ Tanım (sinama_abd/s60_adr_darbant.py'deki 'E tarama tanımı' ile birebir; o s�
   güçlü: 126 g getirisi − SPY'ninki evrende üst %20; canlı oynaklık/beta kapısı; fiyat ≥5 $; 20 g işlem tutarı ≥20 M$;
   dar bant: son 5 mumun (en yüksek − en düşük) ≤ 2,5 ATR ve bant üstü ≥ 52 haftalık zirvenin %90'ı;
   E: EMA20 > EMA50 ve EMA20 5 mumda yükseliyor; bantta hacim önceki 20 mumdan az; günlük ADR %3-7.
-Günlük mumda bulunan → 2 haftalık listeye (vade 'haftalik'), haftalık mumda bulunan → 2 aylık listeye (vade 'aylik').
+Günlük mumda bulunan → 2 haftalık listeye (vade 'haftalik'); haftalık ve aylık mumda bulunan → 2 aylık listeye (vade 'aylik').
+Aylık mum: wl_daily 2 yıllık olduğundan güçlü adaylar için Yahoo'dan 10 yıllık aylık mum indirilir (indirilemezse aylık atlanır).
 SINANMADI: AL değildir; takip, AL listesi ve sanal hesaba karışmaz (app_build yalnız summary['saglam_tarama'] yazar)."""
 import pandas as pd
 
@@ -45,18 +46,40 @@ def _haftalik(dd):
     return dd.resample('W-FRI').agg({'Open': 'first', 'High': 'max', 'Low': 'min', 'Close': 'last', 'Volume': 'sum'}).dropna()
 
 
-def _durum(bars, A, zirve_n):
-    """Son mum: ('kırılmadı', üst, alt) / ('bugün kırdı', dünkü üst, dünkü alt) / None."""
+KIRDI = {'günlük': 'bugün kırdı', 'haftalık': 'bu hafta kırdı', 'aylık': 'bu ay kırdı'}
+
+
+def aylik_indir(T):
+    """Aylık mumlar (10 yıl), Yahoo; hata olursa boş sözlük. Son mum içinde bulunulan ay (kısmi)."""
+    out = {}
+    try:
+        import yfinance as yf
+        for i in range(0, len(T), 50):
+            part = T[i:i + 50]
+            x = yf.download([t.replace('.', '-') for t in part], period='10y', interval='1mo', auto_adjust=True, group_by='ticker', progress=False, threads=True)
+            for t in part:
+                try:
+                    d = x[t.replace('.', '-')][['Open', 'High', 'Low', 'Close', 'Volume']].dropna() if len(part) > 1 else x[['Open', 'High', 'Low', 'Close', 'Volume']].dropna()
+                    if len(d) >= 60: out[t] = d
+                except Exception: pass
+    except Exception as ex:
+        print('aylık mum indirilemedi', type(ex).__name__)
+    return out
+
+
+def _durum(bars, A, zirve_n, aralik='günlük'):
+    """Son mum: ('kırılmadı', üst, alt, atr) / (KIRDI[aralik], önceki mumun üstü, altı, atr) / None."""
     if len(bars) < 60: return None
     ust, alt, dar = bant_hesap(bars, zirve_n); E = e_bayrak(bars, A)
     if dar.iloc[-1] and E[-1]: return 'kırılmadı', float(ust.iloc[-1]), float(alt.iloc[-1]), float(bars.ATR.iloc[-1])
     if dar.iloc[-2] and E[-2] and bars.Close.iloc[-1] > ust.iloc[-2] >= bars.Close.iloc[-2]:
-        return 'bugün kırdı', float(ust.iloc[-2]), float(alt.iloc[-2]), float(bars.ATR.iloc[-2])
+        return KIRDI[aralik], float(ust.iloc[-2]), float(alt.iloc[-2]), float(bars.ATR.iloc[-2])
     return None
 
 
-def tara(D, hisseler, CUT, ind):
+def tara(D, hisseler, CUT, ind, aylik=None):
     """D: sembol → günlük OHLCV (SPY dahil); hisseler: taranacak semboller; CUT: bu tarihten önceki mumlar; ind: trade_engine.ind.
+    aylik: sembol → aylık OHLCV; None ise güçlü adaylar için aylik_indir ile indirilir ({} verilirse aylık mum atlanır).
     Döner: dict(gun, etiket, haftalik=[...], aylik=[...]). Hata olursa o hisse atlanır."""
     if 'SPY' not in D: return dict(gun=None, etiket=ETIKET, haftalik=[], aylik=[], hata='SPY verisi yok')
     spy = ind(D['SPY'][D['SPY'].index < CUT].copy()); son = spy.index[-1]
@@ -70,6 +93,7 @@ def tara(D, hisseler, CUT, ind):
     sp = float(spy.Close.iloc[-1] / spy.Close.iloc[-1 - RS_N] - 1)
     RK = (pd.Series(rs) - sp).rank(pct=True)
     out = {'haftalik': [], 'aylik': []}
+    if aylik is None: aylik = aylik_indir([t for t, rk in RK.items() if rk >= RS_UST])
     for t, rk in RK.items():
         if rk < RS_UST: continue
         try:
@@ -78,8 +102,11 @@ def tara(D, hisseler, CUT, ind):
             A = adr(dd)
             wk = ind(_haftalik(dd[['Open', 'High', 'Low', 'Close', 'Volume']]))
             Aw = A.reindex(wk.index, method='ffill')
-            for vade, bars, AA, zn, aralik in (('haftalik', dd, A, 252, 'günlük'), ('aylik', wk, Aw, 52, 'haftalık')):
-                r = _durum(bars, AA, zn)
+            ser = [('haftalik', dd, A, 252, 'günlük'), ('aylik', wk, Aw, 52, 'haftalık')]
+            if t in aylik:
+                mo = ind(aylik[t][aylik[t].index < CUT].copy()); ser.append(('aylik', mo, pd.Series(float(A.iloc[-1]), index=mo.index), 12, 'aylık'))
+            for vade, bars, AA, zn, aralik in ser:
+                r = _durum(bars, AA, zn, aralik)
                 if not r: continue
                 du, u_, a_, at = r
                 out[vade].append(dict(t=t, vade=vade, aralik=aralik, durum=du, direnc=round(u_, 4), bant_alti=round(a_, 4), fiyat=round(float(dd.Close.iloc[-1]), 4),
@@ -87,5 +114,9 @@ def tara(D, hisseler, CUT, ind):
                                       etiket=ETIKET))
         except Exception as ex:
             print('sağlam tarama hatası', t, type(ex).__name__)
-    for v in out: out[v] = sorted(out[v], key=lambda r: -r['rs_dilim'])[:EN_COK]
+    sira = {'aylık': 0, 'haftalık': 1, 'günlük': 2}
+    for v in out:
+        tek = {}
+        for r in sorted(out[v], key=lambda r: sira[r['aralik']]): tek.setdefault(r['t'], r)   # aynı hisse iki aralıkta: büyük aralık kalır
+        out[v] = sorted(tek.values(), key=lambda r: -r['rs_dilim'])[:EN_COK]
     return dict(gun=str(son.date()), etiket=ETIKET, tanim=__doc__.split('\n')[1], **out)
