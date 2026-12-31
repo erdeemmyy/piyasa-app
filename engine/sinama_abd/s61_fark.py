@@ -33,10 +33,14 @@ def karar(S):
                 if any(r is None or 'rast_fark' not in r for r in R): continue
                 P = [x.get(f'portfoy_{su}_{c}') or {} for x in O]
                 p45 = [p['donem45_arti_n'] / p['donem45_n'] if p.get('donem45_n') else None for p in P]
-                base = all(r['rast_fark'] > 0 for r in R) and all(r['rast_fark_yil_t'] >= 2 for r in R) and all(sum(v > 0 for v in r['on_yil'].values()) >= 3 for r in R)
+                # karar HAM değerlerle (31 Ara, #33 yorum 8256439275); ham alanı olmayan eski sürüm çıktısında yuvarlanmışa düşer ve 'ham' False yazılır
+                H = all('rast_fark_yil_t_ham' in r for r in R) and all('dusus_ham' in p for p in P)
+                tt = [r.get('rast_fark_yil_t_ham', r['rast_fark_yil_t']) for r in R]
+                base = all(r.get('rast_fark_ham', r['rast_fark']) > 0 for r in R) and all(x is not None and x >= 2 for x in tt) \
+                    and all(sum(v > 0 for v in r.get('on_yil_ham', r['on_yil']).values()) >= 3 for r in R)
                 m = sum(p45) / 3 if None not in p45 else None
-                aday = bool(base and m is not None and m >= 0.6 and all(p.get('dusus', -999) >= -55.2 for p in P))
-                o[f'{ar} {su} {c}'] = dict(t=[r['rast_fark_yil_t'] for r in R], n=[x['n'] for x in O], pf=[p.get('yillik') for p in P],
+                aday = bool(base and m is not None and m >= 0.6 and all(p.get('dusus_ham', p.get('dusus', -999)) >= -55.2 for p in P))
+                o[f'{ar} {su} {c}'] = dict(ham=H, t_ham=tt, t=[r['rast_fark_yil_t'] for r in R], n=[x['n'] for x in O], pf=[p.get('yillik') for p in P],
                                           dd=[p.get('dusus') for p in P], m45=m, aday=aday)
     return o
 
@@ -93,8 +97,8 @@ if __name__ == '__main__':
     V0._VERI.clear(); V0._VERI.update(D0=D0, D2=D2)
     for th in TOHUM:
         fn = f'/tmp/s61_tohum_{th}.json'; V0.main('fork', fn, tohum=th); Z = karar(json.load(open(fn))['sonuc'])
-        out['tohum'][th] = dict(aday=[k for k, x in Z.items() if x['aday']], t={k: Z[k]['t'] for k in IZLE}, m45={k: Z[k]['m45'] for k in IZLE})
+        out['tohum'][th] = dict(aday=[k for k, x in Z.items() if x['aday']], t_ham={k: Z[k]['t_ham'] for k in IZLE}, m45={k: Z[k]['m45'] for k in IZLE},
+                                sinirda=[k for k, x in Z.items() if any(1.95 <= y < 2.05 for y in x['t_ham'] if y is not None)])
         print('tohum', th, out['tohum'][th], flush=True)
     print('adaylar', {v: [k for k, x in out['ozet'][v].items() if x['aday']] for v in VS})
     json.dump(out, open(os.path.join(HERE, 'sonuc_s61_fark.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
-# koşu D (31 Ara): koşu C ile aynı kod ve sabit veri; tam olay sha256 aynı olmalı

@@ -177,10 +177,11 @@ def portfoy(E, kol, kapan, gunler):
             if v is not None and v == v: p['son'] = float(v)
         nav.append(float(nakit + sum((p['q'] * Dm(repr(p['son'])) for p in acik), Dm(0))))
     s = pd.Series(nav, index=gunler); s = s[s.index >= E.giris.min()] if len(E) else s
-    if len(s) < 300: return None, None, None, None, None
+    if len(s) < 300: return None, None, None, None, None, None, None
     yil = (s.iloc[-1] / s.iloc[0]) ** (252 / len(s)) - 1
     r45 = s.iloc[::45].pct_change().dropna(); arti, top = int((r45 > 0).sum()), int(len(r45))
-    return round(100 * yil, 1), round(100 * float((s / s.cummax() - 1).min()), 1), (arti / top if top else None), arti, top
+    dd = 100 * float((s / s.cummax() - 1).min())
+    return round(100 * yil, 1), round(dd, 1), (arti / top if top else None), arti, top, 100 * float(yil), dd   # son ikisi ham (karar bunlarla)
 
 
 _VERI = {}
@@ -278,13 +279,16 @@ def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json', tohum=61):
                             rnd = np.array([np.mean([q[kol] for q in RD.get(kk, [])]) if RD.get(kk) else np.nan for kk in X.key])
                             ex_s, ex_r = r - sp, r - rnd
                             yil = X.giris.dt.year.to_numpy(); yy = pd.Series(ex_r).groupby(yil).mean().dropna()
-                            dek = {f'{10 * (y // 10)}s': round(float(pd.Series(ex_r)[yil // 10 == y // 10].mean()), 4) for y in sorted(set(yil))}
+                            dek_ham = {f'{10 * (y // 10)}s': float(pd.Series(ex_r)[yil // 10 == y // 10].mean()) for y in sorted(set(yil))}
+                            dek = {k_: round(v_, 4) for k_, v_ in dek_ham.items()}
+                            t_ham = float(yy.mean() / (yy.std(ddof=1) / np.sqrt(len(yy)))) if len(yy) > 2 else None
                             o[kol] = dict(ort=round(float(np.mean(r)), 4), medyan=round(float(np.median(r)), 4), isabet=round(float((r > 0).mean()), 3),
                                           spy_fark=round(float(np.nanmean(ex_s)), 4), rast_fark=round(float(np.nanmean(ex_r)), 4),
-                                          rast_fark_yil_t=round(float(yy.mean() / (yy.std(ddof=1) / np.sqrt(len(yy)))), 2) if len(yy) > 2 else None,
-                                          on_yil=dek, rast_ort=round(float(np.nanmean(rnd)), 4))
+                                          rast_fark_yil_t=round(t_ham, 2) if t_ham is not None else None, on_yil=dek, rast_ort=round(float(np.nanmean(rnd)), 4),
+                                          # HAM değerler (31 Ara, #33 yorum 8256439275): kararlar bunlarla verilir, yuvarlanmışlar yalnız gösterim
+                                          rast_fark_ham=float(np.nanmean(ex_r)), rast_fark_yil_t_ham=t_ham, on_yil_ham=dek_ham)
                     for kol in ('3a_ortalama_alti', '6a_ortalama_alti', '6a_sure', '12a_sure', '12a_ortalama_alti', '12a_taban_alti'):
-                        try: o['portfoy_' + kol] = dict(zip(('yillik', 'dusus', 'donem45_arti', 'donem45_arti_n', 'donem45_n'), portfoy(X, kol, kapan, gunler)))
+                        try: o['portfoy_' + kol] = dict(zip(('yillik', 'dusus', 'donem45_arti', 'donem45_arti_n', 'donem45_n', 'yillik_ham', 'dusus_ham'), portfoy(X, kol, kapan, gunler)))
                         except Exception as ex_: o['portfoy_' + kol] = dict(hata=f'{type(ex_).__name__}: {ex_}')
                     so[tur] = o
                     print(u, aralik, fz, tur, 'n', len(X), '| 12a süre', o['12a_sure'], '| 12a ort.altı', o['12a_ortalama_alti']['rast_fark'], o['12a_ortalama_alti']['spy_fark'],
