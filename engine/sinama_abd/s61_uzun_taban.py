@@ -52,6 +52,9 @@ def cikis(d, gi, ufuk, tur, tab, sma):
     return son, C[son]
 
 
+GECMIS = 400   # girişten önce en az bu kadar günlük mum (önceden tüm veri uzunluğuna bakılıyordu: geleceğe bakma)
+
+
 def uzun_ort(d, aralik, faz, B=None):
     """Tek uzun ortalama tanımı (olay ve rastgele kıyas aynı): sn mumluk kapanış ortalaması (haftalık 40 hafta, aylık 10 ay),
     mum kapanışında bilinen değer günlere ileri taşınır (o mumun son gününden itibaren). Döner {gün indeksi: değer}.
@@ -67,12 +70,12 @@ def bir(args):
     t, d, aralik, faz = args; out = []
     try:
         d = d[['Open', 'High', 'Low', 'Close']].dropna()
-        if len(d) < 400: return out
+        if len(d) <= GECMIS: return out
         B = mumlar(d, aralik, faz); sma = uzun_ort(d, aralik, faz, B)
         Ci = {g: i for i, g in enumerate(d.index)}
         for j, tur, tab in olaylar(B, aralik):
             gs = Ci.get(B.index[j]);
-            if gs is None or gs + 1 >= len(d): continue
+            if gs is None or gs + 1 >= len(d) or gs + 1 < GECMIS: continue     # geçmiş şartı giriş gününde (31 Ara, #33 yorum 8245134399)
             gi = gs + 1; e = d.Open.iloc[gi]
             r = {}
             for uk, uf in UFUK.items():
@@ -90,11 +93,11 @@ def rast(args):
     try:
         d = d[['Open', 'High', 'Low', 'Close']].dropna(); Ci = {g: i for i, g in enumerate(d.index)}
         son_n = AYAR[aralik][4]
-        if len(d) < 400: return out
+        if len(d) <= GECMIS: return out
         B = mumlar(d, aralik, faz); sma = uzun_ort(d, aralik, faz, B); BL = B.Low.to_numpy()
         for key, g in gunler:
             gi = Ci.get(g)
-            if gi is None or gi + 1 >= len(d): continue
+            if gi is None or gi + 1 >= len(d) or gi < GECMIS: continue
             # taban: olaylar() ile aynı tanım (31 Ara, ChatGPT #33 yorum 8243993089): girişten önce kapanan son mum (sinyal mumu) hariç,
             # ondan önceki son_n mumun dibi; aynı faz ve mum sınırları
             j = int(B.index.searchsorted(g, side='left')) - 1
