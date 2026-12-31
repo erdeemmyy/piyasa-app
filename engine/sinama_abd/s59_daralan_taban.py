@@ -13,6 +13,9 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
 PEN = {'ANA_2010_2026': ('2010-01-01', '2026-12-31'), 'YAKIN_2017_2026': ('2017-01-01', '2026-12-31'), 'ESKI_1996_2009': ('1996-01-01', '2009-12-31')}
 LKEY = {'2h': '10_1.0_1_1', '2a': '60_1.5_0_1'}; CKS = {'10_1.0_1_1': (10, 1.0, True, True), '60_1.5_0_1': (60, 1.5, False, True)}
+# Canlı seçimle (EA.secim) seçilen mevcut-havuz seçenekleri. Düzeltme 31 Ara (ChatGPT #33 yorum 8240430503): önceden ad.startswith('mevcut')
+# yalnız 'mevcut'u yakalıyordu; A ve B yanlışlıkla PM.sec_hafta/sec_ay ile seçiliyordu.
+MEVCUT_HAVUZ = ('mevcut', 'A mevcut·daralma sırası', 'B mevcut+daralma şartı')
 SECENEK = ('mevcut', 'yeni', 'A mevcut·daralma sırası', 'B mevcut+daralma şartı', 'yeni+hacim', 'C yeni gevşek (<1,2)', 'K yeni·hacim sırası')
 GEVSEK = 1.2   # C: son 5 gün aralığı önceki 15'in 1,2 katından küçük (ön kayıt, sonuç görülmeden)
 G = {}
@@ -168,7 +171,7 @@ def main():
             for ad in SECENEK:
                 X = P[ad]; Xs = X[['t', 'gun', 'kaynak', 'hk', 'dur', 'tp', 'rid']]
                 for L_ in ('2h', '2a'):
-                    S = EA.secim(L_, Xs) if ad.startswith('mevcut') else (PM.sec_hafta(Xs) if L_ == '2h' else PM.sec_ay(Xs))
+                    S = EA.secim(L_, Xs) if ad in MEVCUT_HAVUZ else (PM.sec_hafta(Xs) if L_ == '2h' else PM.sec_ay(Xs))
                     T_ = S.merge(OK[ad][OK[ad].sec == LKEY[L_]].drop(columns=['sec']), on='rid'); T_['sira'] = T_.groupby('gun').cumcount()
                     SEC[(ad, L_)] = T_
                     for mal in (0.002, 0.004): isler.append(((ad, L_, mal), T_, L_, mal))

@@ -52,17 +52,23 @@ def cikis(d, gi, ufuk, tur, tab, sma):
     return son, C[son]
 
 
+def uzun_ort(d, aralik, faz, B=None):
+    """Tek uzun ortalama tanımı (olay ve rastgele kıyas aynı): sn mumluk kapanış ortalaması (haftalık 40 hafta, aylık 10 ay),
+    mum kapanışında bilinen değer günlere ileri taşınır (o mumun son gününden itibaren). Döner {gün indeksi: değer}.
+    Değişiklik 31 Ara (ChatGPT #33 yorum 8240430503): rastgele kıyas önceden günlük rolling(sn×5|21) kullanıyordu."""
+    if B is None: B = mumlar(d, aralik, faz)
+    sn = AYAR[aralik][5]
+    sma_g = B.Close.rolling(sn).mean().reindex(d.index, method='ffill')
+    return {i: v for i, v in enumerate(sma_g.to_numpy()) if v == v}
+
+
 def bir(args):
     """Bir hisse, bir aralık, bir faz: olaylar ve getiriler."""
     t, d, aralik, faz = args; out = []
     try:
         d = d[['Open', 'High', 'Low', 'Close']].dropna()
         if len(d) < 400: return out
-        B = mumlar(d, aralik, faz); _, _, _, _, _, sn = AYAR[aralik]
-        sma_b = B.Close.rolling(sn).mean()
-        # uzun ortalama: mum kapanışında bilinen değer, günlere ileri taşınır (o mumun son gününden itibaren)
-        sma_g = sma_b.reindex(d.index, method='ffill')
-        sma = {i: v for i, v in enumerate(sma_g.to_numpy()) if v == v}
+        B = mumlar(d, aralik, faz); sma = uzun_ort(d, aralik, faz, B)
         Ci = {g: i for i, g in enumerate(d.index)}
         for j, tur, tab in olaylar(B, aralik):
             gs = Ci.get(B.index[j]);
@@ -80,11 +86,11 @@ def bir(args):
 
 def rast(args):
     """Rastgele kıyas: hisse t, giriş günleri listesi → aynı kurallarla getiriler (taban altı: son 13 hafta/3 ay dibi)."""
-    t, d, gunler, aralik = args; out = []
+    t, d, gunler, aralik, faz = args; out = []
     try:
         d = d[['Open', 'High', 'Low', 'Close']].dropna(); Ci = {g: i for i, g in enumerate(d.index)}
-        _, _, _, _, son_n, sn = AYAR[aralik]; gun_n = son_n * (5 if aralik == 'haftalik' else 21)
-        sma_g = d.Close.rolling(sn * (5 if aralik == 'haftalik' else 21)).mean(); sma = {i: v for i, v in enumerate(sma_g.to_numpy()) if v == v}
+        son_n = AYAR[aralik][4]; gun_n = son_n * (5 if aralik == 'haftalik' else 21)
+        sma = uzun_ort(d, aralik, faz) if len(d) >= 400 else {}
         for key, g in gunler:
             gi = Ci.get(g)
             if gi is None or gi < gun_n or gi + 1 >= len(d): continue
@@ -99,26 +105,27 @@ def rast(args):
 
 
 def portfoy(E, kol, kapan, gunler):
-    """Sinyal başına %10, en çok 10 pozisyon; Decimal nakit (ROUND_HALF_EVEN, kuruş); günlük değerleme. Döner (yıllık %, en büyük düşüş %, 45 g dönemlerin artı payı)."""
+    """Sinyal başına %10, en çok 10 pozisyon; Decimal nakit (ROUND_HALF_EVEN, kuruş); günlük değerleme. Döner (yıllık %, en büyük düşüş %, 45 g dönemlerin artı payı).
+    Değişiklik 31 Ara (ChatGPT #33 yorum 8240430503): boyut açılışta bilinen değerle (nakit + açık pozisyonlar önceki kapanışla);
+    o günün çıkışlarından gelen nakit ve boşalan yer ancak ertesi günün alımlarında kullanılır (çıkışın gün içi saati bilinmiyor)."""
     E = E.sort_values('giris'); nakit = Dm('100000'); acik = []; nav = []; q2 = Dm('0.01'); mal = Dm(str(MAL / 2))
     ev = {}
     for k in E.itertuples(): ev.setdefault(k.giris, []).append(k)
     for g in gunler:
-        for p in [p for p in acik if p['cik'] <= g]:
-            px = Dm(repr(p['cf'])); nakit += (p['q'] * px * (1 - mal)).quantize(q2, ROUND_HALF_EVEN); acik.remove(p)
-        deg = sum((p['q'] * Dm(repr(float(kapan[p['t']].get(g, p['son'])))) for p in acik), Dm(0))
-        for p in acik:
-            v = kapan[p['t']].get(g)
-            if v is not None and v == v: p['son'] = float(v)
-        oz = nakit + deg
+        oz_ac = nakit + sum((p['q'] * Dm(repr(p['son'])) for p in acik), Dm(0))      # açılışta bilinen: önceki kapanış
         for k in ev.get(g, []):
             if len(acik) >= 10: break
-            tut = (oz * Dm('0.10')).quantize(q2, ROUND_HALF_EVEN)
+            tut = (oz_ac * Dm('0.10')).quantize(q2, ROUND_HALF_EVEN)
             if tut > nakit or tut <= 0: continue
             e = Dm(repr(k.e)); q = tut / (e * (1 + mal)); nakit -= tut
             rr, ct = getattr(k, 'r')[kol]
             acik.append(dict(t=k.t, q=q, cik=pd.Timestamp(ct), cf=float(k.e * (1 + rr + MAL)), son=k.e))
-        nav.append(float(oz))
+        for p in [p for p in acik if p['cik'] <= g]:
+            px = Dm(repr(p['cf'])); nakit += (p['q'] * px * (1 - mal)).quantize(q2, ROUND_HALF_EVEN); acik.remove(p)
+        for p in acik:
+            v = kapan[p['t']].get(g)
+            if v is not None and v == v: p['son'] = float(v)
+        nav.append(float(nakit + sum((p['q'] * Dm(repr(p['son'])) for p in acik), Dm(0))))
     s = pd.Series(nav, index=gunler); s = s[s.index >= E.giris.min()] if len(E) else s
     if len(s) < 300: return None, None, None
     yil = (s.iloc[-1] / s.iloc[0]) ** (252 / len(s)) - 1
@@ -155,7 +162,7 @@ def main():
                         aday = np.array(T)
                     for t in RNG.choice(aday, size=min(NRAST, len(aday)), replace=False): isler.setdefault(t, []).append((k.key, k.giris))
                 with cf.ProcessPoolExecutor() as ex:
-                    RR = [x for L_ in ex.map(rast, [(t, D[t], g, aralik) for t, g in isler.items() if t in D], chunksize=4) for x in L_]
+                    RR = [x for L_ in ex.map(rast, [(t, D[t], g, aralik, fz) for t, g in isler.items() if t in D], chunksize=4) for x in L_]
                 RD = {}
                 for key, r in RR: RD.setdefault(key, []).append(r)
                 so = {}
@@ -175,7 +182,7 @@ def main():
                                           spy_fark=round(float(np.nanmean(ex_s)), 4), rast_fark=round(float(np.nanmean(ex_r)), 4),
                                           rast_fark_yil_t=round(float(yy.mean() / (yy.std(ddof=1) / np.sqrt(len(yy)))), 2) if len(yy) > 2 else None,
                                           on_yil=dek, rast_ort=round(float(np.nanmean(rnd)), 4))
-                    for kol in ('6a_sure', '12a_sure', '12a_ortalama_alti', '12a_taban_alti'):
+                    for kol in ('3a_ortalama_alti', '6a_ortalama_alti', '6a_sure', '12a_sure', '12a_ortalama_alti', '12a_taban_alti'):
                         try: o['portfoy_' + kol] = dict(zip(('yillik', 'dusus', 'donem45_arti'), portfoy(X, kol, kapan, gunler)))
                         except Exception as ex_: o['portfoy_' + kol] = dict(hata=f'{type(ex_).__name__}: {ex_}')
                     so[tur] = o

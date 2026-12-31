@@ -1,0 +1,2 @@
+s61_uzun_taban.py
+s59_daralan_taban.py
