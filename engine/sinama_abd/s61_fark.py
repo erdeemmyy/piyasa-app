@@ -1,0 +1,66 @@
+"""Sınama 61 fark tanısı (31 Ara, ChatGPT #33 yorum 8252503835): aynı sabit veriyle (tek indirme) üç sürüm:
+v4b13 = 4b13b4c6 (vade = hissenin satır sayısı), vd8fa = d8faa92a (vade SPY takviminde), v7ee = 7ee71018 (vade ortak takvimde, SPY öncesi dahil).
+(1) Olay düzeyi: her U2 hissesinde bir() çıktıları (çıkış tarihi ve getiri) sürümler arasında karşılaştırılır (giriş ≥ 1996-01-02).
+(2) Özet düzeyi: üç sürümün main()'i aynı veriyle koşulur, karar ölçüleri yan yana. Çıktı: sonuc_s61_fark.json."""
+import os, sys, json, pandas as pd
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
+import s61_v4b13 as V1, s61_vd8fa as V2, s61_v7ee as V3
+import sp500_yarim as SY
+from tarihsel_sinama import veri
+
+VS = {'v4b13': V1, 'vd8fa': V2, 'v7ee': V3}
+FZ = {'haftalik': ['W-MON', 'W-WED', 'W-FRI'], 'aylik': ['0', '10', '20']}
+
+
+def karar(S):
+    o = {}
+    for ar, fz in FZ.items():
+        for su in ('3a', '6a', '12a'):
+            for c in ('sure', 'taban_alti', 'ortalama_alti'):
+                O = [S[f'U2 {ar} {x}']['taban'] for x in fz]; R = [x.get(f'{su}_{c}') for x in O]
+                if any(r is None or 'rast_fark' not in r for r in R): continue
+                P = [x.get(f'portfoy_{su}_{c}') or {} for x in O]
+                p45 = [p['donem45_arti_n'] / p['donem45_n'] if p.get('donem45_n') else None for p in P]
+                base = all(r['rast_fark'] > 0 for r in R) and all(r['rast_fark_yil_t'] >= 2 for r in R) and all(sum(v > 0 for v in r['on_yil'].values()) >= 3 for r in R)
+                m = sum(p45) / 3 if None not in p45 else None
+                aday = bool(base and m is not None and m >= 0.6 and all(p.get('dusus', -999) >= -55.2 for p in P))
+                o[f'{ar} {su} {c}'] = dict(t=[r['rast_fark_yil_t'] for r in R], n=[x['n'] for x in O], pf=[p.get('yillik') for p in P],
+                                          dd=[p.get('dusus') for p in P], m45=m, aday=aday)
+    return o
+
+
+if __name__ == '__main__':
+    D0 = veri(); spy = D0['SPY']; KESIM = spy.index[-1]
+    DU = pd.read_csv(os.path.join(HERE, 'sp500_fiyat_durum.csv.gz'), parse_dates=['bas', 'bit'])
+    T2 = sorted(DU[DU.fiyatli].t.unique()); D2 = SY.indir([t for t in T2 if t not in D0]); D = {**D2, **D0}
+    T2 = [t for t in T2 if t in D]
+    TK = {'v4b13': spy.index, 'vd8fa': spy.index, 'v7ee': V3.ortak_takvim(spy.index, [x.index for x in D.values()])}
+    out = dict(aciklama=__doc__.split('\n')[0], hisse=len(T2), spy_bas=str(spy.index[0].date()),
+               spy_oncesi_seans=int((TK['v7ee'] < spy.index[0]).sum()), olay={}, ornek={}, ozet={})
+    # (1) olay düzeyi
+    for ar, fz in FZ.items():
+        for f in fz:
+            ev = {}
+            for v, M in VS.items():
+                ev[v] = {}
+                for t in T2:
+                    for r in M.bir((t, D[t], ar, f, KESIM, TK[v])):
+                        if r['giris'] >= SY.BAS: ev[v][(t, str(r['giris'].date()), r['tur'])] = r['r']
+            k0 = set(ev['v4b13']); st = dict(olay={v: len(ev[v]) for v in ev}, ayni_kume=all(set(ev[v]) == k0 for v in ev))
+            for a, b in (('v4b13', 'vd8fa'), ('vd8fa', 'v7ee'), ('v4b13', 'v7ee')):
+                ort = set(ev[a]) & set(ev[b]); fark = [(k, h) for k in ort for h in ev[a][k] if ev[a][k][h] != ev[b][k][h]]
+                st[f'{a}~{b}'] = dict(ortak=len(ort), farkli_olay=len({k for k, _ in fark}), farkli_hucre=len(fark),
+                                      gun_farki=int(sum(ev[a][k][h][1] != ev[b][k][h][1] for k, h in fark)))
+                if fark: out['ornek'][f'{ar} {f} {a}~{b}'] = [dict(k=list(k), h=h, a=ev[a][k][h], b=ev[b][k][h], gun1=str(D[k[0]].index[0].date()))
+                                                              for k, h in sorted(fark)[:8]]
+            out['olay'][f'{ar} {f}'] = st; print(ar, f, json.dumps(st, default=str), flush=True)
+    # (2) özet düzeyi, aynı veri
+    for v, M in VS.items():
+        M._VERI.clear(); M._VERI.update(D0=D0, D2=D2)
+        fn = f'/tmp/s61_fark_{v}.json'; M.main('fork', fn)
+        out['ozet'][v] = karar(json.load(open(fn))['sonuc'])
+    for k in out['ozet']['v4b13']:
+        a, b, c = (out['ozet'][v].get(k) for v in VS)
+        if a != b or b != c: print('ÖZET FARK', k, a, b, c, flush=True)
+    print('adaylar', {v: [k for k, x in out['ozet'][v].items() if x['aday']] for v in VS})
+    json.dump(out, open(os.path.join(HERE, 'sonuc_s61_fark.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
