@@ -209,11 +209,11 @@ def veri_ozeti(D):
     return h.hexdigest()
 
 
-def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json'):
+def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json', tohum=61):
     import sp500_yarim as SY
     from sp500_vix import uye_maskesi
     from tarihsel_sinama import veri
-    RNG = np.random.default_rng(61)          # her koşuda aynı tohumdan (fork/spawn karşılaştırması aynı eşleri seçsin)
+    RNG = np.random.default_rng(tohum)          # her koşuda aynı tohumdan (fork/spawn karşılaştırması aynı eşleri seçsin)
     t0 = time.time()
     if 'D0' not in _VERI: _VERI['D0'] = veri()
     D0 = _VERI['D0']; spy = D0['SPY']; gunler = spy.index
