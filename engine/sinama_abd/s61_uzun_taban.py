@@ -85,16 +85,21 @@ def bir(args):
 
 
 def rast(args):
-    """Rastgele kıyas: hisse t, giriş günleri listesi → aynı kurallarla getiriler (taban altı: son 13 hafta/3 ay dibi)."""
+    """Rastgele kıyas: hisse t, giriş günleri listesi → aynı kurallarla getiriler (taban altı: sinyal mumu hariç önceki 13 hafta/3 ay mumunun dibi)."""
     t, d, gunler, aralik, faz = args; out = []
     try:
         d = d[['Open', 'High', 'Low', 'Close']].dropna(); Ci = {g: i for i, g in enumerate(d.index)}
-        son_n = AYAR[aralik][4]; gun_n = son_n * (5 if aralik == 'haftalik' else 21)
-        sma = uzun_ort(d, aralik, faz) if len(d) >= 400 else {}
+        son_n = AYAR[aralik][4]
+        if len(d) < 400: return out
+        B = mumlar(d, aralik, faz); sma = uzun_ort(d, aralik, faz, B); BL = B.Low.to_numpy()
         for key, g in gunler:
             gi = Ci.get(g)
-            if gi is None or gi < gun_n or gi + 1 >= len(d): continue
-            tab = float(d.Low.iloc[gi - gun_n:gi].min()); e = d.Open.iloc[gi]; r = {}
+            if gi is None or gi + 1 >= len(d): continue
+            # taban: olaylar() ile aynı tanım (31 Ara, ChatGPT #33 yorum 8243993089): girişten önce kapanan son mum (sinyal mumu) hariç,
+            # ondan önceki son_n mumun dibi; aynı faz ve mum sınırları
+            j = int(B.index.searchsorted(g, side='left')) - 1
+            if j < son_n: continue
+            tab = float(BL[j - son_n:j].min()); e = d.Open.iloc[gi]; r = {}
             for uk, uf in UFUK.items():
                 for ck in CIKIS:
                     ci, cf_ = cikis(d, gi, uf, ck, tab, sma); r[f'{uk}_{ck}'] = float(cf_ / e - 1 - MAL)
