@@ -52,6 +52,21 @@ def cikis(d, gi, ufuk, tur, tab, sma):
     return son, C[son]
 
 
+KESIM = None; TAKVIM = None   # ortak takvim kesimi (main'de SPY'nin son günü); tüm hisselerin verisi bu güne kırpılır (31 Ara, #33 yorum 8247445583)
+
+
+def kirp(d):
+    d = d[['Open', 'High', 'Low', 'Close']].dropna()
+    return d[d.index <= KESIM] if KESIM is not None else d
+
+
+def vade_durum(d, gi, uf):
+    """'tam' | 'eksik' (ortak kesime kadar takvimde uf gün yok: sinyal ve eşlerde aynı) | 'erken' (hissenin verisi kesimden önce bitiyor)."""
+    g = d.index[gi]
+    if TAKVIM is not None and int(TAKVIM.searchsorted(KESIM, side='right')) - int(TAKVIM.searchsorted(g, side='left')) - 1 < uf: return 'eksik'
+    return 'erken' if gi + uf > len(d) - 1 else 'tam'
+
+
 GECMIS = 400   # girişten önce en az bu kadar günlük mum (önceden tüm veri uzunluğuna bakılıyordu: geleceğe bakma)
 
 
@@ -69,7 +84,7 @@ def bir(args):
     """Bir hisse, bir aralık, bir faz: olaylar ve getiriler."""
     t, d, aralik, faz = args; out = []
     try:
-        d = d[['Open', 'High', 'Low', 'Close']].dropna()
+        d = kirp(d)
         if len(d) < 2: return out
         B = mumlar(d, aralik, faz); sma = uzun_ort(d, aralik, faz, B)
         Ci = {g: i for i, g in enumerate(d.index)}
@@ -82,7 +97,7 @@ def bir(args):
                 for ck in CIKIS:
                     ci, cf_ = cikis(d, gi, uf, ck, tab, sma); r[f'{uk}_{ck}'] = (float(cf_ / e - 1 - MAL), str(d.index[ci].date()))
             out.append(dict(t=t, gun=d.index[gs], giris=d.index[gi], tur=tur, tab=tab, e=float(e), r=r,
-                            eksik={uk: bool(gi + uf > len(d) - 1) for uk, uf in UFUK.items()}))
+                            eksik={uk: vade_durum(d, gi, uf) for uk, uf in UFUK.items()}))
     except Exception as ex:
         print('hata', t, type(ex).__name__, ex, flush=True)
     return out
@@ -92,13 +107,13 @@ def rast(args):
     """Rastgele kıyas: hisse t, giriş günleri listesi → aynı kurallarla getiriler (taban altı: sinyal mumu hariç önceki 13 hafta/3 ay mumunun dibi)."""
     t, d, gunler, aralik, faz = args; out = []
     try:
-        d = d[['Open', 'High', 'Low', 'Close']].dropna(); Ci = {g: i for i, g in enumerate(d.index)}
+        d = kirp(d); Ci = {g: i for i, g in enumerate(d.index)}
         son_n = AYAR[aralik][4]
         if len(d) < 2: return out
         B = mumlar(d, aralik, faz); sma = uzun_ort(d, aralik, faz, B); BL = B.Low.to_numpy()
         for key, g in gunler:
             gi = Ci.get(g)
-            if gi is None or gi + 1 >= len(d) or gi < GECMIS: continue
+            if gi is None or gi < GECMIS: continue     # bir() ve uygun() ile aynı: giriş günü verisi var, ≥ GECMIS gün geçmiş
             # taban: olaylar() ile aynı tanım (31 Ara, ChatGPT #33 yorum 8243993089): girişten önce kapanan son mum (sinyal mumu) hariç,
             # ondan önceki son_n mumun dibi; aynı faz ve mum sınırları
             j = int(B.index.searchsorted(g, side='left')) - 1
@@ -107,7 +122,7 @@ def rast(args):
             for uk, uf in UFUK.items():
                 for ck in CIKIS:
                     ci, cf_ = cikis(d, gi, uf, ck, tab, sma); r[f'{uk}_{ck}'] = float(cf_ / e - 1 - MAL)
-            r['_eksik'] = {uk: bool(gi + uf > len(d) - 1) for uk, uf in UFUK.items()}; out.append((key, r))
+            r['_eksik'] = {uk: vade_durum(d, gi, uf) for uk, uf in UFUK.items()}; out.append((key, r))
     except Exception as ex:
         print('hata r', t, type(ex).__name__, flush=True)
     return out
@@ -146,12 +161,14 @@ def main():
     import sp500_yarim as SY
     from sp500_vix import uye_maskesi
     from tarihsel_sinama import veri
+    global KESIM, TAKVIM
     t0 = time.time(); D0 = veri(); spy = D0['SPY']; gunler = spy.index
+    KESIM = spy.index[-1]; TAKVIM = spy.index; print('ortak takvim kesimi', KESIM.date(), flush=True)
     DU = pd.read_csv(os.path.join(HERE, 'sp500_fiyat_durum.csv.gz'), parse_dates=['bas', 'bit'])
     T2 = sorted(DU[DU.fiyatli].t.unique()); D2 = SY.indir([t for t in T2 if t not in D0]); D = {**D2, **D0}
     T2 = [t for t in T2 if t in D]; T0 = [t for t in D0 if t != 'SPY']
     kapan = {t: D[t].Close.to_dict() for t in set(T0) | set(T2)}; spc = spy.Close
-    IX = {t: D[t][['Open', 'High', 'Low', 'Close']].dropna().index for t in set(T0) | set(T2)}
+    IX = {t: kirp(D[t]).index for t in set(T0) | set(T2)}
     out = dict(tarih=str(pd.Timestamp.today().date()), aciklama=__doc__.split('\n')[0], sonuc={})
     for u, T in (('U2', T2), ('U0', T0)):
         for aralik in ('haftalik', 'aylik'):
@@ -168,7 +185,7 @@ def main():
                 def uygun(t, g):
                     ix = IX.get(t)
                     if ix is None or g not in ix: return False
-                    p_ = ix.get_loc(g); return GECMIS <= p_ and p_ + 1 < len(ix)
+                    return GECMIS <= ix.get_loc(g)
                 for k in E.itertuples():
                     if u == 'U2':
                         aday = uy[(uy.bas <= k.gun) & ((uy.bit.isna()) | (uy.bit > k.gun))].t.to_numpy()
@@ -188,8 +205,8 @@ def main():
                     o = dict(n=int(len(X)))
                     ne = np.array([len(RD.get(kk, [])) for kk in X.key])
                     o['esler'] = dict(ort=round(float(ne.mean()), 3), bes_pay=round(float((ne == NRAST).mean()), 4), en_az=int(ne.min()), sifir=int((ne == 0).sum()))
-                    o['eksik_vade'] = {uk: dict(olay=int(sum(z[uk] for z in X.eksik)),
-                                                rast=int(sum(q['_eksik'][uk] for kk in X.key for q in RD.get(kk, [])))) for uk in UFUK}
+                    o['eksik_vade'] = {uk: {f'{y}_{v}': int(sum(z[uk] == v for z in X.eksik) if y == 'olay' else sum(q['_eksik'][uk] == v for kk in X.key for q in RD.get(kk, [])))
+                                            for y in ('olay', 'rast') for v in ('eksik', 'erken')} for uk in UFUK}
                     for uk, uf in UFUK.items():
                         for ck in CIKIS:
                             kol = f'{uk}_{ck}'; r = X.r.map(lambda z: z[kol][0]).to_numpy()
