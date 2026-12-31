@@ -901,11 +901,37 @@ Bir karar yılı çıkarılınca (ortak günler), vadenin MCB'si:
 
 Sonuç: kural bağlanmaz.
 
+### Sektör korelasyonu eklenmiş VIX + genişlik (risk21bm tekrarı, denetim/sektor_korelasyon_kontrol.py → sonuc/sektor_korelasyon.txt)
+VIX + genişlik modeline yeni bir değişken eklendi: 9 sektör ETF'sinin son 20 seanstaki 36 ikili korelasyonunun ortalaması (ρ̄).
+
+Bağımsız kod ρ̄'yu kendi döngüsüyle hesaplıyor (ortalamadan arındırma, birim norm, Aᵀ A). Ana model yeniden kuruldu ve Pt breadth ile eşitliği denetlendi. Bütün sayılar üçüncü tarafınkiyle aynı.
+
+ρ̄'nun standart eğimi her yıl negatif (−0,19 … −0,36). Yani yüksek eş hareket daha düşük olasılık veriyor; bu, Preis ve ark.'nın eşzamanlı stres sezgisinin tersi.
+
+Tüm 1760 gün:
+- Brier: 0,136813 → 0,138866 (kötüleşiyor).
+- MCB: 0,004524 → 0,006882 (kötüleşiyor).
+
+Sabit 670 ortak gün:
+- DSC artıyor: birlikte 0,001062 → 0,001073; 2019-21 0,000831 → 0,001582; 2022-25 0,002279 → 0,002747.
+- MCB kötüleşiyor: birlikte 0,001921 → 0,004840.
+- Brier kötüleşiyor: birlikte 0,108268 → 0,111176.
+
+Yıllık Brier 7 yılın 3'ünde iyileşiyor: 2019, 2022, 2025. En büyük kötüleşme 2021'de (+0,0170).
+
+Hesap (temiz günlerde p ≥ 0,20 → 20 seans yarım):
+- Temiz günlerin 164'ünde eşik kararı değişiyor.
+- Genişlik: 1226,98 $, 42 emir. Yeni model: 1156,455 $, 58 emir, ücret 111,64 $.
+- DD iki modelde de −20,90.
+- RV 1599,54 $; al-tut 1438,77 $.
+
+Ortak ölçüt (Brier ve MCB, iki kesit, iki gün kümesi; genişlik, VIX ve RV'ye karşı) geçmiyor. Kural bağlanmaz.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 70 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bl (63 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 70 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 71 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bm (64 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 71 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 70 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 71 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
