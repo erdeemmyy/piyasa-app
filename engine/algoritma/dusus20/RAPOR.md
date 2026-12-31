@@ -927,11 +927,42 @@ Hesap (temiz günlerde p ≥ 0,20 → 20 seans yarım):
 
 Ortak ölçüt (Brier ve MCB, iki kesit, iki gün kümesi; genişlik, VIX ve RV'ye karşı) geçmiyor. Kural bağlanmaz.
 
+### 500 $ son değer farkının maliyet ayrıştırması (risk21bn tekrarı, denetim/maliyet_ayristirma_kontrol.py → sonuc/maliyet_ayristirma.txt)
+#71'deki sinyaller ve işlem günleri değiştirilmedi. Her kural ve her başlangıç dört ücret ayarıyla yeniden hesaplandı:
+- brüt (ücretsiz),
+- yalnız %0,1 oran,
+- yalnız 1,50 $ sabit ücret,
+- net (ikisi birlikte).
+
+İki kural arasındaki fark brüt, sabit ücret ve oran payına bölündü. Ücretler hangi sırayla eklenirse farklı pay çıkacağı için iki ekleme sırasının ortalaması alındı (Shapley).
+
+Bağımsız kod ilk_alarm.defter2'nin ücret parametrelerini kullanıyor. Doğrulamalar:
+- 7 kural × 20 başlangıç × 4 ayak = 560 son değer.
+- Brüt ayak her yolda, ağırlık değişimleri arasında al-tut çarpımıyla 1 $ içinde tutuyor.
+- Üçüncü tarafın betiği bizim sektor_korelasyon_kontrol.py'mizle çapraz denetim yaptı: 560/560 son değer birebir eşit, çıktı aynı.
+
+Genişlik − korelasyonlu model (ortalama $):
+- Net fark 70,74. Brüt 29,97, sabit ücret 31,50, oran 9,27.
+- Net fark 20/20 başlangıçta pozitif (69,40 … 73,43).
+- Maliyetler 20/20 başlangıçta farkın yarısından fazlasını açıklıyor.
+- Yani korelasyonlu modelin geride kalmasının çoğu, fazladan 16 emrin ücretinden geliyor.
+
+VIX, pasif al-tuta karşı:
+- Brütte 20/20 başlangıçta pasiften iyi (fark +34,77 $).
+- Nette 0/20 (net −91,37 $; sabit ücret 97,27, oran 28,87).
+- VIX zamanlamasının brüt kazancını ücretler tamamen siliyor.
+
+RV, pasife karşı: brütte (+237,92 $) ve nette (+161,97 $) 20/20 başlangıçta iyi.
+
+VIX'e karşı vade, kredi ve genişlik: farkın kaynağı brüt; maliyet payı 0/20.
+
+Sonuç: kural bağlanmaz.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 71 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bm (64 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 71 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 72 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bn (65 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 72 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 71 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 72 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

@@ -1,0 +1,14 @@
+vix      medyan brüt / yalnız oran / yalnız sabit / net: 1482.095 / 1449.830 / 1378.330 / 1347.380
+rv       medyan brüt / yalnız oran / yalnız sabit / net: 1684.115 / 1663.900 / 1619.285 / 1599.540
+term     medyan brüt / yalnız oran / yalnız sabit / net: 1331.260 / 1303.650 / 1232.760 / 1206.325
+credit   medyan brüt / yalnız oran / yalnız sabit / net: 1400.885 / 1371.800 / 1305.765 / 1277.830
+breadth  medyan brüt / yalnız oran / yalnız sabit / net: 1362.580 / 1332.965 / 1255.230 / 1226.980
+sync     medyan brüt / yalnız oran / yalnız sabit / net: 1332.790 / 1293.465 / 1193.415 / 1156.455
+hold     medyan brüt / yalnız oran / yalnız sabit / net: 1447.505 / 1444.615 / 1441.660 / 1438.770
+son değer sayısı: 560 (7 kural × 20 başlangıç × 4 ayak)
+breadth − sync: ortalama brüt +29.9715, sabit +31.5037, oran +9.2653, net +70.7405; brüt>0 20/20, net>0 20/20, maliyet çoğunluğu 20/20; net aralık 69.40 … 73.43
+vix − term: ortalama brüt +151.6735, sabit -5.1945, oran -4.6265, net +141.8525; brüt>0 20/20, net>0 20/20, maliyet çoğunluğu 0/20; net aralık 136.77 … 151.66
+vix − credit: ortalama brüt +81.6650, sabit -8.5740, oran -3.1115, net +69.9795; brüt>0 20/20, net>0 20/20, maliyet çoğunluğu 0/20; net aralık 67.24 … 75.23
+vix − breadth: ortalama brüt +120.1495, sabit +3.5850, oran -2.6915, net +121.0430; brüt>0 20/20, net>0 20/20, maliyet çoğunluğu 0/20; net aralık 116.91 … 128.86
+hold − vix: ortalama brüt -34.7710, sabit +97.2695, oran +28.8740, net +91.3725; brüt>0 0/20, net>0 20/20, maliyet çoğunluğu 20/20; net aralık 90.98 … 91.55
+hold − rv: ortalama brüt -237.9170, sabit +58.7687, oran +17.1768, net -161.9715; brüt>0 0/20, net>0 0/20, maliyet çoğunluğu 0/20; net aralık -176.61 … -154.30
