@@ -632,83 +632,23 @@
    "aciklama_en": "Delta Air Lines, Inc. provides scheduled air transportation for passengers and cargo in the United States and internationally.",
    "dusus": null,
    "dusus_en": null
-  },
-  "RVMD": {
-   "added": "2026-12-31",
-   "price_add": 172.5399932861328,
-   "zones": [
-    [
-     168.55,
-     "SMA200 + destek (2 temas) + Fib %38,2"
-    ],
-    [
-     157.02,
-     "destek (2 temas)"
-    ],
-    [
-     149.25,
-     "Fib %50"
-    ]
-   ],
-   "targets": [
-    185.38,
-    196.58,
-    224.31
-   ],
-   "stop": 142.5,
-   "fs_add": 10,
-   "fs2_add": null,
-   "score": null,
-   "why": "geleceğe dönük seçim: geleceğe dönük teze göre seçildi, geçmiş sınamaya dayanmıyor",
-   "grup": [
-    "G2"
-   ],
-   "neden": "Geleceğe dönük seçim: Onay geldi: FDA 26 Ağustos 2026’da daraxonrasib’i (Rasonque) pankreas kanserinde ilk RAS hedefli ilaç olarak onayladı. Faz 3’te medyan sağkalım 13,2 aya karşı 6,7 ay. Tahmin: RAS ilacının birinci basamak pankreas ve akciğer kanserine genişlemesi olasılığı %60. Olursa 3–5 yılda fiyat ~3 kat, olmazsa ~%30 düşüş; beklenen ~2,1 kat. Başlıca risk: Mevcut onay dar bir hasta grubunu kapsıyor; genişleme henüz sonuçlanmamış çalışmalara bağlı. Geleceğe dönük teze dayanır, geçmiş sınamaya değil. Tez tutarsa getiri çok yüksek olabilir; tutmazsa hisse yarıdan fazla düşebilir.",
-   "neden_en": "Forward-looking pick: Approval is here: FDA approved daraxonrasib (Rasonque) as the first RAS-targeted drug in pancreatic cancer on August 26, 2026. Median survival in Phase 3 was 6.7 months versus 13.2 months. Estimate: probability of its RAS drug expanding into first-line pancreatic and lung cancer: 60%. If it happens, price ~3x in 3–5 years; if not, ~30% drop; expected ~2.1x. Main risk: The current approval covers a narrow group of patients; expansion is due to studies that have not yet been completed. Based on a forward-looking thesis, not a backtest. If the thesis works the return can be very high; if not, the stock can fall by more than half.",
-   "aciklama": "Revolution Medicines: kanserlerin yaklaşık üçte birini tetikleyen RAS mutasyonlarını hedefleyen ilaçlar.",
-   "aciklama_en": "Revolution Medicines, Inc., a clinical-stage precision oncology company, develops novel targeted therapies for RAS-addicted cancers. The company's research and development pipeline consist of RAS(ON) inhibitors that binds RAS variants to be used as monotherapy in combination with other RAS(ON) inhibitors and/or in combination with RAS companion inhibitors or other therapeutic agents, and RAS companion inhibitors to suppress cooperating targets and pathways that sustain RAS-addicted cancers.",
-   "dusus": null,
-   "dusus_en": null
-  },
-  "ARM": {
-   "added": "2026-12-31",
-   "price_add": 175.39999389648438,
-   "zones": [
-    [
-     164.91,
-     "destek (2 temas)"
-    ],
-    [
-     146.72,
-     "destek (4 temas)"
-    ],
-    [
-     135.12,
-     "destek (2 temas)"
-    ]
-   ],
-   "targets": [
-    184.44,
-    202.8,
-    222.47
-   ],
-   "stop": 123.52,
-   "fs_add": 69,
-   "fs2_add": 35.1,
-   "score": null,
-   "why": "robotik: yapay zekâ ajanlarının robot filolarını yönetmesinden fayda görmesi beklenen hisse (tahmin, sınanmadı)",
-   "grup": [
-    "G5"
-   ],
-   "neden": "Robotik: Tahmin: robot ve yapay zekâ ajanı cihazlarında standart çip mimarisi olması (Anthropic ile robot filosu iş birliği) olasılığı %60. Olursa 3–5 yılda fiyat ~2,2 kat, olmazsa ~%45 düşüş; beklenen ~1,5 kat. Robotik yeri: yapay zekâ ajanlarının robot filolarını yönetmeye başlaması (ör. Aralık 2026 Anthropic–Arm haberi) robot, sensör ve çip tedarikçilerine talep getirebilir. Seçim geleceğe dönük tahmine dayanır, geçmişte sınanmadı.",
-   "neden_en": "Robotics: Estimate: probability of becoming the standard chip architecture in robots and AI-agent devices (robot fleet partnership with Anthropic): 60%. If it happens, price ~2.2x in 3–5 years; if not, ~45% drop; expected ~1.5x. Robotics slot: AI agents starting to run robot fleets (e.g. the December 2026 Anthropic–Arm news) could lift demand for robot, sensor and chip suppliers. Picked by forward-looking estimate, not backtested.",
-   "aciklama": "Arm Holdings plc, merkezi işlem birimi (CPU), fikri mülkiyet (IP), grafik işlem birimi IP'si, sistem IP'si, bilgi işlem alt sistemleri (CSS) ve ilgili yazılım, araç ve ilgili hizmetleri araştırır, geliştirir, lisanslar ve pazarlar. Şirket, CPU IP, GPU ve sinirsel işlem birimi (NPU) hızlandırıcıları, ara bağlantılar gibi sistem IP'si, önceden entegre edilmiş CSS'ler dahil bilgi işlem platformu ürünleri ve geliştirme araçları ve yazılımlarını içeren bir ürün portföyü sağlar.",
-   "aciklama_en": "Arm Holdings plc researches, develops, licenses, and markets central processing unit (CPU) intellectual property (IP), graphics processing unit IP, systems IP, compute subsystems (CSS), and associated software, tools and related services. The company provides a product portfolio, including CPU IP, GPU and neural processing unit (NPU) accelerators, system IP such as interconnects, compute platform products including pre-integrated CSSs, and development tools and software.",
-   "dusus": "20.11 civarında 2 günde −%17 düştü (bilanço dönemi). Son çeyrek gelir büyümesi %27. Geçmişte bu tür düşüşler tek başına geri dönmedi; temel sağlam ve ucuzsa ortalama biraz artıda (+3 puan, 12 ay).",
-   "dusus_en": "Fell 17% in 2 days around 20 Nov (earnings season). Latest-quarter revenue growth 27%. Historically such drops did not reverse on their own; if fundamentals are solid and the stock is cheap, slightly positive on average (+3 points, 12 months)."
   }
  },
  "log": [
+  {
+   "date": "2026-12-31",
+   "t": "ARM",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor v2 (makul fiyatlı büyüme) 40 altına düştü",
+   "price": 175.39999389648438
+  },
+  {
+   "date": "2026-12-31",
+   "t": "RVMD",
+   "action": "ÇIKARILDI",
+   "reason": "temel skor 40 altına düştü",
+   "price": 172.5399932861328
+  },
   {
    "date": "2026-12-31",
    "t": "ARM",
@@ -1254,20 +1194,6 @@
    "action": "EKLENDİ",
    "reason": "temel skor 68, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
    "price": 115.91999816894531
-  },
-  {
-   "date": "2026-12-08",
-   "t": "ADSK",
-   "action": "EKLENDİ",
-   "reason": "temel skor 76, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
-   "price": 237.82000732421875
-  },
-  {
-   "date": "2026-12-08",
-   "t": "FAST",
-   "action": "EKLENDİ",
-   "reason": "temel skor 66, sınıf ALIM BÖLGESİNDE, fiyat alım kademesinde",
-   "price": 53.040000915527344
   }
  ],
  "last_eval": "2026-12-31"
