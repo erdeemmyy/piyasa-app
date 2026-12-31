@@ -5,11 +5,12 @@ v4b13 = 4b13b4c6 (vade = hissenin satır sayısı), vd8fa = d8faa92a (vade SPY t
 import os, sys, json, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
 import s61_v4b13 as V1, s61_vd8fa as V2, s61_v7ee as V3
+import s61_uzun_taban as V0
 import sp500_yarim as SY
 from tarihsel_sinama import veri
 
 VS = {'v4b13': V1, 'vd8fa': V2, 'v7ee': V3}
-FZ = {'haftalik': ['W-MON', 'W-WED', 'W-FRI'], 'aylik': ['0', '10', '20']}
+FZ = {'haftalik': ['W-MON', 'W-WED', 'W-FRI'], 'aylik': [0, 10, 20]}   # faz türü sınamadaki FAZ ile aynı (aylıkta sayı)
 
 
 def karar(S):
@@ -32,11 +33,12 @@ def karar(S):
 if __name__ == '__main__':
     D0 = veri(); spy = D0['SPY']; KESIM = spy.index[-1]
     DU = pd.read_csv(os.path.join(HERE, 'sp500_fiyat_durum.csv.gz'), parse_dates=['bas', 'bit'])
-    T2 = sorted(DU[DU.fiyatli].t.unique()); D2 = SY.indir([t for t in T2 if t not in D0]); D = {**D2, **D0}
+    T2 = sorted(DU[DU.fiyatli].t.unique()); D2 = V0.u2_veri([t for t in T2 if t not in D0]); D = {**D2, **D0}
     T2 = [t for t in T2 if t in D]
     TK = {'v4b13': spy.index, 'vd8fa': spy.index, 'v7ee': V3.ortak_takvim(spy.index, [x.index for x in D.values()])}
     out = dict(aciklama=__doc__.split('\n')[0], hisse=len(T2), spy_bas=str(spy.index[0].date()),
-               spy_oncesi_seans=int((TK['v7ee'] < spy.index[0]).sum()), olay={}, ornek={}, ozet={})
+               spy_oncesi_seans=int((TK['v7ee'] < spy.index[0]).sum()), veri_sha=V0.veri_ozeti(D), olay={}, ornek={}, ozet={})
+    print('girdi sha256', out['veri_sha'], flush=True)
     # (1) olay düzeyi
     for ar, fz in FZ.items():
         for f in fz:
@@ -62,5 +64,9 @@ if __name__ == '__main__':
     for k in out['ozet']['v4b13']:
         a, b, c = (out['ozet'][v].get(k) for v in VS)
         if a != b or b != c: print('ÖZET FARK', k, a, b, c, flush=True)
+    import hashlib
+    out['sonuc_sha'] = {v: hashlib.sha256(json.dumps(out['ozet'][v], sort_keys=True).encode()).hexdigest() for v in VS}
+    out['olay_sha'] = hashlib.sha256(json.dumps(out['olay'], sort_keys=True, default=str).encode()).hexdigest()
+    print('sonuç sha256', out['sonuc_sha'], 'olay sha256', out['olay_sha'], flush=True)
     print('adaylar', {v: [k for k, x in out['ozet'][v].items() if x['aday']] for v in VS})
     json.dump(out, open(os.path.join(HERE, 'sonuc_s61_fark.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)

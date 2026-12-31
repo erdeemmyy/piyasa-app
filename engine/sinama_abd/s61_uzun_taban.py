@@ -184,6 +184,29 @@ def portfoy(E, kol, kapan, gunler):
 
 
 _VERI = {}
+U2_KOPYA = os.path.join(HERE, 'u2_fiyat_1989.pkl')   # sabit fiyat kopyası (31 Ara, #33): Actions önbelleğinde tutulur, depoya girmez
+
+
+def u2_veri(T):
+    """U2'nin D0 dışı hisse fiyatları. Kopya varsa yalnız ondan okunur (yeniden indirme yok, koşudan koşuya aynı girdi);
+    yoksa bir kez indirilip kopyaya yazılır. Kopyada olmayan hisse istenirse indirilmez, eksik sayısı yazılır."""
+    import sp500_yarim as SY
+    if os.path.exists(U2_KOPYA):
+        K = pd.read_pickle(U2_KOPYA); eks = [t for t in T if t not in K]
+        print('U2 fiyat kopyası okundu:', len(K), 'hisse; kopyada olmayan', len(eks), flush=True)
+        return {t: K[t] for t in T if t in K}
+    D = SY.indir(T); pd.to_pickle(D, U2_KOPYA); print('U2 fiyatı indirildi ve kopyalandı:', len(D), 'hisse', flush=True)
+    return D
+
+
+def veri_ozeti(D):
+    """Girdinin parmak izi: hisse adları + her serinin değerleri (sha256)."""
+    import hashlib
+    h = hashlib.sha256()
+    for t in sorted(D):
+        x = D[t]; h.update(t.encode()); h.update(np.ascontiguousarray(x.index.asi8).tobytes())
+        h.update(np.ascontiguousarray(x[['Open', 'High', 'Low', 'Close']].to_numpy(dtype='float64')).tobytes())
+    return h.hexdigest()
 
 
 def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json'):
@@ -198,7 +221,7 @@ def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json'):
     MC = mp.get_context(yontem)
     DU = pd.read_csv(os.path.join(HERE, 'sp500_fiyat_durum.csv.gz'), parse_dates=['bas', 'bit'])
     T2 = sorted(DU[DU.fiyatli].t.unique()); 
-    if 'D2' not in _VERI: _VERI['D2'] = SY.indir([t for t in T2 if t not in D0])
+    if 'D2' not in _VERI: _VERI['D2'] = u2_veri([t for t in T2 if t not in D0])
     D2 = _VERI['D2']; D = {**D2, **D0}
     if not _VERI.get('TAKVIM_D2'):
         _VERI['TAKVIM'] = ortak_takvim(spy.index, [x.index for x in D.values()]); _VERI['TAKVIM_D2'] = True
