@@ -49,3 +49,12 @@ Hücre: faz 0 / faz 1 / faz 2. Yıllık = 2010-2026 yıllık getiri %, %0,2 mali
 | yeni+hacim | 8.8 / 8.0 / 4.3 | -30.9 / -23.8 / -34.1 | 0.34 / 0.05 / -0.75 | 0.341 / 0.318 / 0.3 | 444 / 464 / 474 | 1408 / 4028 / 862 | 8.1 / 7.3 / 4.5 | 0.596 / 0.574 / 0.543 | 0/3 |
 | C yeni gevşek (<1,2) | 8.1 / 5.9 / -2.9 | -30.9 / -32.9 / -63.8 | 0.16 / -0.44 / -2.37 | 0.28 / 0.283 / 0.273 | 537 / 555 / 571 | 3373 / 758 / 154 | 7.2 / 4.9 / -3.1 | 0.606 / 0.574 / 0.468 | 0/3 |
 | K yeni·hacim sırası | 8.6 / 7.1 / 4.1 | -35.6 / -36.1 / -37.2 | 0.4 / -0.08 / -0.83 | 0.324 / 0.311 / 0.285 | 523 / 542 / 565 | 6476 / 728 / 1491 | 7.4 / 6.9 / 3.2 | 0.564 / 0.553 / 0.521 | 0/3 |
+
+## Düzeltme 31 Ara (ChatGPT #33 yorum 8240430503; aa40999f, sonuç e06711cc)
+L171 ad.startswith('mevcut') yalnız 'mevcut'u yakalıyordu; A ve B canlı seçim (EA.secim) yerine PM.sec_hafta/sec_ay ile seçilmişti → MEVCUT_HAVUZ ile düzeltildi.
+2 haftalıkta iki seçim aynı sonucu veriyor (rakamlar değişmedi); 2 aylıkta değişti. 2010-26 yıllık % (faz 0/1/2), t = mevcuta fark:
+- B 2a U0: 11,6 / 30,2 / 19,5 (t −1,69 / 2,36 / 1,55) → 11,0 / 18,8 / 12,1 (t −2,23 / 0,63 / 0,18); düşüş −39 / −39 / −39; 45 g .56 / .59 / .55. Önceki "karışık, iki fazda iyi" GEÇERSİZ: mevcut kuraldan iyi değil.
+- B 2a U2: 8,3 / 7,0 / 5,8 → 4,9 / 6,6 / 6,0 (t −0,49 / −0,27 / −0,32), mevcut 6,5 / 7,4 / 7,1.
+- A 2a U0: 17,5 / 8,3 / 1,3 → 21,3 / 13,4 / 10,0 (t −0,05 / −0,16 / −0,39) ≈ mevcut 21,8 / 14,3 / 10,4.
+- A 2a U2: 9,0 / 3,3 / 5,8 → 7,2 / 6,7 / 3,8 (t 0,13 / −0,32 / −0,84).
+Sonuç: hiçbir seçenek mevcut kuraldan iyi değil; #33 ve türevleri yayına önerilmez.

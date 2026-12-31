@@ -21,3 +21,16 @@ SPY al-tut aynı dönemde yıllık %10,2, düşüş −%55,2. Ortalama altı ç�
 - Fincan (çanak) alt kümesi hiçbir seçenekte rastgeleyi geçmedi; çoğunda eksi. Sabit süre (süre sonu) ve taban altı stop çıkışları t ≥ 2'yi üç fazda tutturamadı (aylık 12 ay en yakın: t 1,77-2,87).
 - U0 (bugünkü havuz) yalnız bilgi: haftalık ortalama altı 3 seçenek geçiyor, aylık hiçbiri.
 - Karar erdem'in: uzun vade trade olarak "SPY'den az kazanç, yarı düşüş" profili.
+
+## Düzeltme 31 Ara (ChatGPT #33 yorum 8240430503; aa40999f, sonuç e06711cc) — YUKARIDAKİ TABLONUN YERİNE BU GEÇERLİ
+İki hata: portföy boyutu o günün kapanışıyla hesaplanıyordu (giriş açılışta) → açılışta bilinen değer (önceki kapanış), o günün çıkış nakdi ertesi güne;
+rastgele kıyasın uzun ortalaması günlük rolling idi, olayınki mum ortalaması → tek tanım (uzun_ort, 40 hafta / 10 ay mum kapanışı).
+Ön kayıt kararıyla aday 3 → 2:
+
+| Seçenek (U2) | Rastgeleye fark (faz 0/1/2) | t | Portföy yıllık | Düşüş | 45 g artı |
+|---|---|---|---|---|---|
+| Haftalık, 12 ay, ortalama altı çıkış | +3,4 / +3,1 / +3,0 | 3,27 / 2,19 / 3,12 | 8,5 / 10,0 / 10,6 | −26,5 / −24,8 / −23,5 | .58 / .61 / .65 (ort .61) |
+| Aylık, 12 ay, taban altı stop (yeni) | +6,2 / +6,1 / +6,2 | 2,14 / 2,50 / 2,43 | 11,9 / 13,0 / 11,0 | −27,4 / −19,9 / −27,6 | .63 / .64 / .62 (ort .63) |
+
+Düştü: haftalık 3 ay ortalama altı (t 2,76 / 1,19 / 2,07; portföy 6,2 / 4,9 / 5,8), aylık 12 ay ortalama altı (t 1,97 / 2,90 / 2,82; portföy 10,1 / 11,0 / 10,1).
+Aday kümesinin tek düzeltmeyle değişmesi sonucun eşiğe yakın ve kırılgan olduğunu gösteriyor. SPY al-tut %10,2 / −%55,2. Fincan yine hiçbir seçenekte geçmedi.
