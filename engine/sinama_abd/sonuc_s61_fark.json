@@ -258,6 +258,12 @@
  "ozet": {
   "v4b13": {
    "haftalik 3a sure": {
+    "ham": false,
+    "t_ham": [
+     0.98,
+     -0.7,
+     -0.11
+    ],
     "t": [
      0.98,
      -0.7,
@@ -282,6 +288,12 @@
     "aday": false
    },
    "haftalik 3a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     1.96,
+     0.35,
+     0.87
+    ],
     "t": [
      1.96,
      0.35,
@@ -306,6 +318,12 @@
     "aday": false
    },
    "haftalik 3a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     2.6,
+     1.52,
+     2.24
+    ],
     "t": [
      2.6,
      1.52,
@@ -330,6 +348,12 @@
     "aday": false
    },
    "haftalik 6a sure": {
+    "ham": false,
+    "t_ham": [
+     -0.32,
+     -0.88,
+     0.07
+    ],
     "t": [
      -0.32,
      -0.88,
@@ -354,6 +378,12 @@
     "aday": false
    },
    "haftalik 6a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     0.8,
+     0.38,
+     1.07
+    ],
     "t": [
      0.8,
      0.38,
@@ -378,6 +408,12 @@
     "aday": false
    },
    "haftalik 6a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     1.61,
+     1.67,
+     2.12
+    ],
     "t": [
      1.61,
      1.67,
@@ -402,6 +438,12 @@
     "aday": false
    },
    "haftalik 12a sure": {
+    "ham": false,
+    "t_ham": [
+     1.04,
+     0.23,
+     1.48
+    ],
     "t": [
      1.04,
      0.23,
@@ -426,6 +468,12 @@
     "aday": false
    },
    "haftalik 12a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     2.16,
+     1.57,
+     2.29
+    ],
     "t": [
      2.16,
      1.57,
@@ -450,6 +498,12 @@
     "aday": false
    },
    "haftalik 12a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     2.96,
+     2.84,
+     3.05
+    ],
     "t": [
      2.96,
      2.84,
@@ -474,6 +528,12 @@
     "aday": true
    },
    "aylik 3a sure": {
+    "ham": false,
+    "t_ham": [
+     0.64,
+     0.8,
+     1.73
+    ],
     "t": [
      0.64,
      0.8,
@@ -498,6 +558,12 @@
     "aday": false
    },
    "aylik 3a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     2.12,
+     0.75,
+     1.97
+    ],
     "t": [
      2.12,
      0.75,
@@ -522,6 +588,12 @@
     "aday": false
    },
    "aylik 3a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     1.6,
+     1.73,
+     1.45
+    ],
     "t": [
      1.6,
      1.73,
@@ -546,6 +618,12 @@
     "aday": false
    },
    "aylik 6a sure": {
+    "ham": false,
+    "t_ham": [
+     0.76,
+     1.67,
+     2.1
+    ],
     "t": [
      0.76,
      1.67,
@@ -570,6 +648,12 @@
     "aday": false
    },
    "aylik 6a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     1.34,
+     2.17,
+     2.27
+    ],
     "t": [
      1.34,
      2.17,
@@ -594,6 +678,12 @@
     "aday": false
    },
    "aylik 6a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     2.35,
+     2.53,
+     2.42
+    ],
     "t": [
      2.35,
      2.53,
@@ -618,6 +708,12 @@
     "aday": true
    },
    "aylik 12a sure": {
+    "ham": false,
+    "t_ham": [
+     2.15,
+     2.18,
+     2.59
+    ],
     "t": [
      2.15,
      2.18,
@@ -642,6 +738,12 @@
     "aday": true
    },
    "aylik 12a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     2.5,
+     2.57,
+     2.8
+    ],
     "t": [
      2.5,
      2.57,
@@ -666,6 +768,12 @@
     "aday": true
    },
    "aylik 12a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     3.14,
+     2.95,
+     2.95
+    ],
     "t": [
      3.14,
      2.95,
@@ -692,6 +800,12 @@
   },
   "vd8fa": {
    "haftalik 3a sure": {
+    "ham": false,
+    "t_ham": [
+     0.98,
+     -0.7,
+     -0.11
+    ],
     "t": [
      0.98,
      -0.7,
@@ -716,6 +830,12 @@
     "aday": false
    },
    "haftalik 3a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     1.96,
+     0.35,
+     0.87
+    ],
     "t": [
      1.96,
      0.35,
@@ -740,6 +860,12 @@
     "aday": false
    },
    "haftalik 3a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     2.6,
+     1.52,
+     2.24
+    ],
     "t": [
      2.6,
      1.52,
@@ -764,6 +890,12 @@
     "aday": false
    },
    "haftalik 6a sure": {
+    "ham": false,
+    "t_ham": [
+     -0.32,
+     -0.88,
+     0.07
+    ],
     "t": [
      -0.32,
      -0.88,
@@ -788,6 +920,12 @@
     "aday": false
    },
    "haftalik 6a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     0.8,
+     0.38,
+     1.07
+    ],
     "t": [
      0.8,
      0.38,
@@ -812,6 +950,12 @@
     "aday": false
    },
    "haftalik 6a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     1.61,
+     1.67,
+     2.12
+    ],
     "t": [
      1.61,
      1.67,
@@ -836,6 +980,12 @@
     "aday": false
    },
    "haftalik 12a sure": {
+    "ham": false,
+    "t_ham": [
+     1.04,
+     0.23,
+     1.48
+    ],
     "t": [
      1.04,
      0.23,
@@ -860,6 +1010,12 @@
     "aday": false
    },
    "haftalik 12a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     2.16,
+     1.57,
+     2.29
+    ],
     "t": [
      2.16,
      1.57,
@@ -884,6 +1040,12 @@
     "aday": false
    },
    "haftalik 12a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     2.96,
+     2.84,
+     3.05
+    ],
     "t": [
      2.96,
      2.84,
@@ -908,6 +1070,12 @@
     "aday": true
    },
    "aylik 3a sure": {
+    "ham": false,
+    "t_ham": [
+     0.64,
+     0.8,
+     1.73
+    ],
     "t": [
      0.64,
      0.8,
@@ -932,6 +1100,12 @@
     "aday": false
    },
    "aylik 3a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     2.12,
+     0.75,
+     1.97
+    ],
     "t": [
      2.12,
      0.75,
@@ -956,6 +1130,12 @@
     "aday": false
    },
    "aylik 3a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     1.6,
+     1.73,
+     1.45
+    ],
     "t": [
      1.6,
      1.73,
@@ -980,6 +1160,12 @@
     "aday": false
    },
    "aylik 6a sure": {
+    "ham": false,
+    "t_ham": [
+     0.76,
+     1.67,
+     2.1
+    ],
     "t": [
      0.76,
      1.67,
@@ -1004,6 +1190,12 @@
     "aday": false
    },
    "aylik 6a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     1.34,
+     2.17,
+     2.27
+    ],
     "t": [
      1.34,
      2.17,
@@ -1028,6 +1220,12 @@
     "aday": false
    },
    "aylik 6a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     2.35,
+     2.53,
+     2.42
+    ],
     "t": [
      2.35,
      2.53,
@@ -1052,6 +1250,12 @@
     "aday": true
    },
    "aylik 12a sure": {
+    "ham": false,
+    "t_ham": [
+     2.15,
+     2.18,
+     2.59
+    ],
     "t": [
      2.15,
      2.18,
@@ -1076,6 +1280,12 @@
     "aday": true
    },
    "aylik 12a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     2.5,
+     2.57,
+     2.8
+    ],
     "t": [
      2.5,
      2.57,
@@ -1100,6 +1310,12 @@
     "aday": true
    },
    "aylik 12a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     3.14,
+     2.95,
+     2.95
+    ],
     "t": [
      3.14,
      2.95,
@@ -1126,6 +1342,12 @@
   },
   "v7ee": {
    "haftalik 3a sure": {
+    "ham": false,
+    "t_ham": [
+     0.98,
+     -0.7,
+     -0.11
+    ],
     "t": [
      0.98,
      -0.7,
@@ -1150,6 +1372,12 @@
     "aday": false
    },
    "haftalik 3a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     1.96,
+     0.35,
+     0.87
+    ],
     "t": [
      1.96,
      0.35,
@@ -1174,6 +1402,12 @@
     "aday": false
    },
    "haftalik 3a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     2.6,
+     1.52,
+     2.24
+    ],
     "t": [
      2.6,
      1.52,
@@ -1198,6 +1432,12 @@
     "aday": false
    },
    "haftalik 6a sure": {
+    "ham": false,
+    "t_ham": [
+     -0.32,
+     -0.88,
+     0.07
+    ],
     "t": [
      -0.32,
      -0.88,
@@ -1222,6 +1462,12 @@
     "aday": false
    },
    "haftalik 6a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     0.8,
+     0.38,
+     1.07
+    ],
     "t": [
      0.8,
      0.38,
@@ -1246,6 +1492,12 @@
     "aday": false
    },
    "haftalik 6a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     1.61,
+     1.67,
+     2.12
+    ],
     "t": [
      1.61,
      1.67,
@@ -1270,6 +1522,12 @@
     "aday": false
    },
    "haftalik 12a sure": {
+    "ham": false,
+    "t_ham": [
+     1.04,
+     0.23,
+     1.48
+    ],
     "t": [
      1.04,
      0.23,
@@ -1294,6 +1552,12 @@
     "aday": false
    },
    "haftalik 12a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     2.16,
+     1.57,
+     2.29
+    ],
     "t": [
      2.16,
      1.57,
@@ -1318,6 +1582,12 @@
     "aday": false
    },
    "haftalik 12a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     2.96,
+     2.84,
+     3.05
+    ],
     "t": [
      2.96,
      2.84,
@@ -1342,6 +1612,12 @@
     "aday": true
    },
    "aylik 3a sure": {
+    "ham": false,
+    "t_ham": [
+     0.64,
+     0.8,
+     1.73
+    ],
     "t": [
      0.64,
      0.8,
@@ -1366,6 +1642,12 @@
     "aday": false
    },
    "aylik 3a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     2.12,
+     0.75,
+     1.97
+    ],
     "t": [
      2.12,
      0.75,
@@ -1390,6 +1672,12 @@
     "aday": false
    },
    "aylik 3a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     1.6,
+     1.73,
+     1.45
+    ],
     "t": [
      1.6,
      1.73,
@@ -1414,6 +1702,12 @@
     "aday": false
    },
    "aylik 6a sure": {
+    "ham": false,
+    "t_ham": [
+     0.76,
+     1.67,
+     2.1
+    ],
     "t": [
      0.76,
      1.67,
@@ -1438,6 +1732,12 @@
     "aday": false
    },
    "aylik 6a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     1.34,
+     2.17,
+     2.27
+    ],
     "t": [
      1.34,
      2.17,
@@ -1462,6 +1762,12 @@
     "aday": false
    },
    "aylik 6a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     2.35,
+     2.53,
+     2.42
+    ],
     "t": [
      2.35,
      2.53,
@@ -1486,6 +1792,12 @@
     "aday": true
    },
    "aylik 12a sure": {
+    "ham": false,
+    "t_ham": [
+     2.15,
+     2.18,
+     2.59
+    ],
     "t": [
      2.15,
      2.18,
@@ -1510,6 +1822,12 @@
     "aday": true
    },
    "aylik 12a taban_alti": {
+    "ham": false,
+    "t_ham": [
+     2.5,
+     2.57,
+     2.8
+    ],
     "t": [
      2.5,
      2.57,
@@ -1534,6 +1852,12 @@
     "aday": true
    },
    "aylik 12a ortalama_alti": {
+    "ham": false,
+    "t_ham": [
+     3.14,
+     2.95,
+     2.95
+    ],
     "t": [
      3.14,
      2.95,
@@ -1568,31 +1892,31 @@
     "aylik 12a taban_alti",
     "aylik 12a ortalama_alti"
    ],
-   "t": {
+   "t_ham": {
     "haftalik 12a ortalama_alti": [
-     2.96,
-     2.84,
-     3.05
+     2.956771065898391,
+     2.835214513153602,
+     3.0452243253811595
     ],
     "aylik 6a ortalama_alti": [
-     2.35,
-     2.53,
-     2.42
+     2.3514664341869946,
+     2.5319143141355913,
+     2.4182365078395165
     ],
     "aylik 12a sure": [
-     2.15,
-     2.18,
-     2.59
+     2.1463084501503715,
+     2.17786284630288,
+     2.5891248140729477
     ],
     "aylik 12a taban_alti": [
-     2.5,
-     2.57,
-     2.8
+     2.4976374209456598,
+     2.5737942323845084,
+     2.7992363149930286
     ],
     "aylik 12a ortalama_alti": [
-     3.14,
-     2.95,
-     2.95
+     3.14401800863787,
+     2.9544497186136818,
+     2.9533208032477414
     ]
    },
    "m45": {
@@ -1601,7 +1925,11 @@
     "aylik 12a sure": 0.6382802347985841,
     "aylik 12a taban_alti": 0.642178608235874,
     "aylik 12a ortalama_alti": 0.6247143433257158
-   }
+   },
+   "sinirda": [
+    "haftalik 3a taban_alti",
+    "aylik 3a taban_alti"
+   ]
   },
   "62": {
    "aday": [
@@ -1610,31 +1938,31 @@
     "aylik 12a taban_alti",
     "aylik 12a ortalama_alti"
    ],
-   "t": {
+   "t_ham": {
     "haftalik 12a ortalama_alti": [
-     3.21,
-     2.73,
-     2.46
+     3.210760204539808,
+     2.7317178193814677,
+     2.461344508873172
     ],
     "aylik 6a ortalama_alti": [
-     1.72,
-     2.61,
-     2.78
+     1.7203261768500282,
+     2.6149765451038287,
+     2.777605690157094
     ],
     "aylik 12a sure": [
-     2.08,
-     2.06,
-     2.64
+     2.080180303005504,
+     2.0616581249462507,
+     2.6361786448571225
     ],
     "aylik 12a taban_alti": [
-     2.43,
-     2.68,
-     2.71
+     2.4277215535121908,
+     2.676701734962594,
+     2.709127729062171
     ],
     "aylik 12a ortalama_alti": [
-     2.54,
-     3.02,
-     3.35
+     2.541045266992819,
+     3.016351559765883,
+     3.3465071648258693
     ]
    },
    "m45": {
@@ -1643,39 +1971,41 @@
     "aylik 12a sure": 0.6382802347985841,
     "aylik 12a taban_alti": 0.642178608235874,
     "aylik 12a ortalama_alti": 0.6247143433257158
-   }
+   },
+   "sinirda": [
+    "aylik 3a ortalama_alti"
+   ]
   },
   "63": {
    "aday": [
     "haftalik 12a ortalama_alti",
-    "aylik 12a taban_alti",
     "aylik 12a ortalama_alti"
    ],
-   "t": {
+   "t_ham": {
     "haftalik 12a ortalama_alti": [
-     3.29,
-     2.77,
-     2.57
+     3.286120039869958,
+     2.7708776865409166,
+     2.5722073219003376
     ],
     "aylik 6a ortalama_alti": [
-     1.42,
-     2.56,
-     1.7
+     1.4168873691715025,
+     2.5590888448782163,
+     1.6958725780872463
     ],
     "aylik 12a sure": [
-     1.6,
-     2.14,
-     1.85
+     1.6009449629361219,
+     2.144160890621735,
+     1.848635268552592
     ],
     "aylik 12a taban_alti": [
-     2.0,
-     2.79,
-     2.13
+     1.9976788971286445,
+     2.7868609798375266,
+     2.128425828162809
     ],
     "aylik 12a ortalama_alti": [
-     2.61,
-     2.94,
-     2.26
+     2.6128596302449583,
+     2.93930197854273,
+     2.2607550158089715
     ]
    },
    "m45": {
@@ -1684,38 +2014,42 @@
     "aylik 12a sure": 0.6382802347985841,
     "aylik 12a taban_alti": 0.642178608235874,
     "aylik 12a ortalama_alti": 0.6247143433257158
-   }
+   },
+   "sinirda": [
+    "haftalik 3a taban_alti",
+    "aylik 12a taban_alti"
+   ]
   },
   "64": {
    "aday": [
     "haftalik 12a ortalama_alti",
     "aylik 12a ortalama_alti"
    ],
-   "t": {
+   "t_ham": {
     "haftalik 12a ortalama_alti": [
-     2.96,
-     2.86,
-     3.19
+     2.963449789016978,
+     2.861438831469778,
+     3.192347838332631
     ],
     "aylik 6a ortalama_alti": [
-     1.91,
-     2.59,
-     2.43
+     1.9083954688983114,
+     2.5894523581555973,
+     2.4326158729438694
     ],
     "aylik 12a sure": [
-     1.49,
-     1.89,
-     2.81
+     1.4917838364768607,
+     1.8880507927217827,
+     2.8126012526558566
     ],
     "aylik 12a taban_alti": [
-     1.86,
-     2.65,
-     2.79
+     1.8619121519843578,
+     2.651238970278885,
+     2.7925972288748317
     ],
     "aylik 12a ortalama_alti": [
-     2.85,
-     2.95,
-     2.91
+     2.8461303519493133,
+     2.949237592090766,
+     2.9148570165535017
     ]
    },
    "m45": {
@@ -1724,7 +2058,12 @@
     "aylik 12a sure": 0.6382802347985841,
     "aylik 12a taban_alti": 0.642178608235874,
     "aylik 12a ortalama_alti": 0.6247143433257158
-   }
+   },
+   "sinirda": [
+    "haftalik 3a ortalama_alti",
+    "haftalik 12a taban_alti",
+    "aylik 3a sure"
+   ]
   },
   "65": {
    "aday": [
@@ -1733,31 +2072,31 @@
     "aylik 12a taban_alti",
     "aylik 12a ortalama_alti"
    ],
-   "t": {
+   "t_ham": {
     "haftalik 12a ortalama_alti": [
-     2.95,
-     2.58,
-     2.61
+     2.9500619402146198,
+     2.5804810279345545,
+     2.6136294475438953
     ],
     "aylik 6a ortalama_alti": [
-     2.12,
-     2.36,
-     2.57
+     2.122600497705336,
+     2.3559701027602014,
+     2.573272751485486
     ],
     "aylik 12a sure": [
-     2.59,
-     1.89,
-     3.27
+     2.591923954386488,
+     1.891955264464551,
+     3.2661719284999062
     ],
     "aylik 12a taban_alti": [
-     2.99,
-     2.49,
-     3.12
+     2.987284027585601,
+     2.492688956979081,
+     3.1215242145945226
     ],
     "aylik 12a ortalama_alti": [
-     3.07,
-     2.58,
-     3.28
+     3.0696484059772002,
+     2.577001922831417,
+     3.283581411233796
     ]
    },
    "m45": {
@@ -1766,38 +2105,41 @@
     "aylik 12a sure": 0.6382802347985841,
     "aylik 12a taban_alti": 0.642178608235874,
     "aylik 12a ortalama_alti": 0.6247143433257158
-   }
+   },
+   "sinirda": [
+    "haftalik 6a ortalama_alti"
+   ]
   },
   "66": {
    "aday": [
     "haftalik 12a ortalama_alti",
     "aylik 12a ortalama_alti"
    ],
-   "t": {
+   "t_ham": {
     "haftalik 12a ortalama_alti": [
-     3.12,
-     2.04,
-     2.93
+     3.118332755089262,
+     2.0354004308520506,
+     2.9348800993192334
     ],
     "aylik 6a ortalama_alti": [
-     1.58,
-     2.42,
-     2.33
+     1.583334435938067,
+     2.4241049101026992,
+     2.3263588152433075
     ],
     "aylik 12a sure": [
-     1.2,
-     1.87,
-     2.25
+     1.2028206260424248,
+     1.871758065708703,
+     2.2501768975325853
     ],
     "aylik 12a taban_alti": [
-     1.53,
-     2.37,
-     2.49
+     1.526925626382476,
+     2.374547228823121,
+     2.490526116136214
     ],
     "aylik 12a ortalama_alti": [
-     2.57,
-     2.88,
-     2.65
+     2.572965050876556,
+     2.8777189037226343,
+     2.646980915195604
     ]
    },
    "m45": {
@@ -1806,14 +2148,19 @@
     "aylik 12a sure": 0.6382802347985841,
     "aylik 12a taban_alti": 0.642178608235874,
     "aylik 12a ortalama_alti": 0.6247143433257158
-   }
+   },
+   "sinirda": [
+    "haftalik 12a ortalama_alti",
+    "aylik 6a sure",
+    "aylik 6a taban_alti"
+   ]
   }
  },
  "olay_tam_sha": "cb97038c04aa7958df9927e96a8cefb5421de138628ff053b8bee8367693a0de",
  "sonuc_sha": {
-  "v4b13": "1cb871cb6693b9c3e8711e42f7c32f086962ac3453dc804c54271c36ff516e5c",
-  "vd8fa": "1cb871cb6693b9c3e8711e42f7c32f086962ac3453dc804c54271c36ff516e5c",
-  "v7ee": "1cb871cb6693b9c3e8711e42f7c32f086962ac3453dc804c54271c36ff516e5c"
+  "v4b13": "98360771344f1100fe5aec5c477d400a62b4c2842406a9d4f24a3c3e12a288cf",
+  "vd8fa": "98360771344f1100fe5aec5c477d400a62b4c2842406a9d4f24a3c3e12a288cf",
+  "v7ee": "98360771344f1100fe5aec5c477d400a62b4c2842406a9d4f24a3c3e12a288cf"
  },
  "olay_sha": "df6f830c69e72e001a0e0790db26498b248bc7dfd8db0dbb28dba878e128e096"
 }
