@@ -34,3 +34,11 @@ rastgele kıyasın uzun ortalaması günlük rolling idi, olayınki mum ortalama
 
 Düştü: haftalık 3 ay ortalama altı (t 2,76 / 1,19 / 2,07; portföy 6,2 / 4,9 / 5,8), aylık 12 ay ortalama altı (t 1,97 / 2,90 / 2,82; portföy 10,1 / 11,0 / 10,1).
 Aday kümesinin tek düzeltmeyle değişmesi sonucun eşiğe yakın ve kırılgan olduğunu gösteriyor. SPY al-tut %10,2 / −%55,2. Fincan yine hiçbir seçenekte geçmedi.
+
+## 2. düzeltme 31 Ara (ChatGPT #33 yorum 8243993089; 2d5716ca, sonuç 9212454c) — GEÇERLİ SONUÇ BU
+Rastgele kıyasın taban altı stopu olaylar() ile aynı tanıma alındı (girişten önce kapanan sinyal mumu hariç, önceki son_n mumun dibi; aynı faz/mum sınırları).
+Önceden rastgele tarafta sinyal mumunun günleri de dahildi. Ön kayıt kararıyla aday yine 2, ama küme değişti:
+- Haftalık 12 ay ortalama altı: aday kaldı. Fark +3,7/+3,2/+2,7 puan, t 3,37/2,74/3,12; portföy 7,8/10,0/9,0, düşüş −31,7/−24,8/−29,4; 45 g ort .60.
+- Aylık 12 ay ortalama altı: yeniden aday. Fark +5,6/+5,2/+6,1, t 2,61/2,93/3,36; portföy 10,1/10,5/10,1, düşüş −23,6/−22,4/−23,0; 45 g ort .62.
+- Aylık 12 ay taban altı stop: düştü (faz 0 t 2,14 → 1,91); portföy 11,9/12,3/11,0, düşüş −27/−22/−28.
+Not: olay tarafının portföyü de koşudan koşuya ±1 puan oynuyor (Yahoo verisi her koşuda yeniden iniyor). Aylık 12 ay iki çıkış da eşik (t 2) çevresinde; kırılgan.
