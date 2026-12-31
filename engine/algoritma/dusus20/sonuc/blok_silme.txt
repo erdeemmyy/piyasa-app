@@ -1,0 +1,25 @@
+blok sayısı 1509; her blokta çıkan karar 252 + 21 (ilk 21 blokta daha az: [0, 10, 20, 21])
+   vix      medyan son 1347.380 $
+   rv       medyan son 1599.540 $
+   term     medyan son 1206.325 $
+   credit   medyan son 1277.830 $
+   breadth  medyan son 1226.980 $
+   neg      medyan son 1435.245 $
+term − vix: Brier iyi 325/1509, ECE10 iyi 677, ikisi 315; Brier farkı -0.0032241 … +0.0030736 (en kötü silme 2020-02-27..2021-02-25); kalan log fark > 0: 0, aralık -0.139283 … -0.014896
+term − rv: Brier iyi 822/1509, ECE10 iyi 1281, ikisi 687; Brier farkı -0.0077357 … +0.0041527 (en kötü silme 2019-09-06..2020-09-03); kalan log fark > 0: 0, aralık -0.288169 … -0.164186
+credit − vix: Brier iyi 264/1509, ECE10 iyi 1409, ikisi 225; Brier farkı -0.0001833 … +0.0002818 (en kötü silme 2022-10-20..2023-10-20); kalan log fark > 0: 7, aralık -0.062941 … +0.009111
+credit − rv: Brier iyi 1005/1509, ECE10 iyi 1411, ikisi 907; Brier farkı -0.0047930 … +0.0021890 (en kötü silme 2019-05-02..2020-04-30); kalan log fark > 0: 0, aralık -0.254126 … -0.093477
+breadth − vix: Brier iyi 324/1509, ECE10 iyi 553, ikisi 233; Brier farkı -0.0009912 … +0.0011576 (en kötü silme 2020-05-21..2021-05-20); kalan log fark > 0: 0, aralık -0.111166 … -0.037476
+breadth − rv: Brier iyi 968/1509, ECE10 iyi 1369, ikisi 828; Brier farkı -0.0051226 … +0.0027489 (en kötü silme 2019-09-06..2020-09-03); kalan log fark > 0: 0, aralık -0.271226 … -0.157699
+neg − vix: Brier iyi 657/1509, ECE10 iyi 277, ikisi 21; Brier farkı -0.0025396 … +0.0041328 (en kötü silme 2021-06-11..2022-06-09); kalan log fark > 0: 1390, aralık -0.030558 … +0.184808
+neg − rv: Brier iyi 1509/1509, ECE10 iyi 1398, ikisi 1398; Brier farkı -0.0009199 … -0.0001034 (en kötü silme 2024-09-20..2025-09-23); kalan log fark > 0: 4, aralık -0.122808 … +0.007701
+   pozitif kalan log farklı bloklar: ['2022-04-13..2023-04-14', '2022-04-14..2023-04-17', '2022-04-20..2023-04-20', '2022-04-21..2023-04-21']
+ortak koşul (iki kıyasta da Brier ve ECE10 her silmede iyi): term 315/1509, credit 225/1509, breadth 233/1509, neg 21/1509
+yıl silme (neg − RV): Brier, ECE10, kalan medyan log fark; ayrıca başlangıç başına kalan log farkın aralığı
+   2019: -0.0006901 -0.0065484 -0.108380  (min -0.108790, maks -0.108223; medyana eşit başlangıç 0)
+   2020: -0.0005175 -0.0090098 -0.108380  (min -0.108790, maks -0.108223; medyana eşit başlangıç 0)
+   2021: -0.0007338 +0.0029418 -0.113268  (min -0.113663, maks -0.113100; medyana eşit başlangıç 0)
+   2022: -0.0006574 -0.0033011 -0.032645  (min -0.032676, maks -0.032609; medyana eşit başlangıç 0)
+   2023: -0.0006587 -0.0044686 -0.078038  (min -0.078473, maks -0.077869; medyana eşit başlangıç 0)
+   2024: -0.0007032 -0.0052893 -0.108381  (min -0.108790, maks -0.108223; medyana eşit başlangıç 0)
+   2025: -0.0001575 -0.0081929 -0.101189  (min -0.101610, maks -0.101024; medyana eşit başlangıç 0)

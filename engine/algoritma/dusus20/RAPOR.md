@@ -804,11 +804,43 @@ Ağustos 2022'de son 20 günün negatif payı düşük (0,11-0,19), bu yüzden a
 
 Sonuç: kural bağlanmaz.
 
+### Kayan 252 seanslık blok silme (risk21bj tekrarı, denetim/blok_silme_kontrol.py → sonuc/blok_silme.txt)
+#67'deki tahminler ve işlemler değiştirilmedi, yeniden eğitim yapılmadı. Her 252 seanslık blok sırayla silinip kalan günlerde puan ve getiri yeniden hesaplandı. Bu bir yerel silme stresi; Giacomini-Rossi'nin istatistiksel testi değil.
+
+Neyin çıkarıldığı:
+- Puanlamada, etiket penceresi (t+1…t+21) bloğa değen kararlar çıkarılıyor.
+- Bağımsız kodda bu tarihlerin kesişmesiyle (X.bit) bulunuyor. Sonuç "t ∈ [lo−21, lo+252)" ile her blokta aynı: 252 + 21 karar. İlk 21 blokta öncesinde daha az karar olduğu için daha az çıkıyor.
+- Getiride, blok içinde gerçekleşen günlük log getiriler çıkarılıyor. Kalan aday − RV log farkı 20 başlangıcın medyanı.
+
+Bütün sayılar üçüncü tarafınkiyle aynı. 1509 blok var.
+
+Aday (negatif paylı RV) RV'ye karşı:
+- Brier 1509/1509 blokta iyi; Brier farkı −0,00092 … −0,00010.
+- Brier ve ECE10 birlikte 1398/1509 blokta iyi.
+
+VIX'e karşı aday:
+- Brier 657 blokta, ECE10 277 blokta, ikisi birlikte 21 blokta iyi.
+
+Ortak koşul (VIX ve RV'ye karşı her silmede Brier ve ECE10 iyi):
+- Vade 315/1509, kredi 225, genişlik 233, aday 21.
+- Hiçbiri her silmede geçmiyor.
+
+Getiri:
+- Kalan log fark (aday − RV) 1509 blokun 1505'inde negatif.
+- Pozitif olduğu 4 blok: 2022-04-13, 04-14, 04-20 ve 04-21'de başlayanlar. En büyük değer +0,0077 (2022-04-20..2023-04-20).
+
+Yıl silme:
+- Kalan medyan log fark yedi yılda da negatif: −0,0326 (2022 silinince) … −0,1133 (2021).
+- 2019, 2020 ve 2024 silmeleri aynı değeri veriyor (−0,10838). Bu yıllarda bayrak farkı yok; iki modelin o yıllardaki getiri katkısı aynı.
+- 2021 silinince ECE10 farkı pozitif (+0,0029).
+
+Sonuç: adayın RV'ye göre Brier üstünlüğü yerel olarak sağlam. Getiri kaybı ise büyük ölçüde 2022'den geliyor. Kural bağlanmaz.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 67 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bi (60 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 67 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 68 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bj (61 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 68 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 67 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 68 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
