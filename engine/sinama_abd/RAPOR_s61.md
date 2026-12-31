@@ -64,3 +64,15 @@ Ham kararla tüm şartları geçen 2 seçenek:
 | Haftalık 12 ay ortalama altı | +3,4 / +2,9 / +3,3 | 2,97 / 2,27 / 3,01 | 8,7 / 9,7 / 9,0 | −28,5 / −25,5 / −29,8 | 103/172, 109/173, 109/172 (0,6209) |
 | Aylık 12 ay ortalama altı | +5,2 / +5,4 / +6,0 | 2,65 / 2,99 / 2,73 | 10,1 / 10,5 / 9,5 | −23,6 / −22,4 / −23,0 | 101/172, 115/173, 103/172 (0,6169) |
 Düştü: aylık 12 ay taban altı stop (faz 0 t 1,95; portföy 11,9/12,3/11,8). SPY al-tut %10,2 / −%55,2. Aday kümesi düzeltmelerle 3→2→2→3→2: eşikte, kırılgan.
+
+## 5. düzeltme 31 Ara (ChatGPT #33 yorum 8247445583; f972c649, sonuç 5afe2c45) — GEÇERLİ SONUÇ BU
+(a) Uygunluk üç yerde aynı: giriş günü verisi var ve ≥ 400 gün geçmiş (rast() ve uygun()'daki "ertesi gün de olsun" şartı kalktı).
+(b) Ortak takvim kesimi: tüm hisseler SPY'nin son gününe (2026-12-18) kırpılıyor; vade durumu takvimden: 'eksik' (kesime kadar takvimde süre yok) / 'erken' (hissenin verisi kesimden önce bitiyor).
+Eksik 12 ay: haftalık 71/79/70 olay, eşlerde 355/395/350 (tam 5×, aynı takvim); aylık 41/41/38 ve 205/205/190. 'Erken' biten: olayda ve eşlerde 0.
+Ham kararla tüm şartları geçen 3 seçenek:
+| Seçenek (U2) | Fark (puan) | t | Portföy yıllık | Düşüş | 45 g artı/toplam (ort) |
+|---|---|---|---|---|---|
+| Haftalık 12 ay ortalama altı | +3,5 / +3,0 / +3,1 | 3,40 / 2,23 / 3,01 | 8,6 / 10,6 / 8,8 | −27,5 / −25,4 / −29,8 | 103/172, 108/173, 111/172 (0,6228) |
+| Aylık 12 ay taban altı stop | +6,5 / +6,7 / +6,5 | 2,12 / 2,81 / 2,17 | 12,4 / 13,0 / 11,8 | −29,9 / −19,9 / −26,6 | 115/172, 110/173, 113/172 (0,6538) |
+| Aylık 12 ay ortalama altı | +6,0 / +6,0 / +5,8 | 2,27 / 3,13 / 2,10 | 10,2 / 11,0 / 9,5 | −23,6 / −22,4 / −23,0 | 105/172, 112/173, 103/172 (0,6189) |
+SPY al-tut %10,2 / −%55,2. Aday kümesi düzeltmeler boyunca 3→2→2→3→2→3; aylık seçeneklerin t'si 2,1 çevresinde: kırılgan.
