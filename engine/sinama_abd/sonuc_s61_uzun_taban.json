@@ -6,321 +6,321 @@
    "taban": {
     "n": 1383,
     "3a_sure": {
-     "ort": 0.0266,
-     "medyan": 0.0262,
-     "isabet": 0.601,
-     "spy_fark": 0.0015,
-     "rast_fark": 0.005,
-     "rast_fark_yil_t": 1.42,
+     "ort": 0.0262,
+     "medyan": 0.026,
+     "isabet": 0.6,
+     "spy_fark": 0.0011,
+     "rast_fark": 0.0046,
+     "rast_fark_yil_t": 1.44,
      "on_yil": {
-      "1990s": 0.0168,
-      "2000s": 0.0057,
-      "2010s": 0.002,
-      "2020s": 0.0056
+      "1990s": 0.0276,
+      "2000s": 0.0001,
+      "2010s": -0.0004,
+      "2020s": 0.0083
      },
      "rast_ort": 0.0216
     },
     "3a_taban_alti": {
-     "ort": 0.0265,
+     "ort": 0.0261,
      "medyan": 0.0258,
-     "isabet": 0.598,
-     "spy_fark": 0.002,
-     "rast_fark": 0.0083,
-     "rast_fark_yil_t": 2.3,
+     "isabet": 0.597,
+     "spy_fark": 0.0016,
+     "rast_fark": 0.0079,
+     "rast_fark_yil_t": 1.98,
      "on_yil": {
-      "1990s": 0.0269,
-      "2000s": 0.0078,
-      "2010s": 0.0058,
-      "2020s": 0.0075
+      "1990s": 0.0383,
+      "2000s": 0.0031,
+      "2010s": 0.0011,
+      "2020s": 0.0125
      },
      "rast_ort": 0.0182
     },
     "3a_ortalama_alti": {
-     "ort": 0.0247,
-     "medyan": 0.0223,
+     "ort": 0.0243,
+     "medyan": 0.0221,
      "isabet": 0.581,
-     "spy_fark": 0.0026,
-     "rast_fark": 0.0125,
-     "rast_fark_yil_t": 2.76,
+     "spy_fark": 0.0022,
+     "rast_fark": 0.013,
+     "rast_fark_yil_t": 2.89,
      "on_yil": {
-      "1990s": 0.0475,
-      "2000s": 0.007,
-      "2010s": 0.0098,
-      "2020s": 0.0112
+      "1990s": 0.0521,
+      "2000s": 0.0082,
+      "2010s": 0.007,
+      "2020s": 0.0146
      },
-     "rast_ort": 0.0123
+     "rast_ort": 0.0113
     },
     "6a_sure": {
-     "ort": 0.0424,
+     "ort": 0.0418,
      "medyan": 0.0428,
      "isabet": 0.607,
-     "spy_fark": -0.0033,
-     "rast_fark": -0.0015,
-     "rast_fark_yil_t": 0.0,
+     "spy_fark": -0.0037,
+     "rast_fark": -0.0,
+     "rast_fark_yil_t": 0.25,
      "on_yil": {
-      "1990s": -0.0085,
-      "2000s": 0.0069,
-      "2010s": -0.0038,
-      "2020s": -0.0025
+      "1990s": 0.0041,
+      "2000s": 0.0022,
+      "2010s": -0.0048,
+      "2020s": 0.0034
      },
-     "rast_ort": 0.0439
+     "rast_ort": 0.0419
     },
     "6a_taban_alti": {
-     "ort": 0.0393,
+     "ort": 0.0387,
      "medyan": 0.036,
-     "isabet": 0.587,
-     "spy_fark": -0.001,
-     "rast_fark": 0.0071,
-     "rast_fark_yil_t": 1.1,
-     "on_yil": {
-      "1990s": 0.0069,
-      "2000s": 0.0106,
-      "2010s": 0.005,
-      "2020s": 0.0075
-     },
-     "rast_ort": 0.0322
-    },
-    "6a_ortalama_alti": {
-     "ort": 0.0336,
-     "medyan": -0.0216,
-     "isabet": 0.467,
-     "spy_fark": -0.0005,
-     "rast_fark": 0.0142,
-     "rast_fark_yil_t": 2.21,
-     "on_yil": {
-      "1990s": 0.0367,
-      "2000s": 0.016,
-      "2010s": 0.0099,
-      "2020s": 0.0134
-     },
-     "rast_ort": 0.0194
-    },
-    "12a_sure": {
-     "ort": 0.1139,
-     "medyan": 0.0869,
-     "isabet": 0.636,
-     "spy_fark": 0.0092,
-     "rast_fark": 0.0126,
+     "isabet": 0.586,
+     "spy_fark": -0.0014,
+     "rast_fark": 0.0095,
      "rast_fark_yil_t": 1.35,
      "on_yil": {
-      "1990s": 0.0274,
-      "2000s": 0.037,
-      "2010s": -0.01,
-      "2020s": 0.0212
+      "1990s": 0.0215,
+      "2000s": 0.0071,
+      "2010s": 0.0029,
+      "2020s": 0.0161
      },
-     "rast_ort": 0.1013
+     "rast_ort": 0.0293
+    },
+    "6a_ortalama_alti": {
+     "ort": 0.0331,
+     "medyan": -0.0233,
+     "isabet": 0.466,
+     "spy_fark": -0.0009,
+     "rast_fark": 0.0167,
+     "rast_fark_yil_t": 2.52,
+     "on_yil": {
+      "1990s": 0.0501,
+      "2000s": 0.0151,
+      "2010s": 0.009,
+      "2020s": 0.0194
+     },
+     "rast_ort": 0.0164
+    },
+    "12a_sure": {
+     "ort": 0.1136,
+     "medyan": 0.0865,
+     "isabet": 0.636,
+     "spy_fark": 0.009,
+     "rast_fark": 0.0136,
+     "rast_fark_yil_t": 1.24,
+     "on_yil": {
+      "1990s": 0.0331,
+      "2000s": 0.0295,
+      "2010s": -0.0101,
+      "2020s": 0.0277
+     },
+     "rast_ort": 0.1
     },
     "12a_taban_alti": {
-     "ort": 0.0911,
-     "medyan": 0.0581,
+     "ort": 0.0908,
+     "medyan": 0.058,
      "isabet": 0.573,
-     "spy_fark": 0.0123,
-     "rast_fark": 0.0283,
-     "rast_fark_yil_t": 2.55,
+     "spy_fark": 0.0122,
+     "rast_fark": 0.0278,
+     "rast_fark_yil_t": 2.08,
      "on_yil": {
-      "1990s": 0.0708,
-      "2000s": 0.0437,
-      "2010s": 0.0033,
-      "2020s": 0.0393
+      "1990s": 0.0727,
+      "2000s": 0.0365,
+      "2010s": -0.0037,
+      "2020s": 0.0502
      },
-     "rast_ort": 0.0628
+     "rast_ort": 0.063
     },
     "12a_ortalama_alti": {
-     "ort": 0.0647,
+     "ort": 0.0644,
      "medyan": -0.0313,
-     "isabet": 0.431,
-     "spy_fark": 0.0151,
-     "rast_fark": 0.0344,
-     "rast_fark_yil_t": 3.27,
+     "isabet": 0.43,
+     "spy_fark": 0.0149,
+     "rast_fark": 0.0372,
+     "rast_fark_yil_t": 3.37,
      "on_yil": {
-      "1990s": 0.0994,
-      "2000s": 0.038,
-      "2010s": 0.0139,
-      "2020s": 0.0422
+      "1990s": 0.1171,
+      "2000s": 0.0381,
+      "2010s": 0.0124,
+      "2020s": 0.0486
      },
-     "rast_ort": 0.0303
+     "rast_ort": 0.0271
     },
     "portfoy_3a_ortalama_alti": {
-     "yillik": 6.2,
-     "dusus": -20.0,
-     "donem45_arti": 0.576
-    },
-    "portfoy_6a_ortalama_alti": {
-     "yillik": 7.2,
-     "dusus": -30.0,
-     "donem45_arti": 0.593
-    },
-    "portfoy_6a_sure": {
-     "yillik": 7.3,
-     "dusus": -37.2,
-     "donem45_arti": 0.628
-    },
-    "portfoy_12a_sure": {
-     "yillik": 8.4,
-     "dusus": -48.8,
-     "donem45_arti": 0.663
-    },
-    "portfoy_12a_ortalama_alti": {
-     "yillik": 8.5,
-     "dusus": -26.5,
+     "yillik": 6.3,
+     "dusus": -17.4,
      "donem45_arti": 0.581
     },
+    "portfoy_6a_ortalama_alti": {
+     "yillik": 6.2,
+     "dusus": -29.3,
+     "donem45_arti": 0.547
+    },
+    "portfoy_6a_sure": {
+     "yillik": 7.2,
+     "dusus": -38.4,
+     "donem45_arti": 0.616
+    },
+    "portfoy_12a_sure": {
+     "yillik": 8.7,
+     "dusus": -49.0,
+     "donem45_arti": 0.64
+    },
+    "portfoy_12a_ortalama_alti": {
+     "yillik": 7.8,
+     "dusus": -31.7,
+     "donem45_arti": 0.576
+    },
     "portfoy_12a_taban_alti": {
-     "yillik": 9.1,
-     "dusus": -37.5,
-     "donem45_arti": 0.651
+     "yillik": 8.8,
+     "dusus": -37.9,
+     "donem45_arti": 0.645
     }
    },
    "fincan": {
-    "n": 59,
+    "n": 58,
     "3a_sure": {
-     "ort": 0.0333,
-     "medyan": 0.0152,
-     "isabet": 0.559,
-     "spy_fark": -0.004,
-     "rast_fark": -0.0137,
-     "rast_fark_yil_t": -1.35,
+     "ort": 0.0347,
+     "medyan": 0.0183,
+     "isabet": 0.569,
+     "spy_fark": -0.0039,
+     "rast_fark": -0.0111,
+     "rast_fark_yil_t": -0.34,
      "on_yil": {
-      "1990s": 0.0308,
-      "2000s": 0.0114,
-      "2010s": -0.0097,
-      "2020s": -0.0376
+      "1990s": 0.1934,
+      "2000s": 0.0204,
+      "2010s": -0.0216,
+      "2020s": -0.0383
      },
-     "rast_ort": 0.0471
+     "rast_ort": 0.0458
     },
     "3a_taban_alti": {
-     "ort": 0.0301,
-     "medyan": 0.0152,
-     "isabet": 0.542,
-     "spy_fark": -0.0021,
-     "rast_fark": -0.0047,
-     "rast_fark_yil_t": -1.11,
+     "ort": 0.0314,
+     "medyan": 0.0183,
+     "isabet": 0.552,
+     "spy_fark": -0.002,
+     "rast_fark": 0.001,
+     "rast_fark_yil_t": -0.15,
      "on_yil": {
-      "1990s": 0.056,
-      "2000s": 0.0203,
-      "2010s": -0.0068,
-      "2020s": -0.0242
+      "1990s": 0.2109,
+      "2000s": 0.0244,
+      "2010s": -0.0163,
+      "2020s": -0.0153
      },
-     "rast_ort": 0.0348
+     "rast_ort": 0.0304
     },
     "3a_ortalama_alti": {
-     "ort": 0.0316,
-     "medyan": 0.0152,
-     "isabet": 0.542,
-     "spy_fark": 0.0004,
-     "rast_fark": 0.0109,
-     "rast_fark_yil_t": -0.17,
+     "ort": 0.0329,
+     "medyan": 0.0183,
+     "isabet": 0.552,
+     "spy_fark": 0.0006,
+     "rast_fark": 0.0202,
+     "rast_fark_yil_t": 0.69,
      "on_yil": {
-      "1990s": 0.0861,
-      "2000s": 0.055,
-      "2010s": -0.0166,
-      "2020s": 0.0024
+      "1990s": 0.1805,
+      "2000s": 0.0767,
+      "2010s": -0.0099,
+      "2020s": 0.001
      },
-     "rast_ort": 0.0206
+     "rast_ort": 0.0127
     },
     "6a_sure": {
-     "ort": 0.0892,
-     "medyan": 0.0651,
-     "isabet": 0.695,
-     "spy_fark": 0.0265,
-     "rast_fark": 0.0141,
-     "rast_fark_yil_t": 0.16,
+     "ort": 0.092,
+     "medyan": 0.0717,
+     "isabet": 0.707,
+     "spy_fark": 0.0272,
+     "rast_fark": 0.0193,
+     "rast_fark_yil_t": 1.57,
      "on_yil": {
-      "1990s": -0.1464,
-      "2000s": 0.0374,
-      "2010s": 0.0038,
-      "2020s": 0.0236
+      "1990s": 0.0169,
+      "2000s": 0.0821,
+      "2010s": -0.0071,
+      "2020s": 0.0075
      },
-     "rast_ort": 0.0751
+     "rast_ort": 0.0727
     },
     "6a_taban_alti": {
-     "ort": 0.0775,
-     "medyan": 0.0562,
-     "isabet": 0.644,
-     "spy_fark": 0.0227,
-     "rast_fark": 0.0192,
-     "rast_fark_yil_t": -0.38,
+     "ort": 0.0802,
+     "medyan": 0.0576,
+     "isabet": 0.655,
+     "spy_fark": 0.0233,
+     "rast_fark": 0.0288,
+     "rast_fark_yil_t": 0.62,
      "on_yil": {
-      "1990s": -0.1572,
-      "2000s": 0.0237,
-      "2010s": 0.0362,
-      "2020s": 0.0162
+      "1990s": 0.0115,
+      "2000s": 0.0643,
+      "2010s": 0.0226,
+      "2020s": 0.0154
      },
-     "rast_ort": 0.0583
+     "rast_ort": 0.0513
     },
     "6a_ortalama_alti": {
-     "ort": 0.0797,
-     "medyan": 0.0299,
-     "isabet": 0.61,
-     "spy_fark": 0.0334,
-     "rast_fark": 0.0448,
-     "rast_fark_yil_t": 0.75,
+     "ort": 0.0829,
+     "medyan": 0.0362,
+     "isabet": 0.621,
+     "spy_fark": 0.0332,
+     "rast_fark": 0.0538,
+     "rast_fark_yil_t": 1.3,
      "on_yil": {
-      "1990s": -0.0857,
-      "2000s": 0.0747,
-      "2010s": 0.0222,
-      "2020s": 0.0592
+      "1990s": 0.0012,
+      "2000s": 0.1011,
+      "2010s": 0.0289,
+      "2020s": 0.0544
      },
-     "rast_ort": 0.0349
+     "rast_ort": 0.0291
     },
     "12a_sure": {
-     "ort": 0.1163,
-     "medyan": 0.0554,
-     "isabet": 0.61,
-     "spy_fark": -0.0066,
-     "rast_fark": -0.0144,
-     "rast_fark_yil_t": -1.42,
+     "ort": 0.1188,
+     "medyan": 0.0595,
+     "isabet": 0.621,
+     "spy_fark": -0.009,
+     "rast_fark": -0.0152,
+     "rast_fark_yil_t": -0.96,
      "on_yil": {
-      "1990s": -0.2392,
-      "2000s": 0.0459,
-      "2010s": -0.0635,
-      "2020s": 0.0147
+      "1990s": -0.2664,
+      "2000s": 0.0871,
+      "2010s": -0.0895,
+      "2020s": 0.018
      },
-     "rast_ort": 0.1306
+     "rast_ort": 0.134
     },
     "12a_taban_alti": {
-     "ort": 0.1129,
-     "medyan": 0.0548,
-     "isabet": 0.559,
-     "spy_fark": 0.0261,
-     "rast_fark": 0.0203,
-     "rast_fark_yil_t": -0.71,
+     "ort": 0.1153,
+     "medyan": 0.0551,
+     "isabet": 0.569,
+     "spy_fark": 0.0242,
+     "rast_fark": 0.025,
+     "rast_fark_yil_t": -0.4,
      "on_yil": {
-      "1990s": -0.1964,
-      "2000s": 0.0341,
-      "2010s": 0.0006,
-      "2020s": 0.05
+      "1990s": -0.1882,
+      "2000s": 0.0786,
+      "2010s": -0.0269,
+      "2020s": 0.0624
      },
-     "rast_ort": 0.0926
+     "rast_ort": 0.0903
     },
     "12a_ortalama_alti": {
-     "ort": 0.1101,
-     "medyan": 0.0179,
-     "isabet": 0.627,
-     "spy_fark": 0.0497,
-     "rast_fark": 0.0678,
-     "rast_fark_yil_t": 1.07,
+     "ort": 0.1137,
+     "medyan": 0.0205,
+     "isabet": 0.638,
+     "spy_fark": 0.0498,
+     "rast_fark": 0.0795,
+     "rast_fark_yil_t": 1.34,
      "on_yil": {
-      "1990s": -0.0345,
-      "2000s": 0.076,
-      "2010s": 0.0074,
-      "2020s": 0.1295
+      "1990s": 0.0195,
+      "2000s": 0.0932,
+      "2010s": 0.0238,
+      "2020s": 0.1301
      },
-     "rast_ort": 0.0423
+     "rast_ort": 0.0342
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 0.6,
      "dusus": -5.7,
-     "donem45_arti": 0.275
+     "donem45_arti": 0.269
     },
     "portfoy_6a_ortalama_alti": {
      "yillik": 1.6,
-     "dusus": -8.6,
-     "donem45_arti": 0.319
+     "dusus": -7.4,
+     "donem45_arti": 0.325
     },
     "portfoy_6a_sure": {
      "yillik": 1.8,
-     "dusus": -9.3,
+     "dusus": -8.4,
      "donem45_arti": 0.369
     },
     "portfoy_12a_sure": {
@@ -330,181 +330,181 @@
     },
     "portfoy_12a_ortalama_alti": {
      "yillik": 2.2,
-     "dusus": -8.9,
-     "donem45_arti": 0.381
+     "dusus": -7.8,
+     "donem45_arti": 0.388
     },
     "portfoy_12a_taban_alti": {
      "yillik": 2.2,
-     "dusus": -8.7,
+     "dusus": -8.1,
      "donem45_arti": 0.438
     }
    },
    "hepsi": {
-    "n": 1442,
+    "n": 1441,
     "3a_sure": {
-     "ort": 0.0269,
-     "medyan": 0.0259,
+     "ort": 0.0265,
+     "medyan": 0.0258,
      "isabet": 0.599,
-     "spy_fark": 0.0013,
-     "rast_fark": 0.0043,
-     "rast_fark_yil_t": 1.38,
+     "spy_fark": 0.0009,
+     "rast_fark": 0.004,
+     "rast_fark_yil_t": 1.48,
      "on_yil": {
-      "1990s": 0.0171,
-      "2000s": 0.0059,
-      "2010s": 0.0015,
-      "2020s": 0.0036
+      "1990s": 0.0308,
+      "2000s": 0.0009,
+      "2010s": -0.0012,
+      "2020s": 0.0062
      },
      "rast_ort": 0.0226
     },
     "3a_taban_alti": {
-     "ort": 0.0267,
-     "medyan": 0.0256,
-     "isabet": 0.596,
-     "spy_fark": 0.0018,
-     "rast_fark": 0.0078,
-     "rast_fark_yil_t": 2.31,
+     "ort": 0.0263,
+     "medyan": 0.0254,
+     "isabet": 0.595,
+     "spy_fark": 0.0015,
+     "rast_fark": 0.0077,
+     "rast_fark_yil_t": 2.05,
      "on_yil": {
-      "1990s": 0.0275,
-      "2000s": 0.0084,
-      "2010s": 0.0053,
-      "2020s": 0.006
+      "1990s": 0.0417,
+      "2000s": 0.004,
+      "2010s": 0.0004,
+      "2020s": 0.0112
      },
-     "rast_ort": 0.0189
+     "rast_ort": 0.0187
     },
     "3a_ortalama_alti": {
-     "ort": 0.025,
-     "medyan": 0.022,
-     "isabet": 0.58,
-     "spy_fark": 0.0025,
-     "rast_fark": 0.0124,
-     "rast_fark_yil_t": 2.85,
+     "ort": 0.0247,
+     "medyan": 0.0219,
+     "isabet": 0.579,
+     "spy_fark": 0.0021,
+     "rast_fark": 0.0133,
+     "rast_fark_yil_t": 3.05,
      "on_yil": {
-      "1990s": 0.0482,
-      "2000s": 0.0093,
-      "2010s": 0.0089,
-      "2020s": 0.0108
+      "1990s": 0.0546,
+      "2000s": 0.0112,
+      "2010s": 0.0064,
+      "2020s": 0.014
      },
-     "rast_ort": 0.0126
+     "rast_ort": 0.0113
     },
     "6a_sure": {
-     "ort": 0.0443,
+     "ort": 0.0439,
      "medyan": 0.0438,
      "isabet": 0.611,
-     "spy_fark": -0.0021,
-     "rast_fark": -0.0009,
-     "rast_fark_yil_t": 0.11,
+     "spy_fark": -0.0025,
+     "rast_fark": 0.0008,
+     "rast_fark_yil_t": 0.45,
      "on_yil": {
-      "1990s": -0.0112,
-      "2000s": 0.0084,
-      "2010s": -0.0035,
-      "2020s": -0.0013
+      "1990s": 0.0044,
+      "2000s": 0.0057,
+      "2010s": -0.0049,
+      "2020s": 0.0036
      },
-     "rast_ort": 0.0452
+     "rast_ort": 0.0431
     },
     "6a_taban_alti": {
-     "ort": 0.0408,
-     "medyan": 0.0366,
+     "ort": 0.0404,
+     "medyan": 0.0364,
      "isabet": 0.589,
-     "spy_fark": -0.0,
-     "rast_fark": 0.0076,
-     "rast_fark_yil_t": 1.17,
+     "spy_fark": -0.0004,
+     "rast_fark": 0.0102,
+     "rast_fark_yil_t": 1.55,
      "on_yil": {
-      "1990s": 0.0037,
-      "2000s": 0.0112,
-      "2010s": 0.0062,
-      "2020s": 0.0079
+      "1990s": 0.0213,
+      "2000s": 0.0096,
+      "2010s": 0.0036,
+      "2020s": 0.0161
      },
-     "rast_ort": 0.0332
+     "rast_ort": 0.0302
     },
     "6a_ortalama_alti": {
-     "ort": 0.0355,
+     "ort": 0.0351,
      "medyan": -0.0167,
      "isabet": 0.473,
-     "spy_fark": 0.0009,
-     "rast_fark": 0.0155,
-     "rast_fark_yil_t": 2.37,
+     "spy_fark": 0.0004,
+     "rast_fark": 0.0182,
+     "rast_fark_yil_t": 2.7,
      "on_yil": {
-      "1990s": 0.0344,
-      "2000s": 0.0187,
-      "2010s": 0.0104,
-      "2020s": 0.0155
+      "1990s": 0.0492,
+      "2000s": 0.0188,
+      "2010s": 0.0098,
+      "2020s": 0.021
      },
-     "rast_ort": 0.02
+     "rast_ort": 0.0169
     },
     "12a_sure": {
-     "ort": 0.114,
-     "medyan": 0.086,
+     "ort": 0.1138,
+     "medyan": 0.0857,
      "isabet": 0.635,
-     "spy_fark": 0.0085,
-     "rast_fark": 0.0115,
-     "rast_fark_yil_t": 1.36,
+     "spy_fark": 0.0083,
+     "rast_fark": 0.0124,
+     "rast_fark_yil_t": 1.24,
      "on_yil": {
-      "1990s": 0.0223,
-      "2000s": 0.0375,
-      "2010s": -0.012,
-      "2020s": 0.0209
+      "1990s": 0.0273,
+      "2000s": 0.0321,
+      "2010s": -0.013,
+      "2020s": 0.0273
      },
-     "rast_ort": 0.1025
+     "rast_ort": 0.1013
     },
     "12a_taban_alti": {
-     "ort": 0.092,
-     "medyan": 0.0579,
+     "ort": 0.0918,
+     "medyan": 0.0578,
      "isabet": 0.573,
-     "spy_fark": 0.0129,
-     "rast_fark": 0.028,
-     "rast_fark_yil_t": 2.63,
+     "spy_fark": 0.0127,
+     "rast_fark": 0.0277,
+     "rast_fark_yil_t": 2.16,
      "on_yil": {
-      "1990s": 0.0657,
-      "2000s": 0.0433,
-      "2010s": 0.0032,
-      "2020s": 0.0398
+      "1990s": 0.0676,
+      "2000s": 0.0384,
+      "2010s": -0.0046,
+      "2020s": 0.0508
      },
-     "rast_ort": 0.064
+     "rast_ort": 0.0641
     },
     "12a_ortalama_alti": {
-     "ort": 0.0665,
-     "medyan": -0.0294,
+     "ort": 0.0663,
+     "medyan": -0.0295,
      "isabet": 0.439,
-     "spy_fark": 0.0165,
-     "rast_fark": 0.0357,
-     "rast_fark_yil_t": 3.41,
+     "spy_fark": 0.0163,
+     "rast_fark": 0.0389,
+     "rast_fark_yil_t": 3.51,
      "on_yil": {
-      "1990s": 0.0968,
-      "2000s": 0.0398,
-      "2010s": 0.0137,
-      "2020s": 0.0463
+      "1990s": 0.1152,
+      "2000s": 0.0405,
+      "2010s": 0.0129,
+      "2020s": 0.0524
      },
-     "rast_ort": 0.0308
+     "rast_ort": 0.0274
     },
     "portfoy_3a_ortalama_alti": {
-     "yillik": 5.7,
-     "dusus": -21.7,
-     "donem45_arti": 0.576
+     "yillik": 6.5,
+     "dusus": -17.5,
+     "donem45_arti": 0.581
     },
     "portfoy_6a_ortalama_alti": {
-     "yillik": 6.8,
-     "dusus": -28.5,
-     "donem45_arti": 0.576
+     "yillik": 7.2,
+     "dusus": -27.1,
+     "donem45_arti": 0.57
     },
     "portfoy_6a_sure": {
-     "yillik": 7.3,
-     "dusus": -39.6,
-     "donem45_arti": 0.64
+     "yillik": 6.9,
+     "dusus": -37.2,
+     "donem45_arti": 0.61
     },
     "portfoy_12a_sure": {
-     "yillik": 9.8,
-     "dusus": -44.3,
-     "donem45_arti": 0.686
+     "yillik": 9.0,
+     "dusus": -47.1,
+     "donem45_arti": 0.663
     },
     "portfoy_12a_ortalama_alti": {
-     "yillik": 9.2,
-     "dusus": -25.8,
-     "donem45_arti": 0.628
+     "yillik": 8.8,
+     "dusus": -22.9,
+     "donem45_arti": 0.576
     },
     "portfoy_12a_taban_alti": {
-     "yillik": 10.5,
+     "yillik": 9.9,
      "dusus": -33.7,
-     "donem45_arti": 0.663
+     "donem45_arti": 0.634
     }
    }
   },
@@ -516,135 +516,135 @@
      "medyan": 0.0179,
      "isabet": 0.568,
      "spy_fark": -0.0049,
-     "rast_fark": -0.0016,
-     "rast_fark_yil_t": -0.13,
+     "rast_fark": 0.0007,
+     "rast_fark_yil_t": 0.23,
      "on_yil": {
-      "1990s": 0.0095,
-      "2000s": -0.0067,
-      "2010s": -0.0004,
-      "2020s": -0.0021
+      "1990s": 0.0149,
+      "2000s": -0.0052,
+      "2010s": -0.0024,
+      "2020s": 0.0052
      },
-     "rast_ort": 0.0208
+     "rast_ort": 0.0184
     },
     "3a_taban_alti": {
      "ort": 0.0193,
      "medyan": 0.0176,
      "isabet": 0.565,
      "spy_fark": -0.0041,
-     "rast_fark": 0.0021,
-     "rast_fark_yil_t": 0.47,
+     "rast_fark": 0.0053,
+     "rast_fark_yil_t": 1.02,
      "on_yil": {
-      "1990s": 0.0169,
-      "2000s": -0.0055,
-      "2010s": 0.0029,
-      "2020s": 0.0032
+      "1990s": 0.0179,
+      "2000s": -0.0037,
+      "2010s": 0.0034,
+      "2020s": 0.0109
      },
-     "rast_ort": 0.0172
+     "rast_ort": 0.014
     },
     "3a_ortalama_alti": {
      "ort": 0.0188,
      "medyan": 0.0136,
      "isabet": 0.549,
      "spy_fark": -0.0034,
-     "rast_fark": 0.0076,
-     "rast_fark_yil_t": 1.19,
+     "rast_fark": 0.0108,
+     "rast_fark_yil_t": 1.99,
      "on_yil": {
-      "1990s": 0.0344,
-      "2000s": -0.0078,
-      "2010s": 0.0098,
-      "2020s": 0.0095
+      "1990s": 0.0358,
+      "2000s": -0.0016,
+      "2010s": 0.01,
+      "2020s": 0.0147
      },
-     "rast_ort": 0.0113
+     "rast_ort": 0.008
     },
     "6a_sure": {
      "ort": 0.0391,
      "medyan": 0.0356,
      "isabet": 0.591,
      "spy_fark": -0.0077,
-     "rast_fark": -0.0065,
-     "rast_fark_yil_t": -1.08,
+     "rast_fark": -0.0037,
+     "rast_fark_yil_t": -0.43,
      "on_yil": {
-      "1990s": -0.0181,
-      "2000s": -0.0127,
-      "2010s": 0.0033,
-      "2020s": -0.0113
+      "1990s": -0.0121,
+      "2000s": -0.0033,
+      "2010s": 0.0029,
+      "2020s": -0.01
      },
-     "rast_ort": 0.0456
+     "rast_ort": 0.0429
     },
     "6a_taban_alti": {
      "ort": 0.0353,
      "medyan": 0.0305,
      "isabet": 0.573,
      "spy_fark": -0.005,
-     "rast_fark": 0.0021,
-     "rast_fark_yil_t": -0.14,
+     "rast_fark": 0.0058,
+     "rast_fark_yil_t": 0.56,
      "on_yil": {
-      "1990s": 0.0005,
-      "2000s": -0.0109,
-      "2010s": 0.0111,
-      "2020s": 0.0004
+      "1990s": 0.003,
+      "2000s": -0.0025,
+      "2010s": 0.0095,
+      "2020s": 0.0075
      },
-     "rast_ort": 0.0332
+     "rast_ort": 0.0294
     },
     "6a_ortalama_alti": {
      "ort": 0.0302,
      "medyan": -0.0237,
      "isabet": 0.467,
      "spy_fark": -0.0046,
-     "rast_fark": 0.0118,
-     "rast_fark_yil_t": 1.16,
+     "rast_fark": 0.013,
+     "rast_fark_yil_t": 1.72,
      "on_yil": {
-      "1990s": 0.0307,
-      "2000s": -0.0084,
-      "2010s": 0.0213,
-      "2020s": 0.0099
+      "1990s": 0.0315,
+      "2000s": -0.0008,
+      "2010s": 0.0182,
+      "2020s": 0.0121
      },
-     "rast_ort": 0.0184
+     "rast_ort": 0.0172
     },
     "12a_sure": {
      "ort": 0.1083,
      "medyan": 0.0805,
      "isabet": 0.621,
      "spy_fark": 0.002,
-     "rast_fark": 0.0007,
-     "rast_fark_yil_t": -0.02,
+     "rast_fark": 0.0019,
+     "rast_fark_yil_t": 0.35,
      "on_yil": {
-      "1990s": 0.0004,
-      "2000s": -0.0003,
-      "2010s": 0.0057,
-      "2020s": -0.0043
+      "1990s": 0.0322,
+      "2000s": 0.0049,
+      "2010s": -0.0012,
+      "2020s": -0.0028
      },
-     "rast_ort": 0.1075
+     "rast_ort": 0.1064
     },
     "12a_taban_alti": {
      "ort": 0.0849,
      "medyan": 0.0479,
      "isabet": 0.557,
      "spy_fark": 0.0063,
-     "rast_fark": 0.0146,
-     "rast_fark_yil_t": 0.91,
+     "rast_fark": 0.0178,
+     "rast_fark_yil_t": 1.4,
      "on_yil": {
-      "1990s": 0.0282,
-      "2000s": 0.0017,
-      "2010s": 0.0132,
-      "2020s": 0.0219
+      "1990s": 0.048,
+      "2000s": 0.0062,
+      "2010s": 0.0059,
+      "2020s": 0.0331
      },
-     "rast_ort": 0.0703
+     "rast_ort": 0.0671
     },
     "12a_ortalama_alti": {
      "ort": 0.0614,
      "medyan": -0.034,
      "isabet": 0.43,
      "spy_fark": 0.0109,
-     "rast_fark": 0.031,
-     "rast_fark_yil_t": 2.19,
+     "rast_fark": 0.0317,
+     "rast_fark_yil_t": 2.74,
      "on_yil": {
-      "1990s": 0.0773,
-      "2000s": 0.0005,
-      "2010s": 0.0354,
-      "2020s": 0.036
+      "1990s": 0.0866,
+      "2000s": 0.0109,
+      "2010s": 0.0296,
+      "2020s": 0.0363
      },
-     "rast_ort": 0.0304
+     "rast_ort": 0.0297
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 4.9,
@@ -684,135 +684,135 @@
      "medyan": 0.0288,
      "isabet": 0.562,
      "spy_fark": -0.004,
-     "rast_fark": -0.0121,
-     "rast_fark_yil_t": -0.45,
+     "rast_fark": -0.008,
+     "rast_fark_yil_t": -0.22,
      "on_yil": {
-      "1990s": 0.1609,
-      "2000s": 0.0334,
-      "2010s": -0.0371,
-      "2020s": -0.0237
+      "1990s": 0.102,
+      "2000s": 0.0347,
+      "2010s": -0.0331,
+      "2020s": -0.0154
      },
-     "rast_ort": 0.042
+     "rast_ort": 0.0379
     },
     "3a_taban_alti": {
      "ort": 0.0163,
      "medyan": 0.002,
      "isabet": 0.507,
      "spy_fark": -0.0083,
-     "rast_fark": -0.0115,
-     "rast_fark_yil_t": -0.13,
+     "rast_fark": -0.0041,
+     "rast_fark_yil_t": 0.62,
      "on_yil": {
-      "1990s": 0.1609,
-      "2000s": 0.0419,
-      "2010s": -0.0301,
-      "2020s": -0.0351
+      "1990s": 0.0961,
+      "2000s": 0.0366,
+      "2010s": -0.0233,
+      "2020s": -0.0158
      },
-     "rast_ort": 0.0278
+     "rast_ort": 0.0204
     },
     "3a_ortalama_alti": {
      "ort": 0.0219,
      "medyan": 0.0179,
      "isabet": 0.521,
      "spy_fark": -0.0028,
-     "rast_fark": 0.0058,
-     "rast_fark_yil_t": 0.47,
+     "rast_fark": 0.0138,
+     "rast_fark_yil_t": 1.39,
      "on_yil": {
-      "1990s": 0.1612,
-      "2000s": 0.0583,
-      "2010s": -0.0218,
-      "2020s": -0.0074
+      "1990s": 0.113,
+      "2000s": 0.0688,
+      "2010s": -0.0119,
+      "2020s": -0.0008
      },
-     "rast_ort": 0.0162
+     "rast_ort": 0.0081
     },
     "6a_sure": {
      "ort": 0.0582,
      "medyan": 0.066,
      "isabet": 0.658,
      "spy_fark": 0.001,
-     "rast_fark": -0.0219,
-     "rast_fark_yil_t": -0.52,
+     "rast_fark": -0.0148,
+     "rast_fark_yil_t": -0.32,
      "on_yil": {
-      "1990s": 0.0564,
-      "2000s": 0.0531,
-      "2010s": -0.0651,
-      "2020s": -0.0315
+      "1990s": -0.1385,
+      "2000s": 0.0685,
+      "2010s": -0.067,
+      "2020s": -0.0137
      },
-     "rast_ort": 0.0801
+     "rast_ort": 0.0731
     },
     "6a_taban_alti": {
      "ort": 0.0411,
      "medyan": 0.0371,
      "isabet": 0.575,
      "spy_fark": -0.0023,
-     "rast_fark": -0.0122,
-     "rast_fark_yil_t": 0.26,
+     "rast_fark": 0.0019,
+     "rast_fark_yil_t": 0.88,
      "on_yil": {
-      "1990s": 0.0398,
-      "2000s": 0.0538,
-      "2010s": -0.0285,
-      "2020s": -0.0419
+      "1990s": -0.0912,
+      "2000s": 0.0552,
+      "2010s": -0.0283,
+      "2020s": -0.0001
      },
-     "rast_ort": 0.0533
+     "rast_ort": 0.0392
     },
     "6a_ortalama_alti": {
      "ort": 0.0433,
      "medyan": 0.033,
      "isabet": 0.548,
      "spy_fark": 0.0045,
-     "rast_fark": 0.014,
-     "rast_fark_yil_t": 0.9,
+     "rast_fark": 0.0314,
+     "rast_fark_yil_t": 1.86,
      "on_yil": {
-      "1990s": 0.0663,
-      "2000s": 0.0568,
-      "2010s": -0.0138,
-      "2020s": 0.0114
+      "1990s": 0.05,
+      "2000s": 0.0932,
+      "2010s": -0.0015,
+      "2020s": 0.0225
      },
-     "rast_ort": 0.0292
+     "rast_ort": 0.0118
     },
     "12a_sure": {
      "ort": 0.0873,
      "medyan": 0.0849,
      "isabet": 0.671,
      "spy_fark": -0.0431,
-     "rast_fark": -0.0506,
-     "rast_fark_yil_t": -0.61,
+     "rast_fark": -0.0723,
+     "rast_fark_yil_t": -1.8,
      "on_yil": {
-      "1990s": 0.1923,
-      "2000s": -0.0131,
-      "2010s": -0.1216,
-      "2020s": -0.0137
+      "1990s": -0.2482,
+      "2000s": -0.0557,
+      "2010s": -0.1355,
+      "2020s": -0.0135
      },
-     "rast_ort": 0.138
+     "rast_ort": 0.1596
     },
     "12a_taban_alti": {
      "ort": 0.0619,
      "medyan": 0.0501,
      "isabet": 0.548,
      "spy_fark": -0.0215,
-     "rast_fark": -0.0372,
-     "rast_fark_yil_t": -0.64,
+     "rast_fark": -0.0221,
+     "rast_fark_yil_t": 0.12,
      "on_yil": {
-      "1990s": 0.0398,
-      "2000s": 0.03,
-      "2010s": -0.0726,
-      "2020s": -0.0494
+      "1990s": -0.2857,
+      "2000s": 0.0279,
+      "2010s": -0.0673,
+      "2020s": -0.0004
      },
-     "rast_ort": 0.0991
+     "rast_ort": 0.084
     },
     "12a_ortalama_alti": {
      "ort": 0.047,
      "medyan": 0.0022,
      "isabet": 0.507,
      "spy_fark": -0.0074,
-     "rast_fark": -0.0035,
-     "rast_fark_yil_t": -0.46,
+     "rast_fark": 0.0242,
+     "rast_fark_yil_t": 1.18,
      "on_yil": {
-      "1990s": 0.0663,
-      "2000s": 0.0014,
-      "2010s": -0.044,
-      "2020s": 0.0311
+      "1990s": 0.05,
+      "2000s": 0.0484,
+      "2010s": -0.0233,
+      "2020s": 0.0547
      },
-     "rast_ort": 0.0505
+     "rast_ort": 0.0228
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 0.5,
@@ -852,90 +852,90 @@
      "medyan": 0.0186,
      "isabet": 0.567,
      "spy_fark": -0.0049,
-     "rast_fark": -0.0022,
-     "rast_fark_yil_t": -0.07,
+     "rast_fark": 0.0003,
+     "rast_fark_yil_t": 0.27,
      "on_yil": {
-      "1990s": 0.0111,
-      "2000s": -0.0043,
-      "2010s": -0.0022,
-      "2020s": -0.0034
+      "1990s": 0.0159,
+      "2000s": -0.0029,
+      "2010s": -0.0039,
+      "2020s": 0.004
      },
-     "rast_ort": 0.0219
+     "rast_ort": 0.0194
     },
     "3a_taban_alti": {
      "ort": 0.0192,
      "medyan": 0.0176,
      "isabet": 0.562,
      "spy_fark": -0.0043,
-     "rast_fark": 0.0014,
-     "rast_fark_yil_t": 0.56,
+     "rast_fark": 0.0049,
+     "rast_fark_yil_t": 1.13,
      "on_yil": {
-      "1990s": 0.0184,
-      "2000s": -0.0028,
-      "2010s": 0.0013,
-      "2020s": 0.001
+      "1990s": 0.0188,
+      "2000s": -0.0014,
+      "2010s": 0.0021,
+      "2020s": 0.0094
      },
-     "rast_ort": 0.0178
+     "rast_ort": 0.0143
     },
     "3a_ortalama_alti": {
      "ort": 0.019,
      "medyan": 0.0138,
      "isabet": 0.547,
      "spy_fark": -0.0033,
-     "rast_fark": 0.0075,
-     "rast_fark_yil_t": 1.33,
+     "rast_fark": 0.011,
+     "rast_fark_yil_t": 2.17,
      "on_yil": {
-      "1990s": 0.0358,
-      "2000s": -0.004,
-      "2010s": 0.0082,
-      "2020s": 0.0085
+      "1990s": 0.0367,
+      "2000s": 0.0025,
+      "2010s": 0.0089,
+      "2020s": 0.0138
      },
-     "rast_ort": 0.0115
+     "rast_ort": 0.008
     },
     "6a_sure": {
      "ort": 0.0401,
      "medyan": 0.0368,
      "isabet": 0.595,
      "spy_fark": -0.0073,
-     "rast_fark": -0.0072,
-     "rast_fark_yil_t": -1.09,
+     "rast_fark": -0.0043,
+     "rast_fark_yil_t": -0.38,
      "on_yil": {
-      "1990s": -0.0173,
-      "2000s": -0.0089,
-      "2010s": -0.0001,
-      "2020s": -0.0125
+      "1990s": -0.0134,
+      "2000s": 0.0009,
+      "2010s": -0.0005,
+      "2020s": -0.0103
      },
-     "rast_ort": 0.0473
+     "rast_ort": 0.0444
     },
     "6a_taban_alti": {
      "ort": 0.0356,
      "medyan": 0.0308,
      "isabet": 0.573,
      "spy_fark": -0.0048,
-     "rast_fark": 0.0014,
-     "rast_fark_yil_t": -0.1,
+     "rast_fark": 0.0056,
+     "rast_fark_yil_t": 0.66,
      "on_yil": {
-      "1990s": 0.0009,
-      "2000s": -0.0072,
-      "2010s": 0.0092,
-      "2020s": -0.002
+      "1990s": 0.002,
+      "2000s": 0.0008,
+      "2010s": 0.0077,
+      "2020s": 0.0071
      },
-     "rast_ort": 0.0342
+     "rast_ort": 0.0299
     },
     "6a_ortalama_alti": {
      "ort": 0.0309,
      "medyan": -0.0223,
      "isabet": 0.471,
      "spy_fark": -0.0041,
-     "rast_fark": 0.0119,
-     "rast_fark_yil_t": 1.27,
+     "rast_fark": 0.0139,
+     "rast_fark_yil_t": 1.95,
      "on_yil": {
-      "1990s": 0.031,
-      "2000s": -0.0046,
-      "2010s": 0.0195,
-      "2020s": 0.01
+      "1990s": 0.0317,
+      "2000s": 0.0046,
+      "2010s": 0.0173,
+      "2020s": 0.0127
      },
-     "rast_ort": 0.019
+     "rast_ort": 0.0169
     },
     "12a_sure": {
      "ort": 0.1072,
@@ -943,12 +943,12 @@
      "isabet": 0.623,
      "spy_fark": -0.0003,
      "rast_fark": -0.0019,
-     "rast_fark_yil_t": -0.18,
+     "rast_fark_yil_t": 0.08,
      "on_yil": {
-      "1990s": 0.0024,
-      "2000s": -0.0011,
-      "2010s": -0.0005,
-      "2020s": -0.0048
+      "1990s": 0.0292,
+      "2000s": 0.0013,
+      "2010s": -0.0077,
+      "2020s": -0.0034
      },
      "rast_ort": 0.1091
     },
@@ -957,30 +957,30 @@
      "medyan": 0.0482,
      "isabet": 0.556,
      "spy_fark": 0.0048,
-     "rast_fark": 0.012,
-     "rast_fark_yil_t": 0.85,
+     "rast_fark": 0.0158,
+     "rast_fark_yil_t": 1.35,
      "on_yil": {
-      "1990s": 0.0283,
-      "2000s": 0.0034,
-      "2010s": 0.009,
-      "2020s": 0.0178
+      "1990s": 0.0445,
+      "2000s": 0.0074,
+      "2010s": 0.0023,
+      "2020s": 0.0312
      },
-     "rast_ort": 0.0717
+     "rast_ort": 0.0679
     },
     "12a_ortalama_alti": {
      "ort": 0.0607,
      "medyan": -0.0334,
      "isabet": 0.434,
      "spy_fark": 0.01,
-     "rast_fark": 0.0292,
-     "rast_fark_yil_t": 2.13,
+     "rast_fark": 0.0313,
+     "rast_fark_yil_t": 2.76,
      "on_yil": {
-      "1990s": 0.0772,
-      "2000s": 0.0006,
-      "2010s": 0.0316,
-      "2020s": 0.0357
+      "1990s": 0.0863,
+      "2000s": 0.0131,
+      "2010s": 0.027,
+      "2020s": 0.0373
      },
-     "rast_ort": 0.0314
+     "rast_ort": 0.0294
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 5.3,
@@ -1018,298 +1018,298 @@
    "taban": {
     "n": 1418,
     "3a_sure": {
-     "ort": 0.0233,
-     "medyan": 0.0226,
-     "isabet": 0.587,
-     "spy_fark": -0.002,
-     "rast_fark": -0.0021,
-     "rast_fark_yil_t": -0.03,
-     "on_yil": {
-      "1990s": 0.0213,
-      "2000s": -0.0072,
-      "2010s": -0.0058,
-      "2020s": 0.0011
-     },
-     "rast_ort": 0.0253
-    },
-    "3a_taban_alti": {
-     "ort": 0.0234,
+     "ort": 0.0228,
      "medyan": 0.0225,
-     "isabet": 0.585,
-     "spy_fark": -0.0013,
-     "rast_fark": 0.0025,
-     "rast_fark_yil_t": 0.7,
+     "isabet": 0.586,
+     "spy_fark": -0.0024,
+     "rast_fark": -0.004,
+     "rast_fark_yil_t": -0.33,
      "on_yil": {
-      "1990s": 0.0259,
-      "2000s": -0.0041,
-      "2010s": -0.0029,
-      "2020s": 0.0086
-     },
-     "rast_ort": 0.0209
-    },
-    "3a_ortalama_alti": {
-     "ort": 0.0224,
-     "medyan": 0.0185,
-     "isabet": 0.57,
-     "spy_fark": -0.0005,
-     "rast_fark": 0.0099,
-     "rast_fark_yil_t": 2.07,
-     "on_yil": {
-      "1990s": 0.0378,
-      "2000s": -0.0001,
-      "2010s": 0.0056,
-      "2020s": 0.016
-     },
-     "rast_ort": 0.0125
-    },
-    "6a_sure": {
-     "ort": 0.0446,
-     "medyan": 0.0441,
-     "isabet": 0.606,
-     "spy_fark": -0.0028,
-     "rast_fark": -0.0014,
-     "rast_fark_yil_t": 0.59,
-     "on_yil": {
-      "1990s": 0.0404,
-      "2000s": 0.0026,
-      "2010s": -0.0113,
-      "2020s": -0.0002
-     },
-     "rast_ort": 0.0461
-    },
-    "6a_taban_alti": {
-     "ort": 0.0414,
-     "medyan": 0.04,
-     "isabet": 0.588,
-     "spy_fark": -0.0007,
-     "rast_fark": 0.0071,
-     "rast_fark_yil_t": 1.26,
-     "on_yil": {
-      "1990s": 0.0442,
-      "2000s": 0.0035,
-      "2010s": -0.0029,
-      "2020s": 0.0143
-     },
-     "rast_ort": 0.0344
-    },
-    "6a_ortalama_alti": {
-     "ort": 0.0338,
-     "medyan": -0.0243,
-     "isabet": 0.465,
-     "spy_fark": -0.0014,
-     "rast_fark": 0.0137,
-     "rast_fark_yil_t": 2.18,
-     "on_yil": {
-      "1990s": 0.0605,
-      "2000s": 0.0098,
-      "2010s": 0.0058,
-      "2020s": 0.0163
-     },
-     "rast_ort": 0.0201
-    },
-    "12a_sure": {
-     "ort": 0.1183,
-     "medyan": 0.089,
-     "isabet": 0.65,
-     "spy_fark": 0.011,
-     "rast_fark": 0.0109,
-     "rast_fark_yil_t": 1.55,
-     "on_yil": {
-      "1990s": 0.0749,
-      "2000s": 0.0348,
-      "2010s": -0.0111,
-      "2020s": 0.0103
-     },
-     "rast_ort": 0.1074
-    },
-    "12a_taban_alti": {
-     "ort": 0.0923,
-     "medyan": 0.0607,
-     "isabet": 0.585,
-     "spy_fark": 0.0117,
-     "rast_fark": 0.0211,
-     "rast_fark_yil_t": 2.17,
-     "on_yil": {
-      "1990s": 0.0881,
-      "2000s": 0.0421,
-      "2010s": -0.0095,
-      "2020s": 0.0329
-     },
-     "rast_ort": 0.0712
-    },
-    "12a_ortalama_alti": {
-     "ort": 0.0619,
-     "medyan": -0.0357,
-     "isabet": 0.429,
-     "spy_fark": 0.0127,
-     "rast_fark": 0.0297,
-     "rast_fark_yil_t": 3.12,
-     "on_yil": {
-      "1990s": 0.1157,
-      "2000s": 0.0326,
-      "2010s": 0.0093,
-      "2020s": 0.0358
-     },
-     "rast_ort": 0.0322
-    },
-    "portfoy_3a_ortalama_alti": {
-     "yillik": 5.8,
-     "dusus": -22.3,
-     "donem45_arti": 0.628
-    },
-    "portfoy_6a_ortalama_alti": {
-     "yillik": 6.0,
-     "dusus": -29.3,
-     "donem45_arti": 0.61
-    },
-    "portfoy_6a_sure": {
-     "yillik": 7.6,
-     "dusus": -35.2,
-     "donem45_arti": 0.663
-    },
-    "portfoy_12a_sure": {
-     "yillik": 8.5,
-     "dusus": -46.0,
-     "donem45_arti": 0.651
-    },
-    "portfoy_12a_ortalama_alti": {
-     "yillik": 10.6,
-     "dusus": -23.5,
-     "donem45_arti": 0.645
-    },
-    "portfoy_12a_taban_alti": {
-     "yillik": 9.6,
-     "dusus": -37.6,
-     "donem45_arti": 0.628
-    }
-   },
-   "fincan": {
-    "n": 73,
-    "3a_sure": {
-     "ort": 0.0123,
-     "medyan": 0.0025,
-     "isabet": 0.534,
-     "spy_fark": -0.0163,
-     "rast_fark": -0.0235,
-     "rast_fark_yil_t": -2.26,
-     "on_yil": {
-      "2000s": 0.0082,
-      "2010s": -0.0212,
-      "2020s": -0.0481
-     },
-     "rast_ort": 0.0358
-    },
-    "3a_taban_alti": {
-     "ort": 0.0108,
-     "medyan": 0.0025,
-     "isabet": 0.521,
-     "spy_fark": -0.0141,
-     "rast_fark": -0.0161,
-     "rast_fark_yil_t": -1.24,
-     "on_yil": {
-      "2000s": 0.0321,
-      "2010s": -0.0348,
-      "2020s": -0.0313
+      "1990s": 0.0109,
+      "2000s": -0.002,
+      "2010s": -0.0045,
+      "2020s": -0.0079
      },
      "rast_ort": 0.0269
     },
-    "3a_ortalama_alti": {
-     "ort": 0.0105,
-     "medyan": 0.0013,
-     "isabet": 0.507,
-     "spy_fark": -0.0121,
-     "rast_fark": -0.0022,
-     "rast_fark_yil_t": -0.9,
+    "3a_taban_alti": {
+     "ort": 0.023,
+     "medyan": 0.0225,
+     "isabet": 0.585,
+     "spy_fark": -0.0017,
+     "rast_fark": 0.0019,
+     "rast_fark_yil_t": 1.1,
      "on_yil": {
-      "2000s": 0.0409,
-      "2010s": -0.0181,
-      "2020s": -0.0168
+      "1990s": 0.0199,
+      "2000s": -0.0,
+      "2010s": 0.0003,
+      "2020s": 0.0013
      },
-     "rast_ort": 0.0128
+     "rast_ort": 0.0211
+    },
+    "3a_ortalama_alti": {
+     "ort": 0.022,
+     "medyan": 0.0184,
+     "isabet": 0.569,
+     "spy_fark": -0.0009,
+     "rast_fark": 0.0081,
+     "rast_fark_yil_t": 2.23,
+     "on_yil": {
+      "1990s": 0.0367,
+      "2000s": 0.0049,
+      "2010s": 0.0057,
+      "2020s": 0.0071
+     },
+     "rast_ort": 0.0139
     },
     "6a_sure": {
-     "ort": 0.0691,
-     "medyan": 0.0727,
-     "isabet": 0.685,
-     "spy_fark": 0.0083,
-     "rast_fark": -0.0128,
-     "rast_fark_yil_t": 0.22,
+     "ort": 0.0441,
+     "medyan": 0.0441,
+     "isabet": 0.605,
+     "spy_fark": -0.0032,
+     "rast_fark": -0.0054,
+     "rast_fark_yil_t": 0.02,
      "on_yil": {
-      "2000s": 0.0293,
-      "2010s": -0.0144,
-      "2020s": -0.0408
+      "1990s": 0.0163,
+      "2000s": 0.0009,
+      "2010s": -0.0107,
+      "2020s": -0.0074
      },
-     "rast_ort": 0.0819
+     "rast_ort": 0.0496
     },
     "6a_taban_alti": {
-     "ort": 0.0637,
-     "medyan": 0.0486,
-     "isabet": 0.644,
-     "spy_fark": 0.0116,
-     "rast_fark": 0.0071,
-     "rast_fark_yil_t": 0.59,
+     "ort": 0.0409,
+     "medyan": 0.0396,
+     "isabet": 0.587,
+     "spy_fark": -0.0011,
+     "rast_fark": 0.0043,
+     "rast_fark_yil_t": 1.12,
      "on_yil": {
-      "2000s": 0.0493,
-      "2010s": -0.0022,
-      "2020s": -0.0132
+      "1990s": 0.0276,
+      "2000s": 0.0053,
+      "2010s": -0.0007,
+      "2020s": 0.0052
      },
-     "rast_ort": 0.0566
+     "rast_ort": 0.0366
     },
     "6a_ortalama_alti": {
-     "ort": 0.0583,
-     "medyan": 0.0373,
-     "isabet": 0.575,
-     "spy_fark": 0.0164,
-     "rast_fark": 0.0353,
-     "rast_fark_yil_t": 0.95,
+     "ort": 0.0333,
+     "medyan": -0.0249,
+     "isabet": 0.464,
+     "spy_fark": -0.0018,
+     "rast_fark": 0.0122,
+     "rast_fark_yil_t": 2.28,
      "on_yil": {
-      "2000s": 0.0636,
-      "2010s": 0.0275,
-      "2020s": 0.0231
+      "1990s": 0.0524,
+      "2000s": 0.0173,
+      "2010s": 0.0059,
+      "2020s": 0.0083
      },
-     "rast_ort": 0.023
+     "rast_ort": 0.0211
     },
     "12a_sure": {
-     "ort": 0.0923,
-     "medyan": 0.0675,
-     "isabet": 0.616,
-     "spy_fark": -0.0181,
-     "rast_fark": -0.0697,
-     "rast_fark_yil_t": -1.02,
+     "ort": 0.118,
+     "medyan": 0.0883,
+     "isabet": 0.65,
+     "spy_fark": 0.0109,
+     "rast_fark": 0.0098,
+     "rast_fark_yil_t": 1.77,
      "on_yil": {
-      "2000s": -0.0466,
-      "2010s": -0.0486,
-      "2020s": -0.1069
+      "1990s": 0.047,
+      "2000s": 0.0427,
+      "2010s": -0.0122,
+      "2020s": 0.0091
      },
-     "rast_ort": 0.1619
+     "rast_ort": 0.1082
     },
     "12a_taban_alti": {
-     "ort": 0.0827,
-     "medyan": 0.02,
-     "isabet": 0.534,
-     "spy_fark": 0.0059,
-     "rast_fark": -0.0136,
-     "rast_fark_yil_t": -0.26,
+     "ort": 0.092,
+     "medyan": 0.0606,
+     "isabet": 0.584,
+     "spy_fark": 0.0115,
+     "rast_fark": 0.0221,
+     "rast_fark_yil_t": 2.47,
      "on_yil": {
-      "2000s": -0.0168,
-      "2010s": -0.0053,
-      "2020s": -0.0197
+      "1990s": 0.0734,
+      "2000s": 0.0531,
+      "2010s": -0.0059,
+      "2020s": 0.0274
      },
-     "rast_ort": 0.0963
+     "rast_ort": 0.0699
     },
     "12a_ortalama_alti": {
-     "ort": 0.0706,
-     "medyan": 0.0157,
-     "isabet": 0.562,
-     "spy_fark": 0.0193,
-     "rast_fark": 0.0452,
-     "rast_fark_yil_t": 0.78,
+     "ort": 0.0616,
+     "medyan": -0.0357,
+     "isabet": 0.429,
+     "spy_fark": 0.0125,
+     "rast_fark": 0.0268,
+     "rast_fark_yil_t": 3.12,
      "on_yil": {
-      "2000s": 0.0403,
-      "2010s": 0.0504,
-      "2020s": 0.0434
+      "1990s": 0.0972,
+      "2000s": 0.0395,
+      "2010s": 0.0084,
+      "2020s": 0.0274
      },
-     "rast_ort": 0.0254
+     "rast_ort": 0.0348
+    },
+    "portfoy_3a_ortalama_alti": {
+     "yillik": 5.5,
+     "dusus": -19.8,
+     "donem45_arti": 0.605
+    },
+    "portfoy_6a_ortalama_alti": {
+     "yillik": 7.0,
+     "dusus": -24.1,
+     "donem45_arti": 0.587
+    },
+    "portfoy_6a_sure": {
+     "yillik": 9.1,
+     "dusus": -34.1,
+     "donem45_arti": 0.657
+    },
+    "portfoy_12a_sure": {
+     "yillik": 9.0,
+     "dusus": -40.1,
+     "donem45_arti": 0.657
+    },
+    "portfoy_12a_ortalama_alti": {
+     "yillik": 9.0,
+     "dusus": -29.4,
+     "donem45_arti": 0.61
+    },
+    "portfoy_12a_taban_alti": {
+     "yillik": 10.3,
+     "dusus": -30.3,
+     "donem45_arti": 0.657
+    }
+   },
+   "fincan": {
+    "n": 72,
+    "3a_sure": {
+     "ort": 0.0133,
+     "medyan": 0.0033,
+     "isabet": 0.542,
+     "spy_fark": -0.016,
+     "rast_fark": -0.0191,
+     "rast_fark_yil_t": -1.51,
+     "on_yil": {
+      "2000s": 0.0308,
+      "2010s": -0.043,
+      "2020s": -0.0284
+     },
+     "rast_ort": 0.0324
+    },
+    "3a_taban_alti": {
+     "ort": 0.0117,
+     "medyan": 0.0025,
+     "isabet": 0.528,
+     "spy_fark": -0.0138,
+     "rast_fark": -0.0063,
+     "rast_fark_yil_t": -0.77,
+     "on_yil": {
+      "2000s": 0.044,
+      "2010s": -0.0312,
+      "2020s": -0.0149
+     },
+     "rast_ort": 0.0181
+    },
+    "3a_ortalama_alti": {
+     "ort": 0.0115,
+     "medyan": 0.0019,
+     "isabet": 0.514,
+     "spy_fark": -0.0117,
+     "rast_fark": 0.0037,
+     "rast_fark_yil_t": -0.75,
+     "on_yil": {
+      "2000s": 0.0407,
+      "2010s": -0.0101,
+      "2020s": -0.007
+     },
+     "rast_ort": 0.0078
+    },
+    "6a_sure": {
+     "ort": 0.0707,
+     "medyan": 0.0729,
+     "isabet": 0.694,
+     "spy_fark": 0.0084,
+     "rast_fark": -0.005,
+     "rast_fark_yil_t": -0.05,
+     "on_yil": {
+      "2000s": 0.0626,
+      "2010s": -0.0487,
+      "2020s": -0.0063
+     },
+     "rast_ort": 0.0756
+    },
+    "6a_taban_alti": {
+     "ort": 0.0652,
+     "medyan": 0.0582,
+     "isabet": 0.653,
+     "spy_fark": 0.0118,
+     "rast_fark": 0.012,
+     "rast_fark_yil_t": 0.21,
+     "on_yil": {
+      "2000s": 0.0617,
+      "2010s": -0.0172,
+      "2020s": 0.0081
+     },
+     "rast_ort": 0.0532
+    },
+    "6a_ortalama_alti": {
+     "ort": 0.0602,
+     "medyan": 0.0406,
+     "isabet": 0.583,
+     "spy_fark": 0.0157,
+     "rast_fark": 0.033,
+     "rast_fark_yil_t": 0.4,
+     "on_yil": {
+      "2000s": 0.0593,
+      "2010s": 0.019,
+      "2020s": 0.0294
+     },
+     "rast_ort": 0.0272
+    },
+    "12a_sure": {
+     "ort": 0.0939,
+     "medyan": 0.0693,
+     "isabet": 0.625,
+     "spy_fark": -0.0199,
+     "rast_fark": -0.0465,
+     "rast_fark_yil_t": -0.79,
+     "on_yil": {
+      "2000s": -0.0166,
+      "2010s": -0.0785,
+      "2020s": -0.0345
+     },
+     "rast_ort": 0.1404
+    },
+    "12a_taban_alti": {
+     "ort": 0.0842,
+     "medyan": 0.0323,
+     "isabet": 0.542,
+     "spy_fark": 0.0045,
+     "rast_fark": -0.0019,
+     "rast_fark_yil_t": -0.09,
+     "on_yil": {
+      "2000s": 0.0113,
+      "2010s": -0.0095,
+      "2020s": -0.003
+     },
+     "rast_ort": 0.086
+    },
+    "12a_ortalama_alti": {
+     "ort": 0.0727,
+     "medyan": 0.0163,
+     "isabet": 0.569,
+     "spy_fark": 0.0186,
+     "rast_fark": 0.0498,
+     "rast_fark_yil_t": 0.54,
+     "on_yil": {
+      "2000s": 0.0558,
+      "2010s": 0.0316,
+      "2020s": 0.064
+     },
+     "rast_ort": 0.023
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 0.2,
@@ -1317,197 +1317,197 @@
      "donem45_arti": 0.265
     },
     "portfoy_6a_ortalama_alti": {
-     "yillik": 1.5,
+     "yillik": 1.6,
      "dusus": -9.2,
      "donem45_arti": 0.401
     },
     "portfoy_6a_sure": {
      "yillik": 1.8,
      "dusus": -9.1,
-     "donem45_arti": 0.429
+     "donem45_arti": 0.422
     },
     "portfoy_12a_sure": {
      "yillik": 2.4,
      "dusus": -20.9,
-     "donem45_arti": 0.51
+     "donem45_arti": 0.503
     },
     "portfoy_12a_ortalama_alti": {
-     "yillik": 1.8,
+     "yillik": 1.9,
      "dusus": -10.6,
      "donem45_arti": 0.401
     },
     "portfoy_12a_taban_alti": {
      "yillik": 2.1,
      "dusus": -13.2,
-     "donem45_arti": 0.456
+     "donem45_arti": 0.449
     }
    },
    "hepsi": {
-    "n": 1491,
+    "n": 1490,
     "3a_sure": {
-     "ort": 0.0227,
-     "medyan": 0.0217,
+     "ort": 0.0224,
+     "medyan": 0.0216,
      "isabet": 0.584,
-     "spy_fark": -0.0027,
-     "rast_fark": -0.0031,
-     "rast_fark_yil_t": -0.14,
+     "spy_fark": -0.0031,
+     "rast_fark": -0.0048,
+     "rast_fark_yil_t": -0.37,
      "on_yil": {
-      "1990s": 0.0213,
-      "2000s": -0.0063,
-      "2010s": -0.0065,
-      "2020s": -0.0017
+      "1990s": 0.0109,
+      "2000s": -0.0001,
+      "2010s": -0.0062,
+      "2020s": -0.0091
      },
-     "rast_ort": 0.0258
+     "rast_ort": 0.0271
     },
     "3a_taban_alti": {
-     "ort": 0.0228,
+     "ort": 0.0224,
      "medyan": 0.0214,
      "isabet": 0.582,
-     "spy_fark": -0.0019,
-     "rast_fark": 0.0016,
-     "rast_fark_yil_t": 0.76,
+     "spy_fark": -0.0022,
+     "rast_fark": 0.0015,
+     "rast_fark_yil_t": 1.21,
      "on_yil": {
-      "1990s": 0.0259,
-      "2000s": -0.0019,
-      "2010s": -0.0043,
-      "2020s": 0.0063
+      "1990s": 0.0199,
+      "2000s": 0.0025,
+      "2010s": -0.0011,
+      "2020s": 0.0004
      },
-     "rast_ort": 0.0212
+     "rast_ort": 0.0209
     },
     "3a_ortalama_alti": {
-     "ort": 0.0218,
-     "medyan": 0.0182,
-     "isabet": 0.567,
-     "spy_fark": -0.0011,
-     "rast_fark": 0.0093,
-     "rast_fark_yil_t": 2.09,
+     "ort": 0.0215,
+     "medyan": 0.0181,
+     "isabet": 0.566,
+     "spy_fark": -0.0015,
+     "rast_fark": 0.0079,
+     "rast_fark_yil_t": 2.2,
      "on_yil": {
-      "1990s": 0.0378,
-      "2000s": 0.0024,
-      "2010s": 0.0046,
-      "2020s": 0.0141
+      "1990s": 0.0367,
+      "2000s": 0.007,
+      "2010s": 0.005,
+      "2020s": 0.0063
      },
-     "rast_ort": 0.0125
+     "rast_ort": 0.0136
     },
     "6a_sure": {
-     "ort": 0.0458,
+     "ort": 0.0454,
      "medyan": 0.0447,
-     "isabet": 0.61,
-     "spy_fark": -0.0022,
-     "rast_fark": -0.002,
-     "rast_fark_yil_t": 0.61,
+     "isabet": 0.609,
+     "spy_fark": -0.0026,
+     "rast_fark": -0.0054,
+     "rast_fark_yil_t": 0.18,
      "on_yil": {
-      "1990s": 0.0404,
-      "2000s": 0.0043,
-      "2010s": -0.0115,
-      "2020s": -0.0025
+      "1990s": 0.0163,
+      "2000s": 0.0045,
+      "2010s": -0.0123,
+      "2020s": -0.0074
      },
-     "rast_ort": 0.0478
+     "rast_ort": 0.0508
     },
     "6a_taban_alti": {
-     "ort": 0.0425,
+     "ort": 0.0421,
      "medyan": 0.0404,
      "isabet": 0.591,
-     "spy_fark": -0.0001,
-     "rast_fark": 0.0071,
-     "rast_fark_yil_t": 1.46,
+     "spy_fark": -0.0005,
+     "rast_fark": 0.0047,
+     "rast_fark_yil_t": 1.35,
      "on_yil": {
-      "1990s": 0.0442,
-      "2000s": 0.0063,
-      "2010s": -0.0029,
-      "2020s": 0.0128
+      "1990s": 0.0276,
+      "2000s": 0.0086,
+      "2010s": -0.0014,
+      "2020s": 0.0054
      },
-     "rast_ort": 0.0354
+     "rast_ort": 0.0374
     },
     "6a_ortalama_alti": {
-     "ort": 0.035,
-     "medyan": -0.0211,
+     "ort": 0.0346,
+     "medyan": -0.0216,
      "isabet": 0.47,
-     "spy_fark": -0.0005,
-     "rast_fark": 0.0147,
-     "rast_fark_yil_t": 2.46,
+     "spy_fark": -0.0009,
+     "rast_fark": 0.0132,
+     "rast_fark_yil_t": 2.45,
      "on_yil": {
-      "1990s": 0.0605,
-      "2000s": 0.0131,
-      "2010s": 0.0068,
-      "2020s": 0.0167
+      "1990s": 0.0524,
+      "2000s": 0.0198,
+      "2010s": 0.0064,
+      "2020s": 0.0095
      },
-     "rast_ort": 0.0203
+     "rast_ort": 0.0214
     },
     "12a_sure": {
-     "ort": 0.117,
-     "medyan": 0.0876,
-     "isabet": 0.649,
-     "spy_fark": 0.0096,
-     "rast_fark": 0.007,
-     "rast_fark_yil_t": 1.28,
+     "ort": 0.1168,
+     "medyan": 0.0873,
+     "isabet": 0.648,
+     "spy_fark": 0.0094,
+     "rast_fark": 0.0071,
+     "rast_fark_yil_t": 1.61,
      "on_yil": {
-      "1990s": 0.0749,
-      "2000s": 0.0298,
-      "2010s": -0.0128,
-      "2020s": 0.0036
+      "1990s": 0.047,
+      "2000s": 0.0392,
+      "2010s": -0.0151,
+      "2020s": 0.0066
      },
-     "rast_ort": 0.1101
+     "rast_ort": 0.1097
     },
     "12a_taban_alti": {
-     "ort": 0.0919,
-     "medyan": 0.0587,
+     "ort": 0.0916,
+     "medyan": 0.0586,
      "isabet": 0.582,
-     "spy_fark": 0.0114,
-     "rast_fark": 0.0194,
-     "rast_fark_yil_t": 2.17,
+     "spy_fark": 0.0112,
+     "rast_fark": 0.021,
+     "rast_fark_yil_t": 2.5,
      "on_yil": {
-      "1990s": 0.0881,
-      "2000s": 0.0385,
-      "2010s": -0.0093,
-      "2020s": 0.0299
+      "1990s": 0.0734,
+      "2000s": 0.0507,
+      "2010s": -0.006,
+      "2020s": 0.0257
      },
-     "rast_ort": 0.0724
+     "rast_ort": 0.0707
     },
     "12a_ortalama_alti": {
-     "ort": 0.0623,
+     "ort": 0.0621,
      "medyan": -0.0332,
      "isabet": 0.436,
-     "spy_fark": 0.013,
-     "rast_fark": 0.0305,
-     "rast_fark_yil_t": 3.26,
+     "spy_fark": 0.0128,
+     "rast_fark": 0.0279,
+     "rast_fark_yil_t": 3.24,
      "on_yil": {
-      "1990s": 0.1157,
-      "2000s": 0.0331,
-      "2010s": 0.0111,
-      "2020s": 0.0362
+      "1990s": 0.0972,
+      "2000s": 0.0405,
+      "2010s": 0.0094,
+      "2020s": 0.0295
      },
-     "rast_ort": 0.0318
+     "rast_ort": 0.0342
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 6.1,
-     "dusus": -24.1,
-     "donem45_arti": 0.593
+     "dusus": -25.6,
+     "donem45_arti": 0.599
     },
     "portfoy_6a_ortalama_alti": {
-     "yillik": 7.2,
-     "dusus": -27.3,
-     "donem45_arti": 0.622
+     "yillik": 6.6,
+     "dusus": -29.7,
+     "donem45_arti": 0.599
     },
     "portfoy_6a_sure": {
-     "yillik": 9.1,
-     "dusus": -32.2,
-     "donem45_arti": 0.692
+     "yillik": 8.4,
+     "dusus": -35.0,
+     "donem45_arti": 0.686
     },
     "portfoy_12a_sure": {
-     "yillik": 10.6,
-     "dusus": -42.5,
-     "donem45_arti": 0.674
+     "yillik": 8.7,
+     "dusus": -49.3,
+     "donem45_arti": 0.663
     },
     "portfoy_12a_ortalama_alti": {
-     "yillik": 9.9,
-     "dusus": -26.4,
-     "donem45_arti": 0.628
+     "yillik": 9.4,
+     "dusus": -29.5,
+     "donem45_arti": 0.599
     },
     "portfoy_12a_taban_alti": {
-     "yillik": 9.4,
-     "dusus": -33.2,
-     "donem45_arti": 0.657
+     "yillik": 10.1,
+     "dusus": -31.1,
+     "donem45_arti": 0.64
     }
    }
   },
@@ -1519,135 +1519,135 @@
      "medyan": 0.0173,
      "isabet": 0.571,
      "spy_fark": 0.0022,
-     "rast_fark": 0.0024,
-     "rast_fark_yil_t": 0.82,
+     "rast_fark": 0.0055,
+     "rast_fark_yil_t": 0.55,
      "on_yil": {
-      "1990s": 0.0015,
-      "2000s": 0.0134,
-      "2010s": 0.0087,
-      "2020s": -0.0112
+      "1990s": 0.0017,
+      "2000s": 0.0028,
+      "2010s": 0.0212,
+      "2020s": -0.0081
      },
-     "rast_ort": 0.0163
+     "rast_ort": 0.0132
     },
     "3a_taban_alti": {
      "ort": 0.0199,
      "medyan": 0.0169,
      "isabet": 0.569,
      "spy_fark": 0.0033,
-     "rast_fark": 0.0065,
-     "rast_fark_yil_t": 0.86,
+     "rast_fark": 0.0082,
+     "rast_fark_yil_t": 0.52,
      "on_yil": {
-      "1990s": 0.0091,
-      "2000s": 0.0147,
-      "2010s": 0.0166,
-      "2020s": -0.0094
+      "1990s": 0.0118,
+      "2000s": 0.0052,
+      "2010s": 0.0274,
+      "2020s": -0.0097
      },
-     "rast_ort": 0.0134
+     "rast_ort": 0.0117
     },
     "3a_ortalama_alti": {
      "ort": 0.0184,
      "medyan": 0.0143,
      "isabet": 0.557,
      "spy_fark": 0.0018,
-     "rast_fark": 0.008,
-     "rast_fark_yil_t": 0.62,
+     "rast_fark": 0.0126,
+     "rast_fark_yil_t": 1.38,
      "on_yil": {
-      "1990s": 0.0181,
-      "2000s": 0.0118,
-      "2010s": 0.0229,
-      "2020s": -0.0109
+      "1990s": 0.0242,
+      "2000s": 0.0088,
+      "2010s": 0.031,
+      "2020s": -0.005
      },
-     "rast_ort": 0.0104
+     "rast_ort": 0.0058
     },
     "6a_sure": {
      "ort": 0.0582,
      "medyan": 0.0438,
      "isabet": 0.618,
      "spy_fark": 0.0155,
-     "rast_fark": 0.0104,
-     "rast_fark_yil_t": 0.43,
+     "rast_fark": 0.0159,
+     "rast_fark_yil_t": 0.71,
      "on_yil": {
-      "1990s": 0.0257,
-      "2000s": 0.032,
-      "2010s": 0.0091,
-      "2020s": -0.0045
+      "1990s": 0.0417,
+      "2000s": 0.014,
+      "2010s": 0.0167,
+      "2020s": 0.013
      },
-     "rast_ort": 0.0477
+     "rast_ort": 0.0422
     },
     "6a_taban_alti": {
      "ort": 0.0549,
      "medyan": 0.0378,
      "isabet": 0.609,
      "spy_fark": 0.0178,
-     "rast_fark": 0.0175,
-     "rast_fark_yil_t": 0.53,
+     "rast_fark": 0.0248,
+     "rast_fark_yil_t": 0.7,
      "on_yil": {
-      "1990s": 0.0417,
-      "2000s": 0.0332,
-      "2010s": 0.0185,
-      "2020s": 0.0028
+      "1990s": 0.0506,
+      "2000s": 0.0221,
+      "2010s": 0.0304,
+      "2020s": 0.0176
      },
-     "rast_ort": 0.0374
+     "rast_ort": 0.03
     },
     "6a_ortalama_alti": {
      "ort": 0.0438,
      "medyan": 0.0118,
      "isabet": 0.516,
      "spy_fark": 0.0138,
-     "rast_fark": 0.0205,
-     "rast_fark_yil_t": 1.07,
+     "rast_fark": 0.0294,
+     "rast_fark_yil_t": 1.98,
      "on_yil": {
-      "1990s": 0.0245,
-      "2000s": 0.0312,
-      "2010s": 0.0323,
-      "2020s": 0.0009
+      "1990s": 0.0465,
+      "2000s": 0.0281,
+      "2010s": 0.0424,
+      "2020s": 0.0148
      },
-     "rast_ort": 0.0233
+     "rast_ort": 0.0144
     },
     "12a_sure": {
      "ort": 0.154,
      "medyan": 0.1189,
      "isabet": 0.664,
      "spy_fark": 0.0539,
-     "rast_fark": 0.0486,
-     "rast_fark_yil_t": 1.9,
+     "rast_fark": 0.0498,
+     "rast_fark_yil_t": 1.77,
      "on_yil": {
-      "1990s": 0.2087,
-      "2000s": 0.0284,
-      "2010s": 0.0263,
-      "2020s": 0.0627
+      "1990s": 0.2941,
+      "2000s": -0.003,
+      "2010s": 0.0318,
+      "2020s": 0.0697
      },
-     "rast_ort": 0.1054
+     "rast_ort": 0.1042
     },
     "12a_taban_alti": {
      "ort": 0.1317,
      "medyan": 0.0976,
      "isabet": 0.628,
      "spy_fark": 0.0539,
-     "rast_fark": 0.0622,
-     "rast_fark_yil_t": 2.14,
+     "rast_fark": 0.0674,
+     "rast_fark_yil_t": 1.91,
      "on_yil": {
-      "1990s": 0.2435,
-      "2000s": 0.0342,
-      "2010s": 0.0455,
-      "2020s": 0.073
+      "1990s": 0.2966,
+      "2000s": 0.0099,
+      "2010s": 0.055,
+      "2020s": 0.0868
      },
-     "rast_ort": 0.0695
+     "rast_ort": 0.0643
     },
     "12a_ortalama_alti": {
      "ort": 0.0858,
      "medyan": -0.0145,
      "isabet": 0.471,
      "spy_fark": 0.0383,
-     "rast_fark": 0.0492,
-     "rast_fark_yil_t": 1.97,
+     "rast_fark": 0.0558,
+     "rast_fark_yil_t": 2.61,
      "on_yil": {
-      "1990s": 0.1179,
-      "2000s": 0.0313,
-      "2010s": 0.049,
-      "2020s": 0.052
+      "1990s": 0.1564,
+      "2000s": 0.0279,
+      "2010s": 0.0571,
+      "2020s": 0.0593
      },
-     "rast_ort": 0.0366
+     "rast_ort": 0.03
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 3.7,
@@ -1687,135 +1687,135 @@
      "medyan": 0.0192,
      "isabet": 0.636,
      "spy_fark": -0.0075,
-     "rast_fark": -0.0121,
-     "rast_fark_yil_t": -0.28,
+     "rast_fark": -0.0118,
+     "rast_fark_yil_t": 0.04,
      "on_yil": {
-      "1990s": 0.0876,
-      "2000s": -0.0188,
-      "2010s": -0.0229,
-      "2020s": -0.0091
+      "1990s": 0.0403,
+      "2000s": -0.0137,
+      "2010s": -0.0167,
+      "2020s": -0.0126
      },
-     "rast_ort": 0.034
+     "rast_ort": 0.0337
     },
     "3a_taban_alti": {
      "ort": 0.0192,
      "medyan": 0.0173,
      "isabet": 0.629,
      "spy_fark": -0.0087,
-     "rast_fark": -0.003,
-     "rast_fark_yil_t": 0.76,
+     "rast_fark": -0.0073,
+     "rast_fark_yil_t": 0.52,
      "on_yil": {
-      "1990s": 0.1347,
-      "2000s": -0.0138,
-      "2010s": -0.0149,
-      "2020s": -0.0015
+      "1990s": 0.071,
+      "2000s": -0.0146,
+      "2010s": -0.0128,
+      "2020s": -0.0071
      },
-     "rast_ort": 0.0222
+     "rast_ort": 0.0265
     },
     "3a_ortalama_alti": {
      "ort": 0.0153,
      "medyan": 0.0137,
      "isabet": 0.607,
      "spy_fark": -0.0105,
-     "rast_fark": 0.0005,
-     "rast_fark_yil_t": 0.94,
+     "rast_fark": -0.0033,
+     "rast_fark_yil_t": 0.79,
      "on_yil": {
-      "1990s": 0.1277,
-      "2000s": -0.0134,
-      "2010s": -0.0151,
-      "2020s": 0.011
+      "1990s": 0.1033,
+      "2000s": -0.0127,
+      "2010s": -0.0154,
+      "2020s": 0.0025
      },
-     "rast_ort": 0.0148
+     "rast_ort": 0.0186
     },
     "6a_sure": {
      "ort": 0.0549,
      "medyan": 0.0459,
      "isabet": 0.593,
      "spy_fark": 0.0005,
-     "rast_fark": -0.007,
-     "rast_fark_yil_t": -0.68,
+     "rast_fark": -0.0104,
+     "rast_fark_yil_t": -0.01,
      "on_yil": {
-      "1990s": 0.0919,
-      "2000s": -0.0281,
-      "2010s": -0.0162,
-      "2020s": 0.006
+      "1990s": 0.0934,
+      "2000s": -0.0043,
+      "2010s": -0.0184,
+      "2020s": -0.0225
      },
-     "rast_ort": 0.0619
+     "rast_ort": 0.0653
     },
     "6a_taban_alti": {
      "ort": 0.0447,
      "medyan": 0.0419,
      "isabet": 0.571,
      "spy_fark": -0.0017,
-     "rast_fark": 0.0029,
-     "rast_fark_yil_t": 0.0,
+     "rast_fark": -0.0025,
+     "rast_fark_yil_t": 0.26,
      "on_yil": {
-      "1990s": 0.1126,
-      "2000s": -0.012,
-      "2010s": -0.0162,
-      "2020s": 0.0216
+      "1990s": 0.0925,
+      "2000s": -0.0021,
+      "2010s": -0.0161,
+      "2020s": -0.0014
      },
-     "rast_ort": 0.0418
+     "rast_ort": 0.0473
     },
     "6a_ortalama_alti": {
      "ort": 0.0313,
      "medyan": -0.027,
      "isabet": 0.479,
      "spy_fark": -0.0033,
-     "rast_fark": 0.0074,
-     "rast_fark_yil_t": 0.64,
+     "rast_fark": 0.0032,
+     "rast_fark_yil_t": 0.53,
      "on_yil": {
-      "1990s": 0.0851,
-      "2000s": -0.005,
-      "2010s": -0.0091,
-      "2020s": 0.0259
+      "1990s": 0.1055,
+      "2000s": 0.005,
+      "2010s": -0.0169,
+      "2020s": 0.0102
      },
-     "rast_ort": 0.0239
+     "rast_ort": 0.0281
     },
     "12a_sure": {
      "ort": 0.1263,
      "medyan": 0.1126,
      "isabet": 0.736,
      "spy_fark": -0.0029,
-     "rast_fark": -0.0147,
-     "rast_fark_yil_t": -0.94,
+     "rast_fark": -0.01,
+     "rast_fark_yil_t": -0.56,
      "on_yil": {
-      "1990s": 0.141,
-      "2000s": -0.0524,
-      "2010s": -0.0435,
-      "2020s": 0.0277
+      "1990s": 0.1724,
+      "2000s": -0.0589,
+      "2010s": -0.0283,
+      "2020s": 0.0242
      },
-     "rast_ort": 0.141
+     "rast_ort": 0.1363
     },
     "12a_taban_alti": {
      "ort": 0.1069,
      "medyan": 0.1012,
      "isabet": 0.686,
      "spy_fark": 0.0005,
-     "rast_fark": 0.0146,
-     "rast_fark_yil_t": 0.21,
+     "rast_fark": 0.0195,
+     "rast_fark_yil_t": 0.41,
      "on_yil": {
-      "1990s": 0.2155,
-      "2000s": -0.0251,
-      "2010s": -0.0147,
-      "2020s": 0.052
+      "1990s": 0.2631,
+      "2000s": -0.0355,
+      "2010s": -0.0012,
+      "2020s": 0.0519
      },
-     "rast_ort": 0.0923
+     "rast_ort": 0.0874
     },
     "12a_ortalama_alti": {
      "ort": 0.0462,
      "medyan": -0.0311,
      "isabet": 0.429,
      "spy_fark": -0.0092,
-     "rast_fark": 0.002,
-     "rast_fark_yil_t": 0.47,
+     "rast_fark": 0.0075,
+     "rast_fark_yil_t": 0.65,
      "on_yil": {
-      "1990s": 0.2042,
-      "2000s": -0.0634,
-      "2010s": -0.0158,
-      "2020s": 0.0462
+      "1990s": 0.2542,
+      "2000s": -0.0343,
+      "2010s": -0.0186,
+      "2020s": 0.0351
      },
-     "rast_ort": 0.0442
+     "rast_ort": 0.0387
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 0.7,
@@ -1855,135 +1855,135 @@
      "medyan": 0.0179,
      "isabet": 0.584,
      "spy_fark": 0.0003,
-     "rast_fark": -0.0004,
-     "rast_fark_yil_t": 0.49,
+     "rast_fark": 0.0021,
+     "rast_fark_yil_t": 0.69,
      "on_yil": {
-      "1990s": 0.0187,
-      "2000s": 0.0067,
-      "2010s": 0.0022,
-      "2020s": -0.0108
+      "1990s": 0.0094,
+      "2000s": -0.0007,
+      "2010s": 0.0134,
+      "2020s": -0.0089
      },
-     "rast_ort": 0.0198
+     "rast_ort": 0.0172
     },
     "3a_taban_alti": {
      "ort": 0.0198,
      "medyan": 0.0169,
      "isabet": 0.581,
      "spy_fark": 0.001,
-     "rast_fark": 0.0046,
-     "rast_fark_yil_t": 1.04,
+     "rast_fark": 0.0052,
+     "rast_fark_yil_t": 0.75,
      "on_yil": {
-      "1990s": 0.0342,
-      "2000s": 0.0087,
-      "2010s": 0.0101,
-      "2020s": -0.008
+      "1990s": 0.0236,
+      "2000s": 0.001,
+      "2010s": 0.0191,
+      "2020s": -0.0092
      },
-     "rast_ort": 0.0151
+     "rast_ort": 0.0146
     },
     "3a_ortalama_alti": {
      "ort": 0.0178,
      "medyan": 0.0141,
      "isabet": 0.567,
      "spy_fark": -0.0006,
-     "rast_fark": 0.0065,
-     "rast_fark_yil_t": 0.52,
+     "rast_fark": 0.0095,
+     "rast_fark_yil_t": 0.89,
      "on_yil": {
       "1990s": 0.04,
-      "2000s": 0.0065,
-      "2010s": 0.015,
-      "2020s": -0.0071
+      "2000s": 0.0043,
+      "2010s": 0.0215,
+      "2020s": -0.0037
      },
-     "rast_ort": 0.0113
+     "rast_ort": 0.0083
     },
     "6a_sure": {
      "ort": 0.0575,
      "medyan": 0.0449,
      "isabet": 0.613,
      "spy_fark": 0.0126,
-     "rast_fark": 0.007,
-     "rast_fark_yil_t": 0.25,
+     "rast_fark": 0.0108,
+     "rast_fark_yil_t": 0.92,
      "on_yil": {
-      "1990s": 0.039,
-      "2000s": 0.0194,
-      "2010s": 0.0038,
-      "2020s": -0.0027
+      "1990s": 0.052,
+      "2000s": 0.0102,
+      "2010s": 0.0095,
+      "2020s": 0.0068
      },
-     "rast_ort": 0.0505
+     "rast_ort": 0.0467
     },
     "6a_taban_alti": {
      "ort": 0.0529,
      "medyan": 0.0388,
      "isabet": 0.602,
      "spy_fark": 0.014,
-     "rast_fark": 0.0147,
-     "rast_fark_yil_t": 0.65,
+     "rast_fark": 0.0195,
+     "rast_fark_yil_t": 0.89,
      "on_yil": {
-      "1990s": 0.0559,
-      "2000s": 0.0238,
-      "2010s": 0.0114,
-      "2020s": 0.006
+      "1990s": 0.059,
+      "2000s": 0.0171,
+      "2010s": 0.0208,
+      "2020s": 0.0143
      },
-     "rast_ort": 0.0382
+     "rast_ort": 0.0334
     },
     "6a_ortalama_alti": {
      "ort": 0.0414,
      "medyan": 0.0073,
      "isabet": 0.508,
      "spy_fark": 0.0104,
-     "rast_fark": 0.0179,
-     "rast_fark_yil_t": 1.21,
+     "rast_fark": 0.0243,
+     "rast_fark_yil_t": 1.82,
      "on_yil": {
-      "1990s": 0.0366,
-      "2000s": 0.0236,
-      "2010s": 0.0238,
-      "2020s": 0.0052
+      "1990s": 0.0583,
+      "2000s": 0.0232,
+      "2010s": 0.0302,
+      "2020s": 0.014
      },
-     "rast_ort": 0.0235
+     "rast_ort": 0.0171
     },
     "12a_sure": {
      "ort": 0.1486,
      "medyan": 0.1166,
      "isabet": 0.678,
      "spy_fark": 0.0429,
-     "rast_fark": 0.0363,
-     "rast_fark_yil_t": 1.38,
+     "rast_fark": 0.0382,
+     "rast_fark_yil_t": 1.57,
      "on_yil": {
-      "1990s": 0.1952,
-      "2000s": 0.0115,
-      "2010s": 0.0119,
-      "2020s": 0.0566
+      "1990s": 0.2698,
+      "2000s": -0.0147,
+      "2010s": 0.0195,
+      "2020s": 0.0618
      },
-     "rast_ort": 0.1124
+     "rast_ort": 0.1105
     },
     "12a_taban_alti": {
      "ort": 0.1269,
      "medyan": 0.0979,
      "isabet": 0.639,
      "spy_fark": 0.0435,
-     "rast_fark": 0.0529,
-     "rast_fark_yil_t": 1.92,
+     "rast_fark": 0.0581,
+     "rast_fark_yil_t": 1.86,
      "on_yil": {
-      "1990s": 0.2379,
-      "2000s": 0.0218,
-      "2010s": 0.0331,
-      "2020s": 0.0694
+      "1990s": 0.2899,
+      "2000s": 0.0004,
+      "2010s": 0.0434,
+      "2020s": 0.0807
      },
-     "rast_ort": 0.0739
+     "rast_ort": 0.0688
     },
     "12a_ortalama_alti": {
      "ort": 0.0781,
      "medyan": -0.02,
      "isabet": 0.462,
      "spy_fark": 0.029,
-     "rast_fark": 0.04,
-     "rast_fark_yil_t": 1.9,
+     "rast_fark": 0.0464,
+     "rast_fark_yil_t": 2.45,
      "on_yil": {
-      "1990s": 0.1351,
-      "2000s": 0.0115,
-      "2010s": 0.0357,
-      "2020s": 0.051
+      "1990s": 0.1759,
+      "2000s": 0.0149,
+      "2010s": 0.0415,
+      "2020s": 0.0551
      },
-     "rast_ort": 0.038
+     "rast_ort": 0.0317
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 3.9,
@@ -2019,319 +2019,319 @@
   },
   "U2 aylik 10": {
    "taban": {
-    "n": 604,
+    "n": 605,
     "3a_sure": {
-     "ort": 0.0299,
-     "medyan": 0.0328,
-     "isabet": 0.609,
+     "ort": 0.03,
+     "medyan": 0.0335,
+     "isabet": 0.61,
      "spy_fark": 0.0038,
-     "rast_fark": 0.0036,
-     "rast_fark_yil_t": 0.47,
+     "rast_fark": 0.007,
+     "rast_fark_yil_t": 0.56,
      "on_yil": {
-      "1990s": 0.0211,
-      "2000s": -0.0033,
-      "2010s": 0.0062,
-      "2020s": 0.0026
+      "1990s": 0.042,
+      "2000s": 0.0007,
+      "2010s": 0.0043,
+      "2020s": 0.0088
      },
-     "rast_ort": 0.0263
+     "rast_ort": 0.023
     },
     "3a_taban_alti": {
-     "ort": 0.0284,
-     "medyan": 0.0316,
-     "isabet": 0.606,
+     "ort": 0.0285,
+     "medyan": 0.0319,
+     "isabet": 0.607,
      "spy_fark": 0.0039,
-     "rast_fark": 0.0056,
-     "rast_fark_yil_t": 0.71,
+     "rast_fark": 0.0099,
+     "rast_fark_yil_t": 0.92,
      "on_yil": {
-      "1990s": 0.0301,
-      "2000s": -0.0015,
-      "2010s": 0.0105,
-      "2020s": 0.0015
+      "1990s": 0.0519,
+      "2000s": 0.0052,
+      "2010s": 0.0093,
+      "2020s": 0.0079
      },
-     "rast_ort": 0.0228
+     "rast_ort": 0.0186
     },
     "3a_ortalama_alti": {
-     "ort": 0.0299,
-     "medyan": 0.0316,
+     "ort": 0.03,
+     "medyan": 0.0319,
      "isabet": 0.603,
      "spy_fark": 0.0056,
-     "rast_fark": 0.0145,
+     "rast_fark": 0.0167,
      "rast_fark_yil_t": 1.81,
      "on_yil": {
-      "1990s": 0.0428,
-      "2000s": 0.0082,
-      "2010s": 0.0247,
-      "2020s": 0.0041
+      "1990s": 0.047,
+      "2000s": 0.0057,
+      "2010s": 0.0195,
+      "2020s": 0.0162
      },
-     "rast_ort": 0.0155
+     "rast_ort": 0.0133
     },
     "6a_sure": {
-     "ort": 0.0639,
-     "medyan": 0.0514,
+     "ort": 0.0643,
+     "medyan": 0.0516,
      "isabet": 0.623,
-     "spy_fark": 0.0124,
-     "rast_fark": 0.0142,
-     "rast_fark_yil_t": 1.78,
+     "spy_fark": 0.0126,
+     "rast_fark": 0.0151,
+     "rast_fark_yil_t": 1.62,
      "on_yil": {
-      "1990s": 0.0652,
-      "2000s": 0.0267,
-      "2010s": 0.0054,
-      "2020s": 0.0097
+      "1990s": 0.083,
+      "2000s": 0.0275,
+      "2010s": -0.0004,
+      "2020s": 0.0157
      },
-     "rast_ort": 0.0497
+     "rast_ort": 0.0491
     },
     "6a_taban_alti": {
-     "ort": 0.0588,
+     "ort": 0.0591,
      "medyan": 0.048,
-     "isabet": 0.611,
-     "spy_fark": 0.0135,
-     "rast_fark": 0.0211,
-     "rast_fark_yil_t": 2.34,
+     "isabet": 0.612,
+     "spy_fark": 0.0138,
+     "rast_fark": 0.0246,
+     "rast_fark_yil_t": 2.38,
      "on_yil": {
-      "1990s": 0.0828,
-      "2000s": 0.0357,
-      "2010s": 0.0104,
-      "2020s": 0.016
+      "1990s": 0.1003,
+      "2000s": 0.0428,
+      "2010s": 0.0072,
+      "2020s": 0.0227
      },
-     "rast_ort": 0.0377
+     "rast_ort": 0.0346
     },
     "6a_ortalama_alti": {
-     "ort": 0.0485,
-     "medyan": 0.0136,
-     "isabet": 0.52,
-     "spy_fark": 0.0099,
-     "rast_fark": 0.0249,
-     "rast_fark_yil_t": 2.59,
+     "ort": 0.0489,
+     "medyan": 0.0138,
+     "isabet": 0.521,
+     "spy_fark": 0.0102,
+     "rast_fark": 0.0274,
+     "rast_fark_yil_t": 2.54,
      "on_yil": {
-      "1990s": 0.0685,
-      "2000s": 0.0424,
-      "2010s": 0.0314,
-      "2020s": 0.0029
+      "1990s": 0.0664,
+      "2000s": 0.0387,
+      "2010s": 0.024,
+      "2020s": 0.0196
      },
-     "rast_ort": 0.0237
+     "rast_ort": 0.0216
     },
     "12a_sure": {
-     "ort": 0.1532,
-     "medyan": 0.1116,
-     "isabet": 0.654,
-     "spy_fark": 0.0413,
-     "rast_fark": 0.0409,
-     "rast_fark_yil_t": 2.14,
+     "ort": 0.1535,
+     "medyan": 0.112,
+     "isabet": 0.655,
+     "spy_fark": 0.0415,
+     "rast_fark": 0.0339,
+     "rast_fark_yil_t": 1.87,
      "on_yil": {
-      "1990s": 0.2865,
-      "2000s": 0.0424,
-      "2010s": 0.0111,
-      "2020s": 0.0396
+      "1990s": 0.2933,
+      "2000s": 0.0289,
+      "2010s": 0.0013,
+      "2020s": 0.0375
      },
-     "rast_ort": 0.1123
+     "rast_ort": 0.1196
     },
     "12a_taban_alti": {
-     "ort": 0.1314,
-     "medyan": 0.0979,
-     "isabet": 0.624,
-     "spy_fark": 0.0436,
-     "rast_fark": 0.0608,
-     "rast_fark_yil_t": 2.5,
+     "ort": 0.1318,
+     "medyan": 0.0982,
+     "isabet": 0.625,
+     "spy_fark": 0.0438,
+     "rast_fark": 0.0581,
+     "rast_fark_yil_t": 2.53,
      "on_yil": {
-      "1990s": 0.306,
-      "2000s": 0.0593,
-      "2010s": 0.0289,
-      "2020s": 0.0633
+      "1990s": 0.323,
+      "2000s": 0.0604,
+      "2010s": 0.0216,
+      "2020s": 0.061
      },
-     "rast_ort": 0.0707
+     "rast_ort": 0.0738
     },
     "12a_ortalama_alti": {
-     "ort": 0.0895,
-     "medyan": -0.0078,
-     "isabet": 0.477,
-     "spy_fark": 0.034,
-     "rast_fark": 0.0515,
-     "rast_fark_yil_t": 2.9,
+     "ort": 0.09,
+     "medyan": -0.0068,
+     "isabet": 0.478,
+     "spy_fark": 0.0342,
+     "rast_fark": 0.0519,
+     "rast_fark_yil_t": 2.93,
      "on_yil": {
-      "1990s": 0.1936,
-      "2000s": 0.0658,
-      "2010s": 0.0367,
-      "2020s": 0.0406
+      "1990s": 0.1819,
+      "2000s": 0.0586,
+      "2010s": 0.0309,
+      "2020s": 0.0534
      },
      "rast_ort": 0.0381
     },
     "portfoy_3a_ortalama_alti": {
-     "yillik": 5.1,
+     "yillik": 5.0,
      "dusus": -19.9,
      "donem45_arti": 0.601
     },
     "portfoy_6a_ortalama_alti": {
-     "yillik": 7.7,
+     "yillik": 7.4,
      "dusus": -18.8,
      "donem45_arti": 0.642
     },
     "portfoy_6a_sure": {
-     "yillik": 8.4,
+     "yillik": 8.1,
      "dusus": -32.7,
-     "donem45_arti": 0.647
+     "donem45_arti": 0.642
     },
     "portfoy_12a_sure": {
-     "yillik": 12.4,
-     "dusus": -21.0,
-     "donem45_arti": 0.647
+     "yillik": 12.2,
+     "dusus": -22.7,
+     "donem45_arti": 0.642
     },
     "portfoy_12a_ortalama_alti": {
-     "yillik": 11.0,
+     "yillik": 10.5,
      "dusus": -22.4,
-     "donem45_arti": 0.647
+     "donem45_arti": 0.665
     },
     "portfoy_12a_taban_alti": {
-     "yillik": 13.0,
-     "dusus": -19.9,
+     "yillik": 12.3,
+     "dusus": -22.1,
      "donem45_arti": 0.636
     }
    },
    "fincan": {
-    "n": 144,
+    "n": 143,
     "3a_sure": {
-     "ort": 0.0317,
-     "medyan": 0.028,
-     "isabet": 0.639,
+     "ort": 0.0312,
+     "medyan": 0.0274,
+     "isabet": 0.636,
      "spy_fark": 0.0016,
-     "rast_fark": 0.0086,
-     "rast_fark_yil_t": 1.79,
+     "rast_fark": 0.0112,
+     "rast_fark_yil_t": 1.7,
      "on_yil": {
-      "1990s": 0.0274,
-      "2000s": 0.0099,
-      "2010s": 0.0037,
-      "2020s": 0.0122
+      "1990s": 0.0211,
+      "2000s": -0.0065,
+      "2010s": 0.0043,
+      "2020s": 0.0322
      },
-     "rast_ort": 0.0231
+     "rast_ort": 0.0201
     },
     "3a_taban_alti": {
-     "ort": 0.034,
-     "medyan": 0.028,
-     "isabet": 0.639,
-     "spy_fark": 0.0036,
-     "rast_fark": 0.0157,
-     "rast_fark_yil_t": 2.66,
+     "ort": 0.0337,
+     "medyan": 0.0274,
+     "isabet": 0.636,
+     "spy_fark": 0.0035,
+     "rast_fark": 0.0223,
+     "rast_fark_yil_t": 2.89,
      "on_yil": {
-      "1990s": 0.0205,
-      "2000s": 0.0176,
-      "2010s": 0.0124,
-      "2020s": 0.0182
+      "1990s": 0.0231,
+      "2000s": 0.0028,
+      "2010s": 0.0172,
+      "2020s": 0.0431
      },
-     "rast_ort": 0.0184
+     "rast_ort": 0.0114
     },
     "3a_ortalama_alti": {
-     "ort": 0.0315,
-     "medyan": 0.0255,
-     "isabet": 0.625,
-     "spy_fark": 0.0024,
-     "rast_fark": 0.0214,
-     "rast_fark_yil_t": 3.07,
+     "ort": 0.0311,
+     "medyan": 0.0247,
+     "isabet": 0.622,
+     "spy_fark": 0.0023,
+     "rast_fark": 0.0243,
+     "rast_fark_yil_t": 3.13,
      "on_yil": {
-      "1990s": 0.0278,
-      "2000s": 0.0145,
-      "2010s": 0.0235,
-      "2020s": 0.0228
+      "1990s": 0.0358,
+      "2000s": 0.0106,
+      "2010s": 0.024,
+      "2020s": 0.0335
      },
-     "rast_ort": 0.0101
+     "rast_ort": 0.0068
     },
     "6a_sure": {
-     "ort": 0.0732,
-     "medyan": 0.0592,
-     "isabet": 0.667,
-     "spy_fark": 0.0124,
-     "rast_fark": 0.0186,
-     "rast_fark_yil_t": 2.24,
+     "ort": 0.0716,
+     "medyan": 0.0571,
+     "isabet": 0.664,
+     "spy_fark": 0.0113,
+     "rast_fark": 0.0246,
+     "rast_fark_yil_t": 2.05,
      "on_yil": {
-      "1990s": 0.1386,
-      "2000s": 0.0214,
-      "2010s": 0.0036,
-      "2020s": 0.0235
+      "1990s": 0.0925,
+      "2000s": 0.0058,
+      "2010s": 0.0052,
+      "2020s": 0.0566
      },
-     "rast_ort": 0.0546
+     "rast_ort": 0.047
     },
     "6a_taban_alti": {
-     "ort": 0.0653,
-     "medyan": 0.0592,
-     "isabet": 0.653,
-     "spy_fark": 0.0129,
-     "rast_fark": 0.0309,
-     "rast_fark_yil_t": 3.04,
+     "ort": 0.0637,
+     "medyan": 0.0571,
+     "isabet": 0.65,
+     "spy_fark": 0.0119,
+     "rast_fark": 0.0398,
+     "rast_fark_yil_t": 2.92,
      "on_yil": {
-      "1990s": 0.1117,
-      "2000s": 0.0261,
-      "2010s": 0.0185,
-      "2020s": 0.0422
+      "1990s": 0.042,
+      "2000s": 0.0215,
+      "2010s": 0.0227,
+      "2020s": 0.0758
      },
-     "rast_ort": 0.0344
+     "rast_ort": 0.0239
     },
     "6a_ortalama_alti": {
-     "ort": 0.0525,
-     "medyan": 0.0385,
-     "isabet": 0.562,
-     "spy_fark": 0.0099,
-     "rast_fark": 0.0357,
-     "rast_fark_yil_t": 3.11,
+     "ort": 0.0509,
+     "medyan": 0.0378,
+     "isabet": 0.559,
+     "spy_fark": 0.0088,
+     "rast_fark": 0.035,
+     "rast_fark_yil_t": 3.08,
      "on_yil": {
-      "1990s": 0.1015,
-      "2000s": 0.0145,
-      "2010s": 0.0412,
-      "2020s": 0.0364
+      "1990s": 0.0626,
+      "2000s": 0.0159,
+      "2010s": 0.0369,
+      "2020s": 0.0435
      },
-     "rast_ort": 0.0169
+     "rast_ort": 0.0158
     },
     "12a_sure": {
-     "ort": 0.1521,
-     "medyan": 0.1383,
-     "isabet": 0.715,
-     "spy_fark": 0.0249,
-     "rast_fark": 0.0239,
-     "rast_fark_yil_t": 1.73,
+     "ort": 0.1505,
+     "medyan": 0.1365,
+     "isabet": 0.713,
+     "spy_fark": 0.0241,
+     "rast_fark": 0.0221,
+     "rast_fark_yil_t": 1.41,
      "on_yil": {
-      "1990s": 0.1933,
-      "2000s": -0.0045,
-      "2010s": -0.0046,
-      "2020s": 0.0645
+      "1990s": 0.1517,
+      "2000s": -0.0428,
+      "2010s": 0.0015,
+      "2020s": 0.0829
      },
-     "rast_ort": 0.1282
+     "rast_ort": 0.1284
     },
     "12a_taban_alti": {
-     "ort": 0.133,
-     "medyan": 0.1175,
-     "isabet": 0.646,
-     "spy_fark": 0.0326,
-     "rast_fark": 0.058,
-     "rast_fark_yil_t": 2.73,
+     "ort": 0.1314,
+     "medyan": 0.1174,
+     "isabet": 0.643,
+     "spy_fark": 0.0318,
+     "rast_fark": 0.064,
+     "rast_fark_yil_t": 2.41,
      "on_yil": {
-      "1990s": 0.303,
-      "2000s": -0.0083,
-      "2010s": 0.0414,
-      "2020s": 0.1019
+      "1990s": 0.2228,
+      "2000s": -0.0375,
+      "2010s": 0.0657,
+      "2020s": 0.1184
      },
-     "rast_ort": 0.075
+     "rast_ort": 0.0674
     },
     "12a_ortalama_alti": {
-     "ort": 0.0854,
-     "medyan": -0.0017,
-     "isabet": 0.493,
-     "spy_fark": 0.0187,
-     "rast_fark": 0.0506,
-     "rast_fark_yil_t": 2.19,
+     "ort": 0.0834,
+     "medyan": -0.0034,
+     "isabet": 0.49,
+     "spy_fark": 0.0178,
+     "rast_fark": 0.052,
+     "rast_fark_yil_t": 2.64,
      "on_yil": {
-      "1990s": 0.1547,
-      "2000s": -0.0429,
-      "2010s": 0.0756,
-      "2020s": 0.0737
+      "1990s": 0.1363,
+      "2000s": -0.043,
+      "2010s": 0.0833,
+      "2020s": 0.0705
      },
-     "rast_ort": 0.0348
+     "rast_ort": 0.0314
     },
     "portfoy_3a_ortalama_alti": {
-     "yillik": 1.5,
+     "yillik": 1.4,
      "dusus": -8.4,
-     "donem45_arti": 0.382
+     "donem45_arti": 0.376
     },
     "portfoy_6a_ortalama_alti": {
-     "yillik": 2.2,
+     "yillik": 2.1,
      "dusus": -9.1,
-     "donem45_arti": 0.429
+     "donem45_arti": 0.435
     },
     "portfoy_6a_sure": {
      "yillik": 3.0,
@@ -2339,19 +2339,19 @@
      "donem45_arti": 0.476
     },
     "portfoy_12a_sure": {
-     "yillik": 4.8,
-     "dusus": -36.2,
-     "donem45_arti": 0.582
+     "yillik": 4.7,
+     "dusus": -35.5,
+     "donem45_arti": 0.588
     },
     "portfoy_12a_ortalama_alti": {
-     "yillik": 3.3,
+     "yillik": 3.2,
      "dusus": -13.0,
-     "donem45_arti": 0.488
+     "donem45_arti": 0.494
     },
     "portfoy_12a_taban_alti": {
-     "yillik": 4.5,
-     "dusus": -21.8,
-     "donem45_arti": 0.571
+     "yillik": 4.4,
+     "dusus": -19.6,
+     "donem45_arti": 0.559
     }
    },
    "hepsi": {
@@ -2361,135 +2361,135 @@
      "medyan": 0.0312,
      "isabet": 0.615,
      "spy_fark": 0.0034,
-     "rast_fark": 0.0045,
-     "rast_fark_yil_t": 0.41,
+     "rast_fark": 0.0078,
+     "rast_fark_yil_t": 0.37,
      "on_yil": {
-      "1990s": 0.0221,
-      "2000s": -0.0006,
-      "2010s": 0.0056,
-      "2020s": 0.0042
+      "1990s": 0.0388,
+      "2000s": -0.0008,
+      "2010s": 0.0043,
+      "2020s": 0.0127
      },
-     "rast_ort": 0.0257
+     "rast_ort": 0.0225
     },
     "3a_taban_alti": {
      "ort": 0.0295,
      "medyan": 0.0305,
      "isabet": 0.612,
      "spy_fark": 0.0038,
-     "rast_fark": 0.0075,
-     "rast_fark_yil_t": 0.8,
+     "rast_fark": 0.0123,
+     "rast_fark_yil_t": 0.84,
      "on_yil": {
-      "1990s": 0.0286,
-      "2000s": 0.0025,
-      "2010s": 0.0109,
-      "2020s": 0.0043
+      "1990s": 0.0475,
+      "2000s": 0.0047,
+      "2010s": 0.011,
+      "2020s": 0.0138
      },
-     "rast_ort": 0.022
+     "rast_ort": 0.0172
     },
     "3a_ortalama_alti": {
      "ort": 0.0302,
      "medyan": 0.0301,
      "isabet": 0.607,
      "spy_fark": 0.0049,
-     "rast_fark": 0.0158,
-     "rast_fark_yil_t": 1.94,
+     "rast_fark": 0.0182,
+     "rast_fark_yil_t": 1.75,
      "on_yil": {
-      "1990s": 0.0405,
-      "2000s": 0.0095,
-      "2010s": 0.0244,
-      "2020s": 0.0072
+      "1990s": 0.0453,
+      "2000s": 0.0067,
+      "2010s": 0.0204,
+      "2020s": 0.0191
      },
-     "rast_ort": 0.0144
+     "rast_ort": 0.0121
     },
     "6a_sure": {
      "ort": 0.0657,
      "medyan": 0.0526,
      "isabet": 0.631,
      "spy_fark": 0.0124,
-     "rast_fark": 0.015,
-     "rast_fark_yil_t": 1.66,
+     "rast_fark": 0.017,
+     "rast_fark_yil_t": 1.58,
      "on_yil": {
-      "1990s": 0.0763,
-      "2000s": 0.0256,
-      "2010s": 0.005,
-      "2020s": 0.012
+      "1990s": 0.0845,
+      "2000s": 0.0229,
+      "2010s": 0.0007,
+      "2020s": 0.0226
      },
-     "rast_ort": 0.0507
+     "rast_ort": 0.0487
     },
     "6a_taban_alti": {
      "ort": 0.06,
      "medyan": 0.0504,
      "isabet": 0.619,
      "spy_fark": 0.0134,
-     "rast_fark": 0.023,
-     "rast_fark_yil_t": 2.29,
+     "rast_fark": 0.0275,
+     "rast_fark_yil_t": 2.46,
      "on_yil": {
-      "1990s": 0.0872,
-      "2000s": 0.0337,
-      "2010s": 0.0122,
-      "2020s": 0.0204
+      "1990s": 0.0914,
+      "2000s": 0.0383,
+      "2010s": 0.0104,
+      "2020s": 0.0316
      },
-     "rast_ort": 0.037
+     "rast_ort": 0.0325
     },
     "6a_ortalama_alti": {
      "ort": 0.0493,
      "medyan": 0.0182,
      "isabet": 0.528,
      "spy_fark": 0.0099,
-     "rast_fark": 0.027,
-     "rast_fark_yil_t": 2.6,
+     "rast_fark": 0.0288,
+     "rast_fark_yil_t": 2.51,
      "on_yil": {
-      "1990s": 0.0735,
-      "2000s": 0.0366,
-      "2010s": 0.0335,
-      "2020s": 0.0085
+      "1990s": 0.0659,
+      "2000s": 0.0339,
+      "2010s": 0.0266,
+      "2020s": 0.0236
      },
-     "rast_ort": 0.0224
+     "rast_ort": 0.0205
     },
     "12a_sure": {
      "ort": 0.1529,
      "medyan": 0.1162,
      "isabet": 0.666,
      "spy_fark": 0.0381,
-     "rast_fark": 0.0376,
-     "rast_fark_yil_t": 2.09,
+     "rast_fark": 0.0316,
+     "rast_fark_yil_t": 1.74,
      "on_yil": {
-      "1990s": 0.2724,
-      "2000s": 0.0326,
-      "2010s": 0.0078,
-      "2020s": 0.0438
+      "1990s": 0.2718,
+      "2000s": 0.0139,
+      "2010s": 0.0014,
+      "2020s": 0.0451
      },
-     "rast_ort": 0.1153
+     "rast_ort": 0.1213
     },
     "12a_taban_alti": {
      "ort": 0.1317,
      "medyan": 0.1027,
      "isabet": 0.628,
      "spy_fark": 0.0415,
-     "rast_fark": 0.0602,
-     "rast_fark_yil_t": 2.59,
+     "rast_fark": 0.0592,
+     "rast_fark_yil_t": 2.62,
      "on_yil": {
-      "1990s": 0.3055,
-      "2000s": 0.0452,
-      "2010s": 0.0315,
-      "2020s": 0.0698
+      "1990s": 0.3078,
+      "2000s": 0.0399,
+      "2010s": 0.0307,
+      "2020s": 0.0707
      },
-     "rast_ort": 0.0715
+     "rast_ort": 0.0725
     },
     "12a_ortalama_alti": {
      "ort": 0.0887,
      "medyan": -0.0067,
      "isabet": 0.48,
      "spy_fark": 0.031,
-     "rast_fark": 0.0513,
-     "rast_fark_yil_t": 2.98,
+     "rast_fark": 0.0519,
+     "rast_fark_yil_t": 2.88,
      "on_yil": {
-      "1990s": 0.1877,
-      "2000s": 0.0431,
-      "2010s": 0.0449,
-      "2020s": 0.0462
+      "1990s": 0.175,
+      "2000s": 0.0374,
+      "2010s": 0.0418,
+      "2020s": 0.0563
      },
-     "rast_ort": 0.0374
+     "rast_ort": 0.0368
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 5.6,
@@ -2531,135 +2531,135 @@
      "medyan": 0.018,
      "isabet": 0.575,
      "spy_fark": 0.0045,
-     "rast_fark": 0.0066,
-     "rast_fark_yil_t": 1.24,
+     "rast_fark": 0.009,
+     "rast_fark_yil_t": 1.98,
      "on_yil": {
-      "1990s": -0.0153,
-      "2000s": 0.0247,
-      "2010s": 0.0076,
-      "2020s": -0.0014
+      "1990s": -0.0092,
+      "2000s": 0.0286,
+      "2010s": 0.0129,
+      "2020s": -0.0034
      },
-     "rast_ort": 0.0116
+     "rast_ort": 0.0092
     },
     "3a_taban_alti": {
      "ort": 0.0177,
      "medyan": 0.0169,
      "isabet": 0.569,
      "spy_fark": 0.0041,
-     "rast_fark": 0.007,
-     "rast_fark_yil_t": 1.29,
+     "rast_fark": 0.0088,
+     "rast_fark_yil_t": 1.51,
      "on_yil": {
-      "1990s": -0.0005,
-      "2000s": 0.0241,
-      "2010s": 0.0077,
-      "2020s": -0.0024
+      "1990s": 0.0146,
+      "2000s": 0.027,
+      "2010s": 0.0118,
+      "2020s": -0.0057
      },
-     "rast_ort": 0.0107
+     "rast_ort": 0.0089
     },
     "3a_ortalama_alti": {
      "ort": 0.0184,
      "medyan": 0.0161,
      "isabet": 0.562,
      "spy_fark": 0.0044,
-     "rast_fark": 0.0107,
-     "rast_fark_yil_t": 1.34,
+     "rast_fark": 0.0128,
+     "rast_fark_yil_t": 1.43,
      "on_yil": {
-      "1990s": 0.0058,
-      "2000s": 0.0237,
-      "2010s": 0.0169,
-      "2020s": -0.0028
+      "1990s": 0.0174,
+      "2000s": 0.0239,
+      "2010s": 0.016,
+      "2020s": 0.0022
      },
-     "rast_ort": 0.0077
+     "rast_ort": 0.0056
     },
     "6a_sure": {
      "ort": 0.059,
      "medyan": 0.0464,
      "isabet": 0.624,
      "spy_fark": 0.0146,
-     "rast_fark": 0.0154,
-     "rast_fark_yil_t": 1.58,
+     "rast_fark": 0.0215,
+     "rast_fark_yil_t": 2.39,
      "on_yil": {
-      "1990s": 0.0131,
-      "2000s": 0.0481,
-      "2010s": 0.0047,
-      "2020s": 0.0088
+      "1990s": 0.0163,
+      "2000s": 0.055,
+      "2010s": 0.0088,
+      "2020s": 0.0169
      },
-     "rast_ort": 0.0436
+     "rast_ort": 0.0375
     },
     "6a_taban_alti": {
      "ort": 0.0512,
      "medyan": 0.0452,
      "isabet": 0.611,
      "spy_fark": 0.0154,
-     "rast_fark": 0.023,
-     "rast_fark_yil_t": 1.79,
+     "rast_fark": 0.0251,
+     "rast_fark_yil_t": 2.13,
      "on_yil": {
-      "1990s": 0.03,
-      "2000s": 0.0459,
-      "2010s": 0.0105,
-      "2020s": 0.0224
+      "1990s": 0.0413,
+      "2000s": 0.0609,
+      "2010s": 0.013,
+      "2020s": 0.0152
      },
-     "rast_ort": 0.0283
+     "rast_ort": 0.0261
     },
     "6a_ortalama_alti": {
      "ort": 0.0451,
      "medyan": 0.0105,
      "isabet": 0.52,
      "spy_fark": 0.0159,
-     "rast_fark": 0.0272,
-     "rast_fark_yil_t": 2.56,
+     "rast_fark": 0.0331,
+     "rast_fark_yil_t": 2.81,
      "on_yil": {
-      "1990s": 0.0296,
-      "2000s": 0.0503,
-      "2010s": 0.0242,
-      "2020s": 0.0167
+      "1990s": 0.0429,
+      "2000s": 0.057,
+      "2010s": 0.0252,
+      "2020s": 0.0264
      },
-     "rast_ort": 0.0179
+     "rast_ort": 0.012
     },
     "12a_sure": {
      "ort": 0.157,
      "medyan": 0.1252,
      "isabet": 0.677,
      "spy_fark": 0.0488,
-     "rast_fark": 0.0449,
-     "rast_fark_yil_t": 2.15,
+     "rast_fark": 0.0556,
+     "rast_fark_yil_t": 2.78,
      "on_yil": {
-      "1990s": 0.1907,
-      "2000s": 0.0632,
-      "2010s": 0.0199,
-      "2020s": 0.0385
+      "1990s": 0.1694,
+      "2000s": 0.0837,
+      "2010s": 0.0294,
+      "2020s": 0.0499
      },
-     "rast_ort": 0.1121
+     "rast_ort": 0.1014
     },
     "12a_taban_alti": {
      "ort": 0.1299,
      "medyan": 0.1102,
      "isabet": 0.624,
      "spy_fark": 0.0512,
-     "rast_fark": 0.0618,
-     "rast_fark_yil_t": 2.43,
+     "rast_fark": 0.0647,
+     "rast_fark_yil_t": 3.03,
      "on_yil": {
-      "1990s": 0.2132,
-      "2000s": 0.0583,
-      "2010s": 0.0312,
-      "2020s": 0.0731
+      "1990s": 0.1966,
+      "2000s": 0.0914,
+      "2010s": 0.0385,
+      "2020s": 0.0569
      },
-     "rast_ort": 0.068
+     "rast_ort": 0.0652
     },
     "12a_ortalama_alti": {
      "ort": 0.0862,
      "medyan": -0.0126,
      "isabet": 0.468,
      "spy_fark": 0.0379,
-     "rast_fark": 0.0521,
-     "rast_fark_yil_t": 2.82,
+     "rast_fark": 0.0608,
+     "rast_fark_yil_t": 3.36,
      "on_yil": {
-      "1990s": 0.1354,
-      "2000s": 0.0603,
-      "2010s": 0.0336,
-      "2020s": 0.0544
+      "1990s": 0.1597,
+      "2000s": 0.0688,
+      "2010s": 0.0379,
+      "2020s": 0.0653
      },
-     "rast_ort": 0.0341
+     "rast_ort": 0.0255
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 4.1,
@@ -2699,135 +2699,135 @@
      "medyan": 0.0186,
      "isabet": 0.577,
      "spy_fark": -0.0095,
-     "rast_fark": -0.0122,
-     "rast_fark_yil_t": 0.38,
+     "rast_fark": -0.0119,
+     "rast_fark_yil_t": 0.58,
      "on_yil": {
-      "1990s": 0.0499,
-      "2000s": -0.0185,
-      "2010s": -0.0175,
-      "2020s": -0.0089
+      "1990s": -0.0384,
+      "2000s": -0.0116,
+      "2010s": -0.0123,
+      "2020s": -0.0069
      },
-     "rast_ort": 0.0377
+     "rast_ort": 0.0374
     },
     "3a_taban_alti": {
      "ort": 0.0262,
      "medyan": 0.0186,
      "isabet": 0.577,
      "spy_fark": -0.0077,
-     "rast_fark": -0.0034,
-     "rast_fark_yil_t": 1.13,
+     "rast_fark": -0.001,
+     "rast_fark_yil_t": 1.19,
      "on_yil": {
-      "1990s": 0.0877,
-      "2000s": -0.0088,
-      "2010s": -0.0102,
-      "2020s": -0.0035
+      "1990s": 0.0243,
+      "2000s": -0.0063,
+      "2010s": -0.0055,
+      "2020s": 0.0064
      },
-     "rast_ort": 0.0296
+     "rast_ort": 0.0272
     },
     "3a_ortalama_alti": {
      "ort": 0.0254,
      "medyan": 0.0155,
      "isabet": 0.57,
      "spy_fark": -0.0078,
-     "rast_fark": 0.0051,
-     "rast_fark_yil_t": 1.36,
+     "rast_fark": 0.0042,
+     "rast_fark_yil_t": 1.5,
      "on_yil": {
-      "1990s": 0.075,
-      "2000s": 0.0026,
-      "2010s": -0.0008,
-      "2020s": 0.005
+      "1990s": 0.0525,
+      "2000s": -0.0002,
+      "2010s": -0.0048,
+      "2020s": 0.0141
      },
-     "rast_ort": 0.0203
+     "rast_ort": 0.0213
     },
     "6a_sure": {
      "ort": 0.0598,
      "medyan": 0.0529,
      "isabet": 0.611,
      "spy_fark": -0.0158,
-     "rast_fark": -0.0289,
-     "rast_fark_yil_t": -0.24,
+     "rast_fark": -0.0273,
+     "rast_fark_yil_t": -0.11,
      "on_yil": {
-      "1990s": 0.0577,
-      "2000s": -0.0494,
-      "2010s": -0.0578,
-      "2020s": 0.0204
+      "1990s": -0.0167,
+      "2000s": -0.0432,
+      "2010s": -0.038,
+      "2020s": 0.0015
      },
-     "rast_ort": 0.0887
+     "rast_ort": 0.0872
     },
     "6a_taban_alti": {
      "ort": 0.0578,
      "medyan": 0.0529,
      "isabet": 0.611,
      "spy_fark": -0.012,
-     "rast_fark": -0.01,
-     "rast_fark_yil_t": 0.87,
+     "rast_fark": -0.009,
+     "rast_fark_yil_t": 0.58,
      "on_yil": {
-      "1990s": 0.1056,
-      "2000s": -0.0267,
-      "2010s": -0.0344,
-      "2020s": 0.0237
+      "1990s": 0.0562,
+      "2000s": -0.0323,
+      "2010s": -0.0235,
+      "2020s": 0.0232
      },
-     "rast_ort": 0.0678
+     "rast_ort": 0.0667
     },
     "6a_ortalama_alti": {
      "ort": 0.0534,
      "medyan": 0.0362,
      "isabet": 0.544,
      "spy_fark": -0.0029,
-     "rast_fark": 0.012,
-     "rast_fark_yil_t": 1.45,
+     "rast_fark": 0.0041,
+     "rast_fark_yil_t": 1.42,
      "on_yil": {
-      "1990s": 0.0645,
-      "2000s": -0.0011,
-      "2010s": 0.003,
-      "2020s": 0.0287
+      "1990s": 0.0771,
+      "2000s": -0.0109,
+      "2010s": -0.0076,
+      "2020s": 0.0231
      },
-     "rast_ort": 0.0414
+     "rast_ort": 0.0493
     },
     "12a_sure": {
      "ort": 0.1348,
      "medyan": 0.1235,
      "isabet": 0.752,
      "spy_fark": -0.0103,
-     "rast_fark": -0.0343,
-     "rast_fark_yil_t": -0.48,
+     "rast_fark": -0.0364,
+     "rast_fark_yil_t": -0.31,
      "on_yil": {
-      "1990s": 0.118,
-      "2000s": -0.0873,
-      "2010s": -0.0711,
-      "2020s": 0.0443
+      "1990s": -0.0346,
+      "2000s": -0.0761,
+      "2010s": -0.048,
+      "2020s": 0.0159
      },
-     "rast_ort": 0.169
+     "rast_ort": 0.1712
     },
     "12a_taban_alti": {
      "ort": 0.1252,
      "medyan": 0.1216,
      "isabet": 0.705,
      "spy_fark": 0.0015,
-     "rast_fark": 0.0014,
-     "rast_fark_yil_t": 0.89,
+     "rast_fark": 0.0064,
+     "rast_fark_yil_t": 0.72,
      "on_yil": {
-      "1990s": 0.219,
-      "2000s": -0.0519,
-      "2010s": -0.0294,
-      "2020s": 0.0595
+      "1990s": 0.0648,
+      "2000s": -0.0425,
+      "2010s": -0.0062,
+      "2020s": 0.0585
      },
-     "rast_ort": 0.1238
+     "rast_ort": 0.1188
     },
     "12a_ortalama_alti": {
      "ort": 0.077,
      "medyan": 0.014,
      "isabet": 0.517,
      "spy_fark": 0.0043,
-     "rast_fark": 0.0163,
-     "rast_fark_yil_t": 1.1,
+     "rast_fark": 0.0133,
+     "rast_fark_yil_t": 1.22,
      "on_yil": {
-      "1990s": 0.1285,
-      "2000s": -0.043,
-      "2010s": 0.0061,
-      "2020s": 0.0641
+      "1990s": 0.1383,
+      "2000s": -0.0322,
+      "2010s": 0.0085,
+      "2020s": 0.0384
      },
-     "rast_ort": 0.0607
+     "rast_ort": 0.0637
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 1.2,
@@ -2867,135 +2867,135 @@
      "medyan": 0.018,
      "isabet": 0.576,
      "spy_fark": 0.0017,
-     "rast_fark": 0.0029,
-     "rast_fark_yil_t": 1.19,
+     "rast_fark": 0.005,
+     "rast_fark_yil_t": 1.88,
      "on_yil": {
-      "1990s": -0.0045,
-      "2000s": 0.0152,
-      "2010s": 0.0022,
-      "2020s": -0.0026
+      "1990s": -0.0141,
+      "2000s": 0.0198,
+      "2010s": 0.0074,
+      "2020s": -0.004
      },
-     "rast_ort": 0.0167
+     "rast_ort": 0.0147
     },
     "3a_taban_alti": {
      "ort": 0.0194,
      "medyan": 0.017,
      "isabet": 0.57,
      "spy_fark": 0.0018,
-     "rast_fark": 0.005,
-     "rast_fark_yil_t": 1.65,
+     "rast_fark": 0.0069,
+     "rast_fark_yil_t": 1.85,
      "on_yil": {
-      "1990s": 0.0142,
-      "2000s": 0.0169,
-      "2010s": 0.0038,
-      "2020s": -0.0026
+      "1990s": 0.0162,
+      "2000s": 0.0197,
+      "2010s": 0.008,
+      "2020s": -0.0037
      },
-     "rast_ort": 0.0144
+     "rast_ort": 0.0124
     },
     "3a_ortalama_alti": {
      "ort": 0.0198,
      "medyan": 0.016,
      "isabet": 0.564,
      "spy_fark": 0.002,
-     "rast_fark": 0.0096,
-     "rast_fark_yil_t": 1.36,
+     "rast_fark": 0.0111,
+     "rast_fark_yil_t": 1.77,
      "on_yil": {
-      "1990s": 0.0173,
-      "2000s": 0.0191,
-      "2010s": 0.0131,
-      "2020s": -0.0016
+      "1990s": 0.0232,
+      "2000s": 0.0186,
+      "2010s": 0.0115,
+      "2020s": 0.0041
      },
-     "rast_ort": 0.0102
+     "rast_ort": 0.0086
     },
     "6a_sure": {
      "ort": 0.0592,
      "medyan": 0.0479,
      "isabet": 0.621,
      "spy_fark": 0.0087,
-     "rast_fark": 0.0068,
-     "rast_fark_yil_t": 1.01,
+     "rast_fark": 0.012,
+     "rast_fark_yil_t": 1.8,
      "on_yil": {
-      "1990s": 0.0205,
-      "2000s": 0.0268,
-      "2010s": -0.0088,
-      "2020s": 0.0106
+      "1990s": 0.0108,
+      "2000s": 0.0335,
+      "2010s": -0.0013,
+      "2020s": 0.0145
      },
-     "rast_ort": 0.0524
+     "rast_ort": 0.0472
     },
     "6a_taban_alti": {
      "ort": 0.0525,
      "medyan": 0.0468,
      "isabet": 0.611,
      "spy_fark": 0.0101,
-     "rast_fark": 0.0165,
-     "rast_fark_yil_t": 1.68,
+     "rast_fark": 0.0185,
+     "rast_fark_yil_t": 1.9,
      "on_yil": {
-      "1990s": 0.0426,
-      "2000s": 0.03,
-      "2010s": 0.0007,
-      "2020s": 0.0226
+      "1990s": 0.0438,
+      "2000s": 0.0405,
+      "2010s": 0.0051,
+      "2020s": 0.0165
      },
-     "rast_ort": 0.036
+     "rast_ort": 0.034
     },
     "6a_ortalama_alti": {
      "ort": 0.0467,
      "medyan": 0.0165,
      "isabet": 0.525,
      "spy_fark": 0.0122,
-     "rast_fark": 0.0242,
-     "rast_fark_yil_t": 2.72,
+     "rast_fark": 0.0274,
+     "rast_fark_yil_t": 2.83,
      "on_yil": {
-      "1990s": 0.0354,
-      "2000s": 0.0391,
-      "2010s": 0.0196,
-      "2020s": 0.0186
+      "1990s": 0.0486,
+      "2000s": 0.0421,
+      "2010s": 0.0181,
+      "2020s": 0.0259
      },
-     "rast_ort": 0.0225
+     "rast_ort": 0.0193
     },
     "12a_sure": {
      "ort": 0.1527,
      "medyan": 0.1246,
      "isabet": 0.692,
      "spy_fark": 0.0373,
-     "rast_fark": 0.0295,
-     "rast_fark_yil_t": 1.75,
+     "rast_fark": 0.0377,
+     "rast_fark_yil_t": 2.39,
      "on_yil": {
-      "1990s": 0.1786,
-      "2000s": 0.0303,
-      "2010s": 0.0002,
-      "2020s": 0.0394
+      "1990s": 0.1354,
+      "2000s": 0.0488,
+      "2010s": 0.0127,
+      "2020s": 0.0445
      },
-     "rast_ort": 0.1232
+     "rast_ort": 0.115
     },
     "12a_taban_alti": {
      "ort": 0.129,
      "medyan": 0.1123,
      "isabet": 0.64,
      "spy_fark": 0.0416,
-     "rast_fark": 0.0501,
-     "rast_fark_yil_t": 2.48,
+     "rast_fark": 0.0534,
+     "rast_fark_yil_t": 2.95,
      "on_yil": {
-      "1990s": 0.2142,
-      "2000s": 0.0342,
-      "2010s": 0.0181,
-      "2020s": 0.071
+      "1990s": 0.1746,
+      "2000s": 0.0621,
+      "2010s": 0.0288,
+      "2020s": 0.0572
      },
-     "rast_ort": 0.0789
+     "rast_ort": 0.0756
     },
     "12a_ortalama_alti": {
      "ort": 0.0844,
      "medyan": -0.0107,
      "isabet": 0.478,
      "spy_fark": 0.0314,
-     "rast_fark": 0.0451,
-     "rast_fark_yil_t": 3.2,
+     "rast_fark": 0.0515,
+     "rast_fark_yil_t": 3.41,
      "on_yil": {
-      "1990s": 0.1342,
-      "2000s": 0.0377,
-      "2010s": 0.0276,
-      "2020s": 0.0559
+      "1990s": 0.1561,
+      "2000s": 0.0467,
+      "2010s": 0.0316,
+      "2020s": 0.061
      },
-     "rast_ort": 0.0393
+     "rast_ort": 0.0329
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 4.2,
@@ -3037,135 +3037,135 @@
      "medyan": 0.0345,
      "isabet": 0.604,
      "spy_fark": 0.0242,
-     "rast_fark": 0.0028,
-     "rast_fark_yil_t": 1.14,
+     "rast_fark": 0.0027,
+     "rast_fark_yil_t": 1.12,
      "on_yil": {
-      "1990s": 0.0553,
-      "2000s": 0.0079,
-      "2010s": -0.0016,
-      "2020s": -0.0055
+      "1990s": 0.0143,
+      "2000s": 0.0105,
+      "2010s": -0.0004,
+      "2020s": -0.0007
      },
-     "rast_ort": 0.047
+     "rast_ort": 0.0451
     },
     "3a_taban_alti": {
      "ort": 0.0485,
      "medyan": 0.0339,
      "isabet": 0.601,
      "spy_fark": 0.0242,
-     "rast_fark": 0.0149,
-     "rast_fark_yil_t": 2.23,
+     "rast_fark": 0.0114,
+     "rast_fark_yil_t": 2.5,
      "on_yil": {
-      "1990s": 0.062,
-      "2000s": 0.0162,
-      "2010s": 0.0088,
-      "2020s": 0.0123
+      "1990s": 0.0162,
+      "2000s": 0.0164,
+      "2010s": 0.0117,
+      "2020s": 0.0069
      },
-     "rast_ort": 0.0339
+     "rast_ort": 0.0353
     },
     "3a_ortalama_alti": {
      "ort": 0.0451,
      "medyan": 0.029,
      "isabet": 0.576,
      "spy_fark": 0.0231,
-     "rast_fark": 0.0231,
-     "rast_fark_yil_t": 2.91,
+     "rast_fark": 0.0206,
+     "rast_fark_yil_t": 3.97,
      "on_yil": {
-      "1990s": 0.0648,
-      "2000s": 0.0231,
-      "2010s": 0.0196,
-      "2020s": 0.0191
+      "1990s": 0.0288,
+      "2000s": 0.0162,
+      "2010s": 0.0191,
+      "2020s": 0.0236
      },
-     "rast_ort": 0.0221
+     "rast_ort": 0.0234
     },
     "6a_sure": {
      "ort": 0.0929,
      "medyan": 0.054,
      "isabet": 0.605,
      "spy_fark": 0.0445,
-     "rast_fark": 0.015,
-     "rast_fark_yil_t": 2.31,
+     "rast_fark": 0.0086,
+     "rast_fark_yil_t": 1.16,
      "on_yil": {
-      "1990s": 0.0905,
-      "2000s": 0.028,
-      "2010s": -0.0088,
-      "2020s": 0.0229
+      "1990s": -0.0261,
+      "2000s": 0.0358,
+      "2010s": -0.0061,
+      "2020s": 0.0185
      },
-     "rast_ort": 0.0793
+     "rast_ort": 0.0825
     },
     "6a_taban_alti": {
      "ort": 0.0856,
      "medyan": 0.0464,
      "isabet": 0.586,
      "spy_fark": 0.0434,
-     "rast_fark": 0.0349,
-     "rast_fark_yil_t": 3.9,
+     "rast_fark": 0.0217,
+     "rast_fark_yil_t": 1.53,
      "on_yil": {
-      "1990s": 0.0989,
-      "2000s": 0.0419,
-      "2010s": 0.0124,
-      "2020s": 0.0474
+      "1990s": -0.0397,
+      "2000s": 0.0406,
+      "2010s": 0.0131,
+      "2020s": 0.0343
      },
-     "rast_ort": 0.0523
+     "rast_ort": 0.0625
     },
     "6a_ortalama_alti": {
      "ort": 0.0711,
      "medyan": -0.0216,
      "isabet": 0.476,
      "spy_fark": 0.0376,
-     "rast_fark": 0.0423,
-     "rast_fark_yil_t": 3.67,
+     "rast_fark": 0.0359,
+     "rast_fark_yil_t": 3.08,
      "on_yil": {
-      "1990s": 0.1009,
-      "2000s": 0.0458,
-      "2010s": 0.025,
-      "2020s": 0.0512
+      "1990s": 0.0126,
+      "2000s": 0.0334,
+      "2010s": 0.0275,
+      "2020s": 0.0537
      },
-     "rast_ort": 0.0298
+     "rast_ort": 0.0341
     },
     "12a_sure": {
      "ort": 0.2149,
      "medyan": 0.1023,
      "isabet": 0.641,
      "spy_fark": 0.105,
-     "rast_fark": 0.0242,
-     "rast_fark_yil_t": 2.21,
+     "rast_fark": 0.0137,
+     "rast_fark_yil_t": 1.14,
      "on_yil": {
-      "1990s": 0.1217,
-      "2000s": 0.0841,
-      "2010s": 0.0159,
-      "2020s": -0.0225
+      "1990s": -0.0518,
+      "2000s": 0.0812,
+      "2010s": -0.0001,
+      "2020s": 0.0034
      },
-     "rast_ort": 0.1928
+     "rast_ort": 0.1997
     },
     "12a_taban_alti": {
      "ort": 0.1885,
      "medyan": 0.0758,
      "isabet": 0.584,
      "spy_fark": 0.1013,
-     "rast_fark": 0.0682,
-     "rast_fark_yil_t": 4.52,
+     "rast_fark": 0.0621,
+     "rast_fark_yil_t": 2.86,
      "on_yil": {
-      "1990s": 0.184,
-      "2000s": 0.1054,
-      "2010s": 0.0486,
-      "2020s": 0.0469
+      "1990s": -0.0093,
+      "2000s": 0.0969,
+      "2010s": 0.0535,
+      "2020s": 0.0669
      },
-     "rast_ort": 0.1233
+     "rast_ort": 0.1258
     },
     "12a_ortalama_alti": {
      "ort": 0.1205,
      "medyan": -0.037,
      "isabet": 0.438,
      "spy_fark": 0.0713,
-     "rast_fark": 0.074,
-     "rast_fark_yil_t": 3.65,
+     "rast_fark": 0.0728,
+     "rast_fark_yil_t": 3.66,
      "on_yil": {
-      "1990s": 0.1481,
-      "2000s": 0.0814,
-      "2010s": 0.0656,
-      "2020s": 0.0652
+      "1990s": 0.0693,
+      "2000s": 0.0714,
+      "2010s": 0.0664,
+      "2020s": 0.0831
      },
-     "rast_ort": 0.0478
+     "rast_ort": 0.0483
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 10.6,
@@ -3205,135 +3205,135 @@
      "medyan": 0.006,
      "isabet": 0.5,
      "spy_fark": -0.0171,
-     "rast_fark": -0.028,
-     "rast_fark_yil_t": 0.03,
+     "rast_fark": -0.0471,
+     "rast_fark_yil_t": -1.31,
      "on_yil": {
-      "1990s": 0.1489,
-      "2000s": 0.0092,
-      "2010s": -0.0021,
-      "2020s": -0.1766
+      "1990s": -0.0414,
+      "2000s": -0.0645,
+      "2010s": 0.0169,
+      "2020s": -0.1465
      },
-     "rast_ort": 0.0561
+     "rast_ort": 0.0724
     },
     "3a_taban_alti": {
      "ort": 0.0221,
      "medyan": 0.006,
      "isabet": 0.5,
      "spy_fark": -0.0104,
-     "rast_fark": -0.0251,
-     "rast_fark_yil_t": -0.09,
+     "rast_fark": -0.022,
+     "rast_fark_yil_t": -0.04,
      "on_yil": {
-      "1990s": 0.0978,
-      "2000s": 0.0428,
-      "2010s": -0.0164,
-      "2020s": -0.1538
+      "1990s": 0.0535,
+      "2000s": -0.026,
+      "2010s": 0.0245,
+      "2020s": -0.1295
      },
-     "rast_ort": 0.0528
+     "rast_ort": 0.0466
     },
     "3a_ortalama_alti": {
      "ort": 0.017,
      "medyan": -0.0073,
      "isabet": 0.479,
      "spy_fark": -0.0135,
-     "rast_fark": 0.0177,
-     "rast_fark_yil_t": 1.07,
+     "rast_fark": 0.0095,
+     "rast_fark_yil_t": 0.61,
      "on_yil": {
-      "1990s": 0.0686,
-      "2000s": 0.0759,
-      "2010s": 0.031,
-      "2020s": -0.0832
+      "1990s": 0.0555,
+      "2000s": 0.0775,
+      "2010s": 0.0316,
+      "2020s": -0.1216
      },
-     "rast_ort": 0.0053
+     "rast_ort": 0.0112
     },
     "6a_sure": {
      "ort": 0.0986,
      "medyan": 0.0686,
      "isabet": 0.729,
      "spy_fark": 0.0306,
-     "rast_fark": 0.0094,
-     "rast_fark_yil_t": 0.95,
+     "rast_fark": -0.0091,
+     "rast_fark_yil_t": -0.25,
      "on_yil": {
-      "1990s": 0.1209,
-      "2000s": -0.0484,
-      "2010s": 0.0786,
-      "2020s": -0.0994
+      "1990s": -0.0193,
+      "2000s": -0.0491,
+      "2010s": 0.063,
+      "2020s": -0.0929
      },
-     "rast_ort": 0.0862
+     "rast_ort": 0.1058
     },
     "6a_taban_alti": {
      "ort": 0.0911,
      "medyan": 0.0535,
      "isabet": 0.646,
      "spy_fark": 0.0285,
-     "rast_fark": 0.0187,
-     "rast_fark_yil_t": 0.91,
+     "rast_fark": 0.0148,
+     "rast_fark_yil_t": 0.77,
      "on_yil": {
-      "1990s": 0.0975,
-      "2000s": -0.0143,
-      "2010s": 0.0662,
-      "2020s": -0.0634
+      "1990s": 0.1021,
+      "2000s": -0.0286,
+      "2010s": 0.0714,
+      "2020s": -0.0726
      },
-     "rast_ort": 0.0748
+     "rast_ort": 0.0742
     },
     "6a_ortalama_alti": {
      "ort": 0.0759,
      "medyan": 0.0174,
      "isabet": 0.562,
      "spy_fark": 0.028,
-     "rast_fark": 0.0754,
-     "rast_fark_yil_t": 2.35,
+     "rast_fark": 0.0569,
+     "rast_fark_yil_t": 2.13,
      "on_yil": {
-      "1990s": 0.0656,
-      "2000s": 0.0782,
-      "2010s": 0.1038,
-      "2020s": 0.0246
+      "1990s": 0.0793,
+      "2000s": 0.0805,
+      "2010s": 0.0812,
+      "2020s": -0.0212
      },
-     "rast_ort": 0.0091
+     "rast_ort": 0.024
     },
     "12a_sure": {
      "ort": 0.1178,
      "medyan": 0.0693,
      "isabet": 0.604,
      "spy_fark": -0.0061,
-     "rast_fark": -0.0155,
-     "rast_fark_yil_t": 0.01,
+     "rast_fark": -0.0413,
+     "rast_fark_yil_t": -1.25,
      "on_yil": {
-      "1990s": 0.0561,
-      "2000s": -0.088,
-      "2010s": -0.0019,
-      "2020s": 0.0061
+      "1990s": -0.1028,
+      "2000s": -0.0615,
+      "2010s": -0.0565,
+      "2020s": 0.0309
      },
-     "rast_ort": 0.1431
+     "rast_ort": 0.1705
     },
     "12a_taban_alti": {
      "ort": 0.1196,
      "medyan": 0.0564,
      "isabet": 0.542,
      "spy_fark": 0.0278,
-     "rast_fark": 0.0271,
-     "rast_fark_yil_t": 0.83,
+     "rast_fark": 0.0262,
+     "rast_fark_yil_t": 0.64,
      "on_yil": {
-      "1990s": 0.07,
-      "2000s": -0.0292,
-      "2010s": 0.0499,
-      "2020s": 0.0262
+      "1990s": 0.072,
+      "2000s": -0.0093,
+      "2010s": 0.0444,
+      "2020s": 0.015
      },
-     "rast_ort": 0.1058
+     "rast_ort": 0.1014
     },
     "12a_ortalama_alti": {
      "ort": 0.0663,
      "medyan": 0.0106,
      "isabet": 0.562,
      "spy_fark": 0.0097,
-     "rast_fark": 0.0323,
-     "rast_fark_yil_t": 0.72,
+     "rast_fark": 0.0299,
+     "rast_fark_yil_t": 0.56,
      "on_yil": {
-      "1990s": 0.047,
-      "2000s": 0.0026,
-      "2010s": 0.0098,
-      "2020s": 0.0977
+      "1990s": 0.0599,
+      "2000s": 0.0402,
+      "2010s": -0.01,
+      "2020s": 0.0801
      },
-     "rast_ort": 0.0422
+     "rast_ort": 0.0412
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 0.3,
@@ -3373,135 +3373,135 @@
      "medyan": 0.0341,
      "isabet": 0.601,
      "spy_fark": 0.0228,
-     "rast_fark": 0.0018,
-     "rast_fark_yil_t": 1.13,
+     "rast_fark": 0.001,
+     "rast_fark_yil_t": 0.79,
      "on_yil": {
-      "1990s": 0.0593,
-      "2000s": 0.008,
-      "2010s": -0.0016,
-      "2020s": -0.0097
+      "1990s": 0.0121,
+      "2000s": 0.0073,
+      "2010s": 0.0002,
+      "2020s": -0.0043
      },
-     "rast_ort": 0.0473
+     "rast_ort": 0.046
     },
     "3a_taban_alti": {
      "ort": 0.0476,
      "medyan": 0.0336,
      "isabet": 0.598,
      "spy_fark": 0.023,
-     "rast_fark": 0.0136,
-     "rast_fark_yil_t": 2.17,
+     "rast_fark": 0.0103,
+     "rast_fark_yil_t": 2.44,
      "on_yil": {
-      "1990s": 0.0635,
-      "2000s": 0.0173,
-      "2010s": 0.008,
-      "2020s": 0.0082
+      "1990s": 0.0177,
+      "2000s": 0.0147,
+      "2010s": 0.0122,
+      "2020s": 0.0035
      },
-     "rast_ort": 0.0345
+     "rast_ort": 0.0357
     },
     "3a_ortalama_alti": {
      "ort": 0.0442,
      "medyan": 0.028,
      "isabet": 0.573,
      "spy_fark": 0.0219,
-     "rast_fark": 0.0229,
-     "rast_fark_yil_t": 3.03,
+     "rast_fark": 0.0202,
+     "rast_fark_yil_t": 4.3,
      "on_yil": {
-      "1990s": 0.0649,
-      "2000s": 0.0252,
-      "2010s": 0.02,
-      "2020s": 0.0166
+      "1990s": 0.0299,
+      "2000s": 0.0187,
+      "2010s": 0.0196,
+      "2020s": 0.02
      },
-     "rast_ort": 0.0216
+     "rast_ort": 0.023
     },
     "6a_sure": {
      "ort": 0.0931,
      "medyan": 0.0541,
      "isabet": 0.609,
      "spy_fark": 0.0441,
-     "rast_fark": 0.0148,
-     "rast_fark_yil_t": 2.37,
+     "rast_fark": 0.008,
+     "rast_fark_yil_t": 1.06,
      "on_yil": {
-      "1990s": 0.0918,
-      "2000s": 0.025,
-      "2010s": -0.0059,
-      "2020s": 0.0199
+      "1990s": -0.0258,
+      "2000s": 0.0322,
+      "2010s": -0.0038,
+      "2020s": 0.0158
      },
-     "rast_ort": 0.0795
+     "rast_ort": 0.0833
     },
     "6a_taban_alti": {
      "ort": 0.0858,
      "medyan": 0.0469,
      "isabet": 0.588,
      "spy_fark": 0.0429,
-     "rast_fark": 0.0344,
-     "rast_fark_yil_t": 3.91,
+     "rast_fark": 0.0214,
+     "rast_fark_yil_t": 1.59,
      "on_yil": {
-      "1990s": 0.0988,
-      "2000s": 0.0397,
-      "2010s": 0.0141,
-      "2020s": 0.0447
+      "1990s": -0.0339,
+      "2000s": 0.0377,
+      "2010s": 0.015,
+      "2020s": 0.0317
      },
-     "rast_ort": 0.053
+     "rast_ort": 0.0629
     },
     "6a_ortalama_alti": {
      "ort": 0.0712,
      "medyan": -0.0176,
      "isabet": 0.479,
      "spy_fark": 0.0373,
-     "rast_fark": 0.0434,
-     "rast_fark_yil_t": 3.84,
+     "rast_fark": 0.0366,
+     "rast_fark_yil_t": 3.32,
      "on_yil": {
-      "1990s": 0.0994,
-      "2000s": 0.0471,
-      "2010s": 0.0276,
-      "2020s": 0.0505
+      "1990s": 0.0153,
+      "2000s": 0.0354,
+      "2010s": 0.0293,
+      "2020s": 0.0519
      },
-     "rast_ort": 0.0292
+     "rast_ort": 0.0338
     },
     "12a_sure": {
      "ort": 0.2117,
      "medyan": 0.1014,
      "isabet": 0.639,
      "spy_fark": 0.1014,
-     "rast_fark": 0.0229,
-     "rast_fark_yil_t": 2.15,
+     "rast_fark": 0.0119,
+     "rast_fark_yil_t": 1.02,
      "on_yil": {
-      "1990s": 0.1189,
-      "2000s": 0.0774,
-      "2010s": 0.0153,
-      "2020s": -0.0218
+      "1990s": -0.0539,
+      "2000s": 0.0753,
+      "2010s": -0.002,
+      "2020s": 0.0041
      },
-     "rast_ort": 0.1912
+     "rast_ort": 0.1988
     },
     "12a_taban_alti": {
      "ort": 0.1863,
      "medyan": 0.0751,
      "isabet": 0.582,
      "spy_fark": 0.0989,
-     "rast_fark": 0.0669,
-     "rast_fark_yil_t": 4.5,
+     "rast_fark": 0.0609,
+     "rast_fark_yil_t": 2.82,
      "on_yil": {
-      "1990s": 0.1792,
-      "2000s": 0.1002,
-      "2010s": 0.0486,
-      "2020s": 0.0464
+      "1990s": -0.006,
+      "2000s": 0.0925,
+      "2010s": 0.0532,
+      "2020s": 0.0656
      },
-     "rast_ort": 0.1228
+     "rast_ort": 0.125
     },
     "12a_ortalama_alti": {
      "ort": 0.1187,
      "medyan": -0.0357,
      "isabet": 0.442,
      "spy_fark": 0.0693,
-     "rast_fark": 0.0726,
-     "rast_fark_yil_t": 3.72,
+     "rast_fark": 0.0714,
+     "rast_fark_yil_t": 3.68,
      "on_yil": {
-      "1990s": 0.1439,
-      "2000s": 0.0783,
-      "2010s": 0.0637,
-      "2020s": 0.066
+      "1990s": 0.0689,
+      "2000s": 0.0701,
+      "2010s": 0.0639,
+      "2020s": 0.083
      },
-     "rast_ort": 0.0476
+     "rast_ort": 0.0481
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 11.5,
@@ -3543,135 +3543,135 @@
      "medyan": 0.0284,
      "isabet": 0.585,
      "spy_fark": 0.0187,
-     "rast_fark": -0.0091,
-     "rast_fark_yil_t": 0.01,
+     "rast_fark": -0.0015,
+     "rast_fark_yil_t": 0.79,
      "on_yil": {
-      "1990s": -0.0006,
-      "2000s": -0.002,
-      "2010s": -0.0228,
-      "2020s": 0.0013
+      "1990s": -0.0125,
+      "2000s": 0.0018,
+      "2010s": -0.0077,
+      "2020s": 0.0059
      },
-     "rast_ort": 0.0515
+     "rast_ort": 0.0451
     },
     "3a_taban_alti": {
      "ort": 0.0426,
      "medyan": 0.0278,
      "isabet": 0.581,
      "spy_fark": 0.0184,
-     "rast_fark": 0.0006,
-     "rast_fark_yil_t": 0.91,
+     "rast_fark": 0.0101,
+     "rast_fark_yil_t": 1.99,
      "on_yil": {
-      "1990s": 0.0142,
+      "1990s": 0.0326,
       "2000s": 0.0085,
-      "2010s": -0.0109,
-      "2020s": 0.0068
+      "2010s": 0.003,
+      "2020s": 0.0151
      },
-     "rast_ort": 0.0409
+     "rast_ort": 0.0324
     },
     "3a_ortalama_alti": {
      "ort": 0.0413,
      "medyan": 0.0229,
      "isabet": 0.561,
      "spy_fark": 0.0187,
-     "rast_fark": 0.0152,
-     "rast_fark_yil_t": 2.2,
+     "rast_fark": 0.0172,
+     "rast_fark_yil_t": 2.34,
      "on_yil": {
-      "1990s": 0.0317,
-      "2000s": 0.0151,
-      "2010s": 0.0051,
-      "2020s": 0.0242
+      "1990s": 0.0239,
+      "2000s": -0.0002,
+      "2010s": 0.0169,
+      "2020s": 0.0268
      },
-     "rast_ort": 0.025
+     "rast_ort": 0.0239
     },
     "6a_sure": {
      "ort": 0.0926,
      "medyan": 0.0524,
      "isabet": 0.597,
      "spy_fark": 0.0425,
-     "rast_fark": -0.0108,
-     "rast_fark_yil_t": -0.19,
+     "rast_fark": -0.0116,
+     "rast_fark_yil_t": -0.2,
      "on_yil": {
-      "1990s": -0.0666,
-      "2000s": 0.0087,
-      "2010s": -0.0297,
-      "2020s": 0.0104
+      "1990s": -0.1227,
+      "2000s": 0.0152,
+      "2010s": -0.0265,
+      "2020s": 0.0114
      },
-     "rast_ort": 0.1032
+     "rast_ort": 0.104
     },
     "6a_taban_alti": {
      "ort": 0.082,
      "medyan": 0.0424,
      "isabet": 0.574,
      "spy_fark": 0.0399,
-     "rast_fark": 0.0032,
-     "rast_fark_yil_t": 0.2,
+     "rast_fark": 0.0176,
+     "rast_fark_yil_t": 1.24,
      "on_yil": {
-      "1990s": -0.0657,
-      "2000s": 0.0252,
-      "2010s": -0.0145,
-      "2020s": 0.0238
+      "1990s": -0.0227,
+      "2000s": 0.0196,
+      "2010s": 0.0052,
+      "2020s": 0.0389
      },
-     "rast_ort": 0.0784
+     "rast_ort": 0.0637
     },
     "6a_ortalama_alti": {
      "ort": 0.0678,
      "medyan": -0.0265,
      "isabet": 0.47,
      "spy_fark": 0.0342,
-     "rast_fark": 0.0248,
-     "rast_fark_yil_t": 1.0,
+     "rast_fark": 0.0298,
+     "rast_fark_yil_t": 1.52,
      "on_yil": {
-      "1990s": -0.014,
-      "2000s": 0.0252,
-      "2010s": 0.0126,
-      "2020s": 0.0467
+      "1990s": -0.0026,
+      "2000s": -0.0001,
+      "2010s": 0.0271,
+      "2020s": 0.0578
      },
-     "rast_ort": 0.0419
+     "rast_ort": 0.0363
     },
     "12a_sure": {
      "ort": 0.1997,
      "medyan": 0.1078,
      "isabet": 0.641,
      "spy_fark": 0.0895,
-     "rast_fark": -0.0535,
-     "rast_fark_yil_t": -1.05,
+     "rast_fark": -0.0527,
+     "rast_fark_yil_t": -0.87,
      "on_yil": {
-      "1990s": -0.2681,
-      "2000s": -0.0029,
-      "2010s": -0.0619,
-      "2020s": -0.034
+      "1990s": -0.2159,
+      "2000s": 0.024,
+      "2010s": -0.0633,
+      "2020s": -0.0551
      },
-     "rast_ort": 0.2528
+     "rast_ort": 0.2544
     },
     "12a_taban_alti": {
      "ort": 0.1659,
      "medyan": 0.0699,
      "isabet": 0.574,
      "spy_fark": 0.0819,
-     "rast_fark": -0.0134,
-     "rast_fark_yil_t": -0.44,
+     "rast_fark": 0.016,
+     "rast_fark_yil_t": 0.98,
      "on_yil": {
-      "1990s": -0.2508,
-      "2000s": 0.0229,
-      "2010s": -0.0235,
-      "2020s": 0.0216
+      "1990s": -0.1097,
+      "2000s": 0.027,
+      "2010s": 0.0095,
+      "2020s": 0.0417
      },
-     "rast_ort": 0.179
+     "rast_ort": 0.1507
     },
     "12a_ortalama_alti": {
      "ort": 0.1097,
      "medyan": -0.041,
      "isabet": 0.428,
      "spy_fark": 0.0607,
-     "rast_fark": 0.0423,
-     "rast_fark_yil_t": 1.04,
+     "rast_fark": 0.0545,
+     "rast_fark_yil_t": 2.07,
      "on_yil": {
-      "1990s": -0.0249,
-      "2000s": 0.0322,
-      "2010s": 0.0401,
-      "2020s": 0.0641
+      "1990s": -0.0112,
+      "2000s": 0.0054,
+      "2010s": 0.0626,
+      "2020s": 0.0878
      },
-     "rast_ort": 0.0664
+     "rast_ort": 0.0549
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 12.2,
@@ -3711,135 +3711,135 @@
      "medyan": -0.0133,
      "isabet": 0.435,
      "spy_fark": -0.0321,
-     "rast_fark": -0.0541,
-     "rast_fark_yil_t": -0.32,
+     "rast_fark": -0.0747,
+     "rast_fark_yil_t": -2.24,
      "on_yil": {
-      "1990s": 0.0262,
-      "2000s": 0.1262,
-      "2010s": -0.0186,
-      "2020s": -0.2118
+      "1990s": -0.0692,
+      "2000s": -0.0567,
+      "2010s": -0.0245,
+      "2020s": -0.1431
      },
-     "rast_ort": 0.06
+     "rast_ort": 0.0757
     },
     "3a_taban_alti": {
      "ort": -0.0138,
      "medyan": -0.0278,
      "isabet": 0.391,
      "spy_fark": -0.0371,
-     "rast_fark": -0.0594,
-     "rast_fark_yil_t": -0.31,
+     "rast_fark": -0.0683,
+     "rast_fark_yil_t": -1.87,
      "on_yil": {
-      "1990s": 0.0245,
-      "2000s": 0.1612,
-      "2010s": -0.0329,
-      "2020s": -0.2294
+      "1990s": -0.0581,
+      "2000s": -0.0342,
+      "2010s": -0.021,
+      "2020s": -0.1435
      },
-     "rast_ort": 0.0487
+     "rast_ort": 0.0572
     },
     "3a_ortalama_alti": {
      "ort": -0.0088,
      "medyan": -0.0218,
      "isabet": 0.413,
      "spy_fark": -0.0335,
-     "rast_fark": -0.0201,
-     "rast_fark_yil_t": 0.56,
+     "rast_fark": -0.0249,
+     "rast_fark_yil_t": -0.56,
      "on_yil": {
-      "1990s": 0.0332,
-      "2000s": 0.1173,
-      "2010s": -0.0034,
-      "2020s": -0.1266
+      "1990s": 0.0066,
+      "2000s": 0.0502,
+      "2010s": 0.0053,
+      "2020s": -0.1097
      },
-     "rast_ort": 0.014
+     "rast_ort": 0.019
     },
     "6a_sure": {
      "ort": 0.0679,
      "medyan": 0.0629,
      "isabet": 0.63,
      "spy_fark": 0.0115,
-     "rast_fark": -0.0425,
-     "rast_fark_yil_t": 0.23,
+     "rast_fark": -0.0413,
+     "rast_fark_yil_t": -0.49,
      "on_yil": {
-      "1990s": -0.0157,
-      "2000s": 0.2281,
-      "2010s": 0.0069,
-      "2020s": -0.2499
+      "1990s": -0.1173,
+      "2000s": 0.0453,
+      "2010s": 0.035,
+      "2020s": -0.1486
      },
-     "rast_ort": 0.1081
+     "rast_ort": 0.1051
     },
     "6a_taban_alti": {
      "ort": 0.0235,
      "medyan": -0.0357,
      "isabet": 0.478,
      "spy_fark": -0.0157,
-     "rast_fark": -0.0618,
-     "rast_fark_yil_t": 0.07,
+     "rast_fark": -0.0512,
+     "rast_fark_yil_t": -0.67,
      "on_yil": {
-      "1990s": -0.0095,
-      "2000s": 0.1993,
-      "2010s": -0.0267,
-      "2020s": -0.2546
+      "1990s": -0.0411,
+      "2000s": -0.0154,
+      "2010s": 0.0357,
+      "2020s": -0.1723
      },
-     "rast_ort": 0.0872
+     "rast_ort": 0.0783
     },
     "6a_ortalama_alti": {
      "ort": 0.0121,
      "medyan": -0.0638,
      "isabet": 0.391,
      "spy_fark": -0.0176,
-     "rast_fark": -0.029,
-     "rast_fark_yil_t": 0.67,
+     "rast_fark": -0.0067,
+     "rast_fark_yil_t": 0.43,
      "on_yil": {
-      "1990s": -0.0064,
-      "2000s": 0.1678,
-      "2010s": -0.0061,
-      "2020s": -0.166
+      "1990s": -0.0155,
+      "2000s": 0.054,
+      "2010s": 0.0228,
+      "2020s": -0.0695
      },
-     "rast_ort": 0.0418
+     "rast_ort": 0.0221
     },
     "12a_sure": {
      "ort": 0.1054,
      "medyan": 0.112,
      "isabet": 0.652,
      "spy_fark": -0.014,
-     "rast_fark": -0.0772,
-     "rast_fark_yil_t": 0.14,
+     "rast_fark": -0.1184,
+     "rast_fark_yil_t": -0.94,
      "on_yil": {
-      "1990s": -0.2337,
-      "2000s": 0.3183,
-      "2010s": -0.0814,
-      "2020s": -0.2417
+      "1990s": -0.2241,
+      "2000s": 0.1044,
+      "2010s": -0.1053,
+      "2020s": -0.2167
      },
-     "rast_ort": 0.177
+     "rast_ort": 0.2357
     },
     "12a_taban_alti": {
      "ort": 0.0596,
      "medyan": -0.0996,
      "isabet": 0.435,
      "spy_fark": -0.0114,
-     "rast_fark": -0.0724,
-     "rast_fark_yil_t": 0.21,
+     "rast_fark": -0.0862,
+     "rast_fark_yil_t": -0.71,
      "on_yil": {
-      "1990s": -0.1944,
-      "2000s": 0.3113,
-      "2010s": -0.0369,
-      "2020s": -0.2847
+      "1990s": -0.1401,
+      "2000s": 0.0418,
+      "2010s": 0.0088,
+      "2020s": -0.2443
      },
-     "rast_ort": 0.1318
+     "rast_ort": 0.1502
     },
     "12a_ortalama_alti": {
      "ort": -0.0216,
      "medyan": -0.0638,
      "isabet": 0.37,
      "spy_fark": -0.0522,
-     "rast_fark": -0.0794,
-     "rast_fark_yil_t": -0.26,
+     "rast_fark": -0.0543,
+     "rast_fark_yil_t": -1.41,
      "on_yil": {
-      "1990s": -0.0251,
-      "2000s": 0.0985,
-      "2010s": -0.088,
-      "2020s": -0.1791
+      "1990s": -0.0276,
+      "2000s": -0.0696,
+      "2010s": -0.0501,
+      "2020s": -0.0596
      },
-     "rast_ort": 0.0599
+     "rast_ort": 0.0352
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": -0.2,
@@ -3879,135 +3879,135 @@
      "medyan": 0.0279,
      "isabet": 0.58,
      "spy_fark": 0.0171,
-     "rast_fark": -0.0106,
-     "rast_fark_yil_t": -0.06,
+     "rast_fark": -0.0039,
+     "rast_fark_yil_t": 0.51,
      "on_yil": {
-      "1990s": 0.0006,
-      "2000s": 0.0016,
-      "2010s": -0.0227,
-      "2020s": -0.0056
+      "1990s": -0.0156,
+      "2000s": 0.0001,
+      "2010s": -0.0082,
+      "2020s": 0.001
      },
-     "rast_ort": 0.0518
+     "rast_ort": 0.0461
     },
     "3a_taban_alti": {
      "ort": 0.0407,
      "medyan": 0.0261,
      "isabet": 0.575,
      "spy_fark": 0.0166,
-     "rast_fark": -0.0013,
-     "rast_fark_yil_t": 0.77,
+     "rast_fark": 0.0075,
+     "rast_fark_yil_t": 1.74,
      "on_yil": {
-      "1990s": 0.0147,
-      "2000s": 0.0128,
-      "2010s": -0.0116,
-      "2020s": -0.0009
+      "1990s": 0.0276,
+      "2000s": 0.0073,
+      "2010s": 0.0023,
+      "2020s": 0.01
      },
-     "rast_ort": 0.0412
+     "rast_ort": 0.0332
     },
     "3a_ortalama_alti": {
      "ort": 0.0397,
      "medyan": 0.0224,
      "isabet": 0.556,
      "spy_fark": 0.017,
-     "rast_fark": 0.0141,
-     "rast_fark_yil_t": 2.14,
+     "rast_fark": 0.0158,
+     "rast_fark_yil_t": 2.2,
      "on_yil": {
-      "1990s": 0.0318,
-      "2000s": 0.0179,
-      "2010s": 0.0049,
-      "2020s": 0.0193
+      "1990s": 0.0229,
+      "2000s": 0.0012,
+      "2010s": 0.0165,
+      "2020s": 0.0223
      },
-     "rast_ort": 0.0247
+     "rast_ort": 0.0237
     },
     "6a_sure": {
      "ort": 0.0918,
      "medyan": 0.0553,
      "isabet": 0.598,
      "spy_fark": 0.0415,
-     "rast_fark": -0.0118,
-     "rast_fark_yil_t": -0.21,
+     "rast_fark": -0.0126,
+     "rast_fark_yil_t": -0.29,
      "on_yil": {
-      "1990s": -0.0643,
-      "2000s": 0.0149,
-      "2010s": -0.0286,
-      "2020s": 0.002
+      "1990s": -0.1224,
+      "2000s": 0.016,
+      "2010s": -0.0246,
+      "2020s": 0.0062
      },
-     "rast_ort": 0.1034
+     "rast_ort": 0.1041
     },
     "6a_taban_alti": {
      "ort": 0.0801,
      "medyan": 0.042,
      "isabet": 0.571,
      "spy_fark": 0.0381,
-     "rast_fark": 0.0011,
-     "rast_fark_yil_t": 0.13,
+     "rast_fark": 0.0153,
+     "rast_fark_yil_t": 1.08,
      "on_yil": {
-      "1990s": -0.0632,
-      "2000s": 0.0301,
-      "2010s": -0.0149,
-      "2020s": 0.0147
+      "1990s": -0.0237,
+      "2000s": 0.0186,
+      "2010s": 0.0062,
+      "2020s": 0.032
      },
-     "rast_ort": 0.0787
+     "rast_ort": 0.0642
     },
     "6a_ortalama_alti": {
      "ort": 0.066,
      "medyan": -0.0314,
      "isabet": 0.468,
      "spy_fark": 0.0325,
-     "rast_fark": 0.0231,
-     "rast_fark_yil_t": 0.97,
+     "rast_fark": 0.0286,
+     "rast_fark_yil_t": 1.45,
      "on_yil": {
-      "1990s": -0.0137,
-      "2000s": 0.0292,
-      "2010s": 0.012,
-      "2020s": 0.0397
+      "1990s": -0.0033,
+      "2000s": 0.0014,
+      "2010s": 0.027,
+      "2020s": 0.0536
      },
-     "rast_ort": 0.0419
+     "rast_ort": 0.0358
     },
     "12a_sure": {
      "ort": 0.1967,
      "medyan": 0.1078,
      "isabet": 0.641,
      "spy_fark": 0.0861,
-     "rast_fark": -0.0543,
-     "rast_fark_yil_t": -1.07,
+     "rast_fark": -0.0548,
+     "rast_fark_yil_t": -0.98,
      "on_yil": {
-      "1990s": -0.2665,
-      "2000s": 0.0061,
-      "2010s": -0.0625,
-      "2020s": -0.0407
+      "1990s": -0.2163,
+      "2000s": 0.0263,
+      "2010s": -0.0646,
+      "2020s": -0.0603
      },
-     "rast_ort": 0.2504
+     "rast_ort": 0.2537
     },
     "12a_taban_alti": {
      "ort": 0.1625,
      "medyan": 0.0688,
      "isabet": 0.57,
      "spy_fark": 0.0789,
-     "rast_fark": -0.0153,
-     "rast_fark_yil_t": -0.47,
+     "rast_fark": 0.0127,
+     "rast_fark_yil_t": 0.79,
      "on_yil": {
-      "1990s": -0.2482,
-      "2000s": 0.031,
-      "2010s": -0.024,
-      "2020s": 0.0116
+      "1990s": -0.1114,
+      "2000s": 0.0274,
+      "2010s": 0.0095,
+      "2020s": 0.0324
      },
-     "rast_ort": 0.1775
+     "rast_ort": 0.1507
     },
     "12a_ortalama_alti": {
      "ort": 0.1055,
      "medyan": -0.0431,
      "isabet": 0.426,
      "spy_fark": 0.0571,
-     "rast_fark": 0.0385,
-     "rast_fark_yil_t": 0.93,
+     "rast_fark": 0.051,
+     "rast_fark_yil_t": 1.91,
      "on_yil": {
-      "1990s": -0.0249,
-      "2000s": 0.0341,
-      "2010s": 0.0362,
-      "2020s": 0.0562
+      "1990s": -0.0121,
+      "2000s": 0.0033,
+      "2010s": 0.0591,
+      "2020s": 0.083
      },
-     "rast_ort": 0.0662
+     "rast_ort": 0.0543
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 12.1,
@@ -4049,135 +4049,135 @@
      "medyan": 0.0338,
      "isabet": 0.594,
      "spy_fark": 0.0224,
-     "rast_fark": -0.0009,
-     "rast_fark_yil_t": 0.39,
+     "rast_fark": 0.0003,
+     "rast_fark_yil_t": 0.56,
      "on_yil": {
-      "1990s": 0.0164,
-      "2000s": -0.0051,
-      "2010s": -0.0,
-      "2020s": -0.003
+      "1990s": 0.0435,
+      "2000s": -0.0024,
+      "2010s": -0.0018,
+      "2020s": -0.0038
      },
-     "rast_ort": 0.0475
+     "rast_ort": 0.045
     },
     "3a_taban_alti": {
      "ort": 0.0458,
      "medyan": 0.0332,
      "isabet": 0.593,
      "spy_fark": 0.0224,
-     "rast_fark": 0.0083,
-     "rast_fark_yil_t": 1.5,
+     "rast_fark": 0.0101,
+     "rast_fark_yil_t": 1.36,
      "on_yil": {
-      "1990s": 0.0366,
-      "2000s": -0.0037,
-      "2010s": 0.0075,
-      "2020s": 0.0108
+      "1990s": 0.0514,
+      "2000s": 0.0003,
+      "2010s": 0.0061,
+      "2020s": 0.0133
      },
-     "rast_ort": 0.0377
+     "rast_ort": 0.0347
     },
     "3a_ortalama_alti": {
      "ort": 0.0437,
      "medyan": 0.0261,
      "isabet": 0.573,
      "spy_fark": 0.022,
-     "rast_fark": 0.0187,
-     "rast_fark_yil_t": 2.31,
+     "rast_fark": 0.0223,
+     "rast_fark_yil_t": 2.74,
      "on_yil": {
-      "1990s": 0.0243,
-      "2000s": -0.0003,
-      "2010s": 0.0209,
-      "2020s": 0.0258
+      "1990s": 0.0532,
+      "2000s": 0.0074,
+      "2010s": 0.0231,
+      "2020s": 0.0241
      },
-     "rast_ort": 0.0254
+     "rast_ort": 0.0205
     },
     "6a_sure": {
      "ort": 0.0985,
      "medyan": 0.0573,
      "isabet": 0.604,
      "spy_fark": 0.0512,
-     "rast_fark": 0.0067,
-     "rast_fark_yil_t": 1.42,
+     "rast_fark": 0.0044,
+     "rast_fark_yil_t": 0.82,
      "on_yil": {
-      "1990s": 0.0315,
-      "2000s": 0.019,
-      "2010s": 0.0003,
-      "2020s": 0.0029
+      "1990s": 0.0178,
+      "2000s": 0.0118,
+      "2010s": -0.0006,
+      "2020s": 0.0039
      },
-     "rast_ort": 0.0925
+     "rast_ort": 0.0916
     },
     "6a_taban_alti": {
      "ort": 0.0907,
      "medyan": 0.0481,
      "isabet": 0.586,
      "spy_fark": 0.0495,
-     "rast_fark": 0.0235,
-     "rast_fark_yil_t": 2.67,
+     "rast_fark": 0.0242,
+     "rast_fark_yil_t": 2.03,
      "on_yil": {
-      "1990s": 0.0561,
-      "2000s": 0.0231,
-      "2010s": 0.0182,
-      "2020s": 0.0242
+      "1990s": 0.0243,
+      "2000s": 0.0207,
+      "2010s": 0.0211,
+      "2020s": 0.0304
      },
-     "rast_ort": 0.0682
+     "rast_ort": 0.064
     },
     "6a_ortalama_alti": {
      "ort": 0.0734,
      "medyan": -0.0214,
      "isabet": 0.468,
      "spy_fark": 0.0404,
-     "rast_fark": 0.034,
-     "rast_fark_yil_t": 2.96,
+     "rast_fark": 0.0345,
+     "rast_fark_yil_t": 2.55,
      "on_yil": {
-      "1990s": 0.0609,
-      "2000s": 0.0182,
-      "2010s": 0.0286,
-      "2020s": 0.0453
+      "1990s": 0.0327,
+      "2000s": 0.0204,
+      "2010s": 0.0354,
+      "2020s": 0.0424
      },
-     "rast_ort": 0.0399
+     "rast_ort": 0.0358
     },
     "12a_sure": {
      "ort": 0.2209,
      "medyan": 0.1063,
      "isabet": 0.651,
      "spy_fark": 0.112,
-     "rast_fark": -0.0183,
-     "rast_fark_yil_t": 0.29,
+     "rast_fark": -0.0165,
+     "rast_fark_yil_t": -0.05,
      "on_yil": {
-      "1990s": -0.0288,
-      "2000s": 0.0394,
-      "2010s": -0.0155,
-      "2020s": -0.0544
+      "1990s": -0.0816,
+      "2000s": 0.026,
+      "2010s": -0.0254,
+      "2020s": -0.0177
      },
-     "rast_ort": 0.2391
+     "rast_ort": 0.2364
     },
     "12a_taban_alti": {
      "ort": 0.1918,
      "medyan": 0.0792,
      "isabet": 0.586,
      "spy_fark": 0.1067,
-     "rast_fark": 0.0316,
-     "rast_fark_yil_t": 2.5,
+     "rast_fark": 0.0473,
+     "rast_fark_yil_t": 2.38,
      "on_yil": {
-      "1990s": 0.0816,
-      "2000s": 0.0485,
-      "2010s": 0.0149,
-      "2020s": 0.0337
+      "1990s": -0.0101,
+      "2000s": 0.0399,
+      "2010s": 0.0546,
+      "2020s": 0.0533
      },
-     "rast_ort": 0.1606
+     "rast_ort": 0.1435
     },
     "12a_ortalama_alti": {
      "ort": 0.122,
      "medyan": -0.0387,
      "isabet": 0.432,
      "spy_fark": 0.0735,
-     "rast_fark": 0.0672,
-     "rast_fark_yil_t": 3.45,
+     "rast_fark": 0.0621,
+     "rast_fark_yil_t": 2.91,
      "on_yil": {
-      "1990s": 0.0823,
-      "2000s": 0.0454,
-      "2010s": 0.0717,
-      "2020s": 0.0713
+      "1990s": 0.0345,
+      "2000s": 0.0416,
+      "2010s": 0.0759,
+      "2020s": 0.0616
      },
-     "rast_ort": 0.055
+     "rast_ort": 0.0585
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 11.8,
@@ -4217,135 +4217,135 @@
      "medyan": -0.0037,
      "isabet": 0.48,
      "spy_fark": -0.0229,
-     "rast_fark": -0.0698,
-     "rast_fark_yil_t": -1.34,
+     "rast_fark": -0.0557,
+     "rast_fark_yil_t": -2.13,
      "on_yil": {
-      "1990s": -0.0887,
-      "2000s": -0.0344,
-      "2010s": -0.0107,
-      "2020s": -0.2266
+      "1990s": -0.0868,
+      "2000s": -0.0333,
+      "2010s": -0.015,
+      "2020s": -0.1598
      },
-     "rast_ort": 0.0563
+     "rast_ort": 0.0478
     },
     "3a_taban_alti": {
      "ort": -0.0013,
      "medyan": -0.0037,
      "isabet": 0.48,
      "spy_fark": -0.0181,
-     "rast_fark": -0.068,
-     "rast_fark_yil_t": -1.11,
+     "rast_fark": -0.0405,
+     "rast_fark_yil_t": -1.42,
      "on_yil": {
-      "1990s": -0.0887,
-      "2000s": -0.0102,
-      "2010s": -0.0186,
-      "2020s": -0.2339
+      "1990s": -0.0999,
+      "2000s": 0.011,
+      "2010s": -0.0155,
+      "2020s": -0.1414
      },
-     "rast_ort": 0.0593
+     "rast_ort": 0.0372
     },
     "3a_ortalama_alti": {
      "ort": -0.0054,
      "medyan": -0.0096,
      "isabet": 0.46,
      "spy_fark": -0.0224,
-     "rast_fark": -0.056,
-     "rast_fark_yil_t": -0.98,
+     "rast_fark": -0.0146,
+     "rast_fark_yil_t": -0.37,
      "on_yil": {
-      "1990s": -0.0661,
-      "2000s": 0.032,
-      "2010s": -0.0189,
-      "2020s": -0.2407
+      "1990s": -0.0913,
+      "2000s": 0.0472,
+      "2010s": 0.0089,
+      "2020s": -0.1199
      },
-     "rast_ort": 0.0452
+     "rast_ort": 0.0072
     },
     "6a_sure": {
      "ort": 0.0766,
      "medyan": 0.05,
      "isabet": 0.68,
      "spy_fark": 0.0216,
-     "rast_fark": -0.1243,
-     "rast_fark_yil_t": -1.23,
+     "rast_fark": -0.0182,
+     "rast_fark_yil_t": -0.89,
      "on_yil": {
-      "1990s": 0.0694,
-      "2000s": 0.0713,
-      "2010s": -0.0224,
-      "2020s": -0.66
+      "1990s": -0.0171,
+      "2000s": -0.0035,
+      "2010s": 0.0216,
+      "2020s": -0.1225
      },
-     "rast_ort": 0.2037
+     "rast_ort": 0.0949
     },
     "6a_taban_alti": {
      "ort": 0.0705,
      "medyan": 0.0407,
      "isabet": 0.64,
      "spy_fark": 0.0236,
-     "rast_fark": -0.108,
-     "rast_fark_yil_t": -0.89,
+     "rast_fark": 0.0038,
+     "rast_fark_yil_t": -0.01,
      "on_yil": {
-      "1990s": 0.0706,
-      "2000s": 0.069,
-      "2010s": -0.0011,
-      "2020s": -0.6234
+      "1990s": -0.0187,
+      "2000s": 0.0246,
+      "2010s": 0.0361,
+      "2020s": -0.0841
      },
-     "rast_ort": 0.178
+     "rast_ort": 0.0668
     },
     "6a_ortalama_alti": {
      "ort": 0.0549,
      "medyan": 0.0036,
      "isabet": 0.52,
      "spy_fark": 0.0176,
-     "rast_fark": -0.0376,
-     "rast_fark_yil_t": -0.21,
+     "rast_fark": 0.046,
+     "rast_fark_yil_t": 1.23,
      "on_yil": {
-      "1990s": 0.0144,
-      "2000s": 0.1175,
-      "2010s": 0.0068,
-      "2020s": -0.3488
+      "1990s": 0.0202,
+      "2000s": 0.1181,
+      "2010s": 0.0531,
+      "2020s": -0.0597
      },
-     "rast_ort": 0.093
+     "rast_ort": 0.0087
     },
     "12a_sure": {
      "ort": 0.1093,
      "medyan": 0.0931,
      "isabet": 0.66,
      "spy_fark": 0.0131,
-     "rast_fark": -0.1109,
-     "rast_fark_yil_t": -0.75,
+     "rast_fark": -0.2528,
+     "rast_fark_yil_t": -1.51,
      "on_yil": {
-      "1990s": -0.3087,
-      "2000s": 0.1454,
-      "2010s": -0.0228,
-      "2020s": -0.5414
+      "1990s": -0.2366,
+      "2000s": -0.5698,
+      "2010s": -0.0968,
+      "2020s": -0.1432
      },
-     "rast_ort": 0.2214
+     "rast_ort": 0.3585
     },
     "12a_taban_alti": {
      "ort": 0.1026,
      "medyan": 0.0437,
      "isabet": 0.56,
      "spy_fark": 0.0314,
-     "rast_fark": -0.0555,
-     "rast_fark_yil_t": -0.14,
+     "rast_fark": -0.1676,
+     "rast_fark_yil_t": -1.06,
      "on_yil": {
-      "1990s": -0.1215,
-      "2000s": 0.1657,
-      "2010s": 0.0607,
-      "2020s": -0.5493
+      "1990s": -0.1919,
+      "2000s": -0.5098,
+      "2010s": 0.0199,
+      "2020s": -0.0728
      },
-     "rast_ort": 0.1591
+     "rast_ort": 0.2665
     },
     "12a_ortalama_alti": {
      "ort": 0.0343,
      "medyan": -0.0252,
      "isabet": 0.46,
      "spy_fark": -0.0046,
-     "rast_fark": -0.0442,
-     "rast_fark_yil_t": -0.22,
+     "rast_fark": 0.0278,
+     "rast_fark_yil_t": 0.68,
      "on_yil": {
-      "1990s": -0.1175,
-      "2000s": 0.0981,
-      "2010s": -0.0001,
-      "2020s": -0.2881
+      "1990s": -0.0684,
+      "2000s": 0.0594,
+      "2010s": 0.0517,
+      "2020s": -0.0279
      },
-     "rast_ort": 0.0803
+     "rast_ort": 0.007
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": -0.1,
@@ -4385,135 +4385,135 @@
      "medyan": 0.0324,
      "isabet": 0.591,
      "spy_fark": 0.0209,
-     "rast_fark": -0.0032,
-     "rast_fark_yil_t": 0.04,
+     "rast_fark": -0.0016,
+     "rast_fark_yil_t": 0.35,
      "on_yil": {
-      "1990s": 0.0119,
-      "2000s": -0.0065,
-      "2010s": -0.0004,
-      "2020s": -0.0079
+      "1990s": 0.0379,
+      "2000s": -0.0039,
+      "2010s": -0.0023,
+      "2020s": -0.0072
      },
-     "rast_ort": 0.0478
+     "rast_ort": 0.0451
     },
     "3a_taban_alti": {
      "ort": 0.0442,
      "medyan": 0.0319,
      "isabet": 0.589,
      "spy_fark": 0.021,
-     "rast_fark": 0.0058,
-     "rast_fark_yil_t": 1.18,
+     "rast_fark": 0.0084,
+     "rast_fark_yil_t": 1.19,
      "on_yil": {
-      "1990s": 0.0313,
-      "2000s": -0.004,
-      "2010s": 0.0067,
-      "2020s": 0.0054
+      "1990s": 0.0448,
+      "2000s": 0.0008,
+      "2010s": 0.0053,
+      "2020s": 0.0099
      },
-     "rast_ort": 0.0384
+     "rast_ort": 0.0347
     },
     "3a_ortalama_alti": {
      "ort": 0.0421,
      "medyan": 0.0243,
      "isabet": 0.569,
      "spy_fark": 0.0205,
-     "rast_fark": 0.0162,
-     "rast_fark_yil_t": 2.12,
+     "rast_fark": 0.021,
+     "rast_fark_yil_t": 2.68,
      "on_yil": {
-      "1990s": 0.0204,
-      "2000s": 0.0012,
-      "2010s": 0.0196,
-      "2020s": 0.02
+      "1990s": 0.0469,
+      "2000s": 0.0093,
+      "2010s": 0.0226,
+      "2020s": 0.021
      },
-     "rast_ort": 0.026
+     "rast_ort": 0.0201
     },
     "6a_sure": {
      "ort": 0.0977,
      "medyan": 0.0571,
      "isabet": 0.607,
      "spy_fark": 0.0502,
-     "rast_fark": 0.0024,
-     "rast_fark_yil_t": 1.1,
+     "rast_fark": 0.0036,
+     "rast_fark_yil_t": 0.77,
      "on_yil": {
-      "1990s": 0.0331,
-      "2000s": 0.0214,
-      "2010s": -0.0005,
-      "2020s": -0.0116
+      "1990s": 0.0163,
+      "2000s": 0.011,
+      "2010s": 0.0002,
+      "2020s": 0.0011
      },
-     "rast_ort": 0.0962
+     "rast_ort": 0.0917
     },
     "6a_taban_alti": {
      "ort": 0.09,
      "medyan": 0.0479,
      "isabet": 0.588,
      "spy_fark": 0.0487,
-     "rast_fark": 0.0192,
-     "rast_fark_yil_t": 2.35,
+     "rast_fark": 0.0235,
+     "rast_fark_yil_t": 1.94,
      "on_yil": {
-      "1990s": 0.0567,
-      "2000s": 0.0253,
-      "2010s": 0.0175,
-      "2020s": 0.01
+      "1990s": 0.0224,
+      "2000s": 0.0209,
+      "2010s": 0.0216,
+      "2020s": 0.0279
      },
-     "rast_ort": 0.0718
+     "rast_ort": 0.0641
     },
     "6a_ortalama_alti": {
      "ort": 0.0728,
      "medyan": -0.0206,
      "isabet": 0.47,
      "spy_fark": 0.0396,
-     "rast_fark": 0.0317,
-     "rast_fark_yil_t": 3.03,
+     "rast_fark": 0.0349,
+     "rast_fark_yil_t": 2.68,
      "on_yil": {
-      "1990s": 0.0589,
-      "2000s": 0.0229,
-      "2010s": 0.0279,
-      "2020s": 0.0366
+      "1990s": 0.0322,
+      "2000s": 0.0251,
+      "2010s": 0.036,
+      "2020s": 0.0401
      },
-     "rast_ort": 0.0416
+     "rast_ort": 0.0349
     },
     "12a_sure": {
      "ort": 0.2172,
      "medyan": 0.1059,
      "isabet": 0.652,
      "spy_fark": 0.1087,
-     "rast_fark": -0.0213,
-     "rast_fark_yil_t": 0.16,
+     "rast_fark": -0.0245,
+     "rast_fark_yil_t": -0.5,
      "on_yil": {
-      "1990s": -0.0409,
-      "2000s": 0.0443,
-      "2010s": -0.0157,
-      "2020s": -0.0651
+      "1990s": -0.0883,
+      "2000s": -0.0032,
+      "2010s": -0.0278,
+      "2020s": -0.0205
      },
-     "rast_ort": 0.2386
+     "rast_ort": 0.2405
     },
     "12a_taban_alti": {
      "ort": 0.1888,
      "medyan": 0.0763,
      "isabet": 0.585,
      "spy_fark": 0.1041,
-     "rast_fark": 0.0288,
-     "rast_fark_yil_t": 2.44,
+     "rast_fark": 0.04,
+     "rast_fark_yil_t": 1.56,
      "on_yil": {
-      "1990s": 0.0729,
-      "2000s": 0.054,
-      "2010s": 0.0164,
-      "2020s": 0.0209
+      "1990s": -0.018,
+      "2000s": 0.013,
+      "2010s": 0.0534,
+      "2020s": 0.0505
      },
-     "rast_ort": 0.1605
+     "rast_ort": 0.1477
     },
     "12a_ortalama_alti": {
      "ort": 0.119,
      "medyan": -0.0376,
      "isabet": 0.433,
      "spy_fark": 0.0708,
-     "rast_fark": 0.0636,
-     "rast_fark_yil_t": 3.47,
+     "rast_fark": 0.0609,
+     "rast_fark_yil_t": 2.9,
      "on_yil": {
-      "1990s": 0.0737,
-      "2000s": 0.0478,
-      "2010s": 0.0694,
-      "2020s": 0.0634
+      "1990s": 0.03,
+      "2000s": 0.0425,
+      "2010s": 0.0751,
+      "2020s": 0.0596
      },
-     "rast_ort": 0.0558
+     "rast_ort": 0.0567
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 12.2,
@@ -4555,135 +4555,135 @@
      "medyan": 0.027,
      "isabet": 0.577,
      "spy_fark": 0.0269,
-     "rast_fark": 0.0149,
-     "rast_fark_yil_t": 0.64,
+     "rast_fark": 0.0013,
+     "rast_fark_yil_t": 1.14,
      "on_yil": {
-      "1990s": 0.0261,
-      "2000s": 0.0365,
-      "2010s": 0.0298,
-      "2020s": -0.0132
+      "1990s": 0.1311,
+      "2000s": 0.0042,
+      "2010s": 0.0165,
+      "2020s": -0.0296
      },
-     "rast_ort": 0.0358
+     "rast_ort": 0.0461
     },
     "3a_taban_alti": {
      "ort": 0.0474,
      "medyan": 0.027,
      "isabet": 0.577,
      "spy_fark": 0.0272,
-     "rast_fark": 0.024,
-     "rast_fark_yil_t": 0.88,
+     "rast_fark": 0.015,
+     "rast_fark_yil_t": 1.71,
      "on_yil": {
-      "1990s": 0.0245,
-      "2000s": 0.0363,
-      "2010s": 0.0344,
-      "2020s": 0.007
+      "1990s": 0.1149,
+      "2000s": 0.0243,
+      "2010s": 0.0301,
+      "2020s": -0.0163
      },
-     "rast_ort": 0.0277
+     "rast_ort": 0.0331
     },
     "3a_ortalama_alti": {
      "ort": 0.0454,
      "medyan": 0.0266,
      "isabet": 0.568,
      "spy_fark": 0.0261,
-     "rast_fark": 0.0333,
-     "rast_fark_yil_t": 2.61,
+     "rast_fark": 0.0294,
+     "rast_fark_yil_t": 2.79,
      "on_yil": {
-      "1990s": 0.0532,
-      "2000s": 0.0285,
-      "2010s": 0.0453,
-      "2020s": 0.0223
+      "1990s": 0.099,
+      "2000s": 0.0238,
+      "2010s": 0.0492,
+      "2020s": 0.0061
      },
-     "rast_ort": 0.0169
+     "rast_ort": 0.0171
     },
     "6a_sure": {
      "ort": 0.1062,
      "medyan": 0.056,
      "isabet": 0.603,
      "spy_fark": 0.0603,
-     "rast_fark": 0.0205,
-     "rast_fark_yil_t": 0.91,
+     "rast_fark": -0.0029,
+     "rast_fark_yil_t": 0.28,
      "on_yil": {
-      "1990s": 0.1396,
-      "2000s": 0.0353,
-      "2010s": 0.0091,
-      "2020s": 0.009
+      "1990s": 0.1752,
+      "2000s": 0.0256,
+      "2010s": -0.0059,
+      "2020s": -0.037
      },
-     "rast_ort": 0.091
+     "rast_ort": 0.1095
     },
     "6a_taban_alti": {
      "ort": 0.0993,
      "medyan": 0.0491,
      "isabet": 0.589,
      "spy_fark": 0.0577,
-     "rast_fark": 0.0421,
-     "rast_fark_yil_t": 1.2,
+     "rast_fark": 0.0255,
+     "rast_fark_yil_t": 1.05,
      "on_yil": {
-      "1990s": 0.1817,
-      "2000s": 0.048,
-      "2010s": 0.0211,
-      "2020s": 0.0425
+      "1990s": 0.1917,
+      "2000s": 0.0561,
+      "2010s": 0.0207,
+      "2020s": -0.007
      },
-     "rast_ort": 0.0618
+     "rast_ort": 0.0737
     },
     "6a_ortalama_alti": {
      "ort": 0.0856,
      "medyan": 0.0141,
      "isabet": 0.515,
      "spy_fark": 0.0524,
-     "rast_fark": 0.0549,
-     "rast_fark_yil_t": 2.17,
+     "rast_fark": 0.0524,
+     "rast_fark_yil_t": 2.37,
      "on_yil": {
-      "1990s": 0.1843,
-      "2000s": 0.0389,
-      "2010s": 0.0477,
-      "2020s": 0.056
+      "1990s": 0.2454,
+      "2000s": 0.0536,
+      "2010s": 0.0521,
+      "2020s": 0.0304
      },
-     "rast_ort": 0.0365
+     "rast_ort": 0.0345
     },
     "12a_sure": {
      "ort": 0.2763,
      "medyan": 0.1433,
      "isabet": 0.667,
      "spy_fark": 0.167,
-     "rast_fark": 0.0576,
-     "rast_fark_yil_t": 1.38,
+     "rast_fark": 0.0277,
+     "rast_fark_yil_t": 0.41,
      "on_yil": {
-      "1990s": 0.6691,
-      "2000s": 0.0538,
-      "2010s": -0.0174,
-      "2020s": 0.0603
+      "1990s": 0.3454,
+      "2000s": 0.0448,
+      "2010s": -0.0117,
+      "2020s": 0.0199
      },
-     "rast_ort": 0.2283
+     "rast_ort": 0.2449
     },
     "12a_taban_alti": {
      "ort": 0.2515,
      "medyan": 0.1253,
      "isabet": 0.631,
      "spy_fark": 0.1599,
-     "rast_fark": 0.114,
-     "rast_fark_yil_t": 1.85,
+     "rast_fark": 0.0803,
+     "rast_fark_yil_t": 1.14,
      "on_yil": {
-      "1990s": 0.7583,
-      "2000s": 0.0741,
-      "2010s": 0.0328,
-      "2020s": 0.1395
+      "1990s": 0.3863,
+      "2000s": 0.067,
+      "2010s": 0.0655,
+      "2020s": 0.0687
      },
-     "rast_ort": 0.1469
+     "rast_ort": 0.1674
     },
     "12a_ortalama_alti": {
      "ort": 0.1766,
      "medyan": -0.0189,
      "isabet": 0.481,
      "spy_fark": 0.1203,
-     "rast_fark": 0.1252,
-     "rast_fark_yil_t": 2.49,
+     "rast_fark": 0.1212,
+     "rast_fark_yil_t": 2.25,
      "on_yil": {
-      "1990s": 0.7017,
-      "2000s": 0.0558,
-      "2010s": 0.0797,
-      "2020s": 0.1418
+      "1990s": 0.8317,
+      "2000s": 0.0797,
+      "2010s": 0.0714,
+      "2020s": 0.1155
      },
-     "rast_ort": 0.0594
+     "rast_ort": 0.0586
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 7.2,
@@ -4723,135 +4723,135 @@
      "medyan": 0.0114,
      "isabet": 0.561,
      "spy_fark": -0.0216,
-     "rast_fark": -0.0416,
-     "rast_fark_yil_t": -2.18,
+     "rast_fark": -0.0353,
+     "rast_fark_yil_t": -1.54,
      "on_yil": {
-      "1990s": 0.0994,
-      "2000s": -0.0641,
-      "2010s": -0.0134,
-      "2020s": -0.0917
+      "1990s": 0.1783,
+      "2000s": -0.0642,
+      "2010s": -0.0264,
+      "2020s": -0.0551
      },
-     "rast_ort": 0.0531
+     "rast_ort": 0.0483
     },
     "3a_taban_alti": {
      "ort": 0.0093,
      "medyan": 0.011,
      "isabet": 0.551,
      "spy_fark": -0.0227,
-     "rast_fark": -0.0291,
-     "rast_fark_yil_t": -1.08,
+     "rast_fark": -0.0189,
+     "rast_fark_yil_t": -0.73,
      "on_yil": {
-      "1990s": 0.1798,
-      "2000s": -0.0436,
-      "2010s": -0.0042,
-      "2020s": -0.0885
+      "1990s": 0.1973,
+      "2000s": -0.064,
+      "2010s": -0.0057,
+      "2020s": -0.0364
      },
-     "rast_ort": 0.0381
+     "rast_ort": 0.0294
     },
     "3a_ortalama_alti": {
      "ort": 0.006,
      "medyan": 0.0098,
      "isabet": 0.541,
      "spy_fark": -0.024,
-     "rast_fark": -0.0183,
-     "rast_fark_yil_t": -1.07,
+     "rast_fark": -0.0104,
+     "rast_fark_yil_t": -0.24,
      "on_yil": {
-      "1990s": 0.12,
-      "2000s": -0.0238,
-      "2010s": -0.0001,
-      "2020s": -0.0627
+      "1990s": 0.2856,
+      "2000s": -0.0448,
+      "2010s": -0.004,
+      "2020s": -0.0311
      },
-     "rast_ort": 0.0238
+     "rast_ort": 0.0173
     },
     "6a_sure": {
      "ort": 0.0297,
      "medyan": 0.0356,
      "isabet": 0.551,
      "spy_fark": -0.0403,
-     "rast_fark": -0.0773,
-     "rast_fark_yil_t": -2.49,
+     "rast_fark": -0.0883,
+     "rast_fark_yil_t": -2.82,
      "on_yil": {
-      "1990s": 0.1245,
-      "2000s": -0.0897,
-      "2010s": -0.0376,
-      "2020s": -0.1605
+      "1990s": 0.0624,
+      "2000s": -0.0899,
+      "2010s": -0.0786,
+      "2020s": -0.1186
      },
-     "rast_ort": 0.1068
+     "rast_ort": 0.1171
     },
     "6a_taban_alti": {
      "ort": 0.0223,
      "medyan": 0.0282,
      "isabet": 0.541,
      "spy_fark": -0.0401,
-     "rast_fark": -0.059,
-     "rast_fark_yil_t": -1.54,
+     "rast_fark": -0.0549,
+     "rast_fark_yil_t": -1.65,
      "on_yil": {
-      "1990s": 0.2147,
-      "2000s": -0.077,
-      "2010s": -0.0209,
-      "2020s": -0.1462
+      "1990s": 0.0936,
+      "2000s": -0.0898,
+      "2010s": -0.0353,
+      "2020s": -0.0814
      },
-     "rast_ort": 0.0811
+     "rast_ort": 0.0761
     },
     "6a_ortalama_alti": {
      "ort": 0.0124,
      "medyan": -0.0516,
      "isabet": 0.459,
      "spy_fark": -0.037,
-     "rast_fark": -0.0355,
-     "rast_fark_yil_t": -1.4,
+     "rast_fark": -0.0174,
+     "rast_fark_yil_t": -0.5,
      "on_yil": {
-      "1990s": 0.0781,
-      "2000s": -0.0518,
-      "2010s": -0.004,
-      "2020s": -0.0912
+      "1990s": 0.3124,
+      "2000s": -0.0734,
+      "2010s": -0.012,
+      "2020s": -0.0274
      },
-     "rast_ort": 0.0475
+     "rast_ort": 0.0308
     },
     "12a_sure": {
      "ort": 0.1349,
      "medyan": 0.0882,
      "isabet": 0.694,
      "spy_fark": -0.013,
-     "rast_fark": -0.0837,
-     "rast_fark_yil_t": -1.16,
+     "rast_fark": -0.1152,
+     "rast_fark_yil_t": -1.87,
      "on_yil": {
-      "1990s": 0.2244,
-      "2000s": -0.0156,
-      "2010s": -0.0611,
-      "2020s": -0.2044
+      "1990s": -0.7799,
+      "2000s": -0.0313,
+      "2010s": -0.111,
+      "2020s": -0.1026
      },
-     "rast_ort": 0.2193
+     "rast_ort": 0.246
     },
     "12a_taban_alti": {
      "ort": 0.1096,
      "medyan": 0.0822,
      "isabet": 0.633,
      "spy_fark": -0.0173,
-     "rast_fark": -0.021,
-     "rast_fark_yil_t": 0.4,
+     "rast_fark": -0.0575,
+     "rast_fark_yil_t": -0.92,
      "on_yil": {
-      "1990s": 0.4064,
-      "2000s": -0.0525,
-      "2010s": 0.0278,
-      "2020s": -0.1376
+      "1990s": -0.5648,
+      "2000s": -0.0586,
+      "2010s": -0.0258,
+      "2020s": -0.0558
      },
-     "rast_ort": 0.1311
+     "rast_ort": 0.1624
     },
     "12a_ortalama_alti": {
      "ort": 0.0394,
      "medyan": -0.0549,
      "isabet": 0.388,
      "spy_fark": -0.0293,
-     "rast_fark": -0.0313,
-     "rast_fark_yil_t": -0.83,
+     "rast_fark": -0.0173,
+     "rast_fark_yil_t": -0.21,
      "on_yil": {
-      "1990s": 0.338,
-      "2000s": -0.0508,
-      "2010s": -0.0357,
-      "2020s": -0.0632
+      "1990s": 0.4752,
+      "2000s": -0.0935,
+      "2010s": -0.0465,
+      "2020s": 0.0237
      },
-     "rast_ort": 0.0709
+     "rast_ort": 0.0529
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 0.2,
@@ -4891,135 +4891,135 @@
      "medyan": 0.0249,
      "isabet": 0.574,
      "spy_fark": 0.0197,
-     "rast_fark": 0.0064,
-     "rast_fark_yil_t": 1.0,
+     "rast_fark": -0.0041,
+     "rast_fark_yil_t": 0.96,
      "on_yil": {
-      "1990s": 0.0366,
-      "2000s": 0.0234,
-      "2010s": 0.0216,
-      "2020s": -0.0229
+      "1990s": 0.1365,
+      "2000s": -0.004,
+      "2010s": 0.0083,
+      "2020s": -0.0327
      },
-     "rast_ort": 0.0384
+     "rast_ort": 0.0464
     },
     "3a_taban_alti": {
      "ort": 0.0418,
      "medyan": 0.0248,
      "isabet": 0.573,
      "spy_fark": 0.0198,
-     "rast_fark": 0.016,
-     "rast_fark_yil_t": 1.72,
+     "rast_fark": 0.01,
+     "rast_fark_yil_t": 1.58,
      "on_yil": {
-      "1990s": 0.0467,
-      "2000s": 0.0258,
-      "2010s": 0.0271,
-      "2020s": -0.0047
+      "1990s": 0.1244,
+      "2000s": 0.0138,
+      "2010s": 0.0233,
+      "2020s": -0.0188
      },
-     "rast_ort": 0.0292
+     "rast_ort": 0.0326
     },
     "3a_ortalama_alti": {
      "ort": 0.0396,
      "medyan": 0.0241,
      "isabet": 0.564,
      "spy_fark": 0.0187,
-     "rast_fark": 0.0255,
-     "rast_fark_yil_t": 2.09,
+     "rast_fark": 0.0235,
+     "rast_fark_yil_t": 2.33,
      "on_yil": {
-      "1990s": 0.0627,
-      "2000s": 0.0217,
-      "2010s": 0.0367,
-      "2020s": 0.0118
+      "1990s": 0.1205,
+      "2000s": 0.0156,
+      "2010s": 0.039,
+      "2020s": 0.0015
      },
-     "rast_ort": 0.0179
+     "rast_ort": 0.0171
     },
     "6a_sure": {
      "ort": 0.0949,
      "medyan": 0.0537,
      "isabet": 0.595,
      "spy_fark": 0.0455,
-     "rast_fark": 0.0058,
-     "rast_fark_yil_t": 0.89,
+     "rast_fark": -0.0155,
+     "rast_fark_yil_t": 0.1,
      "on_yil": {
-      "1990s": 0.1375,
-      "2000s": 0.019,
-      "2010s": 0.0003,
-      "2020s": -0.0118
+      "1990s": 0.1622,
+      "2000s": 0.0119,
+      "2010s": -0.0198,
+      "2020s": -0.0471
      },
-     "rast_ort": 0.0933
+     "rast_ort": 0.1106
     },
     "6a_taban_alti": {
      "ort": 0.0879,
      "medyan": 0.0486,
      "isabet": 0.582,
      "spy_fark": 0.0433,
-     "rast_fark": 0.0269,
-     "rast_fark_yil_t": 1.32,
+     "rast_fark": 0.0136,
+     "rast_fark_yil_t": 1.01,
      "on_yil": {
-      "1990s": 0.1864,
-      "2000s": 0.0317,
-      "2010s": 0.0132,
-      "2020s": 0.0193
+      "1990s": 0.1804,
+      "2000s": 0.0388,
+      "2010s": 0.01,
+      "2020s": -0.0162
      },
-     "rast_ort": 0.0647
+     "rast_ort": 0.0741
     },
     "6a_ortalama_alti": {
      "ort": 0.0748,
      "medyan": 0.0081,
      "isabet": 0.507,
      "spy_fark": 0.0393,
-     "rast_fark": 0.0413,
-     "rast_fark_yil_t": 1.84,
+     "rast_fark": 0.0421,
+     "rast_fark_yil_t": 2.3,
      "on_yil": {
-      "1990s": 0.1691,
-      "2000s": 0.027,
-      "2010s": 0.0379,
-      "2020s": 0.0379
+      "1990s": 0.2531,
+      "2000s": 0.0385,
+      "2010s": 0.0399,
+      "2020s": 0.0233
      },
-     "rast_ort": 0.0382
+     "rast_ort": 0.034
     },
     "12a_sure": {
      "ort": 0.2554,
      "medyan": 0.1304,
      "isabet": 0.671,
      "spy_fark": 0.1404,
-     "rast_fark": 0.0364,
-     "rast_fark_yil_t": 1.31,
+     "rast_fark": 0.0067,
+     "rast_fark_yil_t": 0.05,
      "on_yil": {
-      "1990s": 0.6056,
-      "2000s": 0.0448,
-      "2010s": -0.0256,
-      "2020s": 0.0277
+      "1990s": 0.2156,
+      "2000s": 0.0358,
+      "2010s": -0.0306,
+      "2020s": 0.0049
      },
-     "rast_ort": 0.2269
+     "rast_ort": 0.245
     },
     "12a_taban_alti": {
      "ort": 0.2306,
      "medyan": 0.1104,
      "isabet": 0.632,
      "spy_fark": 0.1338,
-     "rast_fark": 0.0937,
-     "rast_fark_yil_t": 1.89,
+     "rast_fark": 0.06,
+     "rast_fark_yil_t": 0.89,
      "on_yil": {
-      "1990s": 0.708,
-      "2000s": 0.0576,
-      "2010s": 0.0319,
-      "2020s": 0.1055
+      "1990s": 0.2766,
+      "2000s": 0.0521,
+      "2010s": 0.0481,
+      "2020s": 0.0534
      },
-     "rast_ort": 0.1445
+     "rast_ort": 0.1666
     },
     "12a_ortalama_alti": {
      "ort": 0.1564,
      "medyan": -0.0287,
      "isabet": 0.468,
      "spy_fark": 0.0982,
-     "rast_fark": 0.1016,
-     "rast_fark_yil_t": 2.37,
+     "rast_fark": 0.1008,
+     "rast_fark_yil_t": 2.13,
      "on_yil": {
-      "1990s": 0.6498,
-      "2000s": 0.0419,
-      "2010s": 0.0579,
-      "2020s": 0.1166
+      "1990s": 0.7906,
+      "2000s": 0.0591,
+      "2010s": 0.0488,
+      "2020s": 0.1042
      },
-     "rast_ort": 0.0611
+     "rast_ort": 0.0578
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 7.8,
@@ -5061,135 +5061,135 @@
      "medyan": 0.042,
      "isabet": 0.605,
      "spy_fark": 0.019,
-     "rast_fark": -0.0052,
-     "rast_fark_yil_t": 0.99,
+     "rast_fark": -0.0046,
+     "rast_fark_yil_t": -0.35,
      "on_yil": {
-      "1990s": 0.0788,
-      "2000s": 0.0014,
-      "2010s": -0.0096,
-      "2020s": -0.0164
+      "1990s": -0.0012,
+      "2000s": -0.0061,
+      "2010s": -0.0009,
+      "2020s": -0.0081
      },
-     "rast_ort": 0.0471
+     "rast_ort": 0.0513
     },
     "3a_taban_alti": {
      "ort": 0.0425,
      "medyan": 0.0403,
      "isabet": 0.602,
      "spy_fark": 0.0186,
-     "rast_fark": 0.0041,
-     "rast_fark_yil_t": 1.17,
+     "rast_fark": 0.0017,
+     "rast_fark_yil_t": -0.04,
      "on_yil": {
-      "1990s": 0.0751,
-      "2000s": -0.0057,
-      "2010s": 0.0043,
-      "2020s": -0.0013
+      "1990s": 0.0059,
+      "2000s": -0.0066,
+      "2010s": 0.0098,
+      "2020s": -0.0028
      },
-     "rast_ort": 0.036
+     "rast_ort": 0.0429
     },
     "3a_ortalama_alti": {
      "ort": 0.0427,
      "medyan": 0.0398,
      "isabet": 0.595,
      "spy_fark": 0.0185,
-     "rast_fark": 0.0106,
-     "rast_fark_yil_t": 1.53,
+     "rast_fark": 0.0202,
+     "rast_fark_yil_t": 1.73,
      "on_yil": {
-      "1990s": 0.0577,
-      "2000s": -0.0034,
-      "2010s": 0.0224,
-      "2020s": -0.0014
+      "1990s": 0.0947,
+      "2000s": 0.0097,
+      "2010s": 0.0222,
+      "2020s": 0.0124
      },
-     "rast_ort": 0.0297
+     "rast_ort": 0.0242
     },
     "6a_sure": {
      "ort": 0.1023,
      "medyan": 0.0588,
      "isabet": 0.602,
      "spy_fark": 0.0494,
-     "rast_fark": 0.0055,
-     "rast_fark_yil_t": 1.5,
+     "rast_fark": -0.0042,
+     "rast_fark_yil_t": 0.57,
      "on_yil": {
-      "1990s": 0.1089,
-      "2000s": 0.031,
-      "2010s": -0.0004,
-      "2020s": -0.0172
+      "1990s": 0.0772,
+      "2000s": 0.0421,
+      "2010s": -0.0146,
+      "2020s": -0.0307
      },
-     "rast_ort": 0.0899
+     "rast_ort": 0.1101
     },
     "6a_taban_alti": {
      "ort": 0.0931,
      "medyan": 0.0479,
      "isabet": 0.588,
      "spy_fark": 0.0464,
-     "rast_fark": 0.0211,
-     "rast_fark_yil_t": 1.86,
+     "rast_fark": 0.0135,
+     "rast_fark_yil_t": 1.09,
      "on_yil": {
-      "1990s": 0.1268,
-      "2000s": 0.0404,
-      "2010s": 0.012,
-      "2020s": 0.0049
+      "1990s": 0.1195,
+      "2000s": 0.033,
+      "2010s": 0.009,
+      "2020s": -0.0085
      },
-     "rast_ort": 0.0649
+     "rast_ort": 0.0829
     },
     "6a_ortalama_alti": {
      "ort": 0.0748,
      "medyan": -0.002,
      "isabet": 0.496,
      "spy_fark": 0.0365,
-     "rast_fark": 0.0223,
-     "rast_fark_yil_t": 1.76,
+     "rast_fark": 0.0341,
+     "rast_fark_yil_t": 1.54,
      "on_yil": {
-      "1990s": 0.0758,
-      "2000s": 0.0392,
-      "2010s": 0.0215,
-      "2020s": 0.0063
+      "1990s": 0.1748,
+      "2000s": 0.0464,
+      "2010s": 0.0142,
+      "2020s": 0.0265
      },
-     "rast_ort": 0.0451
+     "rast_ort": 0.0435
     },
     "12a_sure": {
      "ort": 0.2563,
      "medyan": 0.1285,
      "isabet": 0.648,
      "spy_fark": 0.1368,
-     "rast_fark": 0.0143,
-     "rast_fark_yil_t": 1.79,
+     "rast_fark": -0.0067,
+     "rast_fark_yil_t": 0.8,
      "on_yil": {
-      "1990s": 0.2982,
-      "2000s": 0.0871,
-      "2010s": -0.007,
-      "2020s": -0.0436
+      "1990s": 0.1219,
+      "2000s": 0.0458,
+      "2010s": -0.0344,
+      "2020s": -0.0257
      },
-     "rast_ort": 0.2223
+     "rast_ort": 0.2661
     },
     "12a_taban_alti": {
      "ort": 0.23,
      "medyan": 0.1137,
      "isabet": 0.611,
      "spy_fark": 0.1312,
-     "rast_fark": 0.0535,
-     "rast_fark_yil_t": 2.46,
+     "rast_fark": 0.0492,
+     "rast_fark_yil_t": 1.92,
      "on_yil": {
-      "1990s": 0.3543,
-      "2000s": 0.115,
-      "2010s": 0.037,
-      "2020s": -0.006
+      "1990s": 0.2431,
+      "2000s": 0.0516,
+      "2010s": 0.0121,
+      "2020s": 0.0567
      },
-     "rast_ort": 0.1563
+     "rast_ort": 0.1847
     },
     "12a_ortalama_alti": {
      "ort": 0.1493,
      "medyan": -0.0198,
      "isabet": 0.461,
      "spy_fark": 0.0898,
-     "rast_fark": 0.0382,
-     "rast_fark_yil_t": 2.64,
+     "rast_fark": 0.087,
+     "rast_fark_yil_t": 2.03,
      "on_yil": {
-      "1990s": 0.2013,
-      "2000s": 0.1011,
-      "2010s": 0.0281,
-      "2020s": -0.0086
+      "1990s": 0.5725,
+      "2000s": 0.1116,
+      "2010s": 0.0148,
+      "2020s": 0.0745
      },
-     "rast_ort": 0.0889
+     "rast_ort": 0.0651
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 6.8,
@@ -5229,135 +5229,135 @@
      "medyan": 0.0327,
      "isabet": 0.651,
      "spy_fark": 0.02,
-     "rast_fark": -0.0221,
+     "rast_fark": -0.0429,
      "rast_fark_yil_t": 0.74,
      "on_yil": {
-      "1990s": 0.2923,
-      "2000s": -0.126,
-      "2010s": 0.0143,
-      "2020s": -0.0683
+      "1990s": 0.3318,
+      "2000s": -0.0632,
+      "2010s": -0.0298,
+      "2020s": -0.1038
      },
-     "rast_ort": 0.0834
+     "rast_ort": 0.0955
     },
     "3a_taban_alti": {
      "ort": 0.0584,
      "medyan": 0.0327,
      "isabet": 0.651,
      "spy_fark": 0.0201,
-     "rast_fark": -0.0104,
-     "rast_fark_yil_t": 0.9,
+     "rast_fark": -0.0242,
+     "rast_fark_yil_t": 1.05,
      "on_yil": {
-      "1990s": 0.2876,
-      "2000s": -0.1279,
-      "2010s": 0.0249,
-      "2020s": -0.0467
+      "1990s": 0.3493,
+      "2000s": -0.0291,
+      "2010s": -0.0281,
+      "2020s": -0.0689
      },
-     "rast_ort": 0.0713
+     "rast_ort": 0.0767
     },
     "3a_ortalama_alti": {
      "ort": 0.0616,
      "medyan": 0.0327,
      "isabet": 0.651,
      "spy_fark": 0.0218,
-     "rast_fark": 0.0141,
-     "rast_fark_yil_t": 1.49,
+     "rast_fark": 0.0092,
+     "rast_fark_yil_t": 1.18,
      "on_yil": {
-      "1990s": 0.2698,
-      "2000s": -0.0486,
-      "2010s": 0.0448,
-      "2020s": -0.0344
+      "1990s": 0.4387,
+      "2000s": -0.0164,
+      "2010s": 0.0006,
+      "2020s": -0.0282
      },
-     "rast_ort": 0.0501
+     "rast_ort": 0.0466
     },
     "6a_sure": {
      "ort": 0.0921,
      "medyan": 0.0746,
      "isabet": 0.679,
      "spy_fark": 0.0226,
-     "rast_fark": -0.063,
-     "rast_fark_yil_t": 0.3,
+     "rast_fark": -0.0675,
+     "rast_fark_yil_t": 0.9,
      "on_yil": {
-      "1990s": 0.4212,
-      "2000s": -0.2461,
-      "2010s": -0.0506,
-      "2020s": -0.0654
+      "1990s": 0.4384,
+      "2000s": -0.0791,
+      "2010s": -0.0816,
+      "2020s": -0.1141
      },
-     "rast_ort": 0.1568
+     "rast_ort": 0.1576
     },
     "6a_taban_alti": {
      "ort": 0.0852,
      "medyan": 0.0746,
      "isabet": 0.651,
      "spy_fark": 0.0229,
-     "rast_fark": -0.0311,
-     "rast_fark_yil_t": 0.55,
+     "rast_fark": -0.0394,
+     "rast_fark_yil_t": 0.99,
      "on_yil": {
-      "1990s": 0.3493,
-      "2000s": -0.1878,
-      "2010s": -0.0245,
-      "2020s": -0.0232
+      "1990s": 0.358,
+      "2000s": -0.0262,
+      "2010s": -0.0743,
+      "2020s": -0.0536
      },
-     "rast_ort": 0.1192
+     "rast_ort": 0.1225
     },
     "6a_ortalama_alti": {
      "ort": 0.0813,
      "medyan": 0.047,
      "isabet": 0.566,
      "spy_fark": 0.026,
-     "rast_fark": 0.0158,
-     "rast_fark_yil_t": 1.25,
+     "rast_fark": 0.0099,
+     "rast_fark_yil_t": 1.26,
      "on_yil": {
-      "1990s": 0.3567,
-      "2000s": -0.1037,
-      "2010s": 0.0394,
-      "2020s": -0.0099
+      "1990s": 0.4493,
+      "2000s": -0.02,
+      "2010s": -0.0097,
+      "2020s": -0.0126
      },
-     "rast_ort": 0.0683
+     "rast_ort": 0.0692
     },
     "12a_sure": {
      "ort": 0.1995,
      "medyan": 0.1131,
      "isabet": 0.698,
      "spy_fark": 0.0564,
-     "rast_fark": -0.0386,
-     "rast_fark_yil_t": 0.05,
+     "rast_fark": -0.2352,
+     "rast_fark_yil_t": -0.92,
      "on_yil": {
-      "1990s": 0.452,
-      "2000s": -0.3168,
-      "2010s": -0.0566,
-      "2020s": 0.0407
+      "1990s": -0.1017,
+      "2000s": -0.0486,
+      "2010s": -0.4124,
+      "2020s": -0.0953
      },
-     "rast_ort": 0.2413
+     "rast_ort": 0.4396
     },
     "12a_taban_alti": {
      "ort": 0.1701,
      "medyan": 0.1052,
      "isabet": 0.623,
      "spy_fark": 0.0466,
-     "rast_fark": 0.0103,
-     "rast_fark_yil_t": 0.41,
+     "rast_fark": -0.1997,
+     "rast_fark_yil_t": -0.73,
      "on_yil": {
-      "1990s": 0.4059,
-      "2000s": -0.2568,
-      "2010s": 0.0132,
-      "2020s": 0.0701
+      "1990s": 0.0583,
+      "2000s": -0.0973,
+      "2010s": -0.3502,
+      "2020s": -0.0774
      },
-     "rast_ort": 0.1634
+     "rast_ort": 0.3756
     },
     "12a_ortalama_alti": {
      "ort": 0.1302,
      "medyan": -0.0017,
      "isabet": 0.491,
      "spy_fark": 0.0415,
-     "rast_fark": 0.0597,
-     "rast_fark_yil_t": 1.33,
+     "rast_fark": 0.0056,
+     "rast_fark_yil_t": 0.85,
      "on_yil": {
-      "1990s": 0.3517,
-      "2000s": -0.0861,
-      "2010s": 0.0664,
-      "2020s": 0.0749
+      "1990s": 0.369,
+      "2000s": -0.0754,
+      "2010s": -0.0126,
+      "2020s": 0.0131
      },
-     "rast_ort": 0.0738
+     "rast_ort": 0.1249
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 1.9,
@@ -5397,135 +5397,135 @@
      "medyan": 0.0398,
      "isabet": 0.612,
      "spy_fark": 0.0191,
-     "rast_fark": -0.0078,
-     "rast_fark_yil_t": 0.83,
+     "rast_fark": -0.0105,
+     "rast_fark_yil_t": -0.3,
      "on_yil": {
-      "1990s": 0.1084,
-      "2000s": -0.0148,
-      "2010s": -0.0053,
-      "2020s": -0.024
+      "1990s": 0.0438,
+      "2000s": -0.0129,
+      "2010s": -0.0061,
+      "2020s": -0.0222
      },
-     "rast_ort": 0.0528
+     "rast_ort": 0.0581
     },
     "3a_taban_alti": {
      "ort": 0.0449,
      "medyan": 0.0382,
      "isabet": 0.61,
      "spy_fark": 0.0188,
-     "rast_fark": 0.0019,
-     "rast_fark_yil_t": 1.08,
+     "rast_fark": -0.0023,
+     "rast_fark_yil_t": 0.23,
      "on_yil": {
-      "1990s": 0.1046,
-      "2000s": -0.0213,
-      "2010s": 0.008,
-      "2020s": -0.008
+      "1990s": 0.0523,
+      "2000s": -0.0092,
+      "2010s": 0.0029,
+      "2020s": -0.0125
      },
-     "rast_ort": 0.0415
+     "rast_ort": 0.0481
     },
     "3a_ortalama_alti": {
      "ort": 0.0457,
      "medyan": 0.0368,
      "isabet": 0.604,
      "spy_fark": 0.019,
-     "rast_fark": 0.0112,
-     "rast_fark_yil_t": 1.64,
+     "rast_fark": 0.0185,
+     "rast_fark_yil_t": 1.38,
      "on_yil": {
-      "1990s": 0.0872,
-      "2000s": -0.0091,
-      "2010s": 0.0264,
-      "2020s": -0.0062
+      "1990s": 0.1411,
+      "2000s": 0.0066,
+      "2010s": 0.0183,
+      "2020s": 0.0065
      },
-     "rast_ort": 0.0329
+     "rast_ort": 0.0277
     },
     "6a_sure": {
      "ort": 0.1007,
      "medyan": 0.0595,
      "isabet": 0.614,
      "spy_fark": 0.0452,
-     "rast_fark": -0.0052,
-     "rast_fark_yil_t": 1.02,
+     "rast_fark": -0.014,
+     "rast_fark_yil_t": 0.52,
      "on_yil": {
-      "1990s": 0.1523,
-      "2000s": -0.0042,
-      "2010s": -0.0094,
-      "2020s": -0.0243
+      "1990s": 0.126,
+      "2000s": 0.0278,
+      "2010s": -0.0268,
+      "2020s": -0.043
      },
-     "rast_ort": 0.1003
+     "rast_ort": 0.1174
     },
     "6a_taban_alti": {
      "ort": 0.0919,
      "medyan": 0.049,
      "isabet": 0.598,
      "spy_fark": 0.0428,
-     "rast_fark": 0.013,
-     "rast_fark_yil_t": 1.51,
+     "rast_fark": 0.0054,
+     "rast_fark_yil_t": 0.96,
      "on_yil": {
-      "1990s": 0.1577,
-      "2000s": 0.0114,
-      "2010s": 0.0055,
-      "2020s": 0.0008
+      "1990s": 0.1517,
+      "2000s": 0.026,
+      "2010s": -0.0061,
+      "2020s": -0.0151
      },
-     "rast_ort": 0.0733
+     "rast_ort": 0.089
     },
     "6a_ortalama_alti": {
      "ort": 0.0758,
      "medyan": 0.0064,
      "isabet": 0.507,
      "spy_fark": 0.0349,
-     "rast_fark": 0.0213,
-     "rast_fark_yil_t": 1.65,
+     "rast_fark": 0.0303,
+     "rast_fark_yil_t": 1.31,
      "on_yil": {
-      "1990s": 0.1148,
-      "2000s": 0.021,
-      "2010s": 0.0247,
-      "2020s": 0.004
+      "1990s": 0.2119,
+      "2000s": 0.0386,
+      "2010s": 0.0099,
+      "2020s": 0.0208
      },
-     "rast_ort": 0.0487
+     "rast_ort": 0.0474
     },
     "12a_sure": {
      "ort": 0.2476,
      "medyan": 0.127,
      "isabet": 0.656,
      "spy_fark": 0.1245,
-     "rast_fark": 0.0061,
-     "rast_fark_yil_t": 1.35,
+     "rast_fark": -0.0419,
+     "rast_fark_yil_t": 0.15,
      "on_yil": {
-      "1990s": 0.3196,
-      "2000s": 0.0359,
-      "2010s": -0.0159,
-      "2020s": -0.0312
+      "1990s": 0.0917,
+      "2000s": 0.0347,
+      "2010s": -0.1029,
+      "2020s": -0.0359
      },
-     "rast_ort": 0.2252
+     "rast_ort": 0.2929
     },
     "12a_taban_alti": {
      "ort": 0.2208,
      "medyan": 0.1103,
      "isabet": 0.612,
      "spy_fark": 0.1182,
-     "rast_fark": 0.0468,
-     "rast_fark_yil_t": 2.08,
+     "rast_fark": 0.0108,
+     "rast_fark_yil_t": 1.15,
      "on_yil": {
-      "1990s": 0.3615,
-      "2000s": 0.0678,
-      "2010s": 0.0327,
-      "2020s": 0.0052
+      "1990s": 0.2181,
+      "2000s": 0.034,
+      "2010s": -0.0535,
+      "2020s": 0.0369
      },
-     "rast_ort": 0.1574
+     "rast_ort": 0.2142
     },
     "12a_ortalama_alti": {
      "ort": 0.1464,
      "medyan": -0.0158,
      "isabet": 0.466,
      "spy_fark": 0.0824,
-     "rast_fark": 0.0415,
-     "rast_fark_yil_t": 2.43,
+     "rast_fark": 0.0745,
+     "rast_fark_yil_t": 1.83,
      "on_yil": {
-      "1990s": 0.2222,
-      "2000s": 0.0773,
-      "2010s": 0.035,
-      "2020s": 0.0037
+      "1990s": 0.545,
+      "2000s": 0.0895,
+      "2010s": 0.0098,
+      "2020s": 0.0655
      },
-     "rast_ort": 0.0865
+     "rast_ort": 0.0743
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 8.0,
@@ -5567,135 +5567,135 @@
      "medyan": 0.0267,
      "isabet": 0.579,
      "spy_fark": 0.0221,
-     "rast_fark": 0.0001,
-     "rast_fark_yil_t": 0.77,
+     "rast_fark": 0.0063,
+     "rast_fark_yil_t": 1.6,
      "on_yil": {
-      "1990s": 0.0592,
-      "2000s": -0.0034,
-      "2010s": 0.0122,
-      "2020s": -0.0196
+      "1990s": 0.0506,
+      "2000s": 0.0004,
+      "2010s": 0.0151,
+      "2020s": -0.0068
      },
-     "rast_ort": 0.0381
+     "rast_ort": 0.0321
     },
     "3a_taban_alti": {
      "ort": 0.0354,
      "medyan": 0.0252,
      "isabet": 0.575,
      "spy_fark": 0.0206,
-     "rast_fark": 0.0062,
-     "rast_fark_yil_t": 1.0,
+     "rast_fark": 0.0125,
+     "rast_fark_yil_t": 1.85,
      "on_yil": {
-      "1990s": 0.0662,
-      "2000s": -0.0067,
-      "2010s": 0.0168,
-      "2020s": -0.0071
+      "1990s": 0.0772,
+      "2000s": -0.001,
+      "2010s": 0.017,
+      "2020s": 0.0048
      },
-     "rast_ort": 0.0295
+     "rast_ort": 0.0232
     },
     "3a_ortalama_alti": {
      "ort": 0.0343,
      "medyan": 0.0214,
      "isabet": 0.562,
      "spy_fark": 0.0183,
-     "rast_fark": 0.0149,
-     "rast_fark_yil_t": 1.47,
+     "rast_fark": 0.0185,
+     "rast_fark_yil_t": 2.08,
      "on_yil": {
-      "1990s": 0.0899,
-      "2000s": -0.0051,
-      "2010s": 0.0306,
-      "2020s": -0.0025
+      "1990s": 0.0704,
+      "2000s": -0.0146,
+      "2010s": 0.0268,
+      "2020s": 0.0185
      },
-     "rast_ort": 0.0194
+     "rast_ort": 0.0156
     },
     "6a_sure": {
      "ort": 0.0951,
      "medyan": 0.0626,
      "isabet": 0.605,
      "spy_fark": 0.0476,
-     "rast_fark": -0.017,
-     "rast_fark_yil_t": 0.15,
+     "rast_fark": 0.0144,
+     "rast_fark_yil_t": 1.83,
      "on_yil": {
-      "1990s": 0.1252,
-      "2000s": 0.0458,
-      "2010s": -0.0302,
-      "2020s": -0.0533
+      "1990s": 0.1205,
+      "2000s": 0.0234,
+      "2010s": -0.0035,
+      "2020s": 0.0137
      },
-     "rast_ort": 0.1142
+     "rast_ort": 0.0795
     },
     "6a_taban_alti": {
      "ort": 0.0846,
      "medyan": 0.0537,
      "isabet": 0.585,
      "spy_fark": 0.0447,
-     "rast_fark": 0.0035,
-     "rast_fark_yil_t": 0.52,
+     "rast_fark": 0.0253,
+     "rast_fark_yil_t": 2.09,
      "on_yil": {
-      "1990s": 0.1605,
-      "2000s": 0.0403,
-      "2010s": -0.0182,
-      "2020s": -0.0129
+      "1990s": 0.1608,
+      "2000s": 0.0257,
+      "2010s": 0.0054,
+      "2020s": 0.0266
      },
-     "rast_ort": 0.0825
+     "rast_ort": 0.058
     },
     "6a_ortalama_alti": {
      "ort": 0.0702,
      "medyan": 0.0054,
      "isabet": 0.504,
      "spy_fark": 0.0395,
-     "rast_fark": 0.0273,
-     "rast_fark_yil_t": 1.4,
+     "rast_fark": 0.0357,
+     "rast_fark_yil_t": 2.13,
      "on_yil": {
-      "1990s": 0.1977,
-      "2000s": 0.0513,
-      "2010s": 0.0266,
-      "2020s": -0.0075
+      "1990s": 0.1681,
+      "2000s": 0.0079,
+      "2010s": 0.0269,
+      "2020s": 0.0396
      },
-     "rast_ort": 0.0438
+     "rast_ort": 0.0326
     },
     "12a_sure": {
      "ort": 0.2603,
      "medyan": 0.15,
      "isabet": 0.672,
      "spy_fark": 0.1441,
-     "rast_fark": -0.0069,
-     "rast_fark_yil_t": 0.99,
+     "rast_fark": 0.0047,
+     "rast_fark_yil_t": 1.06,
      "on_yil": {
-      "1990s": 0.4885,
-      "2000s": 0.0796,
-      "2010s": -0.0915,
-      "2020s": -0.0264
+      "1990s": 0.3634,
+      "2000s": 0.0118,
+      "2010s": -0.0269,
+      "2020s": -0.0175
      },
-     "rast_ort": 0.2689
+     "rast_ort": 0.2526
     },
     "12a_taban_alti": {
      "ort": 0.2307,
      "medyan": 0.1229,
      "isabet": 0.62,
      "spy_fark": 0.1371,
-     "rast_fark": 0.0601,
+     "rast_fark": 0.0623,
      "rast_fark_yil_t": 1.8,
      "on_yil": {
-      "1990s": 0.5466,
-      "2000s": 0.0657,
-      "2010s": -0.0018,
-      "2020s": 0.0571
+      "1990s": 0.5365,
+      "2000s": 0.0198,
+      "2010s": 0.0344,
+      "2020s": 0.0438
      },
-     "rast_ort": 0.171
+     "rast_ort": 0.1657
     },
     "12a_ortalama_alti": {
      "ort": 0.1442,
      "medyan": -0.0232,
      "isabet": 0.459,
      "spy_fark": 0.0902,
-     "rast_fark": 0.0828,
-     "rast_fark_yil_t": 2.0,
+     "rast_fark": 0.0855,
+     "rast_fark_yil_t": 2.23,
      "on_yil": {
-      "1990s": 0.556,
-      "2000s": 0.0582,
-      "2010s": 0.0547,
-      "2020s": 0.0599
+      "1990s": 0.5221,
+      "2000s": 0.0055,
+      "2010s": 0.0564,
+      "2020s": 0.0925
      },
-     "rast_ort": 0.0624
+     "rast_ort": 0.0548
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 6.7,
@@ -5735,135 +5735,135 @@
      "medyan": 0.0106,
      "isabet": 0.535,
      "spy_fark": -0.0122,
-     "rast_fark": -0.1156,
-     "rast_fark_yil_t": -1.52,
+     "rast_fark": -0.0256,
+     "rast_fark_yil_t": 0.18,
      "on_yil": {
-      "1990s": -0.8183,
-      "2000s": -0.1332,
-      "2010s": -0.0269,
-      "2020s": -0.1753
+      "1990s": 0.6063,
+      "2000s": -0.0599,
+      "2010s": -0.0211,
+      "2020s": -0.0748
      },
-     "rast_ort": 0.1389
+     "rast_ort": 0.0489
     },
     "3a_taban_alti": {
      "ort": 0.0272,
      "medyan": 0.0106,
      "isabet": 0.535,
      "spy_fark": -0.0097,
-     "rast_fark": -0.0948,
-     "rast_fark_yil_t": -1.34,
+     "rast_fark": -0.0133,
+     "rast_fark_yil_t": 0.3,
      "on_yil": {
-      "1990s": -0.7068,
-      "2000s": -0.112,
-      "2010s": -0.0103,
-      "2020s": -0.1584
+      "1990s": 0.5703,
+      "2000s": -0.0602,
+      "2010s": -0.0063,
+      "2020s": -0.0556
      },
-     "rast_ort": 0.1208
+     "rast_ort": 0.0393
     },
     "3a_ortalama_alti": {
      "ort": 0.0288,
      "medyan": 0.009,
      "isabet": 0.526,
      "spy_fark": -0.0066,
-     "rast_fark": -0.0674,
-     "rast_fark_yil_t": -1.22,
+     "rast_fark": 0.0054,
+     "rast_fark_yil_t": 0.44,
      "on_yil": {
-      "1990s": -0.724,
-      "2000s": -0.0931,
-      "2010s": 0.009,
-      "2020s": -0.1064
+      "1990s": 0.5537,
+      "2000s": -0.0479,
+      "2010s": 0.0107,
+      "2020s": -0.0274
      },
-     "rast_ort": 0.0952
+     "rast_ort": 0.0228
     },
     "6a_sure": {
      "ort": 0.0545,
      "medyan": 0.0396,
      "isabet": 0.561,
      "spy_fark": -0.0234,
-     "rast_fark": -0.1254,
-     "rast_fark_yil_t": -1.18,
+     "rast_fark": -0.0685,
+     "rast_fark_yil_t": -0.48,
      "on_yil": {
-      "1990s": 0.4237,
-      "2000s": -0.3148,
-      "2010s": -0.0843,
-      "2020s": -0.1547
+      "1990s": 0.5805,
+      "2000s": -0.0843,
+      "2010s": -0.082,
+      "2020s": -0.0965
      },
-     "rast_ort": 0.1801
+     "rast_ort": 0.1216
     },
     "6a_taban_alti": {
      "ort": 0.05,
      "medyan": 0.0396,
      "isabet": 0.553,
      "spy_fark": -0.0218,
-     "rast_fark": -0.0883,
-     "rast_fark_yil_t": -0.66,
+     "rast_fark": -0.0497,
+     "rast_fark_yil_t": -0.24,
      "on_yil": {
-      "1990s": 0.4989,
-      "2000s": -0.2433,
-      "2010s": -0.0507,
-      "2020s": -0.1366
+      "1990s": 0.5023,
+      "2000s": -0.0831,
+      "2010s": -0.0624,
+      "2020s": -0.0607
      },
-     "rast_ort": 0.1384
+     "rast_ort": 0.0978
     },
     "6a_ortalama_alti": {
      "ort": 0.0573,
      "medyan": -0.0222,
      "isabet": 0.474,
      "spy_fark": -0.0045,
-     "rast_fark": -0.0328,
-     "rast_fark_yil_t": -0.37,
+     "rast_fark": 0.003,
+     "rast_fark_yil_t": 0.44,
      "on_yil": {
-      "1990s": 0.3349,
-      "2000s": -0.1901,
-      "2010s": 0.0038,
-      "2020s": -0.0504
+      "1990s": 0.4702,
+      "2000s": -0.0367,
+      "2010s": -0.0125,
+      "2020s": 0.0082
      },
-     "rast_ort": 0.091
+     "rast_ort": 0.0523
     },
     "12a_sure": {
      "ort": 0.1487,
      "medyan": 0.106,
      "isabet": 0.702,
      "spy_fark": -0.0074,
-     "rast_fark": -0.1347,
-     "rast_fark_yil_t": -0.53,
+     "rast_fark": -0.099,
+     "rast_fark_yil_t": -0.87,
      "on_yil": {
-      "1990s": 0.7865,
-      "2000s": -0.476,
-      "2010s": -0.1187,
-      "2020s": -0.0755
+      "1990s": 0.5367,
+      "2000s": -0.1038,
+      "2010s": -0.1639,
+      "2020s": -0.0384
      },
-     "rast_ort": 0.2804
+     "rast_ort": 0.2424
     },
     "12a_taban_alti": {
      "ort": 0.1332,
      "medyan": 0.0917,
      "isabet": 0.649,
      "spy_fark": 0.0,
-     "rast_fark": -0.0707,
-     "rast_fark_yil_t": 0.02,
+     "rast_fark": -0.0488,
+     "rast_fark_yil_t": -0.13,
      "on_yil": {
-      "1990s": 0.847,
-      "2000s": -0.364,
-      "2010s": -0.0589,
-      "2020s": -0.0323
+      "1990s": 0.5579,
+      "2000s": -0.0393,
+      "2010s": -0.1082,
+      "2020s": -0.0031
      },
-     "rast_ort": 0.2007
+     "rast_ort": 0.1761
     },
     "12a_ortalama_alti": {
      "ort": 0.0884,
      "medyan": -0.0267,
      "isabet": 0.447,
      "spy_fark": 0.0031,
-     "rast_fark": -0.0296,
-     "rast_fark_yil_t": -0.17,
+     "rast_fark": 0.019,
+     "rast_fark_yil_t": 0.49,
      "on_yil": {
-      "1990s": 0.4445,
-      "2000s": -0.2587,
-      "2010s": -0.0099,
-      "2020s": 0.0121
+      "1990s": 0.3992,
+      "2000s": -0.026,
+      "2010s": -0.0275,
+      "2020s": 0.0916
      },
-     "rast_ort": 0.1172
+     "rast_ort": 0.0625
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 1.0,
@@ -5903,135 +5903,135 @@
      "medyan": 0.0232,
      "isabet": 0.572,
      "spy_fark": 0.0166,
-     "rast_fark": -0.0184,
-     "rast_fark_yil_t": -0.82,
+     "rast_fark": 0.0013,
+     "rast_fark_yil_t": 1.4,
      "on_yil": {
-      "1990s": -0.044,
-      "2000s": -0.023,
-      "2010s": 0.0046,
-      "2020s": -0.0396
+      "1990s": 0.0982,
+      "2000s": -0.0078,
+      "2010s": 0.0079,
+      "2020s": -0.0155
      },
-     "rast_ort": 0.0543
+     "rast_ort": 0.0347
     },
     "3a_taban_alti": {
      "ort": 0.0341,
      "medyan": 0.0225,
      "isabet": 0.569,
      "spy_fark": 0.0158,
-     "rast_fark": -0.0099,
-     "rast_fark_yil_t": -0.37,
+     "rast_fark": 0.0085,
+     "rast_fark_yil_t": 1.61,
      "on_yil": {
-      "1990s": -0.0248,
-      "2000s": -0.0226,
-      "2010s": 0.0115,
-      "2020s": -0.0265
+      "1990s": 0.1195,
+      "2000s": -0.009,
+      "2010s": 0.0124,
+      "2020s": -0.003
      },
-     "rast_ort": 0.0441
+     "rast_ort": 0.0257
     },
     "3a_ortalama_alti": {
      "ort": 0.0334,
      "medyan": 0.0188,
      "isabet": 0.556,
      "spy_fark": 0.0143,
-     "rast_fark": 0.0018,
-     "rast_fark_yil_t": 0.06,
+     "rast_fark": 0.0165,
+     "rast_fark_yil_t": 1.75,
      "on_yil": {
-      "1990s": -0.0059,
-      "2000s": -0.0184,
-      "2010s": 0.0264,
-      "2020s": -0.0159
+      "1990s": 0.1119,
+      "2000s": -0.0192,
+      "2010s": 0.0236,
+      "2020s": 0.0126
      },
-     "rast_ort": 0.0315
+     "rast_ort": 0.0167
     },
     "6a_sure": {
      "ort": 0.0887,
      "medyan": 0.0591,
      "isabet": 0.598,
      "spy_fark": 0.0363,
-     "rast_fark": -0.0343,
-     "rast_fark_yil_t": -0.38,
+     "rast_fark": 0.0014,
+     "rast_fark_yil_t": 1.47,
      "on_yil": {
-      "1990s": 0.1603,
-      "2000s": -0.0086,
-      "2010s": -0.0408,
-      "2020s": -0.0663
+      "1990s": 0.16,
+      "2000s": 0.0088,
+      "2010s": -0.0191,
+      "2020s": -0.0005
      },
-     "rast_ort": 0.1247
+     "rast_ort": 0.0861
     },
     "6a_taban_alti": {
      "ort": 0.0791,
      "medyan": 0.0488,
      "isabet": 0.58,
      "spy_fark": 0.0341,
-     "rast_fark": -0.0112,
-     "rast_fark_yil_t": 0.29,
+     "rast_fark": 0.0135,
+     "rast_fark_yil_t": 1.7,
      "on_yil": {
-      "1990s": 0.2003,
-      "2000s": -0.0025,
-      "2010s": -0.0245,
-      "2020s": -0.0288
+      "1990s": 0.1901,
+      "2000s": 0.0109,
+      "2010s": -0.008,
+      "2020s": 0.0154
      },
-     "rast_ort": 0.0914
+     "rast_ort": 0.0642
     },
     "6a_ortalama_alti": {
      "ort": 0.0682,
      "medyan": -0.0027,
      "isabet": 0.499,
      "spy_fark": 0.0325,
-     "rast_fark": 0.0177,
-     "rast_fark_yil_t": 1.17,
+     "rast_fark": 0.0306,
+     "rast_fark_yil_t": 1.92,
      "on_yil": {
-      "1990s": 0.2138,
-      "2000s": 0.0149,
-      "2010s": 0.0222,
-      "2020s": -0.013
+      "1990s": 0.194,
+      "2000s": 0.0019,
+      "2010s": 0.0191,
+      "2020s": 0.0355
      },
-     "rast_ort": 0.0514
+     "rast_ort": 0.0357
     },
     "12a_sure": {
      "ort": 0.2426,
      "medyan": 0.1402,
      "isabet": 0.676,
      "spy_fark": 0.12,
-     "rast_fark": -0.0273,
-     "rast_fark_yil_t": 0.58,
+     "rast_fark": -0.0115,
+     "rast_fark_yil_t": 0.81,
      "on_yil": {
-      "1990s": 0.5236,
-      "2000s": -0.0042,
-      "2010s": -0.0968,
-      "2020s": -0.0327
+      "1990s": 0.3783,
+      "2000s": -0.0039,
+      "2010s": -0.054,
+      "2020s": -0.0202
      },
-     "rast_ort": 0.2708
+     "rast_ort": 0.251
     },
     "12a_taban_alti": {
      "ort": 0.2152,
      "medyan": 0.1166,
      "isabet": 0.625,
      "spy_fark": 0.1153,
-     "rast_fark": 0.0392,
-     "rast_fark_yil_t": 1.49,
+     "rast_fark": 0.0449,
+     "rast_fark_yil_t": 1.59,
      "on_yil": {
-      "1990s": 0.582,
-      "2000s": 0.0009,
-      "2010s": -0.0129,
-      "2020s": 0.0456
+      "1990s": 0.5383,
+      "2000s": 0.0118,
+      "2010s": 0.0061,
+      "2020s": 0.0378
      },
-     "rast_ort": 0.1758
+     "rast_ort": 0.1674
     },
     "12a_ortalama_alti": {
      "ort": 0.1353,
      "medyan": -0.0236,
      "isabet": 0.457,
      "spy_fark": 0.0763,
-     "rast_fark": 0.0648,
-     "rast_fark_yil_t": 1.78,
+     "rast_fark": 0.0751,
+     "rast_fark_yil_t": 2.07,
      "on_yil": {
-      "1990s": 0.5429,
-      "2000s": 0.0104,
-      "2010s": 0.0421,
-      "2020s": 0.0537
+      "1990s": 0.5116,
+      "2000s": 0.0012,
+      "2010s": 0.0398,
+      "2020s": 0.0924
      },
-     "rast_ort": 0.0712
+     "rast_ort": 0.056
     },
     "portfoy_3a_ortalama_alti": {
      "yillik": 6.9,
