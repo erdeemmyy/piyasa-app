@@ -836,11 +836,48 @@ Yıl silme:
 
 Sonuç: adayın RV'ye göre Brier üstünlüğü yerel olarak sağlam. Getiri kaybı ise büyük ölçüde 2022'den geliyor. Kural bağlanmaz.
 
+### Yalnız karar verilebilir günlerde puan (risk21bk tekrarı, denetim/uygun_gun_kontrol.py → sonuc/uygun_gun.txt)
+Bu deney #67'deki olasılıkları değiştirmeden, yalnız gerçekten karar verilebilen günlerde puanlıyor. Başlangıç 0 için bir gün şu üç koşulu sağlıyorsa "uygun":
+- temiz,
+- yarım blok içinde değil (blokun başlangıç günü uygun, sonraki 19 gün kilitli),
+- son iki gün değil.
+
+Bağımsız kod uygun günleri kural_agirlik bloklarından çıkarıyor ve "sonraki uygun gün" sayacıyla denetliyor. Bütün sayılar üçüncü tarafınkiyle aynı.
+
+Gün grupları:
+- Altı yöntemin ortak uygun olduğu günler: 670 gün, 82 artı etiket.
+- Yalnız RV ve adayın uygun olduğu günler: 971 gün, 94 artı.
+
+RV − aday Brier katkısı (×1e6 / 1760):
+- Ortak günler: +186
+- Temiz ama kilitli: −446
+- Temiz değil: +827
+- Toplam: +566
+
+Aday (RV + negatif pay), ortak günlerde:
+- 2019-21 ECE10: aday 0,04973, RV 0,04792; aday kötü.
+- 2022-25'te hem Brier hem ECE10 iyi.
+- İkili 971 günde 2019-21 Brier yön değiştiriyor: aday 0,092910, RV 0,092827.
+
+Vade, ortak günlerde:
+- Toplam ECE10: VIX 0,02914 → 0,00648.
+- 2019-21'de Brier (0,12423) RV'den (0,12264) kötü.
+
+Ölçüt iki gün kümesinde de 0/4.
+
+Kutu duyarlılığı (vade ECE, VIX ve RV'ye göre; ortak günler):
+- Toplam dönemde vade, eşit genişlikli 5…25 kutunun 5'inde (8, 10, 15, 20, 25) ve eşit sayılı 4/5/10/20 kutunun hepsinde ikisinden de düşük.
+- İki kesitin ikisinde birden yalnız eşit genişlikli 12, 15, 20, 25 kutuda ve eşit sayılı 20 kutuda düşük.
+- 10 kutuda 2019-21'de VIX'ten kötü (0,03554 ile 0,02537).
+- RV'nin eşit sayılı ECE'si 5 ve 10 kutuda aynı (0,05956). Sebep: RV her kutuda aynı yönde fazla tahmin ediyor, bu yüzden ECE ortalama sapmaya eşitleniyor.
+
+Sonuç: vadenin kalibrasyon üstünlüğü kutu seçimine duyarlı. Hangi kutu seçilirse seçilsin, 2019-21 Brier'de RV'nin gerisinde kaldığı için ölçüt yine geçmiyor. Kural bağlanmaz.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 68 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bj (61 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 68 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 69 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bk (62 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 69 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 68 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 69 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
