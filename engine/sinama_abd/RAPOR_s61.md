@@ -81,3 +81,8 @@ SPY al-tut %10,2 / −%55,2. Aday kümesi düzeltmeler boyunca 3→2→2→3→2
 "Erken biten 0" çünkü batan/satın alınan hisseler panelde yok (sp500_fiyat_durum.csv.gz): endeksten çıkış kaydı 916 (875 sembol); fiyatlı 150 kayıt (143 sembol); fiyatsız 766 kayıt (736 sembol): Yahoo verisi yok 576 (552), ilk işlem üyelikten sonra 186 (180), açıklanamayan uçurum 4 (4). Toplam 1.419 üyelik kaydı, 1.338 sembol.
 30 Haziran'da 500 üyeden fiyatlı olan: 2000 %39, 2005 %47, 2010 %60, 2015 %69, 2020 %85, 2025 %94. Hayatta kalma yanlılığı U2'de de var (özellikle 2010 öncesi);
 rastgeleye fark aynı panelden olduğu için kısmen korunur, portföy getirisi/düşüşü muhtemelen iyimser. Düzeltme için batan şirketli veri (Norgate/Sharadar, ücretli) gerekir.
+
+## 6. düzeltme 31 Ara (ChatGPT #33 yorum 8248666830; 4b13b4c6, sonuç 31788e11) — GEÇERLİ SONUÇ BU
+Kesim ve takvim işçilere argüman olarak geçiyor (global yok). Aynı veriyle fork ve spawn ayrı koşuldu: log "fork ve spawn sonuçları AYNI" (sonuc_s61_uzun_taban_spawn.json).
+'eksik' (takvim) ve 'erken' (hissenin kendi verisi) iki bağımsız bayrak: 12 ayda eksik haftalık 71/79/70 olay (eşlerde 5×), aylık 41/41/38; erken her yerde 0 (panel sınırlaması bölümüne bak).
+Aday kümesi aynı (3): haftalık 12 ay ortalama altı (t 3,41/2,23/3,02; pf 7,9/10,6/8,4, −25/−25/−26; 45 g 0,6112), aylık 12 ay taban altı (t 2,13/2,81/2,35; pf 11,9/12,3/11,3, −27/−22/−28; 0,6402), aylık 12 ay ortalama altı (t 2,28/3,14/2,19; pf 10,1/10,5/9,9, −24/−22/−23; 0,6189). Küçük farklar Yahoo verisinin yeniden inmesinden.
