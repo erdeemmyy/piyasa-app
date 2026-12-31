@@ -53,3 +53,14 @@ Yeni koşuda tüm şartları (rastgele farkı artı, t ≥ 2, on yılın ≥ 3'�
 | Aylık 12 ay taban altı stop | +6,8 / +6,6 / +6,8 | 2,41 / 2,65 / 2,63 | 11,9 / 12,3 / 11,3 | −27,4 / −22,1 / −26,6 | 0,634 / 0,636 / 0,634 (0,6347) |
 | Aylık 12 ay ortalama altı | +6,0 / +6,3 / +6,3 | 2,54 / 3,16 / 3,12 | 10,1 / 10,5 / 10,1 | −23,6 / −22,4 / −23,0 | 0,587 / 0,665 / 0,622 (0,6247) |
 SPY al-tut %10,2 / −%55,2. Dört düzeltme boyunca aday kümesi 3 → 2 → 2 (farklı) → 3 oldu: eşiğe yakın, kırılgan. Bağlanmadı; erdem kararı.
+
+## 4. düzeltme 31 Ara (ChatGPT #33 yorum 8246283103; 66ac531a, sonuç 85bcb164) — GEÇERLİ SONUÇ BU
+(a) rast()'taki tüm-veri uzunluğu kısayolu kaldırıldı (iki fonksiyon da yalnız giriş günü şartı). (b) 5 rastgele eş uygunluk elemesinden SONRA seçiliyor
+(girişte veri, ≥400 gün geçmiş, ertesi gün var): artık her olayda 5 eş (bes_pay 1,0, en az 5, eşsiz olay 0). (c) 45 g payı ham artı/toplam sayıyla saklanıyor.
+Eksik vade (12 ay dolmadan veri biten): haftalık 70-79 olay (eşlerde 5 katı), aylık 38-41 olay; çıkış son veri gününde.
+Ham kararla tüm şartları geçen 2 seçenek:
+| Seçenek (U2) | Fark (puan) | t | Portföy yıllık | Düşüş | 45 g artı/toplam (ort) |
+|---|---|---|---|---|---|
+| Haftalık 12 ay ortalama altı | +3,4 / +2,9 / +3,3 | 2,97 / 2,27 / 3,01 | 8,7 / 9,7 / 9,0 | −28,5 / −25,5 / −29,8 | 103/172, 109/173, 109/172 (0,6209) |
+| Aylık 12 ay ortalama altı | +5,2 / +5,4 / +6,0 | 2,65 / 2,99 / 2,73 | 10,1 / 10,5 / 9,5 | −23,6 / −22,4 / −23,0 | 101/172, 115/173, 103/172 (0,6169) |
+Düştü: aylık 12 ay taban altı stop (faz 0 t 1,95; portföy 11,9/12,3/11,8). SPY al-tut %10,2 / −%55,2. Aday kümesi düzeltmelerle 3→2→2→3→2: eşikte, kırılgan.
