@@ -68,6 +68,17 @@ def kirp(d, kesim):
     return d[d.index <= kesim]
 
 
+def ortak_takvim(spy_ix, ixler):
+    """SPY'nin seansları + SPY verisi başlamadan önceki seanslar (panelde o yıl veri veren hisselerin yarısından fazlasında satırı olan hafta içi günler).
+    31 Ara: SPY Yahoo'da 29 Oca 1993'te başlıyor; 1990-93 olaylarının vadesi yalnız SPY takvimiyle yanlış hesaplanıyordu."""
+    tum = pd.Series(np.concatenate([np.asarray(ix[ix < spy_ix[0]], dtype='datetime64[ns]') for ix in ixler]))
+    if not len(tum): return spy_ix
+    say = tum.value_counts(); yil = pd.Series(say.index.year, index=say.index)
+    esik = say.groupby(yil).transform('max') * 0.5
+    once = pd.DatetimeIndex(sorted(say.index[(say > esik) & (say.index.dayofweek < 5)]))
+    return once.append(spy_ix)
+
+
 def vade_durum(d, gi, uf, kesim, takvim):
     """Üç ayrı ölçü: eksik = ortak kesime kadar takvimde uf seans yok (sinyal ve eşlerde aynı); erken = hissenin verisi vade sonundan
     (takvimde) önce bitiyor; bosluk = giriş ile vade sonu (ya da verinin bittiği gün) arasında takvimde olup hissede olmayan seans sayısı."""
@@ -77,7 +88,9 @@ def vade_durum(d, gi, uf, kesim, takvim):
     erken = bool(d.index[-1] < hd)
     bit = min(hd, d.index[-1])
     tk = takvim[(takvim >= g) & (takvim <= bit)]
-    return dict(eksik=bool(p + uf > pk), erken=erken, bosluk=int((~tk.isin(d.index)).sum()))
+    dx = d.index[(d.index >= g) & (d.index <= bit)]
+    return dict(eksik=bool(p + uf > pk), erken=erken, bosluk=int((~tk.isin(d.index)).sum()), fazla=int((~dx.isin(takvim)).sum()),
+                takvim_disi=bool(g < takvim[0]))
 
 
 GECMIS = 400   # girişten önce en az bu kadar günlük mum (önceden tüm veri uzunluğuna bakılıyordu: geleceğe bakma)
@@ -181,12 +194,17 @@ def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json'):
     t0 = time.time()
     if 'D0' not in _VERI: _VERI['D0'] = veri()
     D0 = _VERI['D0']; spy = D0['SPY']; gunler = spy.index
-    KESIM = spy.index[-1]; TAKVIM = spy.index; print('ortak takvim kesimi', KESIM.date(), 'süreç başlatma', yontem, flush=True)
+    KESIM = spy.index[-1]
     MC = mp.get_context(yontem)
     DU = pd.read_csv(os.path.join(HERE, 'sp500_fiyat_durum.csv.gz'), parse_dates=['bas', 'bit'])
     T2 = sorted(DU[DU.fiyatli].t.unique()); 
     if 'D2' not in _VERI: _VERI['D2'] = SY.indir([t for t in T2 if t not in D0])
     D2 = _VERI['D2']; D = {**D2, **D0}
+    if not _VERI.get('TAKVIM_D2'):
+        _VERI['TAKVIM'] = ortak_takvim(spy.index, [x.index for x in D.values()]); _VERI['TAKVIM_D2'] = True
+    TAKVIM = _VERI['TAKVIM']
+    print('ortak takvim kesimi', KESIM.date(), 'süreç başlatma', yontem, '| takvim başı', TAKVIM[0].date(), 'SPY başı', spy.index[0].date(),
+          'SPY öncesi seans', int((TAKVIM < spy.index[0]).sum()), flush=True)
     T2 = [t for t in T2 if t in D]; T0 = [t for t in D0 if t != 'SPY']
     kapan = {t: D[t].Close.to_dict() for t in set(T0) | set(T2)}; spc = spy.Close
     IX = {t: kirp(D[t], KESIM).index for t in set(T0) | set(T2)}
@@ -227,7 +245,7 @@ def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json'):
                     ne = np.array([len(RD.get(kk, [])) for kk in X.key])
                     o['esler'] = dict(ort=round(float(ne.mean()), 3), bes_pay=round(float((ne == NRAST).mean()), 4), en_az=int(ne.min()), sifir=int((ne == 0).sum()))
                     o['eksik_vade'] = {uk: dict(**{f'{y}_{v}': int(sum(bool(z[uk][v]) for z in X.eksik) if y == 'olay' else sum(bool(q['_eksik'][uk][v]) for kk in X.key for q in RD.get(kk, [])))
-                                                   for y in ('olay', 'rast') for v in ('eksik', 'erken', 'bosluk')},
+                                                   for y in ('olay', 'rast') for v in ('eksik', 'erken', 'bosluk', 'fazla', 'takvim_disi')},
                                               olay_bosluk_seans=int(sum(z[uk]['bosluk'] for z in X.eksik)),
                                               rast_bosluk_seans=int(sum(q['_eksik'][uk]['bosluk'] for kk in X.key for q in RD.get(kk, [])))) for uk in UFUK}
                     for uk, uf in UFUK.items():
