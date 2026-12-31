@@ -76,3 +76,8 @@ Ham kararla tüm şartları geçen 3 seçenek:
 | Aylık 12 ay taban altı stop | +6,5 / +6,7 / +6,5 | 2,12 / 2,81 / 2,17 | 12,4 / 13,0 / 11,8 | −29,9 / −19,9 / −26,6 | 115/172, 110/173, 113/172 (0,6538) |
 | Aylık 12 ay ortalama altı | +6,0 / +6,0 / +5,8 | 2,27 / 3,13 / 2,10 | 10,2 / 11,0 / 9,5 | −23,6 / −22,4 / −23,0 | 105/172, 112/173, 103/172 (0,6189) |
 SPY al-tut %10,2 / −%55,2. Aday kümesi düzeltmeler boyunca 3→2→2→3→2→3; aylık seçeneklerin t'si 2,1 çevresinde: kırılgan.
+
+## Sınırlama (31 Ara): U2 paneli tam değil
+"Erken biten 0" çünkü batan/satın alınan hisseler panelde yok (sp500_fiyat_durum.csv.gz): çıkan 916 üyenin 576'sında Yahoo verisi yok, 186'sı ilk işlem üyelikten sonra.
+30 Haziran'da 500 üyeden fiyatlı olan: 2000 %39, 2005 %47, 2010 %60, 2015 %69, 2020 %85, 2025 %94. Hayatta kalma yanlılığı U2'de de var (özellikle 2010 öncesi);
+rastgeleye fark aynı panelden olduğu için kısmen korunur, portföy getirisi/düşüşü muhtemelen iyimser. Düzeltme için batan şirketli veri (Norgate/Sharadar, ücretli) gerekir.
