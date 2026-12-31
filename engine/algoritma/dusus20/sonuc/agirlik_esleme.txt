@@ -1,0 +1,16 @@
+## vix: medyan son kural 1347.380 $ / statik 1250.985 $; ortalama pay kural 0.8688578, eşleme hatası en çok 1.04e-05
+   medyan log fark tam +0.0742489, 2020+2022 hariç -0.0603571, yeniden eşlenmiş -0.0709378 (göreli -0.0684800); zamanlama (yıllık brüt) +0.0224225
+   elde tutulan aralıkta ortalama pay: kural 0.8856782, ilk statik 0.8760675; kazanılan başlangıç tam/hariç/yeniden [20, 0, 0], üçü birden 0/20
+## rv: medyan son kural 1599.540 $ / statik 1345.095 $; ortalama pay kural 0.9369301, eşleme hatası en çok 1.14e-05
+   medyan log fark tam +0.1732510, 2020+2022 hariç +0.0260782, yeniden eşlenmiş -0.0040035 (göreli -0.0039955); zamanlama (yıllık brüt) +0.0289250
+   elde tutulan aralıkta ortalama pay: kural 0.9674235, ilk statik 0.9406128; kazanılan başlangıç tam/hariç/yeniden [20, 20, 1], üçü birden 1/20
+   RV ölçütü (≥15/20): False
+## term: medyan son kural 1206.325 $ / statik 1258.475 $; ortalama pay kural 0.8744440, eşleme hatası en çok 1.11e-05
+   medyan log fark tam -0.0423167, 2020+2022 hariç -0.0951654, yeniden eşlenmiş -0.0862588 (göreli -0.0826431); zamanlama (yıllık brüt) +0.0064033
+   elde tutulan aralıkta ortalama pay: kural 0.8736284, ilk statik 0.8813788; kazanılan başlangıç tam/hariç/yeniden [0, 0, 0], üçü birden 0/20
+## credit: medyan son kural 1277.830 $ / statik 1258.775 $; ortalama pay kural 0.8746682, eşleme hatası en çok 1.09e-05
+   medyan log fark tam +0.0150378, 2020+2022 hariç -0.0676000, yeniden eşlenmiş -0.0719691 (göreli -0.0694403); zamanlama (yıllık brüt) +0.0136150
+   elde tutulan aralıkta ortalama pay: kural 0.8856781, ilk statik 0.8815936; kazanılan başlangıç tam/hariç/yeniden [20, 0, 0], üçü birden 0/20
+## breadth: medyan son kural 1226.980 $ / statik 1243.645 $; ortalama pay kural 0.8633126, eşleme hatası en çok 1.05e-05
+   medyan log fark tam -0.0134856, 2020+2022 hariç -0.1011383, yeniden eşlenmiş -0.0992123 (göreli -0.0944495); zamanlama (yıllık brüt) +0.0114115
+   elde tutulan aralıkta ortalama pay: kural 0.8692545, ilk statik 0.8707801; kazanılan başlangıç tam/hariç/yeniden [1, 0, 0], üçü birden 0/20

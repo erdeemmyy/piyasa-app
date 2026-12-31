@@ -958,11 +958,39 @@ VIX'e karşı vade, kredi ve genişlik: farkın kaynağı brüt; maliyet payı 0
 
 Sonuç: kural bağlanmaz.
 
+### Ortalama SPY payıyla eşlenmiş statik hesap (risk21bo tekrarı, denetim/agirlik_esleme_kontrol.py → sonuc/agirlik_esleme.txt)
+Soru: kuralın zamanlaması, ortalama SPY payının ötesinde bir şey katıyor mu? Bunu görmek için her kural için bir "statik eş" kuruldu.
+- Statik eş, ilk işlem günü tek seferde alıyor, sonuna kadar tutuyor ve son gün satıyor.
+- Adet sayısı (6 basamak), gerçekleşen ortalama payı kuralınkini aşmayan en büyük değer.
+- Kuralın gerçekleşen payı beta_ayristirma'daki defter_pay ile hesaplandı; nav defter2 ile denetlendi.
+- Statik eşin adedi kendi ikili aramamızla bulundu. Eşleme hatası en çok 1,1e-5.
+
+Bütün sayılar üçüncü tarafınkiyle aynı.
+
+RV, tam dönem:
+- Ortalama pay %93,69.
+- Medyan son değer: RV 1599,54 $, statik eş 1345,095 $.
+- 20/20 başlangıçta RV önde.
+
+2020 ve 2022 getirileri çıkarılınca:
+- Ortalama pay: kural %96,74, ilk statik eş %94,06.
+- Kural hâlâ 20/20 başlangıçta önde (medyan log fark +0,026).
+- Ama bu aralığa göre statik eş yeniden eşlenince fark −%0,40'a dönüyor; yalnız 1/20 başlangıçta pozitif.
+- Ölçüt (üç farkın üçü de 15/20'de pozitif) geçmiyor.
+
+Diğer modeller:
+- VIX ve kredi tam dönemde 20/20 önde, ama 2020 ile 2022 çıkarılınca 0/20.
+- Vade 0/20; genişlik tam dönemde 1/20.
+
+Brüt zamanlama katkısı (yıllık) bütün modellerde pozitif: RV +0,029, VIX +0,022.
+
+Sonuç: RV'nin pasif eşine üstünlüğü büyük ölçüde 2020 ve 2022'den geliyor. Bu iki yıl dışında, aynı ortalama payı sabit tutmak RV'yi yakalıyor. Kural bağlanmaz.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 72 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bn (65 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 72 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 73 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bo (66 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 73 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 72 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 73 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
