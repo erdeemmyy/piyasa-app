@@ -42,3 +42,14 @@ Rastgele kıyasın taban altı stopu olaylar() ile aynı tanıma alındı (giri�
 - Aylık 12 ay ortalama altı: yeniden aday. Fark +5,6/+5,2/+6,1, t 2,61/2,93/3,36; portföy 10,1/10,5/10,1, düşüş −23,6/−22,4/−23,0; 45 g ort .62.
 - Aylık 12 ay taban altı stop: düştü (faz 0 t 2,14 → 1,91); portföy 11,9/12,3/11,0, düşüş −27/−22/−28.
 Not: olay tarafının portföyü de koşudan koşuya ±1 puan oynuyor (Yahoo verisi her koşuda yeniden iniyor). Aylık 12 ay iki çıkış da eşik (t 2) çevresinde; kırılgan.
+
+## 3. düzeltme 31 Ara (ChatGPT #33 yorum 8245134399; d9c0a3c9, sonuç 879c2b29) — GEÇERLİ SONUÇ BU
+(a) 400 gün geçmiş şartı tüm veri uzunluğu yerine giriş gününde (geleceğe bakma kaldırıldı). (b) Karar ham oranlarla; yuvarlama yok.
+Önceki bölümdeki "haftalık 12 ay 45 g ort .60" yuvarlanmıştı: ham 0,5977 < 0,60 → 2d5716ca sonucunda o seçenek ADAY DEĞİLDİ (tek aday aylık 12 ay ortalama altı, ham 0,6227).
+Yeni koşuda tüm şartları (rastgele farkı artı, t ≥ 2, on yılın ≥ 3'ü artı, düşüş SPY'den iyi, 45 g ham ort ≥ 0,60) geçen 3 seçenek:
+| Seçenek (U2) | Fark (puan) | t | Portföy yıllık | Düşüş | 45 g ham (ort) |
+|---|---|---|---|---|---|
+| Haftalık 12 ay ortalama altı | +3,2 / +3,5 / +3,1 | 3,22 / 2,93 / 2,99 | 7,9 / 10,6 / 8,4 | −25,3 / −25,4 / −26,4 | 0,587 / 0,624 / 0,622 (0,6110) |
+| Aylık 12 ay taban altı stop | +6,8 / +6,6 / +6,8 | 2,41 / 2,65 / 2,63 | 11,9 / 12,3 / 11,3 | −27,4 / −22,1 / −26,6 | 0,634 / 0,636 / 0,634 (0,6347) |
+| Aylık 12 ay ortalama altı | +6,0 / +6,3 / +6,3 | 2,54 / 3,16 / 3,12 | 10,1 / 10,5 / 10,1 | −23,6 / −22,4 / −23,0 | 0,587 / 0,665 / 0,622 (0,6247) |
+SPY al-tut %10,2 / −%55,2. Dört düzeltme boyunca aday kümesi 3 → 2 → 2 (farklı) → 3 oldu: eşiğe yakın, kırılgan. Bağlanmadı; erdem kararı.
