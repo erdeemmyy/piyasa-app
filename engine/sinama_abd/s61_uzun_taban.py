@@ -2,7 +2,7 @@
 haftalık ve aylık mumda uzun taban / fincan kırılımı, kırılınca al (ertesi seans açılışı), elde tutma 3/6/12 ay; çıkış: süre sonu, tabanın altı, uzun ortalamanın altı.
 Kıyas: aynı giriş/çıkış günlerinde SPY ve aynı günün o günkü üyelerinden rastgele 5 hisse (aynı çıkış kuralıyla). Evren: U2 o günkü S&P 500 (batanlar dahil), U0 canlı havuz.
 Maliyet gidiş-dönüş %0,4 (2×). Portföy: sinyal başına özsermayenin %10'u, en çok 10 pozisyon, Decimal nakit, günlük değerleme. Yalnız ölçüm."""
-import os, sys, json, time, concurrent.futures as cf, warnings; warnings.filterwarnings('ignore')
+import os, sys, json, time, concurrent.futures as cf, multiprocessing as mp, warnings; warnings.filterwarnings('ignore')
 from decimal import Decimal as Dm, ROUND_HALF_EVEN
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
@@ -12,7 +12,7 @@ CIKIS = ('sure', 'taban_alti', 'ortalama_alti')
 # aralık → (taban uzunluğu, zirve en az kaç mum önce, derinlik alt-üst, son bölge mum sayısı, uzun ortalama mum sayısı)
 AYAR = {'haftalik': (52, 26, 0.15, 0.50, 13, 40), 'aylik': (24, 12, 0.20, 0.60, 3, 10)}
 FAZ = {'haftalik': ('W-MON', 'W-WED', 'W-FRI'), 'aylik': (0, 10, 20)}
-NRAST = 5; RNG = np.random.default_rng(61)
+NRAST = 5
 
 
 def mumlar(d, aralik, faz):
@@ -52,19 +52,21 @@ def cikis(d, gi, ufuk, tur, tab, sma):
     return son, C[son]
 
 
-KESIM = None; TAKVIM = None   # ortak takvim kesimi (main'de SPY'nin son günü); tüm hisselerin verisi bu güne kırpılır (31 Ara, #33 yorum 8247445583)
+# Ortak takvim kesimi (SPY'nin son günü) ve takvim işçilere ARGÜMAN olarak geçer (global değil; fork/spawn aynı sonuç). 31 Ara, #33 yorum 8248666830.
 
 
-def kirp(d):
+def kirp(d, kesim):
     d = d[['Open', 'High', 'Low', 'Close']].dropna()
-    return d[d.index <= KESIM] if KESIM is not None else d
+    return d[d.index <= kesim]
 
 
-def vade_durum(d, gi, uf):
-    """'tam' | 'eksik' (ortak kesime kadar takvimde uf gün yok: sinyal ve eşlerde aynı) | 'erken' (hissenin verisi kesimden önce bitiyor)."""
+def vade_durum(d, gi, uf, kesim, takvim):
+    """İki ayrı bayrak: eksik = ortak kesime kadar takvimde uf işlem günü yok (sinyal ve eşlerde aynı);
+    erken = hissenin kendi verisi giriş + uf'tan önce bitiyor (takvim eksikliğinden bağımsız ölçülür)."""
     g = d.index[gi]
-    if TAKVIM is not None and int(TAKVIM.searchsorted(KESIM, side='right')) - int(TAKVIM.searchsorted(g, side='left')) - 1 < uf: return 'eksik'
-    return 'erken' if gi + uf > len(d) - 1 else 'tam'
+    kalan_takvim = int(takvim.searchsorted(kesim, side='right')) - int(takvim.searchsorted(g, side='left')) - 1
+    kalan_veri = len(d) - 1 - gi
+    return dict(eksik=bool(kalan_takvim < uf), erken=bool(kalan_veri < min(uf, kalan_takvim)))
 
 
 GECMIS = 400   # girişten önce en az bu kadar günlük mum (önceden tüm veri uzunluğuna bakılıyordu: geleceğe bakma)
@@ -82,9 +84,9 @@ def uzun_ort(d, aralik, faz, B=None):
 
 def bir(args):
     """Bir hisse, bir aralık, bir faz: olaylar ve getiriler."""
-    t, d, aralik, faz = args; out = []
+    t, d, aralik, faz, kesim, takvim = args; out = []
     try:
-        d = kirp(d)
+        d = kirp(d, kesim)
         if len(d) < 2: return out
         B = mumlar(d, aralik, faz); sma = uzun_ort(d, aralik, faz, B)
         Ci = {g: i for i, g in enumerate(d.index)}
@@ -97,7 +99,7 @@ def bir(args):
                 for ck in CIKIS:
                     ci, cf_ = cikis(d, gi, uf, ck, tab, sma); r[f'{uk}_{ck}'] = (float(cf_ / e - 1 - MAL), str(d.index[ci].date()))
             out.append(dict(t=t, gun=d.index[gs], giris=d.index[gi], tur=tur, tab=tab, e=float(e), r=r,
-                            eksik={uk: vade_durum(d, gi, uf) for uk, uf in UFUK.items()}))
+                            eksik={uk: vade_durum(d, gi, uf, kesim, takvim) for uk, uf in UFUK.items()}))
     except Exception as ex:
         print('hata', t, type(ex).__name__, ex, flush=True)
     return out
@@ -105,9 +107,9 @@ def bir(args):
 
 def rast(args):
     """Rastgele kıyas: hisse t, giriş günleri listesi → aynı kurallarla getiriler (taban altı: sinyal mumu hariç önceki 13 hafta/3 ay mumunun dibi)."""
-    t, d, gunler, aralik, faz = args; out = []
+    t, d, gunler, aralik, faz, kesim, takvim = args; out = []
     try:
-        d = kirp(d); Ci = {g: i for i, g in enumerate(d.index)}
+        d = kirp(d, kesim); Ci = {g: i for i, g in enumerate(d.index)}
         son_n = AYAR[aralik][4]
         if len(d) < 2: return out
         B = mumlar(d, aralik, faz); sma = uzun_ort(d, aralik, faz, B); BL = B.Low.to_numpy()
@@ -122,7 +124,7 @@ def rast(args):
             for uk, uf in UFUK.items():
                 for ck in CIKIS:
                     ci, cf_ = cikis(d, gi, uf, ck, tab, sma); r[f'{uk}_{ck}'] = float(cf_ / e - 1 - MAL)
-            r['_eksik'] = {uk: vade_durum(d, gi, uf) for uk, uf in UFUK.items()}; out.append((key, r))
+            r['_eksik'] = {uk: vade_durum(d, gi, uf, kesim, takvim) for uk, uf in UFUK.items()}; out.append((key, r))
     except Exception as ex:
         print('hata r', t, type(ex).__name__, flush=True)
     return out
@@ -157,24 +159,32 @@ def portfoy(E, kol, kapan, gunler):
     return round(100 * yil, 1), round(100 * float((s / s.cummax() - 1).min()), 1), (arti / top if top else None), arti, top
 
 
-def main():
+_VERI = {}
+
+
+def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json'):
     import sp500_yarim as SY
     from sp500_vix import uye_maskesi
     from tarihsel_sinama import veri
-    global KESIM, TAKVIM
-    t0 = time.time(); D0 = veri(); spy = D0['SPY']; gunler = spy.index
-    KESIM = spy.index[-1]; TAKVIM = spy.index; print('ortak takvim kesimi', KESIM.date(), flush=True)
+    RNG = np.random.default_rng(61)          # her koşuda aynı tohumdan (fork/spawn karşılaştırması aynı eşleri seçsin)
+    t0 = time.time()
+    if 'D0' not in _VERI: _VERI['D0'] = veri()
+    D0 = _VERI['D0']; spy = D0['SPY']; gunler = spy.index
+    KESIM = spy.index[-1]; TAKVIM = spy.index; print('ortak takvim kesimi', KESIM.date(), 'süreç başlatma', yontem, flush=True)
+    MC = mp.get_context(yontem)
     DU = pd.read_csv(os.path.join(HERE, 'sp500_fiyat_durum.csv.gz'), parse_dates=['bas', 'bit'])
-    T2 = sorted(DU[DU.fiyatli].t.unique()); D2 = SY.indir([t for t in T2 if t not in D0]); D = {**D2, **D0}
+    T2 = sorted(DU[DU.fiyatli].t.unique()); 
+    if 'D2' not in _VERI: _VERI['D2'] = SY.indir([t for t in T2 if t not in D0])
+    D2 = _VERI['D2']; D = {**D2, **D0}
     T2 = [t for t in T2 if t in D]; T0 = [t for t in D0 if t != 'SPY']
     kapan = {t: D[t].Close.to_dict() for t in set(T0) | set(T2)}; spc = spy.Close
-    IX = {t: kirp(D[t]).index for t in set(T0) | set(T2)}
+    IX = {t: kirp(D[t], KESIM).index for t in set(T0) | set(T2)}
     out = dict(tarih=str(pd.Timestamp.today().date()), aciklama=__doc__.split('\n')[0], sonuc={})
     for u, T in (('U2', T2), ('U0', T0)):
         for aralik in ('haftalik', 'aylik'):
             for fz in FAZ[aralik]:
-                with cf.ProcessPoolExecutor() as ex:
-                    E = pd.DataFrame([r for L_ in ex.map(bir, [(t, D[t], aralik, fz) for t in T], chunksize=4) for r in L_])
+                with cf.ProcessPoolExecutor(mp_context=MC) as ex:
+                    E = pd.DataFrame([r for L_ in ex.map(bir, [(t, D[t], aralik, fz, KESIM, TAKVIM) for t in T], chunksize=4) for r in L_])
                 if not len(E): continue
                 E['gun'] = pd.to_datetime(E.gun); E['giris'] = pd.to_datetime(E.giris)
                 if u == 'U2': E = E[uye_maskesi(E, DU)].reset_index(drop=True)
@@ -194,8 +204,8 @@ def main():
                     # eşler uygunluk elemesinden SONRA seçilir (31 Ara, #33 yorum 8246283103): girişte veri var, ≥ GECMIS gün geçmiş, ertesi gün var
                     aday = [t for t in aday if uygun(t, k.giris)]
                     for t in (RNG.choice(aday, size=min(NRAST, len(aday)), replace=False) if len(aday) else []): isler.setdefault(t, []).append((k.key, k.giris))
-                with cf.ProcessPoolExecutor() as ex:
-                    RR = [x for L_ in ex.map(rast, [(t, D[t], g, aralik, fz) for t, g in isler.items() if t in D], chunksize=4) for x in L_]
+                with cf.ProcessPoolExecutor(mp_context=MC) as ex:
+                    RR = [x for L_ in ex.map(rast, [(t, D[t], g, aralik, fz, KESIM, TAKVIM) for t, g in isler.items() if t in D], chunksize=4) for x in L_]
                 RD = {}
                 for key, r in RR: RD.setdefault(key, []).append(r)
                 so = {}
@@ -205,7 +215,7 @@ def main():
                     o = dict(n=int(len(X)))
                     ne = np.array([len(RD.get(kk, [])) for kk in X.key])
                     o['esler'] = dict(ort=round(float(ne.mean()), 3), bes_pay=round(float((ne == NRAST).mean()), 4), en_az=int(ne.min()), sifir=int((ne == 0).sum()))
-                    o['eksik_vade'] = {uk: {f'{y}_{v}': int(sum(z[uk] == v for z in X.eksik) if y == 'olay' else sum(q['_eksik'][uk] == v for kk in X.key for q in RD.get(kk, [])))
+                    o['eksik_vade'] = {uk: {f'{y}_{v}': int(sum(z[uk][v] for z in X.eksik) if y == 'olay' else sum(q['_eksik'][uk][v] for kk in X.key for q in RD.get(kk, [])))
                                             for y in ('olay', 'rast') for v in ('eksik', 'erken')} for uk in UFUK}
                     for uk, uf in UFUK.items():
                         for ck in CIKIS:
@@ -226,12 +236,16 @@ def main():
                     print(u, aralik, fz, tur, 'n', len(X), '| 12a süre', o['12a_sure'], '| 12a ort.altı', o['12a_ortalama_alti']['rast_fark'], o['12a_ortalama_alti']['spy_fark'],
                           '| 6a süre', o['6a_sure']['rast_fark'], '| pf', o['portfoy_12a_sure'], o['portfoy_12a_ortalama_alti'], flush=True)
                 out['sonuc'][f'{u} {aralik} {fz}'] = so
-                json.dump(out, open(os.path.join(HERE, 'sonuc_s61_uzun_taban.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
+                json.dump(out, open(os.path.join(HERE, cikti), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
     # SPY al-tut portföy karşılaştırması (aynı dönem)
     s = spc[spc.index >= SY.BAS]; out['spy_al_tut'] = dict(yillik=round(100 * ((s.iloc[-1] / s.iloc[0]) ** (252 / len(s)) - 1), 1), dusus=round(100 * float((s / s.cummax() - 1).min()), 1))
-    json.dump(out, open(os.path.join(HERE, 'sonuc_s61_uzun_taban.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
+    json.dump(out, open(os.path.join(HERE, cikti), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
     print('SPY', out['spy_al_tut'], 'süre sn', round(time.time() - t0), flush=True)
 
 
 if __name__ == '__main__':
-    main()
+    main('fork')
+    main('spawn', 'sonuc_s61_uzun_taban_spawn.json')         # aynı veriyle; iki dosya aynı olmalı (#33 yorum 8248666830)
+    a = json.load(open(os.path.join(HERE, 'sonuc_s61_uzun_taban.json'), encoding='utf-8')); b = json.load(open(os.path.join(HERE, 'sonuc_s61_uzun_taban_spawn.json'), encoding='utf-8'))
+    a.pop('tarih', None); b.pop('tarih', None)
+    print('fork ve spawn sonuçları AYNI' if json.dumps(a, sort_keys=True, default=str) == json.dumps(b, sort_keys=True, default=str) else 'UYARI: fork ve spawn sonuçları FARKLI', flush=True)

@@ -78,6 +78,6 @@ Ham kararla tüm şartları geçen 3 seçenek:
 SPY al-tut %10,2 / −%55,2. Aday kümesi düzeltmeler boyunca 3→2→2→3→2→3; aylık seçeneklerin t'si 2,1 çevresinde: kırılgan.
 
 ## Sınırlama (31 Ara): U2 paneli tam değil
-"Erken biten 0" çünkü batan/satın alınan hisseler panelde yok (sp500_fiyat_durum.csv.gz): çıkan 916 üyenin 576'sında Yahoo verisi yok, 186'sı ilk işlem üyelikten sonra.
+"Erken biten 0" çünkü batan/satın alınan hisseler panelde yok (sp500_fiyat_durum.csv.gz): endeksten çıkış kaydı 916 (875 sembol); fiyatlı 150 kayıt (143 sembol); fiyatsız 766 kayıt (736 sembol): Yahoo verisi yok 576 (552), ilk işlem üyelikten sonra 186 (180), açıklanamayan uçurum 4 (4). Toplam 1.419 üyelik kaydı, 1.338 sembol.
 30 Haziran'da 500 üyeden fiyatlı olan: 2000 %39, 2005 %47, 2010 %60, 2015 %69, 2020 %85, 2025 %94. Hayatta kalma yanlılığı U2'de de var (özellikle 2010 öncesi);
 rastgeleye fark aynı panelden olduğu için kısmen korunur, portföy getirisi/düşüşü muhtemelen iyimser. Düzeltme için batan şirketli veri (Norgate/Sharadar, ücretli) gerekir.
