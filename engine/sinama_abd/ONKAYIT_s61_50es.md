@@ -17,3 +17,6 @@ ve 5. portföy 45 günlük dönemlerde artı payı (artı sayısı / dönem say�
 Sağlam aday = üç tohumun üçünde de aday. Raporlanan: 36 seçeneğin (2 aralık × 2 tür taban/fincan × 3 vade × 3 çıkış) hepsi, her tohum ve faz için
 ham t, rastgele farkı, on yıl artı sayısı, portföy yıllık/düşüş, 45 g payı, aday/değil; sonuç nasıl çıkarsa çıksın.
 Ayrıca 5 eşli sonuçla (aynı veri, tohum 61-66) yan yana.
+
+Ek (31 Ara 16:20 UTC, koşudan ÖNCE; #33 denetim isteği): eşler her olay için ayrı RNG ile çekilir: tohum + crc32("hisse|sinyal günü|tür|aralık|faz");
+uygun üye listesi sıralanır. Böylece bir olay değişince diğer olayların eşleri kaymaz. (Önceki koşulardaki tek RNG akışı kaldırıldı.)

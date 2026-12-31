@@ -2,7 +2,7 @@
 haftalık ve aylık mumda uzun taban / fincan kırılımı, kırılınca al (ertesi seans açılışı), elde tutma 3/6/12 ay; çıkış: süre sonu, tabanın altı, uzun ortalamanın altı.
 Kıyas: aynı giriş/çıkış günlerinde SPY ve aynı günün o günkü üyelerinden rastgele 5 hisse (aynı çıkış kuralıyla). Evren: U2 o günkü S&P 500 (batanlar dahil), U0 canlı havuz.
 Maliyet gidiş-dönüş %0,4 (2×). Portföy: sinyal başına özsermayenin %10'u, en çok 10 pozisyon, Decimal nakit, günlük değerleme. Yalnız ölçüm."""
-import os, sys, json, time, concurrent.futures as cf, multiprocessing as mp, warnings; warnings.filterwarnings('ignore')
+import zlib, os, sys, json, time, concurrent.futures as cf, multiprocessing as mp, warnings; warnings.filterwarnings('ignore')
 from decimal import Decimal as Dm, ROUND_HALF_EVEN
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
@@ -214,7 +214,6 @@ def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json', tohum=61, nrast=NRAST
     import sp500_yarim as SY
     from sp500_vix import uye_maskesi
     from tarihsel_sinama import veri
-    RNG = np.random.default_rng(tohum)          # her koşuda aynı tohumdan (fork/spawn karşılaştırması aynı eşleri seçsin)
     t0 = time.time()
     if 'D0' not in _VERI: _VERI['D0'] = veri()
     D0 = _VERI['D0']; spy = D0['SPY']; gunler = spy.index
@@ -256,7 +255,11 @@ def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json', tohum=61, nrast=NRAST
                         aday = np.array(T)
                     # eşler uygunluk elemesinden SONRA seçilir (31 Ara, #33 yorum 8246283103): girişte veri var, ≥ GECMIS gün geçmiş, ertesi gün var
                     aday = [t for t in aday if uygun(t, k.giris)]
-                    for t in (RNG.choice(aday, size=min(nrast, len(aday)), replace=False) if len(aday) else []): isler.setdefault(t, []).append((k.key, k.giris))
+                    # olay başına ayrı RNG (31 Ara, #33): tohum + olay kimliğinden (hisse, sinyal günü, tür, aralık, faz) türetilir;
+                    # bir olay eklenip çıkınca diğer olayların eşleri kaymaz. aday listesi sıralı (sıra çekilişi etkilemesin).
+                    aday = sorted(aday)
+                    rg = np.random.default_rng([tohum, zlib.crc32(f'{k.t}|{k.gun.date()}|{k.tur}|{aralik}|{fz}'.encode())])
+                    for t in (rg.choice(aday, size=min(nrast, len(aday)), replace=False) if len(aday) else []): isler.setdefault(t, []).append((k.key, k.giris))
                 with cf.ProcessPoolExecutor(mp_context=MC) as ex:
                     RR = [x for L_ in ex.map(rast, [(t, D[t], g, aralik, fz, KESIM, TAKVIM) for t, g in isler.items() if t in D], chunksize=4) for x in L_]
                 RD = {}
