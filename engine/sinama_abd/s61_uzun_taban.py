@@ -70,7 +70,7 @@ def bir(args):
     t, d, aralik, faz = args; out = []
     try:
         d = d[['Open', 'High', 'Low', 'Close']].dropna()
-        if len(d) <= GECMIS: return out
+        if len(d) < 2: return out
         B = mumlar(d, aralik, faz); sma = uzun_ort(d, aralik, faz, B)
         Ci = {g: i for i, g in enumerate(d.index)}
         for j, tur, tab in olaylar(B, aralik):
@@ -81,7 +81,8 @@ def bir(args):
             for uk, uf in UFUK.items():
                 for ck in CIKIS:
                     ci, cf_ = cikis(d, gi, uf, ck, tab, sma); r[f'{uk}_{ck}'] = (float(cf_ / e - 1 - MAL), str(d.index[ci].date()))
-            out.append(dict(t=t, gun=d.index[gs], giris=d.index[gi], tur=tur, tab=tab, e=float(e), r=r))
+            out.append(dict(t=t, gun=d.index[gs], giris=d.index[gi], tur=tur, tab=tab, e=float(e), r=r,
+                            eksik={uk: bool(gi + uf > len(d) - 1) for uk, uf in UFUK.items()}))
     except Exception as ex:
         print('hata', t, type(ex).__name__, ex, flush=True)
     return out
@@ -93,7 +94,7 @@ def rast(args):
     try:
         d = d[['Open', 'High', 'Low', 'Close']].dropna(); Ci = {g: i for i, g in enumerate(d.index)}
         son_n = AYAR[aralik][4]
-        if len(d) <= GECMIS: return out
+        if len(d) < 2: return out
         B = mumlar(d, aralik, faz); sma = uzun_ort(d, aralik, faz, B); BL = B.Low.to_numpy()
         for key, g in gunler:
             gi = Ci.get(g)
@@ -106,7 +107,7 @@ def rast(args):
             for uk, uf in UFUK.items():
                 for ck in CIKIS:
                     ci, cf_ = cikis(d, gi, uf, ck, tab, sma); r[f'{uk}_{ck}'] = float(cf_ / e - 1 - MAL)
-            out.append((key, r))
+            r['_eksik'] = {uk: bool(gi + uf > len(d) - 1) for uk, uf in UFUK.items()}; out.append((key, r))
     except Exception as ex:
         print('hata r', t, type(ex).__name__, flush=True)
     return out
@@ -135,10 +136,10 @@ def portfoy(E, kol, kapan, gunler):
             if v is not None and v == v: p['son'] = float(v)
         nav.append(float(nakit + sum((p['q'] * Dm(repr(p['son'])) for p in acik), Dm(0))))
     s = pd.Series(nav, index=gunler); s = s[s.index >= E.giris.min()] if len(E) else s
-    if len(s) < 300: return None, None, None
+    if len(s) < 300: return None, None, None, None, None
     yil = (s.iloc[-1] / s.iloc[0]) ** (252 / len(s)) - 1
-    p45 = float((s.iloc[::45].pct_change().dropna() > 0).mean())
-    return round(100 * yil, 1), round(100 * float((s / s.cummax() - 1).min()), 1), round(p45, 3)
+    r45 = s.iloc[::45].pct_change().dropna(); arti, top = int((r45 > 0).sum()), int(len(r45))
+    return round(100 * yil, 1), round(100 * float((s / s.cummax() - 1).min()), 1), (arti / top if top else None), arti, top
 
 
 def main():
@@ -150,6 +151,7 @@ def main():
     T2 = sorted(DU[DU.fiyatli].t.unique()); D2 = SY.indir([t for t in T2 if t not in D0]); D = {**D2, **D0}
     T2 = [t for t in T2 if t in D]; T0 = [t for t in D0 if t != 'SPY']
     kapan = {t: D[t].Close.to_dict() for t in set(T0) | set(T2)}; spc = spy.Close
+    IX = {t: D[t][['Open', 'High', 'Low', 'Close']].dropna().index for t in set(T0) | set(T2)}
     out = dict(tarih=str(pd.Timestamp.today().date()), aciklama=__doc__.split('\n')[0], sonuc={})
     for u, T in (('U2', T2), ('U0', T0)):
         for aralik in ('haftalik', 'aylik'):
@@ -163,12 +165,18 @@ def main():
                 # rastgele: aynı gün o günkü üyelerden 5 hisse
                 uy = DU[DU.fiyatli & DU.t.isin(T)] if u == 'U2' else None
                 isler = {}
+                def uygun(t, g):
+                    ix = IX.get(t)
+                    if ix is None or g not in ix: return False
+                    p_ = ix.get_loc(g); return GECMIS <= p_ and p_ + 1 < len(ix)
                 for k in E.itertuples():
                     if u == 'U2':
                         aday = uy[(uy.bas <= k.gun) & ((uy.bit.isna()) | (uy.bit > k.gun))].t.to_numpy()
                     else:
                         aday = np.array(T)
-                    for t in RNG.choice(aday, size=min(NRAST, len(aday)), replace=False): isler.setdefault(t, []).append((k.key, k.giris))
+                    # eşler uygunluk elemesinden SONRA seçilir (31 Ara, #33 yorum 8246283103): girişte veri var, ≥ GECMIS gün geçmiş, ertesi gün var
+                    aday = [t for t in aday if uygun(t, k.giris)]
+                    for t in (RNG.choice(aday, size=min(NRAST, len(aday)), replace=False) if len(aday) else []): isler.setdefault(t, []).append((k.key, k.giris))
                 with cf.ProcessPoolExecutor() as ex:
                     RR = [x for L_ in ex.map(rast, [(t, D[t], g, aralik, fz) for t, g in isler.items() if t in D], chunksize=4) for x in L_]
                 RD = {}
@@ -178,6 +186,10 @@ def main():
                     X = E if tur == 'hepsi' else E[E.tur == tur]
                     if len(X) < 20: so[tur] = dict(n=int(len(X))); continue
                     o = dict(n=int(len(X)))
+                    ne = np.array([len(RD.get(kk, [])) for kk in X.key])
+                    o['esler'] = dict(ort=round(float(ne.mean()), 3), bes_pay=round(float((ne == NRAST).mean()), 4), en_az=int(ne.min()), sifir=int((ne == 0).sum()))
+                    o['eksik_vade'] = {uk: dict(olay=int(sum(z[uk] for z in X.eksik)),
+                                                rast=int(sum(q['_eksik'][uk] for kk in X.key for q in RD.get(kk, [])))) for uk in UFUK}
                     for uk, uf in UFUK.items():
                         for ck in CIKIS:
                             kol = f'{uk}_{ck}'; r = X.r.map(lambda z: z[kol][0]).to_numpy()
@@ -191,7 +203,7 @@ def main():
                                           rast_fark_yil_t=round(float(yy.mean() / (yy.std(ddof=1) / np.sqrt(len(yy)))), 2) if len(yy) > 2 else None,
                                           on_yil=dek, rast_ort=round(float(np.nanmean(rnd)), 4))
                     for kol in ('3a_ortalama_alti', '6a_ortalama_alti', '6a_sure', '12a_sure', '12a_ortalama_alti', '12a_taban_alti'):
-                        try: o['portfoy_' + kol] = dict(zip(('yillik', 'dusus', 'donem45_arti'), portfoy(X, kol, kapan, gunler)))
+                        try: o['portfoy_' + kol] = dict(zip(('yillik', 'dusus', 'donem45_arti', 'donem45_arti_n', 'donem45_n'), portfoy(X, kol, kapan, gunler)))
                         except Exception as ex_: o['portfoy_' + kol] = dict(hata=f'{type(ex_).__name__}: {ex_}')
                     so[tur] = o
                     print(u, aralik, fz, tur, 'n', len(X), '| 12a süre', o['12a_sure'], '| 12a ort.altı', o['12a_ortalama_alti']['rast_fark'], o['12a_ortalama_alti']['spy_fark'],
