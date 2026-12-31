@@ -61,15 +61,18 @@ def etiket_hazirla():
 
 def _yil(yr):
     H6.yol(); from fit import model
-    Q = pd.read_pickle(f"{HD}/on.pkl"); X = np.load(f"{HD}/on_x.npy", mmap_mode="r"); M = np.load(f"{HD}/on_m.npy"); mi = np.load(f"{HD}/mi.npy"); t0, t1 = T(f"{yr}-01-01"), T(f"{yr + 1}-01-01"); y = Q.isabet.values
-    tr = np.flatnonzero((Q.bil_on.values < t0.value) & ~np.isnan(y) & (Q.evren.values < 9)); tr = tr[np.random.default_rng(yr).random(len(tr)) < 0.35]
-    te = np.flatnonzero((Q.tarih.values >= np.datetime64(t0)) & (Q.tarih.values < np.datetime64(t1)) & (Q.sira.values >= 799)); del Q
-    A = np.hstack([X[tr], M[mi[tr]]]); Fk = (~np.isnan(A)).mean(axis=0) >= 0.02; m = model("gbm", 300).fit(A[:, Fk], y[tr].astype(int)); del A
-    p = m.predict_proba(np.hstack([X[te], M[mi[te]]])[:, Fk])[:, 1]; print(yr, "eğitim", len(tr), "sınama", len(te), time.strftime("%H:%M:%S"), flush=True); return te, p
+    X = np.load(f"{HD}/on_x.npy", mmap_mode="r"); M = np.load(f"{HD}/on_m.npy", mmap_mode="r"); mi = np.load(f"{HD}/mi.npy", mmap_mode="r"); t0, t1 = T(f"{yr}-01-01"), T(f"{yr + 1}-01-01"); S = np.load(f"{HD}/on_s.npz"); y, tarih = S["y"], S["tarih"]
+    tr = np.flatnonzero((S["bil"] < t0.value) & ~np.isnan(y) & (S["evren"] < 9)); tr = tr[np.random.default_rng(yr).random(len(tr)) < 0.35]
+    te = np.flatnonzero((tarih >= np.datetime64(t0)) & (tarih < np.datetime64(t1)) & (S["sira"] >= 799)); nx = X.shape[1]
+    A = np.empty((len(tr), nx + M.shape[1]), "float32"); A[:, :nx] = X[tr]; A[:, nx:] = M[mi[tr]]; Fk = np.array([(~np.isnan(A[:, j])).mean() >= 0.02 for j in range(A.shape[1])])
+    if not Fk.all(): A = A[:, Fk]
+    m = model("gbm", 300).fit(A, y[tr].astype(int)); del A
+    p = np.concatenate([m.predict_proba(np.hstack([X[i], M[mi[i]]])[:, Fk])[:, 1] for i in np.array_split(te, 4)]); print(yr, "eğitim", len(tr), "sınama", len(te), time.strftime("%H:%M:%S"), flush=True); return te, p
 
 
 def egit():
-    with ProcessPoolExecutor(4) as ex: R = list(ex.map(_yil, sorted(H6.YILLAR, reverse=True)))
+    Q = pd.read_pickle(f"{HD}/on.pkl"); np.savez(f"{HD}/on_s.npz", y=Q.isabet.values, bil=Q.bil_on.values.astype("int64"), evren=Q.evren.values, sira=Q.sira.values, tarih=Q.tarih.values); del Q
+    with ProcessPoolExecutor(int(os.environ.get("ISCI", "4"))) as ex: R = list(ex.map(_yil, sorted(H6.YILLAR, reverse=True)))
     Q = pd.read_pickle(f"{HD}/on.pkl"); O = Q.iloc[np.concatenate([a for a, _ in R])].copy(); O["p"] = np.concatenate([b for _, b in R]); O.sort_values(["tarih", "ticker"]).reset_index(drop=True).to_pickle(f"{HD}/oos_on.pkl")
 
 
@@ -86,7 +89,7 @@ def canli_esitlik(n=6):
     for t in ["AAPL", "XOM", "NVDA", "KO", "BA", "JPM"][:n]:
         i = np.flatnonzero((Q.ticker == t) & (Q.evren == 1))[-1:]
         if len(i) == 0: continue
-        z = pd.DataFrame(np.hstack([X[i], M[mi[i]]]).astype(float), columns=AD)[Fk]; r = o.onceden_hisse(t, pan[t]); print(f"   {t} {Q.tarih[i[0]].date()} panel {m.predict_proba(z)[0, 1]:.4f} | canlı kod {r['veri_tarihi']} {r['dip20']['skor']:.4f}")
+        z = pd.DataFrame(np.hstack([X[i], M[mi[i]]]).astype(float), columns=AD)[Fk]; r = o.onceden_hisse(t, pan[t][pan[t].index <= Q.tarih[i[0]]]); print(f"   {t} {Q.tarih[i[0]].date()} panel {m.predict_proba(z)[0, 1]:.4f} | canlı kod {r['veri_tarihi']} {r['dip20']['skor']:.4f}")
 
 
 def olc(ad, D, s, sat, TB, olcu=OLCU):

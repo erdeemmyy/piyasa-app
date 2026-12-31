@@ -1,0 +1,23 @@
+"""abd_hisseon20: etiket tanımı ve kesinleşme günü, olc() kıyasları elle."""
+import os, sys
+import numpy as np, pandas as pd
+B = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [B, os.path.join(os.path.dirname(B), "piyasa_yonu", "dip_tepe")]
+import abd_hisseon20 as S
+from onceden import onceden_etiket
+
+
+def test_etiket_ve_kesinlesme():
+    c = np.r_[np.linspace(90, 60, 20), np.linspace(61, 99, 20), np.linspace(100, 60, 50), np.linspace(61, 120, 60)]; s = pd.Series(c, pd.bdate_range("2020-01-01", periods=len(c))); E, piv = onceden_etiket(s, 0.20, 20)
+    dip = 89; t = np.arange(len(c)); assert [p[0] for p in piv if p[1] == -1] == [19, dip]
+    k = E.bilinme20.notna().values; assert np.array_equal(E.dip20.values[k] == 1, (((dip - t > 0) & (dip - t <= 20)) | ((19 - t > 0) & (19 - t <= 20)))[k])
+    b = int(E.bilinme20.values[80])                                                   # o güne kadarki seriyle etiket aynı, bir gün öncesinde bilinmiyor
+    assert onceden_etiket(s.iloc[:b + 1], 0.20, 20)[0].dip20.iloc[80] == 1 and np.isnan(onceden_etiket(s.iloc[:b], 0.20, 20)[0].dip20.iloc[80])
+
+
+def test_olc_kiyaslar(monkeypatch):
+    monkeypatch.setattr(S, "MIN", 1); r = np.random.default_rng(0); n, m = 6, 260; g = np.repeat(np.arange(m), n); ta = pd.bdate_range("2001-01-01", periods=m)
+    D = pd.DataFrame(dict(gun=g, tarih=ta[g], s=np.tile([True] + [False] * 5, m), vol60=np.tile([2.0, 1.98, 2.02, 5, 6, 7], m), dd60=np.tile([-.1, -.2, -.3, -.5, 0, 0], m), isabet=100. * (r.random(n * m) < .3)))
+    D["yy"] = D.tarih.dt.year.astype(str) + "-" + np.where(D.tarih.dt.month <= 6, "1", "2"); T, sat = {}, []; S.olc("x", D, D.s, sat, T, ["isabet"]); y = D.isabet.values.reshape(m, n); h = (pd.Series(ta).dt.month <= 6).values & (ta.year == 2001)
+    assert np.isclose(T["x", "isabet", "evren", "2001-26"].fark["2001-1"], (y[h, 0] - y[h].mean(1)).mean())
+    assert np.isclose(T["x", "isabet", "oynaklık eşi", "2001-26"].fark["2001-1"], (y[h, 0] - y[h, 1:3].mean(1)).mean())
+    assert np.isclose(T["x", "isabet", "basit", "2001-26"].fark["2001-1"], (y[h, 0] - y[h, 3]).mean())

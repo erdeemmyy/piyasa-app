@@ -1,13 +1,13 @@
 {
- "tarih": "2026-12-30",
+ "tarih": "2026-12-31",
  "kaynak_issizlik": "önbellek",
  "durum": "İÇERİDE KAL",
  "tepe": false,
  "dip": true,
  "w": 1.0,
- "kapanis": 7331.44,
- "sma200": 7402.03,
- "sma_uzaklik": -0.95,
+ "kapanis": 7265.61,
+ "sma200": 7404.78,
+ "sma_uzaklik": -1.88,
  "issizlik": 4.0,
  "issizlik_ort12a": 4.24,
  "son_azalt_tarih": "2026-04-14",
@@ -74,5 +74,5 @@
   },
   "notu": "Düşüşü belirgin azaltır; 2014-2026'da getiri önceki kuraldan ~1 puan düşük; ani çöküşlerde (2020) gecikmeli. Nasdaq, Dow, Russell 2000 ve 1950-2000'de de doğrulandı."
  },
- "olusturma": "2026-12-30 23:40 UTC"
+ "olusturma": "2026-12-31 23:37 UTC"
 }

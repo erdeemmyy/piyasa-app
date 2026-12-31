@@ -4,6 +4,21 @@
 
 Kural: kanıtlanmamış hiçbir kural motora girmez. Bu kol motor dosyalarını yalnızca okur; öneriler bu dalda ve bu notta kalır.
 
+## Gece 31 Ara: hisse kartındaki 'tepe uyarısı satış sinyali değil, büyük hareket riskidir' cümlesi DOĞRU; ama uyarının söylediği büyük ölçüde hissenin zaten oynak olduğu (`abd_hissetepe60.py`, `sonuclar/abd_hissetepe60_*`)
+- İzleme (30 Ara verisi; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,84 / al-tut 0,98 (fark 0,15, eşik 0,20). BIST KÖTÜLEŞME sürüyor (−0,87 / −0,05; motorda bağlı değil, nedeni 24 Ara'da incelendi; skor tazelendi).
+- Ölçütler sonuçtan önce yazıldı (0aff005). 365 hisse; canlı hisse tepe modeli her yıl yalnız geçmişle yeniden eğitildi (skor dağılımı canlıyla 0,9997 korelasyonlu; veri 11 Ara'ya kadar). Birim = takvim yarıyılı, eşit ağırlık; pencere 60 işlem günü.
+| Dönem | yarıyıl | hareket (en yüksek/en düşük) uyarı / aynı gün evren | en iyi nokta farkı | en kötü nokta farkı | 60g getiri farkı [%95] | artıda kalma uyarı / evren |
+|---|---|---|---|---|---|---|
+| 2001-26 | 32 | %32,2 / %20,6 (p 0,0001) | +6,5 | −4,9 | +0,6 [−2,0; +3,0] | %58 / %63 |
+| 2001-13 | 14 | %37,3 / %21,4 | +8,9 | −6,5 | +0,8 [−3,4; +4,5] | %60 / %65 |
+| 2014-26 | 18 | %28,2 / %19,9 | +4,6 | −3,6 | +0,5 [−2,9; +3,3] | %57 / %61 |
+- **'Büyük hareket riski' ölçütü GEÇTİ:** 32 yarıyılın 32'sinde hareket evrenden büyük, iki yönde de büyük, iki alt evrende ve 26 fonda aynı işaret. (Hareket 100·ln; diğer sütunlar puan.)
+- **'Satış sinyali değildir' ÇÜRÜTÜLMEDİ** (getiri farkı eksi değil, p 0,68). Bu zayıf kanıt: evren bugün yaşayan şirketler, uyarıdan sonra batanlar yok; artıda kalma oranı da 4 puan düşük.
+- **'Oynaklığın ötesinde bilgi' ölçütü kâğıt üstünde GEÇTİ (+1,9 puan, Holm p 0,004), ama buna güvenmiyorum:** eş hisselerin son 60 günlük oynaklığı uyarılı hisselerden %5 düşük kalmıştı (%3,19 / %3,34). Oynaklık tam eşitlenince
+  (`--ek`, sonradan, ölçüt değil; satırların %89'u) fark +1,2'ye iniyor (p 0,04), 2014-26'da +0,6 (p 0,38). Kümenin ilk gününde de fark yok (+0,2, p 0,27).
+- Bilgi: uyarılı günlerin %17'si gerçek tepe bölgesiydi (aynı gün evren %4), yani altıda biri. Oynaklığı eşit hisselere göre getiri −1,2 puan (p 0,03; sonradan bakıldı, çok sayıda satırdan biri, kanıt sayılmaz).
+- Karar: motora bir şey bağlanmadı, ekran metni doğru, değişmiyor. 30 Ara bölümü arşive taşındı.
+
 ## Hedef (erdem, 12 Ara 2026)
 ABD ve BIST için **ayrı ayrı** dip/tepe al-sat uyarısı veren bir algoritma bulmak. Her türlü parametre denenecek, motordaki
 mevcut kuraldan geçmiş veride daha iyi olana kadar testler sürecek. İki piyasanın sonucu ayrı raporlanır.
