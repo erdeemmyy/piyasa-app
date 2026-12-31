@@ -97,3 +97,4 @@ if __name__ == '__main__':
         print('tohum', th, out['tohum'][th], flush=True)
     print('adaylar', {v: [k for k, x in out['ozet'][v].items() if x['aday']] for v in VS})
     json.dump(out, open(os.path.join(HERE, 'sonuc_s61_fark.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
+# koşu D (31 Ara): koşu C ile aynı kod ve sabit veri; tam olay sha256 aynı olmalı
