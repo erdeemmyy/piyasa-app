@@ -778,11 +778,37 @@ RV:
 
 Sonuç: en büyük zarar yine 2020-02-24 tek kararından geliyor. Kaçırılan bildirimi bir seans sonra işlemek bu zararın hemen hepsini geri alıyor. Kurala eklenecek bir şey yok; bu bildirim işlemesi için bir işletim notu.
 
+### Negatif getiri payı eklenmiş RV (risk21bi tekrarı, denetim/negatif_pay_kontrol.py → sonuc/negatif_pay.txt)
+Log RV'ye son 20 günde getiri karelerinin negatif günlere düşen payı eklendi; bu, aşağı yönlü oynaklığın günlük vekili (Patton-Sheppard). Model 1760 günde yıllık ileri eğitiliyor; yıl sonunu aşan etiketler eğitimden çıkarılıyor.
+
+Bağımsız kod payı kapanışlardan döngüyle hesaplıyor; standartlaştırma ve lojistik kendi kurulumumuz. Bütün sayılar üçüncü tarafınkiyle aynı.
+
+Ek değişkenin ağırlığı küçük. 2025 eğitiminde standart katsayılar: RV 0,638, negatif pay 0,058.
+
+Puanlar (Brier / ECE10):
+- 2019-21: RV 0,111103 / 0,099500 → aday 0,111009 / 0,098312. VIX 0,108042 / 0,096004; aday onu geçmiyor.
+- 2022-25: RV 0,157441 / 0,044810 → aday 0,156518 / 0,046902. Brier iyileşiyor, ECE10 kötüleşiyor.
+- Ölçüt geçmiyor. Vade, kredi ve genişlik de geçmiyor.
+- Yıllık Brier'de aday 7 yılın 4'ünde RV'den iyi.
+
+Hesap (temiz günlerde p ≥ 0,20 → 20 seans yarım, 20 başlangıç medyanı):
+- RV: 1599,54 $, DD −20,89, 22 emir.
+- Aday: 1435,245 $, DD −23,59, 18 emir.
+- Al-tut: 1438,77 $, DD −33,72.
+
+Bayrağı değişen temiz gün sayısı 14; hepsinde olasılık 0,20 eşiğinin ±0,02 yakınında.
+- RV'de açık, adayda kapalı (9 gün): 2021-03-10, 2022-04-11, 2022-08-05/08/10/11/22, 2023-02-13/14.
+- Adayda açık, RV'de kapalı (5 gün): 2021-12-14, 2023-02-24/27, 2025-01-15/16.
+
+Ağustos 2022'de son 20 günün negatif payı düşük (0,11-0,19), bu yüzden aday o ayki yarım bloğu kaçırıyor. Başlangıç 0'da en derin dip 2020-03-23'ten 2022-10-12'ye kayıyor. 2020 Şubat-Mart korumasını (20 yarım gün) iki model de koruyor.
+
+Sonuç: kural bağlanmaz.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 66 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bh (59 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 66 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 67 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bi (60 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 67 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 66 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 67 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

@@ -1,0 +1,38 @@
+2025 eğitimi: n 4170, katsayı (rv, neg, standart) [0.6375, 0.0583], sabit -1.7029
+n/pozitif [(757, 85), (1003, 202), (1760, 287)]
+   vix      Brier/ECE10 19-21 0.108042/0.096004  22-25 0.158091/0.051870  19-25 0.136564/0.024844
+   rv       Brier/ECE10 19-21 0.111103/0.099500  22-25 0.157441/0.044810  19-25 0.137510/0.044594
+   term     Brier/ECE10 19-21 0.103085/0.086985  22-25 0.162813/0.056512  19-25 0.137123/0.030873
+   credit   Brier/ECE10 19-21 0.107960/0.096023  22-25 0.158425/0.048910  19-25 0.136719/0.023675
+   breadth  Brier/ECE10 19-21 0.106838/0.091586  22-25 0.159436/0.060631  19-25 0.136813/0.026117
+   neg      Brier/ECE10 19-21 0.111009/0.098312  22-25 0.156518/0.046902  19-25 0.136944/0.038046
+   ölçüt term: False; Brier < RV iki kesitte False, 2019-21 Brier/ECE < VIX True/True
+   ölçüt credit: False; Brier < RV iki kesitte False, 2019-21 Brier/ECE < VIX True/False
+   ölçüt breadth: False; Brier < RV iki kesitte False, 2019-21 Brier/ECE < VIX True/True
+   ölçüt neg: False; Brier < RV iki kesitte True, 2019-21 Brier/ECE < VIX False/False
+   yıllık Brier neg < RV: 4/7 {2019: 0, 2020: 1, 2021: 0, 2022: 1, 2023: 1, 2024: 0, 2025: 1}
+hesap (son $, DD, Sharpe0, emir, ücret; 20 başlangıç medyanı):
+   vix      1347.380 / -20.8906 / 0.9682 / 42 / 83.205
+   rv       1599.540 / -20.8906 / 1.0793 / 22 / 44.045
+   term     1206.325 / -24.5631 / 0.8555 / 40 / 77.395
+   credit   1277.830 / -23.0736 / 0.9083 / 40 / 78.810
+   breadth  1226.980 / -20.8998 / 0.8825 / 42 / 80.885
+   neg      1435.245 / -23.5918 / 0.9703 / 18 / 35.705
+   al-tut   1438.770 / -33.7173
+bayrağı değişen temiz gün: 14 (yalnız RV'de 9, yalnız neg'de 5)
+   2021-03-10: RV 0.2001 → neg 0.1989 (kapandı); neg payı 0.455
+   2021-12-14: RV 0.1973 → neg 0.2005 (açıldı); neg payı 0.538
+   2022-04-11: RV 0.2021 → neg 0.1932 (kapandı); neg payı 0.339
+   2022-08-05: RV 0.2067 → neg 0.1887 (kapandı); neg payı 0.190
+   2022-08-08: RV 0.2000 → neg 0.1807 (kapandı); neg payı 0.155
+   2022-08-10: RV 0.2025 → neg 0.1804 (kapandı); neg payı 0.111
+   2022-08-11: RV 0.2015 → neg 0.1794 (kapandı); neg payı 0.110
+   2022-08-22: RV 0.2034 → neg 0.1921 (kapandı); neg payı 0.300
+   2023-02-13: RV 0.2006 → neg 0.1947 (kapandı); neg payı 0.355
+   2023-02-14: RV 0.2002 → neg 0.1943 (kapandı); neg payı 0.354
+   2023-02-24: RV 0.1953 → neg 0.2003 (açıldı); neg payı 0.575
+   2023-02-27: RV 0.1957 → neg 0.2006 (açıldı); neg payı 0.573
+   2025-01-15: RV 0.1985 → neg 0.2068 (açıldı); neg payı 0.643
+   2025-01-16: RV 0.1974 → neg 0.2061 (açıldı); neg payı 0.648
+başlangıç 0 en derin dip (neg): 2022-10-12; 2020 Şub-Mar yarım gün 20
+başlangıç 0 en derin dip (RV): 2020-03-23; 2020 Şub-Mar yarım gün 20
