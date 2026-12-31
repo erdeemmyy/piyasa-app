@@ -210,7 +210,7 @@ def veri_ozeti(D):
     return h.hexdigest()
 
 
-def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json', tohum=61):
+def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json', tohum=61, nrast=NRAST, evrenler=('U2', 'U0')):
     import sp500_yarim as SY
     from sp500_vix import uye_maskesi
     from tarihsel_sinama import veri
@@ -233,7 +233,7 @@ def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json', tohum=61):
     kapan = {t: D[t].Close.to_dict() for t in set(T0) | set(T2)}; spc = spy.Close
     IX = {t: kirp(D[t], KESIM).index for t in set(T0) | set(T2)}
     out = dict(tarih=str(pd.Timestamp.today().date()), aciklama=__doc__.split('\n')[0], sonuc={})
-    for u, T in (('U2', T2), ('U0', T0)):
+    for u, T in [x for x in (('U2', T2), ('U0', T0)) if x[0] in evrenler]:
         for aralik in ('haftalik', 'aylik'):
             for fz in FAZ[aralik]:
                 with cf.ProcessPoolExecutor(mp_context=MC) as ex:
@@ -256,7 +256,7 @@ def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json', tohum=61):
                         aday = np.array(T)
                     # eşler uygunluk elemesinden SONRA seçilir (31 Ara, #33 yorum 8246283103): girişte veri var, ≥ GECMIS gün geçmiş, ertesi gün var
                     aday = [t for t in aday if uygun(t, k.giris)]
-                    for t in (RNG.choice(aday, size=min(NRAST, len(aday)), replace=False) if len(aday) else []): isler.setdefault(t, []).append((k.key, k.giris))
+                    for t in (RNG.choice(aday, size=min(nrast, len(aday)), replace=False) if len(aday) else []): isler.setdefault(t, []).append((k.key, k.giris))
                 with cf.ProcessPoolExecutor(mp_context=MC) as ex:
                     RR = [x for L_ in ex.map(rast, [(t, D[t], g, aralik, fz, KESIM, TAKVIM) for t, g in isler.items() if t in D], chunksize=4) for x in L_]
                 RD = {}
@@ -267,7 +267,7 @@ def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json', tohum=61):
                     if len(X) < 20: so[tur] = dict(n=int(len(X))); continue
                     o = dict(n=int(len(X)))
                     ne = np.array([len(RD.get(kk, [])) for kk in X.key])
-                    o['esler'] = dict(ort=round(float(ne.mean()), 3), bes_pay=round(float((ne == NRAST).mean()), 4), en_az=int(ne.min()), sifir=int((ne == 0).sum()))
+                    o['esler'] = dict(ort=round(float(ne.mean()), 3), bes_pay=round(float((ne == nrast).mean()), 4), en_az=int(ne.min()), sifir=int((ne == 0).sum()))
                     o['eksik_vade'] = {uk: dict(**{f'{y}_{v}': int(sum(bool(z[uk][v]) for z in X.eksik) if y == 'olay' else sum(bool(q['_eksik'][uk][v]) for kk in X.key for q in RD.get(kk, [])))
                                                    for y in ('olay', 'rast') for v in ('eksik', 'erken', 'bosluk', 'fazla', 'takvim_disi')},
                                               olay_bosluk_seans=int(sum(z[uk]['bosluk'] for z in X.eksik)),
@@ -287,7 +287,7 @@ def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json', tohum=61):
                                           rast_fark_yil_t=round(t_ham, 2) if t_ham is not None else None, on_yil=dek, rast_ort=round(float(np.nanmean(rnd)), 4),
                                           # HAM değerler (31 Ara, #33 yorum 8256439275): kararlar bunlarla verilir, yuvarlanmışlar yalnız gösterim
                                           rast_fark_ham=float(np.nanmean(ex_r)), rast_fark_yil_t_ham=t_ham, on_yil_ham=dek_ham)
-                    for kol in ('3a_ortalama_alti', '6a_ortalama_alti', '6a_sure', '12a_sure', '12a_ortalama_alti', '12a_taban_alti'):
+                    for kol in [f'{uk}_{ck}' for uk in UFUK for ck in CIKIS]:   # 31 Ara: 9 seçeneğin hepsi (önceden 6'sı)
                         try: o['portfoy_' + kol] = dict(zip(('yillik', 'dusus', 'donem45_arti', 'donem45_arti_n', 'donem45_n', 'yillik_ham', 'dusus_ham'), portfoy(X, kol, kapan, gunler)))
                         except Exception as ex_: o['portfoy_' + kol] = dict(hata=f'{type(ex_).__name__}: {ex_}')
                     so[tur] = o
