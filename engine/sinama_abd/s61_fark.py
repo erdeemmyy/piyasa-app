@@ -70,3 +70,4 @@ if __name__ == '__main__':
     print('sonuç sha256', out['sonuc_sha'], 'olay sha256', out['olay_sha'], flush=True)
     print('adaylar', {v: [k for k, x in out['ozet'][v].items() if x['aday']] for v in VS})
     json.dump(out, open(os.path.join(HERE, 'sonuc_s61_fark.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=str)
+# koşu B (31 Ara): aynı sabit veriyle tekrar; sonuç A ile birebir aynı olmalı
