@@ -107,3 +107,49 @@ Karar artık HAM değerlerle (t, rast_fark, on yıl, portföy düşüşü ham al
 Eş tohumu duyarlılığı (aynı veri, aynı kod, yalnız 5 rastgele eşin RNG tohumu değişiyor; ham t ile aday sayısı): 61→5, 62→4, 63→2, 64→2, 65→4, 66→2. Altı tohumda da aday: yalnız haftalık 12 ay ort. altı (ham t en düşük 2,035) ve aylık 12 ay ort. altı (en düşük 2,261). Aylık 6 ay ort. altı 3/6, aylık 12 ay süre 3/6, aylık 12 ay taban altı 4/6 tohumda aday.
 3→5 nedeni: 95f77b4a ile 42b650c8 arasında girdi farklıydı (U2 aylık olay sayısı 578/605/618 → 579/604/617; 95f77b4a'da girdi sha kaydı yok). Eklenen ikisi: aylık 6 ay ort. altı (t faz0 1,63 → 2,35) ve aylık 12 ay süre (1,79/1,90/2,05 → 2,15/2,18/2,59). Tohum testi, t'nin eş çekilişine bu büyüklükte duyarlı olduğunu aynı veride gösteriyor (ör. aylık 12 ay süre faz0: 1,20…2,59). Eş seçimi tek RNG akışından sırayla yapıldığı için bir olayın eklenmesi/çıkması sonraki tüm eşleri değiştirir (kod okuması; ayrıca ölçülmedi).
 Sonuç: sağlam aday 2 (haftalık 12 ay ort. altı, aylık 12 ay ort. altı); diğer 3'ü eş çekilişine bağlı. Öneri: karar için eş sayısını artırmak (5 → ör. 50) ya da tohumlar üstünden karar; erdem kararı.
+
+## 10. 50 eşle yeniden ölçüm 31 Ara (ön kayıt ONKAYIT_s61_50es.md bf9d8534 + 94a33511; betik s61_50es.py; sonuç a8c296d9) — GEÇERLİ SONUÇ BU
+Değişen yalnız kıyas: her sinyale aynı gün 50 rastgele uygun S&P üyesi (her olayda 50/50 bulundu), eşler olay başına ayrı RNG (tohum + olay kimliği). Aynı sabit veri (girdi sha 7aa7ad16…), U2, kararlar ham değerle. Tohum 61/62/63. Uygulamaya bir şey eklenmedi.
+SONUÇ: üç tohumda da aynı 3 aday: haftalık taban 12 ay ort. altı, aylık taban 12 ay taban altı, aylık taban 12 ay ort. altı. Başka hiçbir seçenek hiçbir tohumda aday değil. (5 eşte tohuma göre 2-5 aday oynuyordu.) Fincan 18 seçenekte de aday değil.
+Tablo (36 seçenek; aday = kaç tohumda; t = 3 tohum × 3 faz ham t en düşük..en yüksek; portföy ve 45 g eşten bağımsız, faz 0/1/2):
+
+| seçenek | aday | t min..max | portföy yıllık % | en büyük düşüş % | 45 g artı payı (ort.) |
+|---|---|---|---|---|---|
+| haftalik taban 3a sure | 0/3 | 0,01..1,35 | 6,74/5,73/6,63 | -29,25/-28,26/-25,62 | 0,63 |
+| haftalik taban 3a taban_alti | 0/3 | 0,85..2,37 | 6,82/5,50/6,69 | -20,35/-25,10/-24,02 | 0,60 |
+| haftalik taban 3a ortalama_alti | 0/3 | 1,63..3,13 | 6,23/5,41/5,72 | -20,04/-22,87/-23,46 | 0,58 |
+| haftalik taban 6a sure | 0/3 | -0,86..0,43 | 7,72/6,94/8,16 | -36,42/-42,17/-33,13 | 0,63 |
+| haftalik taban 6a taban_alti | 0/3 | 0,31..1,45 | 8,30/6,75/8,21 | -33,03/-31,49/-29,67 | 0,63 |
+| haftalik taban 6a ortalama_alti | 0/3 | 1,49..2,25 | 6,76/5,94/6,58 | -28,37/-28,57/-25,77 | 0,59 |
+| haftalik taban 12a sure | 0/3 | 0,38..1,77 | 8,58/8,96/10,10 | -46,05/-45,29/-48,25 | 0,67 |
+| haftalik taban 12a taban_alti | 0/3 | 1,46..2,32 | 9,97/6,95/10,59 | -36,23/-37,87/-31,30 | 0,64 |
+| haftalik taban 12a ortalama_alti | 3/3 | 2,64..3,30 | 8,70/10,57/9,14 | -28,76/-25,38/-29,77 | 0,62 |
+| haftalik fincan 3a sure | 0/3 | -2,62..0,31 | 0,65/0,75/0,25 | -5,84/-6,84/-8,44 | 0,28 |
+| haftalik fincan 3a taban_alti | 0/3 | -2,06..0,27 | 0,58/0,40/0,21 | -6,49/-12,06/-8,89 | 0,26 |
+| haftalik fincan 3a ortalama_alti | 0/3 | -1,28..1,15 | 0,62/0,54/0,21 | -5,69/-10,35/-9,22 | 0,26 |
+| haftalik fincan 6a sure | 0/3 | -0,59..0,74 | 1,75/1,44/1,78 | -9,32/-8,04/-9,10 | 0,39 |
+| haftalik fincan 6a taban_alti | 0/3 | -0,12..0,28 | 1,51/1,01/1,63 | -9,16/-9,48/-11,42 | 0,35 |
+| haftalik fincan 6a ortalama_alti | 0/3 | 0,37..1,57 | 1,56/1,07/1,49 | -8,60/-8,37/-9,19 | 0,35 |
+| haftalik fincan 12a sure | 0/3 | -1,98..-1,36 | 2,26/2,08/2,38 | -10,46/-19,56/-20,87 | 0,48 |
+| haftalik fincan 12a taban_alti | 0/3 | -1,10..-0,71 | 2,19/1,49/2,12 | -8,70/-10,17/-13,21 | 0,43 |
+| haftalik fincan 12a ortalama_alti | 0/3 | -0,09..1,36 | 2,15/1,13/1,84 | -8,86/-9,93/-10,64 | 0,38 |
+| aylik taban 3a sure | 0/3 | 0,44..2,08 | 3,74/5,29/4,47 | -26,13/-20,92/-30,99 | 0,60 |
+| aylik taban 3a taban_alti | 0/3 | 0,73..1,69 | 3,78/4,91/4,47 | -21,01/-21,79/-21,74 | 0,59 |
+| aylik taban 3a ortalama_alti | 0/3 | 0,97..1,71 | 3,79/5,05/4,07 | -17,12/-19,91/-20,97 | 0,56 |
+| aylik taban 6a sure | 0/3 | 0,35..2,33 | 8,69/8,37/6,71 | -29,73/-32,69/-36,83 | 0,64 |
+| aylik taban 6a taban_alti | 0/3 | 0,67..2,44 | 7,69/8,44/6,62 | -24,07/-26,70/-29,72 | 0,63 |
+| aylik taban 6a ortalama_alti | 0/3 | 1,69..2,53 | 7,36/7,71/6,93 | -19,45/-18,75/-20,28 | 0,62 |
+| aylik taban 12a sure | 0/3 | 1,84..2,77 | 13,00/12,40/11,13 | -31,39/-21,01/-32,75 | 0,64 |
+| aylik taban 12a taban_alti | 3/3 | 2,11..2,83 | 12,43/12,96/10,97 | -29,89/-19,91/-27,59 | 0,64 |
+| aylik taban 12a ortalama_alti | 3/3 | 2,47..3,02 | 10,21/10,95/10,09 | -23,64/-22,37/-23,04 | 0,62 |
+| aylik fincan 3a sure | 0/3 | 0,33..1,54 | 0,94/1,50/1,19 | -10,46/-12,64/-10,28 | 0,39 |
+| aylik fincan 3a taban_alti | 0/3 | 0,85..2,39 | 0,82/1,62/1,23 | -10,46/-8,76/-10,28 | 0,39 |
+| aylik fincan 3a ortalama_alti | 0/3 | 1,01..3,01 | 0,63/1,52/1,24 | -13,07/-8,41/-10,24 | 0,38 |
+| aylik fincan 6a sure | 0/3 | 0,20..2,17 | 2,39/3,04/2,53 | -20,36/-16,36/-11,25 | 0,47 |
+| aylik fincan 6a taban_alti | 0/3 | 0,59..2,53 | 1,89/2,69/2,39 | -15,36/-10,59/-10,57 | 0,45 |
+| aylik fincan 6a ortalama_alti | 0/3 | 0,77..3,02 | 1,54/2,15/2,32 | -10,25/-9,13/-10,24 | 0,42 |
+| aylik fincan 12a sure | 0/3 | -0,52..1,36 | 3,97/4,78/4,37 | -34,24/-36,20/-30,42 | 0,57 |
+| aylik fincan 12a taban_alti | 0/3 | 0,55..2,18 | 3,40/4,46/4,26 | -21,42/-21,77/-16,03 | 0,56 |
+| aylik fincan 12a ortalama_alti | 0/3 | 0,50..2,33 | 1,93/3,29/3,02 | -17,14/-13,03/-11,68 | 0,48 |
+
+SPY al-tut düşüşü −55,2. Sınırlama (bölüm 'Sınırlama'): U2 paneli eksik (çıkan üyelerin çoğu fiyatsız), portföy rakamları iyimser olabilir.
