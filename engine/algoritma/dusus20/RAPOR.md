@@ -873,11 +873,39 @@ Kutu duyarlılığı (vade ECE, VIX ve RV'ye göre; ortak günler):
 
 Sonuç: vadenin kalibrasyon üstünlüğü kutu seçimine duyarlı. Hangi kutu seçilirse seçilsin, 2019-21 Brier'de RV'nin gerisinde kaldığı için ölçüt yine geçmiyor. Kural bağlanmaz.
 
+### CORP ayrıştırması (risk21bl tekrarı, denetim/corp_kontrol.py → sonuc/corp.txt)
+Bu bölüm Brier skorunu sabit kutu kullanmadan üç parçaya ayırıyor (Dimitriadis-Gneiting-Jordan 2021): Brier = MCB − DSC + UNC.
+- MCB: kalibrasyon hatası (küçük olan iyi).
+- DSC: ayırt etme gücü (büyük olan iyi).
+- UNC: belirsizlik, ȳ(1−ȳ); tahminden bağımsız.
+
+Yeniden kalibre edilmiş olasılık izotonik bir uyumla bulunuyor. Bağımsız kodda bunun için kendi PAV algoritmamızı yazdık; eşit tahminler önce tek blokta toplanıyor, sklearn kullanılmıyor. İzotonik uyum yalnız puanı ayrıştırmak için kullanılıyor; tahmine, seçime ya da hesaba girmiyor. Bütün sayılar üçüncü tarafınkiyle aynı.
+
+670 ortak günde, 2022-25:
+- MCB: vade 0,004588, VIX 0,004076. Bu kesitte vade VIX'in gerisinde.
+
+Tüm günlerde, 2022-25:
+- MCB: vade 0,005919, VIX 0,007382.
+- Tüm günlerde iki kesit birlikte alındığında vade MCB koşulunu geçiyor. Ancak 2022-25 Brier'i (0,16281) hem VIX'ten hem RV'den kötü.
+
+Genişlik (9 sektörün 50 günlük ortalama üstü oranı), ortak günlerde:
+- MCB iki kesitte de VIX ve RV'den düşük: 0,003973 ve 0,002212.
+- DSC iki kesitte de VIX'ten düşük: 0,000831 / 0,001819 ve 0,002279 / 0,004226.
+- Yani genişlik iyi kalibre ama ayırt etme gücü daha zayıf; Brier'i bu yüzden VIX'ten kötü.
+
+Brier ve MCB birlikte: ortak günlerde de tüm günlerde de 0/4.
+
+Bir karar yılı çıkarılınca (ortak günler), vadenin MCB'si:
+- RV'den yedi silmenin yedisinde düşük kalıyor.
+- VIX'ten 6/7 silmede düşük; 2019 çıkarılınca +0,00016 ile VIX'in üstüne çıkıyor.
+
+Sonuç: kural bağlanmaz.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 69 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bk (62 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 69 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 70 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bl (63 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 70 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 69 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 70 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
