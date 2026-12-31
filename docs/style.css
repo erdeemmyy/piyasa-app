@@ -608,3 +608,47 @@ html.pnlac #pnlo{opacity:1;pointer-events:auto}html.pnlac #pnl{transform:none}
 .pkr .kay .ilstk,.pkr .kay .ilsk{color:var(--mute);font-weight:500;font-size:11px;width:auto}.pkr .kay .ilsa{font-weight:700;font-size:11.5px}.pkr .kay .ilb>b.up,.pkr .kay .ilb>b.dn,.pkr .kay .ilb>b.mt{font-size:12.5px}
 .pkr .kay .ilb>*{flex:0 0 auto;overflow:visible;min-width:auto}.pkr .kay .ilb>.ilgit{margin-left:auto}
 .alsek{font:700 10.5px var(--ui);color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:10px 4px 4px}.alsek small{font-weight:500;margin-left:4px}
+/* #32 AL listesi ilk AL gününe göre */
+.alby{flex-basis:100%;padding-left:44px;margin-top:3px;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums;line-height:1.4}
+.alby b{color:var(--txt);font-weight:500;font-family:var(--num)}
+.algk>summary{flex-wrap:wrap;row-gap:2px}
+.algk>summary small,.algun small{font-variant-numeric:tabular-nums}
+.algun{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:10px 14px;margin:6px 0;border:1px dashed var(--line);border-radius:12px;font-size:13px;font-weight:600}
+.algun small{color:var(--mute);font-weight:500;font-size:12px}
+.sec small{text-transform:none;letter-spacing:0;font-weight:400;margin-left:4px}
+.alvoz{font-size:12px}
+.sec>small{font-size:12px;font-weight:400;color:var(--mute)}
+.alsk{display:inline-block;font-size:10.5px;padding:1px 6px;border:1px solid var(--line);border-radius:999px;margin-right:4px;color:var(--mute)}
+/* Sağlam oluşum · sınanmadı (AL rozeti değil) */
+.sgl .sgd{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px;border:1px dashed var(--line);color:var(--mute);white-space:nowrap}
+.sgl .sgd.kir{color:var(--txt);border-style:solid}
+.sgl .tk small{display:block}
+.sec.sglb{flex-wrap:wrap;row-gap:2px}
+/* Dar ekranda uzun karar rozeti (YARISINI SAT, SAT · STOP) fiyatın üstüne taşmasın: rozet sütunu daralmaz, ad sütunu daralır ve etiketleri alt satıra geçer */
+.row[data-tr]>.mid{flex:0 0 auto;min-width:0}
+.row[data-tr]>.tk{flex:1 1 0;min-width:0;max-width:none}
+.row[data-tr]>.tk>span{display:inline-block;max-width:100%;vertical-align:middle;margin:2px 5px 0 0}.row[data-tr]>.tk>b{margin-right:5px}   /* etiketler arasında satır kırılabilsin: bitişik inline span'lar tek parça kalıp fiyatın/rozetin üstüne taşıyordu */
+
+/* #32 Açık AL kartları. Rozet, getiri ve fiyat aynı alanı paylaşmaz. */
+.alCompact>.alby{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;flex:1 1 100%;min-width:0;padding:0;margin:0;overflow-wrap:anywhere;font-size:12px}
+.alCompact .alHead,.alCompact .alLine{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;justify-content:space-between}
+.alCompact .alHead{justify-content:flex-start}
+.alCompact .alHead strong{font-size:17px;color:var(--txt)}
+.alCompact .rz{max-width:100%;white-space:normal}
+.alCompact .alGain{margin-left:auto;font-weight:600}
+.alCompact .alGain>span:first-child{font-size:16px}
+.alCompact .alLine b,.alCompact .alLevels b{font-size:14px;font-weight:600}
+.alCompact .alLevels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-block:1px solid var(--line);padding:6px 0}
+.alCompact .alLevels b{display:block}
+.alCompact .alLevels span:nth-child(2){text-align:center}
+.alCompact .alLevels span:last-child{text-align:right}
+.alCompact .alGain{text-align:right;max-width:100%}
+.alCompact .alSR{display:block;color:var(--r);font-size:12px;font-weight:600;white-space:normal}   /* 30 Ara (#34 telefon bulgusu): "AL fiyatının altında" görünür ve kendi satırında, kesilmez */
+
+.alDates{min-width:0;max-width:100%}
+.alDates>[role=tablist]{display:flex;gap:6px;overflow-x:auto;padding:4px 1px 8px;scrollbar-width:thin}
+.alDates [role=tab]{flex:none;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--mute);font:600 13px var(--ui);white-space:nowrap;cursor:pointer}
+.alDates [role=tab] span{font-size:12px;margin-left:4px;font-variant-numeric:tabular-nums}
+.alDates [role=tab][aria-selected=true]{color:var(--txt);background:var(--card2);border-color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+.alDates [role=tab]:focus-visible{outline:2px solid var(--b);outline-offset:-3px}
+.alDates>[role=tabpanel][hidden]{display:none}

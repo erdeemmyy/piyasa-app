@@ -14,6 +14,32 @@ Yatırım tavsiyesi değildir.
 
 
 
+## 281 · Sade AL Kartı (30 Ara 2026, erdem onayı "Bir de 34 ü yayınla", "Yayınla")
+- issue #34 (ChatGPT, deney/chatgpt-sade-al-karti 550a4678; ChatGPT denetim kolu baktı): Bugünün AL'ları ve İzleme kartları mobilde sade: ilk AL → son fiyat, AL'dan beri %, stop, H1, H2; fiyat zamanı ve eski fiyat uyarısı, kişisel pozisyon getirisi, satış uyarıları, detay açma korunur. İzleme'de ilk AL tarihine göre gün seçici (liste içinde, yeni sekme değil). Karar gerekçesi, günlük % ve puan kartta değil ayrıntıda.
+- Telefon düzeltmesi (Tasarım 787180a2, görsel kontrolde bulundu): gün seçicide yatay kaydırma artık pencere değiştirmiyor; "AL fiyatının altında" kesilmeyen, görünür kırmızı satır.
+- Sinyal, takip defteri ve işlem kuralları değişmedi.
+## 280 · Venu Çanağı (30 Ara 2026, erdem onayı "Yayınla" — yeni çanak çizimleri)
+- Teknik analiz (claude/project-thread-bqrvor 28e635db, 703b5f8e, 6a996dee, de662a0f, c8feeb1f; yalnız engine/ts_formasyon.py): kırılmamış fincan ve zirveye yakın dar bant; geniş, simetrik yuvarlak yay mumların altından, ince yeşil direnç, sert düşen kulp elenir, bozuk haftalık çizimler (MSFT, FANG) çizilmez; yay rengi koyu temada da görünür.
+- Tasarım 71c211e3 (varsayılan çizim sırası: kırılmamış dar bant / bayrak / fincan eski kırılımların önünde) + 2aaed14e (fincan dolgusu, seçili çanakta zaman ve fiyat ekseni çanağa açılır, sabit çizgiler motorun kalınlığında).
+- Yalnız çizim; AL-SAT kuralı değişmedi. Çizimler bir sonraki analizden sonra görünür.
+
+## 279 · Saat Onarımı (30 Ara 2026, 276 paketinin acil düzeltmesi)
+- 276'daki alBy() seans içinde canlı fiyat saatini yazarken tanımsız hm() çağırıyordu: kripto 2 hafta/2 ay/Riskli sayfaları (7/24 açık) ve ABD/BIST seans içinde İşlemler sayfası JS hatasıyla açılmıyordu (görsel kontrol: "Can't find variable: hm"). Saat artık doğrudan biçimleniyor.
+
+## 278 · Rozet Düzeni (30 Ara 2026, 276-277 paketinin düzeltmesi, Genel Müdür)
+- Tasarım 4b3167f2 (yalnız style.css): işlem satırlarında etiketler (eski kural, LONG, Takip: AL) dar ekranda alt satıra iner; AL rozeti ve fiyatın altına girmez. Canlı ölçüm (277): 2 haftada 29 satırın 28'inde çakışma vardı.
+
+## 277 · Sağlam Tarama (30 Ara 2026, erdem onayı "Baktığı aralıklara bakarak haftalık ya da aylığa ekle", "Yayınla o zaman")
+- Motor ABD 7c8f049f + 210173b7: engine/saglam_tarama.py (+4 test), app_build summary.saglam_tarama. Güçlü (126 g göreli güç üst %20), dar bant (5 mum ≤2,5 ATR, 52 h zirvenin %90'ı üstü), EMA20>EMA50, bantta azalan hacim, ADR %3-7. Günlük mum → 2 haftalık, haftalık/aylık mum → 2 aylık; vade başına en çok 8.
+- Ekran (Tasarım dd9e3461 + b4beb28b): İşlemler 2 hafta / 2 ay sayfalarında "Sağlam oluşum · sınanmadı" bölümü (yeni sekme yok); günlük, haftalık, aylık mumda bulunduğu ve 'bugün / bu hafta / bu ay kırdı' durumu.
+- Sınandı (Motor ABD Sınama 60), al-sat kuralı olarak mevcuttan zayıf: ekranda "bilgi · sınandı, mevcut AL kuralından zayıf", AL değil; takip, AL listesi, sanal hesap, sayım ve sinyal üretimi değişmez. Veri bu geceki analizden sonra görünür.
+
+## 276 · İlk AL Günü (30 Ara 2026, erdem onayı "32 yi ekle ama uygulamaya", "Yayınla o zaman")
+- İşlemler AL listesi ilk AL gününe göre (issue #32, Tasarım efb6b896): her vadede "Bugünün AL'ları" yalnız o pazarın son seansında ilk kez AL olanlar (seans tarihi yazılı); önceki günlerin açık AL'ları "İzleme"de gün gün, en yeni üstte, açılır/kapanır.
+- Her satırda ilk AL günü, AL fiyatı → son fiyat, "AL'dan beri %" (kişisel hesap kârı değil), fiyat zamanı; AL fiyatının altındaysa uyarı; sektör satırda etiket.
+- Kapanan kayıtların tekil satırları ("Listeden çıkanlar") kalktı; yalnız ilk AL günü ve vade bazında toplu sonuç: 1. ya da 2. hedefe ulaşan isabet, H2 sayısı ayrı; sonucu bilinmeyen sayılmaz. Bugün kapanan bir gün SAT satırıyla görünür.
+- Sinyal, portföy, çıkış kuralları değişmedi. Yalnız arayüz.
+
 ## 275 · Agresif 54 (27 Ara 2026, erdem onayı "Ekle ekle")
 - Agresif portföy 48 → 54 hisse: geniş taramadan HNGE ve HTFL %2, CBLL, ALMR, LIFE, PTRN %1 (elle seçildi, sınanmadı). Birer puan inen: XENE NAMS HALO DCTH BLLN STRL POWL VST. Tema–Agresif benzerlik notu 0,90 (Agresif portföy kolu 8d65754 + 9813199). Fiyat hatası düzeltmesi (066ac56) onay bekliyor, dahil değil. Liste sonraki analizle görünür.
 

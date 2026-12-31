@@ -245,5 +245,8 @@ except Exception: pass
 try:
     import ts_formasyon; summ['formasyon_tarama']=ts_formasyon.ozet(TSL,str(qq.index[-1].date()))   # ayrı liste, AL önerisi değil (Motor-ABD 18 Ara)
 except Exception as e: print('formasyon taraması özeti yazılamadı',type(e).__name__,e)
+try:
+    import saglam_tarama; summ['saglam_tarama']=saglam_tarama.tara(D,[t_ for t_,r_ in R.items() if r_.get('src') in ('izleme','tarama')],CUT,TE.ind)   # sağlam oluşum taraması: sınanmadı, AL değil, takibe girmez (Motor-ABD 30 Ara, erdem "Yayınla o zaman")
+except Exception as e: print('sağlam tarama yazılamadı',type(e).__name__,e)
 json.dump(clean(summ),open(f'{OUT}/summary.json','w'),ensure_ascii=False,separators=(',',':'))
 print('yazıldı:',len(rows),'satır,',len(macro),'makro ·',{w:{k:len(v) for k,v in d.items()} for w,d in TR.items()},'· uzun vade',len(ltm))
