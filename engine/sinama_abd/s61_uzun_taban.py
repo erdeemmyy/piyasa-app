@@ -42,13 +42,21 @@ def olaylar(B, aralik):
     return out
 
 
-def cikis(d, gi, ufuk, tur, tab, sma):
-    """d günlük; gi giriş günü indeksi (açılışta). Döner (çıkış indeksi, çıkış fiyatı)."""
-    son = min(gi + ufuk, len(d) - 1); C = d.Close.to_numpy(); O = d.Open.to_numpy()
+def hedef_gun(g, uf, kesim, takvim):
+    """Vade sonu ortak takvimde: giriş seansı + uf takvim seansı, en geç ortak kesim (31 Ara, #33 yorum 8249918142)."""
+    p = int(takvim.searchsorted(g, side='left')); pk = int(takvim.searchsorted(kesim, side='right')) - 1
+    return takvim[min(p + uf, pk)]
+
+
+def cikis(d, gi, ufuk, tur, tab, sma, kesim, takvim):
+    """d günlük; gi giriş günü indeksi (açılışta). Vade sonu ortak takvimden (hissenin satır sayısından değil): hedef günde ya da
+    öncesindeki son veri satırında kapanış. Döner (çıkış indeksi, çıkış fiyatı)."""
+    hd = hedef_gun(d.index[gi], ufuk, kesim, takvim)
+    son = max(gi, int(d.index.searchsorted(hd, side='right')) - 1); C = d.Close.to_numpy(); O = d.Open.to_numpy()
     if tur != 'sure':
         for i in range(gi, son):
             if (tur == 'taban_alti' and C[i] < tab) or (tur == 'ortalama_alti' and sma is not None and i in sma and C[i] < sma[i]):
-                return i + 1, O[i + 1] if i + 1 < len(d) else C[i]
+                return i + 1, O[i + 1]
     return son, C[son]
 
 
@@ -61,12 +69,15 @@ def kirp(d, kesim):
 
 
 def vade_durum(d, gi, uf, kesim, takvim):
-    """İki ayrı bayrak: eksik = ortak kesime kadar takvimde uf işlem günü yok (sinyal ve eşlerde aynı);
-    erken = hissenin kendi verisi giriş + uf'tan önce bitiyor (takvim eksikliğinden bağımsız ölçülür)."""
+    """Üç ayrı ölçü: eksik = ortak kesime kadar takvimde uf seans yok (sinyal ve eşlerde aynı); erken = hissenin verisi vade sonundan
+    (takvimde) önce bitiyor; bosluk = giriş ile vade sonu (ya da verinin bittiği gün) arasında takvimde olup hissede olmayan seans sayısı."""
     g = d.index[gi]
-    kalan_takvim = int(takvim.searchsorted(kesim, side='right')) - int(takvim.searchsorted(g, side='left')) - 1
-    kalan_veri = len(d) - 1 - gi
-    return dict(eksik=bool(kalan_takvim < uf), erken=bool(kalan_veri < min(uf, kalan_takvim)))
+    p = int(takvim.searchsorted(g, side='left')); pk = int(takvim.searchsorted(kesim, side='right')) - 1
+    hd = takvim[min(p + uf, pk)]
+    erken = bool(d.index[-1] < hd)
+    bit = min(hd, d.index[-1])
+    tk = takvim[(takvim >= g) & (takvim <= bit)]
+    return dict(eksik=bool(p + uf > pk), erken=erken, bosluk=int((~tk.isin(d.index)).sum()))
 
 
 GECMIS = 400   # girişten önce en az bu kadar günlük mum (önceden tüm veri uzunluğuna bakılıyordu: geleceğe bakma)
@@ -97,7 +108,7 @@ def bir(args):
             r = {}
             for uk, uf in UFUK.items():
                 for ck in CIKIS:
-                    ci, cf_ = cikis(d, gi, uf, ck, tab, sma); r[f'{uk}_{ck}'] = (float(cf_ / e - 1 - MAL), str(d.index[ci].date()))
+                    ci, cf_ = cikis(d, gi, uf, ck, tab, sma, kesim, takvim); r[f'{uk}_{ck}'] = (float(cf_ / e - 1 - MAL), str(d.index[ci].date()))
             out.append(dict(t=t, gun=d.index[gs], giris=d.index[gi], tur=tur, tab=tab, e=float(e), r=r,
                             eksik={uk: vade_durum(d, gi, uf, kesim, takvim) for uk, uf in UFUK.items()}))
     except Exception as ex:
@@ -123,7 +134,7 @@ def rast(args):
             tab = float(BL[j - son_n:j].min()); e = d.Open.iloc[gi]; r = {}
             for uk, uf in UFUK.items():
                 for ck in CIKIS:
-                    ci, cf_ = cikis(d, gi, uf, ck, tab, sma); r[f'{uk}_{ck}'] = float(cf_ / e - 1 - MAL)
+                    ci, cf_ = cikis(d, gi, uf, ck, tab, sma, kesim, takvim); r[f'{uk}_{ck}'] = float(cf_ / e - 1 - MAL)
             r['_eksik'] = {uk: vade_durum(d, gi, uf, kesim, takvim) for uk, uf in UFUK.items()}; out.append((key, r))
     except Exception as ex:
         print('hata r', t, type(ex).__name__, flush=True)
@@ -215,8 +226,10 @@ def main(yontem='fork', cikti='sonuc_s61_uzun_taban.json'):
                     o = dict(n=int(len(X)))
                     ne = np.array([len(RD.get(kk, [])) for kk in X.key])
                     o['esler'] = dict(ort=round(float(ne.mean()), 3), bes_pay=round(float((ne == NRAST).mean()), 4), en_az=int(ne.min()), sifir=int((ne == 0).sum()))
-                    o['eksik_vade'] = {uk: {f'{y}_{v}': int(sum(z[uk][v] for z in X.eksik) if y == 'olay' else sum(q['_eksik'][uk][v] for kk in X.key for q in RD.get(kk, [])))
-                                            for y in ('olay', 'rast') for v in ('eksik', 'erken')} for uk in UFUK}
+                    o['eksik_vade'] = {uk: dict(**{f'{y}_{v}': int(sum(bool(z[uk][v]) for z in X.eksik) if y == 'olay' else sum(bool(q['_eksik'][uk][v]) for kk in X.key for q in RD.get(kk, [])))
+                                                   for y in ('olay', 'rast') for v in ('eksik', 'erken', 'bosluk')},
+                                              olay_bosluk_seans=int(sum(z[uk]['bosluk'] for z in X.eksik)),
+                                              rast_bosluk_seans=int(sum(q['_eksik'][uk]['bosluk'] for kk in X.key for q in RD.get(kk, [])))) for uk in UFUK}
                     for uk, uf in UFUK.items():
                         for ck in CIKIS:
                             kol = f'{uk}_{ck}'; r = X.r.map(lambda z: z[kol][0]).to_numpy()
@@ -248,4 +261,6 @@ if __name__ == '__main__':
     main('spawn', 'sonuc_s61_uzun_taban_spawn.json')         # aynı veriyle; iki dosya aynı olmalı (#33 yorum 8248666830)
     a = json.load(open(os.path.join(HERE, 'sonuc_s61_uzun_taban.json'), encoding='utf-8')); b = json.load(open(os.path.join(HERE, 'sonuc_s61_uzun_taban_spawn.json'), encoding='utf-8'))
     a.pop('tarih', None); b.pop('tarih', None)
-    print('fork ve spawn sonuçları AYNI' if json.dumps(a, sort_keys=True, default=str) == json.dumps(b, sort_keys=True, default=str) else 'UYARI: fork ve spawn sonuçları FARKLI', flush=True)
+    if json.dumps(a, sort_keys=True, default=str) != json.dumps(b, sort_keys=True, default=str):
+        print('HATA: fork ve spawn sonuçları FARKLI', flush=True); sys.exit(1)
+    print('fork ve spawn sonuçları AYNI', flush=True)
