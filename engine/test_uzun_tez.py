@@ -69,7 +69,7 @@ class T(unittest.TestCase):
                 self.assertIn('ARM', L['members'])
 
     def test_ana_kuralda_da_ayni_gun_geri_alinmaz(self):
-        # hibrit dışı (ör. BIST): stopla ya da hedefle çıkan, aday şartlarını sağlasa da aynı gün alınmaz; yeni aday alınır
+        # hibrit dışı ana kural: stopla ya da hedefle çıkan, aday şartlarını sağlasa da aynı gün alınmaz; yeni aday alınır
         R = {t: dict(kayit(fs2=80), buys=[[99.0, 'A1']]) for t in ('AAA', 'BBB', 'CCC')}
         L = self.haftalik('muaf', R, {'AAA': self.uye(101.0), 'BBB': self.uye(1.0, [90.0])}, kademe_sart=False)
         self.assertEqual(list(L['members']), ['CCC']); self.assertEqual((self.olay(L, 'AAA'), self.olay(L, 'BBB')), (['ÇIKARILDI'], ['ÇIKARILDI']))
