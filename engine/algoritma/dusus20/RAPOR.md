@@ -1022,11 +1022,25 @@ Bağımsız tekrar: `denetim/net_zarar_kontrol.py` → `sonuc/net_zarar.txt`. Ü
 - 2026 (tanı): 186 temiz gün, 125 net zarar, 96'sı ara düşüşsüz.
 - Okuma: 20 seanslık net zarar büyük ölçüde masraf ve küçük oynamalardan; hiçbir gösterge sıklıktan iyi değil. Mevcut etiket (%5 ara düşüş) değişmedi.
 
+### #78 (risk21bt): bir kapanış gecikme ve tek dönemin ağırlığı
+Soru: savunma geçişlerinin ikisi de (yarıya iniş ve geri alım) bir kapanış geç yapılırsa kural dayanıyor mu; kazanç kaç yarım döneme dayanıyor? Sinyaller dondurulmuş; 500 $, 1,50 $ + %0,1, Decimal defter, 20 başlangıç. Ölçüt (üçüncü taraf): gecikmeli RV son, DD, Sharpe0 üçü de al-tuttan iyi ≥ 15/20 (2019-25). #79 ile birlikte `denetim/gecikme_kontrol.py` → `sonuc/gecikme.txt`; üçüncü tarafın iki betiği de olduğu gibi çalıştı, tüm sayılar aynı. #77 düzeltmesi (953be432, karşılaştırmaya 1e-9 tolerans) de koşuldu: tek fark 2026 "DD 8/20" → 0/20.
+- RV'nin 2019-25 ilk başlangıçtaki 10 yarım dönemi tek tek kaldırılınca geri alım günündeki net etki: 4'ü artı (Şub–Mar 2020 +67,26 $, Nis 2022 +47,00, Ağu 2022 +22,36, Şub 2023 +24,04), 6'sı eksi (en kötü May–Tem 2020 −40,18). Dönem sonunda Şub–Mar 2020 tek başına +206,98 $.
+- 20 başlangıç medyanı (son $, DD, Sharpe0): al-tut 1438,77 / −%33,72 / 0,870; RV 1599,54 / −%20,89 / 1,079; RV +1 kapanış 1611,825 / −%21,06 / 1,088 (al-tuttan üçü birden 20/20 → ölçüt GEÇTİ). En faydalı dönem (her başlangıçta Şub–Mar 2020) çıkarılınca RV 1407,155 / −%33,72 / 0,885: al-tutun altında.
+- Diğer modeller +1 ile de al-tutu üçü birden geçmiyor (0/20). 2026: RV +1 507,64 (geri alım gecikince Tem bloğu −2,05 $), al-tut 509,60; 0/20.
+- Okuma: bir kapanış gecikme kuralı bozmuyor, ama kuralın al-tuta üstünlüğü büyük ölçüde tek bir olaya (Şub–Mar 2020) dayanıyor.
+
+### #79 (risk21bu): satış ve geri alım gecikmesi ayrı ayrı
+Soru: satışta ve geri alımda 0 ya da 1 ek kapanış gecikmesinin dört birleşimi; ölçüt (üçüncü taraf): dördü birden son, DD, Sharpe0'da al-tuttan iyi ≥ 15/20, 2019-25 ve 2021-25 (2020 sonrası, yine de daha önce kullanılmış veri).
+- 2019-25 (son / DD / Sharpe0): taban 1599,54 / −20,89 / 1,079; satış+1 1602,075 / −21,06 / 1,080; alım+1 1609,36 / −20,89 / 1,088; ikisi+1 1611,825 / −21,06 / 1,088; al-tut 1438,77. Dördü birden 20/20.
+- 2021-25 (500 $ ile sıfırdan): taban 978,54 / −18,84 / 0,920; satış+1 974,19; alım+1 988,08; ikisi+1 983,615; al-tut 958,115 / −24,50 / 0,852. Dördü birden 20/20 → ölçüt GEÇTİ.
+- 2026 (betimsel): taban 512,265; satış+1 511,91; alım+1 507,985; ikisi+1 507,64; al-tut 509,60. Düşüşler eşit (−%11,46), 0/20.
+- Okuma: 2019-25 ve 2021-25'te uygulama gecikmesi sonucu değiştirmiyor; 2021-25'te kazanç 2020'siz de var ama küçük (+20 $, %4 / 5 yıl) ve DD farkından geliyor. 2026'da kural al-tutla aynı düşüşü yaşadı. Veri tekrar kullanıldığı için kural önerisi değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 77 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bs (70 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 77 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 79 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bu (72 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 79 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 77 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 79 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

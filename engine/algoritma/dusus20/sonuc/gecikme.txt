@@ -1,0 +1,53 @@
+#78 2019-25
+   rv 2020-02-25 → 2020-03-24: geri alımda +67.26 $, sonda +206.98 $
+   rv 2020-05-07 → 2020-07-06: geri alımda -40.18 $, sonda -99.25 $
+   rv 2021-03-11 → 2021-04-09: geri alımda -25.85 $, sonda -49.85 $
+   rv 2021-12-16 → 2022-01-14: geri alımda -3.93 $, sonda -6.62 $
+   rv 2022-04-12 → 2022-05-11: geri alımda +47.00 $, sonda +88.77 $
+   rv 2022-08-08 → 2022-09-06: geri alımda +22.36 $, sonda +41.13 $
+   rv 2022-11-15 → 2022-12-14: geri alımda -5.08 $, sonda -9.11 $
+   rv 2022-12-16 → 2023-01-18: geri alımda -13.94 $, sonda -25.72 $
+   rv 2023-02-14 → 2023-03-15: geri alımda +24.04 $, sonda +43.38 $
+   rv 2025-01-21 → 2025-02-19: geri alımda -17.01 $, sonda -19.13 $
+   rv+1 2020-02-26 → 2020-03-25: geri alımda +62.27 $, sonda +192.14 $
+   rv+1 2020-05-08 → 2020-07-07: geri alımda -30.37 $, sonda -76.21 $
+   rv+1 2021-03-12 → 2021-04-12: geri alımda -25.47 $, sonda -49.35 $
+   rv+1 2021-12-17 → 2022-01-18: geri alımda -0.24 $, sonda -0.44 $
+   rv+1 2022-04-13 → 2022-05-12: geri alımda +53.43 $, sonda +100.50 $
+   rv+1 2022-08-09 → 2022-09-07: geri alımda +12.30 $, sonda +22.36 $
+   rv+1 2022-11-16 → 2022-12-15: geri alımda +3.15 $, sonda +5.78 $
+   rv+1 2022-12-19 → 2023-01-19: geri alımda -14.54 $, sonda -26.98 $
+   rv+1 2023-02-15 → 2023-03-16: geri alımda +17.65 $, sonda +31.44 $
+   rv+1 2025-01-22 → 2025-02-20: geri alımda -9.53 $, sonda -10.76 $
+   al-tut                       son 1438.770, DD -33.7173, Sharpe0 0.8701, emir 2; al-tuttan üçü iyi 0/20, RV'den 0/20
+   vix                          son 1347.380, DD -20.8906, Sharpe0 0.9682, emir 42; al-tuttan üçü iyi 0/20, RV'den 0/20
+   vix+1                        son 1384.230, DD -21.0613, Sharpe0 0.9923, emir 42; al-tuttan üçü iyi 0/20, RV'den 0/20
+   rv                           son 1599.540, DD -20.8906, Sharpe0 1.0793, emir 22; al-tuttan üçü iyi 20/20, RV'den 0/20
+   rv (en faydalı dönem yok)    son 1407.155, DD -33.7173, Sharpe0 0.8847, emir 20; al-tuttan üçü iyi 0/20, RV'den 0/20
+   rv+1                         son 1611.825, DD -21.0613, Sharpe0 1.0878, emir 22; al-tuttan üçü iyi 20/20, RV'den 0/20
+   rv+1 (en faydalı dönem yok)  son 1433.300, DD -33.7173, Sharpe0 0.8999, emir 20; al-tuttan üçü iyi 0/20, RV'den 0/20
+   term                         son 1206.325, DD -24.5631, Sharpe0 0.8555, emir 40; al-tuttan üçü iyi 0/20, RV'den 0/20
+   term+1                       son 1179.770, DD -25.1798, Sharpe0 0.8327, emir 40; al-tuttan üçü iyi 0/20, RV'den 0/20
+   credit                       son 1277.830, DD -23.0736, Sharpe0 0.9083, emir 40; al-tuttan üçü iyi 0/20, RV'den 0/20
+   credit+1                     son 1303.935, DD -23.6987, Sharpe0 0.9259, emir 40; al-tuttan üçü iyi 0/20, RV'den 0/20
+   breadth                      son 1226.980, DD -20.8998, Sharpe0 0.8825, emir 42; al-tuttan üçü iyi 0/20, RV'den 0/20
+   breadth+1                    son 1273.430, DD -21.0689, Sharpe0 0.9151, emir 42; al-tuttan üçü iyi 0/20, RV'den 0/20
+#78 2026
+   rv 2026-06-30 → 2026-07-29: geri alımda +2.78 $, sonda +2.69 $
+   rv+1 2026-07-01 → 2026-07-30: geri alımda -2.05 $, sonda -1.95 $
+   al-tut                       son 509.600, DD -11.4595, Sharpe0 0.2111, emir 2; al-tuttan üçü iyi 0/20, RV'den 0/20
+   vix                          son 508.840, DD -11.4595, Sharpe0 0.2048, emir 6; al-tuttan üçü iyi 0/20, RV'den 0/20
+   vix+1                        son 507.605, DD -11.4595, Sharpe0 0.1866, emir 6; al-tuttan üçü iyi 0/20, RV'den 0/20
+   rv                           son 512.265, DD -11.4595, Sharpe0 0.2482, emir 4; al-tuttan üçü iyi 0/20, RV'den 0/20
+   rv (en faydalı dönem yok)    son 509.600, DD -11.4595, Sharpe0 0.2111, emir 2; al-tuttan üçü iyi 0/20, RV'den 0/20
+   rv+1                         son 507.640, DD -11.4595, Sharpe0 0.1852, emir 4; al-tuttan üçü iyi 0/20, RV'den 0/20
+   rv+1 (en faydalı dönem yok)  son 509.600, DD -11.4595, Sharpe0 0.2111, emir 2; al-tuttan üçü iyi 0/20, RV'den 0/20
+   term                         son 503.715, DD -11.1188, Sharpe0 0.1278, emir 10; al-tuttan üçü iyi 0/20, RV'den 0/20
+   term+1                       son 501.435, DD -10.6069, Sharpe0 0.0877, emir 10; al-tuttan üçü iyi 0/20, RV'den 0/20
+   credit                       son 508.840, DD -11.4595, Sharpe0 0.2048, emir 6; al-tuttan üçü iyi 0/20, RV'den 0/20
+   credit+1                     son 507.605, DD -11.4595, Sharpe0 0.1866, emir 6; al-tuttan üçü iyi 0/20, RV'den 0/20
+   breadth                      son 508.840, DD -11.4595, Sharpe0 0.2048, emir 6; al-tuttan üçü iyi 0/20, RV'den 0/20
+   breadth+1                    son 507.605, DD -11.4595, Sharpe0 0.1866, emir 6; al-tuttan üçü iyi 0/20, RV'den 0/20
+#79 2019-25: al-tut 1438.770/-33.7173/0.8701 (0/20); taban 1599.540/-20.8906/1.0793 (20/20); satış+1 1602.075/-21.0613/1.0797 (20/20); alım+1 1609.360/-20.8906/1.0875 (20/20); ikisi+1 1611.825/-21.0613/1.0878 (20/20); dördü birden 20/20
+#79 2021-25: al-tut 958.115/-24.4964/0.8518 (0/20); taban 978.540/-18.8388/0.9198 (20/20); satış+1 974.190/-18.8398/0.9130 (20/20); alım+1 988.080/-18.7660/0.9359 (20/20); ikisi+1 983.615/-18.7665/0.9290 (20/20); dördü birden 20/20
+#79 2026: al-tut 509.600/-11.4595/0.2111 (0/20); taban 512.265/-11.4595/0.2482 (0/20); satış+1 511.910/-11.4595/0.2433 (0/20); alım+1 507.985/-11.4595/0.1900 (0/20); ikisi+1 507.640/-11.4595/0.1852 (0/20); dördü birden 0/20
