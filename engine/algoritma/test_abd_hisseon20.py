@@ -50,3 +50,16 @@ def test_olc_basit_eksik_sinyal_eslesir(monkeypatch):
     for kn in ("basit", "basit eşit kapsam"):
         f = T["x", "isabet", kn, "2001-26"]; assert np.allclose(f.fark.values, 0.0), (kn, f)
         assert (f.n == f.kn).all()
+
+
+def test_olc_basit_eksik_kiyas_eslesir(monkeypatch):
+    """Ters yön: kıyasın ölçüsü eksik olan günlerde sinyal de dışarıda kalmalı. Ortak günlerde herkes %0; diğer günlerde sinyal %10, kıyas eksik ⇒ fark 0."""
+    monkeypatch.setattr(S, "MIN", 1); n, m = 2, 260; g = np.repeat(np.arange(m), n); ta = pd.bdate_range("2001-01-01", periods=m)
+    D = pd.DataFrame(dict(gun=g, tarih=ta[g], vol60=np.tile([2.0, 9.0], m), dd60=np.tile([-0.1, -0.9], m), s=np.tile([True, False], m)))
+    D["yy"] = D.tarih.dt.year.astype(str) + "-" + np.where(D.tarih.dt.month <= 6, "1", "2"); assert D.yy.nunique() == 2
+    tek = (D.gun % 2 == 1).values
+    D["isabet"] = np.where(D.s, np.where(tek, 10.0, 0.0), np.where(tek, np.nan, 0.0))
+    T, sat = {}, []; S.olc("x", D, D.s.values, sat, T, ["isabet"])
+    for kn in ("basit", "basit eşit kapsam"):
+        f = T["x", "isabet", kn, "2001-26"]; assert np.allclose(f.fark.values, 0.0), (kn, f)
+        assert (f.n == f.kn).all() and (f.n == 65).all()

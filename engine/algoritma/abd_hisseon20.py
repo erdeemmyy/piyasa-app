@@ -104,7 +104,7 @@ def olc(ad, D, s, sat, TB, olcu=OLCU):
                                    f"geçerli sinyal/kıyas adedi eşit olmayan gün {len(np.unique(gv[(sv > 0) & (sv != cv)]))}; geçerli sinyal {int((s & f & a0).sum())}, eşleşen kıyas {int((b & f & a0 & (sv > 0)).sum())}, "
                                    f"eski yöntemde kıyas {int((b & f & a0).sum())}")
         for kn, K in (("evren", ev), ("oynaklık eşi", E[:, j]), ("basit", None), ("basit eşit kapsam", None)):
-            zk = (sv == cv) if kn == "basit eşit kapsam" else True
+            zk = (sv == cv) if kn == "basit eşit kapsam" else (cv > 0) if kn == "basit" else True   # basit: iki tarafın da geçerli olduğu günler
             z = s & f & a0 & zk & (np.isfinite(K) if K is not None else True); x = pd.DataFrame(dict(yy=D.yy.values[z], v=Y[z, j], k=K[z] if K is not None else np.nan)); g = x.groupby("yy").agg(n=("v", "size"), v=("v", "mean"), k=("k", "mean"))
             if K is None:
                 kz = b & f & a0 & (sv > 0) & zk; g["k"] = pd.Series(Y[kz, j]).groupby(D.yy.values[kz]).mean().reindex(g.index); g["kn"] = pd.Series(kz[kz]).groupby(D.yy.values[kz]).size().reindex(g.index)
