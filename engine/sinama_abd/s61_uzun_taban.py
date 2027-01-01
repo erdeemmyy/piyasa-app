@@ -176,9 +176,14 @@ def portfoy(E, kol, kapan, gunler):
             v = kapan[p['t']].get(g)
             if v is not None and v == v: p['son'] = float(v)
         nav.append(float(nakit + sum((p['q'] * Dm(repr(p['son'])) for p in acik), Dm(0))))
-    s = pd.Series(nav, index=gunler); s = s[s.index >= E.giris.min()] if len(E) else s
+    s = pd.Series(nav, index=gunler)
+    if len(E):
+        # 1 Oca 2027 (ChatGPT #33 yorum 8269961946): taban ve ilk zirve = ilk alımdan ÖNCEKİ sermaye (100.000), ilk alım gününün
+        # maliyeti ve hareketi ölçüme girer; 45 g dönemler bu noktadan hizalanır. Önceki sürüm ilk alım gününün kapanışından başlıyordu.
+        s = s[s.index >= E.giris.min()]
+        s = pd.concat([pd.Series([100000.0], index=[s.index[0] - pd.Timedelta(days=1)]), s])
     if len(s) < 300: return None, None, None, None, None, None, None
-    yil = (s.iloc[-1] / s.iloc[0]) ** (252 / len(s)) - 1
+    yil = (s.iloc[-1] / s.iloc[0]) ** (252 / (len(s) - 1)) - 1      # len(s)-1 seans getirisi (taban noktası seans değil)
     r45 = s.iloc[::45].pct_change().dropna(); arti, top = int((r45 > 0).sum()), int(len(r45))
     dd = 100 * float((s / s.cummax() - 1).min())
     return round(100 * yil, 1), round(dd, 1), (arti / top if top else None), arti, top, 100 * float(yil), dd   # son ikisi ham (karar bunlarla)
