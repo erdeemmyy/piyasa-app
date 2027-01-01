@@ -1,37 +1,37 @@
 {
- "olusturma": "2026-12-21T21:23Z",
+ "olusturma": "2027-01-01T07:55Z",
  "baslangic_goruntu": "2026-12-18",
  "giris": "2026-12-21",
- "goruntu_sayisi": 1,
+ "goruntu_sayisi": 2,
  "fiyat_yok": [],
  "sonuc": {
   "sepet_base_without_news/donuk": {
    "olcu": {
-    "son_tarih": "2026-12-21",
-    "son_deger": "10000.00",
-    "getiri": 0.0,
-    "en_buyuk_dusus": 0.0
+    "son_tarih": "2026-12-31",
+    "son_deger": "10011.45",
+    "getiri": 0.11,
+    "en_buyuk_dusus": -0.33
    },
    "aylik": {
-    "2026-12": 0.0
+    "2026-12": 0.11
    },
    "kurulum": 1
   },
   "sepet_base_without_news/kural": {
    "olcu": {
-    "son_tarih": "2026-12-21",
-    "son_deger": "10000.00",
-    "getiri": 0.0,
-    "en_buyuk_dusus": 0.0
+    "son_tarih": "2026-12-31",
+    "son_deger": "10011.45",
+    "getiri": 0.11,
+    "en_buyuk_dusus": -0.33
    },
    "aylik": {
-    "2026-12": 0.0
+    "2026-12": 0.11
    },
    "kurulum": 1
   },
   "sepet_score/donuk": {
    "olcu": {
-    "son_tarih": "2026-12-21",
+    "son_tarih": "2026-12-31",
     "son_deger": "10000.00",
     "getiri": 0.0,
     "en_buyuk_dusus": 0.0
@@ -43,7 +43,7 @@
   },
   "sepet_score/kural": {
    "olcu": {
-    "son_tarih": "2026-12-21",
+    "son_tarih": "2026-12-31",
     "son_deger": "10000.00",
     "getiri": 0.0,
     "en_buyuk_dusus": 0.0
@@ -55,7 +55,7 @@
   },
   "sepet_same_news_universe_without_news/donuk": {
    "olcu": {
-    "son_tarih": "2026-12-21",
+    "son_tarih": "2026-12-31",
     "son_deger": "10000.00",
     "getiri": 0.0,
     "en_buyuk_dusus": 0.0
@@ -67,7 +67,7 @@
   },
   "sepet_same_news_universe_without_news/kural": {
    "olcu": {
-    "son_tarih": "2026-12-21",
+    "son_tarih": "2026-12-31",
     "son_deger": "10000.00",
     "getiri": 0.0,
     "en_buyuk_dusus": 0.0
@@ -79,49 +79,49 @@
   },
   "ana_liste/donuk": {
    "olcu": {
-    "son_tarih": "2026-12-21",
-    "son_deger": "10000.00",
-    "getiri": 0.0,
-    "en_buyuk_dusus": 0.0
+    "son_tarih": "2026-12-31",
+    "son_deger": "9414.36",
+    "getiri": -5.86,
+    "en_buyuk_dusus": -5.86
    },
    "aylik": {
-    "2026-12": 0.0
+    "2026-12": -5.86
    },
    "kurulum": 1
   },
   "ana_liste/kural": {
    "olcu": {
-    "son_tarih": "2026-12-21",
-    "son_deger": "10000.00",
-    "getiri": 0.0,
-    "en_buyuk_dusus": 0.0
+    "son_tarih": "2026-12-31",
+    "son_deger": "9414.36",
+    "getiri": -5.86,
+    "en_buyuk_dusus": -5.86
    },
    "aylik": {
-    "2026-12": 0.0
+    "2026-12": -5.86
    },
    "kurulum": 1
   },
   "SPY/donuk": {
    "olcu": {
-    "son_tarih": "2026-12-21",
-    "son_deger": "10000.00",
-    "getiri": 0.0,
-    "en_buyuk_dusus": 0.0
+    "son_tarih": "2026-12-31",
+    "son_deger": "9889.68",
+    "getiri": -1.1,
+    "en_buyuk_dusus": -2.27
    },
    "aylik": {
-    "2026-12": 0.0
+    "2026-12": -1.1
    },
    "kurulum": 1
   },
   "SPY/kural": {
    "olcu": {
-    "son_tarih": "2026-12-21",
-    "son_deger": "10000.00",
-    "getiri": 0.0,
-    "en_buyuk_dusus": 0.0
+    "son_tarih": "2026-12-31",
+    "son_deger": "9889.68",
+    "getiri": -1.1,
+    "en_buyuk_dusus": -2.27
    },
    "aylik": {
-    "2026-12": 0.0
+    "2026-12": -1.1
    },
    "kurulum": 1
   }
