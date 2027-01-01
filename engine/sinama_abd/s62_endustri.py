@@ -160,14 +160,20 @@ def _ay_t(df, f, r='r60'):
     return dict(fark=round(100 * float(d.mean()), 3), t=round(float(d.mean() / (d.std(ddof=1) / np.sqrt(len(d)))), 3), ay=int(len(d)))
 
 
+def ileri_birlestir(X, F):
+    """X'e (t, gün) başına tek ileri getiri ekler; F'de aynı (t, gün) iki kez varsa hata (çoktan-çoğa eşleşme yok)."""
+    F = F.drop_duplicates(['t', 'gun'])
+    return X.merge(F, on=['t', 'gun'], how='left', validate='many_to_one')
+
+
 def ortusme(H, D):
     """2 aylık havuzda (formasyon yok, AL yok günleri hariç) bayrak oranları, benzerlik ve 60 seans ileri getiri farkları."""
     X = H[(H.kaynak != 'canlı:formasyon') & (H.dur != 'kapali')].copy()
     import concurrent.futures as cf
-    gs = X.groupby('t').gun.apply(list).to_dict()
+    gs = X.groupby('t').gun.apply(lambda g: sorted(set(g))).to_dict()     # (hisse, gün) başına bir kez
     with cf.ProcessPoolExecutor() as ex: R = [r for L_ in ex.map(ileri60, [(t, D[t], g) for t, g in gs.items() if t in D], chunksize=4) for r in L_]
     F = pd.DataFrame(R, columns=['t', 'gun', 'r60']); F['gun'] = pd.to_datetime(F.gun)
-    X = X.merge(F, on=['t', 'gun'], how='left'); Y = X[X.r60.notna()]
+    X = ileri_birlestir(X, F); Y = X[X.r60.notna()]
     def phi(a, b):
         a = a.astype(float); b = b.astype(float)
         return round(float(np.corrcoef(a, b)[0, 1]), 3) if a.std() > 0 and b.std() > 0 else None
@@ -210,6 +216,9 @@ _uc = SK.uc_sart
 def uc_sart(u, L_, r, ad):
     """Ş1 ve Ş3 bu başlangıç günü için; Ş2 burada karar vermez (gecti None): ön kayda göre üç günün ham payları ortalanır (birlesik_s62)."""
     o = _uc(u, L_, r, ad)
+    if 'cv' in r:
+        d, pay = s2_pay_ham(SK._ana(r['cv']))
+        if isinstance(o.get('s2_45gun'), dict): o['s2_45gun'].update(donem=d, artida_ham=pay)
     s2 = o.get('s2_45gun')
     if isinstance(s2, dict):
         s2['esik'] = S2_ESIK; s2['gecti'] = None; s2['not'] = 'Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)'
@@ -235,6 +244,9 @@ _olc = SK.olc
 def olc(r, b, pl):
     o = _olc(r, b, pl)
     if 'ANA_2010_2026' not in o: return o
+    for k, (a, z) in YD.PEN.items():          # plasebo: yalnız sonlu getiriler sayılır
+        pc = [PM.ist(p['cv'], a, z)[0] for p in pl if 'cv' in p]
+        o[k]['plasebo'] = plasebo_ozet(pc, o[k]['cagr'])
     for k in YD.PEN: o[k]['fark_ham'] = o[k]['cagr'] - o[k]['taban'][0]
     A, Y_, E_ = o['ANA_2010_2026'], o['YAKIN_2017_2026'], o['ESKI_1996_2009']
     o['karar'] = temel_karar(A, Y_, E_, A['taban'][1])
@@ -244,12 +256,25 @@ def olc(r, b, pl):
     return o
 
 
+def plasebo_ozet(pc, c):
+    """Sonlu plasebo getirileri: n, min, medyan, max, adaydan_iyi (≥ aday). NaN/None sayılmaz."""
+    f = [float(x) for x in pc if x is not None and np.isfinite(x)]
+    return dict(n=len(f), gecersiz=len(pc) - len(f), min=min(f) if f else None, medyan=float(np.median(f)) if f else None,
+                max=max(f) if f else None, adaydan_iyi=int(sum(x >= c for x in f)) if f else None)
+
+
+def s2_pay_ham(c):
+    """45 işlem günlük örtüşmeyen dönemler (saglam_kapanis.uc_sart ile aynı tanım): dönem sayısı ve artıda olanların ham payı."""
+    ret = c.iloc[::45].pct_change().dropna()
+    return int(len(ret)), (float((ret > 0).mean()) if len(ret) else None)
+
+
 def birlesik_s62(fazlar):
     """fazlar: [faz sonucu (olc çıktısı) ×3]. Karar: üç günde temel 'geçti' ve Ş1, Ş3 her gün True, Ş2 ham 45 g paylarının ortalaması ≥ %60.
     Eksik gün/plasebo ya da Ş2 payı yoksa 'eksik'."""
     if len(fazlar) != 3 or any(not isinstance(f, dict) or 'karar' not in f for f in fazlar): return dict(karar='eksik', neden='üç gün yok')
     kar = [f['karar'] for f in fazlar]
-    paylar = [((f.get('uc_sart') or {}).get('s2_45gun') or {}).get('artida') for f in fazlar]
+    paylar = [((f.get('uc_sart') or {}).get('s2_45gun') or {}).get('artida_ham') for f in fazlar]      # ham pay (yuvarlanmış 'artida' değil)
     s13 = [(f.get('uc_sart') or {}).get('s1_s3_gecti') is True for f in fazlar]
     o = dict(temel=kar, s1_s3=s13, s2_paylar=paylar)
     if 'eksik' in kar or any(p is None for p in paylar): o['karar'] = 'eksik'; return o

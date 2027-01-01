@@ -57,7 +57,7 @@ def test_taze_kume():
 def _faz(t=2.0, n=10, iyi=0, pay=0.65, s13=True):
     A = dict(fark_ham=3.0, t=t, dd=-30.0, plasebo=dict(n=n, adaydan_iyi=iyi if n else None))
     f = dict(karar=S.temel_karar(A, dict(fark_ham=1.0), dict(fark_ham=0.0), -30.0),
-             uc_sart=dict(s2_45gun=dict(artida=pay), s1_s3_gecti=s13))
+             uc_sart=dict(s2_45gun=dict(artida=round(pay, 3), artida_ham=pay), s1_s3_gecti=s13))
     return f
 
 
@@ -81,5 +81,33 @@ def test_s2_ortalama():
     assert S.birlesik_s62([_faz(), _faz(s13=False), _faz()])['karar'] == 'geçmedi'
 
 
+
+def test_ileri_tekil():
+    X = pd.DataFrame(dict(t=['A', 'A', 'B'], gun=pd.to_datetime(['2020-01-02'] * 3), kaynak=['x', 'y', 'x'], k1=[True, True, False]))
+    F = pd.DataFrame(dict(t=['A', 'A', 'B'], gun=pd.to_datetime(['2020-01-02'] * 3), r60=[0.1, 0.1, 0.2]))
+    Y = S.ileri_birlestir(X, F)
+    assert len(Y) == 3 and Y.k1.sum() == 2
+    d = pd.bdate_range('2020-01-01', periods=70); dd = pd.DataFrame(dict(Open=1.0, Close=1.0), index=d)
+    assert len(S.ileri60(('A', dd, sorted({d[0], d[0], d[1]})))) == 2
+
+
+def test_plasebo_nan():
+    o = S.plasebo_ozet([1.0] * 9 + [float('nan')], 5.0)
+    assert o['n'] == 9 and o['gecersiz'] == 1
+    A = dict(fark_ham=3.0, t=2.0, dd=-30.0, plasebo=o)
+    assert S.temel_karar(A, dict(fark_ham=1.0), dict(fark_ham=0.0), -30.0) == 'eksik'
+
+
+def test_s2_ham_pay():
+    # 56/95 dönem artıda, üç günde 56/56/59 → ham ortalama tam %60
+    p = [56 / 95, 56 / 95, 59 / 95]
+    o = S.birlesik_s62([_faz(pay=x) for x in p])
+    assert o['karar'] == 'geçti' and o['s2_ortalama'] >= 0.60
+    c = pd.Series([1.0, 1.1, 1.0, 1.2], index=pd.bdate_range('2020-01-01', periods=4)).repeat(45)
+    c.index = pd.bdate_range('2020-01-01', periods=len(c))
+    assert S.s2_pay_ham(c) == (3, 2 / 3)
+
+
 if __name__ == '__main__':
-    for f in (test_akran_sayisi, test_bayrak_ve_gelecek_yok, test_uye_maskesi, test_taze_kume, test_ham_t, test_sifir_plasebo, test_s2_ortalama): f(); print('geçti', f.__name__)
+    for f in (test_akran_sayisi, test_bayrak_ve_gelecek_yok, test_uye_maskesi, test_taze_kume, test_ham_t, test_sifir_plasebo, test_s2_ortalama,
+              test_ileri_tekil, test_plasebo_nan, test_s2_ham_pay): f(); print('geçti', f.__name__)

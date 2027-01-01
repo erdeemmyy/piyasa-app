@@ -56,3 +56,5 @@ Sabit fiyat kopyaları (gunluk_1989.pkl, u2_fiyat_1989.pkl), gerçek (bölünmes
 - t kararı ham (yuvarlanmamış) NW t ile: 1,639 geçmez.
 - 10 geçerli plasebo yoksa karar "eksik" (eskiden plasebo yokken şart geçmiş sayılıyordu).
 - Ş2 gün başına bayraklanmaz; üç başlangıç gününün ham 45 g payları ortalanır (s62_ozet.py, birlesik_s62). Birim sınama test_s62_kume.py.
+- (denetim #28 yorum 8285402170) Örtüşme ölçüsünde ileri getiri (hisse, gün) başına bir kez, birleştirme çoktan-bire denetimli; plasebo yalnız sonlu
+  getirilerle sayılır (10 sonlu yoksa "eksik"); Ş2 ortalaması ham paylarla (artida_ham), yuvarlama yalnız gösterimde.
