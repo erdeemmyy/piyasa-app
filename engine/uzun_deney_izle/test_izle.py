@@ -48,6 +48,25 @@ class Giris(unittest.TestCase):
         self.assertEqual(izle.izle_giris_veri(g, self.GUN), '2027-01-04')
         self.assertEqual(izle.izle_giris_gozlem(g, self.GUN), '2027-01-05')
 
+    def test_erken_kapanis_26_kasim_2027(self):
+        # ChatGPT #16 yorum 8278784487: 26 Kas 2027 kapanış 13:00 ET = 18:00 UTC
+        gun = ['2027-11-24', '2027-11-26', '2027-11-29']
+        def g(saat):
+            return dict(close='2027-11-24', built=f'2027-11-26T{saat}Z')
+        self.assertEqual(izle.izle_giris_veri(g('17:59'), gun), '2027-11-26')
+        self.assertEqual(izle.izle_giris_veri(g('18:00'), gun), '2027-11-29')
+        self.assertEqual(izle.izle_giris_veri(g('18:30'), gun), '2027-11-29')
+
+    def test_kis_kapanisi_21_utc(self):
+        gun = ['2027-01-05', '2027-01-06', '2027-01-07']
+        g = dict(close='2027-01-05', built='2027-01-06T20:30Z')
+        self.assertEqual(izle.izle_giris_veri(g, gun), '2027-01-06')
+
+    def test_yaz_kapanisi_20_utc(self):
+        gun = ['2027-06-14', '2027-06-15', '2027-06-16']
+        self.assertEqual(izle.izle_giris_veri(dict(close='2027-06-14', built='2027-06-15T19:59Z'), gun), '2027-06-15')
+        self.assertEqual(izle.izle_giris_veri(dict(close='2027-06-14', built='2027-06-15T20:00Z'), gun), '2027-06-16')
+
 
 if __name__ == '__main__':
     unittest.main()

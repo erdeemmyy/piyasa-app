@@ -21,6 +21,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, ROUND_DOWN, ROUND_HALF_EVEN, InvalidOperation
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -173,16 +174,27 @@ def aylik(seri):
     return out
 
 
-KAPANIS_ONCESI_UTC = 20   # görüntü bu saatten (UTC) önce alındıysa aynı günün kapanışında girilebilir (ABD kapanışı 20:00/21:00 UTC)
+NY = ZoneInfo('America/New_York')
+# NYSE erken kapanış (13:00 ET) günleri, 2025-2028. NYSE'nin yayımlanan takvim kuralından (Şükran Günü ertesi Cuma,
+# hafta içine gelen 24 Aralık, hafta içine gelen 3 Temmuz); yeni yıl takvimi yayımlandıkça eklenmeli.
+ERKEN_KAPANIS = {'2025-07-03', '2025-11-28', '2025-12-24', '2026-11-27', '2026-12-24',
+                 '2027-11-26', '2028-07-03', '2028-11-24'}
+
+
+def kapanis_zamani(gun):
+    """Seansın kapanış anı (UTC): 16:00 ET, erken kapanışta 13:00 ET; yaz/kış saati zoneinfo ile."""
+    d = date.fromisoformat(gun)
+    saat = 13 if gun in ERKEN_KAPANIS else 16
+    return datetime(d.year, d.month, d.day, saat, 0, tzinfo=NY).astimezone(timezone.utc)
 
 
 def ilk_gecerli_seans(g, gunler):
-    """Görüntünün alındığı andan sonra kapanışı gelen ilk seans (görüntü yokken giriş sayılmaz)."""
+    """Görüntü alındıktan sonra kapanışı gelen ilk seans (kapanış anında ya da sonra alınan görüntü o günü kaçırır)."""
     b = datetime.fromisoformat(g['built'].replace('Z', '+00:00'))
-    gun = b.date().isoformat()
-    ayni_gun = b.hour < KAPANIS_ONCESI_UTC
+    if b.tzinfo is None:
+        b = b.replace(tzinfo=timezone.utc)
     for d in gunler:
-        if d > gun or (d == gun and ayni_gun):
+        if d >= b.date().isoformat() and b < kapanis_zamani(d):
             return d
     return None
 
