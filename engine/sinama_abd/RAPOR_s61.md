@@ -153,3 +153,46 @@ Tablo (36 seçenek; aday = kaç tohumda; t = 3 tohum × 3 faz ham t en düşük.
 | aylik fincan 12a ortalama_alti | 0/3 | 0,50..2,33 | 1,93/3,29/3,02 | -17,14/-13,03/-11,68 | 0,48 |
 
 SPY al-tut düşüşü −55,2. Sınırlama (bölüm 'Sınırlama'): U2 paneli eksik (çıkan üyelerin çoğu fiyatsız), portföy rakamları iyimser olabilir.
+
+## 11. portföy tabanı düzeltmesi 1 Oca 2027 (ChatGPT #33 yorum 8269961946; kod 49aa6198, sonuç 2d709243) — GEÇERLİ SONUÇ BU, 10. bölümün portföy sütunlarının yerini alır
+Portföyün yıllık getirisi, düşüşü ve 45 günlük dönemleri ilk alım gününün kapanışından başlıyordu; artık taban ve ilk zirve ilk alımdan önceki 100.000 sermaye, 45 g dönemler oradan hizalı, yıllık üs (nokta sayısı − 1) seans. Birim test test_s61_portfoy.py (sabit fiyat, 504 seans, tek %10 pozisyon: yıllık −%0,01996, düşüş −%0,03992; eski kod −%0,00998 / −%0,01996 verip testi geçemiyor).
+Aynı veri, aynı eşler (t'ler birebir aynı). Sağlam aday kümesi DEĞİŞMEDİ (3/3 tohum): haftalık taban 12 ay ort. altı, aylık taban 12 ay taban altı, aylık taban 12 ay ort. altı. 36 seçenekte aday sayısı değişen yok. Etki küçük: yıllık ±0,01 puan, düşüş aynı; 45 g payı haftalık 12 ay ort. altı 0,6151→0,6093, aylık 12 ay ort. altı 0,6247→0,6402. Haftalık 6 ay ort. altı 45 g şartını geçti ama t şartını yine geçmiyor (aday değil).
+
+| seçenek | aday | t min..max | portföy yıllık % | en büyük düşüş % | 45 g artı payı (ort.) |
+|---|---|---|---|---|---|
+| haftalik taban 3a sure | 0/3 | 0,01..1,35 | 6,74/5,72/6,63 | -29,25/-28,26/-25,62 | 0,62 |
+| haftalik taban 3a taban_alti | 0/3 | 0,85..2,37 | 6,83/5,49/6,69 | -20,35/-25,10/-24,02 | 0,60 |
+| haftalik taban 3a ortalama_alti | 0/3 | 1,63..3,13 | 6,24/5,40/5,73 | -20,04/-22,87/-23,46 | 0,59 |
+| haftalik taban 6a sure | 0/3 | -0,86..0,43 | 7,72/6,93/8,17 | -36,42/-42,17/-33,13 | 0,63 |
+| haftalik taban 6a taban_alti | 0/3 | 0,31..1,45 | 8,30/6,73/8,21 | -33,03/-31,49/-29,67 | 0,62 |
+| haftalik taban 6a ortalama_alti | 0/3 | 1,49..2,25 | 6,76/5,93/6,59 | -28,37/-28,57/-25,77 | 0,60 |
+| haftalik taban 12a sure | 0/3 | 0,38..1,77 | 8,58/8,94/10,10 | -46,05/-45,29/-48,25 | 0,66 |
+| haftalik taban 12a taban_alti | 0/3 | 1,46..2,32 | 9,97/6,94/10,59 | -36,23/-37,87/-31,30 | 0,64 |
+| haftalik taban 12a ortalama_alti | 3/3 | 2,64..3,30 | 8,70/10,56/9,14 | -28,76/-25,38/-29,77 | 0,61 |
+| haftalik fincan 3a sure | 0/3 | -2,62..0,31 | 0,65/0,74/0,30 | -5,84/-6,84/-8,44 | 0,28 |
+| haftalik fincan 3a taban_alti | 0/3 | -2,06..0,27 | 0,58/0,39/0,26 | -6,49/-12,06/-8,89 | 0,26 |
+| haftalik fincan 3a ortalama_alti | 0/3 | -1,28..1,15 | 0,61/0,54/0,25 | -5,69/-10,35/-9,22 | 0,26 |
+| haftalik fincan 6a sure | 0/3 | -0,59..0,74 | 1,75/1,43/1,83 | -9,32/-8,04/-9,10 | 0,39 |
+| haftalik fincan 6a taban_alti | 0/3 | -0,12..0,28 | 1,51/1,00/1,68 | -9,16/-9,48/-11,42 | 0,34 |
+| haftalik fincan 6a ortalama_alti | 0/3 | 0,37..1,57 | 1,56/1,06/1,54 | -8,60/-8,37/-9,19 | 0,34 |
+| haftalik fincan 12a sure | 0/3 | -1,98..-1,36 | 2,26/2,07/2,43 | -10,46/-19,56/-20,87 | 0,47 |
+| haftalik fincan 12a taban_alti | 0/3 | -1,10..-0,71 | 2,19/1,48/2,17 | -8,70/-10,17/-13,21 | 0,42 |
+| haftalik fincan 12a ortalama_alti | 0/3 | -0,09..1,36 | 2,15/1,13/1,88 | -8,86/-9,93/-10,64 | 0,37 |
+| aylik taban 3a sure | 0/3 | 0,44..2,08 | 3,74/5,28/4,48 | -26,13/-20,92/-30,99 | 0,59 |
+| aylik taban 3a taban_alti | 0/3 | 0,73..1,69 | 3,79/4,90/4,48 | -21,01/-21,79/-21,74 | 0,58 |
+| aylik taban 3a ortalama_alti | 0/3 | 0,97..1,71 | 3,80/5,05/4,07 | -17,12/-19,91/-20,97 | 0,57 |
+| aylik taban 6a sure | 0/3 | 0,35..2,33 | 8,69/8,36/6,71 | -29,73/-32,69/-36,83 | 0,64 |
+| aylik taban 6a taban_alti | 0/3 | 0,67..2,44 | 7,69/8,44/6,63 | -24,07/-26,70/-29,72 | 0,62 |
+| aylik taban 6a ortalama_alti | 0/3 | 1,69..2,53 | 7,36/7,71/6,93 | -19,45/-18,75/-20,28 | 0,62 |
+| aylik taban 12a sure | 0/3 | 1,84..2,77 | 13,00/12,39/11,13 | -31,39/-21,01/-32,75 | 0,64 |
+| aylik taban 12a taban_alti | 3/3 | 2,11..2,83 | 12,43/12,95/10,98 | -29,89/-19,91/-27,59 | 0,64 |
+| aylik taban 12a ortalama_alti | 3/3 | 2,47..3,02 | 10,22/10,95/10,10 | -23,64/-22,37/-23,04 | 0,64 |
+| aylik fincan 3a sure | 0/3 | 0,33..1,54 | 0,94/1,50/1,19 | -10,46/-12,64/-10,28 | 0,39 |
+| aylik fincan 3a taban_alti | 0/3 | 0,85..2,39 | 0,82/1,62/1,23 | -10,46/-8,76/-10,28 | 0,38 |
+| aylik fincan 3a ortalama_alti | 0/3 | 1,01..3,01 | 0,63/1,52/1,24 | -13,07/-8,41/-10,24 | 0,37 |
+| aylik fincan 6a sure | 0/3 | 0,20..2,17 | 2,39/3,03/2,54 | -20,36/-16,36/-11,25 | 0,47 |
+| aylik fincan 6a taban_alti | 0/3 | 0,59..2,53 | 1,89/2,69/2,39 | -15,36/-10,59/-10,57 | 0,45 |
+| aylik fincan 6a ortalama_alti | 0/3 | 0,77..3,02 | 1,54/2,15/2,32 | -10,25/-9,13/-10,24 | 0,42 |
+| aylik fincan 12a sure | 0/3 | -0,52..1,36 | 3,97/4,78/4,37 | -34,24/-36,20/-30,42 | 0,58 |
+| aylik fincan 12a taban_alti | 0/3 | 0,55..2,18 | 3,40/4,45/4,27 | -21,42/-21,77/-16,03 | 0,55 |
+| aylik fincan 12a ortalama_alti | 0/3 | 0,50..2,33 | 1,93/3,29/3,03 | -17,14/-13,03/-11,68 | 0,47 |
