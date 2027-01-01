@@ -33,5 +33,21 @@ class Oyna(unittest.TestCase):
         self.assertEqual(kesik, [])
 
 
+class Giris(unittest.TestCase):
+    GUN = ['2026-12-31', '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08']
+
+    def test_gec_alinan_goruntu_once_girmez(self):
+        # ChatGPT #16 yorum 8277842066: 31 Ara kapanışlı görüntü 6 Ocak'ta alınmış; 4 Ocak girişi geçersiz
+        g = dict(close='2026-12-31', built='2027-01-06T05:49Z')
+        self.assertEqual(izle.izle_giris_veri(g, self.GUN), '2027-01-06')
+        g2 = dict(close='2026-12-31', built='2027-01-06T22:10Z')      # kapanıştan sonra alınmış
+        self.assertEqual(izle.izle_giris_veri(g2, self.GUN), '2027-01-07')
+
+    def test_zamaninda_alinan_goruntu(self):
+        g = dict(close='2026-12-31', built='2027-01-01T05:49Z')
+        self.assertEqual(izle.izle_giris_veri(g, self.GUN), '2027-01-04')
+        self.assertEqual(izle.izle_giris_gozlem(g, self.GUN), '2027-01-05')
+
+
 if __name__ == '__main__':
     unittest.main()

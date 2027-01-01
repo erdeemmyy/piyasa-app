@@ -173,6 +173,34 @@ def aylik(seri):
     return out
 
 
+KAPANIS_ONCESI_UTC = 20   # görüntü bu saatten (UTC) önce alındıysa aynı günün kapanışında girilebilir (ABD kapanışı 20:00/21:00 UTC)
+
+
+def ilk_gecerli_seans(g, gunler):
+    """Görüntünün alındığı andan sonra kapanışı gelen ilk seans (görüntü yokken giriş sayılmaz)."""
+    b = datetime.fromisoformat(g['built'].replace('Z', '+00:00'))
+    gun = b.date().isoformat()
+    ayni_gun = b.hour < KAPANIS_ONCESI_UTC
+    for d in gunler:
+        if d > gun or (d == gun and ayni_gun):
+            return d
+    return None
+
+
+def izle_giris_veri(g, gunler):
+    """KULLANILAN: veri kapanışından (close) sonraki ilk seans; görüntü daha sonra alındıysa görüntüden sonraki ilk geçerli seans
+    (ikisinden geç olanı). ChatGPT #16 yorum 8277842066."""
+    sonraki = [d for d in gunler if d > g['close']]
+    a, b = (sonraki[0] if sonraki else None), ilk_gecerli_seans(g, gunler)
+    return max(a, b) if a and b else None
+
+
+def izle_giris_gozlem(g, gunler):
+    """PR #16 'gözlem + sonraki seans': görüntünün alındığı gün ya da sonraki ilk seans gözlem, giriş ondan sonraki seans."""
+    gozlem = [d for d in gunler if d >= g['built'][:10]]
+    return gozlem[1] if len(gozlem) > 1 else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--rapor', default=str(HERE / 'izleme_rapor.md'))
@@ -193,14 +221,10 @@ def main():
         return
 
     def giris_veri(g):
-        """KULLANILAN: görüntünün veri kapanışından (close) sonraki ilk seans (görüntü o sabah, seans öncesi alınır)."""
-        sonraki = [d for d in gunler if d > g['close']]
-        return sonraki[0] if sonraki else None
+        return izle_giris_veri(g, gunler)
 
     def giris_gozlem(g):
-        """PR #16 'gözlem + sonraki seans': görüntünün alındığı gün ya da sonraki ilk seans gözlem, giriş ondan sonraki seans."""
-        gozlem = [d for d in gunler if d >= g['built'][:10]]
-        return gozlem[1] if len(gozlem) > 1 else None
+        return izle_giris_gozlem(g, gunler)
 
     PROTOKOL = {'veri': giris_veri, 'gozlem': giris_gozlem}
     sonuc, kesikler = {}, {}
@@ -221,7 +245,7 @@ def main():
            '10.000 $, ücretsiz, nakit faizsiz, Yahoo düzeltilmiş kapanış. Geçiş günü fiyatı olmayan eski pozisyon ilk fiyatlı güne kadar tutulur.',
            f"Fiyatı hiç alınamayan: {', '.join(eksik) or 'yok'}.", '',
            'Giriş protokolleri (ana tablo = veri):',
-           '- veri (KULLANILAN): görüntünün veri kapanışından sonraki ilk seansın kapanışı.',
+           '- veri (KULLANILAN): görüntünün veri kapanışından sonraki ilk seansın kapanışı; görüntü daha geç alındıysa görüntüden sonraki ilk seans (geç olanı).',
            '- gözlem (PR #16): görüntünün alındığı gün ya da sonraki ilk seans gözlem, giriş bir sonraki seansın kapanışı.', '',
            '| Görüntü (veri kapanışı) | Alındı | Giriş · veri | Giriş · gözlem | Habersiz sepet | Haberli sepet | Tam skor | Ana liste |',
            '|---|---|---|---|---|---|---|---|']

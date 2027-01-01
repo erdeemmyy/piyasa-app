@@ -5,7 +5,7 @@ ChatGPT PR #16 (deney/uzun-vade-coklu) sepetleri, kural 0c163476'da donduruldu. 
 Fiyatı hiç alınamayan: yok.
 
 Giriş protokolleri (ana tablo = veri):
-- veri (KULLANILAN): görüntünün veri kapanışından sonraki ilk seansın kapanışı.
+- veri (KULLANILAN): görüntünün veri kapanışından sonraki ilk seansın kapanışı; görüntü daha geç alındıysa görüntüden sonraki ilk seans (geç olanı).
 - gözlem (PR #16): görüntünün alındığı gün ya da sonraki ilk seans gözlem, giriş bir sonraki seansın kapanışı.
 
 | Görüntü (veri kapanışı) | Alındı | Giriş · veri | Giriş · gözlem | Habersiz sepet | Haberli sepet | Tam skor | Ana liste |
