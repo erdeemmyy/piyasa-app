@@ -207,7 +207,7 @@ def olc(r, b, pl):
         c, dd_ = PM.ist(r['cv'], a, z); cb, ddb = PM.ist(b['cv'], a, z)
         m = pd.concat([PM.aylik(r['cv'][(r['cv'].index >= a) & (r['cv'].index <= z)]), PM.aylik(b['cv'][(b['cv'].index >= a) & (b['cv'].index <= z)])], axis=1, sort=True).dropna()
         isl = [x for x in r['islem'] if a <= str(x[1].date()) <= z]
-        pc = [PM.ist(p['cv'], a, z)[0] for p in pl if 'cv' in p]
+        pc = [x for x in (PM.ist(p['cv'], a, z)[0] for p in pl if 'cv' in p) if x is not None and np.isfinite(x)]   # yalnız sonlu getiriler (denetim #28 8285402170)
         o[k] = dict(cagr=c, dd=dd_, taban=[cb, ddb], fark=round(c - cb, 1), t=PM.nwt(m.iloc[:, 0] - m.iloc[:, 1]), islem=len(isl), degisen_islem=sum(x not in bs for x in isl),
                     plasebo=dict(n=len(pc), min=min(pc) if pc else None, medyan=float(np.median(pc)) if pc else None, max=max(pc) if pc else None,
                                  adaydan_iyi=int(sum(x >= c for x in pc)) if pc else None))
@@ -216,6 +216,7 @@ def olc(r, b, pl):
     iyi_pl = pa['n'] == 0 or pa['adaydan_iyi'] <= (1 if pa['n'] >= 10 else 0); iyi_pl8 = pa['n'] == 0 or pa['adaydan_iyi'] <= 2
     tam = A['fark'] > 0 and (A['t'] or 0) >= 1.64 and iyi_pl and A['dd'] >= A['taban'][1] - 5 and Y_['fark'] > 0 and E_['fark'] >= -3
     o['karar'] = 'geçti' if tam else ('sınırda' if A['fark'] > 0 and iyi_pl8 else 'geçmedi')
+    if len(pl) and pa['n'] < NPL: o['karar'] = 'eksik'      # plasebo istendi ama 10 sonlu sonuç yok; hiç istenmeyen türler (çıkış, n2, n5) eskisi gibi
     return o
 
 
