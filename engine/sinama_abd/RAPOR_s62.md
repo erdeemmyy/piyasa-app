@@ -7,7 +7,7 @@ Denetim #28'in iki turu (yorum 8284205649 ve 8285402170) düzeltildi, sonuçlar 
 **Endüstri kümesi 2 aylık kuralı iyileştirmiyor. Eklenmesini önermiyorum.**
 - 6 adayın hiçbiri U0'da (bizim havuz) ya da U2'de (o günkü S&P) üç başlangıç gününün üçünde temel ölçütü geçmedi.
 - En iyi t 1,8 (U2 K2, tek gün). Ölçüt ≥ 1,64'ü üç günde de istiyor.
-- 41/56 bilgisini tekrarlamıyor. Kümeyle sektör gücü neredeyse ilişkisiz (phi 0,03-0,09). Sorun şu: bilgi taşımıyor.
+- 41/56 bilgisini tekrarlamıyor; ilişki zayıf (|phi| ≤ 0,15: R41 ile 0,03-0,09, R56 ile −0,08..−0,15). Ama ölçütleri karşılayan tutarlı ek fayda da gösterilemedi.
 - Bizim 2 aylık kurulumlar zaten kırılım. Bu kurulumların %75'inde (U0) ve %54'ünde (U2) aynı endüstriden en az 2 hisse de aynı günlerde 20 g zirvesi yapmış. Yani "kümeli kırılım" istisna değil, olağan durum.
 
 ## Mevcut 2 aylık kuralla yan yana (ANA 2010-2026; yıllık getiri % / en büyük düşüş %, üç başlangıç günü)
@@ -50,14 +50,14 @@ Karşılaştırma için aynı düzenekte koşulanlar (aday değil):
 Kurulum düzeyinde, 2 aylık havuz, AL yok günleri hariç, gün 0:
 - Bayrak oranı: K1 U0 %75 / U2 %55, K2 %56 / %40, R41 %72 / %70, R56 (ETF EMA50 altı) %10 / %8.
 - K1 ile R41: phi 0,03-0,06, Jaccard 0,44-0,61. Jaccard yüksek görünüyor, çünkü iki bayrak da çoğu kurulumda açık. phi'ye göre ilişki yok.
-- K1 ile R56: phi −0,08..−0,15. Kümeli kırılım, ETF'i zayıf sektörde biraz daha seyrek.
+- K1 ile R56: phi −0,08..−0,15 (en uç U2 gün 0: −0,148). Kümeli kırılım, ETF'i zayıf sektörde biraz daha seyrek.
 - 60 seans ileri getiri farkı, K1 var − yok, aylık t, ANA dönemi:
   - U0: −0,5 (t −0,4), +0,2 (0,2), +0,8 (0,8).
   - U2: −1,6 (t −1,7), −0,1 (−0,1), −0,7 (−0,9).
   - R41 katmanlarının içinde de, R56 katmanlarının içinde de işaret günden güne dönüyor; hiçbir katmanda t 1,5'i geçmiyor.
   - Eski dönemde (1996-2009) U0'da kümeli kırılım daha kötü (−3,2, t −2,0), U2 gün 1'de daha iyi (+2,8, t 2,0). Yön tutarsız.
 
-Bu yüzden küme 41/56'nın kopyası değil. Kendi başına da ayırt edici bilgi taşımıyor.
+Bu yüzden küme 41/56'nın kopyası değil. Kendi başına da ölçütleri karşılayan tutarlı ek fayda gösterilemedi.
 
 ## Güvenilirlik
 - U2'de batan şirketlerin çoğu yok: S&P'den çıkan 916 üyenin ancak 150'sinin fiyatı var. Fiyatlı üye payı 2000'de %39, 2010'da %60. Bu yüzden U2 rakamları iyimser, U0 daha da iyimser (bugünkü hisseler).
@@ -65,4 +65,4 @@ Bu yüzden küme 41/56'nın kopyası değil. Kendi başına da ayırt edici bilg
 - Başlangıç günü sonucu büyük oynatıyor (taban U0'da 21,8 ile 10,4 arası). Bu yüzden karar üç günün üçüne bakıyor.
 - Maliyet 2 katına çıkınca bazı günlerde taban getirisi yükseliyor (U0 gün 0: 21,8 → 23,3). Nakit yetmezliği yüzünden atlanan işlemler değişiyor. Bu muhasebe duyarlılığı ±2-3 puan.
 - Girdiler sabit kopyalardan: fiyat, gerçek fiyat, SIC, ETF. Kod: s62_endustri.py, s62_ozet.py. Birim sınama: test_s62_kume.py (10), test_yd_plasebo.py (3).
-- Düzeltmeler sonucu değiştirmedi. Tek değişiklik: U0 kurulum sayısı 13.217'den 10.141'e indi, çünkü çift sayım düzeltildi.
+- Düzeltmeler kararları değiştirmedi. Örtüşme ölçüsündeki çift sayım düzeltilince kurulum sayıları indi: U0 13.217/12.692/12.699 → 10.141/9.752/9.915, U2 6.863/6.462/6.748 → 5.375/5.062/5.276 (gün 0/1/2).
