@@ -1,0 +1,33 @@
+2019-2022
+   ek alım 2020-03-05: tek başına sonda etki -53.51 $
+   ek alım 2020-05-11: tek başına sonda etki +16.03 $
+   ek alım 2021-03-12: tek başına sonda etki +8.58 $
+   ek alım 2021-12-27: tek başına sonda etki -6.98 $
+   ek alım 2022-05-05: tek başına sonda etki -13.59 $
+   ek alım 2022-08-11: tek başına sonda etki -17.03 $
+   ek alım 2022-11-23: tek başına sonda etki -3.05 $
+   al-tut  son 774.945, DD -33.7173, Sharpe0 0.60505, emir 2, ücret 4.275, ek alım 0
+   rv      son 861.895, DD -20.8906, Sharpe0 0.85068, emir 17, ücret 32.610, ek alım 0
+   spy     son 782.380, DD -27.1455, Sharpe0 0.67148, emir 24, ücret 42.755, ek alım 7
+   geniş   son 796.105, DD -27.1455, Sharpe0 0.69662, emir 24, ücret 42.800, ek alım 7
+   geniş − rv: 0/20
+   geniş − al-tut: 20/20
+   ortak 0/20
+2023-2025
+   ek alım 2023-02-16: tek başına sonda etki -13.91 $
+   ek alım 2025-01-22: tek başına sonda etki +0.72 $
+   al-tut  son 886.675, DD -18.7552, Sharpe0 1.34285, emir 2, ücret 4.390, ek alım 0
+   rv      son 895.400, DD -18.8517, Sharpe0 1.38524, emir 6, ücret 11.715, ek alım 0
+   spy     son 882.585, DD -18.7902, Sharpe0 1.34405, emir 8, ücret 14.675, ek alım 2
+   geniş   son 882.585, DD -18.7902, Sharpe0 1.34405, emir 8, ücret 14.675, ek alım 2
+   geniş − rv: 0/20
+   geniş − al-tut: 0/20
+   ortak 0/20
+2026-2026
+   al-tut  son 509.600, DD -11.4595, Sharpe0 0.21108, emir 2, ücret 4.010, ek alım 0
+   rv      son 512.265, DD -11.4595, Sharpe0 0.24823, emir 4, ücret 7.550, ek alım 0
+   spy     son 507.990, DD -11.4595, Sharpe0 0.18957, emir 5, ücret 9.040, ek alım 1
+   geniş   son 512.265, DD -11.4595, Sharpe0 0.24823, emir 4, ücret 7.550, ek alım 0
+   geniş − rv: 0/20
+   geniş − al-tut: 20/20
+   ortak 0/20

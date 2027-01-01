@@ -1062,11 +1062,19 @@ Bağımsız tekrar: `denetim/kayip_buyukluk_kontrol.py` (kendi en küçük karel
 - 2026 (tanı): vade MSE 7,464, sabit 7,878; aday hiç blok açmıyor (509,60 = al-tut).
 - Okuma: büyüklük kestirimi sabit ortalamayı tutarlı biçimde geçmiyor; tetik olarak kullanılınca RV kuralından kötü. Kural değişmedi.
 
+### #83 (risk21by): sektör teyitli kademeli geri alım
+Soru: RV alarmı ve 20 seans takvimi aynı kalırken, yarım dönem içinde SPY ve 9 sektör ETF'sinden en az 5'i önceki 5 kapanışın en yükseğini aşınca pay %50'den %75'e çıkarılırsa (o gün karar, ertesi kapanışta işlem) sonuç iyileşir mi? Denetim: yalnız SPY teyidi. Ölçüt (üçüncü taraf): son ve Sharpe0 yüksek, DD daha derin değil, hem RV'ye hem al-tuta ≥ 15/20; 2019-22 ve 2023-25 ayrı ayrı sıfırdan.
+Bağımsız tekrar: `denetim/kademeli_geri_alim_kontrol.py` (kendi kademe ve ağırlık kurulumu, defter2) → `sonuc/kademeli_geri_alim.txt`. Üçüncü tarafın betiği olduğu gibi çalıştı; tüm sayılar aynı.
+- 500 $ medyan son (DD): 2019-22 RV 861,895 (−%20,89), kademeli 796,105 (−%27,15), yalnız SPY 782,38, al-tut 774,945; 2023-25 RV 895,40, kademeli 882,585, al-tut 886,675. Ortak 0/20 iki kesitte de.
+- İlk başlangıçlarda 9 ek alımın 6'sı son bakiyeyi düşürüyor; en büyüğü 5 Mar 2020 (−53,51 $: 2020 çöküşünün ortasında pay artırıldı). Artılar: 11 May 2020 +16,03, 12 Mar 2021 +8,58, 22 Oca 2025 +0,72.
+- 2026 (tanı): geniş teyit hiç tetiklenmiyor (RV ile aynı, 512,265); yalnız SPY bir ek alımla 507,99.
+- Okuma: kısa vadeli sektör toparlanması düşüşün bittiğini göstermiyor; erken geri alım korumayı bozuyor. Kural değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 82 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bx (75 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 82 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 83 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21by (76 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 83 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 82 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 83 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
