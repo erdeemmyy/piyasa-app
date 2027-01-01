@@ -54,5 +54,32 @@ def test_taze_kume():
     assert bool(X.o2.iloc[0])
 
 
+def _faz(t=2.0, n=10, iyi=0, pay=0.65, s13=True):
+    A = dict(fark_ham=3.0, t=t, dd=-30.0, plasebo=dict(n=n, adaydan_iyi=iyi if n else None))
+    f = dict(karar=S.temel_karar(A, dict(fark_ham=1.0), dict(fark_ham=0.0), -30.0),
+             uc_sart=dict(s2_45gun=dict(artida=pay), s1_s3_gecti=s13))
+    return f
+
+
+def test_ham_t():
+    assert S.temel_karar(dict(fark_ham=3.0, t=1.639, dd=-30.0, plasebo=dict(n=10, adaydan_iyi=0)), dict(fark_ham=1.0), dict(fark_ham=0.0), -30.0) != 'geçti'
+    assert S.temel_karar(dict(fark_ham=3.0, t=1.64, dd=-30.0, plasebo=dict(n=10, adaydan_iyi=0)), dict(fark_ham=1.0), dict(fark_ham=0.0), -30.0) == 'geçti'
+    x = [0.01, 0.02, -0.005, 0.013, 0.004, 0.0, 0.007]
+    assert S.nwt_ham(x) != round(S.nwt_ham(x), 2)          # yuvarlanmamış
+
+
+def test_sifir_plasebo():
+    assert _faz(n=0)['karar'] == 'eksik'
+    assert _faz(n=9)['karar'] == 'eksik'
+    assert S.birlesik_s62([_faz(), _faz(n=0), _faz()])['karar'] == 'eksik'
+
+
+def test_s2_ortalama():
+    o = S.birlesik_s62([_faz(pay=0.58), _faz(pay=0.62), _faz(pay=0.63)])
+    assert abs(o['s2_ortalama'] - 0.61) < 1e-9 and o['s2_gecti'] and o['karar'] == 'geçti'
+    assert S.birlesik_s62([_faz(pay=0.58), _faz(pay=0.60), _faz(pay=0.61)])['karar'] == 'geçmedi'
+    assert S.birlesik_s62([_faz(), _faz(s13=False), _faz()])['karar'] == 'geçmedi'
+
+
 if __name__ == '__main__':
-    for f in (test_akran_sayisi, test_bayrak_ve_gelecek_yok, test_uye_maskesi, test_taze_kume): f(); print('geçti', f.__name__)
+    for f in (test_akran_sayisi, test_bayrak_ve_gelecek_yok, test_uye_maskesi, test_taze_kume, test_ham_t, test_sifir_plasebo, test_s2_ortalama): f(); print('geçti', f.__name__)

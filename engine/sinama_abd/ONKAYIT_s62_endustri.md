@@ -51,3 +51,8 @@ K1'in farkı R41 ve R56 katmanlarının içinde kayboluyorsa "aynı bilgiyi tekr
 ## Girdi
 Sabit fiyat kopyaları (gunluk_1989.pkl, u2_fiyat_1989.pkl), gerçek (bölünmesiz) fiyat kopyası gercek_fiyat.pkl (ilk koşuda indirilir, Actions
 önbelleğinde kalır), SIC sic_genis.csv.gz, ETF sektor_etf.csv.gz. Betik s62_endustri.py.
+
+## Sonradan düzeltme (1 Oca, denetim #28 yorum 8284205649; sonuç görülmeden önceki tanımı değiştirmez, uygulamasını düzeltir)
+- t kararı ham (yuvarlanmamış) NW t ile: 1,639 geçmez.
+- 10 geçerli plasebo yoksa karar "eksik" (eskiden plasebo yokken şart geçmiş sayılıyordu).
+- Ş2 gün başına bayraklanmaz; üç başlangıç gününün ham 45 g payları ortalanır (s62_ozet.py, birlesik_s62). Birim sınama test_s62_kume.py.

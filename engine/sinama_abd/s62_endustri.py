@@ -208,13 +208,27 @@ def hazirla(u, faz, H, D, T, spy, vix, gunler, dur, tpi, yv, sp126, R, UY, DU):
 # ---------- üç şart (Ş2 eşiği %60) ve ham kararlar ----------
 _uc = SK.uc_sart
 def uc_sart(u, L_, r, ad):
+    """Ş1 ve Ş3 bu başlangıç günü için; Ş2 burada karar vermez (gecti None): ön kayda göre üç günün ham payları ortalanır (birlesik_s62)."""
     o = _uc(u, L_, r, ad)
     s2 = o.get('s2_45gun')
-    if isinstance(s2, dict) and s2.get('artida') is not None:
-        s2['esik'] = S2_ESIK; s2['gecti'] = bool(s2['artida'] >= S2_ESIK)
-        s2['not'] = 'karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için'
-        o['ucu_gecti'] = all(v.get('gecti') for k, v in o.items() if k.startswith('s') and isinstance(v, dict))
+    if isinstance(s2, dict):
+        s2['esik'] = S2_ESIK; s2['gecti'] = None; s2['not'] = 'Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)'
+    s13 = [o.get('s1_maliyet2x'), o.get('s3_kopya')]
+    o['s1_s3_gecti'] = all(isinstance(v, dict) and v.get('gecti') is True for v in s13)
+    o['ucu_gecti'] = None
     return o
+
+
+NPL_GEREK = 10
+
+
+def temel_karar(A, Y_, E_, taban_dd):
+    """Ön kayıtlı temel ölçüt, ham değerlerle. A/Y_/E_: fark_ham, t (ham), dd, plasebo{n, adaydan_iyi}. 10 geçerli plasebo yoksa 'eksik'."""
+    pa = A['plasebo']
+    if (pa.get('n') or 0) < NPL_GEREK or pa.get('adaydan_iyi') is None or A.get('t') is None: return 'eksik'
+    iyi_pl = pa['adaydan_iyi'] <= 1; iyi_pl8 = pa['adaydan_iyi'] <= 2
+    tam = A['fark_ham'] > 0 and A['t'] >= 1.64 and iyi_pl and A['dd'] >= taban_dd - 5 and Y_['fark_ham'] > 0 and E_['fark_ham'] >= -3
+    return 'geçti' if tam else ('sınırda' if A['fark_ham'] > 0 and iyi_pl8 else 'geçmedi')
 
 
 _olc = SK.olc
@@ -222,12 +236,35 @@ def olc(r, b, pl):
     o = _olc(r, b, pl)
     if 'ANA_2010_2026' not in o: return o
     for k in YD.PEN: o[k]['fark_ham'] = o[k]['cagr'] - o[k]['taban'][0]
-    A, Y_, E_ = o['ANA_2010_2026'], o['YAKIN_2017_2026'], o['ESKI_1996_2009']; pa = A['plasebo']
-    iyi_pl = pa['n'] == 0 or pa['adaydan_iyi'] <= (1 if pa['n'] >= 10 else 0); iyi_pl8 = pa['n'] == 0 or pa['adaydan_iyi'] <= 2
-    tam = A['fark_ham'] > 0 and (A['t'] or 0) >= 1.64 and iyi_pl and A['dd'] >= A['taban'][1] - 5 and Y_['fark_ham'] > 0 and E_['fark_ham'] >= -3
-    o['karar'] = 'geçti' if tam else ('sınırda' if A['fark_ham'] > 0 and iyi_pl8 else 'geçmedi')
-    o['karar_uc_sartla'] = SK.birlesik_karar(o['karar'], o.get('uc_sart'))
+    A, Y_, E_ = o['ANA_2010_2026'], o['YAKIN_2017_2026'], o['ESKI_1996_2009']
+    o['karar'] = temel_karar(A, Y_, E_, A['taban'][1])
+    uc = o.get('uc_sart') or {}
+    o['karar_uc_sartla'] = None        # üç gün birleşince (birlesik_s62)
+    o['karar_s1_s3'] = o['karar'] if o['karar'] != 'geçti' else ('geçti' if uc.get('s1_s3_gecti') is True else 'geçmedi (Ş1/Ş3)')
     return o
+
+
+def birlesik_s62(fazlar):
+    """fazlar: [faz sonucu (olc çıktısı) ×3]. Karar: üç günde temel 'geçti' ve Ş1, Ş3 her gün True, Ş2 ham 45 g paylarının ortalaması ≥ %60.
+    Eksik gün/plasebo ya da Ş2 payı yoksa 'eksik'."""
+    if len(fazlar) != 3 or any(not isinstance(f, dict) or 'karar' not in f for f in fazlar): return dict(karar='eksik', neden='üç gün yok')
+    kar = [f['karar'] for f in fazlar]
+    paylar = [((f.get('uc_sart') or {}).get('s2_45gun') or {}).get('artida') for f in fazlar]
+    s13 = [(f.get('uc_sart') or {}).get('s1_s3_gecti') is True for f in fazlar]
+    o = dict(temel=kar, s1_s3=s13, s2_paylar=paylar)
+    if 'eksik' in kar or any(p is None for p in paylar): o['karar'] = 'eksik'; return o
+    o['s2_ortalama'] = sum(paylar) / 3; o['s2_gecti'] = o['s2_ortalama'] >= S2_ESIK
+    o['karar'] = 'geçti' if all(k == 'geçti' for k in kar) and all(s13) and o['s2_gecti'] else 'geçmedi'
+    return o
+
+
+def nwt_ham(x, lag=3):
+    """PM.nwt ile aynı, yuvarlamasız (karar ham t ile)."""
+    x = np.asarray(x, float); x = x[np.isfinite(x)]; n = len(x)
+    if n < 2: return None
+    e = x - x.mean(); v = (e @ e) / n
+    for k in range(1, lag + 1): v += 2 * (1 - k / (lag + 1)) * (e[k:] @ e[:-k]) / n
+    return float(x.mean() / np.sqrt(v / n)) if v > 0 else None
 
 
 def ist_ham(cv, a=None, b=None):
@@ -246,7 +283,7 @@ def kur():
     EA.aday_tanim = aday_tanim; YD.aday_tanim = aday_tanim; SK.aday_tanim = aday_tanim
     EA.hazirla = hazirla; SK.uc_sart = uc_sart; YD.olc = olc
     RU.yaz_json = yaz_json; EA.RU.yaz_json = yaz_json
-    SY.indir = indir_sabit; CE.gercek = gercek_sabit; PM.sic_al = sic_sabit; PM.ist = ist_ham
+    SY.indir = indir_sabit; CE.gercek = gercek_sabit; PM.sic_al = sic_sabit; PM.ist = ist_ham; PM.nwt = nwt_ham
 
 
 if __name__ == '__main__':
