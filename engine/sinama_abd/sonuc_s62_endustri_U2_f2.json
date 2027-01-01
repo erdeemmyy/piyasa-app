@@ -100,168 +100,168 @@
     ]
    },
    "ortusme": {
-    "kurulum": 6748,
-    "ileri60_olan": 6718,
+    "kurulum": 5276,
+    "ileri60_olan": 5246,
     "oran": {
-     "k1": 0.515,
-     "k2": 0.376,
-     "k3": 0.36,
-     "o1": 0.299,
-     "o2": 0.132,
-     "s1_yari": 0.69,
-     "etf_alti": 0.081
+     "k1": 0.534,
+     "k2": 0.392,
+     "k3": 0.374,
+     "o1": 0.303,
+     "o2": 0.146,
+     "s1_yari": 0.686,
+     "etf_alti": 0.079
     },
     "benzerlik": {
      "k1~s1_yari": {
-      "phi": 0.033,
-      "jaccard": 0.431
+      "phi": 0.028,
+      "jaccard": 0.44
      },
      "k1~etf_alti": {
-      "phi": -0.084,
-      "jaccard": 0.054
+      "phi": -0.076,
+      "jaccard": 0.055
      },
      "k2~s1_yari": {
-      "phi": 0.061,
-      "jaccard": 0.344
+      "phi": 0.057,
+      "jaccard": 0.354
      },
      "k2~etf_alti": {
-      "phi": -0.109,
+      "phi": -0.108,
       "jaccard": 0.037
      },
      "k3~s1_yari": {
-      "phi": 0.033,
-      "jaccard": 0.322
+      "phi": 0.031,
+      "jaccard": 0.331
      },
      "k3~etf_alti": {
-      "phi": -0.078,
-      "jaccard": 0.045
+      "phi": -0.073,
+      "jaccard": 0.046
      },
      "o1~s1_yari": {
-      "phi": 0.195,
-      "jaccard": 0.334
+      "phi": 0.196,
+      "jaccard": 0.338
      },
      "o1~etf_alti": {
-      "phi": -0.092,
-      "jaccard": 0.035
+      "phi": -0.087,
+      "jaccard": 0.036
      },
      "o2~s1_yari": {
-      "phi": -0.051,
-      "jaccard": 0.113
+      "phi": -0.055,
+      "jaccard": 0.123
      },
      "o2~etf_alti": {
-      "phi": 0.004,
-      "jaccard": 0.055
+      "phi": 0.008,
+      "jaccard": 0.058
      }
     },
     "ileri60": {
      "tum": {
       "k1": {
-       "fark": -0.363,
-       "t": -0.479,
+       "fark": -0.294,
+       "t": -0.41,
        "ay": 299
       },
       "k2": {
-       "fark": -0.984,
-       "t": -1.27,
+       "fark": -0.755,
+       "t": -1.023,
        "ay": 283
       },
       "k3": {
-       "fark": -0.087,
-       "t": -0.104,
+       "fark": 0.157,
+       "t": 0.194,
        "ay": 286
       },
       "o1": {
-       "fark": -0.383,
-       "t": -0.403,
+       "fark": -0.228,
+       "t": -0.25,
        "ay": 254
       },
       "o2": {
-       "fark": -0.568,
-       "t": -0.616,
+       "fark": -0.35,
+       "t": -0.396,
        "ay": 195
       },
       "s1_yari": {
-       "fark": 2.466,
-       "t": 3.461,
+       "fark": 2.511,
+       "t": 3.643,
        "ay": 276
       },
       "etf_alti": {
-       "fark": 3.8,
-       "t": 2.514,
+       "fark": 3.603,
+       "t": 2.437,
        "ay": 131
       }
      },
      "ANA_2010_2026": {
       "k1": {
-       "fark": -0.654,
-       "t": -0.773,
+       "fark": -0.712,
+       "t": -0.908,
        "ay": 183
       },
       "k2": {
-       "fark": -1.402,
-       "t": -1.669,
+       "fark": -1.142,
+       "t": -1.456,
        "ay": 175
       },
       "k3": {
-       "fark": -0.298,
-       "t": -0.344,
+       "fark": -0.199,
+       "t": -0.246,
        "ay": 174
       },
       "o1": {
-       "fark": -1.555,
-       "t": -1.724,
+       "fark": -1.287,
+       "t": -1.507,
        "ay": 166
       },
       "o2": {
-       "fark": -0.868,
-       "t": -0.791,
+       "fark": -0.587,
+       "t": -0.557,
        "ay": 122
       },
       "s1_yari": {
-       "fark": 1.464,
-       "t": 1.789,
+       "fark": 1.559,
+       "t": 2.015,
        "ay": 172
       },
       "etf_alti": {
-       "fark": 3.193,
-       "t": 2.122,
+       "fark": 3.21,
+       "t": 2.166,
        "ay": 90
       }
      },
      "ESKI_1996_2009": {
       "k1": {
-       "fark": 0.095,
-       "t": 0.066,
+       "fark": 0.365,
+       "t": 0.264,
        "ay": 116
       },
       "k2": {
-       "fark": -0.308,
-       "t": -0.204,
+       "fark": -0.128,
+       "t": -0.088,
        "ay": 108
       },
       "k3": {
-       "fark": 0.24,
-       "t": 0.144,
+       "fark": 0.711,
+       "t": 0.43,
        "ay": 112
       },
       "o1": {
-       "fark": 1.828,
-       "t": 0.856,
+       "fark": 1.769,
+       "t": 0.849,
        "ay": 88
       },
       "o2": {
-       "fark": -0.067,
-       "t": -0.04,
+       "fark": 0.047,
+       "t": 0.03,
        "ay": 73
       },
       "s1_yari": {
-       "fark": 4.123,
-       "t": 3.149,
+       "fark": 4.086,
+       "t": 3.148,
        "ay": 104
       },
       "etf_alti": {
-       "fark": 5.132,
-       "t": 1.446,
+       "fark": 4.466,
+       "t": 1.292,
        "ay": 41
       }
      }
@@ -269,95 +269,95 @@
     "katman": {
      "ANA · s1_yari=True": {
       "k1": {
-       "fark": -1.238,
-       "t": -1.285,
+       "fark": -1.33,
+       "t": -1.451,
        "ay": 169
       },
       "k2": {
-       "fark": -1.777,
-       "t": -1.835,
+       "fark": -1.633,
+       "t": -1.76,
        "ay": 163
       },
       "o1": {
-       "fark": -2.334,
-       "t": -2.425,
+       "fark": -2.121,
+       "t": -2.284,
        "ay": 159
       },
       "o2": {
-       "fark": -2.306,
-       "t": -1.769,
+       "fark": -2.093,
+       "t": -1.674,
        "ay": 93
       },
-      "kurulum": 3123
+      "kurulum": 2443
      },
      "ANA · s1_yari=False": {
       "k1": {
-       "fark": -0.469,
-       "t": -0.313,
+       "fark": -0.44,
+       "t": -0.298,
        "ay": 125
       },
       "k2": {
-       "fark": -0.68,
-       "t": -0.455,
+       "fark": -0.486,
+       "t": -0.327,
        "ay": 108
       },
       "o1": {
-       "fark": -0.11,
-       "t": -0.06,
+       "fark": 0.274,
+       "t": 0.156,
        "ay": 69
       },
       "o2": {
-       "fark": -0.178,
-       "t": -0.089,
+       "fark": 0.214,
+       "t": 0.113,
        "ay": 76
       },
-      "kurulum": 1454
+      "kurulum": 1176
      },
      "ANA · etf_alti=True": {
       "k1": {
-       "fark": 1.867,
-       "t": 0.617,
+       "fark": 1.616,
+       "t": 0.535,
        "ay": 33
       },
       "k2": {
-       "fark": -1.249,
-       "t": -0.388,
+       "fark": -0.922,
+       "t": -0.302,
        "ay": 23
       },
       "o1": {
-       "fark": -1.802,
-       "t": -0.372,
+       "fark": -1.467,
+       "t": -0.322,
        "ay": 17
       },
       "o2": {
-       "fark": 1.666,
-       "t": 0.526,
+       "fark": 1.275,
+       "t": 0.412,
        "ay": 24
       },
-      "kurulum": 386
+      "kurulum": 294
      },
      "ANA · etf_alti=False": {
       "k1": {
-       "fark": -0.473,
-       "t": -0.492,
+       "fark": -0.29,
+       "t": -0.324,
        "ay": 175
       },
       "k2": {
-       "fark": -1.279,
-       "t": -1.381,
+       "fark": -0.85,
+       "t": -0.97,
        "ay": 170
       },
       "o1": {
-       "fark": -1.208,
-       "t": -1.26,
+       "fark": -0.809,
+       "t": -0.891,
        "ay": 160
       },
       "o2": {
-       "fark": -0.641,
-       "t": -0.538,
+       "fark": -0.338,
+       "t": -0.294,
        "ay": 113
       },
-      "kurulum": 4191
+      "kurulum": 3325
      }
     }
    }
@@ -413,6 +413,7 @@
      "degisen_islem": 140,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 3.5419652687003644,
       "medyan": 6.3625006488828735,
       "max": 10.69457187984828,
@@ -433,6 +434,7 @@
      "degisen_islem": 94,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 4.615353953525592,
       "medyan": 6.190727477757562,
       "max": 13.508726825412886,
@@ -453,6 +455,7 @@
      "degisen_islem": 58,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 11.166913664058931,
       "medyan": 14.219806748336882,
       "max": 17.93872050667993,
@@ -489,6 +492,7 @@
       "donem": 94,
       "artida": 0.596,
       "gecti": null,
+      "artida_ham": 0.5957446808510638,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -510,6 +514,7 @@
       "donem": 94,
       "artida": 0.596,
       "gecti": null,
+      "artida_ham": 0.5957446808510638,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -538,6 +543,7 @@
      "degisen_islem": 166,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 3.52811764276042,
       "medyan": 6.602252888281557,
       "max": 10.139062303475988,
@@ -558,6 +564,7 @@
      "degisen_islem": 109,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 3.023766630704272,
       "medyan": 8.404826267276134,
       "max": 14.132230560448654,
@@ -578,6 +585,7 @@
      "degisen_islem": 112,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 2.414944648059736,
       "medyan": 10.289458125359474,
       "max": 17.147248123312032,
@@ -614,6 +622,7 @@
       "donem": 94,
       "artida": 0.617,
       "gecti": null,
+      "artida_ham": 0.6170212765957447,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -635,6 +644,7 @@
       "donem": 94,
       "artida": 0.596,
       "gecti": null,
+      "artida_ham": 0.5957446808510638,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -663,6 +673,7 @@
      "degisen_islem": 142,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 2.8425263060075423,
       "medyan": 5.840872103450156,
       "max": 9.876085153819613,
@@ -683,6 +694,7 @@
      "degisen_islem": 97,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 1.1719235262279692,
       "medyan": 4.801728345800815,
       "max": 12.285853597989306,
@@ -703,6 +715,7 @@
      "degisen_islem": 56,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 10.822483774444635,
       "medyan": 13.52068671806881,
       "max": 15.522625749921005,
@@ -739,6 +752,7 @@
       "donem": 94,
       "artida": 0.574,
       "gecti": null,
+      "artida_ham": 0.574468085106383,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -760,6 +774,7 @@
       "donem": 94,
       "artida": 0.596,
       "gecti": null,
+      "artida_ham": 0.5957446808510638,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -788,6 +803,7 @@
      "degisen_islem": 153,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 2.124196237087972,
       "medyan": 6.39750582689217,
       "max": 10.876496563303517,
@@ -808,6 +824,7 @@
      "degisen_islem": 111,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 2.846190247948499,
       "medyan": 7.603739396766418,
       "max": 10.283658366827408,
@@ -828,6 +845,7 @@
      "degisen_islem": 69,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 11.282588265083703,
       "medyan": 13.786323728662087,
       "max": 17.180586161188984,
@@ -864,6 +882,7 @@
       "donem": 94,
       "artida": 0.606,
       "gecti": null,
+      "artida_ham": 0.6063829787234043,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -885,6 +904,7 @@
       "donem": 94,
       "artida": 0.596,
       "gecti": null,
+      "artida_ham": 0.5957446808510638,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -913,6 +933,7 @@
      "degisen_islem": 136,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 3.232175308721774,
       "medyan": 6.682512444540068,
       "max": 12.634335315308686,
@@ -933,6 +954,7 @@
      "degisen_islem": 95,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 1.7412497272430993,
       "medyan": 6.069030424829913,
       "max": 13.324763297170584,
@@ -953,6 +975,7 @@
      "degisen_islem": 39,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 10.34812345949967,
       "medyan": 15.16102092158016,
       "max": 17.750153629673026,
@@ -989,6 +1012,7 @@
       "donem": 94,
       "artida": 0.606,
       "gecti": null,
+      "artida_ham": 0.6063829787234043,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -1010,6 +1034,7 @@
       "donem": 94,
       "artida": 0.596,
       "gecti": null,
+      "artida_ham": 0.5957446808510638,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -1038,6 +1063,7 @@
      "degisen_islem": 108,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 1.7687005953117785,
       "medyan": 6.281721078461411,
       "max": 8.53979081062084,
@@ -1058,6 +1084,7 @@
      "degisen_islem": 74,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 0.7092683917154119,
       "medyan": 6.955023694999706,
       "max": 8.67660578020284,
@@ -1078,6 +1105,7 @@
      "degisen_islem": 52,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 12.595722522929066,
       "medyan": 14.825623894126373,
       "max": 16.670002460587185,
@@ -1114,6 +1142,7 @@
       "donem": 94,
       "artida": 0.606,
       "gecti": null,
+      "artida_ham": 0.6063829787234043,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -1135,6 +1164,7 @@
       "donem": 94,
       "artida": 0.596,
       "gecti": null,
+      "artida_ham": 0.5957446808510638,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -1163,6 +1193,7 @@
      "degisen_islem": 112,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 2.2077542379171256,
       "medyan": 5.514824346266744,
       "max": 9.87370273135777,
@@ -1183,6 +1214,7 @@
      "degisen_islem": 72,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 1.5424297984787394,
       "medyan": 8.501071661450387,
       "max": 13.246021869052683,
@@ -1203,6 +1235,7 @@
      "degisen_islem": 79,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 10.46353113761569,
       "medyan": 13.70165356731955,
       "max": 20.09765959994594,
@@ -1239,6 +1272,7 @@
       "donem": 94,
       "artida": 0.553,
       "gecti": null,
+      "artida_ham": 0.5531914893617021,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -1260,6 +1294,7 @@
       "donem": 94,
       "artida": 0.596,
       "gecti": null,
+      "artida_ham": 0.5957446808510638,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -1288,6 +1323,7 @@
      "degisen_islem": 102,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 1.1822121586243073,
       "medyan": 5.93196708857211,
       "max": 8.924673184459175,
@@ -1308,6 +1344,7 @@
      "degisen_islem": 70,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 1.4026672677366125,
       "medyan": 6.346309164226039,
       "max": 10.579348456718929,
@@ -1328,6 +1365,7 @@
      "degisen_islem": 26,
      "plasebo": {
       "n": 10,
+      "gecersiz": 0,
       "min": 12.226493025985729,
       "medyan": 17.138310387346678,
       "max": 19.144901872708388,
@@ -1364,6 +1402,7 @@
       "donem": 94,
       "artida": 0.617,
       "gecti": null,
+      "artida_ham": 0.6170212765957447,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
@@ -1385,6 +1424,7 @@
       "donem": 94,
       "artida": 0.596,
       "gecti": null,
+      "artida_ham": 0.5957446808510638,
       "esik": 0.6,
       "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
