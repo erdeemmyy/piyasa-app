@@ -103,33 +103,49 @@ def son_fiyat(seri, gun):
 
 
 def oyna(gunler, F, kurulumlar):
-    """kurulumlar: [(giriş günü, {sembol: ağırlık})] · her girişte tüm değer yeniden dağıtılır."""
-    nakit, adet, seri, kesik = SERMAYE, {}, [], set()
+    """kurulumlar: [(giriş günü, {sembol: ağırlık})] · her girişte fiyatı olan pozisyonlar satılıp serbest değer yeniden dağıtılır.
+    Geçiş günü fiyatı olmayan eski pozisyon satılmış sayılmaz: 'bekleyen'de tutulur, son bilinen fiyatla değerlenir,
+    kesik'e yazılır, ilk fiyatlı günde o fiyattan nakde çevrilir; değeri yeni alımların bütçesine katılmaz (ChatGPT #16 yorum 8276842260)."""
+    nakit, adet, bekleyen, seri, kesik = SERMAYE, {}, {}, [], set()
     k = 0
     for g in gunler:
+        for t in list(bekleyen):                      # bekleyen satış: ilk fiyatlı günde o fiyattan
+            p = F.get(t, {}).get(g)
+            if p is not None:
+                nakit += para(bekleyen.pop(t) * p)
         if k < len(kurulumlar) and g >= kurulumlar[k][0]:
-            deger = nakit + sum(a * son_fiyat(F[t], g) for t, a in adet.items())
-            nakit, adet = para(deger), {}
+            for t, a in adet.items():
+                p = F.get(t, {}).get(g)
+                if p is None:
+                    kesik.add(t)
+                    bekleyen[t] = bekleyen.get(t, Decimal(0)) + a
+                else:
+                    nakit += para(a * p)
+            adet = {}
+            serbest = nakit
             for t, w in kurulumlar[k][1].items():
                 p = F.get(t, {}).get(g)
                 if p is None:
                     kesik.add(t)          # giriş günü fiyatı yok: o pay nakitte kalır
                     continue
-                tutar = para(deger * w)
+                tutar = min(para(serbest * w), nakit)
                 a = (tutar / p).quantize(ADET, rounding=ROUND_DOWN)
                 if a > 0:
                     adet[t] = a
                     nakit -= para(a * p)
             k += 1
-        if adet or k:
+        if adet or bekleyen or k:
             toplam = nakit
-            for t, a in adet.items():
-                p = F[t].get(g)
-                if p is None:
-                    kesik.add(t)
-                    p = son_fiyat(F[t], g)
-                toplam += a * p
+            for kume in (adet, bekleyen):
+                for t, a in kume.items():
+                    p = F.get(t, {}).get(g)
+                    if p is None:
+                        kesik.add(t)
+                        p = son_fiyat(F[t], g)
+                    toplam += a * p
             seri.append((g, para(toplam)))
+    if nakit < 0:
+        raise RuntimeError('eksi nakit')
     return seri, sorted(kesik)
 
 
@@ -176,37 +192,56 @@ def main():
         print('Henüz giriş günü yok (ilk görüntünün kapanışından sonra seans kapanmadı).')
         return
 
-    def giris(g):
+    def giris_veri(g):
+        """KULLANILAN: görüntünün veri kapanışından (close) sonraki ilk seans (görüntü o sabah, seans öncesi alınır)."""
         sonraki = [d for d in gunler if d > g['close']]
         return sonraki[0] if sonraki else None
 
+    def giris_gozlem(g):
+        """PR #16 'gözlem + sonraki seans': görüntünün alındığı gün ya da sonraki ilk seans gözlem, giriş ondan sonraki seans."""
+        gozlem = [d for d in gunler if d >= g['built'][:10]]
+        return gozlem[1] if len(gozlem) > 1 else None
+
+    PROTOKOL = {'veri': giris_veri, 'gozlem': giris_gozlem}
     sonuc, kesikler = {}, {}
-    for ad in AD:
-        for bicim, kaynak in (('donuk', G[:1]), ('kural', G)):
-            kur = [(giris(g), hedefler(g)[ad]) for g in kaynak if giris(g)]
-            seri, kesik = oyna(gunler, F, kur)
-            sonuc[f'{ad}/{bicim}'] = dict(olcu=olcu(seri), aylik=aylik(seri), kurulum=len(kur))
-            kesikler[f'{ad}/{bicim}'] = kesik
+    for pr, giris in PROTOKOL.items():
+        for ad in AD:
+            for bicim, kaynak in (('donuk', G[:1]), ('kural', G)):
+                kur = [(giris(g), hedefler(g)[ad]) for g in kaynak if giris(g)]
+                seri, kesik = oyna(gunler, F, kur)
+                sonuc[f'{pr}/{ad}/{bicim}'] = dict(olcu=olcu(seri), aylik=aylik(seri), kurulum=len(kur))
+                kesikler[f'{pr}/{ad}/{bicim}'] = kesik
     cikti = dict(olusturma=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), baslangic_goruntu=G[0]['close'],
-                 giris=giris(G[0]), goruntu_sayisi=len(G), fiyat_yok=eksik, sonuc=sonuc, veri_kesik=kesikler)
+                 kullanilan_protokol='veri', giris={pr: [giris(g) for g in G] for pr, giris in PROTOKOL.items()},
+                 goruntu_sayisi=len(G), fiyat_yok=eksik, sonuc=sonuc, veri_kesik=kesikler)
     (HERE / 'izle_sonuc.json').write_text(json.dumps(cikti, ensure_ascii=False, indent=1), encoding='utf8')
 
     sat = [f"# Uzun vade deneme sepetleri · ileri izleme ({cikti['olusturma'][:10]})", '',
            'ChatGPT PR #16 (deney/uzun-vade-coklu) sepetleri, kural 0c163476\'da donduruldu. Yalnız kâğıt ölçüm, uygulamaya bağlı değil.',
-           f"Başlangıç görüntüsü {G[0]['close']} verisi, giriş {cikti['giris']} kapanışı. 10.000 $, ücretsiz, nakit faizsiz, Yahoo düzeltilmiş kapanış.",
-           f"Aylık görüntü sayısı: {len(G)}. Fiyatı hiç alınamayan: {', '.join(eksik) or 'yok'}.", '',
-           '| Portföy | Biçim | Son değer $ | Getiri % | En büyük düşüş % |', '|---|---|---|---|---|']
-    for k, v in sonuc.items():
-        o = v['olcu']
-        if o:
-            ad, bicim = k.split('/')
-            sat.append(f"| {AD[ad]} | {bicim} | {o['son_deger']} | {o['getiri']} | {o['en_buyuk_dusus']} |")
-    sat += ['', 'Aylık getiri % (donuk biçim):', '']
-    aylar = sorted({a for v in sonuc.values() for a in v['aylik']})
+           '10.000 $, ücretsiz, nakit faizsiz, Yahoo düzeltilmiş kapanış. Geçiş günü fiyatı olmayan eski pozisyon ilk fiyatlı güne kadar tutulur.',
+           f"Fiyatı hiç alınamayan: {', '.join(eksik) or 'yok'}.", '',
+           'Giriş protokolleri (ana tablo = veri):',
+           '- veri (KULLANILAN): görüntünün veri kapanışından sonraki ilk seansın kapanışı.',
+           '- gözlem (PR #16): görüntünün alındığı gün ya da sonraki ilk seans gözlem, giriş bir sonraki seansın kapanışı.', '',
+           '| Görüntü (veri kapanışı) | Alındı | Giriş · veri | Giriş · gözlem | Habersiz sepet | Haberli sepet | Tam skor | Ana liste |',
+           '|---|---|---|---|---|---|---|---|']
+    for g in G:
+        sp = g['sepetler']
+        sat.append(f"| {g['close']} | {g['built']} | {giris_veri(g) or 'henüz yok'} | {giris_gozlem(g) or 'henüz yok'} | "
+                   f"{', '.join(sp['base_without_news']['hisseler']) or 'boş'} | {', '.join(sp['score']['hisseler']) or 'boş'} | "
+                   f"{g['tam_skor']}/{g['gozlem']} | {len(g['ana_liste'])} hisse |")
+    for pr, baslik in (('veri', 'Protokol veri (kullanılan)'), ('gozlem', 'Protokol gözlem (PR #16, karşılaştırma)')):
+        sat += ['', f'{baslik}:', '', '| Portföy | Biçim | Son değer $ | Getiri % | En büyük düşüş % |', '|---|---|---|---|---|']
+        for ad in AD:
+            for bicim in ('donuk', 'kural'):
+                o = sonuc[f'{pr}/{ad}/{bicim}']['olcu']
+                sat.append(f"| {AD[ad]} | {bicim} | " + (f"{o['son_deger']} | {o['getiri']} | {o['en_buyuk_dusus']} |" if o else 'giriş yok | | |'))
+    sat += ['', 'Aylık getiri % (protokol veri, donuk biçim):', '']
+    aylar = sorted({a for k, v in sonuc.items() if k.startswith('veri/') for a in v['aylik']})
     sat.append('| Portföy | ' + ' | '.join(aylar) + ' |')
     sat.append('|---|' + '---|' * len(aylar))
     for ad in AD:
-        a = sonuc[f'{ad}/donuk']['aylik']
+        a = sonuc[f'veri/{ad}/donuk']['aylik']
         sat.append(f'| {AD[ad]} | ' + ' | '.join(str(a.get(m, '')) for m in aylar) + ' |')
     kes = {k: v for k, v in kesikler.items() if v}
     sat += ['', 'Verisi kesilen (son fiyatında tutuldu): ' + ('; '.join(f'{k}: {", ".join(v)}' for k, v in kes.items()) or 'yok'),

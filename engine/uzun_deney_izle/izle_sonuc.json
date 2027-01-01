@@ -1,11 +1,21 @@
 {
- "olusturma": "2027-01-01T07:55Z",
+ "olusturma": "2027-01-01T08:50Z",
  "baslangic_goruntu": "2026-12-18",
- "giris": "2026-12-21",
+ "kullanilan_protokol": "veri",
+ "giris": {
+  "veri": [
+   "2026-12-21",
+   null
+  ],
+  "gozlem": [
+   "2026-12-22",
+   null
+  ]
+ },
  "goruntu_sayisi": 2,
  "fiyat_yok": [],
  "sonuc": {
-  "sepet_base_without_news/donuk": {
+  "veri/sepet_base_without_news/donuk": {
    "olcu": {
     "son_tarih": "2026-12-31",
     "son_deger": "10011.45",
@@ -17,7 +27,7 @@
    },
    "kurulum": 1
   },
-  "sepet_base_without_news/kural": {
+  "veri/sepet_base_without_news/kural": {
    "olcu": {
     "son_tarih": "2026-12-31",
     "son_deger": "10011.45",
@@ -29,7 +39,7 @@
    },
    "kurulum": 1
   },
-  "sepet_score/donuk": {
+  "veri/sepet_score/donuk": {
    "olcu": {
     "son_tarih": "2026-12-31",
     "son_deger": "10000.00",
@@ -41,7 +51,7 @@
    },
    "kurulum": 1
   },
-  "sepet_score/kural": {
+  "veri/sepet_score/kural": {
    "olcu": {
     "son_tarih": "2026-12-31",
     "son_deger": "10000.00",
@@ -53,7 +63,7 @@
    },
    "kurulum": 1
   },
-  "sepet_same_news_universe_without_news/donuk": {
+  "veri/sepet_same_news_universe_without_news/donuk": {
    "olcu": {
     "son_tarih": "2026-12-31",
     "son_deger": "10000.00",
@@ -65,7 +75,7 @@
    },
    "kurulum": 1
   },
-  "sepet_same_news_universe_without_news/kural": {
+  "veri/sepet_same_news_universe_without_news/kural": {
    "olcu": {
     "son_tarih": "2026-12-31",
     "son_deger": "10000.00",
@@ -77,10 +87,10 @@
    },
    "kurulum": 1
   },
-  "ana_liste/donuk": {
+  "veri/ana_liste/donuk": {
    "olcu": {
     "son_tarih": "2026-12-31",
-    "son_deger": "9414.36",
+    "son_deger": "9414.38",
     "getiri": -5.86,
     "en_buyuk_dusus": -5.86
    },
@@ -89,10 +99,10 @@
    },
    "kurulum": 1
   },
-  "ana_liste/kural": {
+  "veri/ana_liste/kural": {
    "olcu": {
     "son_tarih": "2026-12-31",
-    "son_deger": "9414.36",
+    "son_deger": "9414.38",
     "getiri": -5.86,
     "en_buyuk_dusus": -5.86
    },
@@ -101,7 +111,7 @@
    },
    "kurulum": 1
   },
-  "SPY/donuk": {
+  "veri/SPY/donuk": {
    "olcu": {
     "son_tarih": "2026-12-31",
     "son_deger": "9889.68",
@@ -113,7 +123,7 @@
    },
    "kurulum": 1
   },
-  "SPY/kural": {
+  "veri/SPY/kural": {
    "olcu": {
     "son_tarih": "2026-12-31",
     "son_deger": "9889.68",
@@ -122,20 +132,150 @@
    },
    "aylik": {
     "2026-12": -1.1
+   },
+   "kurulum": 1
+  },
+  "gozlem/sepet_base_without_news/donuk": {
+   "olcu": {
+    "son_tarih": "2026-12-31",
+    "son_deger": "9989.12",
+    "getiri": -0.11,
+    "en_buyuk_dusus": -0.32
+   },
+   "aylik": {
+    "2026-12": -0.11
+   },
+   "kurulum": 1
+  },
+  "gozlem/sepet_base_without_news/kural": {
+   "olcu": {
+    "son_tarih": "2026-12-31",
+    "son_deger": "9989.12",
+    "getiri": -0.11,
+    "en_buyuk_dusus": -0.32
+   },
+   "aylik": {
+    "2026-12": -0.11
+   },
+   "kurulum": 1
+  },
+  "gozlem/sepet_score/donuk": {
+   "olcu": {
+    "son_tarih": "2026-12-31",
+    "son_deger": "10000.00",
+    "getiri": 0.0,
+    "en_buyuk_dusus": 0.0
+   },
+   "aylik": {
+    "2026-12": 0.0
+   },
+   "kurulum": 1
+  },
+  "gozlem/sepet_score/kural": {
+   "olcu": {
+    "son_tarih": "2026-12-31",
+    "son_deger": "10000.00",
+    "getiri": 0.0,
+    "en_buyuk_dusus": 0.0
+   },
+   "aylik": {
+    "2026-12": 0.0
+   },
+   "kurulum": 1
+  },
+  "gozlem/sepet_same_news_universe_without_news/donuk": {
+   "olcu": {
+    "son_tarih": "2026-12-31",
+    "son_deger": "10000.00",
+    "getiri": 0.0,
+    "en_buyuk_dusus": 0.0
+   },
+   "aylik": {
+    "2026-12": 0.0
+   },
+   "kurulum": 1
+  },
+  "gozlem/sepet_same_news_universe_without_news/kural": {
+   "olcu": {
+    "son_tarih": "2026-12-31",
+    "son_deger": "10000.00",
+    "getiri": 0.0,
+    "en_buyuk_dusus": 0.0
+   },
+   "aylik": {
+    "2026-12": 0.0
+   },
+   "kurulum": 1
+  },
+  "gozlem/ana_liste/donuk": {
+   "olcu": {
+    "son_tarih": "2026-12-31",
+    "son_deger": "9662.46",
+    "getiri": -3.38,
+    "en_buyuk_dusus": -3.75
+   },
+   "aylik": {
+    "2026-12": -3.38
+   },
+   "kurulum": 1
+  },
+  "gozlem/ana_liste/kural": {
+   "olcu": {
+    "son_tarih": "2026-12-31",
+    "son_deger": "9662.46",
+    "getiri": -3.38,
+    "en_buyuk_dusus": -3.75
+   },
+   "aylik": {
+    "2026-12": -3.38
+   },
+   "kurulum": 1
+  },
+  "gozlem/SPY/donuk": {
+   "olcu": {
+    "son_tarih": "2026-12-31",
+    "son_deger": "9927.40",
+    "getiri": -0.73,
+    "en_buyuk_dusus": -2.27
+   },
+   "aylik": {
+    "2026-12": -0.73
+   },
+   "kurulum": 1
+  },
+  "gozlem/SPY/kural": {
+   "olcu": {
+    "son_tarih": "2026-12-31",
+    "son_deger": "9927.40",
+    "getiri": -0.73,
+    "en_buyuk_dusus": -2.27
+   },
+   "aylik": {
+    "2026-12": -0.73
    },
    "kurulum": 1
   }
  },
  "veri_kesik": {
-  "sepet_base_without_news/donuk": [],
-  "sepet_base_without_news/kural": [],
-  "sepet_score/donuk": [],
-  "sepet_score/kural": [],
-  "sepet_same_news_universe_without_news/donuk": [],
-  "sepet_same_news_universe_without_news/kural": [],
-  "ana_liste/donuk": [],
-  "ana_liste/kural": [],
-  "SPY/donuk": [],
-  "SPY/kural": []
+  "veri/sepet_base_without_news/donuk": [],
+  "veri/sepet_base_without_news/kural": [],
+  "veri/sepet_score/donuk": [],
+  "veri/sepet_score/kural": [],
+  "veri/sepet_same_news_universe_without_news/donuk": [],
+  "veri/sepet_same_news_universe_without_news/kural": [],
+  "veri/ana_liste/donuk": [],
+  "veri/ana_liste/kural": [],
+  "veri/SPY/donuk": [],
+  "veri/SPY/kural": [],
+  "gozlem/sepet_base_without_news/donuk": [],
+  "gozlem/sepet_base_without_news/kural": [],
+  "gozlem/sepet_score/donuk": [],
+  "gozlem/sepet_score/kural": [],
+  "gozlem/sepet_same_news_universe_without_news/donuk": [],
+  "gozlem/sepet_same_news_universe_without_news/kural": [],
+  "gozlem/ana_liste/donuk": [],
+  "gozlem/ana_liste/kural": [],
+  "gozlem/SPY/donuk": [],
+  "gozlem/SPY/kural": []
  }
 }
