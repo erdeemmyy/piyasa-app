@@ -339,10 +339,26 @@ def beklenen(t):
     v = TAHMIN.get(t)
     return None if not v else v[1] * v[2] + (1 - v[1]) * v[3]
 
+# Tez hisseleri (G2 geleceğe dönük seçim, G5 robotik) ile temel skor < 40 çıkışı (longterm.py) çakışınca hisse aynı gün
+# çıkıp yeniden giriyor, her seferinde gruplarda olmayan bir üye yer açmak için atılıyordu (17/24/31 Ara: ARM, RVMD).
+# Seçim erdem'in (Koordinatör 1 Oca 2027): 'muaf' = tez hisseleri temel skor < 40 çıkışından muaf (stop, hedef, yazılım kuralı geçerli);
+# 'alinmaz' = temel skoru 40 altındaki hisse tez yerine hiç alınmaz, sıradaki aday alınır. İkisi de sınanmadı (ileriye dönük tez).
+TEZ_FS2 = 'muaf'
+
+def temel_zayif(r):
+    """longterm.py çıkış kuralıyla aynı: fs2 varsa fs2 < 40, yoksa eski fs < 40. Veri yoksa zayıf sayılmaz."""
+    f2 = _n(r.get('fs2')) if r.get('fs2') is not None else np.nan
+    if f2 == f2: return f2 < 40
+    fs = _n(r.get('fs'))
+    return fs == fs and fs < 40
+
+def _alinabilir(t, R):
+    return TEZ_FS2 != 'alinmaz' or not temel_zayif(R[t])
+
 def g2_adaylar(R):
     """İleriye dönük seçim: araştırma hisseleri beklenen kata göre (TAHMIN), bir temadan en çok TEMA_AZAMI, G2_YER kadar."""
     RS = arastirma(); out, say = [], {}
-    for t in sorted([t for t in RS if t in R and t in TAHMIN and not yazilim(t)], key=lambda t: -beklenen(t)):
+    for t in sorted([t for t in RS if t in R and t in TAHMIN and not yazilim(t) and _alinabilir(t, R)], key=lambda t: -beklenen(t)):
         th = RS[t][0]
         if say.get(th, 0) >= TEMA_AZAMI: continue
         out.append(t); say[th] = say.get(th, 0) + 1
@@ -354,7 +370,12 @@ _ROBOT_NOT = None   # robot filosu: çip mimarisi (Arm), robot kolu (Teradyne/UR
 
 def robot_adaylar(R, haric=()):
     """Robotik yeri: ROBOT_EVREN'den beklenen kata göre, araştırma seçimine girmemiş olanlar."""
-    return [t for t in sorted([t for t in ROBOT_EVREN if t in R and t in TAHMIN and not yazilim(t)], key=lambda t: -beklenen(t)) if t not in haric][:ROBOT_YER]
+    return [t for t in sorted([t for t in ROBOT_EVREN if t in R and t in TAHMIN and not yazilim(t) and _alinabilir(t, R)],
+                              key=lambda t: -beklenen(t)) if t not in haric][:ROBOT_YER]
+
+def tez_uyeleri(R):
+    """Bugünkü tez yerleri: G2 + robotik (ozellik() ile aynı tanım)."""
+    g2 = g2_adaylar(R); return set(g2) | set(robot_adaylar(R, set(g2)))
 
 def _kat(x):
     return (f'{x:.1f}'.rstrip('0').rstrip('.') + ' kat').replace('.', ',') if x >= 1 else f"%{round((1 - x) * 100)} düşüş"

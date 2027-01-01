@@ -20,6 +20,11 @@ def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None
     hib=SECENEK=='hibrit' and F is not None and D is not None
     if maxn is None: maxn=LISTE_N if hib else 25
     # 1) çıkarma kontrolü (her çalışma)
+    TEZ=set()
+    if hib:
+        try:
+            import uzun_secim as US; TEZ=US.tez_uyeleri(R) if US.TEZ_FS2=='muaf' else set()
+        except Exception as ex: print('tez üyeleri hatası',type(ex).__name__,ex)
     for t in list(M):
         r=R.get(t); m=M[t]
         if not r: continue
@@ -33,6 +38,11 @@ def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None
         elif _fs2(r) is not None:
             if _fs2(r)<40: why='temel skor v2 (makul fiyatlı büyüme) 40 altına düştü'
         elif r.get('fs') is not None and not (isinstance(r['fs'],float) and np.isnan(r['fs'])) and r['fs']<40: why='temel skor 40 altına düştü'
+        # uzun vade kolu (1 Oca 2027): tez hisseleri (G2/G5) temel skor çıkışından muaf, yoksa aynı gün çık-gir döngüsü (uzun_secim.TEZ_FS2)
+        if why and why.startswith('temel skor') and hib:
+            try:
+                if US.TEZ_FS2=='muaf' and t in TEZ: why=None
+            except Exception: pass
         if why:
             L['log'].insert(0,dict(date=today,t=t,action='ÇIKARILDI',reason=why,price=p)); del M[t]
     # 2) ekleme (haftada bir)
