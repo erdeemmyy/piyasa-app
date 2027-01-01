@@ -1,0 +1,17 @@
+2019-2022
+   2020-02-25: 28 gün, nakit 323.90 $, oran (önceki seans) %1.518, bono getirisi %0.11852, net -3.26281 $, makassız -2.61789 $
+   2020-05-07: 60 gün, nakit 339.51 $, oran (önceki seans) %0.110, bono getirisi %0.01834, net -3.61348 $, makassız -2.93801 $
+   2021-03-11: 29 gün, nakit 445.49 $, oran (önceki seans) %0.035, bono getirisi %0.00282, net -3.87460 $, makassız -2.98748 $
+   2021-12-16: 29 gün, nakit 518.62 $, oran (önceki seans) %0.048, bono getirisi %0.00387, net -4.01325 $, makassız -2.98000 $
+   2022-04-12: 29 gün, nakit 488.64 $, oran (önceki seans) %0.668, bono getirisi %0.05390, net -3.71125 $, makassız -2.73742 $
+   2022-08-08: 29 gün, nakit 487.19 $, oran (önceki seans) %2.378, bono getirisi %0.19272, net -3.03626 $, makassız -2.06398 $
+   2022-11-15: 29 gün, nakit 483.43 $, oran (önceki seans) %4.063, bono getirisi %0.33069, net -2.37237 $, makassız -1.40629 $
+   2022-12-16: 14 gün, nakit 464.63 $, oran (önceki seans) %4.220, bono getirisi %0.16588, net -3.15863 $, makassız -2.23176 $
+   dönem toplamı medyanı: net -26.83415 $, makassız -20.24225 $; > 0 olan başlangıç 0/20, makassız 0/20
+2023-2025
+   2023-02-14: 29 gün, nakit 266.85 $, oran (önceki seans) %4.635, bono getirisi %0.37780, net -2.52968 $, makassız -1.99750 $
+   2025-01-21: 29 gün, nakit 410.67 $, oran (önceki seans) %4.195, bono getirisi %0.34155, net -2.42278 $, makassız -1.60247 $
+   dönem toplamı medyanı: net -4.98868 $, makassız -3.68296 $; > 0 olan başlangıç 0/20, makassız 0/20
+2026-2026
+   2026-06-30: 29 gün, nakit 270.93 $, oran (önceki seans) %3.663, bono getirisi %0.29783, net -2.73747 $, makassız -2.19755 $
+   dönem toplamı medyanı: net -2.73907 $, makassız -2.20242 $; > 0 olan başlangıç 0/20, makassız 0/20

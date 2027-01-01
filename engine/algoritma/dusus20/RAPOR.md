@@ -1070,11 +1070,19 @@ Bağımsız tekrar: `denetim/kademeli_geri_alim_kontrol.py` (kendi kademe ve ağ
 - 2026 (tanı): geniş teyit hiç tetiklenmiyor (RV ile aynı, 512,265); yalnız SPY bir ek alımla 507,99.
 - Okuma: kısa vadeli sektör toparlanması düşüşün bittiğini göstermiyor; erken geri alım korumayı bozuyor. Kural değişmedi.
 
+### #84 (risk21bz): savunma dönemindeki nakde bono faizi
+Soru: 500 $ RV hesabında yarım dönemlerde nakitte duran para 91 günlük bonoya konsaydı faiz, iki ek emrin (1,50 $ + %0,1) maliyetini karşılar mıydı? Oran: karar gününden önceki seansın ^IRX iskontosu, dönem boyunca sabit; gerçek BIL/SGOV fiyatı, fon gideri, vergi yok. Ölçüt (üçüncü taraf): dönemler toplamı net fark > 0, ≥ 15/20 başlangıç, 2019-22 ve 2023-25.
+Bağımsız tekrar: `denetim/nakit_faiz_kontrol.py` (bono getirisi fiyat oranından, nakit defterin kendi payından) → `sonuc/nakit_faiz.txt`. Üçüncü tarafın betiği olduğu gibi çalıştı; tüm sayılar aynı.
+- Dönem başına (ilk başlangıç): 2020-21 oranları %0,04–%1,5 → bono getirisi %0,003–%0,12, net −3,26…−4,01 $; 2022 sonu–2025 oranları %4,1–%4,6 → %0,17–%0,38, net −2,37…−3,16 $. Hiçbir dönem artı değil.
+- Dönem toplamı medyanı: 2019-22 −26,83 $ (makassız −20,24), 2023-25 −4,99 $ (makassız −3,68); artı başlangıç 0/20 her ikisinde → ölçüt GEÇMEDİ. 2026: −2,74 $.
+- Sınır: sonuç 500 $ hesaba bağlı; 3 $ sabit ücret baskın. Örnek: 2023-02 dönemi (%0,378 getiri) için başa baş nakit ≈ 1.694 $ (makaslı). Daha büyük hesapta ya da emirsiz faiz ödeyen nakit hesabında sonuç tersine dönebilir; bu sınanmadı.
+- Okuma: 500 $ ölçeğinde nakdi bonoya taşımak ücretini çıkarmıyor. Kural değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 83 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21by (76 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 83 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 84 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bz (77 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 84 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 83 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 84 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
