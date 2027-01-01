@@ -46,6 +46,7 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
   Fonlarda isabet evrene göre +11,7 puan (11 yarıyıl), oynaklık eşine göre kanıtlanmıyor (p 0,07).
 - Yanlılık: evren bugün yaşayan şirketler; dönemeyip batanlar yok → %41 olduğundan yüksek görünür.
 - Karar: motora bir şey bağlanmadı. 31 Ara bölümü arşive taşındı.
+- 1 Oca denetim düzeltmesi (üçüncü taraf bulgusu, yalnız raporlama): olc()'de 'en çok düşenler' kıyasının günlük sayısı verilen maskeden değil tüm uyarılardan sayılıyordu. Yalnız 'ilk gün' satırları etkilendi (ana/evren/fon satırlarında maske zaten tüm uyarılar). Aynı panelde ilk gün isabet − en çok düşenler +2,3 (p 0,07) → −8,6 puan (p 0,9998); ilk gün getiri − en çok düşenler −2,8 → −6,1. Yani kümenin ilk günündeki uyarı, aynı sayıda en çok düşen hisseden daha az dip yakalıyor. Birim testi eklendi. Yeniden eğitimle tablo ±0,6 puan oynadı (isabet %41,3 / evren %12,1), ölçüt sonuçları aynı.
 
 - 20 Ara öneri (`adim_oneri.py`, `sonuclar/adim_oneri.txt`): uyarı sürerken dönüşü kapatmak (D1/D2) karışık (1990-2026 %9,24 → %8,82/%9,06; son 3y iyi, 2014-26 kötü) → bağlanmadı. dip/dönüş kodu günlerin %87,5'inde; 'son 60 seansta w<1' koşuluyla %13,3. Karar erdem'de.
 - 20 Ara 2. tur (`denetim10b.py`): pencereler hizalı (önceki 60 seans) etiket %87,5 → %13,5; 'yeniden artırılıyor' yalnız w bugün arttıysa %2,05 → %0,73; birleşik %12,2. RSI adayı (ChatGPT tanımı) 1993-2000 ve 2001-13'te mevcuttan kötü, 1963+ GSPC'de de kötü → önerilmedi.

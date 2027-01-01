@@ -21,3 +21,19 @@ def test_olc_kiyaslar(monkeypatch):
     assert np.isclose(T["x", "isabet", "evren", "2001-26"].fark["2001-1"], (y[h, 0] - y[h].mean(1)).mean())
     assert np.isclose(T["x", "isabet", "oynaklık eşi", "2001-26"].fark["2001-1"], (y[h, 0] - y[h, 1:3].mean(1)).mean())
     assert np.isclose(T["x", "isabet", "basit", "2001-26"].fark["2001-1"], (y[h, 0] - y[h, 3]).mean())
+
+
+def test_olc_basit_verilen_maske(monkeypatch):
+    """Basit kıyas sayısı olc'ye verilen s maskesinden sayılmalı (D.s'ten değil). İki yarıyıl, MIN=1: ilk gün herkes %0, sonraki 64 uyarıda %10 ⇒ fark 0."""
+    monkeypatch.setattr(S, "MIN", 1); n, m = 4, 200; g = np.repeat(np.arange(m), n); ta = pd.bdate_range("2001-01-01", periods=m)
+    D = pd.DataFrame(dict(gun=g, tarih=ta[g], vol60=np.tile([2.0, 3.0, 4.0, 5.0], m)))
+    D["yy"] = D.tarih.dt.year.astype(str) + "-" + np.where(D.tarih.dt.month <= 6, "1", "2"); yy = sorted(D.yy.unique()); assert len(yy) == 2
+    bas = np.array([D.gun[D.yy == y].min() for y in yy])
+    D["s"] = D.vol60.eq(2.0)                                                              # her gün hisse 0 sinyalli (D.s)
+    D["dd60"] = np.where(D.vol60.eq(2.0), -0.9, np.where(D.vol60.eq(3.0), -0.5, -0.1))    # basit kıyas: her gün en çok düşen = sinyalli hisse
+    ilk = (D.s & D.gun.isin(bas)).to_numpy()                                              # yarıyılın ilk günü = "ilk gün" uyarısı
+    D["isabet"] = np.where(ilk, 0.0, 10.0); D.loc[~D.s, "isabet"] = 10.0
+    assert (D.s & ~ilk).sum() >= 64
+    T, sat = {}, []; S.olc("ilk gün", D, ilk, sat, T, ["isabet"])
+    f = T["ilk gün", "isabet", "basit", "2001-26"].fark
+    assert np.allclose(f.values, 0.0), f

@@ -93,7 +93,8 @@ def canli_esitlik(n=6):
 
 
 def olc(ad, D, s, sat, TB, olcu=OLCU):
-    Y = D[olcu].to_numpy(float); s = np.asarray(s); E = H7.iki_yanli(D.gun.values, D.s.values, D.vol60.to_numpy(float), Y); n = D.groupby("gun").s.transform("sum"); b = (D.groupby("gun").dd60.rank(method="first") <= n).values; a0 = D.tarih.values >= np.datetime64("2001-01-01")
+    # basit kıyas sayısı n VERİLEN s maskesinden sayılır (ilk gün vb.; 1 Oca denetim düzeltmesi — önce D.s idi)
+    Y = D[olcu].to_numpy(float); s = np.asarray(s); E = H7.iki_yanli(D.gun.values, D.s.values, D.vol60.to_numpy(float), Y); n = pd.Series(s.astype(int)).groupby(D.gun.values).transform("sum").values; b = (D.groupby("gun").dd60.rank(method="first") <= n).values; a0 = D.tarih.values >= np.datetime64("2001-01-01")
     for j, k in enumerate(olcu):
         ev = D.groupby("gun")[k].transform("mean").values; f = np.isfinite(Y[:, j])
         for kn, K in (("evren", ev), ("oynaklık eşi", E[:, j]), ("basit", None)):
