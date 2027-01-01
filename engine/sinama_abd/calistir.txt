@@ -1,5 +1,0 @@
-s62_u0.py
-s62_u2_f0.py
-s62_u2_f1.py
-s62_u2_f2.py
-s62_ozet.py
