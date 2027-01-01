@@ -159,14 +159,16 @@ def kurulum_canli(kay, B):
         if w == 'aylik':
             yeni = [k for k in yeni if k.get('odak')]
         satir = {}
-        for tip in TIPLER + ('hepsi',):
-            grup = [k for k in yeni if tip == 'hepsi' or k.get('tip') == tip]
+        for tip in TIPLER + ('diger', 'hepsi'):
+            grup = [k for k in yeni if tip == 'hepsi' or k.get('tip') == tip or (tip == 'diger' and k.get('tip') not in TIPLER)]
             kap_brut = [float(k['R']) for k in grup if k.get('R') is not None]
             kap = [r for r in (r_net(k) for k in grup if k.get('R') is not None) if r is not None]   # sınamayla aynı: %0,2 maliyetli
             acik = [sayi(k.get('anlik')) for k in grup if k.get('R') is None]
             acik = [a for a in acik if a is not None]
             if tip == 'hepsi':
                 bek = (B.get(w) or {}).get('odak' if w == 'aylik' else 'tum') or {}
+            elif tip == 'diger':
+                bek = None                      # üç türün dışındaki (eski adlı) kayıtlar: sınama beklentisi yok
             elif tip == 'Formasyon kırılımı':
                 bek = fb if w == 'haftalik' else None
             else:
@@ -176,6 +178,8 @@ def kurulum_canli(kay, B):
             o.update(acik=len(acik), acik_ort_R=round(float(np.mean(acik)), 3) if acik else None,
                      bek_ort_R=(bek or {}).get('ort_R'), bek_kazanan=(bek or {}).get('kazanan'), bek_n=(bek or {}).get('n'))
             o['p'] = bootstrap_p(o['ort_R'], (bek or {}).get('R') or [], o['n']) if o['n'] else None
+            if tip == 'diger':
+                o['turler'] = sorted({str(k.get('tip')) for k in grup})
             satir[tip] = o
         # kural öncesi dahil: takip başladığından beri tüm kayıtlar, türe göre
         once = {}
@@ -337,9 +341,16 @@ def mesaj_haftalik(K, Y, U, S, sb, CUT):
          'Kurulumlar, canlı kural yürürlüğe girdiğinden beri (kapanan; açık):']
     for w in W_AD:
         s.append(f"{W_AD[w]} (başlangıç {K[w]['kural_t']}):")
-        for tip in TIPLER + ('hepsi',):
-            o = K[w]['tip'][tip]
-            if tip == 'Formasyon kırılımı' and w == 'aylik':
+        for tip in TIPLER + ('diger', 'hepsi'):
+            o = K[w]['tip'].get(tip)
+            if o is None or (tip == 'Formasyon kırılımı' and w == 'aylik'):
+                continue
+            if tip == 'diger':
+                if not o['n'] and not o['acik']:
+                    continue
+                s.append(f"- Diğer ({', '.join(o.get('turler') or [])}; üç türün dışında, sınama beklentisi yok): {o['n']} kapandı, "
+                         f"ort {f(o['ort_R'])}R (maliyetsiz {f(o.get('ort_R_brut'))}R), kazanan %{f(None if o['kazanan'] is None else 100*o['kazanan'],0)}; "
+                         f"{o['acik']} açık (anlık {f(o['acik_ort_R'])}R)")
                 continue
             ad = 'Toplam' if tip == 'hepsi' else TIP_AD[tip]
             s.append(f"- {ad}: {o['n']} kapandı, ort {f(o['ort_R'])}R (maliyetsiz {f(o.get('ort_R_brut'))}R), kazanan %{f(None if o['kazanan'] is None else 100*o['kazanan'],0)}; "
@@ -353,7 +364,7 @@ def mesaj_haftalik(K, Y, U, S, sb, CUT):
     else:
         s.append('- yapılamadı: ' + str(Y.get('durum')))
     s += ['', f"Uzun vade Ana liste: {U['uye']} hisse, eklendiğinden beri ort %{f(U['ort_getiri'],1)} (aynı dönemlerde SPY %{f(U['ort_spy'],1)}); "
-          f"SPY'yi geçen {U['spyi_gecen']}/{U['uye']}."]
+          f"SPY'yi geçen {U['spyi_gecen']}/{U['uye']}. Yalnız bugünkü üyeler, her biri kendi ekleme tarihinden; listeden çıkanlar sayılmıyor (portföy getirisi değil)."]
     gir = sorted({x['t'] for x in U['hafta'] if x['islem'] == 'girdi'})
     cik = {}
     for x in U['hafta']:

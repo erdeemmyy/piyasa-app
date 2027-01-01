@@ -31,5 +31,21 @@ class Maliyet(unittest.TestCase):
         self.assertIsNone(izleme.r_net(dict(R=None, giris=100.0, stop=90.0)))
 
 
+class Kurulum(unittest.TestCase):
+    def test_diger_tur_toplamla_tutar(self):
+        # 19 Ara sonrası eski adlı 'Geri çekilme' kayıtları Toplam'a girip satırlarda görünmüyordu (1 Oca 2027 haftalık rapor)
+        def k(t, tip, R=None, anlik=None):
+            return dict(w='haftalik', t=t, side='LONG', giris_t='2026-12-22', acildi='2026-12-21', durum='acik' if R is None else 'stop',
+                        tip=tip, R=R, anlik=anlik, giris=100.0, stop=90.0)
+        kay = [k('A', 'Kırılım', R=-1.0), k('B', 'Formasyon kırılımı', anlik=0.2), k('C', 'Geri çekilme', R=-1.0), k('D', 'Geri çekilme', anlik=0.1)]
+        K = izleme.kurulum_canli(kay, {})['haftalik']['tip']
+        self.assertEqual(K['diger']['n'], 1)
+        self.assertEqual(K['diger']['acik'], 1)
+        self.assertEqual(K['diger']['turler'], ['Geri çekilme'])
+        toplam_n = sum(K[x]['n'] for x in izleme.TIPLER + ('diger',))
+        toplam_acik = sum(K[x]['acik'] for x in izleme.TIPLER + ('diger',))
+        self.assertEqual((toplam_n, toplam_acik), (K['hepsi']['n'], K['hepsi']['acik']))
+
+
 if __name__ == '__main__':
     unittest.main()
