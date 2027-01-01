@@ -285,9 +285,9 @@ def kirilim_mi(s_):
     if s_.get('formasyon') or s_.get('type')=='Formasyon kırılımı': return True
     return s_.get('type') in KIRILIM_TIP and 'hacimli' in (s_.get('why') or '') and not s_.get('pending')
 SON_DURUM=None
-KURAL_SRC=('izleme','tarama','makro')   # kırılım ve SPY 50 kuralının uygulandığı kaynaklar. Makro ayrıca sınanmadı; kuralsız AL vermemesi için hisseyle aynı (Motor-ABD 20 Ara)
+KURAL_SRC=('izleme','tarama','makro','etf')   # kırılım ve SPY 50 kuralının uygulandığı kaynaklar. Makro (20 Ara) ve kaldıraçlı/ters ETF (1 Oca 2027, NVDD geri çekilme AL çelişkisi) ayrıca sınanmadı; kuralsız AL vermemesi için hisseyle aynı (Motor-ABD)
 def kirilim_isaretle(TR,rej):
-    """2 hafta ve 2 ay listelerinde (hisse ve makro kaynakları; kaldıraçlı ETF ayrı kurallı) kırılım olmayan LONG kurulumları İZLEME yapar; risk oranını yazar.
+    """2 hafta ve 2 ay listelerinde (hisse, makro ve kaldıraçlı/ters ETF kaynakları; ETF ek olarak etf_elendi kuralına tabi) kırılım olmayan LONG kurulumları İZLEME yapar; risk oranını yazar.
     SPY 200 altında: SPY 50 günlüğün altındaysa hisse AL'ları İZLEME (SPY50_IZLEME_NOT); üstündeyse 2 aylıkta yarım risk. odak_isaretle'den ÖNCE çağrılır."""
     global SON_DURUM
     d=spy_alti_durum(rej); SON_DURUM=d                     # takip.py okur: 'kapali'da bekleyen hisse kaydı tetiklenirse AL verilmez
