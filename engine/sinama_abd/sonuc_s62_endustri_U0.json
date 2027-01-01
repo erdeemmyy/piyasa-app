@@ -1085,7 +1085,7 @@
       -37.90660260787452
      ],
      "fark": -6.3,
-     "t": -1.72,
+     "t": -1.7228268572991117,
      "islem": 465,
      "degisen_islem": 172,
      "plasebo": {
@@ -1105,7 +1105,7 @@
       -37.90660260787452
      ],
      "fark": -2.7,
-     "t": -0.72,
+     "t": -0.7232628658173084,
      "islem": 299,
      "degisen_islem": 97,
      "plasebo": {
@@ -1125,7 +1125,7 @@
       -36.915881089112645
      ],
      "fark": -1.3,
-     "t": -0.33,
+     "t": -0.3342441952213082,
      "islem": 331,
      "degisen_islem": 117,
      "plasebo": {
@@ -1165,16 +1165,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.617,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.626,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -1185,18 +1186,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.609,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · K1 küme · yalnız": {
     "ANA_2010_2026": {
@@ -1207,7 +1210,7 @@
       -37.90660260787452
      ],
      "fark": -7.6,
-     "t": -1.65,
+     "t": -1.6483041656954698,
      "islem": 469,
      "degisen_islem": 193,
      "plasebo": {
@@ -1227,7 +1230,7 @@
       -37.90660260787452
      ],
      "fark": -4.8,
-     "t": -1.17,
+     "t": -1.1659919547323412,
      "islem": 303,
      "degisen_islem": 117,
      "plasebo": {
@@ -1247,7 +1250,7 @@
       -36.915881089112645
      ],
      "fark": -1.5,
-     "t": -0.4,
+     "t": -0.40026574814328575,
      "islem": 294,
      "degisen_islem": 140,
      "plasebo": {
@@ -1287,16 +1290,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.585,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.64,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -1307,18 +1311,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.609,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · K2 sıkı küme: ≥3 akran ve ≥%30 · öne": {
     "ANA_2010_2026": {
@@ -1329,7 +1335,7 @@
       -37.90660260787452
      ],
      "fark": 0.6,
-     "t": -0.03,
+     "t": -0.029964906648949394,
      "islem": 446,
      "degisen_islem": 182,
      "plasebo": {
@@ -1349,7 +1355,7 @@
       -37.90660260787452
      ],
      "fark": 6.3,
-     "t": 1.27,
+     "t": 1.267290886720972,
      "islem": 283,
      "degisen_islem": 117,
      "plasebo": {
@@ -1369,7 +1375,7 @@
       -36.915881089112645
      ],
      "fark": -1.3,
-     "t": -0.48,
+     "t": -0.4846740296622522,
      "islem": 325,
      "degisen_islem": 129,
      "plasebo": {
@@ -1409,16 +1415,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.691,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.579,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -1429,18 +1436,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.609,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "sınırda"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "sınırda"
    },
    "2a · K3 dar endüstri (SIC 4 hane) ≥2 akran · öne": {
     "ANA_2010_2026": {
@@ -1451,7 +1460,7 @@
       -37.90660260787452
      ],
      "fark": -5.2,
-     "t": -1.07,
+     "t": -1.0666159491036102,
      "islem": 464,
      "degisen_islem": 205,
      "plasebo": {
@@ -1471,7 +1480,7 @@
       -37.90660260787452
      ],
      "fark": -1.7,
-     "t": -0.48,
+     "t": -0.47669446437947516,
      "islem": 298,
      "degisen_islem": 125,
      "plasebo": {
@@ -1491,7 +1500,7 @@
       -36.915881089112645
      ],
      "fark": -0.3,
-     "t": -0.14,
+     "t": -0.1447193148000417,
      "islem": 339,
      "degisen_islem": 143,
      "plasebo": {
@@ -1531,16 +1540,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.585,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.647,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -1551,18 +1561,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.609,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · O1 252 g zirvesi kümesi ≥2 akran · öne [kendi]": {
     "ANA_2010_2026": {
@@ -1573,7 +1585,7 @@
       -37.90660260787452
      ],
      "fark": 0.9,
-     "t": 0.13,
+     "t": 0.12775269920580679,
      "islem": 473,
      "degisen_islem": 206,
      "plasebo": {
@@ -1593,7 +1605,7 @@
       -37.90660260787452
      ],
      "fark": 4.8,
-     "t": 0.5,
+     "t": 0.5037116728503578,
      "islem": 307,
      "degisen_islem": 131,
      "plasebo": {
@@ -1613,7 +1625,7 @@
       -36.915881089112645
      ],
      "fark": -3.1,
-     "t": -0.98,
+     "t": -0.9780207950994535,
      "islem": 335,
      "degisen_islem": 126,
      "plasebo": {
@@ -1653,16 +1665,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.67,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.575,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -1673,18 +1686,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.609,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "sınırda"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "sınırda"
    },
    "2a · O2 taze küme (t−20 akranların <%10) · öne [kendi]": {
     "ANA_2010_2026": {
@@ -1695,7 +1710,7 @@
       -37.90660260787452
      ],
      "fark": 2.0,
-     "t": 0.41,
+     "t": 0.40797694020654257,
      "islem": 434,
      "degisen_islem": 188,
      "plasebo": {
@@ -1715,7 +1730,7 @@
       -37.90660260787452
      ],
      "fark": 4.3,
-     "t": 0.66,
+     "t": 0.6595312153045022,
      "islem": 273,
      "degisen_islem": 120,
      "plasebo": {
@@ -1735,7 +1750,7 @@
       -36.915881089112645
      ],
      "fark": 1.0,
-     "t": 0.48,
+     "t": 0.47975742389011655,
      "islem": 334,
      "degisen_islem": 91,
      "plasebo": {
@@ -1775,16 +1790,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.702,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.581,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -1795,18 +1811,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.609,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "sınırda"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "sınırda"
    },
    "2a · R41 akran sektörü üst yarı · yalnız [karşılaştırma]": {
     "ANA_2010_2026": {
@@ -1817,7 +1835,7 @@
       -37.90660260787452
      ],
      "fark": 6.8,
-     "t": 1.29,
+     "t": 1.2890983799040758,
      "islem": 449,
      "degisen_islem": 189,
      "plasebo": {
@@ -1837,7 +1855,7 @@
       -37.90660260787452
      ],
      "fark": 10.2,
-     "t": 1.32,
+     "t": 1.3171002529093485,
      "islem": 284,
      "degisen_islem": 110,
      "plasebo": {
@@ -1857,7 +1875,7 @@
       -36.915881089112645
      ],
      "fark": -2.7,
-     "t": -0.61,
+     "t": -0.6068128949087245,
      "islem": 311,
      "degisen_islem": 140,
      "plasebo": {
@@ -1897,16 +1915,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.638,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.636,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -1917,18 +1936,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.609,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "sınırda"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "sınırda"
    },
    "2a · R56 sektör ETF EMA50 altında AL yok [karşılaştırma]": {
     "ANA_2010_2026": {
@@ -1939,7 +1960,7 @@
       -37.90660260787452
      ],
      "fark": 8.5,
-     "t": 2.5,
+     "t": 2.5006151696512133,
      "islem": 436,
      "degisen_islem": 124,
      "plasebo": {
@@ -1959,7 +1980,7 @@
       -37.90660260787452
      ],
      "fark": 10.0,
-     "t": 2.06,
+     "t": 2.0592304024910213,
      "islem": 279,
      "degisen_islem": 83,
      "plasebo": {
@@ -1979,7 +2000,7 @@
       -36.915881089112645
      ],
      "fark": -3.9,
-     "t": -1.05,
+     "t": -1.050901627088045,
      "islem": 320,
      "degisen_islem": 69,
      "plasebo": {
@@ -2019,16 +2040,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.66,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.592,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -2039,18 +2061,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.609,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "sınırda"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "sınırda"
    }
   },
   "faz1": {
@@ -2097,7 +2121,7 @@
       -48.311878269188355
      ],
      "fark": 0.2,
-     "t": 0.06,
+     "t": 0.05680228982843862,
      "islem": 466,
      "degisen_islem": 147,
      "plasebo": {
@@ -2117,7 +2141,7 @@
       -48.311878269188355
      ],
      "fark": -1.0,
-     "t": -0.14,
+     "t": -0.13662898752742225,
      "islem": 306,
      "degisen_islem": 89,
      "plasebo": {
@@ -2137,7 +2161,7 @@
       -54.775006510121614
      ],
      "fark": 6.3,
-     "t": 1.62,
+     "t": 1.6222854831124187,
      "islem": 343,
      "degisen_islem": 104,
      "plasebo": {
@@ -2177,16 +2201,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.66,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.523,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -2197,18 +2222,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.551,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · K1 küme · yalnız": {
     "ANA_2010_2026": {
@@ -2219,7 +2246,7 @@
       -48.311878269188355
      ],
      "fark": 3.9,
-     "t": 0.82,
+     "t": 0.8170397591507049,
      "islem": 456,
      "degisen_islem": 188,
      "plasebo": {
@@ -2239,7 +2266,7 @@
       -48.311878269188355
      ],
      "fark": 1.0,
-     "t": 0.14,
+     "t": 0.13779688185060102,
      "islem": 307,
      "degisen_islem": 117,
      "plasebo": {
@@ -2259,7 +2286,7 @@
       -54.775006510121614
      ],
      "fark": 0.8,
-     "t": 0.28,
+     "t": 0.2796109734440672,
      "islem": 317,
      "degisen_islem": 129,
      "plasebo": {
@@ -2299,16 +2326,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.67,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.547,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -2319,18 +2347,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.551,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · K2 sıkı küme: ≥3 akran ve ≥%30 · öne": {
     "ANA_2010_2026": {
@@ -2341,7 +2371,7 @@
       -48.311878269188355
      ],
      "fark": -0.9,
-     "t": -0.29,
+     "t": -0.2935480496488827,
      "islem": 470,
      "degisen_islem": 196,
      "plasebo": {
@@ -2361,7 +2391,7 @@
       -48.311878269188355
      ],
      "fark": -0.1,
-     "t": -0.05,
+     "t": -0.0492941038279474,
      "islem": 307,
      "degisen_islem": 134,
      "plasebo": {
@@ -2381,7 +2411,7 @@
       -54.775006510121614
      ],
      "fark": -4.5,
-     "t": -1.2,
+     "t": -1.1961515025802998,
      "islem": 357,
      "degisen_islem": 112,
      "plasebo": {
@@ -2421,16 +2451,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.617,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.523,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -2441,18 +2472,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.551,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · K3 dar endüstri (SIC 4 hane) ≥2 akran · öne": {
     "ANA_2010_2026": {
@@ -2463,7 +2496,7 @@
       -48.311878269188355
      ],
      "fark": 1.8,
-     "t": 0.35,
+     "t": 0.3540819883849207,
      "islem": 470,
      "degisen_islem": 192,
      "plasebo": {
@@ -2483,7 +2516,7 @@
       -48.311878269188355
      ],
      "fark": -0.5,
-     "t": -0.15,
+     "t": -0.15324704765422625,
      "islem": 314,
      "degisen_islem": 137,
      "plasebo": {
@@ -2503,7 +2536,7 @@
       -54.775006510121614
      ],
      "fark": 3.5,
-     "t": 0.9,
+     "t": 0.8970445111525176,
      "islem": 348,
      "degisen_islem": 130,
      "plasebo": {
@@ -2543,16 +2576,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.494,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -2563,18 +2597,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.551,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · O1 252 g zirvesi kümesi ≥2 akran · öne [kendi]": {
     "ANA_2010_2026": {
@@ -2585,7 +2621,7 @@
       -48.311878269188355
      ],
      "fark": -0.2,
-     "t": -0.13,
+     "t": -0.1310892002710169,
      "islem": 470,
      "degisen_islem": 212,
      "plasebo": {
@@ -2605,7 +2641,7 @@
       -48.311878269188355
      ],
      "fark": -3.3,
-     "t": -0.61,
+     "t": -0.6087991940796925,
      "islem": 313,
      "degisen_islem": 147,
      "plasebo": {
@@ -2625,7 +2661,7 @@
       -54.775006510121614
      ],
      "fark": -0.7,
-     "t": -0.05,
+     "t": -0.047084132755886084,
      "islem": 338,
      "degisen_islem": 102,
      "plasebo": {
@@ -2665,16 +2701,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.617,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.525,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -2685,18 +2722,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.551,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · O2 taze küme (t−20 akranların <%10) · öne [kendi]": {
     "ANA_2010_2026": {
@@ -2707,7 +2746,7 @@
       -48.311878269188355
      ],
      "fark": -0.6,
-     "t": -0.37,
+     "t": -0.3684871137552233,
      "islem": 475,
      "degisen_islem": 170,
      "plasebo": {
@@ -2727,7 +2766,7 @@
       -48.311878269188355
      ],
      "fark": -0.6,
-     "t": -0.18,
+     "t": -0.17792798590788858,
      "islem": 324,
      "degisen_islem": 123,
      "plasebo": {
@@ -2747,7 +2786,7 @@
       -54.775006510121614
      ],
      "fark": 5.6,
-     "t": 1.64,
+     "t": 1.6403731555032746,
      "islem": 344,
      "degisen_islem": 88,
      "plasebo": {
@@ -2787,16 +2826,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.606,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.552,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -2807,18 +2847,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.551,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · R41 akran sektörü üst yarı · yalnız [karşılaştırma]": {
     "ANA_2010_2026": {
@@ -2829,7 +2871,7 @@
       -48.311878269188355
      ],
      "fark": 5.6,
-     "t": 1.39,
+     "t": 1.3892784130584424,
      "islem": 468,
      "degisen_islem": 215,
      "plasebo": {
@@ -2849,7 +2891,7 @@
       -48.311878269188355
      ],
      "fark": 4.4,
-     "t": 1.04,
+     "t": 1.0446364061573006,
      "islem": 312,
      "degisen_islem": 140,
      "plasebo": {
@@ -2869,7 +2911,7 @@
       -54.775006510121614
      ],
      "fark": 2.7,
-     "t": 0.72,
+     "t": 0.719520669649465,
      "islem": 328,
      "degisen_islem": 124,
      "plasebo": {
@@ -2909,16 +2951,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.617,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.53,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -2929,18 +2972,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.551,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "sınırda"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "sınırda"
    },
    "2a · R56 sektör ETF EMA50 altında AL yok [karşılaştırma]": {
     "ANA_2010_2026": {
@@ -2951,7 +2996,7 @@
       -48.311878269188355
      ],
      "fark": 2.2,
-     "t": 0.43,
+     "t": 0.430934006592407,
      "islem": 445,
      "degisen_islem": 170,
      "plasebo": {
@@ -2971,7 +3016,7 @@
       -48.311878269188355
      ],
      "fark": 1.5,
-     "t": 0.25,
+     "t": 0.2517968935668218,
      "islem": 297,
      "degisen_islem": 119,
      "plasebo": {
@@ -2991,7 +3036,7 @@
       -54.775006510121614
      ],
      "fark": -3.4,
-     "t": -1.24,
+     "t": -1.2377891551773876,
      "islem": 338,
      "degisen_islem": 45,
      "plasebo": {
@@ -3031,16 +3076,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.596,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.464,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -3051,18 +3097,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.649,
-      "gecti": true,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.551,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": true
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    }
   },
   "faz2": {
@@ -3109,7 +3157,7 @@
       -44.43000857882357
      ],
      "fark": 3.8,
-     "t": 0.89,
+     "t": 0.8852258000270328,
      "islem": 454,
      "degisen_islem": 181,
      "plasebo": {
@@ -3129,7 +3177,7 @@
       -44.43000857882357
      ],
      "fark": 1.4,
-     "t": 0.16,
+     "t": 0.16459051344813438,
      "islem": 297,
      "degisen_islem": 125,
      "plasebo": {
@@ -3149,7 +3197,7 @@
       -30.66550727865315
      ],
      "fark": -6.7,
-     "t": -2.32,
+     "t": -2.324778366616026,
      "islem": 339,
      "degisen_islem": 123,
      "plasebo": {
@@ -3189,16 +3237,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.585,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.621,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -3209,18 +3258,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.585,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.595,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "sınırda"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "sınırda"
    },
    "2a · K1 küme · yalnız": {
     "ANA_2010_2026": {
@@ -3231,7 +3282,7 @@
       -44.43000857882357
      ],
      "fark": -2.5,
-     "t": -0.96,
+     "t": -0.962394807511224,
      "islem": 458,
      "degisen_islem": 183,
      "plasebo": {
@@ -3251,7 +3302,7 @@
       -44.43000857882357
      ],
      "fark": -4.4,
-     "t": -1.29,
+     "t": -1.285746953241581,
      "islem": 303,
      "degisen_islem": 115,
      "plasebo": {
@@ -3271,7 +3322,7 @@
       -30.66550727865315
      ],
      "fark": -0.4,
-     "t": -0.09,
+     "t": -0.08867763413331571,
      "islem": 294,
      "degisen_islem": 140,
      "plasebo": {
@@ -3311,16 +3362,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.553,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.637,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -3331,18 +3383,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.585,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.595,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · K2 sıkı küme: ≥3 akran ve ≥%30 · öne": {
     "ANA_2010_2026": {
@@ -3353,7 +3407,7 @@
       -44.43000857882357
      ],
      "fark": 5.6,
-     "t": 1.35,
+     "t": 1.3457443545014232,
      "islem": 464,
      "degisen_islem": 206,
      "plasebo": {
@@ -3373,7 +3427,7 @@
       -44.43000857882357
      ],
      "fark": 3.6,
-     "t": 0.64,
+     "t": 0.6363397713775848,
      "islem": 309,
      "degisen_islem": 139,
      "plasebo": {
@@ -3393,7 +3447,7 @@
       -30.66550727865315
      ],
      "fark": -3.8,
-     "t": -1.2,
+     "t": -1.1984172767680925,
      "islem": 332,
      "degisen_islem": 120,
      "plasebo": {
@@ -3433,16 +3487,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.574,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.592,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -3453,18 +3508,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.585,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.595,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "sınırda"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "sınırda"
    },
    "2a · K3 dar endüstri (SIC 4 hane) ≥2 akran · öne": {
     "ANA_2010_2026": {
@@ -3475,7 +3532,7 @@
       -44.43000857882357
      ],
      "fark": -0.9,
-     "t": -0.29,
+     "t": -0.28985357327776157,
      "islem": 467,
      "degisen_islem": 203,
      "plasebo": {
@@ -3495,7 +3552,7 @@
       -44.43000857882357
      ],
      "fark": -5.7,
-     "t": -1.12,
+     "t": -1.1171814926384334,
      "islem": 312,
      "degisen_islem": 144,
      "plasebo": {
@@ -3515,7 +3572,7 @@
       -30.66550727865315
      ],
      "fark": -2.9,
-     "t": -0.88,
+     "t": -0.8827667518219106,
      "islem": 325,
      "degisen_islem": 127,
      "plasebo": {
@@ -3555,16 +3612,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.564,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.64,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -3575,18 +3633,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.585,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.595,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · O1 252 g zirvesi kümesi ≥2 akran · öne [kendi]": {
     "ANA_2010_2026": {
@@ -3597,7 +3657,7 @@
       -44.43000857882357
      ],
      "fark": 2.2,
-     "t": 0.64,
+     "t": 0.6407282636596746,
      "islem": 460,
      "degisen_islem": 211,
      "plasebo": {
@@ -3617,7 +3677,7 @@
       -44.43000857882357
      ],
      "fark": -4.2,
-     "t": -1.33,
+     "t": -1.3348169545000668,
      "islem": 303,
      "degisen_islem": 140,
      "plasebo": {
@@ -3637,7 +3697,7 @@
       -30.66550727865315
      ],
      "fark": -0.4,
-     "t": -0.11,
+     "t": -0.11093828473942147,
      "islem": 323,
      "degisen_islem": 85,
      "plasebo": {
@@ -3677,16 +3737,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.596,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.626,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -3697,18 +3758,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.585,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.595,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · O2 taze küme (t−20 akranların <%10) · öne [kendi]": {
     "ANA_2010_2026": {
@@ -3719,7 +3782,7 @@
       -44.43000857882357
      ],
      "fark": -2.3,
-     "t": -0.88,
+     "t": -0.8823829105909572,
      "islem": 456,
      "degisen_islem": 148,
      "plasebo": {
@@ -3739,7 +3802,7 @@
       -44.43000857882357
      ],
      "fark": -3.2,
-     "t": -0.71,
+     "t": -0.7087085148382137,
      "islem": 298,
      "degisen_islem": 105,
      "plasebo": {
@@ -3759,7 +3822,7 @@
       -30.66550727865315
      ],
      "fark": -2.9,
-     "t": -0.89,
+     "t": -0.8898000754628399,
      "islem": 334,
      "degisen_islem": 93,
      "plasebo": {
@@ -3799,16 +3862,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.574,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.576,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -3819,18 +3883,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.585,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.595,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · R41 akran sektörü üst yarı · yalnız [karşılaştırma]": {
     "ANA_2010_2026": {
@@ -3841,7 +3907,7 @@
       -44.43000857882357
      ],
      "fark": -5.0,
-     "t": -1.47,
+     "t": -1.4746881051595995,
      "islem": 461,
      "degisen_islem": 196,
      "plasebo": {
@@ -3861,7 +3927,7 @@
       -44.43000857882357
      ],
      "fark": -7.8,
-     "t": -1.92,
+     "t": -1.9240695401982073,
      "islem": 293,
      "degisen_islem": 124,
      "plasebo": {
@@ -3881,7 +3947,7 @@
       -30.66550727865315
      ],
      "fark": 1.1,
-     "t": 0.26,
+     "t": 0.25530981534470426,
      "islem": 296,
      "degisen_islem": 123,
      "plasebo": {
@@ -3921,16 +3987,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.585,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.589,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": false
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -3941,18 +4008,20 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.585,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.595,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    },
    "2a · R56 sektör ETF EMA50 altında AL yok [karşılaştırma]": {
     "ANA_2010_2026": {
@@ -3963,7 +4032,7 @@
       -44.43000857882357
      ],
      "fark": 2.3,
-     "t": 0.54,
+     "t": 0.5355912389277587,
      "islem": 456,
      "degisen_islem": 162,
      "plasebo": {
@@ -3983,7 +4052,7 @@
       -44.43000857882357
      ],
      "fark": -3.6,
-     "t": -0.67,
+     "t": -0.6656956148900806,
      "islem": 308,
      "degisen_islem": 123,
      "plasebo": {
@@ -4003,7 +4072,7 @@
       -30.66550727865315
      ],
      "fark": 3.8,
-     "t": 1.47,
+     "t": 1.4738956586174556,
      "islem": 317,
      "degisen_islem": 75,
      "plasebo": {
@@ -4043,16 +4112,17 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.596,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.627,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
     "uc_sart_taban": {
      "s1_maliyet2x": {
@@ -4063,99 +4133,101 @@
      "s2_45gun": {
       "donem": 94,
       "artida": 0.585,
-      "gecti": false,
+      "gecti": null,
       "esik": 0.6,
-      "not": "karar üç başlangıç gününün ortalamasıyla (ön kayıt); bu bayrak yalnız bu gün için"
+      "not": "Ş2 kararı üç başlangıç gününün ham ortalamasıyla (birlesik_s62)"
      },
      "s3_kopya": {
       "korelasyon": 0.595,
       "esik": 0.7,
       "gecti": true
      },
-     "ucu_gecti": false
+     "ucu_gecti": null,
+     "s1_s3_gecti": true
     },
-    "karar_uc_sartla": "geçmedi"
+    "karar_uc_sartla": null,
+    "karar_s1_s3": "geçmedi"
    }
   }
  },
  "ozet": {
   "2a · K1 küme: ≥2 akran 5 seansta 20 g zirvesi · öne": {
    "faz0": "geçmedi",
-   "faz0_uc_sartla": "geçmedi",
+   "faz0_uc_sartla": null,
    "faz1": "geçmedi",
-   "faz1_uc_sartla": "geçmedi",
+   "faz1_uc_sartla": null,
    "faz2": "sınırda",
-   "faz2_uc_sartla": "sınırda",
+   "faz2_uc_sartla": null,
    "uc_gunde_gecti": false,
    "uc_gunde_gecti_uc_sartla": false
   },
   "2a · K1 küme · yalnız": {
    "faz0": "geçmedi",
-   "faz0_uc_sartla": "geçmedi",
+   "faz0_uc_sartla": null,
    "faz1": "geçmedi",
-   "faz1_uc_sartla": "geçmedi",
+   "faz1_uc_sartla": null,
    "faz2": "geçmedi",
-   "faz2_uc_sartla": "geçmedi",
+   "faz2_uc_sartla": null,
    "uc_gunde_gecti": false,
    "uc_gunde_gecti_uc_sartla": false
   },
   "2a · K2 sıkı küme: ≥3 akran ve ≥%30 · öne": {
    "faz0": "sınırda",
-   "faz0_uc_sartla": "sınırda",
+   "faz0_uc_sartla": null,
    "faz1": "geçmedi",
-   "faz1_uc_sartla": "geçmedi",
+   "faz1_uc_sartla": null,
    "faz2": "sınırda",
-   "faz2_uc_sartla": "sınırda",
+   "faz2_uc_sartla": null,
    "uc_gunde_gecti": false,
    "uc_gunde_gecti_uc_sartla": false
   },
   "2a · K3 dar endüstri (SIC 4 hane) ≥2 akran · öne": {
    "faz0": "geçmedi",
-   "faz0_uc_sartla": "geçmedi",
+   "faz0_uc_sartla": null,
    "faz1": "geçmedi",
-   "faz1_uc_sartla": "geçmedi",
+   "faz1_uc_sartla": null,
    "faz2": "geçmedi",
-   "faz2_uc_sartla": "geçmedi",
+   "faz2_uc_sartla": null,
    "uc_gunde_gecti": false,
    "uc_gunde_gecti_uc_sartla": false
   },
   "2a · O1 252 g zirvesi kümesi ≥2 akran · öne [kendi]": {
    "faz0": "sınırda",
-   "faz0_uc_sartla": "sınırda",
+   "faz0_uc_sartla": null,
    "faz1": "geçmedi",
-   "faz1_uc_sartla": "geçmedi",
+   "faz1_uc_sartla": null,
    "faz2": "geçmedi",
-   "faz2_uc_sartla": "geçmedi",
+   "faz2_uc_sartla": null,
    "uc_gunde_gecti": false,
    "uc_gunde_gecti_uc_sartla": false
   },
   "2a · O2 taze küme (t−20 akranların <%10) · öne [kendi]": {
    "faz0": "sınırda",
-   "faz0_uc_sartla": "sınırda",
+   "faz0_uc_sartla": null,
    "faz1": "geçmedi",
-   "faz1_uc_sartla": "geçmedi",
+   "faz1_uc_sartla": null,
    "faz2": "geçmedi",
-   "faz2_uc_sartla": "geçmedi",
+   "faz2_uc_sartla": null,
    "uc_gunde_gecti": false,
    "uc_gunde_gecti_uc_sartla": false
   },
   "2a · R41 akran sektörü üst yarı · yalnız [karşılaştırma]": {
    "faz0": "sınırda",
-   "faz0_uc_sartla": "sınırda",
+   "faz0_uc_sartla": null,
    "faz1": "sınırda",
-   "faz1_uc_sartla": "sınırda",
+   "faz1_uc_sartla": null,
    "faz2": "geçmedi",
-   "faz2_uc_sartla": "geçmedi",
+   "faz2_uc_sartla": null,
    "uc_gunde_gecti": false,
    "uc_gunde_gecti_uc_sartla": false
   },
   "2a · R56 sektör ETF EMA50 altında AL yok [karşılaştırma]": {
    "faz0": "sınırda",
-   "faz0_uc_sartla": "sınırda",
+   "faz0_uc_sartla": null,
    "faz1": "geçmedi",
-   "faz1_uc_sartla": "geçmedi",
+   "faz1_uc_sartla": null,
    "faz2": "geçmedi",
-   "faz2_uc_sartla": "geçmedi",
+   "faz2_uc_sartla": null,
    "uc_gunde_gecti": false,
    "uc_gunde_gecti_uc_sartla": false
   }
