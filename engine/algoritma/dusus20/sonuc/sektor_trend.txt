@@ -1,0 +1,69 @@
+2019-2022: uygun gün 564, pozitif 92; Brier / MCB / yanlış alarm günü / doğru alarm günü (p ≥ 0,20)
+   vix      0.140908 / 0.004990 / 105 / 18
+   rv       0.133642 / 0.008059 / 49 / 22
+   term     0.141332 / 0.005489 / 58 / 10
+   credit   0.141138 / 0.005180 / 104 / 17
+   breadth  0.141679 / 0.005644 / 81 / 13
+   trend    0.133407 / 0.011420 / 36 / 28
+   rv dönem 2020-02-25 → 2020-03-24: sonda etki +110.80 $
+   rv dönem 2020-05-07 → 2020-07-06: sonda etki -53.15 $
+   rv dönem 2021-03-11 → 2021-04-09: sonda etki -26.70 $
+   rv dönem 2021-12-16 → 2022-01-14: sonda etki -3.55 $
+   rv dönem 2022-04-12 → 2022-05-11: sonda etki +47.52 $
+   rv dönem 2022-08-08 → 2022-09-06: sonda etki +22.02 $
+   rv dönem 2022-11-15 → 2022-12-14: sonda etki -4.88 $
+   rv dönem 2022-12-16 → 2022-12-30: sonda etki -0.48 $
+   trend dönem 2020-05-07 → 2020-07-06: sonda etki -47.75 $
+   trend dönem 2021-12-21 → 2022-01-20: sonda etki +11.49 $
+   trend dönem 2022-08-08 → 2022-09-06: sonda etki +19.33 $
+   trend dönem 2022-11-15 → 2022-12-30: sonda etki +13.76 $
+   al-tut   son 774.945, DD -33.7173, Sharpe0 0.60505
+   vix      son 788.180, DD -20.8906, Sharpe0 0.75064
+   rv       son 861.895, DD -20.8906, Sharpe0 0.85068
+   term     son 714.205, DD -24.5631, Sharpe0 0.59285
+   credit   son 748.195, DD -23.0736, Sharpe0 0.66249
+   breadth  son 711.555, DD -20.8998, Sharpe0 0.60114
+   trend    son 773.130, DD -33.7173, Sharpe0 0.61681
+   trend − rv: kazanılan 0/20
+   trend − al-tut: kazanılan 0/20
+   birincil (Brier ve MCB < RV): False; ekonomik birlikte 0/20
+2023-2025: uygun gün 536, pozitif 55; Brier / MCB / yanlış alarm günü / doğru alarm günü (p ≥ 0,20)
+   vix      0.094264 / 0.002674 / 15 / 0
+   rv       0.093155 / 0.004581 / 1 / 2
+   term     0.093992 / 0.003568 / 30 / 1
+   credit   0.094212 / 0.002631 / 15 / 0
+   breadth  0.094442 / 0.002654 / 16 / 0
+   trend    0.093310 / 0.006628 / 3 / 4
+   rv dönem 2023-02-14 → 2023-03-15: sonda etki +21.06 $
+   rv dönem 2025-01-21 → 2025-02-19: sonda etki -11.89 $
+   trend dönem 2023-02-06 → 2023-03-07: sonda etki +7.04 $
+   trend dönem 2025-01-21 → 2025-02-19: sonda etki -11.77 $
+   al-tut   son 886.675, DD -18.7552, Sharpe0 1.34285
+   vix      son 806.650, DD -19.1342, Sharpe0 1.20579
+   rv       son 895.400, DD -18.8517, Sharpe0 1.38524
+   term     son 816.650, DD -17.4963, Sharpe0 1.23839
+   credit   son 806.650, DD -19.1342, Sharpe0 1.20579
+   breadth  son 816.370, DD -19.1342, Sharpe0 1.22758
+   trend    son 881.870, DD -18.8540, Sharpe0 1.34737
+   trend − rv: kazanılan 0/20
+   trend − al-tut: kazanılan 0/20
+   birincil (Brier ve MCB < RV): False; ekonomik birlikte 0/20
+2026-2026: uygun gün 186, pozitif 32; Brier / MCB / yanlış alarm günü / doğru alarm günü (p ≥ 0,20)
+   vix      0.134629 / 0.022702 / 6 / 7
+   rv       0.146319 / 0.007144 / 5 / 0
+   term     0.130985 / 0.026119 / 10 / 11
+   credit   0.134165 / 0.023842 / 6 / 7
+   breadth  0.134912 / 0.019507 / 6 / 7
+   trend    0.146540 / 0.007181 / 5 / 0
+   rv dönem 2026-06-30 → 2026-07-29: sonda etki +2.69 $
+   trend dönem 2026-06-30 → 2026-07-29: sonda etki +2.69 $
+   al-tut   son 509.600, DD -11.4595, Sharpe0 0.21108
+   vix      son 508.840, DD -11.4595, Sharpe0 0.20482
+   rv       son 512.265, DD -11.4595, Sharpe0 0.24823
+   term     son 503.715, DD -11.1188, Sharpe0 0.12779
+   credit   son 508.840, DD -11.4595, Sharpe0 0.20482
+   breadth  son 508.840, DD -11.4595, Sharpe0 0.20482
+   trend    son 512.265, DD -11.4595, Sharpe0 0.24823
+   trend − rv: kazanılan 0/20
+   trend − al-tut: kazanılan 20/20
+   birincil (Brier ve MCB < RV): False; ekonomik birlikte 0/20
