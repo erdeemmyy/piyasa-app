@@ -1,0 +1,31 @@
+2019-2022: temiz gün 564, %5 ara düşüş 92, net zarar 244, ara düşüş ama net zarar yok 0, net zarar ama ara düşüş yok 152; masraf öncesi eksi değil ama net zarar 50 (ara düşüşsüz 49)
+   örtüşmeyen 20'li gruplar (20): zararlarda ara düşüşsüz pay en az 0.4000, medyan 0.6182, en çok 0.8333
+   net zarar Brier / MCB: vix 0.247973/0.002512, rv 0.248658/0.003198, term 0.249750/0.006736, credit 0.248114/0.006134, breadth 0.246305/0.003383, taban 0.247871/0.002410
+2023-2025: temiz gün 536, %5 ara düşüş 55, net zarar 195, ara düşüş ama net zarar yok 5, net zarar ama ara düşüş yok 145; masraf öncesi eksi değil ama net zarar 43 (ara düşüşsüz 42)
+   örtüşmeyen 20'li gruplar (20): zararlarda ara düşüşsüz pay en az 0.4286, medyan 0.7778, en çok 0.9000
+   net zarar Brier / MCB: vix 0.233622/0.007254, rv 0.233420/0.023668, term 0.234257/0.005543, credit 0.233826/0.005965, breadth 0.234816/0.011579, taban 0.233350/0.002602
+2019-2025: temiz gün 1100, %5 ara düşüş 147, net zarar 439, ara düşüş ama net zarar yok 5, net zarar ama ara düşüş yok 297; masraf öncesi eksi değil ama net zarar 93 (ara düşüşsüz 91)
+   örtüşmeyen 20'li gruplar (20): zararlarda ara düşüşsüz pay en az 0.5000, medyan 0.6621, en çok 0.8261
+   net zarar Brier / MCB: vix 0.240980/0.001449, rv 0.241233/0.001700, term 0.242201/0.003690, credit 0.241152/0.003315, breadth 0.240707/0.005006, taban 0.240795/0.000978
+2026-2026: temiz gün 186, %5 ara düşüş 32, net zarar 125, ara düşüş ama net zarar yok 3, net zarar ama ara düşüş yok 96; masraf öncesi eksi değil ama net zarar 24 (ara düşüşsüz 23)
+   örtüşmeyen 20'li gruplar (20): zararlarda ara düşüşsüz pay en az 0.6000, medyan 0.8000, en çok 0.8571
+   net zarar Brier / MCB: vix 0.291997/0.093954, rv 0.292753/0.089967, term 0.291745/0.092402, credit 0.292636/0.089230, breadth 0.292731/0.093502, taban 0.294286/0.073884
+birincil ölçüt (2019-22 ve 2023-25): False
+2019-25 al-tut   medyan son 1438.770 $, DD -33.7173%, Sharpe0 0.8701, emir 2
+2019-25 kural    medyan son 1599.540 $, DD -20.8906%, Sharpe0 1.0793, emir 22
+2019-25 vix      medyan son 1438.770 $, DD -33.7173%, Sharpe0 0.8701, emir 2
+2019-25 rv       medyan son 1438.770 $, DD -33.7173%, Sharpe0 0.8701, emir 2
+2019-25: mevcut kuralın aday günü 74, vade vetosundan kalan 0
+2019-25 term     medyan son 1438.770 $, DD -33.7173%, Sharpe0 0.8701, emir 2
+2019-25 credit   medyan son 1438.770 $, DD -33.7173%, Sharpe0 0.8701, emir 2
+2019-25 breadth  medyan son 1438.770 $, DD -33.7173%, Sharpe0 0.8701, emir 2
+2019-25 vade − kural kazanılan: son 0, DD 0, Sharpe0 0, üçü birden 0/20
+2026 al-tut   medyan son 509.600 $, DD -11.4595%, Sharpe0 0.2111, emir 2
+2026 kural    medyan son 512.265 $, DD -11.4595%, Sharpe0 0.2482, emir 4
+2026 vix      medyan son 509.600 $, DD -11.4595%, Sharpe0 0.2111, emir 2
+2026 rv       medyan son 509.600 $, DD -11.4595%, Sharpe0 0.2111, emir 2
+2026: mevcut kuralın aday günü 5, vade vetosundan kalan 0
+2026 term     medyan son 509.600 $, DD -11.4595%, Sharpe0 0.2111, emir 2
+2026 credit   medyan son 509.600 $, DD -11.4595%, Sharpe0 0.2111, emir 2
+2026 breadth  medyan son 509.600 $, DD -11.4595%, Sharpe0 0.2111, emir 2
+2026 vade − kural kazanılan: son 0, DD 0, Sharpe0 0, üçü birden 0/20
