@@ -43,5 +43,36 @@ class T(unittest.TestCase):
         M = json.load(open(longterm.P))['members']
         self.assertNotIn('ARM', M); self.assertNotIn('RVMD', M); self.assertIn('RKLB', M)
 
+    def haftalik(self, mod, R, M, son='2026-12-25', bugun=BUGUN, **kw):
+        US.TEZ_FS2 = mod; json.dump(dict(members=M, log=[], last_eval=son), open(longterm.P, 'w'))
+        for r in R.values():
+            for k, v in dict(s200=80.0, cls='', pattern=None).items(): r.setdefault(k, v)
+        longterm.update(R, {}, today=bugun, **(kw or dict(F={}, D={}))); return json.load(open(longterm.P))
+
+    def uye(self, stop=1.0, targets=()):
+        return dict(added='2026-12-18', price_add=100, zones=[], targets=list(targets), stop=stop)
+
+    def olay(self, L, t, gun=BUGUN): return [x['action'] for x in L['log'] if x['t'] == t and x['date'] == gun]
+
+    def test_stopla_cikan_ayni_gun_geri_alinmaz(self):
+        # ChatGPT #4 yorum 8293447907: ARM fs2 55, fiyat 95, eski stop 98, yeni stop 88; haftalık ekleme açık
+        for mod in ('muaf', 'alinmaz'):
+            with self.subTest(mod):
+                R = evren(); R['ARM'] = dict(kayit(fs2=55, price=95.0), stop=88.0)
+                L = self.haftalik(mod, R, {'ARM': self.uye(98.0), 'RKLB': self.uye()})
+                self.assertEqual(L['last_eval'], BUGUN); self.assertIn('TER', L['members'])     # ekleme bloğu çalıştı
+                self.assertNotIn('ARM', L['members']); self.assertEqual(self.olay(L, 'ARM'), ['ÇIKARILDI'])
+                # aynı gün zorlanan ikinci çalışma da almaz; yasak yalnız o gün için
+                longterm.update(R, {}, today=BUGUN, force=True, F={}, D={}); L = json.load(open(longterm.P))
+                self.assertNotIn('ARM', L['members'])
+                longterm.update(R, {}, today='2027-01-08', F={}, D={}); L = json.load(open(longterm.P))
+                self.assertIn('ARM', L['members'])
+
+    def test_ana_kuralda_da_ayni_gun_geri_alinmaz(self):
+        # hibrit dışı (ör. BIST): stopla ya da hedefle çıkan, aday şartlarını sağlasa da aynı gün alınmaz; yeni aday alınır
+        R = {t: dict(kayit(fs2=80), buys=[[99.0, 'A1']]) for t in ('AAA', 'BBB', 'CCC')}
+        L = self.haftalik('muaf', R, {'AAA': self.uye(101.0), 'BBB': self.uye(1.0, [90.0])}, kademe_sart=False)
+        self.assertEqual(list(L['members']), ['CCC']); self.assertEqual((self.olay(L, 'AAA'), self.olay(L, 'BBB')), (['ÇIKARILDI'], ['ÇIKARILDI']))
+
 if __name__ == '__main__':
     unittest.main()

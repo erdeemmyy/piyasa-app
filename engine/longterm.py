@@ -20,6 +20,8 @@ def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None
     hib=SECENEK=='hibrit' and F is not None and D is not None
     if maxn is None: maxn=LISTE_N if hib else 25
     # 1) çıkarma kontrolü (her çalışma)
+    # o gün listeden çıkan (stop, hedef, skor, rotasyon) aynı gün geri alınmaz; aynı günün önceki çalışmaları günlükten okunur (ChatGPT #4, 1 Oca 2027)
+    cikan_bugun={x['t'] for x in L['log'] if x.get('date')==today and x.get('action')=='ÇIKARILDI'}
     TEZ=set()
     if hib:
         try:
@@ -44,13 +46,13 @@ def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None
                 if US.TEZ_FS2=='muaf' and t in TEZ: why=None
             except Exception: pass
         if why:
-            L['log'].insert(0,dict(date=today,t=t,action='ÇIKARILDI',reason=why,price=p)); del M[t]
+            L['log'].insert(0,dict(date=today,t=t,action='ÇIKARILDI',reason=why,price=p)); del M[t]; cikan_bugun.add(t)
     # 2) ekleme (haftada bir)
     due=force or not L['last_eval'] or (dt.date.fromisoformat(today)-dt.date.fromisoformat(L['last_eval'])).days>=7
     if due:
         cands=[]
         for t,r in R.items():
-            if r['src'] not in ('izleme','tarama') or t in M: continue
+            if r['src'] not in ('izleme','tarama') or t in M or t in cikan_bugun: continue
             if hib:
                 try:
                     import uzun_secim as US
@@ -80,7 +82,7 @@ def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None
             for sc,t in list(cands):
                 if k>=ROT_AZAMI or not zayif or sc<zayif[0][0]+ROT_FARK: break
                 v,u=zayif.pop(0); p_=R[u]['price']
-                L['log'].insert(0,dict(date=today,t=u,action='ÇIKARILDI',reason=f'rotasyon: {t} daha güçlü aday (puan {sc:.0f} > {v:.0f})',price=p_)); del M[u]; k+=1
+                L['log'].insert(0,dict(date=today,t=u,action='ÇIKARILDI',reason=f'rotasyon: {t} daha güçlü aday (puan {sc:.0f} > {v:.0f})',price=p_)); del M[u]; cikan_bugun.add(u); k+=1
         sek=lambda t:(R.get(t) or {}).get('sector') or ''
         sec=[]
         for sc,t in cands:
@@ -112,7 +114,7 @@ def update(R,EXT,today=None,force=False,maxn=None,kademe_sart=True,F=None,D=None
                      'G5':'robotik: yapay zekâ ajanlarının robot filolarını yönetmesinden fayda görmesi beklenen hisse (tahmin, sınanmadı)'}
                 for g,yer,ad in (('G1',US.G1_YER,ad1),('G4',US.G4_YER,ad4),('G2',US.G2_YER,ad2),('G5',US.ROBOT_YER,ad5)):
                   var=[t for t in M if (O.get(t) or {}).get(g)]
-                  for t in [x for x in ad if x not in M][:max(0,yer-len(var))]:
+                  for t in [x for x in ad if x not in M and x not in cikan_bugun][:max(0,yer-len(var))]:
                     if len(M)>=maxn:
                         def _sc(u):
                             f2=_fs2(R[u]) if u in R else None; return 0.6*(f2 if f2 is not None else (R[u].get('fs') or 0))+0.4*R[u]['tscore'] if u in R else -1
