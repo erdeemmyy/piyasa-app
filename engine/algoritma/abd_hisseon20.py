@@ -28,6 +28,7 @@ if __name__ == "__main__" and "--egit" in sys.argv: os.environ["OMP_NUM_THREADS"
 import numpy as np, pandas as pd
 import abd_hissedip60 as H6, abd_hissetepe60 as H7
 HD, PY, SON, T, DONEM, MIN = H6.HD, H6.PY, H6.SON, H6.T, H6.DONEM, H6.MIN
+KAPSAM_YAZ = {"ana", "ilk gün", "fonlar"}
 OLCU = ["isabet", "getiri", "arti", "asagi", "vol60"]
 
 
@@ -97,15 +98,23 @@ def olc(ad, D, s, sat, TB, olcu=OLCU):
     Y = D[olcu].to_numpy(float); s = np.asarray(s); E = H7.iki_yanli(D.gun.values, D.s.values, D.vol60.to_numpy(float), Y); n = pd.Series(s.astype(int)).groupby(D.gun.values).transform("sum").values; b = (D.groupby("gun").dd60.rank(method="first") <= n).values; a0 = D.tarih.values >= np.datetime64("2001-01-01")
     for j, k in enumerate(olcu):
         ev = D.groupby("gun")[k].transform("mean").values; f = np.isfinite(Y[:, j])
-        for kn, K in (("evren", ev), ("oynaklık eşi", E[:, j]), ("basit", None)):
-            z = s & f & a0 & (np.isfinite(K) if K is not None else True); x = pd.DataFrame(dict(yy=D.yy.values[z], v=Y[z, j], k=K[z] if K is not None else np.nan)); g = x.groupby("yy").agg(n=("v", "size"), v=("v", "mean"), k=("k", "mean"))
-            if K is None: g["k"] = pd.Series(Y[b & f & a0, j]).groupby(D.yy.values[b & f & a0]).mean().reindex(g.index)
+        # basit: kıyas yalnız sinyalin geçerli (ölçüsü dolu) olduğu günlerde; 'eşit kapsam' = günlük geçerli sinyal adedi = geçerli kıyas adedi (1 Oca denetim düzeltmesi)
+        gv = D.gun.values; sv = pd.Series((s & f & a0).astype(int)).groupby(gv).transform("sum").values; cv = pd.Series((b & f & a0).astype(int)).groupby(gv).transform("sum").values
+        if ad in KAPSAM_YAZ: print(f"kapsam {ad} {k}: sinyalli gün {len(np.unique(gv[s & a0]))}, geçerli sinyalli gün {len(np.unique(gv[s & f & a0]))}, "
+                                   f"geçerli sinyal/kıyas adedi eşit olmayan gün {len(np.unique(gv[(sv > 0) & (sv != cv)]))}; geçerli sinyal {int((s & f & a0).sum())}, eşleşen kıyas {int((b & f & a0 & (sv > 0)).sum())}, "
+                                   f"eski yöntemde kıyas {int((b & f & a0).sum())}")
+        for kn, K in (("evren", ev), ("oynaklık eşi", E[:, j]), ("basit", None), ("basit eşit kapsam", None)):
+            zk = (sv == cv) if kn == "basit eşit kapsam" else True
+            z = s & f & a0 & zk & (np.isfinite(K) if K is not None else True); x = pd.DataFrame(dict(yy=D.yy.values[z], v=Y[z, j], k=K[z] if K is not None else np.nan)); g = x.groupby("yy").agg(n=("v", "size"), v=("v", "mean"), k=("k", "mean"))
+            if K is None:
+                kz = b & f & a0 & (sv > 0) & zk; g["k"] = pd.Series(Y[kz, j]).groupby(D.yy.values[kz]).mean().reindex(g.index); g["kn"] = pd.Series(kz[kz]).groupby(D.yy.values[kz]).size().reindex(g.index)
+            else: g["kn"] = g.n
             g = g[(g.n >= MIN) & g.k.notna()]; g["fark"] = g.v - g.k
             for d, (t0, t1) in DONEM.items():
                 q = g[(g.index >= t0[:4]) & (g.index < t1[:4])]; v = q.fark.values
                 if len(v) < 2: continue
                 c = [np.delete(v, i).mean() for i in range(len(v))]; lo, hi = H7.aralik(v); TB[ad, k, kn, d] = q
-                sat.append(dict(durum=ad, olcu=k, kiyas=kn, donem=d, hisse_gun=int(q.n.sum()), yariyil=len(v), sinyal=q.v.mean(), kiyas_ort=q.k.mean(), fark=v.mean(), alt95=lo, ust95=hi, arti_yy=int((v > 0).sum()), tek_min=min(c), tek_max=max(c), p=H6.isaret(v)))
+                sat.append(dict(durum=ad, olcu=k, kiyas=kn, donem=d, hisse_gun=int(q.n.sum()), kiyas_adet=int(q.kn.sum()), yariyil=len(v), sinyal=q.v.mean(), kiyas_ort=q.k.mean(), fark=v.mean(), alt95=lo, ust95=hi, arti_yy=int((v > 0).sum()), tek_min=min(c), tek_max=max(c), p=H6.isaret(v)))
 
 
 def main():
