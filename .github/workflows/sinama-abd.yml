@@ -29,6 +29,11 @@ jobs:
         with:
           path: engine/sinama_abd/u2_fiyat_1989.pkl
           key: fiyat-u2-20261231
+      - name: Gerçek (bölünmesiz) fiyat kopyası (Sınama 62; ilk koşuda indirilir, sonra yeniden indirilmez)
+        uses: actions/cache@v4
+        with:
+          path: engine/sinama_abd/gercek_fiyat.pkl
+          key: fiyat-gercek-20270101
       - name: Sınamalar
         run: |
           cd engine
