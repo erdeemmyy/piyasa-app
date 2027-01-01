@@ -994,11 +994,20 @@ Bağımsız tekrar: `denetim/yil2026_kontrol.py` (özellikler etiketi olmayan g�
 - RV − statik: son değer ve Sharpe0 20/20 iyi, düşüş 0/20 (RV hiçbir başlangıçta daha sığ değil) → birlikte 0/20, ölçüt (≥15/20) GEÇMEDİ. RV − al-tut: düşüş 5/20.
 - Okuma: 2026'da kuralın tek işi yıl içi düşüşte payı yarıya indirmek; en derin düşüş tam paylı dönemde geldi, RV onu al-tut kadar yaşadı. Statik eşin daha sığ düşüşü yalnız %6 nakitten. Fark küçük (son değerde +3,46 $, %0,7), tek yıl, 37 pozitif etiket: ne iyi ne kötü kanıt. Kural önerilmiyor; durum değişmedi.
 
+### #75 (risk21bq): temiz gün filtresi düşüşte korumayı bastırıyor mu?
+Soru: RV kuralındaki filtre (son 20 seansta önceki 20 seans zirvesinin ≤ %95'i kapanış varsa yeni yarım blok açılmaz) 2026'nın 6 Eki – 20 Kas düşüşünde korumayı engelledi mi, filtre tümden kalkarsa ne olur? Tahminler #74 ile aynı (donmuş), 500 $, 1,50 $ + %0,1, Decimal defter, 20 başlangıç. Ölçüt (üçüncü taraf): filtresiz ("ham"), RV'ye göre hem düşüş hem Sharpe0 daha iyi ≥ 15/20, iki dönemde de.
+Bağımsız tekrar: `denetim/filtre_kontrol.py` → `sonuc/filtre.txt`. Üçüncü tarafın betiği bu ortamın pandas 3.0.5'inde salt okunur dizi hatası verdi; tek satırlık `.copy()` yamasıyla koşuldu, tüm sayılar aynı.
+- Tanı (2026, ilk başlangıç): al-tut düşüşü 6 Eki → 20 Kas −%11,46. Bu düşüşe etki edebilecek 33 kararın 10'unda RV p ≥ 0,20 ve 10'u da filtreyle engellendi. İlk eşik üstü gün 5 Kas (p 0,2225), aynı gün yılın en kötü SPY günü; dolum günü 6 Kas'ta SPY zirveden zaten −%5,62'deydi.
+- Filtre kalkarsa (20 başlangıç medyanı; son $, düşüş, Sharpe0): 2026 RV 512,265 / −%11,46 / 0,248 → ham 494,82 / −%8,88 / −0,022 (19/20 başlangıç zararda); 2019-25 RV 1599,54 / −%20,89 / 1,079 → ham 1058,245 / −%20,90 / 0,896.
+- Ham − RV (düşüş ve Sharpe birlikte): 2019-25 0/20, 2026 0/20 (2026'da düşüş 20/20 iyi ama son değer ve Sharpe 0/20) → ölçüt GEÇMEDİ.
+- Sonradan tanı (seçim için kullanılamaz): yalnız 5 Kas bloğu açılsaydı 513,855 $ / −%9,55 / 0,284 (RV'den +1,60 $). Bunu önceden seçmenin yolu yok; filtresiz kural ilk başlangıçta dört blok açıyor (31 Mar, 29 Haz, 5 Kas, 4 Ara; 29 Haz RV'de de var) ve toplamda son değer düşüyor.
+- Okuma: filtre 2026 düşüşünde gerçekten korumayı engelledi, ama kaldırmak iki dönemde de hesabı bozuyor. Filtre kalsın; kural önerisi değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 74 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bp (67 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 74 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 75 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bq (68 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 75 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 74 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 75 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

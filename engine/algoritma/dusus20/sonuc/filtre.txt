@@ -1,0 +1,14 @@
+2019-25 al-tut  medyan son 1438.770 $, DD -33.717%, Sharpe0 0.87007, emir 2, ücret 4.945 $; zarar eden başlangıç 0
+2019-25 rv      medyan son 1599.540 $, DD -20.891%, Sharpe0 1.07932, emir 22, ücret 44.045 $; zarar eden başlangıç 0
+2019-25 ham     medyan son 1058.245 $, DD -20.903%, Sharpe0 0.89561, emir 27, ücret 50.805 $; zarar eden başlangıç 0
+2019-25 ham − RV kazanılan: son 0, DD 0, Sharpe0 0, birlikte 0/20
+2026 al-tut j=0: kendi düşüşü 2026-10-06 → 2026-11-20 (-11.4595%), blok başları []
+   al-tut düşüşüne etki edebilecek karar 33, p ≥ 0,20 10, filtreyle engellenen 10; ilk eşik üstü 2026-11-05 (p 0.22253); en kötü SPY günü 2026-11-05
+2026 al-tut  medyan son 509.600 $, DD -11.460%, Sharpe0 0.21108, emir 2, ücret 4.010 $; zarar eden başlangıç 0
+2026 rv j=0: kendi düşüşü 2026-10-06 → 2026-11-20 (-11.4595%), blok başları ['2026-06-29']
+2026 rv      medyan son 512.265 $, DD -11.460%, Sharpe0 0.24823, emir 4, ücret 7.550 $; zarar eden başlangıç 0
+2026 ham j=0: kendi düşüşü 2026-01-27 → 2026-03-30 (-8.8850%), blok başları ['2026-03-31', '2026-06-29', '2026-11-05', '2026-12-04']
+2026 ham     medyan son 494.820 $, DD -8.885%, Sharpe0 -0.02179, emir 7, ücret 12.480 $; zarar eden başlangıç 19
+2026 ham − RV kazanılan: son 0, DD 20, Sharpe0 0, birlikte 0/20
+sonradan tanı (RV + 5 Kas): medyan son 513.855 $, DD -9.54571%, Sharpe0 0.28441; son farkı medyanı +1.5950 $
+SPY tepe (2026-10-06) → 6 Kas dolum: -5.62195%

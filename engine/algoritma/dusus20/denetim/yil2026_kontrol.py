@@ -1,4 +1,4 @@
-"""#21 risk21bp bağımsız tekrarı: 2026 (2 Oca – 11 Ara) dokunulmamış yıl. Modeller yalnız etiketi 2026'dan önce biten günlerle eğitilir (ilk_alarm.fit, L),
+"""#21 risk21bp bağımsız tekrarı: 2026 (2 Oca – 11 Ara) eğitim dışı, araştırmada kısmen kullanılmış yıl. Modeller yalnız etiketi 2026'dan önce biten günlerle eğitilir (ilk_alarm.fit, L),
 kural #65 kurgusu (temiz gün & p ≥ 0,20 → 20 seans yarım; kural_agirlik), 500 $, 1,50 $ + %0,1, Decimal defter2. Statik eş: 2019-25 RV kuralının
 gerçekleşen ortalama payı (#73) (20 başlangıç medyanı) ile ilk gün alım, son gün satış = defter2 sabit ağırlık. Puan yalnız olgun etiketlerle (217 gün).
 Ölçüt (üçüncü taraf): RV, statik eşe göre hem daha sığ düşüş hem daha yüksek Sharpe0 ≥ 15/20 başlangıç.
