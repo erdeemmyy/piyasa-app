@@ -1036,11 +1036,20 @@ Soru: satışta ve geri alımda 0 ya da 1 ek kapanış gecikmesinin dört birle�
 - 2026 (betimsel): taban 512,265; satış+1 511,91; alım+1 507,985; ikisi+1 507,64; al-tut 509,60. Düşüşler eşit (−%11,46), 0/20.
 - Okuma: 2019-25 ve 2021-25'te uygulama gecikmesi sonucu değiştirmiyor; 2021-25'te kazanç 2020'siz de var ama küçük (+20 $, %4 / 5 yıl) ve DD farkından geliyor. 2026'da kural al-tutla aynı düşüşü yaşadı. Veri tekrar kullanıldığı için kural önerisi değişmedi.
 
+### #80 (risk21bv): 2021-25 üstünlüğü 2022 dışında da var mı?
+Soru: #79'da 2021-25'te RV'nin al-tuta üstünlüğü 2022'den mi geliyor? Al-tuta göre göreli servet (log oranı, günlük farklarla yıllara tam bağlanır) yıllara bölündü; ayrıca 2022'ye değen yarım dönemler (çıkış getirisi dahil) tamamen kaldırılıp ücretler defterde yeniden hesaplandı. Ölçüt (üçüncü taraf): RV'nin dört gecikme birleşiminin hepsinde hem 2022 dışı göreli büyüme hem kaldırılmış dönemli göreli sonuç > 0, aynı başlangıçta ≥ 15/20. Sinyaller dondurulmuş.
+Bağımsız tekrar: `denetim/yil2022_kontrol.py` → `sonuc/yil2022.txt`. Üçüncü tarafın betiği olduğu gibi çalıştı; tüm sayılar aynı.
+- 2021-25 RV (gecikmesiz) al-tuta göre göreli %, 20 başlangıç medyanı: 2021 −4,32; 2022 +7,20; 2023 +0,82; 2024 0; 2025 −1,24 → 2022 dışı −4,73, tümü +2,13. Dört gecikmede de 2022 dışı −4,7…−5,1.
+- 2022'ye değen yarım dönemler kaldırılınca son değer 978,54 → 938,95 (al-tut 958,115), düşüş −%18,84 → −%24,50 (al-tutla aynı). Diğer gecikmelerde 932,4–943,8. Ölçüt 0/20 → GEÇMEDİ.
+- 2023-25 sıfırdan (2022 yok, betimsel): RV 895,40 / −%18,85 / 1,385; al-tut 886,675 / −%18,76 / 1,343. Göreli +%0,98 (gecikmelerde +0,29…+1,44), düşüş al-tuttan biraz derin.
+- Uygun günlerde (temiz & olgun) Brier / MCB 2021-25 (816 gün): RV 0,103725 / 0,005596; VIX 0,109902 / 0,003209; vade 0,110409, kredi 0,110019, genişlik 0,110703 → hiçbiri VIX Brier'ını geçmiyor. 2023-25 (536): RV 0,093155, VIX 0,094264.
+- Okuma: #79'daki 2021-25 üstünlüğü 2022'nin ayı piyasasından geliyor; 2022 dışında kural al-tutun gerisinde (2021'de −%4,3). Kural önerisi değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 79 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bu (72 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 79 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 80 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bv (73 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 80 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 79 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 80 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
