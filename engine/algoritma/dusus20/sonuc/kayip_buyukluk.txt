@@ -1,0 +1,42 @@
+2019-2022: uygun gün 564, kayıp günü 92; beklenen kayıp MSE (yüzde puan²) / ortalama sapma: sabit 20.066074/-0.267384, bk_vix 20.376258/-0.365862, bk_rv 20.181384/-0.399136, bk_term 20.188418/-0.596725, bk_credit 20.334762/-0.386483, bk_breadth 20.415225/-0.432605
+   aday günü değişen (temiz günlerde) 34
+   rv 2020-02-25 → 2020-03-24: sonda etki +110.80 $
+   rv 2020-05-07 → 2020-07-06: sonda etki -53.15 $
+   rv 2021-03-11 → 2021-04-09: sonda etki -26.70 $
+   rv 2021-12-16 → 2022-01-14: sonda etki -3.55 $
+   rv 2022-04-12 → 2022-05-11: sonda etki +47.52 $
+   rv 2022-08-08 → 2022-09-06: sonda etki +22.02 $
+   rv 2022-11-15 → 2022-12-14: sonda etki -4.88 $
+   rv 2022-12-16 → 2022-12-30: sonda etki -0.48 $
+   büyüklük 2020-02-25 → 2020-03-24: sonda etki +105.67 $
+   büyüklük 2020-05-07 → 2020-06-05: sonda etki -51.94 $
+   büyüklük 2020-06-08 → 2020-07-07: sonda etki +6.69 $
+   büyüklük 2022-11-15 → 2022-12-14: sonda etki -4.80 $
+   al-tut    son 774.945, DD -33.7173, Sharpe0 0.60505
+   rv        son 861.895, DD -20.8906, Sharpe0 0.85068
+   büyüklük  son 830.490, DD -24.4964, Sharpe0 0.77456
+   büyüklük − rv: 0/20
+   büyüklük − al-tut: 20/20
+   birincil (vade MSE < sabit ve VIX): False; ekonomik birlikte 0/20
+2023-2025: uygun gün 536, kayıp günü 55; beklenen kayıp MSE (yüzde puan²) / ortalama sapma: sabit 4.580859/+0.529907, bk_vix 4.435488/+0.367101, bk_rv 4.449875/+0.366599, bk_term 4.414395/+0.376031, bk_credit 4.414506/+0.374807, bk_breadth 4.460302/+0.373541
+   aday günü değişen (temiz günlerde) 11
+   rv 2023-02-14 → 2023-03-15: sonda etki +21.06 $
+   rv 2025-01-21 → 2025-02-19: sonda etki -11.89 $
+   büyüklük 2023-02-22 → 2023-03-22: sonda etki -0.53 $
+   büyüklük 2024-08-02 → 2024-08-30: sonda etki -29.14 $
+   büyüklük 2024-12-19 → 2025-01-22: sonda etki -20.67 $
+   al-tut    son 886.675, DD -18.7552, Sharpe0 1.34285
+   rv        son 895.400, DD -18.8517, Sharpe0 1.38524
+   büyüklük  son 837.075, DD -19.7163, Sharpe0 1.25396
+   büyüklük − rv: 0/20
+   büyüklük − al-tut: 0/20
+   birincil (vade MSE < sabit ve VIX): True; ekonomik birlikte 0/20
+2026-2026: uygun gün 186, kayıp günü 32; beklenen kayıp MSE (yüzde puan²) / ortalama sapma: sabit 7.877788/+0.011985, bk_vix 7.739358/-0.107612, bk_rv 7.951224/-0.140047, bk_term 7.463623/-0.185913, bk_credit 7.677525/-0.099482, bk_breadth 7.761729/-0.102913
+   aday günü değişen (temiz günlerde) 5
+   rv 2026-06-30 → 2026-07-29: sonda etki +2.69 $
+   al-tut    son 509.600, DD -11.4595, Sharpe0 0.21108
+   rv        son 512.265, DD -11.4595, Sharpe0 0.24823
+   büyüklük  son 509.600, DD -11.4595, Sharpe0 0.21108
+   büyüklük − rv: 0/20
+   büyüklük − al-tut: 0/20
+   birincil (vade MSE < sabit ve VIX): True; ekonomik birlikte 0/20
