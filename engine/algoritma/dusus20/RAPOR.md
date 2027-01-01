@@ -986,11 +986,19 @@ Brüt zamanlama katkısı (yıllık) bütün modellerde pozitif: RV +0,029, VIX 
 
 Sonuç: RV'nin pasif eşine üstünlüğü büyük ölçüde 2020 ve 2022'den geliyor. Bu iki yıl dışında, aynı ortalama payı sabit tutmak RV'yi yakalıyor. Kural bağlanmaz.
 
+### #74 (risk21bp): 2026 dokunulmamış yıl, statik eşe karşı
+Soru: 2016-25'te seçilen kural (temiz günde p ≥ 0,20 → 20 seans yarım pay) hiç kullanılmamış 2026'da (2 Oca – 11 Ara, 238 seans) işe yarıyor mu? Modeller yalnız etiketi 2026'dan önce biten 4420 günle eğitildi; parametre ayarı yok. Karşılaştırma: #73'teki RV gerçekleşen ortalama payı (2019-25, 20 başlangıç medyanı 0,9369301) ilk gün sabitlenen al-tut; 500 $, 1,50 $ + %0,1, Decimal defter. Puan yalnız olgun etiketlerle (217 gün, 37 pozitif, son 11 Kas).
+Bağımsız tekrar: `denetim/yil2026_kontrol.py` (özellikler etiketi olmayan günler için aynı tanımla yeniden kuruldu, 2008-26 ortak günlerde eski özelliklerle birebir) → `sonuc/yil2026.txt`. Üçüncü tarafın betiği de olduğu gibi çalıştırıldı; tüm sayılar aynı.
+- Tahmin (olgun 217 gün, Brier / MCB / ECE10): VIX 0,13545 / 0,01183 / 0,0215; RV 0,14350 / 0,01588 / 0,0429; vade 0,13182 / 0,01453 / 0,0359; kredi 0,13488 / 0,01422 / 0,0185; genişlik 0,13631 / 0,01072 / 0,0200. Vade Brier'de en iyi ama kalibrasyonu VIX'ten kötü; RV en kötü Brier.
+- Hesap (20 başlangıç medyanı; son $, en derin düşüş, Sharpe0): RV 512,265 / −%11,46 / 0,248; statik eş 508,805 / −%10,82 / 0,203; al-tut 509,60 / −%11,46 / 0,211; VIX, kredi, genişlik 508,84 / −%11,46 / 0,205 (aynı emirler); vade 503,715 / −%11,12 / 0,128 (10 emir, 18,13 $ ücret).
+- RV − statik: son değer ve Sharpe0 20/20 iyi, düşüş 0/20 (RV hiçbir başlangıçta daha sığ değil) → birlikte 0/20, ölçüt (≥15/20) GEÇMEDİ. RV − al-tut: düşüş 5/20.
+- Okuma: 2026'da kuralın tek işi yıl içi düşüşte payı yarıya indirmek; en derin düşüş tam paylı dönemde geldi, RV onu al-tut kadar yaşadı. Statik eşin daha sığ düşüşü yalnız %6 nakitten. Fark küçük (son değerde +3,46 $, %0,7), tek yıl, 37 pozitif etiket: ne iyi ne kötü kanıt. Kural önerilmiyor; durum değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 73 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bo (66 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 73 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 74 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bp (67 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 74 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 73 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı.
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 74 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. İlk dokunulmamış yıl 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

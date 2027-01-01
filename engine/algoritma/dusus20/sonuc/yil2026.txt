@@ -1,0 +1,17 @@
+2026: 2026-01-02 – 2026-12-11, gün 238, olgun 217 (son 2026-11-11), pozitif 37, temiz 186; eğitim n 4420 (son etiket bitişi 2025-12-31); statik hedef pay (gerçekleşen) 0.9369301, plan ağırlığı ortalaması 0.9370889
+BS / MCB / ECE10 / ortalama p (olgun günler)
+   vix      0.1354468 / 0.0118289 / 0.0214667 / 0.1546633
+   rv       0.1435013 / 0.0158836 / 0.0428772 / 0.1420744
+   term     0.1318173 / 0.0145342 / 0.0359260 / 0.1521023
+   credit   0.1348751 / 0.0142171 / 0.0185271 / 0.1547690
+   breadth  0.1363063 / 0.0107158 / 0.0199941 / 0.1563496
+vix      medyan son 508.840 $, DD -11.460%, Sharpe0 0.205, yıllık 1.960%, emir 6, ücret 11.04 $; zarar eden başlangıç 0
+rv       medyan son 512.265 $, DD -11.460%, Sharpe0 0.248, yıllık 2.717%, emir 4, ücret 7.55 $; zarar eden başlangıç 0
+term     medyan son 503.715 $, DD -11.119%, Sharpe0 0.128, yıllık 0.831%, emir 10, ücret 18.13 $; zarar eden başlangıç 0
+credit   medyan son 508.840 $, DD -11.460%, Sharpe0 0.205, yıllık 1.960%, emir 6, ücret 11.04 $; zarar eden başlangıç 0
+breadth  medyan son 508.840 $, DD -11.460%, Sharpe0 0.205, yıllık 1.960%, emir 6, ücret 11.04 $; zarar eden başlangıç 0
+al-tut   medyan son 509.600 $, DD -11.460%, Sharpe0 0.211, yıllık 2.127%, emir 2, ücret 4.01 $; zarar eden başlangıç 0
+statik   medyan son 508.805 $, DD -10.818%, Sharpe0 0.203, yıllık 1.951%, emir 2, ücret 3.95 $; zarar eden başlangıç 0
+RV − statik: kazanılan başlangıç son 20, DD 0, Sharpe0 20, DD ve Sharpe birlikte 0/20
+RV − al-tut: kazanılan başlangıç son 20, DD 5, Sharpe0 20, DD ve Sharpe birlikte 5/20
+ölçüt (≥15/20 birlikte): False
