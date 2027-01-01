@@ -41,7 +41,7 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 | 2014-26 | 22 | %28,4 / %6,9 | +16,4 | %15,8 / %16,5 / %19,2 | +%5,5 / +%3,9 | −0,0 |
 - **'Hedefini tutturuyor' GEÇTİ** (43 yarıyılın 42'sinde evrenden sık, Holm p 0,0002, iki alt evrende de). **'Oynaklığın ötesinde bilgi' GEÇTİ** (uyarıların yaklaşık %44'ü eş bulamadığı için dışarıda; en oynak uçta sınanamadı). **'Basit listelerden iyi' GEÇTİ** (üçünden de; en yakın rakip en oynak liste, fark +6,5, 2001-13'te +3,7).
 - **'Düşüş haber veriyor' GEÇMEDİ:** 60 günlük getiri evrenden düşük değil, ortalaması yüksek (+5,1 puan; büyük payı 2001-13). Oynaklığı eşit hisselere göre fark yok. Artıda kalma %59 / evren %62; 60 günde yoldaki en kötü nokta ortalama −%16 / evren −%9 (en oynak listede de −%16).
-- Okuma: uyarıların yaklaşık %30'unda tepe gerçekten geliyor (ortanca 9 işlem günü sonra), %70'inde 20 günde gelmiyor ve hisse çoğu kez yükselmeyi sürdürüyor. İkisi birbirini götürüyor → 'sat' gerekçesi değil.
+- Okuma: uyarıların yaklaşık %30'unda tepe gerçekten geliyor (ortanca 9 işlem günü sonra), %70'inde 20 günde gelmiyor. Bütün uyarılar birlikte alınınca getiri düşük çıkmadığı için 'sat' gerekçesi değil.
 - Kümenin ilk günündeki uyarı daha zayıf: %20 (evren %10), basit listelerden iyi değil, en oynak listeden kötü (20 yarıyıl; ölçüt değil). Fonlarda yalnız 4 yarıyıl var, hüküm verilemez.
 - engine.py notundaki 'tepe20 %28 (baz %7)' hisse-gün sayımında doğrulandı: %28,3 / %6,7.
 - Yanlılık: evren bugün yaşayan şirketler; tepeden sonra batanlar yok → getiri olduğundan yüksek görünür; 'düşüş haber vermiyor' sonucu bu yüzden kesin red değil.
