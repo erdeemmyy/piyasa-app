@@ -99,7 +99,7 @@ def run(d,other):
             if k=='current':
                 ref=arr
             if k=='term':
-                better=arr[:,[0,2,3]]>ref[:,[0,2,3]]
+                better=arr[:,[0,2,3]]>ref[:,[0,2,3]]+1e-9
                 print('term wins',*better.sum(0),'joint',better.all(1).sum())
 
 if __name__=='__main__':
@@ -178,6 +178,6 @@ if __name__=='__main__':
 # vix 509.6 2.1274 -11.4595 0.2111 0.0 1.92 2.0 4.01 -24.5255 50.6608 negative starts 0
 # rv 509.6 2.1274 -11.4595 0.2111 0.0 1.92 2.0 4.01 -24.5255 50.6608 negative starts 0
 # term 509.6 2.1274 -11.4595 0.2111 0.0 1.92 2.0 4.01 -24.5255 50.6608 negative starts 0
-# term wins 0 8 0 joint 0
+# term wins 0 0 0 joint 0
 # credit 509.6 2.1274 -11.4595 0.2111 0.0 1.92 2.0 4.01 -24.5255 50.6608 negative starts 0
 # breadth 509.6 2.1274 -11.4595 0.2111 0.0 1.92 2.0 4.01 -24.5255 50.6608 negative starts 0
