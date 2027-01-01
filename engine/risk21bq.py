@@ -77,7 +77,7 @@ def compare(z,keys,other):
             b=z.iloc[j:]
             i=b.index.get_loc('2026-11-05')
             assert b.prv.iloc[i]>=.20 and not b.clear.iloc[i]
-            flag=(b.prv.ge(.2)&b.clear).values
+            flag=(b.prv.ge(.2)&b.clear).to_numpy(copy=True)
             flag[i]=True
             state,starts=schedule(flag,True)
             assert i in starts and not state[i-1]
