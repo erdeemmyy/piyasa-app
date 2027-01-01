@@ -7,7 +7,7 @@ Denetim #28'in iki turu (yorum 8284205649 ve 8285402170) düzeltildi, sonuçlar 
 **Endüstri kümesi 2 aylık kuralı iyileştirmiyor. Eklenmesini önermiyorum.**
 - 6 adayın hiçbiri U0'da (bizim havuz) ya da U2'de (o günkü S&P) üç başlangıç gününün üçünde temel ölçütü geçmedi.
 - En iyi t 1,8 (U2 K2, tek gün). Ölçüt ≥ 1,64'ü üç günde de istiyor.
-- 41/56 bilgisini tekrarlamıyor; ilişki zayıf (|phi| ≤ 0,15: R41 ile 0,03-0,09, R56 ile −0,08..−0,15). Ama ölçütleri karşılayan tutarlı ek fayda da gösterilemedi.
+- 41/56 bilgisini tekrarlamıyor; ilişki zayıf. K1 bayrağının R41/R56 ile |phi| ≤ 0,15 (R41 ile 0,028-0,055, R56 ile −0,076..−0,148). Tüm aday çiftlerinde en uç değerler: K2~R56 −0,204 (U0 gün 0), O1~R41 0,196 (U2 gün 2). Ama ölçütleri karşılayan tutarlı ek fayda da gösterilemedi.
 - Bizim 2 aylık kurulumlar zaten kırılım. Bu kurulumların %75'inde (U0) ve %54'ünde (U2) aynı endüstriden en az 2 hisse de aynı günlerde 20 g zirvesi yapmış. Yani "kümeli kırılım" istisna değil, olağan durum.
 
 ## Mevcut 2 aylık kuralla yan yana (ANA 2010-2026; yıllık getiri % / en büyük düşüş %, üç başlangıç günü)
