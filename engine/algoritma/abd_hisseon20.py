@@ -30,6 +30,7 @@ import abd_hissedip60 as H6, abd_hissetepe60 as H7
 HD, PY, SON, T, DONEM, MIN = H6.HD, H6.PY, H6.SON, H6.T, H6.DONEM, H6.MIN
 KAPSAM_YAZ = {"ana", "ilk gün", "fonlar"}
 OLCU = ["isabet", "getiri", "arti", "asagi", "vol60"]
+YON = "dip"   # abd_hissetepeon20.py bunu "tepe" yapar (süreçler fork ile devralır)
 
 
 def _satir(a):
@@ -37,7 +38,7 @@ def _satir(a):
     E, _ = onceden_etiket(c, 0.20, 20); k = E.bilinme20.values; bil = np.array([c.index[int(i)].value if i == i else np.iinfo(np.int64).max for i in k])
     r = c.pct_change(); f = dongu(c, 0.20, "hd_"); f["hb_r500"] = c.pct_change(500); f["hb_oynaklik_yuzdelik"] = r.rolling(20).std().rolling(500).rank(pct=True)
     f["hb_zirvede_gun60"] = (c >= c.rolling(252).max() * 0.99).rolling(60).sum(); y = H7.yol_olcu(c.values)
-    q = pd.DataFrame(dict(tarih=c.index, evren=ev, ticker=t, isabet=E.dip20.values, kalan=E.dip_kalan.values, bil_on=bil, getiri=y[:, 1], asagi=y[:, 3], vol60=(100 * np.log(c).diff().rolling(60).std()).values, sira=np.arange(len(c))))
+    q = pd.DataFrame(dict(tarih=c.index, evren=ev, ticker=t, isabet=E[f"{YON}20"].values, kalan=E[f"{YON}_kalan"].values, bil_on=bil, getiri=y[:, 1], asagi=y[:, 3], vol60=(100 * np.log(c).diff().rolling(60).std()).values, sira=np.arange(len(c))))
     return q, f.astype("float32"), list(f.columns)
 
 
@@ -55,7 +56,7 @@ def etiket_hazirla():
     M = np.load(f"{HD}/m.npy"); mi = np.load(f"{HD}/mi.npy"); assert len(M) == len(c) and (c.index[mi] == Q.tarih).all(), "piyasa satırı hizasız"
     B = pd.concat([dongu(c, 0.10), balon(c)], axis=1); b = B.to_numpy("float64"); b = np.where(np.isfinite(b), b, np.nan).clip(-1e6, 1e6).astype("float32")
     import joblib; ad = json.load(open(f"{HD}/ad.json")); nx = ad[:np.load(f"{HD}/x.npy", mmap_mode="r").shape[1]]; AD = nx + R[0][2] + ad[len(nx):] + list(B.columns)
-    _, Fk = joblib.load(os.path.join(PY, "dip_tepe", "model", "on_hisse_dip20.joblib")); print("özellik", len(AD), "| canlı modelde olup burada olmayan:", [z for z in Fk if z not in AD], "| fazlası:", [z for z in AD if z not in Fk])
+    _, Fk = joblib.load(os.path.join(PY, "dip_tepe", "model", f"on_hisse_{YON}20.joblib")); print("özellik", len(AD), "| canlı modelde olup burada olmayan:", [z for z in Fk if z not in AD], "| fazlası:", [z for z in AD if z not in Fk])
     np.save(f"{HD}/on_x.npy", np.hstack([np.load(f"{HD}/x.npy"), X2])); np.save(f"{HD}/on_m.npy", np.hstack([M, b])); json.dump(AD, open(f"{HD}/on_ad.json", "w"))
     Q["dd60"] = np.load(f"{HD}/x.npy", mmap_mode="r")[:, ad.index("dd60")]; Q.drop(columns=["g60", "ix"]).to_pickle(f"{HD}/on.pkl")
 
@@ -86,11 +87,11 @@ def yukle():
 def canli_esitlik(n=6):
     """Canlı kodun son satır skoru ile canlı modelin bu paneldeki son satır skoru (özellikler aynı mı)."""
     H6.yol(); import joblib; from onceden_tahmin import Onceden
-    o = Onceden(); m, Fk = o.o["hisse_dip20"]; AD = json.load(open(f"{HD}/on_ad.json")); Q = pd.read_pickle(f"{HD}/on.pkl"); X = np.load(f"{HD}/on_x.npy", mmap_mode="r"); M = np.load(f"{HD}/on_m.npy"); mi = np.load(f"{HD}/mi.npy"); pan = pd.read_pickle("data/hisse_ohlcv_1990.pkl")
+    o = Onceden(); m, Fk = o.o[f"hisse_{YON}20"]; AD = json.load(open(f"{HD}/on_ad.json")); Q = pd.read_pickle(f"{HD}/on.pkl"); X = np.load(f"{HD}/on_x.npy", mmap_mode="r"); M = np.load(f"{HD}/on_m.npy"); mi = np.load(f"{HD}/mi.npy"); pan = pd.read_pickle("data/hisse_ohlcv_1990.pkl")
     for t in ["AAPL", "XOM", "NVDA", "KO", "BA", "JPM"][:n]:
         i = np.flatnonzero((Q.ticker == t) & (Q.evren == 1))[-1:]
         if len(i) == 0: continue
-        z = pd.DataFrame(np.hstack([X[i], M[mi[i]]]).astype(float), columns=AD)[Fk]; r = o.onceden_hisse(t, pan[t][pan[t].index <= Q.tarih[i[0]]]); print(f"   {t} {Q.tarih[i[0]].date()} panel {m.predict_proba(z)[0, 1]:.4f} | canlı kod {r['veri_tarihi']} {r['dip20']['skor']:.4f}")
+        z = pd.DataFrame(np.hstack([X[i], M[mi[i]]]).astype(float), columns=AD)[Fk]; r = o.onceden_hisse(t, pan[t][pan[t].index <= Q.tarih[i[0]]]); print(f"   {t} {Q.tarih[i[0]].date()} panel {m.predict_proba(z)[0, 1]:.4f} | canlı kod {r['veri_tarihi']} {r[f'{YON}20']['skor']:.4f}")
 
 
 def olc(ad, D, s, sat, TB, olcu=OLCU):
