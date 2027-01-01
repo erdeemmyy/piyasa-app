@@ -1053,11 +1053,20 @@ Bağımsız tekrar: `denetim/sektor_trend_kontrol.py` (kendi standart + lojistik
 - Birincil ölçüt iki kesitte de GEÇMEDİ; ekonomik ortak 0/20 (her iki kesit). 2026 (tanı): aday RV ile aynı bloğu açıyor (512,265).
 - Okuma: 12 aylık sektör yönü yanlış alarmı azaltıyor ama 2020 gibi hızlı çöküşlerde korumayı siliyor. Kural değişmedi.
 
+### #82 (risk21bx): olasılık × kayıp büyüklüğü
+Soru: RV olasılığı sabit tutulup kaybın büyüklüğü (t+1 kapanışına göre 20 seanstaki en kötü kapanış kaybı, %5 altıysa 0) VIX ve vadeyle kestirilirse beklenen kayıp daha iyi ölçülür ve koruma daha iyi zamanlanır mı? Büyüklük yıllık, yalnız geçmiş kayıp günlerinde en küçük kareler, [%5, %100]'e kırpılır. Birincil (üçüncü taraf): vade beklenen kayıp MSE'si sabit ortalamadan ve VIX'ten düşük, 2019-22 ve 2023-25. Ekonomik: temiz günde beklenen kayıp ≥ 0,20 × eğitim ortalaması → 20 seans yarım; RV'ye ve al-tuta ≥ 15/20.
+Bağımsız tekrar: `denetim/kayip_buyukluk_kontrol.py` (kendi en küçük kareler çözümü) → `sonuc/kayip_buyukluk.txt`. Üçüncü tarafın betiği olduğu gibi çalıştı; tüm sayılar aynı.
+- Beklenen kayıp MSE (yüzde puan²): 2019-22 sabit 20,066 → vade 20,188 (kötü; VIX 20,376); 2023-25 sabit 4,581 → vade 4,414 (iyi; VIX 4,435). İki kesitte birden değil → birincil GEÇMEDİ.
+- Aday günleri RV kuralından temiz günlerde 34 (2019-22) ve 11 (2023-25) gün farklı.
+- 500 $ medyan son (DD): 2019-22 RV 861,895 (−%20,89), aday 830,49 (−%24,50), al-tut 774,945; 2023-25 RV 895,40, aday 837,075 (−%19,72), al-tut 886,675. 2023-25 ilk başlangıçta adayın 3 bloğunun her biri tek başına eksi (−0,53; −29,14; −20,67 $). Ekonomik ortak 0/20 iki kesitte de.
+- 2026 (tanı): vade MSE 7,464, sabit 7,878; aday hiç blok açmıyor (509,60 = al-tut).
+- Okuma: büyüklük kestirimi sabit ortalamayı tutarlı biçimde geçmiyor; tetik olarak kullanılınca RV kuralından kötü. Kural değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 81 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bw (74 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 81 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 82 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21bx (75 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 82 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 81 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 82 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

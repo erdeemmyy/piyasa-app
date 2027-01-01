@@ -18,7 +18,7 @@ for i in range(N - 21):
     v = 1 - c[i + 2:i + 22].min() / c[i + 1]; kay.iloc[i] = v if v >= 0.05 else 0.0
 assert ((kay.reindex(X.index) > 0) == (X.y == 1)).all()
 T = pd.concat([pd.DataFrame({"fiyat": spy.loc[H.index], "temiz": Th, "prv": Pt[("L", "rv")].loc[H.index]}, index=H.index), Z[["fiyat", "temiz", "prv"]]])
-T["kay"] = T.kay.where(X.y.reindex(T.index).notna())
+T["kay"] = kay.reindex(T.index).where(X.y.reindex(T.index).notna())   # olgun etiketi olmayan günler puansız
 for yil in range(2019, 2027):
     ix = T.index[T.index.year == yil]; tr = X.index[(X.bit < ix[0]).to_numpy()]; assert X.bit.loc[tr].max() < ix[0]
     poz = tr[(kay.loc[tr] > 0).to_numpy()]; ort = kay.loc[poz].mean(); p = T.loc[ix, "prv"].to_numpy()
