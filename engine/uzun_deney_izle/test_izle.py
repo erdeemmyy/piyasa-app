@@ -67,6 +67,24 @@ class Giris(unittest.TestCase):
         self.assertEqual(izle.izle_giris_veri(dict(close='2027-06-14', built='2027-06-15T19:59Z'), gun), '2027-06-15')
         self.assertEqual(izle.izle_giris_veri(dict(close='2027-06-14', built='2027-06-15T20:00Z'), gun), '2027-06-16')
 
+    def test_erken_kapanis_2029(self):
+        for onceki, gun, sonraki in (('2029-07-02', '2029-07-03', '2029-07-05'), ('2029-11-21', '2029-11-23', '2029-11-26'),
+                                     ('2029-12-21', '2029-12-24', '2029-12-26')):
+            gl = [onceki, gun, sonraki]
+            self.assertTrue(gun in izle.ERKEN_KAPANIS)
+            for saat, bek in (('17:59', gun), ('18:00', sonraki), ('18:30', sonraki)):   # 13:00 ET = 18:00 UTC (kış)
+                if gun == '2029-07-03':
+                    saat, bek = {'17:59': ('16:59', gun), '18:00': ('17:00', sonraki), '18:30': ('17:30', sonraki)}[saat]  # yaz: 17:00 UTC
+                self.assertEqual(izle.izle_giris_veri(dict(close=onceki, built=f'{gun}T{saat}Z'), gl), bek, (gun, saat))
+
+    def test_tablo_disi_yil_ihtiyatli(self):
+        self.assertTrue(izle.tablo_disi('2030-03-05'))
+        self.assertFalse(izle.tablo_disi('2029-03-05'))
+        gl = ['2030-03-04', '2030-03-05', '2030-03-06']
+        # tablo dışı yılda sınır 13:00 ET (18:00 UTC kış): 18:30Z'de alınan görüntü o gün giremez
+        self.assertEqual(izle.izle_giris_veri(dict(close='2030-03-04', built='2030-03-05T18:30Z'), gl), '2030-03-06')
+        self.assertEqual(izle.izle_giris_veri(dict(close='2030-03-04', built='2030-03-05T17:00Z'), gl), '2030-03-05')
+
 
 if __name__ == '__main__':
     unittest.main()

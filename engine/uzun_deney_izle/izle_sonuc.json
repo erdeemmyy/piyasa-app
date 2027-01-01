@@ -1,5 +1,5 @@
 {
- "olusturma": "2027-01-01T10:49Z",
+ "olusturma": "2027-01-01T12:49Z",
  "baslangic_goruntu": "2026-12-18",
  "kullanilan_protokol": "veri",
  "giris": {
@@ -277,5 +277,6 @@
   "gozlem/ana_liste/kural": [],
   "gozlem/SPY/donuk": [],
   "gozlem/SPY/kural": []
- }
+ },
+ "erken_kapanis_tablo_disi": []
 }

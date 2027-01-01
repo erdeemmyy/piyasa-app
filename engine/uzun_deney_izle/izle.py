@@ -175,16 +175,22 @@ def aylik(seri):
 
 
 NY = ZoneInfo('America/New_York')
-# NYSE erken kapanış (13:00 ET) günleri, 2025-2028. NYSE'nin yayımlanan takvim kuralından (Şükran Günü ertesi Cuma,
+# NYSE erken kapanış (13:00 ET) günleri, 2025-2029 (NYSE'nin yayımladığı listeyle denetlendi, ChatGPT #16 8280839796). NYSE'nin yayımlanan takvim kuralından (Şükran Günü ertesi Cuma,
 # hafta içine gelen 24 Aralık, hafta içine gelen 3 Temmuz); yeni yıl takvimi yayımlandıkça eklenmeli.
 ERKEN_KAPANIS = {'2025-07-03', '2025-11-28', '2025-12-24', '2026-11-27', '2026-12-24',
-                 '2027-11-26', '2028-07-03', '2028-11-24'}
+                 '2027-11-26', '2028-07-03', '2028-11-24', '2029-07-03', '2029-11-23', '2029-12-24'}
+ERKEN_KAPANIS_YILLAR = {int(d[:4]) for d in ERKEN_KAPANIS}   # tablonun kapsadığı yıllar
+
+
+def tablo_disi(gun):
+    """Erken kapanış tablosunun kapsamadığı yıl: kapanış ihtiyaten 13:00 ET sayılır (yalnız gecikme, sızıntı yok)."""
+    return int(gun[:4]) not in ERKEN_KAPANIS_YILLAR
 
 
 def kapanis_zamani(gun):
     """Seansın kapanış anı (UTC): 16:00 ET, erken kapanışta 13:00 ET; yaz/kış saati zoneinfo ile."""
     d = date.fromisoformat(gun)
-    saat = 13 if gun in ERKEN_KAPANIS else 16
+    saat = 13 if gun in ERKEN_KAPANIS or tablo_disi(gun) else 16
     return datetime(d.year, d.month, d.day, saat, 0, tzinfo=NY).astimezone(timezone.utc)
 
 
@@ -279,6 +285,11 @@ def main():
     for ad in AD:
         a = sonuc[f'veri/{ad}/donuk']['aylik']
         sat.append(f'| {AD[ad]} | ' + ' | '.join(str(a.get(m, '')) for m in aylar) + ' |')
+    disi = sorted({str(d[:4]) for d in gunler if tablo_disi(d)})
+    if disi:
+        sat += ['', f"UYARI: erken kapanış tablosu {', '.join(disi)} yılını kapsamıyor; bu yıllarda giriş sınırı ihtiyaten 13:00 ET alındı. ERKEN_KAPANIS'a NYSE takvimi eklenmeli."]
+    cikti['erken_kapanis_tablo_disi'] = disi
+    (HERE / 'izle_sonuc.json').write_text(json.dumps(cikti, ensure_ascii=False, indent=1), encoding='utf8')
     kes = {k: v for k, v in kesikler.items() if v}
     sat += ['', 'Verisi kesilen (son fiyatında tutuldu): ' + ('; '.join(f'{k}: {", ".join(v)}' for k, v in kes.items()) or 'yok'),
             '', 'Not: tek dönem, az sayıda ay; birkaç ayda fark istatistik olarak anlamlı sayılmaz.']
