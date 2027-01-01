@@ -3,7 +3,7 @@
 Kural: kanıtlanmamış kural motora girmez. erdem: "daha iyi sonuç verenle devam et", "iyi çalışmalar direk entegre edilsin" (açıkça iyi → bağla, sınırda → sor).
 Ayrıntılar ve eski sınamalar: `arsiv/algoritma.md`. Sonuç tabloları: `engine/algoritma/sonuclar/`.
 
-## Durum (1 Oca 2027)
+## Durum (2 Oca 2027)
 - **27 Ara dinamik VIX (erdem onayı "Yayınla … dinamik vix i"):** `engine/dinamik_vix.py` (log VIX lojistik, yıllık yeniden kurma, 252 seans %80 sıra bayrağı; araştırmayla fark 0, `denetim/test_dinamik_vix.py`). yon.py `out['dvix']` → summary.yon.dvix. app.js yonHTML 'Göstergeler ve Fed takvimi' kartına özet + 'Dinamik VIX · yalnız bilgi' bölümü (Tasarım/Direktör dosyası, Koordinatör'e not). AL-SAT'a ve pozisyon ağırlığına BAĞLI DEĞİL; sınama: 2016-25 al-tut'un gerisinde (1577 vs 2101 $).
 - **ABD piyasa kuralı = büyüme-trend v1 (etkin)**: çık = S&P SMA200 altı **ve** işsizlik 12 aylık ortalamasının üstünde (`engine/buyume_trend.py`, `SURUM = 1`).
   **v2 (Sahm tipi: işsizlik 12 ay dibinden ≥0,5 puan yukarıda) kodda var ama KAPALI**: erdem 15 Ara "1990'a kadar sınansın, sonra" dedi; onaysız `SURUM = 2` yapılmaz.
@@ -31,23 +31,21 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - Doğrulama betiği `engine/algoritma/denetim10.py`, sonuç `sonuclar/denetim10.txt`. Kural değişmedi.
 - BIST oos_*.csv zaten ısınma sonrası; ikinci 500 gün ısınma 126/192 veriyor, doğrusu 105/305. Eski bist_kod+anahtar bulgusu (%3,3) geçersiz.
 
-## Gece 1 Oca 2027: hisselerdeki '20 gün içinde dip uyarısı' dibi GERÇEKTEN haber veriyor, ama en çok düşen hisseleri almaktan iyi getiri vermiyor (`abd_hisseon20.py`, `sonuclar/abd_hisseon20_*`)
-- İzleme (31 Ara verisi; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,81 / al-tut 0,96 (fark 0,15, eşik 0,20). BIST KÖTÜLEŞME sürüyor (−0,86 / −0,05; motorda bağlı değil, nedeni 24 Ara'da incelendi; skor tazelendi).
-- Ölçütler sonuçtan önce yazıldı (2884801). 365 hisse, canlı on_hisse_dip20 her yıl yalnız geçmişle yeniden eğitildi (skor dağılımı canlıyla 0,9996 korelasyonlu; özellikler canlı kodla 6 hissede aynı skoru verdi; veri 11 Ara'ya kadar).
-  Etiketin %20 zigzag eşiği depoda yazılı değil, varsayım. Birim = takvim yarıyılı, eşit ağırlık. Ön kayıttan sonra yalnız eğitim döngüsünün bellek kullanımı ve denetim tarihi hizası değişti.
-| Dönem | yarıyıl | 20 günde dip: uyarı / aynı gün evren | oynaklık eşine fark | en çok düşenler | 60g getiri − evren | 60g getiri − en çok düşenler |
+## Gece 2 Oca 2027: hisselerdeki '20 gün içinde tepe uyarısı' tepeyi şanstan ve basit listelerden iyi yakalıyor, ama uyarıdan sonra getiri DÜŞÜK değil (`abd_hissetepeon20.py`, `sonuclar/abd_hissetepeon20_*`)
+- İzleme (31 Ara verisi; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,81 / al-tut 0,96 (fark 0,15, eşik 0,20). BIST KÖTÜLEŞME sürüyor (−0,80 / −0,02; motorda bağlı değil, nedeni 24 Ara'da incelendi; skor tazelendi).
+- Ölçütler sonuçtan önce yazıldı (6cf74f6). Yöntem dip20 gecesiyle aynı, hedef tepe (20 gün içinde, sonrasında en az %20 düşülen tepe; %20 eşiği varsayım). 365 hisse, her yıl yalnız geçmişle yeniden eğitim; skor dağılımı canlıyla 0,9996 korelasyonlu, 6 hissede canlı kodla aynı skor; veri 11 Ara'ya kadar. Birim = takvim yarıyılı (≥30 uyarı), eşit ağırlık.
+| Dönem | yarıyıl | 20 günde tepe: uyarı / aynı gün evren | oynaklık eşine fark | zirveye en yakın / en çok yükselen / en oynak liste | 60g getiri: uyarı / evren | oynaklık eşine getiri farkı |
 |---|---|---|---|---|---|---|
-| 2001-26 | 50 | %40,9 / %12,1 | +25,5 | %37,2 | +4,1 (p 0,0003) | +0,3 [−0,5; +1,1] p 0,27 |
-| 2001-13 | 24 | %45,0 / %14,1 | +26,8 | %41,1 | +6,3 | +0,1 |
-| 2014-26 | 26 | %37,2 / %10,2 | +24,4 | %33,7 | +2,0 (p 0,05) | +0,5 (p 0,16) |
-- **'Hedefini tutturuyor' GEÇTİ:** 50 yarıyılın 50'sinde evrenden sık (Holm p 0,0002), iki alt evrende de. **'Oynaklığın ötesinde bilgi' GEÇTİ** (oynaklık tam eşit; uyarıların yaklaşık dörtte biri eş bulamadığı için dışarıda).
-- **'Getiri bilgisi var' GEÇMEDİ:** aynı gün evrene göre +4,1 puan, ama 60 günlük zirveden en çok düşen hisseleri almak aynısını veriyor. Oynaklık eşine göre de +1,0 (p 0,09). Artıda kalma %66 / evren %68.
-- Bilgi: modelin 'en çok düşen' listesiyle örtüşmesi %78; dip isabeti yalnız modelde %37,6, yalnız basit listede %27,3, ikisinde birden %45,5 (hisse-gün; ölçüt değil). Dip geldiğinde ortanca 7 işlem günü sonra; 60 günde yoldaki en kötü nokta girişe göre ortalama −%12 (evren −%8).
-  Fonlarda isabet evrene göre +11,7 puan (11 yarıyıl), oynaklık eşine göre kanıtlanmıyor (p 0,07).
-- Yanlılık: evren bugün yaşayan şirketler; dönemeyip batanlar yok → %41 olduğundan yüksek görünür.
-- Karar: motora bir şey bağlanmadı. 31 Ara bölümü arşive taşındı.
-- 1 Oca denetim düzeltmesi (üçüncü taraf bulgusu, yalnız raporlama): olc()'de 'en çok düşenler' kıyasının günlük sayısı verilen maskeden değil tüm uyarılardan sayılıyordu. Yalnız 'ilk gün' satırları etkilendi (ana/evren/fon satırlarında maske zaten tüm uyarılar). Aynı panelde ilk gün isabet − en çok düşenler +2,3 (p 0,07) → −8,6 puan (p 0,9998); ilk gün getiri − en çok düşenler −2,8 → −6,1. Yani kümenin ilk günündeki uyarı, aynı sayıda en çok düşen hisseden daha az dip yakalıyor. Birim testi eklendi. Yeniden eğitimle tablo ±0,6 puan oynadı (isabet %41,3 / evren %12,1), ölçüt sonuçları aynı.
-- 1 Oca 2. denetim düzeltmesi: 'en çok düşenler' kıyası artık yalnız sinyalin ölçüsü dolu olduğu günlerle eşleşiyor; günlük geçerli adetler ana çıktıda 'kapsam' satırlarında, 'basit eşit kapsam' duyarlılık satırı eklendi. Yalnız ilk gün isabet satırı değişti (−8,59 → −8,53); ana, evren ve fon satırları aynı. Birim testi eklendi.
+| 2001-26 | 43 | %29,9 / %7,5 | +13,9 | %16,6 / %18,2 / %23,4 | +%9,4 / +%4,3 | +1,1 [−1,0; +3,2] |
+| 2001-13 | 21 | %31,5 / %8,1 | +11,0 | %17,5 / %20,0 / %27,8 | +%13,5 / +%4,7 | +2,4 |
+| 2014-26 | 22 | %28,4 / %6,9 | +16,4 | %15,8 / %16,5 / %19,2 | +%5,5 / +%3,9 | −0,0 |
+- **'Hedefini tutturuyor' GEÇTİ** (43 yarıyılın 42'sinde evrenden sık, Holm p 0,0002, iki alt evrende de). **'Oynaklığın ötesinde bilgi' GEÇTİ** (uyarıların yaklaşık %44'ü eş bulamadığı için dışarıda; en oynak uçta sınanamadı). **'Basit listelerden iyi' GEÇTİ** (üçünden de; en yakın rakip en oynak liste, fark +6,5, 2001-13'te +3,7).
+- **'Düşüş haber veriyor' GEÇMEDİ:** 60 günlük getiri evrenden düşük değil, ortalaması yüksek (+5,1 puan; büyük payı 2001-13). Oynaklığı eşit hisselere göre fark yok. Artıda kalma %59 / evren %62; 60 günde yoldaki en kötü nokta ortalama −%16 / evren −%9 (en oynak listede de −%16).
+- Okuma: uyarıların yaklaşık %30'unda tepe gerçekten geliyor (ortanca 9 işlem günü sonra), %70'inde 20 günde gelmiyor ve hisse çoğu kez yükselmeyi sürdürüyor. İkisi birbirini götürüyor → 'sat' gerekçesi değil.
+- Kümenin ilk günündeki uyarı daha zayıf: %20 (evren %10), basit listelerden iyi değil, en oynak listeden kötü (20 yarıyıl; ölçüt değil). Fonlarda yalnız 4 yarıyıl var, hüküm verilemez.
+- engine.py notundaki 'tepe20 %28 (baz %7)' hisse-gün sayımında doğrulandı: %28,3 / %6,7.
+- Yanlılık: evren bugün yaşayan şirketler; tepeden sonra batanlar yok → getiri olduğundan yüksek görünür; 'düşüş haber vermiyor' sonucu bu yüzden kesin red değil.
+- Karar: motora bir şey bağlanmadı, ekran değişmedi. 1 Oca bölümü arşive taşındı.
 
 - 20 Ara öneri (`adim_oneri.py`, `sonuclar/adim_oneri.txt`): uyarı sürerken dönüşü kapatmak (D1/D2) karışık (1990-2026 %9,24 → %8,82/%9,06; son 3y iyi, 2014-26 kötü) → bağlanmadı. dip/dönüş kodu günlerin %87,5'inde; 'son 60 seansta w<1' koşuluyla %13,3. Karar erdem'de.
 - 20 Ara 2. tur (`denetim10b.py`): pencereler hizalı (önceki 60 seans) etiket %87,5 → %13,5; 'yeniden artırılıyor' yalnız w bugün arttıysa %2,05 → %0,73; birleşik %12,2. RSI adayı (ChatGPT tanımı) 1993-2000 ve 2001-13'te mevcuttan kötü, 1963+ GSPC'de de kötü → önerilmedi.
@@ -70,10 +68,12 @@ iyi olan aday yok (0/360, geriye bakarak bile).** Çıkış yapan her kural boğ
 - Hisse dip sinyali cümlesi: 30 Ara gecesi sınandı; %30 doğru, getiri farkı 'en çok düşeni al' kıyasını geçmiyor. Aynı geçmiş veriyle yeniden açılmaz.
 - Hisse tepe uyarısı cümlesi: 31 Ara gecesi sınandı; doğru (iki yönde büyük hareket), oynaklığın ötesinde bilgi 2014'ten beri yok. Aynı geçmiş veriyle yeniden açılmaz.
 - Hisse '20 gün içinde dip uyarısı': 1 Oca gecesi sınandı; hedefini tutturuyor (%41, evren %12), getiri bilgisi yok. Aynı geçmiş veriyle yeniden açılmaz.
-- SIRADAKİ: hisse '20 gün içinde tepe uyarısı' (tepe20; ekranda 'Tepe / büyük hareket' listesine karışıyor): aynı panelle, oynaklık eşi ve 'zirveye en yakın' basit kıyasıyla.
+- Hisse '20 gün içinde tepe uyarısı': 2 Oca gecesi sınandı; hedefini tutturuyor (%30, evren %7,5), düşüş haber vermiyor. Aynı geçmiş veriyle yeniden açılmaz.
+- SIRADAKİ: hisse kartındaki 'tepe uyarısında %20 azaltmak getiriyi artırmadı (yıllık 0,1–0,6 puan düşürdü), düşüşü yaklaşık 1 puan azalttı' cümlesi: aynı panelle, işlem maliyeti dahil, iki yarı ayrı.
 - BIST: bist_kod ileriye dönük kayıt, sektör/XU030.
 
 ## Diğer kollara notlar
+- Motor ABD / Tasarım (2 Oca, öneri; onaysız ekrana girmez): 'Tepe / büyük hareket uyarısı' listesi ve 'satış sinyali değil' cümlesi doğru, kalsın. Eklenebilecek cümle: '20 gün içinde tepe uyarısı 2001’den beri %30 doğru çıktı (aynı gün herhangi bir hisse %7,5). Uyarıdan sonraki 60 günün getirisi benzer oynaklıktaki hisselerden düşük değildi.' 'Sat' gerekçesi yapılmasın.
 - Motor ABD / Tasarım (1 Oca, öneri; onaysız ekrana girmez): '20 gün içinde dip uyarısı' hisse listesi doğru, kalsın. Ekranda hisseler için oran yazmıyor (yazan %38 S&P 500'ün). Eklenebilecek cümle: 'Hisselerde 20 gün içinde dip uyarısı 2001’den beri %41 doğru çıktı (aynı gün herhangi bir hisse %12). En çok düşen hisseleri almaktan daha iyi getiri vermedi.' 'Al' gerekçesi yapılmasın.
 - Motor ABD / Tasarım (31 Ara): hisse kartındaki 'tepe uyarısı satış sinyali değil, büyük hareket riskidir' cümlesi doğru, değişmesin. Uyarı 'sat' ya da 'düşecek' diye sunulmasın: hareket iki yönde de büyük, altıda biri gerçek tepe.
 - Motor ABD / Tasarım (30 Ara): hisse dip sinyali cümleleri doğru, değişmesin. Dip sinyali 'al' gerekçesi yapılmasın: getiri farkı en çok düşen hisseleri almaktan iyi değil, artıda kalma oranı ortalamanın altında, yoldaki düşüş daha derin.

@@ -501,3 +501,21 @@ Uyarı: evren bugünün listesi, hayatta kalma yanlılığı var (düşmüş ama
 - Sınır: evren bugün yaşayan şirketler; düşüp batanlar yok, getiri farkı yukarı şişer. Komşu yarıyılların 60 günlük pencereleri kısmen örtüşür (takvim yılı birimiyle işaret aynı, p 0,001). Fonlarda yalnız 17 yarıyıl var.
 - Karar: motora bir şey bağlanmadı, ekran değişmedi. 29 Ara bölümü arşive taşındı.
 - 30 Ara denetim düzeltmesi (#10): `--ek` basit kıyası artık sonucu eksik satırlar düşmeden kuruyor (eskisi ileriye bakıyordu; bu panelde seçimi değişen satır 0, çünkü eksikler son 61 günün tamamı). `mdd60` zirveden düşüş değil girişe göre en kötü getiriydi → `en_kotu60`; zirveden düşüş `zdd60` ayrıca (fark 2001-26 −5,2 puan). Panel yeniden indirildi (Yahoo düzeltmeleri, BK/MMC inmedi): rakamlar oynadı (getiri farkı +2,9 → +4,0, 2014-26 p 0,086 → 0,043; basit kıyas +4,1 → +5,0; sinyal − basit kıyas −1,20 → −0,94, p 0,90). Ölçüt sonuçları ve karar aynı; güncel çıktı `sonuclar/abd_hissedip60_ana.txt`, `_ek.txt`.
+
+## Gece 1 Oca 2027: hisselerdeki '20 gün içinde dip uyarısı' dibi GERÇEKTEN haber veriyor, ama en çok düşen hisseleri almaktan iyi getiri vermiyor (`abd_hisseon20.py`, `sonuclar/abd_hisseon20_*`)
+- İzleme (31 Ara verisi; FRED kapalı → önbellek): ABD'de kötüleşme yok, İÇERİDE KAL, 3y Sharpe 0,81 / al-tut 0,96 (fark 0,15, eşik 0,20). BIST KÖTÜLEŞME sürüyor (−0,86 / −0,05; motorda bağlı değil, nedeni 24 Ara'da incelendi; skor tazelendi).
+- Ölçütler sonuçtan önce yazıldı (2884801). 365 hisse, canlı on_hisse_dip20 her yıl yalnız geçmişle yeniden eğitildi (skor dağılımı canlıyla 0,9996 korelasyonlu; özellikler canlı kodla 6 hissede aynı skoru verdi; veri 11 Ara'ya kadar).
+  Etiketin %20 zigzag eşiği depoda yazılı değil, varsayım. Birim = takvim yarıyılı, eşit ağırlık. Ön kayıttan sonra yalnız eğitim döngüsünün bellek kullanımı ve denetim tarihi hizası değişti.
+| Dönem | yarıyıl | 20 günde dip: uyarı / aynı gün evren | oynaklık eşine fark | en çok düşenler | 60g getiri − evren | 60g getiri − en çok düşenler |
+|---|---|---|---|---|---|---|
+| 2001-26 | 50 | %40,9 / %12,1 | +25,5 | %37,2 | +4,1 (p 0,0003) | +0,3 [−0,5; +1,1] p 0,27 |
+| 2001-13 | 24 | %45,0 / %14,1 | +26,8 | %41,1 | +6,3 | +0,1 |
+| 2014-26 | 26 | %37,2 / %10,2 | +24,4 | %33,7 | +2,0 (p 0,05) | +0,5 (p 0,16) |
+- **'Hedefini tutturuyor' GEÇTİ:** 50 yarıyılın 50'sinde evrenden sık (Holm p 0,0002), iki alt evrende de. **'Oynaklığın ötesinde bilgi' GEÇTİ** (oynaklık tam eşit; uyarıların yaklaşık dörtte biri eş bulamadığı için dışarıda).
+- **'Getiri bilgisi var' GEÇMEDİ:** aynı gün evrene göre +4,1 puan, ama 60 günlük zirveden en çok düşen hisseleri almak aynısını veriyor. Oynaklık eşine göre de +1,0 (p 0,09). Artıda kalma %66 / evren %68.
+- Bilgi: modelin 'en çok düşen' listesiyle örtüşmesi %78; dip isabeti yalnız modelde %37,6, yalnız basit listede %27,3, ikisinde birden %45,5 (hisse-gün; ölçüt değil). Dip geldiğinde ortanca 7 işlem günü sonra; 60 günde yoldaki en kötü nokta girişe göre ortalama −%12 (evren −%8).
+  Fonlarda isabet evrene göre +11,7 puan (11 yarıyıl), oynaklık eşine göre kanıtlanmıyor (p 0,07).
+- Yanlılık: evren bugün yaşayan şirketler; dönemeyip batanlar yok → %41 olduğundan yüksek görünür.
+- Karar: motora bir şey bağlanmadı. 31 Ara bölümü arşive taşındı.
+- 1 Oca denetim düzeltmesi (üçüncü taraf bulgusu, yalnız raporlama): olc()'de 'en çok düşenler' kıyasının günlük sayısı verilen maskeden değil tüm uyarılardan sayılıyordu. Yalnız 'ilk gün' satırları etkilendi (ana/evren/fon satırlarında maske zaten tüm uyarılar). Aynı panelde ilk gün isabet − en çok düşenler +2,3 (p 0,07) → −8,6 puan (p 0,9998); ilk gün getiri − en çok düşenler −2,8 → −6,1. Yani kümenin ilk günündeki uyarı, aynı sayıda en çok düşen hisseden daha az dip yakalıyor. Birim testi eklendi. Yeniden eğitimle tablo ±0,6 puan oynadı (isabet %41,3 / evren %12,1), ölçüt sonuçları aynı.
+- 1 Oca 2. denetim düzeltmesi: 'en çok düşenler' kıyası artık yalnız sinyalin ölçüsü dolu olduğu günlerle eşleşiyor; günlük geçerli adetler ana çıktıda 'kapsam' satırlarında, 'basit eşit kapsam' duyarlılık satırı eklendi. Yalnız ilk gün isabet satırı değişti (−8,59 → −8,53); ana, evren ve fon satırları aynı. Birim testi eklendi.
