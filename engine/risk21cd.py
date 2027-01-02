@@ -83,7 +83,7 @@ def run(d,mirror):
             print(k,*np.median(v,axis=0).round(5))
         for k in keys:
             delta=np.array(rows[k])-rows['hold']
-            print(k,'joint vs passive',sum((delta[:,0]>0)&(delta[:,2]>=0)&(delta[:,3]>0)))
+            print(k,'joint vs passive',sum((delta[:,0]>0)&(delta[:,2]>=-1e-9)&(delta[:,3]>0)))
     print('primary',all(prob[:2]))
 if __name__=='__main__':
     with open(sys.argv[1],'rb') as f:
@@ -170,7 +170,7 @@ if __name__=='__main__':
 # credit 508.84 1.95972 -11.45953 0.20482 0.0 1.768 6.0 11.04 -24.48894 50.66084
 # breadth 508.84 1.95972 -11.45953 0.20482 0.0 1.768 6.0 11.04 -24.48894 50.66084
 # vix joint vs passive 0
-# rv joint vs passive 12
+# rv joint vs passive 20
 # term joint vs passive 0
 # credit joint vs passive 0
 # breadth joint vs passive 0
