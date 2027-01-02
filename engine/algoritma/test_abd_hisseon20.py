@@ -81,3 +81,19 @@ def test_yon_dosyalari_karismaz(tmp_path, monkeypatch):
     with pytest.raises(SystemExit): S.oku("oos_on")
     np.savez(f"{tmp_path}/on_s_dip.npz", yon=np.array("tepe"), y=np.r_[0.0])
     with pytest.raises(SystemExit): S.s_oku()
+
+
+def test_oos_sirali_ve_esik_nedensel(tmp_path, monkeypatch):
+    """Yıllar ters sırada gelse de dosya tarih artan yazılır; sırasız dosya durdurulur; bir günün eşiği sonraki günlerin skorundan etkilenmez."""
+    monkeypatch.setattr(S, "HD", str(tmp_path)); monkeypatch.setattr(S, "YON", "dip")
+    g = pd.bdate_range("2020-01-01", "2021-12-31"); n = 3; ta = np.repeat(g, n)
+    Q = pd.DataFrame(dict(tarih=ta, ticker=np.tile(["A", "B", "C"], len(g)), evren=1)); p = np.random.default_rng(0).random(len(Q)) * 0.3
+    R = [(np.flatnonzero(Q.tarih.dt.year.values == y), p[Q.tarih.dt.year.values == y]) for y in (2021, 2020)]   # egit: reverse=True
+    S.oos_yaz(Q, R); H, _ = S.yukle(); assert H.tarih.is_monotonic_increasing
+    e20 = H.loc[H.tarih.dt.year == 2020, "esik"].to_numpy()
+    assert np.isnan(H.esik.iloc[0]) and not H.s.iloc[0]                       # geçmiş yokken eşik boş → sinyal yok
+    p2 = p.copy(); p2[Q.tarih.dt.year.values == 2021] = 0.99                      # yalnız 2021 skoru değişir
+    S.oos_yaz(Q, [(a, p2[a]) for a, _ in R]); H2, _ = S.yukle()
+    np.testing.assert_array_equal(H2.loc[H2.tarih.dt.year == 2020, "esik"].to_numpy(), e20)
+    O = S.oku("oos_on").iloc[::-1].reset_index(drop=True); S.yaz(O, "oos_on")  # eski hatalı yol: yeniden eskiye
+    with pytest.raises(SystemExit): S.yukle()

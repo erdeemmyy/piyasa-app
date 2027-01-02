@@ -97,11 +97,18 @@ def _yil(yr):
 def egit():
     Q = oku("on"); np.savez(yol("on_s", "npz"), yon=np.array(YON), y=Q.isabet.values, bil=Q.bil_on.values.astype("int64"), evren=Q.evren.values, sira=Q.sira.values, tarih=Q.tarih.values); del Q
     with ProcessPoolExecutor(int(os.environ.get("ISCI", "4"))) as ex: R = list(ex.map(_yil, sorted(H6.YILLAR, reverse=True)))
-    Q = oku("on"); O = Q.iloc[np.concatenate([a for a, _ in R])].copy(); O["p"] = np.concatenate([b for _, b in R]); O.sort_values(["tarih", "ticker"]).reset_index(drop=True); yaz(O, "oos_on")
+    oos_yaz(oku("on"), R)
+
+
+def oos_yaz(Q, R):
+    """R: yıllar (sıra önemsiz) için (satır indeksi, skor). Dosya tarih artan sırada yazılır; yukle() gün kodunu bu sıradan verir (nedensel eşik)."""
+    O = Q.iloc[np.concatenate([a for a, _ in R])].copy(); O["p"] = np.concatenate([b for _, b in R]); O = O.sort_values(["tarih", "ticker"]).reset_index(drop=True); yaz(O, "oos_on")
 
 
 def yukle():
-    O = oku("oos_on"); O["gun"] = pd.factorize(O.tarih)[0]; h = O.evren < 9; H = O[h].copy(); H["esik"] = H6.nedensel_esik(H.gun.values, H.p.values); F = O[~h].copy(); F["esik"] = F.gun.map(H.groupby("gun").esik.first())
+    O = oku("oos_on")
+    if not O.tarih.is_monotonic_increasing: raise SystemExit(f"{yol('oos_on')}: tarihler artan sırada değil — nedensel eşik geleceği görür; --egit'i yeniden çalıştırın")
+    O["gun"] = pd.factorize(O.tarih)[0]; h = O.evren < 9; H = O[h].copy(); H["esik"] = H6.nedensel_esik(H.gun.values, H.p.values); F = O[~h].copy(); F["esik"] = F.gun.map(H.groupby("gun").esik.first())
     for D in (H, F): D["s"] = D.p >= D.esik; D["yy"] = D.tarih.dt.year.astype(str) + "-" + np.where(D.tarih.dt.month <= 6, "1", "2")
     return H.reset_index(drop=True), F.reset_index(drop=True)
 
