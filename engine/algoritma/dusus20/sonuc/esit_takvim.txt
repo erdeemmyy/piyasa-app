@@ -1,15 +1,13 @@
-FARK 4.3248787140459655e-06
 2019-2022: 10 küme; vade net son medyanı 714.205 $ (al-tut 774.945)
    savunma günü medyan 272; korunan küme gözlenen 5, rastgele takvim ortalaması medyanı 3.058
    geride bırakılan takvim yüzdesi medyan 91.09 (en az 89.59, en çok 92.39); eşitlik medyanı 74/999
    %95'i geçen başlangıç 0/20
-FARK 6.302075727271372e-06
 2023-2025: 6 küme; vade net son medyanı 816.650 $ (al-tut 886.675)
    savunma günü medyan 160; korunan küme gözlenen 3, rastgele takvim ortalaması medyanı 1.337
    geride bırakılan takvim yüzdesi medyan 90.19 (en az 88.49, en çok 91.99); eşitlik medyanı 92/999
    %95'i geçen başlangıç 0/20
-FARK 6.626659242114918e-06
 2026-2026: 2 küme; vade net son medyanı 503.715 $ (al-tut 509.600)
    savunma günü medyan 100; korunan küme gözlenen 2, rastgele takvim ortalaması medyanı 1.177
    geride bırakılan takvim yüzdesi medyan 68.72 (en az 63.16, en çok 75.18); eşitlik medyanı 312/999
    %95'i geçen başlangıç 0/20
+float/Decimal pay farkı: 240 yolda (her başlangıçta gözlenen + ilk 3 rastgele) en büyük 2.090925e-05 (2026, j=7, r=0); 86 yolda > 7e-6; sınır 0.0001

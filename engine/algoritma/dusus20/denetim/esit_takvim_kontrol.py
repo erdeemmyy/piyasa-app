@@ -4,7 +4,7 @@ bloklarının uzunlukları ve sırası, yılın ilk/son gününün durumu korunu
 yeniden dağıtılır. Kendi üretecimiz ve tohumumuz (numpy PCG64, 2027) → sayılar üçüncü tarafınkiyle birebir değil, dağılım olarak karşılaştırılır.
 Ölçü: #89 kümelerinin ilk %5 ihlal kapanışından önce gerçekleşen pay < %60 olan küme sayısı; sıra = gözlenenden KESİN az koruyan takvim yüzdesi.
 Ölçüt (üçüncü taraf): sıra > %95, ≥ 15/20 başlangıçta, iki dönemde. Pay kayan noktalı kendi defterimizle (Decimal defter_pay ile örnek takvimlerde
-1e-4 içinde denetli (gözlenen en çok 7e-6); fark kuruş ve 6 hane adet yuvarlamasından); net son değer Decimal defter2.
+karşılaştırılır, en büyük fark yazdırılır, sınır 1e-4; fark kuruş ve 6 hane adet yuvarlamasından); net son değer Decimal defter2.
 Çalıştır: python3 -I esit_takvim_kontrol.py yahoo.csv > ../sonuc/esit_takvim.txt"""
 import os, io, sys, runpy, contextlib
 import numpy as np, pandas as pd
@@ -46,6 +46,7 @@ def yeniden(s, yil):
     return u
 
 
+FARK = []; SINIR = 1e-4   # float/Decimal pay farkı sınırı (eşik 0,60; kuruş ve 6 hane adet yuvarlaması)
 for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
     t = T.loc[a_:b_]; F = t.fiyat.to_numpy(); ok = (t.temiz & t.y.notna()).to_numpy()
     K = []
@@ -56,12 +57,12 @@ for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
     for j in range(20):
         b = t.iloc[j:]; n = len(b) - 2; Fb = b.fiyat.to_numpy(); yil = b.index[1:n + 1].year.to_numpy()
         s = kural_agirlik((b.temiz & (b.pterm >= 0.2)).to_numpy()[:n])[0] == 0.5; ix = ihl - j - 2
-        p0 = pay_float(Fb[1:], 1 - 0.5 * s); pd0 = DP(Fb[1:], 1 - 0.5 * s)[1]; print("FARK", np.abs(p0 - pd0).max()) if j == 0 else None; assert np.abs(p0 - pd0).max() < 1e-4
+        p0 = pay_float(Fb[1:], 1 - 0.5 * s); pd0 = DP(Fb[1:], 1 - 0.5 * s)[1]; FARK.append((np.abs(p0 - pd0).max(), a_, j, "gözlenen"))
         gozlenen = int((pd0[ix] < 0.6).sum()); alt = []
         for r in range(N_ALT):
             u = yeniden(s, yil); assert u.sum() == s.sum()
             pu = pay_float(Fb[1:], 1 - 0.5 * u)
-            if r < 3: assert np.abs(pu - DP(Fb[1:], 1 - 0.5 * u)[1]).max() < 1e-4
+            if r < 3: FARK.append((np.abs(pu - DP(Fb[1:], 1 - 0.5 * u)[1]).max(), a_, j, f"r={r}"))
             alt.append(int((pu[ix] < 0.6).sum()))
         alt = np.array(alt); S.append([s.sum(), gozlenen, alt.mean(), np.median(alt), (alt < gozlenen).mean() * 100, (alt == gozlenen).sum()])
         NS.append([float(defter2(Fb[1:], 1 - 0.5 * s)[0][-1]), float(defter2(Fb[1:], np.ones(n))[0][-1])])
@@ -70,3 +71,5 @@ for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
     print(f"   savunma günü medyan {np.median(S[:, 0]):.0f}; korunan küme gözlenen {np.median(S[:, 1]):.0f}, rastgele takvim ortalaması medyanı {np.median(S[:, 2]):.3f}")
     print(f"   geride bırakılan takvim yüzdesi medyan {np.median(S[:, 4]):.2f} (en az {S[:, 4].min():.2f}, en çok {S[:, 4].max():.2f}); eşitlik medyanı {np.median(S[:, 5]):.0f}/{N_ALT}")
     print(f"   %95'i geçen başlangıç {int((S[:, 4] > 95).sum())}/20")
+en = max(FARK); print(f"float/Decimal pay farkı: {len(FARK)} yolda (her başlangıçta gözlenen + ilk 3 rastgele) en büyük {en[0]:.6e} ({en[1]}, j={en[2]}, {en[3]}); {sum(f[0] > 7e-6 for f in FARK)} yolda > 7e-6; sınır {SINIR:g}")
+assert en[0] < SINIR
