@@ -6,6 +6,9 @@ son ve Sharpe0 yüksek, DD derin değil, al-tuta ve RV'ye ≥ 15/20. Tanı: ilk 
 Çalıştır: python3 -I sektor_genislik_kontrol.py yahoo.csv > ../sonuc/sektor_genislik.txt"""
 import os, io, sys, runpy, contextlib
 import numpy as np, pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ihlal_ortak import kumeler, donem_ihlalleri
 from sklearn.linear_model import LogisticRegression
 
 BURA = os.path.dirname(os.path.abspath(__file__))
@@ -34,14 +37,9 @@ for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
         print(f"   {k:8s} BS {S[k][0]:.7f} MCB {S[k][1]:.7f} | alarm günü doğru {int(yy[al].sum())}, yanlış {int((1 - yy[al]).sum())}")
     print(f"   rel BS ve MCB'de VIX ve RV'den iyi: {all(S['rel'][i] < S[r][i] for r in ('vix', 'rv') for i in (0, 1))}")
     # tanı: ilk başlangıç, vade savunmaları ve sinyal gününde sektör çoğunluğu
-    F = t.fiyat.to_numpy(); ok = (t.temiz & t.y.notna()).to_numpy(); K = []
-    for i in np.flatnonzero(ok & (t.y.to_numpy() == 1)):
-        (K[-1].append(i) if K and i - K[-1][-1] < 20 else K.append([i]))
-    FT = spy.loc[t.index[0]:].to_numpy()
-    ihl = []
-    for g in K:
-        h = min(j for i in g for j in range(i + 2, i + 22) if j < len(FT) and FT[j] <= 0.95 * FT[i + 1]); ihl.append(h) if h < len(t) else None
-    ihl = np.array(ihl); n = len(t) - 2; w = kural_agirlik((t.temiz & (t.pterm >= 0.2)).to_numpy()[:n])[0] == 0.5
+    ok = (t.temiz & t.y.notna()).to_numpy(); K = kumeler(np.flatnonzero(ok & (t.y.to_numpy() == 1)))
+    ihl = donem_ihlalleri(T.fiyat.to_numpy(), T.index.get_loc(t.index[0]), len(t), K)[0]
+    n = len(t) - 2; w = kural_agirlik((t.temiz & (t.pterm >= 0.2)).to_numpy()[:n])[0] == 0.5
     bas = [m for m in range(n) if w[m] and (m == 0 or not w[m - 1])]; son = [m for m in range(n) if w[m] and (m == n - 1 or not w[m + 1])]
     for kap in (False, True):
         sec = [m for m, e in zip(bas, son) if np.any((ihl > m + 1) & (ihl <= e + 2)) == kap]

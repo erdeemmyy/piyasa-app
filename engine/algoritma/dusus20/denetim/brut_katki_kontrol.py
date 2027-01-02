@@ -9,6 +9,9 @@ kapsayan savunma (duyarlılık: her pozitif pencerenin kendi ilk ihlalini kapsay
 import os, io, sys, runpy, contextlib
 import numpy as np, pandas as pd
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ihlal_ortak import ilk_ihlal   # sınır testleri test_ihlal_sinir.py
+
 BURA = os.path.dirname(os.path.abspath(__file__))
 sys.argv = sys.argv[:2]
 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -34,18 +37,6 @@ def golge(F, yarim, ihl):
     return son, kat, es
 
 
-def ilk_ihlal(Ft, o, n, pencereler):
-    """Ft: tam fiyat serisi; o: dönemin tam serideki ilk konumu; n: dönem uzunluğu; pencereler: dönem içi karar konumları.
-    İhlal tam seride aranır (etiket de tam seriden: t+2…t+21, kapanış ≤ %95·P[t+1]); döner: (dönem içi ilk ihlal konumu ya da None, dönem dışı mı)."""
-    js = [next((j for j in range(o + i + 2, min(o + i + 22, len(Ft))) if Ft[j] <= 0.95 * Ft[o + i + 1]), None) for i in pencereler]
-    js = [j for j in js if j is not None]
-    if not js: return None, False
-    h = min(js) - o; return (h, False) if h < n else (None, True)
-
-
-# sınır testi: dönem 0…23, pencereler 3 ve 22; ilk ihlaller 5 (içeride) ve 24 (dışarıda)
-_F = np.full(30, 100.0); _F[5] = 94.0; _F[23] = 110.0; _F[24] = 100.0
-assert ilk_ihlal(_F, 0, 24, [3]) == (5, False) and ilk_ihlal(_F, 0, 24, [22]) == (None, True) and ilk_ihlal(_F, 0, 24, [3, 22]) == (5, False)
 FT = T.fiyat.to_numpy()
 
 for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):

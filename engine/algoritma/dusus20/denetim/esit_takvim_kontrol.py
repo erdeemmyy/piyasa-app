@@ -9,6 +9,9 @@ karşılaştırılır, en büyük fark yazdırılır, sınır 1e-4; fark kuruş 
 import os, io, sys, runpy, contextlib
 import numpy as np, pandas as pd
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ihlal_ortak import kumeler, donem_ihlalleri
+
 BURA = os.path.dirname(os.path.abspath(__file__))
 sys.argv = sys.argv[:2]
 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -49,10 +52,8 @@ def yeniden(s, yil):
 FARK = []; SINIR = 1e-4   # float/Decimal pay farkı sınırı (eşik 0,60; kuruş ve 6 hane adet yuvarlaması)
 for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
     t = T.loc[a_:b_]; F = t.fiyat.to_numpy(); ok = (t.temiz & t.y.notna()).to_numpy()
-    K = []
-    for i in np.flatnonzero(ok & (t.y.to_numpy() == 1)):
-        (K[-1].append(i) if K and i - K[-1][-1] < 20 else K.append([i]))
-    ihl = np.array([next(j for j in range(g[0] + 2, len(F)) if any(i + 2 <= j <= i + 21 and F[j] <= 0.95 * F[i + 1] for i in g)) for g in K])
+    K = kumeler(np.flatnonzero(ok & (t.y.to_numpy() == 1)))
+    ihl, ic, dis = donem_ihlalleri(T.fiyat.to_numpy(), T.index.get_loc(t.index[0]), len(t), K); K = [K[k] for k in ic]
     S, NS = [], []
     for j in range(20):
         b = t.iloc[j:]; n = len(b) - 2; Fb = b.fiyat.to_numpy(); yil = b.index[1:n + 1].year.to_numpy()
@@ -67,7 +68,7 @@ for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
         alt = np.array(alt); S.append([s.sum(), gozlenen, alt.mean(), np.median(alt), (alt < gozlenen).mean() * 100, (alt == gozlenen).sum()])
         NS.append([float(defter2(Fb[1:], 1 - 0.5 * s)[0][-1]), float(defter2(Fb[1:], np.ones(n))[0][-1])])
     S = np.array(S)
-    son, tut = np.median(NS, 0); print(f"{a_}-{b_}: {len(K)} küme; vade net son medyanı {son:.3f} $ (al-tut {tut:.3f})")
+    son, tut = np.median(NS, 0); print(f"{a_}-{b_}: {len(K)} küme (ihlali dönem dışında {dis}); vade net son medyanı {son:.3f} $ (al-tut {tut:.3f})")
     print(f"   savunma günü medyan {np.median(S[:, 0]):.0f}; korunan küme gözlenen {np.median(S[:, 1]):.0f}, rastgele takvim ortalaması medyanı {np.median(S[:, 2]):.3f}")
     print(f"   geride bırakılan takvim yüzdesi medyan {np.median(S[:, 4]):.2f} (en az {S[:, 4].min():.2f}, en çok {S[:, 4].max():.2f}); eşitlik medyanı {np.median(S[:, 5]):.0f}/{N_ALT}")
     print(f"   %95'i geçen başlangıç {int((S[:, 4] > 95).sum())}/20")

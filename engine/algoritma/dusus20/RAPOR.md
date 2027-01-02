@@ -1138,7 +1138,7 @@ Bağımsız tekrar: `denetim/brut_katki_kontrol.py` → `sonuc/brut_katki.txt` (
 ### #92 (risk21ch): VIX + göreli sektör genişliği
 Soru: 9 SPDR sektör ETF'sinden son 20 seansta SPY'yi geçenlerin oranı (dar yükselişlerin işareti) VIX'e bilgi katıyor mu? Model: log VIX + bu oran, yıllık yeniden eğitim (yalnız kesinleşmiş etiketler). Ölçüt (üçüncü taraf): temiz günlerde BS ve MCB'de hem VIX hem RV'den iyi, 2019-22 ve 2023-25; ekonomi ayrıca: son ve Sharpe0 yüksek, DD derin değil, al-tuta ve RV'ye ≥ 15/20.
 Bağımsız tekrar: `denetim/sektor_genislik_kontrol.py` → `sonuc/sektor_genislik.txt` (özellik, eğitim kümesi ve lojistik regresyon kendi kodumuzla; MCB kendi PAV'ımızla; Decimal defter2). Üçüncü tarafın betiği olduğu gibi çalıştı; 64/64 satır aynı. Yeni modelin olasılıkları için ilk karşı teyit bu tekrar.
-- 2019-22: BS 0,141008 / MCB 0,005390 → VIX'ten (0,140908 / 0,004990) ve RV'den kötü. Alarm günü doğru 17, yanlış 99 (VIX 18 / 105).
+- 2019-22: BS 0,141008 / MCB 0,005390 → VIX'ten iki ölçüte de kötü (0,140908 / 0,004990); RV'ye karşı BS kötü (0,133642) ama MCB daha iyi (0,008059). Alarm günü doğru 17, yanlış 99 (VIX 18 / 105).
 - 2023-25: BS 0,092487 / MCB 0,002222 → VIX ve RV'den iyi; doğru 3, yanlış 13. İki dönemden yalnız birinde → GEÇMEDİ.
 - Ekonomi (son, 20 başlangıç medyanı): 792,59 / 810,92 $; VIX'i 20/20 ve 20/20 geçiyor, RV'yi 0/20 (861,90 / 895,40), al-tutu 20/20 ve 0/20. Ortak 0/20. 2026: 491,03 $ (al-tut 509,60), MCB 0,0392.
 - Tanı (ilk başlangıç): vade savunmalarının sinyal gününde sektör çoğunluğu SPY'yi geçiyordu: ilk ihlali kapsamayanlarda 2/7 ve 1/4, kapsayanlarda 1/5 ve 2/3 → ayırt etmiyor.

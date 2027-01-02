@@ -7,6 +7,9 @@ Pay: p ≥ 0,20 temiz günde 20 seans yarım pay (kural_agirlik), 500 $, 1,50 $ 
 import os, io, sys, runpy, contextlib
 import numpy as np, pandas as pd
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ihlal_ortak import kumeler, donem_ihlalleri
+
 BURA = os.path.dirname(os.path.abspath(__file__))
 sys.argv = sys.argv[:2]
 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -15,17 +18,12 @@ Z, H, Th, spy, kural_agirlik, Pt, DP = (Y[a] for a in "Z H Th spy kural_agirlik 
 MOD = ["vix", "rv", "term", "credit", "breadth"]
 A = pd.DataFrame({"fiyat": spy.loc[H.index], "temiz": Th, "y": H.y, **{"p" + k: Pt[("L", k)].loc[H.index] for k in MOD}}, index=H.index)
 T = pd.concat([A, Z[A.columns]])
-gec = []
+gec = []; FT = T.fiyat.to_numpy()   # ihlal tam seride aranır (ihlal_ortak)
 for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
     t = T.loc[a_:b_]; F = t.fiyat.to_numpy(); ok = (t.temiz & t.y.notna()).to_numpy()
-    poz = np.flatnonzero(ok & (t.y.to_numpy() == 1)); K = []
-    for i in poz:
-        (K[-1].append(i) if K and i - K[-1][-1] < 20 else K.append([i]))
-    ihl = []
-    for g in K:
-        h = next(j for j in range(g[0] + 2, len(F)) if any(i + 2 <= j <= i + 21 and F[j] <= 0.95 * F[i + 1] for i in g))
-        ihl.append(h); assert h >= 21
-    print(f"{a_}-{b_}: {len(K)} küme, ilk ihlal günleri {[str(t.index[h].date()) for h in ihl]}")
+    K = kumeler(np.flatnonzero(ok & (t.y.to_numpy() == 1)))
+    ihl, ic, dis = donem_ihlalleri(FT, T.index.get_loc(t.index[0]), len(t), K); K = [K[k] for k in ic]; assert (ihl >= 21).all()
+    print(f"{a_}-{b_}: {len(K)} küme (ihlali dönem dışında kalan {dis}), ilk ihlal günleri {[str(t.index[h].date()) for h in ihl]}")
     say = {k: [] for k in MOD}
     for j in range(20):
         b = t.iloc[j:]; n = len(b) - 2; Fb = b.fiyat.to_numpy()
