@@ -1118,11 +1118,19 @@ Bağımsız tekrar: `denetim/ilk_ihlal_pay_kontrol.py` → `sonuc/ilk_ihlal_pay.
 - RV'nin ham alarm verdiği 7 kümeden 4'ünde (2020-06, 2022-04, 2022-08, 2023-03) ihlal öncesi pay ≈%50; diğer 3'ünde (Şubat 2020, Ocak 2022, Aralık 2022) alarm ihlalden sonra geldi ya da süresi dolmuştu, pay %100.
 - Okuma: RV'nin Brier ve getiri üstünlüğü, düşüşün ilk sert gününe savunmalı girmekten gelmiyor; bu ölçüde VIX ve vade daha sık korumalı. Kümeler bağımsız değil, örneklem 16 küme. Kural değişmedi.
 
+### #90 (risk21cf): vade savunmasının zamanlaması, aynı süreli rastgele takvimlere karşı
+Soru: Vade modeli (VIX/VIX3M) ilk %5 ihlalden önce daha çok kümeyi koruyorsa (#89: 5/10, 3/6), bu zamanlamadan mı yoksa yalnızca çok gün savunmada kalmaktan mı? Her başlangıçta yıl yıl savunma bloklarının uzunluğu, sırası ve yıl uçlarındaki durum korunur, tam risk boşlukları rastgele dağıtılır (999 takvim). Ölçüt (üçüncü taraf): gözlenenden kesin az koruyan takvim oranı > %95, ≥ 15/20 başlangıçta, iki dönemde; eşitlik galibiyet sayılmaz. p değeri değil, geriye dönük eş takvim karşılaştırması.
+Bağımsız tekrar: `denetim/esit_takvim_kontrol.py` → `sonuc/esit_takvim.txt` (kendi üretecimiz ve tohumumuz, bu yüzden dağılım olarak karşılaştırılır; pay kayan noktalı kendi defterimizle, Decimal defter_pay ile 1e-5 içinde denetli; net son Decimal defter2). Üçüncü tarafın betiği olduğu gibi çalıştı; 67/67 satır aynı.
+- 2019-22 (272 savunma günü medyanı): gözlenen 5/10, rastgele takvim ortalaması 3,04 (bizde 3,06); geride bırakılan takvim medyanı %91,34 (bizde %91,09; aralık 89-92); >%95 0/20.
+- 2023-25 (160 gün): gözlenen 3/6, rastgele 1,33 (bizde 1,34); medyan %90,44 (bizde %90,19); 0/20 → GEÇMEDİ. 2026: %68,2 (bizde %68,7).
+- Net: vade 714,21 / 816,65 $, al-tut 774,95 / 886,68 $; vade al-tuta 0/20.
+- Okuma: vade rastgele yerleştirilmiş aynı süreli savunmadan biraz daha iyi zamanlanıyor (~%90. yüzdelik) ama eşiği geçmiyor; koruduğu kümelerin önemli kısmı yalnızca çok gün savunmada kalmasından. Getiride al-tutun gerisinde. Kural değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 89 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ce (82 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 89 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 90 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21cf (83 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 90 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 89 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 90 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

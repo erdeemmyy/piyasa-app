@@ -1,0 +1,72 @@
+"""#21 risk21cf (#90) bağımsız tekrarı: vade (VIX/VIX3M) savunma takviminin zamanlaması, aynı savunma süresini taşıyan rastgele takvimlerden iyi mi?
+Her başlangıçta gözlenen 20 seanslık yarım pay durumu (kural_agirlik, p_term ≥ 0,20 temiz gün) yıl yıl ele alınır: her yılda savunma
+bloklarının uzunlukları ve sırası, yılın ilk/son gününün durumu korunur; tam risk boşlukları rastgele pozitif bileşimle (eşit olasılıklı)
+yeniden dağıtılır. Kendi üretecimiz ve tohumumuz (numpy PCG64, 2027) → sayılar üçüncü tarafınkiyle birebir değil, dağılım olarak karşılaştırılır.
+Ölçü: #89 kümelerinin ilk %5 ihlal kapanışından önce gerçekleşen pay < %60 olan küme sayısı; sıra = gözlenenden KESİN az koruyan takvim yüzdesi.
+Ölçüt (üçüncü taraf): sıra > %95, ≥ 15/20 başlangıçta, iki dönemde. Pay kayan noktalı kendi defterimizle (Decimal defter_pay ile örnek takvimlerde
+1e-4 içinde denetli (gözlenen en çok 7e-6); fark kuruş ve 6 hane adet yuvarlamasından); net son değer Decimal defter2.
+Çalıştır: python3 -I esit_takvim_kontrol.py yahoo.csv > ../sonuc/esit_takvim.txt"""
+import os, io, sys, runpy, contextlib
+import numpy as np, pandas as pd
+
+BURA = os.path.dirname(os.path.abspath(__file__))
+sys.argv = sys.argv[:2]
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    M = runpy.run_path(os.path.join(BURA, "ilk_ihlal_pay_kontrol.py"), run_name="ihlal")
+T, kural_agirlik, DP, defter2 = M["T"], M["kural_agirlik"], M["DP"], M["Y"]["defter2"]
+N_ALT = 999; rng = np.random.default_rng(2027)
+
+
+def pay_float(F, w, sabit=1.5, oran=0.001):
+    """defter_pay'in kayan noktalı eşi (yuvarlamasız): hedef değişince nakit/adet hedefe çekilir, pay = q·f/nav."""
+    nakit, q, eski, pay = 500.0, 0.0, None, np.empty(len(F) - 1)
+    for i in range(len(F) - 1):
+        f, h = F[i], w[i]
+        if h != eski:
+            fk = h * (nakit + q * f - sabit) - q * f; sg = 1 if fk > 0 else -1
+            adet = abs(fk) / (f * (1 + sg * oran * h)) * sg; br = abs(adet) * f
+            nakit -= sg * br + sabit + oran * br; q += adet; eski = h
+        pay[i] = q * f / (nakit + q * f)
+    return pay
+
+
+def yeniden(s, yil):
+    u = np.zeros_like(s)
+    for y in np.unique(yil):
+        yer = np.flatnonzero(yil == y); v = s[yer]
+        bl = [len(x) for x in "".join("1" if e else "0" for e in v).split("0") if x]
+        bosluk = len(bl) + 1 - int(v[0]) - int(v[-1]); tam = len(v) - int(v.sum())
+        if bosluk <= 1: u[yer] = v; continue
+        kes = np.sort(rng.choice(np.arange(1, tam), bosluk - 1, replace=False)); parca = np.diff(np.r_[0, kes, tam])
+        if v[0]: parca = np.r_[0, parca]
+        if v[-1]: parca = np.r_[parca, 0]
+        k, yeni = 0, []
+        for i, b in enumerate(bl): yeni += [False] * parca[i] + [True] * b
+        yeni += [False] * parca[len(bl)]; assert len(yeni) == len(v); u[yer] = yeni
+    return u
+
+
+for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
+    t = T.loc[a_:b_]; F = t.fiyat.to_numpy(); ok = (t.temiz & t.y.notna()).to_numpy()
+    K = []
+    for i in np.flatnonzero(ok & (t.y.to_numpy() == 1)):
+        (K[-1].append(i) if K and i - K[-1][-1] < 20 else K.append([i]))
+    ihl = np.array([next(j for j in range(g[0] + 2, len(F)) if any(i + 2 <= j <= i + 21 and F[j] <= 0.95 * F[i + 1] for i in g)) for g in K])
+    S, NS = [], []
+    for j in range(20):
+        b = t.iloc[j:]; n = len(b) - 2; Fb = b.fiyat.to_numpy(); yil = b.index[1:n + 1].year.to_numpy()
+        s = kural_agirlik((b.temiz & (b.pterm >= 0.2)).to_numpy()[:n])[0] == 0.5; ix = ihl - j - 2
+        p0 = pay_float(Fb[1:], 1 - 0.5 * s); pd0 = DP(Fb[1:], 1 - 0.5 * s)[1]; print("FARK", np.abs(p0 - pd0).max()) if j == 0 else None; assert np.abs(p0 - pd0).max() < 1e-4
+        gozlenen = int((pd0[ix] < 0.6).sum()); alt = []
+        for r in range(N_ALT):
+            u = yeniden(s, yil); assert u.sum() == s.sum()
+            pu = pay_float(Fb[1:], 1 - 0.5 * u)
+            if r < 3: assert np.abs(pu - DP(Fb[1:], 1 - 0.5 * u)[1]).max() < 1e-4
+            alt.append(int((pu[ix] < 0.6).sum()))
+        alt = np.array(alt); S.append([s.sum(), gozlenen, alt.mean(), np.median(alt), (alt < gozlenen).mean() * 100, (alt == gozlenen).sum()])
+        NS.append([float(defter2(Fb[1:], 1 - 0.5 * s)[0][-1]), float(defter2(Fb[1:], np.ones(n))[0][-1])])
+    S = np.array(S)
+    son, tut = np.median(NS, 0); print(f"{a_}-{b_}: {len(K)} küme; vade net son medyanı {son:.3f} $ (al-tut {tut:.3f})")
+    print(f"   savunma günü medyan {np.median(S[:, 0]):.0f}; korunan küme gözlenen {np.median(S[:, 1]):.0f}, rastgele takvim ortalaması medyanı {np.median(S[:, 2]):.3f}")
+    print(f"   geride bırakılan takvim yüzdesi medyan {np.median(S[:, 4]):.2f} (en az {S[:, 4].min():.2f}, en çok {S[:, 4].max():.2f}); eşitlik medyanı {np.median(S[:, 5]):.0f}/{N_ALT}")
+    print(f"   %95'i geçen başlangıç {int((S[:, 4] > 95).sum())}/20")
