@@ -1135,11 +1135,20 @@ Bağımsız tekrar: `denetim/brut_katki_kontrol.py` → `sonuc/brut_katki.txt` (
 - Tanım duyarlılığı: eşleşme kümenin tek ilk ihlaline göre. Her pozitif pencerenin kendi ilk ihlali sayılırsa 2019-22'de eşleşen +90,61 $, diğer −105,67 $ olur (ör. 25 Şubat–24 Mart 2020 savunması kümenin ilk ihlal kapanışında başladığı için ilk tanımda "diğer"de, ama 26-28 Şubat'ta örtüşen pencerelerin kendi ihlallerini kapsıyor); 2023-25 ve 2026 değişmiyor, brüt toplam ve ölçüt aynı. "Diğer" grubu "hiç ihlal yok" anlamına gelmez.
 - Okuma: vadenin geride kalması yalnız ücretten değil; ücretsiz bile kaçırdığı yükseliş önlediği düşüşten büyük. 2023-25'te ilk ihlali yakalayan savunmalar kazandırıyor (+26,66) ama ihlalsiz savunmalar bunu silip geçiyor (−66,23). Kural değişmedi.
 
+### #92 (risk21ch): VIX + göreli sektör genişliği
+Soru: 9 SPDR sektör ETF'sinden son 20 seansta SPY'yi geçenlerin oranı (dar yükselişlerin işareti) VIX'e bilgi katıyor mu? Model: log VIX + bu oran, yıllık yeniden eğitim (yalnız kesinleşmiş etiketler). Ölçüt (üçüncü taraf): temiz günlerde BS ve MCB'de hem VIX hem RV'den iyi, 2019-22 ve 2023-25; ekonomi ayrıca: son ve Sharpe0 yüksek, DD derin değil, al-tuta ve RV'ye ≥ 15/20.
+Bağımsız tekrar: `denetim/sektor_genislik_kontrol.py` → `sonuc/sektor_genislik.txt` (özellik, eğitim kümesi ve lojistik regresyon kendi kodumuzla; MCB kendi PAV'ımızla; Decimal defter2). Üçüncü tarafın betiği olduğu gibi çalıştı; 64/64 satır aynı. Yeni modelin olasılıkları için ilk karşı teyit bu tekrar.
+- 2019-22: BS 0,141008 / MCB 0,005390 → VIX'ten (0,140908 / 0,004990) ve RV'den kötü. Alarm günü doğru 17, yanlış 99 (VIX 18 / 105).
+- 2023-25: BS 0,092487 / MCB 0,002222 → VIX ve RV'den iyi; doğru 3, yanlış 13. İki dönemden yalnız birinde → GEÇMEDİ.
+- Ekonomi (son, 20 başlangıç medyanı): 792,59 / 810,92 $; VIX'i 20/20 ve 20/20 geçiyor, RV'yi 0/20 (861,90 / 895,40), al-tutu 20/20 ve 0/20. Ortak 0/20. 2026: 491,03 $ (al-tut 509,60), MCB 0,0392.
+- Tanı (ilk başlangıç): vade savunmalarının sinyal gününde sektör çoğunluğu SPY'yi geçiyordu: ilk ihlali kapsamayanlarda 2/7 ve 1/4, kapsayanlarda 1/5 ve 2/3 → ayırt etmiyor.
+- Okuma: sektör genişliği VIX'i ekonomide iyileştiriyor ama RV'ye yetişmiyor; olasılık puanı dönemler arası tutarsız. Kural değişmedi. 76-92 birincil ölçütlerde 4 geçti (#78, #79, #86, #88), 13 geçmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 91 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21cg (84 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 91 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 92 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ch (85 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 92 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 91 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 92 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
