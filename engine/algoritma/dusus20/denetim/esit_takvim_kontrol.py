@@ -10,7 +10,7 @@ import os, io, sys, runpy, contextlib
 import numpy as np, pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ihlal_ortak import kumeler, donem_ihlalleri
+from ihlal_ortak import kumeler, donem_ihlalleri, gecerli_ix
 
 BURA = os.path.dirname(os.path.abspath(__file__))
 sys.argv = sys.argv[:2]
@@ -54,10 +54,11 @@ for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
     t = T.loc[a_:b_]; F = t.fiyat.to_numpy(); ok = (t.temiz & t.y.notna()).to_numpy()
     K = kumeler(np.flatnonzero(ok & (t.y.to_numpy() == 1)))
     ihl, ic, dis = donem_ihlalleri(T.fiyat.to_numpy(), T.index.get_loc(t.index[0]), len(t), K); K = [K[k] for k in ic]
-    S, NS = [], []
+    S, NS = [], []; YET = 0
     for j in range(20):
         b = t.iloc[j:]; n = len(b) - 2; Fb = b.fiyat.to_numpy(); yil = b.index[1:n + 1].year.to_numpy()
-        s = kural_agirlik((b.temiz & (b.pterm >= 0.2)).to_numpy()[:n])[0] == 0.5; ix = ihl - j - 2
+        s = kural_agirlik((b.temiz & (b.pterm >= 0.2)).to_numpy()[:n])[0] == 0.5; ix, gec = gecerli_ix(ihl, j); ix = ix[gec]
+        if len(ix) == 0: S.append([s.sum(), 0, np.nan, np.nan, np.nan, 0]); YET += 1; continue   # ihlalden önce pozisyon yok → yetersiz
         p0 = pay_float(Fb[1:], 1 - 0.5 * s); pd0 = DP(Fb[1:], 1 - 0.5 * s)[1]; FARK.append((np.abs(p0 - pd0).max(), a_, j, "gözlenen"))
         gozlenen = int((pd0[ix] < 0.6).sum()); alt = []
         for r in range(N_ALT):
@@ -67,10 +68,10 @@ for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
             alt.append(int((pu[ix] < 0.6).sum()))
         alt = np.array(alt); S.append([s.sum(), gozlenen, alt.mean(), np.median(alt), (alt < gozlenen).mean() * 100, (alt == gozlenen).sum()])
         NS.append([float(defter2(Fb[1:], 1 - 0.5 * s)[0][-1]), float(defter2(Fb[1:], np.ones(n))[0][-1])])
-    S = np.array(S)
+    S = np.array(S, float)
     son, tut = np.median(NS, 0); print(f"{a_}-{b_}: {len(K)} küme (ihlali dönem dışında {dis}); vade net son medyanı {son:.3f} $ (al-tut {tut:.3f})")
-    print(f"   savunma günü medyan {np.median(S[:, 0]):.0f}; korunan küme gözlenen {np.median(S[:, 1]):.0f}, rastgele takvim ortalaması medyanı {np.median(S[:, 2]):.3f}")
-    print(f"   geride bırakılan takvim yüzdesi medyan {np.median(S[:, 4]):.2f} (en az {S[:, 4].min():.2f}, en çok {S[:, 4].max():.2f}); eşitlik medyanı {np.median(S[:, 5]):.0f}/{N_ALT}")
-    print(f"   %95'i geçen başlangıç {int((S[:, 4] > 95).sum())}/20")
+    print(f"   savunma günü medyan {np.nanmedian(S[:, 0]):.0f}; korunan küme gözlenen {np.nanmedian(S[:, 1]):.0f}, rastgele takvim ortalaması medyanı {np.nanmedian(S[:, 2]):.3f}")
+    print(f"   geride bırakılan takvim yüzdesi medyan {np.nanmedian(S[:, 4]):.2f} (en az {np.nanmin(S[:, 4]):.2f}, en çok {np.nanmax(S[:, 4]):.2f}); eşitlik medyanı {np.nanmedian(S[:, 5]):.0f}/{N_ALT}")
+    print(f"   %95'i geçen başlangıç {int((S[:, 4] > 95).sum())}/20" + (f"; değerlendirilecek kümesi olmayan başlangıç {YET} (yetersiz veri)" if YET or len(K) == 0 else ""))
 en = max(FARK); print(f"float/Decimal pay farkı: {len(FARK)} yolda (her başlangıçta gözlenen + ilk 3 rastgele) en büyük {en[0]:.6e} ({en[1]}, j={en[2]}, {en[3]}); {sum(f[0] > 7e-6 for f in FARK)} yolda > 7e-6; sınır {SINIR:g}")
 assert en[0] < SINIR

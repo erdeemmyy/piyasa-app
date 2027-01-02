@@ -27,3 +27,29 @@ for f in ("ilk_ihlal_pay_kontrol.py", "esit_takvim_kontrol.py", "brut_katki_kont
     kod = open(os.path.join(BURA, f)).read()
     assert "from ihlal_ortak import" in kod and "next(j for j in range" not in kod and "min(j for i in g" not in kod, f
 print("test_ihlal_sinir: 14 denetim geçti")
+
+# giriş testleri (donem_kapsama, ilk_ihlal_pay_kontrol'ün ölçüm çekirdeği); ağırlık gerçek kural, pay = hedef ağırlık (saplama)
+import pandas as pd
+from ilk_alarm_kural import kural_agirlik
+from ihlal_ortak import donem_kapsama, birincil, gecerli_ix
+pay_sap = lambda F, w: (None, np.asarray(w, float))
+
+
+def cerceve(F, poz, alarm):
+    t = pd.DataFrame({"fiyat": F, "temiz": True, "y": 0.0, "pvix": 0.0, "prv": 0.0}, index=pd.bdate_range("2030-01-01", periods=len(F)))
+    t.iloc[poz, t.columns.get_loc("y")] = 1.0; t.iloc[alarm, t.columns.get_loc("prv")] = 0.5; t.iloc[alarm, t.columns.get_loc("pvix")] = 0.5
+    return t
+
+
+# 1) ilk 50 kapanış 100, sonraki iki 50'lik dönem 94: tek küme dönem dışı → 0 küme → YETERSİZ VERİ (eskiden 20/20 GEÇTİ)
+F = np.r_[np.full(50, 100.0), np.full(100, 94.0)]; T_ = cerceve(F, [35, 40], [])
+K = []
+for bas, son in ((0, 50), (50, 100)):
+    D = donem_kapsama(T_.iloc[bas:son], F, bas, ["vix", "rv"], kural_agirlik, pay_sap); K.append(D["karar"])
+assert K[0] == "YETERSİZ VERİ" and (K[0] != "GEÇTİ") and birincil(K) != "GEÇTİ", K
+# 2) ilk dönemde 5. konum 94: ihlal 5, başlangıç j ≥ 4 ihlalden önce pozisyon alamaz → hata yok, o başlangıçlar değerlendirilmez
+G = np.full(60, 100.0); G[5] = 94.0; T2 = cerceve(G, [1, 2], [0])
+D = donem_kapsama(T2, G, 0, ["vix", "rv"], kural_agirlik, pay_sap)
+assert D["ihl"].tolist() == [5] and D["n"][:4].tolist() == [1, 1, 1, 1] and (D["n"][4:] == 0).all() and not D["olc"][4:].any()
+ix, gec = gecerli_ix([5, 30], 4); assert ix.tolist() == [-1, 24] and gec.tolist() == [False, True]
+print("giriş testleri: 2 senaryo geçti")

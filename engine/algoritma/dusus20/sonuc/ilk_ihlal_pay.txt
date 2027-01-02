@@ -1,4 +1,4 @@
-2019-2022: 10 küme (ihlali dönem dışında kalan 0), ilk ihlal günleri ['2019-05-29', '2019-08-05', '2020-02-25', '2020-06-11', '2020-09-08', '2021-09-30', '2022-01-19', '2022-04-26', '2022-08-26', '2022-12-16']
+2019-2022: 10 küme (ihlali dönem dışında kalan 0), ilk ihlal günleri ['2019-05-29', '2019-08-05', '2020-02-25', '2020-06-11', '2020-09-08', '2021-09-30', '2022-01-19', '2022-04-26', '2022-08-26', '2022-12-16']; ihlalden önce pozisyon alınamayan küme-başlangıç 0
    RV 2019-05-29: kümede ham alarm 0, önceki kapanışta pay %100.00, ihlal günü SPY %-0.67
    RV 2019-08-05: kümede ham alarm 0, önceki kapanışta pay %100.00, ihlal günü SPY %-3.01
    RV 2020-02-25: kümede ham alarm 1, önceki kapanışta pay %100.00, ihlal günü SPY %-3.03
@@ -14,8 +14,8 @@
    term     korunmuş küme en az 5 en çok 5 / 10; ilk başlangıç [1, 0, 0, 1, 1, 1, 0, 0, 0, 1]
    credit   korunmuş küme en az 4 en çok 4 / 10; ilk başlangıç [0, 0, 0, 1, 1, 1, 0, 0, 1, 0]
    breadth  korunmuş küme en az 5 en çok 5 / 10; ilk başlangıç [1, 0, 0, 1, 1, 1, 0, 1, 0, 0]
-   ölçütü sağlayan başlangıç 0/20
-2023-2025: 6 küme (ihlali dönem dışında kalan 0), ilk ihlal günleri ['2023-03-09', '2023-09-26', '2024-04-19', '2024-08-02', '2025-03-04', '2025-11-20']
+   ölçütü sağlayan başlangıç 0/20 → GEÇMEDİ
+2023-2025: 6 küme (ihlali dönem dışında kalan 0), ilk ihlal günleri ['2023-03-09', '2023-09-26', '2024-04-19', '2024-08-02', '2025-03-04', '2025-11-20']; ihlalden önce pozisyon alınamayan küme-başlangıç 0
    RV 2023-03-09: kümede ham alarm 1, önceki kapanışta pay %49.16, ihlal günü SPY %-1.84
    RV 2023-09-26: kümede ham alarm 0, önceki kapanışta pay %100.00, ihlal günü SPY %-1.47
    RV 2024-04-19: kümede ham alarm 0, önceki kapanışta pay %100.00, ihlal günü SPY %-0.87
@@ -27,8 +27,8 @@
    term     korunmuş küme en az 3 en çok 3 / 6; ilk başlangıç [1, 0, 0, 0, 1, 1]
    credit   korunmuş küme en az 2 en çok 2 / 6; ilk başlangıç [1, 0, 0, 0, 0, 1]
    breadth  korunmuş küme en az 2 en çok 2 / 6; ilk başlangıç [1, 0, 0, 0, 0, 1]
-   ölçütü sağlayan başlangıç 0/20
-2026-2026: 2 küme (ihlali dönem dışında kalan 0), ilk ihlal günleri ['2026-03-20', '2026-11-05']
+   ölçütü sağlayan başlangıç 0/20 → GEÇMEDİ
+2026-2026: 2 küme (ihlali dönem dışında kalan 0), ilk ihlal günleri ['2026-03-20', '2026-11-05']; ihlalden önce pozisyon alınamayan küme-başlangıç 0
    RV 2026-03-20: kümede ham alarm 0, önceki kapanışta pay %100.00, ihlal günü SPY %-1.43
    RV 2026-11-05: kümede ham alarm 0, önceki kapanışta pay %100.00, ihlal günü SPY %-4.41
    vix      korunmuş küme en az 1 en çok 1 / 2; ilk başlangıç [1, 0]
@@ -36,5 +36,5 @@
    term     korunmuş küme en az 2 en çok 2 / 2; ilk başlangıç [1, 1]
    credit   korunmuş küme en az 1 en çok 1 / 2; ilk başlangıç [1, 0]
    breadth  korunmuş küme en az 1 en çok 1 / 2; ilk başlangıç [1, 0]
-   ölçütü sağlayan başlangıç 0/20
+   ölçütü sağlayan başlangıç 0/20 → GEÇMEDİ
 birincil ölçüt: GEÇMEDİ
