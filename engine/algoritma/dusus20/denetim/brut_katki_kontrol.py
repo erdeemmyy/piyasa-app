@@ -34,13 +34,30 @@ def golge(F, yarim, ihl):
     return son, kat, es
 
 
+def ilk_ihlal(Ft, o, n, pencereler):
+    """Ft: tam fiyat serisi; o: dönemin tam serideki ilk konumu; n: dönem uzunluğu; pencereler: dönem içi karar konumları.
+    İhlal tam seride aranır (etiket de tam seriden: t+2…t+21, kapanış ≤ %95·P[t+1]); döner: (dönem içi ilk ihlal konumu ya da None, dönem dışı mı)."""
+    js = [next((j for j in range(o + i + 2, min(o + i + 22, len(Ft))) if Ft[j] <= 0.95 * Ft[o + i + 1]), None) for i in pencereler]
+    js = [j for j in js if j is not None]
+    if not js: return None, False
+    h = min(js) - o; return (h, False) if h < n else (None, True)
+
+
+# sınır testi: dönem 0…23, pencereler 3 ve 22; ilk ihlaller 5 (içeride) ve 24 (dışarıda)
+_F = np.full(30, 100.0); _F[5] = 94.0; _F[23] = 110.0; _F[24] = 100.0
+assert ilk_ihlal(_F, 0, 24, [3]) == (5, False) and ilk_ihlal(_F, 0, 24, [22]) == (None, True) and ilk_ihlal(_F, 0, 24, [3, 22]) == (5, False)
+FT = T.fiyat.to_numpy()
+
 for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
     t = T.loc[a_:b_]; F = t.fiyat.to_numpy(); ok = (t.temiz & t.y.notna()).to_numpy(); K = []
     for i in np.flatnonzero(ok & (t.y.to_numpy() == 1)):
         (K[-1].append(i) if K and i - K[-1][-1] < 20 else K.append([i]))
-    ihl = np.array([next(j for j in range(g[0] + 2, len(F)) if any(i + 2 <= j <= i + 21 and F[j] <= 0.95 * F[i + 1] for i in g)) for g in K])
-    pz = np.flatnonzero(ok & (t.y.to_numpy() == 1))
-    ihl2 = np.unique([next(j for j in range(i + 2, i + 22) if F[j] <= 0.95 * F[i + 1]) for i in pz])   # her pozitif pencerenin kendi ilk ihlali
+    o = T.index.get_loc(t.index[0]); R1 = [ilk_ihlal(FT, o, len(F), g) for g in K]
+    ihl = np.array([h for h, _ in R1 if h is not None])
+    pz = np.flatnonzero(ok & (t.y.to_numpy() == 1)); R2 = [ilk_ihlal(FT, o, len(F), [i]) for i in pz]
+    ihl2 = np.unique([h for h, _ in R2 if h is not None])   # her pozitif pencerenin kendi ilk ihlali
+    assert all(h is not None or d for h, d in R1 + R2)      # pozitif etiketli her pencerenin ihlali vardır (içeride ya da dönem dışında)
+    print(f"   ihlali dönem dışında kalan: küme {sum(d for _, d in R1)}, pencere {sum(d for _, d in R2)} (dönem içi katkıya girmez)")
     print(f"{a_}-{b_}: {len(K)} küme; pencere başına ayrı ilk ihlal günü {len(ihl2)}")
     R = {}
     for j in range(20):

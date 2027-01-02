@@ -1,3 +1,4 @@
+   ihlali dönem dışında kalan: küme 0, pencere 0 (dönem içi katkıya girmez)
 2019-2022: 10 küme; pencere başına ayrı ilk ihlal günü 27
    medyanlar: önlenen düşüş / kaçırılan yükseliş / eşleşen savunma / diğer savunma / brüt fark / uygulama farkı / net fark / pencere tanımıyla eşleşen / pencere tanımıyla diğer ($); brüt ve net artı başlangıç
    vix      +774.547 / -708.735 / +22.741 / +43.071 / +65.811 / -52.576 / +13.235 / +131.330 / -65.519 | brüt 20/20, net 20/20 | pencere tanımıyla eşleşen +131.330 / diğer -65.519
@@ -5,6 +6,7 @@
    term     +636.522 / -651.582 / -16.179 / +1.118 / -15.060 / -45.674 / -60.740 / +90.609 / -105.670 | brüt 0/20, net 0/20 | pencere tanımıyla eşleşen +90.609 / diğer -105.670
    credit   +683.218 / -663.774 / -23.680 / +43.123 / +19.443 / -46.193 / -26.750 / +84.910 / -65.466 | brüt 20/20, net 0/20 | pencere tanımıyla eşleşen +84.910 / diğer -65.466
    breadth  +741.129 / -748.760 / +1.756 / -9.387 / -7.631 / -55.759 / -63.390 / +111.302 / -118.933 | brüt 0/20, net 0/20 | pencere tanımıyla eşleşen +111.302 / diğer -118.933
+   ihlali dönem dışında kalan: küme 0, pencere 0 (dönem içi katkıya girmez)
 2023-2025: 6 küme; pencere başına ayrı ilk ihlal günü 12
    medyanlar: önlenen düşüş / kaçırılan yükseliş / eşleşen savunma / diğer savunma / brüt fark / uygulama farkı / net fark / pencere tanımıyla eşleşen / pencere tanımıyla diğer ($); brüt ve net artı başlangıç
    vix      +213.332 / -263.084 / -1.572 / -48.180 / -49.752 / -30.273 / -80.025 / +9.240 / -58.992 | brüt 0/20, net 0/20 | pencere tanımıyla eşleşen +9.240 / diğer -58.992
@@ -12,6 +14,7 @@
    term     +225.007 / -264.571 / +26.662 / -66.225 / -39.564 / -30.461 / -70.025 / +26.662 / -66.225 | brüt 0/20, net 0/20 | pencere tanımıyla eşleşen +26.662 / diğer -66.225
    credit   +213.332 / -263.084 / -1.572 / -48.180 / -49.752 / -30.273 / -80.025 / +9.240 / -58.992 | brüt 0/20, net 0/20 | pencere tanımıyla eşleşen +9.240 / diğer -58.992
    breadth  +194.120 / -238.181 / -1.620 / -42.441 / -44.061 / -26.244 / -70.305 / +9.192 / -53.253 | brüt 0/20, net 0/20 | pencere tanımıyla eşleşen +9.192 / diğer -53.253
+   ihlali dönem dışında kalan: küme 0, pencere 0 (dönem içi katkıya girmez)
 2026-2026: 2 küme; pencere başına ayrı ilk ihlal günü 8
    medyanlar: önlenen düşüş / kaçırılan yükseliş / eşleşen savunma / diğer savunma / brüt fark / uygulama farkı / net fark / pencere tanımıyla eşleşen / pencere tanımıyla diğer ($); brüt ve net artı başlangıç
    vix      +46.949 / -40.624 / +10.985 / -4.659 / +6.325 / -7.086 / -0.760 / +10.985 / -4.659 | brüt 20/20, net 0/20 | pencere tanımıyla eşleşen +10.985 / diğer -4.659
