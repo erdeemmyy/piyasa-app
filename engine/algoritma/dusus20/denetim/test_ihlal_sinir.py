@@ -25,7 +25,7 @@ assert kumeler([1, 5, 30, 49, 80]) == [[1, 5], [30, 49], [80]]
 BURA = os.path.dirname(os.path.abspath(__file__))
 for f in ("ilk_ihlal_pay_kontrol.py", "esit_takvim_kontrol.py", "brut_katki_kontrol.py", "sektor_genislik_kontrol.py"):
     kod = open(os.path.join(BURA, f)).read()
-    assert "from ihlal_ortak import" in kod and "next(j for j in range" not in kod and "min(j for i in g" not in kod, f
+    assert ("from ihlal_ortak import" in kod or "from takvim_ortak import" in kod) and "next(j for j in range" not in kod and "min(j for i in g" not in kod, f
 print("test_ihlal_sinir: 14 denetim geçti")
 
 # giriş testleri (donem_kapsama, ilk_ihlal_pay_kontrol'ün ölçüm çekirdeği); ağırlık gerçek kural, pay = hedef ağırlık (saplama)
@@ -53,3 +53,15 @@ D = donem_kapsama(T2, G, 0, ["vix", "rv"], kural_agirlik, pay_sap)
 assert D["ihl"].tolist() == [5] and D["n"][:4].tolist() == [1, 1, 1, 1] and (D["n"][4:] == 0).all() and not D["olc"][4:].any()
 ix, gec = gecerli_ix([5, 30], 4); assert ix.tolist() == [-1, 24] and gec.tolist() == [False, True]
 print("giriş testleri: 2 senaryo geçti")
+
+# 3) esit_takvim giriş testi (takvim_ortak.donem_takvim): 50×100, sonra 2×50×94 → üç dönemde de YETERSİZ VERİ, net yine 20 başlangıçta, FARK boş
+from takvim_ortak import donem_takvim, fark_ozet
+F3 = np.r_[np.full(50, 100.0), np.full(100, 94.0)]; T3 = cerceve(F3, [35, 40], []); T3["pterm"] = 0.0
+defter_sap = lambda F, w: (np.array([500.0 * F[-1] / F[0]]), 0, 0.0)
+FK, say = [], []
+for bas_, son_ in ((0, 50), (50, 100), (100, 150)):
+    L, karar = donem_takvim(T3.iloc[bas_:son_], F3, bas_, kural_agirlik, pay_sap, defter_sap,
+                            np.random.default_rng(0), 5, FK)
+    assert karar == "YETERSİZ VERİ" and "vade net son medyanı" in L[0], (karar, L)
+satir, ok_ = fark_ozet(FK, 1e-4); assert FK == [] and ok_ and "yetersiz veri" in satir
+print("giriş testleri: 3 senaryo geçti")
