@@ -1093,11 +1093,20 @@ Bağımsız tekrar: `denetim/tek_cuma_blok_kontrol.py` → `sonuc/tek_cuma_blok.
 - (2) Çıkan pencere ve kalan günlerde BS (VIX → model): 2019-22 RV 0,12184 → 0,11627 (hâlâ iyi), term/credit/breadth kötü. 2023-25 RV (16 Ağu–13 Eyl 2023 çıkınca) 0,082100 → 0,082126 (kötü), yalnız kredi 0,071934 → 0,071912 (0,00002 iyi; 2019-22'de kötü). İki dönemde birden VIX'i geçen model yok.
 - Okuma: cuma savunmasının brüt üstünlüğü tek bir günden (Mart 2020) çok büyük pay alıyor ama tamamen ona bağlı değil; net sonuç (500 $'da ücret) değişmiyor: medyan net son değer 674,11 / 854,56 $, yani al-tutun medyan olarak 100,87 ve 32,13 $ gerisinde (mutlak kayıp değil). RV'nin 2023-25 Brier üstünlüğü tek bir ayın (Ağustos-Eylül 2023) eseri. Pencere seçimi sonuca bakılarak yapıldığı için bu bir tanıdır, sınama değil. Kural değişmedi.
 
+### #87 (risk21cc): örtüşen düşüş pencerelerini küme başına eşit ağırlıkla RV eğitimi
+Soru: Uzun satış dalgaları (bir kümede 120'ye kadar örtüşen pozitif gün) günlük RV eğitimine baskın mı? Her yıllık eğitimde yalnız kesinleşmiş etiketler; etiket pencereleri örtüşen pozitifler bir küme, her kümeye eşit toplam ağırlık (pozitif toplamı ve negatifler aynı). Ölçüt (üçüncü taraf): günlük BS ve MCB'de hem RV'den hem VIX'ten iyi, 2019-22 ve 2023-25; ekonomi: son ve Sharpe0 yüksek, DD daha derin değil, RV'ye ve al-tuta ≥ 15/20.
+Bağımsız tekrar: `denetim/kume_agirlik_kontrol.py` → `sonuc/kume_agirlik.txt` (kümeleme döngüyle, lojistik regresyon kendi standartlaştırmamızla; ağırlıksız hali dondurulmuş RV olasılıklarıyla 1e-8 içinde aynı; MCB kendi PAV'ımızla; Decimal defter2). Üçüncü tarafın betiği olduğu gibi çalıştı; 72/72 satır aynı.
+- Eğitim: 2019'da 463 pozitif / 20 küme, 2026'da 763 / 37; en büyük küme 120 gün.
+- 2019-22 (564 gün, 92 pozitif, 10 küme): aday BS 0,13628 (RV 0,13364, VIX 0,14091), MCB 0,00245 (RV 0,00806). Kalibrasyon daha iyi ama ayırma gücü düştü, BS RV'den kötü.
+- 2023-25 (536 gün, 55 pozitif, 6 küme): aday BS 0,09655 (RV 0,09315, VIX 0,09426), MCB 0,01037 → iki ölçüt de kötü.
+- Olasılıklar sıkışıyor: temiz günlerde en yüksek aday olasılığı %19,91 / %19,55 (2026: %18,50), %20 eşiğine hiç ulaşmıyor → hiç alarm yok, sonuç al-tutla aynı (774,945 / 886,675 $). Ekonomi 0/20, birincil ölçüt GEÇMEDİ.
+- Okuma: küme ağırlığı RV modelini düzeltmiyor; günlük RV'nin Brier üstünlüğü uzun satış dalgalarının ağırlığından da geliyor. Kural değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 86 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21cb (79 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 86 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 87 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21cc (80 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 87 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 86 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 87 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

@@ -1,0 +1,44 @@
+2019 eğitim pozitif 463, küme 20, en büyük küme 120
+2020 eğitim pozitif 491, küme 22, en büyük küme 120
+2021 eğitim pozitif 551, küme 26, en büyük küme 120
+2022 eğitim pozitif 553, küme 27, en büyük küme 120
+2023 eğitim pozitif 674, küme 31, en büyük küme 120
+2024 eğitim pozitif 702, küme 33, en büyük küme 120
+2025 eğitim pozitif 720, küme 35, en büyük küme 120
+2026 eğitim pozitif 763, küme 37, en büyük küme 120
+2019-2022: puanlanan 564, pozitif 92, küme 10 [4, 11, 19, 4, 9, 2, 18, 1, 15, 9]; temiz günde en yüksek aday olasılığı 0.1990582, ≥0,20 gün 0
+   vix      BS 0.1409076 MCB 0.0049900 | küme eşit BS 0.1382673
+   rv       BS 0.1336422 MCB 0.0080591 | küme eşit BS 0.1349762
+   term     BS 0.1413318 MCB 0.0054890 | küme eşit BS 0.1391399
+   credit   BS 0.1411384 MCB 0.0051797 | küme eşit BS 0.1386538
+   breadth  BS 0.1416794 MCB 0.0056444 | küme eşit BS 0.1390255
+   event    BS 0.1362763 MCB 0.0024460 | küme eşit BS 0.1368152
+   aday RV ve VIX'ten iyi (BS ve MCB): False
+   al-tut  son 774.945, DD -33.7173, Sharpe0 0.60505, emir 2
+   rv      son 861.895, DD -20.8906, Sharpe0 0.85068, emir 17
+   event   son 774.945, DD -33.7173, Sharpe0 0.60505, emir 2
+   ekonomi ortak 0/20
+2023-2025: puanlanan 536, pozitif 55, küme 6 [7, 10, 4, 14, 18, 2]; temiz günde en yüksek aday olasılığı 0.1954733, ≥0,20 gün 0
+   vix      BS 0.0942637 MCB 0.0026735 | küme eşit BS 0.0943915
+   rv       BS 0.0931548 MCB 0.0045814 | küme eşit BS 0.0918164
+   term     BS 0.0939922 MCB 0.0035679 | küme eşit BS 0.0947605
+   credit   BS 0.0942116 MCB 0.0026310 | küme eşit BS 0.0943410
+   breadth  BS 0.0944416 MCB 0.0026540 | küme eşit BS 0.0945578
+   event    BS 0.0965544 MCB 0.0103661 | küme eşit BS 0.0961113
+   aday RV ve VIX'ten iyi (BS ve MCB): False
+   al-tut  son 886.675, DD -18.7552, Sharpe0 1.34285, emir 2
+   rv      son 895.400, DD -18.8517, Sharpe0 1.38524, emir 6
+   event   son 886.675, DD -18.7552, Sharpe0 1.34285, emir 2
+   ekonomi ortak 0/20
+2026-2026: puanlanan 186, pozitif 32, küme 2 [15, 17]; temiz günde en yüksek aday olasılığı 0.1850492, ≥0,20 gün 0
+   vix      BS 0.1346287 MCB 0.0227015 | küme eşit BS 0.1341025
+   rv       BS 0.1463185 MCB 0.0071438 | küme eşit BS 0.1460712
+   term     BS 0.1309849 MCB 0.0261192 | küme eşit BS 0.1303890
+   credit   BS 0.1341654 MCB 0.0238416 | küme eşit BS 0.1336458
+   breadth  BS 0.1349121 MCB 0.0195069 | küme eşit BS 0.1343939
+   event    BS 0.1428637 MCB 0.0036889 | küme eşit BS 0.1427955
+   aday RV ve VIX'ten iyi (BS ve MCB): False
+   al-tut  son 509.600, DD -11.4595, Sharpe0 0.21108, emir 2
+   rv      son 512.265, DD -11.4595, Sharpe0 0.24823, emir 4
+   event   son 509.600, DD -11.4595, Sharpe0 0.21108, emir 2
+   ekonomi ortak 0/20
