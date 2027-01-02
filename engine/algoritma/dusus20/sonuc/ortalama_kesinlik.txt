@@ -1,0 +1,28 @@
+2019-2022: 564 gün, 92 pozitif, 10 küme
+   vix      AP 0.1600887 | ortalama olasılık 0.1591734
+   rv       AP 0.2449394 | ortalama olasılık 0.1369184
+   term     AP 0.1579302 | ortalama olasılık 0.1381957
+   credit   AP 0.1578043 | ortalama olasılık 0.1586293
+   breadth  AP 0.1507394 | ortalama olasılık 0.1510504
+   cift     AP 0.1602345 | ortalama olasılık 0.1503480
+   cift − vix: küme çıkarınca artı 8/10 [0.00018, 0.00019, -0.00501, 0.00066, 0.00161, 0.00016, -0.00258, 0.00046, 0.00259, 0.00171]; yıl yıl artı 2/4 [-0.00047, 0.00166, 0.00443, -0.02327]
+   cift − rv: küme çıkarınca artı 0/10 [-0.08947, -0.09515, -0.0829, -0.07942, -0.11614, -0.08718, -0.05095, -0.08317, -0.05614, -0.05699]; yıl yıl artı 2/4 [0.00023, -0.04137, -0.51971, 0.03804]
+2023-2025: 536 gün, 55 pozitif, 6 küme
+   vix      AP 0.1018132 | ortalama olasılık 0.1293634
+   rv       AP 0.1527347 | ortalama olasılık 0.1280585
+   term     AP 0.1105393 | ortalama olasılık 0.1306390
+   credit   AP 0.1026774 | ortalama olasılık 0.1294214
+   breadth  AP 0.0994763 | ortalama olasılık 0.1300450
+   cift     AP 0.0994977 | ortalama olasılık 0.1269346
+   cift − vix: küme çıkarınca artı 0/6 [-0.00052, -0.0025, -0.00233, -0.00254, -0.00228, -0.00279]; yıl yıl artı 0/3 [-0.00068, -0.0029, -0.00119]
+   cift − rv: küme çıkarınca artı 0/6 [-0.00955, -0.04846, -0.05484, -0.07187, -0.08498, -0.05251]; yıl yıl artı 1/3 [-0.22489, 0.00323, -0.01303]
+2026-2026: 186 gün, 32 pozitif, 2 küme
+   vix      AP 0.4494847 | ortalama olasılık 0.1464619
+   rv       AP 0.1517198 | ortalama olasılık 0.1323530
+   term     AP 0.4881846 | ortalama olasılık 0.1416939
+   credit   AP 0.4623874 | ortalama olasılık 0.1468087
+   breadth  AP 0.4265904 | ortalama olasılık 0.1476216
+   cift     AP 0.4340288 | ortalama olasılık 0.1407867
+   cift − vix: küme çıkarınca artı 0/2 [-0.01005, -0.01253]; yıl yıl artı 0/1 [-0.01546]
+   cift − rv: küme çıkarınca artı 2/2 [0.0577, 0.42958]; yıl yıl artı 1/1 [0.28231]
+birincil ölçüt (AP VIX ve RV'den yüksek, iki dönem): GEÇMEDİ
