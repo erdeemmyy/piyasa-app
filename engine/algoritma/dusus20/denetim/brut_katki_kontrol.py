@@ -3,7 +3,7 @@ Gölge hesap (ücretsiz, sürekli adet): savunma başlarken (yarım payın ilk g
 boyunca sabit kalır, savunma bitince (son yarım gün getirisinin kapanışı) nakdin tamamıyla yeniden alınır; arada pay kayar. Brüt fark = gölge
 son değer − al-tut. Ayrışım (dönem sonu SPY doları): nakit C ile geçen her seans katkısı C·P_son·(1/P_gün − 1/P_önceki); artılar
 "önlenen düşüş", eksiler "kaçırılan yükseliş". Eşleşen savunma = #89 ilk ihlal seansını (satıştan sonraki ilk seanstan geri alım kapanışına kadar)
-kapsayan savunma. Net: 500 $, 1,50 $ + %0,1, Decimal defter2; uygulama farkı = net fark − brüt fark.
+kapsayan savunma (duyarlılık: her pozitif pencerenin kendi ilk ihlalini kapsayan savunma da yazılır; "diğer" = ihlalsiz değil, yalnız tanımdaki ihlali kapsamayan). Net: 500 $, 1,50 $ + %0,1, Decimal defter2; uygulama farkı = net fark − brüt fark.
 Ölçüt (üçüncü taraf): vade (VIX/VIX3M) modelinin brüt farkı ≥ 15/20 başlangıçta artı, 2019-22 ve 2023-25. 2026 tanı.
 Çalıştır: python3 -I brut_katki_kontrol.py yahoo.csv > ../sonuc/brut_katki.txt"""
 import os, io, sys, runpy, contextlib
@@ -39,16 +39,19 @@ for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
     for i in np.flatnonzero(ok & (t.y.to_numpy() == 1)):
         (K[-1].append(i) if K and i - K[-1][-1] < 20 else K.append([i]))
     ihl = np.array([next(j for j in range(g[0] + 2, len(F)) if any(i + 2 <= j <= i + 21 and F[j] <= 0.95 * F[i + 1] for i in g)) for g in K])
-    print(f"{a_}-{b_}: {len(K)} küme")
+    pz = np.flatnonzero(ok & (t.y.to_numpy() == 1))
+    ihl2 = np.unique([next(j for j in range(i + 2, i + 22) if F[j] <= 0.95 * F[i + 1]) for i in pz])   # her pozitif pencerenin kendi ilk ihlali
+    print(f"{a_}-{b_}: {len(K)} küme; pencere başına ayrı ilk ihlal günü {len(ihl2)}")
     R = {}
     for j in range(20):
         b = t.iloc[j:]; n = len(b) - 2; Fb = b.fiyat.to_numpy(); tut_net = float(defter2(Fb[1:], np.ones(n))[0][-1]); tut = 500 * Fb[-1] / Fb[1]
         for k in MOD:
             w = kural_agirlik((b.temiz & (b["p" + k] >= 0.2)).to_numpy()[:n])[0]
             son, kat, es = golge(Fb, w == 0.5, ihl - j); net = float(defter2(Fb[1:], w)[0][-1]) - tut_net
-            R.setdefault(k, []).append([kat[kat > 0].sum(), kat[kat < 0].sum(), kat[es].sum(), kat[~es].sum(), son - tut, net - (son - tut), net])
-    print("   medyanlar: önlenen düşüş / kaçırılan yükseliş / eşleşen savunma / diğer savunma / brüt fark / uygulama farkı / net fark ($); brüt ve net artı başlangıç")
+            es2 = golge(Fb, w == 0.5, ihl2 - j)[2]
+            R.setdefault(k, []).append([kat[kat > 0].sum(), kat[kat < 0].sum(), kat[es].sum(), kat[~es].sum(), son - tut, net - (son - tut), net, kat[es2].sum(), kat[~es2].sum()])
+    print("   medyanlar: önlenen düşüş / kaçırılan yükseliş / eşleşen savunma / diğer savunma / brüt fark / uygulama farkı / net fark / pencere tanımıyla eşleşen / pencere tanımıyla diğer ($); brüt ve net artı başlangıç")
     for k in MOD:
         v = np.array(R[k]); md = np.median(v, 0)
-        print(f"   {k:8s} " + " / ".join(f"{x:+.3f}" for x in md) + f" | brüt {int((v[:, 4] > 1e-8).sum())}/20, net {int((v[:, 6] > 1e-8).sum())}/20")
+        print(f"   {k:8s} " + " / ".join(f"{x:+.3f}" for x in md) + f" | brüt {int((v[:, 4] > 1e-8).sum())}/20, net {int((v[:, 6] > 1e-8).sum())}/20 | pencere tanımıyla eşleşen {md[7]:+.3f} / diğer {md[8]:+.3f}")
 print("ölçüt: vade brüt farkı ≥ 15/20 iki dönemde (yukarıdaki term satırları)")

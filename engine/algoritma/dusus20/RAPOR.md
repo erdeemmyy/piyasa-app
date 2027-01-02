@@ -1132,6 +1132,7 @@ Bağımsız tekrar: `denetim/brut_katki_kontrol.py` → `sonuc/brut_katki.txt` (
 - Vade, 2019-22: önlenen +636,52, kaçırılan −651,58 $ → brüt −15,06 $ (eşleşen savunmalar −16,18, diğerleri +1,12); uygulama farkı −45,67; net −60,74 $. Brüt 0/20.
 - Vade, 2023-25: önlenen +225,01, kaçırılan −264,57 → brüt −39,56 $ (eşleşen +26,66, diğerleri −66,23); net −70,03 $. Brüt 0/20 → GEÇMEDİ. 2026: brüt +7,88, net −5,89.
 - Karşılaştırma: RV brüt +118,69 / +19,37 $ (20/20 ve 20/20), VIX +65,81 / −49,75.
+- Tanım duyarlılığı: eşleşme kümenin tek ilk ihlaline göre. Her pozitif pencerenin kendi ilk ihlali sayılırsa 2019-22'de eşleşen +90,61 $, diğer −105,67 $ olur (ör. 25 Şubat–24 Mart 2020 savunması kümenin ilk ihlal kapanışında başladığı için ilk tanımda "diğer"de, ama 26-28 Şubat'ta örtüşen pencerelerin kendi ihlallerini kapsıyor); 2023-25 ve 2026 değişmiyor, brüt toplam ve ölçüt aynı. "Diğer" grubu "hiç ihlal yok" anlamına gelmez.
 - Okuma: vadenin geride kalması yalnız ücretten değil; ücretsiz bile kaçırdığı yükseliş önlediği düşüşten büyük. 2023-25'te ilk ihlali yakalayan savunmalar kazandırıyor (+26,66) ama ihlalsiz savunmalar bunu silip geçiyor (−66,23). Kural değişmedi.
 
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
