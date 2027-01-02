@@ -1102,11 +1102,20 @@ Bağımsız tekrar: `denetim/kume_agirlik_kontrol.py` → `sonuc/kume_agirlik.tx
 - Olasılıklar sıkışıyor: temiz günlerde en yüksek aday olasılığı %19,91 / %19,55 (2026: %18,50), %20 eşiğine hiç ulaşmıyor → hiç alarm yok, sonuç al-tutla aynı (774,945 / 886,675 $). Ekonomi 0/20, birincil ölçüt GEÇMEDİ.
 - Okuma: küme ağırlığı RV modelini düzeltmiyor; günlük RV'nin Brier üstünlüğü uzun satış dalgalarının ağırlığından da geliyor. Kural değişmedi.
 
+### #88 (risk21cd): RV'nin Brier kazancı nereden geliyor
+Soru: RV'nin VIX'e göre Brier üstünlüğü düşüşleri yakalamaktan mı, sakin günlerde yanlış alarmı azaltmaktan mı geliyor? Dondurulmuş olasılıklar; kazanç pozitif (düşüş penceresi) ve diğer günlere ayrılır; %20 eşiğinde ham alarm (soğuma öncesi); #87 kümeleri. Dar ölçüt (üçüncü taraf): RV'nin toplam BS'si VIX'ten düşük, pozitif günlerdeki kazancı > 0, alarmlı küme sayısı VIX'ten az değil; 2019-22 ve 2023-25.
+Bağımsız tekrar: `denetim/brier_ayrisim_kontrol.py` → `sonuc/brier_ayrisim.txt` (gün gün döngüyle ayrıştırma, toplamın BS farkına eşitliği denetli; Decimal defter2). Üçüncü tarafın betiği olduğu gibi çalıştı; 73/73 satır aynı, tek fark aşağıda.
+- 2019-22 (564 gün, 92 pozitif, 10 küme): kazanç 0,007265 = pozitif günler 0,000177 + diğer 0,007088 (%97,6'sı düşüş dışı günlerden). Yanlış alarm günü VIX 105 → RV 49; doğru alarm 18 → 22; alarmlı küme 6/10 → 6/10 (RV 2020-08 kümesini kaçırıyor, 2021-12'yi yakalıyor).
+- 2023-25 (536 gün, 55 pozitif, 6 küme): kazanç 0,001109 = 0,000678 + 0,000431. Yanlış alarm 15 → 1, doğru 0 → 2, alarmlı küme 0/6 → 1/6 (yalnız Şubat 2023). Dar ölçüt GEÇTİ.
+- MCB iki dönemde de RV'de kötü (0,00806 / 0,00458; VIX 0,00499 / 0,00267). 2026 tanısı: alarmlı küme RV 0/2, VIX 1/2, vade 2/2; RV'nin pozitif günlerdeki kazancı −0,01325.
+- Ekonomi (al-tuta karşı son, Sharpe0 yüksek, DD derin değil): 2019-22 RV 20/20, 2023-25 0/20. 2026'da üçüncü taraf 12/20, bizim Decimal defterimiz toleranssız 15/20 buldu; fark DD'lerin eşit olduğu başlangıçlarda kayan nokta gürültüsü (±1e-14). 1e-9 toleransla 20/20.
+- Okuma: RV'nin Brier üstünlüğü büyük ölçüde sakin günlerde daha az yanlış alarmdan geliyor, düşüşü daha iyi yakalamaktan değil (2023-25'te yakaladığı tek küme Şubat 2023). Kümeler bağımsız değil, örneklem küçük (10 ve 6 küme). Kural değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 87 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21cc (80 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 87 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 88 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21cd (81 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 88 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 87 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 88 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

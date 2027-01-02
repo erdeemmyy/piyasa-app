@@ -1,0 +1,40 @@
+2019-2022: 564 gün, 92 pozitif, 10 küme [4, 11, 19, 4, 9, 2, 18, 1, 15, 9]
+   vix      BS 0.14090764 MCB 0.00499004 | VIX'e kazanç: pozitif günler +0.00000000, diğer +0.00000000 | alarm doğru 18, yanlış 105 | alarmlı küme 6/10
+   rv       BS 0.13364219 MCB 0.00805913 | VIX'e kazanç: pozitif günler +0.00017720, diğer +0.00708825 | alarm doğru 22, yanlış 49 | alarmlı küme 6/10
+   term     BS 0.14133182 MCB 0.00548899 | VIX'e kazanç: pozitif günler -0.00607012, diğer +0.00564593 | alarm doğru 10, yanlış 58 | alarmlı küme 4/10
+   credit   BS 0.14113843 MCB 0.00517973 | VIX'e kazanç: pozitif günler -0.00038364, diğer +0.00015285 | alarm doğru 17, yanlış 104 | alarmlı küme 5/10
+   breadth  BS 0.14167940 MCB 0.00564443 | VIX'e kazanç: pozitif günler -0.00306157, diğer +0.00228981 | alarm doğru 13, yanlış 81 | alarmlı küme 4/10
+      küme 2019-04-29 (4 gün) alarmlı gün: vix 0 rv 0 term 0 credit 0 breadth 0
+      küme 2019-07-10 (11 gün) alarmlı gün: vix 0 rv 0 term 0 credit 0 breadth 0
+      küme 2020-01-28 (19 gün) alarmlı gün: vix 1 rv 1 term 1 credit 1 breadth 1
+      küme 2020-06-04 (4 gün) alarmlı gün: vix 4 rv 4 term 4 credit 4 breadth 4
+      küme 2020-08-24 (9 gün) alarmlı gün: vix 9 rv 0 term 4 credit 9 breadth 7
+      küme 2021-09-01 (2 gün) alarmlı gün: vix 0 rv 0 term 0 credit 0 breadth 0
+      küme 2021-12-21 (18 gün) alarmlı gün: vix 0 rv 5 term 0 credit 0 breadth 0
+      küme 2022-04-11 (1 gün) alarmlı gün: vix 1 rv 1 term 0 credit 0 breadth 1
+      küme 2022-08-05 (15 gün) alarmlı gün: vix 2 rv 5 term 0 credit 2 breadth 0
+      küme 2022-11-22 (9 gün) alarmlı gün: vix 1 rv 6 term 1 credit 1 breadth 0
+   al-tuta karşı (son yüksek, DD derin değil, Sharpe0 yüksek) başlangıç: vix 20/20 (toleranssız 20), rv 20/20 (toleranssız 20), term 0/20 (toleranssız 0), credit 0/20 (toleranssız 0), breadth 0/20 (toleranssız 0)
+2023-2025: 536 gün, 55 pozitif, 6 küme [7, 10, 4, 14, 18, 2]
+   vix      BS 0.09426369 MCB 0.00267355 | VIX'e kazanç: pozitif günler +0.00000000, diğer +0.00000000 | alarm doğru 0, yanlış 15 | alarmlı küme 0/6
+   rv       BS 0.09315477 MCB 0.00458136 | VIX'e kazanç: pozitif günler +0.00067751, diğer +0.00043142 | alarm doğru 2, yanlış 1 | alarmlı küme 1/6
+   term     BS 0.09399222 MCB 0.00356791 | VIX'e kazanç: pozitif günler +0.00090595, diğer -0.00063448 | alarm doğru 1, yanlış 30 | alarmlı küme 1/6
+   credit   BS 0.09421164 MCB 0.00263104 | VIX'e kazanç: pozitif günler +0.00004830, diğer +0.00000376 | alarm doğru 0, yanlış 15 | alarmlı küme 0/6
+   breadth  BS 0.09444155 MCB 0.00265403 | VIX'e kazanç: pozitif günler +0.00007176, diğer -0.00024962 | alarm doğru 0, yanlış 16 | alarmlı küme 0/6
+      küme 2023-02-08 (7 gün) alarmlı gün: vix 0 rv 2 term 0 credit 0 breadth 0
+      küme 2023-08-29 (10 gün) alarmlı gün: vix 0 rv 0 term 0 credit 0 breadth 0
+      küme 2024-03-20 (4 gün) alarmlı gün: vix 0 rv 0 term 0 credit 0 breadth 0
+      küme 2024-07-05 (14 gün) alarmlı gün: vix 0 rv 0 term 0 credit 0 breadth 0
+      küme 2025-02-04 (18 gün) alarmlı gün: vix 0 rv 0 term 1 credit 0 breadth 0
+      küme 2025-10-27 (2 gün) alarmlı gün: vix 0 rv 0 term 0 credit 0 breadth 0
+   al-tuta karşı (son yüksek, DD derin değil, Sharpe0 yüksek) başlangıç: vix 0/20 (toleranssız 0), rv 0/20 (toleranssız 0), term 0/20 (toleranssız 0), credit 0/20 (toleranssız 0), breadth 0/20 (toleranssız 0)
+2026-2026: 186 gün, 32 pozitif, 2 küme [15, 17]
+   vix      BS 0.13462867 MCB 0.02270151 | VIX'e kazanç: pozitif günler +0.00000000, diğer +0.00000000 | alarm doğru 7, yanlış 6 | alarmlı küme 1/2
+   rv       BS 0.14631854 MCB 0.00714378 | VIX'e kazanç: pozitif günler -0.01325000, diğer +0.00156014 | alarm doğru 0, yanlış 5 | alarmlı küme 0/2
+   term     BS 0.13098492 MCB 0.02611917 | VIX'e kazanç: pozitif günler +0.00235652, diğer +0.00128724 | alarm doğru 11, yanlış 10 | alarmlı küme 2/2
+   credit   BS 0.13416536 MCB 0.02384164 | VIX'e kazanç: pozitif günler +0.00047326, diğer -0.00000994 | alarm doğru 7, yanlış 6 | alarmlı küme 1/2
+   breadth  BS 0.13491213 MCB 0.01950692 | VIX'e kazanç: pozitif günler +0.00008892, diğer -0.00037237 | alarm doğru 7, yanlış 6 | alarmlı küme 1/2
+      küme 2026-02-19 (15 gün) alarmlı gün: vix 7 rv 0 term 9 credit 7 breadth 7
+      küme 2026-10-07 (17 gün) alarmlı gün: vix 0 rv 0 term 2 credit 0 breadth 0
+   al-tuta karşı (son yüksek, DD derin değil, Sharpe0 yüksek) başlangıç: vix 0/20 (toleranssız 0), rv 20/20 (toleranssız 15), term 0/20 (toleranssız 0), credit 0/20 (toleranssız 0), breadth 0/20 (toleranssız 0)
+dar birincil ölçüt: GEÇTİ
