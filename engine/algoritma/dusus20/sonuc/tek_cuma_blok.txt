@@ -1,0 +1,22 @@
+2019-2022
+   rv       çıkan 2021-12-21…2022-01-19 (kazanç 1.063608), kalan 545/564: VIX BS 0.1218354 MCB 0.0051535 | model BS 0.1162683 MCB 0.0047517 → model iyi
+   term     çıkan 2020-01-28…2020-02-25 (kazanç 0.560280), kalan 545/564: VIX BS 0.1191557 MCB 0.0048497 | model BS 0.1206227 MCB 0.0048948 → model kötü
+   credit   çıkan 2021-02-16…2021-03-15 (kazanç 0.046493), kalan 544/564: VIX BS 0.1442612 MCB 0.0045691 | model BS 0.1445860 MCB 0.0047902 → model kötü
+   breadth  çıkan 2020-05-06…2020-06-03 (kazanç 0.321148), kalan 544/564: VIX BS 0.1424846 MCB 0.0035535 | model BS 0.1438750 MCB 0.0043826 → model kötü
+   ilk başlangıç: en yararlı cuma 2020-03-13 → 2020-03-16 SPY -10.9423%, kapatınca brüt farkı eksiye düşen cuma 0/31
+   en yararlı cumalar ['2020-03-13']; çıkarılınca medyan fark brüt +22.27666 $, net -100.870 $; artı başlangıç brüt 20/20, net 0/20
+2023-2025
+   rv       çıkan 2023-08-16…2023-09-13 (kazanç 0.607686), kalan 516/536: VIX BS 0.0820999 MCB 0.0032311 | model BS 0.0821257 MCB 0.0061967 → model kötü
+   term     çıkan 2024-07-02…2024-07-30 (kazanç 0.324322), kalan 516/536: VIX BS 0.0761600 MCB 0.0040492 | model BS 0.0765066 MCB 0.0047634 → model kötü
+   credit   çıkan 2025-01-31…2025-02-28 (kazanç 0.016824), kalan 516/536: VIX BS 0.0719337 MCB 0.0056519 | model BS 0.0719122 MCB 0.0056268 → model iyi
+   breadth  çıkan 2023-08-22…2023-09-19 (kazanç 0.134884), kalan 516/536: VIX BS 0.0821833 MCB 0.0032956 | model BS 0.0826295 MCB 0.0034287 → model kötü
+   ilk başlangıç: en yararlı cuma 2023-02-17 → 2023-02-21 SPY -2.0061%, kapatınca brüt farkı eksiye düşen cuma 0/8
+   en yararlı cumalar ['2023-02-17']; çıkarılınca medyan fark brüt +3.89665 $, net -32.125 $; artı başlangıç brüt 20/20, net 0/20
+2026-2026
+   rv       çıkan 2026-05-13…2026-06-10 (kazanç 0.139992), kalan 166/186: VIX BS 0.1482215 MCB 0.0297559 | model BS 0.1621632 MCB 0.0110587 → model kötü
+   term     çıkan 2026-02-19…2026-03-18 (kazanç 0.292718), kalan 166/186: VIX BS 0.0922617 MCB 0.0052979 | model BS 0.0899423 MCB 0.0060299 → model iyi
+   credit   çıkan 2026-10-08…2026-11-04 (kazanç 0.054350), kalan 166/186: VIX BS 0.0802766 MCB 0.0254595 | model BS 0.0800848 MCB 0.0256869 → model iyi
+   breadth  çıkan 2026-09-28…2026-10-23 (kazanç 0.052998), kalan 166/186: VIX BS 0.1091329 MCB 0.0269186 | model BS 0.1097698 MCB 0.0234199 → model kötü
+   ilk başlangıç: en yararlı cuma 2026-07-10 → 2026-07-13 SPY -0.7656%, kapatınca brüt farkı eksiye düşen cuma 0/3
+   en yararlı cumalar ['2026-07-10']; çıkarılınca medyan fark brüt +0.35962 $, net -6.385 $; artı başlangıç brüt 20/20, net 0/20
+birincil ölçüt (brüt ≥15/20 iki dönemde): GEÇTİ
