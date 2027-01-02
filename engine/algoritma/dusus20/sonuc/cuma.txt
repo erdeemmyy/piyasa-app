@@ -1,0 +1,24 @@
+2019-2022
+   cuma aralığı 31, SPY düşen 15
+   al-tut  son 774.945, DD -33.7173, Sharpe0 0.60505, emir 2, ücret 4.275; masrafsız brüt 780.33523
+   rv      son 861.895, DD -20.8906, Sharpe0 0.85068, emir 17, ücret 32.610; masrafsız brüt 899.63218
+   cuma    son 715.580, DD -29.1824, Sharpe0 0.52878, emir 64, ücret 118.965; masrafsız brüt 851.91961
+   cuma − al-tut: 0/20, net son farkı medyanı -59.365 $, brüt farkı medyanı +71.584 $ (artı 20/20)
+   cuma − rv: 0/20, net son farkı medyanı -146.315 $, brüt farkı medyanı -47.713 $ (artı 0/20)
+   ortak 0/20
+2023-2025
+   cuma aralığı 8, SPY düşen 4
+   al-tut  son 886.675, DD -18.7552, Sharpe0 1.34285, emir 2, ücret 4.390; masrafsız brüt 892.62896
+   rv      son 895.400, DD -18.8517, Sharpe0 1.38524, emir 6, ücret 11.715; masrafsız brüt 911.93022
+   cuma    son 857.435, DD -19.4724, Sharpe0 1.26855, emir 18, ücret 33.395; masrafsız brüt 905.70225
+   cuma − al-tut: 0/20, net son farkı medyanı -29.240 $, brüt farkı medyanı +13.073 $ (artı 20/20)
+   cuma − rv: 0/20, net son farkı medyanı -37.970 $, brüt farkı medyanı -6.228 $ (artı 0/20)
+   ortak 0/20
+2026-2026
+   cuma aralığı 3, SPY düşen 2
+   al-tut  son 509.600, DD -11.4595, Sharpe0 0.21108, emir 2, ücret 4.010; masrafsız brüt 513.66457
+   rv      son 512.265, DD -11.4595, Sharpe0 0.24823, emir 4, ücret 7.550; masrafsız brüt 519.78133
+   cuma    son 501.860, DD -11.4595, Sharpe0 0.10506, emir 8, ücret 14.610; masrafsız brüt 516.00710
+   cuma − al-tut: 0/20, net son farkı medyanı -7.740 $, brüt farkı medyanı +2.343 $ (artı 20/20)
+   cuma − rv: 0/20, net son farkı medyanı -10.400 $, brüt farkı medyanı -3.774 $ (artı 0/20)
+   ortak 0/20
