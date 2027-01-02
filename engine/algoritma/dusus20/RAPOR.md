@@ -1144,11 +1144,19 @@ Bağımsız tekrar: `denetim/sektor_genislik_kontrol.py` → `sonuc/sektor_genis
 - Tanı (ilk başlangıç): vade savunmalarının sinyal gününde sektör çoğunluğu SPY'yi geçiyordu: ilk ihlali kapsamayanlarda 2/7 ve 1/4, kapsayanlarda 1/5 ve 2/3 → ayırt etmiyor.
 - Okuma: sektör genişliği VIX'i ekonomide iyileştiriyor ama RV'ye yetişmiyor; olasılık puanı dönemler arası tutarsız. Kural değişmedi. 76-92 birincil ölçütlerde 4 geçti (#78, #79, #86, #88), 13 geçmedi.
 
+### #93 (risk21ci): VIX + sektör çiftlerinin ortak stresi
+Soru: 9 sektör ETF'sinden çiftlerin aynı gün kendi alt %5 günlük getiri eşiğinin (önceki 252 seans) altında kalma oranı (36 çift, son 20 seans ortalaması) VIX'e bilgi katıyor mu? Model: log VIX + bu oran, yıllık yeniden eğitim. Ölçüt (üçüncü taraf): BS ve MCB'de hem VIX hem RV'den iyi, 2019-22 ve 2023-25; ekonomi ayrıca al-tuta ve RV'ye ≥ 15/20.
+Bağımsız tekrar: `denetim/sektor_cift_stres_kontrol.py` → `sonuc/sektor_cift_stres.txt` (eşik, çift sayımı ve 20 seans ortalaması kendi döngülerimizle, pandas rolling olmadan; lojistik regresyon kendi standartlaştırmamızla; Decimal defter2). Üçüncü tarafın betiği olduğu gibi çalıştı; 58/58 satır aynı. Yeni modelin olasılıkları için ilk karşı teyit bu tekrar.
+- 2019-22: BS 0,139623 / MCB 0,004102 → VIX'ten (0,140908 / 0,004990) iki ölçüte de iyi; RV'ye karşı BS kötü (0,133642), MCB iyi (0,008059). Alarm günü doğru 11, yanlış 68 (VIX 18 / 105).
+- 2023-25: BS 0,093932 / MCB 0,002208 → VIX'ten iyi, RV'den BS'de kötü (0,093155). Yanlış alarm 15 → 4 ama doğru alarm 0. → GEÇMEDİ.
+- Ekonomi (son, medyan): 709,80 / 844,58 $; al-tut 774,95 / 886,68, RV 861,90 / 895,40. Ortak 0/20. 2026: 510,39 $ (al-tut 509,60).
+- Okuma: çift stresi VIX'in olasılık puanını biraz iyileştiriyor ama RV'ye yetişmiyor; getiride al-tutun gerisinde. Kural değişmedi. 76-93: 4 geçti (#78, #79, #86, #88), 14 geçmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 92 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ch (85 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 92 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 93 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21ci (86 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 93 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 92 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 93 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).

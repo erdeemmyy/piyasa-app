@@ -1,0 +1,48 @@
+2019-2022: 564 gün, 92 pozitif
+   vix      BS 0.1409076 MCB 0.0049900 | alarm günü doğru 18, yanlış 105
+   rv       BS 0.1336422 MCB 0.0080591 | alarm günü doğru 22, yanlış 49
+   term     BS 0.1413318 MCB 0.0054890 | alarm günü doğru 10, yanlış 58
+   credit   BS 0.1411384 MCB 0.0051797 | alarm günü doğru 17, yanlış 104
+   breadth  BS 0.1416794 MCB 0.0056444 | alarm günü doğru 13, yanlış 81
+   cift     BS 0.1396231 MCB 0.0041020 | alarm günü doğru 11, yanlış 68
+   cift BS ve MCB'de VIX ve RV'den iyi: False
+   al-tut  son 774.945, DD -33.7173, Sharpe0 0.60505
+   vix     son 788.180, DD -20.8906, Sharpe0 0.75064
+   rv      son 861.895, DD -20.8906, Sharpe0 0.85068
+   cift    son 709.795, DD -24.5614, Sharpe0 0.57802
+   cift − al-tut: son yüksek 0/20, üçü birden 0/20
+   cift − rv: son yüksek 0/20, üçü birden 0/20
+   cift − vix: son yüksek 0/20, üçü birden 0/20
+   al-tut ve RV'ye ortak 0/20
+2023-2025: 536 gün, 55 pozitif
+   vix      BS 0.0942637 MCB 0.0026735 | alarm günü doğru 0, yanlış 15
+   rv       BS 0.0931548 MCB 0.0045814 | alarm günü doğru 2, yanlış 1
+   term     BS 0.0939922 MCB 0.0035679 | alarm günü doğru 1, yanlış 30
+   credit   BS 0.0942116 MCB 0.0026310 | alarm günü doğru 0, yanlış 15
+   breadth  BS 0.0944416 MCB 0.0026540 | alarm günü doğru 0, yanlış 16
+   cift     BS 0.0939322 MCB 0.0022082 | alarm günü doğru 0, yanlış 4
+   cift BS ve MCB'de VIX ve RV'den iyi: False
+   al-tut  son 886.675, DD -18.7552, Sharpe0 1.34285
+   vix     son 806.650, DD -19.1342, Sharpe0 1.20579
+   rv      son 895.400, DD -18.8517, Sharpe0 1.38524
+   cift    son 844.575, DD -19.7055, Sharpe0 1.25908
+   cift − al-tut: son yüksek 0/20, üçü birden 0/20
+   cift − rv: son yüksek 0/20, üçü birden 0/20
+   cift − vix: son yüksek 20/20, üçü birden 0/20
+   al-tut ve RV'ye ortak 0/20
+2026-2026: 186 gün, 32 pozitif
+   vix      BS 0.1346287 MCB 0.0227015 | alarm günü doğru 7, yanlış 6
+   rv       BS 0.1463185 MCB 0.0071438 | alarm günü doğru 0, yanlış 5
+   term     BS 0.1309849 MCB 0.0261192 | alarm günü doğru 11, yanlış 10
+   credit   BS 0.1341654 MCB 0.0238416 | alarm günü doğru 7, yanlış 6
+   breadth  BS 0.1349121 MCB 0.0195069 | alarm günü doğru 7, yanlış 6
+   cift     BS 0.1369174 MCB 0.0218139 | alarm günü doğru 6, yanlış 4
+   cift BS ve MCB'de VIX ve RV'den iyi: False
+   al-tut  son 509.600, DD -11.4595, Sharpe0 0.21108
+   vix     son 508.840, DD -11.4595, Sharpe0 0.20482
+   rv      son 512.265, DD -11.4595, Sharpe0 0.24823
+   cift    son 510.385, DD -11.4595, Sharpe0 0.22464
+   cift − al-tut: son yüksek 20/20, üçü birden 20/20
+   cift − rv: son yüksek 0/20, üçü birden 0/20
+   cift − vix: son yüksek 20/20, üçü birden 20/20
+   al-tut ve RV'ye ortak 0/20
