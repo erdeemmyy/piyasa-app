@@ -23,6 +23,6 @@ N_ALT = 999; rng = np.random.default_rng(2027)
 FARK = []; SINIR = 1e-4   # float/Decimal pay farkı sınırı (eşik 0,60; kuruş ve 6 hane adet yuvarlaması)
 for a_, b_ in (("2019", "2022"), ("2023", "2025"), ("2026", "2026")):
     t = T.loc[a_:b_]
-    L, karar = donem_takvim(t, T.fiyat.to_numpy(), T.index.get_loc(t.index[0]), kural_agirlik, DP, defter2, rng, N_ALT, FARK)
+    L, karar, _ = donem_takvim(t, T.fiyat.to_numpy(), T.index.get_loc(t.index[0]), kural_agirlik, DP, defter2, rng, N_ALT, FARK)
     print(f"{a_}-{b_}: " + L[0]); [print(x) for x in L[1:]]
 satir, ok_ = fark_ozet(FARK, SINIR); print(satir); assert ok_

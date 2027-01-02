@@ -60,8 +60,16 @@ F3 = np.r_[np.full(50, 100.0), np.full(100, 94.0)]; T3 = cerceve(F3, [35, 40], [
 defter_sap = lambda F, w: (np.array([500.0 * F[-1] / F[0]]), 0, 0.0)
 FK, say = [], []
 for bas_, son_ in ((0, 50), (50, 100), (100, 150)):
-    L, karar = donem_takvim(T3.iloc[bas_:son_], F3, bas_, kural_agirlik, pay_sap, defter_sap,
+    L, karar, _ = donem_takvim(T3.iloc[bas_:son_], F3, bas_, kural_agirlik, pay_sap, defter_sap,
                             np.random.default_rng(0), 5, FK)
     assert karar == "YETERSİZ VERİ" and "vade net son medyanı" in L[0], (karar, L)
 satir, ok_ = fark_ozet(FK, 1e-4); assert FK == [] and ok_ and "yetersiz veri" in satir
 print("giriş testleri: 3 senaryo geçti")
+
+# 4) kısmen ölçülebilen dönem: 50 kapanış 100, 5. konum 94, vade alarmı 3. konumda, tohum 2027 → yalnız j=0-3 ölçülür;
+#    olay istatistikleri yalnız bu başlangıçlardan (atlananlar 0 olarak girmez), net ve 15/20 paydası tüm başlangıçlar
+F4 = np.full(50, 100.0); F4[5] = 94.0; T4 = cerceve(F4, [1, 2, 3], []); T4["pterm"] = 0.0; T4.iloc[3, T4.columns.get_loc("pterm")] = 0.5
+L, karar, S4 = donem_takvim(T4, F4, 0, kural_agirlik, pay_sap, defter_sap, np.random.default_rng(2027), 999, [])
+assert np.isnan(S4[4:, 1:]).all() and not np.isnan(S4[:4, [1, 5]]).any() and not np.isnan(S4[:, 0]).any()
+assert f"gözlenen {np.median(S4[:4, 1]):.0f}," in L[1] and f"eşitlik medyanı {np.median(S4[:4, 5]):.0f}/999" in L[2] and "/20" in L[3] and karar == "GEÇMEDİ", L
+print("giriş testleri: 4 senaryo geçti;", "örnek:", L[1].split(";")[1].strip(), "|", L[2].split(";")[1].strip())

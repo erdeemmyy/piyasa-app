@@ -34,7 +34,8 @@ def yeniden(s, yil, rng):
 
 def donem_takvim(t, FT, o, kural_agirlik, DP, defter2, rng, N_ALT, FARK, bas=20):
     """t dönem çerçevesi (fiyat, temiz, y, pterm). Net son değer her başlangıçta olay filtresinden bağımsız hesaplanır; değerlendirilecek
-    kümesi olmayan başlangıç rastgele takvim karşılaştırmasına girmez. Döner: satırlar (yazdırılacak) ve karar."""
+    kümesi olmayan başlangıç rastgele takvim karşılaştırmasına ve olay istatistiklerine (gözlenen, ortalama, sıra, eşitlik) girmez; savunma günü,
+    net ve 15/20 eşiği (paydası tüm başlangıçlar) aynı. Döner: satırlar, karar, S."""
     ok = (t.temiz & t.y.notna()).to_numpy()
     K = kumeler(np.flatnonzero(ok & (t.y.to_numpy() == 1)))
     ihl, ic, dis = donem_ihlalleri(FT, o, len(t), K); K = [K[k] for k in ic]
@@ -43,7 +44,7 @@ def donem_takvim(t, FT, o, kural_agirlik, DP, defter2, rng, N_ALT, FARK, bas=20)
         b = t.iloc[j:]; n = len(b) - 2; Fb = b.fiyat.to_numpy(); yil = b.index[1:n + 1].year.to_numpy()
         s = kural_agirlik((b.temiz & (b.pterm >= 0.2)).to_numpy()[:n])[0] == 0.5; ix, gec = gecerli_ix(ihl, j); ix = ix[gec]
         NS.append([float(defter2(Fb[1:], 1 - 0.5 * s)[0][-1]), float(defter2(Fb[1:], np.ones(n))[0][-1])])
-        if len(ix) == 0: S.append([s.sum(), 0, np.nan, np.nan, np.nan, 0]); YET += 1; continue   # ihlalden önce pozisyon yok → yetersiz
+        if len(ix) == 0: S.append([s.sum(), np.nan, np.nan, np.nan, np.nan, np.nan]); YET += 1; continue   # ihlalden önce pozisyon yok → olay istatistiklerine girmez
         p0 = pay_float(Fb[1:], 1 - 0.5 * s); pd0 = DP(Fb[1:], 1 - 0.5 * s)[1]; FARK.append((np.abs(p0 - pd0).max(), str(t.index[0].year), j, "gözlenen"))
         gozlenen = int((pd0[ix] < 0.6).sum()); alt = []
         for r in range(N_ALT):
@@ -54,12 +55,12 @@ def donem_takvim(t, FT, o, kural_agirlik, DP, defter2, rng, N_ALT, FARK, bas=20)
         alt = np.array(alt); S.append([s.sum(), gozlenen, alt.mean(), np.median(alt), (alt < gozlenen).mean() * 100, (alt == gozlenen).sum()])
     S = np.array(S, float); son, tut = np.median(NS, 0); L = [f"{len(K)} küme (ihlali dönem dışında {dis}); vade net son medyanı {son:.3f} $ (al-tut {tut:.3f})"]
     if YET == bas:
-        L.append(f"   değerlendirilecek küme yok ({bas}/{bas} başlangıç) → YETERSİZ VERİ"); return L, "YETERSİZ VERİ"
+        L.append(f"   değerlendirilecek küme yok ({bas}/{bas} başlangıç) → YETERSİZ VERİ"); return L, "YETERSİZ VERİ", S
     L.append(f"   savunma günü medyan {np.nanmedian(S[:, 0]):.0f}; korunan küme gözlenen {np.nanmedian(S[:, 1]):.0f}, rastgele takvim ortalaması medyanı {np.nanmedian(S[:, 2]):.3f}")
     L.append(f"   geride bırakılan takvim yüzdesi medyan {np.nanmedian(S[:, 4]):.2f} (en az {np.nanmin(S[:, 4]):.2f}, en çok {np.nanmax(S[:, 4]):.2f}); eşitlik medyanı {np.nanmedian(S[:, 5]):.0f}/{N_ALT}")
     gecen = int((S[:, 4] > 95).sum())
     L.append(f"   %95'i geçen başlangıç {gecen}/{bas}" + (f"; değerlendirilecek kümesi olmayan başlangıç {YET} (yetersiz veri)" if YET else ""))
-    return L, ("GEÇTİ" if gecen >= 15 else "GEÇMEDİ")
+    return L, ("GEÇTİ" if gecen >= 15 else "GEÇMEDİ"), S
 
 
 def fark_ozet(FARK, SINIR):
