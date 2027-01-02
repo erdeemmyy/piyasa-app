@@ -1126,11 +1126,19 @@ Bağımsız tekrar: `denetim/esit_takvim_kontrol.py` → `sonuc/esit_takvim.txt`
 - Net: vade 714,21 / 816,65 $, al-tut 774,95 / 886,68 $; vade al-tuta 0/20.
 - Okuma: vade rastgele yerleştirilmiş aynı süreli savunmadan biraz daha iyi zamanlanıyor (~%90. yüzdelik) ama eşiği geçmiyor; koruduğu kümelerin önemli kısmı yalnızca çok gün savunmada kalmasından. Getiride al-tutun gerisinde. Kural değişmedi.
 
+### #91 (risk21cg): vade savunmasının masrafsız getirisi, önlenen düşüş ve kaçırılan yükseliş
+Soru: Vade modeli (VIX/VIX3M) ücretler olmasa al-tutu geçer mi; savunmada önlenen düşüş kaçırılan yükselişten büyük mü? Gölge hesap ücretsiz, sürekli adetle: savunma başında hisse değerinin yarısı nakde, nakit savunma boyunca sabit, sonunda yeniden alım. Katkılar dönem sonu SPY dolarında; "eşleşen" savunma #89 ilk ihlal seansını kapsayan savunma. Ölçüt (üçüncü taraf): vade brüt farkı ≥ 15/20 başlangıçta artı, 2019-22 ve 2023-25.
+Bağımsız tekrar: `denetim/brut_katki_kontrol.py` → `sonuc/brut_katki.txt` (gölge hesap gün gün, katkı toplamı + al-tut = gölge son değer denetli; net Decimal defter2). Üçüncü tarafın betiği olduğu gibi çalıştı; 82/82 satır aynı.
+- Vade, 2019-22: önlenen +636,52, kaçırılan −651,58 $ → brüt −15,06 $ (eşleşen savunmalar −16,18, diğerleri +1,12); uygulama farkı −45,67; net −60,74 $. Brüt 0/20.
+- Vade, 2023-25: önlenen +225,01, kaçırılan −264,57 → brüt −39,56 $ (eşleşen +26,66, diğerleri −66,23); net −70,03 $. Brüt 0/20 → GEÇMEDİ. 2026: brüt +7,88, net −5,89.
+- Karşılaştırma: RV brüt +118,69 / +19,37 $ (20/20 ve 20/20), VIX +65,81 / −49,75.
+- Okuma: vadenin geride kalması yalnız ücretten değil; ücretsiz bile kaçırdığı yükseliş önlediği düşüşten büyük. 2023-25'te ilk ihlali yakalayan savunmalar kazandırıyor (+26,66) ama ihlalsiz savunmalar bunu silip geçiyor (−66,23). Kural değişmedi.
+
 ### Seçim yanlılığı uyarısı (aynı 2016-25 verisinde çoklu deneme)
-Bu raporda aynı 2016-25 SPY verisi üzerinde en az 90 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21cf (83 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 90 bir alt sınırdır. Durum üç ayrı başlıkta:
+Bu raporda aynı 2016-25 SPY verisi üzerinde en az 91 ayrı soru ya da aday denendi: 7 ön kayıt dışı model adayı ve üçüncü taraf turları risk21b–risk21cg (84 tur). Turların çoğunda birden çok kural, eşik ya da özellik varyantı var (ör. ilk alarm: 3 özellik × 2 eşik; risk21ab: 5 özellik + tepki); tam varyant sayımı yapılmadı, bu yüzden 91 bir alt sınırdır. Durum üç ayrı başlıkta:
 1. Dönem içi başarı: tek aday ölçütünü geçti. risk21ao (SPY alarmlı ilk blok, RSP ve IWM) 2016-25'te iki fonda 20/20 geçti; bu bir sonradan tanıdır. Diğer adayların hiçbiri ön tanımlı ölçütünü geçmedi.
 2. Stres testi: risk21ap'te bu adayın en etkili tek bloğu (24 Şub – 23 Mar 2020) atlanınca, al-tuta karşı iki fonda da 0/20 kaldı. 2021-25'te de aynı ağırlıktaki pasif karışımı geçmiyor.
-3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 90 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
+3. Canlı kullanım: kural önerilmiyor. Aynı veride en az 91 deneme yapıldı ve görülmemiş veri yok; tek geçen adayın geçmesi şansla açıklanabilir. Görülmemiş veri (ör. 2026 sonrası ya da başka endeks) olmadan canlıya bağlanmamalı. Eğitim dışı ama araştırmada kısmen kullanılmış 2026'da (#74) RV statik eşten daha sığ düşüş veremedi (0/20).
 
 ## Dosyalar
 - `PLAN.md` ön kayıt · `dusus20.py` kod · `sonuc/sonuc.txt` tüm tablolar · `sonuc/tahmin_gspc.csv.gz`, `sonuc/tahmin_spy.csv.gz` günlük tahminler (Date, her model olasılığı, y = olay; 2000 öncesi satırlar boş).
