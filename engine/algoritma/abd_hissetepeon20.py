@@ -3,7 +3,7 @@
 
   python algoritma/abd_hissedip60.py --veri          (özellik paneli → /tmp/hd; önce bu)
   python algoritma/abd_hissetepeon20.py --etiket     (tepe20 etiketi; ~1 dk)
-  python algoritma/abd_hissetepeon20.py --egit       (yıllık ileri yürüyüş, ~6 dk; arka planda. /tmp/hd/on* dosyaları abd_hisseon20 ile ORTAK, üstüne yazar)
+  python algoritma/abd_hissetepeon20.py --egit       (yıllık ileri yürüyüş, ~6 dk; arka planda. etiket/skor dosyaları /tmp/hd/*_tepe.*; abd_hisseon20 *_dip.* kullanır, yön uyuşmazsa durur)
   python algoritma/abd_hissetepeon20.py --denetim    (sinyal sayısı, canlı skor dağılımı, canlı kodla eşitlik; SONUÇ yazmaz)
   python algoritma/abd_hissetepeon20.py              (tam çalışma)
 
@@ -42,7 +42,7 @@ def hazirla():
 
 
 def etiket():
-    S.etiket_hazirla(); Q = pd.read_pickle(f"{HD}/on.pkl"); ad = json.load(open(f"{HD}/ad.json")); Q["r60"] = np.load(f"{HD}/x.npy", mmap_mode="r")[:, ad.index(R60)]; Q.to_pickle(f"{HD}/on.pkl")
+    S.etiket_hazirla(); Q = S.oku("on"); ad = json.load(open(f"{HD}/ad.json")); Q["r60"] = np.load(f"{HD}/x.npy", mmap_mode="r")[:, ad.index(R60)]; S.yaz(Q, "on")
 
 
 R60 = "r60"

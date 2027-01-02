@@ -1,5 +1,6 @@
 """abd_hisseon20: etiket tanımı ve kesinleşme günü, olc() kıyasları elle."""
 import os, sys
+import pytest
 import numpy as np, pandas as pd
 B = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [B, os.path.join(os.path.dirname(B), "piyasa_yonu", "dip_tepe")]
 import abd_hisseon20 as S
@@ -63,3 +64,20 @@ def test_olc_basit_eksik_kiyas_eslesir(monkeypatch):
     for kn in ("basit", "basit eşit kapsam"):
         f = T["x", "isabet", kn, "2001-26"]; assert np.allclose(f.fark.values, 0.0), (kn, f)
         assert (f.n == f.kn).all() and (f.n == 65).all()
+
+
+def test_yon_dosyalari_karismaz(tmp_path, monkeypatch):
+    """Ters sıra: dip eğitimi → tepe eğitimi → dip raporu. Dip raporu kendi dosyasını okumalı; yönü yanlış dosya durdurmalı."""
+    monkeypatch.setattr(S, "HD", str(tmp_path))
+    dip, tepe = pd.DataFrame(dict(isabet=[1.0, 0.0])), pd.DataFrame(dict(isabet=[0.0, 0.0]))
+    monkeypatch.setattr(S, "YON", "dip"); S.yaz(dip, "oos_on"); np.savez(S.yol("on_s", "npz"), yon=np.array("dip"), y=np.r_[1.0])
+    monkeypatch.setattr(S, "YON", "tepe"); S.yaz(tepe, "oos_on"); np.savez(S.yol("on_s", "npz"), yon=np.array("tepe"), y=np.r_[0.0])
+    monkeypatch.setattr(S, "YON", "dip"); D = S.oku("oos_on"); assert D.isabet.tolist() == [1.0, 0.0] and D.attrs["yon"] == "dip"; assert S.s_oku()["y"][0] == 1.0
+    monkeypatch.setattr(S, "YON", "tepe"); assert S.oku("oos_on").isabet.tolist() == [0.0, 0.0] and S.s_oku()["y"][0] == 0.0
+    tepe.assign(x=1).to_pickle(f"{tmp_path}/oos_on_dip.pkl")     # eski biçim ya da yanlış kopya: yön alanı yok
+    monkeypatch.setattr(S, "YON", "dip")
+    with pytest.raises(SystemExit): S.oku("oos_on")
+    D = tepe.copy(); D.attrs["yon"] = "tepe"; D.to_pickle(f"{tmp_path}/oos_on_dip.pkl")
+    with pytest.raises(SystemExit): S.oku("oos_on")
+    np.savez(f"{tmp_path}/on_s_dip.npz", yon=np.array("tepe"), y=np.r_[0.0])
+    with pytest.raises(SystemExit): S.s_oku()

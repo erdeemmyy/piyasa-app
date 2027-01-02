@@ -3,7 +3,7 @@ bu, aynı günün bütün hisselerinden ve oynaklığı eşit hisselerden daha s
 
   python algoritma/abd_hissedip60.py --veri     (özellik paneli → /tmp/hd, ~1 dk; önce bu)
   python algoritma/abd_hisseon20.py --etiket    (dip20 etiketi, döngü özellikleri, 60 günlük yol → /tmp/hd/on*.*, ~1 dk)
-  python algoritma/abd_hisseon20.py --egit      (2000-2026 yıllık ileri yürüyüş → /tmp/hd/oos_on.pkl, ~7 dk; arka planda)
+  python algoritma/abd_hisseon20.py --egit      (2000-2026 yıllık ileri yürüyüş → /tmp/hd/oos_on_dip.pkl, ~7 dk; arka planda)
   python algoritma/abd_hisseon20.py --denetim   (yalnız sinyal sayısı, canlı skor dağılımı ve canlı kodla özellik eşitliği; SONUÇ yazmaz)
   python algoritma/abd_hisseon20.py             (tam çalışma)
 
@@ -33,6 +33,28 @@ OLCU = ["isabet", "getiri", "arti", "asagi", "vol60"]
 YON = "dip"   # abd_hissetepeon20.py bunu "tepe" yapar (süreçler fork ile devralır)
 
 
+def yol(ad, uz="pkl"):
+    """Yöne bağlı ara dosya (etiket/skor): on_dip.pkl, oos_on_tepe.pkl … Özellik dosyaları (on_x, on_m, on_ad) yönden bağımsız, ortak."""
+    return f"{HD}/{ad}_{YON}.{uz}"
+
+
+def yaz(D, ad):
+    D = D.copy(); D.attrs["yon"] = YON; D.to_pickle(yol(ad))
+
+
+def oku(ad):
+    """Dosyadaki yön bu çalışmanın yönüyle aynı değilse dur (tepe skorları dip raporuna, ya da tersi, karışmasın)."""
+    D = pd.read_pickle(yol(ad)); y = D.attrs.get("yon")
+    if y != YON: raise SystemExit(f"{yol(ad)}: dosyanın yönü {y!r}, bu çalışma {YON!r} — önce bu yönde --etiket/--egit çalıştırın")
+    return D
+
+
+def s_oku():
+    S = np.load(yol("on_s", "npz")); y = str(S["yon"]) if "yon" in S.files else None
+    if y != YON: raise SystemExit(f"{yol('on_s', 'npz')}: dosyanın yönü {y!r}, bu çalışma {YON!r}")
+    return S
+
+
 def _satir(a):
     (ev, t), c = a; H6.yol(); from onceden import onceden_etiket, dongu
     E, _ = onceden_etiket(c, 0.20, 20); k = E.bilinme20.values; bil = np.array([c.index[int(i)].value if i == i else np.iinfo(np.int64).max for i in k])
@@ -58,12 +80,12 @@ def etiket_hazirla():
     import joblib; ad = json.load(open(f"{HD}/ad.json")); nx = ad[:np.load(f"{HD}/x.npy", mmap_mode="r").shape[1]]; AD = nx + R[0][2] + ad[len(nx):] + list(B.columns)
     _, Fk = joblib.load(os.path.join(PY, "dip_tepe", "model", f"on_hisse_{YON}20.joblib")); print("özellik", len(AD), "| canlı modelde olup burada olmayan:", [z for z in Fk if z not in AD], "| fazlası:", [z for z in AD if z not in Fk])
     np.save(f"{HD}/on_x.npy", np.hstack([np.load(f"{HD}/x.npy"), X2])); np.save(f"{HD}/on_m.npy", np.hstack([M, b])); json.dump(AD, open(f"{HD}/on_ad.json", "w"))
-    Q["dd60"] = np.load(f"{HD}/x.npy", mmap_mode="r")[:, ad.index("dd60")]; Q.drop(columns=["g60", "ix"]).to_pickle(f"{HD}/on.pkl")
+    Q["dd60"] = np.load(f"{HD}/x.npy", mmap_mode="r")[:, ad.index("dd60")]; yaz(Q.drop(columns=["g60", "ix"]), "on")
 
 
 def _yil(yr):
     H6.yol(); from fit import model
-    X = np.load(f"{HD}/on_x.npy", mmap_mode="r"); M = np.load(f"{HD}/on_m.npy", mmap_mode="r"); mi = np.load(f"{HD}/mi.npy", mmap_mode="r"); t0, t1 = T(f"{yr}-01-01"), T(f"{yr + 1}-01-01"); S = np.load(f"{HD}/on_s.npz"); y, tarih = S["y"], S["tarih"]
+    X = np.load(f"{HD}/on_x.npy", mmap_mode="r"); M = np.load(f"{HD}/on_m.npy", mmap_mode="r"); mi = np.load(f"{HD}/mi.npy", mmap_mode="r"); t0, t1 = T(f"{yr}-01-01"), T(f"{yr + 1}-01-01"); S = s_oku(); y, tarih = S["y"], S["tarih"]
     tr = np.flatnonzero((S["bil"] < t0.value) & ~np.isnan(y) & (S["evren"] < 9)); tr = tr[np.random.default_rng(yr).random(len(tr)) < 0.35]
     te = np.flatnonzero((tarih >= np.datetime64(t0)) & (tarih < np.datetime64(t1)) & (S["sira"] >= 799)); nx = X.shape[1]
     A = np.empty((len(tr), nx + M.shape[1]), "float32"); A[:, :nx] = X[tr]; A[:, nx:] = M[mi[tr]]; Fk = np.array([(~np.isnan(A[:, j])).mean() >= 0.02 for j in range(A.shape[1])])
@@ -73,13 +95,13 @@ def _yil(yr):
 
 
 def egit():
-    Q = pd.read_pickle(f"{HD}/on.pkl"); np.savez(f"{HD}/on_s.npz", y=Q.isabet.values, bil=Q.bil_on.values.astype("int64"), evren=Q.evren.values, sira=Q.sira.values, tarih=Q.tarih.values); del Q
+    Q = oku("on"); np.savez(yol("on_s", "npz"), yon=np.array(YON), y=Q.isabet.values, bil=Q.bil_on.values.astype("int64"), evren=Q.evren.values, sira=Q.sira.values, tarih=Q.tarih.values); del Q
     with ProcessPoolExecutor(int(os.environ.get("ISCI", "4"))) as ex: R = list(ex.map(_yil, sorted(H6.YILLAR, reverse=True)))
-    Q = pd.read_pickle(f"{HD}/on.pkl"); O = Q.iloc[np.concatenate([a for a, _ in R])].copy(); O["p"] = np.concatenate([b for _, b in R]); O.sort_values(["tarih", "ticker"]).reset_index(drop=True).to_pickle(f"{HD}/oos_on.pkl")
+    Q = oku("on"); O = Q.iloc[np.concatenate([a for a, _ in R])].copy(); O["p"] = np.concatenate([b for _, b in R]); O.sort_values(["tarih", "ticker"]).reset_index(drop=True); yaz(O, "oos_on")
 
 
 def yukle():
-    O = pd.read_pickle(f"{HD}/oos_on.pkl"); O["gun"] = pd.factorize(O.tarih)[0]; h = O.evren < 9; H = O[h].copy(); H["esik"] = H6.nedensel_esik(H.gun.values, H.p.values); F = O[~h].copy(); F["esik"] = F.gun.map(H.groupby("gun").esik.first())
+    O = oku("oos_on"); O["gun"] = pd.factorize(O.tarih)[0]; h = O.evren < 9; H = O[h].copy(); H["esik"] = H6.nedensel_esik(H.gun.values, H.p.values); F = O[~h].copy(); F["esik"] = F.gun.map(H.groupby("gun").esik.first())
     for D in (H, F): D["s"] = D.p >= D.esik; D["yy"] = D.tarih.dt.year.astype(str) + "-" + np.where(D.tarih.dt.month <= 6, "1", "2")
     return H.reset_index(drop=True), F.reset_index(drop=True)
 
@@ -87,7 +109,7 @@ def yukle():
 def canli_esitlik(n=6):
     """Canlı kodun son satır skoru ile canlı modelin bu paneldeki son satır skoru (özellikler aynı mı)."""
     H6.yol(); import joblib; from onceden_tahmin import Onceden
-    o = Onceden(); m, Fk = o.o[f"hisse_{YON}20"]; AD = json.load(open(f"{HD}/on_ad.json")); Q = pd.read_pickle(f"{HD}/on.pkl"); X = np.load(f"{HD}/on_x.npy", mmap_mode="r"); M = np.load(f"{HD}/on_m.npy"); mi = np.load(f"{HD}/mi.npy"); pan = pd.read_pickle("data/hisse_ohlcv_1990.pkl")
+    o = Onceden(); m, Fk = o.o[f"hisse_{YON}20"]; AD = json.load(open(f"{HD}/on_ad.json")); Q = oku("on"); X = np.load(f"{HD}/on_x.npy", mmap_mode="r"); M = np.load(f"{HD}/on_m.npy"); mi = np.load(f"{HD}/mi.npy"); pan = pd.read_pickle("data/hisse_ohlcv_1990.pkl")
     for t in ["AAPL", "XOM", "NVDA", "KO", "BA", "JPM"][:n]:
         i = np.flatnonzero((Q.ticker == t) & (Q.evren == 1))[-1:]
         if len(i) == 0: continue
@@ -119,7 +141,7 @@ def olc(ad, D, s, sat, TB, olcu=OLCU):
 
 
 def main():
-    H, F = yukle(); pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500); me = json.load(open(os.path.join(PY, "dip_tepe", "model", "on_meta.json")))["hisse_dip20"]; y = np.quantile(H.p, np.linspace(0, 1, 101)); a = H.tarih >= "2001-01-01"
+    H, F = yukle(); pd.set_option("display.width", 250); pd.set_option("display.max_rows", 500); me = json.load(open(os.path.join(PY, "dip_tepe", "model", "on_meta.json")))[f"hisse_{YON}20"]; y = np.quantile(H.p, np.linspace(0, 1, 101)); a = H.tarih >= "2001-01-01"
     print(f"skor {len(H)} satır, {H.tarih.min().date()}…{H.tarih.max().date()} | %95 eşik canlı {me['esik']:.3f}, yeniden {y[95]:.3f} | yüzdelik korelasyonu {np.corrcoef(y, me['yuzdelikler'])[0, 1]:.4f}")
     yy = H[H.s & a].groupby("yy").size(); print("sinyalli hisse-gün", int((H.s & a).sum()), f"(%{100 * H.s[a].mean():.1f}) | fon", int((F.s & (F.tarih >= '2001-01-01')).sum()), "| yarıyıl", len(yy), "≥30:", int((yy >= MIN).sum()), yy.to_dict())
     if "--denetim" in sys.argv: canli_esitlik(); return
